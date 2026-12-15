@@ -30,11 +30,11 @@ root=Path(__file__).resolve().parents[1]
 chapter=root/'chapters/01-invariants.md'
 links=re.findall(r'!\[.+?\]\((.+?)\)',''.join(p.read_text(encoding='utf8') for p in chapter.parent.glob('*.md')))
 assert set(links)=={p.relative_to(chapter.parent).as_posix() for p in (chapter.parent/'figures').glob('*.svg')}
-assert len(set(links))==29
+assert len(set(links))==40
 for link in links:
     assert ET.parse(chapter.parent/link).getroot().tag.endswith('svg')
 assert (root/'First-Course.pdf').read_bytes().startswith(b'%PDF')
-print('Passed: 14,641 matrices, 441 rotations, chapter examples and 29 SVGs.')
+print('Passed: 14,641 matrices, 441 rotations, chapter examples and 40 SVGs.')
 assert measures(11,3,-3,11)==(260,130,0)
 assert 2*5*13==130<2*3*5*7
 a,b=(1,2,2,1),(1,-2,2,1)
@@ -78,3 +78,43 @@ for n in range(1,13):
     ones=(1,)*(2**n)
     assert (sum(ones),q(ones),max(ones))==(2**n,2**n,1)
 print('Chapter 3 passed: 6,561 vector pairs, projections, norms, Fourier and modular examples.')
+
+# Chapter 4. Exact elimination over the rationals, independent of the block formula.
+def rank(rows):
+    basis={}
+    for row in rows:
+        v=list(map(R,row))
+        for i in sorted(basis):
+            v=[a-v[i]*b for a,b in zip(v,basis[i])]
+        if any(v):
+            i=next(k for k,b in enumerate(v) if b)
+            basis[i]=[b/v[i] for b in v]
+    return len(basis)
+
+def flatten(support,site):
+    return [
+            [int((bc[:site]+(a,)+bc[site:]) in support) for bc in product(range(4),repeat=2)]
+            for a in range(4)]
+
+triangle={(2*i+j,2*k+i,2*k+j) for i,j,k in product(range(2),repeat=3)}
+target={(i,i,i) for i in range(4)}
+for t in [triangle,target]:
+    assert [rank(flatten(t,j)) for j in range(3)]==[4,4,4]
+def contract(t,weights):
+    out=[[0]*4 for _ in range(4)]
+    for i,j,k in t:
+        out[j][k]+=weights[i]
+    return out
+assert rank(contract(target,(1,0,0,0)))==1
+for w in product(range(-2,3),repeat=4):
+    assert rank(contract(triangle,w))==2*rank([w[:2],w[2:]])
+assert [rank(contract(triangle,(1,2,2,d))) for d in [4,5]]==[2,4]
+for size in (2,4):
+    kept=[(i,i,j) for i,j in product(range(size),repeat=2) if i==j]
+    assert kept==[(i,i,i) for i in range(size)]
+for n in range(1,7):
+    feasible=[(x,y,z) for x,y,z in product(range(n+1),repeat=3) if min(x+y,x+z,y+z)>=n]
+    assert min(sum(t) for t in feasible)==(3*n+1)//2
+    assert all(4*x+3*y+5*z>=6*n for x,y,z in feasible)
+    if n==1:assert min(4*x+3*y+5*z for x,y,z in feasible)==7
+print('Chapter 4 passed: 3 cuts, 625 contractions, exact filters and triangle inequalities.')

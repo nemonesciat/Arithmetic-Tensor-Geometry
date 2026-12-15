@@ -1,10 +1,10 @@
 # Arithmetic Tensor Geometry · A First Course
 
-**Reader draft 0.3** · [Read the illustrated PDF](First-Course.pdf) · [Read Chapter 1 online](chapters/01-invariants.md) · [Read Chapter 2 online](chapters/02-vectors.md) · [Read Chapter 3 online](chapters/03-orthogonality.md)
+**Reader draft 0.4** · [Read the illustrated PDF](First-Course.pdf) · [Read Chapter 1 online](chapters/01-invariants.md) · [Read Chapter 2 online](chapters/02-vectors.md) · [Read Chapter 3 online](chapters/03-orthogonality.md) · [Read Chapter 4 online](chapters/04-shared-indices.md)
 
 Can a measurement miss the difference between two shapes and still tell us which primes matter? We start with a hinged square, find an exact answer for two arrows, and rotate the layers of a small tensor.
 
-Bring basic algebra, negative numbers and the Pythagorean theorem. Graph paper helps. Allow 20–30 minutes for each of the first two chapters and about 45 minutes for Chapter 3. Solutions appear on pages 10, 21 and 39–40.
+Bring basic algebra, negative numbers and the Pythagorean theorem. Graph paper helps. Allow 20–30 minutes for each of the first two chapters and about 45 minutes each for Chapters 3 and 4. Solutions appear on pages 10, 21, 39–40 and 57.
 
 ## Why this book exists
 
@@ -17,7 +17,7 @@ The intended audience ranges from first-time learners to mathematicians entering
 1. **What does geometry preserve?** First reader draft. Signed area, a sharp bound, reduction modulo primes and a three-index array.
 2. **Vectors and rotations.** Reader draft. Inner products, cancellation, rotations of different indices and the distinction between real and integer coordinates.
 3. **Orthogonality and cancellation.** Pages 22–42. Polarization, projections, the real Jordan–von Neumann theorem, Fourier samples and three-way dependence.
-4. **What does a shared index cost?** Planned. Diagonal tensors, independent copies, local maps and wire length.
+4. **What does a shared index cost?** Pages 43–58. Diagonal tensors, independent copies, flattenings, contractions, local maps and a sharp two-bit example.
 5. Later chapters will develop arithmetic comparison and examine applications individually, with prerequisites and evidence recorded for each.
 
 [Editorial notes and mathematical checks](REVIEW.md)
@@ -28,7 +28,7 @@ A useful comment can be as short as “On page 6, I understood the shadow but lo
 
 ## Build and test
 
-Use Python 3.10 or newer with Georgia and Segoe UI Bold on Windows, or DejaVu Serif and Sans on Linux. The editable chapters use Markdown. The builder uses level-two headings for page breaks, blockquotes for displays and prompts, and image filenames for generated vector figures. Run from the repository root.
+Use Python 3.10 or newer with Georgia, Segoe UI Symbol and Segoe UI Bold on Windows, or DejaVu Serif and Sans on Linux. The editable chapters use Markdown. The builder uses level-two headings for page breaks, blockquotes for displays and prompts, and image filenames for generated vector figures. Run from the repository root.
 
 ```sh
 python -m pip install -r requirements.txt

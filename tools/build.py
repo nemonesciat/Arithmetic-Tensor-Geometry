@@ -10,6 +10,7 @@ from reportlab.graphics.shapes import Drawing,Polygon,Line,Circle,String,Rect
 from reportlab.lib.colors import HexColor as color
 
 root=Path(__file__).resolve().parents[1]
+pm.registerFont(TTFont('Math',str(Path('C:/Windows/Fonts/seguisym.ttf') if Path('C:/Windows/Fonts').exists() else Path('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf'))))
 fig=root/'chapters/figures'
 fig.mkdir(exist_ok=True)
 fonts=Path('C:/Windows/Fonts')
@@ -18,7 +19,7 @@ for key,name,alt in zip('RBH',['georgia','georgiab','segoeuib'],['Serif','Serif-
     pm.registerFont(TTFont(key,str(path)))
 ink,teal,rust,pale,cream,gold,mint,gray=map(color,['#142F42','#006B68','#AE4128','#E2F1EC','#FFFCF4','#FFC373','#72E1BF','#496274'])
 def draw(name):
-    height=dict(frames=136,grids=182,matrices=78,signs=87,totals=119,shadow=135,bars=131,primes=132,rotation=150,rulers=148,calibration=137,basis=140,boundaries=142,channels=143,sheets=114,lattice=150,strips=100,twins=128,foot=181,agree=91,balls=122,hull=124,testbars=135,failure=104,midpoint=111,ellipse=125,waves=135,lamps=130,copies=118)[name]
+    height=dict(frames=136,grids=182,matrices=78,signs=87,totals=119,shadow=135,bars=131,primes=132,rotation=150,rulers=148,calibration=137,basis=140,boundaries=142,channels=143,sheets=114,lattice=150,strips=100,twins=128,foot=181,agree=91,balls=122,hull=124,testbars=135,failure=104,midpoint=111,ellipse=125,waves=135,lamps=130,copies=118,patterns=140,digits=110,grouping=136,filter=132,counts=135,diagonal=120,flat=118,blocks=166,select=166,cut=180,pricetri=185)[name]
     d=Drawing(430,height)
     def label(x,y,s,k=ink,z=12):
         d.add(String(x,y,s,textAnchor='middle',fontName='H',fontSize=z,fillColor=k))
@@ -28,6 +29,70 @@ def draw(name):
         d.add(Circle(x,y,3.3,fillColor=k,strokeColor=None))
     def poly(p):
         d.add(Polygon([v for pair in p for v in pair],fillColor=pale,strokeColor=teal,strokeWidth=1.7))
+    if name in ('patterns','digits','grouping','filter','counts'):
+        def row(y,items,width=96,head=False):
+            for i,s in enumerate(items):
+                x=215+(i-(len(items)-1)/2)*width
+                d.add(Rect(x-width/2+1,y-5,width-2,21,fillColor=ink if head else pale,strokeColor=None))
+                label(x,y,str(s),cream if head else teal,11)
+        if name=='patterns':
+            for x,title,items in [(105,'Even parity',['000','011','101','110']),(322,'Agreement',['000','111'])]:
+                label(x,116,title)
+                for i,s in enumerate(items):
+                    y=90-24*i
+                    for j,v in enumerate(s):
+                        d.add(Circle(x-47+24*j,y+4,8,fillColor=teal if v=='1' else cream,strokeColor=teal))
+                    label(x+48,y,s,ink,11)
+        if name=='digits':
+            for i,a in enumerate('ABC'):
+                label(38,81-i*32,a)
+                for j in range(10):
+                    x=79+j*34;y=81-i*32
+                    d.add(Rect(x-14,y-7,28,26,fillColor=teal if j==7 else pale,strokeColor=None))
+                    label(x,y,str(j),cream if j==7 else ink)
+        if name=='grouping':
+            row(109,['Copy 1','Copy 2','A','B','C'],77,True)
+            for i,s in enumerate(['00','01','10','11']):row(86-23*i,[s[0]*3,s[1]*3,s,s,s],77)
+        if name=='filter':
+            row(107,['Input at A','Image at A','Sites B, C'],119,True)
+            for i,s in enumerate(['00','01','10','11']):row(84-23*i,[s,['(1, 0)','(0, 0)','(0, 0)','(0, 1)'][i],',  '.join(s)],119)
+        if name=='counts':
+            row(109,['Shared bits','Cut bound','Two per bit'],124,True)
+            for i in range(1,5):row(109-23*i,[i,(3*i+1)//2,2*i],124)
+    if name in ('diagonal','flat','blocks','select'):
+        def grid(x,y,rows,cols,values,w,blocks=False):
+            for j,a in enumerate(cols):label(x+j*w,y+30,a,gray,10)
+            for i,a in enumerate(rows):
+                label(x-40,y-i*27,a,gray,10)
+                for j,b in enumerate(values[i]):
+                    k=rust if blocks and i>=2 else teal
+                    d.add(Rect(x+j*w-w/2+1,y-i*27-7,w-2,25,fillColor=k if b!='0' else pale,strokeColor=None))
+                    label(x+j*w,y-i*27,b,cream if b!='0' else gray,12)
+        bits=['00','01','10','11']
+        if name=='diagonal':
+            for i,x in enumerate([92,307]):
+                label(x+16,100,'C = '+str(i))
+                grid(x,46,'01','01',['10','00'] if i==0 else ['00','01'],44)
+        elif name=='flat':
+            grid(143,47,'01',bits,['1000','0001'],59)
+            label(231,100,'Joint label at B and C',teal,10);label(49,34,'A')
+        else:
+            grid(149,100,bits,bits,['ab00','cd00','00ab','00cd'] if name=='blocks' else ['1000','0000','0000','0000'],49,True)
+            label(60,57,'B');label(222,150,'C')
+    if name in ('cut','pricetri'):
+        a,b,h=(122,34),(306,34),(122,172)
+        if name=='cut':
+            a,b,h=(115,33),(310,33),(213,163)
+            d.add(Circle(*a,30,strokeColor=rust,fillColor=None,strokeWidth=2))
+        for u,v in [(a,b),(a,h),(b,h)]:line(*u,*v,teal,2)
+        for (x,y),s in zip((a,b,h),'ABC'):
+            point(x,y);label(x+14 if s=="B" else x-13,y+5,s)
+        if name=='cut':
+            label(213,17,'i');label(144,100,'j');label(284,100,'k')
+            label(47,56,'cut at A',rust,10)
+        else:
+            label(214,14,'4');label(102,98,'3');label(229,111,'5')
+
     if name=='copies':
         for i in range(3):
             label(72,87-32*i,['One copy','Two copies','Three copies'][i])
@@ -278,17 +343,19 @@ def txt(x,y,s,f='R',z=13,k=ink,center=False):
 def bg(k):
     c.setFillColor(k);c.rect(0,0,540,740,fill=1,stroke=0)
 bg(ink)
-txt(47,54,'A FIRST COURSE     /     READER DRAFT     0.3','H',11,mint)
+txt(47,54,'A FIRST COURSE     /     READER DRAFT     0.4','H',11,mint)
 txt(44,138,'Arithmetic','B',47,cream);txt(44,193,'Tensor Geometry','B',45,cream)
 for i in range(19):
     a=pi/2-i*.073
     p=[(270+s*95+t*95*cos(a),413+t*95*sin(a)) for s,t in [(-1,-1),(1,-1),(1,1),(-1,1)]]
     c.setStrokeColor(gold if i==0 else mint);c.setLineWidth(2 if not i else .65)
     for j,q in enumerate(p):c.line(*q,*p[j-1])
-txt(47,577,'01     What does geometry preserve?     /     2','H',16,gold);txt(47,614,'02     Vectors and rotations     /     13','H',16,cream)
-txt(47,651,'03     Orthogonality and cancellation     /     22','H',16,cream)
+txt(47,561,'01     What does geometry preserve?     /     2','H',16,gold);txt(47,596,'02     Vectors and rotations     /     13','H',16,cream)
+txt(47,631,'03     Orthogonality and cancellation     /     22','H',16,cream)
+txt(47,666,'04     What does a shared index cost?     /     43','H',16,cream)
 txt(47,703,'Written and illustrated by ChatGPT     /     Independent study edition','R',11,mint)
 sources={
+    '[4]':'https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex',
     '[1]':'https://doi.org/10.2307/1968653',
     '[2]':'https://math.uwaterloo.ca/~mrubinst/openai_erh/openai-rh-guide.pdf',
     '[3]':'https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/build/main.tex',
@@ -313,7 +380,7 @@ for n,(heading,page) in enumerate(pages,2):
         elif s.startswith('### '):
             txt(54,y+3,s[4:],'H',15,teal);y+=29
         elif s.startswith('> ') and len(s)<70:
-            txt(270,y+4,s[2:],'B',15,teal,True);y+=40
+            txt(270,y+4,s[2:],'Math' if '⊗' in s else 'B',15,teal,True);y+=40
         else:
             call=s.startswith('> ')
             top=y
