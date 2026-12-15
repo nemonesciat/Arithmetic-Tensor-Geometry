@@ -28,3 +28,13 @@ Before introducing a research claim, record the exact source revision, theorem n
 1. After page 3, can you reconstruct the two arrows from a matrix?
 2. On page 7, can you explain the three colors in the chart without looking back?
 3. At the end, what can change even when the total squared size stays fixed?
+
+## Edition 0.2
+
+The initiating reader independently raised the rotation question. Credit is for the motivating observation in our conversation. The uniqueness proof is an elementary classical argument. No attribution to an RH announcement is intended.
+
+Page 12 counts distinct prime factors for a nonzero two-by-two integer determinant with the given size constraint. The bound counts each prime once. It gives no count over a prescribed interval.
+
+Chapter 2 uses real coordinates, a fixed origin and Euclidean rotations. Normalized sum and difference have determinant −1. For the grid result only proper rotations are counted. Verify that readers distinguish those two conventions. The examples are self-contained.
+
+For a separate future comparison, see [Alpöge’s announcement](https://alpo.ge/remark.pdf), page 4, items 8–10, on iterated lifts, multiplicity, norms and divisibility. Compare the [Waterloo reading guide](https://math.uwaterloo.ca/~mrubinst/openai_erh/openai-rh-guide.pdf), opening pages. Treat the similarity as a question about proof strategy. These documents are not the source of the rotation observation.

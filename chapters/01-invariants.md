@@ -171,3 +171,23 @@ At one position, call the entries x and y. Think of (x, y) as an arrow. Rotate i
 Check the upper right position. The pair (2, −2) becomes (2.8, 0.4). The squared length stays at 8. Expand (3x − 4y)² + (4x + 3y)². The mixed terms cancel, leaving 25 times the original squared length. Dividing by 25 restores it exactly.
 
 Add over all four positions. The tensor still has total squared size 20, yet some entries are now fractions. That is a warning for our future work. A change that preserves Euclidean geometry can take us outside the world of integer arrays.
+
+## How many primes can fit?
+
+Take u = (11, 3) and v = (−3, 11). They meet at a right angle and have the same length. The frame is a square. Its determinant is 121 + 9 = 130, and its combined squared length S is 260.
+
+> 130 = 2 × 5 × 13
+
+These are exactly the primes for which the columns lose independence. Could any integer frame with the same S and nonzero determinant accommodate four distinct primes? Even the four smallest give 2 × 3 × 5 × 7 = 210. Our ceiling is 130. Three is the best possible here.
+
+### Why logarithms appear
+
+A base-two logarithm answers a question about exponents. For example, log₂ 8 = 3 because 2 cubed is 8. Multiplying powers of two adds their exponents. That is why a logarithm turns a product into a sum.
+
+> log₂ 2 + log₂ 5 + log₂ 13 = log₂ 130
+
+For any such frame the product of the distinct prime divisors divides the absolute determinant. It can be smaller, since this product counts each prime just once. Take logarithms and the weighted count of these primes is at most log₂(S/2).
+
+### A different question
+
+We counted primes selected by one particular determinant. To count primes in an interval we would have to arrange for the primes in that interval to leave a detectable trace. The inequality alone gives us no such construction.

@@ -18,7 +18,7 @@ for key,name,alt in zip('RBH',['georgia','georgiab','segoeuib'],['Serif','Serif-
     pm.registerFont(TTFont(key,str(path)))
 ink,teal,rust,pale,cream,gold,mint,gray=map(color,['#142F42','#006B68','#AE4128','#E2F1EC','#FFFCF4','#FFC373','#72E1BF','#496274'])
 def draw(name):
-    height=dict(frames=136,grids=182,matrices=78,signs=87,totals=119,shadow=135,bars=131,primes=132,rotation=150)[name]
+    height=dict(frames=136,grids=182,matrices=78,signs=87,totals=119,shadow=135,bars=131,primes=132,rotation=150,rulers=148,calibration=137,basis=140,boundaries=142,channels=143,sheets=114,lattice=150)[name]
     d=Drawing(430,height)
     def label(x,y,s,k=ink,z=12):
         d.add(String(x,y,s,textAnchor='middle',fontName='H',fontSize=z,fillColor=k))
@@ -28,6 +28,71 @@ def draw(name):
         d.add(Circle(x,y,3.3,fillColor=k,strokeColor=None))
     def poly(p):
         d.add(Polygon([v for pair in p for v in pair],fillColor=pale,strokeColor=teal,strokeWidth=1.7))
+    if name=='rulers':
+        for x in (97,319):
+            line(x-45,30,x+45,30,gray,.8)
+            line(x-45,30,x-45,140,gray,.8)
+            if x==97:
+                line(x-45,30,x+45,30,teal,4)
+                point(x+45,30)
+                label(x,50,'5')
+            else:
+                line(x-45,30,x+9,30,rust,3)
+                line(x+9,30,x+9,102,rust,3)
+                line(x-45,30,x+9,102,teal,3)
+                label(x-34,76,'5',teal);label(x+22,66,'4',rust);label(x-18,14,'3',rust)
+                point(x+9,102);label(x+9,119,'(3, 4)')
+        label(97,10,'(5, 0)')
+    if name in ('calibration','basis','lattice','boundaries'):
+        def circle(x,y,r):
+            d.add(Circle(x,y,r,fillColor=None,strokeColor=teal,strokeWidth=1.6))
+        def ray(x,y,a,b,k):
+            line(x,y,x+a,y+b,k,2.6);point(x+a,y+b,k)
+        def axes(x,y,r):
+            line(x-r,y,x+r,y,gray,.65);line(x,y-r,x,y+r,gray,.65)
+        if name=='calibration':
+            axes(168,68,62);circle(168,68,43)
+            ray(168,68,129,43,rust);ray(168,68,43,0,teal)
+            ray(168,68,-34.4,25.8,teal);ray(168,68,129/10**.5,43/10**.5,teal)
+            label(314,115,'v',rust);label(218,100,'v/r',teal);label(235,54,'(1, 0)',teal)
+        elif name=='basis':
+            for x in [107,323]:
+                axes(x,70,65);circle(x,70,48)
+                if x==107:
+                    ray(x,70,48,0,teal);ray(x,70,0,48,rust)
+                    label(180,74,'(1, 0)',teal);label(78,122,'(0, 1)',rust)
+                else:
+                    ray(x,70,28.8,38.4,teal);ray(x,70,-38.4,28.8,rust)
+                    label(375,123,'(3/5, 4/5)',teal);label(252,109,'(−4/5, 3/5)',rust)
+        elif name=='lattice':
+            for i in range(-2,3):
+                line(174+54*i,8,174+54*i,142,gray,.5)
+            for j in range(-1,2):line(66,75+j*54,282,75+j*54,gray,.5)
+            circle(174,75,54)
+            for a,b in [(0,54),(0,-54),(54,0),(-54,0)]:point(174+a,75+b,teal)
+            ray(174,75,32.4,43.2,rust);line(210,118,286,118,rust,.8);label(325,115,'(3/5, 4/5)',rust)
+        else:
+            for x,s in [(70,'Street'),(215,'Euclidean'),(360,'Simultaneous')]:
+                if x==70:poly([(x,125),(x+46,79),(x,33),(x-46,79)])
+                elif x==215:circle(x,79,46)
+                else:poly([(x-46,33),(x+46,33),(x+46,125),(x-46,125)])
+                axes(x,79,57);label(x,6,s);point(x+46,79,rust)
+    if name=='channels':
+        for x,a,b,s in [(100,9,9,'Input squares'),(325,0,18,'Output squares')]:
+            for j,v in enumerate([a,b]):
+                u=x-34+68*j
+                if v:d.add(Rect(u-21,45,42,4*v,fillColor=[teal,rust][j],strokeColor=None))
+                label(u,51+4*v,str(v));label(u,28,('xy' if x==100 else 'sd')[j]+'²')
+            line(x-61,45,x+61,45,ink,1);label(x,6,s)
+    if name=='sheets':
+        for x,s,entries in [(51,'A',[1,2,2,1]),(155,'B',[1,-2,2,1]),(275,'A + B',[2,0,4,2]),(379,'A − B',[0,4,0,0])]:
+            label(x,96,s)
+            for i,v in enumerate(entries):
+                a=x-18+36*(i%2);b=59-36*(i//2)
+                d.add(Rect(a-17,b-13,34,34,fillColor=rust if i==1 else pale,strokeColor=None))
+                label(a,b,str(v).replace('-','−'),cream if i==1 else ink,14)
+        line(215,7,215,110,gray,1)
+
     if name=='rotation':
         d.add(Circle(204,74,65,strokeColor=gray,fillColor=None))
         line(116,74,292,74,gray,.6)
@@ -113,20 +178,23 @@ def txt(x,y,s,f='R',z=13,k=ink,center=False):
 def bg(k):
     c.setFillColor(k);c.rect(0,0,540,740,fill=1,stroke=0)
 bg(ink)
-txt(47,54,'A FIRST COURSE     /     READER DRAFT     0.1','H',11,mint)
+txt(47,54,'A FIRST COURSE     /     READER DRAFT     0.2','H',11,mint)
 txt(44,138,'Arithmetic','B',47,cream);txt(44,193,'Tensor Geometry','B',45,cream)
 for i in range(19):
     a=pi/2-i*.073
     p=[(270+s*95+t*95*cos(a),413+t*95*sin(a)) for s,t in [(-1,-1),(1,-1),(1,1),(-1,1)]]
     c.setStrokeColor(gold if i==0 else mint);c.setLineWidth(2 if not i else .65)
     for j,q in enumerate(p):c.line(*q,*p[j-1])
-txt(47,619,'CHAPTER   01','H',12,gold);txt(47,658,'What does geometry preserve?','B',24,cream)
+txt(47,605,'01     What does geometry preserve?     /     2','H',16,gold);txt(47,643,'02     Vectors and rotations     /     13','H',16,cream)
 txt(47,703,'Written and illustrated by ChatGPT     /     Independent study edition','R',11,mint)
-pages=(root/'chapters/01-invariants.md').read_text(encoding='utf-8-sig').split('\n## ')[1:]
-for n,page in enumerate(pages,2):
+pages=[]
+for source in sorted((root/'chapters').glob('*.md')):
+    heading,*parts=source.read_text(encoding='utf-8-sig').split('\n## ')
+    pages.extend((source.name[:2]+'    /    '+heading.strip()[2:].upper(),part) for part in parts)
+for n,(heading,page) in enumerate(pages,2):
     title,*blocks=page.strip().split('\n\n')
     c.showPage();bg(cream);c.bookmarkPage(str(n));c.addOutlineEntry(title,str(n))
-    txt(54,43,'01    /    WHAT DOES GEOMETRY PRESERVE?','H',10,teal)
+    txt(54,43,heading,'H',10,teal)
     txt(54,94,title,'B',22)
     txt(54,711,'ARITHMETIC TENSOR GEOMETRY     /     A FIRST COURSE','H',9,gray)
     txt(465,711,'%02d'%n,'H',11,teal)

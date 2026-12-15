@@ -1,10 +1,10 @@
 # Arithmetic Tensor Geometry · A First Course
 
-**Reader draft 0.1** · [Read the illustrated PDF](First-Course.pdf) · [Read Chapter 1 online](chapters/01-invariants.md)
+**Reader draft 0.2** · [Read the illustrated PDF](First-Course.pdf) · [Read Chapter 1 online](chapters/01-invariants.md) · [Read Chapter 2 online](chapters/02-vectors.md)
 
 Can a measurement miss the difference between two shapes and still tell us which primes matter? We start with a hinged square, find an exact answer for two arrows, and rotate the layers of a small tensor.
 
-Bring basic algebra, negative numbers and the Pythagorean theorem. Graph paper helps. Allow 20–30 minutes including the exercises. Pause before the solutions on page 10.
+Bring basic algebra, negative numbers and the Pythagorean theorem. Graph paper helps. Allow 20–30 minutes per chapter including the exercises. Solutions appear on pages 10 and 21.
 
 ## Why this book exists
 
@@ -15,7 +15,7 @@ The intended audience ranges from first-time learners to mathematicians entering
 ## Reading plan
 
 1. **What does geometry preserve?** First reader draft. Signed area, a sharp bound, reduction modulo primes and a three-index array.
-2. **What can a rotation hide?** Planned. Inner products, cancellation, rotations of different indices and the distinction between real and integer coordinates.
+2. **Vectors and rotations.** Reader draft. Inner products, cancellation, rotations of different indices and the distinction between real and integer coordinates.
 3. **What does a shared index cost?** Planned. Diagonal tensors, independent copies, local maps and wire length.
 4. Later chapters will develop arithmetic comparison and examine applications individually, with prerequisites and evidence recorded for each.
 
