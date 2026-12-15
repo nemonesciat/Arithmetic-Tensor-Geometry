@@ -18,7 +18,7 @@ for key,name,alt in zip('RBH',['georgia','georgiab','segoeuib'],['Serif','Serif-
     pm.registerFont(TTFont(key,str(path)))
 ink,teal,rust,pale,cream,gold,mint,gray=map(color,['#142F42','#006B68','#AE4128','#E2F1EC','#FFFCF4','#FFC373','#72E1BF','#496274'])
 def draw(name):
-    height=dict(frames=136,grids=182,matrices=78,signs=87,totals=119,shadow=135,bars=131,primes=132,rotation=150,rulers=148,calibration=137,basis=140,boundaries=142,channels=143,sheets=114,lattice=150)[name]
+    height=dict(frames=136,grids=182,matrices=78,signs=87,totals=119,shadow=135,bars=131,primes=132,rotation=150,rulers=148,calibration=137,basis=140,boundaries=142,channels=143,sheets=114,lattice=150,strips=100,twins=128,foot=181,agree=91,balls=122,hull=124,testbars=135,failure=104,midpoint=111,ellipse=125,waves=135,lamps=130,copies=118)[name]
     d=Drawing(430,height)
     def label(x,y,s,k=ink,z=12):
         d.add(String(x,y,s,textAnchor='middle',fontName='H',fontSize=z,fillColor=k))
@@ -28,6 +28,106 @@ def draw(name):
         d.add(Circle(x,y,3.3,fillColor=k,strokeColor=None))
     def poly(p):
         d.add(Polygon([v for pair in p for v in pair],fillColor=pale,strokeColor=teal,strokeWidth=1.7))
+    if name=='copies':
+        for i in range(3):
+            label(72,87-32*i,['One copy','Two copies','Three copies'][i])
+            for j in range(2**(i+1)):
+                x=151+j*32;y=87-32*i
+                d.add(Rect(x-13,y-7,27,24,fillColor=teal if j<2**i else pale,strokeColor=None))
+                label(x,y,'1',cream if j<2**i else ink)
+
+    if name=='strips':
+        for y,n,k,title in [(74,5,teal,'Sum'),(27,3,rust,'Difference')]:
+            label(59,y-4,title,k)
+            for i in range(n):
+                d.add(Rect(122+50*i,y-9,48,18,fillColor=k,strokeColor=None))
+            label(140+50*n,y-4,str(n))
+    if name=='twins':
+        for x,a,b in [(25,82.5,49.5),(240,112.2,39.6)]:
+            p=[(x,64),(x+a,64+b),(x+165,64),(x+165-a,64-b)]
+            poly(p)
+            line(*p[0],*p[2],teal,2)
+            line(*p[1],*p[3],rust,2)
+            for q in p:point(*q)
+            label(x+44,69,'5',teal);label(x+a+15,64+b-8,'3',rust)
+    if name=='foot':
+        line(64,24,352,24,gray,1)
+        line(64,24,136,24,teal,3);point(136,24,teal)
+        line(64,24,172,168,ink,2);point(172,168)
+        line(172,24,172,168,rust,2);point(172,24)
+        line(160,24,160,36);line(160,36,172,36)
+        label(100,9,'u',teal);label(190,9,'(3, 0)')
+        label(110,114,'v');label(224,163,'(3, 4)')
+        label(238,92,'remainder (0, 4)',rust)
+        label(290,33,'line through u',gray,10)
+    if name=='agree':
+        for x,t,s in [(69,pi,'−1'),(192,pi/2,'0'),(320,0,'+1')]:
+            for a,k,l in [(0,teal,52),(t,rust,36)]:
+                j,h=x+l*cos(a),41+l*sin(a)
+                line(x,41,j,h,k,2);point(j,h,k)
+            point(x,41);label(x,12,s)
+    if name=='balls':
+        for x,p,title in [(55,1,'Street'),(161,2,'Euclidean'),(269,4,'Fourth power'),(375,0,'Maximum')]:
+            path=[]
+            for i in range(128):
+                a,b=cos(i*pi/64),sin(i*pi/64)
+                r=(abs(a)**p+abs(b)**p)**(1/p) if p else max(abs(a),abs(b))
+                path.append((x+41*a/r,68+41*b/r))
+            poly(path)
+            line(x-46,68,x+46,68,gray,.6);line(x,22,x,114,gray,.6)
+            line(x,68,x+43,111,rust,1)
+            point(*path[16],rust);label(x,6,title,ink,11)
+    if name=='hull':
+        for x in (110,315):
+            if x==110:poly([(x+48,65),(x,113),(x-48,65),(x,17)])
+            else:d.add(Circle(x,65,48,fillColor=pale,strokeColor=teal))
+            for i in range(4):point(x+48*cos(i*pi/2),65+48*sin(i*pi/2))
+        line(315,113,363,65,rust,2.6);point(339,89,rust)
+        label(393,95,'chord',rust)
+    if name=='testbars':
+        for i,(s,v,t) in enumerate([('Street',8,'8'),('Euclidean',4,'4'),('Fourth power',8**.5,'2.83'),('Maximum',2,'2')]):
+            y=99-i*26;label(58,y-4,s,ink,11)
+            d.add(Rect(124,y-7,32*v,14,fillColor=teal if i==1 else gray,strokeColor=None))
+            label(141+32*v,y-4,t)
+        line(252,8,252,116,rust,2);label(252,120,'Target 4',rust,10)
+    if name=='failure':
+        for i,(s,a,b,z) in enumerate([('e',4,0,1),('f',4,4,0),('e + f',9,1,2)]):
+            x=73+i*142
+            d.add(Rect(x-65,6,130,92,fillColor=pale,strokeColor=None))
+            label(x,77,'Step '+s,teal)
+            label(x,48,f'({a} − {b}) / 4')
+            label(x,19,str(z),rust,15)
+    if name=='midpoint':
+        for y,sign,k in [(83,'+',teal),(28,'−',rust)]:
+            line(75,y,355,y,k,1.5)
+            for x,end in [(75,' − h'),(215,''),(355,' + h')]:
+                point(x,y,k);label(x,y+11,'x '+sign+' y'+end,k,11)
+    if name=='ellipse':
+        for x,r in [(109,26),(320,52)]:
+            poly([(x+r*cos(i*pi/48),62+52*sin(i*pi/48)) for i in range(96)])
+            line(x-62,62,x+62,62,gray,.7);line(x,4,x,120,gray,.7)
+            point(x+r,62,rust)
+        label(215,76,'stretch × 2',rust,11)
+        line(178,62,252,62,rust);line(245,67,252,62,rust);line(245,57,252,62,rust)
+    if name=='waves':
+        d.add(Circle(74,67,46,fillColor=pale,strokeColor=teal))
+        for i in range(4):
+            a,b=cos(i*pi/2),sin(i*pi/2)
+            line(74,67,74+46*a,67+46*b,gray,1)
+            point(74+46*a,67+46*b,teal)
+            label(74+60*a,63+60*b,str(i+1),ink,10)
+        for y,title,vals,k in [(101,'Mark',[1,2,3,4],gray),(64,'c',[1,0,-1,0],teal),(27,'s',[0,1,0,-1],rust)]:
+            label(187,y,title,k)
+            for i,v in enumerate(vals):label(244+i*46,y,str(v).replace('-','−'),k)
+    if name=='lamps':
+        for i,s in enumerate(['000','011','101','110']):
+            y=95-i*27
+            for j,v in enumerate(s):
+                x=133+82*j
+                d.add(Circle(x,y,11,fillColor=teal if v=='1' else pale,strokeColor=None))
+                label(x,y-4,v,cream if v=='1' else ink,11)
+        for j,k in enumerate('ABC'):label(133+82*j,115,k)
+
     if name=='rulers':
         for x in (97,319):
             line(x-45,30,x+45,30,gray,.8)
@@ -178,15 +278,22 @@ def txt(x,y,s,f='R',z=13,k=ink,center=False):
 def bg(k):
     c.setFillColor(k);c.rect(0,0,540,740,fill=1,stroke=0)
 bg(ink)
-txt(47,54,'A FIRST COURSE     /     READER DRAFT     0.2','H',11,mint)
+txt(47,54,'A FIRST COURSE     /     READER DRAFT     0.3','H',11,mint)
 txt(44,138,'Arithmetic','B',47,cream);txt(44,193,'Tensor Geometry','B',45,cream)
 for i in range(19):
     a=pi/2-i*.073
     p=[(270+s*95+t*95*cos(a),413+t*95*sin(a)) for s,t in [(-1,-1),(1,-1),(1,1),(-1,1)]]
     c.setStrokeColor(gold if i==0 else mint);c.setLineWidth(2 if not i else .65)
     for j,q in enumerate(p):c.line(*q,*p[j-1])
-txt(47,605,'01     What does geometry preserve?     /     2','H',16,gold);txt(47,643,'02     Vectors and rotations     /     13','H',16,cream)
+txt(47,577,'01     What does geometry preserve?     /     2','H',16,gold);txt(47,614,'02     Vectors and rotations     /     13','H',16,cream)
+txt(47,651,'03     Orthogonality and cancellation     /     22','H',16,cream)
 txt(47,703,'Written and illustrated by ChatGPT     /     Independent study edition','R',11,mint)
+sources={
+    '[1]':'https://doi.org/10.2307/1968653',
+    '[2]':'https://math.uwaterloo.ca/~mrubinst/openai_erh/openai-rh-guide.pdf',
+    '[3]':'https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/build/main.tex',
+}
+
 pages=[]
 for source in sorted((root/'chapters').glob('*.md')):
     heading,*parts=source.read_text(encoding='utf-8-sig').split('\n## ')
@@ -209,11 +316,14 @@ for n,(heading,page) in enumerate(pages,2):
             txt(270,y+4,s[2:],'B',15,teal,True);y+=40
         else:
             call=s.startswith('> ')
+            top=y
             a=''
             for b in s.removeprefix('> ').split()+['END']:
                 if b=='END' or pm.stringWidth(a+' '+b,'R',13)>431:
                     txt(54,y,a,'R',13,teal if call else ink);y+=19;a=''
                 a=(a+' '+b).strip()
+            if s[:3] in sources:
+                c.linkURL(sources[s[:3]],(54,740-y+13,486,755-top),relative=0)
             y+=12
     print(n,y-31)
     assert y-31<683

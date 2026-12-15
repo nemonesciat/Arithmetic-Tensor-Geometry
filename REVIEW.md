@@ -38,3 +38,17 @@ Page 12 counts distinct prime factors for a nonzero two-by-two integer determina
 Chapter 2 uses real coordinates, a fixed origin and Euclidean rotations. Normalized sum and difference have determinant −1. For the grid result only proper rotations are counted. Verify that readers distinguish those two conventions. The examples are self-contained.
 
 For a separate future comparison, see [Alpöge’s announcement](https://alpo.ge/remark.pdf), page 4, items 8–10, on iterated lifts, multiplicity, norms and divisibility. Compare the [Waterloo reading guide](https://math.uwaterloo.ca/~mrubinst/openai_erh/openai-rh-guide.pdf), opening pages. Treat the similarity as a question about proof strategy. These documents are not the source of the rotation observation.
+
+## Edition 0.3
+
+Chapter 3 is an elementary exposition of the real polarization identity and the Jordan–von Neumann theorem. Pages 32–33 prove the converse by midpoint additivity and continuity. No completeness or finite-dimensional assumption enters the argument. The general triangle inequality for p-norms is stated without proof. The shape comparison uses filled norm balls in the vector plane. The separate convex hull on page 37 is built from a placement of tensor sites.
+
+The lamp example is an illustration of higher-order dependence. It does not identify an informal term with a mathematical definition. The addition table works modulo every integer greater than one. The invertibility requirement in the next paragraph isolates the use of primality. The norm growth example illustrates a possible error when comparing estimates and makes no impossibility claim about number theory.
+
+### Sources checked for this draft
+
+- [Jordan and von Neumann, 1935](https://doi.org/10.2307/1968653). See also [Teschl, Mathematical Methods in Quantum Mechanics, theorem 0.19](https://www.mat.univie.ac.at/~gerald/ftp/book-schroe/schroe.pdf).
+- [Waterloo reading guide](https://math.uwaterloo.ca/~mrubinst/openai_erh/openai-rh-guide.pdf), version 1.1, introductory discussion of the size of tensor entries and the product inequality. This is a secondary source.
+- [The abc conjecture](https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/build/main.tex), introduction, paragraph on the auxiliary Euclidean plane and the geometric tensor functional. These links may change. Pin primary text revisions before public release.
+
+The numerical suite checks sample identities and examples. Independent review remains open. Ask whether the midpoint diagram helps, and whether the transition from arrows to lamp readings feels motivated.
