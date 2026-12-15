@@ -41,3 +41,5 @@ The PDF and SVGs are included for offline reading. Font substitutions can change
 ## Publication status
 
 Local working draft. The goal is a freely reusable edition. A license and public author credit will be confirmed before release. This is an independent project with no institutional endorsement.
+
+Future chapter opening: [How many primes can geometry accommodate?](notes/prime-capacity.md)
