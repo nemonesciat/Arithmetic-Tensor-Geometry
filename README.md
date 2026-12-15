@@ -1,0 +1,42 @@
+# Arithmetic Tensor Geometry · A First Course
+
+**Reader draft 0.1** · [Read the illustrated PDF](First-Course.pdf) · [Read Chapter 1 online](chapters/01-invariants.md)
+
+Can a measurement miss the difference between two shapes and still tell us which primes matter? We start with a hinged square, find an exact answer for two arrows, and rotate the layers of a small tensor.
+
+Bring basic algebra, negative numbers and the Pythagorean theorem. Graph paper helps. Allow 20–30 minutes including the exercises. Pause before the solutions on page 10.
+
+## Why this book exists
+
+An amateur mathematician asked what survives when we change the way we describe a mathematical object. This independent study project grew out of that question. ChatGPT drafted the explanations, figures, exercises and build tools. The project initiator directs the book and reads it from a learner’s perspective.
+
+The intended audience ranges from first-time learners to mathematicians entering a new subject. The first chapter covers elementary mathematics. It makes no claims about the validity of recent research.
+
+## Reading plan
+
+1. **What does geometry preserve?** First reader draft. Signed area, a sharp bound, reduction modulo primes and a three-index array.
+2. **What can a rotation hide?** Planned. Inner products, cancellation, rotations of different indices and the distinction between real and integer coordinates.
+3. **What does a shared index cost?** Planned. Diagonal tensors, independent copies, local maps and wire length.
+4. Later chapters will develop arithmetic comparison and examine applications individually, with prerequisites and evidence recorded for each.
+
+[Editorial notes and mathematical checks](REVIEW.md)
+
+## Reader feedback
+
+A useful comment can be as short as “On page 6, I understood the shadow but lost track of why we divided by r.” Tell us where you paused and what you thought the next sentence would say. No mathematical diagnosis required.
+
+## Build and test
+
+Use Python 3.10 or newer with Georgia and Segoe UI Bold on Windows, or DejaVu Serif and Sans on Linux. The editable chapter is Markdown. The builder uses level-two headings for page breaks, blockquotes for displays and prompts, and image filenames for generated vector figures. Run from the repository root.
+
+```sh
+python -m pip install -r requirements.txt
+python tools/build.py
+python tools/check.py
+```
+
+The PDF and SVGs are included for offline reading. Font substitutions can change line breaks. The build checks page boundaries and glyph coverage. Run without Python optimization so assertions remain active.
+
+## Publication status
+
+Local working draft. The goal is a freely reusable edition. A license and public author credit will be confirmed before release. This is an independent project with no institutional endorsement.
