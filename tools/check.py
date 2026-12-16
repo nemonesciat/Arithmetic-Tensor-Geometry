@@ -30,11 +30,11 @@ root=Path(__file__).resolve().parents[1]
 chapter=root/'chapters/01-invariants.md'
 links=re.findall(r'!\[.+?\]\((.+?)\)',''.join(p.read_text(encoding='utf8') for p in chapter.parent.glob('*.md')))
 assert set(links)=={p.relative_to(chapter.parent).as_posix() for p in (chapter.parent/'figures').glob('*.svg')}
-assert len(set(links))==207
+assert len(set(links))==221
 for link in links:
     assert ET.parse(chapter.parent/link).getroot().tag.endswith('svg')
 assert (root/'First-Course.pdf').read_bytes().startswith(b'%PDF')
-print('Passed: 14,641 matrices, 441 rotations, chapter examples and 207 SVGs.')
+print('Passed: 14,641 matrices, 441 rotations, chapter examples and 221 SVGs.')
 assert measures(11,3,-3,11)==(260,130,0)
 assert 2*5*13==130<2*3*5*7
 a,b=(1,2,2,1),(1,-2,2,1)
@@ -602,3 +602,30 @@ assert sum((x+2*y)%5==0 for x,y in patch19)==20
 assert all(abs(sum(phases19(x,y)[j] for x,y in patch19)-(100 if j==0 else 0))<1e-10 for j in range(5))
 assert sum(phases19(.5,0)).imag>0
 print('Chapter 19 passed for aliasing, repeated cycles, finite filters, half-step and patch totals.')
+
+# Interlude I and Chapter 20. Finite checks using rational arithmetic.
+from fractions import Fraction as Q20
+for m in range(-12,13):
+    a,b=Q20(1-m*m,1+m*m),Q20(2*m,1+m*m)
+    assert (a-1)**2+b*b==2-2*a
+    for x,y in [(1,0),(2,-5),(0,0)]:
+        assert ((a-1)*x-b*y)**2+(b*x+(a-1)*y)**2==(2-2*a)*(x*x+y*y)
+def reciprocal20(start,end,s):
+    return sum(Q20(1,n**s) for n in range(start,end+1))
+assert reciprocal20(1,4,1)==Q20(25,12) and reciprocal20(1,4,2)==Q20(205,144)
+assert Q20(15497677,10**7)<reciprocal20(1,10,2)<Q20(15497678,10**7)
+for m in range(1,101):
+    assert reciprocal20(m,2*m-1,1)>Q20(1,2)
+    assert reciprocal20(m,2*m-1,2)<=Q20(1,m)
+    assert reciprocal20(m+1,2*m,2)<Q20(1,m)-Q20(1,2*m)
+def border20(k):
+    return [x*x+y*y for x in range(-k,k+1) for y in range(-k,k+1) if max(abs(x),abs(y))==k]
+for k in range(1,53):
+    ns=border20(k)
+    assert len(ns)==8*k and min(ns)==k*k and max(ns)==2*k*k
+    assert sum(Q20(1,4*n) for n in ns)>=Q20(1,k)
+    assert sum(Q20(1,4*n*n) for n in ns)<=Q20(2,k**3)
+assert sum(Q20(1,4*n*n) for n in border20(1)+border20(2))==Q20(2253,1600)
+assert sum(border20(k).count(25) for k in range(1,6))==12
+assert [next(m for m in range(1,100) if Q20(8,3*m*m)<Q20(1,t)) for t in [100,1000]]==[17,52]
+print('Interlude I and Chapter 20 passed for rotations, partial sums, borders and tail cutoffs.')

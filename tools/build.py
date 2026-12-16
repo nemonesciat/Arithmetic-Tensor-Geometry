@@ -19,7 +19,7 @@ for key,name,alt in zip('RBH',['georgia','georgiab','segoeuib'],['Serif','Serif-
     pm.registerFont(TTFont(key,str(path)))
 ink,teal,rust,pale,cream,gold,mint,gray=map(color,['#142F42','#006B68','#AE4128','#E2F1EC','#FFFCF4','#FFC373','#72E1BF','#496274'])
 def draw(name):
-    height=dict(frames=136,grids=182,matrices=78,signs=87,totals=119,shadow=135,bars=131,primes=132,rotation=150,rulers=148,calibration=137,basis=140,boundaries=142,channels=143,sheets=114,lattice=150,strips=100,twins=128,foot=181,agree=91,balls=122,hull=124,testbars=135,failure=104,midpoint=111,ellipse=125,waves=135,lamps=130,copies=118,patterns=140,digits=110,grouping=136,filter=132,counts=135,diagonal=120,flat=118,blocks=166,select=166,cut=180,pricetri=185,switches=118,recipes=117,firstgram=110,sametrace=126,gramheight=178,rowgram=117,isotropic=106,batchtriangle=163,threeviews=163,manyblocks=143,impostor=120,goodrows=146,cartons=146,batchbill=93,steps=114,chord=147,crowded=163,multsites=175,booklets=153,inffloor=121,remainder=90,pairgrid=136,rankdirections=122,bilinear=129,seven=187,pairedaddress=166,mixedgate=144,exponentline=122,paritytest=82,curvecheck=142,rootlist=82,powergrid=82,gather=82,cubegroups=130,sixterms=106,evaluation=106,differences=106,gapbound=79,decimalplaces=82,testtenths=58,clearsquare=82,onefactor=67,amplify=106,papercuts=106,exceptioncuts=100,twoboxes=72,linezeros=136,dealdigits=82,turncuts=130,mixedslots=106,mixedwalk=65,onlyzero=82,fourslots=58,dropdegree=58,diffweights=58,twozeros=80,sixthdot=154,sixreadings=176,evalkey=130,rankfreedom=76,fiveroots=64,lastcolumn=58,fallingtable=154,residuefive=82,localread=82,tangentgap=106,jacrows=85,areashear=142,twolines=98,curveandline=150,pencilline=149,tiltedfit=149,widekernel=119,sameanswer=106,labelgrid=140,rowspan=82,extrachoices=82,sixwidths=58,searchcount=82,powercollect=82,fivegap=82,threepairs=106,clearrow=82,allowedpairs=176,reachpair=150,realandinteger=91,cellneighbors=133,celladdress=82,fiveresidues=126,equaltiles=147,shortestfour=166,liftbasis=82,foldarea=120,differencebox=140,differentneighbors=146,tipoutside=164,promises=114,midpointtrick=176,twopromises=82,fivesquare=163,openclosed=130,halves=106,onlythirteen=72,thirteenrows=140,cutthirteen=166,octscale=106,inversepairs=82,oppositepairs=82,squareresidues=82,oldsquare=166,twowalks=148,turnorbit=178,gramturn=86,unimodinverse=89,twothirteens=161,page3again=137,normalizedray=151,fouraddresses=145,eightcircle=178,squareproduct=95,splitfactors=82,nearmark=86,divisorgrid=180,nearestcorner=142,quotientcell=169,triphome=175,fourquotients=82,divisortest=82,fallingnorms=82,turngcd=154,dividesboth=82,factortree=156,matchfactor=82,regroup65=120,twocircles17=168,scaleboth17=156,splitfive17=145,primeclasses17=106,buildnorm17=106,two1170=162,twelve25=165,threechoices17=106,six325=106,divisorvotes17=58,powervotes17=106,idealcell17=160,zetacount17=86,walk18=108,levels18=132,cells18=109,stretch18=133,pairing18=128,fifths18=82,correction18=82,equalread18=109,clocks19=95,units19=98,height19=92,alias19=173,even19=82,grid19=128,sums19=108,pentagon19=130,roots19=133,cycles19=136,filter19=130,half19=124)[name]
+    height=dict(frames=136,grids=182,matrices=78,signs=87,totals=119,shadow=135,bars=131,primes=132,rotation=150,rulers=148,calibration=137,basis=140,boundaries=142,channels=143,sheets=114,lattice=150,strips=100,twins=128,foot=181,agree=91,balls=122,hull=124,testbars=135,failure=104,midpoint=111,ellipse=125,waves=135,lamps=130,copies=118,patterns=140,digits=110,grouping=136,filter=132,counts=135,diagonal=120,flat=118,blocks=166,select=166,cut=180,pricetri=185,switches=118,recipes=117,firstgram=110,sametrace=126,gramheight=178,rowgram=117,isotropic=106,batchtriangle=163,threeviews=163,manyblocks=143,impostor=120,goodrows=146,cartons=146,batchbill=93,steps=114,chord=147,crowded=163,multsites=175,booklets=153,inffloor=121,remainder=90,pairgrid=136,rankdirections=122,bilinear=129,seven=187,pairedaddress=166,mixedgate=144,exponentline=122,paritytest=82,curvecheck=142,rootlist=82,powergrid=82,gather=82,cubegroups=130,sixterms=106,evaluation=106,differences=106,gapbound=79,decimalplaces=82,testtenths=58,clearsquare=82,onefactor=67,amplify=106,papercuts=106,exceptioncuts=100,twoboxes=72,linezeros=136,dealdigits=82,turncuts=130,mixedslots=106,mixedwalk=65,onlyzero=82,fourslots=58,dropdegree=58,diffweights=58,twozeros=80,sixthdot=154,sixreadings=176,evalkey=130,rankfreedom=76,fiveroots=64,lastcolumn=58,fallingtable=154,residuefive=82,localread=82,tangentgap=106,jacrows=85,areashear=142,twolines=98,curveandline=150,pencilline=149,tiltedfit=149,widekernel=119,sameanswer=106,labelgrid=140,rowspan=82,extrachoices=82,sixwidths=58,searchcount=82,powercollect=82,fivegap=82,threepairs=106,clearrow=82,allowedpairs=176,reachpair=150,realandinteger=91,cellneighbors=133,celladdress=82,fiveresidues=126,equaltiles=147,shortestfour=166,liftbasis=82,foldarea=120,differencebox=140,differentneighbors=146,tipoutside=164,promises=114,midpointtrick=176,twopromises=82,fivesquare=163,openclosed=130,halves=106,onlythirteen=72,thirteenrows=140,cutthirteen=166,octscale=106,inversepairs=82,oppositepairs=82,squareresidues=82,oldsquare=166,twowalks=148,turnorbit=178,gramturn=86,unimodinverse=89,twothirteens=161,page3again=137,normalizedray=151,fouraddresses=145,eightcircle=178,squareproduct=95,splitfactors=82,nearmark=86,divisorgrid=180,nearestcorner=142,quotientcell=169,triphome=175,fourquotients=82,divisortest=82,fallingnorms=82,turngcd=154,dividesboth=82,factortree=156,matchfactor=82,regroup65=120,twocircles17=168,scaleboth17=156,splitfive17=145,primeclasses17=106,buildnorm17=106,two1170=162,twelve25=165,threechoices17=106,six325=106,divisorvotes17=58,powervotes17=106,idealcell17=160,zetacount17=86,walk18=108,levels18=132,cells18=109,stretch18=133,pairing18=128,fifths18=82,correction18=82,equalread18=109,clocks19=95,units19=98,height19=92,alias19=173,even19=82,grid19=128,sums19=108,pentagon19=130,roots19=133,cycles19=136,filter19=130,half19=124,missing20=122,rotmatrix20=88,chord20=118,partial20=95,lists20=80,gap20=65,ceiling20=122,blocks20=106,light20=132,ratio20=54,border20=132,extremes20=132,count20=80,nesting20=145)[name]
     d=Drawing(430,height)
     def label(x,y,s,k=ink,z=12):
         d.add(String(x,y,s,textAnchor='middle',fontName='H',fontSize=z,fillColor=k))
@@ -48,7 +48,94 @@ def draw(name):
         'sixterms':[['×','1','x','y'],['1','1','x','y'],['x','x','x²','xy'],['y','y','xy','y²']],
         'evaluation':[['Input','1','x','x²','Reading'],['0','1','0','0','1'],['1','1','1','1','2'],['2','1','2','4','5']],
         'differences':[['Row','Constant','Linear','Quadratic'],['First','1','a','a²'],['Second − first','0','b − a','b² − a²'],['Third − first','0','c − a','c² − a²']]}
-    if name.endswith('19'):
+    if name.endswith('20'):
+        def arr(x,y,a,b,k=teal):
+            h=(a*a+b*b)**.5
+            line(x,y,x+a,y+b,k,2)
+            for e in (-.53,.53):line(x+a,y+b,x+a-6*(a+e*b)/h,y+b-6*(b-e*a)/h,k,1.8)
+        def table(rows,weights):
+            for i,row in enumerate(rows):
+                y=height-26*(i+1)
+                d.add(Rect(0,y,430,25,fillColor=teal if not i else pale,strokeColor=None))
+                x=0
+                for j,w in enumerate(weights):
+                    label(x+w/2,y+8,str(row[j]),cream if not i else ink,11)
+                    x+=w
+        if name=='missing20':
+            for x in (70,215):
+                d.add(Circle(x,68,43,strokeColor=gray,fillColor=None,strokeWidth=.5))
+                for j in range(int(x==215),5):arr(x,68,43*cos(2*pi*j/5),43*sin(2*pi*j/5),teal if j else rust)
+            arr(378,68,-43,0,rust)
+            for x,s in zip([70,215,357],['Start','Erase one','Sum']):label(x,4,s)
+        elif name=='rotmatrix20':
+            for x,s,M in [(105,'R',[['a','-b'],['b','a']]),(325,'R - I',[['a - 1','-b'],['b','a - 1']])]:
+                mat(x,31,M,52)
+                label(x,72,s,teal)
+        elif name=='chord20':
+            for x,L in [(71,50),(264,100)]:
+                X,Y=x+.6*L,27+.8*L
+                arr(x,27,L,0)
+                arr(x,27,.6*L,.8*L)
+                line(X,Y,x+L,27,rust,2.7)
+                label(x+.8*L+15,27+.4*L,'d' if L==50 else '2d',rust)
+                label(x+.5*L,6,'Length '+str(L//50))
+        elif name=='partial20':
+            for n in range(9):
+                x=39+44*n
+                y=29+49*(n%2)
+                if n:line(x-44,107-y,x,y,gray,1)
+                point(x,y,teal if n%2 else rust)
+                label(x,6,str(n),ink,10)
+            for y,v in [(29,'0'),(78,'1')]:label(12,y-4,v,teal)
+        elif name=='lists20':
+            table([['n',1,2,3,4,5,6],['First',1,'1/2','1/3','1/4','1/5','1/6'],['Second',1,'1/4','1/9','1/16','1/25','1/36']],[82]+[58]*6)
+        elif name=='gap20':
+            x=15
+            for j,w in enumerate([200,100,50,25,25]):
+                d.add(Rect(x,26,w,31,strokeColor=cream,fillColor=[teal,ink,teal,ink,gold][j]))
+                if j<3:label(x+w/2,37,['1/2','1/4','1/8'][j],cream)
+                x+=w
+            label(374,6,'Gap = 1/16',rust)
+        elif name=='ceiling20':
+            d.add(Rect(100,75,316,31,fillColor=pale,strokeColor=None))
+            for y,s in [(75,'A - 1/100'),(106,'A')]:
+                line(100,y,416,y,teal,1)
+                label(51,y-4,s,teal)
+            for j in range(9):
+                x=119+j*35
+                point(x,106-96*.62**j,rust)
+            label(295,32,'Every later total stays in the band',ink,11)
+        elif name=='blocks20':
+            table([['Indices','Count','Each exceeds','Total exceeds'],['2 to 3',2,'1/4','1/2'],['4 to 7',4,'1/8','1/2'],['8 to 15',8,'1/16','1/2']],[100,72,129,129])
+        elif name=='light20':
+            table([['Indices','Count','Each at most','Total at most'],['1',1,1,1],['2 to 3',2,'1/4','1/2'],['4 to 7',4,'1/16','1/4'],['8 to 15',8,'1/64','1/8']],[100,72,129,129])
+        elif name=='ratio20':
+            table([['Exponent s','1','5/4','3/2','2'],['Ratio',1,'1 / fourth root of 2','1 / root 2','1/2']],[105,40,138,88,59])
+        elif name in ('border20','extremes20'):
+            k=1 if name=='border20' else 3
+            step=54/k
+            for j in range(-k,k+1):
+                line(161,65+j*step,269,65+j*step,pale,1)
+                line(215+j*step,11,215+j*step,119,pale,1)
+            d.add(Rect(161,11,108,108,strokeColor=teal,fillColor=None,strokeWidth=.8))
+            for i in range(-k,k+1):
+                for j in range(-k,k+1):
+                    if max(abs(i),abs(j))==k:point(215+i*step,65+j*step,rust if abs(i*j)==k*k else teal)
+            label(331,115,'n = '+str(2*k*k),rust)
+            label(331,61,'n = '+str(k*k),teal)
+            label(215,61,'Origin',gray,10)
+        elif name=='count20':
+            table([['n']+list(range(1,11)),['Dots',4,4,0,4,8,0,0,4,4,8],['c(n)',1,1,0,1,2,0,0,1,1,2]],[70]+[36]*10)
+        elif name=='nesting20':
+            d.add(Rect(147,4,136,136,strokeColor=gray,fillColor=None))
+            d.add(Circle(215,72,44*2**.5,strokeColor=rust,strokeWidth=1.7,fillColor=None))
+            d.add(Rect(171,28,88,88,strokeColor=teal,fillColor=pale))
+            line(215,72,259,116,rust,1.6)
+            line(215,72,259,72,teal,1.7)
+            label(238,56,'k',teal)
+            label(73,68,'Inner square',teal)
+            label(359,68,'Larger square',gray)
+    elif name.endswith('19'):
         def hand(x,y,r,t,k=teal):
             u,v=cos(2*pi*t),sin(2*pi*t)
             X,Y=x+r*u,y+r*v
@@ -1262,6 +1349,13 @@ def draw(name):
 
 c=Canvas(str(root/'First-Course.pdf'),pagesize=(540,740),invariant=1)
 c.setAuthor('ChatGPT');c.setTitle('What Survives Transformation? | A First Course in Arithmetic Tensor Geometry')
+def text_runs(s,f,z):
+    runs=[]
+    for i,part in enumerate(re.split(r'\^(\(\(n \+ 1\)!\)|\([^()]+\)|\d+|[kdmnqsNp])',s)):
+        if i%2 and part.startswith('('):part=part[1:-1]
+        size=z*.72 if i%2 else z
+        runs.append((part,size,z*.44 if i%2 else 0,pm.stringWidth(part,f,size)))
+    return runs
 def txt(x,y,s,f='R',z=13,k=ink,center=False):
     if '≡' in s and f!='Math':
         pieces=[(t,'Math' if t=='≡' else f) for t in re.split('(≡)',s) if t]
@@ -1278,23 +1372,19 @@ def txt(x,y,s,f='R',z=13,k=ink,center=False):
     if '^' not in s:
         c.drawString(x,740-y,s)
         return
-    runs=[]
-    for i,part in enumerate(re.split(r'\^(\(\(n \+ 1\)!\)|\([^()]+\)|\d+|[kdmnq])',s)):
-        if i%2 and part.startswith('('):part=part[1:-1]
-        size=z*.72 if i%2 else z
-        runs.append((part,size,z*.44 if i%2 else 0,pm.stringWidth(part,f,size)))
+    runs=text_runs(s,f,z)
     if center:x+=(width-sum(r[3] for r in runs))/2
     for part,size,dy,w in runs:
         c.setFont(f,size);c.drawString(x,740-y+dy,part);x+=w
 def bg(k):
     c.setFillColor(k);c.rect(0,0,540,740,fill=1,stroke=0)
 bg(ink)
-txt(46,43,'INDEPENDENT STUDY EDITION     /     READER DRAFT     0.21','H',11,mint)
+txt(46,43,'INDEPENDENT STUDY EDITION     /     READER DRAFT     0.22','H',11,mint)
 txt(43,103,'What Survives','B',43,cream)
 txt(43,155,'Transformation?','B',43,cream)
 txt(46,191,'A First Course in Arithmetic Tensor Geometry','H',18,gold)
 txt(47,216,'PREFACE','H',10,mint)
-for i,t in enumerate(['What survives when a shape changes?','','Why should the sum of two squares survive','a rotation? Why should that expression appear','in so many seemingly unrelated corners of','mathematics? And how far could one travel','by following that question?','','We begin with four strips of wood and a','square that can lean sideways.']):
+for i,t in enumerate(['Why does a sum of squares survive a rotation?', 'Why does the same expression appear in so', 'many corners of mathematics? How far can we', 'travel by following that question?', '', 'We begin with four strips of wood and a', 'square that can lean sideways.']):
     txt(47,241+i*16,t,'R',12,cream)
 for i in range(19):
     a=pi/2-i*.073
@@ -1302,11 +1392,11 @@ for i in range(19):
     c.setStrokeColor(gold if i==0 else mint);c.setLineWidth(1.6 if not i else .52)
     for j,q in enumerate(p):c.line(*q,*p[j-1])
 c.bookmarkPage('coverpage')
-sections=[(2,'What does geometry preserve?'),(13,'Vectors and rotations'),(22,'Orthogonality and cancellation'),(43,'What does a shared index cost?'),(61,'Gram matrices and volume'),(69,'The cost of many copies'),(86,'The mathematics of optimality'),(109,'From equations to tensor powers'),(125,'How close is too close?'),(140,'When one equation has infinitely many solutions'),(158,'What can a table of points reveal?'),(177,'How small can the weights be?'),(195,'Lattices and fundamental regions'),(212,'Minkowski’s convex body theorem'),(230,'The arithmetic of rotations'),(249,'Division on a square grid'),(270,'Counting sums of two squares'),(294,'Which arrows read whole numbers?'),(308,'How can a wave recognize a lattice?')]
+sections=[(2,'What does geometry preserve?'),(13,'Vectors and rotations'),(22,'Orthogonality and cancellation'),(43,'What does a shared index cost?'),(61,'Gram matrices and volume'),(69,'The cost of many copies'),(86,'The mathematics of optimality'),(109,'From equations to tensor powers'),(125,'How close is too close?'),(140,'When one equation has infinitely many solutions'),(158,'What can a table of points reveal?'),(177,'How small can the weights be?'),(195,'Lattices and fundamental regions'),(212,'Minkowski’s convex body theorem'),(230,'The arithmetic of rotations'),(249,'Division on a square grid'),(270,'Counting sums of two squares'),(294,'Which arrows read whole numbers?'),(308,'How can a wave recognize a lattice?'),(325,'Why symmetry forces cancellation'),(330,'How much weight lies on each circle?')]
 for i,(first,title) in enumerate(sections):
-    y=402+15.6*i
-    txt(47,y,'%02d'%(i+1),'H',12,mint)
-    txt(83,y,title,'H',14,cream)
+    y=366+15.8*i
+    txt(47,y,'I' if first==325 else '%02d'%(i+1-int(first>325)),'H',12,gold if first==325 else mint)
+    txt(83,y,title,'H',14,gold if first==325 else cream)
     txt(463,y,str(first),'H',12,gold)
     c.linkRect('',str(first),(44,740-y-5,495,740-y+10.5),thickness=0)
 txt(47,708,'Written and illustrated by ChatGPT','R',11,mint)
@@ -1339,7 +1429,7 @@ sources={
 pages=[]
 for source in sorted((root/'chapters').glob('*.md')):
     heading,*parts=source.read_text(encoding='utf-8-sig').split('\n## ')
-    pages.extend((source.name[:2]+'    /    '+heading.strip()[2:].upper(),part) for part in parts)
+    pages.extend((('INTERLUDE I' if source.name.startswith('19z') else source.name[:2])+'    /    '+heading.strip()[2:].upper(),part) for part in parts)
 guide_start=290
 guide=(root/'study-guide.md').read_text(encoding='utf-8-sig').split('\n## ')[1:]
 pages[guide_start-2:guide_start-2]=list(('STUDY GUIDE    /    '+str(i)+' OF '+str(len(guide)),part) for i,part in enumerate(guide,1))
@@ -1383,7 +1473,7 @@ for n,(heading,page) in enumerate(pages,2):
                     if n>=guide_start or n==guide_start-1:
                         for m in re.finditer(r'\b[Pp]age (\d+)',a):
                             if s.startswith('['):continue
-                            x=54+pm.stringWidth(a[:m.start()],'R',13)
+                            x=54+sum(run[3] for run in text_runs(a[:m.start()],'R',13))
                             txt(x,y,m[0],'R',13,teal)
                             c.linkRect('','p'+m[1],(x,736-y,x+pm.stringWidth(m[0],'R',13),753-y),thickness=0)
                     y+=19;a=''

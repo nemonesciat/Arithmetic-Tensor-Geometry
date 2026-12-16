@@ -148,3 +148,7 @@ The study guide remains on pages 290–293. Chapter 18 (294–307) uses the ordi
 ## Reader draft 0.21
 
 Chapter 19 uses turns rather than radians. Phase equality refers to the full unit arrow. A single component can agree even when the arrows differ. The snapshot on page 311 illustrates spatial sampling only. Pages 315–319 distinguish a sum over a full cycle from agreement under translations. The filter on page 320 acts on integer points. Page 321 tests the boundary of that claim. The count on page 324 interchanges only finite sums. Checks compare exact residue multiplicities and numerical complex sums through modulus 64. These examples provide no conclusion about the location of zeta zeros.
+
+## Reader draft 0.22
+
+Interlude I (325–329) distinguishes finite rearrangements from convergence. The chord formula concerns rotations about the origin in the real plane. Chapter 20 (330–347) uses completeness of the real numbers and the usual real exponent laws. It proves the convergence boundary for real exponents for the ordinary and Gaussian series. Pages 342–343 use a lower bound for divergence and containment for equality of the two limits. The error estimate on page 344 assumes square truncation. Page 347 factors four terms and leaves the infinite product for Chapter 21. No continuation or claims about zeros enter the proofs. Exact finite checks supplement the arguments.

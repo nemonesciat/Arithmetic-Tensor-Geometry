@@ -25,11 +25,19 @@ Begin with the slanted cell on page 196. A point (x,y) has address ((x+2y)/5,y).
 
 Start with turns around a circle and real dot products. A wave returns to the same phase under every lattice translation precisely when its frequency lies in the dual lattice. Demonstrate cancellation first with four quarter turns, then with finite sums of roots of unity. Prove the finite residue filter. Revisit the divisibility test from page 195.
 
-### 20 · How much weight lies on each circle?
+### Interlude I · Why symmetry forces cancellation (pages 325–329)
 
-Build a table of the first ten Gaussian counts three ways. Recover the total on page 286 from circles and from ideal norms. Introduce a variable real exponent and prove convergence for s greater than one by square borders. Compare with the ordinary zeta series. Derive Euler products through finite prime sets and bound the discarded tail before taking a limit.
+Compare rotation with reflection. Use the chord to quantify approximate invariance. Test the limits of the finite argument on an alternating series.
 
-### 21 · How does a square grid separate?
+### 20 · How much weight lies on each circle? (pages 330–347)
+
+Read off the first ten Gaussian counts. Recover the total on page 286 from circles and from ideal norms. Introduce a variable real exponent and prove convergence for s greater than one by square borders. Compare with the ordinary zeta series.
+
+### 21 · How do the primes supply the terms?
+
+Derive Euler products through finite prime sets and bound the discarded tail before taking a limit.
+
+### 22 · How does a square grid separate?
 
 Weight each dot by q raised to its squared length for 0 < q < 1. First factor the sum on a finite square into two identical one-dimensional sums. Bound the tails. Regroup by circles and recover the representation counts. Keep the origin in the theta series and remove it explicitly when returning to zeta. Explain the factor of four again.
 
