@@ -30,11 +30,11 @@ root=Path(__file__).resolve().parents[1]
 chapter=root/'chapters/01-invariants.md'
 links=re.findall(r'!\[.+?\]\((.+?)\)',''.join(p.read_text(encoding='utf8') for p in chapter.parent.glob('*.md')))
 assert set(links)=={p.relative_to(chapter.parent).as_posix() for p in (chapter.parent/'figures').glob('*.svg')}
-assert len(set(links))==234
+assert len(set(links))==248
 for link in links:
     assert ET.parse(chapter.parent/link).getroot().tag.endswith('svg')
 assert (root/'First-Course.pdf').read_bytes().startswith(b'%PDF')
-print('Passed: 14,641 matrices, 441 rotations, chapter examples and 234 SVGs.')
+print('Passed: 14,641 matrices, 441 rotations, chapter examples and 248 SVGs.')
 assert measures(11,3,-3,11)==(260,130,0)
 assert 2*5*13==130<2*3*5*7
 a,b=(1,2,2,1),(1,-2,2,1)
@@ -665,3 +665,38 @@ for p in p21:
     local=1/(1-r) if p==2 else 1/(1-r*r) if p%4==3 else 1/(1-r)**2
     assert local*(1-r)==1/(1-chi21(p)*r)
 print('Chapter 21 passed for exponent boxes, prime products, Gaussian counts and signed sums.')
+
+# Chapter 22. Work with exact rational weights and finite windows.
+from fractions import Fraction as Q22
+from collections import Counter as Counter22
+def theta22(q,N):
+    return sum(q**(x*x) for x in range(-N,N+1))
+for q in (Q22(1,2),Q22(1,3),Q22(9,10)):
+    for N in range(1,9):
+        xs=range(-N,N+1)
+        a=theta22(q,N)
+        assert a*a==sum(q**(x*x+y*y) for x,y in product(xs,repeat=2))
+        signed=sum((1 if x%2==0 else -1)*q**(x*x) for x in xs)
+        assert a+signed==2*theta22(q**4,N//2)
+        assert sum(q**(x*x) for x in xs if x%3==0)==theta22(q**9,N//3)
+        err=2*q**((N+1)**2)/(1-q)
+        larger=theta22(q,N+6)
+        assert 0<=larger-a<=err and larger**2-a*a<=err*(2*a+err)
+        assert all(max(abs(i+j),abs(j),abs(i-j))<=2*N for i,j in product(xs,repeat=2))
+for a,b,c,d in product(range(-3,4),repeat=4):
+    if a*d-b*c==0:continue
+    A=a*a+b*b
+    B=c*c+d*d
+    C=a*c+b*d
+    q=Q22(1,2)
+    assert (q**((a+c)**2+(b+d)**2)==q**A*q**B)==(C==0)
+counts22=Counter22(x*x+y*y for x,y in product(range(-16,17),repeat=2))
+assert [counts22[n] for n in [0,1,2,3,4,5,25,45,65]]==[1,4,4,0,4,8,12,8,16]
+assert all(counts22[n]==4*c21(n) for n in range(1,257))
+a22=theta22(Q22(1,2),3)
+assert a22==Q22(545,256)
+e22=Q22(1,16384)
+assert e22*(2*a22+e22)<Q22(26,100000)
+assert next(m for m in range(1,9) if Q22(4,2**(m*m))<Q22(1,10**6))==5
+assert theta22(Q22(1,2),1)*theta22(Q22(1,16),1)==Q22(9,4)
+print('Chapter 22 passed for theta windows, separation, tails, two filters and 256 circle counts.')

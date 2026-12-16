@@ -37,11 +37,15 @@ Read off the first ten Gaussian counts. Recover the total on page 286 from circl
 
 Derive Euler products through finite prime sets. Bound the discarded tail and prove divergence of the prime reciprocals. Recover the Gaussian series from the signed divisor sum and justify the change of order by an explicit error bound.
 
-### 22 · How does a square grid separate?
+### 22 · How does a square grid separate? (pages 369–388)
 
 Weight each dot by q raised to its squared length for 0 < q < 1. First factor the sum on a finite square into two identical one-dimensional sums. Bound the tails. Regroup by circles and recover the representation counts. Keep the origin in the theta series and remove it explicitly when returning to zeta. Explain the factor of four again.
 
-### Beyond the first theta series
+### 23 · Can waves reconstruct a list?
+
+Use five unknown lamp brightnesses to motivate the finite Fourier transform. Recover one entry by averaging phases before introducing the full inversion formula. Distinguish a finite cyclic list from samples of a continuous function. Check the normalization by testing a constant list and a single lit lamp. Return to the three-position filter on page 388.
+
+### Beyond the finite transform
 
 Develop limits, exponential decay and integration with exercises before using Fourier transforms. Work out the Gaussian transform in one dimension. Prove a summation formula for Gaussians with explicit convergence bounds and check its cell-volume factor on a scaled grid. Only then relate the theta sum to a zeta integral. Introduce complex variables and continuation before discussing zeros or functional equations.
 

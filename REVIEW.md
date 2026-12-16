@@ -156,3 +156,7 @@ Interlude I (325–329) distinguishes finite rearrangements from convergence. Th
 ## Reader draft 0.23
 
 Chapter 21 (348–368) uses real s greater than one except for the separate argument at one on pages 358–359. It first bounds exponent boxes for finitely many primes, then lets the prime cutoff grow. Page 359 uses finite losses to prove divergence of the sum of prime reciprocals. Pages 360–362 use the Gaussian counting rule from Chapter 17. Pages 363–365 justify the signed factorization by bounding the discarded strips with the ordinary zeta tail. Exact numerical checks include enumerating 256 coefficients by three methods and comparing signed square and hyperbolic cutoffs. No complex continuation is invoked.
+
+## Reader draft 0.24
+
+Chapter 22 (369–388) uses the real parameter 0 < q < 1. The rank-one test on pages 372–373 applies to the table of weights in a specified basis. Changes of basis can change the rank of that table while leaving the full sum unchanged. Pages 375–379 justify convergence and regrouping. The origin contributes once before the conversion to ideal counts on page 382. The identity for the even sublattice follows by sign cancellation with absolute convergence. The chapter does not assume Poisson summation or a modular transformation. Exact checks cover finite windows, integer moves, signed filters, the exercise bounds and the first 256 positive coefficients.
