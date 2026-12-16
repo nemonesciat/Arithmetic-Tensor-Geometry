@@ -126,3 +126,7 @@ Chapter 14 uses the planar Blichfeldt proof on page 206. The strict threshold ap
 ## Reader draft 0.16
 
 Pages 230–235 give a direct walk for 13, then two proofs for the congruence lattice. The area argument uses containment and the inverse of an integer determinant-one matrix. The address argument checks the two numerators separately. Pages 236–241 distinguish same-area lattices, normalized rotations and integer quarter turns. The count of eight applies to ordered, signed pairs for odd primes congruent to one modulo four. Pages 242–245 lead from matrix composition to the Gaussian norm. Regression checks test both roots, all eight shortest arrows, recovery of destinations and multiplication.
+
+## Reader draft 0.17
+
+Pages 249–254 distinguish exact quotient, nearest address and actual multiple. Ties preserve the strict norm decrease. Pages 255–261 derive the gcd and Bézout identity and identify the lattice of multiples with the congruence lattice. The proof on pages 262–265 uses no classification of Gaussian primes. Page 266 illustrates the difference between uniqueness of factors and uniqueness of a norm representation. Exact checks exercise nearest choices and gcds, including the prime 2. The proof of uniqueness is the argument in the text.

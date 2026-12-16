@@ -30,11 +30,11 @@ root=Path(__file__).resolve().parents[1]
 chapter=root/'chapters/01-invariants.md'
 links=re.findall(r'!\[.+?\]\((.+?)\)',''.join(p.read_text(encoding='utf8') for p in chapter.parent.glob('*.md')))
 assert set(links)=={p.relative_to(chapter.parent).as_posix() for p in (chapter.parent/'figures').glob('*.svg')}
-assert len(set(links))==161
+assert len(set(links))==174
 for link in links:
     assert ET.parse(chapter.parent/link).getroot().tag.endswith('svg')
 assert (root/'First-Course.pdf').read_bytes().startswith(b'%PDF')
-print('Passed: 14,641 matrices, 441 rotations, chapter examples and 161 SVGs.')
+print('Passed: 14,641 matrices, 441 rotations, chapter examples and 174 SVGs.')
 assert measures(11,3,-3,11)==(260,130,0)
 assert 2*5*13==130<2*3*5*7
 a,b=(1,2,2,1),(1,-2,2,1)
@@ -462,3 +462,41 @@ for p in split15:
                 n,rn=divmod(-y*X+x*Y,p)
                 assert rm==rn==0 and multiply15((x,y),(m,n))==(X,Y)
 print('Chapter 15 passed: both roots for',len(split15),'primes, exact projections, matrix products and exercises.')
+
+# Chapter 16: use pairs and exact rational coordinates throughout.
+def subtract16(a,b):return (a[0]-b[0],a[1]-b[1])
+def nearest16(t):
+    h=floor(t)
+    return [k for k in (h,h+1) if abs(k-t)<=F(1,2)]
+def divisions16(a,b):
+    s,t=multiply15(a,(b[0],-b[1]))
+    n=norm15(b)
+    for q in product(nearest16(F(s,n)),nearest16(F(t,n))):
+        r=subtract16(a,multiply15(q,b))
+        assert 2*norm15(r)<=n
+        yield q,r
+def gcd16(a,b):
+    while norm15(b):
+        q,r=next(divisions16(a,b))
+        a,b=b,r
+    return a
+def exact16(a,b):return any(r==(0,0) for q,r in divisions16(a,b))
+for x,y,s,t in product(range(-4,5),repeat=4):
+    if s==t==0:continue
+    A,B=(x,y),(s,t)
+    G=gcd16(A,B)
+    assert exact16(A,G) and exact16(B,G)
+    for q,r in divisions16(A,B):
+        assert norm15(gcd16(B,r))==norm15(G)
+for A,B,Q,R in [((17,0),(3,2),(4,-3),(-1,1)),((3,2),(-1,1),(0,-2),(1,0)),((13,0),(5,1),(2,0),(3,-2)),((13,0),(5,1),(3,0),(-2,-3)),((8,1),(2,1),(3,-1),(1,0)),((29,0),(12,1),(2,0),(5,-2))]:
+    assert (Q,R) in divisions16(A,B)
+assert len(list(divisions16((1,0),(1,1))))==4
+assert multiply15((-5,-8),(3,2))==(1,-34)
+assert multiply15((-2,-3),(-1,1))==(5,1)
+assert multiply15((5,-2),(2,1))==(12,1)
+for p in [2]+split15:
+    r=1 if p==2 else factorial((p-1)//2)%p
+    for root in {r,p-r}:
+        g=gcd16((p,0),(root,1))
+        assert norm15(g)==p and (g[0]-root*g[1])%p==0
+print('Chapter 16 passed: 6,480 Gaussian input pairs including ties, exercise divisions and prime gcds.')
