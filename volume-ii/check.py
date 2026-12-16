@@ -112,12 +112,49 @@ def minors(u,v):
 assert minors([1,0,2],[0,1,3])==[1,3,-2]
 assert minors([1,1,5],[1,-1,-1])==[-2,-6,4]
 print(pairs,'pairs of directions checked for separation and tensor height.')
+def areas(u,v):
+    return tuple(u[i]*v[j]-u[j]*v[i] for i,j in combinations(range(len(u)),2))
+def relation(p):
+    a,b,c,d,e,f=p
+    return a*f-b*e+c*d
+def rebuild(p,i,j):
+    # Read oriented minors in either column order, then restore the pivot scale.
+    a=dict(zip(combinations(range(4),2),p))
+    def entry(r,s):
+        if r==s:return 0
+        return a[r,s] if r<s else -a[s,r]
+    return ([entry(k,j) for k in range(4)],
+            [F(entry(i,k),entry(i,j)) for k in range(4)])
+assert areas((1,0,2,1),(0,1,3,-1))==(1,3,-1,-2,-1,-5)
+assert areas((2,3,0,-1),(0,0,1,2))==(0,2,4,3,6,1)
+assert areas((2,0,6,-2),(0,1,2,-1))==(2,4,-2,-6,2,-2)
+assert areas((1,2,0,3),(0,0,1,2))==(0,1,2,2,4,-3)
+assert relation((1,0,0,0,0,1))==1
+assert [relation((1,3,-1,-2,-1,t)) for t in [-5,-4,-3]]==[0,1,2]
+count_frames=0
+for u,v in product(product(range(-1,2),repeat=4),repeat=2):
+    p=areas(u,v)
+    assert relation(p)==0
+    assert sum(a*a for a in p)==sum(a*a for a in u)*sum(b*b for b in v)-sum(a*b for a,b in zip(u,v))**2
+    r=areas([a+b for a,b in zip(u,v)],[a-b for a,b in zip(u,v)])
+    assert r==tuple(-2*x for x in p)
+    if any(p):assert height(r)==height(p)
+    count_frames+=1
+hits=[0]*6
+for p in product(range(-2,3),repeat=6):
+    if not any(p) or relation(p):continue
+    for idx,(i,j) in enumerate(combinations(range(4),2)):
+        if p[idx]:
+            assert areas(*rebuild(p,i,j))==p
+            hits[idx]+=1
+assert min(hits)>0
+print(count_frames,'frames tested. Reconstructions by pivot:',hits)
 src=''.join(p.read_text('utf8') for p in sorted((root/'chapters').glob('*.md')))
 figs=set(re.findall(r'\]\(figures/([^)]+)\)',src))
-assert len(figs)==55 and figs=={p.name for p in (root/'chapters/figures').glob('*.svg')}
+assert len(figs)==81 and figs=={p.name for p in (root/'chapters/figures').glob('*.svg')}
 for name in figs:assert ET.parse(root/'chapters/figures'/name).getroot().tag.endswith('svg')
 r=PdfReader(root/'Volume-II.pdf')
-assert len(r.pages)==102
+assert len(r.pages)==132
 idx={p.indirect_reference.idnum:n for n,p in enumerate(r.pages,1)}
 internal=external=0
 for n,page in enumerate(r.pages,1):
@@ -136,9 +173,9 @@ for n,page in enumerate(r.pages,1):
             assert obj['/A']['/URI'].startswith('https://')
     for a,b in combinations(boxes,2):
         assert min(a[2],b[2])<=max(a[0],b[0]) or min(a[3],b[3])<=max(a[1],b[1]),(n,a,b)
-    if n==1:assert set(dest)=={2,3,24,40,60,81}
-    if n==2:assert {3,19,24,36,40,55,60,65,69,73,75,76,80,81,84,87,92,96,98,102}<=set(dest)
+    if n==1:assert set(dest)=={2,3,24,40,60,81,103}
+    if n==2:assert {3,19,24,36,40,55,60,65,69,73,76,81,87,92,96,98,103,109,114,117,119,124,128}<=set(dest)
     if n==18:assert 59 not in dest
-    if n>=3:assert {1,2,19 if n<24 else 36 if n<40 else 55 if n<60 else 76 if n<81 else 98,23 if n<24 else 59 if n<60 else 80 if n<81 else 102}<=set(dest)
-assert external==10
+    if n>=3:assert {1,2,19 if n<24 else 36 if n<40 else 55 if n<60 else 76 if n<81 else 98 if n<103 else 128,23 if n<24 else 59 if n<60 else 80 if n<81 else 102 if n<103 else 132}<=set(dest)
+assert external==12
 print('Passed',4*len(vals)**2,'rational pair tests and all chapter checks.',internal,'internal links and',external,'source links.')

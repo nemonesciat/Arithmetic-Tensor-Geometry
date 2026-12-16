@@ -1,6 +1,7 @@
 """Build Volume II from its chapter source with the Volume I type and color palette."""
 from pathlib import Path
 import re, math
+from planes import heights, draw_plane
 from reportlab.pdfgen.canvas import Canvas
 from reportlab.pdfbase import pdfmetrics as pm
 from reportlab.pdfbase.ttfonts import TTFont
@@ -19,16 +20,16 @@ c=Canvas(str(root/'Volume-II.pdf'),pagesize=(540,740),invariant=1)
 c.setTitle('What Survives Transformation? • Volume II • The Arithmetic of Tensors')
 c.setAuthor('ChatGPT')
 def runs(s,f,z):
-    for part in re.split(r'(\^\([^()]*\)|\^[a-zA-Z0-9]|[₂ₚ₃₅∞ᵥ])',s):
+    for part in re.split(r'(\^\([^()]*\)|\^[a-zA-Z0-9]|[₁₂₃₄₅ₚ∞ᵥ])',s):
         if not part:continue
         assert '^' not in part[1:],part
         offset=0;size=z
         if part.startswith('^'):
             part=part[1:].strip('()');offset=z*.42;size=z*.72
-        if len(part)==1 and part in '₂ₚ₃₅∞ᵥ':
-            part={'₂':'2','ₚ':'p','₃':'3','₅':'5','∞':'∞','ᵥ':'v'}[part];offset=-.2*z;size=.73*z
-        for t in re.split(r'([‖∞⊗√])',part):
-            if t:yield t,'M' if t in ('‖','∞','⊗','√') else f,size,offset
+        if len(part)==1 and part in '₁₂₃₄₅ₚ∞ᵥ':
+            part={'₁':'1','₄':'4','₂':'2','ₚ':'p','₃':'3','₅':'5','∞':'∞','ᵥ':'v'}[part];offset=-.2*z;size=.73*z
+        for t in re.split(r'([‖∞⊗√∧])',part):
+            if t:yield t,'M' if t in ('‖','∞','⊗','√','∧') else f,size,offset
 def width(s,f,z):
     return sum(pm.stringWidth(t,font,size) for t,font,size,h in runs(s,f,z))
 def txt(x,y,s,f='R',z=13,k=ink,center=False):
@@ -43,7 +44,7 @@ def rect(x,y,w,h,k):
 def link(x,y,w,h,d):
     c.linkRect('','p'+str(d),(x,740-y-h,x+w,740-y),thickness=0)
 def draw(name):
-    h={'line5':160,'box5':171,'reduce5':86,'inspect5':117,'fraction5':130,'winner5':115,'finite5':167,'normal5':131,
+    h={**heights,'line5':160,'box5':171,'reduce5':86,'inspect5':117,'fraction5':130,'winner5':115,'finite5':167,'normal5':131,
        'agree5':98,'circle5':156,'outer5':126,'sum5':133,'shadows5':97,'switch4':114,'board4':136,'hidden4':113,'pair4':110,'columns4':88,'equal4':129,'relabel4':86,'delay4':118,
        'area4':134,'multi4':83,'balance4':82,'shear4':105,'tensor4':118,'lamps2':105,'sides2':92,'fork2':108,'recenter2':104,'nest2':119,'heat2':170,'blocks2':140,'average2':90,'branch2':120,
        'reply3':75,'settle3':141,'sparse3':78,'lists3':133,'carry3':103,'split3':95,'inverse3':96,'shift3':98,'lift3':140,'road':139,'press':121,'neighbors':142,'product':124,'sums':113,'reciprocal':94,'valuation':114,'calibrate':113,'limit':122,'wire':126,'inspect':113}[name]
@@ -76,7 +77,8 @@ def draw(name):
             for i in range(2):
                 line(x+i*a*scale,y-i*b*scale,x+(i*a+dx)*scale,y-(i*b+dy)*scale,teal if (dx,dy)==u else rust,2)
         dot(x,y,ink,3)
-    if name=='line5':
+    if name in heights:draw_plane(name,d,line,box,dot,label,table,ink,teal,rust,pale,cream,gold,gray)
+    elif name=='line5':
         line(65,124,365,124,gray,.7);line(180,1,180,159,gray,.7)
         line(158,157,261,2,teal,1.8)
         for a,b,t,dx,dy in [(-2,-3,'(−2, −3)',-45,4),(1,1.5,'(1, 3/2)',46,4),(2,3,'(2, 3)',-42,-5),(10,15,'(10, 15)',45,4)]:
@@ -358,50 +360,51 @@ def start(n,k=cream):
     if n>1:c.showPage()
     rect(0,0,540,740,k);c.bookmarkPage('p'+str(n))
 def foot(n):
-    for x,t,dest in [(54,'WHAT SURVIVES TRANSFORMATION?',1),(230,'Contents',2),(311,'Workshop',next(w for w in workshops if w>=max(t for t in [2,*titles] if t<=n))),(398,'Notes',23 if n<24 else 59 if n<60 else 80 if n<81 else 102)]:
+    for x,t,dest in [(54,'WHAT SURVIVES TRANSFORMATION?',1),(230,'Contents',2),(311,'Workshop',next(w for w in workshops if w>=max(t for t in [2,*titles] if t<=n))),(398,'Notes',23 if n<24 else 59 if n<60 else 80 if n<81 else 102 if n<103 else 132)]:
         txt(x,711,t,'H',9,gray if x==54 else teal);link(x-3,695,width(t,'H',9)+7,25,dest)
     txt(470,711,str(n).zfill(2),'H',11,teal)
 parts=[];titles={}
 for file in sorted((root/'chapters').glob('*.md')):
     title,*pages=file.read_text('utf8').strip().split('\n## ')
     titles[len(parts)+3]=title[2:].strip();parts.extend(pages)
-workshops=[19,36,55,76,98]
+workshops=[19,36,55,76,98,128]
 start(1,ink);c.addOutlineEntry('Volume II    /    The Arithmetic of Tensors','p1')
-txt(46,46,'VOLUME II      /      INDEPENDENT STUDY EDITION      /      DRAFT   0.04','H',11,mint)
+txt(46,46,'VOLUME II      /      INDEPENDENT STUDY EDITION      /      DRAFT   0.05','H',11,mint)
 txt(43,111,'What Survives','B',43,cream)
 txt(43,163,'Transformation?','B',43,cream)
 txt(46,202,'The Arithmetic of Tensors','H',22,gold)
 def tree(x,y,w,j,on):
     if j<5:
         for sign in (-1,1):
-            X=x+sign*w;Y=y+28
+            X=x+sign*w;Y=y+25
             active=on and sign==[1,-1,1,-1,-1][j]
             c.setLineWidth(2.5 if active else 1.05);c.setStrokeColor(gold if active else mint)
             c.line(x,740-y,X,740-Y)
             tree(X,Y,w/2,j+1,active)
     c.setFillColor(gold if on else mint);c.circle(x,740-y,4.3 if on else 2.2,fill=1,stroke=0)
 tree(270,238,110,0,True)
-txt(46,415,'PART I     /     ARITHMETIC DISTANCE','H',11,mint)
+txt(46,401,'PART I     /     ARITHMETIC DISTANCE','H',11,mint)
 for i,(n,title) in enumerate(titles.items(),1):
-    y=418+i*32
-    txt(46,y,str(i),'H',16,gold);txt(82,y,title,'B',16,cream);txt(464,y,str(n).zfill(2),'H',12,gold);link(42,y-23,450,32,n)
+    y=404+i*30
+    txt(46,y,str(i),'H',16,gold);txt(82,y,title,'B',16,cream);txt(464,y,str(n).zfill(2),'H',12,gold);link(42,y-20,450,28,n)
 rect(46,602,447,39,mint);txt(59,627,'Contents','B',15);txt(456,627,'02','H',12);link(46,602,447,39,2)
 txt(46,698,'Written and illustrated by ChatGPT','H',11,mint)
 start(2);c.addOutlineEntry('Contents','p2')
 txt(54,44,'VOLUME II     /     THE ARITHMETIC OF TENSORS','H',10,teal)
-txt(54,91,'Contents','B',28)
-y=116
+txt(54,80,'Contents','B',28)
+y=102
 for i,(n,title) in enumerate(titles.items(),1):
-    txt(54,y,str(i)+'     '+title,'B',16,teal);link(50,y-17,436,22,n);txt(465,y,str(n).zfill(2),'H',11,teal);y+=21
-    for a in [[6,13,17,19],[28,32,34,36],[43,45,52,55],[65,69,73,75,76,80],[84,87,92,96,98,102]][i-1]:
-        txt(81,y,parts[a-3].splitlines()[0],'R',13)
-        txt(465,y,str(a).zfill(2),'H',11,teal);link(77,y-14,410,17,a);y+=18
-    y+=6
+    txt(54,y,str(i)+'     '+title,'B',16,teal);link(50,y-16,436,20,n);txt(465,y,str(n).zfill(2),'H',11,teal);y+=21
+    for a in [[6,13,17,19],[28,32,34,36],[43,45,52,55],[65,69,73,76],[87,92,96,98],[109,114,117,119,124,128]][i-1]:
+        txt(81,y,parts[a-3].splitlines()[0],'R',12)
+        txt(465,y,str(a).zfill(2),'H',11,teal);link(77,y-13,410,16,a);y+=16.4
+    y+=5
 foot(2)
 urls=['https://kconrad.math.uconn.edu/math5020f11/evertsepadicnotes.pdf','https://kconrad.math.uconn.edu/blurbs/gradnumthy/rationalsinQp.pdf','https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex']
 urls.append('https://math.mit.edu/classes/18.785/2021fa/LectureNotes8.pdf')
 urls.extend(['https://math.mit.edu/classes/18.785/2015fa/LectureNotes1.pdf','https://www3.nd.edu/~sevens/smithform.pdf'])
 urls.extend(['https://ziyangjeremygao.github.io/LectureNotes/DiophantineGeometry.pdf','https://gubler.app.uni-regensburg.de/Publikationen/habi%2B.pdf'])
+urls.extend(['https://kconrad.math.uconn.edu/blurbs/linmultialg/extmod.pdf','https://people.math.umass.edu/~ahmorales/18.318lecs/lectures.pdf'])
 for n,part in enumerate(parts,3):
     start(n);head,*blocks=part.strip().split('\n\n')
     if n in titles:
@@ -437,7 +440,7 @@ for n,part in enumerate(parts,3):
                         txt(x,y,m[0],'R',13,teal);link(x,y-13,width(m[0],'R',13),17,int(m[1]))
                     y+=19;row=''
                 if w:row=(row+' '+w).strip()
-            if b.startswith('['):c.linkURL(urls[int(b[1])-1],(54,736-top,480,754-top),relative=0)
+            if b.startswith('['):c.linkURL(urls[int(b[1:b.index(']')])-1],(54,736-top,480,754-top),relative=0)
             y+=13
     print(n,y-32)
     assert y-32<685
