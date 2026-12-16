@@ -90,3 +90,9 @@ Read Chapters 1–7 in sequence for prerequisites and transitions. The prime exa
 Chapter 8 distinguishes formal identities from vanishing at a particular input, and a fixed degree from all degrees. Pages 118–121 return to the prime test of Chapter 1 by varying the inputs to one polynomial. Exercises and solutions occupy pages 122–124.
 
 Finite checks include both parity classes, the multiplicities in the tensor cube and all 165 triples in the interval from 0 to 10. This is an internal exposition review. It does not independently verify the research manuscripts or establish a common proof of their claims.
+
+## Reader draft 0.9
+
+The new cover incorporates the preface while preserving all chapter start pages. Chapter 9 gives an elementary Liouville construction, with the source linked on page 139. The argument works on the unit interval, handles rational coefficients by clearing denominators and explicitly excludes exceptional rational roots before using the integer lower bound. The proof is classical. Tensor powers provide a way to organize both estimates.
+
+The finite tests cover truncated binary and decimal sums, integer readings and one-slot power estimates. The full infinite-tail argument and the order of quantifiers are explained on pages 132–135. Computational speculation is kept outside the course.

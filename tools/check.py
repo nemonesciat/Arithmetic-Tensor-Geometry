@@ -30,11 +30,11 @@ root=Path(__file__).resolve().parents[1]
 chapter=root/'chapters/01-invariants.md'
 links=re.findall(r'!\[.+?\]\((.+?)\)',''.join(p.read_text(encoding='utf8') for p in chapter.parent.glob('*.md')))
 assert set(links)=={p.relative_to(chapter.parent).as_posix() for p in (chapter.parent/'figures').glob('*.svg')}
-assert len(set(links))==78
+assert len(set(links))==85
 for link in links:
     assert ET.parse(chapter.parent/link).getroot().tag.endswith('svg')
 assert (root/'First-Course.pdf').read_bytes().startswith(b'%PDF')
-print('Passed: 14,641 matrices, 441 rotations, chapter examples and 78 SVGs.')
+print('Passed: 14,641 matrices, 441 rotations, chapter examples and 85 SVGs.')
 assert measures(11,3,-3,11)==(260,130,0)
 assert 2*5*13==130<2*3*5*7
 a,b=(1,2,2,1),(1,-2,2,1)
@@ -250,3 +250,27 @@ for a,b,c in combinations(range(11),3):
     if det%210==0:hits.append((a,b,c))
 assert hits==[(0,3,10),(0,7,10)]
 print('Passed: both lamp distributions, tensor cubes and 165 Vandermonde determinants.')
+
+from fractions import Fraction as F
+from math import factorial
+for base in (2,10):
+    cuts=[sum(F(1,base**factorial(j)) for j in range(1,n+1)) for n in range(1,7)]
+    for n,r in enumerate(cuts[:-1],1):
+        q=base**factorial(n)
+        assert (q*r).denominator==1
+        assert cuts[n]-r==F(1,q**(n+1))
+        assert 0<cuts[-1]-r< F(2,q**(n+1))
+for q in range(1,13):
+    for p in range(q+1):
+        x=F(p,q)
+        for k in range(1,7):
+            assert x**k*q**k==p**k
+            for j in range(q+1):
+                y=F(j,q)
+                assert abs(x**k-y**k)<=k*abs(x-y)
+        for coeff in [(-1,0,2),(7,0,-4,5),(-2,0,3)]:
+            reading=sum(w*x**i for i,w in enumerate(coeff))
+            assert (reading*q**(len(coeff)-1)).denominator==1
+assert 3*F(4,5)**2-2==-F(2,25)
+assert 10**factorial(4)<2*10**30<10**factorial(5)
+print('Chapter 9 passed: exact finite decimal and binary cuts, slot bounds and integer readings.')

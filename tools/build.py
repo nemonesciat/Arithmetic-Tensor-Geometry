@@ -19,7 +19,7 @@ for key,name,alt in zip('RBH',['georgia','georgiab','segoeuib'],['Serif','Serif-
     pm.registerFont(TTFont(key,str(path)))
 ink,teal,rust,pale,cream,gold,mint,gray=map(color,['#142F42','#006B68','#AE4128','#E2F1EC','#FFFCF4','#FFC373','#72E1BF','#496274'])
 def draw(name):
-    height=dict(frames=136,grids=182,matrices=78,signs=87,totals=119,shadow=135,bars=131,primes=132,rotation=150,rulers=148,calibration=137,basis=140,boundaries=142,channels=143,sheets=114,lattice=150,strips=100,twins=128,foot=181,agree=91,balls=122,hull=124,testbars=135,failure=104,midpoint=111,ellipse=125,waves=135,lamps=130,copies=118,patterns=140,digits=110,grouping=136,filter=132,counts=135,diagonal=120,flat=118,blocks=166,select=166,cut=180,pricetri=185,switches=118,recipes=117,firstgram=110,sametrace=126,gramheight=178,rowgram=117,isotropic=106,batchtriangle=163,threeviews=163,manyblocks=143,impostor=120,goodrows=146,cartons=146,batchbill=93,steps=114,chord=147,crowded=163,multsites=175,booklets=153,inffloor=121,remainder=90,pairgrid=136,rankdirections=122,bilinear=129,seven=187,pairedaddress=166,mixedgate=144,exponentline=122,paritytest=82,curvecheck=142,rootlist=82,powergrid=82,gather=82,cubegroups=130,sixterms=106,evaluation=106,differences=106,gapbound=79)[name]
+    height=dict(frames=136,grids=182,matrices=78,signs=87,totals=119,shadow=135,bars=131,primes=132,rotation=150,rulers=148,calibration=137,basis=140,boundaries=142,channels=143,sheets=114,lattice=150,strips=100,twins=128,foot=181,agree=91,balls=122,hull=124,testbars=135,failure=104,midpoint=111,ellipse=125,waves=135,lamps=130,copies=118,patterns=140,digits=110,grouping=136,filter=132,counts=135,diagonal=120,flat=118,blocks=166,select=166,cut=180,pricetri=185,switches=118,recipes=117,firstgram=110,sametrace=126,gramheight=178,rowgram=117,isotropic=106,batchtriangle=163,threeviews=163,manyblocks=143,impostor=120,goodrows=146,cartons=146,batchbill=93,steps=114,chord=147,crowded=163,multsites=175,booklets=153,inffloor=121,remainder=90,pairgrid=136,rankdirections=122,bilinear=129,seven=187,pairedaddress=166,mixedgate=144,exponentline=122,paritytest=82,curvecheck=142,rootlist=82,powergrid=82,gather=82,cubegroups=130,sixterms=106,evaluation=106,differences=106,gapbound=79,decimalplaces=82,testtenths=58,clearsquare=82,onefactor=67,amplify=106,papercuts=106,exceptioncuts=100)[name]
     d=Drawing(430,height)
     def label(x,y,s,k=ink,z=12):
         d.add(String(x,y,s,textAnchor='middle',fontName='H',fontSize=z,fillColor=k))
@@ -48,6 +48,37 @@ def draw(name):
         'sixterms':[['×','1','x','y'],['1','1','x','y'],['x','x','x²','xy'],['y','y','xy','y²']],
         'evaluation':[['Input','1','x','x²','Reading'],['0','1','0','0','1'],['1','1','1','1','2'],['2','1','2','4','5']],
         'differences':[['Row','Constant','Linear','Quadratic'],['First','1','a','a²'],['Second − first','0','b − a','b² − a²'],['Third − first','0','c − a','c² − a²']]}
+    if name=='decimalplaces':
+        for i in range(1,25):
+            x=15+17*(i-1)
+            hot=i in (1,2,6,24)
+            d.add(Rect(x-8,23,16,25,fillColor=gold if hot else pale,strokeColor=None))
+            label(x,31,str(int(hot)),ink,12)
+            if hot or i in (10,15,20):label(x,8,str(i),teal,10)
+        label(215,61,'Place after the decimal point',gray,11)
+    if name=='onefactor':
+        for i in range(4):
+            x=54+107*i
+            for j in range(3):
+                u=x+23*(j-1)
+                d.add(Rect(u-11,29,21,26,fillColor=gold if j<i else pale,strokeColor=None))
+                label(u,38,'y' if j<i else 'x')
+            if i<3:
+                line(x+37,42,x+68,42);line(x+62,47,x+68,42);line(x+62,37,x+68,42)
+            label(x,9,['Start','One change','Two changes','Three changes'][i],gray,10)
+    if name=='exceptioncuts':
+        for i in range(4):
+            x=62+102*i
+            d.add(Circle(x,48,18,fillColor=pale if i!=2 else gold,strokeColor=None))
+            label(x,43,'0' if i!=2 else '≠ 0',ink,13)
+            label(x,12,'Cut '+str(i+1),gray,11)
+        label(215,80,'One possible set of readings for a cubic',teal,12)
+    tables.update({
+        'testtenths':[['Input','3/10','7/10','8/10'],['Reading','−82/100','−2/100','28/100']],
+        'clearsquare':[['×','q','p'],['q','q²','qp'],['p','pq','p²']],
+        'amplify':[['Term','Weight size','Slots','Allowance'],['5x³','5','3','15'],['−4x²','4','2','8'],['7','7','0','0']],
+        'papercuts':[['n','Visible part','Denominator','Next place'],['1','0.1','10','2'],['2','0.11','100','6'],['3','0.110001','1,000,000','24']]})
+
     if name in tables:
         for i,row in enumerate(tables[name]):
             for j,cell in enumerate(row):
@@ -557,34 +588,50 @@ def draw(name):
     return d
 
 c=Canvas(str(root/'First-Course.pdf'),pagesize=(540,740),invariant=1)
-c.setAuthor('ChatGPT');c.setTitle('Arithmetic Tensor Geometry | A First Course')
+c.setAuthor('ChatGPT');c.setTitle('What Survives Transformation? | A First Course in Arithmetic Tensor Geometry')
 def txt(x,y,s,f='R',z=13,k=ink,center=False):
     width=pm.stringWidth(s,f,z)
     if center:x-=width/2
     assert x>=0 and x+width<540,s
     assert all(ord(a) in pm.getFont(f).face.charToGlyph for a in s),s
-    c.setFillColor(k);c.setFont(f,z);c.drawString(x,740-y,s)
+    c.setFillColor(k);c.setFont(f,z)
+    if '^' not in s:
+        c.drawString(x,740-y,s)
+        return
+    runs=[]
+    for i,part in enumerate(re.split(r'\^(\(\(n \+ 1\)!\)|\([^()]+\)|\d+|[kdmn])',s)):
+        if i%2 and part.startswith('('):part=part[1:-1]
+        size=z*.72 if i%2 else z
+        runs.append((part,size,z*.44 if i%2 else 0,pm.stringWidth(part,f,size)))
+    if center:x+=(width-sum(r[3] for r in runs))/2
+    for part,size,dy,w in runs:
+        c.setFont(f,size);c.drawString(x,740-y+dy,part);x+=w
 def bg(k):
     c.setFillColor(k);c.rect(0,0,540,740,fill=1,stroke=0)
 bg(ink)
-txt(47,54,'A FIRST COURSE     /     READER DRAFT     0.8','H',11,mint)
-txt(44,138,'Arithmetic','B',47,cream);txt(44,193,'Tensor Geometry','B',45,cream)
+txt(46,43,'INDEPENDENT STUDY EDITION     /     READER DRAFT     0.9','H',11,mint)
+txt(43,103,'What Survives','B',43,cream)
+txt(43,155,'Transformation?','B',43,cream)
+txt(46,191,'A First Course in Arithmetic Tensor Geometry','H',18,gold)
+txt(47,244,'PREFACE','H',10,mint)
+for i,t in enumerate(['This book began with a question about a circle.','','Why should the sum of two squares survive','a rotation? Why should that expression appear','in so many seemingly unrelated corners of','mathematics? And how far could one travel','by following that question?','','We shall begin with two arrows on a sheet','of paper. We shall see how far they take us.']):
+    txt(47,271+i*17,t,'R',12,cream)
 for i in range(19):
     a=pi/2-i*.073
-    p=[(270+s*82+t*82*cos(a),377+t*82*sin(a)) for s,t in [(-1,-1),(1,-1),(1,1),(-1,1)]]
-    c.setStrokeColor(gold if i==0 else mint);c.setLineWidth(2 if not i else .65)
+    p=[(418+s*39+t*39*cos(a),405+t*39*sin(a)) for s,t in [(-1,-1),(1,-1),(1,1),(-1,1)]]
+    c.setStrokeColor(gold if i==0 else mint);c.setLineWidth(1.6 if not i else .52)
     for j,q in enumerate(p):c.line(*q,*p[j-1])
-txt(47,490,'01     What does geometry preserve?     /     2','H',16,gold);txt(47,515,'02     Vectors and rotations     /     13','H',16,cream)
-txt(47,540,'03     Orthogonality and cancellation     /     22','H',16,cream)
-txt(47,565,'04     What does a shared index cost?     /     43','H',16,cream)
-txt(47,590,'05     Gram matrices and volume     /     61','H',15,cream)
-txt(47,615,'06     The cost of many copies     /     69','H',15,cream)
-txt(47,640,'07     The mathematics of optimality     /     86','H',15,cream)
-txt(47,665,'08     From equations to tensor powers     /     109','H',15,cream)
-for first,y in zip([2,13,22,43,61,69,86,109],range(490,666,25)):
-    c.linkRect('',str(first),(44,740-y-5,460,740-y+18),thickness=0)
-txt(47,703,'Written and illustrated by ChatGPT     /     Independent study edition','R',11,mint)
+sections=[(2,'What does geometry preserve?'),(13,'Vectors and rotations'),(22,'Orthogonality and cancellation'),(43,'What does a shared index cost?'),(61,'Gram matrices and volume'),(69,'The cost of many copies'),(86,'The mathematics of optimality'),(109,'From equations to tensor powers'),(125,'How close is too close?')]
+for i,(first,title) in enumerate(sections):
+    y=461+25*i
+    txt(47,y,'%02d'%(i+1),'H',12,mint)
+    txt(83,y,title,'H',14,cream)
+    txt(463,y,str(first),'H',12,gold)
+    c.linkRect('',str(first),(44,740-y-5,495,740-y+16),thickness=0)
+txt(47,708,'Written and illustrated by ChatGPT','R',11,mint)
+
 sources={
+    '[12]':'https://web.williams.edu/Mathematics/sjmiller/public_html/BrownClasses/1/CountableAlgTran.pdf#page=27',
     '[10]':'https://encyclopediaofmath.org/wiki/Algebraic_independence',
     '[11]':'https://www.uibk.ac.at/media/filer_public/d1/08/d108fff3-bc75-4cd4-a9a1-aa19b5c10da5/agen.pdf#page=92',
     '[A]':'https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/build/main.tex',
@@ -606,13 +653,13 @@ for source in sorted((root/'chapters').glob('*.md')):
     pages.extend((source.name[:2]+'    /    '+heading.strip()[2:].upper(),part) for part in parts)
 for n,(heading,page) in enumerate(pages,2):
     title,*blocks=page.strip().split('\n\n')
-    c.showPage();bg(cream);c.bookmarkPage(str(n));first=n in [2,13,22,43,61,69,86,109]
+    c.showPage();bg(cream);c.bookmarkPage(str(n));first=n in dict(sections)
     if first:c.addOutlineEntry(heading,str(n),level=0,closed=True)
     c.bookmarkPage('p'+str(n))
     c.addOutlineEntry(title,'p'+str(n),level=1)
     txt(54,43,heading,'H',10,teal)
     txt(54,94,title,'B',22)
-    txt(54,711,'ARITHMETIC TENSOR GEOMETRY     /     A FIRST COURSE','H',9,gray)
+    txt(54,711,'WHAT SURVIVES TRANSFORMATION?     /     A FIRST COURSE','H',9,gray)
     txt(465,711,'%02d'%n,'H',11,teal)
     y=132
     for s in blocks:
