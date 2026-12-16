@@ -132,7 +132,7 @@ The extra 4 vanishes from every difference. A single reading at zero would tell 
 
 ### Bring the methods together
 
-In the workshop on page 688 a table records a rule about three numbers. Try to detect which information a cheaper representation of that table would have to lose.
+In the workshop on page 707 a table records a rule about three numbers. Try to detect which information a cheaper representation of that table would have to lose.
 
 ## Fourier duality and summation
 
@@ -151,3 +151,21 @@ At frequency one the reading is the original height at position three. A wide in
 ### Bring the methods together
 
 Try the two directions independently on page 583. Can one direction broaden while the other narrows without changing the total area?
+
+## Zeta and the functional equation
+
+Which part of the completed integral prevents us from reading both sides of the scale mirror directly?
+
+### Try it first
+
+At s = 2 the upper part A(2) uses ordinary width. The reflected label is −1. Does A(−1) exist? Does the full scale integral at −1 exist?
+
+### Work it out
+
+The upper part starts at one. Exponential decay pays for every fixed power there, so A(−1) exists. Below one the positive lamp stack grows like a reciprocal square root. The weight at −1 adds another reciprocal square root and the relative width contributes a further factor 1/t. The resulting size is comparable to 1/t².
+
+The full integral diverges at zero. The formula on page 684 nevertheless gives B(−1) = A(−1) + A(2) + 1/2.
+
+### Bring the methods together
+
+Explain why the tent on page 691 can change the answer at the center without disturbing reflection or either outer interval.

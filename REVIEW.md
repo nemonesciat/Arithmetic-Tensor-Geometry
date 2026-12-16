@@ -248,3 +248,9 @@ The examples check reciprocal parameters, the correction term, paired weights, s
 The real Mellin transform is defined using relative width. The Gamma calculation first uses finite positive endpoints, then proves both endpoint bounds. The positive theta stack has a two-sided comparison at zero giving the exact real threshold s > 1. The interchange with the series uses a fixed compact interval between two small tails. No assertion of complex continuation is used.
 
 Numerical checks use midpoint sums in the logarithmic coordinate for seven Gamma values and 28 individual lamp readings. For exponents 2, 3 and 4 the measured stack is compared with independent partial sums and integral-test bounds. These examples supplement the proofs.
+
+## 0.49 · The scale mirror and the central lamp
+
+Part IX opens with a split of the real integral for s > 1. The lower interval is inverted on finite windows before taking limits. The rational correction is evaluated only where both power integrals converge. The new symmetric formula is defined separately, and continuity is proved by a uniform tail estimate on each bounded label interval. The real lower bound concerns xi, not the uncompleted zeta function. The tent example keeps uniqueness of analytic continuation as a separate proof obligation.
+
+Tests compare the reflected formula at three real labels with bounds from direct zeta sums, check finite cutoffs and real symmetry, and count partners under conjugation and the half turn.

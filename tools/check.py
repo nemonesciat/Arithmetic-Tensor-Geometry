@@ -31,11 +31,11 @@ chapter=root/'chapters/01-invariants.md'
 links=re.findall(r'!\[.+?\]\((.+?)\)',''.join(p.read_text(encoding='utf8') for p in chapter.parent.glob('*.md')))
 links+=re.findall(r'!\[.+?\]\(chapters/(.+?)\)',(root/'workshop.md').read_text(encoding='utf8'))
 assert set(links)=={p.relative_to(chapter.parent).as_posix() for p in (chapter.parent/'figures').glob('*.svg')}
-assert len(set(links))==421
+assert len(set(links))==430
 for link in links:
     assert ET.parse(chapter.parent/link).getroot().tag.endswith('svg')
 assert (root/'First-Course.pdf').read_bytes().startswith(b'%PDF')
-print('Passed: 14,641 matrices, 441 rotations, chapter examples and 421 SVGs.')
+print('Passed: 14,641 matrices, 441 rotations, chapter examples and 430 SVGs.')
 assert measures(11,3,-3,11)==(260,130,0)
 assert 2*5*13==130<2*3*5*7
 a,b=(1,2,2,1),(1,-2,2,1)
@@ -1065,3 +1065,30 @@ for s in (2,3,4):
     recovered=measured*pi36**(s/2)/gamma36(s/2)
     assert partial+10001**(1-s)/(s-1)-1e-12 <= recovered <= partial+10000**(1-s)/(s-1)+1e-12
 print('Chapter 36 passed for Gamma, 28 weighted lamps and completed zeta at 2, 3 and 4.')
+
+# Simpson integration after t = exp(u). This samples only the upper tail.
+def upper37(s):
+    h=1/256
+    terms=[]
+    for j in range(4*256+1):
+        u=j*h
+        r=sum35(exp35(-pi35*n*n*exp35(u)) for n in range(1,9))
+        weight=1 if j in (0,1024) else 4 if j%2 else 2
+        terms.append(weight*r*exp35(s*u/2))
+    return sum35(terms)*h/3
+def xi37(s):
+    return .5+.5*s*(s-1)*(upper37(s)+upper37(1-s))
+for s in (-3,-1,0,.125,.25,.5,.75,1,2,3,4):
+    assert abs(xi37(s)-xi37(1-s))<1e-14 and xi37(s)>39/80
+assert xi37(0)==xi37(1)==.5 and xi37(.5)<.5
+for d,part in [(1/4,1/8),(1/16,9/32),(1/64,49/128)]:
+    assert .5-sqrt35(d)+d/2==part
+for s in (2,3,4):
+    inferred=2*xi37(s)/(s*(s-1))*pi35**(s/2)/gamma36(s/2)
+    partial=sum35(n**(-s) for n in range(1,10001))
+    assert partial+10001**(1-s)/(s-1)-1e-9 <= inferred <= partial+10000**(1-s)/(s-1)+1e-9
+q37=exp35(-pi35)
+assert pi35/2+q37 < xi37(2)*pi35 < pi35/2+2*q37/(1-q37)
+for z37,size in [(.25+3j,4),(.5+3j,2)]:
+    assert len({z37,z37.conjugate(),1-z37,1-z37.conjugate()})==size
+print('Chapter 37 passed for the central term, reflected integrals, real bounds and point orbits.')

@@ -124,9 +124,15 @@ Follow the width parameter through reciprocal scales and compute the contributio
 
 Establish the weighted strip rule, the real Gamma integral and the Mellin transform of the positive theta tail where the integrals converge.
 
-### Next · The scale mirror and the central lamp
+## Part IX · Zeta and the functional equation
+
+### 37 · The scale mirror and the central lamp (pages 679–696)
 
 Split at one, invert the lower scales and compute the correction before extending the domain. Separate a real-variable identity from complex continuation.
+
+### Next · Complex directions
+
+Develop the geometry of a complex derivative before proving analyticity of the upper integral. Explain uniqueness of analytic continuation and distinguish reflection from conjugation.
 
 ### Later reading · Prime coordinates and the Bohr lift
 

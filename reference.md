@@ -21,6 +21,7 @@
 | Characteristic two | 514 | Arithmetic in which adding the unit to itself gives zero. |
 | Coefficient | 382 | The number multiplying a specified term. The coefficient of q²⁵ in the square of the line theta series counts twelve dots. |
 | Column space | 52 | All linear combinations of a matrix’s columns over the chosen field. |
+| Completed zeta function | 672 | The zeta function with the Gamma and π factors supplied by the scale integral. Page 684 gives a symmetric formula on the real line. |
 | Complex conjugate | 402 | The reflection of a complex number across the real axis. It sends a + bi to a − bi. |
 | Congruence | 10 | Two integers agree modulo m when their difference is divisible by m. |
 | Conjugate transpose | 403 | Transpose a matrix and conjugate each entry. It supplies the complex version of the row used in a dot product. |
@@ -106,7 +107,7 @@
 | Tangent space | 510 | At the rank-one matrix P, the space of velocities of differentiable rank-one paths through P. |
 | Tensor | 46 | In fixed bases, an array with one index for each factor. Under changes of basis its entries transform according to the corresponding linear rules. |
 | Tensor product | 353 | Combine lists by making every product of one entry from each. The new addresses record the separate choices. |
-| Tensor rank | 690 | The fewest simple tensors whose sum gives the target over the chosen field. A flattening gives a lower bound. |
+| Tensor rank | 709 | The fewest simple tensors whose sum gives the target over the chosen field. A flattening gives a lower bound. |
 | Theta series | 377 | A series weighting lattice points by powers of q with squared lengths as exponents. A coefficient counts points of a specified squared length. |
 | Theta transformation | 641 | Replacing a positive scale by its reciprocal relates two Gaussian sums. The factor on the integer line is the reciprocal square root of the scale. |
 | Trace | 64 | The sum of the diagonal entries of a square matrix. For a Gram matrix this totals the squared lengths of the vectors. |
