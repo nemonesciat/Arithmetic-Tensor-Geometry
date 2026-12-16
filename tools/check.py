@@ -30,11 +30,11 @@ root=Path(__file__).resolve().parents[1]
 chapter=root/'chapters/01-invariants.md'
 links=re.findall(r'!\[.+?\]\((.+?)\)',''.join(p.read_text(encoding='utf8') for p in chapter.parent.glob('*.md')))
 assert set(links)=={p.relative_to(chapter.parent).as_posix() for p in (chapter.parent/'figures').glob('*.svg')}
-assert len(set(links))==85
+assert len(set(links))==96
 for link in links:
     assert ET.parse(chapter.parent/link).getroot().tag.endswith('svg')
 assert (root/'First-Course.pdf').read_bytes().startswith(b'%PDF')
-print('Passed: 14,641 matrices, 441 rotations, chapter examples and 85 SVGs.')
+print('Passed: 14,641 matrices, 441 rotations, chapter examples and 96 SVGs.')
 assert measures(11,3,-3,11)==(260,130,0)
 assert 2*5*13==130<2*3*5*7
 a,b=(1,2,2,1),(1,-2,2,1)
@@ -274,3 +274,30 @@ for q in range(1,13):
 assert 3*F(4,5)**2-2==-F(2,25)
 assert 10**factorial(4)<2*10**30<10**factorial(5)
 print('Chapter 9 passed: exact finite decimal and binary cuts, slot bounds and integer readings.')
+
+# Split the same factorial digits in several ways. Work with exact fractions.
+for pattern in [(0,1),(0,0,1),(0,1,2)]:
+    hands=[F(0)]*(1+max(pattern))
+    total=F(0)
+    for n in range(1,7):
+        q=10**factorial(n)
+        step=F(1,q)
+        prev=hands.copy()
+        hands[pattern[(n-1)%len(pattern)]]+=step
+        total+=step
+        assert sum(hands)==total and sum(a!=b for a,b in zip(prev,hands))==1
+        assert all((h*q).denominator==1 for h in hands)
+        a,b=hands[:2]
+        assert ((3*a*a*b-5*b*b+7)*q**3).denominator==1
+        assert (a+b+a-b)/2==a and ((a+b)-(a-b))/2==b
+        assert (a-b)**2-2==a*a-2*a*b+b*b-2
+grid=[F(j,4) for j in range(5)]
+for u,w,v in product(grid,repeat=3):
+    for k in range(1,7):
+        H=sum(w**(k-1-j)*u**j for j in range(k))*v**2
+        assert (w-u)*H==(w**k-u**k)*v**2
+        if w==u:assert H==k*u**(k-1)*v**2
+    assert w**3-2*w*v-(u**3-2*u*v)==(w-u)*(w*w+w*u+u*u-2*v)
+for a,b,x,y in product(grid,repeat=4):
+    assert abs(3*a*a*b-5*b*b-3*x*x*y+5*y*y)<=19*max(abs(a-x),abs(b-y))
+print('Chapter 10 passed: digit schedules, common denominators, mixed bounds and divided differences.')

@@ -19,7 +19,7 @@ for key,name,alt in zip('RBH',['georgia','georgiab','segoeuib'],['Serif','Serif-
     pm.registerFont(TTFont(key,str(path)))
 ink,teal,rust,pale,cream,gold,mint,gray=map(color,['#142F42','#006B68','#AE4128','#E2F1EC','#FFFCF4','#FFC373','#72E1BF','#496274'])
 def draw(name):
-    height=dict(frames=136,grids=182,matrices=78,signs=87,totals=119,shadow=135,bars=131,primes=132,rotation=150,rulers=148,calibration=137,basis=140,boundaries=142,channels=143,sheets=114,lattice=150,strips=100,twins=128,foot=181,agree=91,balls=122,hull=124,testbars=135,failure=104,midpoint=111,ellipse=125,waves=135,lamps=130,copies=118,patterns=140,digits=110,grouping=136,filter=132,counts=135,diagonal=120,flat=118,blocks=166,select=166,cut=180,pricetri=185,switches=118,recipes=117,firstgram=110,sametrace=126,gramheight=178,rowgram=117,isotropic=106,batchtriangle=163,threeviews=163,manyblocks=143,impostor=120,goodrows=146,cartons=146,batchbill=93,steps=114,chord=147,crowded=163,multsites=175,booklets=153,inffloor=121,remainder=90,pairgrid=136,rankdirections=122,bilinear=129,seven=187,pairedaddress=166,mixedgate=144,exponentline=122,paritytest=82,curvecheck=142,rootlist=82,powergrid=82,gather=82,cubegroups=130,sixterms=106,evaluation=106,differences=106,gapbound=79,decimalplaces=82,testtenths=58,clearsquare=82,onefactor=67,amplify=106,papercuts=106,exceptioncuts=100)[name]
+    height=dict(frames=136,grids=182,matrices=78,signs=87,totals=119,shadow=135,bars=131,primes=132,rotation=150,rulers=148,calibration=137,basis=140,boundaries=142,channels=143,sheets=114,lattice=150,strips=100,twins=128,foot=181,agree=91,balls=122,hull=124,testbars=135,failure=104,midpoint=111,ellipse=125,waves=135,lamps=130,copies=118,patterns=140,digits=110,grouping=136,filter=132,counts=135,diagonal=120,flat=118,blocks=166,select=166,cut=180,pricetri=185,switches=118,recipes=117,firstgram=110,sametrace=126,gramheight=178,rowgram=117,isotropic=106,batchtriangle=163,threeviews=163,manyblocks=143,impostor=120,goodrows=146,cartons=146,batchbill=93,steps=114,chord=147,crowded=163,multsites=175,booklets=153,inffloor=121,remainder=90,pairgrid=136,rankdirections=122,bilinear=129,seven=187,pairedaddress=166,mixedgate=144,exponentline=122,paritytest=82,curvecheck=142,rootlist=82,powergrid=82,gather=82,cubegroups=130,sixterms=106,evaluation=106,differences=106,gapbound=79,decimalplaces=82,testtenths=58,clearsquare=82,onefactor=67,amplify=106,papercuts=106,exceptioncuts=100,twoboxes=72,linezeros=136,dealdigits=82,turncuts=130,mixedslots=106,mixedwalk=65,onlyzero=82,fourslots=58,dropdegree=58,diffweights=58,twozeros=80)[name]
     d=Drawing(430,height)
     def label(x,y,s,k=ink,z=12):
         d.add(String(x,y,s,textAnchor='middle',fontName='H',fontSize=z,fillColor=k))
@@ -79,11 +79,56 @@ def draw(name):
         'amplify':[['Term','Weight size','Slots','Allowance'],['5x³','5','3','15'],['−4x²','4','2','8'],['7','7','0','0']],
         'papercuts':[['n','Visible part','Denominator','Next place'],['1','0.1','10','2'],['2','0.11','100','6'],['3','0.110001','1,000,000','24']]})
 
+    if name=='twozeros':
+        line(58,39,372,39,teal,2)
+        for x,t,f in [(58,'(0, 1/2)','F = 0'),(215,'(1/2, 1/2)','F = −3/8'),(372,'(1, 1/2)','F = 0')]:
+            point(x,39,rust if x==215 else teal)
+            label(x,54,t,ink,12);label(x,14,f,rust if x==215 else teal,12)
+    if name=='twoboxes':
+        for i,t in enumerate(['L + 1','L','1']):
+            x=80+135*i
+            d.add(Rect(x-46,13,92,46,fillColor=gold if i==2 else pale,strokeColor=None))
+            label(x,30,t,ink,18)
+        label(148,30,'−',teal,20);label(283,30,'=',teal,20)
+    if name=='linezeros':
+        for x in [47,151]:
+            line(x,18,x,122,gray,1);line(47,x-29,151,x-29,gray,1)
+        line(47,18,151,122)
+        for v in (13,39,65,91):point(47+v,18+v,rust)
+        label(41,6,'0');label(151,6,'1');label(36,118,'1')
+        label(292,86,'Every point (r, r)',teal,15)
+        label(292,59,'y − x = r − r = 0',ink,15)
+        label(292,31,'Four sample values of r',gray,11)
+    if name=='onlyzero':
+        d.add(Rect(98,23,234,33,fillColor=pale,strokeColor=None))
+        line(23,39,407,39,gray,1)
+        for x,t in [(98,'−1 / q^d'),(215,'0'),(332,'1 / q^d')]:
+            d.add(Circle(x,39,5,fillColor=teal if x==215 else cream,strokeWidth=2,strokeColor=teal))
+            label(x,6,t,ink,12)
+        label(215,65,'Allowed magnitude is smaller than one grid step',teal,11)
+    if name=='mixedwalk':
+        for i,t in enumerate(['AAB','aAB','aaB','aab']):
+            x=51+i*110
+            for j,ch in enumerate(t):
+                u=x+(j-1)*23
+                d.add(Rect(u-10,27,20,27,fillColor=gold if j==i-1 else pale,strokeColor=None))
+                label(u,35,ch,ink,13)
+            label(x,8,['Start','Change A','Change A','Change B'][i],gray,10)
+            if i<3:
+                line(x+37,41,x+72,41);line(x+66,45,x+72,41);line(x+66,37,x+72,41)
+    tables.update({
+        'dealdigits':[['Place','1','2','6','24','120','720'],['A','1','0','1','0','1','0'],['B','0','1','0','1','0','1']],
+        'turncuts':[['Turn','a','b','Step'],['1','0.1','0','Right'],['2','0.1','0.01','Up'],['3','0.100001','0.01','Right'],['4','0.100001','0.01 + 1/10²⁴','Up']],
+        'mixedslots':[['Slot 1','Slot 2','Slot 3','Product'],['x','x','y','x²y'],['1','x','y','xy'],['1','1','y','y']],
+        'fourslots':[['Product','www','wwu','wuu','uuu'],['u = w = x','x³','x³','x³','x³']],
+        'dropdegree':[['Term','x³y','x²y','xy²','y³'],['Apply rule','3x²y','2xy','y²','0']],
+        'diffweights':[['Term','1','x','y','x²','xy','y²'],['Weight','−2','0','0','1','−2','1']]})
+
     if name in tables:
         for i,row in enumerate(tables[name]):
             for j,cell in enumerate(row):
                 w=412/len(row);x=9+w*(j+.5);y=height-21-i*24
-                accent=(name=='powergrid' and i*j==2) or (name=='sixterms' and cell=='xy') or (name=='gather' and j==2 and i)
+                accent=(name=='dealdigits' and i and cell=='1') or (name=='powergrid' and i*j==2) or (name=='sixterms' and cell=='xy') or (name=='gather' and j==2 and i)
                 d.add(Rect(x-w/2+1,y-6,w-2,22,fillColor=ink if not i else gold if accent else pale,strokeColor=None))
                 label(x,y,cell,cream if not i else teal if i%2 else ink,11)
     if name=='curvecheck':
@@ -609,7 +654,7 @@ def txt(x,y,s,f='R',z=13,k=ink,center=False):
 def bg(k):
     c.setFillColor(k);c.rect(0,0,540,740,fill=1,stroke=0)
 bg(ink)
-txt(46,43,'INDEPENDENT STUDY EDITION     /     READER DRAFT     0.9','H',11,mint)
+txt(46,43,'INDEPENDENT STUDY EDITION     /     READER DRAFT     0.10','H',11,mint)
 txt(43,103,'What Survives','B',43,cream)
 txt(43,155,'Transformation?','B',43,cream)
 txt(46,191,'A First Course in Arithmetic Tensor Geometry','H',18,gold)
@@ -621,9 +666,9 @@ for i in range(19):
     p=[(418+s*39+t*39*cos(a),405+t*39*sin(a)) for s,t in [(-1,-1),(1,-1),(1,1),(-1,1)]]
     c.setStrokeColor(gold if i==0 else mint);c.setLineWidth(1.6 if not i else .52)
     for j,q in enumerate(p):c.line(*q,*p[j-1])
-sections=[(2,'What does geometry preserve?'),(13,'Vectors and rotations'),(22,'Orthogonality and cancellation'),(43,'What does a shared index cost?'),(61,'Gram matrices and volume'),(69,'The cost of many copies'),(86,'The mathematics of optimality'),(109,'From equations to tensor powers'),(125,'How close is too close?')]
+sections=[(2,'What does geometry preserve?'),(13,'Vectors and rotations'),(22,'Orthogonality and cancellation'),(43,'What does a shared index cost?'),(61,'Gram matrices and volume'),(69,'The cost of many copies'),(86,'The mathematics of optimality'),(109,'From equations to tensor powers'),(125,'How close is too close?'),(140,'When one equation has infinitely many solutions')]
 for i,(first,title) in enumerate(sections):
-    y=461+25*i
+    y=454+24*i
     txt(47,y,'%02d'%(i+1),'H',12,mint)
     txt(83,y,title,'H',14,cream)
     txt(463,y,str(first),'H',12,gold)
@@ -631,6 +676,7 @@ for i,(first,title) in enumerate(sections):
 txt(47,708,'Written and illustrated by ChatGPT','R',11,mint)
 
 sources={
+    '[13]':'https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/README.md',
     '[12]':'https://web.williams.edu/Mathematics/sjmiller/public_html/BrownClasses/1/CountableAlgTran.pdf#page=27',
     '[10]':'https://encyclopediaofmath.org/wiki/Algebraic_independence',
     '[11]':'https://www.uibk.ac.at/media/filer_public/d1/08/d108fff3-bc75-4cd4-a9a1-aa19b5c10da5/agen.pdf#page=92',

@@ -96,3 +96,9 @@ Finite checks include both parity classes, the multiplicities in the tensor cube
 The new cover incorporates the preface while preserving all chapter start pages. Chapter 9 gives an elementary Liouville construction, with the source linked on page 139. The argument works on the unit interval, handles rational coefficients by clearing denominators and explicitly excludes exceptional rational roots before using the integer lower bound. The proof is classical. Tensor powers provide a way to organize both estimates.
 
 The finite tests cover truncated binary and decimal sums, integer readings and one-slot power estimates. The full infinite-tail argument and the order of quantifiers are explained on pages 132–135. Computational speculation is kept outside the course.
+
+## Reader draft 0.10
+
+Pages 140–152 prove algebraic independence for the pair obtained by alternating the factorial digits of L. The choice of a minimal total degree is over rational polynomials. Clearing denominators preserves it. Both coordinates use the same cut denominator. The tail bound forces exact vanishing at every sufficiently late cut. Only actual nonzero steps are divided out. The resulting polynomial in three inputs admits the same slot estimate at the limit. Characteristic zero ensures the formal partial derivative in an occurring variable survives. The argument extends to finitely many hands visited infinitely often.
+
+Page 153 states the implication for π minus e conditionally and identifies the preprint claim separately. No proof of that hypothesis or claim of novelty for the construction is intended. Regression tests check finite examples and algebraic identities. The proof requires the infinite argument in the text.
