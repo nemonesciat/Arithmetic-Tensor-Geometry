@@ -2,7 +2,7 @@
 
 ## Can we improve a correct answer?
 
-On page 172 we drew a parabola through five points and a vertical line through the sixth. Multiplying the equations gave a cubic that vanished at all six points.
+On page 174 we drew a parabola through five points and a vertical line through the sixth. Multiplying the equations gave a cubic that vanished at all six points.
 
 > (x² − y)(x − 3) = x³ − 3x² − xy + 3y.
 
@@ -22,7 +22,7 @@ Here are three tasks that might all be described as solving an equation.
 
 ### Given the points, find an equation
 
-The entries of our evaluation table are known. The weights are unknown. Even a column containing x³ is just a column of numbers once the inputs are fixed. The unknown weights enter linearly. We can use elimination, as on page 162.
+The entries of our evaluation table are known. The weights are unknown. Even a column containing x³ is just a column of numbers once the inputs are fixed. The unknown weights enter linearly. We can use elimination, as on page 164.
 
 ### Given the equation, find points
 
@@ -136,7 +136,7 @@ Each of the n positions has B + 1 choices, from 0 to B inclusive. This gives (B 
 
 ### Count the possible labels
 
-A label consists of all m readings. Page 183 gives at most BS + 1 choices for each. Thus the number of labels is at most (BS + 1)^m. Whenever
+A label consists of all m readings. Page 185 gives at most BS + 1 choices for each. Thus the number of labels is at most (BS + 1)^m. Whenever
 
 > (B + 1)^n > (BS + 1)^m,
 
@@ -152,7 +152,7 @@ The exponent n − m is positive. Increasing B eventually works. The strict ineq
 
 ## The value of extra columns
 
-Imagine two tables. Each has two rows, and each row has sum of absolute values at most 9. One table has three columns. The other has six. Use the sufficient condition at the bottom of page 184.
+Imagine two tables. Each has two rows, and each row has sum of absolute values at most 9. One table has three columns. The other has six. Use the sufficient condition at the bottom of page 186.
 
 ![Two rows and three columns require B greater than 100 by the coarse test. With six columns the same test only requires the fourth power of B to exceed 100.](figures/extrachoices.svg)
 
@@ -186,7 +186,7 @@ labels. Compare that with (B + 1)^10 trial lists.
 
 The number of trials exceeds 221 followed by 21 zeros. The label bound is less than 218 followed by 21 zeros. A collision is certain. We have proved a height bound of 215 without using the arrangement of the dots.
 
-On page 179 a single line gave us height 2. The count would also work for other tables with the same row sizes. The line took advantage of exactly where our six dots sit.
+On page 181 a single line gave us height 2. The count would also work for other tables with the same row sizes. The line took advantage of exactly where our six dots sit.
 
 ## Can we actually find the weights?
 
@@ -212,7 +212,7 @@ A pattern in the dots might suggest a promising line. A computer might propose a
 
 We will rule out height 1 by hand. This proof must include every cubic of degree at most three, even one we would never think to guess.
 
-Suppose P has coefficients in {−1, 0, 1} and vanishes at all six points. Put y = x² and call the resulting polynomial R(x). The ten columns turn into powers of x. Group them as on page 114.
+Suppose P has coefficients in {−1, 0, 1} and vanishes at all six points. Put y = x² and call the resulting polynomial R(x). The ten columns turn into powers of x. Group them as on page 116.
 
 ![The ten monomials become powers zero through six after substitution. Two terms each can contribute to powers two, three and four.](figures/powercollect.svg)
 
@@ -220,7 +220,7 @@ Look at x³. It can come from xy or from x³ itself. Its collected coefficient h
 
 ### Five roots return
 
-R vanishes at −2, −1, 0, 1 and 2. Factoring out each root as on page 131 gives a common product
+R vanishes at −2, −1, 0, 1 and 2. Factoring out each root as on page 133 gives a common product
 
 > T(x) = x(x² − 1)(x² − 4) = x⁵ − 5x³ + 4x.
 
@@ -250,7 +250,7 @@ We still have to use the sixth point.
 
 ## The last dot decides
 
-Look back at the groups on page 188. Since R is identically zero, each group of coefficients sums to zero. Every term alone in its group disappears. Each pair must have opposite weights.
+Look back at the groups on page 190. Since R is identically zero, each group of coefficients sums to zero. Every term alone in its group disappears. Each pair must have opposite weights.
 
 ![The paired differences are x squared minus y, x cubed minus xy, and x squared y minus y squared. Each has the same factor x squared minus y.](figures/threepairs.svg)
 
@@ -266,7 +266,7 @@ Now 3a + c = 0 forces a = 0 and then c = 0. Only the zero polynomial remains.
 
 ### The optimum
 
-No nonzero answer has height 1. Page 179 gave an answer of height 2. The minimum is exactly 2.
+No nonzero answer has height 1. Page 181 gave an answer of height 2. The minimum is exactly 2.
 
 We found a line by guessing. We proved optimality by showing that every better answer would have to contain a line of an impossible kind.
 
@@ -298,7 +298,7 @@ For the row (1, 1) and B = 1, count the binary trial lists and possible readings
 
 ### 3   The denominator matters
 
-For the point (2/3, 1/6), clear the quadratic evaluation row using the method of page 191. Find a linear polynomial that vanishes there with integer coefficients of height 4 or less. Can you find one of height 2?
+For the point (2/3, 1/6), clear the quadratic evaluation row using the method of page 193. Find a linear polynomial that vanishes there with integer coefficients of height 4 or less. Can you find one of height 2?
 
 ### 4   Shift the last point
 
@@ -340,7 +340,7 @@ Ten entries each contribute at most 9 to the squared length. The total is at mos
 
 ### Further reading
 
-[14] “An Outline of the Thue-Siegel Theorem,” section 4.3.2. Compare the pigeonhole argument for small coefficients with the counting proof on page 184.
+[14] “An Outline of the Thue-Siegel Theorem,” section 4.3.2. Compare the pigeonhole argument for small coefficients with the counting proof on page 186.
 
 ### A question to carry forward
 

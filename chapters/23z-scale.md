@@ -6,7 +6,7 @@ Set four lamps to brightness 3. Take the four Fourier readings from Chapter 23. 
 
 > (3, 3, 3, 3)   becomes   (12, 0, 0, 0).
 
-Now put two instructions side by side. Page 402 tells us to divide the readings by √4. Page 408 asks us to divide the total by 4. Which answer should we keep?
+Now put two instructions side by side. Page 404 tells us to divide the readings by √4. Page 410 asks us to divide the total by 4. Which answer should we keep?
 
 ![Four lamps at brightness three give a total of twelve. Dividing by two gives six and dividing by four gives three.](figures/chooser23.svg)
 
@@ -58,7 +58,7 @@ Now we can see the connection. Cancellation among arrows in the plane proves ort
 
 ## How much freedom is left?
 
-For N lamps let U be the unscaled Fourier table from page 401. Each column has squared length N. Comparing distinct columns gives zero. Together these statements say
+For N lamps let U be the unscaled Fourier table from page 403. Each column has squared length N. Comparing distinct columns gives zero. Together these statements say
 
 > U*U = NI.
 
@@ -72,7 +72,7 @@ If N is greater than one and we write c as N raised to a real exponent, that exp
 
 ### Does recovery alone force that choice?
 
-No. We already recovered the lamps on page 393 with the full unscaled readings. The inverse supplied the entire factor 1/N.
+No. We already recovered the lamps on page 395 with the full unscaled readings. The inverse supplied the entire factor 1/N.
 
 We could also divide all the forward readings by N. Then the reverse sum would need no division at all. Or divide by √N on each trip. The two divisors must multiply to N.
 

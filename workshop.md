@@ -14,7 +14,7 @@ Set the first dial to 1. With rows labeled by b and columns by c, the bright cel
 
 One term is a product f(a)g(b)h(c). Each function sees just one dial and returns a complex number. We can choose the functions freely and add terms. The answer must agree exactly with the light on all 27 settings. The cost is the number of terms.
 
-This is the tensor rank question from page 92, now allowing complex entries. We count products of lists.
+This is the tensor rank question from page 94, now allowing complex entries. We count products of lists.
 
 ### Start with a price you can defend
 
@@ -24,7 +24,7 @@ Can you do better? Before turning the page, write down an upper bound and a lowe
 
 ## Make a cheaper recipe
 
-Look at the test a + b − c. We want 1 on multiples of three and 0 on the other integers. Page 319 gives a three-arrow average that does exactly that.
+Look at the test a + b − c. We want 1 on multiples of three and 0 on the other integers. Page 321 gives a three-arrow average that does exactly that.
 
 Let w = E(1/3). Then w³ = 1 and 1 + w + w² = 0. For n = a + b − c the light is
 
@@ -42,7 +42,7 @@ Now each parenthesized list sees only its own dial. The j = 0 term is constant, 
 
 ### What is still missing?
 
-We used the symmetry of the problem. A cheaper recipe might use lists with no visible symmetry at all. To rule out cost two, we need a measurement that works on every allowed recipe. Return to the flattening on page 48.
+We used the symmetry of the problem. A cheaper recipe might use lists with no visible symmetry at all. To rule out cost two, we need a measurement that works on every allowed recipe. Return to the flattening on page 50.
 
 ## Rule out every cheaper recipe
 
@@ -56,7 +56,7 @@ Indeed, when b = 0 the light is on precisely when a = c. The three columns are i
 
 For fixed b and c, the column supplied by f(a)g(b)h(c) is a multiple of the same list (f(0), f(1), f(2)). The multiplier is g(b)h(c).
 
-If there were two terms, every column would lie in the span of two lists. That contradicts the three independent columns we found. Together with page 445 this proves the exact cost is three.
+If there were two terms, every column would lie in the span of two lists. That contradicts the three independent columns we found. Together with page 447 this proves the exact cost is three.
 
 ### State the scope of the answer
 
@@ -72,7 +72,7 @@ If we put a alone on the row side, we see only three distinct rows. Adding 3 to 
 
 Put b alone on the row side instead. Keep the columns with a = 0, in order of c. The resulting six columns form the identity matrix. The price is at least six.
 
-The six-arrow average from page 319 works with n = 2a + b − c. Use w = E(1/6) and j from 0 through 5. Each term splits into the three factors
+The six-arrow average from page 321 works with n = 2a + b − c. Use w = E(1/6) and j from 0 through 5. Each term splits into the three factors
 
 > (w^(2ja)/6) × w^(jb) × w^(−jc).
 
@@ -98,7 +98,7 @@ To see why, the original condition says 6 divides twice the difference a + b −
 
 ### Extend the smaller recipe
 
-Use the three terms from page 445. On the first two dials repeat each list twice, so the settings 3, 4 and 5 act just like 0, 1 and 2. On the third dial place the old entries at positions 0, 2 and 4. Fill positions 1, 3 and 5 with zeros.
+Use the three terms from page 447. On the first two dials repeat each list twice, so the settings 3, 4 and 5 act just like 0, 1 and 2. On the third dial place the old entries at positions 0, 2 and 4. Fill positions 1, 3 and 5 with zeros.
 
 This is a legal three-term recipe. It gives zero at every impossible output. To prove optimality, fix b = 0 and compare a = 0, 1, 2 against c = 0, 2, 4. The resulting identity matrix has rank three.
 

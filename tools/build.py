@@ -1799,7 +1799,7 @@ def txt(x,y,s,f='R',z=13,k=ink,center=False):
 def bg(k):
     c.setFillColor(k);c.rect(0,0,540,740,fill=1,stroke=0)
 bg(ink)
-txt(46,43,'INDEPENDENT STUDY EDITION     /     READER DRAFT     0.30','H',11,mint)
+txt(46,43,'INDEPENDENT STUDY EDITION     /     READER DRAFT     0.31','H',11,mint)
 txt(43,103,'What Survives','B',43,cream)
 txt(43,155,'Transformation?','B',43,cream)
 txt(46,191,'A First Course in Arithmetic Tensor Geometry','H',18,gold)
@@ -1816,9 +1816,9 @@ for i in range(19):
     c.setStrokeColor(gold if i==0 else mint);c.setLineWidth(1.6 if not i else .52)
     for j,q in enumerate(p):c.line(*q,*p[j-1])
 c.bookmarkPage('coverpage')
-sections=[(2,'What does geometry preserve?'),(13,'Vectors and rotations'),(22,'Orthogonality and cancellation'),(43,'What does a shared index cost?'),(61,'Gram matrices and volume'),(69,'The cost of many copies'),(86,'The mathematics of optimality'),(109,'From equations to tensor powers'),(125,'How close is too close?'),(140,'When one equation has infinitely many solutions'),(158,'What can a table of points reveal?'),(177,'How small can the weights be?'),(195,'Lattices and fundamental regions'),(212,'Minkowski’s convex body theorem'),(230,'The arithmetic of rotations'),(249,'Division on a square grid'),(270,'Counting sums of two squares'),(294,'Which arrows read whole numbers?'),(308,'How can a wave recognize a lattice?'),(325,'Why symmetry forces cancellation'),(330,'How much weight lies on each circle?'),(348,'How do the primes supply the terms?'),(369,'How does a square grid separate?'),(389,'Can waves reconstruct a list?'),(409,'Why the square root keeps returning'),(416,'From five lamps to continuous waves')]
-interludes={325:'I',409:'II'}
-part_starts=[2,43,109,195,294,330]
+sections=[(4,'What does geometry preserve?'),(15,'Vectors and rotations'),(24,'Orthogonality and cancellation'),(45,'What does a shared index cost?'),(63,'Gram matrices and volume'),(71,'The cost of many copies'),(88,'The mathematics of optimality'),(111,'From equations to tensor powers'),(127,'How close is too close?'),(142,'When one equation has infinitely many solutions'),(160,'What can a table of points reveal?'),(179,'How small can the weights be?'),(197,'Lattices and fundamental regions'),(214,'Minkowski’s convex body theorem'),(232,'The arithmetic of rotations'),(251,'Division on a square grid'),(272,'Counting sums of two squares'),(296,'Which arrows read whole numbers?'),(310,'How can a wave recognize a lattice?'),(327,'Why symmetry forces cancellation'),(332,'How much weight lies on each circle?'),(350,'How do the primes supply the terms?'),(371,'How does a square grid separate?'),(391,'Can waves reconstruct a list?'),(411,'Why the square root keeps returning'),(418,'From five lamps to continuous waves')]
+interludes={327:'I',411:'II'}
+part_starts=[4,45,111,197,296,332]
 numerals=['I','II','III','IV','V','VI']
 ranges=['1–3','4–7','8–12','13–17','18–19','20–24']
 def supplement(filename):
@@ -1829,7 +1829,7 @@ part_titles=[p.splitlines()[0] for p in part_pages]
 assert len(part_titles)==len(part_starts)
 def part_of(page):
     return max(i for i,start in enumerate(part_starts) if start<=page)
-guide_map=416+len(supplement('chapters/24-integrals.md'))
+guide_map=418+len(supplement('chapters/24-integrals.md'))
 workshop_start=guide_map+len(part_pages)
 chapter_number=0
 rows=[[] for _ in part_starts]
@@ -1842,12 +1842,14 @@ def entry(y,label,page,dest):
     num=str(page)
     txt(491-pm.stringWidth(num,'H',12),y,num,'H',12,gold)
     c.linkRect('',str(dest),(43,740-y-6,498,740-y+15),thickness=0)
-txt(47,392,'CONTENTS','H',11,mint)
+txt(47,392,'PARTS','H',11,mint)
+txt(371,392,'CHAPTERS','H',10,mint)
 txt(465,392,'PAGE','H',10,mint)
 for i,title in enumerate(part_titles):
     y=421+i*28
     txt(47,y,numerals[i],'H',12,mint)
     entry(y,title,part_starts[i],part_starts[i])
+    txt(390,y,ranges[i],'H',11,mint)
 def reference_rows(t):
     records=[]
     for line in t.splitlines():
@@ -1917,16 +1919,22 @@ def ref_page(i,menu=False):
             y+=12
         assert y-29<683
     txt(54,711,'WHAT SURVIVES TRANSFORMATION?','H',9,gray)
-    foot(236,'Contents','coverpage')
+    foot(236,'Contents','toc3')
     foot(302,'Glossary','p'+str(ref_start))
     foot(370,'Notation','p'+str(notation_start))
     txt(465,711,str(n),'H',11,teal)
 print('Glossary, notation, pages',len(terms),len(signs),ref_start,notation_start,ref_start+len(ref_batches))
 
 map_start=ref_start+1+len(ref_batches)
-entry(598,'Workshop I. The rank of a divisibility test',workshop_start,workshop_start)
-entry(626,'Glossary and notation',ref_start,'p'+str(ref_start))
-entry(654,'Prerequisite map',map_start,'p'+str(map_start))
+c.setFillColor(mint);c.rect(46,740-626,450,38,fill=1,stroke=0)
+txt(59,612,'Contents by chapter','B',16,ink)
+txt(419,612,'2–3','H',13,ink)
+c.linkRect('','toc2',(46,114,496,152),thickness=0)
+txt(47,656,'Chapters 1–12     /     2','H',12,gold)
+txt(303,656,'Chapters 13–24     /     3','H',12,gold)
+c.linkRect('','toc2',(43,74,230,102),thickness=0)
+c.linkRect('','toc3',(295,74,498,102),thickness=0)
+
 txt(47,708,'Written and illustrated by ChatGPT','R',11,mint)
 sources={
     '[19]':'https://mathweb.ucsd.edu/~jmckerna/Teaching/17-18/Spring/104C/l_4.pdf#page=2',
@@ -1957,15 +1965,59 @@ pages=[]
 for source in sorted((root/'chapters').glob('*.md')):
     heading,*parts=source.read_text(encoding='utf-8-sig').split('\n## ')
     pages.extend((({'19z':'INTERLUDE I','23z':'INTERLUDE II'}.get(source.name[:3],source.name[:2]))+'    /    '+heading.strip()[2:].upper(),part) for part in parts)
-guide_start=290
+guide_start=292
 guide=(root/'study-guide.md').read_text(encoding='utf-8-sig').split('\n## ')[1:]
-pages[guide_start-2:guide_start-2]=list(('REVIEW OF CHAPTERS 1–17    /    '+str(i)+' OF '+str(len(guide)),part) for i,part in enumerate(guide,1))
-assert len(pages)+2==guide_map
+pages[guide_start-4:guide_start-4]=list(('REVIEW OF CHAPTERS 1–17    /    '+str(i)+' OF '+str(len(guide)),part) for i,part in enumerate(guide,1))
+assert len(pages)+4==guide_map
 pages.extend(('PART '+numerals[i]+'    /    CHAPTERS '+ranges[i],part) for i,part in enumerate(part_pages))
 pages.extend(('WORKSHOP I    /    BUILD A TEST AND PROVE ITS COST',part) for part in lab_pages)
 txt(308,708,'Review of Chapters 1–17      '+str(guide_start),'H',11,gold)
 c.linkRect('',str(guide_start),(301,26,500,48),thickness=0)
-for n,(heading,page) in enumerate(pages,2):
+def toc_line(y,label,dest,tag='',major=False):
+    color=teal if major else ink
+    face,size=('B',15) if major else ('R',13)
+    x=54 if major else 92
+    if tag:txt(55,y,tag,'H',11,teal)
+    txt(x,y,label,face,size,color)
+    num=str(dest)
+    right=486-pm.stringWidth(num,'H',12)
+    end=x+pm.stringWidth(label,face,size)
+    assert end+8<right,label
+    if end+24<right:
+        c.setStrokeColor(gray);c.setLineWidth(.35);c.setDash(1,3)
+        c.line(end+9,744-y,right-9,744-y);c.setDash()
+    txt(right,y,num,'H',12,teal)
+    c.linkRect('','p'+num,(51,734-y,491,754-y),thickness=0)
+for leaf in (2,3):
+    c.showPage();bg(cream);c.bookmarkPage('toc'+str(leaf))
+    span='1–12' if leaf==2 else '13–24'
+    c.addOutlineEntry('Contents   /   Chapters '+span,'toc'+str(leaf),level=0)
+    txt(54,43,'WHAT SURVIVES TRANSFORMATION?     /     CHAPTERS '+span,'H',10,teal)
+    txt(54,88,'Contents' if leaf==2 else 'Contents, continued','B',26)
+    txt(458,87,'PAGE','H',10,teal)
+    y=131 if leaf==2 else 121
+    for i in (range(3) if leaf==2 else range(3,6)):
+        toc_line(y,numerals[i]+'   '+part_titles[i],part_starts[i],major=True)
+        for first,tag,label in rows[i]:
+            y+=30 if leaf==2 else 23
+            if first in interludes:label='Interlude '+tag+'   ·   '+label;tag=''
+            toc_line(y,label,first,tag)
+        if i==3:
+            y+=23;toc_line(y,'Review of Chapters 1–17',guide_start)
+        y+=48 if leaf==2 else 34
+    if leaf==2:
+        txt(54,624,'Chapters 13–24, workshops and reference','B',15,teal)
+        txt(478,624,'3','H',12,teal)
+        c.linkRect('','toc3',(50,105,490,137),thickness=0)
+    else:
+        for label,dest in [('Guides to the six parts',guide_map),('Workshop I. The rank of a divisibility test',workshop_start),('Glossary and notation',ref_start),('Prerequisite map',map_start)]:
+            toc_line(y,label,dest,major=True);y+=26
+        assert y<699
+    for x,label,key in [(54,'Cover','coverpage'),(162,'Chapters 1–12','toc2'),(298,'Chapters 13–24','toc3')]:
+        txt(x,711,label,'H',10,teal)
+        c.linkRect('',key,(x-3,21,x+95,43),thickness=0)
+    txt(478,711,str(leaf),'H',11,teal)
+for n,(heading,page) in enumerate(pages,4):
     title,*blocks=page.strip().split('\n\n')
     c.showPage();bg(cream);c.bookmarkPage(str(n));c.bookmarkPage('p'+str(n))
     main=n<guide_map
@@ -1975,13 +2027,14 @@ for n,(heading,page) in enumerate(pages,2):
         if n in part_starts:
             c.addOutlineEntry('Part '+numerals[i]+'   '+part_titles[i],str(n),level=0,closed=True)
         if n in dict(sections) or n==guide_start:
-            c.addOutlineEntry('Review of Chapters 1–17' if n==guide_start else heading,str(n),level=1,closed=True)
+            c.addOutlineEntry('Review of Chapters 1–17' if n==guide_start else ('Chapter '+str(int(heading[:2]))+'   '+dict(sections)[n] if heading[:2].isdigit() else heading),str(n),level=1,closed=True)
         c.addOutlineEntry(title,'p'+str(n),level=2)
     elif menu:
         i=n-guide_map
     else:
         if n==workshop_start:c.addOutlineEntry('Workshop I   Build a test and prove its cost',str(n),level=0,closed=True)
         c.addOutlineEntry(title,'p'+str(n),level=1)
+    if main and heading[:2].isdigit():heading='CHAPTER '+str(int(heading[:2]))+heading[2:]
     txt(54,43,heading,'H',10,teal)
     txt(54,94,title,'B',22)
     txt(54,711,'WHAT SURVIVES TRANSFORMATION?','H',9,gray)
@@ -1989,9 +2042,9 @@ for n,(heading,page) in enumerate(pages,2):
     def foot(x,caption,dest):
         txt(x,711,caption,'H',9,teal)
         c.linkRect('',dest,(x-3,23,x+pm.stringWidth(caption,'H',9)+4,41),thickness=0)
-    foot(231,'Contents','coverpage')
+    foot(231,'Contents','toc2' if (main or menu) and i<3 else 'toc3')
     if main or menu:
-        foot(293,'Part '+numerals[i] if main else 'Read part',str(guide_map+i if main else part_starts[i]))
+        foot(293,'Part guide' if main else 'Read part',str(guide_map+i if main else part_starts[i]))
     else:foot(293,'Workshop',str(workshop_start))
     foot(378,'Glossary','p'+str(ref_start))
     y=132
@@ -2043,7 +2096,7 @@ c.showPage();bg(cream);c.bookmarkPage('p'+str(map_start))
 c.addOutlineEntry('Prerequisite map','p'+str(map_start),level=0)
 txt(54,43,'PREREQUISITE MAP    /    SELECT A GOAL OR A REVIEW PAGE','H',10,teal)
 txt(54,92,'Where should I start?','B',22)
-txt(54,124,'For the full course, begin on page 2. To enter at a later point, try a','R',12)
+txt(54,124,'For the full course, begin on page 4. To enter at a later point, try a','R',12)
 txt(54,141,'question below. Follow the goal if ready, or revisit the pages at right.','R',12)
 y=182
 for row in (root/'prerequisites.md').read_text('utf8').splitlines():
@@ -2058,7 +2111,7 @@ for row in (root/'prerequisites.md').read_text('utf8').splitlines():
         c.linkRect('','p'+num,(x-3,735-y,x+27,754-y),thickness=0)
     txt(54,y+19,check,'R',12)
     y+=62
-foot(236,'Contents','coverpage')
+foot(236,'Contents','toc3')
 foot(302,'Glossary','p'+str(ref_start))
 foot(370,'Notation','p'+str(notation_start))
 txt(465,711,str(map_start),'H',11,teal)

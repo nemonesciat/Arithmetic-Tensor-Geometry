@@ -176,3 +176,7 @@ Pages 2–415 retain their chapter pagination. The cover, PDF outline, footers a
 ## 0.30 — From five lamps to continuous waves
 
 Chapter 24 constructs the Riemann integral by common refinement and upper and lower sums. The mesh estimate justifies the limit for each fixed integer wave. The five-sample recovery theorem requires the stated frequency restriction. The mean-square argument applies to finite mixtures only. Checks cover unequal widths, the roof, cancellation, frequency signs and energy. The review at the transition to dual lattices now names Chapters 1–17 explicitly.
+
+## 0.31 — Chapter navigation
+
+Pages 2–3 list all 24 chapters. Checked chapter destinations, the guide link, shifted internal links and chapter text against 0.30. The artwork is unchanged.

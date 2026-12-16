@@ -2,7 +2,7 @@
 
 ## What did the columns remember?
 
-On page 49 two arrows generated a whole plane. Could we tell that they span a plane if someone erased their coordinates but left us a table of dot products?
+On page 51 two arrows generated a whole plane. Could we tell that they span a plane if someone erased their coordinates but left us a table of dot products?
 
 > u = (1, 0, 1)       v = (0, 1, 1)
 
@@ -38,7 +38,7 @@ Call the lengths of two arrows r and s. Write P for their dot product. Their Gra
 
 > det G = r²s² − P².
 
-Look back at page 6. We have met this expression before. Drop a perpendicular from the tip of the second arrow to the line through the first. For r positive the shadow has length |P|/r. Pythagoras gives the height squared as s² − P²/r².
+Look back at page 8. We have met this expression before. Drop a perpendicular from the tip of the second arrow to the line through the first. For r positive the shadow has length |P|/r. Pythagoras gives the height squared as s² − P²/r².
 
 ![An arrow decomposes into a shadow and height. Squared base times squared height equals the Gram determinant.](figures/gramheight.svg)
 
@@ -70,11 +70,11 @@ A list of columns is dependent if some choice of weights, not all zero, makes th
 
 > rank(X'X) = rank(X)
 
-Keep the words “over the real numbers” in mind. On page 67 we will break this argument with a single prime.
+Keep the words “over the real numbers” in mind. On page 69 we will break this argument with a single prime.
 
 ## A choice of which Gram matrix
 
-Take the ten-digit agreement tensor from page 45. Flatten it into a matrix M with ten rows and a hundred columns. Each row contains one 1. No two rows place that 1 in the same column.
+Take the ten-digit agreement tensor from page 47. Flatten it into a matrix M with ten rows and a hundred columns. Each row contains one 1. No two rows place that 1 in the same column.
 
 ![A three-label miniature with three rows and nine columns. Its row Gram matrix is the three by three identity.](figures/rowgram.svg)
 
@@ -116,7 +116,7 @@ Take a matrix X with just one column, the arrow (1, 2). Its Gram matrix has one 
 
 Reduce every entry modulo 5. The original column still begins with a 1. Its rank is 1. But the Gram matrix is now the one-by-one zero matrix. Its rank is 0.
 
-### Which sentence on page 64 failed?
+### Which sentence on page 66 failed?
 
 Over the reals a sum of squares can vanish only when every summand vanishes. Modulo 5, the square of 2 is 4, which is also −1. It cancels the square of 1. The nonzero vector pairs to zero with itself. Such a vector is called isotropic for this quadratic form.
 
@@ -128,7 +128,7 @@ This example is a reason to check the number system before carrying a geometric 
 
 ### 1   More columns
 
-Append u + v to the two columns on page 61. Predict the new rank, Gram determinant and Gram trace. Which answer requires an actual length calculation?
+Append u + v to the two columns on page 63. Predict the new rank, Gram determinant and Gram trace. Which answer requires an actual length calculation?
 
 ### 2   Same trace, larger area
 
@@ -146,4 +146,4 @@ Modulo 3, can a nonzero pair (a, b) have a² + b² = 0? What if you may use thre
 
 3. A square modulo 3 is 0 or 1. Two such numbers sum to zero modulo 3 only when both vanish. Three ones do sum to zero modulo 3. The vector (1, 1, 1) works.
 
-> Modulo 5, a zero dot product concealed a nonzero arrow. What can rank miss even over the reals? Return to the triangle on page 56. Its cut ranks allowed a price of 6. Can a large batch get close?
+> Modulo 5, a zero dot product concealed a nonzero arrow. What can rank miss even over the reals? Return to the triangle on page 58. Its cut ranks allowed a price of 6. Can a large batch get close?

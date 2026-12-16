@@ -28,7 +28,7 @@ If the first coordinates are a and c, squaring their sum gives a² + 2ac + c². 
 
 ### The choice that changes the question
 
-Add the lines and the mixed terms disappear. We did this with the microphones on page 17. This time subtract the second line from the first. The separate squares disappear instead. The mixed terms combine into four times the dot product.
+Add the lines and the mixed terms disappear. We did this with the microphones on page 19. This time subtract the second line from the first. The separate squares disappear instead. The mixed terms combine into four times the dot product.
 
 > B(u, v) = [Q(u + v) − Q(u − v)] / 4
 
@@ -80,7 +80,7 @@ Divide the dot product by the product of the lengths. The result always lies bet
 
 ### Return to the covered drawing
 
-For the first pair the cosine is 4/8.5, about 0.47. For the second it is 4/√52, about 0.55. Both angles are acute, and the second is smaller. This is the missing information from page 24.
+For the first pair the cosine is 4/8.5, about 0.47. For the second it is 4/√52, about 0.55. Both angles are acute, and the second is smaller. This is the missing information from page 26.
 
 ### Why this works beyond the plane
 
@@ -160,15 +160,15 @@ A norm comes from an inner product exactly when every pair of vectors satisfies 
 
 > Q(u + v) + Q(u − v) = 2Q(u) + 2Q(v).
 
-When it exists, the inner product is unique. The formula on page 23 recovers it. No assumption about a complete space or a finite number of coordinates is needed.
+When it exists, the inner product is unique. The formula on page 25 recovers it. No assumption about a complete space or a finite number of coordinates is needed.
 
 ### One direction is already done
 
-If an inner product gives the lengths, linearity and symmetry give the two expansions on page 23. Add them to get the displayed law. Subtract them to get the unique candidate for B.
+If an inner product gives the lengths, linearity and symmetry give the two expansions on page 25. Add them to get the displayed law. Subtract them to get the unique candidate for B.
 
 ### The surprise
 
-In the other direction there is no dot product to expand. We must make linearity emerge from an equation about lengths alone. Follow the next two pages for the proof, or skip to the ellipse on page 34 for the geometric payoff.
+In the other direction there is no dot product to expand. We must make linearity emerge from an equation about lengths alone. Follow the next two pages for the proof, or skip to the ellipse on page 36 for the geometric payoff.
 
 ## Proof I   The midpoint trick
 
@@ -264,7 +264,7 @@ A complete table of joint probabilities would have three indices, each taking tw
 
 ## A measurement for three lamps
 
-The lamps on page 36 are either 000, 011, 101 or 110. Suppose a second box chooses equally among the other four triples. In this box an odd number of lamps always light up. Can a test tell the boxes apart?
+The lamps on page 38 are either 000, 011, 101 or 110. Suppose a second box chooses equally among the other four triples. In this box an odd number of lamps always light up. Can a test tell the boxes apart?
 
 ![Even and odd triples have opposite products when each zero becomes plus one and each one becomes minus one.](figures/paritytest.svg)
 
@@ -290,7 +290,7 @@ A ruler uses Q(x, y) = x² + 9y². Write its inner product. Find a vector perpen
 
 ### 3   A test that proves too little
 
-For street length, try u = (1, 0) and v = (2, 0). Check the parallelogram law. Explain why your result is consistent with page 29.
+For street length, try u = (1, 0) and v = (2, 0). Check the parallelogram law. Explain why your result is consistent with page 31.
 
 ### 4   Recover the signal
 
@@ -364,11 +364,11 @@ A different argument might supply such a correction or take advantage of extra s
 
 ### Rebuild the proof
 
-Start at page 23. Cover the polarization formula and derive it from the two expansions. Then visit page 30. Which property of an inner product failed for the street ruler? On pages 32 and 33, find the moment when the midpoint rule repairs that failure.
+Start at page 25. Cover the polarization formula and derive it from the two expansions. Then visit page 32. Which property of an inner product failed for the street ruler? On pages 34 and 35, find the moment when the midpoint rule repairs that failure.
 
 ### Follow the geometry
 
-Compare the fourth-power ball on page 27 with the ellipse on page 34. Both have smooth boundaries. Only one comes from an inner product. A good check of your understanding is to explain the difference without using the word “round.”
+Compare the fourth-power ball on page 29 with the ellipse on page 36. Both have smooth boundaries. Only one comes from an inner product. A good check of your understanding is to explain the difference without using the word “round.”
 
 ### From measurements to construction
 
@@ -376,6 +376,6 @@ In the lamp puzzle a test that saw every pair still missed a rule shared by all 
 
 ### Reading note
 
-[1] P. Jordan and J. von Neumann, “On inner products in linear, metric spaces,” Annals of Mathematics, 1935. Pages 31–33 prove the real case. Recovering a complex inner product takes additional measurements.
+[1] P. Jordan and J. von Neumann, “On inner products in linear, metric spaces,” Annals of Mathematics, 1935. Pages 33–35 prove the real case. Recovering a complex inner product takes additional measurements.
 
-Our proof identifies the norms that give an inner product. It leaves open which geometric properties a particular application will actually need. Watch for the midpoint calculation on page 76.
+Our proof identifies the norms that give an inner product. It leaves open which geometric properties a particular application will actually need. Watch for the midpoint calculation on page 78.

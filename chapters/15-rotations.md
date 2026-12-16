@@ -2,11 +2,11 @@
 
 ## The arrow we already had
 
-On page 222 we found a lattice point (−3, 2) of squared length 13. Look back at the answer to a different problem on page 11. There we drew two arrows to make a square of area 13.
+On page 224 we found a lattice point (−3, 2) of squared length 13. Look back at the answer to a different problem on page 13. There we drew two arrows to make a square of area 13.
 
 > u = (2, 3)       v = (−3, 2).
 
-One of them is our point. Does the other belong to the same lattice? The membership test from page 221 is that the first coordinate minus five times the second must be divisible by 13.
+One of them is our point. Does the other belong to the same lattice? The membership test from page 223 is that the first coordinate minus five times the second must be divisible by 13.
 
 ![The arrows (2,3) and (−3,2) form adjacent sides of a square. Its opposite corner is (−1,5).](figures/oldsquare.svg)
 
@@ -32,7 +32,7 @@ The other direction is already settled. Both u and v pass the membership test, a
 
 So the two systems reach exactly the same dots. Since u and v are perpendicular and nonzero, their addresses are unique. They form a lattice basis.
 
-We have answered the question for 13. Did our luck depend on spotting two convenient arrows on page 11?
+We have answered the question for 13. Did our luck depend on spotting two convenient arrows on page 13?
 
 ## A turn that respects divisibility
 
@@ -40,7 +40,7 @@ Write J for a counterclockwise quarter turn about the origin.
 
 > J(x, y) = (−y, x).
 
-Fix a prime p and an integer r with r² ≡ −1 modulo p. Page 225 supplied r for primes of the form 4k + 1.
+Fix a prime p and an integer r with r² ≡ −1 modulo p. Page 227 supplied r for primes of the form 4k + 1.
 
 Let L consist of the integer points with x ≡ ry modulo p. For the quarter turn to belong to L we need −y ≡ rx. Multiply by r.
 
@@ -58,7 +58,7 @@ Two quarter turns reverse an arrow. Multiplying twice by r reverses a remainder.
 
 Chapter 14 gives us an arrow u = (x, y) in L with x² + y² = p. The previous page gives a second arrow v = Ju = (−y, x) in L.
 
-Put the arrows into the columns of a matrix C. Pair every column with every column, as on page 61.
+Put the arrows into the columns of a matrix C. Pair every column with every column, as on page 63.
 
 ![The matrix C has columns (x,y) and (−y,x). Its Gram matrix has diagonal entries p and off-diagonal entries zero.](figures/gramturn.svg)
 
@@ -72,7 +72,7 @@ We can also read the signed area straight from C. Its determinant is x² + y² =
 
 The integer combinations of these arrows form a lattice inside L. Such a lattice is called a sublattice. Its cell has area p. The original cell has area p as well.
 
-On page 203 we proved that two bases of the same lattice give equal areas. Here we want to reason backward. What extra fact makes that possible?
+On page 205 we proved that two bases of the same lattice give equal areas. Here we want to reason backward. What extra fact makes that possible?
 
 ## Why equal areas are enough here
 
@@ -122,7 +122,7 @@ For p = 13 and u = (2, 3), take w = (7, 4). Its membership reading is 7 − 20 =
 
 ## Equal area, different dots
 
-On page 222 the point (3, 2) had squared length 13 but failed our membership test. There is a second square lattice waiting for it.
+On page 224 the point (3, 2) had squared length 13 but failed our membership test. There is a second square lattice waiting for it.
 
 Replace the rule X ≡ 5Y by X ≡ −5Y modulo 13. The new rule accepts (3, 2), since 3 + 10 = 13. It rejects (−3, 2), since −3 + 10 = 7.
 
@@ -132,9 +132,9 @@ Reflecting the first grid across the vertical axis changes the sign of X. This t
 
 ### What the determinant could not decide
 
-Both square cells have area 13. Neither grid contains the other. The integer address matrix on page 234 was available only because we had checked membership first.
+Both square cells have area 13. Neither grid contains the other. The integer address matrix on page 236 was available only because we had checked membership first.
 
-Now look back at the little matrix on page 3. Which sign of the rule for 5 will its columns obey?
+Now look back at the little matrix on page 5. Which sign of the rule for 5 will its columns obey?
 
 ## The matrix on page three
 
@@ -144,7 +144,7 @@ Read the columns of matrix B from Chapter 1. We will keep its original name on t
 
 For the first column the expression X + 2Y gives 1 + 4 = 5. For the second it gives −2 + 2 = 0. The lattice rule is X ≡ −2Y modulo 5. The choice r = −2 works since its square is 4, one less than 5.
 
-We have met this exact lattice before. On page 195 we called its rule X + 2Y = 5z. On page 201 we found the perpendicular basis (2, −1) and (1, 2).
+We have met this exact lattice before. On page 197 we called its rule X + 2Y = 5z. On page 203 we found the perpendicular basis (2, −1) and (1, 2).
 
 Start instead at (1, 2) and turn it. The result is (−2, 1), the negative of that earlier first arrow. We have simply changed which edge of the same square we start from.
 
@@ -168,9 +168,9 @@ For (a, b) nonzero, divide M by √(a² + b²). The result preserves length and 
 
 ### Which grid survives?
 
-The normalized map sends (1, 0) to (1/√5, 2/√5) in this example. That point is off the integer grid. The unnormalized matrix sends the integer grid onto the lattice of page 237.
+The normalized map sends (1, 0) to (1/√5, 2/√5) in this example. That point is off the integer grid. The unnormalized matrix sends the integer grid onto the lattice of page 239.
 
-A quarter turn J preserves length, the ordinary grid and every lattice on page 232. Other rotations can preserve length while missing both grids.
+A quarter turn J preserves length, the ordinary grid and every lattice on page 234. Other rotations can preserve length while missing both grids.
 
 ## How many shortest arrows?
 
@@ -204,7 +204,7 @@ Could it belong to both? Then p divides 2rY. Our prime is odd and cannot divide 
 
 ### Count the points
 
-The first lattice has exactly four points of squared length p by page 239. Reflecting across the vertical axis changes X to −X, taking those four points to the second lattice and back. The second lattice therefore has exactly four as well. There is no overlap at this length, and the factorization missed no solutions.
+The first lattice has exactly four points of squared length p by page 241. Reflecting across the vertical axis changes X to −X, taking those four points to the second lattice and back. The second lattice therefore has exactly four as well. There is no overlap at this length, and the factorization missed no solutions.
 
 So an odd prime of this kind has exactly eight ordered, signed representations as a sum of two squares. They are the four turns of one arrow and the four turns of its reflection.
 
@@ -212,7 +212,7 @@ If we ignore signs and the order of the coordinates, just one representation rem
 
 ## Eight points on a circle
 
-Take p = 13. Mark every point of squared length 13. Color by the two rules on page 236.
+Take p = 13. Mark every point of squared length 13. Color by the two rules on page 238.
 
 ![The circle of squared radius thirteen has eight integer points. The two sets of four are exchanged by reflection and each is preserved by quarter turns.](figures/eightcircle.svg)
 
@@ -222,11 +222,11 @@ The circle admits every rotation about its center. The colored dots place much s
 
 ### Why we excluded 2
 
-Modulo 2 the signs +1 and −1 give the same remainder. There is only one of our two grids. The equation X² + Y² = 2 has four ordered, signed solutions, with each coordinate equal to 1 or −1. The step where we cancelled a factor of 2 on page 240 would fail here.
+Modulo 2 the signs +1 and −1 give the same remainder. There is only one of our two grids. The equation X² + Y² = 2 has four ordered, signed solutions, with each coordinate equal to 1 or −1. The step where we cancelled a factor of 2 on page 242 would fail here.
 
 ## Put two squares to work
 
-Use the matrix from page 237 and the matrix whose columns are (2, 3) and (−3, 2). Apply the second matrix first and then the first one. Recall that the rightmost factor acts first.
+Use the matrix from page 239 and the matrix whose columns are (2, 3) and (−3, 2). Apply the second matrix first and then the first one. Recall that the rightmost factor acts first.
 
 ![The product of the matrices M(1,2) and M(2,3) is M(−4,7). Their determinants are five, thirteen and sixty-five.](figures/squareproduct.svg)
 
@@ -242,7 +242,7 @@ For two arbitrary input pairs the same multiplication gives
 
 > M(a, b) M(c, d) = M(ac − bd, ad + bc).
 
-Taking determinants recovers the identity on page 238. Whenever two integers are sums of two squares, their product is a sum of two squares too. The matrix product supplies the actual coordinates.
+Taking determinants recovers the identity on page 240. Whenever two integers are sums of two squares, their product is a sum of two squares too. The matrix product supplies the actual coordinates.
 
 But the product 65 has another representation. How might we find it by changing a sign?
 
@@ -256,17 +256,17 @@ Now we have 65 = 4² + 7² = 8² + 1². Neither changing signs nor exchanging co
 
 ### Where did the prime argument break?
 
-Modulo 65 we can take r = 8, since 8² + 1 = 65. Try the pair (4, 7) in the argument of page 240.
+Modulo 65 we can take r = 8, since 8² + 1 = 65. Try the pair (4, 7) in the argument of page 242.
 
 ![The factors 4 minus 56 and 4 plus 56 are minus 52 and 60. One carries a factor 13 and the other carries a factor 5.](figures/splitfactors.svg)
 
 Neither −52 nor 60 is divisible by 65. Their product is divisible by 65 because the two prime factors can go to different places.
 
-The identity of page 240 still holds modulo 65. The inference from a product to one of its factors is the step that required a prime. Changing just that assumption has changed the number of ways to write the answer.
+The identity of page 242 still holds modulo 65. The inference from a product to one of its factors is the step that required a prime. Changing just that assumption has changed the number of ways to write the answer.
 
 ## An arithmetic for arrows
 
-The multiplication rule on page 242 lets us calculate with pairs directly. Add pairs by adding their coordinates. Multiply them using
+The multiplication rule on page 244 lets us calculate with pairs directly. Add pairs by adding their coordinates. Multiply them using
 
 > (a, b) × (c, d) = (ac − bd, ad + bc).
 
@@ -304,7 +304,7 @@ Take z = 2 + 3i. Multiply it by every Gaussian integer m + ni. The coordinate pa
 
 > m(2, 3) + n(−3, 2).
 
-That is exactly the lattice on page 230. An entire lattice has become the set of multiples of a single number.
+That is exactly the lattice on page 232. An entire lattice has become the set of multiples of a single number.
 
 And 13 itself factors as (2 + 3i)(2 − 3i). Each factor has norm 13. Neither can have an inverse among Gaussian integers, because two nonnegative integer norms could multiply to 1 only if both were 1.
 
@@ -342,7 +342,7 @@ Walking gives −(2, 3) + 2(−3, 2) = (−8, 1). The squared length is 64 + 1 =
 
 The arrow (0, 1) is present. Its quarter turn (−1, 0) is missing because the first coordinate must be a multiple of 5. Both arrows have length 1.
 
-The rule here is X ≡ 0 × Y modulo 5. The number r = 0 fails the condition r² ≡ −1. The calculation on page 232 cannot force the rotated point back into this grid.
+The rule here is X ≡ 0 × Y modulo 5. The number r = 0 fails the condition r² ≡ −1. The calculation on page 234 cannot force the rotated point back into this grid.
 
 ### 3   A new prime
 

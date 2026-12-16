@@ -4,11 +4,11 @@
 
 Consider the difference π − e. If two numbers each escape every nonzero polynomial equation with rational coefficients, could their difference still satisfy one?
 
-Try it with a number whose transcendence we proved ourselves. Take L from page 125. Put L in one box and L + 1 in another.
+Try it with a number whose transcendence we proved ourselves. Take L from page 127. Put L in one box and L + 1 in another.
 
 ![Two boxes contain L and L plus one. Subtracting the first from the second leaves one.](figures/twoboxes.svg)
 
-Both numbers are transcendental. To check the second, suppose a nonzero rational polynomial P vanished at L + 1. Then P(t + 1) would vanish at L. Replacing t by t + 1 leaves the leading coefficient and degree unchanged. That would contradict page 134.
+Both numbers are transcendental. To check the second, suppose a nonzero rational polynomial P vanished at L + 1. Then P(t + 1) would vanish at L. Replacing t by t + 1 leaves the leading coefficient and degree unchanged. That would contradict page 136.
 
 Yet the difference is 1. Each number escaped every test on its own. A joint test caught the pair immediately.
 
@@ -16,7 +16,7 @@ Yet the difference is 1. Each number escaped every test on its own. A joint test
 
 Can we make two numbers A and B ourselves and prove that no nonzero polynomial with rational coefficients vanishes at the pair?
 
-We will build them out of the very same digits that gave us L. Then we will prove that A − B is transcendental without examining a single digit of the difference. Keep π − e in mind. We will return to it on page 153.
+We will build them out of the very same digits that gave us L. Then we will prove that A − B is transcendental without examining a single digit of the difference. Keep π − e in mind. We will return to it on page 155.
 
 ## A line full of exceptions
 
@@ -24,7 +24,7 @@ The last exercise of Chapter 9 asked us to take every decimal cut r of L and plo
 
 ![In the unit square, four sample points on the diagonal all give a zero reading for y minus x.](figures/linezeros.svg)
 
-Every one of them gives zero under the test y − x. Our argument on page 131 counted roots. It has no hope of counting the points on this line.
+Every one of them gives zero under the test y − x. Our argument on page 133 counted roots. It has no hope of counting the points on this line.
 
 Would a curved path be safer? Try (r, r²). Now the test y − x² vanishes at every point. Even if the first coordinate is transcendental, choosing the second by a polynomial recipe gives the game away.
 
@@ -60,7 +60,7 @@ From one cut to the next, exactly one coordinate changes. The new point is eithe
 
 ### One old estimate covers both coordinates
 
-The missing digits of A and B together are exactly the missing digits of L. Their contributions are all positive. Page 133 therefore gives
+The missing digits of A and B together are exactly the missing digits of L. Their contributions are all positive. Page 135 therefore gives
 
 > (A − a) + (B − b) < 2/q^(n + 1).
 
@@ -74,7 +74,7 @@ Take the term 3x²y. At a cut write a = p/q and b = s/q, with integer p and s. S
 
 ![In a cube of the arrow (1,x,y), choosing x, x and y gives x squared times y. Replacing a slot by 1 lets us represent lower degrees.](figures/mixedslots.svg)
 
-Recall total degree from page 116. For a monomial we add the exponents. For a nonzero polynomial we take the largest such sum after collecting like terms.
+Recall total degree from page 118. For a monomial we add the exponents. For a nonzero polynomial we take the largest such sum after collecting like terms.
 
 A term of total degree at most d fits into d slots of (1, x, y). Fill spare slots with 1. At a cut we can write this arrow as (q, p, s) divided by q. The d copies supply a common denominator q^d for every entry.
 
@@ -88,7 +88,7 @@ The number of coordinates has grown. The denominator still counts the number of 
 
 Compare A²B with a²b. Keep all the letters between 0 and 1 and let E be the larger of the two errors |A − a| and |B − b|.
 
-Change one letter at a time, just as on page 128.
+Change one letter at a time, just as on page 130.
 
 ![The product AAB changes to aAB, then aaB, then aab. The active letter is highlighted at each step.](figures/mixedwalk.svg)
 
@@ -122,7 +122,7 @@ The last step uses q > 2C and n + 1 at least d + 1. A nonzero reading would have
 
 P vanishes at every sufficiently late cut. That includes both ends of every sufficiently late step.
 
-We have reached the obstacle on page 141. A polynomial can have infinitely many zeros. What can we learn from two of them sitting right next to one another?
+We have reached the obstacle on page 143. A polynomial can have infinitely many zeros. What can we learn from two of them sitting right next to one another?
 
 ## Two zeros on the same horizontal line
 
@@ -132,7 +132,7 @@ Try F(x, y) = x³ − 2xy. On the line y = 1/2 this becomes x³ − x. It vanish
 
 ![On the horizontal line at height one half, the readings at zero and one both vanish. At one half the reading is minus three eighths.](figures/twozeros.svg)
 
-Subtract the readings at two points of equal height. Factor out the step length, just as we factored a difference of cubes on page 131.
+Subtract the readings at two points of equal height. Factor out the step length, just as we factored a difference of cubes on page 133.
 
 > F(w, v) − F(u, v) = (w − u)(w² + wu + u² − 2v).
 
@@ -144,7 +144,7 @@ On our walk, u and w both approach A while v approaches B. In the second factor 
 
 > 3A² − 2B.
 
-The cubic has become a quadratic. Our example F illustrates the calculation. We need to make it work for the unknown polynomial P on page 146 and show why its new reading must vanish.
+The cubic has become a quadratic. Our example F illustrates the calculation. We need to make it work for the unknown polynomial P on page 148 and show why its new reading must vanish.
 
 ## The factor that remains
 
@@ -166,17 +166,17 @@ Write D for the polynomial produced by this rule from P. There are two things le
 
 ## Can we set the two inputs equal?
 
-There is a trap here. We divided by w − u on page 147. If we set w = u before dividing, we would divide by zero.
+There is a trap here. We divided by w − u on page 149. If we set w = u before dividing, we would divide by zero.
 
 Instead, first factor the difference as a polynomial.
 
 > P(w, v) − P(u, v) = (w − u) H(w, u, v).
 
-The expression H is a sum of products like the four on page 148. It has no division left in it. At every sufficiently late horizontal step H(w, u, v) is zero. At the point (A, A, B), the rule on page 148 gives H(A, A, B) = D(A, B).
+The expression H is a sum of products like the four on page 150. It has no division left in it. At every sufficiently late horizontal step H(w, u, v) is zero. At the point (A, A, B), the rule on page 150 gives H(A, A, B) = D(A, B).
 
 ### Use the estimate one more time
 
-Give H its own fixed constant K by the recipe on page 145. Let h be the largest of |w − A|, |u − A| and |v − B|. Comparing the two readings gives
+Give H its own fixed constant K by the recipe on page 147. Let h be the largest of |w − A|, |u − A| and |v − B|. Comparing the two readings gives
 
 > |D(A, B)| ≤ Kh.
 
@@ -212,11 +212,11 @@ Suppose a nonzero rational polynomial R vanishes at A − B. Form the two-variab
 
 It has rational coefficients. Could collecting like terms make every coefficient zero? Set y equal to 0. The result is R(x), which is a nonzero polynomial. So Q must be nonzero too.
 
-But Q(A, B) = R(A − B) = 0. This contradicts page 150. Therefore A − B is transcendental.
+But Q(A, B) = R(A − B) = 0. This contradicts page 152. Therefore A − B is transcendental.
 
 ### Find the weights in the tensor square
 
-Suppose, for example, the proposed equation were t² − 2 = 0. Substituting x − y gives x² − 2xy + y² − 2. In the order from page 116 the test is
+Suppose, for example, the proposed equation were t² − 2 = 0. Substituting x − y gives x² − 2xy + y² − 2. In the order from page 118 the test is
 
 ![Coordinates 1, x, y, x squared, xy and y squared with weights minus 2, zero, zero, one, minus 2 and one.](figures/diffweights.svg)
 
@@ -244,11 +244,11 @@ Our opening question has acquired a new answer. A change of coordinates can pres
 
 ## What about π minus e?
 
-The substitution on page 151 works for any algebraically independent pair. Apply it to the question that opened this chapter.
+The substitution on page 153 works for any algebraically independent pair. Apply it to the question that opened this chapter.
 
 > If π and e are algebraically independent over the rationals, then π − e is transcendental.
 
-Replace A and B on page 151 by π and e. Every step of that page works. The proof of the implication is complete.
+Replace A and B on page 153 by π and e. Every step of that page works. The proof of the implication is complete.
 
 ### Where does the hypothesis come from?
 
@@ -260,7 +260,7 @@ Knowing that each number is transcendental would leave the original question ope
 
 [13] OpenAI, “Schanuel’s conjecture,” December 11, 2026 preprint. The authors state algebraic independence for a list that includes π and e. We record this as a manuscript claim. This chapter does not verify its proof.
 
-Our constructed pair lets us study the consequence of independence with a proof we can check from the beginning. Everything through page 152 stands on its own.
+Our constructed pair lets us study the consequence of independence with a proof we can check from the beginning. Everything through page 154 stands on its own.
 
 ## Workshop • change the walk
 
@@ -270,7 +270,7 @@ Both 2L and L are transcendental. Write a nonzero rational polynomial that catch
 
 ### 2   Practice the smaller test
 
-Take P(x, y) = 4x³y² − 7xy + 9y⁴. Apply the pencil rule from page 148, first to x and then, starting again from P, to y. Which terms survive? What is the total degree of each result?
+Take P(x, y) = 4x³y² − 7xy + 9y⁴. Apply the pencil rule from page 150, first to x and then, starting again from P, to y. Which terms survive? What is the total degree of each result?
 
 ### 3   Does the order matter?
 
@@ -282,15 +282,15 @@ Try the pair (A + B, A − B). Recover A and B from the two outputs. Use your fo
 
 ### 5   A third hand
 
-Deal the ones of L to three numbers in a repeating cycle. Which part of the proof needs a new idea? Give the argument a try before turning to page 157.
+Deal the ones of L to three numbers in a repeating cycle. Which part of the proof needs a new idea? Give the argument a try before turning to page 159.
 
 ## Solutions • follow the terms
 
 ### 1   A difference can survive dependence
 
-The polynomial x − 2y vanishes at (2L, L). Their difference is L, transcendental by page 134. To check that 2L is transcendental, suppose a nonzero polynomial R vanished there. Then R(2t) would vanish at L. Its leading coefficient is multiplied by a power of 2, so it is still nonzero.
+The polynomial x − 2y vanishes at (2L, L). Their difference is L, transcendental by page 136. To check that 2L is transcendental, suppose a nonzero polynomial R vanished there. Then R(2t) would vanish at L. Its leading coefficient is multiplied by a power of 2, so it is still nonzero.
 
-This example works in the opposite direction from page 140. There the difference was rational. Here the difference is transcendental. Both pairs satisfy a linear relation.
+This example works in the opposite direction from page 142. There the difference was rational. Here the difference is transcendental. Both pairs satisfy a linear relation.
 
 ### 2   One variable at a time
 
@@ -322,17 +322,17 @@ If a nonzero polynomial F vanished at the outputs, then F(x + y, x − y) would 
 
 The first output is L itself. We have gone from one transcendental number to a pair of independent numbers with that same sum. The second output is the difference that started our investigation.
 
-Compare the microphone calculation on page 17. Dividing the two outputs by √2 there kept the squared length unchanged. Here we can leave them unscaled and recover both inputs using rational weights.
+Compare the microphone calculation on page 19. Dividing the two outputs by √2 there kept the squared length unchanged. Here we can leave them unscaled and recover both inputs using rational weights.
 
 ## A third hand, and a limit to the trick
 
 ### 5   Three directions
 
-Call the numbers A, B and G. At each cut all three coordinates have denominator q in common. Their errors add up to the tail of L. A term of degree at most d still uses at most d factors. So the denominator and distance bounds on pages 144–146 both survive.
+Call the numbers A, B and G. At each cut all three coordinates have denominator q in common. Their errors add up to the tail of L. A term of degree at most d still uses at most d factors. So the denominator and distance bounds on pages 146–148 both survive.
 
 Suppose a nonzero rational polynomial of smallest total degree vanishes at the triple. It must vanish at every sufficiently late cut. Choose a variable that actually occurs in it. Infinitely many steps change just that variable.
 
-On those steps factor the difference of the readings. The untouched variables stay fixed during each step. The estimate on page 149 lets us replace the two moving inputs by their common limit and all the others by their own limits. The pencil rule gives a nonzero relation of smaller degree. Contradiction.
+On those steps factor the difference of the readings. The untouched variables stay fixed during each step. The estimate on page 151 lets us replace the two moving inputs by their common limit and all the others by their own limits. The pencil rule gives a nonzero relation of smaller degree. Contradiction.
 
 The three numbers are algebraically independent. The same reasoning works for any fixed finite number of hands, provided each gets infinitely many turns.
 
@@ -340,4 +340,4 @@ The three numbers are algebraically independent. The same reasoning works for an
 
 We chose our numbers so the walk would move in exactly the directions we needed. What if someone else chooses the points?
 
-Imagine writing one row of monomials for each point, as we did on page 118. Can the rank of that table tell us whether any polynomial of a given degree escapes detection?
+Imagine writing one row of monomials for each point, as we did on page 120. Can the rank of that table tell us whether any polynomial of a given degree escapes detection?

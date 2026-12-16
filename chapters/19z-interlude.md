@@ -6,7 +6,7 @@ Five identical arrows point from the center of a regular pentagon toward its cor
 
 ![A regular five-arrow star loses its rightward arrow. The other four add to a single leftward arrow.](figures/missing20.svg)
 
-On page 316 the sum of all five was zero. Put the missing arrow back in your imagination. The four survivors must add to its opposite. If the erased arrow was (1, 0), their sum is (−1, 0).
+On page 318 the sum of all five was zero. Put the missing arrow back in your imagination. The four survivors must add to its opposite. If the erased arrow was (1, 0), their sum is (−1, 0).
 
 ### Two ways to lose symmetry
 
@@ -22,7 +22,7 @@ Call the sum of a finite list of arrows S. A linear transformation T respects ad
 
 > TS = S.
 
-Subtract S. Recall that I is the identity matrix, so IS = S. Our geometric question has become an equation of the kind we solved for polynomial weights on page 160.
+Subtract S. Recall that I is the identity matrix, so IS = S. Our geometric question has become an equation of the kind we solved for polynomial weights on page 162.
 
 > (T − I)S = 0.
 
@@ -54,7 +54,7 @@ We have seen this expression before. It is the squared distance from (1, 0) to (
 
 The horizontal coordinate a of a rotated unit arrow is called the cosine of its angle. Since a² + b² = 1, expanding the square gives 2 − 2a. Both formulas measure the same squared distance.
 
-Every nonidentity planar rotation gives a nonzero determinant. Its fixed arrows therefore consist of zero alone. This proves the cancellation on page 316 once more.
+Every nonidentity planar rotation gives a nonzero determinant. Its fixed arrows therefore consist of zero alone. This proves the cancellation on page 318 once more.
 
 ## How close to fixed?
 
@@ -82,7 +82,7 @@ Stop after two arrows and the total is zero. Stop after three and it is 1. Every
 
 ### Find the step that broke
 
-On page 326 we rearranged a finite list. Here we have yet to establish that there is a sum to rearrange. Pairing neighbors takes only the even stopping places into account.
+On page 328 we rearranged a finite list. Here we have yet to establish that there is a sum to rearrange. Pairing neighbors takes only the even stopping places into account.
 
 A useful test for a proposed total is to ask whether all sufficiently late stopping places stay as close to it as we wish. For this list even a tolerance of one quarter is impossible. No number lies within a quarter of both 0 and 1.
 

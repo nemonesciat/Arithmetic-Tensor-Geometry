@@ -24,7 +24,7 @@ For many primes we need the same argument with divisibility in place of parity.
 
 ### The rule behind cancellation
 
-If a prime p divides a product ab and does not divide a, then p divides b. Here is a reminder from page 224. Work modulo p. Since a has an inverse, multiply both sides of ab ≡ 0 by that inverse to get b ≡ 0.
+If a prime p divides a product ab and does not divide a, then p divides b. Here is a reminder from page 226. Work modulo p. Since a has an inverse, multiply both sides of ab ≡ 0 by that inverse to get b ≡ 0.
 
 One can also obtain the inverse directly by the ordinary Euclidean algorithm. Since the greatest common divisor of a and p is 1, reading the divisions backward writes 1 as an integer combination of a and p. The coefficient of a is its inverse modulo p.
 
@@ -48,7 +48,7 @@ An address now gives three exponents. The address (2, 1, 1) means two twos, one 
 
 The new layer is a scaled copy of the old one. If we flatten the two layers into two rows, the second row is five times the first. The matrix has rank one. Yet the number of distinct integers has doubled.
 
-There is no conflict with page 50. Rank counts independent directions in a space of rows. Our present question counts different numerical entries. A single direction can carry many different numbers.
+There is no conflict with page 52. Rank counts independent directions in a space of rows. Our present question counts different numerical entries. A single direction can carry many different numbers.
 
 ### Change the entries again
 
@@ -74,7 +74,7 @@ The entire calculation is the distributive law. Each term in the expanded produc
 
 ### Where the tensor went
 
-Page 41 called the list of all pairwise products a tensor product. Here we have taken three lists and summed all entries of their tensor product. The sum is the product of the three separate sums.
+Page 43 called the list of all pairwise products a tensor product. Here we have taken three lists and summed all entries of their tensor product. The sum is the product of the three separate sums.
 
 The algebra would still work if some numerical entries repeated. Unique factorization is what lets us read the answer as a sum over distinct integers.
 
@@ -84,7 +84,7 @@ Fix a prime p. First allow at most K copies. For convenience call the weight of 
 
 ![The weights of successive powers of two at exponent two are 1, one quarter, one sixteenth, one sixty-fourth and one two-hundred-fifty-sixth.](figures/list21.svg)
 
-Each extra copy multiplies the weight by r. So the sum through K copies is the geometric sum on page 337. Since 0 < r < 1, letting K grow gives a finite total.
+Each extra copy multiplies the weight by r. So the sum through K copies is the geometric sum on page 339. Since 0 < r < 1, letting K grow gives a finite total.
 
 > 1 + r + r² + … = 1/(1 − r).
 
@@ -144,7 +144,7 @@ Subtract the middle quantity from the rightmost. The missing weight in the prime
 
 > 0 ≤ ζ(s) − A(P, s) ≤ ζ(s) − S(P, s).
 
-By page 338 the ordinary series converges. Its tail can be made smaller than any positive tolerance by choosing P large enough. The prime product must then be just as close to ζ(s).
+By page 340 the ordinary series converges. Its tail can be made smaller than any positive tolerance by choosing P large enough. The prime product must then be just as close to ζ(s).
 
 ### Two limits, in order
 
@@ -158,7 +158,7 @@ We can now write the result in its usual compact form. The capital Greek letter 
 
 > ζ(s) = Π 1/(1 − 1/p^s),     s > 1.
 
-To read the right side, take the factors for 2, 3, 5, 7 and so on in increasing order. The product means the limit of these finite products. Page 355 proves that the limit exists and identifies its value.
+To read the right side, take the factors for 2, 3, 5, 7 and so on in increasing order. The product means the limit of these finite products. Page 357 proves that the limit exists and identifies its value.
 
 ### Read it backward
 
@@ -182,7 +182,7 @@ After three primes the product is exactly 25/16. It already includes the weights
 
 ### Give the decimal a guarantee
 
-After five primes we have A(11, 2) = 29645/18432. The next prime is 13. Since 12 adds no new prime, A(12, 2) is the same product. Use P = 12 on page 355 and the telescoping bound on page 335.
+After five primes we have A(11, 2) = 29645/18432. The next prime is 13. Since 12 adds no new prime, A(12, 2) is the same product. Use P = 12 on page 357 and the telescoping bound on page 337.
 
 > A(11, 2) ≤ ζ(2) ≤ A(11, 2) + 1/12.
 
@@ -194,13 +194,13 @@ At the exponent s = 1 each individual factor p/(p − 1) is still a finite numbe
 
 ## The boundary sees infinitely many primes
 
-Set s = 1 for this page and the next. Each prime list still has a geometric ratio 1/p smaller than one. We can multiply any fixed finite number of these list totals just as on page 353.
+Set s = 1 for this page and the next. Each prime list still has a geometric ratio 1/p smaller than one. We can multiply any fixed finite number of these list totals just as on page 355.
 
-The lower bound on page 355 used only the fact that every integer through P appears. That argument survives.
+The lower bound on page 357 used only the fact that every integer through P appears. That argument survives.
 
 > 1 + 1/2 + … + 1/P ≤ A(P, 1).
 
-The harmonic sums grow beyond every ceiling by page 333. The finite prime products must do the same.
+The harmonic sums grow beyond every ceiling by page 335. The finite prime products must do the same.
 
 ### Suppose the primes ran out
 
@@ -228,17 +228,17 @@ Start with 1. Each time we multiply the current number C by 1 − 1/p, we lose C
 
 For any finite stretch of primes beyond B, all losses together are less than 1/2. The remaining product exceeds 1/2. Taking its reciprocal gives a number smaller than 2.
 
-So A(P, 1) would stay below twice A(B, 1) for every P beyond B. Page 358 showed that no such ceiling exists.
+So A(P, 1) would stay below twice A(B, 1) for every P beyond B. Page 360 showed that no such ceiling exists.
 
 The sum of the reciprocals of the primes diverges. This says something about the whole list. It gives no particular distance to the next prime.
 
 ## What changes on the square grid?
 
-Return to real s > 1. On page 340 we wrote Z(s) for the Gaussian series. Its coefficient c(n) counts the dots of squared length n divided by four. The ordinary series had coefficient 1 at every n.
+Return to real s > 1. On page 342 we wrote Z(s) for the Gaussian series. Its coefficient c(n) counts the dots of squared length n divided by four. The ordinary series had coefficient 1 at every n.
 
 ![The coefficients at the powers from exponent zero to four are constant for two, alternating for three and increasing by one for five.](figures/local21.svg)
 
-Take the primes 2, 3 and 5. At 2 every exponent has one choice after dividing out the four units. At 3 an odd exponent is impossible. At 5 the exponent k gives k + 1 choices. These are the three rules from page 280.
+Take the primes 2, 3 and 5. At 2 every exponent has one choice after dividing out the four units. At 3 an odd exponent is impossible. At 5 the exponent k gives k + 1 choices. These are the three rules from page 282.
 
 ### A condition we should check
 
@@ -288,11 +288,11 @@ There are k + 1 pairs with i + j = k. Choose i anywhere from 0 to k. Then j is f
 
 The square 0 ≤ i, j ≤ K fits inside the triangle i + j ≤ 2K in the nonnegative quadrant. The triangle i + j ≤ K fits inside the square. Every entry is positive.
 
-The square totals approach 1/(1 − r)² by the product argument on page 353. The triangle totals have the same limit by containment, just as the disks and squares did on page 343.
+The square totals approach 1/(1 − r)² by the product argument on page 355. The triangle totals have the same limit by containment, just as the disks and squares did on page 345.
 
 ### Put the lists together
 
-Multiply the appropriate factors on page 361 over primes through P. Every coefficient appears correctly by page 360. The product includes every term of Z(s) through P and is bounded above by Z(s). Its missing weight is at most the tail of that convergent series. This proves the Gaussian Euler product.
+Multiply the appropriate factors on page 363 over primes through P. Every coefficient appears correctly by page 362. The product includes every term of Z(s) through P and is bounded above by Z(s). Its missing weight is at most the tail of that convergent series. This proves the Gaussian Euler product.
 
 ## The old votes return
 
@@ -302,7 +302,7 @@ Compare the Gaussian factor at each prime with the ordinary one. Divide the form
 
 For example, when p leaves remainder 3, cancel 1 − r against the same factor in 1 − r² = (1 − r)(1 + r). The result is 1/(1 + r).
 
-Recall the votes χ on page 282. An even number gets 0. An odd number gets 1 or −1 according to its remainder modulo 4. We can write every entry in the last column by one rule.
+Recall the votes χ on page 284. An even number gets 0. An odd number gets 1 or −1 according to its remainder modulo 4. We can write every entry in the last column by one rule.
 
 > ratio at p = 1/(1 − χ(p)r).
 
@@ -342,7 +342,7 @@ Choose a positive integer H, then take K at least H². Every cell with m and d b
 
 Let T be the ordinary zeta tail after H. In columns beyond H the column weights sum to at most T. The absolute row weights sum to at most ζ(s). The strip costs at most Tζ(s). The same holds for rows beyond H. Counting the overlap twice is safe.
 
-Thus 2Tζ(s) bounds the error. We can make it arbitrarily small by increasing H. The product tends to ζ(s)L(s) by page 353, since the signed partial sums stay bounded in magnitude by ζ(s). Hence
+Thus 2Tζ(s) bounds the error. We can make it arbitrarily small by increasing H. The product tends to ζ(s)L(s) by page 355, since the signed partial sums stay bounded in magnitude by ζ(s). Hence
 
 > Z(s) = ζ(s)L(s).
 
@@ -356,11 +356,11 @@ Make a box from the primes 2, 3 and 5 with each exponent allowed to run from 0 t
 
 ### 2   A missing prime
 
-At s = 2 multiply the factors for 2, 3 and 5. Without adding any more factors, use the first missing prime and page 335 to give an upper bound for ζ(2). Explain why you can include 6 in the initial stretch.
+At s = 2 multiply the factors for 2, 3 and 5. Without adding any more factors, use the first missing prime and page 337 to give an upper bound for ζ(2). Explain why you can include 6 in the initial stretch.
 
 ### 3   A sparse list
 
-Suppose someone claims that from some integer j onward, the jth prime is at least 2^j. Show that page 359 rules this out. Does the argument say that the inequality fails at every large index?
+Suppose someone claims that from some integer j onward, the jth prime is at least 2^j. Show that page 361 rules this out. Does the argument say that the inequality fails at every large index?
 
 ### 4   A coefficient two ways
 
@@ -368,7 +368,7 @@ Find c(45) using the prime lists. Then recover it by collecting the cells with m
 
 ### 5   Check the error budget
 
-At s = 2 take H = 100 in the proof on page 365. Use the ceilings on pages 334 and 335 to bound the difference between the two finite totals. How large must K be for that proof to guarantee the bound?
+At s = 2 take H = 100 in the proof on page 367. Use the ceilings on pages 336 and 337 to bound the difference between the two finite totals. How large must K be for that proof to guarantee the bound?
 
 ## Solutions • which terms occur?
 
@@ -384,7 +384,7 @@ The product is (4/3)(9/8)(25/24) = 25/16. Every integer through 6 uses only thes
 
 ### 3   A sparse list
 
-If the claim held from an index J onward, every prime reciprocal from that point would be at most 1/2^j at index j. The geometric tail has a finite sum. Adding the finitely many earlier terms would give a finite sum for all prime reciprocals. This contradicts page 359.
+If the claim held from an index J onward, every prime reciprocal from that point would be at most 1/2^j at index j. The geometric tail has a finite sum. Adding the finitely many earlier terms would give a finite sum for all prime reciprocals. This contradicts page 361.
 
 Thus for every proposed starting index there is a failure at or beyond that index. There are infinitely many failures. The argument alone gives no verdict at a specified large index.
 

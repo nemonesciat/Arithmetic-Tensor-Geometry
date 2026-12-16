@@ -15,7 +15,7 @@ The six current parts are foundations. Workshop I is the first example of the pr
 | --- | --- | --- |
 | 2–42 | Recover a real dot product from squared lengths and use it for projection. | A choice of coordinates can hide the shape of an inner product. |
 | 43–68 | Read a linear measurement from a list of weights. Use a Gram determinant to obtain squared volume. | Cut ranks can miss an obstruction. A real positivity argument can fail modulo a prime. |
-| 69–108 | Combine copies, distinguish the two conversion directions and justify a limiting rate. | A rate need not be achieved by one finite construction. The reported exponent on page 102 is optional. |
+| 69–108 | Combine copies, distinguish the two conversion directions and justify a limiting rate. | A rate need not be achieved by one finite construction. The reported exponent on page 104 is optional. |
 | 109–157 | Encode a polynomial by a dot product, clear denominators and compare bounds. | The examples depend on the chosen numbers. They give no general test for arbitrary constants. |
 | 158–194 | Fix the inputs, solve for weights, then bound their size. | The choice of coefficient field matters. Repeated monomials can give spurious relations. |
 | 195–229 | Use a fundamental cell to count remainders and produce a short vector. | A volume argument gives existence. It need not count all the points. |
@@ -24,39 +24,39 @@ The six current parts are foundations. Workshop I is the first example of the pr
 
 ## Proposed sequence
 
-### 18 · Which arrows read whole numbers? (drafted on pages 294–307)
+### 18 · Which arrows read whole numbers? (drafted on pages 296–309)
 
-Begin with the slanted cell on page 196. A point (x,y) has address ((x+2y)/5,y). Read off the dual basis (1/5,2/5), (0,1). Use the proof on page 293 to show completeness. Derive the inverse transpose from B'D = I. Prove reciprocal covolumes and double duality for full-rank real lattices with the ordinary dot product. Rotate both grids together. Stretch one axis by three and see which dual coordinate shrinks. Finish with an exercise where dividing each basis vector by its squared length fails.
+Begin with the slanted cell on page 198. A point (x,y) has address ((x+2y)/5,y). Read off the dual basis (1/5,2/5), (0,1). Use the proof on page 295 to show completeness. Derive the inverse transpose from B'D = I. Prove reciprocal covolumes and double duality for full-rank real lattices with the ordinary dot product. Rotate both grids together. Stretch one axis by three and see which dual coordinate shrinks. Finish with an exercise where dividing each basis vector by its squared length fails.
 
-### 19 · How can a wave recognize a lattice? (drafted on pages 308–324)
+### 19 · How can a wave recognize a lattice? (drafted on pages 310–326)
 
-Start with turns around a circle and real dot products. A wave returns to the same phase under every lattice translation precisely when its frequency lies in the dual lattice. Demonstrate cancellation first with four quarter turns, then with finite sums of roots of unity. Prove the finite residue filter. Revisit the divisibility test from page 195.
+Start with turns around a circle and real dot products. A wave returns to the same phase under every lattice translation precisely when its frequency lies in the dual lattice. Demonstrate cancellation first with four quarter turns, then with finite sums of roots of unity. Prove the finite residue filter. Revisit the divisibility test from page 197.
 
-### Interlude I · Why symmetry forces cancellation (pages 325–329)
+### Interlude I · Why symmetry forces cancellation (pages 327–331)
 
 Compare rotation with reflection. Use the chord to quantify approximate invariance. Test the limits of the finite argument on an alternating series.
 
-### 20 · How much weight lies on each circle? (pages 330–347)
+### 20 · How much weight lies on each circle? (pages 332–349)
 
-Read off the first ten Gaussian counts. Recover the total on page 286 from circles and from ideal norms. Introduce a variable real exponent and prove convergence for s greater than one by square borders. Compare with the ordinary zeta series.
+Read off the first ten Gaussian counts. Recover the total on page 288 from circles and from ideal norms. Introduce a variable real exponent and prove convergence for s greater than one by square borders. Compare with the ordinary zeta series.
 
-### 21 · How do the primes supply the terms? (pages 348–368)
+### 21 · How do the primes supply the terms? (pages 350–370)
 
 Derive Euler products through finite prime sets. Bound the discarded tail and prove divergence of the prime reciprocals. Recover the Gaussian series from the signed divisor sum and justify the change of order by an explicit error bound.
 
-### 22 · How does a square grid separate? (pages 369–388)
+### 22 · How does a square grid separate? (pages 371–390)
 
 Weight each dot by q raised to its squared length for 0 < q < 1. First factor the sum on a finite square into two identical one-dimensional sums. Bound the tails. Regroup by circles and recover the representation counts. Keep the origin in the theta series and remove it explicitly when returning to zeta. Explain the factor of four again.
 
-### 23 · Can waves reconstruct a list? (pages 389–408)
+### 23 · Can waves reconstruct a list? (pages 391–410)
 
-Use five unknown lamp brightnesses to motivate the finite Fourier transform. Recover one entry by averaging phases before introducing the full inversion formula. Distinguish a finite cyclic list from samples of a continuous function. Check the normalization by testing a constant list and a single lit lamp. Return to the three-position filter on page 388.
+Use five unknown lamp brightnesses to motivate the finite Fourier transform. Recover one entry by averaging phases before introducing the full inversion formula. Distinguish a finite cyclic list from samples of a continuous function. Check the normalization by testing a constant list and a single lit lamp. Return to the three-position filter on page 390.
 
-### Interlude II · Why the square root keeps returning (pages 409–415)
+### Interlude II · Why the square root keeps returning (pages 411–417)
 
 Distinguish cancellation of a sum in the plane from orthogonality of whole columns. Compare length normalization with an average over lamps. Derive the root mean square of the endpoints of all sign walks and distinguish it from any one walk. Use strip widths to introduce weighted sample sums.
 
-### 24 · From five lamps to continuous waves (pages 416–437)
+### 24 · From five lamps to continuous waves (pages 418–439)
 
 Begin with averages and areas for a straight line. Separate the sum of heights from the sum of heights times widths. Develop upper and lower bounds before passing from the finite Fourier table to continuous waves.
 
@@ -66,7 +66,7 @@ Use decreasing rectangles on each tail, then develop the derivative and exponent
 
 ### Later reading · Prime coordinates and the Bohr lift
 
-Return to the finite prime boxes on pages 348–355. Introduce a separate unit-circle variable for each prime in a finite Dirichlet polynomial. Show exactly how one real parameter traces a path through these variables. Distinguish unique prime addresses from Fourier orthogonality. Reserve infinite series and density results until their hypotheses can be proved.
+Return to the finite prime boxes on pages 350–357. Introduce a separate unit-circle variable for each prime in a finite Dirichlet polynomial. Show exactly how one real parameter traces a path through these variables. Distinguish unique prime addresses from Fourier orthogonality. Reserve infinite series and density results until their hypotheses can be proved.
 
 ### Beyond the finite transform
 

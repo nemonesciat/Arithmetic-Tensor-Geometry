@@ -14,7 +14,7 @@ Leave only the middle row visible. Its weights are 1/2, 1 and 1/2. Their sum is 
 
 Was that a coincidence? Try changing the rule. Keep the center at 1, but multiply the weight by one third for each extra unit of squared distance. Find the sum of the middle row first. Then find the sum of the whole picture.
 
-The question from page 368 is already here. Can one line tell us the weight of an entire square?
+The question from page 370 is already here. Can one line tell us the weight of an entire square?
 
 ## The whole picture in one row
 
@@ -60,7 +60,7 @@ Take two moves a and b in the plane. At address (m, n) put the dot ma + nb. Its 
 
 > (ma + nb) · (ma + nb) = Am² + 2Cmn + Bn².
 
-The two copies of C come from pairing the first part with the second in both orders. This is the calculation behind the Gram matrix on page 61.
+The two copies of C come from pairing the first part with the second in both orders. This is the calculation behind the Gram matrix on page 63.
 
 ### If the moves are perpendicular
 
@@ -88,7 +88,7 @@ In the picture a = (1, 0) and b = (1, 1). The squared lengths are 0, 1, 2 and 5.
 
 In general the first product is the weight at a + b, since the weight at zero is 1. Its exponent is A + B + 2C. The other product has exponent A + B.
 
-Different real exponents give different powers of our fixed q. Thus the products agree exactly when C = 0. Page 372 proved that in this case the entire table separates.
+Different real exponents give different powers of our fixed q. Thus the products agree exactly when C = 0. Page 374 proved that in this case the entire table separates.
 
 > For these weights, separation into two lists is equivalent to perpendicular moves.
 
@@ -126,11 +126,11 @@ The Greek letter θ is called theta. This is the theta series of the integer lin
 
 For every positive integer n, the square n² is at least n. Raising a number between zero and one to a higher power makes it smaller. So each weight on the positive half of the line is at most q raised to n.
 
-The geometric list q, q², q³ and so on has sum q/(1 − q) by page 337. Count both halves and restore the origin.
+The geometric list q, q², q³ and so on has sum q/(1 − q) by page 339. Count both halves and restore the origin.
 
 > θ(q) ≤ 1 + 2q/(1 − q).
 
-This ceiling works for every partial sum A(N). Page 332 now guarantees a finite limit. We can use the name θ(q) with confidence.
+This ceiling works for every partial sum A(N). Page 334 now guarantees a finite limit. We can use the name θ(q) with confidence.
 
 ## How much lies beyond the window?
 
@@ -154,7 +154,7 @@ Be careful with the index. When we stop at N the first missing position is M = N
 
 ## Let the square grow
 
-Page 371 gave the total A(N)² for a square of side 2N + 1 dots. The line totals tend to θ(q). Their squares tend to θ(q)². We can see exactly how the error changes.
+Page 373 gave the total A(N)² for a square of side 2N + 1 dots. The line totals tend to θ(q). Their squares tend to θ(q)². We can see exactly how the error changes.
 
 Write T = θ(q) and A = A(N). Subtract the squares.
 
@@ -168,7 +168,7 @@ Suppose the line error is at most ε. Then T ≤ A + ε. Substituting this large
 
 > 0 ≤ T² − A² ≤ ε(2A + ε).
 
-At q = 1/2 and N = 3, page 376 gave A = 545/256 and ε = 1/16384. The square of 49 dots weighs about 4.532242. The missing weight is less than 0.000260.
+At q = 1/2 and N = 3, page 378 gave A = 545/256 and ε = 1/16384. The square of 49 dots weighs about 4.532242. The missing weight is less than 0.000260.
 
 ### What have we saved?
 
@@ -196,7 +196,7 @@ A circle of squared radius n contains r₂(n) integer dots. Each has weight q ra
 
 ![The circles of squared radii one, two, four and five contain four, four, four and eight integer points respectively.](figures/rings22.svg)
 
-A disk through squared radius N² fits inside the ordinary square of bound N. That square fits inside the disk through squared radius 2N². The same containment argument as on page 343 proves equality of the limits.
+A disk through squared radius N² fits inside the ordinary square of bound N. That square fits inside the disk through squared radius 2N². The same containment argument as on page 345 proves equality of the limits.
 
 ### One total, two descriptions
 
@@ -216,7 +216,7 @@ At exponent zero the coefficient is 1. At every positive square it is 2. That is
 
 > 2 + 4 + 4 + 2 = 12.
 
-This recovers the count from page 346 without drawing a single circle.
+This recovers the count from page 348 without drawing a single circle.
 
 ### A finite calculation inside an infinite one
 
@@ -226,7 +226,7 @@ There is a difference between finding a coefficient and calculating a value. We 
 
 ## The coefficients remember the primes
 
-On page 280 we counted representations by factoring n. The theta series gives us another way to read the same numbers. Let us compare the two methods at 45.
+On page 282 we counted representations by factoring n. The theta series gives us another way to read the same numbers. Let us compare the two methods at 45.
 
 ### From the coordinate lists
 
@@ -248,7 +248,7 @@ There is a reason for the word positive here. At the center of the grid the usua
 
 ## The one dot that stays put
 
-Multiply a nonzero Gaussian integer by 1, i, −1 and −i. The four results are distinct. They have the same squared length and generate the same ideal. On page 284 we used this fact to divide the count by four.
+Multiply a nonzero Gaussian integer by 1, i, −1 and −i. The four results are distinct. They have the same squared length and generate the same ideal. On page 286 we used this fact to divide the count by four.
 
 ![Four points related by quarter turns form one orbit. Four turns of the origin all give the same single point.](figures/orbit22.svg)
 
@@ -260,7 +260,7 @@ The coefficient at each positive n is now c(n), the number of nonzero Gaussian i
 
 ### A check at the other end
 
-Let q decrease toward zero. Page 375 traps θ(q) between 1 and 1 + 2q/(1 − q). Both approach 1. The entire line weight settles onto the origin.
+Let q decrease toward zero. Page 377 traps θ(q) between 1 and 1 + 2q/(1 − q). Both approach 1. The entire line weight settles onto the origin.
 
 The expression above therefore tends to zero, exactly as it should once we have removed that point.
 
@@ -298,7 +298,7 @@ A change in the width of a curve has become a change in the spacing of a lattice
 
 ## A wave sorts the bell
 
-On page 307 a half turn per step produced the alternating signs 1, −1, 1, −1 and so on. Start at the origin and extend that sign pattern in both directions.
+On page 309 a half turn per step produced the alternating signs 1, −1, 1, −1 and so on. Start at the origin and extend that sign pattern in both directions.
 
 ![At integer positions from minus three through three the Gaussian weights are multiplied by alternating signs. The even positions retain their weight and the odd positions reverse sign.](figures/signbell22.svg)
 
@@ -322,7 +322,7 @@ Take the moves (1, 0) and (0, 2). Use the addresses −1, 0, 1 in each direction
 
 ### 2   Four entries
 
-Repeat the determinant test from page 373 for a = (2, 1) and b = (−1, 2). Then replace b by a + b. Does the new table separate? Did the set of reachable dots change?
+Repeat the determinant test from page 375 for a = (2, 1) and b = (−1, 2). Then replace b by a + b. Does the new table separate? Did the set of reachable dots change?
 
 ### 3   A coefficient without a circle
 
@@ -330,7 +330,7 @@ Find the coefficient of q⁶⁵ in θ(q)² by listing ordered pairs of squares. 
 
 ### 4   A guaranteed window
 
-At q = 1/2 use the bound on page 376 to find the smallest positive integer M for which that bound is less than one millionth. How many positions on the line must you keep?
+At q = 1/2 use the bound on page 378 to find the smallest positive integer M for which that bound is less than one millionth. How many positions on the line must you keep?
 
 ### 5   A filter for three
 
@@ -362,7 +362,7 @@ Both 5 and 13 split, and 65 = 5 × 13. The prime rule gives 4 × 2 × 2 = 16.
 
 At q = 1/2 the bound becomes 4 divided by 2 raised to M². At M = 4 this is 1/16384, too large. At M = 5 it is 1/8388608, less than one millionth. Since the bound decreases with M, the first choice that works is 5.
 
-We keep positions −4 through 4, nine in all. The bound concerns the line sum. For the square we would still have to use page 377.
+We keep positions −4 through 4, nine in all. The bound concerns the line sum. For the square we would still have to use page 379.
 
 ### 5   A filter for three
 

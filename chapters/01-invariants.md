@@ -42,7 +42,7 @@ For arrows u = (a, b) and v = (c, d), the signed area is called the determinant.
 
 ### Why subtract?
 
-Suppose u points horizontally to the right. Then b is zero. Base times signed height gives ad. If u points straight up instead, a positive horizontal step c takes you clockwise. That contribution is −bc. Page 6 checks the full area formula using the Pythagorean theorem and projection.
+Suppose u points horizontally to the right. Then b is zero. Base times signed height gives ad. If u points straight up instead, a positive horizontal step c takes you clockwise. That contribution is −bc. Page 8 checks the full area formula using the Pythagorean theorem and projection.
 
 ![Signed area computations for the two frames](figures/signs.svg)
 
@@ -74,7 +74,7 @@ A quarter turn sends u to (−b, a). This perpendicular step contributes −ab +
 
 > area² = r²s² − P²
 
-We can check the determinant formula from page 4 without trusting the drawing. Substitute r² = a² + b² and s² = c² + d². Expand the product and subtract the square of ac + bd.
+We can check the determinant formula from page 6 without trusting the drawing. Substitute r² = a² + b² and s² = c² + d². Expand the product and subtract the square of ac + bd.
 
 > (a² + b²)(c² + d²) − (ac + bd)² = (ad − bc)²
 
@@ -86,7 +86,7 @@ We now know that a tilt costs area. What does unequal length cost? Write S = r²
 
 > (S/2)² − ((r² − s²)/2)² = r²s²
 
-Replace the right side by D² + P² from page 6 and rearrange. This is the whole argument in one line.
+Replace the right side by D² + P² from page 8 and rearrange. This is the whole argument in one line.
 
 > (S/2)² = D² + P² + ((r² − s²)/2)²
 
@@ -110,7 +110,7 @@ In A the sum u + v = (3, 3) becomes (0, 0) modulo 3. The two arrows are now oppo
 
 Two columns are dependent if one is a multiple of the other, including a zero column. For u = (a, b) and v = (c, d), try multiplying u by c/a when a is nonzero modulo a prime p. This matches v exactly when bc = ad. If a is zero, use b or observe that u is zero. Thus dependence modulo a prime means the determinant vanishes there.
 
-Division here means solving a multiplication puzzle. Modulo 5, dividing 1 by 2 gives 3 because 2 × 3 leaves remainder 1. Every nonzero remainder has an inverse modulo a prime. Page 224 proves this.
+Division here means solving a multiplication puzzle. Modulo 5, dividing 1 by 2 gives 3 because 2 × 3 leaves remainder 1. Every nonzero remainder has an inverse modulo a prime. Page 226 proves this.
 
 Our ceiling now has arithmetic force. A nonzero integer determinant of size at most 5 cannot be divisible by a prime greater than 5. Length still limits the possible primes.
 
@@ -178,7 +178,7 @@ We measured a whole array, then compared its layers. The second test depends on 
 
 ## A first tensor experiment
 
-Keep both frames from page 3. Put each matrix on a transparent sheet. Choose a row, a column and a sheet to find an entry. This is a tensor with three indices. The two layers share the same grid.
+Keep both frames from page 5. Put each matrix on a transparent sheet. Choose a row, a column and a sheet to find an entry. This is a tensor with three indices. The two layers share the same grid.
 
 ### Rotate the pair at each position
 

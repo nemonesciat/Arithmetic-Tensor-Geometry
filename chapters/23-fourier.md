@@ -18,7 +18,7 @@ We get four more readings. None of them switches off a lamp. Can we recover the 
 
 ## Five instructions for the hands
 
-Recall the notation on page 309. The unit arrow E(t) starts on the right and turns counterclockwise through t full turns. Negative t means clockwise. A whole turn leaves the arrow unchanged.
+Recall the notation on page 311. The unit arrow E(t) starts on the right and turns counterclockwise through t full turns. Negative t means clockwise. A whole turn leaves the arrow unchanged.
 
 Choose a step number k. Start lamp 0 pointing right. Moving from each lamp to the next, advance by k fifths of a turn. Lamp j therefore points along E(jk/5).
 
@@ -64,13 +64,13 @@ In column 0 all five arrows point right. Together they give five copies of b(0).
 
 Averaging the five instructions has created a new instruction. It keeps lamp 0 at full strength and gives every other lamp weight zero. The device never had to look at lamp 0 by itself.
 
-The calculation suggests b(0) = 4. We will check what rounding could have changed on page 396. First we need a way to keep a different column.
+The calculation suggests b(0) = 4. We will check what rounding could have changed on page 398. First we need a way to keep a different column.
 
 ## Make lamp 2 stand still
 
 To isolate lamp 2, turn each reported arrow backward by the very angle assigned to lamp 2 in that row. For row k the correction is −2k/5 turns.
 
-We have only the row sum. Is that enough? Yes. A rotation of the sum gives the sum of the rotated arrows, as on page 316.
+We have only the row sum. Is that enough? Yes. A rotation of the sum gives the sum of the rotated arrows, as on page 318.
 
 ![After correcting each row, the third column points right throughout and each other column visits all five directions.](figures/align23.svg)
 
@@ -88,7 +88,7 @@ Try the correction for row 3. Turning backward through six fifths lands in the s
 
 ## Try the arithmetic by hand
 
-A turn through t turns sends the rightward unit arrow to some point (a, b) on the unit circle. Recall page 327. The same turn sends the upward unit arrow to (−b, a). So an arrow (x, y) lands at
+A turn through t turns sends the rightward unit arrow to some point (a, b) on the unit circle. Recall page 329. The same turn sends the upward unit arrow to (−b, a). So an arrow (x, y) lands at
 
 > (ax − by, bx + ay).
 
@@ -96,7 +96,7 @@ For lamp 2 the corrections for steps 1 and 2 are −2/5 and −4/5 turns. Here a
 
 ![Correction unit arrows for steps one and two have coordinates about (minus 0.809017, minus 0.587785) and (0.309017, 0.951057).](figures/turn23.svg)
 
-For step 1 take x = 2.500 and y = 0.812 from page 391. The new horizontal entry is approximately
+For step 1 take x = 2.500 and y = 0.812 from page 393. The new horizontal entry is approximately
 
 > (−0.809017)(2.500) − (−0.587785)(0.812) ≈ −1.545.
 
@@ -108,7 +108,7 @@ The displayed arithmetic points to brightness 3. The full precision calculation 
 
 ## Lift the screen
 
-Use the same correction for each target lamp. The table gives the horizontal parts of the corrected readings at steps 1 and 2. The last column uses the printed measurements on page 391 with the rotations evaluated before rounding.
+Use the same correction for each target lamp. The table gives the horizontal parts of the corrected readings at steps 1 and 2. The last column uses the printed measurements on page 393 with the rotations evaluated before rounding.
 
 ![Five rows give the recovered brightness estimates 4, 0.999876, 2.999947, 0.000053 and 2.000124.](figures/recover23.svg)
 
@@ -124,7 +124,7 @@ What if the settings could take any real value between 0 and 4? A very dim lamp 
 
 ## How much could rounding hide?
 
-Each coordinate error on page 391 has magnitude at most 0.0005. By the Pythagorean theorem the length of the error arrow is at most √2 times 0.0005, less than 0.001.
+Each coordinate error on page 393 has magnitude at most 0.0005. By the Pythagorean theorem the length of the error arrow is at most √2 times 0.0005, less than 0.001.
 
 ![An error square with coordinate bounds of one half of a thousandth sits inside a circle of radius one thousandth.](figures/error23.svg)
 
@@ -132,11 +132,11 @@ Each correction rotates the error arrow along with its reading. Its length stays
 
 ### Now use the promise
 
-The estimates on page 395 are printed to six decimal places. Even allowing another 0.000001 for that display, each estimate is safely within half a unit of its true setting. Only one integer is possible in each case.
+The estimates on page 397 are printed to six decimal places. Even allowing another 0.000001 for that display, each estimate is safely within half a unit of its true setting. Only one integer is possible in each case.
 
 This certifies all five settings, including the zero. Here the rotation invariance of Euclidean length does a different job from the cancellation argument. It controls what happens when the data are imperfect.
 
-The bound concerns the measured inputs and the final display. We used the full rotations for that calculation. The shorter arithmetic on page 394 was a hand check.
+The bound concerns the measured inputs and the final display. We used the full rotations for that calculation. The shorter arithmetic on page 396 was a hand check.
 
 ## Give the procedure a name
 
@@ -174,11 +174,11 @@ Let r = E((j − m)/N). Across the rows the multipliers are
 
 After N steps the turn count is j − m, a whole number. Thus r^N = 1. And r cannot equal 1 because j − m is a nonzero integer strictly between −N and N.
 
-Page 319 showed that the sum of these powers is zero. This proof allows repeated directions. For example with N = 6 and j − m = 2, the hands go twice around a triangle.
+Page 321 showed that the sum of these powers is zero. This proof allows repeated directions. For example with N = 6 and j − m = 2, the hands go twice around a triangle.
 
 ### Put the contributions back together
 
-The sums are finite. We can collect contributions lamp by lamp in any order. All unwanted lamps give zero and the target survives. This proves the inversion formula on page 397 for every positive N.
+The sums are finite. We can collect contributions lamp by lamp in any order. All unwanted lamps give zero and the target survives. This proves the inversion formula on page 399 for every positive N.
 
 Nothing in the calculation required integer brightnesses. Exact readings even recover complex entries, interpreted as arrows that we rotate before adding.
 
@@ -204,7 +204,7 @@ This is why the measuring device behind our screen reported two coordinates. In 
 
 ## A dot product for arrows
 
-On page 398 we reversed the turns in one column. Why?
+On page 400 we reversed the turns in one column. Why?
 
 To conjugate a + bi, reflect its arrow across the horizontal axis. This gives a − bi. For a unit arrow it reverses the turn.
 
@@ -220,17 +220,17 @@ To compare two lists of complex entries, conjugate each entry of the first list,
 
 Compare a list with itself and the result is the sum of its squared lengths. For real lists conjugation changes nothing, so we recover the ordinary dot product.
 
-Try comparing two columns on page 390.
+Try comparing two columns on page 392.
 
 ## The Gram matrix returns
 
 Let U be the square table of unit arrows. Its entry in row k and column j is E(jk/N). Multiplying U by the brightness column gives the readings.
 
-Write U* for the conjugate transpose. Swap rows with columns and conjugate every entry. Here the star belongs to a matrix. On page 298 the star on a lattice meant its dual.
+Write U* for the conjugate transpose. Swap rows with columns and conjugate every entry. Here the star belongs to a matrix. On page 300 the star on a lattice meant its dual.
 
 ![For five lamps the complex Gram matrix has five on the diagonal and zero in every other entry.](figures/gram23.svg)
 
-The entry of U*U in row m and column j compares columns m and j. This is exactly the sum of corrected turns on page 398 before dividing by N. The answer is N if m = j and zero otherwise.
+The entry of U*U in row m and column j compares columns m and j. This is exactly the sum of corrected turns on page 400 before dividing by N. The answer is N if m = j and zero otherwise.
 
 > U*U = NI.
 
@@ -266,9 +266,9 @@ The mean brightness is 10/5 = 2. Subtract it from each setting. The remaining li
 
 ![The original list separates into the constant list of twos and deviations two, minus one, one, minus two and zero.](figures/mean23.svg)
 
-The constant list contributes only to step zero, by page 399. The deviations contribute nothing to step zero because they sum to zero. The four other readings therefore come entirely from the deviations.
+The constant list contributes only to step zero, by page 401. The deviations contribute nothing to step zero because they sum to zero. The four other readings therefore come entirely from the deviations.
 
-Their combined squared length is 5 × 10 = 50. The arithmetic agrees with the 150 − 100 left over on page 402.
+Their combined squared length is 5 × 10 = 50. The arithmetic agrees with the 150 − 100 left over on page 404.
 
 ### Why the split is exact
 
@@ -286,7 +286,7 @@ Call the original rows A and B. First form A + B and A − B entry by entry. Now
 
 ### Undo the experiment
 
-Recover the two short lists using page 398 with N = 3. Add those lists and divide by two to get A. Subtract the second from the first and divide by two to get B. Try it on the middle column.
+Recover the two short lists using page 400 with N = 3. Add those lists and divide by two to get A. Subtract the second from the first and divide by two to get B. Try it on the middle column.
 
 ### A tensor product of measurements
 
@@ -306,7 +306,7 @@ At j/5 the turn counts differ by j. Every sampled arrow agrees. But at x = 1/10 
 
 ### What did the inverse recover?
 
-It recovered the complete list we supplied. Many continuous signals can give that same list. Page 311 called this ambiguity aliasing.
+It recovered the complete list we supplied. Many continuous signals can give that same list. Page 313 called this ambiguity aliasing.
 
 We can see the same effect inside the transform. Replacing the step k by k + N adds j whole turns at lamp j. It gives exactly the same instruction. Our N positions have only N distinct whole-number steps, however large a step we try.
 
@@ -324,7 +324,7 @@ On an eight-lamp ring we want position 1. Follow the contribution from position 
 
 ### 3   Return to the bell
 
-On page 388 we used three arrows to select multiples of three. Call the total weights of the three remainder classes A, B and C in the order 0, 1, 2. Apply the three-position transform to (A, B, C). Which average of the three readings recovers A? Express A as a theta value.
+On page 390 we used three arrows to select multiples of three. Call the total weights of the three remainder classes A, B and C in the order 0, 1, 2. Apply the three-position transform to (A, B, C). Which average of the three readings recovers A? Express A as a theta value.
 
 ### 4   A shifted pattern
 

@@ -30,7 +30,7 @@ An order for three cannot buy one and a half pairs. But if the order is huge, a 
 
 One rule survives every one of these fluctuations. If the printer has a cheapest plan for m booklets and another for n, we can put the two orders together. The cheapest plan for m + n cannot cost more than that.
 
-This is the same reasoning that let us fill the last few bits on page 81. We will now prove exactly how much follows from that one rule.
+This is the same reasoning that let us fill the last few bits on page 83. We will now prove exactly how much follows from that one rule.
 
 ## The best possible floor
 
@@ -84,7 +84,7 @@ This is precisely what it means for a(N)/N to converge to L. The lower inequalit
 
 ### What did we learn about our wires?
 
-The cost C(n) is subadditive because independent networks can run side by side. The lemma gives a limit before we know its value. The cut argument put the floor at least at 6. The construction on pages 72–81 gave prices as close to 6 as we please.
+The cost C(n) is subadditive because independent networks can run side by side. The lemma gives a limit before we know its value. The cut argument put the floor at least at 6. The construction on pages 74–83 gave prices as close to 6 as we please.
 
 Fekete’s lemma alone could never choose between 6 and 7. Multiplying every cost by ten would preserve subadditivity and change the answer.
 
@@ -94,7 +94,7 @@ Suppose a task of size m + n can be done by combining two plans in a different w
 
 ![A three-by-four grid pairs each of three pieces from one plan with all four from another.](figures/pairgrid.svg)
 
-Write P(n) for a positive integer cost. The rule P(m + n) ≤ P(m)P(n) is called submultiplicativity. A base-two logarithm turns it into the rule on page 89.
+Write P(n) for a positive integer cost. The rule P(m + n) ≤ P(m)P(n) is called submultiplicativity. A base-two logarithm turns it into the rule on page 91.
 
 > log₂ P(m + n) ≤ log₂ P(m) + log₂ P(n)
 
@@ -124,7 +124,7 @@ So R(T) is also the smallest number of shared labels needed to build T. This is 
 
 ## Running the conversion backward
 
-For a nonzero tensor T, let Q(T) be the greatest d for which local linear maps convert T into D(d). This is subrank, as on page 82. Here Q denotes a label count. In Chapter 3 we used Q for squared length.
+For a nonzero tensor T, let Q(T) be the greatest d for which local linear maps convert T into D(d). This is subrank, as on page 84. Here Q denotes a label count. In Chapter 3 we used Q for squared length.
 
 Consider repeated copies of T. Group corresponding slots at each site. Write R(k) and Q(k) on this page for the rank and subrank of k copies.
 
@@ -176,7 +176,7 @@ For instance, (X[0,0] + X[1,1]) times (Y[0,0] + Y[1,1]) is a single product. It 
 
 Expand the two weighted sums. The coefficient of a particular pair of input entries in a particular output is the product of three weights. Those are exactly the entries of a simple tensor. Adding pieces adds their coefficients.
 
-Thus R(T(n)) counts the least number of such products in a bilinear algorithm. Bilinear means linear in either input separately while the other is held fixed. At this stage we count products only. On page 98 we will also pay for additions.
+Thus R(T(n)) counts the least number of such products in a bilinear algorithm. Bilinear means linear in either input separately while the other is held fixed. At this stage we count products only. On page 100 we will also pay for additions.
 
 ## Seven products instead of eight
 
@@ -218,7 +218,7 @@ The matrix side grows by multiplication. The number of copies grows by addition.
 
 ## A logarithm becomes an exponent
 
-Write r(k) for the tensor rank of k copies of T(2). By page 97 the matrix side N is 2 raised to the power k. The rank is a product count at that size. If we write this count as N raised to a power, what power do we get?
+Write r(k) for the tensor rank of k copies of T(2). By page 99 the matrix side N is 2 raised to the power k. The rank is a product count at that size. If we write this count as N raised to a power, what power do we get?
 
 > e(k) = log₂ r(k) / log₂ N = log₂ r(k) / k
 
@@ -242,13 +242,13 @@ An exponent s is achievable if some constant K lets us multiply at every side N 
 
 ### From a block to every size
 
-For side N equal to b raised to the power j, the recursion on page 98 has j levels and r raised to the power j final products. The total cost is bounded by a constant times (j + 1) times that number of products.
+For side N equal to b raised to the power j, the recursion on page 100 has j levels and r raised to the power j final products. The total cost is bounded by a constant times (j + 1) times that number of products.
 
 Even a tiny positive increase δ in the exponent pays for the extra j + 1. Indeed, raising N to δ gives the jth power of a fixed number greater than 1. This eventually outgrows j + 1. A larger constant covers the first few sizes.
 
 For other sides pad both inputs with zeros to the next power of b. The new side is less than b times the old side, so the cost changes by at most a constant factor in our bound. Keep the required corner of the answer.
 
-Pick a block from page 98 with exponent as close to α as desired. The extra δ can also be as small as desired. We conclude that ω is at most α. Could an unrestricted arrangement of our gates do better?
+Pick a block from page 100 with exponent as close to α as desired. The extra δ can also be as small as desired. We conclude that ω is at most α. Could an unrestricted arrangement of our gates do better?
 
 ## The other direction
 
@@ -272,7 +272,7 @@ Suppose a circuit family achieves exponent p with constant K. At side N equal to
 
 > e(k) ≤ p + log₂(2K)/k
 
-The last term tends to zero. Thus α is at most every achievable p and hence at most their infimum ω. Page 99 proved the reverse inequality.
+The last term tends to zero. Thus α is at most every achievable p and hence at most their infimum ω. Page 101 proved the reverse inequality.
 
 > ω = α = limit of log₂ r(k) / k
 
@@ -306,7 +306,7 @@ Taking 2 to the power 9/4 gives an asymptotic rank of about 4.757 for T(2). A si
 
 The statement about the exponent provides algorithms for any fixed positive allowance above 9/4. By itself it does not provide a uniform bound with no allowance, a particular optimal finite block or a best implementation on a computer.
 
-We use the reported result as an input on page 103. Its full proof is outside this chapter.
+We use the reported result as an input on page 105. Its full proof is outside this chapter.
 
 ## Is there a best block?
 
@@ -342,7 +342,7 @@ Wire costs add when we combine plans. Tensor rank bounds multiply. Logarithms pu
 
 ### A concrete link to number theory
 
-The matrix multiplication manuscript uses Euclidean tensor geometry for its lower bound [9]. The RH and abc manuscripts use arithmetic comparisons of tensor measurements. Both assign the same price to an identity matrix at two sites. Page 108 calculates it.
+The matrix multiplication manuscript uses Euclidean tensor geometry for its lower bound [9]. The RH and abc manuscripts use arithmetic comparisons of tensor measurements. Both assign the same price to an identity matrix at two sites. Page 110 calculates it.
 
 The geometric size of the entries and the geometry of the sites play different roles. Keep every entry fixed and double the distances. The Frobenius norm stays fixed while the price of a shared label doubles.
 
@@ -358,7 +358,7 @@ A wire block supplies 480 bits at cost 3,276. A single bit costs 7. Use the bloc
 
 ### 3   Check the cancellation
 
-Using the product table on page 96, expand P1 + P4 − P5 + P7. Find the five terms that disappear in pairs. What is left?
+Using the product table on page 98, expand P1 + P4 − P5 + P7. Find the five terms that disappear in pairs. What is left?
 
 ### 4   What can one block prove?
 
@@ -410,11 +410,11 @@ Take the best possible d and the smallest possible r at each copy count k. The i
 
 ### Reading notes
 
-[7] Birkhoff and Kingman’s Theorems, Lemma 1. The proof on pages 89–90 uses nonnegative costs. Versions allowing negative values need care about limits of minus infinity.
+[7] Birkhoff and Kingman’s Theorems, Lemma 1. The proof on pages 91–92 uses nonnegative costs. Versions allowing negative values need care about limits of minus infinity.
 
 [8] Matrix Multiplication and NOF Communication, Columbia University lecture notes, April 22, 2026. See the section on the matrix multiplication tensor for the connection between rank and algorithms.
 
-[9] OpenAI, The matrix multiplication exponent is nine fourths, November 24, 2026. The linked entry distinguishes manuscript claims from the stated scope of the formalization. Pages 102–103 use its reported exponent as an input.
+[9] OpenAI, The matrix multiplication exponent is nine fourths, November 24, 2026. The linked entry distinguishes manuscript claims from the stated scope of the formalization. Pages 104–105 use its reported exponent as an input.
 
 ## One calculation in two manuscripts
 
@@ -434,4 +434,4 @@ Use the same logarithm base when comparing numerical prices. The statements here
 
 ### Where the comparison ends
 
-To use this idea in arithmetic, we need an array that records the relation we care about. Recall page 37. We took a nonlinear rule, the product of three signs, and detected it with a dot product. Could we do that for equations involving powers of a number?
+To use this idea in arithmetic, we need an array that records the relation we care about. Recall page 39. We took a nonlinear rule, the product of three signs, and detected it with a dot product. Could we do that for equations involving powers of a number?

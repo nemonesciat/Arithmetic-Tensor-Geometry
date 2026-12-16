@@ -14,11 +14,11 @@ You may be tempted to say that the last dot is wrong because three squared is ni
 
 Can we rule out every other equation of the allowed degree in one calculation? We will do this twice. First we will find the weights that work. Then we will make a determinant tell us exactly where the sixth dot can go.
 
-For this experiment every plotted coordinate is rational. We will begin with rational weights. On page 162 we will see why that qualification matters.
+For this experiment every plotted coordinate is rational. We will begin with rational weights. On page 164 we will see why that qualification matters.
 
 ## Give every point the same six questions
 
-Return to the tensor square of (1, x, y) on page 116. After collecting repeated entries, our list is
+Return to the tensor square of (1, x, y) on page 118. After collecting repeated entries, our list is
 
 > (1, x, y, x², xy, y²).
 
@@ -48,7 +48,7 @@ Call this polynomial P. If we stack the weights in a column w, the matrix produc
 
 The set of all w with Mw = 0 is called the kernel, or null space, of M. It always includes the all-zero vector. Our challenge is to find another vector in it.
 
-A nonzero vector here really does give a nonzero polynomial. Each monomial occurs only once. If we had kept both copies of xy from the tensor square, their difference would have fooled us exactly as on page 114.
+A nonzero vector here really does give a nonzero polynomial. Each monomial occurs only once. If we had kept both copies of xy from the tensor square, their difference would have fooled us exactly as on page 116.
 
 ## Rank counts the freedom left
 
@@ -80,7 +80,7 @@ Take the single row (1, √2). With real weights it has an immediate cancellatio
 
 > (−√2) × 1 + 1 × √2 = 0.
 
-With rational weights the only cancellation is the trivial one, as we proved on page 111. The entries of this row are real, and requiring rational weights changes the question.
+With rational weights the only cancellation is the trivial one, as we proved on page 113. The entries of this row are real, and requiring rational weights changes the question.
 
 ### A warning about our own experiment
 
@@ -96,11 +96,11 @@ The mixed term xy has become x³. The term y² has become x⁴. Our five differe
 
 ![Five distinct input marks from negative two to two. A nonzero polynomial of degree at most four cannot have all five roots.](figures/fiveroots.svg)
 
-By page 131 a nonzero polynomial of degree at most four cannot have five distinct roots. The substituted polynomial must be identically zero. Its coefficients must all vanish.
+By page 133 a nonzero polynomial of degree at most four cannot have five distinct roots. The substituted polynomial must be identically zero. Its coefficients must all vanish.
 
 > a = b = e = f = 0       and       c + d = 0.
 
-So P is exactly d times (x² − y). The free choice is d. By page 161 the rank is five.
+So P is exactly d times (x² − y). The free choice is d. By page 163 the rank is five.
 
 ### Uncover the sixth row
 
@@ -110,13 +110,13 @@ Now we know why changing the equation could never rescue (3, 8).
 
 ## Let the last point move
 
-Give the last point coordinates (s, t). Write D(s, t) for the determinant of the six-row table. Replace the fourth column by itself minus the third. Page 66 tells us this preserves the determinant.
+Give the last point coordinates (s, t). Write D(s, t) for the determinant of the six-row table. Replace the fourth column by itself minus the third. Page 68 tells us this preserves the determinant.
 
 ![After the subtraction the fourth column is zero in its first five entries and s squared minus t in its last entry.](figures/lastcolumn.svg)
 
 The only surviving entry of that column is s² − t. Move the column to the far right by two swaps. Each reverses the sign, so the two together leave it alone.
 
-The last column now points entirely in the sixth direction. Its signed height is s² − t. The base consists of the first five rows with that column removed. This is the same base-times-height calculation we used on page 119.
+The last column now points entirely in the sixth direction. Its signed height is s² − t. The base consists of the first five rows with that column removed. This is the same base-times-height calculation we used on page 121.
 
 ### What is the base?
 
@@ -144,7 +144,7 @@ Our moving determinant is therefore 288(s² − t). A six-by-six calculation has
 
 ## The primes hidden in 288
 
-Put the last dot back at (3, 8). Our determinant is 288. We can now ask a question from page 9. Which primes make this full-rank table lose rank?
+Put the last dot back at (3, 8). Our determinant is 288. We can now ask a question from page 11. Which primes make this full-rank table lose rank?
 
 > 288 = 2⁵ × 3².
 
@@ -172,13 +172,13 @@ The terms 6h − k are linear in the move. The term h² is quadratic. If we halv
 
 ![At the point (3,9), a horizontal move has first order coefficient 1728 and a vertical move has coefficient minus 288.](figures/localread.svg)
 
-The two coefficients 1728 and −288 are the partial derivatives of D at (3, 9). You can recover them by applying the pencil rule on page 148 to 288(s² − t), once for each variable. Together they form the gradient.
+The two coefficients 1728 and −288 are the partial derivatives of D at (3, 9). You can recover them by applying the pencil rule on page 150 to 288(s² − t), once for each variable. Together they form the gradient.
 
 ### Which direction is quiet?
 
 The linear part is the dot product of the gradient with (h, k). It vanishes exactly when k = 6h. This direction is perpendicular to the gradient.
 
-On page 37 we chose weights to detect a three-way rule. Here the determinant itself has supplied the weights for a local test. Does passing it keep the determinant zero?
+On page 39 we chose weights to detect a three-way rule. Here the determinant itself has supplied the weights for a local test. Does passing it keep the determinant zero?
 
 ## The tangent misses by a square
 
@@ -248,11 +248,11 @@ Replace v by t − s². The old coordinates then satisfy
 
 at all six original points. Expanding gives a term s⁴. The earlier table stopped at degree two. It had no column for that term.
 
-An invertible polynomial change with polynomial inverse preserves the existence of some polynomial relation when all degrees are allowed, by the substitution argument on page 152. It can change which degree first reveals a relation. A bound on degree is part of the question.
+An invertible polynomial change with polynomial inverse preserves the existence of some polynomial relation when all degrees are allowed, by the substitution argument on page 154. It can change which degree first reveals a relation. A bound on degree is part of the question.
 
 ## What is the smallest degree?
 
-Page 171 gave us a polynomial of degree four that vanishes on the six original points. Page 163 ruled out every nonzero polynomial of degree two or less. What about degree three?
+Page 173 gave us a polynomial of degree four that vanishes on the six original points. Page 165 ruled out every nonzero polynomial of degree two or less. What about degree three?
 
 Keep the first five dots on their parabola. Draw a vertical line through the sixth dot, (3, 8). We want a test that reads zero on either the curve or the line. Multiplication does exactly that.
 
@@ -272,7 +272,7 @@ Ten weights and rank six leave four free weights. We found one relation by drawi
 
 ### 1   Detect the last point
 
-Use the first five points from page 158. Put the last dot at (−3, 10). Find the evaluation determinant and rank. Which vertical move restores rank five?
+Use the first five points from page 160. Put the last dot at (−3, 10). Find the evaluation determinant and rank. Which vertical move restores rank five?
 
 ### 2   A quiet move
 
@@ -280,7 +280,7 @@ Start the last point at (−1, 1). It coincides with an earlier point. Expand D(
 
 ### 3   Count the missing directions
 
-For the six transformed points on page 171, use columns 1, u, v, u², uv and v². Find the exact rank. The first five rows have v = 0. What can the last row add? Find two independent polynomials of degree at most two that vanish on all six.
+For the six transformed points on page 173, use columns 1, u, v, u², uv and v². Find the exact rank. The first five rows have v = 0. What can the last row add? Find two independent polynomials of degree at most two that vanish on all six.
 
 ### 4   Choose the coordinates
 
@@ -348,4 +348,4 @@ Recall the Gram determinant from Chapter 5. For a square real matrix M the deter
 
 ### A question to carry forward
 
-Six columns made a convenient puzzle. With more columns than points, a rational table has a nonzero relation with rational weights (page 162). Multiply through by a common denominator to get integer weights. Can we insist that they be small?
+Six columns made a convenient puzzle. With more columns than points, a rational table has a nonzero relation with rational weights (page 164). Multiply through by a common denominator to get integer weights. Can we insist that they be small?

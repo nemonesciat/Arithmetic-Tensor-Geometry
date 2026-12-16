@@ -112,7 +112,7 @@ Their dot product is 2 − 2 = 0. Each has squared length 5. They bound a square
 
 We have u = −b and v = a + 2b. So every new move is made of old moves. Conversely b = −u and a = v + 2u. Every old move is made of new ones. The coefficients in both directions are integers.
 
-The new arrows give a basis of exactly the same lattice. Replacing a by 2a on page 197 failed this second check.
+The new arrows give a basis of exactly the same lattice. Replacing a by 2a on page 199 failed this second check.
 
 The square makes something immediately visible. A single step along either new edge has length √5. Can combining several steps produce a shorter nonzero arrow?
 
@@ -144,7 +144,7 @@ We can also go back, so B = CV for an integer matrix V. Substitution gives B = B
 
 ### A small fact with large consequences
 
-Recall the signed area rule on page 66. A linear map U scales signed areas by det U. Applying V and then U multiplies the two factors, so det(UV) = det U × det V. Here UV leaves the unit square unchanged.
+Recall the signed area rule on page 68. A linear map U scales signed areas by det U. Applying V and then U multiplies the two factors, so det(UV) = det U × det V. Here UV leaves the unit square unchanged.
 
 > det U × det V = 1.
 
@@ -168,7 +168,7 @@ The lifted arrows still have dot product zero, since the extra contribution is 0
 
 ### Check with the Gram matrix
 
-The matrix of pairings of the lifted arrows has diagonal entries 5 and 6 and two zero off-diagonal entries. Its determinant is 30. Page 63 introduced the geometry behind taking the square root of this number.
+The matrix of pairings of the lifted arrows has diagonal entries 5 and 6 and two zero off-diagonal entries. Its determinant is 30. Page 65 introduced the geometry behind taking the square root of this number.
 
 Every integer solution has a unique projected pair. The projection preserves addition and loses no information about which triple we mean. Yet the cell areas differ.
 
@@ -190,7 +190,7 @@ What does a point in that overlap tell us about the original sheet?
 
 ## The pigeonhole principle for area
 
-Choose the point (2.5, 0.5) in the overlap on page 205. It came from two different points in the original rectangle.
+Choose the point (2.5, 0.5) in the overlap on page 207. It came from two different points in the original rectangle.
 
 > (2.5, 0.5)       and       (0.5, 1.5).
 
@@ -208,13 +208,13 @@ Two pieces arriving at the same place came from different tiles. Undoing the two
 
 ### Why strictly greater?
 
-The half-open cell itself has exactly the cell area. Page 199 proves that no two distinct points in it can differ by a lattice vector.
+The half-open cell itself has exactly the cell area. Page 201 proves that no two distinct points in it can differ by a lattice vector.
 
 ## A solution from area alone
 
 Forget for a moment that we found a perpendicular basis. Suppose all we know is that the projected lattice has covolume 5.
 
-Draw a square of side 5/2 with sides parallel to the axes. Its area is 25/4, greater than 5. Page 206 produces two distinct points inside it whose difference (x, y) belongs to the lattice.
+Draw a square of side 5/2 with sides parallel to the axes. Its area is 25/4, greater than 5. Page 208 produces two distinct points inside it whose difference (x, y) belongs to the lattice.
 
 ![Two points of a square of side five halves. The horizontal and vertical components of their difference are bounded by that side length.](figures/differencebox.svg)
 
@@ -226,7 +226,7 @@ We have proved the existence of a nonzero triple of height at most 2 using only 
 
 ### What did the proof leave out?
 
-It did not tell us which two points overlapped. It did not exclude height 1. Page 202 gave both an example and a lower bound by using more of the geometry.
+It did not tell us which two points overlapped. It did not exclude height 1. Page 204 gave both an example and a lower bound by using more of the geometry.
 
 ## Same area, different lengths
 
@@ -238,7 +238,7 @@ An area guarantee can work for both lattices without determining the shortest le
 
 ### A subtle point about the sheet
 
-Slide the square on page 207 a hundred units away. The argument still gives a small lattice difference. The two points move together, so their difference is unchanged. We never claimed the original sheet had to contain a lattice point.
+Slide the square on page 209 a hundred units away. The argument still gives a small lattice difference. The two points move together, so their difference is unchanged. We never claimed the original sheet had to contain a lattice point.
 
 For a striking example, take the open strip 0 < x < 1 in the rectangular lattice above. All lattice points have x a multiple of 5. A rectangle inside that strip can be as tall as we like and still miss every lattice point.
 
@@ -248,7 +248,7 @@ What additional shape conditions would force a nonzero lattice point inside the 
 
 ### 1   Recover a dot
 
-Take the pair (−3, 4). Find z. Write the pair in the basis a, b from page 196 and again in the perpendicular basis u, v. Check its squared length using the two perpendicular counts.
+Take the pair (−3, 4). Find z. Write the pair in the basis a, b from page 198 and again in the perpendicular basis u, v. Check its squared length using the two perpendicular counts.
 
 ### 2   Whose tile is it?
 
@@ -294,7 +294,7 @@ Take 1 ≤ x ≤ 3 and 0 ≤ y ≤ 3. Its area is 6. It misses the lattice becau
 
 Use the moves (7, 0) and (−3, 1). Every allowed point is z copies of the first plus y copies of the second. Conversely these moves preserve divisibility of x + 3y by 7. Their determinant is 7.
 
-The square has area 64/9, just above 7. The difference given by page 206 has integer coordinates of magnitude at most 8/3, hence at most 2. The last coordinate has magnitude at most (2 + 6)/7 = 8/7. It is an integer, so at most 1 in magnitude. One solution is (1, 2, 1).
+The square has area 64/9, just above 7. The difference given by page 208 has integer coordinates of magnitude at most 8/3, hence at most 2. The last coordinate has magnitude at most (2 + 6)/7 = 8/7. It is an integer, so at most 1 in magnitude. One solution is (1, 2, 1).
 
 ### Further reading
 

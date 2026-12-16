@@ -2,7 +2,7 @@
 
 ## Which ruler survives a turn?
 
-The turn on page 12 kept the total squared size fixed. Could a different way of measuring length survive every turn? Let’s try three rulers on the very same arrow.
+The turn on page 14 kept the total squared size fixed. Could a different way of measuring length survive every turn? Let’s try three rulers on the very same arrow.
 
 A vector here is an ordered list of real numbers. For two numbers we can draw an arrow from the origin. Start with (5, 0). Turn the arrow until its tip reaches (3, 4).
 
@@ -46,7 +46,7 @@ All three pictures survive a quarter turn. Only the middle one survives every an
 
 ## A turn that mixes two numbers
 
-Return to the two sheets on page 12. Where did those fractions with a 5 in the denominator come from? Draw two perpendicular unit arrows. They form a coordinate frame. Now turn the whole frame.
+Return to the two sheets on page 14. Where did those fractions with a 5 in the denominator come from? Draw two perpendicular unit arrows. They form a coordinate frame. Now turn the whole frame.
 
 ![Unit axes before and after rotation to directions (3/5, 4/5) and (−4/5, 3/5)](figures/basis.svg)
 
@@ -120,7 +120,7 @@ Give a nonzero pair of readings whose sum channel vanishes. Can the difference c
 
 ### 3   A different pair of sheets
 
-Take the two sheets A and B from page 18 and change B so it equals A. Before calculating individual entries, predict the squared sizes of the two output sheets. Then check your prediction directly.
+Take the two sheets A and B from page 20 and change B so it equals A. Before calculating individual entries, predict the squared sizes of the two output sheets. Then check your prediction directly.
 
 ### 4   A challenge in three dimensions
 
@@ -136,7 +136,7 @@ The reading jumps from 1 to 4 when you double the arrow. A norm would have doubl
 
 ### 2   Both channels
 
-Try (1, −1). If both outputs vanished, their total squared size would be zero. The identity on page 17 forces the input squares to sum to zero too. That only happens when both inputs are zero.
+Try (1, −1). If both outputs vanished, their total squared size would be zero. The identity on page 19 forces the input squares to sum to zero too. That only happens when both inputs are zero.
 
 ### 3   Identical sheets
 

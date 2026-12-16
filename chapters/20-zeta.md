@@ -16,7 +16,7 @@ Someone offers to pay you the first million weights on either line. Clearly you 
 
 Would a reserve of one million units be enough? On one line even that reserve is too small. On the other a single unit would be generous.
 
-We will settle both claims with the same grouping trick. Then we will take the trick to the square grid on page 286.
+We will settle both claims with the same grouping trick. Then we will take the trick to the square grid on page 288.
 
 ## What does an infinite sum mean?
 
@@ -80,9 +80,9 @@ Keep precisely the same blocks. This time the largest weight in a block starting
 
 ![Blocks beginning at 1, 2, 4 and 8 have upper bounds one, one half, one quarter and one eighth.](figures/light20.svg)
 
-Include the initial weight as a block of size one. Our ceilings are now 1, 1/2, 1/4, 1/8 and so on. The first is 1 and all the rest sum to 1 by page 331.
+Include the initial weight as a block of size one. Our ceilings are now 1, 1/2, 1/4, 1/8 and so on. The first is 1 and all the rest sum to 1 by page 333.
 
-Every finite partial sum is covered by a finite number of complete blocks. Thus 2 is a ceiling for every partial sum, including those that stop inside a block. Page 332 proves convergence.
+Every finite partial sum is covered by a finite number of complete blocks. Thus 2 is a ceiling for every partial sum, including those that stop inside a block. Page 334 proves convergence.
 
 ### How much is left?
 
@@ -90,11 +90,11 @@ Begin a fresh set of blocks at any positive integer M. Use M terms, then 2M term
 
 > total from M onward ≤ 2/M.
 
-If we have already collected a million payments, take M = 1,000,001. Less than two millionths remain. That settles the wager on page 330.
+If we have already collected a million payments, take M = 1,000,001. Less than two millionths remain. That settles the wager on page 332.
 
 ## A number with a guarantee
 
-Suppose we want the sum of the reciprocal squares within one hundredth. Page 334 lets us start the tail at 201 and get a bound of 2/201. We can save about half the work by making the gaps cancel.
+Suppose we want the sum of the reciprocal squares within one hundredth. Page 336 lets us start the tail at 201 and get a bound of 2/201. We can save about half the work by making the gaps cancel.
 
 For n at least 2, compare the weight with the drop between two consecutive reciprocals.
 
@@ -152,7 +152,7 @@ So r^k is at most 1/(1 + kh), which eventually falls below any positive toleranc
 
 ### A familiar subtraction
 
-Look back at page 319. We multiplied by a rotation and subtracted. There the final power returned exactly to 1, giving cancellation. Here the last power tends to zero, leaving a finite sum in the limit. The algebra was the same. The endpoint made the difference.
+Look back at page 321. We multiplied by a rotation and subtracted. There the final power returned exactly to 1, giving cancellation. Here the last power tends to zero, leaving a finite sum in the limit. The algebra was the same. The endpoint made the difference.
 
 ## The boundary at one
 
@@ -162,13 +162,13 @@ In the block starting at m the total weight is at most
 
 > m/m^s = 1/m^(s − 1).
 
-Doubling m multiplies this bound by r = 1/2^(s − 1). This ratio is strictly between zero and one. Starting at m = 1, all our block bounds together sum to 1/(1 − r) by page 337. We have a finite ceiling.
+Doubling m multiplies this bound by r = 1/2^(s − 1). This ratio is strictly between zero and one. Starting at m = 1, all our block bounds together sum to 1/(1 − r) by page 339. We have a finite ceiling.
 
 ![As s increases from one to two, the ratios of successive block bounds go from one to less than one.](figures/ratio20.svg)
 
 ### What about the other side?
 
-For s at most one and n at least one, n^s is at most n. Every weight is at least as large as the matching harmonic weight. Page 333 rules out convergence.
+For s at most one and n at least one, n^s is at most n. Every weight is at least as large as the matching harmonic weight. Page 335 rules out convergence.
 
 > For real s the defining series converges exactly when s > 1.
 
@@ -176,7 +176,7 @@ This is a statement about the series. Giving a function values beyond the region
 
 ## Exchange the line for a grid
 
-Place a dot at each integer pair (x, y) except the origin. Write n = x² + y². Give the dot weight 1/n^s. As on page 286, we divide the total by four to count each group of quarter turns once.
+Place a dot at each integer pair (x, y) except the origin. Write n = x² + y². Give the dot weight 1/n^s. As on page 288, we divide the total by four to count each group of quarter turns once.
 
 ![The first square border contains four axis points with squared length 1 and four corners with squared length 2.](figures/border20.svg)
 
@@ -220,7 +220,7 @@ The squared length n lies between k² and 2k². For s positive the heaviest dot 
 
 ### At s = 2
 
-This gives the bound 2/k³ that appeared on page 286. For k = 2 it says the second border weighs at most 1/4. The exact contribution on page 340 is about 0.158. A rough upper bound is doing its job.
+This gives the bound 2/k³ that appeared on page 288. For k = 2 it says the second border weighs at most 1/4. The exact contribution on page 342 is about 0.158. A rough upper bound is doing its job.
 
 Now try s = 1. Our upper bound becomes 2/k. Does a diverging upper bound prove that the actual sum diverges?
 
@@ -230,7 +230,7 @@ A diverging upper bound is inconclusive. Even 1/k² lies below 2/k, and the reci
 
 ### Above one
 
-When s > 1, the exponent 2s − 1 is also greater than one. The sum of our border bounds is 2ζ(2s − 1), finite by page 338. This supplies a ceiling for all square totals.
+When s > 1, the exponent 2s − 1 is also greater than one. The sum of our border bounds is 2ζ(2s − 1), finite by page 340. This supplies a ceiling for all square totals.
 
 ### At one
 
@@ -252,27 +252,27 @@ For s > 1 let A be the limit of the totals over growing squares. Keep the factor
 
 ![A square of half-width k sits inside a disk of radius square root of two times k, enclosed in a larger square.](figures/nesting20.svg)
 
-Every finite disk fits inside some square. Since weights are positive, every disk total is at most A. The disk totals increase and have a limit B by page 332. Thus B is at most A.
+Every finite disk fits inside some square. Since weights are positive, every disk total is at most A. The disk totals increase and have a limit B by page 334. Thus B is at most A.
 
 Conversely, a square with corners (±k, ±k) fits inside the disk through squared length 2k². So every square total is at most B. That gives A at most B. We have proved A = B.
 
 The same containment shows that unbounded square totals force unbounded disk totals. Thus the series with coefficients c(n) has exactly the boundary we found by borders.
 
-On page 342 the answer was an exponent of two on ordinary distance. A squared distance to the first power is an ordinary distance squared.
+On page 344 the answer was an exponent of two on ordinary distance. A squared distance to the first power is an ordinary distance squared.
 
 ## Put a price on the missing dots
 
-At s = 2 stop just before border M. Page 341 bounds each remaining border k by 2/k³. Use blocks again. The first block contains M borders, each contributing at most 2/M³.
+At s = 2 stop just before border M. Page 343 bounds each remaining border k by 2/k³. Use blocks again. The first block contains M borders, each contributing at most 2/M³.
 
 > first block ≤ 2/M².
 
-Doubling the starting index quarters this bound. By page 337 the entire omitted weight is at most
+Doubling the starting index quarters this bound. By page 339 the entire omitted weight is at most
 
 > (2/M²) × 1/(1 − 1/4) = 8/(3M²).
 
 ### Try it on a very small picture
 
-We counted borders 1 and 2 exactly on page 340. The first missing border is 3. Even without adding another dot we know
+We counted borders 1 and 2 exactly on page 342. The first missing border is 3. Even without adding another dot we know
 
 > 1.408125 ≤ Z(2) ≤ 1.408125 + 8/27.
 
@@ -302,7 +302,7 @@ Two dots, (5, 0) and (4, 3), have equal squared lengths. Which border contains e
 
 ### 5   A tighter guarantee
 
-Use page 344 to find the smallest positive integer M for which the stated tail bound is strictly less than 1/1000. What is the last border you actually have to count?
+Use page 346 to find the smallest positive integer M for which the stated tail bound is strictly less than 1/1000. What is the last border you actually have to count?
 
 ## Solutions • bounds and borders
 
@@ -342,7 +342,7 @@ Take four terms of the ordinary series, those at 1, 2, 3 and 6. Their total fact
 
 > 1 + 1/2^s + 1/3^s + 1/6^s = (1 + 1/2^s)(1 + 1/3^s).
 
-On the right we decide separately whether to include a factor of 2 and whether to include a factor of 3. Multiplication makes all four combinations. Think back to page 41, where two short lists supplied a longer list of products.
+On the right we decide separately whether to include a factor of 2 and whether to include a factor of 3. Multiplication makes all four combinations. Think back to page 43, where two short lists supplied a longer list of products.
 
 What is missing if we want to reach 12? We have to allow a second factor of 2. To reach 5 we need a new list altogether.
 

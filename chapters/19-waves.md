@@ -16,7 +16,7 @@ The up and down arrows cancel. So do the left and right arrows. The sum is zero.
 
 > One full cycle uses four hands. The fifth begins the next cycle.
 
-On page 307 we used half turns. Try a whole turn per step instead. Predict the sum of the first four arrows before you turn the page.
+On page 309 we used half turns. Try a whole turn per step instead. Predict the sum of the first four arrows before you turn the page.
 
 ## How much of a turn can we see?
 
@@ -94,7 +94,7 @@ Which frequencies give exactly the same arrows as frequency zero when the sensor
 
 In the plane we choose a frequency arrow t. At a position w we turn the hand through t · w turns. We write the wave as E(t · w). Its starting value at the origin is 1.
 
-Return to the lattice L from page 294. Take t = (1/10, 1/5), the arrow from the last exercise in Chapter 18.
+Return to the lattice L from page 296. Take t = (1/10, 1/5), the arrow from the last exercise in Chapter 18.
 
 > t · a = 1/2       t · b = 0.
 
@@ -104,7 +104,7 @@ For w = ma + nb, the reading is m/2. All points with even m give 1. All points w
 
 ### What if we double t?
 
-The new arrow is (1/5, 2/5). It reads m whole turns. Every hand points right. We have met this frequency before. It was the first dual basis arrow on page 297.
+The new arrow is (1/5, 2/5). It reads m whole turns. Every hand points right. We have met this frequency before. It was the first dual basis arrow on page 299.
 
 On the preceding page the answer was every integer multiple of 1/3. In each example a dual lattice describes the frequencies that reproduce the starting arrow everywhere on the grid.
 
@@ -112,11 +112,11 @@ On the preceding page the answer was every integer multiple of 1/3. In each exam
 
 Let L be a full-rank lattice. Choose two frequencies t and s. Imagine drawing both hands at every point w of L. When do the two drawings agree everywhere?
 
-The first step uses the clock rule on page 309. At a particular point the hands agree exactly when the difference of their turn counts is an integer. Use the dot product to collect the difference.
+The first step uses the clock rule on page 311. At a particular point the hands agree exactly when the difference of their turn counts is an integer. Use the dot product to collect the difference.
 
 > t · w − s · w = (t − s) · w.
 
-Now require this to be an integer for every w in L. That is precisely the definition of the dual lattice on page 298.
+Now require this to be an integer for every w in L. That is precisely the definition of the dual lattice on page 300.
 
 > The drawings agree exactly when t − s belongs to L*.
 
@@ -210,7 +210,7 @@ The last term is the 1 we lost at the start. Therefore rS = S, even when some ar
 
 If q divides n, then r = 1. All q arrows equal 1 and S = q.
 
-Otherwise r differs from 1. The equality (r − 1)S = 0 forces S = 0. This is the rotation argument on page 316 written as a multiplication.
+Otherwise r differs from 1. The equality (r − 1)S = 0 forces S = 0. This is the rotation argument on page 318 written as a multiplication.
 
 Divide the sum by q and call the result F(q, n).
 
@@ -220,7 +220,7 @@ This average is often called a roots of unity filter. It turns a question about 
 
 ## Use the test to draw a lattice
 
-On page 195 we kept the integer dots for which x + 2y was divisible by five. For each dot calculate the average
+On page 197 we kept the integer dots for which x + 2y was divisible by five. For each dot calculate the average
 
 > F(5, x + 2y).
 
@@ -230,7 +230,7 @@ If the result is 1, mark the dot. Otherwise leave it blank. At (1, 2) the readin
 
 ### Where are the waves?
 
-Let u = (1/5, 2/5) as on page 297. At the point w = (x, y) our five arrows have frequencies
+Let u = (1/5, 2/5) as on page 299. At the point w = (x, y) our five arrows have frequencies
 
 > 0,   u,   2u,   3u,   4u.
 
@@ -246,7 +246,7 @@ Try the same five waves halfway between (0, 0) and (1, 0). Here x + 2y = 1/2. Th
 
 Four arrows have positive height. The first has height zero. Their average cannot vanish. Nor can it be the rightward arrow 1.
 
-On page 319 our final step returned to the starting arrow because n was an integer. Here the next step reaches 1/2 turn. The proof fails exactly where the picture says it should.
+On page 321 our final step returned to the starting arrow because n was an integer. Here the next step reaches 1/2 turn. The proof fails exactly where the picture says it should.
 
 ### Two different jobs
 
@@ -258,7 +258,7 @@ Before using a cancellation formula, ask which points it was proved to recognize
 
 ### 1   A misleading height
 
-At every integer n, the hands E(n/2) and E(0) have the same height. Do they give the same arrows? Does this contradict page 314?
+At every integer n, the hands E(n/2) and E(0) have the same height. Do they give the same arrows? Does this contradict page 316?
 
 ### 2   Move the sensors
 
@@ -270,17 +270,17 @@ Take twelve hands, starting at 1, with a step of eight twelfths of a turn. How m
 
 ### 4   Shift the dots
 
-Change the rule on page 320. Keep the integer dots where x + 2y leaves remainder 3 upon division by 5. Write one filter that does this. On the row y = 1, find all the surviving x coordinates.
+Change the rule on page 322. Keep the integer dots where x + 2y leaves remainder 3 upon division by 5. Write one filter that does this. On the row y = 1, find all the surviving x coordinates.
 
 ### 5   Count a whole patch
 
-Let x and y each run from 0 through 9. How many dots survive the original filter on page 320? Give a count by rows. Then add the five waves separately over the patch. Which one supplies the total after averaging?
+Let x and y each run from 0 through 9. How many dots survive the original filter on page 322? Give a count by rows. Then add the five waves separately over the patch. Which one supplies the total after averaging?
 
 ## Solutions • which observations agree?
 
 ### 1   A misleading height
 
-When n is odd, E(n/2) points left and E(0) points right. Both heights are zero. The theorem on page 314 compares the whole arrows. Keeping only height throws away the horizontal component.
+When n is odd, E(n/2) points left and E(0) points right. Both heights are zero. The theorem on page 316 compares the whole arrows. Keeping only height throws away the horizontal component.
 
 ### 2   Move the sensors
 
@@ -304,7 +304,7 @@ In each row, five consecutive x values give every remainder exactly once, since 
 
 Now change the order of addition. Instead of adding five arrows at each dot first, follow one frequency at a time across the entire patch. All these sums are finite, so rearranging them is safe.
 
-The zero frequency gives 1 at all 100 dots. For a frequency ju with j equal to 1, 2, 3 or 4, moving right one step adds j/5 turns. Any five consecutive arrows sum to zero by page 319. Starting the row at a different phase just rotates a zero sum.
+The zero frequency gives 1 at all 100 dots. For a frequency ju with j equal to 1, 2, 3 or 4, moving right one step adds j/5 turns. Any five consecutive arrows sum to zero by page 321. Starting the row at a different phase just rotates a zero sum.
 
 Each row has two complete groups of five. All four moving waves therefore contribute zero. Divide the combined total by five.
 
@@ -314,6 +314,6 @@ The same count came from inspecting individual dots and from following whole wav
 
 ### A question to carry forward
 
-On page 286 we gave a nonzero integer dot (x, y) weight 1/(x² + y²)². The square borders kept the total finite. What if we change the final exponent? How far can we lower it before distant dots overwhelm the sum?
+On page 288 we gave a nonzero integer dot (x, y) weight 1/(x² + y²)². The square borders kept the total finite. What if we change the final exponent? How far can we lower it before distant dots overwhelm the sum?
 
 This time we have infinitely many dots. We will need to justify every change in the order of addition.

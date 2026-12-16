@@ -2,7 +2,7 @@
 
 ## Three lamps, a new rule
 
-We described the behavior of three lamps on page 36. Now let’s build a simpler rule. Either every lamp is dark or every lamp is lit. Both possibilities must remain available.
+We described the behavior of three lamps on page 38. Now let’s build a simpler rule. Either every lamp is dark or every lamp is lit. Both possibilities must remain available.
 
 ![Parity permits 000, 011, 101 and 110. Agreement permits only 000 and 111.](figures/patterns.svg)
 
@@ -148,7 +148,7 @@ Keep just the first two entries of each triple. Now u and v become (1, 0) and (0
 
 If r arrows generate all columns, a linear map L sends them to generators of the new columns. At most r independent directions remain.
 
-Across the cut on page 48, A acts on each column. B and C mix the columns through R. With L at A the result is LXR.
+Across the cut on page 50, A acts on each column. B and C mix the columns through R. With L at A the result is LXR.
 
 > Under local linear maps, the matrix rank across a fixed cut cannot increase.
 
@@ -172,7 +172,7 @@ Each wire has two ends. Our three rank tests require a, b and c to be at least n
 
 ![A table compares lower bounds and two-wire-per-bit constructions for one through four shared bits.](figures/counts.svg)
 
-For one bit the bound rounds up to 2. Page 47 reached it. For two bits the bound is 3. To use exactly three wires each site must touch two. With three sites this forces one wire per pair.
+For one bit the bound rounds up to 2. Page 49 reached it. For two bits the bound is 3. To use exactly three wires each site must touch two. With three sites this forces one wire per pair.
 
 ### The tempting conclusion
 
@@ -220,11 +220,11 @@ At B and C, the linear maps commute with taking a weighted sum over A. So we can
 
 ### The contradiction
 
-The selected output slice has rank 1. Before the reversible maps at B and C, it would have had to have rank 1 as well. Page 54 rules that out for the triangle.
+The selected output slice has rank 1. Before the reversible maps at B and C, it would have had to have rank 1 as well. Page 56 rules that out for the triangle.
 
 > In the exact three-site model, sharing two independent bits requires four binary wires.
 
-Four suffice by running the construction on page 47 twice. The three cut tests only forced three wires. The extra obstruction was visible in how the slices fit together.
+Four suffice by running the construction on page 49 twice. The three cut tests only forced three wires. The extra obstruction was visible in how the slices fit together.
 
 ### The limits of this proof
 
@@ -250,11 +250,11 @@ Connect A to both neighbors for a cost of 7 per bit. Our argument gives a floor 
 
 ## Preview   What if we allow error?
 
-Wrap the rubber band from page 28 around the sites sharing one label. The manuscript multiplies half that perimeter by the base-two logarithm of the label count. Use length for a segment. Independent weights add. [4]
+Wrap the rubber band from page 30 around the sites sharing one label. The manuscript multiplies half that perimeter by the base-two logarithm of the label count. Use length for a segment. Independent weights add. [4]
 
 ### What we have proved
 
-Page 56 proved a bound for one exact network. The next paragraph is optional. We stay with exact networks through Chapter 7.
+Page 58 proved a bound for one exact network. The next paragraph is optional. We stay with exact networks through Chapter 7.
 
 ### What the authors report
 
@@ -278,7 +278,7 @@ Four sites share a single label from eight possibilities. Find the order, local 
 
 ### 2   Inspect the repeated block
 
-On page 54 choose a = 1, b = 2, c = 2 and d = 4. What is the matrix rank? Change only d to 5. What is the rank now? Explain why no choice can produce rank 3.
+On page 56 choose a = 1, b = 2, c = 2 and d = 4. What is the matrix rank? Change only d to 5. What is the rank now? Explain why no choice can produce rank 3.
 
 ### 3   Pay for one bit
 
@@ -306,7 +306,7 @@ With d = 4 the second column of each block is twice the first. Each block has ra
 
 ### 3   One bit
 
-Each site must touch a wire. Repeating one edge leaves the third site isolated. The two shortest distinct edges cost 3 + 4 = 7. They meet at A, so the local filter on page 47 attains that cost.
+Each site must touch a wire. Repeating one edge leaves the third site isolated. The two shortest distinct edges cost 3 + 4 = 7. They meet at A, so the local filter on page 49 attains that cost.
 
 ### 4   Any triangle
 
@@ -320,15 +320,15 @@ The rank jumps from 1 to 2. The Euclidean size of the change equals the tiny num
 
 ### Which two did you mean?
 
-Two slots make a matrix. Two choices at one slot give local dimension two. Squaring in the Euclidean norm uses the exponent two. The rank of a flattening can also be two. Page 45 separates these counts.
+Two slots make a matrix. Two choices at one slot give local dimension two. Squaring in the Euclidean norm uses the exponent two. The rank of a flattening can also be two. Page 47 separates these counts.
 
 ### How do I combine independent choices?
 
-Take a tensor product. At each site, group the local labels into ordered pairs. Ordinary addition combines coefficients at matching addresses. Page 46 shows why doubling a coefficient does not create a second bit.
+Take a tensor product. At each site, group the local labels into ordered pairs. Ordinary addition combines coefficients at matching addresses. Page 48 shows why doubling a coefficient does not create a second bit.
 
 ### What can a site do alone?
 
-A restriction uses a separate linear map at each site. Page 47 gives a filter that discards two basis arrows. A contraction at one site turns each of its arrows into a number. The other sites retain their slots, as on page 53.
+A restriction uses a separate linear map at each site. Page 49 gives a filter that discards two basis arrows. A contraction at one site turns each of its arrows into a number. The other sites retain their slots, as on page 55.
 
 ### Which rank did we use?
 

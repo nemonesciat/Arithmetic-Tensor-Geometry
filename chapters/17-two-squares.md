@@ -12,7 +12,7 @@ Both numbers use exactly the same ordinary primes. We have 15 = 3 × 5 and 45 = 
 
 ### A test that sees only part of the answer
 
-Page 226 gives a quick reason to reject 15. It leaves remainder 3 on division by 4. Two squares cannot do that.
+Page 228 gives a quick reason to reject 15. It leaves remainder 3 on division by 4. Two squares cannot do that.
 
 But try 21. It leaves remainder 1, just like 45. Try subtracting 0, 1, 4, 9 and 16 from it. None of the remainders is a square.
 
@@ -44,7 +44,7 @@ Let q be an ordinary prime leaving remainder 3 modulo 4. We will prove that q st
 
 Its Gaussian norm is q². If q were a product of two nonunits, their norms would be integers greater than 1 multiplying to q². The only possibility is q times q.
 
-But a Gaussian integer of norm q would give a sum of two squares equal to q. Page 226 ruled that out. Hence q is irreducible. By page 263 it is prime.
+But a Gaussian integer of norm q would give a sum of two squares equal to q. Page 228 ruled that out. Hence q is irreducible. By page 265 it is prime.
 
 ### Recover the stretching argument
 
@@ -110,7 +110,7 @@ An absent prime has exponent zero. Zero is even.
 
 ### Why the condition is necessary
 
-Page 272 showed that every inert prime dividing a sum of two squares comes out in pairs. Here is the same fact seen through unique factorization.
+Page 274 showed that every inert prime dividing a sum of two squares comes out in pairs. Here is the same fact seen through unique factorization.
 
 Suppose n is the norm of z. Factor z into Gaussian primes. If an inert prime q occurs k times, conjugating the factorization leaves those k copies of q unchanged. No other prime can turn into an associate of q, since conjugating again would turn it back.
 
@@ -118,7 +118,7 @@ The product of z with its conjugate therefore contains exactly 2k copies of q, c
 
 ### Why this is the ordinary exponent
 
-Factor n first as an ordinary integer, then split its ordinary primes according to the table on page 274. Only q itself can supply Gaussian factors associated to q. The pieces of a split prime and the pieces of 2 have ordinary prime norms, whereas q has norm q².
+Factor n first as an ordinary integer, then split its ordinary primes according to the table on page 276. Only q itself can supply Gaussian factors associated to q. The pieces of a split prime and the pieces of 2 have ordinary prime norms, whereas q has norm q².
 
 Both factorizations describe the same Gaussian integer n. Unique factorization makes their counts agree.
 
@@ -144,7 +144,7 @@ The number 1,170 has factorization 2 × 3² × 5 × 13. It includes all three ki
 
 > z = (1 + i) × 3 × (1 + 2i) × (2 + 3i).
 
-The last two factors are old friends from page 242. Their product is −4 + 7i. Multiplication by 1 + i changes this to −11 + 3i. Finally, multiply by 3.
+The last two factors are old friends from page 244. Their product is −4 + 7i. Multiplication by 1 + i changes this to −11 + 3i. Finally, multiply by 3.
 
 > z = −33 + 9i       and       33² + 9² = 1,170.
 
@@ -206,7 +206,7 @@ Choose the number of A factors from 0 through k. There are k + 1 choices. The nu
 
 Factors belonging to different ordinary primes cannot be associates. Their norms distinguish them. The choices for one split prime place no restriction on any other. Every list produces a number of norm n, and unique factorization keeps different lists in different groups.
 
-For 1,170 there are two choices for 5 and two for 13. We get 4 × 2 × 2 = 16 points. The two answers on page 277 each generate eight by signs and swaps. Together they account for all sixteen.
+For 1,170 there are two choices for 5 and two for 13. We get 4 × 2 × 2 = 16 points. The two answers on page 279 each generate eight by signs and swaps. Together they account for all sixteen.
 
 ## Try the rule on 325
 
@@ -214,7 +214,7 @@ Since 325 = 5² × 13, the predicted count is
 
 > r₂(325) = 4 × 3 × 2 = 24.
 
-To see the six groups, take the three representatives of norm 25 from page 279 and multiply each by either 2 + 3i or 2 − 3i.
+To see the six groups, take the three representatives of norm 25 from page 281 and multiply each by either 2 + 3i or 2 − 3i.
 
 ![Three choices of norm 25 crossed with two choices of norm 13 produce six Gaussian integers.](figures/six325.svg)
 
@@ -260,7 +260,7 @@ Every divisor occurs once because ordinary prime factorization is unique. The sa
 
 For a split prime of exponent k the total is k + 1. For an inert prime it is 1 when k is even and 0 when k is odd. For 2 it is always 1.
 
-These are precisely the instructions on page 280. Thus for every positive n,
+These are precisely the instructions on page 282. Thus for every positive n,
 
 > r₂(n) = 4 × the sum of χ(d) over positive divisors d of n.
 
@@ -270,13 +270,13 @@ A failure to find even one lattice point has become an exact cancellation of ord
 
 A group of four associates determines one grid. Start with a nonzero Gaussian integer z and mark every Gaussian integer multiple of it. Denote this set by (z). Multiplying z by a unit leaves the grid unchanged.
 
-Conversely, if two grids (z) and (w) coincide, then each generator divides the other. By page 257 they are associates. So r₂(n)/4 counts distinct grids of multiples with cell area n.
+Conversely, if two grids (z) and (w) coincide, then each generator divides the other. By page 259 they are associates. So r₂(n)/4 counts distinct grids of multiples with cell area n.
 
 ### Could there be other grids to count?
 
 Consider a set I of Gaussian integers that contains zero, is closed under addition and subtraction, and contains every Gaussian integer multiple of each of its elements. Such a set is called an ideal. Assume it contains a nonzero point.
 
-Choose a nonzero z in I of smallest norm. Divide any a in I by z using page 254.
+Choose a nonzero z in I of smallest norm. Divide any a in I by z using page 256.
 
 > a = zq + r       with       N(r) < N(z).
 
@@ -286,7 +286,7 @@ Every nonzero ideal on this grid is generated by one point. The proof used exact
 
 ## Count the spaces between the dots
 
-Take z = 2 + i. The grid (z) has basis (2, 1), (−1, 2) and cell area 5. Sort the ordinary grid points by their remainder in a half-open cell as on page 199.
+Take z = 2 + i. The grid (z) has basis (2, 1), (−1, 2) and cell area 5. Sort the ordinary grid points by their remainder in a half-open cell as on page 201.
 
 ![A half-open square generated by (2,1) and (−1,2) contains the origin and four other integer points.](figures/idealcell17.svg)
 
@@ -302,7 +302,7 @@ Two bounded polygonal fundamental regions for the same lattice have the same are
 
 ## A first look at a zeta function
 
-For each positive n, put c(n) = r₂(n)/4. Pages 284–285 show that this counts the nonzero ideals of norm n in the Gaussian integers. Here are the first few counts.
+For each positive n, put c(n) = r₂(n)/4. Pages 286–287 show that this counts the nonzero ideals of norm n in the Gaussian integers. Here are the first few counts.
 
 ![For n from one to ten the numbers of ideals are one, one, zero, one, two, zero, zero, one, one and two.](figures/zetacount17.svg)
 
@@ -336,7 +336,7 @@ List the eight divisors of 42 and give each a vote. Can you pair the odd divisor
 
 ### 4   One cell by hand
 
-For the basis on page 285, use dot products to find the two address coordinates of an integer point (x, y). Verify that each of the five listed representatives has both coordinates in the interval from 0 inclusive to 1 exclusive.
+For the basis on page 287, use dot products to find the two address coordinates of an integer point (x, y). Verify that each of the five listed representatives has both coordinates in the interval from 0 inclusive to 1 exclusive.
 
 ### 5   A circle with twenty points
 
@@ -362,7 +362,7 @@ Suppose (u, v) has squared length 2n. The two squares must have the same parity,
 
 > x = (u + v)/2       and       y = (v − u)/2.
 
-Every output comes from exactly one input. This is the sum-and-difference calculation from page 17 with a new question. Here the parity of the outputs tells us when division by 2 stays inside the grid.
+Every output comes from exactly one input. This is the sum-and-difference calculation from page 19 with a new question. Here the parity of the outputs tells us when division by 2 stays inside the grid.
 
 ## Solutions • count by remainders
 
@@ -372,7 +372,7 @@ Even divisors 2, 6, 14 and 42 vote zero. Pair 1 with 3 and 7 with 21. Multiplica
 
 ### 4   Five addresses
 
-The perpendicular basis arrows both have squared length 5. Dotting with each and dividing by 5 gives (2x + y)/5 and (−x + 2y)/5. In the order on page 285, the pairs of numerators are
+The perpendicular basis arrows both have squared length 5. Dotting with each and dividing by 5 gives (2x + y)/5 and (−x + 2y)/5. In the order on page 287, the pairs of numerators are
 
 > (0, 0), (1, 2), (2, 4), (3, 1), (4, 3).
 
@@ -390,4 +390,4 @@ We need 20/4 = 5. Since 5 is prime, just one split prime occurs, with exponent 4
 
 ### A question to carry forward
 
-Try (2/5, 1/5) in exercise 4. Why does it give an integer dot product with every point of the lattice? Find all such arrows. Start on page 292.
+Try (2/5, 1/5) in exercise 4. Why does it give an integer dot product with every point of the lattice? Find all such arrows. Start on page 294.

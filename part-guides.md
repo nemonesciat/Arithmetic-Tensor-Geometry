@@ -74,7 +74,7 @@ The circle of squared radius 10 has eight dots, since the only squares adding to
 
 ### Take this into Part V
 
-One fractional reading ruled out membership. Turn that fraction into a rotation. Which dots return the hand to its starting position? For a review of the first four parts, visit page 290.
+One fractional reading ruled out membership. Turn that fraction into a rotation. Which dots return the hand to its starting position? For a review of the first four parts, visit page 292.
 
 ## Dual lattices and waves
 
@@ -110,8 +110,8 @@ Write x = 2m. The squared distance is 4m² + y². The vertical list stays unchan
 
 > θ(q⁴) θ(q).
 
-The finite rectangles factor first. Their totals converge because both line sums converge. As a second solution, multiply each original weight by the even-position filter on page 385. It keeps precisely the same dots.
+The finite rectangles factor first. Their totals converge because both line sums converge. As a second solution, multiply each original weight by the even-position filter on page 387. It keeps precisely the same dots.
 
 ### Bring the methods together
 
-On page 444 you will build a table that detects a rule about three numbers. Find a short recipe for it, prove the price is optimal, and see what changes when the rule changes.
+On page 446 you will build a table that detects a rule about three numbers. Find a short recipe for it, prove the price is optimal, and see what changes when the rule changes.

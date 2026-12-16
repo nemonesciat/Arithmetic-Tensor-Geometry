@@ -14,7 +14,7 @@ The points (x, x²) trace a parabola. The machine tests whether a point is on th
 
 ### What did the machine get for free?
 
-Someone had to supply x². Recall the two copies of a list on page 41. Make the same construction with (1, x) and you get (1, x, x, x²). Now the square is an entry we can select. As with the three lamps on page 37, choosing what to put in a longer list lets a linear measurement detect a nonlinear rule.
+Someone had to supply x². Recall the two copies of a list on page 43. Make the same construction with (1, x) and you get (1, x, x, x²). Now the square is an entry we can select. As with the three lamps on page 39, choosing what to put in a longer list lets a linear measurement detect a nonlinear rule.
 
 ## A restriction on the weights
 
@@ -70,13 +70,13 @@ A number is transcendental over the rationals if no nonzero rational polynomial 
 
 ### The word “every” again
 
-On page 15 we saw how one rotation test could fool us. The same issue returns here. Excluding all relations of degree at most 100 would be a strong result. It would leave degree 101 open.
+On page 17 we saw how one rotation test could fool us. The same issue returns here. Excluding all relations of degree at most 100 would be a strong result. It would leave degree 101 open.
 
 Can we build all the coordinates needed for a test of any chosen degree without inventing a new rule each time?
 
 ## A multiplication table of powers
 
-Take the arrow v = (1, x). Form its tensor product with itself using the rule on page 44. Each entry is a row choice times a column choice.
+Take the arrow v = (1, x). Form its tensor product with itself using the rule on page 46. Each entry is a row choice times a column choice.
 
 ![Tensor square of (1,x) has rows (1,x) and (x,x squared). The off-diagonal x entries are highlighted.](figures/powergrid.svg)
 
@@ -108,7 +108,7 @@ Compare the weights (−2, 0, 0, 1). The collected coefficients are −2, 0 and 
 
 ### A distinction from Chapter 7
 
-When checking an algorithm we wanted a polynomial identity, true for every input. To certify a number as algebraic we need a nonzero polynomial that vanishes at that particular input. The same cancellation that helped us on page 106 can now mislead us.
+When checking an algorithm we wanted a polynomial identity, true for every input. To certify a number as algebraic we need a nonzero polynomial that vanishes at that particular input. The same cancellation that helped us on page 108 can now mislead us.
 
 ## Symmetry has a price
 
@@ -180,7 +180,7 @@ This time the collapse comes from a collision of input labels. We can see all th
 
 ## A determinant made of differences
 
-Take three real inputs a, b and c. The rows of the evaluation matrix are (1, a, a²), (1, b, b²) and (1, c, c²). Subtract the first row from each of the other two. By the rule on page 66 the determinant is unchanged.
+Take three real inputs a, b and c. The rows of the evaluation matrix are (1, a, a²), (1, b, b²) and (1, c, c²). Subtract the first row from each of the other two. By the rule on page 68 the determinant is unchanged.
 
 ![The lower two rows start with zero. Their remaining entries are b minus a and b squared minus a squared, and the corresponding differences at c.](figures/differences.svg)
 
@@ -216,11 +216,11 @@ At x = √2 the three entries 1, x and x² satisfy a rational relation. At the t
 
 Pick a single number. Look for rational weights giving zero on its row of powers. One success with a nonzero polynomial settles algebraicity. A failure through degree two leaves degree three open.
 
-For example, let t be the positive cube root of 2. The equation t³ − 2 = 0 gives an immediate success at degree three. Can we show that degree two really fails? Try the challenge on page 122.
+For example, let t be the positive cube root of 2. The equation t³ − 2 = 0 gives an immediate success at degree three. Can we show that degree two really fails? Try the challenge on page 124.
 
 ### Several rows, one test
 
-Pick three distinct real numbers. Now ask whether the same weights give zero on all three rows. The determinant on page 119 says that among polynomials of degree at most two, only the zero polynomial can do this. Here even real weights are allowed.
+Pick three distinct real numbers. Now ask whether the same weights give zero on all three rows. The determinant on page 121 says that among polynomials of degree at most two, only the zero polynomial can do this. Here even real weights are allowed.
 
 The two questions sound alike. The first asks what is special about a number. The second asks how many readings pin down a rule. Before using a determinant, write down what each row stands for and which weights are allowed.
 
@@ -232,7 +232,7 @@ On the four entries (1, x, x, x²) place the weights (−6, 5, −4, 1). Collect
 
 ### 2   What did grouping lose?
 
-Repeat the calculation on page 115 with x = 1. Find the squared lengths before and after grouping. What happens to the two lengths when x = 0?
+Repeat the calculation on page 117 with x = 1. Find the squared lengths before and after grouping. What happens to the two lengths when x = 0?
 
 ### 3   A tighter interval
 
@@ -242,7 +242,7 @@ Can three distinct integers between 0 and 9 inclusive produce an evaluation dete
 
 Let t³ = 2 with t positive. Show first that t is irrational. Then suppose t² = a + bt with a and b rational. Multiply by t and replace t² a second time. What must the constant and linear coefficients be? The fact that t is irrational will do most of the work.
 
-Give yourself a chance to try the first three problems before turning the page. The challenge has its own solution on page 124.
+Give yourself a chance to try the first three problems before turning the page. The challenge has its own solution on page 126.
 
 ## Three ways to check your answer
 
@@ -252,7 +252,7 @@ The middle weights add to 1. The polynomial is
 
 > x² + x − 6 = (x + 3)(x − 2).
 
-The two inputs are −3 and 2. For example, (−6, 2, −1, 1) gives the same polynomial. The difference between the old and new weights is (0, 3, −3, 0). It vanishes on the entire table of powers for every x. We have rediscovered the cancellation on page 114 inside a useful test.
+The two inputs are −3 and 2. For example, (−6, 2, −1, 1) gives the same polynomial. The difference between the old and new weights is (0, 3, −3, 0). It vanishes on the entire table of powers for every x. We have rediscovered the cancellation on page 116 inside a useful test.
 
 ### 2   Count the copies
 
@@ -260,7 +260,7 @@ With x = 1 the eight entries are all ones, so their squared length is 8. The fou
 
 ### 3   Keep the determinant nonzero
 
-The gap bound gives at most 9³ divided by 4, or 182.25. The determinant is a nonzero integer, so divisibility by all four primes would require magnitude at least 210. This is impossible. Letting the largest input increase by just one made the example on page 120 possible.
+The gap bound gives at most 9³ divided by 4, or 182.25. The determinant is a nonzero integer, so divisibility by all four primes would require magnitude at least 210. This is impossible. Letting the largest input increase by just one made the example on page 122 possible.
 
 Why insist on distinct inputs? Two equal rows give determinant zero, divisible by every prime. A zero determinant would tell us very little about which primes cause a new collapse.
 
@@ -278,9 +278,9 @@ We have ruled out degrees one and two. A nonzero constant cannot vanish either. 
 
 ### Further reading
 
-[10] Encyclopedia of Mathematics, “Algebraic independence.” Compare its definition with the two examples on page 117.
+[10] Encyclopedia of Mathematics, “Algebraic independence.” Compare its definition with the two examples on page 119.
 
-[11] Notes on algebraic geometry, Veronese maps. Look for the list of all monomials of a fixed degree. Setting the first variable equal to 1 gives the shorter powers we used on page 116.
+[11] Notes on algebraic geometry, Veronese maps. Look for the list of all monomials of a fixed degree. Setting the first variable equal to 1 gives the shorter powers we used on page 118.
 
 ### A question to carry forward
 

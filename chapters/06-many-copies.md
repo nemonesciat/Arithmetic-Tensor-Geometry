@@ -16,7 +16,7 @@ For every positive whole number n, the cost per bit C(n)/n is strictly greater t
 
 ## Two bits still cost fourteen
 
-Write x, y and z for the numbers of wires along AB, AC and BC. The cut at A sees x + y bits. The other two cuts see x + z and y + z. Each must see at least n bits, by the rank argument on page 51.
+Write x, y and z for the numbers of wires along AB, AC and BC. The cut at A sees x + y bits. The other two cuts see x + z and y + z. Each must see at least n bits, by the rank argument on page 53.
 
 ### Count the extra ends
 
@@ -28,7 +28,7 @@ Thus 6n is a lower bound. The identity also tells us what equality requires. Eve
 
 ### A small gap we can close
 
-For two bits, pages 53–55 showed that at least four binary wires are needed. Calling the number of wires W, the number of ends above the requirement is twice W minus six. It is therefore at least two.
+For two bits, pages 55–57 showed that at least four binary wires are needed. Calling the number of wires W, the number of ends above the requirement is twice W minus six. It is therefore at least two.
 
 > a + 3b + 2c ≥ a + b + c ≥ 2
 
@@ -44,11 +44,11 @@ For even n, bundle each edge into a single label with d possible values, where d
 
 ![A contraction at A leaves one identical diagonal block for each possible label on BC. Three representative blocks are shown.](figures/manyblocks.svg)
 
-### Repeat the slice test from page 54
+### Repeat the slice test from page 56
 
 Weight the label pairs at A by the entries of any d by d matrix H. Group the rows at B and columns at C by the label they share. Unequal labels give zero. Each equal label gives another copy of H. The resulting matrix has rank d times the rank of H.
 
-For positive even n, d is at least 2. Rank 1 is impossible. Yet selecting one output label at A in the target leaves a rank-one matrix. As on page 55, the reversible maps at B and C preserve rank. This contradiction rules out equality for every finite positive n.
+For positive even n, d is at least 2. Rank 1 is impossible. Yet selecting one output label at A in the target leaves a rank-one matrix. As on page 57, the reversible maps at B and C preserve rank. This contradiction rules out equality for every finite positive n.
 
 ## What would a better plan do?
 
@@ -144,7 +144,7 @@ Adding any two loose counts gives at most 10. Even doubling a loose count cannot
 
 Suppose the sum of two codes equals twice a third. Take remainders modulo 12. The loose counts must agree on both sides. Subtract those counts and divide by 12. The carton counts must also agree. So the third point is the coordinate-by-coordinate midpoint of the others.
 
-Page 76 rules that out unless all three points coincide. The four integers 5, 40, 51 and 60 are therefore safe to use as steps.
+Page 78 rules that out unless all three points coincide. The four integers 5, 40, 51 and 60 are therefore safe to use as steps.
 
 ## Find a crowded sphere
 
@@ -176,7 +176,7 @@ Use base 2m. Every digit is below m, so no sum of two digits carries. Each digit
 
 > L = t(t + 1) = t² + t
 
-The leading digit is below half the base. Hence each encoded step is less than half of 2 raised to the power L. The no-carry proof on page 77 works one digit at a time, so these steps have the required midpoint property.
+The leading digit is below half the base. Hence each encoded step is less than half of 2 raised to the power L. The no-carry proof on page 79 works one digit at a time, so these steps have the required midpoint property.
 
 ### How many starting values?
 
@@ -200,7 +200,7 @@ We have proved that this price is achievable. We have not computed the cheapest 
 
 ## Why the limit is exactly six
 
-For the blocks we built, subtract 6n from 12k using the two formulas on page 80. What remains is 24t + 12. The excess per shared bit is therefore
+For the blocks we built, subtract 6n from 12k using the two formulas on page 82. What remains is 24t + 12. The excess per shared bit is therefore
 
 > (24t + 12) / (2t² − 2t).
 
@@ -214,7 +214,7 @@ For any requested number N of shared bits, use as many complete blocks as fit. S
 
 > C(N)/N ≤ 6 + half the tolerance + b/N
 
-For sufficiently large N the last term is smaller than the other half of the tolerance. This proves the upper bound for all large orders. Page 70 gave the matching lower bound of 6 per bit.
+For sufficiently large N the last term is smaller than the other half of the tolerance. This proves the upper bound for all large orders. Page 72 gave the matching lower bound of 6 per bit.
 
 ### One distinction worth remembering
 
@@ -224,9 +224,9 @@ Every finite network costs strictly more than 6 per bit. No positive gap above 6
 
 ### What the local maps actually do
 
-Each site has one basis arrow per pair of incident edge labels. Send an accepted pair to the basis arrow named by its row. Send all other pairs to the zero vector. Extend the rule linearly, just as on page 47. No site checks another site’s answer.
+Each site has one basis arrow per pair of incident edge labels. Send an accepted pair to the basis arrow named by its row. Send all other pairs to the zero vector. Extend the rule linearly, just as on page 49. No site checks another site’s answer.
 
-Page 75 showed that every surviving product term corresponds to a listed row. Each listed row occurs exactly once. The resulting tensor is the exact agreement tensor. We used no cancellation between different input terms.
+Page 77 showed that every surviving product term corresponds to a listed row. Each listed row occurs exactly once. The resulting tensor is the exact agreement tensor. We used no cancellation between different input terms.
 
 ### What researchers call this
 
@@ -236,7 +236,7 @@ Our construction produces n shared bits with n/k approaching 2. The cut bound fo
 
 ### How this fits the book
 
-The midpoint proof is an adaptation of Behrend’s construction and the triangle construction used in additive combinatorics. [5] The result here concerns one exact network. Page 57 discusses a lower bound for a broader approximation problem. Our construction does not prove that general theorem.
+The midpoint proof is an adaptation of Behrend’s construction and the triangle construction used in additive combinatorics. [5] The result here concerns one exact network. Page 59 discusses a lower bound for a broader approximation problem. Our construction does not prove that general theorem.
 
 ## Workshop   Try to fool the sites
 
@@ -258,7 +258,7 @@ Use a triangle with side lengths 5, 5 and 6. What is the one-bit minimum? What i
 
 ### 5   How soon do we save?
 
-For the particular block formulas on page 80, find the first integer t at least 3 for which 12k is smaller than 7n. This asks about our guarantee. A more efficient construction may win earlier.
+For the particular block formulas on page 82, find the first integer t at least 3 for which 12k is smaller than 7n. This asks about our guarantee. A more efficient construction may win earlier.
 
 ## Solutions   The traps
 
@@ -288,11 +288,11 @@ The labels and local rules make no use of the lengths. Each block now costs 16k,
 
 ### 5   How soon do we save?
 
-Substitute the formulas on page 80. The saving is 7n − 12k = 2t(t − 13) − 12. This is negative for t from 3 through 13 and positive at t = 14. That block supplies 364 bits for 2,532 units, saving 16.
+Substitute the formulas on page 82. The saving is 7n − 12k = 2t(t − 13) − 12. This is negative for t from 3 through 13 and positive at t = 14. That block supplies 364 bits for 2,532 units, saving 16.
 
 ### Further reading
 
-[5] Yufei Zhao, Graph Theory and Additive Combinatorics, MIT lecture notes, sections 2.4 and 2.5. The triangle construction and Behrend’s method are the main ingredients in pages 72–80.
+[5] Yufei Zhao, Graph Theory and Additive Combinatorics, MIT lecture notes, sections 2.4 and 2.5. The triangle construction and Behrend’s method are the main ingredients in pages 74–82.
 
 [6] Swastik Kopparty, Guy Moshkovitz and Jeroen Zuiddam, Geometric Rank of Tensors and Subrank of Matrix Multiplication, 2020. See the introduction for subrank and the distinction between exact and border questions.
 

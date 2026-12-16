@@ -40,13 +40,13 @@ All the entries are integers. Any integer weights now give an integer answer. Th
 
 ## One denominator for a whole tensor
 
-Let p and q be integers with q positive. The arrow (1, p/q) becomes (q, p) when we multiply it by q. Recall the tensor square from page 113.
+Let p and q be integers with q positive. The arrow (1, p/q) becomes (q, p) when we multiply it by q. Recall the tensor square from page 115.
 
 ![The square of the integer arrow has entries q squared, qp, pq and p squared. Dividing the table by q squared recovers the original square.](figures/clearsquare.svg)
 
 Every entry uses two factors. Clearing each factor costs one q, so clearing the table costs q². With d copies it costs q to the power d, written q^d. For example, at d = 3 we multiply by q³.
 
-Collect the repeated entries as on page 115. Even after grouping, the coordinate for the kth power is an integer divided by q^d. Its numerator is p^k times q^(d − k). At k = 0 this means q^d.
+Collect the repeated entries as on page 117. Even after grouping, the coordinate for the kth power is an integer divided by q^d. Its numerator is p^k times q^(d − k). At k = 0 this means q^d.
 
 ### The arithmetic bound
 
@@ -90,7 +90,7 @@ The constant disappears on subtraction. The cubic changes by at most three times
 
 ### A recipe for any polynomial
 
-For each term multiply the absolute value of its coefficient by its exponent. Add these amounts and call the sum C. The triangle inequality and page 128 give
+For each term multiply the absolute value of its coefficient by its exponent. Add these amounts and call the sum C. The triangle inequality and page 130 give
 
 > |P(x) − P(y)| ≤ C |x − y|.
 
@@ -102,7 +102,7 @@ If P has positive degree, C is positive. That will let us divide by it.
 
 Imagine that a number x between 0 and 1 satisfies P(x) = 0 for an integer polynomial of positive degree d. Pick a fraction r = p/q in the same interval. For the moment suppose P(r) is nonzero.
 
-From the integer calculation on page 127 and the distance calculation on page 129 we get
+From the integer calculation on page 129 and the distance calculation on page 131 we get
 
 > 1/q^d ≤ |P(r)| = |P(r) − P(x)| ≤ C |r − x|.
 
@@ -130,7 +130,7 @@ Suppose a is a root of a polynomial P of degree d. Subtract P(a), which is zero.
 
 > P(t) = (t − 1)(t² + t − 1).
 
-Why does a factor always come out? Change one slot at a time as on page 128. Each step in going from a^k to t^k contains the factor t − a. For instance,
+Why does a factor always come out? Change one slot at a time as on page 130. Each step in going from a^k to t^k contains the factor t − a. For instance,
 
 > t³ − a³ = (t − a)(t² + ta + a²).
 
@@ -142,7 +142,7 @@ So among any sequence of distinct fractions, at most d can give a zero reading. 
 
 ## Lift the paper one digit at a time
 
-Return to the decimal on page 125. Keep everything through the nth 1 and set the rest to zero. Call this fraction r. Its denominator q can be taken to be 10^(n!), a 1 followed by n! zeros.
+Return to the decimal on page 127. Keep everything through the nth 1 and set the rest to zero. Call this fraction r. Its denominator q can be taken to be 10^(n!), a 1 followed by n! zeros.
 
 ![For n equal to 1, 2 and 3 the fractions have denominators 10, 100 and a million. The next ones occur in places 2, 6 and 24.](figures/papercuts.svg)
 
@@ -182,7 +182,7 @@ That is impossible. This particular fraction could still be an exceptional root.
 
 Someone hands you a proposed equation for L. They may use a million terms and coefficients too large to fit on this page. Once they hand it over, the polynomial is fixed.
 
-If its coefficients are rational, multiply through by the product of their positive denominators. This preserves its roots and leaves integer coefficients. A nonzero constant cannot vanish. Otherwise compute its degree d and the number C from page 129.
+If its coefficients are rational, multiply through by the product of their positive denominators. This preserves its roots and leaves integer coefficients. A nonzero constant cannot vanish. Otherwise compute its degree d and the number C from page 131.
 
 ### Choose the cut after seeing the equation
 
@@ -198,7 +198,7 @@ But n is at least d, so the right side is at most 2/q^(d + 1). Multiply through 
 
 No proposed nonzero rational polynomial can succeed. The number L is transcendental.
 
-Take a moment here. On page 124 we had ruled out two degrees for a cube root. We have just ruled out every degree for a single, explicitly written number. [12]
+Take a moment here. On page 126 we had ruled out two degrees for a cube root. We have just ruled out every degree for a single, explicitly written number. [12]
 
 ## Why the order mattered
 
@@ -228,7 +228,7 @@ Now take the arrow (1, x) with x between 0 and 1. Replace one copy at a time by 
 
 For degree two the table reads (1, x, x, x²). The weights (−1, 0, 0, 2) give our first test. Add (0, 100, −100, 0) to the weights. The polynomial stays exactly the same.
 
-If we estimate the two middle contributions separately, we allow an extra 200 times the input change. Collecting like terms first removes that expense. Page 114 warned that a cancellation could tell us nothing about a number. Here the same cancellation improves an estimate.
+If we estimate the two middle contributions separately, we allow an extra 200 times the input change. Collecting like terms first removes that expense. Page 116 warned that a cancellation could tell us nothing about a number. Here the same cancellation improves an estimate.
 
 The proof can be written entirely with ordinary powers. The tensor description shows where both estimates come from and which parts might still work with several variables. One obstruction awaits us there. How many points can lie on a single line?
 
@@ -236,7 +236,7 @@ The proof can be written entirely with ordinary powers. The tensor description s
 
 ### 1   How much room is there?
 
-Take P(t) = 3t² − 2 and r = 4/5. Find P(r), the integer obtained by multiplying that reading by 25, and the constant C. If x is the positive root, what lower bound does page 130 give for |x − r|? Can you improve it using the actual reading?
+Take P(t) = 3t² − 2 and r = 4/5. Find P(r), the integer obtained by multiplying that reading by 25, and the constant C. If x is the positive root, what lower bound does page 132 give for |x − r|? Can you improve it using the actual reading?
 
 ### 2   Bring a very large coefficient
 
@@ -274,7 +274,7 @@ Try the five cuts numbered 5 through 9 inclusive. A polynomial of degree four ca
 
 Take q = 2^(n!). The first omitted 1 has value 1/q^(n + 1). In units of that digit the largest possible tail is 1 + 1/2 + 1/4 + … . The partial sums are 2 minus a power of 1/2 that tends to zero. The sum is exactly 2.
 
-Our tail is strictly smaller because it misses at least one later digit. Therefore the same strict upper bound holds. The cuts remain distinct and the denominators grow without limit. The argument on page 134 goes through unchanged.
+Our tail is strictly smaller because it misses at least one later digit. Therefore the same strict upper bound holds. The cuts remain distinct and the denominators grow without limit. The argument on page 136 goes through unchanged.
 
 ### 4   One line, infinitely many points
 

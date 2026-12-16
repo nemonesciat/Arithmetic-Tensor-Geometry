@@ -34,7 +34,7 @@ Take any target Gaussian integer a. Choose a nearby multiple of 3 + 2i. The addr
 
 > a = (3 + 2i)q + r.
 
-The address q and the point (3 + 2i)q play different roles. Confusing them would be like confusing the number 3 with the mark 15 on page 249.
+The address q and the point (3 + 2i)q play different roles. Confusing them would be like confusing the number 3 with the mark 15 on page 251.
 
 ## How far away can a corner be?
 
@@ -60,7 +60,7 @@ Pythagoras has given us a whole number that gets smaller at each step.
 
 ## Straighten the grid before rounding
 
-We could draw the tilted squares for every divisor. There is an easier calculation. Divide the whole picture by b. This undoes the rotation and scaling from page 238. Every multiple bq goes to its address q on the ordinary grid.
+We could draw the tilted squares for every divisor. There is an easier calculation. Divide the whole picture by b. This undoes the rotation and scaling from page 240. Every multiple bq goes to its address q on the ordinary grid.
 
 How do we divide by a complex number? Multiply the top and bottom of the fraction by the conjugate of the denominator. The denominator becomes a positive real number.
 
@@ -86,7 +86,7 @@ The target is 17. Subtract the chosen multiple from the target.
 
 ![In the original grid the chosen multiple is (18, minus 1). The remainder goes one left and one up to (17,0).](figures/triphome.svg)
 
-The divisor has norm 13. The remainder has norm 2. Our promise on page 251 allowed at most 13/2.
+The divisor has norm 13. The remainder has norm 2. Our promise on page 253 allowed at most 13/2.
 
 ### What if we simply drop the fractions?
 
@@ -100,7 +100,7 @@ Divide 1 by 1 + i. The exact quotient is (1 − i)/2. Both coordinates are halfw
 
 ![Four possible quotients zero, one, minus i and one minus i give remainders one, minus i, i and minus one.](figures/fourquotients.svg)
 
-All four remainders have norm 1. The divisor has norm 2. We have attained the factor of one half from page 251 with actual Gaussian integers.
+All four remainders have norm 1. The divisor has norm 2. We have attained the factor of one half from page 253 with actual Gaussian integers.
 
 ### The division theorem
 
@@ -134,7 +134,7 @@ If the remainder is nonzero, we may repeat the operation on the new pair. This i
 
 ## Run the algorithm to the end
 
-Begin with 17 and 3 + 2i. Page 253 gave the first line.
+Begin with 17 and 3 + 2i. Page 255 gave the first line.
 
 > 17 = (3 + 2i)(4 − 3i) + (−1 + i).
 
@@ -146,7 +146,7 @@ We have another tie. Choose the nearby Gaussian integer −2i. The multiple is (
 
 ![The second entries in the successive pairs are 3 plus 2i, minus 1 plus i, one and zero. Their norms are thirteen, two, one and zero.](figures/fallingnorms.svg)
 
-Every common divisor of our original pair divides 1 and 0. So the only common divisors are the four units from page 248. Such a pair is called coprime.
+Every common divisor of our original pair divides 1 and 0. So the only common divisors are the four units from page 250. Such a pair is called coprime.
 
 ### Why every run stops
 
@@ -158,7 +158,7 @@ In ordinary arithmetic we might choose the largest positive common divisor. In t
 
 Fortunately the last nonzero entry of the Euclidean algorithm has a property that needs no choice of direction. Call this entry g. The final pair is (g, 0).
 
-Every divisor of g divides 0 as well, since zero is obtained by multiplying by zero. Page 255 therefore proves two facts.
+Every divisor of g divides 0 as well, since zero is obtained by multiplying by zero. Page 257 therefore proves two facts.
 
 ### First, g divides both original numbers
 
@@ -190,7 +190,7 @@ The next division is exact because (3 − 2i)(1 + i) = 5 + i. Our gcd is 3 − 2
 
 ![The gcd arrow (3, minus 2) turns counterclockwise to the arrow (2,3) from Chapter 15.](figures/turngcd.svg)
 
-Multiply the answer by i. We get 2 + 3i, the very arrow we started with on page 230.
+Multiply the answer by i. We get 2 + 3i, the very arrow we started with on page 232.
 
 This finds the point in one example. To prove that this method always works when we know a square root of −1 modulo a prime, we need one more consequence of the division algorithm.
 
@@ -198,7 +198,7 @@ This finds the point in one example. To prove that this method always works when
 
 We know that 17 and 3 + 2i are coprime. Can we actually make 1 from Gaussian integer multiples of those two numbers?
 
-Use b = 3 + 2i and r = −1 + i to keep the writing short. Page 256 gave us the two equations
+Use b = 3 + 2i and r = −1 + i to keep the writing short. Page 258 gave us the two equations
 
 > r = 17 − (4 − 3i)b       and       1 = b + 2ir.
 
@@ -228,7 +228,7 @@ First notice that p divides a Gaussian integer exactly when it divides both coor
 
 ### Could the gcd be a unit?
 
-If it were, page 259 would give 1 = sp + t(r + i). Multiply the equation by r − i.
+If it were, page 261 would give 1 = sp + t(r + i). Multiply the equation by r − i.
 
 > r − i = sp(r − i) + t(r² + 1).
 
@@ -246,7 +246,7 @@ We excluded N(g) = 1. If N(g) were p² then N(h) would be 1, making g an associa
 
 ## The same lattice, found by division
 
-In the last proof, which of the two reflected lattices on page 236 contains the answer? We can say more than which one. We can recover every point.
+In the last proof, which of the two reflected lattices on page 238 contains the answer? We can say more than which one. We can recover every point.
 
 Take all Gaussian integer combinations of p and r + i. Begin with ordinary integer weights k and y.
 
@@ -256,7 +256,7 @@ These are exactly the points (X, Y) with X ≡ rY modulo p. The imaginary coordi
 
 ### Would complex weights add more dots?
 
-Every Gaussian integer weight is an ordinary integer plus i times another integer. So allowing these weights adds quarter turns of the original combinations and sums of such points. Page 232 proved that the lattice is closed under this turn. No new dots appear.
+Every Gaussian integer weight is an ordinary integer plus i times another integer. So allowing these weights adds quarter turns of the original combinations and sums of such points. Page 234 proved that the lattice is closed under this turn. No new dots appear.
 
 ### Now use the gcd
 
@@ -294,7 +294,7 @@ Let d be irreducible. Suppose d divides ab. If it divides a, we are finished. So
 
 What could divide both d and a? Every divisor of d is either a unit or an associate of d. Indeed, when we write d as a product, one factor must be a unit. An associate of d cannot divide a, or d itself would divide a.
 
-Therefore d and a are coprime. Use the identity from page 259.
+Therefore d and a are coprime. Use the identity from page 261.
 
 > 1 = sd + ta.
 
@@ -330,7 +330,7 @@ We know that a factorization exists. Could two different ways of splitting a num
 
 Suppose a number has two factorizations into irreducibles, allowing a unit in front of each. Choose one irreducible d on the left.
 
-The right side is a product divisible by d. By page 263, d must divide one of the factors. For a long list, first group everything after the first factor into one block. If d divides the block, open it and repeat. It cannot divide the leading unit, since its norm is greater than 1.
+The right side is a product divisible by d. By page 265, d must divide one of the factors. For a long list, first group everything after the first factor into one block. If d divides the block, open it and repeat. It cannot divide the leading unit, since its norm is greater than 1.
 
 The factor it divides is itself irreducible, so it must be d times a unit. Move it to the front, absorb that unit into the leading unit and cancel d on both sides.
 
@@ -346,7 +346,7 @@ The choices in rounding have disappeared. The only remaining freedom in each irr
 
 ## Two answers for sixty-five
 
-On page 243 we found two different ways to write 65 as a sum of two squares. Has unique factorization just ruled one of them out?
+On page 245 we found two different ways to write 65 as a sum of two squares. Has unique factorization just ruled one of them out?
 
 Let a = 1 + 2i and b = 2 + 3i. Let c be the conjugate of b, so c = 2 − 3i. The products are
 
@@ -368,15 +368,15 @@ The two representations use exactly the same four pieces of 65. They differ in w
 
 ### 1   A division with no tie
 
-Divide 8 + i by 2 + i. Find the exact quotient, round it, and calculate the remainder. Check the norm bound from page 251.
+Divide 8 + i by 2 + i. Find the exact quotient, round it, and calculate the remainder. Check the norm bound from page 253.
 
 ### 2   Another nearest corner
 
-On page 258 we chose 2 when dividing 13 by 5 + i. Choose 3 instead. Finish the Euclidean algorithm. Which unit relates your gcd to the one on page 258?
+On page 260 we chose 2 when dividing 13 by 5 + i. Choose 3 instead. Finish the Euclidean algorithm. Which unit relates your gcd to the one on page 260?
 
 ### 3   Find a representation of 29
 
-Since 12² + 1 = 145, use the method of page 260 on 29 and 12 + i. For the first quotient try 2. Check that your choice really is nearest. Find the gcd and recover a sum of two squares.
+Since 12² + 1 = 145, use the method of page 262 on 29 and 12 + i. For the first quotient try 2. Check that your choice really is nearest. Find the gcd and recover a sum of two squares.
 
 ### 4   Does a composite norm settle it?
 
@@ -384,7 +384,7 @@ The Gaussian integer 3 has norm 9. If it split into two nonunits, what would the
 
 ### 5   A hidden quarter turn
 
-A student writes 2 = (1 + i)(1 − i). Another writes 2 = (−i)(1 + i)². Do these factorizations agree in the sense of page 265? Explain exactly where the unit went.
+A student writes 2 = (1 + i)(1 − i). Another writes 2 = (−i)(1 + i)². Do these factorizations agree in the sense of page 267? Explain exactly where the unit went.
 
 ## Solutions • divide and check
 
@@ -414,7 +414,7 @@ The gcd gives 29 = 5² + 2². As an extra check, the first coordinate minus 12 t
 
 Two integers greater than 1 whose product is 9 must both be 3. But the only squares no larger than 3 are 0 and 1. No two of these sum to 3. A Gaussian integer of norm 3 cannot exist.
 
-Thus 3 is irreducible in the Gaussian integers, and page 263 makes it prime. By contrast, 5 has norm 25 and splits as (2 + i)(2 − i). Each factor has norm 5.
+Thus 3 is irreducible in the Gaussian integers, and page 265 makes it prime. By contrast, 5 has norm 25 and splits as (2 + i)(2 − i). Each factor has norm 5.
 
 Having prime norm guarantees irreducibility. The example of 3 shows that the converse fails.
 
@@ -424,7 +424,7 @@ Multiply 1 + i by −i. The result is 1 − i. Therefore the second factor in th
 
 ### Further reading
 
-[18] Keith Conrad, The Gaussian Integers. Compare the sections on division, the Euclidean algorithm and unique factorization with pages 249–266.
+[18] Keith Conrad, The Gaussian Integers. Compare the sections on division, the Euclidean algorithm and unique factorization with pages 251–268.
 
 ### A question to carry forward
 

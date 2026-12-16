@@ -2,7 +2,7 @@
 
 ## Where does the difference land?
 
-Take the two points from page 206. Their difference was a lattice vector. But when we put its tail at the origin, where does its tip go?
+Take the two points from page 208. Their difference was a lattice vector. But when we put its tail at the origin, where does its tip go?
 
 > (2.5, 0.5) − (0.5, 1.5) = (2, −1).
 
@@ -68,9 +68,9 @@ then K contains a nonzero point of L. [16]
 
 Halve K in every direction. Its area becomes one quarter of the original area. So ½K has area greater than D.
 
-Apply Blichfeldt’s lemma from page 206 to ½K. There are distinct points u and v in ½K for which u − v belongs to L.
+Apply Blichfeldt’s lemma from page 208 to ½K. There are distinct points u and v in ½K for which u − v belongs to L.
 
-Page 214 puts u − v in K. Since u and v are distinct, their difference is nonzero. This proves the theorem.
+Page 216 puts u − v in K. Since u and v are distinct, their difference is nonzero. This proves the theorem.
 
 ![Blichfeldt supplies two distinct points in the half-size region. Their difference belongs to the lattice and the full region.](figures/twopromises.svg)
 
@@ -92,7 +92,7 @@ We recover z = (x + 2y)/5. Its magnitude is at most 6/5, so it can only be −1,
 
 ### Have we already done this?
 
-Yes. The square of side 5/2 on page 207 was exactly the size required for the first half of this proof. There we bounded the two coordinates of the difference separately. The midpoint argument now does the same work for a whole family of shapes.
+Yes. The square of side 5/2 on page 209 was exactly the size required for the first half of this proof. There we bounded the two coordinates of the difference separately. The midpoint argument now does the same work for a whole family of shapes.
 
 The picture shows four nonzero points. The theorem guarantees at least one, and symmetry supplies its opposite. It makes no promise about the exact count.
 
@@ -132,7 +132,7 @@ For those choices, scale back down. The points
 
 belong to K. Along the chosen indices n grows without bound, so these points approach w. Closedness puts w itself in K.
 
-The extra argument explains exactly why including the boundary matters. The open square on page 217 loses the point in the final step.
+The extra argument explains exactly why including the boundary matters. The open square on page 219 loses the point in the final step.
 
 ## What changes in more dimensions?
 
@@ -148,9 +148,9 @@ Take a lattice with n independent basis arrows in an n-dimensional Euclidean spa
 
 > volume of K > 2^n D.
 
-The proof on page 215 goes through. A basis cell now has n address coordinates between 0 inclusive and 1 exclusive. Subtract their integer parts. The translated pieces still preserve volume, and more than one cell’s volume still forces overlap. The midpoint identity needs no change.
+The proof on page 217 goes through. A basis cell now has n address coordinates between 0 inclusive and 1 exclusive. Subtract their integer parts. The translated pieces still preserve volume, and more than one cell’s volume still forces overlap. The midpoint identity needs no change.
 
-Count dimensions in the space occupied by the lattice. The lifted lattice on page 204 lies in a plane in three-dimensional space. For area in that plane the factor is 4, even though the points have three coordinates.
+Count dimensions in the space occupied by the lattice. The lifted lattice on page 206 lies in a plane in three-dimensional space. For area in that plane the factor is 4, even though the points have three coordinates.
 
 ## Can area force an exact equation?
 
@@ -168,7 +168,7 @@ Suppose we could arrange two things. Every lattice point has squared length divi
 
 If the region contains a nonzero lattice point, its squared length must be 13. A divisibility condition and a geometric bound would give us an equality.
 
-We used this idea on page 189, where a multiple of 5 had to fit between −2 and 2. There the only possibility was zero. Here the origin is precisely the possibility Minkowski lets us discard.
+We used this idea on page 191, where a multiple of 5 had to fit between −2 and 2. There the only possibility was zero. Here the origin is precisely the possibility Minkowski lets us discard.
 
 We need a lattice that controls divisibility and a region that controls length. Let us build them separately.
 
@@ -214,9 +214,9 @@ One witness in this particular lattice is (−3, 2). Check the sign. We have −
 
 ## One octagon for many primes
 
-Let p be a prime. Suppose we can find an integer r such that p divides r² + 1. Use the rule x ≡ ry modulo p. The calculation on page 221 gives basis arrows (p, 0) and (r, 1). The cell area is p, and p divides every squared length.
+Let p be a prime. Suppose we can find an integer r such that p divides r² + 1. Use the rule x ≡ ry modulo p. The calculation on page 223 gives basis arrows (p, 0) and (r, 1). The cell area is p, and p divides every squared length.
 
-Now take the octagon on page 222 and scale every length by √(p/13). Both area and squared length pick up the same factor p/13.
+Now take the octagon on page 224 and scale every length by √(p/13). Both area and squared length pick up the same factor p/13.
 
 ![The original cell area, octagon area and squared length bound are multiplied by p over thirteen.](figures/octscale.svg)
 
@@ -252,7 +252,7 @@ Multiplying all the pairs proves the prime case of Wilson’s theorem.
 
 ## Split the product down the middle
 
-Return to 13. In the product 1 × 2 × … × 12, pair the first number with the last, the second with the next to last, and so on. This is a different pairing from the one on page 224.
+Return to 13. In the product 1 × 2 × … × 12, pair the first number with the last, the second with the next to last, and so on. This is a different pairing from the one on page 226.
 
 ![Opposite pairs one and twelve through six and seven each give a negative square modulo thirteen.](figures/oppositepairs.svg)
 
@@ -266,7 +266,7 @@ There are 4k nonzero remainders. Pairing the ends gives 2k negative squares. The
 
 > ((2k)!)² ≡ (p − 1)! ≡ −1   (mod p).
 
-Take r to be the remainder of (2k)! modulo p. This is exactly the condition required on page 223.
+Take r to be the remainder of (2k)! modulo p. This is exactly the condition required on page 225.
 
 Every prime of the form 4k + 1 is a sum of two integer squares.
 
@@ -300,7 +300,7 @@ In the ordinary integer grid, find a closed convex rectangle of area greater tha
 
 ### 3   Try seventeen
 
-Show that r = 4 works for p = 17. Give a basis for the lattice, check the two estimates from page 223 and find a point in the lattice with squared length 17.
+Show that r = 4 works for p = 17. Give a basis for the lattice, check the two estimates from page 225 and find a point in the lattice with squared length 17.
 
 ### 4   Would a square have worked?
 

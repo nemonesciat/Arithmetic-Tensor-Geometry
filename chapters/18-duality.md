@@ -2,7 +2,7 @@
 
 ## A dot with two addresses
 
-Find the dot (1, 2) on graph paper. Now imagine that you can travel only by the two moves from page 196. You can take either move backward.
+Find the dot (1, 2) on graph paper. Now imagine that you can travel only by the two moves from page 198. You can take either move backward.
 
 > a = (5, 0)       b = (−2, 1).
 
@@ -64,7 +64,7 @@ On (8, 1) they give (8 + 2)/5 = 2 and 1, just as we found by walking.
 
 ### Why did we ever need equations?
 
-On page 235 we simply divided a basis arrow by its squared length. Try it here. The squared length of a is 25. Dividing gives (1/5, 0). Its dot product with a is exactly 1. So far so good.
+On page 237 we simply divided a basis arrow by its squared length. Try it here. The squared length of a is 25. Dividing gives (1/5, 0). Its dot product with a is exactly 1. So far so good.
 
 ![The arrow a divided by 25 reads one on a but minus two fifths on b. The corrected arrow u reads one and zero.](figures/correction18.svg)
 
@@ -118,7 +118,7 @@ Can you say why the words “in the plane” mattered? Imagine placing the entir
 
 ## Put the four tests in a matrix
 
-Put a and b in the columns of B. Put u and v in the columns of D. To dot each original arrow with each new arrow, turn the columns of B into rows. The prime mark means transpose, as on page 61.
+Put a and b in the columns of B. Put u and v in the columns of D. To dot each original arrow with each new arrow, turn the columns of B into rows. The prime mark means transpose, as on page 63.
 
 ![The transpose of B times D gives the identity. The transpose of B times B gives a Gram matrix with entries 25, minus 10, minus 10 and 5.](figures/pairing18.svg)
 
@@ -126,7 +126,7 @@ Read the top row of the first answer. The move a registers once on u and zero ti
 
 ### Two questions for the same matrix
 
-The Gram matrix B'B asks about the lengths and angles of the original moves. Its off-diagonal entry is −10. That number is the sideways effect we saw on page 297 before dividing by 25.
+The Gram matrix B'B asks about the lengths and angles of the original moves. Its off-diagonal entry is −10. That number is the sideways effect we saw on page 299 before dividing by 25.
 
 The matrix B'D asks how the new arrows read the old moves. We chose D precisely to give the identity.
 
@@ -152,9 +152,9 @@ Would this still happen if we chose a different pair of moves, with neither arro
 
 ## Why the product is one
 
-Take any two independent moves in the plane. The four tests still say B'D = I. We can find D because B' is invertible. The argument on page 299 proves that its columns generate the entire dual lattice.
+Take any two independent moves in the plane. The four tests still say B'D = I. We can find D because B' is invertible. The argument on page 301 proves that its columns generate the entire dual lattice.
 
-Take determinants, using page 203.
+Take determinants, using page 205.
 
 > det(B') × det(D) = det(I) = 1.
 
@@ -184,7 +184,7 @@ The original arrows a and b certainly work. The dot product is symmetric. Here i
 
 > b · u = 0       b · v = 1.
 
-In other words a and b do for u and v exactly what u and v did for them. By the full basis argument on page 299, every arrow that works is an integer combination of a and b. We have proved double duality.
+In other words a and b do for u and v exactly what u and v did for them. By the full basis argument on page 301, every arrow that works is an integer combination of a and b. We have proved double duality.
 
 > (L*)* = L.
 
@@ -196,7 +196,7 @@ The point (1, 0) belongs to the first grid and is missing from the second. What 
 
 ### A useful test
 
-If a point is missing from L, at least one arrow of L* must give it a fractional reading. For (0, 1) on page 295, u gives 2/5.
+If a point is missing from L, at least one arrow of L* must give it a fractional reading. For (0, 1) on page 297, u gives 2/5.
 
 ## How does the dual move?
 
@@ -232,7 +232,7 @@ Keep the lattice in exercise 2. Replace b by b + 2a. Explain why the lattice sta
 
 ### 4   Area one
 
-A lattice is called self-dual when it equals its dual. Must a full-rank self-dual lattice have covolume one? Does every lattice of covolume one qualify? Test the rectangle on page 303.
+A lattice is called self-dual when it equals its dual. Must a full-rank self-dual lattice have covolume one? Does every lattice of covolume one qualify? Test the rectangle on page 305.
 
 ### 5   Hear a fraction
 

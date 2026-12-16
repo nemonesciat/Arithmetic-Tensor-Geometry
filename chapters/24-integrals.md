@@ -2,7 +2,7 @@
 
 ## What was between the lamps?
 
-On page 395 we recovered five brightnesses. Unroll the ring into an interval of length one. The last mark repeats the first lamp so that we can see the join.
+On page 397 we recovered five brightnesses. Unroll the ring into an interval of length one. The last mark repeats the first lamp so that we can see the join.
 
 > 4,   1,   3,   0,   2,   then back to 4.
 
@@ -14,7 +14,7 @@ Both strips produce exactly the same five Fourier readings. Yet the second has a
 
 ### What should we measure?
 
-If brightness were constant on each piece, we could multiply by the piece’s width and add, as on page 415. Here brightness changes inside each piece.
+If brightness were constant on each piece, we could multiply by the piece’s width and add, as on page 417. Here brightness changes inside each piece.
 
 Our first job is to give a precise meaning to the total light along a strip. Then we can ask how well a finite row of lamps estimates it.
 
@@ -52,13 +52,13 @@ To guarantee an error strictly below one hundredth, make the gap smaller than on
 
 For the ramp we knew the area in advance. In general the two bounds may be all we have. We need to know that they are closing around a single number.
 
-There is also a catch. A curve can rise above both of its endpoint readings. We saw one do exactly that on page 416. What should replace the endpoint heights?
+There is also a catch. A curve can rise above both of its endpoint readings. We saw one do exactly that on page 418. What should replace the endpoint heights?
 
 ## A floor and a ceiling on each piece
 
 A partition cuts an interval into finitely many pieces. Their widths may differ. Take a bounded real function f on the unit interval.
 
-On each piece take the greatest lower bound of all its heights and the least upper bound of all its heights. Call them the floor and ceiling. Page 332 introduced the least upper bound. The greatest lower bound is the same idea turned upside down.
+On each piece take the greatest lower bound of all its heights and the least upper bound of all its heights. Call them the floor and ceiling. Page 334 introduced the least upper bound. The greatest lower bound is the same idea turned upside down.
 
 ![A peaked curve is divided into unequal pieces. Horizontal segments mark each piece’s floor and ceiling, including a peak away from a cut.](figures/floors24.svg)
 
@@ -120,7 +120,7 @@ For a straight segment the average height is halfway between its end heights. To
 
 ![Two matching trapezoids complete a rectangle. The area of one is the width times half the sum of its two heights.](figures/trapezoid24.svg)
 
-On the first strip from page 416 the five average heights are
+On the first strip from page 418 the five average heights are
 
 > 5/2,   2,   3/2,   1,   3.
 
@@ -134,7 +134,7 @@ For a straight join between successive equally spaced lamps, the mean of the lam
 
 ## A curved example from arithmetic
 
-Take f(x) = x² on the unit interval. The heights rise from 0 to 1. By the same endpoint cancellation as on page 418, equal pieces give a gap of 1/N. So the integral exists.
+Take f(x) = x² on the unit interval. The heights rise from 0 to 1. By the same endpoint cancellation as on page 420, equal pieces give a gap of 1/N. So the integral exists.
 
 How do we find its value? Take the left end x of a piece and call the common width h = 1/N. Expand a difference of cubes.
 
@@ -192,7 +192,7 @@ The answer is a single arrow. It might vanish even when every arrow in the origi
 
 ## How slowly does a wave turn?
 
-Recall E(t) from page 309. Start at 1 pointing right and rotate t turns, counterclockwise for positive t. For an integer k put E(kx) at position x.
+Recall E(t) from page 311. Start at 1 pointing right and rotate t turns, counterclockwise for positive t. For an integer k put E(kx) at position x.
 
 ![A straight chord joins the ends of a short arc. The length of the chord does not exceed the distance traveled around the circle.](figures/arc24.svg)
 
@@ -204,7 +204,7 @@ This remains true when the tip goes around more than once. Each coordinate chang
 
 ### The integral exists
 
-The horizontal and vertical coordinates have the bound from page 421 with C = 2π |k|. So both integrals exist. Taking more and more equal pieces, we may calculate the wave integral by the limit of its left sums.
+The horizontal and vertical coordinates have the bound from page 423 with C = 2π |k|. So both integrals exist. Taking more and more equal pieces, we may calculate the wave integral by the limit of its left sums.
 
 A rapidly turning wave may require many samples for this general error estimate. For a whole number of turns we can do considerably better by using symmetry.
 
@@ -218,7 +218,7 @@ For any fixed integer k the left sum is
 
 > (1/N) Σ E(kj/N),   j = 0 through N − 1.
 
-The width 1/N has turned this into the average from page 319. It is 1 when N divides k and 0 otherwise.
+The width 1/N has turned this into the average from page 321. It is 1 when N divides k and 0 otherwise.
 
 ### Hold the wave fixed
 
@@ -228,11 +228,11 @@ If k = 0 every arrow is 1 and every sum is 1. We have proved
 
 > ∫₀¹ E(kx) dx = 0 for every nonzero integer k.
 
-This is our first integral of a continuous wave. A finite cancellation theorem did almost all the work. The estimate on page 426 justified taking the limit.
+This is our first integral of a continuous wave. A finite cancellation theorem did almost all the work. The estimate on page 428 justified taking the limit.
 
 ## Where did the alias go?
 
-Consider six turns around the unit ring. With five samples this wave agrees with one turn, as we saw on page 405. To compare the two waves, undo one turn at every position. That leaves five turns.
+Consider six turns around the unit ring. With five samples this wave agrees with one turn, as we saw on page 407. To compare the two waves, undo one turn at every position. That leaves five turns.
 
 ![Sampling a five-turn wave at five left endpoints gives five rightward arrows. Six samples give a full set of six directions.](figures/alias24.svg)
 
@@ -242,13 +242,13 @@ At N = 5 every sampled arrow equals 1. At N = 6 the sampled arrows visit all six
 
 For each N choose the wave E(Nx). At all the points j/N its arrow is 1. The integral of that wave is zero, yet its N-sample estimate is 1.
 
-There is no contradiction. On page 427 we fixed one wave, then increased the sample count. Here we changed the wave every time we added samples. Its rate of turning increased along with N.
+There is no contradiction. On page 429 we fixed one wave, then increased the sample count. Here we changed the wave every time we added samples. Its rate of turning increased along with N.
 
 This is why a guarantee for each fixed signal can fail if we ask for one guarantee covering every possible frequency at once.
 
 ## A measurement for a chosen wave
 
-Suppose f(x) is a signal on the unit ring. We want to know how much of the wave E(mx) it contains. Do what we did to recover lamp 2 on page 393. At each position undo the turn of the desired wave before adding.
+Suppose f(x) is a signal on the unit ring. We want to know how much of the wave E(mx) it contains. Do what we did to recover lamp 2 on page 395. At each position undo the turn of the desired wave before adding.
 
 For an integer m define the Fourier coefficient, whenever the integral exists, by
 
@@ -258,17 +258,17 @@ Here c(m) names a wave measurement. In Chapter 20 we used c(n) for a count of id
 
 ### Test one pure wave
 
-Take f(x) = E(kx), where k is an integer. Multiplication adds turns. The integrand becomes E((k − m)x). Page 427 now gives
+Take f(x) = E(kx), where k is an integer. Multiplication adds turns. The integrand becomes E((k − m)x). Page 429 now gives
 
 > c(m) = 1 if k = m, and 0 otherwise.
 
-Two different whole-number waves are orthogonal over one complete interval. We have used exactly the same comparison as in the Gram matrix on page 401. The continuous interval takes the place of a finite list of rows.
+Two different whole-number waves are orthogonal over one complete interval. We have used exactly the same comparison as in the Gram matrix on page 403. The continuous interval takes the place of a finite list of rows.
 
 The minus sign is a choice of convention. To match our earlier positive-turn measurements we must explain both this sign and the factor of N.
 
 ## Match the two conventions
 
-Take N equally spaced samples b(j) = f(j/N). Our device from page 397 reported F(k) by multiplying sample j by E(jk/N) and adding. It did not divide by N.
+Take N equally spaced samples b(j) = f(j/N). Our device from page 399 reported F(k) by multiplying sample j by E(jk/N) and adding. It did not divide by N.
 
 The left rectangle sum for c(m) is
 
@@ -282,7 +282,7 @@ Reduce −m modulo N to get a label between 0 and N − 1. For five lamps the re
 
 Each reading now represents a width of 1/N. For a constant signal of brightness 3 we have F(0) = 3N. The integral over a strip of length one must be 3.
 
-We used √N on page 412 to preserve the Euclidean length of a list. Here we are approximating an integral. Those are different jobs. The sample width decides which factor we need.
+We used √N on page 414 to preserve the Euclidean length of a list. Here we are approximating an integral. Those are different jobs. The sample width decides which factor we need.
 
 ## Reconstruct a continuous signal
 
@@ -316,7 +316,7 @@ So the five-point average of E((k − m)j/5) is 1 precisely when k = m. Otherwis
 
 Admit frequency 3 and we can no longer distinguish it from −2 by these samples. The two frequencies differ by 5.
 
-On page 416 we allowed an extra roof between the lamps. Nothing in that problem restricted the signals to these five waves. We can now say exactly which extra promise would have made five samples sufficient in the wave model.
+On page 418 we allowed an extra roof between the lamps. Nothing in that problem restricted the signals to these five waves. We can now say exactly which extra promise would have made five samples sufficient in the wave model.
 
 ## The square root returns
 
@@ -334,7 +334,7 @@ The three coefficients were 2, 1 and 1. Their squared lengths add to 6. Here is 
 
 Multiply the signal by its complex conjugate. Each pair of terms gives a coefficient times a conjugate coefficient, multiplied by the wave whose frequency is the difference of the two frequencies. Every nonzero difference integrates to zero. At difference zero we get the squared magnitude of each coefficient, after collecting like frequencies.
 
-This is the continuous counterpart of page 402 for finite sums of waves. A series with infinitely many frequencies will require a separate argument.
+This is the continuous counterpart of page 404 for finite sums of waves. A series with infinitely many frequencies will require a separate argument.
 
 ## What the interval has given us
 
@@ -344,11 +344,11 @@ We have followed one experiment through three settings. In the first, the comple
 
 ### Which question can we answer?
 
-Given a list of five lamps and the five exact readings, we can recover the list. Given five samples of an unrestricted continuous strip, we cannot even guarantee its total brightness. Given five samples and the frequency restriction on page 432, we can recover every point.
+Given a list of five lamps and the five exact readings, we can recover the list. Given five samples of an unrestricted continuous strip, we cannot even guarantee its total brightness. Given five samples and the frequency restriction on page 434, we can recover every point.
 
 ### What remains to be built?
 
-The bell on page 384 extends in both directions along the whole real line. Its tails never quite reach zero. It has no compulsory return to the starting height after one turn.
+The bell on page 386 extends in both directions along the whole real line. Its tails never quite reach zero. It has no compulsory return to the starting height after one turn.
 
 Before measuring such a bell with waves, we will need to enlarge the interval and control what lies outside it. We will also need a way to measure how a smooth curve changes when its argument moves a tiny distance. Those two problems lead us toward the Fourier transform on the line.
 
@@ -360,11 +360,11 @@ Cut the unit strip at 1/4 and 3/4. For the ramp f(x) = x, find the lower and upp
 
 ### 2   A misplaced roof
 
-On page 416 move the peak of the extra triangular roof from the middle of the first gap to a point one quarter of the way across. Keep its height one above the original line. Does the total light change? Do the five samples change?
+On page 418 move the peak of the extra triangular roof from the middle of the first gap to a point one quarter of the way across. Keep its height one above the original line. Does the total light change? Do the five samples change?
 
 ### 3   A guarantee before measuring
 
-Suppose |f(x) − f(y)| ≤ 3|x − y|. How many equal pieces suffice to guarantee an error strictly below 0.01 using page 421? Does the bound imply that fewer pieces must fail?
+Suppose |f(x) − f(y)| ≤ 3|x − y|. How many equal pieces suffice to guarantee an error strictly below 0.01 using page 423? Does the bound imply that fewer pieces must fail?
 
 ### 4   An invisible turn
 
@@ -402,7 +402,7 @@ A constant signal satisfies the proposed inequality too. One sample is enough fo
 
 Undoing two turns leaves five. At positions j/5 the corrected arrows have turn counts j. They all equal 1. The five-point estimate is 1.
 
-At positions j/6 they have turn counts 5j/6. These visit all six directions, so their average is zero. The integral of the five-turn wave is zero by page 427. The first estimate confused five turns with no turn at all.
+At positions j/6 they have turn counts 5j/6. These visit all six directions, so their average is zero. The integral of the five-turn wave is zero by page 429. The first estimate confused five turns with no turn at all.
 
 ### 5   A lamp with two ripples
 
@@ -412,6 +412,6 @@ The two left samples occur at 0 and 1/2. The moving terms each complete an integ
 
 ### A question to carry forward
 
-Take a bell of height q raised to x², with 0 < q < 1. On page 376 we bounded the missing dots beyond the edge of a finite window. Can we also bound the area under the continuous bell beyond that edge?
+Take a bell of height q raised to x², with 0 < q < 1. On page 378 we bounded the missing dots beyond the edge of a finite window. Can we also bound the area under the continuous bell beyond that edge?
 
 Sketch the part to the right of x = 1. Place a rectangle of width one over each successive interval. Which end should supply the height if we want a ceiling?
