@@ -1,10 +1,16 @@
 # What Survives Transformation? · Volume II
 
-*The Arithmetic of Tensors* · Reader draft 0.01
+*The Arithmetic of Tensors* · Reader draft 0.02
 
-[Read Chapter 1](Volume-II.pdf) · [Editable chapter](chapters/01-ruler.md)
+[Read Volume II](Volume-II.pdf)
 
-The opening experiment starts on page 3. Pages 19–20 contain eight problems, followed by worked solutions on pages 21–22. The first line of each entry on page 23 opens its source.
+| Chapter source | Opening | Workshop | Solutions |
+| --- | --- | --- | --- |
+| [How small can a large number be?](chapters/01-ruler.md) | 3 | 19 | 21 |
+| [The triangle with a missing side](chapters/02-triangles.md) | 24 | 36 | 38 |
+| [Completing the rational numbers](chapters/03-completion.md) | 40 | 55 | 57 |
+
+The contents on page 2 link to selected sections. The PDF outline lists every page. Notes and sources appear on pages 23 and 59.
 
 The five turns of the gold path on the cover follow the integer 5 through finer remainder tests. At each fork the left branch preserves the old least nonnegative remainder and the right branch adds the previous modulus. Starting modulo 1, the remainders are 0, 1, 1, 5, 5, 5.
 
