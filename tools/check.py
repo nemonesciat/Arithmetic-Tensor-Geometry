@@ -30,11 +30,11 @@ root=Path(__file__).resolve().parents[1]
 chapter=root/'chapters/01-invariants.md'
 links=re.findall(r'!\[.+?\]\((.+?)\)',''.join(p.read_text(encoding='utf8') for p in chapter.parent.glob('*.md')))
 assert set(links)=={p.relative_to(chapter.parent).as_posix() for p in (chapter.parent/'figures').glob('*.svg')}
-assert len(set(links))==195
+assert len(set(links))==207
 for link in links:
     assert ET.parse(chapter.parent/link).getroot().tag.endswith('svg')
 assert (root/'First-Course.pdf').read_bytes().startswith(b'%PDF')
-print('Passed: 14,641 matrices, 441 rotations, chapter examples and 195 SVGs.')
+print('Passed: 14,641 matrices, 441 rotations, chapter examples and 207 SVGs.')
 assert measures(11,3,-3,11)==(260,130,0)
 assert 2*5*13==130<2*3*5*7
 a,b=(1,2,2,1),(1,-2,2,1)
@@ -576,3 +576,29 @@ for x,y in product(range(-20,21),repeat=2):
     assert (5*m-2*n,n)==(x,y) and (m.denominator==1)==((x+2*y)%5==0)
 assert [dot18((F18(1,10),F18(1,5)),p) for p in [(5,0),(-2,1)]]==[F18(1,2),0]
 print('Chapter 18 passed for duality, cell volumes, rotation, stretch and addresses.')
+
+# Chapter 19. Test finite phase cycles by exact residues, then compare numerical sums.
+from cmath import exp as exp19
+from math import tau as tau19, gcd as gcd19
+from collections import Counter as Count19
+def wave19(t):
+    return exp19(1j*tau19*float(t%1))
+for n in range(-20,21):
+    assert (F18(5*n,4)-F18(n,4))%1==0
+    assert (F18(3*2*n,4)-F18(2*n,4))%1==0
+assert (F18(5,8)-F18(1,8))%1==F18(1,2)
+for q in range(1,65):
+    for n in range(-2*q,2*q+1):
+        counts=Count19(j*n%q for j in range(q))
+        g=gcd19(q,n)
+        assert counts=={a:g for a in range(0,q,g)}
+        assert abs(sum(c*wave19(a/q) for a,c in counts.items())-(q if n%q==0 else 0))<1e-10
+patch19=list(product(range(10),repeat=2))
+def phases19(x,y):
+    return [wave19(j*(x+2*y)/5) for j in range(5)]
+for x,y in patch19:
+    assert abs(sum(phases19(x,y))/5-int((x+2*y)%5==0))<1e-10
+assert sum((x+2*y)%5==0 for x,y in patch19)==20
+assert all(abs(sum(phases19(x,y)[j] for x,y in patch19)-(100 if j==0 else 0))<1e-10 for j in range(5))
+assert sum(phases19(.5,0)).imag>0
+print('Chapter 19 passed for aliasing, repeated cycles, finite filters, half-step and patch totals.')

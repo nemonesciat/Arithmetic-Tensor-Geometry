@@ -144,3 +144,7 @@ This was an editorial and mathematical continuity review with selected derivatio
 ## Reader draft 0.20
 
 The study guide remains on pages 290–293. Chapter 18 (294–307) uses the ordinary real dot product with integer pairings. Its reciprocal covolume argument assumes full rank in the stated space. The dimension d extension uses standard determinant identities. Tests cover integer matrices with entries from −3 through 3 and nonzero determinant, exact fractional coordinates, changes of basis and the two transformations on page 304. The clock at the end motivates periodicity. No analytic results are assumed.
+
+## Reader draft 0.21
+
+Chapter 19 uses turns rather than radians. Phase equality refers to the full unit arrow. A single component can agree even when the arrows differ. The snapshot on page 311 illustrates spatial sampling only. Pages 315–319 distinguish a sum over a full cycle from agreement under translations. The filter on page 320 acts on integer points. Page 321 tests the boundary of that claim. The count on page 324 interchanges only finite sums. Checks compare exact residue multiplicities and numerical complex sums through modulus 64. These examples provide no conclusion about the location of zeta zeros.

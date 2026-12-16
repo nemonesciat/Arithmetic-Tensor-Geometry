@@ -21,7 +21,7 @@ The first seventeen chapters can stand in their current order. The central quest
 
 Begin with the slanted cell on page 196. A point (x,y) has address ((x+2y)/5,y). Read off the dual basis (1/5,2/5), (0,1). Use the proof on page 293 to show completeness. Derive the inverse transpose from B'D = I. Prove reciprocal covolumes and double duality for full-rank real lattices with the ordinary dot product. Rotate both grids together. Stretch one axis by three and see which dual coordinate shrinks. Finish with an exercise where dividing each basis vector by its squared length fails.
 
-### 19 · How can a wave recognize a lattice?
+### 19 · How can a wave recognize a lattice? (drafted on pages 308–324)
 
 Start with turns around a circle and real dot products. A wave returns to the same phase under every lattice translation precisely when its frequency lies in the dual lattice. Demonstrate cancellation first with four quarter turns, then with finite sums of roots of unity. Prove the finite residue filter. Revisit the divisibility test from page 195.
 
