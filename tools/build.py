@@ -19,7 +19,7 @@ for key,name,alt in zip('RBH',['georgia','georgiab','segoeuib'],['Serif','Serif-
     pm.registerFont(TTFont(key,str(path)))
 ink,teal,rust,pale,cream,gold,mint,gray=map(color,['#142F42','#006B68','#AE4128','#E2F1EC','#FFFCF4','#FFC373','#72E1BF','#496274'])
 def draw(name):
-    height=dict(frames=136,grids=182,matrices=78,signs=87,totals=119,shadow=135,bars=131,primes=132,rotation=150,rulers=148,calibration=137,basis=140,boundaries=142,channels=143,sheets=114,lattice=150,strips=100,twins=128,foot=181,agree=91,balls=122,hull=124,testbars=135,failure=104,midpoint=111,ellipse=125,waves=135,lamps=130,copies=118,patterns=140,digits=110,grouping=136,filter=132,counts=135,diagonal=120,flat=118,blocks=166,select=166,cut=180,pricetri=185,switches=118,recipes=117,firstgram=110,sametrace=126,gramheight=178,rowgram=117,isotropic=106,batchtriangle=163,threeviews=163,manyblocks=143,impostor=120,goodrows=146,cartons=146,batchbill=93,steps=114,chord=147,crowded=163,multsites=175,booklets=153,inffloor=121,remainder=90,pairgrid=136,rankdirections=122,bilinear=129,seven=187,pairedaddress=166,mixedgate=144,exponentline=122,paritytest=82,curvecheck=142,rootlist=82,powergrid=82,gather=82,cubegroups=130,sixterms=106,evaluation=106,differences=106,gapbound=79,decimalplaces=82,testtenths=58,clearsquare=82,onefactor=67,amplify=106,papercuts=106,exceptioncuts=100,twoboxes=72,linezeros=136,dealdigits=82,turncuts=130,mixedslots=106,mixedwalk=65,onlyzero=82,fourslots=58,dropdegree=58,diffweights=58,twozeros=80,sixthdot=154,sixreadings=176,evalkey=130,rankfreedom=76,fiveroots=64,lastcolumn=58,fallingtable=154,residuefive=82,localread=82,tangentgap=106,jacrows=85,areashear=142,twolines=98,curveandline=150,pencilline=149,tiltedfit=149,widekernel=119,sameanswer=106,labelgrid=140,rowspan=82,extrachoices=82,sixwidths=58,searchcount=82,powercollect=82,fivegap=82,threepairs=106,clearrow=82,allowedpairs=176,reachpair=150,realandinteger=91,cellneighbors=133,celladdress=82,fiveresidues=126,equaltiles=147,shortestfour=166,liftbasis=82,foldarea=120,differencebox=140,differentneighbors=146,tipoutside=164,promises=114,midpointtrick=176,twopromises=82,fivesquare=163,openclosed=130,halves=106,onlythirteen=72,thirteenrows=140,cutthirteen=166,octscale=106,inversepairs=82,oppositepairs=82,squareresidues=82,oldsquare=166,twowalks=148,turnorbit=178,gramturn=86,unimodinverse=89,twothirteens=161,page3again=137,normalizedray=151,fouraddresses=145,eightcircle=178,squareproduct=95,splitfactors=82,nearmark=86,divisorgrid=180,nearestcorner=142,quotientcell=169,triphome=175,fourquotients=82,divisortest=82,fallingnorms=82,turngcd=154,dividesboth=82,factortree=156,matchfactor=82,regroup65=120,twocircles17=168,scaleboth17=156,splitfive17=145,primeclasses17=106,buildnorm17=106,two1170=162,twelve25=165,threechoices17=106,six325=106,divisorvotes17=58,powervotes17=106,idealcell17=160,zetacount17=86)[name]
+    height=dict(frames=136,grids=182,matrices=78,signs=87,totals=119,shadow=135,bars=131,primes=132,rotation=150,rulers=148,calibration=137,basis=140,boundaries=142,channels=143,sheets=114,lattice=150,strips=100,twins=128,foot=181,agree=91,balls=122,hull=124,testbars=135,failure=104,midpoint=111,ellipse=125,waves=135,lamps=130,copies=118,patterns=140,digits=110,grouping=136,filter=132,counts=135,diagonal=120,flat=118,blocks=166,select=166,cut=180,pricetri=185,switches=118,recipes=117,firstgram=110,sametrace=126,gramheight=178,rowgram=117,isotropic=106,batchtriangle=163,threeviews=163,manyblocks=143,impostor=120,goodrows=146,cartons=146,batchbill=93,steps=114,chord=147,crowded=163,multsites=175,booklets=153,inffloor=121,remainder=90,pairgrid=136,rankdirections=122,bilinear=129,seven=187,pairedaddress=166,mixedgate=144,exponentline=122,paritytest=82,curvecheck=142,rootlist=82,powergrid=82,gather=82,cubegroups=130,sixterms=106,evaluation=106,differences=106,gapbound=79,decimalplaces=82,testtenths=58,clearsquare=82,onefactor=67,amplify=106,papercuts=106,exceptioncuts=100,twoboxes=72,linezeros=136,dealdigits=82,turncuts=130,mixedslots=106,mixedwalk=65,onlyzero=82,fourslots=58,dropdegree=58,diffweights=58,twozeros=80,sixthdot=154,sixreadings=176,evalkey=130,rankfreedom=76,fiveroots=64,lastcolumn=58,fallingtable=154,residuefive=82,localread=82,tangentgap=106,jacrows=85,areashear=142,twolines=98,curveandline=150,pencilline=149,tiltedfit=149,widekernel=119,sameanswer=106,labelgrid=140,rowspan=82,extrachoices=82,sixwidths=58,searchcount=82,powercollect=82,fivegap=82,threepairs=106,clearrow=82,allowedpairs=176,reachpair=150,realandinteger=91,cellneighbors=133,celladdress=82,fiveresidues=126,equaltiles=147,shortestfour=166,liftbasis=82,foldarea=120,differencebox=140,differentneighbors=146,tipoutside=164,promises=114,midpointtrick=176,twopromises=82,fivesquare=163,openclosed=130,halves=106,onlythirteen=72,thirteenrows=140,cutthirteen=166,octscale=106,inversepairs=82,oppositepairs=82,squareresidues=82,oldsquare=166,twowalks=148,turnorbit=178,gramturn=86,unimodinverse=89,twothirteens=161,page3again=137,normalizedray=151,fouraddresses=145,eightcircle=178,squareproduct=95,splitfactors=82,nearmark=86,divisorgrid=180,nearestcorner=142,quotientcell=169,triphome=175,fourquotients=82,divisortest=82,fallingnorms=82,turngcd=154,dividesboth=82,factortree=156,matchfactor=82,regroup65=120,twocircles17=168,scaleboth17=156,splitfive17=145,primeclasses17=106,buildnorm17=106,two1170=162,twelve25=165,threechoices17=106,six325=106,divisorvotes17=58,powervotes17=106,idealcell17=160,zetacount17=86,walk18=108,levels18=132,cells18=109,stretch18=133,pairing18=128,fifths18=82,correction18=82,equalread18=109)[name]
     d=Drawing(430,height)
     def label(x,y,s,k=ink,z=12):
         d.add(String(x,y,s,textAnchor='middle',fontName='H',fontSize=z,fillColor=k))
@@ -48,7 +48,59 @@ def draw(name):
         'sixterms':[['×','1','x','y'],['1','1','x','y'],['x','x','x²','xy'],['y','y','xy','y²']],
         'evaluation':[['Input','1','x','x²','Reading'],['0','1','0','0','1'],['1','1','1','1','2'],['2','1','2','4','5']],
         'differences':[['Row','Constant','Linear','Quadratic'],['First','1','a','a²'],['Second − first','0','b − a','b² − a²'],['Third − first','0','c − a','c² − a²']]}
-    if name=='decimalplaces':
+    if name=='walk18':
+        for i in range(11):
+            for j in range(2):
+                x,y=35+36*i,36+36*j
+                point(x,y,ink if (i+2*j)%5==0 else pale)
+        for x,X,Y in [(35,215,36),(215,395,36),(395,323,72)]:
+            line(x,36,X,Y,rust if Y>36 else teal,2.8)
+            point(X,Y)
+        for x,s in [(35,'(0, 0)'),(215,'(5, 0)'),(395,'(10, 0)')]:label(x,12,s)
+        label(323,88,'(8, 1)',rust)
+        for x in (125,305):label(x,46,'a',teal)
+        label(373,65,'b',rust)
+    elif name=='levels18':
+        for m in range(3):
+            cx=124+100*m
+            line(cx+80,17,cx-80,97,teal,1.6)
+            for j in range(-2,3):point(cx-40*j,57+20*j,ink)
+            label(cx-80,111,'m = '+str(m),teal)
+        line(124,57,224,57,rust,3)
+        line(124,57,84,77,rust,3)
+        label(174,65,'a',rust)
+        label(108,78,'b',rust)
+        label(124,37,'(0, 0)')
+    elif name=='cells18':
+        for x,dx,dy,ex,ey,title in [(94,160,0,-64,32,'Original cell'),(340,6.4,12.8,0,32,'Dual cell')]:
+            y=29
+            poly([(x,y),(x+dx,y+dy),(x+dx+ex,y+dy+ey),(x+ex,y+ey)])
+            label(x+dx/2+ex/2,91,title,teal)
+            label(x+dx/2+ex/2,7,'Area 5' if dx>10 else 'Area 1/5')
+    elif name=='stretch18':
+        for x,dx,title in [(70,30,'Start'),(215,90,'Stretch'),(360,10,'Dual')]:
+            label(x,113,title,teal)
+            for j in range(4):line(x-54,9+30*j,x+54,9+30*j,gray,.6)
+            for i in range(-6,6):
+                t=x+(i+.5)*dx
+                if abs(t-x)<=54:line(t,9,t,99,gray,.6)
+            poly([(x-dx/2,39),(x+dx/2,39),(x+dx/2,69),(x-dx/2,69)])
+    elif name=='pairing18':
+        for y,M,T in [(97,[['1/5',0],['2/5',1]],[[1,0],[0,1]]),(29,[[5,-2],[0,1]],[[25,-10],[-10,5]])]:
+            label(29,y-4,"B'D" if y>50 else "B'B",teal)
+            mat(113,y,[[5,0],[-2,1]],35)
+            mat(219,y,M,35)
+            label(282,y-4,'=')
+            mat(359,y,T,39)
+    elif name in ('fifths18','correction18','equalread18'):
+        rows={'fifths18':[['x','-2','-1','0','1','2','3'],['m','0','1/5','2/5','3/5','4/5','1'],['Allowed','yes','no','no','no','no','yes']],
+              'correction18':[['Arrow','On a','On b'],['(1/5, 0)','1','-2/5'],['(1/5, 2/5)','1','0']],
+              'equalread18':[['Arrow','On a','On b'],['t','r','s'],['ru + sv','r','s'],['Difference','0','0']]}[name]
+        for j,row in enumerate(rows):
+            y=height-27*(j+1)
+            d.add(Rect(5,y,420,26,fillColor=teal if not j else pale,strokeColor=None))
+            for i,v in enumerate(row):label(5+420*(i+.5)/len(row),y+9,v,cream if not j else ink,11)
+    elif name=='decimalplaces':
         for i in range(1,25):
             x=15+17*(i-1)
             hot=i in (1,2,6,24)
@@ -1141,7 +1193,7 @@ def txt(x,y,s,f='R',z=13,k=ink,center=False):
 def bg(k):
     c.setFillColor(k);c.rect(0,0,540,740,fill=1,stroke=0)
 bg(ink)
-txt(46,43,'INDEPENDENT STUDY EDITION     /     READER DRAFT     0.19','H',11,mint)
+txt(46,43,'INDEPENDENT STUDY EDITION     /     READER DRAFT     0.20','H',11,mint)
 txt(43,103,'What Survives','B',43,cream)
 txt(43,155,'Transformation?','B',43,cream)
 txt(46,191,'A First Course in Arithmetic Tensor Geometry','H',18,gold)
@@ -1154,9 +1206,9 @@ for i in range(19):
     c.setStrokeColor(gold if i==0 else mint);c.setLineWidth(1.6 if not i else .52)
     for j,q in enumerate(p):c.line(*q,*p[j-1])
 c.bookmarkPage('coverpage')
-sections=[(2,'What does geometry preserve?'),(13,'Vectors and rotations'),(22,'Orthogonality and cancellation'),(43,'What does a shared index cost?'),(61,'Gram matrices and volume'),(69,'The cost of many copies'),(86,'The mathematics of optimality'),(109,'From equations to tensor powers'),(125,'How close is too close?'),(140,'When one equation has infinitely many solutions'),(158,'What can a table of points reveal?'),(177,'How small can the weights be?'),(195,'Lattices and fundamental regions'),(212,'Minkowski’s convex body theorem'),(230,'The arithmetic of rotations'),(249,'Division on a square grid'),(270,'Counting sums of two squares')]
+sections=[(2,'What does geometry preserve?'),(13,'Vectors and rotations'),(22,'Orthogonality and cancellation'),(43,'What does a shared index cost?'),(61,'Gram matrices and volume'),(69,'The cost of many copies'),(86,'The mathematics of optimality'),(109,'From equations to tensor powers'),(125,'How close is too close?'),(140,'When one equation has infinitely many solutions'),(158,'What can a table of points reveal?'),(177,'How small can the weights be?'),(195,'Lattices and fundamental regions'),(212,'Minkowski’s convex body theorem'),(230,'The arithmetic of rotations'),(249,'Division on a square grid'),(270,'Counting sums of two squares'),(294,'Which arrows read whole numbers?')]
 for i,(first,title) in enumerate(sections):
-    y=412+16.8*i
+    y=407+16.3*i
     txt(47,y,'%02d'%(i+1),'H',12,mint)
     txt(83,y,title,'H',14,cream)
     txt(463,y,str(first),'H',12,gold)
@@ -1192,9 +1244,9 @@ pages=[]
 for source in sorted((root/'chapters').glob('*.md')):
     heading,*parts=source.read_text(encoding='utf-8-sig').split('\n## ')
     pages.extend((source.name[:2]+'    /    '+heading.strip()[2:].upper(),part) for part in parts)
-guide_start=len(pages)+2
+guide_start=290
 guide=(root/'study-guide.md').read_text(encoding='utf-8-sig').split('\n## ')[1:]
-pages.extend(('STUDY GUIDE    /    '+str(i)+' OF '+str(len(guide)),part) for i,part in enumerate(guide,1))
+pages[guide_start-2:guide_start-2]=list(('STUDY GUIDE    /    '+str(i)+' OF '+str(len(guide)),part) for i,part in enumerate(guide,1))
 txt(372,708,'Study guide     '+str(guide_start),'H',11,gold)
 c.linkRect('',str(guide_start),(365,26,500,48),thickness=0)
 for n,(heading,page) in enumerate(pages,2):
@@ -1207,7 +1259,7 @@ for n,(heading,page) in enumerate(pages,2):
     txt(54,94,title,'B',22)
     txt(54,711,'WHAT SURVIVES TRANSFORMATION?     /     A FIRST COURSE','H',9,gray)
     txt(465,711,'%02d'%n,'H',11,teal)
-    if n<guide_start:
+    if not guide_start<=n<guide_start+len(guide):
         txt(386,711,'Study guide','H',9,teal)
         c.linkRect('',str(guide_start),(381,23,450,41),thickness=0)
     else:

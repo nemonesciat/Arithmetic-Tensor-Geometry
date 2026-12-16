@@ -17,7 +17,7 @@ The first seventeen chapters can stand in their current order. The central quest
 
 ## Proposed sequence
 
-### 18 · Which arrows read whole numbers?
+### 18 · Which arrows read whole numbers? (drafted on pages 294–307)
 
 Begin with the slanted cell on page 196. A point (x,y) has address ((x+2y)/5,y). Read off the dual basis (1/5,2/5), (0,1). Use the proof on page 293 to show completeness. Derive the inverse transpose from B'D = I. Prove reciprocal covolumes and double duality for full-rank real lattices with the ordinary dot product. Rotate both grids together. Stretch one axis by three and see which dual coordinate shrinks. Finish with an exercise where dividing each basis vector by its squared length fails.
 

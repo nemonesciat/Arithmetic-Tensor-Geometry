@@ -140,3 +140,7 @@ Pages 270–276 give necessity and sufficiency for positive integers. Page 280 c
 Reviewed the order of topics and chapter transitions across Chapters 1–17. See COURSE.md for prerequisites and proposed next topics. Pages 8, 48 and 109 connect division, dependence and tensor powers with their uses. Pages 176 and 195 make the rationality and height assumptions explicit. Pages 203 and 235 explain area scaling and coordinate extraction. Pages 286 and 289 connect the Gaussian count with weights per point and integer readings. Pages 290–293 are a linked review and worked introduction to one dual lattice. Existing chapter pagination is unchanged.
 
 This was an editorial and mathematical continuity review with selected derivations and finite regression checks. It does not independently certify the cited research manuscripts or every proof in the textbook.
+
+## Reader draft 0.20
+
+The study guide remains on pages 290–293. Chapter 18 (294–307) uses the ordinary real dot product with integer pairings. Its reciprocal covolume argument assumes full rank in the stated space. The dimension d extension uses standard determinant identities. Tests cover integer matrices with entries from −3 through 3 and nonzero determinant, exact fractional coordinates, changes of basis and the two transformations on page 304. The clock at the end motivates periodicity. No analytic results are assumed.

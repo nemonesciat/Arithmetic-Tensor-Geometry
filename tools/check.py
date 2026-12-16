@@ -30,11 +30,11 @@ root=Path(__file__).resolve().parents[1]
 chapter=root/'chapters/01-invariants.md'
 links=re.findall(r'!\[.+?\]\((.+?)\)',''.join(p.read_text(encoding='utf8') for p in chapter.parent.glob('*.md')))
 assert set(links)=={p.relative_to(chapter.parent).as_posix() for p in (chapter.parent/'figures').glob('*.svg')}
-assert len(set(links))==187
+assert len(set(links))==195
 for link in links:
     assert ET.parse(chapter.parent/link).getroot().tag.endswith('svg')
 assert (root/'First-Course.pdf').read_bytes().startswith(b'%PDF')
-print('Passed: 14,641 matrices, 441 rotations, chapter examples and 187 SVGs.')
+print('Passed: 14,641 matrices, 441 rotations, chapter examples and 195 SVGs.')
 assert measures(11,3,-3,11)==(260,130,0)
 assert 2*5*13==130<2*3*5*7
 a,b=(1,2,2,1),(1,-2,2,1)
@@ -550,3 +550,29 @@ check_dual_pairing((5,0),(-2,1),(1,2),(0,5))
 assert [(a,b,c) for a,b,c in product(range(-3,4),repeat=3)
         if a+b+c==a+2*b+4*c==0]==[(-2,3,-1),(0,0,0),(2,-3,1)]
 print('Study guide passed for the two polynomial tests and three dual bases.')
+
+# Chapter 18. Use exact rational readings, including orientation reversal.
+from fractions import Fraction as F18
+def dot18(x,y):
+    return sum(a*b for a,b in zip(x,y))
+def det18(a,b):
+    return a[0]*b[1]-a[1]*b[0]
+def dual18(a,b):
+    d=det18(a,b)
+    return ((F18(b[1],d),F18(-b[0],d)),(F18(-a[1],d),F18(a[0],d)))
+for a,b,c,d in product(range(-3,4),repeat=4):
+    A,B=(a,b),(c,d)
+    if not det18(A,B):continue
+    U,V=dual18(A,B)
+    assert [dot18(i,j) for i in (A,B) for j in (U,V)]==[1,0,0,1]
+    assert det18(A,B)*det18(U,V)==1 and dual18(U,V)==(A,B)
+    assert dual18((3*a,b),(3*c,d))==tuple((x/3,y) for x,y in (U,V))
+    assert dual18((-b,a),(-d,c))==tuple((-y,x) for x,y in (U,V))
+assert dual18((2,0),(5,3))==((F18(1,2),F18(-5,6)),(0,F18(1,3)))
+assert dual18((2,0),(1,3))==((F18(1,2),F18(-1,6)),(0,F18(1,3)))
+U,V=dual18((5,0),(-2,1))
+for x,y in product(range(-20,21),repeat=2):
+    m,n=dot18(U,(x,y)),dot18(V,(x,y))
+    assert (5*m-2*n,n)==(x,y) and (m.denominator==1)==((x+2*y)%5==0)
+assert [dot18((F18(1,10),F18(1,5)),p) for p in [(5,0),(-2,1)]]==[F18(1,2),0]
+print('Chapter 18 passed for duality, cell volumes, rotation, stretch and addresses.')
