@@ -149,12 +149,49 @@ for p in product(range(-2,3),repeat=6):
             hits[idx]+=1
 assert min(hits)>0
 print(count_frames,'frames tested. Reconstructions by pivot:',hits)
+def inner(a,b):
+    return sum(x*y for x,y in zip(a,b))
+def lengths(a,b):
+    return inner(a,a),inner(b,b)
+def area_sq(a,b):
+    return sum(x*x for x in areas(a,b))
+def short_pair(a,b):
+    while True:
+        if inner(a,a)>inner(b,b):a,b=b,a
+        t=F(inner(a,b),inner(a,a))
+        if abs(t)<=F(1,2):return a,b
+        old=inner(b,b)
+        b=tuple(y-round(t)*x for x,y in zip(a,b))
+        assert inner(b,b)<old
+U,V,W=(1,0,2),(0,1,3),(100,1,203)
+assert lengths(*short_pair(U,W))==(3,5)
+assert [inner(U,U)*inner(v,v) for v in (W,V,(-1,1,1))]==[256050,50,15]
+assert [inner(z,z) for z in [(1,1,5),V,(-1,1,1)]]==[27,10,3]
+for u,v,expected in [(U,V,(3,5)),((1,0,0,0),(0,3,4,0),(1,25)),
+                     ((1,0,2,0),(0,1,0,2),(5,5)),((1,-1,0),(1,0,-1),(2,2)),
+                     ((1,1,-1),(3,-2,0),(3,13)),((2,1,0),(7,4,1),(2,3))]:
+    assert gcd(*areas(u,v))==1
+    assert lengths(*short_pair(u,v))==expected
+assert areas((2,1,0),(1,3,5))==(5,10,5)
+assert areas((2,1,0),(-1,0,1))==(1,2,1)
+assert areas((1,0,2),(1,3,11))==(3,9,-6)
+basis_checks=0
+for u,v in combinations(product(range(-2,3),repeat=3),2):
+    if gcd(*areas(u,v))!=1:continue
+    a,b=short_pair(u,v)
+    x,y=lengths(a,b);D=area_sq(u,v)
+    assert D==area_sq(a,b) and D<=x*y and 3*x*y<=4*D
+    assert x<=y and 2*abs(inner(a,b))<=x
+    for m,n in product(range(-4,5),repeat=2):
+        if m or n:assert m*m*x+2*m*n*inner(a,b)+n*n*y>=(y if n else x)
+    basis_checks+=1
+print(basis_checks,'primitive frames checked for reduction, area and length bounds.')
 src=''.join(p.read_text('utf8') for p in sorted((root/'chapters').glob('*.md')))
 figs=set(re.findall(r'\]\(figures/([^)]+)\)',src))
-assert len(figs)==81 and figs=={p.name for p in (root/'chapters/figures').glob('*.svg')}
+assert len(figs)==98 and figs=={p.name for p in (root/'chapters/figures').glob('*.svg')}
 for name in figs:assert ET.parse(root/'chapters/figures'/name).getroot().tag.endswith('svg')
 r=PdfReader(root/'Volume-II.pdf')
-assert len(r.pages)==132
+assert len(r.pages)==158
 idx={p.indirect_reference.idnum:n for n,p in enumerate(r.pages,1)}
 internal=external=0
 for n,page in enumerate(r.pages,1):
@@ -173,9 +210,9 @@ for n,page in enumerate(r.pages,1):
             assert obj['/A']['/URI'].startswith('https://')
     for a,b in combinations(boxes,2):
         assert min(a[2],b[2])<=max(a[0],b[0]) or min(a[3],b[3])<=max(a[1],b[1]),(n,a,b)
-    if n==1:assert set(dest)=={2,3,24,40,60,81,103}
-    if n==2:assert {3,19,24,36,40,55,60,65,69,73,76,81,87,92,96,98,103,109,114,117,119,124,128}<=set(dest)
+    if n==1:assert set(dest)=={2,3,24,40,60,81,103,133}
+    if n==2:assert {3,19,24,36,40,55,60,65,69,73,76,81,87,92,96,98,103,109,114,117,119,124,128,133,139,142,147,153,154}<=set(dest)
     if n==18:assert 59 not in dest
-    if n>=3:assert {1,2,19 if n<24 else 36 if n<40 else 55 if n<60 else 76 if n<81 else 98 if n<103 else 128,23 if n<24 else 59 if n<60 else 80 if n<81 else 102 if n<103 else 132}<=set(dest)
-assert external==12
+    if n>=3:assert {1,2,19 if n<24 else 36 if n<40 else 55 if n<60 else 76 if n<81 else 98 if n<103 else 128 if n<133 else 154,23 if n<24 else 59 if n<60 else 80 if n<81 else 102 if n<103 else 132 if n<133 else 158}<=set(dest)
+assert external==14
 print('Passed',4*len(vals)**2,'rational pair tests and all chapter checks.',internal,'internal links and',external,'source links.')

@@ -1,6 +1,6 @@
 # What Survives Transformation? · Volume II
 
-*The Arithmetic of Tensors* · Reader draft 0.05
+*The Arithmetic of Tensors* · Reader draft 0.06
 
 [Read Volume II](Volume-II.pdf)
 
@@ -12,8 +12,9 @@
 | [The determinant at every scale](chapters/04-determinant.md) | 60 | 76 | 78 |
 | [The height of a direction](chapters/05-height.md) | 81 | 98 | 100 |
 | [The arithmetic of a plane](chapters/06-planes.md) | 103 | 128 | 130 |
+| [Short arrows in a rational plane](chapters/07-short-arrows.md) | 133 | 154 | 156 |
 
-The contents on page 2 link to selected sections. The PDF outline lists every page. Notes and sources appear on pages 23, 59, 80, 102 and 132.
+The contents on page 2 link to selected sections. The PDF outline lists every page. Notes and sources appear on pages 23, 59, 80, 102, 132 and 158.
 
 The five turns of the gold path on the cover follow the integer 5 through finer remainder tests. At each fork the left branch preserves the old least nonnegative remainder and the right branch adds the previous modulus. Starting modulo 1, the remainders are 0, 1, 1, 5, 5, 5.
 
