@@ -4,11 +4,12 @@ Start on page 4 for the full course. For a particular goal, try the check below.
 
 | Goal | Review | Destination | Check |
 | --- | --- | --- | --- |
-| Compare measurements | 16, 25 | 473 | Can you recover a dot product from three lengths? |
-| Bound a tensor recipe | 50, 52, 94 | 474 | Why can two lists generate at most two independent columns? |
-| Detect a polynomial relation | 111, 162, 164 | 475 | Which quantities are the unknowns in an evaluation table? |
-| Find a short lattice vector | 198, 205, 208 | 476 | Why does subtracting equal remainders give a lattice vector? |
-| Build a divisibility test | 237, 300, 311 | 477 | When do two different turn counts give the same arrow? |
-| Study infinite sums | 331, 333, 339 | 478 | Can you bound an entire geometric tail? |
+| Compare measurements | 16, 25 | 489 | Can you recover a dot product from three lengths? |
+| Bound a tensor recipe | 50, 52, 94 | 490 | Why can two lists generate at most two independent columns? |
+| Detect a polynomial relation | 111, 162, 164 | 491 | Which quantities are the unknowns in an evaluation table? |
+| Find a short lattice vector | 198, 205, 208 | 492 | Why does subtracting equal remainders give a lattice vector? |
+| Build a divisibility test | 237, 300, 311 | 493 | When do two different turn counts give the same arrow? |
+| Study infinite sums | 331, 333, 339 | 494 | Can you bound an entire geometric tail? |
 | Reconstruct a signal | 311, 321, 402 | 391 | Why does a whole cycle of nonconstant steps give zero? |
-| Try Workshop I | 50, 94, 321 | 479 | Can you turn a sum of phases into a product of unit arrows? |
+| Recover a height | 418, 462, 472 | 495 | What is the average height of a strip of known area and width? |
+| Try Workshop I | 50, 94, 321 | 496 | Can you turn a sum of phases into a product of unit arrows? |

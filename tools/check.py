@@ -31,11 +31,11 @@ chapter=root/'chapters/01-invariants.md'
 links=re.findall(r'!\[.+?\]\((.+?)\)',''.join(p.read_text(encoding='utf8') for p in chapter.parent.glob('*.md')))
 links+=re.findall(r'!\[.+?\]\(chapters/(.+?)\)',(root/'workshop.md').read_text(encoding='utf8'))
 assert set(links)=={p.relative_to(chapter.parent).as_posix() for p in (chapter.parent/'figures').glob('*.svg')}
-assert len(set(links))==306
+assert len(set(links))==317
 for link in links:
     assert ET.parse(chapter.parent/link).getroot().tag.endswith('svg')
 assert (root/'First-Course.pdf').read_bytes().startswith(b'%PDF')
-print('Passed: 14,641 matrices, 441 rotations, chapter examples and 306 SVGs.')
+print('Passed: 14,641 matrices, 441 rotations, chapter examples and 317 SVGs.')
 assert measures(11,3,-3,11)==(260,130,0)
 assert 2*5*13==130<2*3*5*7
 a,b=(1,2,2,1),(1,-2,2,1)
@@ -814,3 +814,18 @@ for a in range(-10,11):
 assert Q24(1,3)-Q24(1,2)**2==Q24(1,12)
 assert Q24(1,4)*Q24(1,8)==Q24(1,32) and Q24(1,4)**16!=Q24(1,8)**9
 print('Interlude III passed for widths, mixing, least squares and profile tests.')
+
+# Chapter 26. Exact checks for signed steps and resolution.
+for n in range(2,101):
+    x=Q24(1,2)
+    for h in (Q24(1,n),-Q24(1,n)):
+        assert ((x+h)**2-x**2)/(2*h)==x+h/2
+        assert ((2+h)*(3+h)-6)/h==5+h
+        assert abs(h)/h==(1 if h>0 else -1)
+    assert 1-n*Q24(1,4*n)==Q24(3,4)
+    assert 1-n*Q24(1,2*n)==Q24(1,2)
+for denom,profile,rounding in [(25,20,5),(50,10,10),(100,5,20)]:
+    h=Q24(1,denom)
+    assert h/2==Q24(profile,1000) and 2*Q24(1,10000)/h==Q24(rounding,1000)
+assert (Q24(145,1000)-Q24(120,1000))/Q24(5,100)==Q24(1,2)
+print('Chapter 26 passed for signed steps, shrinking spikes, rounding and rectangle changes.')

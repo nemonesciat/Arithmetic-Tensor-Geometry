@@ -19,7 +19,7 @@ for key,name,alt in zip('RBH',['georgia','georgiab','segoeuib'],['Serif','Serif-
     pm.registerFont(TTFont(key,str(path)))
 ink,teal,rust,pale,cream,gold,mint,gray=map(color,['#142F42','#006B68','#AE4128','#E2F1EC','#FFFCF4','#FFC373','#72E1BF','#496274'])
 def draw(name):
-    height=dict(frames=136,grids=182,matrices=78,signs=87,totals=119,shadow=135,bars=131,primes=132,rotation=150,rulers=148,calibration=137,basis=140,boundaries=142,channels=143,sheets=114,lattice=150,strips=100,twins=128,foot=181,agree=91,balls=122,hull=124,testbars=135,failure=104,midpoint=111,ellipse=125,waves=135,lamps=130,copies=118,patterns=140,digits=110,grouping=136,filter=132,counts=135,diagonal=120,flat=118,blocks=166,select=166,cut=180,pricetri=185,switches=118,recipes=117,firstgram=110,sametrace=126,gramheight=178,rowgram=117,isotropic=106,batchtriangle=163,threeviews=163,manyblocks=143,impostor=120,goodrows=146,cartons=146,batchbill=93,steps=114,chord=147,crowded=163,multsites=175,booklets=153,inffloor=121,remainder=90,pairgrid=136,rankdirections=122,bilinear=129,seven=187,pairedaddress=166,mixedgate=144,exponentline=122,paritytest=82,curvecheck=142,rootlist=82,powergrid=82,gather=82,cubegroups=130,sixterms=106,evaluation=106,differences=106,gapbound=79,decimalplaces=82,testtenths=58,clearsquare=82,onefactor=67,amplify=106,papercuts=106,exceptioncuts=100,twoboxes=72,linezeros=136,dealdigits=82,turncuts=130,mixedslots=106,mixedwalk=65,onlyzero=82,fourslots=58,dropdegree=58,diffweights=58,twozeros=80,sixthdot=154,sixreadings=176,evalkey=130,rankfreedom=76,fiveroots=64,lastcolumn=58,fallingtable=154,residuefive=82,localread=82,tangentgap=106,jacrows=85,areashear=142,twolines=98,curveandline=150,pencilline=149,tiltedfit=149,widekernel=119,sameanswer=106,labelgrid=140,rowspan=82,extrachoices=82,sixwidths=58,searchcount=82,powercollect=82,fivegap=82,threepairs=106,clearrow=82,allowedpairs=176,reachpair=150,realandinteger=91,cellneighbors=133,celladdress=82,fiveresidues=126,equaltiles=147,shortestfour=166,liftbasis=82,foldarea=120,differencebox=140,differentneighbors=146,tipoutside=164,promises=114,midpointtrick=176,twopromises=82,fivesquare=163,openclosed=130,halves=106,onlythirteen=72,thirteenrows=140,cutthirteen=166,octscale=106,inversepairs=82,oppositepairs=82,squareresidues=82,oldsquare=166,twowalks=148,turnorbit=178,gramturn=86,unimodinverse=89,twothirteens=161,page3again=137,normalizedray=151,fouraddresses=145,eightcircle=178,squareproduct=95,splitfactors=82,nearmark=86,divisorgrid=180,nearestcorner=142,quotientcell=169,triphome=175,fourquotients=82,divisortest=82,fallingnorms=82,turngcd=154,dividesboth=82,factortree=156,matchfactor=82,regroup65=120,twocircles17=168,scaleboth17=156,splitfive17=145,primeclasses17=106,buildnorm17=106,two1170=162,twelve25=165,threechoices17=106,six325=106,divisorvotes17=58,powervotes17=106,idealcell17=160,zetacount17=86,walk18=108,levels18=132,cells18=109,stretch18=133,pairing18=128,fifths18=82,correction18=82,equalread18=109,clocks19=95,units19=98,height19=92,alias19=173,even19=82,grid19=128,sums19=108,pentagon19=130,roots19=133,cycles19=136,filter19=130,half19=124,missing20=122,rotmatrix20=88,chord20=118,partial20=95,lists20=80,gap20=65,ceiling20=122,blocks20=106,light20=132,ratio20=54,border20=132,extremes20=132,count20=80,nesting20=145,powers21=111,layers21=92,list21=55,box21=111,holes21=82,gap21=103,product21=159,loss21=105,local21=107,diag21=132,quotient21=107,divisors21=154,corner21=171,nine22=144,outer22=108,exponents22=128,minor22=118,shear22=130,line22=98,tail22=83,contain22=152,rings22=114,twentyfive22=133,orbit22=120,weights22=133,bells22=163,signbell22=98,lamps23=151,hands23=180,readings23=159,column23=113,align23=180,turn23=81,recover23=159,error23=141,checks23=81,conjugate23=132,gram23=133,mean23=107,grid23=133,alias23=164,chooser23=108,angles23=105,slots23=110,walks23=140,pairs23=123,strip23=111,dials27=92,cut27=91,roof24=137,ramp24=129,gaps24=132,floors24=157,refine24=105,trapezoid24=135,signed24=135,arc24=147,circles24=122,alias24=122,sign24=55,lampwave24=136,classes24=55,models24=105,cutsIII=109,powersIII=106,mixIII=120,shareIII=103,rampIII=124,errorIII=119,pointIII=117,limitIII=117,turnIII=139,minorIII=104,stepsbell25=127,dropsbell25=119,tinybell25=106,outerbell25=115,tilebell25=149,radii25=155,boundbell25=152,unroll25=138,fitbell25=138,ebell25=125,normalbell25=132,samplebell25=133)[name]
+    height=dict(frames=136,grids=182,matrices=78,signs=87,totals=119,shadow=135,bars=131,primes=132,rotation=150,rulers=148,calibration=137,basis=140,boundaries=142,channels=143,sheets=114,lattice=150,strips=100,twins=128,foot=181,agree=91,balls=122,hull=124,testbars=135,failure=104,midpoint=111,ellipse=125,waves=135,lamps=130,copies=118,patterns=140,digits=110,grouping=136,filter=132,counts=135,diagonal=120,flat=118,blocks=166,select=166,cut=180,pricetri=185,switches=118,recipes=117,firstgram=110,sametrace=126,gramheight=178,rowgram=117,isotropic=106,batchtriangle=163,threeviews=163,manyblocks=143,impostor=120,goodrows=146,cartons=146,batchbill=93,steps=114,chord=147,crowded=163,multsites=175,booklets=153,inffloor=121,remainder=90,pairgrid=136,rankdirections=122,bilinear=129,seven=187,pairedaddress=166,mixedgate=144,exponentline=122,paritytest=82,curvecheck=142,rootlist=82,powergrid=82,gather=82,cubegroups=130,sixterms=106,evaluation=106,differences=106,gapbound=79,decimalplaces=82,testtenths=58,clearsquare=82,onefactor=67,amplify=106,papercuts=106,exceptioncuts=100,twoboxes=72,linezeros=136,dealdigits=82,turncuts=130,mixedslots=106,mixedwalk=65,onlyzero=82,fourslots=58,dropdegree=58,diffweights=58,twozeros=80,sixthdot=154,sixreadings=176,evalkey=130,rankfreedom=76,fiveroots=64,lastcolumn=58,fallingtable=154,residuefive=82,localread=82,tangentgap=106,jacrows=85,areashear=142,twolines=98,curveandline=150,pencilline=149,tiltedfit=149,widekernel=119,sameanswer=106,labelgrid=140,rowspan=82,extrachoices=82,sixwidths=58,searchcount=82,powercollect=82,fivegap=82,threepairs=106,clearrow=82,allowedpairs=176,reachpair=150,realandinteger=91,cellneighbors=133,celladdress=82,fiveresidues=126,equaltiles=147,shortestfour=166,liftbasis=82,foldarea=120,differencebox=140,differentneighbors=146,tipoutside=164,promises=114,midpointtrick=176,twopromises=82,fivesquare=163,openclosed=130,halves=106,onlythirteen=72,thirteenrows=140,cutthirteen=166,octscale=106,inversepairs=82,oppositepairs=82,squareresidues=82,oldsquare=166,twowalks=148,turnorbit=178,gramturn=86,unimodinverse=89,twothirteens=161,page3again=137,normalizedray=151,fouraddresses=145,eightcircle=178,squareproduct=95,splitfactors=82,nearmark=86,divisorgrid=180,nearestcorner=142,quotientcell=169,triphome=175,fourquotients=82,divisortest=82,fallingnorms=82,turngcd=154,dividesboth=82,factortree=156,matchfactor=82,regroup65=120,twocircles17=168,scaleboth17=156,splitfive17=145,primeclasses17=106,buildnorm17=106,two1170=162,twelve25=165,threechoices17=106,six325=106,divisorvotes17=58,powervotes17=106,idealcell17=160,zetacount17=86,walk18=108,levels18=132,cells18=109,stretch18=133,pairing18=128,fifths18=82,correction18=82,equalread18=109,clocks19=95,units19=98,height19=92,alias19=173,even19=82,grid19=128,sums19=108,pentagon19=130,roots19=133,cycles19=136,filter19=130,half19=124,missing20=122,rotmatrix20=88,chord20=118,partial20=95,lists20=80,gap20=65,ceiling20=122,blocks20=106,light20=132,ratio20=54,border20=132,extremes20=132,count20=80,nesting20=145,powers21=111,layers21=92,list21=55,box21=111,holes21=82,gap21=103,product21=159,loss21=105,local21=107,diag21=132,quotient21=107,divisors21=154,corner21=171,nine22=144,outer22=108,exponents22=128,minor22=118,shear22=130,line22=98,tail22=83,contain22=152,rings22=114,twentyfive22=133,orbit22=120,weights22=133,bells22=163,signbell22=98,lamps23=151,hands23=180,readings23=159,column23=113,align23=180,turn23=81,recover23=159,error23=141,checks23=81,conjugate23=132,gram23=133,mean23=107,grid23=133,alias23=164,chooser23=108,angles23=105,slots23=110,walks23=140,pairs23=123,strip23=111,dials27=92,cut27=91,roof24=137,ramp24=129,gaps24=132,floors24=157,refine24=105,trapezoid24=135,signed24=135,arc24=147,circles24=122,alias24=122,sign24=55,lampwave24=136,classes24=55,models24=105,spikes26=133,meter26=133,level26=134,sides26=108,band26=142,pair26=146,price26=108,jump26=135,order26=136,noise26=108,corner26=141,cutsIII=109,powersIII=106,mixIII=120,shareIII=103,rampIII=124,errorIII=119,pointIII=117,limitIII=117,turnIII=139,minorIII=104,stepsbell25=127,dropsbell25=119,tinybell25=106,outerbell25=115,tilebell25=149,radii25=155,boundbell25=152,unroll25=138,fitbell25=138,ebell25=125,normalbell25=132,samplebell25=133)[name]
     d=Drawing(430,height)
     def label(x,y,s,k=ink,z=12):
         d.add(String(x,y,s,textAnchor='middle',fontName='H',fontSize=z,fillColor=k))
@@ -48,7 +48,82 @@ def draw(name):
         'sixterms':[['×','1','x','y'],['1','1','x','y'],['x','x','x²','xy'],['y','y','xy','y²']],
         'evaluation':[['Input','1','x','x²','Reading'],['0','1','0','0','1'],['1','1','1','1','2'],['2','1','2','4','5']],
         'differences':[['Row','Constant','Linear','Quadratic'],['First','1','a','a²'],['Second − first','0','b − a','b² − a²'],['Third − first','0','c − a','c² − a²']]}
-    if name.endswith('III'):
+    if name.endswith('26'):
+        def box(x,y,w,h,k=pale):
+            d.add(Rect(x,y,w,h,fillColor=k,strokeColor=None))
+        def fill(points,k=pale):
+            d.add(Polygon([v for pair in points for v in pair],fillColor=k,strokeColor=None))
+        def graph(f,a,b,k=teal):
+            for x in range(a,b):line(x,f(x),x+1,f(x+1),k,1.6)
+        def axes(x,y,w,h):
+            line(x,y,x+w,y,gray,.85);line(x,y,x,y+h,gray,.85)
+        if name=='spikes26':
+            for j,cx in enumerate([75,215,355]):
+                r=60/2**j
+                fill([(cx-r,31),(cx,116),(cx+r,31)])
+                line(cx-r,31,cx,116);line(cx,116,cx+r,31)
+                line(cx-61,31,cx+61,31,ink,.9);point(cx,116,rust)
+                label(cx,8,'Area 1/'+str(2**(j+1)),teal,11)
+        elif name=='meter26':
+            for x in (26,244):
+                f=lambda t:81+23*sin((t-x)*.043)+.09*(t-x)
+                for a,b,k in [(x,x+83,pale),(x+83,x+121,gold)]:
+                    if k==gold and x==26:continue
+                    fill([(a,28)]+[(t,f(t)) for t in range(a,b+1)]+[(b,28)],k)
+                    line(b,28,b,f(b),rust,1)
+                axes(x,28,165,98);graph(f,x,x+160)
+                label(x+83,9,'x',ink,11);label(x+40,46,'A(x)',teal,11)
+                if x>30:label(x+126,9,'x + h',rust,11)
+        elif name=='level26':
+            box(62,24,300,50)
+            fill([(62,47),(62,74),(212,74)],gold)
+            fill([(212,74),(362,74),(362,101)],gold)
+            axes(62,24,300,90);line(362,24,362,101,gray,1)
+            line(62,47,362,101);line(62,74,362,74,rust,1.5)
+            label(62,6,'x');label(362,6,'x + h');label(212,114,'Equal areas',rust,11)
+        elif name in ('sides26','price26','noise26'):
+            data={'sides26':[['Step size','Left average','Right average'],['1/10','0.45','0.55'],['1/100','0.495','0.505'],['1/1000','0.4995','0.5005']],
+                  'price26':[['Step','Reading error','Slope error'],['1/2','1/8','1/4'],['1/4','1/32','1/8'],['1/8','1/128','1/16']],
+                  'noise26':[['Width','Profile','Rounding','Total bound'],['0.04','0.020','0.005','0.025'],['0.02','0.010','0.010','0.020'],['0.01','0.005','0.020','0.025']]}[name]
+            for i,row in enumerate(data):
+                y=81-i*26;box(0,y,430,25,teal if i==0 else gold if name=='noise26' and i==2 else pale)
+                for j,v in enumerate(row):label((j+.5)*430/len(row),y+8,v,cream if not i else ink,11)
+        elif name=='band26':
+            f=lambda x:75+.28*(x-221)+9*sin((x-221)/52)
+            box(46,44,346,62,pale);box(171,44,100,62,gold)
+            for x in (171,271):line(x,24,x,109,rust,.7)
+            for y in (44,106):line(46,y,392,y,teal,.6)
+            axes(46,24,346,111);graph(f,63,384)
+            point(221,75);label(221,7,'x');label(171,7,'x − δ',rust,10);label(271,7,'x + δ',rust,10)
+            label(21,102,'f(x) + ε',teal,9);label(21,40,'f(x) − ε',teal,9)
+        elif name in ('pair26','jump26'):
+            jump=name=='jump26'
+            for x,t in [(32,'Height'),(245,'Meter reading')]:
+                axes(x,25,154,90);label(x+75,124,t,teal)
+                label(x+75,6,'1/2',gray,10)
+                line(x+75,25,x+75,108,gray,.55)
+            if jump:
+                line(32,45,107,45);line(107,85,182,85)
+                for y in (45,85):d.add(Circle(107,y,3,fillColor=cream,strokeColor=teal))
+                point(107,65,rust)
+                line(245,25,320,45);line(320,45,395,105,rust);point(320,45)
+                label(17,41,'1');label(17,81,'3')
+            else:
+                line(32,25,182,105);point(107,65,rust)
+                graph(lambda x:25+80*((x-245)/150)**2,245,395)
+                line(287,45-33*80/150,394,45+74*80/150,rust,1.5)
+                point(320,45,rust);label(13,61,'1/2',rust,10);label(224,41,'1/8',rust,10)
+        elif name=='order26':
+            for x,r,w,t in [(112,83,12,'Fixed spike, narrow strip'),(319,14,75,'Narrow spike, fixed strip')]:
+                box(x,31,w,91,pale);fill([(x,31),(x,119),(x+min(w,r),119-88*min(w,r)/r),(x+min(w,r),31)],gold)
+                line(x-88,31,x+88,31,ink,1);line(x-r,31,x,119);line(x,119,x+r,31)
+                line(x+w,31,x+w,122,rust,1);label(x,9,t,ink,10)
+        elif name=='corner26':
+            box(129,25,144,96,pale);box(129,121,144,16,gold);box(273,25,16,96,gold);box(273,121,16,16,rust)
+            label(201,68,'6');label(201,125,'3h',ink,10);label(281,68,'2h',ink,10)
+            line(289,129,314,129,rust,1);label(328,125,'h²',rust,11)
+            label(201,7,'3');label(115,69,'2');label(281,7,'h',rust);label(115,125,'h',rust)
+    elif name.endswith('III'):
         def box(x,y,w,h,k=pale):
             d.add(Rect(x,y,w,h,fillColor=k,strokeColor=cream,strokeWidth=1))
         if name=='cutsIII':
@@ -1946,7 +2021,7 @@ def txt(x,y,s,f='R',z=13,k=ink,center=False):
 def bg(k):
     c.setFillColor(k);c.rect(0,0,540,740,fill=1,stroke=0)
 bg(ink)
-txt(46,43,'INDEPENDENT STUDY EDITION     /     READER DRAFT     0.34','H',11,mint)
+txt(46,43,'INDEPENDENT STUDY EDITION     /     READER DRAFT     0.35','H',11,mint)
 txt(43,103,'What Survives','B',43,cream)
 txt(43,155,'Transformation?','B',43,cream)
 txt(46,191,'A First Course in Arithmetic Tensor Geometry','H',18,gold)
@@ -1963,11 +2038,11 @@ for i in range(19):
     c.setStrokeColor(gold if i==0 else mint);c.setLineWidth(1.6 if not i else .52)
     for j,q in enumerate(p):c.line(*q,*p[j-1])
 c.bookmarkPage('coverpage')
-sections=[(4,'What does geometry preserve?'),(15,'Vectors and rotations'),(24,'Orthogonality and cancellation'),(45,'What does a shared index cost?'),(63,'Gram matrices and volume'),(71,'The cost of many copies'),(88,'The mathematics of optimality'),(111,'From equations to tensor powers'),(127,'How close is too close?'),(142,'When one equation has infinitely many solutions'),(160,'What can a table of points reveal?'),(179,'How small can the weights be?'),(197,'Lattices and fundamental regions'),(214,'Minkowski’s convex body theorem'),(232,'The arithmetic of rotations'),(251,'Division on a square grid'),(272,'Counting sums of two squares'),(296,'Which arrows read whole numbers?'),(310,'How can a wave recognize a lattice?'),(327,'Why symmetry forces cancellation'),(332,'How much weight lies on each circle?'),(350,'How do the primes supply the terms?'),(371,'How does a square grid separate?'),(391,'Can waves reconstruct a list?'),(411,'Why the square root keeps returning'),(418,'From five lamps to continuous waves'),(440,'How much area lies under the Gaussian?'),(457,'When functions become vectors')]
+sections=[(4,'What does geometry preserve?'),(15,'Vectors and rotations'),(24,'Orthogonality and cancellation'),(45,'What does a shared index cost?'),(63,'Gram matrices and volume'),(71,'The cost of many copies'),(88,'The mathematics of optimality'),(111,'From equations to tensor powers'),(127,'How close is too close?'),(142,'When one equation has infinitely many solutions'),(160,'What can a table of points reveal?'),(179,'How small can the weights be?'),(197,'Lattices and fundamental regions'),(214,'Minkowski’s convex body theorem'),(232,'The arithmetic of rotations'),(251,'Division on a square grid'),(272,'Counting sums of two squares'),(296,'Which arrows read whole numbers?'),(310,'How can a wave recognize a lattice?'),(327,'Why symmetry forces cancellation'),(332,'How much weight lies on each circle?'),(350,'How do the primes supply the terms?'),(371,'How does a square grid separate?'),(391,'Can waves reconstruct a list?'),(411,'Why the square root keeps returning'),(418,'From five lamps to continuous waves'),(440,'How much area lies under the Gaussian?'),(457,'When functions become vectors'),(473,'Can we recover the height from the area?')]
 interludes={327:'I',411:'II',457:'III'}
-part_starts=[4,45,111,197,296,332]
-numerals=['I','II','III','IV','V','VI']
-ranges=['1–3','4–7','8–12','13–17','18–19','20–25']
+part_starts=[4,45,111,197,296,332,473]
+numerals=['I','II','III','IV','V','VI','VII']
+ranges=['1–3','4–7','8–12','13–17','18–19','20–25','26']
 def supplement(filename):
     return (root/filename).read_text(encoding='utf-8-sig').split('\n## ')[1:]
 part_pages=supplement('part-guides.md')
@@ -1976,7 +2051,7 @@ part_titles=[p.splitlines()[0] for p in part_pages]
 assert len(part_titles)==len(part_starts)
 def part_of(page):
     return max(i for i,start in enumerate(part_starts) if start<=page)
-guide_map=457+len(supplement('chapters/25z-functions.md'))
+guide_map=473+len(supplement('chapters/26-height.md'))
 workshop_start=guide_map+len(part_pages)
 chapter_number=0
 rows=[[] for _ in part_starts]
@@ -1985,7 +2060,7 @@ for first,title in sections:
     tag=interludes.get(first,'%02d'%chapter_number)
     rows[part_of(first)].append((first,tag,title))
 def entry(y,label,page,dest):
-    txt(85,y,label,'B',14,cream)
+    txt(85,y,label,'B',12.4 if len(label)>40 else 14,cream)
     num=str(page)
     txt(491-pm.stringWidth(num,'H',12),y,num,'H',12,gold)
     c.linkRect('',str(dest),(43,740-y-6,498,740-y+15),thickness=0)
@@ -1993,7 +2068,7 @@ txt(47,392,'PARTS','H',11,mint)
 txt(371,392,'CHAPTERS','H',10,mint)
 txt(465,392,'PAGE','H',10,mint)
 for i,title in enumerate(part_titles):
-    y=421+i*28
+    y=419+i*25
     txt(47,y,numerals[i],'H',12,mint)
     entry(y,title,part_starts[i],part_starts[i])
     txt(390,y,ranges[i],'H',11,mint)
@@ -2078,7 +2153,7 @@ txt(59,612,'Contents by chapter','B',16,ink)
 txt(419,612,'2–3','H',13,ink)
 c.linkRect('','toc2',(46,114,496,152),thickness=0)
 txt(47,656,'Chapters 1–12     /     2','H',12,gold)
-txt(303,656,'Chapters 13–25     /     3','H',12,gold)
+txt(303,656,'Chapters 13–26     /     3','H',12,gold)
 c.linkRect('','toc2',(43,74,230,102),thickness=0)
 c.linkRect('','toc3',(295,74,498,102),thickness=0)
 
@@ -2116,7 +2191,7 @@ guide_start=292
 guide=(root/'study-guide.md').read_text(encoding='utf-8-sig').split('\n## ')[1:]
 pages[guide_start-4:guide_start-4]=list(('REVIEW OF CHAPTERS 1–17    /    '+str(i)+' OF '+str(len(guide)),part) for i,part in enumerate(guide,1))
 assert len(pages)+4==guide_map
-pages.extend(('PART '+numerals[i]+'    /    CHAPTERS '+ranges[i],part) for i,part in enumerate(part_pages))
+pages.extend(('PART '+numerals[i]+('    /    CHAPTERS ' if '–' in ranges[i] else '    /    CHAPTER ')+ranges[i],part) for i,part in enumerate(part_pages))
 pages.extend(('WORKSHOP I    /    BUILD A TEST AND PROVE ITS COST',part) for part in lab_pages)
 def toc_line(y,label,dest,tag='',major=False):
     color=teal if major else ink
@@ -2135,30 +2210,30 @@ def toc_line(y,label,dest,tag='',major=False):
     c.linkRect('','p'+num,(51,734-y,491,754-y),thickness=0)
 for leaf in (2,3):
     c.showPage();bg(cream);c.bookmarkPage('toc'+str(leaf))
-    span='1–12' if leaf==2 else '13–25'
+    span='1–12' if leaf==2 else '13–26'
     c.addOutlineEntry('Contents   /   Chapters '+span,'toc'+str(leaf),level=0)
     txt(54,43,'WHAT SURVIVES TRANSFORMATION?     /     CHAPTERS '+span,'H',10,teal)
     txt(54,88,'Contents' if leaf==2 else 'Contents, continued','B',26)
     txt(458,87,'PAGE','H',10,teal)
-    y=131 if leaf==2 else 121
-    for i in (range(3) if leaf==2 else range(3,6)):
+    y=131 if leaf==2 else 116
+    for i in (range(3) if leaf==2 else range(3,7)):
         toc_line(y,numerals[i]+'   '+part_titles[i],part_starts[i],major=True)
         for first,tag,label in rows[i]:
-            y+=30 if leaf==2 else 21
+            y+=30 if leaf==2 else 20
             if first in interludes:label='Interlude '+tag+'   ·   '+label;tag=''
             toc_line(y,label,first,tag)
         if i==3:
             y+=23;toc_line(y,'Review of Chapters 1–17',guide_start)
-        y+=48 if leaf==2 else 31
+        y+=48 if leaf==2 else 27
     if leaf==2:
-        txt(54,624,'Chapters 13–25, workshops and reference','B',15,teal)
+        txt(54,624,'Chapters 13–26, workshops and reference','B',15,teal)
         txt(478,624,'3','H',12,teal)
         c.linkRect('','toc3',(50,105,490,137),thickness=0)
     else:
-        for label,dest in [('Guides to the six parts',guide_map),('Workshop I. The rank of a divisibility test',workshop_start),('Glossary and notation',ref_start),('Prerequisite map',map_start)]:
-            toc_line(y,label,dest,major=True);y+=26
+        for label,dest in [('Guides to the seven parts',guide_map),('Workshop I. The rank of a divisibility test',workshop_start),('Glossary and notation',ref_start),('Prerequisite map',map_start)]:
+            toc_line(y,label,dest,major=True);y+=24
         assert y<699
-    for x,label,key in [(54,'Cover','coverpage'),(162,'Chapters 1–12','toc2'),(298,'Chapters 13–25','toc3')]:
+    for x,label,key in [(54,'Cover','coverpage'),(162,'Chapters 1–12','toc2'),(298,'Chapters 13–26','toc3')]:
         txt(x,711,label,'H',10,teal)
         c.linkRect('',key,(x-3,21,x+95,43),thickness=0)
     txt(478,711,str(leaf),'H',11,teal)
@@ -2180,8 +2255,9 @@ for n,(heading,page) in enumerate(pages,4):
         if n==workshop_start:c.addOutlineEntry('Workshop I   Build a test and prove its cost',str(n),level=0,closed=True)
         c.addOutlineEntry(title,'p'+str(n),level=1)
     if main and heading[:2].isdigit():heading='CHAPTER '+str(int(heading[:2]))+heading[2:]
+    if n==473:txt(54,66,'PART VII    /    CHANGE, DIFFERENTIATION AND RECONSTRUCTION','H',9,rust)
     txt(54,43,heading,'H',10,teal)
-    txt(54,94,title,'B',22)
+    txt(54,94,title,'B',18 if menu and i==6 else 22)
     txt(54,711,'WHAT SURVIVES TRANSFORMATION?','H',9,gray)
     txt(465,711,'%02d'%n,'H',11,teal)
     def foot(x,caption,dest):
@@ -2209,6 +2285,16 @@ for n,(heading,page) in enumerate(pages,4):
             renderPDF.draw(d,c,55,740-y-d.height+12);y+=d.height+19
         elif s.startswith('### '):
             txt(54,y+3,s[4:],'H',15,teal);y+=29
+        elif s.startswith('> A(x) = ∫₀ˣ') or s.startswith('> A(x + h) − A(x) = ∫ₓ'):
+            first=s.startswith('> A(x) =')
+            xx=252 if first else 285
+            left='A(x) =' if first else 'A(x + h) − A(x) ='
+            txt(xx-8-pm.stringWidth(left,'B',15),y+6,left,'B',15,teal)
+            txt(xx,y+9,'∫','Math',24,teal)
+            txt(xx+13,y-5,'x' if first else 'x + h','R',10,teal)
+            txt(xx+10,y+13,'0' if first else 'x','R',10,teal)
+            txt(xx+(25 if first else 46),y+6,'f(t) dt.','B',15,teal)
+            y+=45
         elif s.startswith('> ') and len(s)<70:
             txt(270,y+4,s[2:],'Math' if '⊗' in s else 'B',15,teal,True);y+=40
         else:
@@ -2255,7 +2341,7 @@ for row in (root/'prerequisites.md').read_text('utf8').splitlines():
         txt(x,y,num,'H',11,rust)
         c.linkRect('','p'+num,(x-3,735-y,x+27,754-y),thickness=0)
     txt(54,y+19,check,'R',12)
-    y+=62
+    y+=57
 foot(236,'Contents','toc3')
 foot(302,'Glossary','p'+str(ref_start))
 foot(370,'Notation','p'+str(notation_start))

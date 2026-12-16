@@ -68,9 +68,17 @@ Compare rectangles on the line with tiles on the square and rings on the disk. D
 
 Separate existence from necessity. Test a competing norm, prove a least-squares characterization, and recover the Gaussian from rotation and separation.
 
-### 26 · Can we recover the height from the area?
+## Part VII · Change, differentiation and reconstruction
 
-Recover continuous heights from local averages, then study the lost constant and the derivative of a tensor product.
+### 26 · Can we recover the height from the area? (pages 473–488)
+
+Recover continuous heights from local averages. Distinguish jumps, point defects and finite precision. Use a changing rectangle to anticipate the product rule.
+
+### 27–30 · From slopes to tensor products
+
+Prove the mean value theorem and reconstruction up to a constant. Develop linearity, product rules, the derivative of a tensor product, exponential and rotation laws, and justified integration techniques.
+
+## Part VIII · Fourier duality and summation
 
 ### A wave on the whole line
 

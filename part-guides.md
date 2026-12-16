@@ -1,4 +1,4 @@
-# A guide to the six parts
+# A guide to the seven parts
 
 ## Geometry and invariance
 
@@ -112,6 +112,24 @@ Write x = 2m. The squared distance is 4m² + y². The vertical list stays unchan
 
 The finite rectangles factor first. Their totals converge because both line sums converge. The filter on page 387 keeps the same dots.
 
+### Take this into Part VII
+
+On page 472 the spikes kept their height while losing area. What if the width of the measuring strip could change too?
+
+## Change, differentiation and reconstruction
+
+Can a collection of area measurements tell us what happens at a single position?
+
+### Try it first
+
+A meter has reading A(x) = x² + 4. A second meter reads B(x) = x². Compare the changes in both readings between 1 and 1 + h. Which measurement can distinguish the meters?
+
+### Work it out
+
+The first meter goes from 5 to 5 + 2h + h². The second goes from 1 to 1 + 2h + h². Both changes are 2h + h². Their quotient by the step is 2 + h for h different from zero. Both slopes at 1 are therefore 2.
+
+The extra 4 vanishes from every difference. A single reading at zero would tell the meters apart.
+
 ### Bring the methods together
 
-On page 479 you will build a table that detects a rule about three numbers. Find a short recipe for it, prove the price is optimal, and see what changes when the rule changes.
+In the workshop on page 496 a table records a rule about three numbers. Try to detect which information a cheaper representation of that table would have to lose.

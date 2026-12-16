@@ -19,11 +19,13 @@
 | Complex conjugate | 402 | The reflection of a complex number across the real axis. It sends a + bi to a − bi. |
 | Congruence | 10 | Two integers agree modulo m when their difference is divisible by m. |
 | Conjugate transpose | 403 | Transpose a matrix and conjugate each entry. It supplies the complex version of the row used in a dot product. |
+| Continuity | 477 | At a point, any positive tolerance on height can be met by restricting the distance to the point. |
 | Contraction | 55 | Pair one tensor index with a list of weights and sum over that index. The remaining indices label the result. |
 | Convergence | 333 | A sequence approaches a limit when every positive tolerance holds for all sufficiently late terms. For a series test its partial sums. |
 | Convex set | 216 | A set containing the whole segment between any two of its points. |
 | Covolume | 303 | The volume of a fundamental cell. In the plane it is the absolute determinant of the two basis moves. |
 | Dedekind zeta series | 342 | A sum over nonzero integral ideals, weighted by reciprocal powers of their norms. Our example uses the Gaussian integers. |
+| Derivative | 480 | The finite limiting slope of secants as a nonzero step tends to zero. |
 | Determinant | 8 | A signed scale factor for volume. Its absolute value in two dimensions is the area spanned by the two columns. |
 | Discrete Fourier transform | 399 | The list of weighted sums obtained by turning each input through prescribed angles. The inverse recovers the original list. |
 | Dot product | 25 | For real vectors, multiply matching coordinates and add. The answer detects alignment and determines projections. |
@@ -84,7 +86,7 @@
 | Tail | 337 | The part of a convergent series after a stated stopping point. Bounding it controls the approximation error. |
 | Tensor | 46 | In fixed bases, an array with one index for each factor. Under changes of basis its entries transform according to the corresponding linear rules. |
 | Tensor product | 353 | Combine lists by making every product of one entry from each. The new addresses record the separate choices. |
-| Tensor rank | 481 | The fewest simple tensors whose sum gives the target over the chosen field. A flattening gives a lower bound. |
+| Tensor rank | 498 | The fewest simple tensors whose sum gives the target over the chosen field. A flattening gives a lower bound. |
 | Theta series | 377 | A series weighting lattice points by powers of q with squared lengths as exponents. A coefficient counts points of a specified squared length. |
 | Trace | 64 | The sum of the diagonal entries of a square matrix. For a Gram matrix this totals the squared lengths of the vectors. |
 | Transcendental number | 136 | A number satisfying no nonzero polynomial equation with rational coefficients. Irrationality alone is insufficient. |

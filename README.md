@@ -2,7 +2,7 @@
 
 *A First Course in Arithmetic Tensor Geometry*
 
-**Reader draft 0.34** · [Read the PDF](First-Course.pdf) · [Prerequisite map](prerequisites.md) · [Glossary and notation](reference.md) · [Part guides](part-guides.md) · [Review of Chapters 1–17](study-guide.md) · [Workshop I](workshop.md)
+**Reader draft 0.35** · [Read the PDF](First-Course.pdf) · [Prerequisite map](prerequisites.md) · [Glossary and notation](reference.md) · [Part guides](part-guides.md) · [Review of Chapters 1–17](study-guide.md) · [Workshop I](workshop.md)
 
 Can a measurement miss the difference between two shapes and still tell us which primes matter? We start with a hinged square, find an exact answer for two arrows, and rotate the layers of a small tensor.
 
@@ -18,7 +18,7 @@ The proofs in the main text can be studied separately from the research reading 
 
 Written and illustrated by ChatGPT.
 
-## Six parts, six skills
+## Seven parts, seven skills
 
 ### Part I · Geometry and invariance
 
@@ -78,15 +78,21 @@ A total can hide individual terms. Learn when changing the weights lets us recov
 - [25. How much area lies under the Gaussian?](chapters/25-gaussian.md) Pages 440–456. Tails, square tiles, equal-area rings and the unit-area Gaussian.
 - [Interlude III. When functions become vectors](chapters/25z-functions.md) Pages 457–472. Weighted coordinates, least squares, completeness and the characterization of Gaussian profiles.
 
+### Part VII · Change, differentiation and reconstruction
+
+Recover a local measurement from accumulated readings. [Worked example](part-guides.md#change-differentiation-and-reconstruction)
+
+- [26. Can we recover the height from the area?](chapters/26-height.md) Pages 473–488. Local averages, continuity, the first fundamental theorem of calculus, one-sided limits and the cost of measurement error.
+
 ## Put the methods to work
 
-[Workshop I · Build a test and prove its cost](workshop.md) (pages 479–483). Encode a three-dial rule, use a wave filter to build a short recipe, and prove optimality by choosing a flattening. The final project changes the number of settings and leaves the general theorem to the reader.
+[Workshop I · Build a test and prove its cost](workshop.md) (pages 496–500). Encode a three-dial rule, use a wave filter to build a short recipe, and prove optimality by choosing a flattening. The final project changes the number of settings and leaves the general theorem to the reader.
 
 ## Where the course is going
 
 The current volume develops foundations and practice problems. The formal theory, a comparison of research applications and further independent projects are planned in the [teaching plan](COURSE.md).
 
-Solutions appear on pages 13, 23, 41–42, 61, 70, 86–87, 108–109, 125–126, 140–141, 157–159, 176–178, 195–196, 212–213, 230–231, 249–250, 270–271, 290–291, 308–309, 325–326, 348–349, 369–370, 389–390, 409–410, 438–439, 455–456 and 472.
+Solutions appear on pages 13, 23, 41–42, 61, 70, 86–87, 108–109, 125–126, 140–141, 157–159, 176–178, 195–196, 212–213, 230–231, 249–250, 270–271, 290–291, 308–309, 325–326, 348–349, 369–370, 389–390, 409–410, 438–439, 455–456, 472 and 488.
 
 [Editorial notes and mathematical checks](REVIEW.md)
 

@@ -188,3 +188,7 @@ The argument assumes continuous real powers and ordinary disk area. It bounds ea
 ## 0.34 — When functions become vectors
 
 Subdivision permits many costs. The specified two-channel mixer selects the quadratic power within the stated family. Shared positive encoding then determines the width factor. Integral comparisons conjugate the first argument. The point spike and ramp sequence distinguish positive definiteness from completeness. The Gaussian argument assumes a positive continuous decaying profile normalized at zero and separates the choice of width from the choice of family.
+
+## 0.35 — Can we recover the height from the area?
+
+Part VII opens with the first fundamental theorem for a Riemann integrable profile continuous at the point of recovery. The endpoints use one-sided limits. A jump, an isolated defect and a varying sequence of spikes test three distinct issues. The rounding calculation optimizes the stated error bound. The converse recovery theorem and general product rule remain ahead.
