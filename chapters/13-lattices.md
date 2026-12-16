@@ -12,7 +12,9 @@ Try solving for z. Once you choose x and y, the only possible answer is (x + 2y)
 
 At height y = 0, keep every fifth dot starting at the origin. At height y = 1, keep every fifth dot starting at x = −2. Each time you go up one row, the pattern slides two places to the left.
 
-We have put a problem about three integer weights on a two-dimensional page. Can we read the size of a small solution from the way the dots repeat?
+Each dot recovers a whole solution, including z. One caution from Chapter 12 matters here. Distance on the paper measures x and y alone. To check the height of a solution we must also check z.
+
+Can we read the size of a small solution from the way the dots repeat?
 
 ## Two moves reach every dot
 
@@ -142,7 +144,7 @@ We can also go back, so B = CV for an integer matrix V. Substitution gives B = B
 
 ### A small fact with large consequences
 
-Determinants multiply. We get
+Recall the signed area rule on page 66. A linear map U scales signed areas by det U. Applying V and then U multiplies the two factors, so det(UV) = det U × det V. Here UV leaves the unit square unchanged.
 
 > det U × det V = 1.
 

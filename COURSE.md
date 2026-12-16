@@ -1,0 +1,40 @@
+# Teaching plan after Chapter 17
+
+The first seventeen chapters can stand in their current order. The central question is what a measurement preserves when the objects change. Each return to the question should let the student calculate something that was out of reach on the previous visit.
+
+## What the next chapters can assume
+
+| Pages | A skill to carry forward | A limit to remember |
+| --- | --- | --- |
+| 2–42 | Recover a real dot product from squared lengths and use it for projection. | A choice of coordinates can hide the shape of an inner product. |
+| 43–68 | Read a linear measurement from a list of weights. Use a Gram determinant to obtain squared volume. | Cut ranks can miss an obstruction. A real positivity argument can fail modulo a prime. |
+| 69–108 | Combine copies, distinguish the two conversion directions and justify a limiting rate. | A rate need not be achieved by one finite construction. The reported exponent on page 102 is optional. |
+| 109–157 | Encode a polynomial by a dot product, clear denominators and compare bounds. | The examples depend on the chosen numbers. They give no general test for arbitrary constants. |
+| 158–194 | Fix the inputs, solve for weights, then bound their size. | The choice of coefficient field matters. Repeated monomials can give spurious relations. |
+| 195–229 | Use a fundamental cell to count remainders and produce a short vector. | A volume argument gives existence. It need not count all the points. |
+| 230–269 | Recover integer addresses, use a quarter turn for multiplication by i and divide with remainder. | Division relied on a nearest-point estimate for this grid. |
+| 270–289 | Count representations and ideals, then justify convergence at one exponent. | The four-to-one count uses the Gaussian units and the existence of a generator for each nonzero ideal. |
+
+## Proposed sequence
+
+### 18 · Which arrows read whole numbers?
+
+Begin with the slanted cell on page 196. A point (x,y) has address ((x+2y)/5,y). Read off the dual basis (1/5,2/5), (0,1). Use the proof on page 293 to show completeness. Derive the inverse transpose from B'D = I. Prove reciprocal covolumes and double duality for full-rank real lattices with the ordinary dot product. Rotate both grids together. Stretch one axis by three and see which dual coordinate shrinks. Finish with an exercise where dividing each basis vector by its squared length fails.
+
+### 19 · How can a wave recognize a lattice?
+
+Start with turns around a circle and real dot products. A wave returns to the same phase under every lattice translation precisely when its frequency lies in the dual lattice. Demonstrate cancellation first with four quarter turns, then with finite sums of roots of unity. Prove the finite residue filter. Revisit the divisibility test from page 195.
+
+### 20 · How much weight lies on each circle?
+
+Build a table of the first ten Gaussian counts three ways. Recover the total on page 286 from circles and from ideal norms. Introduce a variable real exponent and prove convergence for s greater than one by square borders. Compare with the ordinary zeta series. Derive Euler products through finite prime sets and bound the discarded tail before taking a limit.
+
+### 21 · How does a square grid separate?
+
+Weight each dot by q raised to its squared length for 0 < q < 1. First factor the sum on a finite square into two identical one-dimensional sums. Bound the tails. Regroup by circles and recover the representation counts. Keep the origin in the theta series and remove it explicitly when returning to zeta. Explain the factor of four again.
+
+### Beyond the first theta series
+
+Develop limits, exponential decay and integration with exercises before using Fourier transforms. Work out the Gaussian transform in one dimension. Prove a summation formula for Gaussians with explicit convergence bounds and check its cell-volume factor on a scaled grid. Only then relate the theta sum to a zeta integral. Introduce complex variables and continuation before discussing zeros or functional equations.
+
+Keep a separate track for research reading. State the precise claim, identify the hypotheses, and work one small case before tying a manuscript to the course. Functional symmetry alone does not locate every zero. The main sequence should remain readable independently of any reported breakthrough.

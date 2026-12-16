@@ -306,15 +306,15 @@ For each positive n, put c(n) = r₂(n)/4. Pages 284–285 show that this counts
 
 ![For n from one to ten the numbers of ideals are one, one, zero, one, two, zero, zero, one, one and two.](figures/zetacount17.svg)
 
-Give each ideal of norm n a weight of 1/n². The first few contributions to the total are
+Give each ideal of norm n weight 1/n². The sum begins
 
 > 1 + 1/4 + 0 + 1/16 + 2/25 + …
 
-Allow rational a and b in a + bi to obtain the Gaussian number field. The full sum is its Dedekind zeta function at 2. [20] Why is it finite?
+Equivalently, give each nonzero dot (x, y) weight 1/(x² + y²)² and divide the total by four. The four quarter turns generate one ideal. The sum is the Dedekind zeta function at 2 for the field of numbers a + bi with rational a and b. [20]
 
 ### Count by square borders
 
-The border of the square with corners (±k, ±k) contains 8k integer points for each positive integer k. Every point on it has squared length at least k². Each contributes at most 1/k⁴ before we divide by four. So the border contributes at most 2/k³ after division.
+For k = 1, 2, … the square with corners (±k, ±k) has 8k dots on its border. Count 2k per side, skipping the last corner. Each squared length is at least k². The border contributes at most 8k × (1/k⁴)/4 = 2/k³.
 
 Group k from 1 through 1, then 2 through 3, then 4 through 7, doubling each time. A group starting at m has m terms, each at most 2/m³. Its total is at most 2/m². These bounds shrink by a factor of four each time, giving a finite geometric sum.
 
@@ -390,4 +390,4 @@ We need 20/4 = 5. Since 5 is prime, just one split prime occurs, with exponent 4
 
 ### A question to carry forward
 
-Which arrows have an integer dot product with every point of a given lattice? Must those arrows belong to the lattice themselves?
+Try (2/5, 1/5) in exercise 4. Why does it give an integer dot product with every point of the lattice? Find all such arrows. Start on page 292.

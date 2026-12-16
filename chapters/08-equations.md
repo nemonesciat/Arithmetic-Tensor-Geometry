@@ -14,7 +14,7 @@ The points (x, x²) trace a parabola. The machine tests whether a point is on th
 
 ### What did the machine get for free?
 
-Someone had to supply x². Our trick changes where the work happens. As with the three lamps on page 37, choosing what to put in a longer list lets a linear measurement detect a nonlinear rule.
+Someone had to supply x². Recall the two copies of a list on page 41. Make the same construction with (1, x) and you get (1, x, x, x²). Now the square is an entry we can select. As with the three lamps on page 37, choosing what to put in a longer list lets a linear measurement detect a nonlinear rule.
 
 ## A restriction on the weights
 

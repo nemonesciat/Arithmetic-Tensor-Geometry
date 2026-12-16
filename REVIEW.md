@@ -134,3 +134,9 @@ Pages 249–254 distinguish exact quotient, nearest address and actual multiple.
 ## Reader draft 0.18
 
 Pages 270–276 give necessity and sufficiency for positive integers. Page 280 counts signed, ordered pairs, with four associates for each nonzero point. Zero is excluded. Pages 282–283 derive the divisor formula by finite expansion. Pages 284–286 count nonzero ideals in the Gaussian integers, justify the index by tiling and prove convergence for the example at s = 2. No analytic continuation or zero-location claims are used. Exact checks compare all three counts through 10,000, plus the worked factorizations, cell and exercises.
+
+## Reader draft 0.19
+
+Reviewed the order of topics and chapter transitions across Chapters 1–17. See COURSE.md for prerequisites and proposed next topics. Pages 8, 48 and 109 connect division, dependence and tensor powers with their uses. Pages 176 and 195 make the rationality and height assumptions explicit. Pages 203 and 235 explain area scaling and coordinate extraction. Pages 286 and 289 connect the Gaussian count with weights per point and integer readings. Pages 290–293 are a linked review and worked introduction to one dual lattice. Existing chapter pagination is unchanged.
+
+This was an editorial and mathematical continuity review with selected derivations and finite regression checks. It does not independently certify the cited research manuscripts or every proof in the textbook.

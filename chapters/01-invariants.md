@@ -110,7 +110,7 @@ In A the sum u + v = (3, 3) becomes (0, 0) modulo 3. The two arrows are now oppo
 
 Two columns are dependent if one is a multiple of the other, including a zero column. For u = (a, b) and v = (c, d), try multiplying u by c/a when a is nonzero modulo a prime p. This matches v exactly when bc = ad. If a is zero, use b or observe that u is zero. Thus dependence modulo a prime means the determinant vanishes there.
 
-Division here means solving a multiplication puzzle. Modulo 5, dividing 1 by 2 gives 3 because 2 × 3 leaves remainder 1. For a prime modulus, each nonzero divisor gives a unique answer.
+Division here means solving a multiplication puzzle. Modulo 5, dividing 1 by 2 gives 3 because 2 × 3 leaves remainder 1. Every nonzero remainder has an inverse modulo a prime. Page 224 proves this.
 
 Our ceiling now has arithmetic force. A nonzero integer determinant of size at most 5 cannot be divisible by a prime greater than 5. Length still limits the possible primes.
 

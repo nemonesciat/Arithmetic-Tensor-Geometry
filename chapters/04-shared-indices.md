@@ -94,7 +94,7 @@ To investigate the triangle, draw a boundary around A. Give the matrix one row f
 
 ![The one-bit agreement tensor flattened at A has two rows and four columns. The two nonzero columns are independent.](figures/flat.svg)
 
-Columns are independent if no one is a weighted sum of the others. Rank is the largest number we can keep independent. Here the first and last columns suffice. The two zero columns add nothing. Rank is 2.
+Columns are independent if the only way to combine them to get zero is to give them all weight zero. Otherwise we can solve for a column with nonzero weight in terms of the rest. Rank is the largest number we can keep independent. Here the first and last columns suffice. The two zero columns add nothing. Rank is 2.
 
 ### Try four labels
 

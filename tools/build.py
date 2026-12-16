@@ -1141,7 +1141,7 @@ def txt(x,y,s,f='R',z=13,k=ink,center=False):
 def bg(k):
     c.setFillColor(k);c.rect(0,0,540,740,fill=1,stroke=0)
 bg(ink)
-txt(46,43,'INDEPENDENT STUDY EDITION     /     READER DRAFT     0.18','H',11,mint)
+txt(46,43,'INDEPENDENT STUDY EDITION     /     READER DRAFT     0.19','H',11,mint)
 txt(43,103,'What Survives','B',43,cream)
 txt(43,155,'Transformation?','B',43,cream)
 txt(46,191,'A First Course in Arithmetic Tensor Geometry','H',18,gold)
@@ -1153,6 +1153,7 @@ for i in range(19):
     p=[(418+s*39+t*39*cos(a),440+t*39*sin(a)) for s,t in [(-1,-1),(1,-1),(1,1),(-1,1)]]
     c.setStrokeColor(gold if i==0 else mint);c.setLineWidth(1.6 if not i else .52)
     for j,q in enumerate(p):c.line(*q,*p[j-1])
+c.bookmarkPage('coverpage')
 sections=[(2,'What does geometry preserve?'),(13,'Vectors and rotations'),(22,'Orthogonality and cancellation'),(43,'What does a shared index cost?'),(61,'Gram matrices and volume'),(69,'The cost of many copies'),(86,'The mathematics of optimality'),(109,'From equations to tensor powers'),(125,'How close is too close?'),(140,'When one equation has infinitely many solutions'),(158,'What can a table of points reveal?'),(177,'How small can the weights be?'),(195,'Lattices and fundamental regions'),(212,'Minkowski’s convex body theorem'),(230,'The arithmetic of rotations'),(249,'Division on a square grid'),(270,'Counting sums of two squares')]
 for i,(first,title) in enumerate(sections):
     y=412+16.8*i
@@ -1191,16 +1192,27 @@ pages=[]
 for source in sorted((root/'chapters').glob('*.md')):
     heading,*parts=source.read_text(encoding='utf-8-sig').split('\n## ')
     pages.extend((source.name[:2]+'    /    '+heading.strip()[2:].upper(),part) for part in parts)
+guide_start=len(pages)+2
+guide=(root/'study-guide.md').read_text(encoding='utf-8-sig').split('\n## ')[1:]
+pages.extend(('STUDY GUIDE    /    '+str(i)+' OF '+str(len(guide)),part) for i,part in enumerate(guide,1))
+txt(372,708,'Study guide     '+str(guide_start),'H',11,gold)
+c.linkRect('',str(guide_start),(365,26,500,48),thickness=0)
 for n,(heading,page) in enumerate(pages,2):
     title,*blocks=page.strip().split('\n\n')
-    c.showPage();bg(cream);c.bookmarkPage(str(n));first=n in dict(sections)
-    if first:c.addOutlineEntry(heading,str(n),level=0,closed=True)
+    c.showPage();bg(cream);c.bookmarkPage(str(n));first=n in dict(sections) or n==guide_start
+    if first:c.addOutlineEntry("Study guide" if n==guide_start else heading,str(n),level=0,closed=True)
     c.bookmarkPage('p'+str(n))
     c.addOutlineEntry(title,'p'+str(n),level=1)
     txt(54,43,heading,'H',10,teal)
     txt(54,94,title,'B',22)
     txt(54,711,'WHAT SURVIVES TRANSFORMATION?     /     A FIRST COURSE','H',9,gray)
     txt(465,711,'%02d'%n,'H',11,teal)
+    if n<guide_start:
+        txt(386,711,'Study guide','H',9,teal)
+        c.linkRect('',str(guide_start),(381,23,450,41),thickness=0)
+    else:
+        txt(386,711,'Contents','H',9,teal)
+        c.linkRect('','coverpage',(381,23,450,41),thickness=0)
     y=132
     for s in blocks:
         if s.startswith('!'):
@@ -1214,9 +1226,19 @@ for n,(heading,page) in enumerate(pages,2):
             call=s.startswith('> ')
             top=y
             a=''
-            for b in s.removeprefix('> ').split()+['END']:
+            words=s.removeprefix('> ').split()
+            if n>=guide_start-1:
+                words=re.findall(r'\b[Pp]age \d+\S*|\S+',s.removeprefix('> '))
+            for b in words+['END']:
                 if b=='END' or pm.stringWidth(a+' '+b,'R',13)>431:
-                    txt(54,y,a,'R',13,teal if call else ink);y+=19;a=''
+                    txt(54,y,a,'R',13,teal if call else ink)
+                    if n>=guide_start or n==guide_start-1:
+                        for m in re.finditer(r'\b[Pp]age (\d+)',a):
+                            if s.startswith('['):continue
+                            x=54+pm.stringWidth(a[:m.start()],'R',13)
+                            txt(x,y,m[0],'R',13,teal)
+                            c.linkRect('','p'+m[1],(x,736-y,x+pm.stringWidth(m[0],'R',13),753-y),thickness=0)
+                    y+=19;a=''
                 a=(a+' '+b).strip()
             key=s.split(' ',1)[0]
             if key in sources:

@@ -348,4 +348,4 @@ Recall the Gram determinant from Chapter 5. For a square real matrix M the deter
 
 ### A question to carry forward
 
-Six columns made a convenient puzzle. In arithmetic we may have thousands of possible columns and far fewer points. A nonzero relation then comes for free. Can we insist that its integer coefficients be small?
+Six columns made a convenient puzzle. With more columns than points, a rational table has a nonzero relation with rational weights (page 162). Multiply through by a common denominator to get integer weights. Can we insist that they be small?

@@ -1,4 +1,4 @@
-"""Finite regression checks for the examples in Chapter 1."""
+"""Finite regression checks for the course examples."""
 from itertools import product
 from pathlib import Path
 import re
@@ -535,3 +535,18 @@ assert multiply15((3,3),(-4,7))==(-33,9) and multiply15((3,3),(8,1))==(21,27)
 assert [(x,y) for x,y in product(range(-2,5),repeat=2) if 0<=2*x+y<5 and 0<=2*y-x<5]==[(0,0),(0,1),(0,2),(1,1),(1,2)]
 assert all(sum(max(abs(x),abs(y))==k for x,y in product(range(-k,k+1),repeat=2))==8*k for k in range(1,20))
 print('Chapter 17 passed: lattice enumeration, prime factors and divisor sums agree for 1 through 10,000.')
+
+# Study guide, pages 290–293. Pairings use numerators with denominator 5.
+def check_dual_pairing(a,b,u,v):
+    def dot(x,y):
+        return sum(i*j for i,j in zip(x,y))
+    assert [dot(x,y) for x in (a,b) for y in (u,v)]==[5,0,0,5]
+    def det(x,y):
+        return x[0]*y[1]-x[1]*y[0]
+    assert abs(det(a,b)*det(u,v))==25
+check_dual_pairing((2,1),(-1,2),(2,1),(-1,2))
+check_dual_pairing((2,1),(1,3),(3,-1),(-1,2))
+check_dual_pairing((5,0),(-2,1),(1,2),(0,5))
+assert [(a,b,c) for a,b,c in product(range(-3,4),repeat=3)
+        if a+b+c==a+2*b+4*c==0]==[(-2,3,-1),(0,0,0),(2,-3,1)]
+print('Study guide passed for the two polynomial tests and three dual bases.')

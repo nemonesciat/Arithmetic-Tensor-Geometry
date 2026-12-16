@@ -104,7 +104,7 @@ Take a destination w = (X, Y) in L. We want m and n with w = mu + nv. Dot both s
 
 > m = (xX + yY)/p       n = (−yX + xY)/p.
 
-These are the projection formulas from Chapter 3. Why are the answers whole numbers?
+These are the projection formulas from Chapter 3. We can also read m by dotting w with the single arrow u/p. Why are both readings whole numbers?
 
 ### Check the numerators directly
 
