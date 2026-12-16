@@ -1880,7 +1880,7 @@ def txt(x,y,s,f='R',z=13,k=ink,center=False):
 def bg(k):
     c.setFillColor(k);c.rect(0,0,540,740,fill=1,stroke=0)
 bg(ink)
-txt(46,43,'INDEPENDENT STUDY EDITION     /     READER DRAFT     0.32','H',11,mint)
+txt(46,43,'INDEPENDENT STUDY EDITION     /     READER DRAFT     0.33','H',11,mint)
 txt(43,103,'What Survives','B',43,cream)
 txt(43,155,'Transformation?','B',43,cream)
 txt(46,191,'A First Course in Arithmetic Tensor Geometry','H',18,gold)
@@ -2052,8 +2052,6 @@ pages[guide_start-4:guide_start-4]=list(('REVIEW OF CHAPTERS 1–17    /    '+st
 assert len(pages)+4==guide_map
 pages.extend(('PART '+numerals[i]+'    /    CHAPTERS '+ranges[i],part) for i,part in enumerate(part_pages))
 pages.extend(('WORKSHOP I    /    BUILD A TEST AND PROVE ITS COST',part) for part in lab_pages)
-txt(308,708,'Review of Chapters 1–17      '+str(guide_start),'H',11,gold)
-c.linkRect('',str(guide_start),(301,26,500,48),thickness=0)
 def toc_line(y,label,dest,tag='',major=False):
     color=teal if major else ink
     face,size=('B',15) if major else ('R',13)
