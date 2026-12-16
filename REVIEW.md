@@ -1,4 +1,8 @@
-# Editorial and mathematical review · 0.1
+# Revision history
+
+See the [current review guide](REVIEW-GUIDE.md) for open questions. Page numbers in historical entries belong to those editions.
+
+## Editorial and mathematical review · 0.1
 
 ## What our opening example establishes
 
@@ -274,3 +278,7 @@ The numerical checks cover polynomial modes at four radii, a negative mode on a 
 Chapters 40–44 identify the completed product, continue reciprocal Gamma by the recurrence, account for both poles of the completion, prove the zero-free boundary by the classical trigonometric argument and introduce the finite Bohr lift. The argument stops short of any assertion that all nontrivial zeros lie on the middle line. The infinite mean-square calculation is restricted to real part greater than one.
 
 Workshop II contains 22 problems, hints and worked solutions. Its last comparison uses the planar reciprocal basis and radial invariance. The epilogue returns to the opening frame. The full bibliography, attribution review, independent proof review and publication pass are outstanding.
+
+## 0.53 · Notes, sources and review preparation
+
+Added nine reading notes and four source pages with an index after the prerequisite map. Preserved the chapter and workshop pagination. Corrected early references to completeness, the scope of the ellipse test, precision in the two-error preview and the interpretation of repeated powers in the boundary proof. Extended the PDF checks and added a curriculum map with one checkpoint per chapter. See REVIEW-GUIDE.md for limitations.

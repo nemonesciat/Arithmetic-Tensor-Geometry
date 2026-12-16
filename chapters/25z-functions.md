@@ -192,7 +192,7 @@ A point evaluation cannot be a measurement of that second kind of vector. It dep
 
 ## Is the space finished?
 
-Use continuous functions and the integral length. We use the fact that every continuous function on a closed bounded interval is Riemann integrable. Try to approach a step that is zero to the left of 1/2 and one to the right. Replace its jump by a straight ramp across a centered interval of width 1/n.
+Use continuous functions and the integral length. Page 858 proves that continuous functions on closed bounded intervals are Riemann integrable. Try to approach a step that is zero to the left of 1/2 and one to the right. Replace its jump by a straight ramp across a centered interval of width 1/n.
 
 ![Three continuous ramps with progressively narrower transitions approximate a single step in mean square.](figures/limitIII.svg)
 

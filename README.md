@@ -2,13 +2,17 @@
 
 *A First Course in Arithmetic Tensor Geometry*
 
-**Reader draft 0.52** · [Read the PDF](First-Course.pdf) · [Prerequisite map](prerequisites.md) · [Glossary and notation](reference.md) · [Part guides](part-guides.md) · [Review of Chapters 1–17](study-guide.md) · [Workshop I](workshop.md)
+**Volume I · Reader draft 0.53** · [Read the PDF](First-Course.pdf) · [Prerequisite map](prerequisites.md) · [Glossary and notation](reference.md) · [Part guides](part-guides.md) · [Review of Chapters 1–17](study-guide.md) · [Workshop I](workshop.md)
 
 Can a measurement miss the difference between two shapes and still tell us which primes matter? We start with a hinged square, find an exact answer for two arrows, and rotate the layers of a small tensor.
 
+[Curriculum map](CURRICULUM.md) · [Notes and sources](reading-notes.md) · [Guide for reviewers](REVIEW-GUIDE.md)
+
+Volume I develops foundations through the zeta functional equation and the finite Bohr lift. It proves the open critical strip for nontrivial zeros. It does not establish the Riemann hypothesis. Research reports and conditional inputs are identified on page 865.
+
 ## How to use this book
 
-Pages 2–3 list all chapters. Part titles open the first chapter of each part. Each Review guide link opens a worked example and local chapter list. The review directory on page 816 follows the last chapter in this draft.
+Pages 2–3 list all chapters. Part titles open the first chapter of each part. Each Review guide link opens a worked example and local chapter list. After the epilogue, the review directory starts on page 816. Notes and sources start on page 852.
 
 Follow one question from a hinged square to arithmetic tensor geometry. Which measurements survive an allowed change, and what can those measurements rule out? Try each workshop before reading its solutions. The course develops the necessary linear algebra as it goes.
 
@@ -41,17 +45,17 @@ A recipe shows that a price is achievable. A lower bound explains why every reci
 
 Turn a possible equation into a list of unknown weights. Keep track of the allowed coefficients, how large they are, and what your test points can actually establish. [Worked example](part-guides.md#polynomial-relations-and-approximation)
 
-- [8. From equations to tensor powers](chapters/08-equations.md) Pages 111-126. Rational weights, polynomial relations, symmetric tensors, interpolation and prime divisors of a Vandermonde determinant.
-- [9. How close is too close?](chapters/09-approximation.md) Pages 127-141. A proof of transcendence using integer tensor powers, the triangle inequality and factorials.
-- [10. When one equation has infinitely many solutions](chapters/10-independence.md) Pages 142-159. A digit construction, algebraic independence, formal partial differentiation and reversible changes of variables.
-- [11. What can a table of points reveal?](chapters/11-evaluation.md) Pages 160-178. Recover a quadratic from point samples, compute the moving determinant and distinguish its gradient from a Jacobian area factor.
-- [12. How small can the weights be?](chapters/12-small-weights.md) Pages 179-196. Siegel’s lemma by counting, a search using free variables, and a proof of the minimum coefficient height for the six-point example.
+- [8. From equations to tensor powers](chapters/08-equations.md) Pages 111–126. Rational weights, polynomial relations, symmetric tensors, interpolation and prime divisors of a Vandermonde determinant.
+- [9. How close is too close?](chapters/09-approximation.md) Pages 127–141. A proof of transcendence using integer tensor powers, the triangle inequality and factorials.
+- [10. When one equation has infinitely many solutions](chapters/10-independence.md) Pages 142–159. A digit construction, algebraic independence, formal partial differentiation and reversible changes of variables.
+- [11. What can a table of points reveal?](chapters/11-evaluation.md) Pages 160–178. Recover a quadratic from point samples, compute the moving determinant and distinguish its gradient from a Jacobian area factor.
+- [12. How small can the weights be?](chapters/12-small-weights.md) Pages 179–196. Siegel’s lemma by counting, a search using free variables, and a proof of the minimum coefficient height for the six-point example.
 
 ### Part IV · The geometry of numbers
 
 Use a cell to measure density, find a short arrow and eventually count the points on a circle. The hard step is often deciding how many descriptions of a point you have counted. [Worked example](part-guides.md#the-geometry-of-numbers)
 
-- [13. Lattices and fundamental regions](chapters/13-lattices.md) Pages 197-213. Lattice bases, covolume, projection and a planar proof of Blichfeldt’s lemma.
+- [13. Lattices and fundamental regions](chapters/13-lattices.md) Pages 197–213. Lattice bases, covolume, projection and a planar proof of Blichfeldt’s lemma.
 - [14. Minkowski’s convex body theorem](chapters/14-minkowski.md) Pages 214–231. The midpoint proof, the sharp threshold and a proof of Fermat’s two-square theorem for primes using a cut-corner square.
 - [15. The arithmetic of rotations](chapters/15-rotations.md) Pages 232–250. Two proofs of the square basis, eight signed representations for a split odd prime, and the arithmetic of Gaussian integers.
 - [16. Division on a square grid](chapters/16-division.md) Pages 251–271. Nearest-point division, the Euclidean algorithm, Bézout’s identity, the prime lattice and unique factorization.
@@ -119,6 +123,8 @@ Follow the central lamp through inversion and distinguish a formula on the real 
 
 [Workshop I · Build a test and prove its cost](workshop.md) (pages 826–830). Encode a three-dial rule, use a wave filter to build a short recipe, and prove optimality by choosing a flattening. The final project changes the number of settings and leaves the general theorem to the reader.
 
+[Workshop II · From a square to the zeta function](chapters/45-workshop.md) (pages 797–813). Try the 22 questions, then use the separate hints and solutions. The closing argument asks what survives when the rods lean.
+
 ## Where the course is going
 
 The current volume develops foundations and practice problems. The formal theory, a comparison of research applications and further independent projects are planned in the [teaching plan](COURSE.md).
@@ -139,6 +145,7 @@ Use Python 3.10 or newer with Georgia, Segoe UI Symbol and Segoe UI Bold on Wind
 python -m pip install -r requirements.txt
 python tools/build.py
 python tools/check.py
+python tools/audit.py
 ```
 
 The PDF and SVGs are included for offline reading. Font substitutions can change line breaks. The build checks page boundaries and glyph coverage. Run without Python optimization so assertions remain active.

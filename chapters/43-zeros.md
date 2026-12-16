@@ -52,7 +52,7 @@ As x decreases to one, this floor sinks to zero. Even the sharper bound in Probl
 
 A prime supplies a rotating arrow. Suppose its angle is u. Reading at twice the height gives angle 2u. Can we add a stationary contribution and make a reading that never falls below zero?
 
-The double-angle identity gives
+Expand the square and use the double-angle formula. This gives a trigonometric identity of Mertens. See [31] on page 864.
 
 > 3 + 4 cos u + cos(2u) = 2(1 + cos u)².
 
@@ -96,7 +96,7 @@ Sum over k, then over the finitely many primes up to N. The logarithm of the com
 
 This holds for x > 1 and every real y. We shall now hold a nonzero y fixed and move the three points toward the line x = 1.
 
-## Four zeros against three poles
+## Why the fourth power matters
 
 Suppose ζ(1 + iy) = 0 for some fixed y ≠ 0. Write x = 1 + h with h positive and small.
 

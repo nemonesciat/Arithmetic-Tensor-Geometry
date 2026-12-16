@@ -2059,9 +2059,10 @@ def draw(name):
     if name=='onlyzero':
         d.add(Rect(98,23,234,33,fillColor=pale,strokeColor=None))
         line(23,39,407,39,gray,1)
-        for x,t in [(98,'−1 / q^d'),(215,'0'),(332,'1 / q^d')]:
+        for x,t in [(98,'−1 / q'),(215,'0'),(332,'1 / q')]:
             d.add(Circle(x,39,5,fillColor=teal if x==215 else cream,strokeWidth=2,strokeColor=teal))
             label(x,6,t,ink,12)
+            if x!=215:label(x+(21 if x==98 else 17),12,'d',ink,9)
         label(215,65,'Allowed magnitude is smaller than one grid step',teal,11)
     if name=='mixedwalk':
         for i,t in enumerate(['AAB','aAB','aaB','aab']):
@@ -3111,7 +3112,7 @@ def txt(x,y,s,f='R',z=13,k=ink,center=False):
 def bg(k):
     c.setFillColor(k);c.rect(0,0,540,740,fill=1,stroke=0)
 bg(ink)
-txt(46,43,'VOLUME I     /     INDEPENDENT STUDY EDITION     /     DRAFT     0.52','H',11,mint)
+txt(46,43,'VOLUME I     /     INDEPENDENT STUDY EDITION     /     DRAFT     0.53','H',11,mint)
 txt(43,103,'What Survives','B',43,cream)
 txt(43,155,'Transformation?','B',43,cream)
 txt(46,191,'A First Course in Arithmetic Tensor Geometry','H',18,gold)
@@ -3203,7 +3204,7 @@ def ref_page(i,menu=False):
                 y+=23
             txt(62,y,ref_label(j),'R',12,ink)
             txt(454,y,str(ref_start+j+1),'H',11,teal)
-            c.linkRect('',ref_dest(j),(54,736-y,486,753-y),thickness=0)
+            c.linkRect('',ref_dest(j),(54,737-y,486,753-y),thickness=0)
             y+=21
         assert y<650
         txt(54,668,'Prerequisite map     '+str(map_start),'H',12,teal)
@@ -3244,6 +3245,17 @@ c.linkRect('','toc3',(295,67,498,95),thickness=0)
 
 txt(47,708,'Written and illustrated by ChatGPT','R',11,mint)
 sources={
+    '[23]':'https://doi.org/10.1007/BF02165411',
+    '[24]':'https://www.jirka.org/ra/realanal.pdf',
+    '[25]':'https://press.princeton.edu/books/ebook/9781400831234/fourier-analysis-0',
+    '[26]':'https://math.mit.edu/~jerison/103/handouts/fseries3.pdf',
+    '[27]':'https://press.princeton.edu/books/hardcover/9780691113852/complex-analysis',
+    '[28]':'https://dlmf.nist.gov/5.2',
+    '[29]':'https://dlmf.nist.gov/20.7',
+    '[30]':'https://dlmf.nist.gov/25.4',
+    '[31]':'https://terrytao.wordpress.com/2021/02/12/246b-notes-4-the-riemann-zeta-function-and-the-prime-number-theorem/',
+    '[32]':'https://arxiv.org/abs/math/9512211',
+    '[33]':'https://github.com/openai/math/blob/main/history.md',
     '[21]':'https://www.numdam.org/item/10.1142/S1793744211000485.pdf#page=3',
     '[22]':'https://www.kurims.kyoto-u.ac.jp/EMIS/journals/BJMA/tex_v1_n1_a12.pdf#page=3',
     '[19]':'https://mathweb.ucsd.edu/~jmckerna/Teaching/17-18/Spring/104C/l_4.pdf#page=2',
@@ -3251,11 +3263,11 @@ sources={
     '[18]':'https://kconrad.math.uconn.edu/blurbs/ugradnumthy/Zinotes.pdf',
     '[16]':'https://www.math.auckland.ac.nz/~sgal018/crypto-book/main.pdf#page=361',
     '[17]':'https://www.math.uni-duesseldorf.de/~zock/minkowski.pdf#page=2',
-    '[15]':'https://www.maths.tcd.ie/~mascotn/teaching/2022/MAU34109/Poly.pdf#page=134',
+    '[15]':'https://www.maths.tcd.ie/~mascotn/teaching/2024/MAU34109/Poly.pdf#page=135',
     '[14]':'https://ecroot.math.gatech.edu/siegel.pdf#page=8',
     '[13]':'https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/README.md',
     '[12]':'https://web.williams.edu/Mathematics/sjmiller/public_html/BrownClasses/1/CountableAlgTran.pdf#page=27',
-    '[10]':'https://encyclopediaofmath.org/wiki/Algebraic_independence',
+    '[10]':'https://stacks.math.columbia.edu/tag/030D',
     '[11]':'https://www.uibk.ac.at/media/filer_public/d1/08/d108fff3-bc75-4cd4-a9a1-aa19b5c10da5/agen.pdf#page=92',
     '[A]':'https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/build/main.tex',
     '[B]':'https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/build/main.tex',
@@ -3295,7 +3307,7 @@ def toc_line(y,label,dest,tag='',major=False):
         c.setStrokeColor(gray);c.setLineWidth(.35);c.setDash(1,3)
         c.line(end+9,744-y,right-9,744-y);c.setDash()
     txt(right,y,num,'H',12,teal)
-    c.linkRect('','p'+num,(51,736.5-y,491,753-y),thickness=0)
+    c.linkRect('','p'+num,(51,737-y,491,752-y),thickness=0)
 for leaf in (2,3):
     c.showPage();bg(cream);c.bookmarkPage('toc'+str(leaf))
     span='1–19' if leaf==2 else '20–44'
@@ -3303,11 +3315,11 @@ for leaf in (2,3):
     txt(54,43,'WHAT SURVIVES TRANSFORMATION?     /     CHAPTERS '+span,'H',10,teal)
     txt(54,88 if leaf==2 else 84,'Contents' if leaf==2 else 'Contents, continued','B',26)
     txt(458,87,'PAGE','H',10,teal)
-    y=115 if leaf==2 else 112
+    y=115 if leaf==2 else 109
     for i in (range(5) if leaf==2 else range(5,9)):
         toc_line(y,numerals[i]+'   '+part_titles[i],part_starts[i],major=True)
         for first,tag,label in rows[i]:
-            y+=19 if leaf==2 else 16
+            y+=19 if leaf==2 else 15.5
             if first in interludes:label='Interlude '+tag+'   ·   '+label;tag=''
             toc_line(y,label,first,tag)
         if i==3:
@@ -3320,16 +3332,32 @@ for leaf in (2,3):
     else:
         for j,(label,dest) in enumerate([('Workshop II',797),('Epilogue',814),('Review guides',review_index),('Workshop I',workshop_start),('Glossary and notation',ref_start),('Prerequisite map',map_start)]):
             x=54+(j%2)*228
-            yy=y+3+(j//2)*20
+            yy=y+3+(j//2)*19
             txt(x,yy,label,'H',12,teal)
             txt(x+176,yy,str(dest),'H',11,teal)
             c.linkRect('','p'+str(dest),(x-3,735-yy,x+201,754-yy),thickness=0)
-        y+=54
-        assert y<700
+        txt(54,y+60,'Notes and sources','H',12,teal)
+        txt(230,y+60,str(map_start+1),'H',11,teal)
+        txt(282,y+60,'Research editions','H',12,teal)
+        txt(458,y+60,str(map_start+14),'H',11,teal)
+        for x,dest in ((54,map_start+1),(282,map_start+14)):
+            c.linkRect('','p'+str(dest),(x-3,676-y,x+201,694-y),thickness=0)
+        assert y+60<687
     for x,label,key in [(54,'Cover','coverpage'),(162,'Chapters 1–19','toc2'),(298,'Chapters 20–44','toc3')]:
         txt(x,711,label,'H',10,teal)
         c.linkRect('',key,(x-3,21,x+95,43),thickness=0)
     txt(478,711,str(leaf),'H',11,teal)
+def linked_line(row,y,page,color):
+    txt(54,y,row,'R',13,color)
+    for m in re.finditer(r'\b[Pp]age (\d+)|\[(?:\d+|A|B)\]',row):
+        if m[1] and page==546 and m[1] in ('117','119','639'):continue
+        if not m[1] and m[0] not in sources:continue
+        x=54+sum(run[3] for run in text_runs(row[:m.start()],'R',13))
+        txt(x,y,m[0],'R',13,teal)
+        rect=(x,736-y,x+pm.stringWidth(m[0],'R',13),753-y)
+        if m[1]:c.linkRect('','p'+m[1],rect,thickness=0)
+        else:c.linkURL(sources[m[0]],rect,relative=0)
+
 for n,(heading,page) in enumerate(pages,4):
     title,*blocks=page.strip().split('\n\n')
     c.showPage();bg(cream);c.bookmarkPage(str(n));c.bookmarkPage('p'+str(n))
@@ -3351,7 +3379,8 @@ for n,(heading,page) in enumerate(pages,4):
         txt(53,267,'PART','H',10,mint);txt(97,267,'REVIEW','H',10,mint);txt(454,267,'PAGE','H',10,mint)
         for j,label in enumerate(part_titles):index_link(301+j*28,label,guide_map+j,numerals[j])
         for j,(caption,target) in enumerate([('Workshop I. The rank of a divisibility test',workshop_start),('Workshop II. From a square to the zeta function',797),('Glossary and notation',ref_start),('Prerequisite map',map_start)]):
-            index_link(571+j*32,caption,target)
+            index_link(566+j*26,caption,target)
+        index_link(670,'Notes and sources',map_start+1)
         for x,caption,key in [(53,'Contents','toc3'),(163,'Chapter 44','787'),(352,'Epilogue','814')]:
             txt(x,704,caption,'H',10,mint)
             c.linkRect('',key,(x-3,23,x+pm.stringWidth(caption,'H',10)+4,51),thickness=0)
@@ -3415,7 +3444,7 @@ for n,(heading,page) in enumerate(pages,4):
             txt(54,y,tag,'H',11,hue)
             txt(85,y,chapter_title,'H',12,ink)
             txt(459,y,str(first),'H',11,hue)
-            c.linkRect('',str(first),(50,735-y,490,754-y),thickness=0)
+            c.linkRect('',str(first),(50,737-y,490,753-y),thickness=0)
             y+=17 if i in (5,8) else 19
         c.setStrokeColor(teal);c.setLineWidth(.65);c.line(54,740-y+6,486,740-y+6)
         y+=16
@@ -3424,7 +3453,11 @@ for n,(heading,page) in enumerate(pages,4):
             d=draw(s.split('/')[-1].split('.')[0])
             renderPDF.draw(d,c,55,740-y-d.height+12);y+=d.height+19
         elif s.startswith('### '):
-            txt(54,y+3,s[4:],'H',15,teal);y+=29
+            txt(54,y+3,s[4:],'H',15,teal)
+            for m in re.finditer(r'\b[Pp]age (\d+)',s[4:]):
+                x=54+pm.stringWidth(s[4:4+m.start()],'H',15)
+                c.linkRect('','p'+m[1],(x,733-y,x+pm.stringWidth(m[0],'H',15),750-y),thickness=0)
+            y+=29
         elif s.startswith('> ') and any(t in s for t in ('∫₀∞','∫₁ˣ','∫₁∞','∫₁ᴰ')):
             marker=next(t for t in ('∫₀∞','∫₁ˣ','∫₁∞','∫₁ᴰ') if t in s)
             left,right=s[2:].split(marker)
@@ -3458,25 +3491,13 @@ for n,(heading,page) in enumerate(pages,4):
             txt(270,y+4,s[2:],'Math' if '⊗' in s else 'B',15,teal,True);y+=40
         else:
             call=s.startswith('> ')
-            top=y
             a=''
-            words=s.removeprefix('> ').split()
-            if n>=guide_start-1:
-                words=re.findall(r'\b[Pp]age \d+\S*|\S+',s.removeprefix('> '))
+            words=re.findall(r'\b[Pp]age \d+\S*|\S+',s.removeprefix('> '))
             for b in words+['END']:
                 if b=='END' or pm.stringWidth(a+' '+b,'R',13)>431:
-                    txt(54,y,a,'R',13,teal if call else ink)
-                    if n>=guide_start or n==guide_start-1:
-                        for m in re.finditer(r'\b[Pp]age (\d+)',a):
-                            if s.startswith('['):continue
-                            x=54+sum(run[3] for run in text_runs(a[:m.start()],'R',13))
-                            txt(x,y,m[0],'R',13,teal)
-                            c.linkRect('','p'+m[1],(x,736-y,x+pm.stringWidth(m[0],'R',13),753-y),thickness=0)
+                    linked_line(a,y,n,teal if call else ink)
                     y+=19;a=''
                 a=(a+' '+b).strip()
-            key=s.split(' ',1)[0]
-            if key in sources:
-                c.linkURL(sources[key],(54,740-y+13,486,755-top),relative=0)
             y+=12
     print(n,y-31)
     assert y-31<683
@@ -3500,9 +3521,49 @@ for row in (root/'prerequisites.md').read_text('utf8').splitlines():
         txt(x,y,num,'H',11,rust)
         c.linkRect('','p'+num,(x-3,735-y,x+27,754-y),thickness=0)
     txt(54,y+19,check,'R',12)
-    y+=49
+    y+=46
 foot(236,'Contents','toc3')
 foot(302,'Glossary','p'+str(ref_start))
 foot(370,'Notation','p'+str(notation_start))
 txt(465,711,str(map_start),'H',11,teal)
+txt(54,684,'Notes and sources     '+str(map_start+1),'H',12,teal)
+c.linkRect('','p'+str(map_start+1),(53,51,270,71),thickness=0)
+notes=supplement('reading-notes.md')
+assert len(notes)==14 and map_start==851
+for j,leaf in enumerate(notes):
+    n=map_start+1+j
+    title,body=leaf.strip().split('\n',1)
+    c.showPage();bg(cream);c.bookmarkPage('p'+str(n))
+    c.addOutlineEntry('Notes and sources' if j==0 else title,'p'+str(n),level=int(j>0))
+    txt(54,43,'VOLUME I     /     '+('NOTES AND SOURCES' if j==0 else 'READING NOTES' if j<10 else 'SOURCES AND ATTRIBUTION'),'H',10,teal)
+    txt(54,91,title,'B',21)
+    y=127
+    for block in body.strip().split('\n\n'):
+        if block.startswith('### '):
+            txt(54,y,block[4:],'H',15,teal);y+=30;continue
+        if j==0 and block.startswith('I    '):
+            for k,entry in enumerate(notes[1:10],1):
+                head=entry.splitlines()[0].split('    ',1)
+                txt(54,y,head[0],'H',12,teal);txt(93,y,head[1],'B',13)
+                txt(452,y,str(n+k),'H',12,teal)
+                c.linkRect('','p'+str(n+k),(50,735-y,481,754-y),thickness=0)
+                y+=25
+            y+=8;continue
+        row=''
+        for word in re.findall(r'\b[Pp]age \d+\S*|\S+',block)+[None]:
+            if word is None or pm.stringWidth(row+' '+word,'R',13)>429:
+                linked_line(row,y,n,ink)
+                y+=19;row=''
+            if word:row=(row+' '+word).strip()
+        y+=12
+    if j==0:
+        for k,label in enumerate(('Geometry','Analysis','Primes','Research')):
+            x=54+108*k
+            txt(x,y,label,'H',12,teal)
+            c.linkRect('','p'+str(n+10+k),(x-2,735-y,x+88,754-y),thickness=0)
+        y+=31
+    print(n,y-31)
+    assert y-31<683
+    foot(54,'Contents','toc3');foot(158,'All notes','p852');foot(259,'Sources','p862');foot(365,'Glossary','p831')
+    txt(465,711,str(n),'H',11,teal)
 c.save()

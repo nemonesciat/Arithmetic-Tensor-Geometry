@@ -102,7 +102,7 @@ For S positive, equality requires both other squares to vanish. The arrows must 
 
 ## What a prime can see
 
-The determinant measures area. Its prime factors also tell us when two directions collapse into one. Fold the grid every three steps. Numbers differing by a multiple of 3 now agree. We are working modulo 3.
+The absolute determinant measures area. Its prime factors tell us when the columns become dependent. Fold the grid every three steps. Numbers differing by a multiple of 3 now agree. We are working modulo 3.
 
 ![Arrows from each frame collapse to a line at a different prime](figures/primes.svg)
 
@@ -112,7 +112,7 @@ In A the sum u + v = (3, 3) becomes (0, 0) modulo 3. The two arrows are now oppo
 
 Two columns are dependent if one is a multiple of the other, including a zero column. For u = (a, b) and v = (c, d), try multiplying u by c/a when a is nonzero modulo a prime p. This matches v exactly when bc = ad. If a is zero, use b or observe that u is zero. Thus dependence modulo a prime means the determinant vanishes there.
 
-Division here means solving a multiplication puzzle. Modulo 5, dividing 1 by 2 gives 3 because 2 × 3 leaves remainder 1. Every nonzero remainder has an inverse modulo a prime. Page 226 proves this.
+Division here means solving a multiplication puzzle. Modulo 5, dividing 1 by 2 gives 3 because 2 × 3 leaves remainder 1. Every nonzero remainder has an inverse modulo a prime. See page 226 and page 856.
 
 Our ceiling now has arithmetic force. A nonzero integer determinant of size at most 5 cannot be divisible by a prime greater than 5. Length still limits the possible primes.
 
@@ -130,7 +130,7 @@ A base-two logarithm answers a question about exponents. For example, log₂ 8 =
 
 > log₂ 2 + log₂ 5 + log₂ 13 = log₂ 130
 
-For any such frame the product of the distinct prime divisors divides the absolute determinant. It can be smaller, since this product counts each prime just once. Take logarithms and the weighted count of these primes is at most log₂(S/2).
+For any such frame their product divides the absolute determinant by page 856. It can be smaller, since this product counts each prime just once. Take logarithms and the weighted count of these primes is at most log₂(S/2).
 
 ### A different question
 

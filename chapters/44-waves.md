@@ -24,7 +24,7 @@ The coefficient at 6 is zero. Use z for the prime 2 and w for 3. Replace each in
 
 ![Coefficients sit in two rows indexed by the exponent of three and three columns indexed by the exponent of two.](figures/array44.svg)
 
-This replacement is the finite Bohr lift. Substituting z = 2^(−s) and w = 3^(−s) recovers D exactly.
+This replacement is the finite Bohr lift, named for Harald Bohr. See [32] on page 864. Substituting z = 2^(−s) and w = 3^(−s) recovers D exactly.
 
 Addition of exponents explains why multiplication works too. For example z times zw lands in z²w, just as 2 times 6 lands at 12. Contributions landing at the same address must be added.
 

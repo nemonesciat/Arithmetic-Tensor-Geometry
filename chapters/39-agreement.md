@@ -330,7 +330,7 @@ Keep such a triangle and repeat. At stage n the retained integral has length at 
 
 Let P be the original perimeter and D the longest side. At stage n the perimeter is P/2^n and the longest side is D/2^n. No two points in a triangle are farther apart than its longest side, by convexity and the triangle inequality.
 
-Choose a vertex from each retained triangle. The distance bound makes these choices a Cauchy sequence. Its limit p belongs to every triangle because each is closed. Now use differentiability at just that one point.
+Choose a vertex from each retained triangle. They form a Cauchy sequence, convergent by page 861. Its limit p belongs to every triangle because each is closed. Now use differentiability at just that one point.
 
 ## A cancellation at the right scale
 

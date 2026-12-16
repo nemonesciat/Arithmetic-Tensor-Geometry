@@ -7,28 +7,28 @@
 3. **Assess a research argument.** For each selected problem, state its status with dated sources, isolate the new lemma, reconstruct the argument and distinguish reported claims from independently checked steps. Include a failed approach to show what the lemma contributes.
 4. **Use the methods.** Give each part a worked problem. Follow with workshops that move from a full solution to variations and an independent project. Ask for an encoding, construction, lower bound, scope statement and one proposed extension.
 
-The six current parts are foundations. Workshop I is the first example of the practical strand. The full theory and research case studies still require dedicated chapters.
+The nine parts of Volume I are foundations. Workshop I is the first example of the practical strand. The full theory and research case studies still require dedicated chapters.
 
 ## What the next chapters can assume
 
 | Pages | A skill to carry forward | A limit to remember |
 | --- | --- | --- |
-| 2–42 | Recover a real dot product from squared lengths and use it for projection. | A choice of coordinates can hide the shape of an inner product. |
-| 43–68 | Read a linear measurement from a list of weights. Use a Gram determinant to obtain squared volume. | Cut ranks can miss an obstruction. A real positivity argument can fail modulo a prime. |
-| 69–108 | Combine copies, distinguish the two conversion directions and justify a limiting rate. | A rate need not be achieved by one finite construction. The reported exponent on page 104 is optional. |
-| 109–157 | Encode a polynomial by a dot product, clear denominators and compare bounds. | The examples depend on the chosen numbers. They give no general test for arbitrary constants. |
-| 158–194 | Fix the inputs, solve for weights, then bound their size. | The choice of coefficient field matters. Repeated monomials can give spurious relations. |
-| 195–229 | Use a fundamental cell to count remainders and produce a short vector. | A volume argument gives existence. It need not count all the points. |
-| 230–269 | Recover integer addresses, use a quarter turn for multiplication by i and divide with remainder. | Division relied on a nearest-point estimate for this grid. |
-| 270–289 | Count representations and ideals, then justify convergence at one exponent. | The four-to-one count uses the Gaussian units and the existence of a generator for each nonzero ideal. |
+| 4–44 | Recover a real dot product from squared lengths and use it for projection. | A choice of coordinates can hide the shape of an inner product. |
+| 45–70 | Read a linear measurement from a list of weights. Use a Gram determinant to obtain squared volume. | Cut ranks can miss an obstruction. A real positivity argument can fail modulo a prime. |
+| 71–110 | Combine copies, distinguish the two conversion directions and justify a limiting rate. | A rate need not be achieved by one finite construction. The reported exponent on page 104 is optional. |
+| 111–159 | Encode a polynomial by a dot product, clear denominators and compare bounds. | The examples depend on the chosen numbers. They give no general test for arbitrary constants. |
+| 160–196 | Fix the inputs, solve for weights, then bound their size. | The choice of coefficient field matters. Repeated monomials can give spurious relations. |
+| 197–231 | Use a fundamental cell to count remainders and produce a short vector. | A volume argument gives existence. It need not count all the points. |
+| 232–271 | Recover integer addresses, use a quarter turn for multiplication by i and divide with remainder. | Division relied on a nearest-point estimate for this grid. |
+| 272–291 | Count representations and ideals, then justify convergence at one exponent. | The four-to-one count uses the Gaussian units and the existence of a generator for each nonzero ideal. |
 
-## Proposed sequence
+## Volume I teaching sequence
 
-### 18 · Which arrows read whole numbers? (drafted on pages 296–309)
+### 18 · Which arrows read whole numbers? (pages 296–309)
 
 Begin with the slanted cell on page 198. A point (x,y) has address ((x+2y)/5,y). Read off the dual basis (1/5,2/5), (0,1). Use the proof on page 295 to show completeness. Derive the inverse transpose from B'D = I. Prove reciprocal covolumes and double duality for full-rank real lattices with the ordinary dot product. Rotate both grids together. Stretch one axis by three and see which dual coordinate shrinks. Finish with an exercise where dividing each basis vector by its squared length fails.
 
-### 19 · How can a wave recognize a lattice? (drafted on pages 310–326)
+### 19 · How can a wave recognize a lattice? (pages 310–326)
 
 Start with turns around a circle and real dot products. A wave returns to the same phase under every lattice translation precisely when its frequency lies in the dual lattice. Demonstrate cancellation first with four quarter turns, then with finite sums of roots of unity. Prove the finite residue filter. Revisit the divisibility test from page 197.
 
@@ -147,3 +147,15 @@ Recover power series by circular Fourier readings. Use the triangle theorem to r
 - [Epilogue · The hinged square](chapters/46-epilogue.md) Pages 814–815.
 
 The closing investigation separates a product in a chosen basis from reciprocal symmetry of an area-one lattice. The epilogue returns to the opening measurement problem. The publication audit and a separate problem handbook remain future work.
+
+## Volume II · proposed opening
+
+Begin with two sites at unit distance and the identity matrix of side two. Ask what can change independently when a site moves, the shared label is copied or the allowed errors change. The example on page 854 supplies a first test.
+
+1. Specify the tensor spaces and the grouping of factors at a site. Calculate the restriction maps explicitly.
+2. Compare exact restriction, sums of restrictions and the weight of the input wire products. Recover the three-site example on page 58.
+3. Distinguish the Frobenius error from the divisibility condition entry by entry. Identify the precision of the total approximant.
+4. State the planar two-error theorem with the placement, base, normalization and quantifiers from the chosen edition. Mark each ingredient proved in the text and each one being invoked.
+5. For any application, first construct its arithmetic tensor in a small case. Explain which quantity an inequality would control and prove the implication back to the arithmetic question before drawing a conclusion.
+
+The [curriculum map](CURRICULUM.md) lists preparation for this sequence. Treat the future workbook and interactive course as companion projects. Preserve the same mathematical tasks and change how much assistance is available.

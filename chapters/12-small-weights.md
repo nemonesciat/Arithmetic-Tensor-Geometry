@@ -340,7 +340,7 @@ Ten entries each contribute at most 9 to the squared length. The total is at mos
 
 ### Further reading
 
-[14] “An Outline of the Thue-Siegel Theorem,” section 4.3.2. Compare the pigeonhole argument for small coefficients with the counting proof on page 186.
+[14] E. Croot, “An Outline of the Thue-Siegel Theorem,” section 4.3.2. Compare the pigeonhole argument for small coefficients with the counting proof on page 186.
 
 ### A question to carry forward
 

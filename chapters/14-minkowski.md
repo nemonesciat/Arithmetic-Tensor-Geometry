@@ -240,7 +240,7 @@ Multiply all the numbers from 1 to 12. Each two-person pair contributes 1 modulo
 
 ### Why this works for any odd prime p
 
-Fix a number a from 1 to p − 1. Multiply every nonzero remainder by a. No two results agree modulo p. If p divides a times a difference and p does not divide a, primality forces p to divide the difference.
+Fix a number a from 1 to p − 1. Multiply every nonzero remainder by a. No two results agree modulo p. If p divides a times a difference and p does not divide a, p must divide the difference by the cancellation argument on page 856.
 
 Thus we get all the nonzero remainders in some order. Exactly one result is 1. This gives a unique inverse for a.
 

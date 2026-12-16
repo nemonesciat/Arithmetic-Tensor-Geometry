@@ -238,7 +238,9 @@ Apply the mixer. Since H(Hx) = 2x, we get
 
 Yet M(1,0) = 1 + √2, while M(3/5,4/5) = 7/5 + 8/(5√2). These are unequal although both lists have Euclidean length one.
 
-To see the octagon, take a ≥ b ≥ 0. Here S(Hx) = 2a, so its boundary is the straight segment (1 + √2)a + b = 1. Swapping the coordinates and changing signs leave M unchanged. These symmetries give eight sides.\n\nBy page 536 this ruler cannot extend to all lists under the promises on page 534.
+To see the octagon, take a ≥ b ≥ 0. Here S(Hx) = 2a, so its boundary is the straight segment (1 + √2)a + b = 1. Swapping the coordinates and changing signs leave M unchanged. These symmetries give eight sides.
+
+By page 536 this ruler cannot extend to all lists under the promises on page 534.
 
 ## The question left by two lamps
 

@@ -204,7 +204,7 @@ Then x + h = a and x − h = b. The midpoint equation and doubling rule together
 
 Repeated addition gives F(nz) = nF(z) for positive integers n. Additivity gives F(−z) = −F(z). Apply the integer rule to z/n, then multiply by an integer m. This proves F(tz) = tF(z) for every rational t = m/n.
 
-Why can we pass to irrational t? The triangle inequality gives |N(a) − N(b)| ≤ N(a − b) by bounding each length by the other plus their separation. Thus nearby inputs give nearby lengths. Squaring and subtracting preserve continuity, so F is continuous too. Approximate t by fractions and take the limit on both sides.
+Why can we pass to irrational t? The triangle inequality gives |N(a) − N(b)| ≤ N(a − b) by bounding each length by the other plus their separation. Thus nearby inputs give nearby lengths. Squaring and subtracting preserve continuity, so F is continuous too. Approximate t by fractions and take limits as on page 853.
 
 ### Put the second argument back
 
@@ -214,7 +214,7 @@ Set B(z, y) = F(z). We proved linearity in z. Since Q(z − y) = Q(y − z), swi
 
 This is positive for nonzero z and recovers N exactly. The proof is complete.
 
-## The ellipse that passes every test
+## An ellipse passes the parallelogram test
 
 Here is a ruler that charges twice as much for motion along the horizontal axis. To measure (x, y), stretch the paper horizontally by a factor of two and then measure ordinary length.
 

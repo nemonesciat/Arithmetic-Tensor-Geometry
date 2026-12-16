@@ -40,7 +40,7 @@ We call A the sum of the series. Once we know it exists, A − S(N) is the tail 
 
 Suppose every weight is nonnegative. Each partial sum is at least as large as the previous one. If they all stay below some fixed ceiling, must they converge?
 
-Yes. Here we use a basic property of the real number line, called completeness. Every nonempty set of real numbers bounded above has a least upper bound. It is the lowest ceiling that works, allowing equality.
+Yes. Use completeness of the real line again, as on page 90. Every nonempty set of real numbers bounded above has a least upper bound. It is the lowest ceiling that works, allowing equality.
 
 ### Why the lowest ceiling works
 

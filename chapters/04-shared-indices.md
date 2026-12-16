@@ -258,13 +258,13 @@ Page 58 proved a bound for one exact network. The next paragraph is optional. We
 
 ### What the authors report
 
-Fix a product of shared indices of weight w. For n copies, build an array Z by adding restricted wire networks. The base-two logarithm of the number of terms, divided by n, must tend to zero. Two errors are allowed in the equation
+Fix finitely many planar sites and a product of shared indices of weight w. For n copies let Z be a sum of restricted wire products on these sites. The base-two logarithm of the number of terms, divided by n, must tend to zero. Two errors are allowed in the equation
 
 > target = Z + G + L.
 
-Every entry of G must be an integer multiple of 2 raised to a positive integer power q. Entries of Z use at most b binary fractional places. The ratio b/q must tend to zero. The Euclidean size of L divided by the size of the target must also tend to zero.
+Every entry of G must be an integer multiple of 2 raised to a positive integer power q. Each entry of the sum Z is an integer multiple of 2^(−b), with b a nonnegative integer. The ratio b/q must tend to zero. The Euclidean size of L divided by the size of the target must also tend to zero.
 
-Some term must cost at least nw apart from a possible shortfall whose size per copy tends to zero as n grows.
+Some wire product must cost at least nw up to a shortfall tending to zero per copy. See page 854.
 
 ### Where the elementary proof stops
 
@@ -338,4 +338,4 @@ A flattening rearranges an array into rows and columns across a chosen cut. The 
 
 If we throw away the coordinates of the columns and keep just their lengths, rank can disappear from view. What if we keep all their pairwise dot products? That brings us back to Chapter 3.
 
-[4] OpenAI, Arithmetic tensor geometry, December 11 manuscript. See the introduction for the definitions and two-error bound.
+[4] OpenAI, Arithmetic tensor geometry, 11 December 2026 manuscript. See the introduction for the definitions and two-error bound.

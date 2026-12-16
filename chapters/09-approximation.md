@@ -284,4 +284,4 @@ A nonzero polynomial in one variable has only finitely many roots. In two variab
 
 ### Further reading
 
-[12] “Constructing Transcendental Numbers,” section 2.3 of the notes linked here. Compare the construction due to Liouville with our estimate obtained by changing one factor at a time.
+[12] S. J. Miller and R. Takloo-Bighash, “Constructing Transcendental Numbers,” section 2.3. Compare the construction due to Liouville with our estimate obtained by changing one factor at a time.

@@ -44,7 +44,7 @@ A lower bound is a number at or below every price. The greatest lower bound is c
 
 Take any candidate above 3. Call the gap g. Choose a whole number n larger than 1/g. Then 1/n is smaller than g, so the price 3 + 1/n slips below the candidate. No higher floor works.
 
-The upper counterpart is the supremum, the least upper bound. If we are trying to extract as many labels as possible, we care about that upper boundary. In either direction, the word “best” needs care. A boundary can be exact even when no finite example reaches it.
+We use completeness of the real line here. Every nonempty set bounded below has an infimum. Negating each price gives the corresponding rule for a set bounded above. Its least upper bound is the supremum. If we are trying to extract as many labels as possible, we care about that upper boundary. In either direction, the word “best” needs care. A boundary can be exact even when no finite example reaches it.
 
 ## Fekete’s lemma
 
@@ -292,7 +292,7 @@ We have related the exponent to a limit. The two elementary bounds do not determ
 
 ## Where nine fourths enters
 
-The November 24 manuscript reports ω = 9/4 over every field. It credits earlier work for the upper bound and gives a matching lower bound. [9]
+The 24 November 2026 manuscript [9] reports ω = 9/4 over every field, matching an earlier upper bound.
 
 ![The interval from the cut bound 2 to the seven-product exponent about 2.807 with the reported value 2.25 marked inside.](figures/exponentline.svg)
 
@@ -334,7 +334,7 @@ The same triangle has appeared in two calculations. When can a proof about one c
 
 ### An exact identification
 
-The wire triangle and the matrix multiplication tensor have the same coefficient table after a change of labels. We can transfer constructions between these descriptions. Reversing the conversion changes subrank into a question about rank.
+The wire triangle and the matrix multiplication tensor have the same coefficient table after a change of labels. We can transfer constructions between these descriptions. The direction matters. Extracting a diagonal measures subrank. Building the tensor from a diagonal measures rank.
 
 ### A shared limiting argument
 
@@ -342,7 +342,7 @@ Wire costs add when we combine plans. Tensor rank bounds multiply. Logarithms pu
 
 ### A concrete link to number theory
 
-The matrix multiplication manuscript uses Euclidean tensor geometry for its lower bound [9]. The RH and abc manuscripts use arithmetic comparisons of tensor measurements. Both assign the same price to an identity matrix at two sites. Page 110 calculates it.
+The matrix multiplication manuscript uses Euclidean tensor geometry for its lower bound [9]. The Dedekind zeta and abc manuscripts use arithmetic comparisons of tensor measurements. Both assign the same price to an identity matrix at two sites. Page 110 calculates it.
 
 The geometric size of the entries and the geometry of the sites play different roles. Keep every entry fixed and double the distances. The Frobenius norm stays fixed while the price of a shared label doubles.
 
@@ -412,7 +412,7 @@ Take the best possible d and the smallest possible r at each copy count k. The i
 
 [7] Birkhoff and Kingman’s Theorems, Lemma 1. The proof on pages 91–92 uses nonnegative costs. Versions allowing negative values need care about limits of minus infinity.
 
-[8] Matrix Multiplication and NOF Communication, Columbia University lecture notes, April 22, 2026. See the section on the matrix multiplication tensor for the connection between rank and algorithms.
+[8] Z. Thayer, Matrix Multiplication and NOF Communication, T. Pitassi’s Columbia course, April 2026. See also Strassen [23] on page 862.
 
 [9] OpenAI, The matrix multiplication exponent is nine fourths, November 24, 2026. The linked entry distinguishes manuscript claims from the stated scope of the formalization. Pages 104–105 use its reported exponent as an input.
 

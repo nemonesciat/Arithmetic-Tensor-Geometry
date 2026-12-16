@@ -58,7 +58,7 @@ There is also a catch. A curve can rise above both of its endpoint readings. We 
 
 A partition cuts an interval into finitely many pieces. Their widths may differ. Take a bounded real function f on the unit interval.
 
-On each piece take the greatest lower bound of all its heights and the least upper bound of all its heights. Call them the floor and ceiling. Page 334 introduced the least upper bound. The greatest lower bound is the same idea turned upside down.
+On each piece take the greatest lower bound of all its heights and the least upper bound of all its heights. Call them the floor and ceiling. Page 334 used the least upper bound. The greatest lower bound is the same idea turned upside down.
 
 ![A peaked curve is divided into unequal pieces. Horizontal segments mark each piece’s floor and ceiling, including a peak away from a cut.](figures/floors24.svg)
 

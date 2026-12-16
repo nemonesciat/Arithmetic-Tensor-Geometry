@@ -278,9 +278,9 @@ We have ruled out degrees one and two. A nonzero constant cannot vanish either. 
 
 ### Further reading
 
-[10] Encyclopedia of Mathematics, “Algebraic independence.” Compare its definition with the two examples on page 119.
+[10] The Stacks Project, section 9.26, Transcendence. Compare Definition 9.26.1 with page 119.
 
-[11] Notes on algebraic geometry, Veronese maps. Look for the list of all monomials of a fixed degree. Setting the first variable equal to 1 gives the shorter powers we used on page 118.
+[11] T. Netzer, Introduction to Classical Algebraic Geometry, Veronese maps. Look for the list of all monomials of a fixed degree. Setting the first variable equal to 1 gives the shorter powers we used on page 118.
 
 ### A question to carry forward
 

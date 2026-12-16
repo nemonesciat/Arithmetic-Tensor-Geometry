@@ -298,7 +298,7 @@ The square has area 64/9, just above 7. The difference given by page 208 has int
 
 ### Further reading
 
-[15] “Minkowski’s theorem on lattices,” section 7.3, Lemma 7.3.1. Compare the general volume argument with our cut-and-slide proof.
+[15] N. Mascot, “Minkowski’s theorem on lattices,” section 7.3, Lemma 7.3.1. Compare the general volume argument with our cut-and-slide proof.
 
 ### A question to carry forward
 
