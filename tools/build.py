@@ -2021,7 +2021,7 @@ def txt(x,y,s,f='R',z=13,k=ink,center=False):
 def bg(k):
     c.setFillColor(k);c.rect(0,0,540,740,fill=1,stroke=0)
 bg(ink)
-txt(46,43,'INDEPENDENT STUDY EDITION     /     READER DRAFT     0.36','H',11,mint)
+txt(46,43,'INDEPENDENT STUDY EDITION     /     READER DRAFT     0.37','H',11,mint)
 txt(43,103,'What Survives','B',43,cream)
 txt(43,155,'Transformation?','B',43,cream)
 txt(46,191,'A First Course in Arithmetic Tensor Geometry','H',18,gold)
@@ -2295,7 +2295,9 @@ for n,(heading,page) in enumerate(pages,4):
             txt(419,36,str(i+1)+' OF 7','H',10,cream)
         else:txt(54,36,heading,'H',12,cream)
     else:txt(54,43,heading,'H',10,teal)
-    txt(54,94,title,'B',18 if menu and i==6 else 22)
+    # Keep the title and the first paragraph together below the opening band.
+    inset=28 if n in part_starts else 15 if menu or n==guide_start or n==workshop_start else 0
+    txt(54,94+inset,title,'B',18 if menu and i==6 else 22)
     if n==review_index-1:
         c.setFillColor(ink);c.rect(0,0,540,48,fill=1,stroke=0)
         txt(54,712,'END OF CHAPTER 26','H',10,gold)
@@ -2313,7 +2315,7 @@ for n,(heading,page) in enumerate(pages,4):
         foot(293,'Review guide' if main else 'Read part',str(guide_map+i if main else part_starts[i]))
     else:foot(293,'Workshop',str(workshop_start))
     foot(378,'Glossary','p'+str(ref_start))
-    y=132
+    y=132+inset
     if menu:
         for first,tag,chapter_title in rows[i]:
             hue=rust if first in interludes else teal
