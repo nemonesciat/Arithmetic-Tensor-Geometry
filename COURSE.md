@@ -82,6 +82,10 @@ Prove the extreme and mean value theorems, identify the kernel and recover the m
 
 Recover the product rule and the tangent space at a rank-one matrix. Separate the formal polynomial derivative from pointwise values in characteristic two. Prove exact rank three and real border rank two for a three-factor velocity.
 
+### Reading note · Why two?
+
+[Tensor composition and a pair of lamps](notes/quadratic-exponent.md) connects the classification of Aubrun and Nechita to page 459. Distinguish the published classification, its two-pass application, and the separate orthogonality result recorded by Chmieliński. The note makes no priority claim.
+
 ### 29–30 · From rotation to integration
 
 Develop product rules, the derivative of a tensor product, exponential and rotation laws, and justified integration techniques.
