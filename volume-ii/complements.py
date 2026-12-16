@@ -58,9 +58,6 @@ def draw_complement(name,d,line,box,dot,label,table,ink,teal,rust,pale,cream,gol
                     for a,b in zip(path,path[1:]):
                         line(*a,*b,teal,1)
                         dot(*a,teal,2)
-                label(x+44,y-30,'5 up',teal,10)
-                label(x+61,y+36,'3 along y',teal,10)
-                label(x+52,y-5,'2 along x',teal,10)
             arrow(*N,rust,2)
             label(N[0]+11,N[1]+2,'N',rust,12)
             dot(x,y,ink,3)
