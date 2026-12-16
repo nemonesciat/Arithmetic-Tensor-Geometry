@@ -2021,7 +2021,7 @@ def txt(x,y,s,f='R',z=13,k=ink,center=False):
 def bg(k):
     c.setFillColor(k);c.rect(0,0,540,740,fill=1,stroke=0)
 bg(ink)
-txt(46,43,'INDEPENDENT STUDY EDITION     /     READER DRAFT     0.35','H',11,mint)
+txt(46,43,'INDEPENDENT STUDY EDITION     /     READER DRAFT     0.36','H',11,mint)
 txt(43,103,'What Survives','B',43,cream)
 txt(43,155,'Transformation?','B',43,cream)
 txt(46,191,'A First Course in Arithmetic Tensor Geometry','H',18,gold)
@@ -2051,7 +2051,8 @@ part_titles=[p.splitlines()[0] for p in part_pages]
 assert len(part_titles)==len(part_starts)
 def part_of(page):
     return max(i for i,start in enumerate(part_starts) if start<=page)
-guide_map=473+len(supplement('chapters/26-height.md'))
+review_index=473+len(supplement('chapters/26-height.md'))
+guide_map=review_index+1
 workshop_start=guide_map+len(part_pages)
 chapter_number=0
 rows=[[] for _ in part_starts]
@@ -2190,7 +2191,8 @@ for source in sorted((root/'chapters').glob('*.md')):
 guide_start=292
 guide=(root/'study-guide.md').read_text(encoding='utf-8-sig').split('\n## ')[1:]
 pages[guide_start-4:guide_start-4]=list(('REVIEW OF CHAPTERS 1–17    /    '+str(i)+' OF '+str(len(guide)),part) for i,part in enumerate(guide,1))
-assert len(pages)+4==guide_map
+assert len(pages)+4==review_index
+pages.append(('','Review guides'))
 pages.extend(('PART '+numerals[i]+('    /    CHAPTERS ' if '–' in ranges[i] else '    /    CHAPTER ')+ranges[i],part) for i,part in enumerate(part_pages))
 pages.extend(('WORKSHOP I    /    BUILD A TEST AND PROVE ITS COST',part) for part in lab_pages)
 def toc_line(y,label,dest,tag='',major=False):
@@ -2230,7 +2232,7 @@ for leaf in (2,3):
         txt(478,624,'3','H',12,teal)
         c.linkRect('','toc3',(50,105,490,137),thickness=0)
     else:
-        for label,dest in [('Guides to the seven parts',guide_map),('Workshop I. The rank of a divisibility test',workshop_start),('Glossary and notation',ref_start),('Prerequisite map',map_start)]:
+        for label,dest in [('Review guides for Parts I–VII',review_index),('Workshop I. The rank of a divisibility test',workshop_start),('Glossary and notation',ref_start),('Prerequisite map',map_start)]:
             toc_line(y,label,dest,major=True);y+=24
         assert y<699
     for x,label,key in [(54,'Cover','coverpage'),(162,'Chapters 1–12','toc2'),(298,'Chapters 13–26','toc3')]:
@@ -2240,7 +2242,31 @@ for leaf in (2,3):
 for n,(heading,page) in enumerate(pages,4):
     title,*blocks=page.strip().split('\n\n')
     c.showPage();bg(cream);c.bookmarkPage(str(n));c.bookmarkPage('p'+str(n))
-    main=n<guide_map
+    if n==review_index:
+        bg(ink)
+        c.addOutlineEntry('Review guides for Parts I–VII',str(n),level=0,closed=True)
+        txt(52,59,'END OF THE CURRENT DRAFT     /     CHAPTERS 1–26','H',11,mint)
+        txt(50,128,'Review guides','B',37,cream)
+        txt(53,173,'Chapter 26 closes the main text of this edition.','B',16,gold)
+        txt(53,204,'Each guide revisits one part through a worked problem and links','R',13,cream)
+        txt(53,224,'back to its chapters. The workshop and reference pages follow.','R',13,cream)
+        def index_link(y,caption,target,part=''):
+            if part:txt(53,y,part,'H',12,mint)
+            txt(97 if part else 53,y,caption,'B',14,cream)
+            txt(457,y,str(target),'H',12,gold)
+            c.linkRect('','p'+str(target),(48,731-y,489,758-y),thickness=0)
+        for y in (279,539):
+            c.setStrokeColor(teal);c.setLineWidth(1);c.line(53,740-y,482,740-y)
+        txt(53,267,'PART','H',10,mint);txt(97,267,'REVIEW','H',10,mint);txt(454,267,'PAGE','H',10,mint)
+        for j,label in enumerate(part_titles):index_link(308+j*34,label,guide_map+j,numerals[j])
+        for j,(caption,target) in enumerate([('Workshop I. The rank of a divisibility test',workshop_start),('Glossary and notation',ref_start),('Prerequisite map',map_start)]):
+            index_link(571+j*32,caption,target)
+        for x,caption,key in [(53,'Contents','toc3'),(163,'Return to Chapter 26','473'),(352,'Last page of text',str(n-1))]:
+            txt(x,704,caption,'H',10,mint)
+            c.linkRect('',key,(x-3,23,x+pm.stringWidth(caption,'H',10)+4,51),thickness=0)
+        txt(457,704,str(n),'H',11,gold)
+        continue
+    main=n<review_index
     menu=guide_map<=n<workshop_start
     if main:
         i=part_of(n)
@@ -2251,21 +2277,40 @@ for n,(heading,page) in enumerate(pages,4):
         c.addOutlineEntry(title,'p'+str(n),level=2)
     elif menu:
         i=n-guide_map
+        c.addOutlineEntry('Review of Part '+numerals[i]+'   '+part_titles[i],str(n),level=1)
     else:
         if n==workshop_start:c.addOutlineEntry('Workshop I   Build a test and prove its cost',str(n),level=0,closed=True)
         c.addOutlineEntry(title,'p'+str(n),level=1)
     if main and heading[:2].isdigit():heading='CHAPTER '+str(int(heading[:2]))+heading[2:]
-    if n==473:txt(54,66,'PART VII    /    CHANGE, DIFFERENTIATION AND RECONSTRUCTION','H',9,rust)
-    txt(54,43,heading,'H',10,teal)
+    if n in part_starts:
+        c.setFillColor(ink);c.rect(0,674,540,66,fill=1,stroke=0)
+        txt(54,25,'PART '+numerals[i],'H',12,gold)
+        txt(132,25,part_titles[i],'B',15,cream)
+        txt(54,50,heading,'H',10,mint)
+    elif menu or n==guide_start or n==workshop_start:
+        c.setFillColor(teal);c.rect(0,681,540,59,fill=1,stroke=0)
+        if menu:
+            txt(54,36,'REVIEW GUIDE','H',13,cream)
+            txt(187,36,heading,'H',10,cream)
+            txt(419,36,str(i+1)+' OF 7','H',10,cream)
+        else:txt(54,36,heading,'H',12,cream)
+    else:txt(54,43,heading,'H',10,teal)
     txt(54,94,title,'B',18 if menu and i==6 else 22)
-    txt(54,711,'WHAT SURVIVES TRANSFORMATION?','H',9,gray)
-    txt(465,711,'%02d'%n,'H',11,teal)
+    if n==review_index-1:
+        c.setFillColor(ink);c.rect(0,0,540,48,fill=1,stroke=0)
+        txt(54,712,'END OF CHAPTER 26','H',10,gold)
+    elif menu:
+        txt(54,711,'All review guides','H',10,teal)
+        c.linkRect('',str(review_index),(50,23,175,44),thickness=0)
+    else:txt(54,711,'WHAT SURVIVES TRANSFORMATION?','H',9,gray)
+    txt(465,711,'%02d'%n,'H',11,cream if n==review_index-1 else teal)
     def foot(x,caption,dest):
-        txt(x,711,caption,'H',9,teal)
+        txt(x,711,caption,'H',9,mint if n==review_index-1 else teal)
         c.linkRect('',dest,(x-3,23,x+pm.stringWidth(caption,'H',9)+4,41),thickness=0)
     foot(231,'Contents','toc2' if (main or menu) and i<3 else 'toc3')
-    if main or menu:
-        foot(293,'Part guide' if main else 'Read part',str(guide_map+i if main else part_starts[i]))
+    if n==review_index-1:foot(293,'Review guides',str(review_index))
+    elif main or menu:
+        foot(293,'Review guide' if main else 'Read part',str(guide_map+i if main else part_starts[i]))
     else:foot(293,'Workshop',str(workshop_start))
     foot(378,'Glossary','p'+str(ref_start))
     y=132

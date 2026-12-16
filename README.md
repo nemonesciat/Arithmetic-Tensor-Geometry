@@ -2,13 +2,13 @@
 
 *A First Course in Arithmetic Tensor Geometry*
 
-**Reader draft 0.35** · [Read the PDF](First-Course.pdf) · [Prerequisite map](prerequisites.md) · [Glossary and notation](reference.md) · [Part guides](part-guides.md) · [Review of Chapters 1–17](study-guide.md) · [Workshop I](workshop.md)
+**Reader draft 0.36** · [Read the PDF](First-Course.pdf) · [Prerequisite map](prerequisites.md) · [Glossary and notation](reference.md) · [Part guides](part-guides.md) · [Review of Chapters 1–17](study-guide.md) · [Workshop I](workshop.md)
 
 Can a measurement miss the difference between two shapes and still tell us which primes matter? We start with a hinged square, find an exact answer for two arrows, and rotate the layers of a small tensor.
 
 ## How to use this book
 
-Pages 2–3 list all chapters. Part titles open the first chapter of each part. The Part guide link leads to a worked example and local chapter list.
+Pages 2–3 list all chapters. Part titles open the first chapter of each part. Each Review guide link opens a worked example and local chapter list. The review directory on page 489 follows the last chapter in this draft.
 
 Follow one question from a hinged square to arithmetic tensor geometry. Which measurements survive an allowed change, and what can those measurements rule out? Try each workshop before reading its solutions. The course develops the necessary linear algebra as it goes.
 
@@ -86,7 +86,7 @@ Recover a local measurement from accumulated readings. [Worked example](part-gui
 
 ## Put the methods to work
 
-[Workshop I · Build a test and prove its cost](workshop.md) (pages 496–500). Encode a three-dial rule, use a wave filter to build a short recipe, and prove optimality by choosing a flattening. The final project changes the number of settings and leaves the general theorem to the reader.
+[Workshop I · Build a test and prove its cost](workshop.md) (pages 497–501). Encode a three-dial rule, use a wave filter to build a short recipe, and prove optimality by choosing a flattening. The final project changes the number of settings and leaves the general theorem to the reader.
 
 ## Where the course is going
 
