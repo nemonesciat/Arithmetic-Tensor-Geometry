@@ -12,9 +12,11 @@
 | Associates | 286 | Elements obtained from each other by multiplying by a unit. In the Gaussian integers, nonzero associates differ by quarter turns. |
 | Asymptotic rank | 96 | The limiting kth root of the rank of the kth tensor power. This rate need not be the rank of a single copy. |
 | Basis | 198 | Independent vectors that generate every allowed point. A vector space uses scalar coefficients. A lattice basis uses integers. |
+| Border rank | 520 | Over the reals, the least number of simple terms needed to approximate the tensor to arbitrary accuracy. |
 | Cancellation | 318 | Contributions add to zero, in whole or in part. An exact zero sum can follow from a symmetry with no nonzero fixed vector. |
 | Cauchy sequence | 467 | A sequence whose terms eventually stay within any requested positive distance of one another. |
 | Cauchy–Schwarz inequality | 28 | The absolute inner product of two vectors is at most the product of their lengths. |
+| Characteristic two | 514 | Arithmetic in which adding the unit to itself gives zero. |
 | Coefficient | 382 | The number multiplying a specified term. The coefficient of q²⁵ in the square of the line theta series counts twelve dots. |
 | Column space | 52 | All linear combinations of a matrix’s columns over the chosen field. |
 | Complex conjugate | 402 | The reflection of a complex number across the real axis. It sends a + bi to a − bi. |
@@ -31,6 +33,7 @@
 | Discrete Fourier transform | 399 | The list of weighted sums obtained by turning each input through prescribed angles. The inverse recovers the original list. |
 | Dot product | 25 | For real vectors, multiply matching coordinates and add. The answer detects alignment and determines projections. |
 | Dual basis | 301 | Vectors that read the individual coordinates of an original basis. Each pairs to one with its own move and zero with the others. |
+| Dual number | 511 | A pair written a + bε with ε² = 0. Multiplication carries the product rule in the second slot. |
 | Dual lattice | 300 | All vectors whose dot product with every lattice vector is an integer. Here frequencies are measured in turns. |
 | Euler factor | 354 | The contribution to an Euler product from a single prime. For ordinary zeta it sums the weights of all powers of that prime. |
 | Euler product | 358 | A series expressed as a limit of products indexed by primes. The proof uses unique factorization and a tail bound. |
@@ -86,9 +89,10 @@
 | Subadditivity | 91 | A combined cost is at most the sum of the separate costs. This permits savings when jobs are grouped. |
 | Subrank | 95 | The largest number of diagonal labels that can be obtained from a tensor by the allowed local linear maps. |
 | Tail | 337 | The part of a convergent series after a stated stopping point. Bounding it controls the approximation error. |
+| Tangent space | 510 | At the rank-one matrix P, the space of velocities of differentiable rank-one paths through P. |
 | Tensor | 46 | In fixed bases, an array with one index for each factor. Under changes of basis its entries transform according to the corresponding linear rules. |
 | Tensor product | 353 | Combine lists by making every product of one entry from each. The new addresses record the separate choices. |
-| Tensor rank | 515 | The fewest simple tensors whose sum gives the target over the chosen field. A flattening gives a lower bound. |
+| Tensor rank | 535 | The fewest simple tensors whose sum gives the target over the chosen field. A flattening gives a lower bound. |
 | Theta series | 377 | A series weighting lattice points by powers of q with squared lengths as exponents. A coefficient counts points of a specified squared length. |
 | Trace | 64 | The sum of the diagonal entries of a square matrix. For a Gram matrix this totals the squared lengths of the vectors. |
 | Transcendental number | 136 | A number satisfying no nonzero polynomial equation with rational coefficients. Irrationality alone is insufficient. |

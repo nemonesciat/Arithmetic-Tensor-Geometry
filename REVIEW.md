@@ -196,3 +196,7 @@ Part VII opens with the first fundamental theorem for a Riemann integrable profi
 ## 0.38 — Can two meters drift apart?
 
 The proof uses nested closed intervals and completeness to obtain extrema before Rolle’s theorem and the real mean value theorem. Equal slopes determine a graph up to a constant on an interval. Reconstruction by integration is proved for continuous derivatives. A disconnected track, an area measurement and a moving outer product test the scope of these conclusions.
+
+## 0.39 — Products, tensor products and infinitesimal change
+
+The real product rule is derived by controlling the mixed increment. The tangent calculation at a nonzero rank-one matrix checks necessity and constructs every allowable velocity. Formal differentiation over F₂ distinguishes polynomial formulas from their evaluation tables. The slice proof of rank three works in both fields. The approximation by two terms uses the real topology. The tests also exhaust the binary simple tensors and verify exact squared errors.

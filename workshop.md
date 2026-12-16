@@ -56,7 +56,7 @@ Indeed, when b = 0 the light is on precisely when a = c. The three columns are i
 
 For fixed b and c, the column supplied by f(a)g(b)h(c) is a multiple of the same list (f(0), f(1), f(2)). The multiplier is g(b)h(c).
 
-If there were two terms, every column would lie in the span of two lists. That contradicts the three independent columns we found. Together with page 514 this proves the exact cost is three.
+If there were two terms, every column would lie in the span of two lists. That contradicts the three independent columns we found. Together with page 534 this proves the exact cost is three.
 
 ### State the scope of the answer
 
@@ -98,7 +98,7 @@ To see why, the original condition says 6 divides twice the difference a + b −
 
 ### Extend the smaller recipe
 
-Use the three terms from page 514. On the first two dials repeat each list twice, so the settings 3, 4 and 5 act just like 0, 1 and 2. On the third dial place the old entries at positions 0, 2 and 4. Fill positions 1, 3 and 5 with zeros.
+Use the three terms from page 534. On the first two dials repeat each list twice, so the settings 3, 4 and 5 act just like 0, 1 and 2. On the third dial place the old entries at positions 0, 2 and 4. Fill positions 1, 3 and 5 with zeros.
 
 This is a legal three-term recipe. It gives zero at every impossible output. To prove optimality, fix b = 0 and compare a = 0, 1, 2 against c = 0, 2, 4. The resulting identity matrix has rank three.
 

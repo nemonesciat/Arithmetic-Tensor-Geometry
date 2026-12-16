@@ -78,7 +78,11 @@ Recover continuous heights from local averages. Distinguish jumps, point defects
 
 Prove the extreme and mean value theorems, identify the kernel and recover the missing constant. Contrast connected and disconnected tracks.
 
-### 28–30 · From slopes to tensor products
+### 28 · Products, tensor products and infinitesimal change (pages 505–524)
+
+Recover the product rule and the tangent space at a rank-one matrix. Separate the formal polynomial derivative from pointwise values in characteristic two. Prove exact rank three and real border rank two for a three-factor velocity.
+
+### 29–30 · From rotation to integration
 
 Develop product rules, the derivative of a tensor product, exponential and rotation laws, and justified integration techniques.
 

@@ -31,11 +31,11 @@ chapter=root/'chapters/01-invariants.md'
 links=re.findall(r'!\[.+?\]\((.+?)\)',''.join(p.read_text(encoding='utf8') for p in chapter.parent.glob('*.md')))
 links+=re.findall(r'!\[.+?\]\(chapters/(.+?)\)',(root/'workshop.md').read_text(encoding='utf8'))
 assert set(links)=={p.relative_to(chapter.parent).as_posix() for p in (chapter.parent/'figures').glob('*.svg')}
-assert len(set(links))==327
+assert len(set(links))==340
 for link in links:
     assert ET.parse(chapter.parent/link).getroot().tag.endswith('svg')
 assert (root/'First-Course.pdf').read_bytes().startswith(b'%PDF')
-print('Passed: 14,641 matrices, 441 rotations, chapter examples and 327 SVGs.')
+print('Passed: 14,641 matrices, 441 rotations, chapter examples and 340 SVGs.')
 assert measures(11,3,-3,11)==(260,130,0)
 assert 2*5*13==130<2*3*5*7
 a,b=(1,2,2,1),(1,-2,2,1)
@@ -848,3 +848,34 @@ for t in range(-10,11):
     assert 1*t**2-t*t==0
     assert 0*(2*t)-1*1==-1
 print('Chapter 27 passed for secants, rate bounds, reconstruction and tangent rank.')
+
+# Chapter 28. Dual numbers, product velocities, slice determinants and errors.
+def dual28(u,v,mod=None):
+    a,b=u
+    c,d=v
+    w=(a*c,a*d+b*c)
+    return w if mod is None else tuple(x%mod for x in w)
+for a,b,c,d in product(range(2),repeat=4):
+    assert dual28((a,b),(a,b),2)==(a,0)
+    assert dual28((a,b),(c,d),2)==dual28((c,d),(a,b),2)
+    assert ((a*d+b*c)%2)==((a*d-b*c)%2)
+    assert (0-b*b)%2==b
+    assert all((b+2*c*x+3*d*x*x)%2==0 for x in (0,1))==(b==d==0)
+assert dual28((2,4),(2,4))==(4,16)
+assert dual28((2,3),(Q24(1,2),-Q24(3,4)))==(1,0)
+assert dual28(dual28((3,1),(3,1)),(3,1))==(27,27)
+for r,s,t in product(range(-3,4),repeat=3):
+    h=Q24(1,10)
+    assert (1+h*r)*h*h*t*s-(h*s+h*h*r*s)*h*t==0
+    assert (1+h*r)*0-h*s*h*t==-s*t*h*h
+for n in (1,2,10,100,1000,40000):
+    h=Q24(1,n)
+    err=sum(((h**sum(idx)-int(sum(idx)==0))/h-int(sum(idx)==1))**2 for idx in product(range(2),repeat=3))
+    assert err==3*h*h+h**4 and err<=4*h*h
+    if n==100:assert err==Q24(30001,100000000)
+# Exhaust the binary simple tensors to verify the rank-three lower bound independently.
+pairs28=list(product(range(2),repeat=2))
+simple28={tuple(u[i]*v[j]*w[k] for i,j,k in product(range(2),repeat=3)) for u,v,w in product(pairs28,repeat=3)}
+target28=tuple(int(sum(idx)==1) for idx in product(range(2),repeat=3))
+assert len(simple28)==28 and all(tuple(a^b for a,b in zip(target28,q)) not in simple28 for q in simple28)
+print('Chapter 28 passed for dual products, binary rank, tangent paths and error bounds.')
