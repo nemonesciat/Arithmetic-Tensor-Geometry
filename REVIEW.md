@@ -260,3 +260,11 @@ Tests compare the reflected formula at three real labels with bounds from direct
 The chapter separates agreement on two axes, agreement along every fixed line and a full disk limit. The Cauchy–Riemann criterion uses real differentiability or continuous partials at the point. The scale integral has a complex difference quotient error bounded by half the step length times A(Re s + 5), using absolute integrability of the shifted real weight.
 
 Reflection and conjugation are proved for the constructed entire xi function. Identification with the original product for nonreal inputs, uniqueness and the connection between zeros of the factors remain separate tasks. Numerical checks compare 48 complex steps, curved approaches and the symmetries. The proofs do not rely on these samples.
+
+## 0.51 · How far does agreement travel?
+
+The first unequal coefficient proves local separation for power series. Connectedness extends agreement across a common domain. The accumulation point must lie inside that domain. The measurement example separates uniqueness from stability.
+
+Circular Fourier coefficients first give the power series under a continuous derivative hypothesis. Triangle subdivision then gives a local primitive whose derivative is continuous, removing the extra hypothesis. The argument for ξ uses Chapter 38 and determines a unique entire extension. Isolation of zeros gives no restriction to a particular line. Comparison with the complex Dirichlet series and Gamma integral remains for the next chapter.
+
+The numerical checks cover polynomial modes at four radii, a negative mode on a punctured disk, and oriented subdivision using a nonzero boundary integral.

@@ -134,9 +134,13 @@ Split at one, invert the lower scales and compute the correction before extendin
 
 Use first-order geometry to derive the Cauchy–Riemann equations. Bound the complex exponential remainder to differentiate the upper integral. Deduce reflection and conjugation for the entire xi formula.
 
-### Next · Agreement on an interval
+### 39 · How far does agreement travel? (pages 719–744)
 
-Build power series for the functions in use and prove uniqueness. Check the original complex Dirichlet series in its region of absolute convergence before drawing conclusions about zeta.
+Recover power series by circular Fourier readings. Use the triangle theorem to remove the extra derivative continuity assumption. Prove the identity theorem and distinguish uniqueness from stability.
+
+### Next · A common half-plane
+
+Establish complex powers for positive bases and verify the Gamma and Dirichlet factors in their shared region. Use uniqueness there before drawing conclusions about zeta.
 
 ### Later reading · Prime coordinates and the Bohr lift
 

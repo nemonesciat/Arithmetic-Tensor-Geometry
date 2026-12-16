@@ -31,11 +31,11 @@ chapter=root/'chapters/01-invariants.md'
 links=re.findall(r'!\[.+?\]\((.+?)\)',''.join(p.read_text(encoding='utf8') for p in chapter.parent.glob('*.md')))
 links+=re.findall(r'!\[.+?\]\(chapters/(.+?)\)',(root/'workshop.md').read_text(encoding='utf8'))
 assert set(links)=={p.relative_to(chapter.parent).as_posix() for p in (chapter.parent/'figures').glob('*.svg')}
-assert len(set(links))==441
+assert len(set(links))==451
 for link in links:
     assert ET.parse(chapter.parent/link).getroot().tag.endswith('svg')
 assert (root/'First-Course.pdf').read_bytes().startswith(b'%PDF')
-print('Passed: 14,641 matrices, 441 rotations, chapter examples and 441 SVGs.')
+print('Passed: 14,641 matrices, 441 rotations, chapter examples and 451 SVGs.')
 assert measures(11,3,-3,11)==(260,130,0)
 assert 2*5*13==130<2*3*5*7
 a,b=(1,2,2,1),(1,-2,2,1)
@@ -1126,3 +1126,28 @@ for z in (.5+2j,1-3j,-1+.3j,2+.5j):
         assert abs(cexp38(h)-1-h)<=abs(h)**2*exp35(abs(h))/2+1e-15
         assert abs(((z+h)**3-z**3)/h-3*z*z)<=(3*abs(z)+1)*abs(h)+1e-11
 print('Chapter 38 passed for quarter turns, curved paths, complex derivative estimates and xi symmetries.')
+
+from cmath import exp as exp39
+from math import pi as pi39
+def E39(u):return exp39(2j*pi39*u)
+assert .5**20<1e-6 and 2**20>1e6 and 2**30>1e9
+coef39=[2-1j,0,1j,-3+.5j,1]
+for r in (.25,.5,1,1.5):
+    vals=[sum(a*(r*E39(j/64))**k for k,a in enumerate(coef39)) for j in range(64)]
+    for k in range(-6,7):
+        reading=sum(v*E39(-k*j/64) for j,v in enumerate(vals))/64
+        expected=coef39[k]*r**k if 0<=k<len(coef39) else 0
+        assert abs(reading-expected)<1e-12
+        pole=sum((r*E39(j/64))**(-2)*E39(-k*j/64) for j in range(64))/64
+        assert abs(pole-(r**(-2) if k==-2 else 0))<1e-12
+def edge39(a,b):
+    return (b-a)*(a.conjugate()+b.conjugate())/2
+def triangle39(a,b,c):
+    return edge39(a,b)+edge39(b,c)+edge39(c,a)
+a,b,c=1-2j,2+.25j,-.5+1j
+u,v,w=(a+b)/2,(b+c)/2,(c+a)/2
+assert abs(triangle39(a,b,c))>1
+for child in [(a,u,w),(u,b,v),(w,v,c),(u,v,w)]:
+    assert abs(4*triangle39(*child)-triangle39(a,b,c))<1e-12
+assert 12*(.5**6)/(1-.5)==3/8
+print('Chapter 39 passed for circular readings, the missing center, triangular cancellation and tail estimates.')
