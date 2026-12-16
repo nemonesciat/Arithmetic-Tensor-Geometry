@@ -1,7 +1,7 @@
 """Chapter 8. All coordinates are in page points, down from the top."""
 from reportlab.graphics.shapes import Polygon
 
-dimensions=dict(sheet8=142,three8=99,system8=94,free8=94,lists8=105,wires8=117,
+dimensions=dict(sheet8=195,three8=99,system8=94,free8=94,lists8=105,wires8=117,
                 star8=203,blocks8=100,pick8=126,stack8=113,product8=131,
                 measure8=95,parity8=135,metric8=115,collision8=99)
 
@@ -12,15 +12,60 @@ def draw_complement(name,d,line,box,dot,label,table,ink,teal,rust,pale,cream,gol
     def poly(pts,k):
         d.add(Polygon([a for x,y in pts for a in (x,d.height-y)],fillColor=k,strokeColor=None))
     if name=='sheet8':
-        poly([(34,107),(159,51),(399,78),(274,134)],pale)
-        x,y=182,93
-        poly([(x,y),(235,69),(324,79),(271,103)],gold)
-        for u,v,t in [(235,69,'U'),(271,103,'W'),(182,13,'N')]:
-            line(x,y,u,v,rust if t=='N' else teal,2)
-            dot(u,v,rust if t=='N' else teal,3)
-            label(u+13,v+3,t)
-        dot(x,y,ink,3)
-        label(110,100,'solution plane',teal)
+        from math import hypot
+        line(211,4,211,190,gray,.45)
+        for right,x in enumerate([92,324]):
+            y=111
+            def point(a,b,c):
+                return x+19*a-5*b,y+5*a+10*b-21*c
+            def arrow(u,v,k,w):
+                f=6/hypot(u-x,v-y)
+                a,b=(u-x)*f,(v-y)*f
+                line(x,y,u-a/2,v-b/2,k,w)
+                poly([(u,v),(u-a-b*.5,v-b+a*.5),(u-a+b*.5,v-b-a*.5)],k)
+            N=point(2,3,5)
+            U=point(1,1,-1)
+            W=point(-3,2,0)
+            if right:
+                def sheet(a,b):
+                    return point(a-3*b,a+2*b,-a)
+                poly([sheet(a,b) for a,b in [(-.42,-.48),(-.42,1.28),(1.42,1.28),(1.42,-.48)]],pale)
+                poly([(x,y),U,sheet(1,1),W],gold)
+            for i,(dx,dy,n,t) in enumerate([(19,5,3,'x'),(-5,10,5,'y'),(0,-21,4,'z')]):
+                low=-3 if i==0 else 0
+                line(x+low*dx,y+low*dy,x+n*dx,y+n*dy,gray,.9)
+                for j in range(low,n+1):
+                    dot(x+j*dx,y+j*dy,gray,1.65)
+                label(x+n*dx+[10,-7,0][i],y+n*dy+[5,9,-7][i],t,ink,12)
+            if right:
+                for v,t in [(U,'U'),(W,'W')]:
+                    arrow(*v,teal,2.1)
+                    label(v[0]+(11 if t=='U' else -10),v[1]+4,t,teal,12)
+                for v in [U,W]:
+                    line(*v,*sheet(1,1),teal,1)
+                dot(*sheet(1,1),ink,2)
+                label(x-62,y+53,'U + W',ink,9)
+                for path in [[point(-3,j,0) for j in range(3)],
+                             [point(1,0,0),point(1,1,0),U]]:
+                    for a,b in zip(path,path[1:]):
+                        for step in range(0,10,2):
+                            def at(t):
+                                return tuple(v+(w-v)*t/10 for v,w in zip(a,b))
+                            line(*at(step),*at(step+1),rust,1)
+                        dot(*a,rust,1.9)
+            else:
+                for path in [[point(2,j,0) for j in range(4)],[point(2,3,j) for j in range(6)]]:
+                    for a,b in zip(path,path[1:]):
+                        line(*a,*b,teal,1)
+                        dot(*a,teal,2)
+                label(x+44,y-30,'5 up',teal,10)
+                label(x+61,y+36,'3 along y',teal,10)
+                label(x+52,y-5,'2 along x',teal,10)
+            arrow(*N,rust,2)
+            label(N[0]+11,N[1]+2,'N',rust,12)
+            dot(x,y,ink,3)
+            label(x-9,y-8,'O',ink)
+            label(x,190,'The solution plane' if right else 'The normal',teal,11)
     elif name=='three8':
         table([['view','12','13','23'],['area','5','-3','2'],['normal','z = 5','y = 3','x = 2']],[100,110,110,110])
     elif name in ('system8','free8'):

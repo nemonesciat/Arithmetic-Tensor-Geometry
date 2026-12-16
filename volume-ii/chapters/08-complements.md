@@ -2,19 +2,19 @@
 
 ## A line weighs as much as a plane
 
-Draw an arrow from the origin to N = (2,3,5). Pass a sheet through the origin at right angles to the arrow. Its points (x,y,z) satisfy
+Mark the origin O = (0,0,0). Each step between dots on an axis is one unit. Starting at O, walk two steps along x, three parallel to y, then five straight up along z. Join O directly to the endpoint N = (2,3,5).
+
+![Left, the three legs to N and the direct arrow. Right, the same axes with the gold cell spanned by U and W on the solution plane.](figures/sheet8.svg)
+
+Keep the axes fixed. The sheet through O perpendicular to N satisfies
 
 > 2x + 3y + 5z = 0.
 
-![An upright normal through a tilted plane. Two arrows in the plane span a parallelogram.](figures/sheet8.svg)
+Start again at O for each arrow. For U = (1,1,-1), take one step along x, one along y and one down. For W = (-3,2,0), go three steps backward along x and two along y. Stay at height zero. The dotted guides show the last steps.
 
-The normal arrow has length √38. Here is a prediction about the grid of integer points on the sheet. A single cell of that grid has area √38.
+Right angles can look slanted here. Check both triples in the equation.
 
-How could a length tell us an area? We could start searching the sheet for short arrows. Instead, look at what the equation has already told us.
-
-### Two points to try
-
-The triples U = (1,1,-1) and W = (-3,2,0) both satisfy the equation. Check them. Then try to find the three shadows of their parallelogram before turning the page.
+N has length √38. Could the gold cell have area √38? Find its three signed shadows before turning the page.
 
 ## A normal in disguise
 
