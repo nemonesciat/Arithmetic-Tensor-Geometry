@@ -15,10 +15,11 @@
 | Asymptotic rank | 96 | The limiting kth root of the rank of the kth tensor power. This rate need not be the rank of a single copy. |
 | Basis | 198 | Independent vectors that generate every allowed point. A vector space uses scalar coefficients. A lattice basis uses integers. |
 | Birkhoff–James orthogonality | 533 | An arrow x has this relation to w if moving any real distance along w never reduces the norm of x. |
+| Bohr lift | 788 | Replace each integer in a Dirichlet polynomial by the monomial with its prime exponents. |
 | Border rank | 520 | Over the reals, the least number of simple terms needed to approximate the tensor to arbitrary accuracy. |
 | Cancellation | 318 | Contributions add to zero, in whole or in part. An exact zero sum can follow from a symmetry with no nonzero fixed vector. |
-| Cauchy–Riemann equations | 703 | The two coordinate conditions that make a real derivative commute with a positive quarter turn. |
 | Cauchy sequence | 467 | A sequence whose terms eventually stay within any requested positive distance of one another. |
+| Cauchy–Riemann equations | 703 | The two coordinate conditions that make a real derivative commute with a positive quarter turn. |
 | Cauchy–Schwarz inequality | 28 | The absolute inner product of two vectors is at most the product of their lengths. |
 | Characteristic two | 514 | Arithmetic in which adding the unit to itself gives zero. |
 | Coefficient | 382 | The number multiplying a specified term. The coefficient of q²⁵ in the square of the line theta series counts twelve dots. |
@@ -33,18 +34,20 @@
 | Convergence | 333 | A sequence approaches a limit when every positive tolerance holds for all sufficiently late terms. For a series test its partial sums. |
 | Convex set | 216 | A set containing the whole segment between any two of its points. |
 | Covolume | 303 | The volume of a fundamental cell. In the plane it is the absolute determinant of the two basis moves. |
+| Critical strip | 784 | The open region with real part strictly between zero and one. |
 | Dedekind zeta series | 342 | A sum over nonzero integral ideals, weighted by reciprocal powers of their norms. Our example uses the Gaussian integers. |
 | Derivative | 480 | The finite limiting slope of secants as a nonzero step tends to zero. |
 | Determinant | 8 | A signed scale factor for volume. Its absolute value in two dimensions is the area spanned by the two columns. |
 | Differential equation | 543 | A rule relating an unknown function to one or more of its derivatives. |
 | Dirac delta | 613 | A unit mass concentrated at one point. Integrating a continuous function against it returns the value at that point. |
+| Dirichlet polynomial | 788 | A finite linear combination of the functions n^(−s) for positive integers n. |
 | Discrete Fourier transform | 399 | The list of weighted sums obtained by turning each input through prescribed angles. The inverse recovers the original list. |
-| Eigenfunction | 586 | A nonzero function that an operator sends to a constant multiple of itself. |
 | Dot product | 25 | For real vectors, multiply matching coordinates and add. The answer detects alignment and determines projections. |
 | Dual basis | 301 | Vectors that read the individual coordinates of an original basis. Each pairs to one with its own move and zero with the others. |
 | Dual lattice | 300 | All vectors whose dot product with every lattice vector is an integer. Here frequencies are measured in turns. |
 | Dual number | 511 | A pair written a + bε with ε² = 0. Multiplication carries the product rule in the second slot. |
 | Eigenfunction | 565 | A nonzero function that an operator sends to a constant multiple of itself. |
+| Eigenfunction | 586 | A nonzero function that an operator sends to a constant multiple of itself. |
 | Euler factor | 354 | The contribution to an Euler product from a single prime. For ordinary zeta it sums the weights of all powers of that prime. |
 | Euler product | 358 | A series expressed as a limit of products indexed by primes. The proof uses unique factorization and a tail bound. |
 | Evaluation matrix | 162 | A table of values of candidate functions at specified points. Multiplying by a weight column evaluates their combination. |
@@ -83,11 +86,12 @@
 | Matrix multiplication exponent | 102 | The infimum of exponents giving power-law operation bounds for square matrix multiplication in the specified arithmetic model. |
 | Mean value theorem | 495 | A real graph continuous on a closed interval and differentiable inside has an interior tangent parallel to its chord. |
 | Mellin transform | 661 | An integral over positive scales with relative width dt/t and a power weight. Stretching a profile changes the reading by a power of the stretch. |
+| Meromorphic function | 761 | A function holomorphic except at isolated poles. |
 | Mesh | 423 | The largest width among the pieces of a partition. |
 | Minkowski’s theorem | 217 | In the plane a convex region symmetric about zero and of area greater than four times the covolume contains a nonzero lattice point. |
 | Monomial | 162 | A product of variable powers with nonnegative integer exponents. The constant 1 is included. |
-| Norm | 16 | A length rule with positivity, absolute scaling and the triangle inequality. The arithmetic norm of a Gaussian integer has a different definition. |
 | Norm of an ideal | 287 | The number of residue classes modulo a nonzero ideal here. For a Gaussian ideal generated by z it equals the squared length of z. |
+| Norm | 16 | A length rule with positivity, absolute scaling and the triangle inequality. The arithmetic norm of a Gaussian integer has a different definition. |
 | Order of a zero | 722 | At an isolated zero of an analytic function, the index of the first nonzero coefficient in the series there. |
 | Orthogonality | 412 | Two vectors are orthogonal when their inner product is zero. Their squared lengths then add when the vectors are added. |
 | Parallelogram law | 33 | The squared lengths of the two diagonals of a parallelogram add to the sum of the squared lengths of its four sides. |
@@ -99,10 +103,13 @@
 | Phase | 311 | The direction of a rotating unit arrow. Turn counts differing by a whole number give the same phase. |
 | Poisson summation | 627 | An identity relating a sum of samples on a lattice to a weighted sum of Fourier readings on its dual, under suitable convergence conditions. |
 | Polarization | 25 | Recover an inner product from squared lengths. Over the reals subtract the squared length of the difference from that of the sum and divide by four. |
+| Pole | 761 | A point where division by a positive power of the displacement leaves a nonzero holomorphic numerator. |
 | Power series | 708 | A series in successive integer powers of the displacement from a chosen center. |
 | Projection | 27 | The component of a vector along a chosen direction or subspace. Subtracting it leaves a perpendicular remainder. |
 | Radian | 556 | The angle subtended at the center by an arc of length one on the unit circle. |
 | Rank of a matrix | 50 | The largest number of independent columns. Counting independent rows gives the same answer. |
+| Removable singularity | 762 | A missing value that can be filled to make the function holomorphic. |
+| Residue at a simple pole | 764 | The limit of the function multiplied by the displacement from the pole. |
 | Riemann sum | 423 | Choose one point in each piece, multiply its value by that piece’s width and add. |
 | Riemann zeta series | 338 | The sum of reciprocal powers of the positive integers. For the real exponent in Chapter 20 it converges precisely above one. |
 | Root mean square | 415 | Square the values, average the squares and take a square root. This can differ from the average absolute value. |
@@ -113,14 +120,16 @@
 | Subrank | 95 | The largest number of diagonal labels that can be obtained from a tensor by the allowed local linear maps. |
 | Tail | 337 | The part of a convergent series after a stated stopping point. Bounding it controls the approximation error. |
 | Tangent space | 510 | At the rank-one matrix P, the space of velocities of differentiable rank-one paths through P. |
-| Tensor | 46 | In fixed bases, an array with one index for each factor. Under changes of basis its entries transform according to the corresponding linear rules. |
 | Tensor product | 353 | Combine lists by making every product of one entry from each. The new addresses record the separate choices. |
-| Tensor rank | 757 | The fewest simple tensors whose sum gives the target over the chosen field. A flattening gives a lower bound. |
+| Tensor rank | 828 | The fewest simple tensors whose sum gives the target over the chosen field. A flattening gives a lower bound. |
+| Tensor | 46 | In fixed bases, an array with one index for each factor. Under changes of basis its entries transform according to the corresponding linear rules. |
 | Theta series | 377 | A series weighting lattice points by powers of q with squared lengths as exponents. A coefficient counts points of a specified squared length. |
 | Theta transformation | 641 | Replacing a positive scale by its reciprocal relates two Gaussian sums. The factor on the integer line is the reciprocal square root of the scale. |
+| Torus | 790 | Here, the set of independent choices of points on two or more unit circles. |
 | Trace | 64 | The sum of the diagonal entries of a square matrix. For a Gram matrix this totals the squared lengths of the vectors. |
 | Transcendental number | 136 | A number satisfying no nonzero polynomial equation with rational coefficients. Irrationality alone is insufficient. |
 | Transpose | 63 | Interchange rows and columns. In the real case this lets us form a Gram matrix from a matrix of column vectors. |
+| Trivial zeros | 783 | The zeros of zeta at the negative even integers. |
 | Uniform convergence | 591 | For any error tolerance, one cutoff works at every point in the domain for all later approximations. |
 | Unit | 286 | An element with a multiplicative inverse in the same ring. The Gaussian units are 1, −1, i and −i. |
 | Unitary matrix | 404 | A square complex matrix whose conjugate transpose is its inverse. It preserves inner products and lengths. |

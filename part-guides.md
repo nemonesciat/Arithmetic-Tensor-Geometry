@@ -168,4 +168,4 @@ The full integral diverges at zero. The formula on page 684 nevertheless gives B
 
 ### Bring the methods together
 
-Explain why the tent on page 691 can change the answer at the center without disturbing reflection or either outer interval.
+Why does the proof on page 782 compare three heights at once? Try the two-height experiment on page 785.

@@ -31,11 +31,11 @@ chapter=root/'chapters/01-invariants.md'
 links=re.findall(r'!\[.+?\]\((.+?)\)',''.join(p.read_text(encoding='utf8') for p in chapter.parent.glob('*.md')))
 links+=re.findall(r'!\[.+?\]\(chapters/(.+?)\)',(root/'workshop.md').read_text(encoding='utf8'))
 assert set(links)=={p.relative_to(chapter.parent).as_posix() for p in (chapter.parent/'figures').glob('*.svg')}
-assert len(set(links))==451
+assert len(set(links))==476
 for link in links:
     assert ET.parse(chapter.parent/link).getroot().tag.endswith('svg')
 assert (root/'First-Course.pdf').read_bytes().startswith(b'%PDF')
-print('Passed: 14,641 matrices, 441 rotations, chapter examples and 451 SVGs.')
+print('Passed: 14,641 matrices, 441 rotations, chapter examples and 476 SVGs.')
 assert measures(11,3,-3,11)==(260,130,0)
 assert 2*5*13==130<2*3*5*7
 a,b=(1,2,2,1),(1,-2,2,1)
@@ -1151,3 +1151,27 @@ for child in [(a,u,w),(u,b,v),(w,v,c),(u,v,w)]:
     assert abs(4*triangle39(*child)-triangle39(a,b,c))<1e-12
 assert 12*(.5**6)/(1-.5)==3/8
 print('Chapter 39 passed for circular readings, the missing center, triangular cancellation and tail estimates.')
+
+# Volume I closing chapters. Numerical illustrations, separate from the proofs.
+from math import log as ln52, cos as cos52, pi as pi52, sqrt as sqrt52
+from cmath import exp as e52
+for j in range(201):
+    u=j*pi52/100
+    assert abs(3+4*cos52(u)+cos52(2*u)-2*(1+cos52(u))**2)<1e-12
+for y in (0,1,pi52/(2*ln52(2)),13.2):
+    z,w=2**(-1j*y),3**(-1j*y)
+    assert abs(1+2*z+z*z+w-z*z*w-sum(a*n**(-1j*y) for n,a in [(1,1),(2,2),(4,1),(3,1),(12,-1)]))<1e-12
+    def product52(s):
+        ans=1
+        for p in (2,3,5,7,11,13,17,19,23):ans/=1-p**(-s)
+        return abs(ans)
+    for x in (1.001,1.2,2,3):
+        assert product52(x)**3*product52(x+1j*y)**4*product52(x+2j*y)>=1-1e-12
+roots=[e52(2j*pi52*k/11) for k in range(11)]
+assert abs(sum(abs((1+z)**2+w*(1-z*z))**2 for z in roots for w in roots)/121-8)<1e-12
+def lean52(t):
+    return sum(e52(-pi52*t*(25*(m*m+n*n)+30*m*n)/20).real for m in range(-24,25) for n in range(-24,25))
+for t in (.15,.25,.5,1,2.3,5):
+    assert abs(lean52(t)-lean52(1/t)/t)<1e-12
+assert 625-(31/2)**2==(9**2*19)/4 and 578*ln52(2)>400
+print('Volume I closing examples passed for three heights, torus averages and reciprocal leaning frames.')

@@ -138,16 +138,12 @@ Use first-order geometry to derive the Cauchy–Riemann equations. Bound the com
 
 Recover power series by circular Fourier readings. Use the triangle theorem to remove the extra derivative continuity assumption. Prove the identity theorem and distinguish uniqueness from stability.
 
-### Next · A common half-plane
+- [40. A common half-plane](chapters/40-half-plane.md) Pages 745–755.
+- [41. Where the series cannot go](chapters/41-continuation.md) Pages 756–766.
+- [42. The functional equation](chapters/42-equation.md) Pages 767–775.
+- [43. What symmetry can forbid](chapters/43-zeros.md) Pages 776–786.
+- [44. The arithmetic of waves](chapters/44-waves.md) Pages 787–796.
+- [Workshop II · From a square to the zeta function](chapters/45-workshop.md) Pages 797–813.
+- [Epilogue · The hinged square](chapters/46-epilogue.md) Pages 814–815.
 
-Establish complex powers for positive bases and verify the Gamma and Dirichlet factors in their shared region. Use uniqueness there before drawing conclusions about zeta.
-
-### Later reading · Prime coordinates and the Bohr lift
-
-Return to the finite prime boxes on pages 350–357. Introduce a separate unit-circle variable for each prime in a finite Dirichlet polynomial. Show exactly how one real parameter traces a path through these variables. Distinguish unique prime addresses from Fourier orthogonality. Reserve infinite series and density results until their hypotheses can be proved.
-
-### Beyond the finite transform
-
-Relate the theta sum to a zeta integral. Introduce complex variables and continuation before discussing zeros or functional equations.
-
-Keep a separate track for research reading. State the precise claim, identify the hypotheses, and work one small case before tying a manuscript to the course. Functional symmetry alone does not locate every zero. The main sequence should remain readable independently of any reported breakthrough.
+The closing investigation separates a product in a chosen basis from reciprocal symmetry of an area-one lattice. The epilogue returns to the opening measurement problem. The publication audit and a separate problem handbook remain future work.

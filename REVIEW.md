@@ -268,3 +268,9 @@ The first unequal coefficient proves local separation for power series. Connecte
 Circular Fourier coefficients first give the power series under a continuous derivative hypothesis. Triangle subdivision then gives a local primitive whose derivative is continuous, removing the extra hypothesis. The argument for ξ uses Chapter 38 and determines a unique entire extension. Isolation of zeros gives no restriction to a particular line. Comparison with the complex Dirichlet series and Gamma integral remains for the next chapter.
 
 The numerical checks cover polynomial modes at four radii, a negative mode on a punctured disk, and oriented subdivision using a nonzero boundary integral.
+
+## 0.52 · Volume I closing sequence
+
+Chapters 40–44 identify the completed product, continue reciprocal Gamma by the recurrence, account for both poles of the completion, prove the zero-free boundary by the classical trigonometric argument and introduce the finite Bohr lift. The argument stops short of any assertion that all nontrivial zeros lie on the middle line. The infinite mean-square calculation is restricted to real part greater than one.
+
+Workshop II contains 22 problems, hints and worked solutions. Its last comparison uses the planar reciprocal basis and radial invariance. The epilogue returns to the opening frame. The full bibliography, attribution review, independent proof review and publication pass are outstanding.
