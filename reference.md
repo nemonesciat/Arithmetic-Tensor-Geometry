@@ -33,6 +33,7 @@
 | Determinant | 8 | A signed scale factor for volume. Its absolute value in two dimensions is the area spanned by the two columns. |
 | Differential equation | 543 | A rule relating an unknown function to one or more of its derivatives. |
 | Discrete Fourier transform | 399 | The list of weighted sums obtained by turning each input through prescribed angles. The inverse recovers the original list. |
+| Eigenfunction | 586 | A nonzero function that an operator sends to a constant multiple of itself. |
 | Dot product | 25 | For real vectors, multiply matching coordinates and add. The answer detects alignment and determines projections. |
 | Dual basis | 301 | Vectors that read the individual coordinates of an original basis. Each pairs to one with its own move and zero with the others. |
 | Dual lattice | 300 | All vectors whose dot product with every lattice vector is an integer. Here frequencies are measured in turns. |
@@ -46,6 +47,7 @@
 | Fixed vector | 328 | A vector left unchanged by a transformation. For a linear map T these form the kernel of T − I. |
 | Flattening | 50 | Arrange the indices of a tensor into two groups to make a matrix. A different grouping can give a different rank. |
 | Fourier coefficient | 431 | The integral of a signal multiplied by a wave that undoes the target frequency. This chapter uses one full turn of the ring. |
+| Fourier transform | 572 | A function of frequency. Each reading integrates the input over the whole line against a wave turning in the opposite direction. |
 | Frequency | 312 | A rate of turning. A frequency vector paired with a displacement gives the change in phase measured in turns. |
 | Frobenius norm | 64 | The square root of the sum of the squared magnitudes of all matrix entries. |
 | Fundamental cell | 200 | A region built from basis moves whose lattice translates tile space. A half-open convention assigns boundary points once. |
@@ -96,7 +98,7 @@
 | Tangent space | 510 | At the rank-one matrix P, the space of velocities of differentiable rank-one paths through P. |
 | Tensor | 46 | In fixed bases, an array with one index for each factor. Under changes of basis its entries transform according to the corresponding linear rules. |
 | Tensor product | 353 | Combine lists by making every product of one entry from each. The new addresses record the separate choices. |
-| Tensor rank | 581 | The fewest simple tensors whose sum gives the target over the chosen field. A flattening gives a lower bound. |
+| Tensor rank | 598 | The fewest simple tensors whose sum gives the target over the chosen field. A flattening gives a lower bound. |
 | Theta series | 377 | A series weighting lattice points by powers of q with squared lengths as exponents. A coefficient counts points of a specified squared length. |
 | Trace | 64 | The sum of the diagonal entries of a square matrix. For a Gram matrix this totals the squared lengths of the vectors. |
 | Transcendental number | 136 | A number satisfying no nonzero polynomial equation with rational coefficients. Irrationality alone is insufficient. |

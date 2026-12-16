@@ -31,11 +31,11 @@ chapter=root/'chapters/01-invariants.md'
 links=re.findall(r'!\[.+?\]\((.+?)\)',''.join(p.read_text(encoding='utf8') for p in chapter.parent.glob('*.md')))
 links+=re.findall(r'!\[.+?\]\(chapters/(.+?)\)',(root/'workshop.md').read_text(encoding='utf8'))
 assert set(links)=={p.relative_to(chapter.parent).as_posix() for p in (chapter.parent/'figures').glob('*.svg')}
-assert len(set(links))==367
+assert len(set(links))==375
 for link in links:
     assert ET.parse(chapter.parent/link).getroot().tag.endswith('svg')
 assert (root/'First-Course.pdf').read_bytes().startswith(b'%PDF')
-print('Passed: 14,641 matrices, 441 rotations, chapter examples and 367 SVGs.')
+print('Passed: 14,641 matrices, 441 rotations, chapter examples and 375 SVGs.')
 assert measures(11,3,-3,11)==(260,130,0)
 assert 2*5*13==130<2*3*5*7
 a,b=(1,2,2,1),(1,-2,2,1)
@@ -932,3 +932,22 @@ for t in (-3,-1,.5,1,2,4):
         assert t*t/n-1e-12<=abs(z)**2-1<=(t*t/n)/(1-t*t/n)+1e-12
         assert (1-t*t/n)*exp30(t).real<=(1+u)**n<=exp30(t).real+1e-12
 print('Interlude IV and Chapter 30 passed for product prices, regrouping, drift, rotation and growth.')
+
+from math import pi as pi31, exp as real31
+def bell31(x):
+    return real31(-pi31*x*x)
+def sample31(a,m):
+    # Integrate on a finite grid by midpoints. No transform identity in the sum.
+    dx=1/(512*a)
+    return dx*sum(bell31(a*x)*exp30(-2j*pi31*m*x)
+                  for j in range(-2048,2048) for x in [(j+.5)*dx])
+for a in (.5,1,2,3):
+    for m in (-1.25,0,.5,1,2,3):
+        assert abs(sample31(a,m)-bell31(m/a)/a)<1e-12
+for m in (-1,.25,1.5):
+    for h in (-1e-6,1e-6):
+        q=(sample31(1,m+h)-sample31(1,m))/h
+        assert abs(q+2*pi31*m*bell31(m))<=4*bell31(2)+32*pi31**2*abs(h)<.000330
+assert 4*bell31(2)<.000014 and bell31(2)<.000004
+assert abs(bell31(.5)-.456)<.0005
+print('Chapter 31 passed for the Gaussian, scaling, signed frequencies and derivative estimates.')

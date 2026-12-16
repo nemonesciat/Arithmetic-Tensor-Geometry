@@ -212,3 +212,9 @@ The four-coordinate construction checks all pairs of two-entry factors by sortin
 Chapter 30 defines the unit turn geometrically. It estimates local error at an exact unit vector and propagates the error through a linear map. The chapter differentiates the Gaussian wave product on finite windows and leaves differentiation under an improper integral for later justification.
 
 The regression checks sample 6,561 signed pairs of lists, verify the regrouping coordinate by coordinate, and compare real and imaginary compounding with their bounds. These checks supplement the proofs in the text.
+
+## 0.42 · The Gaussian transform
+
+The convention uses cycles per unit and a negative sign. Chapter 31 first establishes absolute convergence, then controls the difference quotients outside a fixed window by integrating the absolute slope. A separate bound on the middle justifies the derivative. The integrating factor avoids any assumption that the transform has no zeros. Uniqueness of the fixed width is restricted to the centered family of peak one.
+
+Midpoint sums on finite intervals check the transform at four widths and six frequencies. Signed differences check the derivative estimate at three frequencies. The convergence proof in the text is independent of the numerical checks.

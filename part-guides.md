@@ -132,4 +132,22 @@ The extra 4 vanishes from every difference. A single reading at zero would tell 
 
 ### Bring the methods together
 
-In the workshop on page 579 a table records a rule about three numbers. Try to detect which information a cheaper representation of that table would have to lose.
+In the workshop on page 596 a table records a rule about three numbers. Try to detect which information a cheaper representation of that table would have to lose.
+
+## Fourier duality and summation
+
+A bell and its frequency readings have the same shape. Which changes to the bell survive this comparison?
+
+### Try it first
+
+Make the standard bell three times as wide, then divide its height by three. What happens to its area? Predict the height of its transform at zero and at frequency one.
+
+### Work it out
+
+The horizontal and vertical changes cancel in the area. The transform at zero must therefore be one. The scaling rule on page 581 gives the whole answer. The widened bell alone has transform 3g(3m). Dividing by three leaves g(3m).
+
+At frequency one the reading is the original height at position three. A wide input has a narrow transform, even after the area is restored.
+
+### Bring the methods together
+
+Try the two directions independently on page 583. Can one direction broaden while the other narrows without changing the total area?

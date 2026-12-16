@@ -100,9 +100,13 @@ Construct the motion and compare tangent steps to exact turns. Link the exponent
 
 ## Part VIII · Fourier duality and summation
 
-### A wave on the whole line
+### 31 · The Gaussian hears its own shape (pages 571–586)
 
-Use decreasing rectangles on each tail, then develop the derivative and exponential rules before relying on them in transform calculations. Distinguish Fourier coefficients on a ring from the transform on the whole line.
+Control the tails by the area under the absolute slope. Use a uniform tangent estimate on the middle interval. Deduce the transform equation, solve it with the area normalization and check how scaling and products act.
+
+### Next · The periodic sum of bells
+
+Fit the strips of translated bells together and justify the sum before recovering a periodic function from its coefficients.
 
 ### Later reading · Prime coordinates and the Bohr lift
 
@@ -110,6 +114,6 @@ Return to the finite prime boxes on pages 350–357. Introduce a separate unit-c
 
 ### Beyond the finite transform
 
-Develop limits, exponential decay and integration with exercises before using Fourier transforms. Work out the Gaussian transform in one dimension. Prove a summation formula for Gaussians with explicit convergence bounds and check its cell-volume factor on a scaled grid. Only then relate the theta sum to a zeta integral. Introduce complex variables and continuation before discussing zeros or functional equations.
+Prove a summation formula for Gaussians with explicit convergence bounds and check its cell-volume factor on a scaled grid. Only then relate the theta sum to a zeta integral. Introduce complex variables and continuation before discussing zeros or functional equations.
 
 Keep a separate track for research reading. State the precise claim, identify the hypotheses, and work one small case before tying a manuscript to the course. Functional symmetry alone does not locate every zero. The main sequence should remain readable independently of any reported breakthrough.
