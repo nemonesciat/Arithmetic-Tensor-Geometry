@@ -110,3 +110,7 @@ One quadratic evaluation problem links the kernel, degree cutoff, determinant, e
 ## Reader draft 0.12
 
 Chapter openings use the examples and results in the course. Page 172 now finds the least degree for the original six points and counts independent cubic relations. The earlier spectrum aside is omitted. The opening puzzle, chapter pagination and exercise numbering are unchanged.
+
+## Reader draft 0.13
+
+Chapter 12 fixes an integer coefficient list in the collected monomial basis and bounds its maximum absolute entry. The pigeonhole proof is an existence argument. The exact six-point minimum has a separate proof on pages 188–190. A complete height-one enumeration and rational elimination on the first six columns give independent computational checks. The count of 81 is the number of free assignments, not a timing or arithmetic operation count.

@@ -30,11 +30,11 @@ root=Path(__file__).resolve().parents[1]
 chapter=root/'chapters/01-invariants.md'
 links=re.findall(r'!\[.+?\]\((.+?)\)',''.join(p.read_text(encoding='utf8') for p in chapter.parent.glob('*.md')))
 assert set(links)=={p.relative_to(chapter.parent).as_posix() for p in (chapter.parent/'figures').glob('*.svg')}
-assert len(set(links))==110
+assert len(set(links))==123
 for link in links:
     assert ET.parse(chapter.parent/link).getroot().tag.endswith('svg')
 assert (root/'First-Course.pdf').read_bytes().startswith(b'%PDF')
-print('Passed: 14,641 matrices, 441 rotations, chapter examples and 110 SVGs.')
+print('Passed: 14,641 matrices, 441 rotations, chapter examples and 123 SVGs.')
 assert measures(11,3,-3,11)==(260,130,0)
 assert 2*5*13==130<2*3*5*7
 a,b=(1,2,2,1),(1,-2,2,1)
@@ -343,3 +343,36 @@ assert exact_elimination(cubic)[0]==6 and len(cubic[0])-6==4
 assert all((x*x-y)*(x-3)==0 for x,y in six)
 assert (0**2-1)*(0-3)!=0
 print('Passed: cubic product and four independent relations.')
+
+# Chapter 12: compare a complete search with solving for the first six weights.
+from math import prod
+widths=[sum(map(abs,row)) for row in cubic]
+assert widths==[155,10,1,10,155,912]
+assert 216**10>221*10**21>218*10**21>prod(215*s+1 for s in widths)
+def vanishes(w):
+    return all(sum(a*b for a,b in zip(row,w))==0 for row in cubic)
+small=(0,0,2,-2,2,-1,-2,1,0,0)
+assert vanishes(small) and max(map(abs,small))==2
+assert [w for w in product((-1,0,1),repeat=10) if vanishes(w)]==[(0,)*10]
+# Reduce [quadratic block | cubic block] once, using exact rational arithmetic.
+reduced=[list(map(F,row)) for row in cubic]
+for j in range(6):
+    k=next(k for k in range(j,6) if reduced[k][j])
+    reduced[k],reduced[j]=reduced[j],reduced[k]
+    reduced[j]=[a/reduced[j][j] for a in reduced[j]]
+    for k in range(6):
+        if k!=j:reduced[k]=[a-reduced[k][j]*b for a,b in zip(reduced[k],reduced[j])]
+def bounded_solutions(bound):
+    for free in product(range(-bound,bound+1),repeat=4):
+        head=tuple(-sum(a*b for a,b in zip(row[6:],free)) for row in reduced)
+        if all(abs(a)<=bound and a.denominator==1 for a in head):
+            assert vanishes(head+free)
+            yield head+free
+assert list(bounded_solutions(1))==[(0,)*10]
+assert small in set(bounded_solutions(2))
+assert 3*0-2*2+4*1==0
+assert [w for w in product((-1,0,1),repeat=3) if 3*w[0]-2*w[1]+4*w[2]==0]==[(0,0,0)]
+assert all((x*x-y)*(y-x-1)==0 for x,y in five+[(3,4)])
+assert sum((36,18,12,9,6,4))==85
+assert 24+2*6-36==0
+print('Chapter 12 passed: 59,049 lists, 81 free assignments, exact height 2, row bounds and exercises.')
