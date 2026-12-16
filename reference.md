@@ -9,6 +9,7 @@
 | Algebraic number | 114 | A number satisfying a nonzero polynomial equation with rational coefficients. For example, √2 satisfies x² − 2 = 0. |
 | Aliasing | 313 | Different waves give the same samples. At integer positions, adding one turn per unit to a frequency leaves every sampled arrow unchanged. |
 | Antiderivative | 501 | A function whose derivative is the specified function. On an interval two such functions differ by a constant. |
+| Approximate identity | 614 | A family of kernels whose weighted averages approach the input function under specified conditions. |
 | Associates | 286 | Elements obtained from each other by multiplying by a unit. In the Gaussian integers, nonzero associates differ by quarter turns. |
 | Asymptotic rank | 96 | The limiting kth root of the rank of the kth tensor power. This rate need not be the rank of a single copy. |
 | Basis | 198 | Independent vectors that generate every allowed point. A vector space uses scalar coefficients. A lattice basis uses integers. |
@@ -32,6 +33,7 @@
 | Derivative | 480 | The finite limiting slope of secants as a nonzero step tends to zero. |
 | Determinant | 8 | A signed scale factor for volume. Its absolute value in two dimensions is the area spanned by the two columns. |
 | Differential equation | 543 | A rule relating an unknown function to one or more of its derivatives. |
+| Dirac delta | 613 | A unit mass concentrated at one point. Integrating a continuous function against it returns the value at that point. |
 | Discrete Fourier transform | 399 | The list of weighted sums obtained by turning each input through prescribed angles. The inverse recovers the original list. |
 | Eigenfunction | 586 | A nonzero function that an operator sends to a constant multiple of itself. |
 | Dot product | 25 | For real vectors, multiply matching coordinates and add. The answer detects alignment and determines projections. |
@@ -42,6 +44,7 @@
 | Euler factor | 354 | The contribution to an Euler product from a single prime. For ordinary zeta it sums the weights of all powers of that prime. |
 | Euler product | 358 | A series expressed as a limit of products indexed by primes. The proof uses unique factorization and a tail bound. |
 | Evaluation matrix | 162 | A table of values of candidate functions at specified points. Multiplying by a weight column evaluates their combination. |
+| Fejér kernel | 604 | A nonnegative wave sum of area one obtained by squaring the length of a sum of N consecutive waves and dividing by N. |
 | Fekete’s lemma | 91 | For a nonnegative subadditive sequence the average cost per copy approaches its greatest lower bound. |
 | Field | 164 | A number system allowing addition, subtraction, multiplication and division by any nonzero element. The choice affects allowed weights. |
 | Fixed vector | 328 | A vector left unchanged by a transformation. For a linear map T these form the kernel of T − I. |
@@ -99,7 +102,7 @@
 | Tangent space | 510 | At the rank-one matrix P, the space of velocities of differentiable rank-one paths through P. |
 | Tensor | 46 | In fixed bases, an array with one index for each factor. Under changes of basis its entries transform according to the corresponding linear rules. |
 | Tensor product | 353 | Combine lists by making every product of one entry from each. The new addresses record the separate choices. |
-| Tensor rank | 612 | The fewest simple tensors whose sum gives the target over the chosen field. A flattening gives a lower bound. |
+| Tensor rank | 632 | The fewest simple tensors whose sum gives the target over the chosen field. A flattening gives a lower bound. |
 | Theta series | 377 | A series weighting lattice points by powers of q with squared lengths as exponents. A coefficient counts points of a specified squared length. |
 | Trace | 64 | The sum of the diagonal entries of a square matrix. For a Gram matrix this totals the squared lengths of the vectors. |
 | Transcendental number | 136 | A number satisfying no nonzero polynomial equation with rational coefficients. Irrationality alone is insufficient. |

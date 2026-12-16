@@ -224,3 +224,9 @@ Midpoint sums on finite intervals check the transform at four widths and six fre
 Chapter 32 bounds both tails on the closed unit strip before taking limits. It derives periodicity by subtracting finite sums and unfolds only a finite number of pieces at a time. A second continuous profile has matching Fourier coefficients. Pointwise equality awaits the uniqueness argument.
 
 Regression checks compare sampled averages with the predicted coefficients for four Gaussian parameters, three spacings and nine signed modes. They also check the uniform bound, the seam and a phase reversal.
+
+## 0.45 · Can a wave find a point?
+
+Chapter 33 counts the diagonals of the wave outer product and proves concentration by a chord bound outside a fixed arc. The integral limit is proved for continuous periodic functions. The single-point and jump examples distinguish this convergence from evaluation on discontinuous functions. Absolute convergence of the Gaussian expansion is established independently in Chapter 32.
+
+Checks cover eight kernel orders, signed Fourier weights, the outside estimate, the half-height jump, the sufficient count for the narrowest illustrated fence and the three-wave error at 257 positions.

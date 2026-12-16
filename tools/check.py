@@ -31,11 +31,11 @@ chapter=root/'chapters/01-invariants.md'
 links=re.findall(r'!\[.+?\]\((.+?)\)',''.join(p.read_text(encoding='utf8') for p in chapter.parent.glob('*.md')))
 links+=re.findall(r'!\[.+?\]\(chapters/(.+?)\)',(root/'workshop.md').read_text(encoding='utf8'))
 assert set(links)=={p.relative_to(chapter.parent).as_posix() for p in (chapter.parent/'figures').glob('*.svg')}
-assert len(set(links))==383
+assert len(set(links))==393
 for link in links:
     assert ET.parse(chapter.parent/link).getroot().tag.endswith('svg')
 assert (root/'First-Course.pdf').read_bytes().startswith(b'%PDF')
-print('Passed: 14,641 matrices, 441 rotations, chapter examples and 383 SVGs.')
+print('Passed: 14,641 matrices, 441 rotations, chapter examples and 393 SVGs.')
 assert measures(11,3,-3,11)==(260,130,0)
 assert 2*5*13==130<2*3*5*7
 a,b=(1,2,2,1),(1,-2,2,1)
@@ -970,3 +970,25 @@ for t in (.5,1,2,4):
             assert abs(observed-expected)<1e-12
 assert abs(exp30(3j*pi31)+1)<1e-12
 print('Chapter 32 passed for seams, tails, a half-turn and 108 coefficient comparisons.')
+
+from math import ceil as ceil33, sqrt as sqrt33
+def wave33(u):
+    return exp30(2j*pi31*u)
+def kernel33(n,u):
+    return abs(sum(wave33(j*u) for j in range(n)))**2/n
+for n in (1,2,3,4,8,12,16,32):
+    samples=[kernel33(n,j/256) for j in range(256)]
+    assert samples[0]==n and abs(sum(samples)/256-1)<1e-12
+    for k in range(-n-1,n+2):
+        c=sum(w*wave33(-k*j/256) for j,w in enumerate(samples))/256
+        assert abs(c-max(0,1-abs(k)/n))<1e-12
+    for j in range(1,129):
+        assert samples[j]<=4/(n*abs(1-wave33(j/256))**2)+1e-12
+    assert abs(sum(kernel33(n,(j+.5)/256) for j in range(128))/256-.5)<1e-12
+assert ceil33(400/(2-sqrt33(3)))==1493
+bound33=2*real31(-4*pi31)/(1-real31(-5*pi31))
+assert bound33<.000007
+for j in range(257):
+    x=j/256
+    assert abs(stack32(1,1,x,12)-1-2*real31(-pi31)*wave33(x).real)<=bound33+1e-14
+print('Chapter 33 passed for Fejér weights, area, concentration, jumps and Gaussian reconstruction.')
