@@ -122,3 +122,7 @@ Pages 195–211 use the integer kernel of x + 2y − 5z to illustrate bases and 
 ## Reader draft 0.15
 
 Chapter 14 uses the planar Blichfeldt proof on page 206. The strict threshold applies without a closedness assumption. Page 218 adds equality for closed bounded regions. The argument for prime sums of two squares uses only polygons. The octagon has area 56 and squared radii bounded by 20. Scaling multiplies both by p/13. Wilson’s theorem supplies the required root of minus one without assuming a two-square representation. The exact checks include signed lattice witnesses in the scaled octagon for primes congruent to 1 modulo 4 through 1000. The argument for all primes is on pages 221–226.
+
+## Reader draft 0.16
+
+Pages 230–235 give a direct walk for 13, then two proofs for the congruence lattice. The area argument uses containment and the inverse of an integer determinant-one matrix. The address argument checks the two numerators separately. Pages 236–241 distinguish same-area lattices, normalized rotations and integer quarter turns. The count of eight applies to ordered, signed pairs for odd primes congruent to one modulo four. Pages 242–245 lead from matrix composition to the Gaussian norm. Regression checks test both roots, all eight shortest arrows, recovery of destinations and multiplication.

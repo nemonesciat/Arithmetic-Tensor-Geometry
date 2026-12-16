@@ -30,11 +30,11 @@ root=Path(__file__).resolve().parents[1]
 chapter=root/'chapters/01-invariants.md'
 links=re.findall(r'!\[.+?\]\((.+?)\)',''.join(p.read_text(encoding='utf8') for p in chapter.parent.glob('*.md')))
 assert set(links)=={p.relative_to(chapter.parent).as_posix() for p in (chapter.parent/'figures').glob('*.svg')}
-assert len(set(links))==149
+assert len(set(links))==161
 for link in links:
     assert ET.parse(chapter.parent/link).getroot().tag.endswith('svg')
 assert (root/'First-Course.pdf').read_bytes().startswith(b'%PDF')
-print('Passed: 14,641 matrices, 441 rotations, chapter examples and 149 SVGs.')
+print('Passed: 14,641 matrices, 441 rotations, chapter examples and 161 SVGs.')
 assert measures(11,3,-3,11)==(260,130,0)
 assert 2*5*13==130<2*3*5*7
 a,b=(1,2,2,1),(1,-2,2,1)
@@ -421,3 +421,44 @@ for p in primes14:
         for x,y in pairs:
             if (x-r*y)%p==0:assert (-y-r*x)%p==0
 print('Chapter 14 passed: midpoint grid, octagon, inverse pairs and all',len(primes14),'primes through 1000.')
+
+# Chapter 15: basis changes, projections and the two signs of a root.
+def turn15(w):
+    a,b=w
+    return (-b,a)
+def multiply15(z,w):
+    a,b=z
+    x,y=w
+    return (a*x-b*y,b*x+a*y)
+def norm15(z):
+    a,b=z
+    return a*a+b*b
+assert multiply15((2,3),(2,-3))==(13,0)
+assert multiply15((2,3),(1,-1))==(5,1)
+assert multiply15((2,3),(2,-1))==(7,4)
+assert multiply15((2,3),(-1,2))==(-8,1)
+assert multiply15((1,2),(2,3))==(-4,7)
+assert multiply15((1,2),(2,-3))==(8,1)
+assert multiply15((1,2),(4,1))==(2,9)
+assert multiply15((1,2),(4,-1))==(6,7)
+assert (-52)*60%65==0 and -52%65 and 60%65
+for a,b,c,d in product(range(-4,5),repeat=4):
+    assert norm15(multiply15((a,b),(c,d)))==norm15((a,b))*norm15((c,d))
+split15=[p for p in primes14 if p%4==1]
+for p in split15:
+    r=factorial((p-1)//2)%p
+    points={(x,t*isqrt(p-x*x)) for x in range(-isqrt(p),isqrt(p)+1)
+            for t in [-1,1] if isqrt(p-x*x)**2==p-x*x}
+    assert len(points)==8
+    for root in [r,-r]:
+        group={w for w in points if (w[0]-root*w[1])%p==0}
+        assert len(group)==4 and set(map(turn15,group))==group
+        for x,y in group:
+            U=((x-root*y)//p,(-y-root*x)//p)
+            assert U[0]*x-U[1]*y==1
+            for k,Y in product(range(-2,3),repeat=2):
+                X=p*k+root*Y
+                m,rm=divmod(x*X+y*Y,p)
+                n,rn=divmod(-y*X+x*Y,p)
+                assert rm==rn==0 and multiply15((x,y),(m,n))==(X,Y)
+print('Chapter 15 passed: both roots for',len(split15),'primes, exact projections, matrix products and exercises.')
