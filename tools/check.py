@@ -31,11 +31,11 @@ chapter=root/'chapters/01-invariants.md'
 links=re.findall(r'!\[.+?\]\((.+?)\)',''.join(p.read_text(encoding='utf8') for p in chapter.parent.glob('*.md')))
 links+=re.findall(r'!\[.+?\]\(chapters/(.+?)\)',(root/'workshop.md').read_text(encoding='utf8'))
 assert set(links)=={p.relative_to(chapter.parent).as_posix() for p in (chapter.parent/'figures').glob('*.svg')}
-assert len(set(links))==340
+assert len(set(links))==353
 for link in links:
     assert ET.parse(chapter.parent/link).getroot().tag.endswith('svg')
 assert (root/'First-Course.pdf').read_bytes().startswith(b'%PDF')
-print('Passed: 14,641 matrices, 441 rotations, chapter examples and 340 SVGs.')
+print('Passed: 14,641 matrices, 441 rotations, chapter examples and 353 SVGs.')
 assert measures(11,3,-3,11)==(260,130,0)
 assert 2*5*13==130<2*3*5*7
 a,b=(1,2,2,1),(1,-2,2,1)
@@ -879,3 +879,32 @@ simple28={tuple(u[i]*v[j]*w[k] for i,j,k in product(range(2),repeat=3)) for u,v,
 target28=tuple(int(sum(idx)==1) for idx in product(range(2),repeat=3))
 assert len(simple28)==28 and all(tuple(a^b for a,b in zip(target28,q)) not in simple28 for q in simple28)
 print('Chapter 28 passed for dual products, binary rank, tangent paths and error bounds.')
+
+# Chapter 29. Rational arcs, two passes, the octagon and tensor blocks.
+def mixer29(a,b):
+    return a+b,a-b
+def rival29(a,b):
+    u,v=mixer29(a,b)
+    return abs(a)+abs(b)+(abs(u)+abs(v))/sqrt25(2)
+for a,b in product(range(-8,9),repeat=2):
+    u,v=mixer29(a,b)
+    assert mixer29(u,v)==(2*a,2*b)
+    assert u*u+v*v==2*(a*a+b*b)
+    assert abs(rival29(u,v)-sqrt25(2)*rival29(a,b))<1e-12
+    if b:
+        s=Q24(a,b)
+        x,y=(1-s*s)/(1+s*s),2*s/(1+s*s)
+        assert x*x+y*y==1 and x*(-y)+y*x==0
+        if x!=-1:assert y/(1+x)==s
+assert abs(rival29(1,0)-rival29(.6,.8))>.1
+from collections import Counter as Counter29
+from math import prod as prod29
+for z in [(1,2),(-2,0,3),(1,2,3,4)]:
+    for n in range(1,7):
+        freq=Counter29(prod29(v) for v in product(z,repeat=n))
+        assert len(freq)<=(n+1)**len(z)
+        prices=[a*a*k for a,k in freq.items()]
+        assert sum(prices)==sum(a*a for a in z)**n
+        assert max(prices)<=sum(prices)<=len(freq)*max(prices)
+assert Counter29(prod29(v) for v in product((1,2),repeat=4))[4]==6
+print('Chapter 29 passed for rational motion, mixer gain, the rival norm and tensor counts.')

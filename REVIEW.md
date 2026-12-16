@@ -200,3 +200,7 @@ The proof uses nested closed intervals and completeness to obtain extrema before
 ## 0.39 — Products, tensor products and infinitesimal change
 
 The real product rule is derived by controlling the mixed increment. The tangent calculation at a nonzero rank-one matrix checks necessity and constructs every allowable velocity. Formal differentiation over F₂ distinguishes polynomial formulas from their evaluation tables. The slice proof of rank three works in both fields. The approximation by two terms uses the real topology. The tests also exhaust the binary simple tensors and verify exact squared errors.
+
+## 0.40 — What forces the quadratic exponent?
+
+Sources [21] and [22] identify the finite-list formulation of Aubrun and Nechita, Theorem 1.1, and Chmieliński, Corollary 2.3. Pages 538–541 give a direct proof of the calibrated case using sign pairing, monotone counts of ones and polynomially many blocks. The general classification remains attributed to the published paper. The octagon tests the mixing hypothesis alone. No claim of historical priority, minimal axioms or a classification of network cost is made. The circle equation is proved unique for specified initial data when a solution exists. Construction is deferred.

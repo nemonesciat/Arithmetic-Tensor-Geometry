@@ -86,9 +86,13 @@ Recover the product rule and the tangent space at a rank-one matrix. Separate th
 
 [Tensor composition and a pair of lamps](notes/quadratic-exponent.md) connects the classification of Aubrun and Nechita to page 459. Distinguish the published classification, its two-pass application, and the separate orthogonality result recorded by Chmieliński. The note makes no priority claim.
 
-### 29–30 · From rotation to integration
+### 29 · What forces the quadratic exponent? (pages 525–546)
 
-Develop product rules, the derivative of a tensor product, exponential and rotation laws, and justified integration techniques.
+Distinguish ordinary perpendicularity from a calibration using only addition and subtraction. Cite the general classification, then derive its calibrated case by grouping repeated tensor entries. End with uniqueness for the quarter-turn equation.
+
+### 30 · Build a rotating wave
+
+Construct the motion, prove the exponential and rotation laws, and justify the integration techniques before using them in transform calculations.
 
 ## Part VIII · Fourier duality and summation
 
