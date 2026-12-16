@@ -114,4 +114,4 @@ The finite rectangles factor first. Their totals converge because both line sums
 
 ### Bring the methods together
 
-On page 463 you will build a table that detects a rule about three numbers. Find a short recipe for it, prove the price is optimal, and see what changes when the rule changes.
+On page 479 you will build a table that detects a rule about three numbers. Find a short recipe for it, prove the price is optimal, and see what changes when the rule changes.

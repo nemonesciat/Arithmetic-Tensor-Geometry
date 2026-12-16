@@ -64,7 +64,15 @@ Begin with averages and areas for a straight line. Separate the sum of heights f
 
 Compare rectangles on the line with tiles on the square and rings on the disk. Derive the normalized area and distinguish it from the sum of the samples.
 
-### 26 · A wave on the whole line
+### Interlude III · When functions become vectors (pages 457–472)
+
+Separate existence from necessity. Test a competing norm, prove a least-squares characterization, and recover the Gaussian from rotation and separation.
+
+### 26 · Can we recover the height from the area?
+
+Recover continuous heights from local averages, then study the lost constant and the derivative of a tensor product.
+
+### A wave on the whole line
 
 Use decreasing rectangles on each tail, then develop the derivative and exponential rules before relying on them in transform calculations. Distinguish Fourier coefficients on a ring from the transform on the whole line.
 

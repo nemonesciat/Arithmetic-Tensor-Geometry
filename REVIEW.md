@@ -184,3 +184,7 @@ Pages 2–3 list all 24 chapters. Checked chapter destinations, the guide link, 
 ## 0.32 — How much area lies under the Gaussian?
 
 The argument assumes continuous real powers and ordinary disk area. It bounds each tail separately, squares the finite area by box sums, controls the grid error at circular boundaries and squeezes between two disks. The unit-area exponential gives a definition of e checked by compounding. A counterexample separates area from the sum of the samples. The Gaussian Fourier transform remains for later development.
+
+## 0.34 — When functions become vectors
+
+Subdivision permits many costs. The specified two-channel mixer selects the quadratic power within the stated family. Shared positive encoding then determines the width factor. Integral comparisons conjugate the first argument. The point spike and ramp sequence distinguish positive definiteness from completeness. The Gaussian argument assumes a positive continuous decaying profile normalized at zero and separates the choice of width from the choice of family.

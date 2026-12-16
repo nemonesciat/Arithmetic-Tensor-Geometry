@@ -31,11 +31,11 @@ chapter=root/'chapters/01-invariants.md'
 links=re.findall(r'!\[.+?\]\((.+?)\)',''.join(p.read_text(encoding='utf8') for p in chapter.parent.glob('*.md')))
 links+=re.findall(r'!\[.+?\]\(chapters/(.+?)\)',(root/'workshop.md').read_text(encoding='utf8'))
 assert set(links)=={p.relative_to(chapter.parent).as_posix() for p in (chapter.parent/'figures').glob('*.svg')}
-assert len(set(links))==296
+assert len(set(links))==306
 for link in links:
     assert ET.parse(chapter.parent/link).getroot().tag.endswith('svg')
 assert (root/'First-Course.pdf').read_bytes().startswith(b'%PDF')
-print('Passed: 14,641 matrices, 441 rotations, chapter examples and 296 SVGs.')
+print('Passed: 14,641 matrices, 441 rotations, chapter examples and 306 SVGs.')
 assert measures(11,3,-3,11)==(260,130,0)
 assert 2*5*13==130<2*3*5*7
 a,b=(1,2,2,1),(1,-2,2,1)
@@ -800,3 +800,17 @@ for a in (log25(2),1,pi25,2*pi25):
         area=2*h*sum(exp25(-a*((i+.5)*h)**2) for i in range(2000*R))
         assert pi25*(1-exp25(-a*R*R))/a-1e-6<=area**2<=pi25*(1-exp25(-2*a*R*R))/a+1e-6
 print('Chapter 25 passed for tail budgets, product boxes and disk bounds.')
+
+# Interlude III. Subdivision, normalized mixing, residuals and minors.
+for p,total in [(1,Q24(7,2)),(2,13),(4,196)]:
+    assert (2**p+3*4**p)*Q24(1,4)==total
+    assert (abs(2*(1/sqrt25(2))**p-1)<1e-12)==(p==2)
+for a in range(-10,11):
+    for b in range(-10,11):
+        assert (a+b)**2+(a-b)**2==2*(a*a+b*b)
+    c=Q24(a,7)
+    assert Q24(1,3)-c+c*c==Q24(1,12)+(Q24(1,2)-c)**2
+    assert abs(sum(abs(2+(1-c)*exp27(1j*tau23*j/5)+exp27(-1j*tau23*j/5))**2 for j in range(5))/5-(5+(1-c)**2))<1e-10
+assert Q24(1,3)-Q24(1,2)**2==Q24(1,12)
+assert Q24(1,4)*Q24(1,8)==Q24(1,32) and Q24(1,4)**16!=Q24(1,8)**9
+print('Interlude III passed for widths, mixing, least squares and profile tests.')
