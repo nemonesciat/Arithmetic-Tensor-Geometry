@@ -2,7 +2,7 @@
 
 *A First Course in Arithmetic Tensor Geometry*
 
-**Reader draft 0.28** · [Read the PDF](First-Course.pdf) · [Prerequisite map](prerequisites.md) · [Glossary and notation](reference.md) · [Part guides](part-guides.md) · [Study guide](study-guide.md) · [Workshop I](workshop.md)
+**Reader draft 0.29** · [Read the PDF](First-Course.pdf) · [Prerequisite map](prerequisites.md) · [Glossary and notation](reference.md) · [Part guides](part-guides.md) · [Study guide](study-guide.md) · [Workshop I](workshop.md)
 
 Can a measurement miss the difference between two shapes and still tell us which primes matter? We start with a hinged square, find an exact answer for two arrows, and rotate the layers of a small tensor.
 

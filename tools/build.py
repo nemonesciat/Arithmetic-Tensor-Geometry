@@ -1700,7 +1700,7 @@ def txt(x,y,s,f='R',z=13,k=ink,center=False):
 def bg(k):
     c.setFillColor(k);c.rect(0,0,540,740,fill=1,stroke=0)
 bg(ink)
-txt(46,43,'INDEPENDENT STUDY EDITION     /     READER DRAFT     0.28','H',11,mint)
+txt(46,43,'INDEPENDENT STUDY EDITION     /     READER DRAFT     0.29','H',11,mint)
 txt(43,103,'What Survives','B',43,cream)
 txt(43,155,'Transformation?','B',43,cream)
 txt(46,191,'A First Course in Arithmetic Tensor Geometry','H',18,gold)
@@ -1738,18 +1738,17 @@ for first,title in sections:
     if first not in interludes:chapter_number+=1
     tag=interludes.get(first,'%02d'%chapter_number)
     rows[part_of(first)].append((first,tag,title))
-def entry(y,label,page,dest,name_dest=None):
+def entry(y,label,page,dest):
     txt(85,y,label,'B',14,cream)
     num=str(page)
     txt(491-pm.stringWidth(num,'H',12),y,num,'H',12,gold)
-    c.linkRect('',str(name_dest or dest),(43,740-y-6,438,740-y+15),thickness=0)
-    c.linkRect('',str(dest),(440,740-y-6,498,740-y+15),thickness=0)
+    c.linkRect('',str(dest),(43,740-y-6,498,740-y+15),thickness=0)
 txt(47,392,'CONTENTS','H',11,mint)
 txt(465,392,'PAGE','H',10,mint)
 for i,title in enumerate(part_titles):
     y=421+i*28
     txt(47,y,numerals[i],'H',12,mint)
-    entry(y,title,part_starts[i],part_starts[i],guide_map+i)
+    entry(y,title,part_starts[i],part_starts[i])
 def reference_rows(t):
     records=[]
     for line in t.splitlines():
@@ -1875,7 +1874,7 @@ for n,(heading,page) in enumerate(pages,2):
     if main:
         i=part_of(n)
         if n in part_starts:
-            c.addOutlineEntry('Part '+numerals[i]+'   '+part_titles[i],str(guide_map+i),level=0,closed=True)
+            c.addOutlineEntry('Part '+numerals[i]+'   '+part_titles[i],str(n),level=0,closed=True)
         if n in dict(sections) or n==guide_start:
             c.addOutlineEntry('Study guide' if n==guide_start else heading,str(n),level=1,closed=True)
         c.addOutlineEntry(title,'p'+str(n),level=2)
