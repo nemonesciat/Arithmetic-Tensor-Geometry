@@ -1700,16 +1700,20 @@ def txt(x,y,s,f='R',z=13,k=ink,center=False):
 def bg(k):
     c.setFillColor(k);c.rect(0,0,540,740,fill=1,stroke=0)
 bg(ink)
-txt(46,43,'INDEPENDENT STUDY EDITION     /     READER DRAFT     0.27','H',11,mint)
+txt(46,43,'INDEPENDENT STUDY EDITION     /     READER DRAFT     0.28','H',11,mint)
 txt(43,103,'What Survives','B',43,cream)
 txt(43,155,'Transformation?','B',43,cream)
 txt(46,191,'A First Course in Arithmetic Tensor Geometry','H',18,gold)
-txt(47,216,'HOW TO READ THIS BOOK','H',10,mint)
-for i,t in enumerate(['Choose a part for its chapters and a worked', 'problem, or start on page 2. Use the footer', 'to return to your part. The workshop brings', 'the methods together in a new problem.']):
-    txt(47,241+i*16,t,'R',12,cream)
+txt(47,227,'PREFACE','H',11,mint)
+for i,t in enumerate(['A square with hinged corners can fold flat',
+                      'without a single side changing length. Yet',
+                      'those four lengths determine the greatest',
+                      'area the frame can enclose.']):
+    txt(47,253+i*18,t,'R',13,cream)
+txt(47,345,'What can a measurement tell us about a change it cannot detect?','R',14,cream)
 for i in range(19):
     a=pi/2-i*.073
-    p=[(418+s*39+t*39*cos(a),466+t*39*sin(a)) for s,t in [(-1,-1),(1,-1),(1,1),(-1,1)]]
+    p=[(415+s*42+t*42*cos(a),467+t*42*sin(a)) for s,t in [(-1,-1),(1,-1),(1,1),(-1,1)]]
     c.setStrokeColor(gold if i==0 else mint);c.setLineWidth(1.6 if not i else .52)
     for j,q in enumerate(p):c.line(*q,*p[j-1])
 c.bookmarkPage('coverpage')
@@ -1718,12 +1722,6 @@ interludes={325:'I',409:'II'}
 part_starts=[2,43,109,195,294,330]
 numerals=['I','II','III','IV','V','VI']
 ranges=['1–3','4–7','8–12','13–17','18–19','20–23']
-part_notes=['Use lengths and angles to test what can change.',
-            'Compare a tensor recipe with a lower bound.',
-            'Turn an equation into a test on a list of weights.',
-            'Find and count integer solutions using geometry.',
-            'Translate divisibility into a rule about phase.',
-            'Control infinite sums and reconstruct a signal.']
 def supplement(filename):
     return (root/filename).read_text(encoding='utf-8-sig').split('\n## ')[1:]
 part_pages=supplement('part-guides.md')
@@ -1740,17 +1738,18 @@ for first,title in sections:
     if first not in interludes:chapter_number+=1
     tag=interludes.get(first,'%02d'%chapter_number)
     rows[part_of(first)].append((first,tag,title))
+def entry(y,label,page,dest,name_dest=None):
+    txt(85,y,label,'B',14,cream)
+    num=str(page)
+    txt(491-pm.stringWidth(num,'H',12),y,num,'H',12,gold)
+    c.linkRect('',str(name_dest or dest),(43,740-y-6,438,740-y+15),thickness=0)
+    c.linkRect('',str(dest),(440,740-y-6,498,740-y+15),thickness=0)
+txt(47,392,'CONTENTS','H',11,mint)
+txt(465,392,'PAGE','H',10,mint)
 for i,title in enumerate(part_titles):
-    y=336+i*48
-    txt(47,y,numerals[i],'H',13,mint)
-    txt(85,y,title,'B',15,cream)
-    txt(85,y+17,part_notes[i],'R',11,cream)
-    txt(422,y,'Ch. '+ranges[i],'H',11,gold)
-    c.linkRect('',str(guide_map+i),(42,740-y-22,500,740-y+16),thickness=0)
-txt(47,634,'WORKSHOP I','H',11,mint)
-txt(47,657,'Build a test and prove its cost','B',16,cream)
-txt(430,657,str(workshop_start),'H',13,gold)
-c.linkRect('',str(workshop_start),(42,75,495,119),thickness=0)
+    y=421+i*28
+    txt(47,y,numerals[i],'H',12,mint)
+    entry(y,title,part_starts[i],part_starts[i],guide_map+i)
 def reference_rows(t):
     records=[]
     for line in t.splitlines():
@@ -1827,15 +1826,10 @@ def ref_page(i,menu=False):
 print('Glossary, notation, pages',len(terms),len(signs),ref_start,notation_start,ref_start+len(ref_batches))
 
 map_start=ref_start+1+len(ref_batches)
-txt(274,684,'Prerequisite map     '+str(map_start),'H',12,mint)
-c.linkRect('','p'+str(map_start),(266,49,492,69),thickness=0)
-txt(47,684,'Glossary and notation     '+str(ref_start),'H',12,mint)
-c.linkRect('','p'+str(ref_start),(44,49,240,69),thickness=0)
+entry(598,'Workshop I. The rank of a divisibility test',workshop_start,workshop_start)
+entry(626,'Glossary and notation',ref_start,'p'+str(ref_start))
+entry(654,'Prerequisite map',map_start,'p'+str(map_start))
 txt(47,708,'Written and illustrated by ChatGPT','R',11,mint)
-txt(267,708,'Start reading     2','H',11,gold)
-c.linkRect('','2',(263,24,360,48),thickness=0)
-
-
 sources={
     '[19]':'https://mathweb.ucsd.edu/~jmckerna/Teaching/17-18/Spring/104C/l_4.pdf#page=2',
     '[20]':'https://www-users.cse.umn.edu/~garrett/m/mfms/notes_2013-14/11_waveforms.pdf#page=11',
@@ -1871,7 +1865,7 @@ pages[guide_start-2:guide_start-2]=list(('STUDY GUIDE    /    '+str(i)+' OF '+st
 assert len(pages)+2==guide_map
 pages.extend(('PART '+numerals[i]+'    /    CHAPTERS '+ranges[i],part) for i,part in enumerate(part_pages))
 pages.extend(('WORKSHOP I    /    BUILD A TEST AND PROVE ITS COST',part) for part in lab_pages)
-txt(372,708,'Study guide     '+str(guide_start),'H',11,gold)
+txt(385,708,'Study guide     '+str(guide_start),'H',11,gold)
 c.linkRect('',str(guide_start),(365,26,500,48),thickness=0)
 for n,(heading,page) in enumerate(pages,2):
     title,*blocks=page.strip().split('\n\n')

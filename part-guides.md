@@ -1,6 +1,6 @@
 # A guide to the six parts
 
-## Measure what survives
+## Geometry and invariance
 
 Draw a shape and change it. Which measurements tell the two drawings apart? Select a chapter below to begin.
 
@@ -22,7 +22,7 @@ The area is 24. Reflect the whole drawing in the line through the first arrow. A
 
 Before using a measurement to rule out a construction, find two objects it cannot tell apart. That habit will matter when rank becomes our measurement.
 
-## Bound the cost of a construction
+## Tensors, rank and computational cost
 
 A recipe shows that a price is achievable. A lower bound explains why every recipe must pay at least a certain amount. Learn to recognize which kind of evidence you have.
 
@@ -40,7 +40,7 @@ The machine can make (2, 3, 5) with 2u + 3v. In fact it can make every column sa
 
 The single row (1, 1, −1) detects the obstruction by a dot product. Suppose the columns came from observations and nobody told us the row. How could we discover it?
 
-## Detect an arithmetic relation
+## Polynomial relations and approximation
 
 Turn a possible equation into a list of unknown weights. Keep track of the allowed coefficients, how large they are, and what your test points can actually establish.
 
@@ -58,7 +58,7 @@ But add x(x − 1)(x − 2) to the rule. The three observed values stay fixed. A
 
 The constant, linear and quadratic coefficients gave us a point in three dimensions. Insisting that they be integers turns the search for small coefficients into a geometric search among dots.
 
-## Count with a lattice
+## The geometry of numbers
 
 Use a cell to measure density, find a short arrow and eventually count the points on a circle. The hard step is often deciding how many descriptions of a point you have counted.
 
@@ -76,7 +76,7 @@ The circle of squared radius 10 has eight dots, since the only squares adding to
 
 One fractional reading ruled out membership. Turn that fraction into a rotation. Which dots return the hand to its starting position? For a review of the first four parts, visit page 290.
 
-## Use waves to select dots
+## Dual lattices and waves
 
 A dot product supplies a turn count. A collection of turns can keep exactly the points you want. Here you will learn to design a test by deciding first which points must pass.
 
@@ -96,7 +96,7 @@ The average is 1 for the desired dots and 0 for every other integer dot. The fre
 
 Try multiplying the filter by weights before adding. For a finite picture the order is ours to choose. With infinitely many dots we will need a reason why our rearrangement is safe.
 
-## Recover information from sums
+## Infinite series and Fourier analysis
 
 A total can hide individual terms. Learn when changing the weights lets us recover them, and which changes of order preserve a sum.
 

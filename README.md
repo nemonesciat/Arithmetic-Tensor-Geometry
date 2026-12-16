@@ -2,7 +2,7 @@
 
 *A First Course in Arithmetic Tensor Geometry*
 
-**Reader draft 0.27** · [Read the PDF](First-Course.pdf) · [Prerequisite map](prerequisites.md) · [Glossary and notation](reference.md) · [Part guides](part-guides.md) · [Study guide](study-guide.md) · [Workshop I](workshop.md)
+**Reader draft 0.28** · [Read the PDF](First-Course.pdf) · [Prerequisite map](prerequisites.md) · [Glossary and notation](reference.md) · [Part guides](part-guides.md) · [Study guide](study-guide.md) · [Workshop I](workshop.md)
 
 Can a measurement miss the difference between two shapes and still tell us which primes matter? We start with a hinged square, find an exact answer for two arrows, and rotate the layers of a small tensor.
 
@@ -18,26 +18,26 @@ Written and illustrated by ChatGPT.
 
 ## Six parts, six skills
 
-### Part I · Measure what survives
+### Part I · Geometry and invariance
 
-Start with a shape you can draw. Change it, decide what stayed fixed, and ask whether your measurements could distinguish the two drawings. [Worked example](part-guides.md#measure-what-survives)
+Start with a shape you can draw. Change it, decide what stayed fixed, and ask whether your measurements could distinguish the two drawings. [Worked example](part-guides.md#geometry-and-invariance)
 
 - [1. What does geometry preserve?](chapters/01-invariants.md) Pages 2–12. Signed area, a sharp bound, reduction modulo primes and a three-index array.
 - [2. Vectors and rotations](chapters/02-vectors.md) Pages 13–21. Inner products, cancellation, rotations of different indices and the distinction between real and integer coordinates.
 - [3. Orthogonality and cancellation](chapters/03-orthogonality.md) Pages 22–42. Polarization, projections, the real Jordan–von Neumann theorem, Fourier samples and three-way dependence.
 
-### Part II · Bound the cost of a construction
+### Part II · Tensors, rank and computational cost
 
-A recipe shows that a price is achievable. A lower bound explains why every recipe must pay at least a certain amount. Learn to recognize which kind of evidence you have. [Worked example](part-guides.md#bound-the-cost-of-a-construction)
+A recipe shows that a price is achievable. A lower bound explains why every recipe must pay at least a certain amount. Learn to recognize which kind of evidence you have. [Worked example](part-guides.md#tensors-rank-and-computational-cost)
 
 - [4. What does a shared index cost?](chapters/04-shared-indices.md) Pages 43–60. Diagonal tensors, independent copies, flattenings, contractions, local maps and a sharp two-bit example.
 - [5. Gram matrices and volume](chapters/05-gram.md) Pages 61–68. Trace, determinant, rank, Hadamard’s inequality and the loss of positivity modulo a prime.
 - [6. The cost of many copies](chapters/06-many-copies.md) Pages 69–85. An exact three-site construction using progression-free sets, and a proof that the 3, 4, 5 triangle has limiting price 6.
 - [7. The mathematics of optimality](chapters/07-optimality.md) Pages 86–108. Fekete’s lemma, rank and subrank, Strassen’s seven products, and a proof relating asymptotic rank to the matrix multiplication exponent. The numerical value 9/4 is an external input.
 
-### Part III · Detect an arithmetic relation
+### Part III · Polynomial relations and approximation
 
-Turn a possible equation into a list of unknown weights. Keep track of the allowed coefficients, how large they are, and what your test points can actually establish. [Worked example](part-guides.md#detect-an-arithmetic-relation)
+Turn a possible equation into a list of unknown weights. Keep track of the allowed coefficients, how large they are, and what your test points can actually establish. [Worked example](part-guides.md#polynomial-relations-and-approximation)
 
 - [8. From equations to tensor powers](chapters/08-equations.md) Pages 109-124. Rational weights, polynomial relations, symmetric tensors, interpolation and prime divisors of a Vandermonde determinant.
 - [9. How close is too close?](chapters/09-approximation.md) Pages 125-139. A proof of transcendence using integer tensor powers, the triangle inequality and factorials.
@@ -45,9 +45,9 @@ Turn a possible equation into a list of unknown weights. Keep track of the allow
 - [11. What can a table of points reveal?](chapters/11-evaluation.md) Pages 158-176. Recover a quadratic from point samples, compute the moving determinant and distinguish its gradient from a Jacobian area factor.
 - [12. How small can the weights be?](chapters/12-small-weights.md) Pages 177-194. Siegel’s lemma by counting, a search using free variables, and a proof of the minimum coefficient height for the six-point example.
 
-### Part IV · Count with a lattice
+### Part IV · The geometry of numbers
 
-Use a cell to measure density, find a short arrow and eventually count the points on a circle. The hard step is often deciding how many descriptions of a point you have counted. [Worked example](part-guides.md#count-with-a-lattice)
+Use a cell to measure density, find a short arrow and eventually count the points on a circle. The hard step is often deciding how many descriptions of a point you have counted. [Worked example](part-guides.md#the-geometry-of-numbers)
 
 - [13. Lattices and fundamental regions](chapters/13-lattices.md) Pages 195-211. Lattice bases, covolume, projection and a planar proof of Blichfeldt’s lemma.
 - [14. Minkowski’s convex body theorem](chapters/14-minkowski.md) Pages 212–229. The midpoint proof, the sharp threshold and a proof of Fermat’s two-square theorem for primes using a cut-corner square.
@@ -55,16 +55,16 @@ Use a cell to measure density, find a short arrow and eventually count the point
 - [16. Division on a square grid](chapters/16-division.md) Pages 249–269. Nearest-point division, the Euclidean algorithm, Bézout’s identity, the prime lattice and unique factorization.
 - [17. Counting sums of two squares](chapters/17-two-squares.md) Pages 270–289. The full two-square theorem, the representation count by Gaussian factors and ordinary divisors, and the first Gaussian zeta coefficients.
 
-### Part V · Use waves to select dots
+### Part V · Dual lattices and waves
 
-A dot product supplies a turn count. A collection of turns can keep exactly the points you want. Here you will learn to design a test by deciding first which points must pass. [Worked example](part-guides.md#use-waves-to-select-dots)
+A dot product supplies a turn count. A collection of turns can keep exactly the points you want. Here you will learn to design a test by deciding first which points must pass. [Worked example](part-guides.md#dual-lattices-and-waves)
 
 - [18. Which arrows read whole numbers?](chapters/18-duality.md) Pages 294–307. From a pair of moves to dual bases, reciprocal cell areas and rotations. The study guide on pages 290–293 provides a review before this chapter.
 - [19. How can a wave recognize a lattice?](chapters/19-waves.md) Pages 308–324. Sampling, aliasing and rotation give an exact divisibility test. Includes a worked lattice count and five exercises.
 
-### Part VI · Recover information from sums
+### Part VI · Infinite series and Fourier analysis
 
-A total can hide individual terms. Learn when changing the weights lets us recover them, and which changes of order preserve a sum. [Worked example](part-guides.md#recover-information-from-sums)
+A total can hide individual terms. Learn when changing the weights lets us recover them, and which changes of order preserve a sum. [Worked example](part-guides.md#infinite-series-and-fourier-analysis)
 
 - [Interlude I. Why symmetry forces cancellation](chapters/19z-interlude.md) Pages 325–329. Fixed vectors, determinants, approximate symmetry and a divergent list.
 - [20. How much weight lies on each circle?](chapters/20-zeta.md) Pages 330–347. Convergence of the ordinary and Gaussian zeta series for real exponents, with explicit error bounds.
