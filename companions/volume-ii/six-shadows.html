@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Six shadows of a plane · What Survives Transformation?</title>
+<style>
+:root{--ink:#142f42;--teal:#006b68;--red:#a33d24;--line:#baced0;--paper:#fffcf4;--mint:#72e1bf}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 system-ui,sans-serif}
+header{background:var(--ink);color:var(--paper);border-bottom:4px solid var(--mint)}
+.wrap,main{max-width:1120px;margin:auto;padding:24px clamp(15px,3vw,34px)}
+.wrap,.row{display:flex;gap:12px;justify-content:space-between;align-items:center;flex-wrap:wrap}
+h1,h2,p{margin:0}h1,h2,.eq{font-family:Georgia,serif}
+h1{font-size:clamp(29px,4vw,43px);line-height:1.15;margin-top:8px}
+h2{font-size:23px;line-height:1.25}
+.k{font:bold 12px/1.5 system-ui;letter-spacing:.095em;color:var(--teal);text-transform:uppercase}
+header .k{color:var(--mint)}header .ref{font-size:14px;color:#fdd494}
+button,input{font:inherit;color:inherit}button{cursor:pointer;background:transparent;border:1px solid #809796;border-radius:6px;padding:9px 13px;font-weight:600}
+button:hover{background:#e1f2ec}button:focus-visible,input:focus-visible{outline:3px solid #bb510d;outline-offset:3px}
+.primary{background:var(--teal);color:white;border-color:var(--teal)}.primary:hover{background:#104f50}
+.intro{font:19px/1.5 Georgia,serif;max-width:830px}
+.layout{display:grid;grid-template-columns:minmax(255px,29%) 1fr;gap:28px;margin:24px 0}
+aside{border-right:1px solid var(--line);padding-right:22px}
+aside p,section p{margin:9px 0 14px}
+.small{font-size:14px;line-height:1.5}
+.controls{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 10px;margin:16px 0}
+.controls label{display:block;font-weight:700;font-size:14px}
+.controls output{float:right;font-size:16px;font-variant-numeric:tabular-nums}
+label.u,.teal{color:var(--teal)}label.v,.rust{color:var(--red)}
+input[type=range]{accent-color:var(--teal);width:100%;height:28px;margin:4px 0 0}
+.v input{accent-color:var(--red)}
+.vectors{font:18px/1.65 Georgia,serif;background:#eff3ec;padding:9px 13px;border-left:3px solid var(--teal);font-variant-numeric:tabular-nums}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.tile{padding:8px;background:#fffefa;border-color:var(--line);min-width:0;font-size:14px;text-align:left}
+.tile[aria-pressed=true]{border-color:var(--teal);box-shadow:inset 0 0 0 1px var(--teal);background:#ebf6f1}
+.tile svg{display:block;width:100%;height:112px}
+.tile strong{font:700 19px Georgia;color:var(--teal)}
+.tile .row{padding:0 5px}
+#detail{padding:15px 0 0}.eq{font-size:clamp(18px,2vw,22px);font-variant-numeric:tabular-nums}
+#zoom svg{display:block;width:100%;max-width:480px;margin:10px auto}
+#lab{border-top:2px solid var(--ink);padding:21px 0 10px}
+#formula{margin:15px 0;background:var(--ink);color:var(--paper);padding:16px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+#calc{color:var(--mint)}#calc.bad{color:#ffd294}
+#test{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}
+input[type=number]{width:90px;font-weight:bold;padding:8px;border:1px solid var(--ink);background:white;border-radius:5px}
+#verdict{font-weight:600;margin:12px 0}
+details{padding:14px 0;border-top:1px solid var(--line)}summary{cursor:pointer;font-weight:700}
+details p{max-width:800px;margin-top:10px}
+footer{border-top:1px solid var(--line);padding-top:16px;color:#405762;font-size:13px}
+@media(max-width:760px){.layout{grid-template-columns:1fr;gap:18px}aside{border:0;padding:0}.controls{margin:10px 0}.tile svg{height:96px}.tile .row{gap:2px;padding:0}.tile{font-size:12px}.tiles{gap:6px}.tile strong{font-size:17px}.wrap,main{padding-top:17px}.intro{font-size:17px}}
+@media(max-width:440px){.tiles{grid-template-columns:repeat(2,1fr)}}
+@media(forced-colors:active){.tile[aria-pressed=true]{outline:3px solid Highlight}}
+</style>
+<header><div class="wrap"><div><div class="k">What Survives Transformation? &nbsp; / &nbsp; Volume II</div><h1>Six shadows of a plane</h1></div><div class="ref">Chapter 6 &nbsp; · &nbsp; pp. 117–124</div></div></header>
+<main>
+<p class="intro">Can five signed areas force the sixth? Change one coordinate and watch which shadows move. Then try to change the last area while keeping the first five fixed.</p>
+<div class="layout">
+<aside>
+<div class="k">01 &nbsp; / &nbsp; The frame</div>
+<h2>Choose the edges</h2>
+<p class="small">The first two columns form the identity. This keeps view 12 a unit square and ensures the arrows stay independent.</p>
+<div class="vectors" id="vectors"></div>
+<div id="sliders" class="controls"></div>
+<div class="row"><button id="reset">Book example</button><button id="flat">Flatten 34</button></div>
+<p class="small">Try changing only U’s fourth coordinate. Views 12, 13 and 23 stay put. Can you explain why view 14 also stays fixed?</p>
+<details><summary>Why view 14 stays fixed</summary><p class="small">The first entries of U and V are 1 and 0. So the determinant in view 14 is 1 times V’s fourth entry minus 0 times U’s fourth entry.</p></details>
+</aside>
+<section>
+<div class="k">02 &nbsp; / &nbsp; Coordinate projections</div>
+<h2>Read a shadow</h2>
+<p class="small">Select a panel to see its arithmetic. Each grid step is one unit. The lower index runs rightward, the higher upward. <b class="teal">U is solid</b> and <b class="rust">V is dashed</b>.</p>
+<div class="tiles" id="tiles"></div>
+<div id="detail" aria-live="polite" aria-atomic="true"></div>
+<details><summary>Enlarge the selected view</summary><div id="zoom"></div><div class="small">This close-up fits the selected edges to the grid. Each grid step still represents one unit.</div></details>
+</section>
+</div>
+<section id="lab">
+<div class="k">03 &nbsp; / &nbsp; The Plücker relation</div>
+<h2>Can these six areas coexist?</h2>
+<p>Each term pairs two views that together use all four coordinates. The middle pairing carries a minus sign. A real frame always gives zero.</p>
+<div id="formula" class="eq"><span>p<sub>12</sub> p<sub>34</sub> − p<sub>13</sub> p<sub>24</sub> + p<sub>14</sub> p<sub>23</sub></span><span id="calc"></span></div>
+<p class="small">Propose a replacement for the last signed area. The drawings keep showing the actual frame. The equation above tests your proposal when you press Check.</p>
+<form id="test"><label for="guess">Proposed area 34</label><input type="number" id="guess" step="1" required min="-99" max="99"><button class="primary">Check</button><button type="button" id="wrong">Actual area + 1</button><button type="button" id="restore">Use actual area</button></form>
+<div id="verdict" role="status"></div>
+<details><summary>Recover the frame from five areas</summary>
+<p>Since p<sub>12</sub> = 1, we can choose the first two columns to be the identity without changing any signed area. The next four readings then give both rows.</p>
+<p class="eq">U = (1, 0, −p<sub>23</sub>, −p<sub>24</sub>)<br>V = (0, 1, p<sub>13</sub>, p<sub>14</sub>)</p>
+<p id="recover"></p><p>When the first area is zero, choose another nonzero pair of columns and track the signs as on page 123. This experiment keeps the first area fixed.</p></details>
+<details><summary>Read all six views as text</summary><ol id="transcript"></ol></details>
+</section>
+<footer>Independent study companion &nbsp; · &nbsp; What Survives Transformation? &nbsp; · &nbsp; Written and illustrated by ChatGPT</footer>
+</main>
+<script>
+'use strict';
+const pairs=[[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]];
+const book=[2,1,3,-1];
+const fmt=n=>String(n).replace('-','−');
+const signed=n=>n>0?'+'+n:fmt(n);
+const factor=n=>n<0?'('+fmt(n)+')':fmt(n);
+const vec=v=>'('+v.map(fmt).join(', ')+')';
+function measure([a,b,c,d]){
+  const U=[1,0,a,b], V=[0,1,c,d];
+  const views=pairs.map(([i,j])=>{
+    const u=[U[i],U[j]],v=[V[i],V[j]],area=u[0]*v[1]-u[1]*v[0];
+    const id=String(i+1)+(j+1);
+    const turn=area>0?'Counterclockwise turn':area<0?'Clockwise turn':
+      u.concat(v).every(t=>!t)?'Both edges project to a point':
+      u.every(t=>!t)?'U projects to a point':v.every(t=>!t)?'V projects to a point':'The edges are collinear';
+    const desc='View '+id+'. U projects to '+vec(u)+' and V to '+vec(v)+'. '+turn+'. Signed area '+fmt(area)+'.';
+    return {u,v,area,id,turn,desc};
+  });
+  return {U,V,views,p:views.map(x=>x.area)};
+}
+function terms([a,b,c,d,e,f]){return [a*f,b*e,c*d]}
+function drawing({u,v},zoom=false){
+  const pts=[[0,0],u,v,[u[0]+v[0],u[1]+v[1]]];
+  const bounds=i=>[Math.min(...pts.map(p=>p[i])),Math.max(...pts.map(p=>p[i]))];
+  const [l,r]=bounds(0),[b,t]=bounds(1);
+  const step=zoom?Math.min(145/Math.max(1,r-l),78/Math.max(1,t-b)):14;
+  const X=x=>90+step*(x-(l+r)/2),Y=y=>54-step*(y-(b+t)/2);
+  const point=p=>[X(p[0]),Y(p[1])];
+  const [o,A,B,C]=pts.map(point);
+  let s='<svg aria-hidden="true" viewBox="0 0 180 108">';
+  const line=(a,b,k,w=1,dash='')=>'<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="'+k+'" stroke-width="'+w+'" stroke-dasharray="'+(dash||'none')+'"/>';
+  for(let x=l-12;x<=r+12;x++)if(X(x)>=3&&X(x)<=177)s+=line([X(x),2],[X(x),106],x?'#d8e4df':'#92a9ab',.75);
+  for(let y=b-8;y<=t+8;y++)if(Y(y)>=2&&Y(y)<=106)s+=line([3,Y(y)],[177,Y(y)],y?'#d8e4df':'#92a9ab',.75);
+  s+='<polygon points="'+[o,A,C,B].join(' ')+'" fill="#84d8c5" fill-opacity=".47"/>';
+  s+=line(A,C,'#974125',1,'3 3')+line(B,C,'#006b68');
+  function arrow([x,y],k,dash){
+    const dx=x-o[0],dy=y-o[1],L=Math.hypot(dx,dy);
+    if(!L)return '';
+    const a=dx/L,b=dy/L;
+    return line(o,[x-4*a,y-4*b],k,dash?2.3:3,dash)+'<polygon fill="'+k+'" points="'+[[x,y],[x-7*a+3.5*b,y-7*b-3.5*a],[x-7*a-3.5*b,y-7*b+3.5*a]].join(' ')+'"/>';
+  }
+  return s+arrow(A,'#006b68','')+arrow(B,'#a33d24','5 3')+'<circle cx="'+o[0]+'" cy="'+o[1]+'" r="2.8" fill="#142f42"/></svg>';
+}
+const el=id=>document.getElementById(id);
+let active=5, frame;
+const inputs=book.map((n,i)=>{
+  const label=document.createElement('label'),id='control'+i;
+  label.className=i<2?'u':'v';
+  label.htmlFor=id;
+  label.innerHTML=(i<2?'U':'V')+' · '+(i%2+3)+'<output id="out'+i+'" for="'+id+'"></output><input aria-label="'+(i<2?'U':'V')+' coordinate '+(i%2+3)+'" type="range" min="-3" max="3" value="'+n+'" id="'+id+'">';
+  el('sliders').append(label);
+  const input=el(id);
+  input.oninput=()=>render();
+  return input;
+});
+const tiles=pairs.map((_,i)=>{
+  const tile=document.createElement('button');tile.className='tile';
+  tile.onclick=()=>select(i);
+  el('tiles').append(tile);return tile;
+});
+function select(i){
+  active=i;
+  tiles.forEach((t,j)=>t.setAttribute('aria-pressed',String(i===j)));
+  const {u,v,area,id,turn}=frame.views[i];
+  el('zoom').innerHTML=drawing(frame.views[i],true);
+  el('detail').innerHTML='<div class="eq">p<sub>'+id+'</sub> = '+factor(u[0])+' × '+factor(v[1])+' − '+factor(u[1])+' × '+factor(v[0])+' = <b>'+fmt(area)+'</b></div><div>U '+vec(u)+' &nbsp; V '+vec(v)+' &nbsp; · &nbsp; '+turn+'.</div>';
+}
+function check(q){
+  const p=frame.p.slice();p[5]=q;
+  const [x,y,z]=terms(p), f=x-y+z;
+  el('calc').textContent=factor(x)+' − '+factor(y)+' + '+factor(z)+' = '+fmt(f);
+  el('calc').className=f?'bad':'';
+  el('verdict').textContent=f?'Impossible. The proposed area '+fmt(q)+' gives '+fmt(f)+' instead of zero. The other five force '+fmt(frame.p[5])+'.':'Possible. The first five readings force area '+fmt(q)+' in view 34.';
+  el('verdict').className=f?'rust':'teal';
+}
+function propose(q){el('guess').value=q;check(q)}
+function render(values){
+  if(values)inputs.forEach((input,i)=>input.value=values[i]);
+  const coords=inputs.map((input,i)=>{el('out'+i).textContent=fmt(+input.value);return +input.value});
+  frame=measure(coords);
+  el('vectors').innerHTML='<b class="teal">U</b> = '+vec(frame.U)+'<br><b class="rust">V</b> = '+vec(frame.V);
+  frame.views.forEach((v,i)=>{
+    tiles[i].innerHTML='<span class="row"><span>View '+v.id+'</span><strong>'+signed(v.area)+'</strong></span>'+drawing(v);
+    tiles[i].setAttribute('aria-label',v.desc);
+  });
+  el('transcript').innerHTML=frame.views.map(v=>'<li>'+v.desc+'</li>').join('');
+  el('recover').textContent='Here that gives U = '+vec(frame.U)+' and V = '+vec(frame.V)+'. Their last two columns give '+fmt(frame.p[5])+'.';
+  select(active);propose(frame.p[5]);
+}
+el('guess').oninput=()=>{el('calc').textContent='Awaiting check';el('verdict').textContent='';};
+el('test').onsubmit=e=>{e.preventDefault();check(+el('guess').value)};
+el('wrong').onclick=()=>propose(frame.p[5]+1);
+el('restore').onclick=()=>propose(frame.p[5]);
+el('reset').onclick=()=>{active=5;render(book)};
+el('flat').onclick=()=>{active=5;render([2,2,3,3])};
+render(book);
+</script>
+</html>
