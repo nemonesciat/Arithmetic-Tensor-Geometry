@@ -19,7 +19,7 @@ for key,name,alt in zip('RBH',['georgia','georgiab','segoeuib'],['Serif','Serif-
     pm.registerFont(TTFont(key,str(path)))
 ink,teal,rust,pale,cream,gold,mint,gray=map(color,['#142F42','#006B68','#AE4128','#E2F1EC','#FFFCF4','#FFC373','#72E1BF','#496274'])
 def draw(name):
-    height=dict(frames=136,grids=182,matrices=78,signs=87,totals=119,shadow=135,bars=131,primes=132,rotation=150,rulers=148,calibration=137,basis=140,boundaries=142,channels=143,sheets=114,lattice=150,strips=100,twins=128,foot=181,agree=91,balls=122,hull=124,testbars=135,failure=104,midpoint=111,ellipse=125,waves=135,lamps=130,copies=118,patterns=140,digits=110,grouping=136,filter=132,counts=135,diagonal=120,flat=118,blocks=166,select=166,cut=180,pricetri=185,switches=118,recipes=117,firstgram=110,sametrace=126,gramheight=178,rowgram=117,isotropic=106,batchtriangle=163,threeviews=163,manyblocks=143,impostor=120,goodrows=146,cartons=146,batchbill=93,steps=114,chord=147,crowded=163,multsites=175,booklets=153,inffloor=121,remainder=90,pairgrid=136,rankdirections=122,bilinear=129,seven=187,pairedaddress=166,mixedgate=144,exponentline=122,paritytest=82,curvecheck=142,rootlist=82,powergrid=82,gather=82,cubegroups=130,sixterms=106,evaluation=106,differences=106,gapbound=79,decimalplaces=82,testtenths=58,clearsquare=82,onefactor=67,amplify=106,papercuts=106,exceptioncuts=100,twoboxes=72,linezeros=136,dealdigits=82,turncuts=130,mixedslots=106,mixedwalk=65,onlyzero=82,fourslots=58,dropdegree=58,diffweights=58,twozeros=80,sixthdot=154,sixreadings=176,evalkey=130,rankfreedom=76,fiveroots=64,lastcolumn=58,fallingtable=154,residuefive=82,localread=82,tangentgap=106,jacrows=85,areashear=142,twolines=98,curveandline=150,pencilline=149,tiltedfit=149,widekernel=119,sameanswer=106,labelgrid=140,rowspan=82,extrachoices=82,sixwidths=58,searchcount=82,powercollect=82,fivegap=82,threepairs=106,clearrow=82,allowedpairs=176,reachpair=150,realandinteger=91,cellneighbors=133,celladdress=82,fiveresidues=126,equaltiles=147,shortestfour=166,liftbasis=82,foldarea=120,differencebox=140,differentneighbors=146)[name]
+    height=dict(frames=136,grids=182,matrices=78,signs=87,totals=119,shadow=135,bars=131,primes=132,rotation=150,rulers=148,calibration=137,basis=140,boundaries=142,channels=143,sheets=114,lattice=150,strips=100,twins=128,foot=181,agree=91,balls=122,hull=124,testbars=135,failure=104,midpoint=111,ellipse=125,waves=135,lamps=130,copies=118,patterns=140,digits=110,grouping=136,filter=132,counts=135,diagonal=120,flat=118,blocks=166,select=166,cut=180,pricetri=185,switches=118,recipes=117,firstgram=110,sametrace=126,gramheight=178,rowgram=117,isotropic=106,batchtriangle=163,threeviews=163,manyblocks=143,impostor=120,goodrows=146,cartons=146,batchbill=93,steps=114,chord=147,crowded=163,multsites=175,booklets=153,inffloor=121,remainder=90,pairgrid=136,rankdirections=122,bilinear=129,seven=187,pairedaddress=166,mixedgate=144,exponentline=122,paritytest=82,curvecheck=142,rootlist=82,powergrid=82,gather=82,cubegroups=130,sixterms=106,evaluation=106,differences=106,gapbound=79,decimalplaces=82,testtenths=58,clearsquare=82,onefactor=67,amplify=106,papercuts=106,exceptioncuts=100,twoboxes=72,linezeros=136,dealdigits=82,turncuts=130,mixedslots=106,mixedwalk=65,onlyzero=82,fourslots=58,dropdegree=58,diffweights=58,twozeros=80,sixthdot=154,sixreadings=176,evalkey=130,rankfreedom=76,fiveroots=64,lastcolumn=58,fallingtable=154,residuefive=82,localread=82,tangentgap=106,jacrows=85,areashear=142,twolines=98,curveandline=150,pencilline=149,tiltedfit=149,widekernel=119,sameanswer=106,labelgrid=140,rowspan=82,extrachoices=82,sixwidths=58,searchcount=82,powercollect=82,fivegap=82,threepairs=106,clearrow=82,allowedpairs=176,reachpair=150,realandinteger=91,cellneighbors=133,celladdress=82,fiveresidues=126,equaltiles=147,shortestfour=166,liftbasis=82,foldarea=120,differencebox=140,differentneighbors=146,tipoutside=164,promises=114,midpointtrick=176,twopromises=82,fivesquare=163,openclosed=130,halves=106,onlythirteen=72,thirteenrows=140,cutthirteen=166,octscale=106,inversepairs=82,oppositepairs=82,squareresidues=82)[name]
     d=Drawing(430,height)
     def label(x,y,s,k=ink,z=12):
         d.add(String(x,y,s,textAnchor='middle',fontName='H',fontSize=z,fillColor=k))
@@ -321,6 +321,71 @@ def draw(name):
     tables.update({
         'celladdress':[['Address','Integer moves','Remainder'],['2.3','2','0.3'],['−0.4','−1','0.6']],
         'liftbasis':[['Arrow','On paper','In the plane','Squared length'],['u','(2, −1)','(2, −1, 0)','5 to 5'],['v','(1, 2)','(1, 2, 1)','5 to 6']]})
+
+    if name=='tipoutside':
+        d.add(Rect(137,59,144,96,fillColor=pale,strokeColor=teal))
+        for x,y,k in [(161,131,teal),(137,59,rust)]:
+            point(x,y,k);line(x,y,x+96,y-48,k,2)
+            line(x+96,y-48,x+84,y-48,k);line(x+96,y-48,x+89,y-38,k)
+        label(177,138,'v',teal);label(266,72,'u',teal)
+        label(104,54,'(0, 0)',gray);label(275,9,'(2, −1)',rust)
+    if name=='promises':
+        poly([(70,29),(115,65),(70,101),(25,65)])
+        point(70,65);point(48,65,rust);point(92,65,rust)
+        d.add(Circle(238,65,38,fillColor=pale,strokeColor=teal))
+        point(211,65);point(248,65,rust);point(174,65,rust);line(174,65,248,65,gray,1)
+        d.add(Circle(358,65,39,fillColor=pale,strokeColor=teal))
+        d.add(Circle(358,65,20,fillColor=cream,strokeColor=teal))
+        line(329,65,387,65,rust,1);point(329,65);point(387,65)
+        for x,t in [(70,'Both'),(219,'Convex only'),(358,'Symmetric only')]:label(x,7,t,ink,11)
+    if name=='midpointtrick':
+        d.add(Rect(111,9,208,156,fillColor=cream,strokeColor=teal,strokeWidth=1.6))
+        d.add(Rect(163,48,104,78,fillColor=pale,strokeColor=teal))
+        line(163,113,267,61,gray,1);line(267,61,267,139,rust,2)
+        for x,y,t,dx,dy in [(215,87,'0',-4,-16),(241,113,'u',-9,-1),(189,100,'v',-5,8),(163,113,'2v',-14,0),(267,139,'2u',17,-1),(267,61,'−2v',20,-4),(267,100,'u − v',26,-4)]:
+            point(x,y,rust if x==267 else ink);label(x+dx,y+dy,t,ink,11)
+        label(123,146,'K',teal,11);label(184,57,'½K',teal,11)
+    if name=='fivesquare':
+        d.add(Rect(155,21,120,120,fillColor=pale,strokeColor=teal))
+        for x in range(-3,4):
+            for y in range(-3,4):
+                if (x+2*y)%5==0:point(215+x*24,81+y*24,ink if x==y==0 else rust if max(abs(x),abs(y))<=2 else gray)
+        label(215,4,'5',teal);label(341,79,'Area 25',teal,12)
+    if name=='openclosed':
+        for i,x in enumerate([110,320]):
+            d.add(Rect(x-45,28,90,90,fillColor=pale,strokeColor=teal,strokeDashArray=None if i else [4,3]))
+            for j in [-1,0,1]:
+                for k in [-1,0,1]:
+                    d.add(Circle(x+45*j,73+45*k,3.4,fillColor=ink if i or j==k==0 else cream,strokeColor=ink))
+            label(x,5,['Open square','Closed square'][i],teal)
+    if name=='onlythirteen':
+        line(45,33,385,33,gray,1)
+        for x,t in [(65,'0'),(215,'13'),(365,'26')]:
+            d.add(Circle(x,33,5,fillColor=rust if x==215 else cream,strokeColor=rust))
+            label(x,10,t)
+        label(215,53,'Positive and below 26',teal)
+    if name=='thirteenrows':
+        for i in range(13):
+            x=46+i*30;label(x,6,str(i),gray,10)
+            for j in range(5):
+                y=25+j*20
+                d.add(Circle(x,y,4 if i==5*j%13 else 2,fillColor=rust if i==5*j%13 else gray,strokeColor=None))
+        for j in range(5):label(16,21+j*20,str(j),teal,10)
+        label(216,121,'Allowed x remainders at heights y = 0 to 4',teal,11)
+    if name=='cutthirteen':
+        d.add(Rect(141,15,144,144,fillColor=gold,strokeColor=gray))
+        poly([(213+x*18,87+y*18) for x,y in [(4,2),(2,4),(-2,4),(-4,2),(-4,-2),(-2,-4),(2,-4),(4,-2)]])
+        line(213,87,285,123,teal,1.4);point(213,87);point(285,123,rust)
+        label(317,120,'(4, 2)',rust,11);label(211,64,'Area 56',teal,12)
+        label(79,136,'Area 2',ink,11);line(106,139,149,151,ink,1)
+        label(213,2,'8',gray,10)
+    tables.update({
+        'twopromises':[['Source','Conclusion for u − v'],['Blichfeldt and distinct inputs','A nonzero lattice vector'],['Symmetry and convexity','A point in K']],
+        'halves':[['Dimension','Original size','After halving lengths'],['1','Length 1','1/2'],['2','Area 1','1/4'],['3','Volume 1','1/8']],
+        'octscale':[['Quantity','For 13','For p'],['Cell area','13','p'],['Octagon area','56','56p/13'],['Squared length bound','20','20p/13']],
+        'inversepairs':[['Partner','2','3','4','5','6'],['Inverse','7','9','10','8','11'],['Product','14','27','40','40','66']],
+        'oppositepairs':[['First','1','2','3','4','5','6'],['Last','12','11','10','9','8','7'],['Mod 13','−1²','−2²','−3²','−4²','−5²','−6²']],
+        'squareresidues':[['Add','0','1'],['0','0','1'],['1','1','2']]})
 
     if name in tables:
         for i,row in enumerate(tables[name]):
@@ -833,6 +898,13 @@ def draw(name):
 c=Canvas(str(root/'First-Course.pdf'),pagesize=(540,740),invariant=1)
 c.setAuthor('ChatGPT');c.setTitle('What Survives Transformation? | A First Course in Arithmetic Tensor Geometry')
 def txt(x,y,s,f='R',z=13,k=ink,center=False):
+    if '≡' in s and f!='Math':
+        pieces=[(t,'Math' if t=='≡' else f) for t in re.split('(≡)',s) if t]
+        if center:x-=sum(pm.stringWidth(t,font,z) for t,font in pieces)/2
+        for t,font in pieces:
+            txt(x,y,t,font,z,k)
+            x+=pm.stringWidth(t,font,z)
+        return
     width=pm.stringWidth(s,f,z)
     if center:x-=width/2
     assert x>=0 and x+width<540,s
@@ -852,7 +924,7 @@ def txt(x,y,s,f='R',z=13,k=ink,center=False):
 def bg(k):
     c.setFillColor(k);c.rect(0,0,540,740,fill=1,stroke=0)
 bg(ink)
-txt(46,43,'INDEPENDENT STUDY EDITION     /     READER DRAFT     0.14','H',11,mint)
+txt(46,43,'INDEPENDENT STUDY EDITION     /     READER DRAFT     0.15','H',11,mint)
 txt(43,103,'What Survives','B',43,cream)
 txt(43,155,'Transformation?','B',43,cream)
 txt(46,191,'A First Course in Arithmetic Tensor Geometry','H',18,gold)
@@ -864,16 +936,18 @@ for i in range(19):
     p=[(418+s*39+t*39*cos(a),405+t*39*sin(a)) for s,t in [(-1,-1),(1,-1),(1,1),(-1,1)]]
     c.setStrokeColor(gold if i==0 else mint);c.setLineWidth(1.6 if not i else .52)
     for j,q in enumerate(p):c.line(*q,*p[j-1])
-sections=[(2,'What does geometry preserve?'),(13,'Vectors and rotations'),(22,'Orthogonality and cancellation'),(43,'What does a shared index cost?'),(61,'Gram matrices and volume'),(69,'The cost of many copies'),(86,'The mathematics of optimality'),(109,'From equations to tensor powers'),(125,'How close is too close?'),(140,'When one equation has infinitely many solutions'),(158,'What can a table of points reveal?'),(177,'How small can the weights be?'),(195,'Lattices and fundamental regions')]
+sections=[(2,'What does geometry preserve?'),(13,'Vectors and rotations'),(22,'Orthogonality and cancellation'),(43,'What does a shared index cost?'),(61,'Gram matrices and volume'),(69,'The cost of many copies'),(86,'The mathematics of optimality'),(109,'From equations to tensor powers'),(125,'How close is too close?'),(140,'When one equation has infinitely many solutions'),(158,'What can a table of points reveal?'),(177,'How small can the weights be?'),(195,'Lattices and fundamental regions'),(212,'Minkowski’s convex body theorem')]
 for i,(first,title) in enumerate(sections):
-    y=447+19.6*i
+    y=443+18.6*i
     txt(47,y,'%02d'%(i+1),'H',12,mint)
     txt(83,y,title,'H',14,cream)
     txt(463,y,str(first),'H',12,gold)
-    c.linkRect('',str(first),(44,740-y-5,495,740-y+14),thickness=0)
+    c.linkRect('',str(first),(44,740-y-5,495,740-y+13),thickness=0)
 txt(47,708,'Written and illustrated by ChatGPT','R',11,mint)
 
 sources={
+    '[16]':'https://www.math.auckland.ac.nz/~sgal018/crypto-book/main.pdf#page=361',
+    '[17]':'https://www.math.uni-duesseldorf.de/~zock/minkowski.pdf#page=2',
     '[15]':'https://www.maths.tcd.ie/~mascotn/teaching/2022/MAU34109/Poly.pdf#page=134',
     '[14]':'https://ecroot.math.gatech.edu/siegel.pdf#page=8',
     '[13]':'https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/README.md',

@@ -30,11 +30,11 @@ root=Path(__file__).resolve().parents[1]
 chapter=root/'chapters/01-invariants.md'
 links=re.findall(r'!\[.+?\]\((.+?)\)',''.join(p.read_text(encoding='utf8') for p in chapter.parent.glob('*.md')))
 assert set(links)=={p.relative_to(chapter.parent).as_posix() for p in (chapter.parent/'figures').glob('*.svg')}
-assert len(set(links))==135
+assert len(set(links))==149
 for link in links:
     assert ET.parse(chapter.parent/link).getroot().tag.endswith('svg')
 assert (root/'First-Course.pdf').read_bytes().startswith(b'%PDF')
-print('Passed: 14,641 matrices, 441 rotations, chapter examples and 135 SVGs.')
+print('Passed: 14,641 matrices, 441 rotations, chapter examples and 149 SVGs.')
 assert measures(11,3,-3,11)==(260,130,0)
 assert 2*5*13==130<2*3*5*7
 a,b=(1,2,2,1),(1,-2,2,1)
@@ -395,3 +395,29 @@ assert F(5,2)**2>5 and F(8,3)**2>7
 assert 1+3*2==7 and (-3+2*4)==5
 assert (2*2+1)*(1+2**2+1)==30
 print('Chapter 13 passed: addresses, boundary remainders, projected and lifted norms, and box bounds.')
+
+from math import isqrt
+# Chapter 14. Exact rational grid inside the half diamond.
+halfdiamond=[(F(x,2),F(y,2)) for x,y in product(range(-6,7),repeat=2) if abs(x)+abs(y)<=6]
+for (x,y),(a,b) in product(halfdiamond,repeat=2):
+    assert abs(x-a)+abs(y-b)<=6
+assert sum((x+2*y)%5==0 for x,y in product(range(-2,3),repeat=2))==5
+assert F(198,100)**2>F(39,10)
+octagon=[(4,2),(2,4),(-2,4),(-4,2),(-4,-2),(-2,-4),(2,-4),(4,-2)]
+assert sum(x*b-y*a for (x,y),(a,b) in zip(octagon,octagon[1:]+octagon[:1]))==112
+assert all(x*x+y*y==20 for x,y in octagon)
+assert 56>4*13 and 20<2*13
+assert all(a*b%13==1 for a,b in zip([2,3,4,5,6],[7,9,10,8,11]))
+assert factorial(6)%13==5 and (-3-5*2)%13==0 and (3-5*2)%13!=0
+primes14=[p for p in range(2,1001) if all(p%d for d in range(2,isqrt(p)+1))]
+for p in primes14:
+    pairs=[(x,isqrt(p-x*x)) for x in range(-isqrt(p),isqrt(p)+1) if isqrt(p-x*x)**2==p-x*x]
+    assert bool(pairs)==(p==2 or p%4==1)
+    if p%4==1:
+        r=factorial((p-1)//2)%p
+        assert (r*r+1)%p==0
+        # Membership in the scaled octagon: two axis bounds and the diagonal bound.
+        assert any((x-r*y)%p==0 and 13*max(x*x,y*y)<=16*p and 13*(abs(x)+abs(y))**2<=36*p for x,y in pairs)
+        for x,y in pairs:
+            if (x-r*y)%p==0:assert (-y-r*x)%p==0
+print('Chapter 14 passed: midpoint grid, octagon, inverse pairs and all',len(primes14),'primes through 1000.')

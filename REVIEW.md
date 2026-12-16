@@ -118,3 +118,7 @@ Chapter 12 fixes an integer coefficient list in the collected monomial basis and
 ## Reader draft 0.14
 
 Pages 195–211 use the integer kernel of x + 2y − 5z to illustrate bases and fundamental cells. The projection to the first two coordinates has covolume 5 in its plane. The original kernel lattice has covolume √30 in its induced Euclidean metric. Page 206 proves Blichfeldt’s lemma for bounded polygonal regions with strict area inequality. Page 207 obtains a nonzero difference, while page 208 distinguishes containment of a point. Exact checks use rational fractions including negative and boundary coordinates.
+
+## Reader draft 0.15
+
+Chapter 14 uses the planar Blichfeldt proof on page 206. The strict threshold applies without a closedness assumption. Page 218 adds equality for closed bounded regions. The argument for prime sums of two squares uses only polygons. The octagon has area 56 and squared radii bounded by 20. Scaling multiplies both by p/13. Wilson’s theorem supplies the required root of minus one without assuming a two-square representation. The exact checks include signed lattice witnesses in the scaled octagon for primes congruent to 1 modulo 4 through 1000. The argument for all primes is on pages 221–226.
