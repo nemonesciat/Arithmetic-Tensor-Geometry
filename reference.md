@@ -8,6 +8,7 @@
 | Algebraic independence | 142 | No nonzero polynomial with coefficients in the chosen field vanishes on the given list of numbers. |
 | Algebraic number | 114 | A number satisfying a nonzero polynomial equation with rational coefficients. For example, √2 satisfies x² − 2 = 0. |
 | Aliasing | 313 | Different waves give the same samples. At integer positions, adding one turn per unit to a frequency leaves every sampled arrow unchanged. |
+| Antiderivative | 501 | A function whose derivative is the specified function. On an interval two such functions differ by a constant. |
 | Associates | 286 | Elements obtained from each other by multiplying by a unit. In the Gaussian integers, nonzero associates differ by quarter turns. |
 | Asymptotic rank | 96 | The limiting kth root of the rank of the kth tensor power. This rate need not be the rank of a single copy. |
 | Basis | 198 | Independent vectors that generate every allowed point. A vector space uses scalar coefficients. A lattice basis uses integers. |
@@ -61,6 +62,7 @@
 | Linear independence | 50 | The only combination of the given vectors that vanishes uses all zero weights. The allowed field of weights matters. |
 | Lipschitz bound | 423 | A constant times the change in position bounds the change in value. This gives a direct estimate for rectangle errors. |
 | Matrix multiplication exponent | 102 | The infimum of exponents giving power-law operation bounds for square matrix multiplication in the specified arithmetic model. |
+| Mean value theorem | 495 | A real graph continuous on a closed interval and differentiable inside has an interior tangent parallel to its chord. |
 | Mesh | 423 | The largest width among the pieces of a partition. |
 | Minkowski’s theorem | 217 | In the plane a convex region symmetric about zero and of area greater than four times the covolume contains a nonzero lattice point. |
 | Monomial | 162 | A product of variable powers with nonnegative integer exponents. The constant 1 is included. |
@@ -86,7 +88,7 @@
 | Tail | 337 | The part of a convergent series after a stated stopping point. Bounding it controls the approximation error. |
 | Tensor | 46 | In fixed bases, an array with one index for each factor. Under changes of basis its entries transform according to the corresponding linear rules. |
 | Tensor product | 353 | Combine lists by making every product of one entry from each. The new addresses record the separate choices. |
-| Tensor rank | 499 | The fewest simple tensors whose sum gives the target over the chosen field. A flattening gives a lower bound. |
+| Tensor rank | 515 | The fewest simple tensors whose sum gives the target over the chosen field. A flattening gives a lower bound. |
 | Theta series | 377 | A series weighting lattice points by powers of q with squared lengths as exponents. A coefficient counts points of a specified squared length. |
 | Trace | 64 | The sum of the diagonal entries of a square matrix. For a Gram matrix this totals the squared lengths of the vectors. |
 | Transcendental number | 136 | A number satisfying no nonzero polynomial equation with rational coefficients. Irrationality alone is insufficient. |

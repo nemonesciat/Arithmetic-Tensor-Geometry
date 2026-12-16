@@ -31,11 +31,11 @@ chapter=root/'chapters/01-invariants.md'
 links=re.findall(r'!\[.+?\]\((.+?)\)',''.join(p.read_text(encoding='utf8') for p in chapter.parent.glob('*.md')))
 links+=re.findall(r'!\[.+?\]\(chapters/(.+?)\)',(root/'workshop.md').read_text(encoding='utf8'))
 assert set(links)=={p.relative_to(chapter.parent).as_posix() for p in (chapter.parent/'figures').glob('*.svg')}
-assert len(set(links))==317
+assert len(set(links))==327
 for link in links:
     assert ET.parse(chapter.parent/link).getroot().tag.endswith('svg')
 assert (root/'First-Course.pdf').read_bytes().startswith(b'%PDF')
-print('Passed: 14,641 matrices, 441 rotations, chapter examples and 317 SVGs.')
+print('Passed: 14,641 matrices, 441 rotations, chapter examples and 327 SVGs.')
 assert measures(11,3,-3,11)==(260,130,0)
 assert 2*5*13==130<2*3*5*7
 a,b=(1,2,2,1),(1,-2,2,1)
@@ -829,3 +829,22 @@ for denom,profile,rounding in [(25,20,5),(50,10,10),(100,5,20)]:
     assert h/2==Q24(profile,1000) and 2*Q24(1,10000)/h==Q24(rounding,1000)
 assert (Q24(145,1000)-Q24(120,1000))/Q24(5,100)==Q24(1,2)
 print('Chapter 26 passed for signed steps, shrinking spikes, rounding and rectangle changes.')
+
+# Chapter 27. Secants, recovery of the erased coefficient and the tangent matrix.
+for x in range(-6,7):
+    for n in range(1,24):
+        for h in (Q24(1,n),-Q24(1,n)):
+            assert ((x+h)**3-x**3)/h==3*x*x+3*x*h+h*h
+            assert ((x+h)**2-x**2)/h==2*x+h
+            assert (x+h)**2-x*x-h*(2*x)==h*h
+assert Q24(2,100)*60==Q24(6,5)
+assert Q24(8,3)-Q24(1,3)==Q24(7,3)
+assert Q24(14,3)+Q24(1,3)==5
+for a,b,c in product(range(-4,5),repeat=3):
+    initial,linear,twice=a,b,2*c
+    assert (initial,linear,twice//2)==(a,b,c)
+    assert a+b+c-linear-twice//2==a
+for t in range(-10,11):
+    assert 1*t**2-t*t==0
+    assert 0*(2*t)-1*1==-1
+print('Chapter 27 passed for secants, rate bounds, reconstruction and tangent rank.')

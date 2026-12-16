@@ -74,9 +74,13 @@ Separate existence from necessity. Test a competing norm, prove a least-squares 
 
 Recover continuous heights from local averages. Distinguish jumps, point defects and finite precision. Use a changing rectangle to anticipate the product rule.
 
-### 27–30 · From slopes to tensor products
+### 27 · Can two meters drift apart? (pages 489–504)
 
-Prove the mean value theorem and reconstruction up to a constant. Develop linearity, product rules, the derivative of a tensor product, exponential and rotation laws, and justified integration techniques.
+Prove the extreme and mean value theorems, identify the kernel and recover the missing constant. Contrast connected and disconnected tracks.
+
+### 28–30 · From slopes to tensor products
+
+Develop product rules, the derivative of a tensor product, exponential and rotation laws, and justified integration techniques.
 
 ## Part VIII · Fourier duality and summation
 

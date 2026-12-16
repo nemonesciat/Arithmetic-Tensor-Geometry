@@ -132,4 +132,4 @@ The extra 4 vanishes from every difference. A single reading at zero would tell 
 
 ### Bring the methods together
 
-In the workshop on page 497 a table records a rule about three numbers. Try to detect which information a cheaper representation of that table would have to lose.
+In the workshop on page 513 a table records a rule about three numbers. Try to detect which information a cheaper representation of that table would have to lose.
