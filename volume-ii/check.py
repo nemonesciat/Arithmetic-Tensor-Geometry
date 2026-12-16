@@ -59,12 +59,36 @@ for a,b in product(range(16),repeat=2):
     x,y=F(2*b-a,3),F(2*a-b,3)
     assert x+2*y==a and 2*x+y==b
     assert max(R(x),R(y))==max(R(a),R(b))
+def board_image(matrix,m):
+    a,b,c,d=matrix
+    return {((a*x+b*y)%m,(c*x+d*y)%m) for x,y in product(range(m),repeat=2)}
+boards=0
+for matrix in product(range(4),repeat=4):
+    a,b,c,d=matrix
+    D=a*d-b*c
+    if not D:continue
+    for prime in (2,3,5):
+        r=min(count(t,prime) for t in matrix if t)
+        s=count(D,prime)-r
+        for k in range(1,4 if prime==2 else 3):
+            m=prime**k
+            fraction=F(len(board_image(matrix,m)),m*m)
+            assert fraction==F(1,prime**(min(k,r)+min(k,s)))
+            if k>=s:assert fraction==R(D,prime)
+            boards+=1
+for matrix,expected in [((6,2,2,6),[1,2,4]),((1,1,1,3),[2,8,32]),((1,0,0,4),[2,4,16]),((2,0,0,2),[1,4,16])]:
+    assert [len(board_image(matrix,m)) for m in (2,4,8)]==expected
+assert {(x,y) for x,y in product(range(16),repeat=2) if ((x+y)%16,(x+3*y)%16)==(7,3)}=={(1,6),(9,14)}
+for q in (F(-12,5),F(15,2),F(72),F(-3),F(-10),F(4096)):
+    assert abs(q)*R(q,2)*R(q,3)*R(q,5)==1
+assert [sum(min(k,sum(t)) for t in product(range(2),repeat=3)) for k in (1,2,3)]==[7,11,12]
+print(boards,'finite board counts verified.')
 src=''.join(p.read_text('utf8') for p in sorted((root/'chapters').glob('*.md')))
 figs=set(re.findall(r'\]\(figures/([^)]+)\)',src))
-assert len(figs)==29 and figs=={p.name for p in (root/'chapters/figures').glob('*.svg')}
+assert len(figs)==42 and figs=={p.name for p in (root/'chapters/figures').glob('*.svg')}
 for name in figs:assert ET.parse(root/'chapters/figures'/name).getroot().tag.endswith('svg')
 r=PdfReader(root/'Volume-II.pdf')
-assert len(r.pages)==59
+assert len(r.pages)==80
 idx={p.indirect_reference.idnum:n for n,p in enumerate(r.pages,1)}
 internal=external=0
 for n,page in enumerate(r.pages,1):
@@ -83,9 +107,9 @@ for n,page in enumerate(r.pages,1):
             assert obj['/A']['/URI'].startswith('https://')
     for a,b in combinations(boxes,2):
         assert min(a[2],b[2])<=max(a[0],b[0]) or min(a[3],b[3])<=max(a[1],b[1]),(n,a,b)
-    if n==1:assert set(dest)=={2,3,24,40}
-    if n==2:assert {3,19,23,24,36,40,55,59}<=set(dest)
+    if n==1:assert set(dest)=={2,3,24,40,60}
+    if n==2:assert {3,19,24,36,40,55,60,65,69,73,75,76,80}<=set(dest)
     if n==18:assert 59 not in dest
-    if n>=3:assert {1,2,19 if n<24 else 36 if n<40 else 55,23 if n<24 else 59}<=set(dest)
-assert external==6
+    if n>=3:assert {1,2,19 if n<24 else 36 if n<40 else 55 if n<60 else 76,23 if n<24 else 59 if n<60 else 80}<=set(dest)
+assert external==8
 print('Passed',4*len(vals)**2,'rational pair tests and all chapter checks.',internal,'internal links and',external,'source links.')

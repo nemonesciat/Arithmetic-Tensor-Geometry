@@ -19,16 +19,16 @@ c=Canvas(str(root/'Volume-II.pdf'),pagesize=(540,740),invariant=1)
 c.setTitle('What Survives Transformation? • Volume II • The Arithmetic of Tensors')
 c.setAuthor('ChatGPT')
 def runs(s,f,z):
-    for part in re.split(r'(\^\([^()]*\)|\^[a-zA-Z0-9]|[₂ₚ])',s):
+    for part in re.split(r'(\^\([^()]*\)|\^[a-zA-Z0-9]|[₂ₚ₃₅∞])',s):
         if not part:continue
         assert '^' not in part[1:],part
         offset=0;size=z
         if part.startswith('^'):
             part=part[1:].strip('()');offset=z*.42;size=z*.72
-        if part in ['₂','ₚ']:
-            part={'₂':'2','ₚ':'p'}[part];offset=-.2*z;size=.73*z
-        for t in re.split(r'([‖])',part):
-            if t:yield t,'M' if t=='‖' else f,size,offset
+        if len(part)==1 and part in '₂ₚ₃₅∞':
+            part={'₂':'2','ₚ':'p','₃':'3','₅':'5','∞':'∞'}[part];offset=-.2*z;size=.73*z
+        for t in re.split(r'([‖∞])',part):
+            if t:yield t,'M' if t in ('‖','∞') else f,size,offset
 def width(s,f,z):
     return sum(pm.stringWidth(t,font,size) for t,font,size,h in runs(s,f,z))
 def txt(x,y,s,f='R',z=13,k=ink,center=False):
@@ -43,7 +43,8 @@ def rect(x,y,w,h,k):
 def link(x,y,w,h,d):
     c.linkRect('','p'+str(d),(x,740-y-h,x+w,740-y),thickness=0)
 def draw(name):
-    h={'lamps2':105,'sides2':92,'fork2':108,'recenter2':104,'nest2':119,'heat2':170,'blocks2':140,'average2':90,'branch2':120,
+    h={'switch4':114,'board4':136,'hidden4':113,'pair4':110,'columns4':88,'equal4':129,'relabel4':86,'delay4':118,
+       'area4':134,'multi4':83,'balance4':82,'shear4':105,'tensor4':118,'lamps2':105,'sides2':92,'fork2':108,'recenter2':104,'nest2':119,'heat2':170,'blocks2':140,'average2':90,'branch2':120,
        'reply3':75,'settle3':141,'sparse3':78,'lists3':133,'carry3':103,'split3':95,'inverse3':96,'shift3':98,'lift3':140,'road':139,'press':121,'neighbors':142,'product':124,'sums':113,'reciprocal':94,'valuation':114,'calibrate':113,'limit':122,'wire':126,'inspect':113}[name]
     d=Drawing(430,h)
     def line(x,y,a,b,k=teal,t=1.3):d.add(Line(x,h-y,a,h-b,strokeColor=k,strokeWidth=t))
@@ -62,7 +63,85 @@ def draw(name):
                 a+=w
     def node(x,y,v,k=pale):
         box(x-20,y-12,40,24,k);label(x,y+4,v)
-    if name=='lamps2':
+    def board(x,y,n,step,points,focus=None):
+        for i in range(n):
+            label(x+i*step,y+19,i,gray,10)
+            label(x-20,y-i*step+3,i,gray,10)
+            for j in range(n):
+                dot(x+i*step,y-j*step,gold if (i,j)==focus else teal if (i,j) in points else HexColor('#D5E2DC'),step*.32)
+    def shape(x,y,u,v,scale):
+        for dx,dy in (u,v):
+            a,b=v if (dx,dy)==u else u
+            for i in range(2):
+                line(x+i*a*scale,y-i*b*scale,x+(i*a+dx)*scale,y-(i*b+dy)*scale,teal if (dx,dy)==u else rust,2)
+        dot(x,y,ink,3)
+    if name=='switch4':
+        for offset,title,ends in [(0,'A',[0,1,2,3]),(212,'B',[0,3,3,0])]:
+            label(offset+110,11,title,teal,13)
+            for i,j in enumerate(ends):
+                line(offset+57,29+24*i,offset+163,29+24*j,teal if i in (0,3) else rust)
+            for i in range(4):
+                y=29+24*i
+                for x in (39,181):
+                    box(offset+x-17,y-10,34,20,pale if x==39 else gold if i in ends else HexColor('#E1E5E5'))
+                    label(offset+x,y+4,format(i,'02b'))
+    elif name=='board4':
+        board(111,98,4,27,{(i,j) for i in range(4) for j in range(4) if (i-j)%2==0},(3,1))
+        for i,v in enumerate(['a across, b upward','Matching parity','Target (3, 1)']):
+            label(319,37+i*29,v,ink if not i else teal)
+            if i:dot(249,33+i*29,gold if i==2 else teal,6)
+    elif name=='hidden4':
+        table([['Modulus','Possible y','Binary, high bit first'],['4','1 or 3','01   /   11'],['8','3 or 7','011   /   111'],['16','7 or 15','0111   /   1111']],[96,122,212])
+    elif name=='pair4':
+        for j,v in enumerate([24,40,12]):
+            y=40+27*j;label(37,y+4,v)
+            for i in range(6):
+                x=97+i*59
+                if not j:label(x,14,'bit '+str(i),teal)
+                box(x-28,y-11,56,23,gold if v&-v==2**i else pale)
+                label(x,y+4,(v>>i)&1)
+    elif name=='columns4':
+        for j in range(4):
+            x=59+104*j
+            for i in range(2):
+                box(x-18,6+i*25,36,24,teal if j else pale);label(x,22+i*25,(j>>(1-i))&1,cream if j else ink,13)
+            label(x,77,'Zero' if not j else 'Column '+str(j))
+    elif name=='equal4':
+        for i in range(4):
+            n=2 if i<2 else 4
+            x=53+i*105
+            label(x,15,('C' if i%2==0 else 'E')+'   mod '+str(n))
+            board(x-15 if n==2 else x-23,99,n,22 if n==2 else 17,{(a*i1%n,b*i2%n) for i1 in range(n) for i2 in range(n) for a,b in ([(1,4)] if i%2==0 else [(2,2)])})
+    elif name=='relabel4':
+        line(12,36,416,36)
+        for x,t,w in [(81,'Rename inputs',114),(215,'M',65),(349,'Rename outputs',114)]:
+            box(x-w/2,18,w,36,teal if x==215 else pale);label(x,40,t,cream if x==215 else ink)
+        for x in (163,274,416):
+            for b in (-4,4):line(x,36,x-6,36+b)
+        label(215,78,'Same number of reachable outputs',teal)
+    elif name=='delay4':
+        table([['Digits shown','1','2','3','4','5'],['Forced on first wire','1','1','1','1','1'],['Forced on second','1','2','3','3','3'],['Fraction lit','1/4','1/8','1/16','1/16','1/16']],[145]+[57]*5)
+    elif name=='area4':
+        for i in range(4):
+            line(61,103-i*29,148,103-i*29,gray,.4);line(61+i*29,16,61+i*29,103,gray,.4)
+        shape(61,103,(1,2),(2,1),29)
+        board(301,86,3,29,{(0,0),(1,2),(2,1)})
+        label(105,130,'Ordinary plane');label(329,130,'Modulo 3')
+    elif name=='multi4':
+        table([['Diagonal','Real area factor','At 2','At 3','Other primes'],['8 and 9','72','1/8','1/9','1']],[85,119,60,60,106])
+    elif name=='balance4':
+        table([['Number','Ordinary','At 2','At 3','At 5','Product'],['−12/5','12/5','1/4','1/3','5','1']],[80,80,60,60,60,90])
+    elif name=='shear4':
+        for x,n in [(38,0),(148,1),(268,3)]:
+            shape(x,64,(1,0),(n,1),35);label(x+(n+1)*17.5,93,'N = '+str(n))
+    elif name=='tensor4':
+        for j,t in enumerate(['Multipliers','Delays']):
+            x=105+217*j;label(x,14,t,teal,12)
+            for a in range(2):
+                for b in range(2):
+                    box(x-56+57*a,27+43*b,55,41,[pale,gold,teal][a+b])
+                    label(x-28+57*a,53+43*b,a+b if j else 2**(a+b),cream if a+b==2 else ink,15)
+    elif name=='lamps2':
         for a,b,v in [(70,215,'1/8'),(360,215,'1/16')]:
             line(a,81,b,16);label((a+b)/2,37,v,teal,14)
         line(70,81,360,81,gray);node(215,81,'?',gold)
@@ -211,16 +290,16 @@ def start(n,k=cream):
     if n>1:c.showPage()
     rect(0,0,540,740,k);c.bookmarkPage('p'+str(n))
 def foot(n):
-    for x,t,dest in [(54,'WHAT SURVIVES TRANSFORMATION?',1),(230,'Contents',2),(311,'Workshop',next(w for w in workshops if w>=max(t for t in [2,*titles] if t<=n))),(398,'Notes',23 if n<24 else len(parts)+2)]:
+    for x,t,dest in [(54,'WHAT SURVIVES TRANSFORMATION?',1),(230,'Contents',2),(311,'Workshop',next(w for w in workshops if w>=max(t for t in [2,*titles] if t<=n))),(398,'Notes',23 if n<24 else 59 if n<60 else 80)]:
         txt(x,711,t,'H',9,gray if x==54 else teal);link(x-3,695,width(t,'H',9)+7,25,dest)
     txt(470,711,str(n).zfill(2),'H',11,teal)
 parts=[];titles={}
 for file in sorted((root/'chapters').glob('*.md')):
     title,*pages=file.read_text('utf8').strip().split('\n## ')
     titles[len(parts)+3]=title[2:].strip();parts.extend(pages)
-workshops=[19,36,55]
+workshops=[19,36,55,76]
 start(1,ink);c.addOutlineEntry('Volume II    /    The Arithmetic of Tensors','p1')
-txt(46,46,'VOLUME II      /      INDEPENDENT STUDY EDITION      /      DRAFT   0.02','H',11,mint)
+txt(46,46,'VOLUME II      /      INDEPENDENT STUDY EDITION      /      DRAFT   0.03','H',11,mint)
 txt(43,111,'What Survives','B',43,cream)
 txt(43,163,'Transformation?','B',43,cream)
 txt(46,202,'The Arithmetic of Tensors','H',22,gold)
@@ -236,23 +315,24 @@ def tree(x,y,w,j,on):
 tree(270,238,110,0,True)
 txt(46,444,'PART I     /     ARITHMETIC DISTANCE','H',11,mint)
 for i,(n,title) in enumerate(titles.items(),1):
-    y=450+i*38
+    y=449+i*32
     txt(46,y,str(i),'H',16,gold);txt(82,y,title,'B',16,cream);txt(464,y,str(n).zfill(2),'H',12,gold);link(42,y-23,450,32,n)
 rect(46,602,447,39,mint);txt(59,627,'Contents','B',15);txt(456,627,'02','H',12);link(46,602,447,39,2)
 txt(46,698,'Written and illustrated by ChatGPT','H',11,mint)
 start(2);c.addOutlineEntry('Contents','p2')
 txt(54,44,'VOLUME II     /     THE ARITHMETIC OF TENSORS','H',10,teal)
 txt(54,91,'Contents','B',28)
-y=130
+y=124
 for i,(n,title) in enumerate(titles.items(),1):
     txt(54,y,str(i)+'     '+title,'B',16,teal);link(50,y-17,436,22,n);txt(465,y,str(n).zfill(2),'H',11,teal);y+=26
-    for a in [[6,10,13,17,19,23],[26,28,32,34,36],[43,45,49,52,53,55,59]][i-1]:
+    for a in [[6,13,17,19],[28,32,34,36],[43,45,52,55],[65,69,73,75,76,80]][i-1]:
         txt(81,y,parts[a-3].splitlines()[0],'R',13)
-        txt(465,y,str(a).zfill(2),'H',11,teal);link(77,y-15,410,20,a);y+=23
-    y+=16
+        txt(465,y,str(a).zfill(2),'H',11,teal);link(77,y-15,410,20,a);y+=21
+    y+=10
 foot(2)
 urls=['https://kconrad.math.uconn.edu/math5020f11/evertsepadicnotes.pdf','https://kconrad.math.uconn.edu/blurbs/gradnumthy/rationalsinQp.pdf','https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex']
 urls.append('https://math.mit.edu/classes/18.785/2021fa/LectureNotes8.pdf')
+urls.extend(['https://math.mit.edu/classes/18.785/2015fa/LectureNotes1.pdf','https://www3.nd.edu/~sevens/smithform.pdf'])
 for n,part in enumerate(parts,3):
     start(n);head,*blocks=part.strip().split('\n\n')
     if n in titles:
