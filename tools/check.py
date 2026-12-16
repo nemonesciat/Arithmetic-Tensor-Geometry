@@ -30,11 +30,11 @@ root=Path(__file__).resolve().parents[1]
 chapter=root/'chapters/01-invariants.md'
 links=re.findall(r'!\[.+?\]\((.+?)\)',''.join(p.read_text(encoding='utf8') for p in chapter.parent.glob('*.md')))
 assert set(links)=={p.relative_to(chapter.parent).as_posix() for p in (chapter.parent/'figures').glob('*.svg')}
-assert len(set(links))==47
+assert len(set(links))==57
 for link in links:
     assert ET.parse(chapter.parent/link).getroot().tag.endswith('svg')
 assert (root/'First-Course.pdf').read_bytes().startswith(b'%PDF')
-print('Passed: 14,641 matrices, 441 rotations, chapter examples and 47 SVGs.')
+print('Passed: 14,641 matrices, 441 rotations, chapter examples and 57 SVGs.')
 assert measures(11,3,-3,11)==(260,130,0)
 assert 2*5*13==130<2*3*5*7
 a,b=(1,2,2,1),(1,-2,2,1)
@@ -138,3 +138,65 @@ for a,b in product(product(range(-2,3),repeat=3),repeat=2):
     assert 0<=g[0][0]*g[1][1]-g[1][0]**2<=q(a)*q(b)
 assert q((1,2))%5==0 and q((1,1,1))%3==0
 print('Passed: column recipes and 15,625 real Gram examples with integer entries.')
+
+# Chapter 6. Reconstruct each local lookup independently from a list.
+def views(i,j,h):
+    return ((i,j),(i,h),(j,h))
+
+def accepted(rows):
+    maps=[{}, {}, {}]
+    for name,triple in rows.items():
+        for mapping,pair in zip(maps,views(*triple)):
+            assert pair not in mapping
+            mapping[pair]=name
+    # All triples outside this box have at least one rejected pair.
+    sizes=[range(max(t[z] for t in rows.values())+1) for z in range(3)]
+    result={}
+    for triple in product(*sizes):
+        outputs=tuple(m.get(p) for m,p in zip(maps,views(*triple)))
+        if None not in outputs:
+            result[triple]=outputs
+    return result
+
+def table(starts,steps):
+    return {(s,d):(s,s+d,s+2*d) for s,d in product(starts,steps)}
+
+bad={'red':(0,0,1),'blue':(0,1,0),'gold':(1,0,0)}
+assert accepted(bad)[0,0,0]==('red','blue','gold')
+assert accepted(table(range(3),range(3)))[2,2,4]==((2,0),(2,1),(0,2))
+for steps in [[0,1],[0,1,3,4],[5,40,51,60]]:
+    rows=table(range(4),steps)
+    assert accepted(rows)=={triple:(name,)*3 for name,triple in rows.items()}
+def encode(v,base):
+    a=0
+    for digit in v:
+        a=a*base+digit
+    return a
+carry=[(0,2,1),(1,0,2),(1,2,0)]
+assert {q(v) for v in carry}=={5}
+assert [encode(v,3) for v in carry]==[7,11,15]
+assert [encode(v,6) for v in carry]==[13,38,48]
+for m,t in [(6,2),(3,3),(4,4)]:
+    groups={}
+    for v in product(range(m),repeat=t):
+        groups.setdefault(q(v),set()).add(encode(v,2*m))
+    assert max(map(len,groups.values()))*t*m*m>=m**t
+    for g in groups.values():
+        assert all(2*b-a not in g for a,b in product(g,repeat=2) if a!=b)
+for x,y,z in product(range(8),repeat=3):
+    for n in range(1,min(x+y,x+z,y+z)+1):
+        a,b,c=x+y-n,x+z-n,y+z-n
+        assert 4*x+3*y+5*z==6*n+a+3*b+2*c
+        assert (a+3*b+2*c==0)==(2*x==2*y==2*z==n)
+for t in range(3,65):
+    L=t*(t+1)
+    k=L+1
+    n=2*t*t-2*t
+    assert L+t*t-3*t==n
+    assert t*(2**t)**2<=2**(3*t)
+    assert (2**L-1)+2*(2**(L-1)-1)<2**k
+    assert 12*k-6*n==24*t+12
+    assert (7*n>12*k)==(t>=14)
+    if t==14:assert (n,12*k,7*n-12*k)==(364,2532,16)
+    if t==16:assert (n,12*k,7*n-12*k)==(480,3276,84)
+print('Chapter 6 passed: local pair tests, false triples, no-carry encodings and cost identities.')

@@ -64,3 +64,11 @@ Chapter 4 fixes three sites with real linear maps for the two-bit obstruction. A
 Pages 49–51 distinguish binary switch settings, distinct reachable vectors and rank. An arbitrary column mix models a joint linear operation. Product maps at B and C form a subset of those operations. The rank upper bound applies to both. The full binary list preserves rank because it includes each input column.
 
 Chapter 5 uses real matrices until the modular example. The calculation uses transpose, not conjugate transpose. The rank proof uses positivity. The Hadamard argument invokes determinant multilinearity and the standard volume formula by successive perpendicular heights. No research claim depends on these examples. Independent review remains open.
+
+## Edition 0.6
+
+The minimum C(n) refers to a single product of pairwise binary wires on exactly three fixed sites, one real local linear map per site and exact output. Feasibility follows by repetition. The minimum exists because wire lengths are positive integers. Pages 70–71 use the positive vertex weights (1,3,2), full cut ranks and repeated contraction blocks to prove C(n) > 6n. This strict inequality is specific to the stated triangle and model.
+
+The upper bound on pages 72–81 adapts the tripartite arithmetic progression construction and Behrend sphere argument in [Zhao, sections 2.4–2.5](https://ocw.mit.edu/courses/18-225-graph-theory-and-additive-combinatorics-fall-2023/mit18_225_f23_lec_full.pdf). The k-bit edge alphabet has unused strings. Each site kills all pairs outside the prescribed list. Mixed-radix carries are avoided using a single base 2m. The full-limit argument uses fixed blocks and a bounded remainder. [Kopparty, Moshkovitz and Zuiddam](https://doi.org/10.4230/LIPIcs.CCC.2020.35) provide context for subrank. No border or approximation result is required.
+
+Checks enumerate small local maps on their relevant finite domains, including negative controls. They test the cost formulas for t from 3 through 64 without building enormous tensors. Finite checks do not replace the mathematical argument. Ask an independent reviewer to examine the passage from pair projections to exact tensor restriction and the bound for all block sizes.

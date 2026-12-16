@@ -19,7 +19,7 @@ for key,name,alt in zip('RBH',['georgia','georgiab','segoeuib'],['Serif','Serif-
     pm.registerFont(TTFont(key,str(path)))
 ink,teal,rust,pale,cream,gold,mint,gray=map(color,['#142F42','#006B68','#AE4128','#E2F1EC','#FFFCF4','#FFC373','#72E1BF','#496274'])
 def draw(name):
-    height=dict(frames=136,grids=182,matrices=78,signs=87,totals=119,shadow=135,bars=131,primes=132,rotation=150,rulers=148,calibration=137,basis=140,boundaries=142,channels=143,sheets=114,lattice=150,strips=100,twins=128,foot=181,agree=91,balls=122,hull=124,testbars=135,failure=104,midpoint=111,ellipse=125,waves=135,lamps=130,copies=118,patterns=140,digits=110,grouping=136,filter=132,counts=135,diagonal=120,flat=118,blocks=166,select=166,cut=180,pricetri=185,switches=118,recipes=117,firstgram=110,sametrace=126,gramheight=178,rowgram=117,isotropic=106)[name]
+    height=dict(frames=136,grids=182,matrices=78,signs=87,totals=119,shadow=135,bars=131,primes=132,rotation=150,rulers=148,calibration=137,basis=140,boundaries=142,channels=143,sheets=114,lattice=150,strips=100,twins=128,foot=181,agree=91,balls=122,hull=124,testbars=135,failure=104,midpoint=111,ellipse=125,waves=135,lamps=130,copies=118,patterns=140,digits=110,grouping=136,filter=132,counts=135,diagonal=120,flat=118,blocks=166,select=166,cut=180,pricetri=185,switches=118,recipes=117,firstgram=110,sametrace=126,gramheight=178,rowgram=117,isotropic=106,batchtriangle=163,threeviews=163,manyblocks=143,impostor=120,goodrows=146,cartons=146,batchbill=93,steps=114,chord=147,crowded=163)[name]
     d=Drawing(430,height)
     def label(x,y,s,k=ink,z=12):
         d.add(String(x,y,s,textAnchor='middle',fontName='H',fontSize=z,fillColor=k))
@@ -39,6 +39,75 @@ def draw(name):
         for i,row in enumerate(rows):
             for j,v in enumerate(row):
                 label(cx-w+step*(j+.5),cy+(len(rows)-1-2*i)*11-4,str(v).replace('-','−'),ink,12)
+    if name in ('batchtriangle','threeviews'):
+        a,b,c=(147,25),(307,25),(147,145)
+        views=name=='threeviews'
+        for u,v in [(a,b),(a,c),(b,c)]:line(*u,*v,teal if u==a or views else rust,2.5)
+        for (x,y),s in zip([a,b,c],['A','B','C']):point(x,y)
+        for x,y,s in [(227,9,'i' if views else '4'),(128,80,'j' if views else '3'),(243,95,'h' if views else '5')]:label(x,y,s)
+        label(105,20,'A (i, j)' if views else 'A')
+        label(345,20,'B (i, h)' if views else 'B')
+        label(105,142,'C (j, h)' if views else 'C')
+    if name=='manyblocks':
+        for i in range(3):
+            for j in range(3):
+                x,y=171+j*44,84-i*33
+                d.add(Rect(x-21,y-7,42,32,fillColor=teal if i==j else pale,strokeColor=None))
+                label(x,y+4,'H' if i==j else '0',cream if i==j else gray)
+        label(71,62,'Rows at B',gray,10)
+        label(215,125,'Columns at C',gray,10)
+    if name in ('impostor','goodrows','cartons','batchbill'):
+        if name=='impostor':
+            rows=[['Row','Triple','A sees','B sees','C sees'],['Red','001','00','01','01'],['Blue','010','01','00','10'],['Gold','100','10','10','00']]
+        if name=='goodrows':
+            rows=[['Start','Step','Triple','A sees','B sees','C sees']]+[[i,j,t,t[:2],t[0]+t[2],t[1:]] for i,j,t in [(0,0,'000'),(0,1,'012'),(1,0,'111'),(1,1,'123')]]
+        if name=='cartons':
+            rows=[['Point','Cartons','Loose','Code']]+[[f'({i}, {j})',i,j,12*i+j] for i,j in [(0,5),(3,4),(4,3),(5,0)]]
+        if name=='batchbill':
+            rows=[['Plan','AB bits','AC bits','BC bits','Cost'],['Separate',480,480,0,'3,360'],['Block',273,273,273,'3,276']]
+        w=402/len(rows[0])
+        for i,row in enumerate(rows):
+            for j,v in enumerate(row):
+                x=14+w*(j+.5);y=height-26-27*i
+                mark=name=='impostor' and v=='00'
+                d.add(Rect(x-w/2+1,y-6,w-2,25,fillColor=ink if not i else rust if mark else pale,strokeColor=None))
+                label(x,y+2,str(v),cream if not i or mark else teal,11)
+    if name=='steps':
+        for y,vals,title in [(86,[0,1,2],'Three allowed steps'),(30,[0,1],'Two allowed steps')]:
+            label(96,y-4,title,ink,11);line(202,y,392,y,gray,.8)
+            for i in vals:
+                x=202+95*i;point(x,y,teal);label(x,y+11,str(i),teal,11)
+            if y==30:
+                d.add(Circle(249.5,y,4,strokeColor=rust,fillColor=cream))
+                label(249.5,y-19,'1/2',rust,10)
+    if name=='chord':
+        # Rotate the chord so its midpoint lies directly above the origin.
+        import math
+        r=60;ox=91;oy=71
+        d.add(Circle(ox,oy,r,strokeColor=teal,fillColor=None))
+        a=r/math.sqrt(50);b=7*a
+        for dx in [-a,a]:
+            line(ox,oy,ox+dx,oy+b,gray,.8);point(ox+dx,oy+b)
+        line(ox-a,oy+b,ox+a,oy+b,rust,2)
+        label(ox,oy-13,'O');label(288,120,'Enlarged chord',teal,11)
+        curve=[(289+720*math.sin(t/1000),32+720*(math.cos(t/1000)-7/math.sqrt(50))) for t in range(-160,161,2)]
+        for q,v in zip(curve,curve[1:]):line(*q,*v,teal,2)
+        a=720/math.sqrt(50)
+        line(289-a,32,289+a,32,rust,2);point(289,32,rust)
+        for x,z in [(289-a,'u'),(289+a,'v')]:point(x,32);label(x,14,z)
+        label(289,13,'midpoint',rust,10)
+        line(289,46,289,78,gray,.65);label(289,88,'circle boundary',gray,10)
+    if name=='crowded':
+        for i in range(6):
+            for j in range(6):
+                x,y=81+i*25,23+j*25
+                d.add(Circle(x,y,5 if i*i+j*j==25 else 2,fillColor=rust if i*i+j*j==25 else gray,strokeColor=None))
+            label(81+i*25,6,str(i),gray,9);label(62,20+i*25,str(i),gray,9)
+        arc=[(81+125*cos(i*pi/160),23+125*sin(i*pi/160)) for i in range(81)]
+        for q,v in zip(arc,arc[1:]):line(*q,*v,teal,1)
+        label(322,96,'36 grid points',ink,13)
+        label(322,71,'4 on this circle',rust,13)
+        label(322,45,'x² + y² = 25',teal,12)
     if name=='switches':
         mat(83,55,[[1,0],[0,1],[1,1]],36)
         mat(291,55,[[0,1,0,1],[0,0,1,1],[0,1,1,2]],49)
@@ -389,19 +458,24 @@ def txt(x,y,s,f='R',z=13,k=ink,center=False):
 def bg(k):
     c.setFillColor(k);c.rect(0,0,540,740,fill=1,stroke=0)
 bg(ink)
-txt(47,54,'A FIRST COURSE     /     READER DRAFT     0.5','H',11,mint)
+txt(47,54,'A FIRST COURSE     /     READER DRAFT     0.6','H',11,mint)
 txt(44,138,'Arithmetic','B',47,cream);txt(44,193,'Tensor Geometry','B',45,cream)
 for i in range(19):
     a=pi/2-i*.073
-    p=[(270+s*95+t*95*cos(a),413+t*95*sin(a)) for s,t in [(-1,-1),(1,-1),(1,1),(-1,1)]]
+    p=[(270+s*88+t*88*cos(a),391+t*88*sin(a)) for s,t in [(-1,-1),(1,-1),(1,1),(-1,1)]]
     c.setStrokeColor(gold if i==0 else mint);c.setLineWidth(2 if not i else .65)
     for j,q in enumerate(p):c.line(*q,*p[j-1])
-txt(47,551,'01     What does geometry preserve?     /     2','H',16,gold);txt(47,580,'02     Vectors and rotations     /     13','H',16,cream)
-txt(47,609,'03     Orthogonality and cancellation     /     22','H',16,cream)
-txt(47,638,'04     What does a shared index cost?     /     43','H',16,cream)
-txt(47,667,'05     Gram matrices and volume     /     61','H',15,cream)
+txt(47,527,'01     What does geometry preserve?     /     2','H',16,gold);txt(47,555,'02     Vectors and rotations     /     13','H',16,cream)
+txt(47,583,'03     Orthogonality and cancellation     /     22','H',16,cream)
+txt(47,611,'04     What does a shared index cost?     /     43','H',16,cream)
+txt(47,639,'05     Gram matrices and volume     /     61','H',15,cream)
+txt(47,667,'06     The cost of many copies     /     69','H',15,cream)
+for first,y in zip([2,13,22,43,61,69],range(527,668,28)):
+    c.linkRect('',str(first),(44,740-y-5,460,740-y+18),thickness=0)
 txt(47,703,'Written and illustrated by ChatGPT     /     Independent study edition','R',11,mint)
 sources={
+    '[5]':'https://ocw.mit.edu/courses/18-225-graph-theory-and-additive-combinatorics-fall-2023/mit18_225_f23_lec_full.pdf',
+    '[6]':'https://doi.org/10.4230/LIPIcs.CCC.2020.35',
     '[4]':'https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex',
     '[1]':'https://doi.org/10.2307/1968653',
     '[2]':'https://math.uwaterloo.ca/~mrubinst/openai_erh/openai-rh-guide.pdf',
@@ -414,7 +488,10 @@ for source in sorted((root/'chapters').glob('*.md')):
     pages.extend((source.name[:2]+'    /    '+heading.strip()[2:].upper(),part) for part in parts)
 for n,(heading,page) in enumerate(pages,2):
     title,*blocks=page.strip().split('\n\n')
-    c.showPage();bg(cream);c.bookmarkPage(str(n));c.addOutlineEntry(title,str(n))
+    c.showPage();bg(cream);c.bookmarkPage(str(n));first=n in [2,13,22,43,61,69]
+    if first:c.addOutlineEntry(heading,str(n),level=0,closed=True)
+    c.bookmarkPage('p'+str(n))
+    c.addOutlineEntry(title,'p'+str(n),level=1)
     txt(54,43,heading,'H',10,teal)
     txt(54,94,title,'B',22)
     txt(54,711,'ARITHMETIC TENSOR GEOMETRY     /     A FIRST COURSE','H',9,gray)
