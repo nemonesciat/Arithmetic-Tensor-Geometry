@@ -330,7 +330,7 @@ This conclusion concerns product count. Which finite algorithm performs best on 
 
 ## How much machinery is shared?
 
-Our reader asked whether several recent results might have been waiting for the same mathematical idea. We can give that question a test. Identify an object, the operations allowed on it and the inequality that constrains them.
+The same triangle has appeared in two calculations. When can a proof about one calculation tell us something about the other? Start by identifying the object, the operations allowed on it and the inequality that constrains them.
 
 ### An exact identification
 

@@ -2,7 +2,7 @@
 
 ## Can two mysteries cancel?
 
-Our first reader asked about π − e. If each number escapes every polynomial equation with rational coefficients, could their difference satisfy one?
+Consider the difference π − e. If two numbers each escape every nonzero polynomial equation with rational coefficients, could their difference still satisfy one?
 
 Try it with a number whose transcendence we proved ourselves. Take L from page 125. Put L in one box and L + 1 in another.
 
@@ -244,7 +244,7 @@ Our opening question has acquired a new answer. A change of coordinates can pres
 
 ## What about π minus e?
 
-Here is the precise statement our reader can now prove.
+The substitution on page 151 works for any algebraically independent pair. Apply it to the question that opened this chapter.
 
 > If π and e are algebraically independent over the rationals, then π − e is transcendental.
 

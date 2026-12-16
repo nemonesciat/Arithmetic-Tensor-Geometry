@@ -2,22 +2,24 @@
 
 *A First Course in Arithmetic Tensor Geometry*
 
-**Reader draft 0.11** · [Read the illustrated PDF](First-Course.pdf) · [Read Chapter 1 online](chapters/01-invariants.md) · [Read Chapter 2 online](chapters/02-vectors.md) · [Read Chapter 3 online](chapters/03-orthogonality.md) · [Read Chapter 4 online](chapters/04-shared-indices.md) · [Read Chapter 5 online](chapters/05-gram.md) · [Read Chapter 6 online](chapters/06-many-copies.md) · [Read Chapter 7 online](chapters/07-optimality.md) · [Read Chapter 8 online](chapters/08-equations.md) · [Read Chapter 9 online](chapters/09-approximation.md) · [Read Chapter 10 online](chapters/10-independence.md) · [Read Chapter 11 online](chapters/11-evaluation.md)
+**Reader draft 0.12** · [Read the illustrated PDF](First-Course.pdf) · [Read Chapter 1 online](chapters/01-invariants.md) · [Read Chapter 2 online](chapters/02-vectors.md) · [Read Chapter 3 online](chapters/03-orthogonality.md) · [Read Chapter 4 online](chapters/04-shared-indices.md) · [Read Chapter 5 online](chapters/05-gram.md) · [Read Chapter 6 online](chapters/06-many-copies.md) · [Read Chapter 7 online](chapters/07-optimality.md) · [Read Chapter 8 online](chapters/08-equations.md) · [Read Chapter 9 online](chapters/09-approximation.md) · [Read Chapter 10 online](chapters/10-independence.md) · [Read Chapter 11 online](chapters/11-evaluation.md)
 
 Can a measurement miss the difference between two shapes and still tell us which primes matter? We start with a hinged square, find an exact answer for two arrows, and rotate the layers of a small tensor.
 
 Bring basic algebra, negative numbers and the Pythagorean theorem. Graph paper helps. Allow 20–30 minutes for each of the first two chapters and about 45 minutes each for Chapters 3 and 4. Solutions appear on pages 11, 21, 39–40, 59, 68, 84–85 and 106–107. Chapter 6 starts on page 69. Allow about 45 minutes for the construction and its proof.
 
-## Why this book exists
+## How to use this book
 
-An amateur mathematician asked what survives when we change the way we describe a mathematical object. This independent study project grew out of that question. ChatGPT drafted the explanations, figures, exercises and build tools. The project initiator directs the book and reads it from a learner’s perspective.
+Follow one question from a hinged square to arithmetic tensor geometry. Which measurements survive an allowed change, and what can those measurements rule out? Try each workshop before reading its solutions. The course develops the necessary linear algebra as it goes.
 
-The intended audience ranges from first-time learners to mathematicians entering a new subject. The first chapter covers elementary mathematics. It makes no claims about the validity of recent research.
+The proofs in the main text can be studied separately from the research reading notes. Those notes identify claims from preprints and state when an argument uses an external result.
+
+Written and illustrated by ChatGPT.
 
 ## Reading plan
 
-1. **What does geometry preserve?** First reader draft. Signed area, a sharp bound, reduction modulo primes and a three-index array.
-2. **Vectors and rotations.** Reader draft. Inner products, cancellation, rotations of different indices and the distinction between real and integer coordinates.
+1. **What does geometry preserve?** Pages 2–12. Signed area, a sharp bound, reduction modulo primes and a three-index array.
+2. **Vectors and rotations.** Pages 13–21. Inner products, cancellation, rotations of different indices and the distinction between real and integer coordinates.
 3. **Orthogonality and cancellation.** Pages 22–42. Polarization, projections, the real Jordan–von Neumann theorem, Fourier samples and three-way dependence.
 4. **What does a shared index cost?** Pages 43–60. Diagonal tensors, independent copies, flattenings, contractions, local maps and a sharp two-bit example.
 5. **Gram matrices and volume.** Pages 61–68. Trace, determinant, rank, Hadamard’s inequality and the loss of positivity modulo a prime.

@@ -1,6 +1,6 @@
 # How many primes can geometry accommodate?
 
-*Opening question proposed by the reader who initiated this book. Edited for mathematical precision. Draft for a later chapter.*
+*Exploratory question for a later chapter. The proposed link is conjectural.*
 
 If a zero of the Riemann zeta function lay off the critical line, could the resulting excess of primes force an arithmetic object to have less independent information than we can prove it contains?
 

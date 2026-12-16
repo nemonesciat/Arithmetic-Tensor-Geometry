@@ -19,7 +19,7 @@ for key,name,alt in zip('RBH',['georgia','georgiab','segoeuib'],['Serif','Serif-
     pm.registerFont(TTFont(key,str(path)))
 ink,teal,rust,pale,cream,gold,mint,gray=map(color,['#142F42','#006B68','#AE4128','#E2F1EC','#FFFCF4','#FFC373','#72E1BF','#496274'])
 def draw(name):
-    height=dict(frames=136,grids=182,matrices=78,signs=87,totals=119,shadow=135,bars=131,primes=132,rotation=150,rulers=148,calibration=137,basis=140,boundaries=142,channels=143,sheets=114,lattice=150,strips=100,twins=128,foot=181,agree=91,balls=122,hull=124,testbars=135,failure=104,midpoint=111,ellipse=125,waves=135,lamps=130,copies=118,patterns=140,digits=110,grouping=136,filter=132,counts=135,diagonal=120,flat=118,blocks=166,select=166,cut=180,pricetri=185,switches=118,recipes=117,firstgram=110,sametrace=126,gramheight=178,rowgram=117,isotropic=106,batchtriangle=163,threeviews=163,manyblocks=143,impostor=120,goodrows=146,cartons=146,batchbill=93,steps=114,chord=147,crowded=163,multsites=175,booklets=153,inffloor=121,remainder=90,pairgrid=136,rankdirections=122,bilinear=129,seven=187,pairedaddress=166,mixedgate=144,exponentline=122,paritytest=82,curvecheck=142,rootlist=82,powergrid=82,gather=82,cubegroups=130,sixterms=106,evaluation=106,differences=106,gapbound=79,decimalplaces=82,testtenths=58,clearsquare=82,onefactor=67,amplify=106,papercuts=106,exceptioncuts=100,twoboxes=72,linezeros=136,dealdigits=82,turncuts=130,mixedslots=106,mixedwalk=65,onlyzero=82,fourslots=58,dropdegree=58,diffweights=58,twozeros=80,sixthdot=154,sixreadings=176,evalkey=130,rankfreedom=76,fiveroots=64,lastcolumn=58,fallingtable=154,residuefive=82,localread=82,tangentgap=106,jacrows=85,areashear=142,twolines=98,samesize=82)[name]
+    height=dict(frames=136,grids=182,matrices=78,signs=87,totals=119,shadow=135,bars=131,primes=132,rotation=150,rulers=148,calibration=137,basis=140,boundaries=142,channels=143,sheets=114,lattice=150,strips=100,twins=128,foot=181,agree=91,balls=122,hull=124,testbars=135,failure=104,midpoint=111,ellipse=125,waves=135,lamps=130,copies=118,patterns=140,digits=110,grouping=136,filter=132,counts=135,diagonal=120,flat=118,blocks=166,select=166,cut=180,pricetri=185,switches=118,recipes=117,firstgram=110,sametrace=126,gramheight=178,rowgram=117,isotropic=106,batchtriangle=163,threeviews=163,manyblocks=143,impostor=120,goodrows=146,cartons=146,batchbill=93,steps=114,chord=147,crowded=163,multsites=175,booklets=153,inffloor=121,remainder=90,pairgrid=136,rankdirections=122,bilinear=129,seven=187,pairedaddress=166,mixedgate=144,exponentline=122,paritytest=82,curvecheck=142,rootlist=82,powergrid=82,gather=82,cubegroups=130,sixterms=106,evaluation=106,differences=106,gapbound=79,decimalplaces=82,testtenths=58,clearsquare=82,onefactor=67,amplify=106,papercuts=106,exceptioncuts=100,twoboxes=72,linezeros=136,dealdigits=82,turncuts=130,mixedslots=106,mixedwalk=65,onlyzero=82,fourslots=58,dropdegree=58,diffweights=58,twozeros=80,sixthdot=154,sixreadings=176,evalkey=130,rankfreedom=76,fiveroots=64,lastcolumn=58,fallingtable=154,residuefive=82,localread=82,tangentgap=106,jacrows=85,areashear=142,twolines=98,curveandline=150)[name]
     d=Drawing(430,height)
     def label(x,y,s,k=ink,z=12):
         d.add(String(x,y,s,textAnchor='middle',fontName='H',fontSize=z,fillColor=k))
@@ -131,7 +131,15 @@ def draw(name):
         'fallingtable':[['1','z','z(z − 1)','3 factors','4 factors'],[1,0,0,0,0],[1,1,0,0,0],[1,2,2,0,0],[1,3,6,6,0],[1,4,12,24,24]],
         'residuefive':[['Input','−2','−1','0','1','2'],['Mod 2','0','1','0','1','0'],['Mod 3','1','2','0','1','2']],
         'localread':[['Move','Linear part','Remainder'],['Right by h','1728h','288h²'],['Up by k','−288k','0']],
-        'samesize':[['Diagonal entries','Area factor','Eigenvalues'],['1 and 1','1','1 and 1'],['2 and 1/2','1','2 and 1/2']]})
+    })
+    if name=='curveandline':
+        line(38,18,337,18,gray,1);line(157,10,157,144,gray,1)
+        def oncurve(t):return 157+50*t,18+12*t*t
+        for j in range(-48,64):line(*oncurve(j/20),*oncurve((j+1)/20),teal,2)
+        for j in range(-2,3):point(*oncurve(j))
+        line(307,9,307,145,rust,1.8);point(307,114,rust)
+        label(366,110,'(3, 8)',rust,12);label(353,42,'s = 3',rust,12)
+        label(94,111,'t = s²',teal,13)
     if name=='sixthdot':
         line(30,20,358,20,gray,1);line(158,10,158,148,gray,1)
         for x in range(-2,4):
@@ -714,12 +722,12 @@ def txt(x,y,s,f='R',z=13,k=ink,center=False):
 def bg(k):
     c.setFillColor(k);c.rect(0,0,540,740,fill=1,stroke=0)
 bg(ink)
-txt(46,43,'INDEPENDENT STUDY EDITION     /     READER DRAFT     0.11','H',11,mint)
+txt(46,43,'INDEPENDENT STUDY EDITION     /     READER DRAFT     0.12','H',11,mint)
 txt(43,103,'What Survives','B',43,cream)
 txt(43,155,'Transformation?','B',43,cream)
 txt(46,191,'A First Course in Arithmetic Tensor Geometry','H',18,gold)
 txt(47,244,'PREFACE','H',10,mint)
-for i,t in enumerate(['This book began with a question about a circle.','','Why should the sum of two squares survive','a rotation? Why should that expression appear','in so many seemingly unrelated corners of','mathematics? And how far could one travel','by following that question?','','We shall begin with two arrows on a sheet','of paper. We shall see how far they take us.']):
+for i,t in enumerate(['What survives when a shape changes?','','Why should the sum of two squares survive','a rotation? Why should that expression appear','in so many seemingly unrelated corners of','mathematics? And how far could one travel','by following that question?','','We begin with four strips of wood and a','square that can lean sideways.']):
     txt(47,271+i*17,t,'R',12,cream)
 for i in range(19):
     a=pi/2-i*.073
@@ -736,7 +744,6 @@ for i,(first,title) in enumerate(sections):
 txt(47,708,'Written and illustrated by ChatGPT','R',11,mint)
 
 sources={
-    '[14]':'https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/README.md',
     '[13]':'https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/README.md',
     '[12]':'https://web.williams.edu/Mathematics/sjmiller/public_html/BrownClasses/1/CountableAlgTran.pdf#page=27',
     '[10]':'https://encyclopediaofmath.org/wiki/Algebraic_independence',

@@ -250,23 +250,23 @@ at all six original points. Expanding gives a term s⁴. The earlier table stopp
 
 An invertible polynomial change with polynomial inverse preserves the existence of some polynomial relation when all degrees are allowed, by the substitution argument on page 152. It can change which degree first reveals a relation. A bound on degree is part of the question.
 
-## What does a spectrum remember?
+## What is the smallest degree?
 
-A square matrix can send a nonzero arrow to a multiple of itself. The multiplier is an eigenvalue. The spectrum of a matrix consists of its eigenvalues, allowing complex numbers when necessary.
+Page 171 gave us a polynomial of degree four that vanishes on the six original points. Page 163 ruled out every nonzero polynomial of degree two or less. What about degree three?
 
-Try two diagonal matrices. Their actions on the horizontal and vertical unit arrows tell us the eigenvalues immediately.
+Keep the first five dots on their parabola. Draw a vertical line through the sixth dot, (3, 8). We want a test that reads zero on either the curve or the line. Multiplication does exactly that.
 
-![The identity and the diagonal matrix with entries two and one half have determinant one but different eigenvalues.](figures/samesize.svg)
+![The first five points lie on the parabola. The sixth lies on the vertical line s equals three. Their union is the zero set of the product.](figures/curveandline.svg)
 
-Both preserve area. Their eigenvalues differ. So a determinant of 1 cannot by itself guarantee an unchanged spectrum.
+> (s² − t)(s − 3) = 0.
 
-### A comparison with shared indices
+At each of the first five points the first factor vanishes. At the sixth point the second factor vanishes. The product contains s³, so it is a genuine cubic. Three is the smallest degree that works.
 
-The asymptotic spectrum of tensors uses the word spectrum in a different sense. Here we consider a family of numerical measurements. Each respects the allowed direction of conversion. If one tensor can be converted to another in both directions, a measurement that cannot increase either way must agree on them.
+### Could the table have told us?
 
-[14] OpenAI, “Euclidean geometry in the asymptotic spectrum of tensors,” November 24, 2026 preprint. The authors describe the price of a shared bit at three sites as half their triangle’s perimeter. Compare Chapter 4.
+Allowing degree three adds four columns to the original six. They record s³, s²t, st² and t³. The original six columns are independent, and six rows allow no more than six independent columns. The rank stays six.
 
-For that price, rotating the sites preserves the three distances and hence the price. The calculation uses geometry. It makes no assertion that a Jacobian preserves a list of tensor eigenvalues.
+Ten weights and rank six leave four free weights. We found one relation by drawing a line. The table tells us there are four independent ones.
 
 ## Workshop • choose the measurement
 

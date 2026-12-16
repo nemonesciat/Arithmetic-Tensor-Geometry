@@ -10,7 +10,7 @@ Page 11 checks an orthogonal transformation along one index. The sum of squared 
 
 - The elementary derivations are included in the text. The numerical checks in tools/check.py are regression tests. They cannot establish a universal theorem.
 - Exercise 2 asks about simultaneous divisibility. Its answer uses the fact that distinct primes are coprime. Exercise 3 deliberately drops nonvanishing.
-- Page 6 assumes the standard perpendicular direction (−b, a). Ask the first reader whether a drawing of a quarter turn would help.
+- Page 6 assumes the standard perpendicular direction (−b, a). Consider a drawing of a quarter turn.
 - The authoring model also performed this first review. Human feedback and independent mathematical review remain open.
 - Check the PDF page references after changing headings. Compare the online figure descriptions with the drawings.
 
@@ -31,7 +31,7 @@ Before introducing a research claim, record the exact source revision, theorem n
 
 ## Edition 0.2
 
-The initiating reader independently raised the rotation question. Credit is for the motivating observation in our conversation. The uniqueness proof is an elementary classical argument. No attribution to an RH announcement is intended.
+The uniqueness proof for rotation-invariant norms is an elementary classical argument.
 
 Page 12 counts distinct prime factors for a nonzero two-by-two integer determinant with the given size constraint. The bound counts each prime once. It gives no count over a prescribed interval.
 
@@ -106,3 +106,7 @@ Page 153 states the implication for π minus e conditionally and identifies the 
 ## Reader draft 0.11
 
 One quadratic evaluation problem links the kernel, degree cutoff, determinant, exceptional primes and infinitesimal behavior. Pages 167–171 distinguish a gradient of the evaluation determinant from the Jacobian of a map on the input plane. Page 172 separates matrix eigenvalues from the tensor spectrum preprint. Its reading note is not independent verification. Exact elimination tests check 143 last points plus the workshop, finite fields and tangent steps. Page 176 reconnects to Gram determinants.
+
+## Reader draft 0.12
+
+Chapter openings use the examples and results in the course. Page 172 now finds the least degree for the original six points and counts independent cubic relations. The earlier spectrum aside is omitted. The opening puzzle, chapter pagination and exercise numbering are unchanged.

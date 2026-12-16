@@ -2,7 +2,7 @@
 
 ## Which ruler survives a turn?
 
-The turn on page 12 kept the total squared size fixed. Our first reader asked whether another way to measure length could survive every turn. Let’s try three rulers on the very same arrow.
+The turn on page 12 kept the total squared size fixed. Could a different way of measuring length survive every turn? Let’s try three rulers on the very same arrow.
 
 A vector here is an ordered list of real numbers. For two numbers we can draw an arrow from the origin. Start with (5, 0). Turn the arrow until its tip reaches (3, 4).
 

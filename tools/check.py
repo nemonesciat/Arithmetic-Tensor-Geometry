@@ -337,3 +337,9 @@ for h in (F(1,10),F(1,20),F(-1,10)):
     assert exact_elimination(evaluate_six(five+[(3+h,9+6*h)]))[1]==288*h*h
     assert exact_elimination(evaluate_six(five+[(3+h,9+6*h+h*h)]))[0]==5
 print('Chapter 11 passed: 143 exact determinants and ranks, four prime fields, shears and tangent steps.')
+
+cubic=[row+[x**3,x*x*y,x*y*y,y**3] for row,(x,y) in zip(evaluate_six(six),six)]
+assert exact_elimination(cubic)[0]==6 and len(cubic[0])-6==4
+assert all((x*x-y)*(x-3)==0 for x,y in six)
+assert (0**2-1)*(0-3)!=0
+print('Passed: cubic product and four independent relations.')
