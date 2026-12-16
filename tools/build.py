@@ -19,7 +19,7 @@ for key,name,alt in zip('RBH',['georgia','georgiab','segoeuib'],['Serif','Serif-
     pm.registerFont(TTFont(key,str(path)))
 ink,teal,rust,pale,cream,gold,mint,gray=map(color,['#142F42','#006B68','#AE4128','#E2F1EC','#FFFCF4','#FFC373','#72E1BF','#496274'])
 def draw(name):
-    height=dict(frames=136,grids=182,matrices=78,signs=87,totals=119,shadow=135,bars=131,primes=132,rotation=150,rulers=148,calibration=137,basis=140,boundaries=142,channels=143,sheets=114,lattice=150,strips=100,twins=128,foot=181,agree=91,balls=122,hull=124,testbars=135,failure=104,midpoint=111,ellipse=125,waves=135,lamps=130,copies=118,patterns=140,digits=110,grouping=136,filter=132,counts=135,diagonal=120,flat=118,blocks=166,select=166,cut=180,pricetri=185,switches=118,recipes=117,firstgram=110,sametrace=126,gramheight=178,rowgram=117,isotropic=106,batchtriangle=163,threeviews=163,manyblocks=143,impostor=120,goodrows=146,cartons=146,batchbill=93,steps=114,chord=147,crowded=163)[name]
+    height=dict(frames=136,grids=182,matrices=78,signs=87,totals=119,shadow=135,bars=131,primes=132,rotation=150,rulers=148,calibration=137,basis=140,boundaries=142,channels=143,sheets=114,lattice=150,strips=100,twins=128,foot=181,agree=91,balls=122,hull=124,testbars=135,failure=104,midpoint=111,ellipse=125,waves=135,lamps=130,copies=118,patterns=140,digits=110,grouping=136,filter=132,counts=135,diagonal=120,flat=118,blocks=166,select=166,cut=180,pricetri=185,switches=118,recipes=117,firstgram=110,sametrace=126,gramheight=178,rowgram=117,isotropic=106,batchtriangle=163,threeviews=163,manyblocks=143,impostor=120,goodrows=146,cartons=146,batchbill=93,steps=114,chord=147,crowded=163,multsites=175,booklets=153,inffloor=121,remainder=90,pairgrid=136,rankdirections=122,bilinear=129,seven=187,pairedaddress=166,mixedgate=144,exponentline=122)[name]
     d=Drawing(430,height)
     def label(x,y,s,k=ink,z=12):
         d.add(String(x,y,s,textAnchor='middle',fontName='H',fontSize=z,fillColor=k))
@@ -39,6 +39,85 @@ def draw(name):
         for i,row in enumerate(rows):
             for j,v in enumerate(row):
                 label(cx-w+step*(j+.5),cy+(len(rows)-1-2*i)*11-4,str(v).replace('-','−'),ink,12)
+    if name=='multsites':
+        for a,b,s,x,y in [((98,32),(332,32),'j',215,16),((98,32),(215,145),'i',138,95),((215,145),(332,32),'k',291,95)]:
+            line(*a,*b,teal,2.3);point(*a);label(x,y,s,rust,14)
+        label(58,30,'X[i,j]');label(374,30,'Y[j,k]');label(215,158,'Output [i,k]')
+    if name=='booklets':
+        pts=[]
+        for n in range(1,11):
+            x=41+37*(n-1);y=33+(n%2)*104/n
+            pts.append((x,y));label(x,14,str(n),gray,10)
+        for y,s in [(33,'3'),(85,'4'),(137,'5')]:
+            line(33,y,391,y,gray,.45);label(18,y-4,s)
+        for u,v in zip(pts,pts[1:]):line(*u,*v,teal,1.4)
+        for x,y in pts:point(x,y,rust if y>33 else teal)
+        label(246,117,'Average price per booklet',teal)
+        label(265,100,'Order size along the bottom',gray,10)
+    if name=='inffloor':
+        for y in (98,35):
+            line(100,y,380,y,gray,.6);label(48,y-4,'Set A' if y==98 else 'Set B')
+            for x,s in [(104,'3'),(237,'3.5'),(370,'4')]:label(x,y-20,s,gray,10)
+        for x in (104,237,370):point(x,98,teal)
+        for n in range(1,11):point(104+266/n,35,teal)
+        d.add(Circle(104,35,4,strokeColor=rust,fillColor=cream,strokeWidth=1.5))
+        label(212,55,'approaching 3',rust,10)
+    if name=='remainder':
+        for i in range(23):
+            x=19+i*17
+            d.add(Rect(x,37,15,25,fillColor=rust if i>=20 else (teal if i//5%2==0 else ink),strokeColor=None))
+        for i in range(4):label(60+i*85,71,'5')
+        label(383,71,'3',rust);label(215,10,'23 = 4 × 5 + 3')
+    if name=='pairgrid':
+        for j in range(4):
+            label(133+66*j,116,'B'+str(j+1),rust)
+            for i in range(3):
+                x,y=133+66*j,84-32*i
+                d.add(Rect(x-32,y-9,63,29,fillColor=pale,strokeColor=None))
+                label(x,y,f'A{i+1} B{j+1}',ink,11)
+        for i in range(3):label(69,84-32*i,'A'+str(i+1),teal)
+    if name=='rankdirections':
+        for y,l,r,desc,k in [(87,'D(r)','T','Rank     /     minimize r',teal),(23,'T','D(d)','Subrank     /     maximize d',rust)]:
+            label(54,y,l,ink,15);label(380,y,r,ink,15)
+            line(99,y+4,333,y+4,k);line(323,y+10,333,y+4,k);line(323,y-2,333,y+4,k)
+            label(215,y+16,desc,k)
+    if name=='bilinear':
+        for y,s in [(102,'Weighted sum of X'),(24,'Weighted sum of Y')]:
+            label(78,y,s);line(150,y+4,201,67,teal,1.5)
+        d.add(Circle(213,67,15,strokeColor=None,fillColor=teal));label(213,61,'×',cream,17)
+        for i in range(3):
+            y=101-34*i
+            line(228,67,302,y,teal,1.5);point(302,y,rust)
+            label(359,y-4,'Output '+str(i+1),gray)
+    if name=='seven':
+        recipes=[('(a + d)','(e + h)'),('(c + d)','e'),('a','(f − h)'),('d','(g − e)'),('(a + b)','h'),('(c − a)','(e + f)'),('(b − d)','(g + h)')]
+        for i,(left,right) in enumerate(recipes):
+            y=166-24*i
+            if not i%2:d.add(Rect(34,y-6,362,22,fillColor=pale,strokeColor=None))
+            label(81,y,'P'+str(i+1),teal);label(173,y,left);label(236,y,'×',rust);label(313,y,right)
+    if name=='pairedaddress':
+        for i in range(4):
+            y=120-32*i
+            label(100,y-3,f'{i:02b}',gray,11)
+            for j in range(4):
+                x=146+40*j
+                if not i:label(x,148,f'{j:02b}',gray,11)
+                d.add(Rect(x-18,y-13,36,27,fillColor=rust if (i,j)==(2,1) else (pale if i//2==j//2 else color('#C6E4DD')),strokeColor=None))
+        line(206,9,206,135,ink,1.7);line(125,72,287,72,ink,1.7)
+        line(186,56,310,56,rust,1.5);label(363,52,'(10, 01)',rust)
+    if name=='mixedgate':
+        for i,(a,b,s) in enumerate([('Constant','Mixed','Reuse'),('Mixed','Constant','Reuse'),('X only','Y only','New'),('Y only','X only','New')]):
+            y=95-i*26
+            for x,v in [(96,a),(215,b),(334,s)]:
+                d.add(Rect(x-58,y-6,116,24,fillColor=teal if x==334 and i>=2 else pale,strokeColor=None))
+                label(x,y+1,v,cream if x==334 and i>=2 else ink,11)
+        for x,s in [(96,'From U'),(215,'From V'),(334,'Product')]:label(x,124,s,gray,11)
+    if name=='exponentline':
+        import math
+        line(43,61,382,61,teal,2)
+        for value,s,desc,y,k in [(2,'2','Cut',30,ink),(2.25,'2.25','Reported value',88,rust),(math.log2(7),'2.807…','Seven products',30,ink)]:
+            x=43+(value-2)*420;point(x,61,k);label(x,y,s,k,14);label(x,y+(-16 if y==30 else 19),desc,k,10)
+
     if name in ('batchtriangle','threeviews'):
         a,b,c=(147,25),(307,25),(147,145)
         views=name=='threeviews'
@@ -458,22 +537,28 @@ def txt(x,y,s,f='R',z=13,k=ink,center=False):
 def bg(k):
     c.setFillColor(k);c.rect(0,0,540,740,fill=1,stroke=0)
 bg(ink)
-txt(47,54,'A FIRST COURSE     /     READER DRAFT     0.6','H',11,mint)
+txt(47,54,'A FIRST COURSE     /     READER DRAFT     0.7','H',11,mint)
 txt(44,138,'Arithmetic','B',47,cream);txt(44,193,'Tensor Geometry','B',45,cream)
 for i in range(19):
     a=pi/2-i*.073
-    p=[(270+s*88+t*88*cos(a),391+t*88*sin(a)) for s,t in [(-1,-1),(1,-1),(1,1),(-1,1)]]
+    p=[(270+s*82+t*82*cos(a),377+t*82*sin(a)) for s,t in [(-1,-1),(1,-1),(1,1),(-1,1)]]
     c.setStrokeColor(gold if i==0 else mint);c.setLineWidth(2 if not i else .65)
     for j,q in enumerate(p):c.line(*q,*p[j-1])
-txt(47,527,'01     What does geometry preserve?     /     2','H',16,gold);txt(47,555,'02     Vectors and rotations     /     13','H',16,cream)
-txt(47,583,'03     Orthogonality and cancellation     /     22','H',16,cream)
-txt(47,611,'04     What does a shared index cost?     /     43','H',16,cream)
-txt(47,639,'05     Gram matrices and volume     /     61','H',15,cream)
-txt(47,667,'06     The cost of many copies     /     69','H',15,cream)
-for first,y in zip([2,13,22,43,61,69],range(527,668,28)):
+txt(47,502,'01     What does geometry preserve?     /     2','H',16,gold);txt(47,529,'02     Vectors and rotations     /     13','H',16,cream)
+txt(47,556,'03     Orthogonality and cancellation     /     22','H',16,cream)
+txt(47,583,'04     What does a shared index cost?     /     43','H',16,cream)
+txt(47,610,'05     Gram matrices and volume     /     61','H',15,cream)
+txt(47,637,'06     The cost of many copies     /     69','H',15,cream)
+txt(47,664,'07     The mathematics of optimality     /     86','H',15,cream)
+for first,y in zip([2,13,22,43,61,69,86],range(502,665,27)):
     c.linkRect('',str(first),(44,740-y-5,460,740-y+18),thickness=0)
 txt(47,703,'Written and illustrated by ChatGPT     /     Independent study edition','R',11,mint)
 sources={
+    '[A]':'https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/build/main.tex',
+    '[B]':'https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/build/main.tex',
+    '[7]':'https://webpages.ciencias.ulisboa.pt/~pmduarte/teoria_ergodica/Birkhoff-Kingman.pdf',
+    '[8]':'https://www.cs.columbia.edu/~toni/Courses/CC2026/LectureNotes/CC2026-matrixmult.pdf',
+    '[9]':'https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/README.md',
     '[5]':'https://ocw.mit.edu/courses/18-225-graph-theory-and-additive-combinatorics-fall-2023/mit18_225_f23_lec_full.pdf',
     '[6]':'https://doi.org/10.4230/LIPIcs.CCC.2020.35',
     '[4]':'https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex',
@@ -488,7 +573,7 @@ for source in sorted((root/'chapters').glob('*.md')):
     pages.extend((source.name[:2]+'    /    '+heading.strip()[2:].upper(),part) for part in parts)
 for n,(heading,page) in enumerate(pages,2):
     title,*blocks=page.strip().split('\n\n')
-    c.showPage();bg(cream);c.bookmarkPage(str(n));first=n in [2,13,22,43,61,69]
+    c.showPage();bg(cream);c.bookmarkPage(str(n));first=n in [2,13,22,43,61,69,86]
     if first:c.addOutlineEntry(heading,str(n),level=0,closed=True)
     c.bookmarkPage('p'+str(n))
     c.addOutlineEntry(title,'p'+str(n),level=1)

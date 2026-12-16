@@ -72,3 +72,13 @@ The minimum C(n) refers to a single product of pairwise binary wires on exactly 
 The upper bound on pages 72–81 adapts the tripartite arithmetic progression construction and Behrend sphere argument in [Zhao, sections 2.4–2.5](https://ocw.mit.edu/courses/18-225-graph-theory-and-additive-combinatorics-fall-2023/mit18_225_f23_lec_full.pdf). The k-bit edge alphabet has unused strings. Each site kills all pairs outside the prescribed list. Mixed-radix carries are avoided using a single base 2m. The full-limit argument uses fixed blocks and a bounded remainder. [Kopparty, Moshkovitz and Zuiddam](https://doi.org/10.4230/LIPIcs.CCC.2020.35) provide context for subrank. No border or approximation result is required.
 
 Checks enumerate small local maps on their relevant finite domains, including negative controls. They test the cost formulas for t from 3 through 64 without building enormous tensors. Finite checks do not replace the mathematical argument. Ask an independent reviewer to examine the passage from pair projections to exact tensor restriction and the bound for all block sizes.
+
+## Edition 0.7
+
+Pages 86–101 treat real tensors, exact local linear maps, and formal division-free binary arithmetic circuits. Fekete is proved for finite nonnegative costs. For subrank the local-dimension bound makes the complementary logarithmic cost nonnegative. The recursive block algorithm counts linear work. The converse keeps the bidegree (1,1) part of each gate. All products retain the order X before Y, including in the Y-only times X-only case where the scalar factors are reordered before block substitution.
+
+Pages 102–103 take the reported value 9/4 as external. See [the introduction](https://github.com/openai/math/blob/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026/build/intro.tex) for attribution of the upper bound and the separate lower-bound claim. No assertion of finite attainment, independent validation of the exponent, or universal dependence on Fekete is intended.
+
+Page 108 compares the particular identity-matrix normalization in the RH and abc manuscripts. It does not equate the functionals on general inputs. See the primary source links on that page. Source links to the main branch can change.
+
+The finite checks evaluate the seven-product recipe on all input basis pairs and test coordinate regrouping. These validate examples, not the limiting theorem. Before release, independently review the fixed-block recursion and converse circuit model.

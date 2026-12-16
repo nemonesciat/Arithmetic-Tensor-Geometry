@@ -30,11 +30,11 @@ root=Path(__file__).resolve().parents[1]
 chapter=root/'chapters/01-invariants.md'
 links=re.findall(r'!\[.+?\]\((.+?)\)',''.join(p.read_text(encoding='utf8') for p in chapter.parent.glob('*.md')))
 assert set(links)=={p.relative_to(chapter.parent).as_posix() for p in (chapter.parent/'figures').glob('*.svg')}
-assert len(set(links))==57
+assert len(set(links))==68
 for link in links:
     assert ET.parse(chapter.parent/link).getroot().tag.endswith('svg')
 assert (root/'First-Course.pdf').read_bytes().startswith(b'%PDF')
-print('Passed: 14,641 matrices, 441 rotations, chapter examples and 57 SVGs.')
+print('Passed: 14,641 matrices, 441 rotations, chapter examples and 68 SVGs.')
 assert measures(11,3,-3,11)==(260,130,0)
 assert 2*5*13==130<2*3*5*7
 a,b=(1,2,2,1),(1,-2,2,1)
@@ -200,3 +200,33 @@ for t in range(3,65):
     if t==14:assert (n,12*k,7*n-12*k)==(364,2532,16)
     if t==16:assert (n,12*k,7*n-12*k)==(480,3276,84)
 print('Chapter 6 passed: local pair tests, false triples, no-carry encodings and cost identities.')
+
+# Chapter 7. Exhaust the 16 pairs of input basis matrices. Each expression
+# is bilinear, so this checks every coefficient of all four outputs.
+def strassen(left,right):
+    a,b,c,d=left
+    e,f,g,h=right
+    p1,p2,p3=(a+d)*(e+h),(c+d)*e,a*(f-h)
+    p4,p5,p6,p7=d*(g-e),(a+b)*h,(c-a)*(e+f),(b-d)*(g+h)
+    return (p1+p4-p5+p7,p3+p5,p2+p4,p1-p2+p3+p6)
+
+basis4=[tuple(int(i==j) for i in range(4)) for j in range(4)]
+for x,y in product(basis4,repeat=2):
+    a,b,c,d=x
+    e,f,g,h=y
+    assert strassen(x,y)==(a*e+b*g,a*f+b*h,c*e+d*g,c*f+d*h)
+def support(n):
+    return {(i*n+j,j*n+k,i*n+k) for i,j,k in product(range(n),repeat=3)}
+for m,n in [(2,2),(2,3),(3,2)]:
+    def pairindex(u,v):
+        return (u//m*n+v//n)*m*n+(u%m)*n+v%n
+    assert {tuple(pairindex(a,b) for a,b in zip(x,y))
+            for x,y in product(support(m),support(n))}==support(m*n)
+def booklet(n):
+    return 6*(n//2)+5*(n%2)
+for m,n in product(range(101),repeat=2):
+    assert booklet(m+n)<=booklet(m)+booklet(n)
+assert 2*3276+41*7==6839 and 1001*7-6839==168
+assert 22**4<4**9<24**4 and 16**9==512**4
+assert 4**4<2**9<5**4
+print('Chapter 7 passed: all 64 Strassen coefficients, paired addresses, subadditivity and exponent tests.')
