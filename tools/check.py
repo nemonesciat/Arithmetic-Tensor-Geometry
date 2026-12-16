@@ -30,11 +30,11 @@ root=Path(__file__).resolve().parents[1]
 chapter=root/'chapters/01-invariants.md'
 links=re.findall(r'!\[.+?\]\((.+?)\)',''.join(p.read_text(encoding='utf8') for p in chapter.parent.glob('*.md')))
 assert set(links)=={p.relative_to(chapter.parent).as_posix() for p in (chapter.parent/'figures').glob('*.svg')}
-assert len(set(links))==262
+assert len(set(links))==268
 for link in links:
     assert ET.parse(chapter.parent/link).getroot().tag.endswith('svg')
 assert (root/'First-Course.pdf').read_bytes().startswith(b'%PDF')
-print('Passed: 14,641 matrices, 441 rotations, chapter examples and 262 SVGs.')
+print('Passed: 14,641 matrices, 441 rotations, chapter examples and 268 SVGs.')
 assert measures(11,3,-3,11)==(260,130,0)
 assert 2*5*13==130<2*3*5*7
 a,b=(1,2,2,1),(1,-2,2,1)
@@ -734,3 +734,21 @@ sums23,diffs23=[fourier23([a+t*b for a,b in zip(*rows23)]) for t in [1,-1]]
 for t,row in zip([1,-1],rows23):
     assert same23(fourier23([(s+t*d)/2 for s,d in zip(sums23,diffs23)],True),row)
 print('Chapter 23 passed for the five measurements, rounding, inversion, shifts, lengths and rectangular recovery.')
+
+# Interlude II. Compare finite sums, list lengths and endpoint averages.
+from collections import Counter as Count26
+assert same23(fourier23([3]*4),[12,0,0,0])
+assert same23(fourier23([0,1,0,0]),[1,1j,-1,-1j])
+for n in range(1,11):
+    rows=list(product((-1,1),repeat=n))
+    assert len(rows)==2**n
+    assert all(sum(r[i]*r[j] for r in rows)==(2**n if i==j else 0) for i,j in product(range(n),repeat=2))
+    endpoints=list(map(sum,rows))
+    assert sum(endpoints)==0 and sum(s*s for s in endpoints)==n*2**n
+    if n==4:
+        assert Count26(endpoints)=={-4:1,-2:4,0:6,2:4,4:1}
+        assert sum(map(abs,endpoints))==24
+for n in (4,16,32):
+    strip=[0]*(n//2)+[4]*(n//2)
+    assert sum(strip)==2*n and sum(x*x for x in strip)==8*n
+print('Interlude II passed for the lamp readings, sign lists through ten steps and sample weights.')

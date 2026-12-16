@@ -164,3 +164,7 @@ Chapter 22 (369–388) uses the real parameter 0 < q < 1. The rank-one test on p
 ## Reader draft 0.25
 
 Chapter 23 (389–408) uses positive turns in the forward discrete Fourier transform and a factor 1/N in the inverse. The five-lamp puzzle assumes integer brightnesses. Page 396 separates the rounding guarantee from the exact inversion argument on page 398. Conjugation acts on the first inner product argument. Pages 401–403 distinguish raw and normalized measurements. Page 405 limits reconstruction to the samples supplied. Tests compare rounded readings, the stated reconstruction and energy, coordinate basis inputs and complex lists for lengths 1 through 32, cyclic shifts and a two-by-three grid. The Bohr lift remains a later topic in COURSE.md.
+
+## Reader draft 0.26
+
+Interlude II (409–415) separates exact cancellation in the plane, orthogonal columns in a list space and the scale of an average. The normalization is unique among positive common divisors for length preservation. The sign-walk calculation uses all equally weighted lists and gives no deterministic bound on an individual arithmetic sum. The last example uses samples inside each piece, away from the midpoint where the setting changes. The finite checks enumerate all sign lists for one to ten steps.

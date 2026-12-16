@@ -45,6 +45,10 @@ Weight each dot by q raised to its squared length for 0 < q < 1. First factor th
 
 Use five unknown lamp brightnesses to motivate the finite Fourier transform. Recover one entry by averaging phases before introducing the full inversion formula. Distinguish a finite cyclic list from samples of a continuous function. Check the normalization by testing a constant list and a single lit lamp. Return to the three-position filter on page 388.
 
+### Interlude II · Why the square root keeps returning (pages 409–415)
+
+Distinguish cancellation of a sum in the plane from orthogonality of whole columns. Compare length normalization with an average over lamps. Derive the root mean square of the endpoints of all sign walks and distinguish it from any one walk. Use strip widths to introduce weighted sample sums.
+
 ### 24 · How do samples become an integral?
 
 Begin with averages and areas for a straight line. Separate the sum of heights from the sum of heights times widths. Develop upper and lower bounds before passing from the finite Fourier table to continuous waves.
