@@ -116,9 +116,13 @@ Average the finite wave sums. Build a nonnegative kernel of area one and show th
 
 Evaluate the periodic Gaussian at zero. Change the grid spacing and track both the reciprocal spacing and the factor from the length of a cell.
 
-### Next · The theta transformation
+### 35 · The theta transformation (pages 639–656)
 
 Follow the width parameter through reciprocal scales and compute the contribution at the origin separately.
+
+### Next · Measuring all scales
+
+Establish the weighted strip rule, the real Gamma integral and the Mellin transform of the positive theta tail where the integrals converge.
 
 ### Later reading · Prime coordinates and the Bohr lift
 

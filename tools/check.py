@@ -31,11 +31,11 @@ chapter=root/'chapters/01-invariants.md'
 links=re.findall(r'!\[.+?\]\((.+?)\)',''.join(p.read_text(encoding='utf8') for p in chapter.parent.glob('*.md')))
 links+=re.findall(r'!\[.+?\]\(chapters/(.+?)\)',(root/'workshop.md').read_text(encoding='utf8'))
 assert set(links)=={p.relative_to(chapter.parent).as_posix() for p in (chapter.parent/'figures').glob('*.svg')}
-assert len(set(links))==402
+assert len(set(links))==411
 for link in links:
     assert ET.parse(chapter.parent/link).getroot().tag.endswith('svg')
 assert (root/'First-Course.pdf').read_bytes().startswith(b'%PDF')
-print('Passed: 14,641 matrices, 441 rotations, chapter examples and 402 SVGs.')
+print('Passed: 14,641 matrices, 441 rotations, chapter examples and 411 SVGs.')
 assert measures(11,3,-3,11)==(260,130,0)
 assert 2*5*13==130<2*3*5*7
 a,b=(1,2,2,1),(1,-2,2,1)
@@ -1017,3 +1017,28 @@ assert g34(2.5)<4e-9 and (4/3)**9>10
 assert 20*g34(10)/(1-g34(10))<21e-100
 assert 8*g34(4)/(1-g34(4))<9e-16
 print('Chapter 34 passed for 20 line sums, 16 planar grids, basis changes and tail estimates.')
+
+from math import exp as exp35, pi as pi35, sqrt as sqrt35, fsum as sum35
+def positive35(t):
+    return sum35(exp35(-pi35*t*n*n) for n in range(1,161))
+def theta35(t):
+    return 1+2*positive35(t)
+for t in (1/100,1/16,1/9,1/4,.7,1,2,4,9,16,100):
+    assert abs(theta35(t)-theta35(1/t)/sqrt35(t))<1e-13
+    assert abs(positive35(t)-positive35(1/t)/sqrt35(t)-(1/sqrt35(t)-1)/2)<1e-13
+    if t>=1:
+        assert 2*positive35(t)<3*exp35(-pi35*t)
+    else:
+        assert positive35(t)<2/sqrt35(t)
+for u in (-2,-1,0,.75,2):
+    for s in (-1,.25,.5,1,2):
+        assert abs(exp35(-s*u/2)*theta35(exp35(-u))-exp35((1-s)*u/2)*theta35(exp35(u)))<1e-12
+assert round(theta35(.25),9)==2.000013949 and round(theta35(4),9)==1.000006975
+assert 2*exp35(-16*pi35)/(1-exp35(-20*pi35))<4e-22
+assert 3*positive35(9)<5e-9
+# Compare a finite integral with the finite area plus its exact exponential tail.
+for n in (1,2,3,6):
+    step=1/(2048*n*n)
+    area=sum35(exp35(-pi35*n*n*(j+.5)*step) for j in range(20480))*step
+    assert abs(area+exp35(-10*pi35)/(pi35*n*n)-1/(pi35*n*n))<4e-8
+print('Chapter 35 passed for theta reciprocity, the central term, reflected weights, tail bounds and lamp areas.')

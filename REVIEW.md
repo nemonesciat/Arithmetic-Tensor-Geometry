@@ -236,3 +236,9 @@ Checks cover eight kernel orders, signed Fourier weights, the outside estimate, 
 The chapter proves the shifted Gaussian formula and a sufficient version on the line using summable strip maxima and absolutely summable Fourier samples. It derives the standard Gaussian identity for every full planar lattice by row summation, a phase shift and orthogonal invariance. A comparison of two cells with equal area distinguishes the determinant factor from the value of a sum.
 
 The numerical checks compare independent truncations on 20 shifted lines and 16 planar grids, including changes of basis. The contents now divide after the review of Chapters 1–17.
+
+## 0.47 · The theta transformation
+
+Chapter 35 distinguishes the q-series from its positive scale parametrization. It derives the reciprocal square root from the cell length, treats the origin separately, and checks reflection of real weights without inferring any location of zeros. The ordinary area calculation at s = 2 uses independent bounds at zero, on a closed middle interval and at infinity.
+
+The examples check reciprocal parameters, the correction term, paired weights, stated decimal precision and single-lamp areas. Part V and its interlude now appear on contents page 2. The review of Chapters 1–17 retains its original scope.
