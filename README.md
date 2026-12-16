@@ -6,6 +6,8 @@
 
 Can a measurement miss the difference between two shapes and still tell us which primes matter? We start with a hinged square, find an exact answer for two arrows, and rotate the layers of a small tensor.
 
+For offline study, download **First-Course-0.53.pdf** from the [Volume I release](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/releases/tag/v0.53). Open it in a PDF reader to use the chapter links, bookmarks and glossary.
+
 [Curriculum map](CURRICULUM.md) · [Notes and sources](reading-notes.md) · [Guide for reviewers](REVIEW-GUIDE.md)
 
 Volume I develops foundations through the zeta functional equation and the finite Bohr lift. It proves the open critical strip for nontrivial zeros. It does not establish the Riemann hypothesis. Research reports and conditional inputs are identified on page 865.
@@ -152,6 +154,8 @@ The PDF and SVGs are included for offline reading. Font substitutions can change
 
 ## Publication status
 
-Local working draft. The goal is a freely reusable edition. A license and public author credit will be confirmed before release. This is an independent project with no institutional endorsement.
+This first public reader draft is open for mathematical and editorial review. ChatGPT wrote and illustrated the manuscript in collaboration with a learner who shaped the course through questions and reader feedback. This is an independent project with no institutional endorsement. The project has not yet adopted a reuse license.
+
+Please [report a correction](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/issues/new?template=reader-report.md) with the draft number, printed page and section heading. Suggestions about pacing and missing prerequisites are especially welcome.
 
 Future chapter opening: [How many primes can geometry accommodate?](notes/prime-capacity.md)
