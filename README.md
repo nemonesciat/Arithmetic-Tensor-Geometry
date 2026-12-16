@@ -2,13 +2,13 @@
 
 *A First Course in Arithmetic Tensor Geometry*
 
-**Reader draft 0.42** · [Read the PDF](First-Course.pdf) · [Prerequisite map](prerequisites.md) · [Glossary and notation](reference.md) · [Part guides](part-guides.md) · [Review of Chapters 1–17](study-guide.md) · [Workshop I](workshop.md)
+**Reader draft 0.43** · [Read the PDF](First-Course.pdf) · [Prerequisite map](prerequisites.md) · [Glossary and notation](reference.md) · [Part guides](part-guides.md) · [Review of Chapters 1–17](study-guide.md) · [Workshop I](workshop.md)
 
 Can a measurement miss the difference between two shapes and still tell us which primes matter? We start with a hinged square, find an exact answer for two arrows, and rotate the layers of a small tensor.
 
 ## How to use this book
 
-Pages 2–3 list all chapters. Part titles open the first chapter of each part. Each Review guide link opens a worked example and local chapter list. The review directory on page 587 follows the last chapter in this draft.
+Pages 2–3 list all chapters. Part titles open the first chapter of each part. Each Review guide link opens a worked example and local chapter list. The review directory on page 601 follows the last chapter in this draft.
 
 Follow one question from a hinged square to arithmetic tensor geometry. Which measurements survive an allowed change, and what can those measurements rule out? Try each workshop before reading its solutions. The course develops the necessary linear algebra as it goes.
 
@@ -94,16 +94,17 @@ Recover a local measurement from accumulated readings. [Worked example](part-gui
 Measure a bell at every frequency and ask why the answer has the same shape. [Worked example](part-guides.md#fourier-duality-and-summation)
 
 - [31. The Gaussian hears its own shape](chapters/31-gaussian.md) Pages 571–586. Differentiating an integral, Fourier symmetry, reciprocal widths and tensor products.
+- [32. A bell at every integer](chapters/32-period.md) Pages 587–600. Periodization, uniform tails, dual frequencies and unfolding.
 
 ## Put the methods to work
 
-[Workshop I · Build a test and prove its cost](workshop.md) (pages 596–600). Encode a three-dial rule, use a wave filter to build a short recipe, and prove optimality by choosing a flattening. The final project changes the number of settings and leaves the general theorem to the reader.
+[Workshop I · Build a test and prove its cost](workshop.md) (pages 610–614). Encode a three-dial rule, use a wave filter to build a short recipe, and prove optimality by choosing a flattening. The final project changes the number of settings and leaves the general theorem to the reader.
 
 ## Where the course is going
 
 The current volume develops foundations and practice problems. The formal theory, a comparison of research applications and further independent projects are planned in the [teaching plan](COURSE.md).
 
-Solutions appear on pages 13, 23, 41–42, 61, 70, 86–87, 108–109, 125–126, 140–141, 157–159, 176–178, 195–196, 212–213, 230–231, 249–250, 270–271, 290–291, 308–309, 325–326, 348–349, 369–370, 389–390, 409–410, 438–439, 455–456, 472, 488, 504, 523–524, 545–546, 569–570 and 585–586.
+Solutions appear on pages 13, 23, 41–42, 61, 70, 86–87, 108–109, 125–126, 140–141, 157–159, 176–178, 195–196, 212–213, 230–231, 249–250, 270–271, 290–291, 308–309, 325–326, 348–349, 369–370, 389–390, 409–410, 438–439, 455–456, 472, 488, 504, 523–524, 545–546, 569–570, 585–586 and 599–600.
 
 [Editorial notes and mathematical checks](REVIEW.md)
 

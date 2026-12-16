@@ -104,9 +104,13 @@ Construct the motion and compare tangent steps to exact turns. Link the exponent
 
 Control the tails by the area under the absolute slope. Use a uniform tangent estimate on the middle interval. Deduce the transform equation, solve it with the area normalization and check how scaling and products act.
 
-### Next · The periodic sum of bells
+### 32 · A bell at every integer (pages 587–600)
 
 Fit the strips of translated bells together and justify the sum before recovering a periodic function from its coefficients.
+
+### Next · Do the readings determine the curve?
+
+Average the finite wave sums. Build a nonnegative kernel of area one and show that its mass concentrates at zero. Use continuity to prove uniqueness before invoking a summation identity.
 
 ### Later reading · Prime coordinates and the Bohr lift
 

@@ -31,11 +31,11 @@ chapter=root/'chapters/01-invariants.md'
 links=re.findall(r'!\[.+?\]\((.+?)\)',''.join(p.read_text(encoding='utf8') for p in chapter.parent.glob('*.md')))
 links+=re.findall(r'!\[.+?\]\(chapters/(.+?)\)',(root/'workshop.md').read_text(encoding='utf8'))
 assert set(links)=={p.relative_to(chapter.parent).as_posix() for p in (chapter.parent/'figures').glob('*.svg')}
-assert len(set(links))==375
+assert len(set(links))==383
 for link in links:
     assert ET.parse(chapter.parent/link).getroot().tag.endswith('svg')
 assert (root/'First-Course.pdf').read_bytes().startswith(b'%PDF')
-print('Passed: 14,641 matrices, 441 rotations, chapter examples and 375 SVGs.')
+print('Passed: 14,641 matrices, 441 rotations, chapter examples and 383 SVGs.')
 assert measures(11,3,-3,11)==(260,130,0)
 assert 2*5*13==130<2*3*5*7
 a,b=(1,2,2,1),(1,-2,2,1)
@@ -951,3 +951,22 @@ for m in (-1,.25,1.5):
 assert 4*bell31(2)<.000014 and bell31(2)<.000004
 assert abs(bell31(.5)-.456)<.0005
 print('Chapter 31 passed for the Gaussian, scaling, signed frequencies and derivative estimates.')
+
+from math import sqrt as root32
+def stack32(t,a,x,N):
+    return sum(real31(-pi31*t*(x+a*j)**2) for j in range(-N,N+1))
+for t in (.5,1,2,4):
+    q=real31(-pi31*t)
+    for x in (0,.25,.5,.75,1):
+        true=stack32(t,1,x,20)
+        assert abs(true-stack32(t,1,x+1,20))<1e-13
+        for N in (1,2,3,4):
+            assert abs(true-stack32(t,1,x,N))<=2*q**N/(1-q)+1e-13
+    for a in (.5,1,2):
+        samples=[stack32(t,a,a*j/512,20) for j in range(512)]
+        for k in range(-4,5):
+            observed=sum(v*exp30(-2j*pi31*j*k/512) for j,v in enumerate(samples))/512
+            expected=real31(-pi31*(k/a)**2/t)/(a*root32(t))
+            assert abs(observed-expected)<1e-12
+assert abs(exp30(3j*pi31)+1)<1e-12
+print('Chapter 32 passed for seams, tails, a half-turn and 108 coefficient comparisons.')

@@ -218,3 +218,9 @@ The regression checks sample 6,561 signed pairs of lists, verify the regrouping 
 The convention uses cycles per unit and a negative sign. Chapter 31 first establishes absolute convergence, then controls the difference quotients outside a fixed window by integrating the absolute slope. A separate bound on the middle justifies the derivative. The integrating factor avoids any assumption that the transform has no zeros. Uniqueness of the fixed width is restricted to the centered family of peak one.
 
 Midpoint sums on finite intervals check the transform at four widths and six frequencies. Signed differences check the derivative estimate at three frequencies. The convergence proof in the text is independent of the numerical checks.
+
+## 0.43 · A bell at every integer
+
+Chapter 32 bounds both tails on the closed unit strip before taking limits. It derives periodicity by subtracting finite sums and unfolds only a finite number of pieces at a time. A second continuous profile has matching Fourier coefficients. Pointwise equality awaits the uniqueness argument.
+
+Regression checks compare sampled averages with the predicted coefficients for four Gaussian parameters, three spacings and nine signed modes. They also check the uniform bound, the seam and a phase reversal.

@@ -81,6 +81,7 @@
 | Parseval’s identity | 404 | With the normalized discrete Fourier transform the sum of squared magnitudes is preserved. |
 | Partial sum | 333 | The total of the first finitely many terms in a series. |
 | Partition | 421 | A finite division of an interval into pieces, which may have unequal lengths. |
+| Periodization | 588 | Adding translates of a function at a fixed spacing to obtain a repeating profile, when the sum converges absolutely. |
 | Phase | 311 | The direction of a rotating unit arrow. Turn counts differing by a whole number give the same phase. |
 | Polarization | 25 | Recover an inner product from squared lengths. Over the reals subtract the squared length of the difference from that of the sum and divide by four. |
 | Projection | 27 | The component of a vector along a chosen direction or subspace. Subtracting it leaves a perpendicular remainder. |
@@ -98,11 +99,12 @@
 | Tangent space | 510 | At the rank-one matrix P, the space of velocities of differentiable rank-one paths through P. |
 | Tensor | 46 | In fixed bases, an array with one index for each factor. Under changes of basis its entries transform according to the corresponding linear rules. |
 | Tensor product | 353 | Combine lists by making every product of one entry from each. The new addresses record the separate choices. |
-| Tensor rank | 598 | The fewest simple tensors whose sum gives the target over the chosen field. A flattening gives a lower bound. |
+| Tensor rank | 612 | The fewest simple tensors whose sum gives the target over the chosen field. A flattening gives a lower bound. |
 | Theta series | 377 | A series weighting lattice points by powers of q with squared lengths as exponents. A coefficient counts points of a specified squared length. |
 | Trace | 64 | The sum of the diagonal entries of a square matrix. For a Gram matrix this totals the squared lengths of the vectors. |
 | Transcendental number | 136 | A number satisfying no nonzero polynomial equation with rational coefficients. Irrationality alone is insufficient. |
 | Transpose | 63 | Interchange rows and columns. In the real case this lets us form a Gram matrix from a matrix of column vectors. |
+| Uniform convergence | 591 | For any error tolerance, one cutoff works at every point in the domain for all later approximations. |
 | Unit | 286 | An element with a multiplicative inverse in the same ring. The Gaussian units are 1, −1, i and −i. |
 | Unitary matrix | 404 | A square complex matrix whose conjugate transpose is its inverse. It preserves inner products and lengths. |
 
