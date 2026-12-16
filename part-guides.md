@@ -110,8 +110,8 @@ Write x = 2m. The squared distance is 4m² + y². The vertical list stays unchan
 
 > θ(q⁴) θ(q).
 
-The finite rectangles factor first. Their totals converge because both line sums converge. As a second solution, multiply each original weight by the even-position filter on page 387. It keeps precisely the same dots.
+The finite rectangles factor first. Their totals converge because both line sums converge. The filter on page 387 keeps the same dots.
 
 ### Bring the methods together
 
-On page 446 you will build a table that detects a rule about three numbers. Find a short recipe for it, prove the price is optimal, and see what changes when the rule changes.
+On page 463 you will build a table that detects a rule about three numbers. Find a short recipe for it, prove the price is optimal, and see what changes when the rule changes.

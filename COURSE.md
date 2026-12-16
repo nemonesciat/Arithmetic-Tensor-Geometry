@@ -60,7 +60,11 @@ Distinguish cancellation of a sum in the plane from orthogonality of whole colum
 
 Begin with averages and areas for a straight line. Separate the sum of heights from the sum of heights times widths. Develop upper and lower bounds before passing from the finite Fourier table to continuous waves.
 
-### 25 · The Gaussian on the line
+### 25 · How much area lies under the Gaussian? (pages 440–456)
+
+Compare rectangles on the line with tiles on the square and rings on the disk. Derive the normalized area and distinguish it from the sum of the samples.
+
+### 26 · A wave on the whole line
 
 Use decreasing rectangles on each tail, then develop the derivative and exponential rules before relying on them in transform calculations. Distinguish Fourier coefficients on a ring from the transform on the whole line.
 

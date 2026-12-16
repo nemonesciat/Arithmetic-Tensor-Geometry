@@ -180,3 +180,7 @@ Chapter 24 constructs the Riemann integral by common refinement and upper and lo
 ## 0.31 — Chapter navigation
 
 Pages 2–3 list all 24 chapters. Checked chapter destinations, the guide link, shifted internal links and chapter text against 0.30. The artwork is unchanged.
+
+## 0.32 — How much area lies under the Gaussian?
+
+The argument assumes continuous real powers and ordinary disk area. It bounds each tail separately, squares the finite area by box sums, controls the grid error at circular boundaries and squeezes between two disks. The unit-area exponential gives a definition of e checked by compounding. A counterexample separates area from the sum of the samples. The Gaussian Fourier transform remains for later development.

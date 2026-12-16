@@ -31,11 +31,11 @@ chapter=root/'chapters/01-invariants.md'
 links=re.findall(r'!\[.+?\]\((.+?)\)',''.join(p.read_text(encoding='utf8') for p in chapter.parent.glob('*.md')))
 links+=re.findall(r'!\[.+?\]\(chapters/(.+?)\)',(root/'workshop.md').read_text(encoding='utf8'))
 assert set(links)=={p.relative_to(chapter.parent).as_posix() for p in (chapter.parent/'figures').glob('*.svg')}
-assert len(set(links))==284
+assert len(set(links))==296
 for link in links:
     assert ET.parse(chapter.parent/link).getroot().tag.endswith('svg')
 assert (root/'First-Course.pdf').read_bytes().startswith(b'%PDF')
-print('Passed: 14,641 matrices, 441 rotations, chapter examples and 284 SVGs.')
+print('Passed: 14,641 matrices, 441 rotations, chapter examples and 296 SVGs.')
 assert measures(11,3,-3,11)==(260,130,0)
 assert 2*5*13==130<2*3*5*7
 a,b=(1,2,2,1),(1,-2,2,1)
@@ -785,3 +785,18 @@ for coeffs24 in [{0:2,1:1,-1:1},{0:3,2:1,-2:1},{-2:1j,-1:3,0:1,1:-2j,2:4}]:
         assert abs(sum(b*exp27(1j*tau23*j*((-m)%5)/5) for j,b in enumerate(samples24))/5-coeffs24.get(m,0))<1e-10
     assert abs(sum(abs(b)**2 for b in samples24)/5-sum(abs(a)**2 for a in coeffs24.values()))<1e-10
 print('Chapter 24 passed for area bounds, aliasing, reconstruction and mean squares.')
+
+# Chapter 25. Tail estimates, product boxes and the Gaussian integral.
+from math import exp as exp25, pi as pi25, sqrt as sqrt25, log as log25
+assert 2*Q24(1,512)/(1-Q24(1,128))==Q24(1,254)
+assert 2*Q24(1,16)/(1-Q24(1,32))==Q24(4,31)
+assert Q24(1,200)+Q24(1,254)<Q24(1,100)
+assert sum(x*y for x in (1,2,1) for y in (1,2,1))==16
+for a in (log25(2),1,pi25,2*pi25):
+    h=1/2000
+    approx=2*h*sum(exp25(-a*((i+.5)*h)**2) for i in range(18000))
+    assert abs(approx-sqrt25(pi25/a))<1e-10
+    for R in (1,2,3):
+        area=2*h*sum(exp25(-a*((i+.5)*h)**2) for i in range(2000*R))
+        assert pi25*(1-exp25(-a*R*R))/a-1e-6<=area**2<=pi25*(1-exp25(-2*a*R*R))/a+1e-6
+print('Chapter 25 passed for tail budgets, product boxes and disk bounds.')
