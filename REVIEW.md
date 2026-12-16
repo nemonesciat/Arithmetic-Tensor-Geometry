@@ -160,3 +160,7 @@ Chapter 21 (348–368) uses real s greater than one except for the separate argu
 ## Reader draft 0.24
 
 Chapter 22 (369–388) uses the real parameter 0 < q < 1. The rank-one test on pages 372–373 applies to the table of weights in a specified basis. Changes of basis can change the rank of that table while leaving the full sum unchanged. Pages 375–379 justify convergence and regrouping. The origin contributes once before the conversion to ideal counts on page 382. The identity for the even sublattice follows by sign cancellation with absolute convergence. The chapter does not assume Poisson summation or a modular transformation. Exact checks cover finite windows, integer moves, signed filters, the exercise bounds and the first 256 positive coefficients.
+
+## Reader draft 0.25
+
+Chapter 23 (389–408) uses positive turns in the forward discrete Fourier transform and a factor 1/N in the inverse. The five-lamp puzzle assumes integer brightnesses. Page 396 separates the rounding guarantee from the exact inversion argument on page 398. Conjugation acts on the first inner product argument. Pages 401–403 distinguish raw and normalized measurements. Page 405 limits reconstruction to the samples supplied. Tests compare rounded readings, the stated reconstruction and energy, coordinate basis inputs and complex lists for lengths 1 through 32, cyclic shifts and a two-by-three grid. The Bohr lift remains a later topic in COURSE.md.

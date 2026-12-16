@@ -41,9 +41,17 @@ Derive Euler products through finite prime sets. Bound the discarded tail and pr
 
 Weight each dot by q raised to its squared length for 0 < q < 1. First factor the sum on a finite square into two identical one-dimensional sums. Bound the tails. Regroup by circles and recover the representation counts. Keep the origin in the theta series and remove it explicitly when returning to zeta. Explain the factor of four again.
 
-### 23 · Can waves reconstruct a list?
+### 23 · Can waves reconstruct a list? (pages 389–408)
 
 Use five unknown lamp brightnesses to motivate the finite Fourier transform. Recover one entry by averaging phases before introducing the full inversion formula. Distinguish a finite cyclic list from samples of a continuous function. Check the normalization by testing a constant list and a single lit lamp. Return to the three-position filter on page 388.
+
+### 24 · How do samples become an integral?
+
+Begin with averages and areas for a straight line. Separate the sum of heights from the sum of heights times widths. Develop upper and lower bounds before passing from the finite Fourier table to continuous waves.
+
+### Later reading · Prime coordinates and the Bohr lift
+
+Return to the finite prime boxes on pages 348–355. Introduce a separate unit-circle variable for each prime in a finite Dirichlet polynomial. Show exactly how one real parameter traces a path through these variables. Distinguish unique prime addresses from Fourier orthogonality. Reserve infinite series and density results until their hypotheses can be proved.
 
 ### Beyond the finite transform
 

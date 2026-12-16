@@ -30,11 +30,11 @@ root=Path(__file__).resolve().parents[1]
 chapter=root/'chapters/01-invariants.md'
 links=re.findall(r'!\[.+?\]\((.+?)\)',''.join(p.read_text(encoding='utf8') for p in chapter.parent.glob('*.md')))
 assert set(links)=={p.relative_to(chapter.parent).as_posix() for p in (chapter.parent/'figures').glob('*.svg')}
-assert len(set(links))==248
+assert len(set(links))==262
 for link in links:
     assert ET.parse(chapter.parent/link).getroot().tag.endswith('svg')
 assert (root/'First-Course.pdf').read_bytes().startswith(b'%PDF')
-print('Passed: 14,641 matrices, 441 rotations, chapter examples and 248 SVGs.')
+print('Passed: 14,641 matrices, 441 rotations, chapter examples and 262 SVGs.')
 assert measures(11,3,-3,11)==(260,130,0)
 assert 2*5*13==130<2*3*5*7
 a,b=(1,2,2,1),(1,-2,2,1)
@@ -700,3 +700,37 @@ assert e22*(2*a22+e22)<Q22(26,100000)
 assert next(m for m in range(1,9) if Q22(4,2**(m*m))<Q22(1,10**6))==5
 assert theta22(Q22(1,2),1)*theta22(Q22(1,16),1)==Q22(9,4)
 print('Chapter 22 passed for theta windows, separation, tails, two filters and 256 circle counts.')
+
+# Chapter 23. Positive forward turns, negative inverse turns, inverse scale 1/N.
+from cmath import exp as exp23
+from math import tau as tau23
+def fourier23(x,undo=False):
+    N=len(x)
+    direction=-1 if undo else 1
+    return [sum(z*exp23(direction*1j*tau23*j*k/N) for j,z in enumerate(x))/(N if undo else 1) for k in range(N)]
+def same23(a,b):
+    return len(a)==len(b) and max(abs(u-v) for u,v in zip(a,b))<1e-9
+lamps23=[4,1,3,0,2]
+read23=fourier23(lamps23)
+printed23=[10,2.5+.812j,2.5-3.441j,2.5+3.441j,2.5-.812j]
+assert [complex(round(z.real,3),round(z.imag,3)) for z in read23]==printed23
+recovered23=fourier23(printed23,True)
+assert [round(z.real,6) for z in recovered23]==[4,.999876,2.999947,.000053,2.000124]
+assert max(abs(u-v) for u,v in zip(recovered23,lamps23))<.001
+assert abs(sum(abs(z)**2 for z in read23)-150)<1e-10
+assert same23(fourier23([3,3,1,1]),[8,2+2j,0,2-2j])
+assert same23(fourier23([3,1,3,1]),[8,0,4,0])
+for N in range(1,33):
+    x=[(j*j+2)%7+1j*((5*j+3)%4) for j in range(N)]
+    f=fourier23(x)
+    assert same23(fourier23(f,True),x)
+    assert abs(sum(abs(z)**2 for z in f)-N*sum(abs(z)**2 for z in x))<1e-8
+    assert same23(fourier23(x[-1:]+x[:-1]),[z*exp23(1j*tau23*k/N) for k,z in enumerate(f)])
+    for j in range(N):
+        basis=[int(i==j) for i in range(N)]
+        assert same23(fourier23(fourier23(basis),True),basis)
+rows23=[[1,2,3],[4,2,0]]
+sums23,diffs23=[fourier23([a+t*b for a,b in zip(*rows23)]) for t in [1,-1]]
+for t,row in zip([1,-1],rows23):
+    assert same23(fourier23([(s+t*d)/2 for s,d in zip(sums23,diffs23)],True),row)
+print('Chapter 23 passed for the five measurements, rounding, inversion, shifts, lengths and rectangular recovery.')
