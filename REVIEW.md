@@ -172,3 +172,7 @@ Interlude II (409–415) separates exact cancellation in the plane, orthogonal c
 ## Reader draft 0.27
 
 Pages 2–415 retain their chapter pagination. The cover, PDF outline, footers and source reading plan organize the material by six skills. Pages 416–421 provide part menus and worked checks. Workshop I on pages 422–426 distinguishes exact complex tensor rank from real rank, wire cost and asymptotic rates. Its examples and the twelve-setting extension are checked by enumeration. The general exercise is intentionally left to the reader. The formal theory and evaluation of research claims remain future work. The reference section starts on page 427 and links terms and notation to discussions. Page 441 maps starting points to review pages.
+
+## 0.30 — From five lamps to continuous waves
+
+Chapter 24 constructs the Riemann integral by common refinement and upper and lower sums. The mesh estimate justifies the limit for each fixed integer wave. The five-sample recovery theorem requires the stated frequency restriction. The mean-square argument applies to finite mixtures only. Checks cover unequal widths, the roof, cancellation, frequency signs and energy. The review at the transition to dual lattices now names Chapters 1–17 explicitly.

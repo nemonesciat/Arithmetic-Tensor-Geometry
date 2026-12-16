@@ -2,7 +2,7 @@
 
 *A First Course in Arithmetic Tensor Geometry*
 
-**Reader draft 0.29** · [Read the PDF](First-Course.pdf) · [Prerequisite map](prerequisites.md) · [Glossary and notation](reference.md) · [Part guides](part-guides.md) · [Study guide](study-guide.md) · [Workshop I](workshop.md)
+**Reader draft 0.30** · [Read the PDF](First-Course.pdf) · [Prerequisite map](prerequisites.md) · [Glossary and notation](reference.md) · [Part guides](part-guides.md) · [Review of Chapters 1–17](study-guide.md) · [Workshop I](workshop.md)
 
 Can a measurement miss the difference between two shapes and still tell us which primes matter? We start with a hinged square, find an exact answer for two arrows, and rotate the layers of a small tensor.
 
@@ -72,16 +72,17 @@ A total can hide individual terms. Learn when changing the weights lets us recov
 - [22. How does a square grid separate?](chapters/22-theta.md) Pages 369–388. A four-entry test for perpendicular moves, the theta series, error bounds, circle counts and wave filters.
 - [23. Can waves reconstruct a list?](chapters/23-fourier.md) Pages 389–408. Recover five hidden brightnesses, control measurement error and derive discrete Fourier inversion and Parseval’s identity.
 - [Interlude II. Why the square root keeps returning](chapters/23z-scale.md) Pages 409–415. Orthogonality, Fourier normalization, sign walks and the role of sample width.
+- [24. From five lamps to continuous waves](chapters/24-integrals.md) Pages 416–437. Upper and lower sums, signed area, wave measurements and exact recovery of finite mixtures.
 
 ## Put the methods to work
 
-[Workshop I · Build a test and prove its cost](workshop.md) (pages 422–426). Encode a three-dial rule, use a wave filter to build a short recipe, and prove optimality by choosing a flattening. The final project changes the number of settings and leaves the general theorem to the reader.
+[Workshop I · Build a test and prove its cost](workshop.md) (pages 444–448). Encode a three-dial rule, use a wave filter to build a short recipe, and prove optimality by choosing a flattening. The final project changes the number of settings and leaves the general theorem to the reader.
 
 ## Where the course is going
 
 The current volume develops foundations and practice problems. The formal theory, a comparison of research applications and further independent projects are planned in the [teaching plan](COURSE.md).
 
-Solutions appear on pages 11, 21, 39–40, 59, 68, 84–85, 106–107, 123–124, 138–139, 155–157, 174–176, 193–194, 210–211, 228–229, 247–248, 268–269, 288–289, 306–307, 323–324, 346–347, 367–368, 387–388 and 407–408.
+Solutions appear on pages 11, 21, 39–40, 59, 68, 84–85, 106–107, 123–124, 138–139, 155–157, 174–176, 193–194, 210–211, 228–229, 247–248, 268–269, 288–289, 306–307, 323–324, 346–347, 367–368, 387–388, 407–408 and 436–437.
 
 [Editorial notes and mathematical checks](REVIEW.md)
 

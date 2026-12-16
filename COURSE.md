@@ -56,9 +56,13 @@ Use five unknown lamp brightnesses to motivate the finite Fourier transform. Rec
 
 Distinguish cancellation of a sum in the plane from orthogonality of whole columns. Compare length normalization with an average over lamps. Derive the root mean square of the endpoints of all sign walks and distinguish it from any one walk. Use strip widths to introduce weighted sample sums.
 
-### 24 · How do samples become an integral?
+### 24 · From five lamps to continuous waves (pages 416–437)
 
 Begin with averages and areas for a straight line. Separate the sum of heights from the sum of heights times widths. Develop upper and lower bounds before passing from the finite Fourier table to continuous waves.
+
+### 25 · The Gaussian on the line
+
+Use decreasing rectangles on each tail, then develop the derivative and exponential rules before relying on them in transform calculations. Distinguish Fourier coefficients on a ring from the transform on the whole line.
 
 ### Later reading · Prime coordinates and the Bohr lift
 

@@ -1,4 +1,4 @@
-# Study guide
+# Review of Chapters 1–17
 
 ## What can a measurement miss?
 

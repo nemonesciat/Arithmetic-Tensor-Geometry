@@ -98,7 +98,7 @@ Try multiplying the filter by weights before adding. For a finite picture the or
 
 ## Infinite series and Fourier analysis
 
-A total can hide individual terms. Learn when changing the weights lets us recover them, and which changes of order preserve a sum.
+Which measurements recover a signal? When may we rearrange an infinite sum?
 
 ### Try it first
 
@@ -114,4 +114,4 @@ The finite rectangles factor first. Their totals converge because both line sums
 
 ### Bring the methods together
 
-On page 422 you will build a table that detects a rule about three numbers. Find a short recipe for it, prove the price is optimal, and see what changes when the rule changes.
+On page 444 you will build a table that detects a rule about three numbers. Find a short recipe for it, prove the price is optimal, and see what changes when the rule changes.

@@ -31,11 +31,11 @@ chapter=root/'chapters/01-invariants.md'
 links=re.findall(r'!\[.+?\]\((.+?)\)',''.join(p.read_text(encoding='utf8') for p in chapter.parent.glob('*.md')))
 links+=re.findall(r'!\[.+?\]\(chapters/(.+?)\)',(root/'workshop.md').read_text(encoding='utf8'))
 assert set(links)=={p.relative_to(chapter.parent).as_posix() for p in (chapter.parent/'figures').glob('*.svg')}
-assert len(set(links))==270
+assert len(set(links))==284
 for link in links:
     assert ET.parse(chapter.parent/link).getroot().tag.endswith('svg')
 assert (root/'First-Course.pdf').read_bytes().startswith(b'%PDF')
-print('Passed: 14,641 matrices, 441 rotations, chapter examples and 270 SVGs.')
+print('Passed: 14,641 matrices, 441 rotations, chapter examples and 284 SVGs.')
 assert measures(11,3,-3,11)==(260,130,0)
 assert 2*5*13==130<2*3*5*7
 a,b=(1,2,2,1),(1,-2,2,1)
@@ -765,3 +765,23 @@ for N,r,s,t in [(3,1,1,3),(6,2,1,6),(6,2,2,3),(12,4,6,6)]:
         total=0 if c%g else sum(exp27(1j*tau23*j*(r*a+s*b-c)/N)/t for j in range(t))
         assert abs(total-int((r*a+s*b-c)%N==0))<1e-10
 print('Workshop I passed for three dial rules and the twelve-setting project.')
+
+# Chapter 24. Area bounds and Fourier measurements.
+from fractions import Fraction as Q24
+lights24=[4,1,3,0,2,4]
+assert sum(Q24(a+b,10) for a,b in zip(lights24,lights24[1:]))==2
+assert 2+Q24(1,5)/2==Q24(21,10)
+cuts24=[Q24(x,4) for x in (0,1,3,4)]
+assert [sum((b-a)*(a,b)[i] for a,b in zip(cuts24,cuts24[1:])) for i in (0,1)]==[Q24(5,16),Q24(11,16)]
+for N in range(1,61):
+    L=sum(Q24(j,N*N) for j in range(N))
+    assert L+Q24(1,2*N)==Q24(1,2)
+    assert sum(Q24(3*j*j+3*j+1,N**3) for j in range(N))==1
+    for k in range(-12,13):
+        assert abs(sum(exp27(1j*tau23*k*j/N) for j in range(N))/N-int(k%N==0))<1e-10
+for coeffs24 in [{0:2,1:1,-1:1},{0:3,2:1,-2:1},{-2:1j,-1:3,0:1,1:-2j,2:4}]:
+    samples24=[sum(a*exp27(1j*tau23*k*j/5) for k,a in coeffs24.items()) for j in range(5)]
+    for m in range(-2,3):
+        assert abs(sum(b*exp27(1j*tau23*j*((-m)%5)/5) for j,b in enumerate(samples24))/5-coeffs24.get(m,0))<1e-10
+    assert abs(sum(abs(b)**2 for b in samples24)/5-sum(abs(a)**2 for a in coeffs24.values()))<1e-10
+print('Chapter 24 passed for area bounds, aliasing, reconstruction and mean squares.')
