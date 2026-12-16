@@ -230,3 +230,9 @@ Regression checks compare sampled averages with the predicted coefficients for f
 Chapter 33 counts the diagonals of the wave outer product and proves concentration by a chord bound outside a fixed arc. The integral limit is proved for continuous periodic functions. The single-point and jump examples distinguish this convergence from evaluation on discontinuous functions. Absolute convergence of the Gaussian expansion is established independently in Chapter 32.
 
 Checks cover eight kernel orders, signed Fourier weights, the outside estimate, the half-height jump, the sufficient count for the narrowest illustrated fence and the three-wave error at 257 positions.
+
+## 0.46 · Poisson summation and the dual lattice
+
+The chapter proves the shifted Gaussian formula and a sufficient version on the line using summable strip maxima and absolutely summable Fourier samples. It derives the standard Gaussian identity for every full planar lattice by row summation, a phase shift and orthogonal invariance. A comparison of two cells with equal area distinguishes the determinant factor from the value of a sum.
+
+The numerical checks compare independent truncations on 20 shifted lines and 16 planar grids, including changes of basis. The contents now divide after the review of Chapters 1–17.

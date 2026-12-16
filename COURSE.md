@@ -112,9 +112,13 @@ Fit the strips of translated bells together and justify the sum before recoverin
 
 Average the finite wave sums. Build a nonnegative kernel of area one and show that its mass concentrates at zero. Use continuity to prove uniqueness before invoking a summation identity.
 
-### Next · Poisson summation on a grid
+### 34 · Poisson summation on a grid (pages 621–638)
 
 Evaluate the periodic Gaussian at zero. Change the grid spacing and track both the reciprocal spacing and the factor from the length of a cell.
+
+### Next · The theta transformation
+
+Follow the width parameter through reciprocal scales and compute the contribution at the origin separately.
 
 ### Later reading · Prime coordinates and the Bohr lift
 
@@ -122,6 +126,6 @@ Return to the finite prime boxes on pages 350–357. Introduce a separate unit-c
 
 ### Beyond the finite transform
 
-Prove a summation formula for Gaussians with explicit convergence bounds and check its cell-volume factor on a scaled grid. Only then relate the theta sum to a zeta integral. Introduce complex variables and continuation before discussing zeros or functional equations.
+Relate the theta sum to a zeta integral. Introduce complex variables and continuation before discussing zeros or functional equations.
 
 Keep a separate track for research reading. State the precise claim, identify the hypotheses, and work one small case before tying a manuscript to the course. Functional symmetry alone does not locate every zero. The main sequence should remain readable independently of any reported breakthrough.

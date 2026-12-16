@@ -86,6 +86,7 @@
 | Partition | 421 | A finite division of an interval into pieces, which may have unequal lengths. |
 | Periodization | 588 | Adding translates of a function at a fixed spacing to obtain a repeating profile, when the sum converges absolutely. |
 | Phase | 311 | The direction of a rotating unit arrow. Turn counts differing by a whole number give the same phase. |
+| Poisson summation | 627 | An identity relating a sum of samples on a lattice to a weighted sum of Fourier readings on its dual, under suitable convergence conditions. |
 | Polarization | 25 | Recover an inner product from squared lengths. Over the reals subtract the squared length of the difference from that of the sum and divide by four. |
 | Projection | 27 | The component of a vector along a chosen direction or subspace. Subtracting it leaves a perpendicular remainder. |
 | Radian | 556 | The angle subtended at the center by an arc of length one on the unit circle. |
@@ -102,7 +103,7 @@
 | Tangent space | 510 | At the rank-one matrix P, the space of velocities of differentiable rank-one paths through P. |
 | Tensor | 46 | In fixed bases, an array with one index for each factor. Under changes of basis its entries transform according to the corresponding linear rules. |
 | Tensor product | 353 | Combine lists by making every product of one entry from each. The new addresses record the separate choices. |
-| Tensor rank | 632 | The fewest simple tensors whose sum gives the target over the chosen field. A flattening gives a lower bound. |
+| Tensor rank | 650 | The fewest simple tensors whose sum gives the target over the chosen field. A flattening gives a lower bound. |
 | Theta series | 377 | A series weighting lattice points by powers of q with squared lengths as exponents. A coefficient counts points of a specified squared length. |
 | Trace | 64 | The sum of the diagonal entries of a square matrix. For a Gram matrix this totals the squared lengths of the vectors. |
 | Transcendental number | 136 | A number satisfying no nonzero polynomial equation with rational coefficients. Irrationality alone is insufficient. |

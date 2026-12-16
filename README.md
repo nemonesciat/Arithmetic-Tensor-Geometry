@@ -2,13 +2,13 @@
 
 *A First Course in Arithmetic Tensor Geometry*
 
-**Reader draft 0.45** · [Read the PDF](First-Course.pdf) · [Prerequisite map](prerequisites.md) · [Glossary and notation](reference.md) · [Part guides](part-guides.md) · [Review of Chapters 1–17](study-guide.md) · [Workshop I](workshop.md)
+**Reader draft 0.46** · [Read the PDF](First-Course.pdf) · [Prerequisite map](prerequisites.md) · [Glossary and notation](reference.md) · [Part guides](part-guides.md) · [Review of Chapters 1–17](study-guide.md) · [Workshop I](workshop.md)
 
 Can a measurement miss the difference between two shapes and still tell us which primes matter? We start with a hinged square, find an exact answer for two arrows, and rotate the layers of a small tensor.
 
 ## How to use this book
 
-Pages 2–3 list all chapters. Part titles open the first chapter of each part. Each Review guide link opens a worked example and local chapter list. The review directory on page 621 follows the last chapter in this draft.
+Pages 2–3 list all chapters. Part titles open the first chapter of each part. Each Review guide link opens a worked example and local chapter list. The review directory on page 639 follows the last chapter in this draft.
 
 Follow one question from a hinged square to arithmetic tensor geometry. Which measurements survive an allowed change, and what can those measurements rule out? Try each workshop before reading its solutions. The course develops the necessary linear algebra as it goes.
 
@@ -96,16 +96,17 @@ Measure a bell at every frequency and ask why the answer has the same shape. [Wo
 - [31. The Gaussian hears its own shape](chapters/31-gaussian.md) Pages 571–586. Differentiating an integral, Fourier symmetry, reciprocal widths and tensor products.
 - [32. A bell at every integer](chapters/32-period.md) Pages 587–600. Periodization, uniform tails, dual frequencies and unfolding.
 - [33. Can a wave find a point?](chapters/33-point.md) Pages 601–620. Fejér kernels, the Dirac delta, Fourier uniqueness and the periodic Gaussian.
+- [34. Poisson summation and the dual lattice](chapters/34-poisson.md) Pages 621–638. Grid spacing, phase, planar lattices and a certified shortcut.
 
 ## Put the methods to work
 
-[Workshop I · Build a test and prove its cost](workshop.md) (pages 630–634). Encode a three-dial rule, use a wave filter to build a short recipe, and prove optimality by choosing a flattening. The final project changes the number of settings and leaves the general theorem to the reader.
+[Workshop I · Build a test and prove its cost](workshop.md) (pages 648–652). Encode a three-dial rule, use a wave filter to build a short recipe, and prove optimality by choosing a flattening. The final project changes the number of settings and leaves the general theorem to the reader.
 
 ## Where the course is going
 
 The current volume develops foundations and practice problems. The formal theory, a comparison of research applications and further independent projects are planned in the [teaching plan](COURSE.md).
 
-Solutions appear on pages 13, 23, 41–42, 61, 70, 86–87, 108–109, 125–126, 140–141, 157–159, 176–178, 195–196, 212–213, 230–231, 249–250, 270–271, 290–291, 308–309, 325–326, 348–349, 369–370, 389–390, 409–410, 438–439, 455–456, 472, 488, 504, 523–524, 545–546, 569–570, 585–586, 599–600 and 619–620.
+Solutions appear on pages 13, 23, 41–42, 61, 70, 86–87, 108–109, 125–126, 140–141, 157–159, 176–178, 195–196, 212–213, 230–231, 249–250, 270–271, 290–291, 308–309, 325–326, 348–349, 369–370, 389–390, 409–410, 438–439, 455–456, 472, 488, 504, 523–524, 545–546, 569–570, 585–586, 599–600, 619–620 and 637–638.
 
 [Editorial notes and mathematical checks](REVIEW.md)
 

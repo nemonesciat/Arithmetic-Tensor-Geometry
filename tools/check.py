@@ -31,11 +31,11 @@ chapter=root/'chapters/01-invariants.md'
 links=re.findall(r'!\[.+?\]\((.+?)\)',''.join(p.read_text(encoding='utf8') for p in chapter.parent.glob('*.md')))
 links+=re.findall(r'!\[.+?\]\(chapters/(.+?)\)',(root/'workshop.md').read_text(encoding='utf8'))
 assert set(links)=={p.relative_to(chapter.parent).as_posix() for p in (chapter.parent/'figures').glob('*.svg')}
-assert len(set(links))==393
+assert len(set(links))==402
 for link in links:
     assert ET.parse(chapter.parent/link).getroot().tag.endswith('svg')
 assert (root/'First-Course.pdf').read_bytes().startswith(b'%PDF')
-print('Passed: 14,641 matrices, 441 rotations, chapter examples and 393 SVGs.')
+print('Passed: 14,641 matrices, 441 rotations, chapter examples and 402 SVGs.')
 assert measures(11,3,-3,11)==(260,130,0)
 assert 2*5*13==130<2*3*5*7
 a,b=(1,2,2,1),(1,-2,2,1)
@@ -992,3 +992,28 @@ for j in range(257):
     x=j/256
     assert abs(stack32(1,1,x,12)-1-2*real31(-pi31)*wave33(x).real)<=bound33+1e-14
 print('Chapter 33 passed for Fejér weights, area, concentration, jumps and Gaussian reconstruction.')
+
+# Chapter 34. Compute directly on both grids with oversized finite boxes.
+from math import pi as pi34, exp as exp34, fsum as fsum34
+def g34(x):
+    return exp34(-pi34*x*x)
+for a in (.25,.5,1,2,3):
+    for x in (0,a/2,a/3,-.7*a):
+        total=fsum34(g34(x+a*n) for n in range(-40,41))
+        dual=sum(g34(k/a)*wave33(k*x/a) for k in range(-40,41))/a
+        assert abs(total-dual)<1e-12
+def plane34(a,b,s):
+    return fsum34(g34(a*n+s*m)*g34(b*m)
+                  for n,m in product(range(-48,49),repeat=2))
+for a,b in ((1,1),(2,.5),(2,3),(.75,1.25)):
+    for s in (0,.25,-.5,1):
+        total=plane34(a,b,s)
+        dual=fsum34(g34(k/a)*g34((j-s*k/a)/b)
+                    for k,j in product(range(-48,49),repeat=2))/(a*b)
+        assert abs(total-dual)<1e-12
+        assert abs(total-plane34(a,b,s+a))<1e-12
+assert plane34(2,.5,0)>1.9 and plane34(1,1,0)<1.19
+assert g34(2.5)<4e-9 and (4/3)**9>10
+assert 20*g34(10)/(1-g34(10))<21e-100
+assert 8*g34(4)/(1-g34(4))<9e-16
+print('Chapter 34 passed for 20 line sums, 16 planar grids, basis changes and tail estimates.')
