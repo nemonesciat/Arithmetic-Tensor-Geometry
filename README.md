@@ -2,7 +2,7 @@
 
 *A First Course in Arithmetic Tensor Geometry*
 
-**Reader draft 0.10** · [Read the illustrated PDF](First-Course.pdf) · [Read Chapter 1 online](chapters/01-invariants.md) · [Read Chapter 2 online](chapters/02-vectors.md) · [Read Chapter 3 online](chapters/03-orthogonality.md) · [Read Chapter 4 online](chapters/04-shared-indices.md) · [Read Chapter 5 online](chapters/05-gram.md) · [Read Chapter 6 online](chapters/06-many-copies.md) · [Read Chapter 7 online](chapters/07-optimality.md) · [Read Chapter 8 online](chapters/08-equations.md) · [Read Chapter 9 online](chapters/09-approximation.md) · [Read Chapter 10 online](chapters/10-independence.md)
+**Reader draft 0.11** · [Read the illustrated PDF](First-Course.pdf) · [Read Chapter 1 online](chapters/01-invariants.md) · [Read Chapter 2 online](chapters/02-vectors.md) · [Read Chapter 3 online](chapters/03-orthogonality.md) · [Read Chapter 4 online](chapters/04-shared-indices.md) · [Read Chapter 5 online](chapters/05-gram.md) · [Read Chapter 6 online](chapters/06-many-copies.md) · [Read Chapter 7 online](chapters/07-optimality.md) · [Read Chapter 8 online](chapters/08-equations.md) · [Read Chapter 9 online](chapters/09-approximation.md) · [Read Chapter 10 online](chapters/10-independence.md) · [Read Chapter 11 online](chapters/11-evaluation.md)
 
 Can a measurement miss the difference between two shapes and still tell us which primes matter? We start with a hinged square, find an exact answer for two arrows, and rotate the layers of a small tensor.
 
@@ -26,6 +26,7 @@ The intended audience ranges from first-time learners to mathematicians entering
 8. **From equations to tensor powers.** Pages 109-124. Rational weights, polynomial relations, symmetric tensors, interpolation and prime divisors of a Vandermonde determinant.
 9. **How close is too close?** Pages 125-139. A proof of transcendence using integer tensor powers, the triangle inequality and factorials.
 10. **When one equation has infinitely many solutions.** Pages 140-157. A digit construction, algebraic independence, formal partial differentiation and reversible changes of variables.
+11. **What can a table of points reveal?** Pages 158-176. Recover a quadratic from point samples, compute the moving determinant and distinguish its gradient from a Jacobian area factor.
 8. Later chapters will develop arithmetic comparison and examine applications individually, with prerequisites and evidence recorded for each.
 
 [Editorial notes and mathematical checks](REVIEW.md)

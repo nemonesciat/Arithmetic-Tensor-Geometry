@@ -30,11 +30,11 @@ root=Path(__file__).resolve().parents[1]
 chapter=root/'chapters/01-invariants.md'
 links=re.findall(r'!\[.+?\]\((.+?)\)',''.join(p.read_text(encoding='utf8') for p in chapter.parent.glob('*.md')))
 assert set(links)=={p.relative_to(chapter.parent).as_posix() for p in (chapter.parent/'figures').glob('*.svg')}
-assert len(set(links))==96
+assert len(set(links))==110
 for link in links:
     assert ET.parse(chapter.parent/link).getroot().tag.endswith('svg')
 assert (root/'First-Course.pdf').read_bytes().startswith(b'%PDF')
-print('Passed: 14,641 matrices, 441 rotations, chapter examples and 96 SVGs.')
+print('Passed: 14,641 matrices, 441 rotations, chapter examples and 110 SVGs.')
 assert measures(11,3,-3,11)==(260,130,0)
 assert 2*5*13==130<2*3*5*7
 a,b=(1,2,2,1),(1,-2,2,1)
@@ -301,3 +301,39 @@ for u,w,v in product(grid,repeat=3):
 for a,b,x,y in product(grid,repeat=4):
     assert abs(3*a*a*b-5*b*b-3*x*x*y+5*y*y)<=19*max(abs(a-x),abs(b-y))
 print('Chapter 10 passed: digit schedules, common denominators, mixed bounds and divided differences.')
+
+def evaluate_six(points):
+    return [[1,x,y,x*x,x*y,y*y] for x,y in points]
+
+def exact_elimination(rows,prime=None):
+    M=[[F(t) if prime is None else t%prime for t in row] for row in rows]
+    rank=0
+    det=1
+    for j in range(len(M[0])):
+        k=next((i for i in range(rank,len(M)) if M[i][j]),None)
+        if k is None:continue
+        if k!=rank:
+            M[k],M[rank]=M[rank],M[k]
+            det=-det
+        pivot=M[rank][j]
+        det*=pivot
+        for i in range(rank+1,len(M)):
+            c=M[i][j]/pivot if prime is None else M[i][j]*pow(pivot,-1,prime)
+            M[i]=[a-c*b if prime is None else (a-c*b)%prime for a,b in zip(M[i],M[rank])]
+        rank+=1
+    return rank,det if rank==len(M)==len(M[0]) else 0
+
+five=[(x,x*x) for x in range(-2,3)]
+assert exact_elimination(evaluate_six(five))[0]==5
+for s,t in product(range(-5,6),range(-1,12)):
+    r,D=exact_elimination(evaluate_six(five+[(s,t)]))
+    assert D==288*(s*s-t) and r==(5 if t==s*s else 6)
+six=five+[(3,8)]
+for p,r in [(2,3),(3,4),(5,6),(7,6)]:
+    assert exact_elimination(evaluate_six(six),p)[0]==r
+assert exact_elimination(evaluate_six([(s,t-s*s) for s,t in six]))[0]==4
+assert exact_elimination(evaluate_six([(s,t-6*s) for s,t in six]))[0]==6
+for h in (F(1,10),F(1,20),F(-1,10)):
+    assert exact_elimination(evaluate_six(five+[(3+h,9+6*h)]))[1]==288*h*h
+    assert exact_elimination(evaluate_six(five+[(3+h,9+6*h+h*h)]))[0]==5
+print('Chapter 11 passed: 143 exact determinants and ranks, four prime fields, shears and tangent steps.')

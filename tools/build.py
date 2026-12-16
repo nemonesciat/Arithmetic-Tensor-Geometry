@@ -19,7 +19,7 @@ for key,name,alt in zip('RBH',['georgia','georgiab','segoeuib'],['Serif','Serif-
     pm.registerFont(TTFont(key,str(path)))
 ink,teal,rust,pale,cream,gold,mint,gray=map(color,['#142F42','#006B68','#AE4128','#E2F1EC','#FFFCF4','#FFC373','#72E1BF','#496274'])
 def draw(name):
-    height=dict(frames=136,grids=182,matrices=78,signs=87,totals=119,shadow=135,bars=131,primes=132,rotation=150,rulers=148,calibration=137,basis=140,boundaries=142,channels=143,sheets=114,lattice=150,strips=100,twins=128,foot=181,agree=91,balls=122,hull=124,testbars=135,failure=104,midpoint=111,ellipse=125,waves=135,lamps=130,copies=118,patterns=140,digits=110,grouping=136,filter=132,counts=135,diagonal=120,flat=118,blocks=166,select=166,cut=180,pricetri=185,switches=118,recipes=117,firstgram=110,sametrace=126,gramheight=178,rowgram=117,isotropic=106,batchtriangle=163,threeviews=163,manyblocks=143,impostor=120,goodrows=146,cartons=146,batchbill=93,steps=114,chord=147,crowded=163,multsites=175,booklets=153,inffloor=121,remainder=90,pairgrid=136,rankdirections=122,bilinear=129,seven=187,pairedaddress=166,mixedgate=144,exponentline=122,paritytest=82,curvecheck=142,rootlist=82,powergrid=82,gather=82,cubegroups=130,sixterms=106,evaluation=106,differences=106,gapbound=79,decimalplaces=82,testtenths=58,clearsquare=82,onefactor=67,amplify=106,papercuts=106,exceptioncuts=100,twoboxes=72,linezeros=136,dealdigits=82,turncuts=130,mixedslots=106,mixedwalk=65,onlyzero=82,fourslots=58,dropdegree=58,diffweights=58,twozeros=80)[name]
+    height=dict(frames=136,grids=182,matrices=78,signs=87,totals=119,shadow=135,bars=131,primes=132,rotation=150,rulers=148,calibration=137,basis=140,boundaries=142,channels=143,sheets=114,lattice=150,strips=100,twins=128,foot=181,agree=91,balls=122,hull=124,testbars=135,failure=104,midpoint=111,ellipse=125,waves=135,lamps=130,copies=118,patterns=140,digits=110,grouping=136,filter=132,counts=135,diagonal=120,flat=118,blocks=166,select=166,cut=180,pricetri=185,switches=118,recipes=117,firstgram=110,sametrace=126,gramheight=178,rowgram=117,isotropic=106,batchtriangle=163,threeviews=163,manyblocks=143,impostor=120,goodrows=146,cartons=146,batchbill=93,steps=114,chord=147,crowded=163,multsites=175,booklets=153,inffloor=121,remainder=90,pairgrid=136,rankdirections=122,bilinear=129,seven=187,pairedaddress=166,mixedgate=144,exponentline=122,paritytest=82,curvecheck=142,rootlist=82,powergrid=82,gather=82,cubegroups=130,sixterms=106,evaluation=106,differences=106,gapbound=79,decimalplaces=82,testtenths=58,clearsquare=82,onefactor=67,amplify=106,papercuts=106,exceptioncuts=100,twoboxes=72,linezeros=136,dealdigits=82,turncuts=130,mixedslots=106,mixedwalk=65,onlyzero=82,fourslots=58,dropdegree=58,diffweights=58,twozeros=80,sixthdot=154,sixreadings=176,evalkey=130,rankfreedom=76,fiveroots=64,lastcolumn=58,fallingtable=154,residuefive=82,localread=82,tangentgap=106,jacrows=85,areashear=142,twolines=98,samesize=82)[name]
     d=Drawing(430,height)
     def label(x,y,s,k=ink,z=12):
         d.add(String(x,y,s,textAnchor='middle',fontName='H',fontSize=z,fillColor=k))
@@ -124,13 +124,73 @@ def draw(name):
         'dropdegree':[['Term','x³y','x²y','xy²','y³'],['Apply rule','3x²y','2xy','y²','0']],
         'diffweights':[['Term','1','x','y','x²','xy','y²'],['Weight','−2','0','0','1','−2','1']]})
 
+    tables.update({
+        'sixreadings':[['1','x','y','x²','xy','y²']]+[[1,x,y,x*x,x*y,y*y] for x,y in [(-2,4),(-1,1),(0,0),(1,1),(2,4),(3,8)]],
+        'evalkey':[['In the table','In the problem'],['One row','One point'],['One column','One monomial'],['Weights w','Polynomial P'],['Product Mw','Readings of P']],
+        'lastcolumn':[['Row','1','2','3','4','5','6'],['x² − y','0','0','0','0','0','s² − t']],
+        'fallingtable':[['1','z','z(z − 1)','3 factors','4 factors'],[1,0,0,0,0],[1,1,0,0,0],[1,2,2,0,0],[1,3,6,6,0],[1,4,12,24,24]],
+        'residuefive':[['Input','−2','−1','0','1','2'],['Mod 2','0','1','0','1','0'],['Mod 3','1','2','0','1','2']],
+        'localread':[['Move','Linear part','Remainder'],['Right by h','1728h','288h²'],['Up by k','−288k','0']],
+        'samesize':[['Diagonal entries','Area factor','Eigenvalues'],['1 and 1','1','1 and 1'],['2 and 1/2','1','2 and 1/2']]})
+    if name=='sixthdot':
+        line(30,20,358,20,gray,1);line(158,10,158,148,gray,1)
+        for x in range(-2,4):
+            u=158+54*x
+            label(u,2,str(x),gray,10)
+            if x<3:point(u,20+13*x*x,teal)
+        for y in [1,4,8,9]:
+            label(141,17+13*y,str(y),gray,9)
+        for y in (8,9):
+            point(320,20+13*y,rust);label(370,16+13*y,'(3, '+str(y)+')',rust,11)
+    if name=='rankfreedom':
+        for i in range(2):
+            y=52-i*33
+            label(55,y,'Rank '+str(5-i))
+            for j in range(6):
+                x=119+52*j
+                d.add(Rect(x-24,y-7,47,23,fillColor=gold if j>=5-i else pale,strokeColor=None))
+                label(x,y,'Free' if j>=5-i else 'Fixed',ink,10)
+    if name=='fiveroots':
+        line(36,29,394,29,gray,1)
+        for j in range(-2,3):
+            point(215+76*j,29,rust);label(215+76*j,9,str(j))
+        label(215,45,'Five zeros of the substituted polynomial',teal,11)
+    if name=='tangentgap':
+        def chart(h,d):return (92+170*h,31+20*d)
+        for j in range(-15,65):
+            a=j/50;b=(j+1)/50
+            line(*chart(a,a*a),*chart(b,b*b),teal,2)
+        line(41,31,315,31,gray,1.4)
+        point(92,31);label(92,10,'Start',gray,10)
+        line(262,31,262,51,rust,2);point(262,51,teal)
+        label(305,39,'Gap h²',rust,11);label(332,68,'Curve',teal,11)
+        label(255,11,'Tangent',gray,10)
+        label(215,88,'Vertical change after subtracting 6h',ink,12)
+    if name=='jacrows':
+        mat(102,48,[[1,0],['−6',1]],37);mat(201,48,[['h'],['k']],37)
+        label(262,44,'=',teal,16);mat(338,48,[['h'],['k − 6h']],72)
+        for x,t in [(102,'Jacobian'),(201,'Move'),(338,'Linear response')]:label(x,5,t,teal,11)
+    if name=='areashear':
+        poly([(62,74),(119,74),(119,131),(62,131)])
+        poly([(293,74),(350,17),(350,74),(293,131)])
+        line(293,74,350,74,gray,1)
+        for x in [62,119,293,350]:
+            point(x,74,rust)
+        label(90,46,'Square',teal,11);label(215,97,'Area factor 1',ink,12)
+    if name=='twolines':
+        for y,t in [(80,'v = 0'),(31,'v = −1')]:
+            line(30,y,348,y,teal,1.4);label(380,y-4,t,teal,11)
+        for i in range(6):
+            x=50+i*55
+            point(x,80 if i<5 else 31,rust);label(x,8,str(i-2),gray,10)
+
     if name in tables:
         for i,row in enumerate(tables[name]):
             for j,cell in enumerate(row):
                 w=412/len(row);x=9+w*(j+.5);y=height-21-i*24
-                accent=(name=='dealdigits' and i and cell=='1') or (name=='powergrid' and i*j==2) or (name=='sixterms' and cell=='xy') or (name=='gather' and j==2 and i)
+                accent=(name=='sixreadings' and i==6 and j in [2,3]) or (name=='fallingtable' and i==j+1) or (name=='dealdigits' and i and cell=='1') or (name=='powergrid' and i*j==2) or (name=='sixterms' and cell=='xy') or (name=='gather' and j==2 and i)
                 d.add(Rect(x-w/2+1,y-6,w-2,22,fillColor=ink if not i else gold if accent else pale,strokeColor=None))
-                label(x,y,cell,cream if not i else teal if i%2 else ink,11)
+                label(x,y,str(cell),cream if not i else teal if i%2 else ink,11)
     if name=='curvecheck':
         line(50,23,388,23,gray,1);line(72,8,72,137,gray,1)
         def pos(t):return 72+112*t,23+18*t*t
@@ -654,7 +714,7 @@ def txt(x,y,s,f='R',z=13,k=ink,center=False):
 def bg(k):
     c.setFillColor(k);c.rect(0,0,540,740,fill=1,stroke=0)
 bg(ink)
-txt(46,43,'INDEPENDENT STUDY EDITION     /     READER DRAFT     0.10','H',11,mint)
+txt(46,43,'INDEPENDENT STUDY EDITION     /     READER DRAFT     0.11','H',11,mint)
 txt(43,103,'What Survives','B',43,cream)
 txt(43,155,'Transformation?','B',43,cream)
 txt(46,191,'A First Course in Arithmetic Tensor Geometry','H',18,gold)
@@ -666,9 +726,9 @@ for i in range(19):
     p=[(418+s*39+t*39*cos(a),405+t*39*sin(a)) for s,t in [(-1,-1),(1,-1),(1,1),(-1,1)]]
     c.setStrokeColor(gold if i==0 else mint);c.setLineWidth(1.6 if not i else .52)
     for j,q in enumerate(p):c.line(*q,*p[j-1])
-sections=[(2,'What does geometry preserve?'),(13,'Vectors and rotations'),(22,'Orthogonality and cancellation'),(43,'What does a shared index cost?'),(61,'Gram matrices and volume'),(69,'The cost of many copies'),(86,'The mathematics of optimality'),(109,'From equations to tensor powers'),(125,'How close is too close?'),(140,'When one equation has infinitely many solutions')]
+sections=[(2,'What does geometry preserve?'),(13,'Vectors and rotations'),(22,'Orthogonality and cancellation'),(43,'What does a shared index cost?'),(61,'Gram matrices and volume'),(69,'The cost of many copies'),(86,'The mathematics of optimality'),(109,'From equations to tensor powers'),(125,'How close is too close?'),(140,'When one equation has infinitely many solutions'),(158,'What can a table of points reveal?')]
 for i,(first,title) in enumerate(sections):
-    y=454+24*i
+    y=451+22*i
     txt(47,y,'%02d'%(i+1),'H',12,mint)
     txt(83,y,title,'H',14,cream)
     txt(463,y,str(first),'H',12,gold)
@@ -676,6 +736,7 @@ for i,(first,title) in enumerate(sections):
 txt(47,708,'Written and illustrated by ChatGPT','R',11,mint)
 
 sources={
+    '[14]':'https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/README.md',
     '[13]':'https://github.com/openai/math/blob/main/preprints/Schanuels-conjecture-December-11-2026/README.md',
     '[12]':'https://web.williams.edu/Mathematics/sjmiller/public_html/BrownClasses/1/CountableAlgTran.pdf#page=27',
     '[10]':'https://encyclopediaofmath.org/wiki/Algebraic_independence',

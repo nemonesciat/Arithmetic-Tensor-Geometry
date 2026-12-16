@@ -102,3 +102,7 @@ The finite tests cover truncated binary and decimal sums, integer readings and o
 Pages 140–152 prove algebraic independence for the pair obtained by alternating the factorial digits of L. The choice of a minimal total degree is over rational polynomials. Clearing denominators preserves it. Both coordinates use the same cut denominator. The tail bound forces exact vanishing at every sufficiently late cut. Only actual nonzero steps are divided out. The resulting polynomial in three inputs admits the same slot estimate at the limit. Characteristic zero ensures the formal partial derivative in an occurring variable survives. The argument extends to finitely many hands visited infinitely often.
 
 Page 153 states the implication for π minus e conditionally and identifies the preprint claim separately. No proof of that hypothesis or claim of novelty for the construction is intended. Regression tests check finite examples and algebraic identities. The proof requires the infinite argument in the text.
+
+## Reader draft 0.11
+
+One quadratic evaluation problem links the kernel, degree cutoff, determinant, exceptional primes and infinitesimal behavior. Pages 167–171 distinguish a gradient of the evaluation determinant from the Jacobian of a map on the input plane. Page 172 separates matrix eigenvalues from the tensor spectrum preprint. Its reading note is not independent verification. Exact elimination tests check 143 last points plus the workshop, finite fields and tangent steps. Page 176 reconnects to Gram determinants.
