@@ -29,12 +29,13 @@ for a,b,c,d in product(range(-5,6),repeat=4):
 root=Path(__file__).resolve().parents[1]
 chapter=root/'chapters/01-invariants.md'
 links=re.findall(r'!\[.+?\]\((.+?)\)',''.join(p.read_text(encoding='utf8') for p in chapter.parent.glob('*.md')))
+links+=re.findall(r'!\[.+?\]\(chapters/(.+?)\)',(root/'workshop.md').read_text(encoding='utf8'))
 assert set(links)=={p.relative_to(chapter.parent).as_posix() for p in (chapter.parent/'figures').glob('*.svg')}
-assert len(set(links))==268
+assert len(set(links))==270
 for link in links:
     assert ET.parse(chapter.parent/link).getroot().tag.endswith('svg')
 assert (root/'First-Course.pdf').read_bytes().startswith(b'%PDF')
-print('Passed: 14,641 matrices, 441 rotations, chapter examples and 268 SVGs.')
+print('Passed: 14,641 matrices, 441 rotations, chapter examples and 270 SVGs.')
 assert measures(11,3,-3,11)==(260,130,0)
 assert 2*5*13==130<2*3*5*7
 a,b=(1,2,2,1),(1,-2,2,1)
@@ -752,3 +753,15 @@ for n in (4,16,32):
     strip=[0]*(n//2)+[4]*(n//2)
     assert sum(strip)==2*n and sum(x*x for x in strip)==8*n
 print('Interlude II passed for the lamp readings, sign lists through ten steps and sample weights.')
+
+# Workshop I. Test every entry and the size of the independent output block.
+from math import gcd as gcd27
+from cmath import exp as exp27
+for N,r,s,t in [(3,1,1,3),(6,2,1,6),(6,2,2,3),(12,4,6,6)]:
+    g=gcd27(N,r,s)
+    assert N//g==t
+    assert {(r*a+s*b)%N for a,b in product(range(N),repeat=2)}==set(range(0,N,g))
+    for a,b,c in product(range(N),repeat=3):
+        total=0 if c%g else sum(exp27(1j*tau23*j*(r*a+s*b-c)/N)/t for j in range(t))
+        assert abs(total-int((r*a+s*b-c)%N==0))<1e-10
+print('Workshop I passed for three dial rules and the twelve-setting project.')

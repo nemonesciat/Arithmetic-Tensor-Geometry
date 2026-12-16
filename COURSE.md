@@ -1,6 +1,13 @@
-# Teaching plan after Chapter 17
+# Teaching plan for What Survives Transformation?
 
-The first seventeen chapters can stand in their current order. The central question is what a measurement preserves when the objects change. Each return to the question should let the student calculate something that was out of reach on the previous visit.
+## What should a reader be able to do?
+
+1. **Define the theory.** After the foundations, develop the particular objects, admissible operations and costs of arithmetic tensor geometry from the primary definitions. Check a complete small example against each hypothesis. Distinguish ordinary tensor rank, used in Workshop I, from the additional arithmetic measurements.
+2. **Explain a connection.** Trace an explicit translation between fields. Identify the input, the quantity controlled, and the information lost. Parts I–VI supply practice with changes of representation.
+3. **Assess a research argument.** For each selected problem, state its status with dated sources, isolate the new lemma, reconstruct the argument and distinguish reported claims from independently checked steps. Include a failed approach to show what the lemma contributes.
+4. **Use the methods.** Give each part a worked problem. Follow with workshops that move from a full solution to variations and an independent project. Ask for an encoding, construction, lower bound, scope statement and one proposed extension.
+
+The six current parts are foundations. Workshop I is the first example of the practical strand. The full theory and research case studies still require dedicated chapters.
 
 ## What the next chapters can assume
 

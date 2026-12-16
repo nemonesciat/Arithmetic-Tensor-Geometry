@@ -168,3 +168,7 @@ Chapter 23 (389–408) uses positive turns in the forward discrete Fourier trans
 ## Reader draft 0.26
 
 Interlude II (409–415) separates exact cancellation in the plane, orthogonal columns in a list space and the scale of an average. The normalization is unique among positive common divisors for length preservation. The sign-walk calculation uses all equally weighted lists and gives no deterministic bound on an individual arithmetic sum. The last example uses samples inside each piece, away from the midpoint where the setting changes. The finite checks enumerate all sign lists for one to ten steps.
+
+## Reader draft 0.27
+
+Pages 2–415 retain their chapter pagination. The cover, PDF outline, footers and source reading plan organize the material by six skills. Pages 416–421 provide part menus and worked checks. Workshop I on pages 422–426 distinguishes exact complex tensor rank from real rank, wire cost and asymptotic rates. Its examples and the twelve-setting extension are checked by enumeration. The general exercise is intentionally left to the reader. The formal theory and evaluation of research claims remain future work. The reference section starts on page 427 and links terms and notation to discussions. Page 441 maps starting points to review pages.
