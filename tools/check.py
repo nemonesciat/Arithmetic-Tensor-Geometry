@@ -30,11 +30,11 @@ root=Path(__file__).resolve().parents[1]
 chapter=root/'chapters/01-invariants.md'
 links=re.findall(r'!\[.+?\]\((.+?)\)',''.join(p.read_text(encoding='utf8') for p in chapter.parent.glob('*.md')))
 assert set(links)=={p.relative_to(chapter.parent).as_posix() for p in (chapter.parent/'figures').glob('*.svg')}
-assert len(set(links))==221
+assert len(set(links))==234
 for link in links:
     assert ET.parse(chapter.parent/link).getroot().tag.endswith('svg')
 assert (root/'First-Course.pdf').read_bytes().startswith(b'%PDF')
-print('Passed: 14,641 matrices, 441 rotations, chapter examples and 221 SVGs.')
+print('Passed: 14,641 matrices, 441 rotations, chapter examples and 234 SVGs.')
 assert measures(11,3,-3,11)==(260,130,0)
 assert 2*5*13==130<2*3*5*7
 a,b=(1,2,2,1),(1,-2,2,1)
@@ -629,3 +629,39 @@ assert sum(Q20(1,4*n*n) for n in border20(1)+border20(2))==Q20(2253,1600)
 assert sum(border20(k).count(25) for k in range(1,6))==12
 assert [next(m for m in range(1,100) if Q20(8,3*m*m)<Q20(1,t)) for t in [100,1000]]==[17,52]
 print('Interlude I and Chapter 20 passed for rotations, partial sums, borders and tail cutoffs.')
+
+# Chapter 21. Exact finite checks, using independent enumerations.
+from fractions import Fraction as Q21
+from math import prod as prod21
+def box21(A,B,C):
+    return [2**i*3**j*5**k for i,j,k in product(range(A),range(B),range(C))]
+b21=box21(3,2,2)
+assert len(set(b21))==12 and sum(Q21(1,n*n) for n in b21)==Q21(91,60)
+assert len(set(box21(3,3,3)))==27 and max(box21(3,3,3))==900
+assert sorted(n for n in box21(5,4,1) if n<=20)==[1,2,3,4,6,8,9,12,16,18]
+p21=[2,3,5,7,11]
+for j,t in enumerate([Q21(4,3),Q21(3,2),Q21(25,16),Q21(1225,768),Q21(29645,18432)],1):
+    assert prod21(Q21(p*p,p*p-1) for p in p21[:j])==t
+def chi21(d):return (0,1,0,-1)[d%4]
+def c21(n):
+    t=1
+    for p in range(2,n+1):
+        k=0
+        while n%p==0:n//=p;k+=1
+        if p%4==3 and k%2:return 0
+        if p%4==1:t*=k+1
+        if n==1:break
+    return t
+for n in range(1,257):
+    assert c21(n)==sum(chi21(d) for d in range(1,n+1) if n%d==0)==counts17[n]//4
+for K in (1,4,10,25,64,100):
+    a=sum(Q21(1,m*m) for m in range(1,K+1))
+    b=sum(Q21(chi21(d),d*d) for d in range(1,K+1))
+    inside=sum(Q21(c21(n),n*n) for n in range(1,K+1))
+    outside=sum(Q21(chi21(d),(d*m)**2) for m,d in product(range(1,K+1),repeat=2) if m*d>K)
+    assert a*b-inside==outside and abs(outside)<=Q21(4,int(K**.5))
+for p in p21:
+    r=Q21(1,p*p)
+    local=1/(1-r) if p==2 else 1/(1-r*r) if p%4==3 else 1/(1-r)**2
+    assert local*(1-r)==1/(1-chi21(p)*r)
+print('Chapter 21 passed for exponent boxes, prime products, Gaussian counts and signed sums.')

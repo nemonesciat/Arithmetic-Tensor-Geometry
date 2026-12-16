@@ -33,9 +33,9 @@ Compare rotation with reflection. Use the chord to quantify approximate invarian
 
 Read off the first ten Gaussian counts. Recover the total on page 286 from circles and from ideal norms. Introduce a variable real exponent and prove convergence for s greater than one by square borders. Compare with the ordinary zeta series.
 
-### 21 · How do the primes supply the terms?
+### 21 · How do the primes supply the terms? (pages 348–368)
 
-Derive Euler products through finite prime sets and bound the discarded tail before taking a limit.
+Derive Euler products through finite prime sets. Bound the discarded tail and prove divergence of the prime reciprocals. Recover the Gaussian series from the signed divisor sum and justify the change of order by an explicit error bound.
 
 ### 22 · How does a square grid separate?
 

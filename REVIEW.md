@@ -152,3 +152,7 @@ Chapter 19 uses turns rather than radians. Phase equality refers to the full uni
 ## Reader draft 0.22
 
 Interlude I (325–329) distinguishes finite rearrangements from convergence. The chord formula concerns rotations about the origin in the real plane. Chapter 20 (330–347) uses completeness of the real numbers and the usual real exponent laws. It proves the convergence boundary for real exponents for the ordinary and Gaussian series. Pages 342–343 use a lower bound for divergence and containment for equality of the two limits. The error estimate on page 344 assumes square truncation. Page 347 factors four terms and leaves the infinite product for Chapter 21. No continuation or claims about zeros enter the proofs. Exact finite checks supplement the arguments.
+
+## Reader draft 0.23
+
+Chapter 21 (348–368) uses real s greater than one except for the separate argument at one on pages 358–359. It first bounds exponent boxes for finitely many primes, then lets the prime cutoff grow. Page 359 uses finite losses to prove divergence of the sum of prime reciprocals. Pages 360–362 use the Gaussian counting rule from Chapter 17. Pages 363–365 justify the signed factorization by bounding the discarded strips with the ordinary zeta tail. Exact numerical checks include enumerating 256 coefficients by three methods and comparing signed square and hyperbolic cutoffs. No complex continuation is invoked.
