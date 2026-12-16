@@ -1,10 +1,10 @@
 # Arithmetic Tensor Geometry · A First Course
 
-**Reader draft 0.7** · [Read the illustrated PDF](First-Course.pdf) · [Read Chapter 1 online](chapters/01-invariants.md) · [Read Chapter 2 online](chapters/02-vectors.md) · [Read Chapter 3 online](chapters/03-orthogonality.md) · [Read Chapter 4 online](chapters/04-shared-indices.md) · [Read Chapter 5 online](chapters/05-gram.md) · [Read Chapter 6 online](chapters/06-many-copies.md) · [Read Chapter 7 online](chapters/07-optimality.md)
+**Reader draft 0.8** · [Read the illustrated PDF](First-Course.pdf) · [Read Chapter 1 online](chapters/01-invariants.md) · [Read Chapter 2 online](chapters/02-vectors.md) · [Read Chapter 3 online](chapters/03-orthogonality.md) · [Read Chapter 4 online](chapters/04-shared-indices.md) · [Read Chapter 5 online](chapters/05-gram.md) · [Read Chapter 6 online](chapters/06-many-copies.md) · [Read Chapter 7 online](chapters/07-optimality.md) · [Read Chapter 8 online](chapters/08-equations.md)
 
 Can a measurement miss the difference between two shapes and still tell us which primes matter? We start with a hinged square, find an exact answer for two arrows, and rotate the layers of a small tensor.
 
-Bring basic algebra, negative numbers and the Pythagorean theorem. Graph paper helps. Allow 20–30 minutes for each of the first two chapters and about 45 minutes each for Chapters 3 and 4. Solutions appear on pages 10, 21, 39–40, 59, 68, 84–85 and 106–107. Chapter 6 starts on page 69. Allow about 45 minutes for the construction and its proof.
+Bring basic algebra, negative numbers and the Pythagorean theorem. Graph paper helps. Allow 20–30 minutes for each of the first two chapters and about 45 minutes each for Chapters 3 and 4. Solutions appear on pages 11, 21, 39–40, 59, 68, 84–85 and 106–107. Chapter 6 starts on page 69. Allow about 45 minutes for the construction and its proof.
 
 ## Why this book exists
 
@@ -21,6 +21,7 @@ The intended audience ranges from first-time learners to mathematicians entering
 5. **Gram matrices and volume.** Pages 61–68. Trace, determinant, rank, Hadamard’s inequality and the loss of positivity modulo a prime.
 6. **The cost of many copies.** Pages 69–85. An exact three-site construction using progression-free sets, and a proof that the 3, 4, 5 triangle has limiting price 6.
 7. **The mathematics of optimality.** Pages 86–108. Fekete’s lemma, rank and subrank, Strassen’s seven products, and a proof relating asymptotic rank to the matrix multiplication exponent. The numerical value 9/4 is an external input.
+8. **From equations to tensor powers.** Pages 109-124. Rational weights, polynomial relations, symmetric tensors, interpolation and prime divisors of a Vandermonde determinant.
 8. Later chapters will develop arithmetic comparison and examine applications individually, with prerequisites and evidence recorded for each.
 
 [Editorial notes and mathematical checks](REVIEW.md)

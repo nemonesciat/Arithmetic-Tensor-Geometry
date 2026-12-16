@@ -2,7 +2,7 @@
 
 ## Three lamps, a new rule
 
-On page 36 we wired three imaginary lamps so that an even number lit up. Today we want a different pattern. Either every lamp is dark or every lamp is lit. Both possibilities must remain available.
+We described the behavior of three lamps on page 36. Now let’s build a simpler rule. Either every lamp is dark or every lamp is lit. Both possibilities must remain available.
 
 ![Parity permits 000, 011, 101 and 110. Agreement permits only 000 and 111.](figures/patterns.svg)
 
@@ -32,7 +32,7 @@ For example, the product of three copies of e0 places one 1 at 000. At 010 its v
 
 > D = e0 ⊗ e0 ⊗ e0 + e1 ⊗ e1 ⊗ e1
 
-We work with real entries in this chapter. A tensor is described here by its coordinates in chosen bases. Each site contributes one slot in the product. Its coordinates can change with the basis.
+Every pair (a, b) is a unique combination of a copies of e0 and b copies of e1, allowing real weights. Such a list of building blocks is a basis. We use one basis at each site.
 
 ## Order, dimension and exponent
 
@@ -94,7 +94,7 @@ To investigate the triangle, draw a boundary around A. Give the matrix one row f
 
 ![The one-bit agreement tensor flattened at A has two rows and four columns. The two nonzero columns are independent.](figures/flat.svg)
 
-Matrix rank counts independent columns, or equivalently independent rows. The first and last columns above are (1, 0) and (0, 1). Neither can be made by scaling the other. The rank is 2.
+Columns are independent if no one is a weighted sum of the others. Rank is the largest number we can keep independent. Here the first and last columns suffice. The two zero columns add nothing. Rank is 2.
 
 ### Try four labels
 
@@ -104,7 +104,7 @@ The same reasoning works for any number d of shared labels. The matrix across an
 
 ### Why bother flattening?
 
-We now have a number to follow through an operation. It may miss some features of the tensor, just as Euclidean size missed the sign of a determinant. But if a proposed construction needs this number to increase, we can rule it out.
+We use a standard fact from linear algebra. Counting independent rows gives the same rank as counting columns. Next we will see why adding many new columns may leave rank unchanged.
 
 ## How many columns can we make?
 
@@ -132,7 +132,7 @@ There are infinitely many results. Yet every one obeys the same rule. Its last e
 
 ### A matrix of instructions
 
-Each column of R lists two weights. To form XR, use those weights to combine the two columns of X, one pair at a time.
+Call the original matrix X. Each column of R lists two weights. To form XR, use those weights to combine the two columns of X, one pair at a time.
 
 ![X times R equals Y. Four sets of weights are (1,1), (2,2), (−1,−1) and (0,0). All outputs are multiples of (1,1,2).](figures/recipes.svg)
 
@@ -148,7 +148,7 @@ Keep just the first two entries of each triple. Now u and v become (1, 0) and (0
 
 If r arrows generate all columns, a linear map L sends them to generators of the new columns. At most r independent directions remain.
 
-Across the cut on page 48, A acts on each column. The maps at B and C together mix columns. Together they give LXR, where L acts at A.
+Across the cut on page 48, A acts on each column. B and C mix the columns through R. With L at A the result is LXR.
 
 > Under local linear maps, the matrix rank across a fixed cut cannot increase.
 
@@ -248,13 +248,13 @@ The left side is precisely the length of all the wires. The right side is n time
 
 Connect A to both neighbors for a cost of 7 per bit. Our argument gives a floor of 6. What is the true minimum for one bit? Exercise 3 asks you to close the gap.
 
-## What changes in the manuscript?
+## Preview   What if we allow error?
 
-For an index shared among several sites, the manuscript defines its weight as half the perimeter of their convex hull times the base-two logarithm of the number of labels. A segment contributes its length. Independent indices contribute additively. [4]
+Wrap the rubber band from page 28 around the sites sharing one label. The manuscript multiplies half that perimeter by the base-two logarithm of the label count. Use length for a segment. Independent weights add. [4]
 
 ### What we have proved
 
-For the three-site example, elementary matrix rank gave the half-perimeter lower bound for a single exact network. The paper allows more flexible constructions.
+Page 56 proved a bound for one exact network. The next paragraph is optional. We stay with exact networks through Chapter 7.
 
 ### What the authors report
 
@@ -264,7 +264,7 @@ Fix a product of shared indices of weight w. For n copies, build an array Z by a
 
 Every entry of G must be an integer multiple of 2 raised to a positive integer power q. Entries of Z use at most b binary fractional places. The ratio b/q must tend to zero. The Euclidean size of L divided by the size of the target must also tend to zero.
 
-The manuscript concludes that the costliest term costs at least nw − o(n). Any shortfall divided by n tends to zero.
+Some term must cost at least nw apart from a possible shortfall whose size per copy tends to zero as n grows.
 
 ### Where the elementary proof stops
 
@@ -334,6 +334,8 @@ A restriction uses a separate linear map at each site. Page 47 gives a filter th
 
 A flattening rearranges an array into rows and columns across a chosen cut. The slice test instead collapses one slot by a weighted sum. Both give matrices, but they answer different questions. We have not defined a single rank that captures everything about a tensor.
 
-### Where does the research begin?
+### What could preserve rank?
 
-[4] OpenAI, Arithmetic tensor geometry, December 11, 2026 manuscript. See the introduction for tensor restrictions, wire length and the two-error bound. The slice argument on pages 53–55 is an elementary proof for the exact three-site example. The link opens the manuscript source.
+If we throw away the coordinates of the columns and keep just their lengths, rank can disappear from view. What if we keep all their pairwise dot products? That brings us back to Chapter 3.
+
+[4] OpenAI, Arithmetic tensor geometry, December 11 manuscript. See the introduction for the definitions and two-error bound.

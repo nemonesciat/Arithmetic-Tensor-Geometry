@@ -232,7 +232,7 @@ Chapter 2 asked for invariance under all ordinary rotations of the original pape
 
 ## A first Fourier experiment
 
-Picture four equally spaced marks around a dial. Record the horizontal coordinate at each mark, starting at the right and moving counterclockwise. Then record the vertical coordinates. Call these two lists c and s.
+We projected an arrow onto a line. Now try projecting a recording onto a pattern. Picture four equally spaced marks on a dial. Record the horizontal coordinate at each mark, starting at the right and moving counterclockwise. Then record the vertical coordinates. Call these two lists c and s.
 
 ![Four samples each of horizontal and vertical coordinates on the unit circle](figures/waves.svg)
 
@@ -244,7 +244,7 @@ Suppose a machine records 3c + 2s. It gives (3, 2, −3, −2). Can we recover t
 
 In these lists every individual cross product is zero. Turn the pair into c + s and c − s. Now the lists are (1, 1, −1, −1) and (1, −1, −1, 1). Each entry contributes a nonzero cross product. Their sum is 1 − 1 + 1 − 1 = 0.
 
-This is the projection idea behind Fourier analysis. One can recover the amount of a known pattern in a mixture when the other patterns are orthogonal to it. Our two patterns span only part of the space of four readings.
+This is the projection idea behind Fourier analysis. It recovers the amount of a pattern when all the others are orthogonal to it. Could a rule involving three patterns escape every pairwise test?
 
 ## Can pairs miss a three-way rule?
 
@@ -262,23 +262,21 @@ A complete table of joint probabilities would have three indices, each taking tw
 
 > This example separates pairwise information from a three-way constraint. The relation is parity, arithmetic modulo 2. It gives us a reason to study tensors without assuming a theorem about primes.
 
-## Two places geometry enters
+## A measurement for three lamps
 
-A tensor has entries we can measure and indices we can place at sites. The two uses of Euclidean geometry give different answers.
+The lamps on page 36 are either 000, 011, 101 or 110. Suppose a second box chooses equally among the other four triples. In this box an odd number of lamps always light up. Can a test tell the boxes apart?
 
-### Entries as coordinates
+![Even and odd triples have opposite products when each zero becomes plus one and each one becomes minus one.](figures/paritytest.svg)
 
-List the entries of a tensor as one long vector. Squaring, adding and taking the square root gives its Euclidean size. The Waterloo reading guide to the extended Riemann hypothesis manuscript describes an inequality in which the logarithm of this size bounds a sum of drops in tensor measurements at primes. Page 12 has a simpler comparison for a determinant. [2]
+### Let the third lamp have a vote
 
-### Indices at locations
+Write x, y and z for the three signs. Every pair has average product zero in either box. But the average of xyz is +1 for the first box and −1 for the second. The measurement uses all three positions together.
 
-The abc manuscript assigns tensor indices to points of an auxiliary plane. For a shared label with m possible values, the geometric quantity described there is half the perimeter of the convex hull of its sites, multiplied by log m. Moving the sites can change the quantity while leaving every entry unchanged. [3]
+### Is that still a dot product?
 
-For three sites forming a unit equilateral triangle the half-perimeter is 1.5. Double all the distances and it becomes 3. The array still has the same Euclidean size. This hull encloses sites. The norm balls on page 27 enclose vectors of bounded length.
+Yes. List the eight possible triples in order. In one row write the probability of each triple. In a second row put the product of its signs. Their dot product is exactly the average of xyz. We have used an ordinary linear measurement on a longer list to detect a three-way rule.
 
-### What we can conclude
-
-Failure of the parallelogram law rules out an inner product giving those exact lengths. It cannot rule out proofs using other norms, other inequalities or different constructions. Neither research comparison here establishes that the Jordan–von Neumann theorem is necessary for RH or abc.
+Keep that trick in mind. The list has eight entries because each of three lamps has two possible states. In Chapter 4 we will ask how to build such a list when each lamp sees only part of the input.
 
 ## Workshop   Five tests
 
@@ -372,12 +370,12 @@ Start at page 23. Cover the polarization formula and derive it from the two expa
 
 Compare the fourth-power ball on page 27 with the ellipse on page 34. Both have smooth boundaries. Only one comes from an inner product. A good check of your understanding is to explain the difference without using the word “round.”
 
-### Sources and scope
+### From measurements to construction
 
-[1] P. Jordan and J. von Neumann, “On inner products in linear, metric spaces,” Annals of Mathematics, 1935. Pages 31–33 give the real case. Recovering the full complex inner product requires additional measurements.
+In the lamp puzzle a test that saw every pair still missed a rule shared by all three lamps. The full table had eight entries, one for each triple. Where might a table like that come from? Suppose we can give pairs of lamps matching labels, then let each lamp act on its own. Which three-lamp rules can we produce?
 
-[2] A guide to reading the OpenAI proof of the Riemann Hypothesis, version 1.1, December 14, 2026. See the first two pages of the guide hosted by Michael Rubinstein at Waterloo.
+### Reading note
 
-[3] OpenAI, The abc conjecture, December 11, 2026 manuscript. See the introductory discussion of the auxiliary plane and the geometric tensor functional.
+[1] P. Jordan and J. von Neumann, “On inner products in linear, metric spaces,” Annals of Mathematics, 1935. Pages 31–33 prove the real case. Recovering a complex inner product takes additional measurements.
 
-The numbered entries above link to their sources in the PDF. Page 37 describes reported methods. The arguments in this chapter stand independently of those research claims.
+Our proof identifies the norms that give an inner product. It leaves open which geometric properties a particular application will actually need. Watch for the midpoint calculation on page 76.

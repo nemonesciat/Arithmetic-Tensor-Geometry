@@ -19,7 +19,7 @@ for key,name,alt in zip('RBH',['georgia','georgiab','segoeuib'],['Serif','Serif-
     pm.registerFont(TTFont(key,str(path)))
 ink,teal,rust,pale,cream,gold,mint,gray=map(color,['#142F42','#006B68','#AE4128','#E2F1EC','#FFFCF4','#FFC373','#72E1BF','#496274'])
 def draw(name):
-    height=dict(frames=136,grids=182,matrices=78,signs=87,totals=119,shadow=135,bars=131,primes=132,rotation=150,rulers=148,calibration=137,basis=140,boundaries=142,channels=143,sheets=114,lattice=150,strips=100,twins=128,foot=181,agree=91,balls=122,hull=124,testbars=135,failure=104,midpoint=111,ellipse=125,waves=135,lamps=130,copies=118,patterns=140,digits=110,grouping=136,filter=132,counts=135,diagonal=120,flat=118,blocks=166,select=166,cut=180,pricetri=185,switches=118,recipes=117,firstgram=110,sametrace=126,gramheight=178,rowgram=117,isotropic=106,batchtriangle=163,threeviews=163,manyblocks=143,impostor=120,goodrows=146,cartons=146,batchbill=93,steps=114,chord=147,crowded=163,multsites=175,booklets=153,inffloor=121,remainder=90,pairgrid=136,rankdirections=122,bilinear=129,seven=187,pairedaddress=166,mixedgate=144,exponentline=122)[name]
+    height=dict(frames=136,grids=182,matrices=78,signs=87,totals=119,shadow=135,bars=131,primes=132,rotation=150,rulers=148,calibration=137,basis=140,boundaries=142,channels=143,sheets=114,lattice=150,strips=100,twins=128,foot=181,agree=91,balls=122,hull=124,testbars=135,failure=104,midpoint=111,ellipse=125,waves=135,lamps=130,copies=118,patterns=140,digits=110,grouping=136,filter=132,counts=135,diagonal=120,flat=118,blocks=166,select=166,cut=180,pricetri=185,switches=118,recipes=117,firstgram=110,sametrace=126,gramheight=178,rowgram=117,isotropic=106,batchtriangle=163,threeviews=163,manyblocks=143,impostor=120,goodrows=146,cartons=146,batchbill=93,steps=114,chord=147,crowded=163,multsites=175,booklets=153,inffloor=121,remainder=90,pairgrid=136,rankdirections=122,bilinear=129,seven=187,pairedaddress=166,mixedgate=144,exponentline=122,paritytest=82,curvecheck=142,rootlist=82,powergrid=82,gather=82,cubegroups=130,sixterms=106,evaluation=106,differences=106,gapbound=79)[name]
     d=Drawing(430,height)
     def label(x,y,s,k=ink,z=12):
         d.add(String(x,y,s,textAnchor='middle',fontName='H',fontSize=z,fillColor=k))
@@ -39,6 +39,36 @@ def draw(name):
         for i,row in enumerate(rows):
             for j,v in enumerate(row):
                 label(cx-w+step*(j+.5),cy+(len(rows)-1-2*i)*11-4,str(v).replace('-','−'),ink,12)
+    tables={
+        'paritytest':[['Product','First','Second','Third','Fourth'],['+1','000','011','101','110'],['−1','001','010','100','111']],
+        'rootlist':[['Constant','Number','Square'],['1','√2','2'],['× (−2)','× 0','× 1']],
+        'powergrid':[['×','1','x'],['1','1','x'],['x','x','x²']],
+        'gather':[['Power','1','x','x²'],['Weights','0','1 + (−1)','0'],['Collected','0','0','0']],
+        'cubegroups':[['Power','Addresses','Copies'],['1','000','1'],['x','001   010   100','3'],['x²','011   101   110','3'],['x³','111','1']],
+        'sixterms':[['×','1','x','y'],['1','1','x','y'],['x','x','x²','xy'],['y','y','xy','y²']],
+        'evaluation':[['Input','1','x','x²','Reading'],['0','1','0','0','1'],['1','1','1','1','2'],['2','1','2','4','5']],
+        'differences':[['Row','Constant','Linear','Quadratic'],['First','1','a','a²'],['Second − first','0','b − a','b² − a²'],['Third − first','0','c − a','c² − a²']]}
+    if name in tables:
+        for i,row in enumerate(tables[name]):
+            for j,cell in enumerate(row):
+                w=412/len(row);x=9+w*(j+.5);y=height-21-i*24
+                accent=(name=='powergrid' and i*j==2) or (name=='sixterms' and cell=='xy') or (name=='gather' and j==2 and i)
+                d.add(Rect(x-w/2+1,y-6,w-2,22,fillColor=ink if not i else gold if accent else pale,strokeColor=None))
+                label(x,y,cell,cream if not i else teal if i%2 else ink,11)
+    if name=='curvecheck':
+        line(50,23,388,23,gray,1);line(72,8,72,137,gray,1)
+        def pos(t):return 72+112*t,23+18*t*t
+        for i in range(50):line(*pos(i/20),*pos((i+1)/20))
+        line(72,23,352,113,rust)
+        for t in [0,1,2]:
+            x,y=pos(t);point(x,y);label(x,5,str(t))
+        label(175,71,'2x',rust);label(372,130,'x²',teal);label(285,108,'(2, 4)')
+    if name=='gapbound':
+        line(40,47,390,47,teal,3)
+        for x,t in [(40,'a'),(185,'b'),(390,'c')]:point(x,47);label(x,24,t)
+        label(112,57,'u',rust);label(288,57,'v',rust)
+        line(40,14,390,14,gray,1);label(215,0,'u + v ≤ 10',teal,11)
+
     if name=='multsites':
         for a,b,s,x,y in [((98,32),(332,32),'j',215,16),((98,32),(215,145),'i',138,95),((215,145),(332,32),'k',291,95)]:
             line(*a,*b,teal,2.3);point(*a);label(x,y,s,rust,14)
@@ -537,23 +567,26 @@ def txt(x,y,s,f='R',z=13,k=ink,center=False):
 def bg(k):
     c.setFillColor(k);c.rect(0,0,540,740,fill=1,stroke=0)
 bg(ink)
-txt(47,54,'A FIRST COURSE     /     READER DRAFT     0.7','H',11,mint)
+txt(47,54,'A FIRST COURSE     /     READER DRAFT     0.8','H',11,mint)
 txt(44,138,'Arithmetic','B',47,cream);txt(44,193,'Tensor Geometry','B',45,cream)
 for i in range(19):
     a=pi/2-i*.073
     p=[(270+s*82+t*82*cos(a),377+t*82*sin(a)) for s,t in [(-1,-1),(1,-1),(1,1),(-1,1)]]
     c.setStrokeColor(gold if i==0 else mint);c.setLineWidth(2 if not i else .65)
     for j,q in enumerate(p):c.line(*q,*p[j-1])
-txt(47,502,'01     What does geometry preserve?     /     2','H',16,gold);txt(47,529,'02     Vectors and rotations     /     13','H',16,cream)
-txt(47,556,'03     Orthogonality and cancellation     /     22','H',16,cream)
-txt(47,583,'04     What does a shared index cost?     /     43','H',16,cream)
-txt(47,610,'05     Gram matrices and volume     /     61','H',15,cream)
-txt(47,637,'06     The cost of many copies     /     69','H',15,cream)
-txt(47,664,'07     The mathematics of optimality     /     86','H',15,cream)
-for first,y in zip([2,13,22,43,61,69,86],range(502,665,27)):
+txt(47,490,'01     What does geometry preserve?     /     2','H',16,gold);txt(47,515,'02     Vectors and rotations     /     13','H',16,cream)
+txt(47,540,'03     Orthogonality and cancellation     /     22','H',16,cream)
+txt(47,565,'04     What does a shared index cost?     /     43','H',16,cream)
+txt(47,590,'05     Gram matrices and volume     /     61','H',15,cream)
+txt(47,615,'06     The cost of many copies     /     69','H',15,cream)
+txt(47,640,'07     The mathematics of optimality     /     86','H',15,cream)
+txt(47,665,'08     From equations to tensor powers     /     109','H',15,cream)
+for first,y in zip([2,13,22,43,61,69,86,109],range(490,666,25)):
     c.linkRect('',str(first),(44,740-y-5,460,740-y+18),thickness=0)
 txt(47,703,'Written and illustrated by ChatGPT     /     Independent study edition','R',11,mint)
 sources={
+    '[10]':'https://encyclopediaofmath.org/wiki/Algebraic_independence',
+    '[11]':'https://www.uibk.ac.at/media/filer_public/d1/08/d108fff3-bc75-4cd4-a9a1-aa19b5c10da5/agen.pdf#page=92',
     '[A]':'https://github.com/openai/math/blob/main/preprints/The-extended-Riemann-hypothesis-for-Dedekind-zeta-functions-December-11-2026/build/main.tex',
     '[B]':'https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/build/main.tex',
     '[7]':'https://webpages.ciencias.ulisboa.pt/~pmduarte/teoria_ergodica/Birkhoff-Kingman.pdf',
@@ -573,7 +606,7 @@ for source in sorted((root/'chapters').glob('*.md')):
     pages.extend((source.name[:2]+'    /    '+heading.strip()[2:].upper(),part) for part in parts)
 for n,(heading,page) in enumerate(pages,2):
     title,*blocks=page.strip().split('\n\n')
-    c.showPage();bg(cream);c.bookmarkPage(str(n));first=n in [2,13,22,43,61,69,86]
+    c.showPage();bg(cream);c.bookmarkPage(str(n));first=n in [2,13,22,43,61,69,86,109]
     if first:c.addOutlineEntry(heading,str(n),level=0,closed=True)
     c.bookmarkPage('p'+str(n))
     c.addOutlineEntry(title,'p'+str(n),level=1)
@@ -598,8 +631,9 @@ for n,(heading,page) in enumerate(pages,2):
                 if b=='END' or pm.stringWidth(a+' '+b,'R',13)>431:
                     txt(54,y,a,'R',13,teal if call else ink);y+=19;a=''
                 a=(a+' '+b).strip()
-            if s[:3] in sources:
-                c.linkURL(sources[s[:3]],(54,740-y+13,486,755-top),relative=0)
+            key=s.split(' ',1)[0]
+            if key in sources:
+                c.linkURL(sources[key],(54,740-y+13,486,755-top),relative=0)
             y+=12
     print(n,y-31)
     assert y-31<683

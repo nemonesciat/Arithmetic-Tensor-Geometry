@@ -2,7 +2,7 @@
 
 ## Which ruler survives a turn?
 
-The reader who started this book made an observation. Of all the norms one might use to measure a vector, only Euclidean length seems to survive every rotation, apart from a change of units. Can we prove it?
+The turn on page 12 kept the total squared size fixed. Our first reader asked whether another way to measure length could survive every turn. Let’s try three rulers on the very same arrow.
 
 A vector here is an ordered list of real numbers. For two numbers we can draw an arrow from the origin. Start with (5, 0). Turn the arrow until its tip reaches (3, 4).
 
@@ -46,7 +46,7 @@ All three pictures survive a quarter turn. Only the middle one survives every an
 
 ## A turn that mixes two numbers
 
-Return to the two sheets on page 11. Where did those fractions with a 5 in the denominator come from? Draw two perpendicular unit arrows. They form a coordinate frame. Now turn the whole frame.
+Return to the two sheets on page 12. Where did those fractions with a 5 in the denominator come from? Draw two perpendicular unit arrows. They form a coordinate frame. Now turn the whole frame.
 
 ![Unit axes before and after rotation to directions (3/5, 4/5) and (−4/5, 3/5)](figures/basis.svg)
 
@@ -74,9 +74,9 @@ Expand the squares. The mixed terms +2xy and −2xy cancel. Each input square ap
 
 > s² + d² = x² + y²
 
-The sum alone can hide a signal perfectly. Keeping both channels lets you reconstruct everything. Add s and d and divide by √2 to recover x. Subtract d from s and divide by √2 to recover y.
+Both channels together recover the signal. Divide s + d by √2 to recover x and s − d by √2 to recover y.
 
-This transformation includes a reflection. Like a rotation, it preserves Euclidean lengths. The name for either kind of linear map is orthogonal.
+This transformation includes a reflection. Like a rotation, it preserves Euclidean lengths. We call such a map orthogonal. It is linear because combining the inputs before the map gives the same result as combining their outputs with the same weights.
 
 ## Two sheets become two channels
 
@@ -148,4 +148,4 @@ A unit integer arrow has exactly one nonzero coordinate, either 1 or −1. There
 
 ### A question to keep
 
-An orthogonal transformation can redistribute squared size between sheets. What happens if each site in a tensor may also discard information? To tackle that question we will need a precise picture of what the sites share.
+We recovered both microphone readings by keeping their sum and difference. Suppose we kept only the lengths of the sum and difference of two arrows. Could we tell whether the arrows help or oppose each other?

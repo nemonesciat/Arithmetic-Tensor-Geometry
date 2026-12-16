@@ -90,7 +90,7 @@ The same array gives the same Frobenius norm √10 either way. The volume questi
 
 ## The tallest possible box
 
-In two dimensions, area is base times perpendicular height. In three dimensions, multiply the base area by the height above the base plane. A tilted edge only contributes the part perpendicular to what we have built so far.
+In any dimension we get volume by multiplying the base volume by the perpendicular height. The determinant of a square matrix is the signed volume of its columns. It is zero for dependent columns.
 
 ### Remove the shadows
 
@@ -146,4 +146,4 @@ Modulo 3, can a nonzero pair (a, b) have a² + b² = 0? What if you may use thre
 
 3. A square modulo 3 is 0 or 1. Two such numbers sum to zero modulo 3 only when both vanish. Three ones do sum to zero modulo 3. The vector (1, 1, 1) works.
 
-> Before turning a geometric observation into an arithmetic claim, try changing the prime, the number of coordinates, or both.
+> Modulo 5, a zero dot product concealed a nonzero arrow. What can rank miss even over the reals? Return to the triangle on page 56. Its cut ranks allowed a price of 6. Can a large batch get close?

@@ -82,3 +82,11 @@ Pages 102–103 take the reported value 9/4 as external. See [the introduction](
 Page 108 compares the particular identity-matrix normalization in the RH and abc manuscripts. It does not equate the functionals on general inputs. See the primary source links on that page. Source links to the main branch can change.
 
 The finite checks evaluate the seven-product recipe on all input basis pairs and test coordinate regrouping. These validate examples, not the limiting theorem. Before release, independently review the fixed-block recursion and converse circuit model.
+
+## Reader draft 0.8
+
+Read Chapters 1–7 in sequence for prerequisites and transitions. The prime example now closes before the first workshop. Chapter 2 leads into the tests for an inner product. Pages 36–37 turn the lamp puzzle into a dot product before the three-index tables of Chapter 4. Pages 108–109 reuse that move to ask about powers of a number.
+
+Chapter 8 distinguishes formal identities from vanishing at a particular input, and a fixed degree from all degrees. Pages 118–121 return to the prime test of Chapter 1 by varying the inputs to one polynomial. Exercises and solutions occupy pages 122–124.
+
+Finite checks include both parity classes, the multiplicities in the tensor cube and all 165 triples in the interval from 0 to 10. This is an internal exposition review. It does not independently verify the research manuscripts or establish a common proof of their claims.

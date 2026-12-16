@@ -12,7 +12,7 @@ You can check one answer with a ruler. Each strip keeps its length, so the dista
 
 A quantity is invariant if it stays the same under every change we agree to allow. Turn the whole frame on a tabletop and its area stays fixed. Let the joints bend and the very same area can change.
 
-Our question for this chapter is sharper. If we know how much material went into the frame, can we put a ceiling on the area it encloses?
+One question will follow us through this book. When a measurement misses a change, what can it still rule out? Here the ruler misses the tilt. Can the four lengths still put a ceiling on area?
 
 > Before reading on, decide which shape you would build to enclose the most area. What would convince you that no other shape could do better?
 
@@ -22,7 +22,7 @@ Start at the origin of a sheet of graph paper. Walk one step right and two steps
 
 ![Grid drawings of two parallelograms with a common first arrow](figures/grids.svg)
 
-Complete each frame by copying each arrow to the tip of the other. The fourth corner is the sum of the two arrows. In A it is (3, 3). In B it is (−1, 3). You can check both corners by counting squares.
+Copy each arrow to the tip of the other. Add corresponding coordinates to find the opposite corner. We get (3, 3) in A and (−1, 3) in B. Each strip has length √5 by Pythagoras.
 
 ### Read a matrix by columns
 
@@ -66,11 +66,11 @@ Could you beat area 5 by giving one arrow more of the available length? Try squa
 
 ## Where the missing area went
 
-The dot product P = ac + bd measures alignment. Draw a nonzero u as the horizontal base. The arrow (a/r, b/r) points along u and has length one, where r is the length of u.
+The dot product P = ac + bd measures alignment. Turn the drawing so u is horizontal, keeping its original coordinate labels. The arrow (a/r, b/r) points along u and has length one, where r is the length of u.
 
 ![Projection of a slanted side onto a horizontal base](figures/shadow.svg)
 
-A perpendicular step (−b, a) contributes zero to P because −ab + ba = 0. A unit step along u contributes (a² + b²)/r = r. So only the shadow of v contributes, and its length is |P|/r. Write s for the length of v. By Pythagoras the height squared is s² − P²/r². Multiply by the base squared, r², to get the area squared.
+A quarter turn sends u to (−b, a). This perpendicular step contributes −ab + ba = 0 to P. A unit step along u contributes (a² + b²)/r = r. So only the shadow of v contributes, and its length is |P|/r. Write s for the length of v. By Pythagoras the height squared is s² − P²/r². Multiply by the base squared, r², to get the area squared.
 
 > area² = r²s² − P²
 
@@ -100,7 +100,7 @@ For S positive, equality requires both other squares to vanish. The arrows must 
 
 ## What a prime can see
 
-Here is a different way to look at our frames. Imagine graph paper that repeats every three steps. Coordinates that differ by a multiple of 3 land on the same mark. Mathematicians call this working modulo 3.
+The determinant measures area. Its prime factors also tell us when two directions collapse into one. Fold the grid every three steps. Numbers differing by a multiple of 3 now agree. We are working modulo 3.
 
 ![Arrows from each frame collapse to a line at a different prime](figures/primes.svg)
 
@@ -108,11 +108,31 @@ In A the sum u + v = (3, 3) becomes (0, 0) modulo 3. The two arrows are now oppo
 
 ### Why those primes?
 
-Over a prime modulus p, two columns lose independence exactly when their determinant is zero modulo p. For instance, if a is nonzero modulo p, choose the multiplier c/a. It matches the first coordinates. It matches the second precisely when bc = ad modulo p. If a vanishes, use b instead or observe that u is already zero.
+Two columns are dependent if one is a multiple of the other, including a zero column. For u = (a, b) and v = (c, d), try multiplying u by c/a when a is nonzero modulo a prime p. This matches v exactly when bc = ad. If a is zero, use b or observe that u is zero. Thus dependence modulo a prime means the determinant vanishes there.
 
 Division here means solving a multiplication puzzle. Modulo 5, dividing 1 by 2 gives 3 because 2 × 3 leaves remainder 1. For a prime modulus, each nonzero divisor gives a unique answer.
 
-Our ceiling now has arithmetic force. A nonzero integer determinant of size at most 5 cannot be divisible by a prime greater than 5. A measurement that missed the sign still limits which primes can appear.
+Our ceiling now has arithmetic force. A nonzero integer determinant of size at most 5 cannot be divisible by a prime greater than 5. Length still limits the possible primes.
+
+## How many primes can fit?
+
+Take u = (11, 3) and v = (−3, 11). They meet at a right angle and have the same length. The frame is a square. Its determinant is 121 + 9 = 130, and its combined squared length S is 260.
+
+> 130 = 2 × 5 × 13
+
+These are exactly the primes for which the columns lose independence. Could any integer frame with the same S and nonzero determinant accommodate four distinct primes? Even the four smallest give 2 × 3 × 5 × 7 = 210. Our ceiling is 130. Three is the best possible here.
+
+### Why logarithms appear
+
+A base-two logarithm answers a question about exponents. For example, log₂ 8 = 3 because 2 cubed is 8. Multiplying powers of two adds their exponents. That is why a logarithm turns a product into a sum.
+
+> log₂ 2 + log₂ 5 + log₂ 13 = log₂ 130
+
+For any such frame the product of the distinct prime divisors divides the absolute determinant. It can be smaller, since this product counts each prime just once. Take logarithms and the weighted count of these primes is at most log₂(S/2).
+
+### A different question
+
+We counted primes selected by one particular determinant. To count primes in an interval we would have to arrange for the primes in that interval to leave a detectable trace. The inequality alone gives us no such construction.
 
 ## Try it with a pencil
 
@@ -158,7 +178,7 @@ We measured a whole array, then compared its layers. The second test depends on 
 
 ## A first tensor experiment
 
-Imagine two transparent sheets, each marked with four numbers. Choose a row, a column and a sheet to find an entry. This is a tensor with three indices. The two sheets could be A and B from page 3.
+Keep both frames from page 3. Put each matrix on a transparent sheet. Choose a row, a column and a sheet to find an entry. This is a tensor with three indices. The two layers share the same grid.
 
 ### Rotate the pair at each position
 
@@ -171,23 +191,3 @@ At one position, call the entries x and y. Think of (x, y) as an arrow. Rotate i
 Check the upper right position. The pair (2, −2) becomes (2.8, 0.4). The squared length stays at 8. Expand (3x − 4y)² + (4x + 3y)². The mixed terms cancel, leaving 25 times the original squared length. Dividing by 25 restores it exactly.
 
 Add over all four positions. The tensor still has total squared size 20, yet some entries are now fractions. That is a warning for our future work. A change that preserves Euclidean geometry can take us outside the world of integer arrays.
-
-## How many primes can fit?
-
-Take u = (11, 3) and v = (−3, 11). They meet at a right angle and have the same length. The frame is a square. Its determinant is 121 + 9 = 130, and its combined squared length S is 260.
-
-> 130 = 2 × 5 × 13
-
-These are exactly the primes for which the columns lose independence. Could any integer frame with the same S and nonzero determinant accommodate four distinct primes? Even the four smallest give 2 × 3 × 5 × 7 = 210. Our ceiling is 130. Three is the best possible here.
-
-### Why logarithms appear
-
-A base-two logarithm answers a question about exponents. For example, log₂ 8 = 3 because 2 cubed is 8. Multiplying powers of two adds their exponents. That is why a logarithm turns a product into a sum.
-
-> log₂ 2 + log₂ 5 + log₂ 13 = log₂ 130
-
-For any such frame the product of the distinct prime divisors divides the absolute determinant. It can be smaller, since this product counts each prime just once. Take logarithms and the weighted count of these primes is at most log₂(S/2).
-
-### A different question
-
-We counted primes selected by one particular determinant. To count primes in an interval we would have to arrange for the primes in that interval to leave a detectable trace. The inequality alone gives us no such construction.

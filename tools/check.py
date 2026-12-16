@@ -30,11 +30,11 @@ root=Path(__file__).resolve().parents[1]
 chapter=root/'chapters/01-invariants.md'
 links=re.findall(r'!\[.+?\]\((.+?)\)',''.join(p.read_text(encoding='utf8') for p in chapter.parent.glob('*.md')))
 assert set(links)=={p.relative_to(chapter.parent).as_posix() for p in (chapter.parent/'figures').glob('*.svg')}
-assert len(set(links))==68
+assert len(set(links))==78
 for link in links:
     assert ET.parse(chapter.parent/link).getroot().tag.endswith('svg')
 assert (root/'First-Course.pdf').read_bytes().startswith(b'%PDF')
-print('Passed: 14,641 matrices, 441 rotations, chapter examples and 68 SVGs.')
+print('Passed: 14,641 matrices, 441 rotations, chapter examples and 78 SVGs.')
 assert measures(11,3,-3,11)==(260,130,0)
 assert 2*5*13==130<2*3*5*7
 a,b=(1,2,2,1),(1,-2,2,1)
@@ -230,3 +230,23 @@ assert 2*3276+41*7==6839 and 1001*7-6839==168
 assert 22**4<4**9<24**4 and 16**9==512**4
 assert 4**4<2**9<5**4
 print('Chapter 7 passed: all 64 Strassen coefficients, paired addresses, subadditivity and exponent tests.')
+
+from itertools import combinations
+for sign in [1,-1]:
+    rows=[(x,y,z) for x,y,z in product([-1,1],repeat=3) if x*y*z==sign]
+    for i,j in combinations(range(3),2):
+        assert sum(t[i]*t[j] for t in rows)==0
+for x in range(-12,13):
+    full=[a*b*c for a,b,c in product([1,x],repeat=3)]
+    assert sum(t*t for t in full)==(1+x*x)**3
+    assert -6+5*x-4*x+x*x==(x+3)*(x-2)
+assert (1+2**2)**3==125 and sum(4**k for k in range(4))==85
+hits=[]
+for a,b,c in combinations(range(11),3):
+    det=b*c*c-c*b*b-a*(c*c-b*b)+a*a*(c-b)
+    assert det==(b-a)*(c-a)*(c-b) and 0<4*det<=(c-a)**3
+    for p in [2,3,5,7,11]:
+        assert (det%p==0)==(len({a%p,b%p,c%p})<3)
+    if det%210==0:hits.append((a,b,c))
+assert hits==[(0,3,10),(0,7,10)]
+print('Passed: both lamp distributions, tensor cubes and 165 Vandermonde determinants.')

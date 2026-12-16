@@ -6,7 +6,7 @@ Put one binary wire on each edge of a triangle. Label the edges i, j and k. At t
 
 ![The sites hold X at row i and column j, Y at row j and column k, and the output at row i and column k.](figures/multsites.svg)
 
-Choose i for the output row and k for the output column. The missing label j runs through the two possibilities 0 and 1. Multiply the two entries that share j and add the results.
+Matrix multiplication takes a dot product of row i of X with column k of Y. The shared address j runs through 0 and 1.
 
 > (XY)[i,k] = X[i,0] Y[0,k] + X[i,1] Y[1,k]
 
@@ -236,7 +236,7 @@ In both cases the exponent of this recursive upper bound is log r divided by log
 
 ## Paying for the whole algorithm
 
-Define ω, pronounced omega, using exact arithmetic over the real numbers. Our circuits start with entries and constants. Each gate adds, subtracts or multiplies two earlier values. We allow reuse and require polynomial identities. We exclude division in this discussion.
+Define ω, pronounced omega, using exact arithmetic over the real numbers. Our circuits start with entries and constants. Each gate adds, subtracts or multiplies two earlier values. We allow reuse. We require identities of polynomials, meaning expressions made by adding and multiplying variables and constants. After expanding, the coefficients of matching terms must agree. We exclude division in this discussion.
 
 An exponent s is achievable if some constant K lets us multiply at every side N using at most K times N raised to s operations. This is the meaning of a cost of order O(N to the power s). The infimum of achievable exponents is ω.
 
@@ -342,9 +342,9 @@ Wire costs add when we combine plans. Tensor rank bounds multiply. Logarithms pu
 
 ### A concrete link to number theory
 
-The matrix multiplication manuscript uses Euclidean tensor geometry for its lower bound. The RH and abc manuscripts use arithmetic comparisons of tensor measurements. Both give the same price for an identity matrix whose two indices sit a specified distance apart. On page 108 we will calculate it.
+The matrix multiplication manuscript uses Euclidean tensor geometry for its lower bound [9]. The RH and abc manuscripts use arithmetic comparisons of tensor measurements. Both assign the same price to an identity matrix at two sites. Page 108 calculates it.
 
-That is evidence for a shared body of techniques. To establish a single proof mechanism we would have to trace the hypotheses and conclusions of the actual intermediate theorems. Similar language and publication dates cannot do that work.
+The geometric size of the entries and the geometry of the sites play different roles. Keep every entry fixed and double the distances. The Frobenius norm stays fixed while the price of a shared label doubles.
 
 ## Workshop   Limits and recipes
 
@@ -434,4 +434,4 @@ Use the same logarithm base when comparing numerical prices. The statements here
 
 ### Where the comparison ends
 
-A price of 9 does not count primes or estimate the size of an integer triple. Each proof must first construct a tensor that records the arithmetic it needs. That is the next question to ask when two papers share a mathematical tool.
+To use this idea in arithmetic, we need an array that records the relation we care about. Recall page 37. We took a nonlinear rule, the product of three signs, and detected it with a dot product. Could we do that for equations involving powers of a number?
