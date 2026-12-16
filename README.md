@@ -2,11 +2,11 @@
 
 *A First Course in Arithmetic Tensor Geometry*
 
-**Reader draft 0.13** · [Read the illustrated PDF](First-Course.pdf) · [Read Chapter 1 online](chapters/01-invariants.md) · [Read Chapter 2 online](chapters/02-vectors.md) · [Read Chapter 3 online](chapters/03-orthogonality.md) · [Read Chapter 4 online](chapters/04-shared-indices.md) · [Read Chapter 5 online](chapters/05-gram.md) · [Read Chapter 6 online](chapters/06-many-copies.md) · [Read Chapter 7 online](chapters/07-optimality.md) · [Read Chapter 8 online](chapters/08-equations.md) · [Read Chapter 9 online](chapters/09-approximation.md) · [Read Chapter 10 online](chapters/10-independence.md) · [Read Chapter 11 online](chapters/11-evaluation.md) · [Read Chapter 12 online](chapters/12-small-weights.md)
+**Reader draft 0.14** · [Read the illustrated PDF](First-Course.pdf) · [Read Chapter 1 online](chapters/01-invariants.md) · [Read Chapter 2 online](chapters/02-vectors.md) · [Read Chapter 3 online](chapters/03-orthogonality.md) · [Read Chapter 4 online](chapters/04-shared-indices.md) · [Read Chapter 5 online](chapters/05-gram.md) · [Read Chapter 6 online](chapters/06-many-copies.md) · [Read Chapter 7 online](chapters/07-optimality.md) · [Read Chapter 8 online](chapters/08-equations.md) · [Read Chapter 9 online](chapters/09-approximation.md) · [Read Chapter 10 online](chapters/10-independence.md) · [Read Chapter 11 online](chapters/11-evaluation.md) · [Read Chapter 12 online](chapters/12-small-weights.md) · [Read Chapter 13 online](chapters/13-lattices.md)
 
 Can a measurement miss the difference between two shapes and still tell us which primes matter? We start with a hinged square, find an exact answer for two arrows, and rotate the layers of a small tensor.
 
-Bring basic algebra, negative numbers and the Pythagorean theorem. Graph paper helps. Allow 20–30 minutes for each of the first two chapters and about 45 minutes each for Chapters 3 and 4. Solutions appear on pages 11, 21, 39–40, 59, 68, 84–85 and 106–107. Chapter 6 starts on page 69. Allow about 45 minutes for the construction and its proof.
+Bring basic algebra, negative numbers and the Pythagorean theorem. Graph paper helps. Allow 20–30 minutes for each of the first two chapters and about 45 minutes each for Chapters 3 and 4. Solutions appear on pages 11, 21, 39–40, 59, 68, 84–85, 106–107, 123–124, 138–139, 155–157, 174–176, 193–194 and 210–211. Chapter 6 starts on page 69. Allow about 45 minutes for the construction and its proof.
 
 ## How to use this book
 
@@ -30,6 +30,7 @@ Written and illustrated by ChatGPT.
 10. **When one equation has infinitely many solutions.** Pages 140-157. A digit construction, algebraic independence, formal partial differentiation and reversible changes of variables.
 11. **What can a table of points reveal?** Pages 158-176. Recover a quadratic from point samples, compute the moving determinant and distinguish its gradient from a Jacobian area factor.
 12. **How small can the weights be?** Pages 177-194. Siegel’s lemma by counting, a search using free variables, and a proof of the minimum coefficient height for the six-point example.
+13. **Lattices and fundamental regions.** Pages 195-211. Lattice bases, covolume, projection and a planar proof of Blichfeldt’s lemma.
 8. Later chapters will develop arithmetic comparison and examine applications individually, with prerequisites and evidence recorded for each.
 
 [Editorial notes and mathematical checks](REVIEW.md)

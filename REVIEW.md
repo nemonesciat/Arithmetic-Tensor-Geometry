@@ -114,3 +114,7 @@ Chapter openings use the examples and results in the course. Page 172 now finds 
 ## Reader draft 0.13
 
 Chapter 12 fixes an integer coefficient list in the collected monomial basis and bounds its maximum absolute entry. The pigeonhole proof is an existence argument. The exact six-point minimum has a separate proof on pages 188–190. A complete height-one enumeration and rational elimination on the first six columns give independent computational checks. The count of 81 is the number of free assignments, not a timing or arithmetic operation count.
+
+## Reader draft 0.14
+
+Pages 195–211 use the integer kernel of x + 2y − 5z to illustrate bases and fundamental cells. The projection to the first two coordinates has covolume 5 in its plane. The original kernel lattice has covolume √30 in its induced Euclidean metric. Page 206 proves Blichfeldt’s lemma for bounded polygonal regions with strict area inequality. Page 207 obtains a nonzero difference, while page 208 distinguishes containment of a point. Exact checks use rational fractions including negative and boundary coordinates.

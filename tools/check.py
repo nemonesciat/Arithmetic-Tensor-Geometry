@@ -30,11 +30,11 @@ root=Path(__file__).resolve().parents[1]
 chapter=root/'chapters/01-invariants.md'
 links=re.findall(r'!\[.+?\]\((.+?)\)',''.join(p.read_text(encoding='utf8') for p in chapter.parent.glob('*.md')))
 assert set(links)=={p.relative_to(chapter.parent).as_posix() for p in (chapter.parent/'figures').glob('*.svg')}
-assert len(set(links))==123
+assert len(set(links))==135
 for link in links:
     assert ET.parse(chapter.parent/link).getroot().tag.endswith('svg')
 assert (root/'First-Course.pdf').read_bytes().startswith(b'%PDF')
-print('Passed: 14,641 matrices, 441 rotations, chapter examples and 123 SVGs.')
+print('Passed: 14,641 matrices, 441 rotations, chapter examples and 135 SVGs.')
 assert measures(11,3,-3,11)==(260,130,0)
 assert 2*5*13==130<2*3*5*7
 a,b=(1,2,2,1),(1,-2,2,1)
@@ -376,3 +376,22 @@ assert all((x*x-y)*(y-x-1)==0 for x,y in five+[(3,4)])
 assert sum((36,18,12,9,6,4))==85
 assert 24+2*6-36==0
 print('Chapter 12 passed: 59,049 lists, 81 free assignments, exact height 2, row bounds and exercises.')
+
+from math import floor
+for x,y in product(range(-30,31),repeat=2):
+    if (x+2*y)%5==0:
+        z=(x+2*y)//5
+        m,n=2*z-y,z
+        assert (5*z-2*y,y)==(x,y)==(2*m+n,-m+2*n)
+        assert x*x+y*y==5*(m*m+n*n)
+        assert x*x+y*y+z*z==5*m*m+6*n*n
+        if (x,y)!=(0,0):assert max(abs(x),abs(y),abs(z))>=2
+    s,t=F(x,5),F(y,5)
+    p,q=s-floor(s),t-floor(t)
+    assert 0<=p<1 and 0<=q<1
+    assert 5*s-2*t-(5*p-2*q)==5*floor(s)-2*floor(t)
+assert (F(5,2)-F(1,2),F(1,2)-F(3,2))==(2,-1)
+assert F(5,2)**2>5 and F(8,3)**2>7
+assert 1+3*2==7 and (-3+2*4)==5
+assert (2*2+1)*(1+2**2+1)==30
+print('Chapter 13 passed: addresses, boundary remainders, projected and lifted norms, and box bounds.')
