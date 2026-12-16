@@ -37,6 +37,7 @@
 | Dual basis | 301 | Vectors that read the individual coordinates of an original basis. Each pairs to one with its own move and zero with the others. |
 | Dual lattice | 300 | All vectors whose dot product with every lattice vector is an integer. Here frequencies are measured in turns. |
 | Dual number | 511 | A pair written a + bε with ε² = 0. Multiplication carries the product rule in the second slot. |
+| Eigenfunction | 565 | A nonzero function that an operator sends to a constant multiple of itself. |
 | Euler factor | 354 | The contribution to an Euler product from a single prime. For ordinary zeta it sums the weights of all powers of that prime. |
 | Euler product | 358 | A series expressed as a limit of products indexed by primes. The proof uses unique factorization and a tail bound. |
 | Evaluation matrix | 162 | A table of values of candidate functions at specified points. Multiplying by a weight column evaluates their combination. |
@@ -81,6 +82,7 @@
 | Phase | 311 | The direction of a rotating unit arrow. Turn counts differing by a whole number give the same phase. |
 | Polarization | 25 | Recover an inner product from squared lengths. Over the reals subtract the squared length of the difference from that of the sum and divide by four. |
 | Projection | 27 | The component of a vector along a chosen direction or subspace. Subtracting it leaves a perpendicular remainder. |
+| Radian | 556 | The angle subtended at the center by an arc of length one on the unit circle. |
 | Rank of a matrix | 50 | The largest number of independent columns. Counting independent rows gives the same answer. |
 | Riemann sum | 423 | Choose one point in each piece, multiply its value by that piece’s width and add. |
 | Riemann zeta series | 338 | The sum of reciprocal powers of the positive integers. For the real exponent in Chapter 20 it converges precisely above one. |
@@ -94,7 +96,7 @@
 | Tangent space | 510 | At the rank-one matrix P, the space of velocities of differentiable rank-one paths through P. |
 | Tensor | 46 | In fixed bases, an array with one index for each factor. Under changes of basis its entries transform according to the corresponding linear rules. |
 | Tensor product | 353 | Combine lists by making every product of one entry from each. The new addresses record the separate choices. |
-| Tensor rank | 557 | The fewest simple tensors whose sum gives the target over the chosen field. A flattening gives a lower bound. |
+| Tensor rank | 581 | The fewest simple tensors whose sum gives the target over the chosen field. A flattening gives a lower bound. |
 | Theta series | 377 | A series weighting lattice points by powers of q with squared lengths as exponents. A coefficient counts points of a specified squared length. |
 | Trace | 64 | The sum of the diagonal entries of a square matrix. For a Gram matrix this totals the squared lengths of the vectors. |
 | Transcendental number | 136 | A number satisfying no nonzero polynomial equation with rational coefficients. Irrationality alone is insufficient. |

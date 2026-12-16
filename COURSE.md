@@ -90,9 +90,13 @@ Recover the product rule and the tangent space at a rank-one matrix. Separate th
 
 Distinguish ordinary perpendicularity from a calibration using only addition and subtraction. Cite the general classification, then derive its calibrated case by grouping repeated tensor entries. End with uniqueness for the quarter-turn equation.
 
-### 30 · Build a rotating wave
+### Interlude IV · How soon does the octagon fail? (pages 547–552)
 
-Construct the motion, prove the exponential and rotation laws, and justify the integration techniques before using them in transform calculations.
+Test products of pairs. Construct the four-entry norm and exhibit the obstruction at eight coordinates.
+
+### 30 · Building a rotating wave (pages 553–570)
+
+Construct the motion and compare tangent steps to exact turns. Link the exponential and rotation laws to the Gaussian. Justify the integration techniques before using them on the whole line.
 
 ## Part VIII · Fourier duality and summation
 

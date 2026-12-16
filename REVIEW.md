@@ -204,3 +204,11 @@ The real product rule is derived by controlling the mixed increment. The tangent
 ## 0.40 — What forces the quadratic exponent?
 
 Sources [21] and [22] identify the finite-list formulation of Aubrun and Nechita, Theorem 1.1, and Chmieliński, Corollary 2.3. Pages 538–541 give a direct proof of the calibrated case using sign pairing, monotone counts of ones and polynomially many blocks. The general classification remains attributed to the published paper. The octagon tests the mixing hypothesis alone. No claim of historical priority, minimal axioms or a classification of network cost is made. The circle equation is proved unique for specified initial data when a solution exists. Construction is deferred.
+
+## 0.41 · The octagon and the rotating wave
+
+The four-coordinate construction checks all pairs of two-entry factors by sorting. The contradiction in eight coordinates uses permutation symmetry, zero padding, multiplicativity and the triangle inequality. Minimality here counts two-entry factors only. The comparison with Euclidean length separates a cheaper bound from a shorter rank decomposition.
+
+Chapter 30 defines the unit turn geometrically. It estimates local error at an exact unit vector and propagates the error through a linear map. The chapter differentiates the Gaussian wave product on finite windows and leaves differentiation under an improper integral for later justification.
+
+The regression checks sample 6,561 signed pairs of lists, verify the regrouping coordinate by coordinate, and compare real and imaginary compounding with their bounds. These checks supplement the proofs in the text.

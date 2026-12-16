@@ -31,11 +31,11 @@ chapter=root/'chapters/01-invariants.md'
 links=re.findall(r'!\[.+?\]\((.+?)\)',''.join(p.read_text(encoding='utf8') for p in chapter.parent.glob('*.md')))
 links+=re.findall(r'!\[.+?\]\(chapters/(.+?)\)',(root/'workshop.md').read_text(encoding='utf8'))
 assert set(links)=={p.relative_to(chapter.parent).as_posix() for p in (chapter.parent/'figures').glob('*.svg')}
-assert len(set(links))==353
+assert len(set(links))==367
 for link in links:
     assert ET.parse(chapter.parent/link).getroot().tag.endswith('svg')
 assert (root/'First-Course.pdf').read_bytes().startswith(b'%PDF')
-print('Passed: 14,641 matrices, 441 rotations, chapter examples and 353 SVGs.')
+print('Passed: 14,641 matrices, 441 rotations, chapter examples and 367 SVGs.')
 assert measures(11,3,-3,11)==(260,130,0)
 assert 2*5*13==130<2*3*5*7
 a,b=(1,2,2,1),(1,-2,2,1)
@@ -908,3 +908,27 @@ for z in [(1,2),(-2,0,3),(1,2,3,4)]:
         assert max(prices)<=sum(prices)<=len(freq)*max(prices)
 assert Counter29(prod29(v) for v in product((1,2),repeat=4))[4]==6
 print('Chapter 29 passed for rational motion, mixer gain, the rival norm and tensor counts.')
+
+from math import sqrt as sqrt30
+from cmath import exp as exp30
+def priceIV(v):
+    c=sqrt30(2)-1
+    return sum(w*x for w,x in zip((1,c,c,c*c), sorted(map(abs,v),reverse=True)))
+for a,b,c,d in product(range(-4,5), repeat=4):
+    assert abs(priceIV([a*c,a*d,b*c,b*d])-priceIV([a,b])*priceIV([c,d]))<1e-12
+def tripleIV(u,v,w): return tuple(a*b*c for a,b,c in product(u,v,w))
+aIV,bIV=(1,0),(1,1)
+selectedIV=[tripleIV(*t) for t in ((bIV,aIV,aIV),(aIV,bIV,aIV),(aIV,aIV,bIV))]
+vIV=(1,1,1,0,1,0,0,0)
+assert tuple(map(sum,zip(*selectedIV)))==tuple(2*(i==0)+x for i,x in enumerate(vIV))
+assert sorted(vIV)==sorted(tripleIV(bIV,bIV,aIV))
+assert 5*sqrt30(5)<11+2*sqrt30(2)<(1+sqrt30(2))**3
+assert (1+.5j)**4==complex(-7/16,1.5)
+for t in (-3,-1,.5,1,2,4):
+    for n in (40,100,300):
+        u=t/n
+        z=(1+1j*u)**n
+        assert abs(z-exp30(1j*t))<=2*sqrt30(2)*t*t/n
+        assert t*t/n-1e-12<=abs(z)**2-1<=(t*t/n)/(1-t*t/n)+1e-12
+        assert (1-t*t/n)*exp30(t).real<=(1+u)**n<=exp30(t).real+1e-12
+print('Interlude IV and Chapter 30 passed for product prices, regrouping, drift, rotation and growth.')
