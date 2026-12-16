@@ -2,11 +2,11 @@
 
 *A First Course in Arithmetic Tensor Geometry*
 
-**Reader draft 0.17** · [Read the illustrated PDF](First-Course.pdf) · [Read Chapter 1 online](chapters/01-invariants.md) · [Read Chapter 2 online](chapters/02-vectors.md) · [Read Chapter 3 online](chapters/03-orthogonality.md) · [Read Chapter 4 online](chapters/04-shared-indices.md) · [Read Chapter 5 online](chapters/05-gram.md) · [Read Chapter 6 online](chapters/06-many-copies.md) · [Read Chapter 7 online](chapters/07-optimality.md) · [Read Chapter 8 online](chapters/08-equations.md) · [Read Chapter 9 online](chapters/09-approximation.md) · [Read Chapter 10 online](chapters/10-independence.md) · [Read Chapter 11 online](chapters/11-evaluation.md) · [Read Chapter 12 online](chapters/12-small-weights.md) · [Read Chapter 13 online](chapters/13-lattices.md) · [Read Chapter 14 online](chapters/14-minkowski.md) · [Read Chapter 15 online](chapters/15-rotations.md) · [Read Chapter 16 online](chapters/16-division.md)
+**Reader draft 0.18** · [Read the illustrated PDF](First-Course.pdf) · [Read Chapter 1 online](chapters/01-invariants.md) · [Read Chapter 2 online](chapters/02-vectors.md) · [Read Chapter 3 online](chapters/03-orthogonality.md) · [Read Chapter 4 online](chapters/04-shared-indices.md) · [Read Chapter 5 online](chapters/05-gram.md) · [Read Chapter 6 online](chapters/06-many-copies.md) · [Read Chapter 7 online](chapters/07-optimality.md) · [Read Chapter 8 online](chapters/08-equations.md) · [Read Chapter 9 online](chapters/09-approximation.md) · [Read Chapter 10 online](chapters/10-independence.md) · [Read Chapter 11 online](chapters/11-evaluation.md) · [Read Chapter 12 online](chapters/12-small-weights.md) · [Read Chapter 13 online](chapters/13-lattices.md) · [Read Chapter 14 online](chapters/14-minkowski.md) · [Read Chapter 15 online](chapters/15-rotations.md) · [Read Chapter 16 online](chapters/16-division.md) · [Read Chapter 17 online](chapters/17-two-squares.md)
 
 Can a measurement miss the difference between two shapes and still tell us which primes matter? We start with a hinged square, find an exact answer for two arrows, and rotate the layers of a small tensor.
 
-Bring basic algebra, negative numbers and the Pythagorean theorem. Graph paper helps. Allow 20–30 minutes for each of the first two chapters and about 45 minutes each for Chapters 3 and 4. Solutions appear on pages 11, 21, 39–40, 59, 68, 84–85, 106–107, 123–124, 138–139, 155–157, 174–176, 193–194, 210–211, 228–229, 247–248 and 268–269. Chapter 6 starts on page 69. Allow about 45 minutes for the construction and its proof.
+Bring basic algebra, negative numbers and the Pythagorean theorem. Graph paper helps. Allow 20–30 minutes for each of the first two chapters and about 45 minutes each for Chapters 3 and 4. Solutions appear on pages 11, 21, 39–40, 59, 68, 84–85, 106–107, 123–124, 138–139, 155–157, 174–176, 193–194, 210–211, 228–229, 247–248, 268–269 and 288–289. Chapter 6 starts on page 69. Allow about 45 minutes for the construction and its proof.
 
 ## How to use this book
 
@@ -34,6 +34,7 @@ Written and illustrated by ChatGPT.
 14. **Minkowski’s convex body theorem.** Pages 212–229. The midpoint proof, the sharp threshold and a proof of Fermat’s two-square theorem for primes using a cut-corner square.
 15. **The arithmetic of rotations.** Pages 230–248. Two proofs of the square basis, eight signed representations for a split odd prime, and the arithmetic of Gaussian integers.
 16. **Division on a square grid.** Pages 249–269. Nearest-point division, the Euclidean algorithm, Bézout’s identity, the prime lattice and unique factorization.
+17. **Counting sums of two squares.** Pages 270–289. The full two-square theorem, the representation count by Gaussian factors and ordinary divisors, and the first Gaussian zeta coefficients.
 8. Later chapters will develop arithmetic comparison and examine applications individually, with prerequisites and evidence recorded for each.
 
 [Editorial notes and mathematical checks](REVIEW.md)

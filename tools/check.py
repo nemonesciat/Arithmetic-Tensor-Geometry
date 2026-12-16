@@ -30,11 +30,11 @@ root=Path(__file__).resolve().parents[1]
 chapter=root/'chapters/01-invariants.md'
 links=re.findall(r'!\[.+?\]\((.+?)\)',''.join(p.read_text(encoding='utf8') for p in chapter.parent.glob('*.md')))
 assert set(links)=={p.relative_to(chapter.parent).as_posix() for p in (chapter.parent/'figures').glob('*.svg')}
-assert len(set(links))==174
+assert len(set(links))==187
 for link in links:
     assert ET.parse(chapter.parent/link).getroot().tag.endswith('svg')
 assert (root/'First-Course.pdf').read_bytes().startswith(b'%PDF')
-print('Passed: 14,641 matrices, 441 rotations, chapter examples and 174 SVGs.')
+print('Passed: 14,641 matrices, 441 rotations, chapter examples and 187 SVGs.')
 assert measures(11,3,-3,11)==(260,130,0)
 assert 2*5*13==130<2*3*5*7
 a,b=(1,2,2,1),(1,-2,2,1)
@@ -500,3 +500,38 @@ for p in [2]+split15:
         g=gcd16((p,0),(root,1))
         assert norm15(g)==p and (g[0]-root*g[1])%p==0
 print('Chapter 16 passed: 6,480 Gaussian input pairs including ties, exercise divisions and prime gcds.')
+
+# Chapter 17: compare a grid enumeration, prime counts and divisor votes.
+limit17=10000
+counts17=[0]*(limit17+1)
+votes17=[0]*(limit17+1)
+for a,b in product(range(-isqrt(limit17),isqrt(limit17)+1),repeat=2):
+    n=a*a+b*b
+    if n<=limit17:counts17[n]+=1
+for d in range(1,limit17+1,2):
+    for n in range(d,limit17+1,d):
+        votes17[n]+=1 if d%4==1 else -1
+def prime_count17(n):
+    total=4
+    p=2
+    while p*p<=n:
+        k=0
+        while n%p==0:
+            k+=1
+            n//=p
+        if p%4==3 and k%2:return 0
+        if p%4==1:total*=k+1
+        p+=1
+    if n%4==3:return 0
+    return 2*total if n>1 and n%4==1 else total
+for n in range(1,limit17+1):
+    assert counts17[n]==4*votes17[n]==prime_count17(n)
+    if 2*n<=limit17:assert counts17[n]==counts17[2*n]
+assert votes17[1:11]==[1,1,0,1,2,0,0,1,1,2]
+assert [counts17[n] for n in (15,21,25,27,45,50,63,98,325,1170)]==[0,0,12,0,8,12,0,4,24,16]
+assert counts17.index(20)==625
+assert [multiply15(x,y) for x in ((3,-4),(5,0),(3,4)) for y in ((2,3),(2,-3))]==[(18,1),(-6,-17),(10,15),(10,-15),(-6,17),(18,-1)]
+assert multiply15((3,3),(-4,7))==(-33,9) and multiply15((3,3),(8,1))==(21,27)
+assert [(x,y) for x,y in product(range(-2,5),repeat=2) if 0<=2*x+y<5 and 0<=2*y-x<5]==[(0,0),(0,1),(0,2),(1,1),(1,2)]
+assert all(sum(max(abs(x),abs(y))==k for x,y in product(range(-k,k+1),repeat=2))==8*k for k in range(1,20))
+print('Chapter 17 passed: lattice enumeration, prime factors and divisor sums agree for 1 through 10,000.')

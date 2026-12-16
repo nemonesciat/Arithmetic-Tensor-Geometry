@@ -130,3 +130,7 @@ Pages 230–235 give a direct walk for 13, then two proofs for the congruence la
 ## Reader draft 0.17
 
 Pages 249–254 distinguish exact quotient, nearest address and actual multiple. Ties preserve the strict norm decrease. Pages 255–261 derive the gcd and Bézout identity and identify the lattice of multiples with the congruence lattice. The proof on pages 262–265 uses no classification of Gaussian primes. Page 266 illustrates the difference between uniqueness of factors and uniqueness of a norm representation. Exact checks exercise nearest choices and gcds, including the prime 2. The proof of uniqueness is the argument in the text.
+
+## Reader draft 0.18
+
+Pages 270–276 give necessity and sufficiency for positive integers. Page 280 counts signed, ordered pairs, with four associates for each nonzero point. Zero is excluded. Pages 282–283 derive the divisor formula by finite expansion. Pages 284–286 count nonzero ideals in the Gaussian integers, justify the index by tiling and prove convergence for the example at s = 2. No analytic continuation or zero-location claims are used. Exact checks compare all three counts through 10,000, plus the worked factorizations, cell and exercises.
