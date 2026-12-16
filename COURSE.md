@@ -130,9 +130,13 @@ Establish the weighted strip rule, the real Gamma integral and the Mellin transf
 
 Split at one, invert the lower scales and compute the correction before extending the domain. Separate a real-variable identity from complex continuation.
 
-### Next · Complex directions
+### 38 · One derivative in every direction (pages 697–718)
 
-Develop the geometry of a complex derivative before proving analyticity of the upper integral. Explain uniqueness of analytic continuation and distinguish reflection from conjugation.
+Use first-order geometry to derive the Cauchy–Riemann equations. Bound the complex exponential remainder to differentiate the upper integral. Deduce reflection and conjugation for the entire xi formula.
+
+### Next · Agreement on an interval
+
+Build power series for the functions in use and prove uniqueness. Check the original complex Dirichlet series in its region of absolute convergence before drawing conclusions about zeta.
 
 ### Later reading · Prime coordinates and the Bohr lift
 

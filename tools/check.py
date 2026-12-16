@@ -31,11 +31,11 @@ chapter=root/'chapters/01-invariants.md'
 links=re.findall(r'!\[.+?\]\((.+?)\)',''.join(p.read_text(encoding='utf8') for p in chapter.parent.glob('*.md')))
 links+=re.findall(r'!\[.+?\]\(chapters/(.+?)\)',(root/'workshop.md').read_text(encoding='utf8'))
 assert set(links)=={p.relative_to(chapter.parent).as_posix() for p in (chapter.parent/'figures').glob('*.svg')}
-assert len(set(links))==430
+assert len(set(links))==441
 for link in links:
     assert ET.parse(chapter.parent/link).getroot().tag.endswith('svg')
 assert (root/'First-Course.pdf').read_bytes().startswith(b'%PDF')
-print('Passed: 14,641 matrices, 441 rotations, chapter examples and 430 SVGs.')
+print('Passed: 14,641 matrices, 441 rotations, chapter examples and 441 SVGs.')
 assert measures(11,3,-3,11)==(260,130,0)
 assert 2*5*13==130<2*3*5*7
 a,b=(1,2,2,1),(1,-2,2,1)
@@ -1092,3 +1092,37 @@ assert pi35/2+q37 < xi37(2)*pi35 < pi35/2+2*q37/(1-q37)
 for z37,size in [(.25+3j,4),(.5+3j,2)]:
     assert len({z37,z37.conjugate(),1-z37,1-z37.conjugate()})==size
 print('Chapter 37 passed for the central term, reflected integrals, real bounds and point orbits.')
+
+# Chapter 38. Compare directional quotients with the predictions of the proofs.
+from cmath import exp as cexp38
+for a,b,c,d in product(range(-3,4),repeat=4):
+    # Matrix rows (a,b),(c,d). Check LJ=JL against the multiplier test.
+    assert ((b,-a,d,-c)==(-c,-d,a,b)) == (b==-c and d==a)
+for x in (.1,.001,-.02):
+    for c in (-2,-1,.5,0,1,2):
+        y=c*x*x
+        assert abs(x*x*y/(x**4+y*y)-c/(1+c*c))<1e-13
+def A38(s,derivative=False):
+    # Midpoints in log t. The common grid lets us compare the two integrals.
+    total=0j
+    for j in range(768):
+        u=(j+.5)/192
+        R=sum35(exp35(-pi35*n*n*exp35(u)) for n in range(1,7))
+        total+=R*cexp38(s*u/2)*(u/2 if derivative else 1)
+    return total/192
+def xi38(s):
+    return .5+s*(s-1)*(A38(s)+A38(1-s))/2
+for z in (.5+2j,1-3j,-1+.3j,2+.5j):
+    assert abs(xi38(z)-xi38(1-z))<1e-12
+    assert abs(xi38(z).conjugate()-xi38(z.conjugate()))<1e-12
+    assert abs(xi38(.5+1j*z.imag).imag)<1e-13
+    base=A38(z)
+    D=A38(z,True)
+    bound=A38(z.real+5).real/2
+    for k in range(12):
+        h=.01*cexp38(1j*k*pi35/6)
+        assert abs(abs(h)-.01)<1e-14
+        assert abs((A38(z+h)-base)/h-D)<=abs(h)*bound+1e-12
+        assert abs(cexp38(h)-1-h)<=abs(h)**2*exp35(abs(h))/2+1e-15
+        assert abs(((z+h)**3-z**3)/h-3*z*z)<=(3*abs(z)+1)*abs(h)+1e-11
+print('Chapter 38 passed for quarter turns, curved paths, complex derivative estimates and xi symmetries.')

@@ -254,3 +254,9 @@ Numerical checks use midpoint sums in the logarithmic coordinate for seven Gamma
 Part IX opens with a split of the real integral for s > 1. The lower interval is inverted on finite windows before taking limits. The rational correction is evaluated only where both power integrals converge. The new symmetric formula is defined separately, and continuity is proved by a uniform tail estimate on each bounded label interval. The real lower bound concerns xi, not the uncompleted zeta function. The tent example keeps uniqueness of analytic continuation as a separate proof obligation.
 
 Tests compare the reflected formula at three real labels with bounds from direct zeta sums, check finite cutoffs and real symmetry, and count partners under conjugation and the half turn.
+
+## 0.50 · One derivative in every direction
+
+The chapter separates agreement on two axes, agreement along every fixed line and a full disk limit. The Cauchy–Riemann criterion uses real differentiability or continuous partials at the point. The scale integral has a complex difference quotient error bounded by half the step length times A(Re s + 5), using absolute integrability of the shifted real weight.
+
+Reflection and conjugation are proved for the constructed entire xi function. Identification with the original product for nonreal inputs, uniqueness and the connection between zeros of the factors remain separate tasks. Numerical checks compare 48 complex steps, curved approaches and the symmetries. The proofs do not rely on these samples.
