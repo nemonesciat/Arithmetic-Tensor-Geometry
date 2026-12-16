@@ -106,11 +106,49 @@ The same reasoning works for any number d of shared labels. The matrix across an
 
 We now have a number to follow through an operation. It may miss some features of the tensor, just as Euclidean size missed the sign of a determinant. But if a proposed construction needs this number to increase, we can rule it out.
 
+## How many columns can we make?
+
+Take two columns u = (1, 0, 1) and v = (0, 1, 1). Read each triple from top to bottom. A scaled copy of u might be 2u = (2, 0, 2). Add three copies of v and you get (2, 3, 5).
+
+### Try two switches
+
+Give each column an on/off switch. Off means multiply by 0. On means multiply by 1. Add the results. Here are all four settings, including the one where both switches are off.
+
+![The columns u and v generate zero, u, v and their sum. The four-column matrix has rows 0101, 0011 and 0112.](figures/switches.svg)
+
+The original matrix has three rows and two columns. The new one has three rows and four columns. Both have rank 2. We kept u and v, and the other columns add no independent direction.
+
+With N switches there are 2 to the power N settings. We can record them as that many columns, each with the original M rows. Different settings can give the same column. For example, if u and v were identical, either switch alone would give the same result.
+
+> Count settings, distinct outputs and independent directions separately. In this example those counts are 4, 4 and 2.
+
+## Allow any scale factor
+
+Now allow any real weights a and b, including fractions and negative numbers. Watch what happens to the three entries.
+
+> au + bv = (a, b, a + b)
+
+There are infinitely many results. Yet every one obeys the same rule. Its last entry equals the sum of the first two. We can reach (2, 3, 5) but never (2, 3, 6). The reachable set is a plane through the origin called the column space, or span of the columns.
+
+### A matrix of instructions
+
+Each column of R lists two weights. To form XR, use those weights to combine the two columns of X, one pair at a time.
+
+![X times R equals Y. Four sets of weights are (1,1), (2,2), (−1,−1) and (0,0). All outputs are multiples of (1,1,2).](figures/recipes.svg)
+
+Column two is 2u + 2v = (2, 2, 4). Each pair uses equal weights, so all outputs lie on the line through u + v. Rank drops to 1 despite having four columns.
+
+For X of size M × N, choose R of size N × K. Then XR has size M × K. We may choose any positive integer K, but always
+
+> rank(XR) ≤ rank(X).
+
 ## A rule no local map can break
 
-Imagine the columns of a matrix can all be built from r arrows by adding scaled copies. A linear map applied to every column leaves each new column built from the images of those r arrows. At most r independent directions remain.
+Keep just the first two entries of each triple. Now u and v become (1, 0) and (0, 1). The plane has moved into a different space. Its dimension remains two.
 
-On the column-label side, a map forms new columns by mixing old ones. It cannot reach outside the space they span. Grouping B and C together makes their two local maps one such linear rule on the joint labels.
+If r arrows generate all columns, a linear map L sends them to generators of the new columns. At most r independent directions remain.
+
+Across the cut on page 48, A acts on each column. The maps at B and C together mix columns. Together they give LXR, where L acts at A.
 
 > Under local linear maps, the matrix rank across a fixed cut cannot increase.
 
@@ -118,9 +156,9 @@ On the column-label side, a map forms new columns by mixing old ones. It cannot 
 
 ![Cut isolating A crosses AB and AC. The edge BC lies outside the cut.](figures/cut.svg)
 
-If two binary wires cross the cut at A, the crossing bits have four possible joint values. The matrix has at most four independent rows. A wire entirely between B and C can add columns, but it gives A no extra input label.
+Two crossing bits give A four possible labels, hence at most four independent rows. A wire between B and C adds no label at A.
 
-In general, k binary wires touching A give at most 2 to the power k independent rows there. To end with n shared bits we need at least 2 to the power n. So A must touch at least n wires. Repeat the argument at B and C.
+With k binary wires A has at most 2 to the power k rows. For n shared bits we need 2 to the power n independent rows. Thus k must be at least n. The same holds at B and C.
 
 ## Every wire gets counted twice
 
@@ -182,7 +220,7 @@ At B and C, the linear maps commute with taking a weighted sum over A. So we can
 
 ### The contradiction
 
-The selected output slice has rank 1. Before the reversible maps at B and C, it would have had to have rank 1 as well. Page 52 rules that out for the triangle.
+The selected output slice has rank 1. Before the reversible maps at B and C, it would have had to have rank 1 as well. Page 54 rules that out for the triangle.
 
 > In the exact three-site model, sharing two independent bits requires four binary wires.
 
@@ -240,7 +278,7 @@ Four sites share a single label from eight possibilities. Find the order, local 
 
 ### 2   Inspect the repeated block
 
-On page 52 choose a = 1, b = 2, c = 2 and d = 4. What is the matrix rank? Change only d to 5. What is the rank now? Explain why no choice can produce rank 3.
+On page 54 choose a = 1, b = 2, c = 2 and d = 4. What is the matrix rank? Change only d to 5. What is the rank now? Explain why no choice can produce rank 3.
 
 ### 3   Pay for one bit
 
@@ -290,7 +328,7 @@ Take a tensor product. At each site, group the local labels into ordered pairs. 
 
 ### What can a site do alone?
 
-A restriction uses a separate linear map at each site. Page 47 gives a filter that discards two basis arrows. A contraction at one site turns each of its arrows into a number. The other sites retain their slots, as on page 51.
+A restriction uses a separate linear map at each site. Page 47 gives a filter that discards two basis arrows. A contraction at one site turns each of its arrows into a number. The other sites retain their slots, as on page 53.
 
 ### Which rank did we use?
 
@@ -298,4 +336,4 @@ A flattening rearranges an array into rows and columns across a chosen cut. The 
 
 ### Where does the research begin?
 
-[4] OpenAI, Arithmetic tensor geometry, December 11, 2026 manuscript. See the introduction for tensor restrictions, wire length and the two-error bound. The slice argument on pages 51–53 is an elementary proof for the exact three-site example. The link opens the manuscript source.
+[4] OpenAI, Arithmetic tensor geometry, December 11, 2026 manuscript. See the introduction for tensor restrictions, wire length and the two-error bound. The slice argument on pages 53–55 is an elementary proof for the exact three-site example. The link opens the manuscript source.

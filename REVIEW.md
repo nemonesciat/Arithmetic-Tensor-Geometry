@@ -55,6 +55,12 @@ The numerical suite checks sample identities and examples. Independent review re
 
 ## Edition 0.4
 
-Chapter 4 fixes three sites with real linear maps for the two-bit obstruction. A wire is a binary diagonal shared between two distinct sites. The model allows no extra sites, no sums of networks, and no error. The triangle contraction has two identical blocks in the stated label order. Its nonzero rank is even. The full flattening ranks force invertible local maps, which makes comparison with the rank-one target slice legitimate. The code tests finitely many weights over the rationals. The proof for arbitrary real weights is on pages 51–53.
+Chapter 4 fixes three sites with real linear maps for the two-bit obstruction. A wire is a binary diagonal shared between two distinct sites. The model allows no extra sites, no sums of networks, and no error. The triangle contraction has two identical blocks in the stated label order. Its nonzero rank is even. The full flattening ranks force invertible local maps, which makes comparison with the rank-one target slice legitimate. The code tests finitely many weights over the rationals. The proof for arbitrary real weights is on pages 53–55.
 
-[Arithmetic tensor geometry](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex), introduction. Page 55 reports the asymptotic bound with the dyadic precision, subexponential term count and error assumptions. This draft does not independently verify the research proof or claim that the bound is attainable. The concrete matrix argument makes no use of the rotation hypothesis or of any RH or abc claim.
+[Arithmetic tensor geometry](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex), introduction. Page 57 reports the asymptotic bound with the dyadic precision, subexponential term count and error assumptions. This draft does not independently verify the research proof or claim that the bound is attainable. The concrete matrix argument makes no use of the rotation hypothesis or of any RH or abc claim.
+
+## Edition 0.5
+
+Pages 49–51 distinguish binary switch settings, distinct reachable vectors and rank. An arbitrary column mix models a joint linear operation. Product maps at B and C form a subset of those operations. The rank upper bound applies to both. The full binary list preserves rank because it includes each input column.
+
+Chapter 5 uses real matrices until the modular example. The calculation uses transpose, not conjugate transpose. The rank proof uses positivity. The Hadamard argument invokes determinant multilinearity and the standard volume formula by successive perpendicular heights. No research claim depends on these examples. Independent review remains open.

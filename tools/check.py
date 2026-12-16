@@ -30,11 +30,11 @@ root=Path(__file__).resolve().parents[1]
 chapter=root/'chapters/01-invariants.md'
 links=re.findall(r'!\[.+?\]\((.+?)\)',''.join(p.read_text(encoding='utf8') for p in chapter.parent.glob('*.md')))
 assert set(links)=={p.relative_to(chapter.parent).as_posix() for p in (chapter.parent/'figures').glob('*.svg')}
-assert len(set(links))==40
+assert len(set(links))==47
 for link in links:
     assert ET.parse(chapter.parent/link).getroot().tag.endswith('svg')
 assert (root/'First-Course.pdf').read_bytes().startswith(b'%PDF')
-print('Passed: 14,641 matrices, 441 rotations, chapter examples and 40 SVGs.')
+print('Passed: 14,641 matrices, 441 rotations, chapter examples and 47 SVGs.')
 assert measures(11,3,-3,11)==(260,130,0)
 assert 2*5*13==130<2*3*5*7
 a,b=(1,2,2,1),(1,-2,2,1)
@@ -118,3 +118,23 @@ for n in range(1,7):
     assert all(4*x+3*y+5*z>=6*n for x,y,z in feasible)
     if n==1:assert min(4*x+3*y+5*z for x,y,z in feasible)==7
 print('Chapter 4 passed: 3 cuts, 625 contractions, exact filters and triangle inequalities.')
+
+# Columns as tuples, with dot products and exact ranks.
+u,v=(1,0,1),(0,1,1)
+def mix(a,b):
+    return tuple(a*x+b*y for x,y in zip(u,v))
+switches=[mix(i,j) for j in (0,1) for i in (0,1)]
+assert switches==[(0,0,0),u,v,(1,1,2)] and rank(switches)==2
+assert rank([mix(k,k) for k in (1,2,-1,0)])==1
+def gram(cols):
+    return [[dot(x,y) for y in cols] for x in cols]
+assert gram([u,v])==[[2,1],[1,2]]
+assert gram([u,u])==[[2,2],[2,2]]
+assert rank(gram(switches))==2
+assert sum(q(x) for x in switches)==10
+for a,b in product(product(range(-2,3),repeat=3),repeat=2):
+    g=gram([a,b])
+    assert rank(g)==rank([a,b])
+    assert 0<=g[0][0]*g[1][1]-g[1][0]**2<=q(a)*q(b)
+assert q((1,2))%5==0 and q((1,1,1))%3==0
+print('Passed: column recipes and 15,625 real Gram examples with integer entries.')

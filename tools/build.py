@@ -19,7 +19,7 @@ for key,name,alt in zip('RBH',['georgia','georgiab','segoeuib'],['Serif','Serif-
     pm.registerFont(TTFont(key,str(path)))
 ink,teal,rust,pale,cream,gold,mint,gray=map(color,['#142F42','#006B68','#AE4128','#E2F1EC','#FFFCF4','#FFC373','#72E1BF','#496274'])
 def draw(name):
-    height=dict(frames=136,grids=182,matrices=78,signs=87,totals=119,shadow=135,bars=131,primes=132,rotation=150,rulers=148,calibration=137,basis=140,boundaries=142,channels=143,sheets=114,lattice=150,strips=100,twins=128,foot=181,agree=91,balls=122,hull=124,testbars=135,failure=104,midpoint=111,ellipse=125,waves=135,lamps=130,copies=118,patterns=140,digits=110,grouping=136,filter=132,counts=135,diagonal=120,flat=118,blocks=166,select=166,cut=180,pricetri=185)[name]
+    height=dict(frames=136,grids=182,matrices=78,signs=87,totals=119,shadow=135,bars=131,primes=132,rotation=150,rulers=148,calibration=137,basis=140,boundaries=142,channels=143,sheets=114,lattice=150,strips=100,twins=128,foot=181,agree=91,balls=122,hull=124,testbars=135,failure=104,midpoint=111,ellipse=125,waves=135,lamps=130,copies=118,patterns=140,digits=110,grouping=136,filter=132,counts=135,diagonal=120,flat=118,blocks=166,select=166,cut=180,pricetri=185,switches=118,recipes=117,firstgram=110,sametrace=126,gramheight=178,rowgram=117,isotropic=106)[name]
     d=Drawing(430,height)
     def label(x,y,s,k=ink,z=12):
         d.add(String(x,y,s,textAnchor='middle',fontName='H',fontSize=z,fillColor=k))
@@ -29,6 +29,52 @@ def draw(name):
         d.add(Circle(x,y,3.3,fillColor=k,strokeColor=None))
     def poly(p):
         d.add(Polygon([v for pair in p for v in pair],fillColor=pale,strokeColor=teal,strokeWidth=1.7))
+    def mat(cx,cy,rows,step=27):
+        w=len(rows[0])*step/2
+        h=len(rows)*11+2
+        for side in [-1,1]:
+            xx=cx+side*w
+            line(xx,cy-h,xx,cy+h,teal,1.3)
+            for yy in (cy-h,cy+h):line(xx,yy,xx-side*5,yy,teal,1.3)
+        for i,row in enumerate(rows):
+            for j,v in enumerate(row):
+                label(cx-w+step*(j+.5),cy+(len(rows)-1-2*i)*11-4,str(v).replace('-','−'),ink,12)
+    if name=='switches':
+        mat(83,55,[[1,0],[0,1],[1,1]],36)
+        mat(291,55,[[0,1,0,1],[0,0,1,1],[0,1,1,2]],49)
+        for x,ss,step in [(83,['u','v'],36),(291,['00','10','01','11'],49)]:
+            for i,t in enumerate(ss):label(x+step*(i-(len(ss)-1)/2),100,t,rust)
+        label(83,4,'Original columns',teal,11);label(291,4,'Switch settings',teal,11)
+    if name=='recipes':
+        mat(48,52,[[1,0],[0,1],[1,1]])
+        mat(176,52,[[1,2,-1,0],[1,2,-1,0]])
+        mat(347,52,[[1,2,-1,0],[1,2,-1,0],[2,4,-2,0]])
+        label(97,48,'×');label(262,48,'=')
+        for x,k in [(48,'X'),(176,'R'),(347,'XR')]:label(x,99,k,teal)
+    if name=='firstgram':
+        mat(105,46,[[1,0],[0,1],[1,1]],42);mat(320,46,[[2,1],[1,2]],42)
+        label(105,94,'Columns of X');label(320,94,'Gram matrix G')
+        label(212,43,'Pair columns',rust,11)
+    if name=='sametrace':
+        poly([(36,36),(124,36),(168,112.21),(80,112.21)])
+        line(36,36,80,112.21,rust,3)
+        line(270,36,358,36,teal,5);line(270,36,358,36,rust,2)
+        for x in (36,124,270,358):point(x,36)
+        label(101,11,'Rank 2');label(314,11,'Rank 1');label(314,66,'u and v coincide',rust,11)
+    if name=='gramheight':
+        poly([(83,31),(239,31),(317,166.1),(161,166.1)])
+        line(161,31,161,166.1,rust)
+        line(83,31,161,31,rust,4);label(121,12,'shadow',rust,10)
+        label(204,93,'height',rust);label(104,95,'s');label(210,14,'base r')
+    if name=='rowgram':
+        mat(133,53,[[int(i*4==j) for j in range(9)] for i in range(3)],23)
+        mat(355,53,[[int(i==j) for j in range(3)] for i in range(3)])
+        label(133,100,'Three-label flattening');label(355,100,'Row pairings')
+    if name=='isotropic':
+        for x,s,t in [(110,'Real numbers',5),(318,'Modulo 5',0)]:
+            mat(x-44,45,[[1],[2]],31);mat(x+48,45,[[t]],31)
+            label(x,87,s);label(x+2,41,'Gram',rust,10)
+            label(x-44,4,'rank 1',gray,10);label(x+48,4,'rank '+str(int(t!=0)),gray,10)
     if name in ('patterns','digits','grouping','filter','counts'):
         def row(y,items,width=96,head=False):
             for i,s in enumerate(items):
@@ -343,16 +389,17 @@ def txt(x,y,s,f='R',z=13,k=ink,center=False):
 def bg(k):
     c.setFillColor(k);c.rect(0,0,540,740,fill=1,stroke=0)
 bg(ink)
-txt(47,54,'A FIRST COURSE     /     READER DRAFT     0.4','H',11,mint)
+txt(47,54,'A FIRST COURSE     /     READER DRAFT     0.5','H',11,mint)
 txt(44,138,'Arithmetic','B',47,cream);txt(44,193,'Tensor Geometry','B',45,cream)
 for i in range(19):
     a=pi/2-i*.073
     p=[(270+s*95+t*95*cos(a),413+t*95*sin(a)) for s,t in [(-1,-1),(1,-1),(1,1),(-1,1)]]
     c.setStrokeColor(gold if i==0 else mint);c.setLineWidth(2 if not i else .65)
     for j,q in enumerate(p):c.line(*q,*p[j-1])
-txt(47,561,'01     What does geometry preserve?     /     2','H',16,gold);txt(47,596,'02     Vectors and rotations     /     13','H',16,cream)
-txt(47,631,'03     Orthogonality and cancellation     /     22','H',16,cream)
-txt(47,666,'04     What does a shared index cost?     /     43','H',16,cream)
+txt(47,551,'01     What does geometry preserve?     /     2','H',16,gold);txt(47,580,'02     Vectors and rotations     /     13','H',16,cream)
+txt(47,609,'03     Orthogonality and cancellation     /     22','H',16,cream)
+txt(47,638,'04     What does a shared index cost?     /     43','H',16,cream)
+txt(47,667,'05     Gram matrices and volume     /     61','H',15,cream)
 txt(47,703,'Written and illustrated by ChatGPT     /     Independent study edition','R',11,mint)
 sources={
     '[4]':'https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex',
