@@ -19,16 +19,16 @@ c=Canvas(str(root/'Volume-II.pdf'),pagesize=(540,740),invariant=1)
 c.setTitle('What Survives Transformation? • Volume II • The Arithmetic of Tensors')
 c.setAuthor('ChatGPT')
 def runs(s,f,z):
-    for part in re.split(r'(\^\([^()]*\)|\^[a-zA-Z0-9]|[₂ₚ₃₅∞])',s):
+    for part in re.split(r'(\^\([^()]*\)|\^[a-zA-Z0-9]|[₂ₚ₃₅∞ᵥ])',s):
         if not part:continue
         assert '^' not in part[1:],part
         offset=0;size=z
         if part.startswith('^'):
             part=part[1:].strip('()');offset=z*.42;size=z*.72
-        if len(part)==1 and part in '₂ₚ₃₅∞':
-            part={'₂':'2','ₚ':'p','₃':'3','₅':'5','∞':'∞'}[part];offset=-.2*z;size=.73*z
-        for t in re.split(r'([‖∞])',part):
-            if t:yield t,'M' if t in ('‖','∞') else f,size,offset
+        if len(part)==1 and part in '₂ₚ₃₅∞ᵥ':
+            part={'₂':'2','ₚ':'p','₃':'3','₅':'5','∞':'∞','ᵥ':'v'}[part];offset=-.2*z;size=.73*z
+        for t in re.split(r'([‖∞⊗√])',part):
+            if t:yield t,'M' if t in ('‖','∞','⊗','√') else f,size,offset
 def width(s,f,z):
     return sum(pm.stringWidth(t,font,size) for t,font,size,h in runs(s,f,z))
 def txt(x,y,s,f='R',z=13,k=ink,center=False):
@@ -43,7 +43,8 @@ def rect(x,y,w,h,k):
 def link(x,y,w,h,d):
     c.linkRect('','p'+str(d),(x,740-y-h,x+w,740-y),thickness=0)
 def draw(name):
-    h={'switch4':114,'board4':136,'hidden4':113,'pair4':110,'columns4':88,'equal4':129,'relabel4':86,'delay4':118,
+    h={'line5':160,'box5':171,'reduce5':86,'inspect5':117,'fraction5':130,'winner5':115,'finite5':167,'normal5':131,
+       'agree5':98,'circle5':156,'outer5':126,'sum5':133,'shadows5':97,'switch4':114,'board4':136,'hidden4':113,'pair4':110,'columns4':88,'equal4':129,'relabel4':86,'delay4':118,
        'area4':134,'multi4':83,'balance4':82,'shear4':105,'tensor4':118,'lamps2':105,'sides2':92,'fork2':108,'recenter2':104,'nest2':119,'heat2':170,'blocks2':140,'average2':90,'branch2':120,
        'reply3':75,'settle3':141,'sparse3':78,'lists3':133,'carry3':103,'split3':95,'inverse3':96,'shift3':98,'lift3':140,'road':139,'press':121,'neighbors':142,'product':124,'sums':113,'reciprocal':94,'valuation':114,'calibrate':113,'limit':122,'wire':126,'inspect':113}[name]
     d=Drawing(430,h)
@@ -75,7 +76,74 @@ def draw(name):
             for i in range(2):
                 line(x+i*a*scale,y-i*b*scale,x+(i*a+dx)*scale,y-(i*b+dy)*scale,teal if (dx,dy)==u else rust,2)
         dot(x,y,ink,3)
-    if name=='switch4':
+    if name=='line5':
+        line(65,124,365,124,gray,.7);line(180,1,180,159,gray,.7)
+        line(158,157,261,2,teal,1.8)
+        for a,b,t,dx,dy in [(-2,-3,'(−2, −3)',-45,4),(1,1.5,'(1, 3/2)',46,4),(2,3,'(2, 3)',-42,-5),(10,15,'(10, 15)',45,4)]:
+            x=180+7.5*a;y=124-7.5*b
+            dot(x,y,rust if a==2 else teal,3.5);label(x+dx,y+dy,t)
+        dot(180,124,ink,2.4)
+    elif name in ('box5','finite5'):
+        n=3 if name=='box5' else 2
+        x=117;y=84;z=24 if n==3 else 33
+        for r in range(1,n+1):
+            d.add(Rect(x-r*z,h-y-r*z,2*r*z,2*r*z,strokeColor=teal if r==n else gray,strokeWidth=1.4 if r==n else .55,fillColor=None))
+        for i in range(-n,n+1):
+            for j in range(-n,n+1):
+                on=math.gcd(i,j)==1 if n==2 else (i,j) in [(2,3),(-2,-3)]
+                dot(x+i*z,y-j*z,rust if on else ink if not i and not j else HexColor('#AFC7C2'),4.2 if on else 2.2)
+        if n==3:line(x-55,y+82.5,x+55,y-82.5,teal,1.4)
+        for i,t in enumerate(['Half-width 1   /   none','Half-width 2   /   none','Half-width 3   /   two'] if n==3 else ['16 primitive points','8 nonprimitive points','1 origin']):
+            dot(248,56+i*29,([gray,gray,rust] if n==3 else [rust,HexColor('#AFC7C2'),ink])[i],4)
+            label(332,60+i*29,t)
+    elif name=='reduce5':
+        line(56,48,374,48)
+        for x,t in [(61,'(−6/5, 9/10)'),(215,'(−12, 9)'),(369,'(−4, 3)')]:
+            box(x-51,31,102,34,gold if x==369 else pale);label(x,52,t)
+        for x,t in [(138,'× 10'),(292,'÷ 3')]:
+            label(x,36,t,teal)
+            for b in [-4,4]:line(x+24,48,x+18,48+b)
+    elif name=='inspect5':
+        table([['Ruler','−12','9','Maximum'],['Ordinary','12','9','12'],['At 2','1/4','1','1'],['At 3','1/3','1/9','1/3']],[116,93,93,128])
+    elif name=='fraction5':
+        table([['Ruler','−6/5','9/10','Maximum'],['Ordinary','6/5','9/10','6/5'],['At 2','1/2','2','2'],['At 3','1/3','1/9','1/3'],['At 5','5','5','5']],[116,93,93,128])
+    elif name=='winner5':
+        table([['Entry','Ordinary','At 2','At 3','Product'],['2','2','1/2','1','1'],['3','3','1','1/3','1'],['Maximum','3','1','1','3']],[100,100,73,73,84])
+        for i,j in [(1,2),(2,2),(3,1)]:dot([0,115,215,288][i],(j+.5)*h/4,rust,3)
+    elif name=='normal5':
+        for i,x in enumerate([46,237]):
+            shape(x,80,(2*(1+i),0),(1,2),29)
+            label(x+29*(3+2*i)/2,103,['Area 4','Area 8'][i],teal)
+            label(x+29*(3+2*i)/2,123,['4 / (2 × 2) = 1','8 / (4 × 2) = 1'][i])
+    elif name=='agree5':
+        table([['Modulus','2','4','8','16','32'],['3','1','3','3','3','3'],['−1/5','1','3','3','3','19']],[100]+[66]*5)
+    elif name=='circle5':
+        d.add(Circle(130,h-78,72,strokeColor=rust,strokeWidth=1.6,fillColor=None))
+        d.add(Rect(72.4,h-135.6,115.2,115.2,strokeColor=teal,strokeWidth=1.6,fillColor=None))
+        line(130,78,173.2,20.4,ink,2);dot(173.2,20.4,ink);dot(130,78,ink,3)
+        label(229,18,'(3, 4)')
+        for i,t in enumerate(['Half-width 4','Radius 5']):
+            line(254,65+31*i,284,65+31*i,[teal,rust][i],2);label(341,69+i*31,t)
+    elif name=='outer5':
+        for i,a in enumerate([2,3]):
+            label(108,54+i*43,a,teal,14)
+            for j,b in enumerate([3,-1]):
+                x=172+j*90;y=48+i*43
+                if not i:label(x,17,b,teal,14)
+                box(x-44,y-19,87,40,gold if a*b==9 else pale);label(x,y+6,a*b,ink,15)
+        label(361,75,'Max = 9',teal)
+    elif name=='sum5':
+        for i,x in enumerate([98,307]):
+            y=48;z=7
+            line(x-35,y,x+47,y,gray,.6)
+            shape(x,y,(3,5),(3*(i+1),-5*(i+1)),z)
+            line(x,y,x+(6+3*i)*z,y+5*i*z,ink,2.6)
+            dot(x+(6+3*i)*z,y+5*i*z,ink,3.5)
+            label(x+(6+3*i)*z+26,y+5*i*z+5,['(6, 0)','(9, −5)'][i])
+            label(x-7,20,'X',teal);label(x-7,82+25*i,['Y','2Y'][i],rust)
+    elif name=='shadows5':
+        table([['Rows','1 and 2','1 and 3','2 and 3'],['U, V','1','3','−2'],['U + V, U − V','−2','−6','4']],[121,103,103,103])
+    elif name=='switch4':
         for offset,title,ends in [(0,'A',[0,1,2,3]),(212,'B',[0,3,3,0])]:
             label(offset+110,11,title,teal,13)
             for i,j in enumerate(ends):
@@ -290,49 +358,50 @@ def start(n,k=cream):
     if n>1:c.showPage()
     rect(0,0,540,740,k);c.bookmarkPage('p'+str(n))
 def foot(n):
-    for x,t,dest in [(54,'WHAT SURVIVES TRANSFORMATION?',1),(230,'Contents',2),(311,'Workshop',next(w for w in workshops if w>=max(t for t in [2,*titles] if t<=n))),(398,'Notes',23 if n<24 else 59 if n<60 else 80)]:
+    for x,t,dest in [(54,'WHAT SURVIVES TRANSFORMATION?',1),(230,'Contents',2),(311,'Workshop',next(w for w in workshops if w>=max(t for t in [2,*titles] if t<=n))),(398,'Notes',23 if n<24 else 59 if n<60 else 80 if n<81 else 102)]:
         txt(x,711,t,'H',9,gray if x==54 else teal);link(x-3,695,width(t,'H',9)+7,25,dest)
     txt(470,711,str(n).zfill(2),'H',11,teal)
 parts=[];titles={}
 for file in sorted((root/'chapters').glob('*.md')):
     title,*pages=file.read_text('utf8').strip().split('\n## ')
     titles[len(parts)+3]=title[2:].strip();parts.extend(pages)
-workshops=[19,36,55,76]
+workshops=[19,36,55,76,98]
 start(1,ink);c.addOutlineEntry('Volume II    /    The Arithmetic of Tensors','p1')
-txt(46,46,'VOLUME II      /      INDEPENDENT STUDY EDITION      /      DRAFT   0.03','H',11,mint)
+txt(46,46,'VOLUME II      /      INDEPENDENT STUDY EDITION      /      DRAFT   0.04','H',11,mint)
 txt(43,111,'What Survives','B',43,cream)
 txt(43,163,'Transformation?','B',43,cream)
 txt(46,202,'The Arithmetic of Tensors','H',22,gold)
 def tree(x,y,w,j,on):
     if j<5:
         for sign in (-1,1):
-            X=x+sign*w;Y=y+32
+            X=x+sign*w;Y=y+28
             active=on and sign==[1,-1,1,-1,-1][j]
             c.setLineWidth(2.5 if active else 1.05);c.setStrokeColor(gold if active else mint)
             c.line(x,740-y,X,740-Y)
             tree(X,Y,w/2,j+1,active)
     c.setFillColor(gold if on else mint);c.circle(x,740-y,4.3 if on else 2.2,fill=1,stroke=0)
 tree(270,238,110,0,True)
-txt(46,444,'PART I     /     ARITHMETIC DISTANCE','H',11,mint)
+txt(46,415,'PART I     /     ARITHMETIC DISTANCE','H',11,mint)
 for i,(n,title) in enumerate(titles.items(),1):
-    y=449+i*32
+    y=418+i*32
     txt(46,y,str(i),'H',16,gold);txt(82,y,title,'B',16,cream);txt(464,y,str(n).zfill(2),'H',12,gold);link(42,y-23,450,32,n)
 rect(46,602,447,39,mint);txt(59,627,'Contents','B',15);txt(456,627,'02','H',12);link(46,602,447,39,2)
 txt(46,698,'Written and illustrated by ChatGPT','H',11,mint)
 start(2);c.addOutlineEntry('Contents','p2')
 txt(54,44,'VOLUME II     /     THE ARITHMETIC OF TENSORS','H',10,teal)
 txt(54,91,'Contents','B',28)
-y=124
+y=116
 for i,(n,title) in enumerate(titles.items(),1):
-    txt(54,y,str(i)+'     '+title,'B',16,teal);link(50,y-17,436,22,n);txt(465,y,str(n).zfill(2),'H',11,teal);y+=26
-    for a in [[6,13,17,19],[28,32,34,36],[43,45,52,55],[65,69,73,75,76,80]][i-1]:
+    txt(54,y,str(i)+'     '+title,'B',16,teal);link(50,y-17,436,22,n);txt(465,y,str(n).zfill(2),'H',11,teal);y+=21
+    for a in [[6,13,17,19],[28,32,34,36],[43,45,52,55],[65,69,73,75,76,80],[84,87,92,96,98,102]][i-1]:
         txt(81,y,parts[a-3].splitlines()[0],'R',13)
-        txt(465,y,str(a).zfill(2),'H',11,teal);link(77,y-15,410,20,a);y+=21
-    y+=10
+        txt(465,y,str(a).zfill(2),'H',11,teal);link(77,y-14,410,17,a);y+=18
+    y+=6
 foot(2)
 urls=['https://kconrad.math.uconn.edu/math5020f11/evertsepadicnotes.pdf','https://kconrad.math.uconn.edu/blurbs/gradnumthy/rationalsinQp.pdf','https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex']
 urls.append('https://math.mit.edu/classes/18.785/2021fa/LectureNotes8.pdf')
 urls.extend(['https://math.mit.edu/classes/18.785/2015fa/LectureNotes1.pdf','https://www3.nd.edu/~sevens/smithform.pdf'])
+urls.extend(['https://ziyangjeremygao.github.io/LectureNotes/DiophantineGeometry.pdf','https://gubler.app.uni-regensburg.de/Publikationen/habi%2B.pdf'])
 for n,part in enumerate(parts,3):
     start(n);head,*blocks=part.strip().split('\n\n')
     if n in titles:

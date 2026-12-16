@@ -83,12 +83,41 @@ for q in (F(-12,5),F(15,2),F(72),F(-3),F(-10),F(4096)):
     assert abs(q)*R(q,2)*R(q,3)*R(q,5)==1
 assert [sum(min(k,sum(t)) for t in product(range(2),repeat=3)) for k in (1,2,3)]==[7,11,12]
 print(boards,'finite board counts verified.')
+from math import gcd,lcm,prod
+def height(X):
+    d=lcm(*(x.denominator for x in X))
+    nums=[abs(int(x*d)) for x in X]
+    return max(nums)//gcd(*nums)
+def local(X,p):
+    return max(R(a,p) if p else abs(a) for a in X)
+places=[0,2,3,5,7,11,13,17,19,23,29,31]
+directions=[(a,b) for a,b in product(range(-4,5),range(5)) if gcd(a,b)==1 and (b or a>0)]
+assert [sum(height(X)<=k for X in directions) for k in (1,2,3)]==[4,8,16]
+for X in directions+[(F(-6,5),F(9,10)),(F(5,6),F(-7,9))]:
+    for q in (1,F(-10,3),F(7,8)):
+        Z=tuple(q*x for x in X)
+        assert height(X)==height(Z)==prod(local(Z,p) for p in places)
+pairs=0
+for X,Y in combinations(directions,2):
+    det=X[0]*Y[1]-X[1]*Y[0]
+    assert 0<abs(det)<=32
+    H=height(X)*height(Y)
+    assert height([a*b for a in X for b in Y])==H
+    assert prod(F(local([det],p),local(X,p)*local(Y,p)) for p in places)==F(1,H)
+    pairs+=1
+assert [(-pow(5,-1,m))%m for m in (2,4,8,16,32)]==[1,3,3,3,19]
+assert [height(X) for X in [(3,5),(3,-5),(6,0),(9,-5)]]==[5,5,1,9]
+def minors(u,v):
+    return [u[i]*v[j]-u[j]*v[i] for i,j in combinations(range(3),2)]
+assert minors([1,0,2],[0,1,3])==[1,3,-2]
+assert minors([1,1,5],[1,-1,-1])==[-2,-6,4]
+print(pairs,'pairs of directions checked for separation and tensor height.')
 src=''.join(p.read_text('utf8') for p in sorted((root/'chapters').glob('*.md')))
 figs=set(re.findall(r'\]\(figures/([^)]+)\)',src))
-assert len(figs)==42 and figs=={p.name for p in (root/'chapters/figures').glob('*.svg')}
+assert len(figs)==55 and figs=={p.name for p in (root/'chapters/figures').glob('*.svg')}
 for name in figs:assert ET.parse(root/'chapters/figures'/name).getroot().tag.endswith('svg')
 r=PdfReader(root/'Volume-II.pdf')
-assert len(r.pages)==80
+assert len(r.pages)==102
 idx={p.indirect_reference.idnum:n for n,p in enumerate(r.pages,1)}
 internal=external=0
 for n,page in enumerate(r.pages,1):
@@ -107,9 +136,9 @@ for n,page in enumerate(r.pages,1):
             assert obj['/A']['/URI'].startswith('https://')
     for a,b in combinations(boxes,2):
         assert min(a[2],b[2])<=max(a[0],b[0]) or min(a[3],b[3])<=max(a[1],b[1]),(n,a,b)
-    if n==1:assert set(dest)=={2,3,24,40,60}
-    if n==2:assert {3,19,24,36,40,55,60,65,69,73,75,76,80}<=set(dest)
+    if n==1:assert set(dest)=={2,3,24,40,60,81}
+    if n==2:assert {3,19,24,36,40,55,60,65,69,73,75,76,80,81,84,87,92,96,98,102}<=set(dest)
     if n==18:assert 59 not in dest
-    if n>=3:assert {1,2,19 if n<24 else 36 if n<40 else 55 if n<60 else 76,23 if n<24 else 59 if n<60 else 80}<=set(dest)
-assert external==8
+    if n>=3:assert {1,2,19 if n<24 else 36 if n<40 else 55 if n<60 else 76 if n<81 else 98,23 if n<24 else 59 if n<60 else 80 if n<81 else 102}<=set(dest)
+assert external==10
 print('Passed',4*len(vals)**2,'rational pair tests and all chapter checks.',internal,'internal links and',external,'source links.')
