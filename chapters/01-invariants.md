@@ -6,15 +6,17 @@ Take four identical strips of wood. Pin them end to end to make a square, then p
 
 ![A square and a slanted frame with the same four side lengths](figures/frames.svg)
 
-You can check one answer with a ruler. Each strip keeps its length, so the distance around the frame stays fixed. The space inside shrinks. Push far enough and the frame folds flat.
+Run a ruler along the four sides. Each strip keeps its length, so the distance around the frame stays fixed. Yet the area shrinks as the frame leans. Push far enough and the frame folds flat.
 
 ### An invariant needs a rule
 
 A quantity is invariant if it stays the same under every change we agree to allow. Turn the whole frame on a tabletop and its area stays fixed. Let the joints bend and the very same area can change.
 
-One question will follow us through this book. When a measurement misses a change, what can it still rule out? Here the ruler misses the tilt. Can the four lengths still put a ceiling on area?
+This puzzle raises a question that will follow us through the book. What can a measurement tell us about a change it cannot detect?
 
-> Before reading on, decide which shape you would build to enclose the most area. What would convince you that no other shape could do better?
+The four side lengths cannot tell the two frames apart. Yet they determine the greatest area the frame can enclose.
+
+> Which shape would you build to enclose the most area? How could you prove that no other shape does better?
 
 ## A grid that remembers direction
 

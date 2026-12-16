@@ -2483,21 +2483,14 @@ def txt(x,y,s,f='R',z=13,k=ink,center=False):
 def bg(k):
     c.setFillColor(k);c.rect(0,0,540,740,fill=1,stroke=0)
 bg(ink)
-txt(46,43,'INDEPENDENT STUDY EDITION     /     READER DRAFT     0.43','H',11,mint)
+txt(46,43,'INDEPENDENT STUDY EDITION     /     READER DRAFT     0.44','H',11,mint)
 txt(43,103,'What Survives','B',43,cream)
 txt(43,155,'Transformation?','B',43,cream)
 txt(46,191,'A First Course in Arithmetic Tensor Geometry','H',18,gold)
-txt(47,227,'PREFACE','H',11,mint)
-for i,t in enumerate(['A square with hinged corners can fold flat',
-                      'without a single side changing length. Yet',
-                      'those four lengths determine the greatest',
-                      'area the frame can enclose.']):
-    txt(47,253+i*18,t,'R',13,cream)
-txt(47,345,'What can a measurement tell us about a change it cannot detect?','R',14,cream)
 for i in range(19):
     a=pi/2-i*.073
-    p=[(415+s*42+t*42*cos(a),467+t*42*sin(a)) for s,t in [(-1,-1),(1,-1),(1,1),(-1,1)]]
-    c.setStrokeColor(gold if i==0 else mint);c.setLineWidth(1.6 if not i else .52)
+    p=[(270+s*61+t*61*cos(a),449+t*61*sin(a)) for s,t in [(-1,-1),(1,-1),(1,1),(-1,1)]]
+    c.setStrokeColor(gold if i==0 else mint);c.setLineWidth(1.75 if not i else .7)
     for j,q in enumerate(p):c.line(*q,*p[j-1])
 c.bookmarkPage('coverpage')
 sections=[(4,'What does geometry preserve?'),(15,'Vectors and rotations'),(24,'Orthogonality and cancellation'),(45,'What does a shared index cost?'),(63,'Gram matrices and volume'),(71,'The cost of many copies'),(88,'The mathematics of optimality'),(111,'From equations to tensor powers'),(127,'How close is too close?'),(142,'When one equation has infinitely many solutions'),(160,'What can a table of points reveal?'),(179,'How small can the weights be?'),(197,'Lattices and fundamental regions'),(214,'Minkowski’s convex body theorem'),(232,'The arithmetic of rotations'),(251,'Division on a square grid'),(272,'Counting sums of two squares'),(296,'Which arrows read whole numbers?'),(310,'How can a wave recognize a lattice?'),(327,'Why symmetry forces cancellation'),(332,'How much weight lies on each circle?'),(350,'How do the primes supply the terms?'),(371,'How does a square grid separate?'),(391,'Can waves reconstruct a list?'),(411,'Why the square root keeps returning'),(418,'From five lamps to continuous waves'),(440,'How much area lies under the Gaussian?'),(457,'When functions become vectors'),(473,'Can we recover the height from the area?'),(489,'Can two meters drift apart?'),(505,'Products, tensor products and infinitesimal change'),(525,'What forces the quadratic exponent?'),(547,'How soon does the octagon fail?'),(553,'Building a rotating wave'),(571,'The Gaussian hears its own shape'),(587,'A bell at every integer')]
