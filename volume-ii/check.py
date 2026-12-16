@@ -186,12 +186,46 @@ for u,v in combinations(product(range(-2,3),repeat=3),2):
         if m or n:assert m*m*x+2*m*n*inner(a,b)+n*n*y>=(y if n else x)
     basis_checks+=1
 print(basis_checks,'primitive frames checked for reduction, area and length bounds.')
+# Chapter 8. Test complementary views with rectangular blocks of both shapes.
+def minor8(rows, cols):
+    if not rows:
+        return 1
+    return sum((-1)**i * rows[0][j] * minor8(rows[1:],cols[:i]+cols[i+1:])
+               for i,j in enumerate(cols))
+
+def check_views8(A,B):
+    k,n=len(A),len(A[0])
+    assert all(sum(x*y for x,y in zip(a,b))==0 for a in A for b in B)
+    signed=[]
+    for I in combinations(range(n),k):
+        J=tuple(j for j in range(n) if j not in I)
+        sign=(-1)**sum(i>j for i in I for j in J)
+        p,q=minor8(A,I),minor8(B,J)
+        assert q==sign*p
+        signed.append(p)
+    return signed
+
+from itertools import product as cartesian8
+cases8=0
+for k,r in [(1,3),(2,2),(2,3),(3,2),(3,1)]:
+    for entries in cartesian8((-1,0,1),repeat=k*r):
+        A=[[int(i==j) for j in range(k)]+list(entries[i*r:(i+1)*r]) for i in range(k)]
+        B=[[-entries[i*r+j] for i in range(k)]+[int(t==j) for t in range(r)] for j in range(r)]
+        check_views8(A,B)
+        cases8+=1
+A=[[1,0,2,1],[0,1,-1,3]]
+B=[[-2,1,1,0],[-1,-3,0,1]]
+assert check_views8(A,B)==[1,-1,3,-2,-1,7]
+assert check_views8(B,A)==[7,1,-2,3,1,1]
+assert [[-s,t,x,-y] for x,y,s,t in A]==[B[0],[-v for v in B[1]]]
+print(cases8,'pairs of complementary spaces verified.')
+
 src=''.join(p.read_text('utf8') for p in sorted((root/'chapters').glob('*.md')))
 figs=set(re.findall(r'\]\(figures/([^)]+)\)',src))
-assert len(figs)==98 and figs=={p.name for p in (root/'chapters/figures').glob('*.svg')}
+assert len(figs)==113 and figs=={p.name for p in (root/'chapters/figures').glob('*.svg')}
 for name in figs:assert ET.parse(root/'chapters/figures'/name).getroot().tag.endswith('svg')
 r=PdfReader(root/'Volume-II.pdf')
-assert len(r.pages)==158
+assert len(r.pages)==181
 idx={p.indirect_reference.idnum:n for n,p in enumerate(r.pages,1)}
 internal=external=0
 for n,page in enumerate(r.pages,1):
@@ -210,9 +244,9 @@ for n,page in enumerate(r.pages,1):
             assert obj['/A']['/URI'].startswith('https://')
     for a,b in combinations(boxes,2):
         assert min(a[2],b[2])<=max(a[0],b[0]) or min(a[3],b[3])<=max(a[1],b[1]),(n,a,b)
-    if n==1:assert set(dest)=={2,3,24,40,60,81,103,133}
-    if n==2:assert {3,19,24,36,40,55,60,65,69,73,76,81,87,92,96,98,103,109,114,117,119,124,128,133,139,142,147,153,154}<=set(dest)
+    if n==1:assert set(dest)=={2,3,24,40,60,81,103,133,159}
+    if n==2:assert {3,19,24,36,40,55,60,65,69,73,76,81,87,92,96,98,103,109,114,117,119,124,128,133,139,142,147,153,154,159,165,171,175,177}<=set(dest)
     if n==18:assert 59 not in dest
-    if n>=3:assert {1,2,19 if n<24 else 36 if n<40 else 55 if n<60 else 76 if n<81 else 98 if n<103 else 128 if n<133 else 154,23 if n<24 else 59 if n<60 else 80 if n<81 else 102 if n<103 else 132 if n<133 else 158}<=set(dest)
-assert external==14
+    if n>=3:assert {1,2,19 if n<24 else 36 if n<40 else 55 if n<60 else 76 if n<81 else 98 if n<103 else 128 if n<133 else 154 if n<159 else 177,23 if n<24 else 59 if n<60 else 80 if n<81 else 102 if n<103 else 132 if n<133 else 158 if n<159 else 181}<=set(dest)
+assert external==16
 print('Passed',4*len(vals)**2,'rational pair tests and all chapter checks.',internal,'internal links and',external,'source links.')

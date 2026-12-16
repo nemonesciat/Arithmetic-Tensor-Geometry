@@ -1,6 +1,6 @@
 # What Survives Transformation? · Volume II
 
-*The Arithmetic of Tensors* · Reader draft 0.06
+*The Arithmetic of Tensors* · Reader draft 0.07
 
 [Read Volume II](Volume-II.pdf)
 
@@ -13,8 +13,9 @@
 | [The height of a direction](chapters/05-height.md) | 81 | 98 | 100 |
 | [The arithmetic of a plane](chapters/06-planes.md) | 103 | 128 | 130 |
 | [Short arrows in a rational plane](chapters/07-short-arrows.md) | 133 | 154 | 156 |
+| [The height of what is missing](chapters/08-complements.md) | 159 | 177 | 179 |
 
-The contents on page 2 link to selected sections. The PDF outline lists every page. Notes and sources appear on pages 23, 59, 80, 102, 132 and 158.
+The contents on page 2 link to selected sections. The PDF outline lists every page. Notes and sources appear on pages 23, 59, 80, 102, 132, 158 and 181.
 
 The [annotated research bibliography](research-bibliography.md) follows selected examples beyond the course. Its first entry takes Chapter 7's triangular lattice into a disk-covering problem.
 
