@@ -31,11 +31,11 @@ chapter=root/'chapters/01-invariants.md'
 links=re.findall(r'!\[.+?\]\((.+?)\)',''.join(p.read_text(encoding='utf8') for p in chapter.parent.glob('*.md')))
 links+=re.findall(r'!\[.+?\]\(chapters/(.+?)\)',(root/'workshop.md').read_text(encoding='utf8'))
 assert set(links)=={p.relative_to(chapter.parent).as_posix() for p in (chapter.parent/'figures').glob('*.svg')}
-assert len(set(links))==411
+assert len(set(links))==421
 for link in links:
     assert ET.parse(chapter.parent/link).getroot().tag.endswith('svg')
 assert (root/'First-Course.pdf').read_bytes().startswith(b'%PDF')
-print('Passed: 14,641 matrices, 441 rotations, chapter examples and 411 SVGs.')
+print('Passed: 14,641 matrices, 441 rotations, chapter examples and 421 SVGs.')
 assert measures(11,3,-3,11)==(260,130,0)
 assert 2*5*13==130<2*3*5*7
 a,b=(1,2,2,1),(1,-2,2,1)
@@ -1042,3 +1042,26 @@ for n in (1,2,3,6):
     area=sum35(exp35(-pi35*n*n*(j+.5)*step) for j in range(20480))*step
     assert abs(area+exp35(-10*pi35)/(pi35*n*n)-1/(pi35*n*n))<4e-8
 print('Chapter 35 passed for theta reciprocity, the central term, reflected weights, tail bounds and lamp areas.')
+
+from math import gamma as gamma36, exp as exp36, pi as pi36, fsum as fsum36
+def history36(p,a):
+    # Logarithmic midpoint quadrature, independent of the Gamma implementation.
+    return fsum36(exp36(p*u-a*exp36(u)) for u in ((j+.5)/32 for j in range(-5120,256)))/32
+for p in (.25,.5,1,1.5,2,3.5,5):
+    assert abs(history36(p,1)-gamma36(p))<1e-11
+    for n in (1,2,3,9):
+        actual=history36(p,pi36*n*n)
+        predicted=pi36**(-p)*gamma36(p)*n**(-2*p)
+        assert abs(actual-predicted)<1e-12
+assert abs(gamma36(.5)**2-pi36)<1e-14
+for s in (2,3,4):
+    def scale36(u):
+        t=exp36(u)
+        if t>=1:r=positive35(t)
+        else:r=(positive35(1/t)+.5)/sqrt35(t)-.5
+        return r*exp36(s*u/2)
+    measured=fsum36(scale36((j+.5)/24) for j in range(-1920,144))/24
+    partial=fsum36(n**(-s) for n in range(1,10001))
+    recovered=measured*pi36**(s/2)/gamma36(s/2)
+    assert partial+10001**(1-s)/(s-1)-1e-12 <= recovered <= partial+10000**(1-s)/(s-1)+1e-12
+print('Chapter 36 passed for Gamma, 28 weighted lamps and completed zeta at 2, 3 and 4.')

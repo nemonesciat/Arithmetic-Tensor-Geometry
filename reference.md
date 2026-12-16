@@ -54,6 +54,7 @@
 | Frequency | 312 | A rate of turning. A frequency vector paired with a displacement gives the change in phase measured in turns. |
 | Frobenius norm | 64 | The square root of the sum of the squared magnitudes of all matrix entries. |
 | Fundamental cell | 200 | A region built from basis moves whose lattice translates tile space. A half-open convention assigns boundary points once. |
+| Gamma function | 664 | The Mellin transform of exponential decay. Its value at n + 1 is n factorial for every nonnegative integer n. |
 | Gaussian curve | 386 | A bell with height q raised to the squared distance from the center, for 0 < q < 1 in this book. |
 | Gaussian integer | 251 | A complex number a + bi with a and b integers. Its norm is a² + b². |
 | Gaussian integral | 452 | The area under the bell with height e raised to −ax² is √(π/a) for a positive a. |
@@ -72,8 +73,10 @@
 | Lattice | 198 | The integer combinations of a list of linearly independent vectors. Each point has one integer address in that basis. |
 | Linear independence | 50 | The only combination of the given vectors that vanishes uses all zero weights. The allowed field of weights matters. |
 | Lipschitz bound | 423 | A constant times the change in position bounds the change in value. This gives a direct estimate for rectangle errors. |
+| Logarithm | 658 | The signed area under 1/t from one to a positive input. This natural logarithm reverses the exponential function. |
 | Matrix multiplication exponent | 102 | The infimum of exponents giving power-law operation bounds for square matrix multiplication in the specified arithmetic model. |
 | Mean value theorem | 495 | A real graph continuous on a closed interval and differentiable inside has an interior tangent parallel to its chord. |
+| Mellin transform | 661 | An integral over positive scales with relative width dt/t and a power weight. Stretching a profile changes the reading by a power of the stretch. |
 | Mesh | 423 | The largest width among the pieces of a partition. |
 | Minkowski’s theorem | 217 | In the plane a convex region symmetric about zero and of area greater than four times the covolume contains a nonzero lattice point. |
 | Monomial | 162 | A product of variable powers with nonnegative integer exponents. The constant 1 is included. |
@@ -103,7 +106,7 @@
 | Tangent space | 510 | At the rank-one matrix P, the space of velocities of differentiable rank-one paths through P. |
 | Tensor | 46 | In fixed bases, an array with one index for each factor. Under changes of basis its entries transform according to the corresponding linear rules. |
 | Tensor product | 353 | Combine lists by making every product of one entry from each. The new addresses record the separate choices. |
-| Tensor rank | 668 | The fewest simple tensors whose sum gives the target over the chosen field. A flattening gives a lower bound. |
+| Tensor rank | 690 | The fewest simple tensors whose sum gives the target over the chosen field. A flattening gives a lower bound. |
 | Theta series | 377 | A series weighting lattice points by powers of q with squared lengths as exponents. A coefficient counts points of a specified squared length. |
 | Theta transformation | 641 | Replacing a positive scale by its reciprocal relates two Gaussian sums. The factor on the integer line is the reciprocal square root of the scale. |
 | Trace | 64 | The sum of the diagonal entries of a square matrix. For a Gram matrix this totals the squared lengths of the vectors. |

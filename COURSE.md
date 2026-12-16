@@ -120,9 +120,13 @@ Evaluate the periodic Gaussian at zero. Change the grid spacing and track both t
 
 Follow the width parameter through reciprocal scales and compute the contribution at the origin separately.
 
-### Next · Measuring all scales
+### 36 · Measuring all scales (pages 657–678)
 
 Establish the weighted strip rule, the real Gamma integral and the Mellin transform of the positive theta tail where the integrals converge.
+
+### Next · The scale mirror and the central lamp
+
+Split at one, invert the lower scales and compute the correction before extending the domain. Separate a real-variable identity from complex continuation.
 
 ### Later reading · Prime coordinates and the Bohr lift
 

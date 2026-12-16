@@ -242,3 +242,9 @@ The numerical checks compare independent truncations on 20 shifted lines and 16 
 Chapter 35 distinguishes the q-series from its positive scale parametrization. It derives the reciprocal square root from the cell length, treats the origin separately, and checks reflection of real weights without inferring any location of zeros. The ordinary area calculation at s = 2 uses independent bounds at zero, on a closed middle interval and at infinity.
 
 The examples check reciprocal parameters, the correction term, paired weights, stated decimal precision and single-lamp areas. Part V and its interlude now appear on contents page 2. The review of Chapters 1–17 retains its original scope.
+
+## 0.48 · Measuring all scales
+
+The real Mellin transform is defined using relative width. The Gamma calculation first uses finite positive endpoints, then proves both endpoint bounds. The positive theta stack has a two-sided comparison at zero giving the exact real threshold s > 1. The interchange with the series uses a fixed compact interval between two small tails. No assertion of complex continuation is used.
+
+Numerical checks use midpoint sums in the logarithmic coordinate for seven Gamma values and 28 individual lamp readings. For exponents 2, 3 and 4 the measured stack is compared with independent partial sums and integral-test bounds. These examples supplement the proofs.
