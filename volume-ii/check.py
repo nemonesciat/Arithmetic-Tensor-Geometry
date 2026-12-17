@@ -220,12 +220,45 @@ assert check_views8(B,A)==[7,1,-2,3,1,1]
 assert [[-s,t,x,-y] for x,y,s,t in A]==[B[0],[-v for v in B[1]]]
 print(cases8,'pairs of complementary spaces verified.')
 
+# Chapter 9. Exhaust short solutions, then check the primitive volumes and
+# the distinction between independent vectors and a lattice basis.
+from itertools import combinations as choose9
+def dot9(a,b):
+    return sum(x*y for x,y in zip(a,b))
+
+for m in range(1,6):
+    rows=[[1,-1,0,0],[0,1,-1,0],[-m,-m,-m,1]]
+    coeff=[1,1,1,3*m]
+    assert all(dot9(v,coeff)==0 for v in rows)
+    gram=[[dot9(a,b) for b in rows] for a in rows]
+    shadows=[minor8(rows,I) for I in choose9(range(4),3)]
+    assert shadows==[-3*m,1,-1,1]
+    assert minor8(gram,(0,1,2))==sum(t*t for t in shadows)==3+9*m*m
+    bound=3*m*m+1
+    candidates=[]
+    side=range(-int(bound**.5),int(bound**.5)+1)
+    for x,y,w in cartesian8(side,repeat=3):
+        v=(x,y,-x-y-3*m*w,w)
+        norm=dot9(v,v)
+        if 0<norm<=bound:
+            candidates.append((norm,w))
+    assert min(candidates)[0]==2
+    assert candidates.count((2,0))==6
+    assert min(n for n,w in candidates if w)==bound
+for r in (4,5):
+    steps=[[2*int(i==j) for j in range(r)] for i in range(r)]
+    assert minor8(steps,tuple(range(r)))==2**r
+    assert minor8(steps[:-1]+[[1]*r],tuple(range(r)))==2**(r-1)
+    odd=[v for v in cartesian8(range(-2,3),repeat=r) if all(a%2 for a in v)]
+    assert min(dot9(v,v) for v in odd)==r
+print('Chapter 9 lattice layers, Gram volumes and parity examples verified.')
+
 src=''.join(p.read_text('utf8') for p in sorted((root/'chapters').glob('*.md')))
 figs=set(re.findall(r'\]\(figures/([^)]+)\)',src))
-assert len(figs)==113 and figs=={p.name for p in (root/'chapters/figures').glob('*.svg')}
+assert len(figs)==127 and figs=={p.name for p in (root/'chapters/figures').glob('*.svg')}
 for name in figs:assert ET.parse(root/'chapters/figures'/name).getroot().tag.endswith('svg')
 r=PdfReader(root/'Volume-II.pdf')
-assert len(r.pages)==181
+assert len(r.pages)==203
 idx={p.indirect_reference.idnum:n for n,p in enumerate(r.pages,1)}
 internal=external=0
 for n,page in enumerate(r.pages,1):
@@ -244,9 +277,9 @@ for n,page in enumerate(r.pages,1):
             assert obj['/A']['/URI'].startswith('https://')
     for a,b in combinations(boxes,2):
         assert min(a[2],b[2])<=max(a[0],b[0]) or min(a[3],b[3])<=max(a[1],b[1]),(n,a,b)
-    if n==1:assert set(dest)=={2,3,24,40,60,81,103,133,159}
-    if n==2:assert {3,19,24,36,40,55,60,65,69,73,76,81,87,92,96,98,103,109,114,117,119,124,128,133,139,142,147,153,154,159,165,171,175,177}<=set(dest)
+    if n==1:assert set(dest)=={2,3,24,40,60,81,103,133,159,182}
+    if n==2:assert {3,6,13,19,24,28,32,36,40,43,52,55,60,65,73,76,81,87,96,98,103,109,117,119,128,133,142,147,153,154,159,165,171,175,177,182,185,194,197,199}<=set(dest)
     if n==18:assert 59 not in dest
-    if n>=3:assert {1,2,19 if n<24 else 36 if n<40 else 55 if n<60 else 76 if n<81 else 98 if n<103 else 128 if n<133 else 154 if n<159 else 177,23 if n<24 else 59 if n<60 else 80 if n<81 else 102 if n<103 else 132 if n<133 else 158 if n<159 else 181}<=set(dest)
-assert external==16
+    if n>=3:assert {1,2,19 if n<24 else 36 if n<40 else 55 if n<60 else 76 if n<81 else 98 if n<103 else 128 if n<133 else 154 if n<159 else 177 if n<182 else 199,23 if n<24 else 59 if n<60 else 80 if n<81 else 102 if n<103 else 132 if n<133 else 158 if n<159 else 181 if n<182 else 203}<=set(dest)
+assert external==18
 print('Passed',4*len(vals)**2,'rational pair tests and all chapter checks.',internal,'internal links and',external,'source links.')

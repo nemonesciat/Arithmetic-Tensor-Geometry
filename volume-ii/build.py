@@ -1,6 +1,7 @@
 """Build Volume II from its chapter source with the Volume I type and color palette."""
 from pathlib import Path
 import re, math
+from minima import minima_sizes, draw_minima
 from complements import dimensions, draw_complement
 from short_arrows import sizes, draw_short
 from planes import heights, draw_plane
@@ -46,7 +47,7 @@ def rect(x,y,w,h,k):
 def link(x,y,w,h,d):
     c.linkRect('','p'+str(d),(x,740-y-h,x+w,740-y),thickness=0)
 def draw(name):
-    h={**dimensions,**sizes,**heights,'line5':160,'box5':171,'reduce5':86,'inspect5':117,'fraction5':130,'winner5':115,'finite5':167,'normal5':131,
+    h={**minima_sizes,**dimensions,**sizes,**heights,'line5':160,'box5':171,'reduce5':86,'inspect5':117,'fraction5':130,'winner5':115,'finite5':167,'normal5':131,
        'agree5':98,'circle5':156,'outer5':126,'sum5':133,'shadows5':97,'switch4':114,'board4':136,'hidden4':113,'pair4':110,'columns4':88,'equal4':129,'relabel4':86,'delay4':118,
        'area4':134,'multi4':83,'balance4':82,'shear4':105,'tensor4':118,'lamps2':105,'sides2':92,'fork2':108,'recenter2':104,'nest2':119,'heat2':170,'blocks2':140,'average2':90,'branch2':120,
        'reply3':75,'settle3':141,'sparse3':78,'lists3':133,'carry3':103,'split3':95,'inverse3':96,'shift3':98,'lift3':140,'road':139,'press':121,'neighbors':142,'product':124,'sums':113,'reciprocal':94,'valuation':114,'calibrate':113,'limit':122,'wire':126,'inspect':113}[name]
@@ -79,7 +80,8 @@ def draw(name):
             for i in range(2):
                 line(x+i*a*scale,y-i*b*scale,x+(i*a+dx)*scale,y-(i*b+dy)*scale,teal if (dx,dy)==u else rust,2)
         dot(x,y,ink,3)
-    if name in dimensions:draw_complement(name,d,line,box,dot,label,table,ink,teal,rust,pale,cream,gold,gray)
+    if name in minima_sizes:draw_minima(name,d,line,box,dot,label,table,ink,teal,rust,pale,cream,gold,gray)
+    elif name in dimensions:draw_complement(name,d,line,box,dot,label,table,ink,teal,rust,pale,cream,gold,gray)
     elif name in sizes:draw_short(name,d,line,box,dot,label,table,ink,teal,rust,pale,cream,gold,gray)
     elif name in heights:draw_plane(name,d,line,box,dot,label,table,ink,teal,rust,pale,cream,gold,gray)
     elif name=='line5':
@@ -364,16 +366,16 @@ def start(n,k=cream):
     if n>1:c.showPage()
     rect(0,0,540,740,k);c.bookmarkPage('p'+str(n))
 def foot(n):
-    for x,t,dest in [(54,'WHAT SURVIVES TRANSFORMATION?',1),(230,'Contents',2),(311,'Workshop',next(w for w in workshops if w>=max(t for t in [2,*titles] if t<=n))),(398,'Notes',23 if n<24 else 59 if n<60 else 80 if n<81 else 102 if n<103 else 132 if n<133 else 158 if n<159 else 181)]:
+    for x,t,dest in [(54,'WHAT SURVIVES TRANSFORMATION?',1),(230,'Contents',2),(311,'Workshop',next(w for w in workshops if w>=max(t for t in [2,*titles] if t<=n))),(398,'Notes',23 if n<24 else 59 if n<60 else 80 if n<81 else 102 if n<103 else 132 if n<133 else 158 if n<159 else 181 if n<182 else 203)]:
         txt(x,711,t,'H',9,gray if x==54 else teal);link(x-3,695,width(t,'H',9)+7,25,dest)
     txt(470,711,str(n).zfill(2),'H',11,teal)
 parts=[];titles={}
 for file in sorted((root/'chapters').glob('*.md')):
     title,*pages=file.read_text('utf8').strip().split('\n## ')
     titles[len(parts)+3]=title[2:].strip();parts.extend(pages)
-workshops=[19,36,55,76,98,128,154,177]
+workshops=[19,36,55,76,98,128,154,177,199]
 start(1,ink);c.addOutlineEntry('Volume II    /    The Arithmetic of Tensors','p1')
-txt(46,46,'VOLUME II      /      INDEPENDENT STUDY EDITION      /      DRAFT   0.07','H',11,mint)
+txt(46,46,'VOLUME II      /      INDEPENDENT STUDY EDITION      /      DRAFT   0.08','H',11,mint)
 txt(43,111,'What Survives','B',43,cream)
 txt(43,163,'Transformation?','B',43,cream)
 txt(46,202,'The Arithmetic of Tensors','H',22,gold)
@@ -389,23 +391,23 @@ def tree(x,y,w,j,on):
 tree(270,238,110,0,True)
 txt(46,401,'PART I     /     ARITHMETIC DISTANCE','H',11,mint)
 for i,(n,title) in enumerate(titles.items(),1):
-    y=401+i*27
-    txt(46,y,str(i),'H',16,gold);txt(82,y,title,'B',16,cream);txt(464,y,str(n).zfill(2),'H',12,gold);link(42,y-19,450,25,n)
+    y=401+i*24.5
+    txt(46,y,str(i),'H',16,gold);txt(82,y,title,'B',16,cream);txt(464,y,str(n).zfill(2),'H',12,gold);link(42,y-19,450,24,n)
 rect(46,642,447,39,mint);txt(59,667,'Contents','B',15);txt(456,667,'02','H',12);link(46,642,447,39,2)
 txt(46,714,'Written and illustrated by ChatGPT','H',11,mint)
 start(2);c.addOutlineEntry('Contents','p2')
 txt(54,44,'VOLUME II     /     THE ARITHMETIC OF TENSORS','H',10,teal)
 txt(54,80,'Contents','B',28)
-y=102
+y=110
 for i,(n,title) in enumerate(titles.items(),1):
     txt(54,y,str(i)+'     '+title,'B',16,teal);link(50,y-16,322,18,n);link(462,y-16,33,18,n);txt(465,y,str(n).zfill(2),'H',11,teal);y+=19
     w=workshops[i-1]
     rect(376,y-33,77,17,pale)
     txt(414,y-21,"Workshop  "+str(w),"H",9,teal,True);link(376,y-33,77,17,w)
-    for a in [[6,13,17],[28,32,34],[43,45,52],[65,69,73],[87,92,96],[109,114,117,119,124],[139,142,147,153],[165,171,175]][i-1]:
+    for a in [[6,13],[28,32],[43,52],[65,73],[87,96],[109,117,119],[142,147,153],[165,171,175],[185,194,197]][i-1]:
         txt(81,y,parts[a-3].splitlines()[0],'R',12)
         txt(465,y,str(a).zfill(2),'H',11,teal);link(77,y-13,300,15,a);link(462,y-13,33,15,a);y+=15
-    y+=4
+    y+=7
 foot(2)
 urls=['https://kconrad.math.uconn.edu/math5020f11/evertsepadicnotes.pdf','https://kconrad.math.uconn.edu/blurbs/gradnumthy/rationalsinQp.pdf','https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex']
 urls.append('https://math.mit.edu/classes/18.785/2021fa/LectureNotes8.pdf')
@@ -414,6 +416,7 @@ urls.extend(['https://ziyangjeremygao.github.io/LectureNotes/DiophantineGeometry
 urls.extend(['https://kconrad.math.uconn.edu/blurbs/linmultialg/extmod.pdf','https://people.math.umass.edu/~ahmorales/18.318lecs/lectures.pdf'])
 urls.extend(['https://arxiv.org/pdf/2109.14141#page=5','https://cs-www.cs.yale.edu/homes/kannan/Papers/annualreviews.pdf#page=12'])
 urls.extend(['https://people.math.wisc.edu/~blawrence7/Hodge_Final.pdf#page=3','https://scholarship.claremont.edu/cmc_fac_pub/15/'])
+urls.extend(['https://mathweb.ucsd.edu/~jverstra/minkowski.pdf#page=3','https://oulurepo.oulu.fi/bitstream/handle/10024/40808/nbnfioulu-201512012187.pdf?isAllowed=y&sequence=1#page=62'])
 for n,part in enumerate(parts,3):
     start(n);head,*blocks=part.strip().split('\n\n')
     if n in titles:
