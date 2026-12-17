@@ -96,7 +96,7 @@ Consider two pure tables. Use the list u = e + 2f in all three positions of the 
 
 ![The eight switch addresses grouped by the number of switches on.](figures/switch18.svg)
 
-At 000 the two halves cancel. At every other address at least one switch supplies a factor of 2. The sum is integral everywhere.
+At 000, with every switch off, the two halves cancel. At every other address at least one switch supplies a factor of 2. The sum is integral everywhere.
 
 After reduction modulo 2 only the addresses with exactly one switch on survive. Call the resulting table W.
 
@@ -208,7 +208,7 @@ Two integers are known modulo 81 and their difference is divisible by 9. To what
 
 ### 8    Where a proof stops
 
-A proposed device uses six products for two-by-two multiplication. Its total coefficients are integers and correct modulo 2. Must one of the six pure tables have a coefficient with even denominator in lowest terms? Does the switch example establish that such a device exists?
+A proposed device uses six rational products for two-by-two multiplication. Its total coefficients are integers and correct modulo 2. Must one of the six pure tables have a coefficient with even denominator in lowest terms? Does the switch example establish that such a device exists?
 
 ## Solutions    /    1 through 4
 

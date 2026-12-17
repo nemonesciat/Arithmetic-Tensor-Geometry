@@ -246,7 +246,7 @@ Let X have diagonal entries 1 and t^5. Find the determinant of left multiplicati
 
 ### 7    Test the seven products again
 
-Freeze X at the identity matrix. Which of the seven left factors on page 449 are active over the rationals? Which are active over the field with two elements? Does the dimension bound distinguish the answers?
+Freeze X at the identity matrix. Which of the seven left factors on page 354 are active over the rationals? Which are active over the field with two elements? Does the dimension bound distinguish the answers?
 
 ### 8    Silence a particular product
 
