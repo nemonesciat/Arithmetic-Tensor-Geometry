@@ -20,7 +20,14 @@ win=Path('C:/Windows/Fonts')
 for f,w,l in [('R','georgia','Serif'),('B','georgiab','Serif-Bold'),('H','segoeuib','Sans-Bold'),('M','seguisym','Sans')]:
     pm.registerFont(TTFont(f,str(win/(w+'.ttf') if win.exists() else Path('/usr/share/fonts/truetype/dejavu/DejaVu'+l+'.ttf'))))
 ink,teal,rust,pale,cream,gold,mint,gray=map(HexColor,['#142F42','#006B68','#AE4128','#E2F1EC','#FFFCF4','#FFC373','#72E1BF','#496274'])
-c=Canvas(str(root/'Volume-II.pdf'),pagesize=(540,740),invariant=1)
+# Keep the 540-point drawing grid. Narrow the side margins symmetrically.
+# Body pages spend the extra height on leading and illustration clearances.
+PAGE = (500, 780)
+SIDE = (540 - PAGE[0]) / 2
+EXTRA = PAGE[1] - 740
+FOOT = 711 + EXTRA
+c=Canvas(str(root/'Volume-II.pdf'),pagesize=PAGE,invariant=1)
+c._doc.Catalog.setPageLayout('SinglePage')
 c.setTitle('What Survives Transformation? • Volume II • The Arithmetic of Tensors')
 c.setAuthor('ChatGPT')
 def runs(s,f,z):
@@ -366,18 +373,23 @@ def draw(name):
     return d
 def start(n,k=cream):
     if n>1:c.showPage()
-    rect(0,0,540,740,k);c.bookmarkPage('p'+str(n))
+    c.translate(-SIDE,EXTRA)
+    rect(0,0,540,PAGE[1],k)
+    if n==1:c.translate(0,-EXTRA/2)
+    c.bookmarkPage('p'+str(n))
 def foot(n):
     for x,t,dest in [(54,'WHAT SURVIVES TRANSFORMATION?',1),(230,'Contents',2),(311,'Workshop',next(w for w in workshops if w>=max(t for t in [2,*titles] if t<=n))),(398,'Notes',23 if n<24 else 59 if n<60 else 80 if n<81 else 102 if n<103 else 132 if n<133 else 158 if n<159 else 181 if n<182 else 203 if n<204 else 227)]:
-        txt(x,711,t,'H',9,gray if x==54 else teal);link(x-3,695,width(t,'H',9)+7,25,dest)
-    txt(470,711,str(n).zfill(2),'H',11,teal)
+        size=9 if x==54 else 10
+        txt(x,FOOT,t,'H',size,gray if x==54 else teal)
+        link(x-4,FOOT-17,width(t,'H',size)+8,32,dest)
+    txt(470,FOOT,str(n).zfill(2),'H',11,teal)
 parts=[];titles={}
 for file in sorted((root/'chapters').glob('*.md')):
     title,*pages=file.read_text('utf8').strip().split('\n## ')
     titles[len(parts)+3]=title[2:].strip();parts.extend(pages)
 workshops=[19,36,55,76,98,128,154,177,199,223]
 start(1,ink);c.addOutlineEntry('Volume II    /    The Arithmetic of Tensors','p1')
-txt(46,46,'VOLUME II      /      INDEPENDENT STUDY EDITION      /      DRAFT   0.09','H',11,mint)
+txt(46,46,'VOLUME II      /      INDEPENDENT STUDY EDITION      /      DRAFT   0.10','H',11,mint)
 txt(43,111,'What Survives','B',43,cream)
 txt(43,163,'Transformation?','B',43,cream)
 txt(46,202,'The Arithmetic of Tensors','H',22,gold)
@@ -408,8 +420,8 @@ for i,(n,title) in enumerate(titles.items(),1):
     txt(414,y-21,"Workshop  "+str(w),"H",9,teal,True);link(376,y-33,77,17,w)
     for a in [[6,13],[28,32],[43,52],[65,73],[87,96],[109,117,119],[142,147],[165,171],[185,194,197],[211,213,221]][i-1]:
         txt(81,y,parts[a-3].splitlines()[0],'R',12)
-        txt(465,y,str(a).zfill(2),'H',11,teal);link(77,y-13,300,15,a);link(462,y-13,33,15,a);y+=15
-    y+=4
+        txt(465,y,str(a).zfill(2),'H',11,teal);link(77,y-13,300,15,a);link(462,y-13,33,15,a);y+=16
+    y+=6
 foot(2)
 urls=['https://kconrad.math.uconn.edu/math5020f11/evertsepadicnotes.pdf','https://kconrad.math.uconn.edu/blurbs/gradnumthy/rationalsinQp.pdf','https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex']
 urls.append('https://math.mit.edu/classes/18.785/2021fa/LectureNotes8.pdf')
@@ -435,15 +447,16 @@ for n,part in enumerate(parts,3):
         txt(54,50,banner if n in titles else f'PROBLEMS    /    WORKED SOLUTIONS ON PAGES {n+2}-{n+3}','H',10,mint)
         if n in workshops:link(54,35,350,20,n+2)
     else:txt(54,43,banner,'H',10,teal)
-    txt(54,y,head,'B',22);y+=39
+    txt(54,y,head,'B',min(22,432/width(head,'B',1)));y+=39
     for b in blocks:
         if b.startswith('!['):
-            d=draw(b.split('/')[-1].split('.')[0]);renderPDF.draw(d,c,55,740-y-d.height+9);y+=d.height+23
+            d=draw(b.split('/')[-1].split('.')[0]);renderPDF.draw(d,c,55,740-y-d.height+9);y+=d.height+26
         elif b.startswith('### '):
             txt(54,y+3,b[4:],'H',15,teal);y+=30
         elif b.startswith('> '):
-            assert width(b[2:],'B',15)<435,b
-            txt(270,y+4,b[2:],'B',15,teal,True);y+=42
+            display_size=min(15,432/width(b[2:],'B',1))
+            assert display_size>=13,b
+            txt(270,y+4,b[2:],'B',display_size,teal,True);y+=42
         else:
             top=y;row=''
             for w in re.findall(r'\b[Pp]age \d+\S*|\S+',b)+[None]:
@@ -453,11 +466,11 @@ for n,part in enumerate(parts,3):
                         if int(m[1])>len(parts)+2 or 'Volume I' in b:continue
                         x=54+width(row[:m.start()],'R',13)
                         txt(x,y,m[0],'R',13,teal);link(x,y-13,width(m[0],'R',13),17,int(m[1]))
-                    y+=19;row=''
+                    y+=20;row=''
                 if w:row=(row+' '+w).strip()
-            if b.startswith('['):c.linkURL(urls[int(b[1:b.index(']')])-1],(54,736-top,480,754-top),relative=0)
+            if b.startswith('['):c.linkURL(urls[int(b[1:b.index(']')])-1],(54,736-top,480,754-top),relative=1)
             y+=13
     print(n,y-32)
-    assert y-32<685
+    assert y-32<685+EXTRA
     foot(n)
 c.save()

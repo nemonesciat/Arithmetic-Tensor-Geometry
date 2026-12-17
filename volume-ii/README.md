@@ -1,8 +1,10 @@
 # What Survives Transformation? · Volume II
 
-*The Arithmetic of Tensors* · Reader draft 0.09
+*The Arithmetic of Tensors* · Reader draft 0.10
 
 [Read Volume II](Volume-II.pdf)
+
+This edition uses the same 500 × 780 point portrait pages as Volume I. For one page at a time, choose single-page view and fit to page in your reader.
 
 | Chapter source | Opening | Workshop | Solutions |
 | --- | --- | --- | --- |

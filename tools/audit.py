@@ -24,6 +24,7 @@ for p in files:
 assert n==816
 collisions=[]
 for n,page in enumerate(pages[1:],1):
+    assert (page.mediabox.width,page.mediabox.height)==(500,780),n
     boxes=[]
     for a in page.get('/Annots',[]):
         obj=a.get_object()
@@ -35,7 +36,7 @@ for n,page in enumerate(pages[1:],1):
             assert dest.startswith('https://')
             uris.add(dest)
         x,y,u,v=map(float,obj['/Rect'])
-        assert 0<=x<u<=540 and 0<=y<v<=740,(n,x,y,u,v)
+        assert 0<=x<u<=page.mediabox.width and 0<=y<v<=page.mediabox.height,(n,x,y,u,v)
         boxes.append((x,y,u,v,dest))
     for a,b in combinations(boxes,2):
         if a[4]!=b[4] and min(a[2],b[2])-max(a[0],b[0])>1 and min(a[3],b[3])-max(a[1],b[1])>1:

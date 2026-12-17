@@ -2,11 +2,11 @@
 
 *A First Course in Arithmetic Tensor Geometry*
 
-**Volume I · Reader draft 0.53** · [Read the PDF](First-Course.pdf) · [Prerequisite map](prerequisites.md) · [Glossary and notation](reference.md) · [Part guides](part-guides.md) · [Review of Chapters 1–17](study-guide.md) · [Workshop I](workshop.md)
+**Volume I · Reader draft 0.54** · [Read the PDF](First-Course.pdf) · [Prerequisite map](prerequisites.md) · [Glossary and notation](reference.md) · [Part guides](part-guides.md) · [Review of Chapters 1–17](study-guide.md) · [Workshop I](workshop.md)
 
 Can a measurement miss the difference between two shapes and still tell us which primes matter? We start with a hinged square, find an exact answer for two arrows, and rotate the layers of a small tensor.
 
-For offline study, download **First-Course-0.53.pdf** from the [Volume I release](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/releases/tag/v0.53). Open it in a PDF reader to use the chapter links, bookmarks and glossary.
+For offline study, save the PDF above. The earlier **First-Course-0.53.pdf** remains available from the [Volume I release](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/releases/tag/v0.53). Open it in a PDF reader to use the chapter links, bookmarks and glossary.
 
 [Curriculum map](CURRICULUM.md) · [Notes and sources](reading-notes.md) · [Guide for reviewers](REVIEW-GUIDE.md)
 
@@ -138,6 +138,10 @@ Solutions appear on pages 13, 23, 41–42, 61, 70, 86–87, 108–109, 125–126
 ## Reader feedback
 
 A useful comment can be as short as “On page 8, I understood the shadow but lost track of why we divided by r.” Tell us where you paused and what you thought the next sentence would say. No mathematical diagnosis required.
+
+## Reading on a tablet
+
+The current PDFs use 500 × 780 point portrait pages. Choose single-page view and fit to page for one sheet at a time, or fit to width for continuous scrolling. Chapter pages and cross-references retain their original numbering.
 
 ## Build and test
 

@@ -318,6 +318,7 @@ assert len(r.pages)==227
 idx={p.indirect_reference.idnum:n for n,p in enumerate(r.pages,1)}
 internal=external=0
 for n,page in enumerate(r.pages,1):
+    assert (page.mediabox.width,page.mediabox.height)==(500,780),n
     text=page.extract_text()
     assert not re.search(r'\^|\\n|\ufffd|\x00',text),(n,text)
     if 3<=n<13:assert '-adic' not in text.lower()
@@ -326,6 +327,8 @@ for n,page in enumerate(r.pages,1):
     for a in page.get('/Annots',[]):
         obj=a.get_object()
         boxes.append(obj['/Rect'])
+        x,y,u,v=boxes[-1]
+        assert 0<=x<u<=page.mediabox.width and 0<=y<v<=page.mediabox.height,(n,boxes[-1])
         if '/Dest' in obj:
             dest.append(idx[obj['/Dest'][0].idnum]);internal+=1
         else:

@@ -3070,7 +3070,14 @@ def draw(name):
     svg.write_text(data,encoding='utf8')
     return d
 
-c=Canvas(str(root/'First-Course.pdf'),pagesize=(540,740),invariant=1)
+# Keep the 540-point drawing grid. Narrow the side margins symmetrically.
+# Body pages spend the extra height on leading and illustration clearances.
+PAGE = (500, 780)
+SIDE = (540 - PAGE[0]) / 2
+EXTRA = PAGE[1] - 740
+FOOT = 711 + EXTRA
+c=Canvas(str(root/'First-Course.pdf'),pagesize=PAGE,invariant=1)
+c._doc.Catalog.setPageLayout('SinglePage')
 c.setAuthor('ChatGPT');c.setTitle('What Survives Transformation? | A First Course in Arithmetic Tensor Geometry')
 def text_runs(s,f,z):
     runs=[]
@@ -3110,9 +3117,15 @@ def txt(x,y,s,f='R',z=13,k=ink,center=False):
     for part,size,dy,w in runs:
         c.setFont(f,size);c.drawString(x,740-y+dy,part);x+=w
 def bg(k):
-    c.setFillColor(k);c.rect(0,0,540,740,fill=1,stroke=0)
+    c.setFillColor(k);c.rect(0,-EXTRA,540,PAGE[1],fill=1,stroke=0)
+def new_page(k):
+    c.showPage()
+    c.translate(-SIDE,EXTRA)
+    bg(k)
+c.translate(-SIDE, EXTRA)
 bg(ink)
-txt(46,43,'VOLUME I     /     INDEPENDENT STUDY EDITION     /     DRAFT     0.53','H',11,mint)
+c.translate(0,-EXTRA/2)
+txt(46,43,'VOLUME I     /     INDEPENDENT STUDY EDITION     /     DRAFT     0.54','H',11,mint)
 txt(43,103,'What Survives','B',43,cream)
 txt(43,155,'Transformation?','B',43,cream)
 txt(46,191,'A First Course in Arithmetic Tensor Geometry','H',18,gold)
@@ -3191,7 +3204,7 @@ def ref_label(i):
 def ref_dest(i):return 'p'+str(ref_start+1+i)
 def ref_page(i,menu=False):
     n=ref_start if menu else ref_start+1+i
-    c.showPage();bg(cream);c.bookmarkPage('p'+str(n))
+    new_page(cream);c.bookmarkPage('p'+str(n))
     if menu:
         c.addOutlineEntry('Glossary and notation','p'+str(n),level=0,closed=True)
         txt(54,43,'REFERENCE    /    FIND A TERM OR SYMBOL','H',10,teal)
@@ -3226,11 +3239,11 @@ def ref_page(i,menu=False):
                 y+=17
             y+=12
         assert y-29<683
-    txt(54,711,'WHAT SURVIVES TRANSFORMATION?','H',9,gray)
+    txt(54,FOOT,'WHAT SURVIVES TRANSFORMATION?','H',9,gray)
     foot(236,'Contents','toc3')
     foot(302,'Glossary','p'+str(ref_start))
     foot(370,'Notation','p'+str(notation_start))
-    txt(465,711,str(n),'H',11,teal)
+    txt(465,FOOT,str(n),'H',11,teal)
 print('Glossary, notation, pages',len(terms),len(signs),ref_start,notation_start,ref_start+len(ref_batches))
 
 map_start=ref_start+1+len(ref_batches)
@@ -3309,7 +3322,7 @@ def toc_line(y,label,dest,tag='',major=False):
     txt(right,y,num,'H',12,teal)
     c.linkRect('','p'+num,(51,737-y,491,752-y),thickness=0)
 for leaf in (2,3):
-    c.showPage();bg(cream);c.bookmarkPage('toc'+str(leaf))
+    new_page(cream);c.bookmarkPage('toc'+str(leaf))
     span='1–19' if leaf==2 else '20–44'
     c.addOutlineEntry('Contents   /   Chapters '+span,'toc'+str(leaf),level=0)
     txt(54,43,'WHAT SURVIVES TRANSFORMATION?     /     CHAPTERS '+span,'H',10,teal)
@@ -3319,16 +3332,16 @@ for leaf in (2,3):
     for i in (range(5) if leaf==2 else range(5,9)):
         toc_line(y,numerals[i]+'   '+part_titles[i],part_starts[i],major=True)
         for first,tag,label in rows[i]:
-            y+=19 if leaf==2 else 15.5
+            y+=20 if leaf==2 else 16.5
             if first in interludes:label='Interlude '+tag+'   ·   '+label;tag=''
             toc_line(y,label,first,tag)
         if i==3:
             y+=19;toc_line(y,'Review of Chapters 1–17',guide_start)
         y+=26 if leaf==2 else 20
     if leaf==2:
-        txt(54,650,'Chapters 20–44, workshops and reference','B',15,teal)
-        txt(478,650,'3','H',12,teal)
-        c.linkRect('','toc3',(50,79,490,111),thickness=0)
+        txt(54,675,'Chapters 20–44, workshops and reference','B',15,teal)
+        txt(478,675,'3','H',12,teal)
+        c.linkRect('','toc3',(50,54,490,86),thickness=0)
     else:
         for j,(label,dest) in enumerate([('Workshop II',797),('Epilogue',814),('Review guides',review_index),('Workshop I',workshop_start),('Glossary and notation',ref_start),('Prerequisite map',map_start)]):
             x=54+(j%2)*228
@@ -3342,11 +3355,11 @@ for leaf in (2,3):
         txt(458,y+60,str(map_start+14),'H',11,teal)
         for x,dest in ((54,map_start+1),(282,map_start+14)):
             c.linkRect('','p'+str(dest),(x-3,676-y,x+201,694-y),thickness=0)
-        assert y+60<687
+        assert y+60<687+EXTRA
     for x,label,key in [(54,'Cover','coverpage'),(162,'Chapters 1–19','toc2'),(298,'Chapters 20–44','toc3')]:
-        txt(x,711,label,'H',10,teal)
-        c.linkRect('',key,(x-3,21,x+95,43),thickness=0)
-    txt(478,711,str(leaf),'H',11,teal)
+        txt(x,FOOT,label,'H',10,teal)
+        c.linkRect('',key,(x-3,14-EXTRA,x+95,48-EXTRA),thickness=0)
+    txt(478,FOOT,str(leaf),'H',11,teal)
 def linked_line(row,y,page,color):
     txt(54,y,row,'R',13,color)
     for m in re.finditer(r'\b[Pp]age (\d+)|\[(?:\d+|A|B)\]',row):
@@ -3356,11 +3369,11 @@ def linked_line(row,y,page,color):
         txt(x,y,m[0],'R',13,teal)
         rect=(x,736-y,x+pm.stringWidth(m[0],'R',13),753-y)
         if m[1]:c.linkRect('','p'+m[1],rect,thickness=0)
-        else:c.linkURL(sources[m[0]],rect,relative=0)
+        else:c.linkURL(sources[m[0]],rect,relative=1)
 
 for n,(heading,page) in enumerate(pages,4):
     title,*blocks=page.strip().split('\n\n')
-    c.showPage();bg(cream);c.bookmarkPage(str(n));c.bookmarkPage('p'+str(n))
+    new_page(cream);c.bookmarkPage(str(n));c.bookmarkPage('p'+str(n))
     if n==review_index:
         bg(ink)
         c.addOutlineEntry('Review guides for Parts I–IX',str(n),level=0,closed=True)
@@ -3418,18 +3431,20 @@ for n,(heading,page) in enumerate(pages,4):
     else:txt(54,43,heading,'H',10,teal)
     # Keep the title and the first paragraph together below the opening band.
     inset=28 if n in part_starts else 15 if menu or n in (guide_start,workshop_start,797,814) else 0
-    txt(54,94+inset,title,'B',18 if menu and i==6 else 22)
+    # Keep single-line headings inside the 432-point text column.
+    heading_size=min(18 if menu and i==6 else 22,432/pm.stringWidth(title,'B',1))
+    txt(54,94+inset,title,'B',heading_size)
     if n==review_index-1:
-        c.setFillColor(ink);c.rect(0,0,540,48,fill=1,stroke=0)
-        txt(54,712,'END OF VOLUME I','H',10,gold)
+        c.setFillColor(ink);c.rect(0,-EXTRA,540,48,fill=1,stroke=0)
+        txt(54,FOOT+1,'END OF VOLUME I','H',10,gold)
     elif menu:
-        txt(54,711,'All review guides','H',10,teal)
-        c.linkRect('',str(review_index),(50,23,175,44),thickness=0)
-    else:txt(54,711,'WHAT SURVIVES TRANSFORMATION?','H',9,gray)
-    txt(465,711,'%02d'%n,'H',11,cream if n==review_index-1 else teal)
+        txt(54,FOOT,'All review guides','H',10,teal)
+        c.linkRect('',str(review_index),(50,14-EXTRA,175,48-EXTRA),thickness=0)
+    else:txt(54,FOOT,'WHAT SURVIVES TRANSFORMATION?','H',9,gray)
+    txt(465,FOOT,'%02d'%n,'H',11,cream if n==review_index-1 else teal)
     def foot(x,caption,dest):
-        txt(x,711,caption,'H',9,mint if n==review_index-1 else teal)
-        c.linkRect('',dest,(x-3,23,x+pm.stringWidth(caption,'H',9)+4,41),thickness=0)
+        txt(x,FOOT,caption,'H',10,mint if n==review_index-1 else teal)
+        c.linkRect('',dest,(x-4,14-EXTRA,x+pm.stringWidth(caption,'H',10)+4,46-EXTRA),thickness=0)
     foot(231,'Contents','toc2' if (main or menu) and i<5 else 'toc3')
     if n==review_index-1:foot(293,'Review guides',str(review_index))
     elif 797<=n<814:foot(293,"Solutions" if n<805 else "Problems","p805" if n<805 else "p798")
@@ -3451,7 +3466,7 @@ for n,(heading,page) in enumerate(pages,4):
     for s in blocks:
         if s.startswith('!'):
             d=draw(s.split('/')[-1].split('.')[0])
-            renderPDF.draw(d,c,55,740-y-d.height+12);y+=d.height+19
+            renderPDF.draw(d,c,55,740-y-d.height+12);y+=d.height+22
         elif s.startswith('### '):
             txt(54,y+3,s[4:],'H',15,teal)
             for m in re.finditer(r'\b[Pp]age (\d+)',s[4:]):
@@ -3488,7 +3503,9 @@ for n,(heading,page) in enumerate(pages,4):
             txt(xx+(25 if first else 46),y+6,'f(t) dt.','B',15,teal)
             y+=45
         elif s.startswith('> ') and len(s)<70:
-            txt(270,y+4,s[2:],'Math' if '⊗' in s else 'B',15,teal,True);y+=40
+            face='Math' if '⊗' in s else 'B'
+            display_size=min(15,432/sum(r[3] for r in text_runs(s[2:],face,1)))
+            txt(270,y+4,s[2:],face,display_size,teal,True);y+=40
         else:
             call=s.startswith('> ')
             a=''
@@ -3496,14 +3513,14 @@ for n,(heading,page) in enumerate(pages,4):
             for b in words+['END']:
                 if b=='END' or pm.stringWidth(a+' '+b,'R',13)>431:
                     linked_line(a,y,n,teal if call else ink)
-                    y+=19;a=''
+                    y+=20;a=''
                 a=(a+' '+b).strip()
             y+=12
     print(n,y-31)
-    assert y-31<683
+    assert y-31<683+EXTRA
 ref_page(0,True)
 for j in range(len(ref_batches)):ref_page(j)
-c.showPage();bg(cream);c.bookmarkPage('p'+str(map_start))
+new_page(cream);c.bookmarkPage('p'+str(map_start))
 c.addOutlineEntry('Prerequisite map','p'+str(map_start),level=0)
 txt(54,43,'PREREQUISITE MAP    /    SELECT A GOAL OR A REVIEW PAGE','H',10,teal)
 txt(54,92,'Where should I start?','B',22)
@@ -3525,7 +3542,7 @@ for row in (root/'prerequisites.md').read_text('utf8').splitlines():
 foot(236,'Contents','toc3')
 foot(302,'Glossary','p'+str(ref_start))
 foot(370,'Notation','p'+str(notation_start))
-txt(465,711,str(map_start),'H',11,teal)
+txt(465,FOOT,str(map_start),'H',11,teal)
 txt(54,684,'Notes and sources     '+str(map_start+1),'H',12,teal)
 c.linkRect('','p'+str(map_start+1),(53,51,270,71),thickness=0)
 notes=supplement('reading-notes.md')
@@ -3533,7 +3550,7 @@ assert len(notes)==14 and map_start==851
 for j,leaf in enumerate(notes):
     n=map_start+1+j
     title,body=leaf.strip().split('\n',1)
-    c.showPage();bg(cream);c.bookmarkPage('p'+str(n))
+    new_page(cream);c.bookmarkPage('p'+str(n))
     c.addOutlineEntry('Notes and sources' if j==0 else title,'p'+str(n),level=int(j>0))
     txt(54,43,'VOLUME I     /     '+('NOTES AND SOURCES' if j==0 else 'READING NOTES' if j<10 else 'SOURCES AND ATTRIBUTION'),'H',10,teal)
     txt(54,91,title,'B',21)
@@ -3553,7 +3570,7 @@ for j,leaf in enumerate(notes):
         for word in re.findall(r'\b[Pp]age \d+\S*|\S+',block)+[None]:
             if word is None or pm.stringWidth(row+' '+word,'R',13)>429:
                 linked_line(row,y,n,ink)
-                y+=19;row=''
+                y+=20;row=''
             if word:row=(row+' '+word).strip()
         y+=12
     if j==0:
@@ -3563,7 +3580,7 @@ for j,leaf in enumerate(notes):
             c.linkRect('','p'+str(n+10+k),(x-2,735-y,x+88,754-y),thickness=0)
         y+=31
     print(n,y-31)
-    assert y-31<683
+    assert y-31<683+EXTRA
     foot(54,'Contents','toc3');foot(158,'All notes','p852');foot(259,'Sources','p862');foot(365,'Glossary','p831')
-    txt(465,711,str(n),'H',11,teal)
+    txt(465,FOOT,str(n),'H',11,teal)
 c.save()
