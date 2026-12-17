@@ -1,6 +1,7 @@
 """Build Volume II from its chapter source with the Volume I type and color palette."""
 from pathlib import Path
 import re, math
+from collision import collision_sizes, draw_collision
 from reduction import reduction_sizes, draw_reduction
 from seven import seven_sizes, draw_seven
 from split import split_sizes, draw_split
@@ -62,7 +63,7 @@ def rect(x,y,w,h,k):
 def link(x,y,w,h,d):
     c.linkRect('','p'+str(d),(x,740-y-h,x+w,740-y),thickness=0)
 def draw(name):
-    h={**reduction_sizes,**seven_sizes,**split_sizes,**error_sizes,**approx_sizes,**pattern_sizes,**repeat_sizes,**tensor_sizes,**minima_sizes,**dimensions,**sizes,**heights,'line5':160,'box5':171,'reduce5':86,'inspect5':117,'fraction5':130,'winner5':115,'finite5':167,'normal5':131,
+    h={**collision_sizes,**reduction_sizes,**seven_sizes,**split_sizes,**error_sizes,**approx_sizes,**pattern_sizes,**repeat_sizes,**tensor_sizes,**minima_sizes,**dimensions,**sizes,**heights,'line5':160,'box5':171,'reduce5':86,'inspect5':117,'fraction5':130,'winner5':115,'finite5':167,'normal5':131,
        'agree5':98,'circle5':156,'outer5':126,'sum5':133,'shadows5':97,'switch4':114,'board4':136,'hidden4':113,'pair4':110,'columns4':88,'equal4':129,'relabel4':86,'delay4':118,
        'area4':134,'multi4':83,'balance4':82,'shear4':105,'tensor4':118,'lamps2':105,'sides2':92,'fork2':108,'recenter2':104,'nest2':119,'heat2':170,'blocks2':140,'average2':90,'branch2':120,
        'reply3':75,'settle3':141,'sparse3':78,'lists3':133,'carry3':103,'split3':95,'inverse3':96,'shift3':98,'lift3':140,'road':139,'press':121,'neighbors':142,'product':124,'sums':113,'reciprocal':94,'valuation':114,'calibrate':113,'limit':122,'wire':126,'inspect':113}[name]
@@ -95,7 +96,8 @@ def draw(name):
             for i in range(2):
                 line(x+i*a*scale,y-i*b*scale,x+(i*a+dx)*scale,y-(i*b+dy)*scale,teal if (dx,dy)==u else rust,2)
         dot(x,y,ink,3)
-    if name in reduction_sizes:draw_reduction(name,d,line,box,dot,label,table,ink,teal,rust,pale,cream,gold,gray)
+    if name in collision_sizes:draw_collision(name,d,line,box,dot,label,table,ink,teal,rust,pale,cream,gold,gray)
+    elif name in reduction_sizes:draw_reduction(name,d,line,box,dot,label,table,ink,teal,rust,pale,cream,gold,gray)
     elif name in seven_sizes:draw_seven(name,d,line,box,dot,label,table,ink,teal,rust,pale,cream,gold,gray)
     elif name in split_sizes:draw_split(name,d,line,box,dot,label,table,ink,teal,rust,pale,cream,gold,gray)
     elif name in error_sizes:draw_error(name,d,line,box,dot,label,table,ink,teal,rust,pale,cream,gold,gray)
@@ -412,10 +414,10 @@ for file in sorted((root/'chapters').glob('*.md')):
     else:
         titles[first]=title[2:].strip()
     parts.extend(pages)
-workshops=[20,37,56,77,99,129,155,178,200,224,246,267,290,310,325,345,368,383]
-note_pages=[24,60,81,103,133,159,182,204,228,250,271,294,314,329,349,372,387]
+workshops=[20,37,56,77,99,129,155,178,200,224,246,267,290,310,325,345,368,383,399]
+note_pages=[24,60,81,103,133,159,182,204,228,250,271,294,314,329,349,372,387,403]
 start(1,ink);c.addOutlineEntry('Volume II    /    The Arithmetic of Tensors','p1')
-txt(46,43,'VOLUME II      /      INDEPENDENT STUDY EDITION      /      DRAFT   0.18','H',11,mint)
+txt(46,43,'VOLUME II      /      INDEPENDENT STUDY EDITION      /      DRAFT   0.19','H',11,mint)
 txt(43,103,'What Survives','B',43,cream)
 txt(43,155,'Transformation?','B',43,cream)
 txt(46,191,'The Arithmetic of Tensors','H',18,gold)
@@ -457,7 +459,7 @@ txt(47,708,'Written and illustrated by ChatGPT','R',11,mint)
 sections=[[7,14],[29,33],[44,53],[66,74],[88,97],[110,118,120],[143,148],
           [166,172],[186,195,198],[212,214,222],[232,238,241],
           [254,257,263],[276,280,287],
-          [297,308],[316,324],[338,344],[354,362,367],[376,379,382]]
+          [297,308],[316,324],[338,344],[354,362],[376,379],[392,397]]
 part_names={2:'Part I    /    Arithmetic distance',3:'Part II    /    Tensor powers and limits'}
 def contents(page):
     start(page)
@@ -489,7 +491,7 @@ def contents(page):
             txt(465,y,str(a).zfill(2),'H',11,teal)
             link(77,y-13,378,15,a)
             link(462,y-13,33,15,a)
-            y+=16
+            y+=15 if page==3 else 16
         y+=4
         if i==15:
             txt(54,y,'Interlude    /    '+parts[interlude-4].splitlines()[0],'B',13,teal)

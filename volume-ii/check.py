@@ -491,12 +491,32 @@ for p in (2,3,5,7,11):
     for n in range(-p**3,p**3,p):
         assert (n//p)%p==(n%(p*p))//p
 print('Reduction, slices and quotient digits verified.')
+# Chapter 19. Start with unnormalized factors and recover all eight entries.
+from math import gcd
+for m in (4,8,9):
+    units=[i for i in range(m) if gcd(i,m)==1]
+    for x,y,z in tuples17(units,repeat=3):
+        inv=pow(x*y*z,-1,m)
+        for i,j,k in tuples17(range(m),repeat=3):
+            original=list(tuples17((x,i),(y,j),(z,k)))
+            t=[a*b*c%m for a,b,c in original]
+            recovered=tuples17((t[0],t[4]),(1,t[2]*inv),(1,t[1]*inv))
+            assert [a*b*c%m for a,b,c in recovered]==t
+assert [(a*b*c-1)//3%3 for a,b,c in tuples17((1,4),(1,7),(1,4))]==[0,1,2,0,1,2,0,1]
+for p in (2,3,5):
+    for depth in (1,2,4):
+        m=p**depth
+        for a,b,c,u,v,w in tuples17(range(-2,3),repeat=6):
+            delta=(a+m*u)*(b+m*v)*(c+m*w)-a*b*c
+            assert (delta-m*(u*b*c+a*v*c+a*b*w))%(m*p)==0
+assert [x*y*z%9 for x,y,z in tuples17((2,4),(1,3),(1,4))]==[2,8,6,6,4,7,3,3]
+print('Chapter 19 pivot reconstruction and first changes verified.')
 src=''.join(p.read_text('utf8') for p in sorted((root/'chapters').glob('*.md')))
 figs=set(re.findall(r'\]\(figures/([^)]+)\)',src))
-assert len(figs)==247 and figs=={p.name for p in (root/'chapters/figures').glob('*.svg')}
+assert len(figs)==257 and figs=={p.name for p in (root/'chapters/figures').glob('*.svg')}
 for name in figs:assert ET.parse(root/'chapters/figures'/name).getroot().tag.endswith('svg')
 r=PdfReader(root/'Volume-II.pdf')
-assert len(r.pages)==387
+assert len(r.pages)==403
 idx={p.indirect_reference.idnum:n for n,p in enumerate(r.pages,1)}
 internal=external=0
 for n,page in enumerate(r.pages,1):
@@ -520,17 +540,17 @@ for n,page in enumerate(r.pages,1):
         assert min(a[2],b[2])<=max(a[0],b[0]) or min(a[3],b[3])<=max(a[1],b[1]),(n,a,b)
     if n==1:
         assert dest==[4,229,350,2,2,3]
-        assert all(t in text for t in ('PARTS','CHAPTERS','PAGE','Chapters 1\u201310','Chapters 11\u201318'))
+        assert all(t in text for t in ('PARTS','CHAPTERS','PAGE','Chapters 1\u201310','Chapters 11\u201319'))
         assert 'Contents by chapter' in text
     if n<=3:assert 'Begin' not in text
     if n==2:assert {1,3,4,7,14,20,25,29,33,37,41,44,53,56,61,66,74,77,82,88,97,99,104,110,118,120,129,134,143,148,155,160,166,172,178,183,186,195,198,200,205,212,214,222,224}==set(dest)
-    if n==3:assert {1,2,229,232,238,241,246,251,254,257,263,267,272,276,280,287,290,295,297,308,310,315,316,324,325,330,335,338,344,345,350,354,362,367,368,373,376,379,382,383}==set(dest),dest
+    if n==3:assert {1,2,229,232,238,241,246,251,254,257,263,267,272,276,280,287,290,295,297,308,310,315,316,324,325,330,335,338,344,345,350,354,362,368,373,376,379,383,388,392,397,399}==set(dest),dest
     if n==19:assert 60 not in dest
     if n>=4:
         workshop,notes=next((w,a) for first,w,a in reversed([
             (4,20,24),(25,37,60),(41,56,60),(61,77,81),(82,99,103),
             (104,129,133),(134,155,159),(160,178,182),(183,200,204),(205,224,228),
-            (229,246,250),(251,267,271),(272,290,294),(295,310,314),(315,325,329),(330,325,334),(335,345,349),(350,368,372),(373,383,387)]) if first<=n)
+            (229,246,250),(251,267,271),(272,290,294),(295,310,314),(315,325,329),(330,325,334),(335,345,349),(350,368,372),(373,383,387),(388,399,403)]) if first<=n)
         assert {1,2 if n<229 else 3,workshop,notes}<=set(dest),(n,dest)
 assert external==36
 print('Passed',4*len(vals)**2,'rational pair tests and all chapter checks.',internal,'internal links and',external,'source links.')
