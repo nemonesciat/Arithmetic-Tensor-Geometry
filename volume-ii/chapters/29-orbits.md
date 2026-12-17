@@ -90,7 +90,7 @@ The distance between our two marks even distinguishes the two orbits on page 586
 
 Completeness needs a second argument. Knowing that equivalent objects have equal readings gives only one implication. To go backwards we must show that equal readings allow us to construct a move.
 
-For example, the two integer boards on page 491 have the same determinant and different ranks modulo 2. Their absolute determinant is invariant under reversible integer row and column operations. It does not distinguish every orbit.
+For example, the two integer boards on [page 491 (Chapter 24)](24-areas.md) have the same determinant and different ranks modulo 2. Their absolute determinant is invariant under reversible integer row and column operations. It does not distinguish every orbit.
 
 We shall meet both kinds of measurement in the seven-product problem.
 
@@ -112,11 +112,11 @@ There are six such matrices. They form the group GL(2, 2), the general linear gr
 
 ## Three planes, 216 choices
 
-Return to page 562. We may choose an invertible binary matrix A for the final plane, B for the middle and C for the starting plane. These choices are independent.
+Return to [page 562 (Chapter 28)](28-bases.md). We may choose an invertible binary matrix A for the final plane, B for the middle and C for the starting plane. These choices are independent.
 
 > 6 × 6 × 6 = 216.
 
-We apply each triple to the seven products as on page 563, including the conversion of the output. All arithmetic in the rest of our count is modulo 2.
+We apply each triple to the seven products as on [page 563 (Chapter 28)](28-bases.md), including the conversion of the output. All arithmetic in the rest of our count is modulo 2.
 
 ![The same three planes as in Chapter 28, with six possible basis changes at each.](figures/choices29.svg)
 
@@ -166,7 +166,7 @@ The other two positions work the same way. This is the change belonging to the c
 
 In product 1 the two readings are a + d and e + h. Each is the trace of its input. The product goes to P and S. Thus its three boards are (I, I, I).
 
-Every other row of the recipe on page 541 gives three boards of rank one. A single entry, a full row or a full column of ones gives rank one in each of these cases.
+Every other row of the recipe on [page 541 (Chapter 27)](27-recipe.md) gives three boards of rank one. A single entry, a full row or a full column of ones gives rank one in each of these cases.
 
 ![The first term is the lone triple of full-rank boards. The other six have rank one in every position.](figures/ranks29.svg)
 
@@ -238,7 +238,7 @@ The labeled orbit under basis changes alone has 216 members. Forget the numbers 
 
 If we also allow arbitrary renumbering, every one of the 36 collections has 7! different lists because its terms are distinct. The larger experiment therefore gives 36 × 5,040 = 181,440 ordered lists.
 
-The seventy trillion on page 575 counted something else again. We held one labeled binary starting point fixed and extended its coefficients to modulus 8. Here we are changing the starting point itself.
+The seventy trillion on [page 575 (Chapter 28)](28-bases.md) counted something else again. We held one labeled binary starting point fixed and extended its coefficients to modulus 8. Here we are changing the starting point itself.
 
 ## Recognize a recipe without searching
 
@@ -348,7 +348,7 @@ Forget the order of all terms except product 2, which must stay distinguished. H
 
 ### 8    A count across precisions
 
-Allow any of the 216 labeled binary starting recipes obtained by basis changes alone. How many labeled coefficient arrays modulo 4 above those starting points give correct multiplication? Explain why the count on page 575 applies at every one of them.
+Allow any of the 216 labeled binary starting recipes obtained by basis changes alone. How many labeled coefficient arrays modulo 4 above those starting points give correct multiplication? Explain why the count on [page 575 (Chapter 28)](28-bases.md) applies at every one of them.
 
 ## Solutions    /    1 through 4
 

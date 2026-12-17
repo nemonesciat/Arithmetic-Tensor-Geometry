@@ -154,7 +154,7 @@ Suppose the three shares approached a fixed list. The first share is exactly 1/2
 
 The shares cannot converge. The tensor does. At zero there is no longer a total by which we can divide to obtain shares.
 
-This is the boundary we met on page 707. Every finite move is invertible. None sends W to zero. We now have an explicit sequence that gets arbitrarily close.
+This is the boundary we met on [page 707 (Chapter 33)](33-balance.md). Every finite move is invertible. None sends W to zero. We now have an explicit sequence that gets arbitrarily close.
 
 ## When the rule needs help
 
@@ -250,11 +250,11 @@ Each visit quarters the weight. Four visits leave 1/256. Five leave 1/1024, the 
 
 On W the address pattern told us what to do next. For a larger array we may have no such guide. Imagine instead that we inspect all three Gram matrices before choosing a move.
 
-A natural first guess is to compare the two diagonal entries of each matrix. Recall the repeated boards on page 686. Their lengths agreed exactly, yet a turn could empty one of them. A sensible comparison must include the overlap.
+A natural first guess is to compare the two diagonal entries of each matrix. Recall the repeated boards on [page 686 (Chapter 33)](33-balance.md). Their lengths agreed exactly, yet a turn could empty one of them. A sensible comparison must include the overlap.
 
 ### Notes and sources
 
-The method of adjusting one factor while keeping the others fixed is called alternating minimization. See reference 41 on page 685 for tensor scaling and its connection to the null cone. The three-lamp calculation here is a worked example with a prescribed order of moves.
+The method of adjusting one factor while keeping the others fixed is called alternating minimization. See reference 41 on [page 685 (Chapter 32)](32-polynomials.md) for tensor scaling and its connection to the null cone. The three-lamp calculation here is a worked example with a prescribed order of moves.
 
 The ledger records relative squared entries. Dividing by the sum to form shares is a separate operation performed by the observer. It is never one of the determinant-one moves in the proof.
 

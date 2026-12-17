@@ -66,6 +66,13 @@ Two whole numbers add to 21. Their product is at least 105. Try the pairs in ord
 
 ![The products for splits from ten and eleven down to seven and fourteen.](figures/split51.svg)
 
+| One face | Opposite face | Product |
+| --- | --- | --- |
+| 10 | 11 | 110 |
+| 9 | 12 | 108 |
+| 8 | 13 | 104 |
+| 7 | 14 | 98 |
+
 Only 10 with 11 and 9 with 12 can pass. Moving another unit from the smaller to the larger only lowers the product.
 
 Take the cube in your hands. Turn it any way that brings a pair of opposite faces to the top and bottom. Each face carries between nine and twelve units of squared light.
@@ -93,6 +100,11 @@ Put one unit of squared light under each odd lamp. Sixteen units remain. Raising
 There are only three even lamps available. They cannot take all sixteen. At least one odd lamp must grow.
 
 ![The only two distributions of absolute scores before checking the face sums.](figures/lists51.svg)
+
+| Threes | Twos | Ones | Zeros | Cost |
+| --- | --- | --- | --- | --- |
+| 1 | 2 | 4 | 1 | 21 |
+| 2 | 0 | 3 | 3 | 21 |
 
 Try the first possibility. A three and a two on the same face would contribute thirteen. So the three cannot share a face with either two.
 
@@ -198,7 +210,7 @@ with C positive. Put a nonzero reading behind the windows. If distinct primes di
 
 Raise Q/C to the power 2/d to get a lower bound on squared length. For the determinant we used C = 1/2. For the discriminant we used C = 1/4.
 
-Before installing the windows, check the instrument on page 945. A prime dividing every coefficient may be reporting a fact about the maker of the meter.
+Before installing the windows, check the instrument on [page 945 (Chapter 45)](45-instrument.md). A prime dividing every coefficient may be reporting a fact about the maker of the meter.
 
 ## Workshop    /    Without opening the box
 
@@ -308,7 +320,7 @@ Return the three to a. The nonzero entries are a, d, f, g and h. This time their
 
 > Δ = (ah)² + 4adfg.
 
-The product adfg must be positive. Choose the signs of a, d and f freely. The sign of g is forced. Choose either sign for h. We have sixteen choices, hence 128 boxes. The exhaustive count leaves no room for any other pattern.
+The product adfg must be positive. Choose the signs of a, d and f freely. The sign of g is forced. Choose either sign for h. We have sixteen choices, hence 128 boxes. Completeness here uses the finite count in closing_checks.py. It rules out every other pattern.
 
 Can we actually get from one to another? Negate the whole array if necessary to set a. Negating the second slice of the first switch flips d and g among the twos. The third switch flips f and g. Set d and f in that order. The sign of g takes care of itself.
 
@@ -326,7 +338,7 @@ This time we had an area hidden inside a polynomial. We kept the discriminant fi
 
 ### Notes and sources
 
-The real bound and capacity formula come from pages 679 and 748-750. The minimum on page 1053 has a proof by hand. The conclusion that the list on page 1064 is complete uses the finite count in closing_checks.py in the source edition. How large can the extra bill grow if we change the primes?
+The real bound and capacity formula come from [pages 679 (Chapter 32)](32-polynomials.md) and 748-750. The minimum on page 1053 has a proof by hand. The conclusion that the list on page 1064 is complete uses the finite count in closing_checks.py in the source edition. How large can the extra bill grow if we change the primes?
 
 Leave the hinges loose, we said at the end of Volume I.
 

@@ -24,7 +24,7 @@ A can replace its jth unit vector by a column u(j). B can independently replace 
 
 The output has rank at most d. Conversely choose a basis of the column space of any rank d matrix. The coordinates of its columns in that basis give the rows needed at B. The shared label suffices.
 
-Measured in bits, the charge at unit distance is log d. All logarithms in this part are to base two. At distance r the charge is r log d. For one bit at unit distance we pay one. On page 657 we paid log 2 in natural units. Divide by the natural logarithm of two to change units.
+Measured in bits, the charge at unit distance is log d. All logarithms in this part are to base two. At distance r the charge is r log d. For one bit at unit distance we pay one. On [page 657 (Chapter 31)](31-measurements.md) we paid log 2 in natural units. Divide by the natural logarithm of two to change units.
 
 ## What one site can do alone
 
@@ -90,7 +90,7 @@ For a nonempty set I of sites in the plane write Δ(I) for half the perimeter of
 
 ![Adding the central site leaves the hull of a rectangle unchanged. Moving it above the top edge changes the hull.](figures/hull46.svg)
 
-Turn the projection line of page 650 once more. Our three, four, five triangle still gives six. Here we follow the manuscript and write Δ(I) for that normalized mean width W(I). The Smith product Δ on page 655 was an integer.
+Turn the projection line of [page 650 (Chapter 31)](31-measurements.md) once more. Our three, four, five triangle still gives six. Here we follow the manuscript and write Δ(I) for that normalized mean width W(I). The Smith product Δ on [page 655 (Chapter 31)](31-measurements.md) was an integer.
 
 Group independent labels at each site in their tensor product Y. Add their weights to get w(Y).
 
@@ -240,7 +240,7 @@ There is one more way to change the experiment. Keep the target and the sites. A
 
 ### The two readings called H
 
-Page 657 gives one H over a number field K together with local readings at all its places. Page 964 uses a different theorem about complex tensors. Each H here adds on products and prices a shared bit by half the perimeter. When f adds on blocks, taking its logarithm and multiplying by Δ gives the soft maximum of page 653 in binary units.
+[Page 657 (Chapter 31)](31-measurements.md) gives one H over a number field K together with local readings at all its places. Page 964 uses a different theorem about complex tensors. Each H here adds on products and prices a shared bit by half the perimeter. When f adds on blocks, taking its logarithm and multiplying by Δ gives the soft maximum of [page 653 (Chapter 31)](31-measurements.md) in binary units.
 
 These rules explain why the triangle agrees. We have neither identified the H of reference 38 with a member of this family nor used the adelic comparison to take our supremum.
 

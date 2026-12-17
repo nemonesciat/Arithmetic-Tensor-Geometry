@@ -186,7 +186,7 @@ Volume I asked for multiplication on independent copies and a calibration on two
 
 Can we discard both demands and keep just the test on one isolated pair? The octagon on page 991 agrees with every gain we measured there. It still gives the wrong answer on (2, 1).
 
-On page 961 the quadratic change in a price came from measuring a sloping side by Pythagoras. On page 974 the research theorem had specified the Frobenius ruler. On page 937 clearing a denominator cost a square because capacity was defined with squared length.
+On [page 961 (Chapter 46)](46-travel.md) the quadratic change in a price came from measuring a sloping side by Pythagoras. On [page 974 (Chapter 47)](47-errors.md) the research theorem had specified the Frobenius ruler. On [page 937 (Chapter 44)](44-rulers.md) clearing a denominator cost a square because capacity was defined with squared length.
 
 In the present experiment, the square root of two came from doing an operation twice. The prime two kept a turn from closing. A limiting argument supplied the angles we had never asked for.
 
@@ -296,7 +296,7 @@ Let Q be the product of the primes. Every two-row minor is divisible by Q. If th
 
 Put the two scores three and four in the top row of a board. Can we find a second row that makes the determinant minus twenty-five while spending only twenty-five more units of squared length?
 
-Try (4, -3). We have drawn a square. Push the top sideways by a shear. Its area stays twenty-five. Its squared length rises. On page 860 we measured the excess by the failure of two rows to fit after a quarter turn. How much excess will we pay if we add the first row to the second?
+Try (4, -3). We have drawn a square. Push the top sideways by a shear. Its area stays twenty-five. Its squared length rises. In Chapter 41, on page 860, we measured the excess by the failure of two rows to fit after a quarter turn. How much excess will we pay if we add the first row to the second?
 
 ![The same pair of lamps before and after mixing. Both outputs together determine both inputs.](figures/last48.svg)
 

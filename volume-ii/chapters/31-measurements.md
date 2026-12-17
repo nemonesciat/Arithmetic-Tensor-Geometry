@@ -16,7 +16,7 @@ A measurement can miss the direction of a journey and still tell us something im
 
 Give the observers a choice of two games. Each observer gets separate positions for the first game and for the second. Mixed addresses score zero. This is the direct sum. Across our cut the two boards occupy separate diagonal blocks.
 
-Give them both games to play together instead. Each observer now gets a pair of addresses. Multiply the two scores. This is the grouped tensor product used on page 630.
+Give them both games to play together instead. Each observer now gets a pair of addresses. Multiply the two scores. This is the grouped tensor product used on [page 630 (Chapter 30)](30-boundary.md).
 
 ![A direct sum of boards of ranks two and three places two identity blocks along the diagonal. A product gives two copies of a three by three identity matrix.](figures/blocks31.svg)
 
@@ -54,7 +54,7 @@ Repeat n times. Exact multiplication of the readings now matters.
 
 > f(X)^n ≤ rank(X^(*n)).
 
-For W the cut gives 2. Page 630 supplies the upper bound (n + 1) 2^n. Taking nth roots squeezes the asymptotic rank to 2.
+For W the cut gives 2. [Page 630 (Chapter 30)](30-boundary.md) supplies the upper bound (n + 1) 2^n. Taking nth roots squeezes the asymptotic rank to 2.
 
 Here is a further consequence. Every spectral point gives W at most 2, since the same upper bound applies. Every spectral point also gives W at least 1 by selecting one nonzero entry. The cut already reaches the upper limit. We did not need to classify all possible measuring rules to know that.
 
@@ -310,6 +310,6 @@ We proved the matrix loss bound directly. To calculate with H and the local func
 
 [39] Don Gunter, Taking Arithmetic Tensor Geometry Apart. The matrix example and the loss inequality on pages 654–655 were suggested by this exposition through the project review. We gave a proof using a single minor.
 
-On page 963 we shall price the same triangle in bits. Will we need the comparison across all places to do it?
+On [page 963 (Chapter 46)](46-travel.md) we shall price the same triangle in bits. Will we need the comparison across all places to do it?
 
 We began with two tensors that every cut priced alike. How much information can a polynomial retain when the allowed changes must preserve volume?

@@ -24,7 +24,7 @@ A direction u of length one lets us spend s units by taking x = su, with s posit
 
 > exp(−s u · v).
 
-Digit 1 contributes a plus sign to v and digit 2 a minus sign, just as on page 819. A positive reading u · v means decay.
+Digit 1 contributes a plus sign to v and digit 2 a minus sign, just as on [page 819 (Chapter 39)](39-origin.md). A positive reading u · v means decay.
 
 The price is a choice. A different rule for paying the switches could reward a different direction.
 
@@ -62,7 +62,7 @@ Can a single direction make both inequalities equalities?
 
 ## The pin gives the best angle
 
-Aim straight from O to p. The calculation on page 821 gave p · v ≥ ‖p‖² for every point v in the hull. Divide by ‖p‖.
+Aim straight from O to p. The calculation on [page 821 (Chapter 39)](39-origin.md) gave p · v ≥ ‖p‖² for every point v in the hull. Divide by ‖p‖.
 
 ![A perpendicular support line through the nearest point p. The segment Op meets the line at a right angle. Every occupied point lies on or beyond the line.](figures/pin40.svg)
 
@@ -92,7 +92,7 @@ For any nonempty finite set of occupied weights, the distance from O to their hu
 
 Outside the hull the winning arrow uses the whole budget. Inside or on the boundary, an average of the readings is zero, so the least reading is at most zero. Staying still gives zero.
 
-Here a zero rate leaves room for the fifth lamp on page 824 to fade while four others stay lit.
+Here a zero rate leaves room for the fifth lamp on [page 824 (Chapter 39)](39-origin.md) to fade while four others stay lit.
 
 ## Three lamps share the bill
 
@@ -126,7 +126,7 @@ The slowest lamps have drawn a face of the hull.
 
 Our winning arrow for W has irrational entries. The same path can be run with three integer speeds (1, 1, 1) by changing the clock. Does this always work with binary switches when O is outside?
 
-Write p as an average of as few occupied points as possible. The argument on page 829 shows that the differences from the first selected point a to the others are independent. Call those differences b₁, b₂ and so on.
+Write p as an average of as few occupied points as possible. The argument on [page 829 (Chapter 39)](39-origin.md) shows that the differences from the first selected point a to the others are independent. Call those differences b₁, b₂ and so on.
 
 Every selected point lies on the touching face. Indeed, their readings average to the minimum and each selected share is positive. So p is perpendicular to each difference.
 
@@ -140,7 +140,7 @@ With t positive the switch factors are now integer powers of t and their recipro
 
 ## The board that hid a direction
 
-The board of four ones has the origin in its square of weights. In these axes the best rate with a unit budget is zero. Turn both sets of axes as on page 831.
+The board of four ones has the origin in its square of weights. In these axes the best rate with a unit budget is zero. Turn both sets of axes as on [page 831 (Chapter 39)](39-origin.md).
 
 ![A full square of occupied signs becomes the single sign pair (1, 1) after the two turns. The second hull consists of one point.](figures/turn40.svg)
 
@@ -192,7 +192,7 @@ The marked entries now decay geometrically. The unmarked ones start at exactly z
 
 A real tensor with finitely many binary slots can be driven to zero by determinant-one moves exactly when some choice of input turns puts the origin outside its support hull.
 
-One direction follows from the saved squeeze and page 820. The reverse follows from the nearest point. Page 846 even lets us use integer speeds. To express the motion in the original frame, undo the input turns after each total squeeze. This conjugation preserves length and gives a one-parameter subgroup acting on T.
+One direction follows from the saved squeeze and [page 820 (Chapter 39)](39-origin.md). The reverse follows from the nearest point. Page 846 even lets us use integer speeds. To express the motion in the original frame, undo the input turns after each total squeeze. This conjugation preserves length and gives a one-parameter subgroup acting on T.
 
 ## Can changing axes win the race?
 

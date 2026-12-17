@@ -1327,7 +1327,24 @@ for v48 in product((-1,0,1),repeat=8):
     assert spread48(x48)==[8*q-2*sum(v48) for q in v48]
     assert sum(abs(q) for q in v48[1:])**2>=sum(q*q for q in v48[1:])
 print('Chapter 48: checked mirror and sign choice on 6561 lists and parity through 65 turns.')
-src=''.join(p.read_text('utf8') for p in sorted((root/'chapters').glob('*.md')))
+# Check both reading formats. The PDF uses the SVG data and numbered links.
+# In Markdown the same tables and chapter destinations must remain available.
+sources = {p.name:p.read_text('utf8') for p in sorted((root/'chapters').glob('*.md'))}
+src = ''.join(sources.values())
+destinations = [name for name, body in sources.items() for _ in range(body.count('\n## '))]
+chapter_links = re.findall(r'\[[Pp]ages? (\d+)(?:[–-]\d+)? \((?:interlude after )?Chapter (\d+)\)\]\(([^)]+\.md)\)',src)
+for page, chapter_number, target_file in chapter_links:
+    assert destinations[int(page)-4] == target_file and int(target_file[:2]) == int(chapter_number), (page,target_file)
+table_names = set()
+for figure, block in re.findall(r'\]\(figures/(\w+)\.svg\)\n\n((?:\| .+ \|\n)+)',src):
+    rows = [[v.strip() for v in line.strip('|').split('|')] for line in block.splitlines()]
+    assert all(len(row)==len(rows[0]) for row in rows) and set(rows[1])=={'---'}, figure
+    cells = [v for row in rows[:1]+rows[2:] for v in row]
+    vector = ET.parse(root/'chapters/figures'/(figure+'.svg'))
+    assert cells == [' '.join(''.join(t.itertext()).split()) for t in vector.iter() if t.tag.endswith('text')], figure
+    table_names.add(figure)
+assert set('start27 middle27 end27 signs38 agree38 alternate38 order38 count38 split51 lists51 bill54 marks55 time55'.split()) <= table_names
+print('Checked',len(table_names),'text tables and',len(chapter_links),'chapter links.')
 import closing_checks
 import field_checks
 import trip_checks

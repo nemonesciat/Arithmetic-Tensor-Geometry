@@ -44,13 +44,13 @@ Now put four binary switches on the table. How many tests shall we keep? We must
 
 ## A board that asks for another test
 
-Set out three boards from earlier chapters. On the first put unit scores at 1111 and 2222. On the second use the signed square of page 910. On the third use the five unit lamps of page 899.
+Set out three boards from earlier chapters. On the first put unit scores at 1111 and 2222. On the second use the signed square of [page 910 (Chapter 43)](43-chairs.md). On the third use the corner and four neighbors of Chapter 43, page 899, with unit scores.
 
 ![The first successful sizes for the three boards are two, four and six.](figures/three44.svg)
 
 Start with an empty drawer. The opposite-pair drawing reads two on the first board. Keep it. The second board escapes this test but ABBA reads four. Keep ABBA.
 
-The third board escapes both. We already know that every two-copy and every four-copy reading vanishes there. The ring on page 906 reads twelve. Into the drawer it goes.
+The third board escapes both. We already know that every two-copy and every four-copy reading vanishes there. The ring on [page 906 (Chapter 43)](43-chairs.md) reads twelve. Into the drawer it goes.
 
 We have earned three tests. We have yet to show that we can ever stop. There are infinitely many real boards to bring to the table, even with four switches.
 
@@ -98,7 +98,7 @@ Starting at (2, 1) we can reach (5, 2) by multiplying by x³y. We cannot reach (
 
 Every product we can reach lies in the corner extending to the right and upwards, including both edges. A product lies there exactly when it is divisible by the product at the tip.
 
-The coordinates on this page count uses of scores. On page 901 the coordinates recorded the digits at an address. Here a single address gets a whole axis of its own.
+The coordinates on this page count uses of scores. On [page 901 (Chapter 43)](43-chairs.md) the coordinates recorded the digits at an address. Here a single address gets a whole axis of its own.
 
 ## Which term comes first?
 
@@ -176,7 +176,7 @@ We chose the supply before seeing the board. The argument has given us no numeri
 
 Can we simply stop at the first size that gives no new information?
 
-Imagine testing the five lamps of page 899. Two copies give nothing. Four copies give nothing. Six give twelve. This warns us about one board. Our selection rule on page 931 concerns all boards at once.
+Imagine testing the corner and four neighbors of [page 899 (Chapter 43)](43-chairs.md). Two copies give nothing. Four copies give nothing. Six give twelve. This warns us about one board. Our selection rule on page 931 concerns all boards at once.
 
 Here is a small experiment that makes the distinction precise. Read, in order, the following polynomials in two real scores.
 
@@ -208,7 +208,7 @@ We have spent a long time proving that a finite drawer exists. Suppose our immed
 
 Must we wait until we know what is in the drawer?
 
-On page 893 we split a drawing into two sides and read a dot product. Page 897 supplied a drawing that refused to split. With the three pairings A, B and C on four copies every copy is joined to every other.
+On [page 893 (Chapter 42)](42-wires.md) we split a drawing into two sides and read a dot product. [Page 897 (Chapter 42)](42-wires.md) supplied a drawing that refused to split. With the three pairings A, B and C on four copies every copy is joined to every other.
 
 ![The six connections among four copies. The three connections of a triangle already prevent a division into two sides.](figures/knot44.svg)
 
@@ -294,7 +294,7 @@ Let a two by two board have rows (0, 1) and (-1, 0). Join its two slots to each 
 
 ### 7    The missing exponent
 
-Take the five unit lamps of Chapter 43. Use the ring reading twelve and page 936 to obtain a lower bound for capacity. Compare it with one and with the exact answer on page 918. What if all five scores are divided by three?
+Give the corner and four neighbors of Chapter 43 unit scores. Use the ring reading twelve and page 936 to obtain a lower bound for capacity. Compare it with one and with the exact answer on [page 918 (Chapter 43)](43-chairs.md). What if all five scores are divided by three?
 
 ### 8    Two meanings of zero
 

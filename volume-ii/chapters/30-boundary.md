@@ -6,9 +6,9 @@ Light two opposite corners of a cube. Now light three corners, one step from a c
 
 ![Two switch cubes. D has the all-off and all-on corners lit. W has just the three neighbors of the all-off corner lit. Edges represent changing one switch.](figures/cubes30.svg)
 
-Call the first array D and the second W. We use the switch convention of page 273. Each address has three digits, with 1 for off and 2 for on. The corner 111 is marked on both cubes.
+Call the first array D and the second W. We use the switch convention of [page 273 (Chapter 13)](13-approximation.md). Each address has three digits, with 1 for off and 2 for on. The corner 111 is marked on both cubes.
 
-D takes two pure terms. W takes three by page 276. Yet we can change the three coordinate systems of D reversibly and come as close to W as we please.
+D takes two pure terms. W takes three by [page 276 (Chapter 13)](13-approximation.md). Yet we can change the three coordinate systems of D reversibly and come as close to W as we please.
 
 In the interlude a fixed line grew into a plane. This time the quantity that grows at the endpoint is the very cost we are trying to reduce. How could that ever save work?
 
@@ -36,7 +36,7 @@ Choose t positive. Give the second and third slots identical instructions. Send 
 
 The determinant of the columns p and q is −2t. Neither multiplier in the first slot vanishes, so all three changes are invertible.
 
-Apply the first row of instructions to eee and the second to fff. Their sum is the centered expression from page 281.
+Apply the first row of instructions to eee and the second to fff. Their sum is the centered expression from [page 281 (Chapter 13)](13-approximation.md).
 
 > C(t) = (ppp − qqq) / (2t).
 
@@ -142,7 +142,7 @@ Use H(u) in every copy with the very same u. On expanding, each copy contributes
 
 Thus each entry is a polynomial of degree at most n. Its constant coefficient comes from choosing W in every copy. The whole constant array is W^(*n).
 
-By page 286, n + 1 distinct samples recover this coefficient. Choose the squares of 1 through n + 1. Each sample uses at most 2^n pure terms. A scalar interpolation weight can go into the first list of each term.
+By [page 286 (Chapter 13)](13-approximation.md), n + 1 distinct samples recover this coefficient. Choose the squares of 1 through n + 1. Each sample uses at most 2^n pure terms. A scalar interpolation weight can go into the first list of each term.
 
 > rank(W^(*n)) ≤ (n + 1) 2^n.
 
@@ -156,7 +156,7 @@ The same expansion gives degree at most nd. The same interpolation at nd + 1 set
 
 > rank(Y^(*n)) ≤ (nd + 1) r^n.
 
-Take nth roots. For fixed d the factor (nd + 1)^(1/n) tends to 1, just as on page 289. The limiting cost per copy is at most r.
+Take nth roots. For fixed d the factor (nd + 1)^(1/n) tends to 1, just as on [page 289 (Chapter 13)](13-approximation.md). The limiting cost per copy is at most r.
 
 ### What did the work?
 
@@ -164,7 +164,7 @@ A sequence of increasingly accurate readings by itself supplies no degree bound.
 
 ## Two copies deserve another look
 
-The general method gives twelve terms for two copies of W. Playing the copies separately takes nine. On page 287 the first improvement over separate play arrived at four copies.
+The general method gives twelve terms for two copies of W. Playing the copies separately takes nine. On [page 287 (Chapter 13)](13-approximation.md) the first improvement over separate play arrived at four copies.
 
 Can we improve on nine by looking directly at the paired addresses?
 
@@ -342,4 +342,4 @@ The seven products on page 636 exploit the pattern of the nine addresses. The lo
 
 [36] N. Yu, E. Chitambar, C. Guo and R. Duan, Tensor Rank of the Tripartite State W^(⊗n) (2010). Their two-copy result concerns the grouped product. Pages 633–638 give a real construction and a direct lower bound.
 
-For interpolation see reference 24 on page 294. For a general tensor we may have no convenient path to try. Can we find a polynomial like the one on page 627 that rules out a proposed journey before we start?
+For interpolation see reference 24 on [page 294 (Chapter 13)](13-approximation.md). For a general tensor we may have no convenient path to try. Can we find a polynomial like the one on page 627 that rules out a proposed journey before we start?

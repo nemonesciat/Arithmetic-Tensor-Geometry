@@ -12,7 +12,7 @@ Every move changes the second coordinate by an even number. That rules out (5, 9
 
 Does every point on every even row admit a route?
 
-Put the two moves side by side. We are holding the columns of X from page 489. We already know its determinant is 2. We shall find exactly where that 2 lives.
+Put the two moves side by side. We are holding the columns of X from [page 489 (Chapter 24)](24-areas.md). We already know its determinant is 2. We shall find exactly where that 2 lives.
 
 ## Change the moves
 
@@ -134,11 +134,11 @@ This is a Smith normal form. Its number r of positive entries is the rank over t
 
 ## The diagonal has left a record
 
-Recall the determinantal divisors from page 489. Write Δ(k) for the greatest common divisor of all minors of order k, and put Δ(0) = 1.
+Recall the determinantal divisors from [page 489 (Chapter 24)](24-areas.md). Write Δ(k) for the greatest common divisor of all minors of order k, and put Δ(0) = 1.
 
 The elementary moves preserve these numbers. Even if someone hands us unfamiliar unimodular changes U and V, we can see directly why the record survives.
 
-For a selected k-by-k minor of UA, keep the chosen rows of U and the chosen columns of A. By the Cauchy–Binet formula on page 468 its determinant is a sum of products.
+For a selected k-by-k minor of UA, keep the chosen rows of U and the chosen columns of A. By the Cauchy–Binet formula on [page 468 (Chapter 23)](23-dial.md) its determinant is a sum of products.
 
 ![Each term is an integer weight times an old minor. Applying the inverse gives the reverse comparison.](figures/weights25.svg)
 
@@ -240,7 +240,7 @@ Apply the same row and column reductions independently in the two copies. Their 
 
 ![Two copies of the same map give the steps a, a, b, b after reordering.](figures/copies25.svg)
 
-Here sorting succeeds because the two lists are identical. For the matrix on page 495 the steps become 1, 1, 2, 2. The successive products are 1, 1, 2, 4. We have recovered the record on page 489.
+Here sorting succeeds because the two lists are identical. For the matrix on page 495 the steps become 1, 1, 2, 2. The successive products are 1, 1, 2, 4. We have recovered the record on [page 489 (Chapter 24)](24-areas.md).
 
 The determinant was squared because each column passed through the same map. Now we can say something finer. Every invariant factor was repeated.
 

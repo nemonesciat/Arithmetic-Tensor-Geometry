@@ -4,7 +4,7 @@
 
 Set out the eight lamps. Our visitor writes down a weight for each position. To read a wheel, multiply every score by its weight and add.
 
-We insist on a weight of one at position zero. We also insist that multiplying two wheels by the rule on page 1098 must multiply their readings.
+We insist on a weight of one at position zero. We also insist that multiplying two wheels by the rule on [page 1098 (Chapter 53)](53-borrow.md) must multiply their readings.
 
 ![The first six weights are forced once the visitor writes w under lamp one.](figures/ticket54.svg)
 
@@ -84,7 +84,15 @@ Give the first wheel scores (1, 2, 0, 0, 0, 0, 0, -1). Give the second (2, -1, 1
 
 ![The two sets of eight reports and their eight products at seventeen.](figures/bill54.svg)
 
-Recover lamp zero first. The products add to 48. Multiply by fifteen and reduce. We obtain three.
+| Visitor | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| First | 2 | 13 | 13 | 2 | 0 | 6 | 6 | 0 |
+| Second | 2 | 4 | 14 | 7 | 4 | 8 | 5 | 6 |
+| Product | 4 | 1 | 12 | 14 | 0 | 14 | 13 | 0 |
+
+Recover lamp zero first. The products add to 58. Why multiply by fifteen? Eight times fifteen leaves one at seventeen. So we divide out the eight visitors in a single step.
+
+> 58 × 15 = 870 = 51 × 17 + 3.
 
 Check it on the wheels. The two lights at zero contribute two. The minus one at seven meets the minus one at one and contributes the missing unit.
 
@@ -118,7 +126,7 @@ Where have we met that pair of instructions before?
 
 ## The mixer in company again
 
-It is the machine on page 990. There we asked what a simultaneous round of sums and differences could tell us about a norm. Here a multiplication has prepared the second input.
+It is the machine on [page 990 (Chapter 48)](48-square.md). There we asked what a simultaneous round of sums and differences could tell us about a norm. Here a multiplication has prepared the second input.
 
 ![Eight single lamps form four pairs at each of three successive levels.](figures/levels54.svg)
 
@@ -158,7 +166,7 @@ Use the products on page 1110. To isolate position seven, which powers of two sh
 
 ### 4    Turn the wheel one step
 
-What does advancing every lamp one place do to report k? Deduce the answer to problem 8 on page 1100 without moving a single pair of lamps by hand.
+What does advancing every lamp one place do to report k? Deduce the answer to problem 8 on [page 1100 (Chapter 53)](53-borrow.md) without moving a single pair of lamps by hand.
 
 ## Workshop    /    The price of separation
 

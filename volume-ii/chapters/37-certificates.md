@@ -2,7 +2,7 @@
 
 ## Five lamps and a wager
 
-Set four switches, each with positions 1 and 2. A lamp lives at each of the sixteen possible addresses. Only five are lit. The numbers below their addresses give their scores.
+Set four switches, each with positions 1 and 2. A lamp lives at each of the sixteen possible addresses. Only five are lit. Call this the pyramid. Four lamps form its base. Which one stands above them? We shall draw it in Chapter 39.
 
 ![The addresses 1111, 1112, 1212 and 2121 have score one. Address 2222 has score two.](figures/five37.svg)
 
@@ -32,7 +32,7 @@ Mix the two positions of the first switch by a matrix A. Among rows whose second
 
 Each operation multiplies the determinant by det A. We could put the paired rows next to one another first and undo that permutation afterwards. Its sign would appear twice and cancel. The net factor is (det A)².
 
-We saw this doubled action when we froze one input of matrix multiplication on page 439. The table gives the same conclusion for each of our four switches. Every mixing matrix has determinant one.
+We saw this doubled action when we froze one input of matrix multiplication on [page 439 (Chapter 22)](22-columns.md). The table gives the same conclusion for each of our four switches. Every mixing matrix has determinant one.
 
 > D(gT) = D(T) = 2.
 
@@ -100,7 +100,7 @@ There is still waste. Every term takes one entry from each of the same four rows
 
 ## Four rows enclose a volume
 
-Call the four row lengths a, b, c and d. The absolute determinant is their four-dimensional volume. As on page 765, replace each successive edge by the part perpendicular to the preceding edges. This keeps the volume and can only shorten the edges.
+Call the four row lengths a, b, c and d. The absolute determinant is their four-dimensional volume. As on [page 765 (Chapter 36)](36-capacity.md), replace each successive edge by the part perpendicular to the preceding edges. This keeps the volume and can only shorten the edges.
 
 Thus |D| ≤ abcd. Here the four squared row lengths add to exactly S. The estimate on the preceding page now applies once to the entire volume.
 
@@ -206,7 +206,7 @@ Let T now have rational entries. Choose a positive integer q that clears all den
 
 ![Dividing the original array by two or three scales the determinant to the fourth power and the pair sum to the second power.](figures/rational37.svg)
 
-Suppose an integer polynomial invariant F of degree d obeys the estimate on page 781 and F(T) is nonzero. Apply the integer argument to qT and divide the resulting bound by q².
+Suppose an integer polynomial invariant F of degree d obeys the bound for a homogeneous polynomial on page 781 and F(T) is nonzero. Apply the integer argument to qT and divide the resulting bound by q².
 
 > cap(T) ≥ (1/C)^(2/d) / q².
 
@@ -288,7 +288,7 @@ The estimate for 100F has constant 100C. The quotient |F(T)|/C is unchanged. Squ
 
 ## What the certificate leaves undecided
 
-For our five lamps we found a preserved integer, improved the estimate on its size, and then found a different integer that did better still. A legal move supplied the other end of the interval.
+For the pyramid we found a preserved integer, improved the estimate on its size, and then found a different integer that did better still. A legal move supplied the other end of the interval.
 
 One nonzero invariant is enough to exclude collapse. One zero invariant settles very little. The two short examples in the workshop each escape a different test. That observation leaves a more serious question. If an array has positive capacity, must some polynomial invariant detect it?
 
@@ -296,6 +296,6 @@ One nonzero invariant is enough to exclude collapse. One zero invariant settles 
 
 [43] J.-G. Luque and J.-Y. Thibon, The polynomial invariants of four qubits (2003). For the degree-two and degree-four invariants of four binary slots. The address order, signs and normalization used here are specified on pages 778 and 786. We use real arrays and prove the invariance we need directly.
 
-For the broader connection between capacity and invariant polynomials see reference 41 on page 685. Our argument uses only the implication from a nonzero invariant of positive degree to positive capacity. It gives no converse and no general bound on the degree needed.
+For the broader connection between capacity and invariant polynomials see reference 41 on [page 685 (Chapter 32)](32-polynomials.md). Our argument uses only the implication from a nonzero invariant of positive degree to positive capacity. It gives no converse and no general bound on the degree needed.
 
 The next difficulty is to find useful invariants systematically. The determinant inside the opposite pairs suggests a place to start. What happens if we take several copies of the same tensor and pair their slots in different ways?

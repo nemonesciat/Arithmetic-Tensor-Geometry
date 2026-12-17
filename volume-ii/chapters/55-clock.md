@@ -46,7 +46,7 @@ At a destination j the operator at home pairs the score at i with the score at j
 
 ![The home desk counts one row, then repeats it at every address.](figures/home55.svg)
 
-The machine will of course have to locate those entries. Our first clock counts arithmetic on scores, including the conversions specified on page 1094. The time clock sees addressing too.
+The machine will of course have to locate those entries. Our first clock counts arithmetic on scores, including the conversions specified on [page 1094 (Chapter 53)](53-borrow.md). The time clock sees addressing too.
 
 We have chosen a particular opponent, the direct sum of products. A faster integer method is welcome to beat either desk. Winning this race establishes no lower bound on all possible integer algorithms.
 
@@ -66,7 +66,7 @@ One room has now spent 9nk/2 + 5n - 2. We still owe for the second room and a re
 
 ## Bring back lamp zero
 
-In one run the two readings at zero were 813 and 9085. Replace the forty on page 1090 by 5853. Check the ticket.
+In one run the two readings at zero were 813 and 9085. Replace the forty on [page 1090 (Chapter 53)](53-borrow.md) by 5853. Check the ticket.
 
 > 12,289 × 5853 = 40,961 × 1756 + 1.
 
@@ -74,7 +74,7 @@ The difference 8272 times 5853 leaves 114 at the second prime. Take 114 steps fr
 
 ![An example of an actual reconstruction in the measured run.](figures/stitch55.svg)
 
-This is already in the centered interval. Our procedure nevertheless prepares the negative alternative. We are keeping the seven-mark rule on page 1095 for every lamp.
+This is already in the centered interval. Our procedure nevertheless prepares the negative alternative. We are keeping the seven-mark rule on [page 1095 (Chapter 53)](53-borrow.md) for every lamp.
 
 Double the single-room bill. Add 7n. The full price for this recipe is
 
@@ -85,6 +85,14 @@ Double the single-room bill. Add 7n. The full price for this recipe is
 Try sixteen places. We spend 496 at home and 844 away. Double the size. Which bill has grown faster?
 
 ![Direct and two-room arithmetic counts for five wheel sizes.](figures/marks55.svg)
+
+| Positions | Home | Away |
+| --- | --- | --- |
+| 16 | 496 | 844 |
+| 32 | 2,016 | 1,980 |
+| 64 | 8,128 | 4,540 |
+| 128 | 32,640 | 10,236 |
+| 1,024 | 2,096,128 | 109,564 |
 
 At thirty-two the saving is just thirty-six marks. At 1,024 the two-room method buys the entire answer for 109,564 marks. The direct opponent spends 2,096,128.
 
@@ -97,6 +105,16 @@ Once we are ahead at thirty-two we stay ahead at every larger size on our equipm
 The table gives milliseconds in one serial run of the two Python routines supplied with this chapter. Both rooms ran on the same thread. There was no benefit from parallel work.
 
 ![Median milliseconds, including both transformations of the inputs and signed reconstruction.](figures/time55.svg)
+
+| Positions | Home (ms) | Away (ms) |
+| --- | --- | --- |
+| 16 | 0.035 | 0.118 |
+| 32 | 0.125 | 0.256 |
+| 64 | 0.470 | 0.558 |
+| 128 | 1.826 | 1.269 |
+| 256 | 7.218 | 2.776 |
+| 512 | 30.063 | 5.853 |
+| 1,024 | 121.298 | 12.179 |
 
 At thirty-two the arithmetic marks chose the wrong winner. At sixty-four they were still wrong. By 128 the journey paid. On another machine, or with another implementation, the lead can change hands at a different size. At 1,024 it took about a tenth of the direct time.
 
@@ -114,7 +132,7 @@ Put a score of 123 at position zero on one wheel and 100 at zero on the other. L
 
 The first room reports eleven. The same report would have come from multiplying a single eleven by a single one. Every other report on the resulting wheels agrees as well.
 
-We can test the error without an expensive reference multiplication. Ask for the sum of the scores. The visitor charging one on page 1105 knows what it ought to be.
+We can test the error without an expensive reference multiplication. Ask for the sum of the scores. The visitor charging one on [page 1105 (Chapter 54)](54-wheel.md) knows what it ought to be.
 
 Would passing that one test settle the matter?
 

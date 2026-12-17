@@ -68,7 +68,7 @@ If x is zero then y² is zero, so y is zero too. Otherwise divide both coordinat
 
 At five both 2 and -2 work. Their lines share only the origin. This accounts for nine dots. There can be no third slope, since m² - 4 factors as (m - 2)(m + 2).
 
-At three the only squares are zero and one. There the origin stands alone. We met that lonely dot on page 1028. It kept us from buying a square of area 105.
+At three the only squares are zero and one. There the origin stands alone. We met that lonely dot on [page 1028 (Chapter 50)](50-grid.md). It kept us from buying a square of area 105.
 
 ## Which primes let the square fold?
 
@@ -206,7 +206,7 @@ Both are nonzero. Had we installed only a window that lights up when the discrim
 
 Dividing -4 by the nonzero square four recovers -1. At an odd prime the discriminant is a square precisely when our two slopes are available.
 
-Recall page 672. Invertible changes in the three slots multiply the discriminant by a nonzero square. A square stays a square. A nonsquare cannot become a square, since we could divide back.
+Recall [page 672 (Chapter 32)](32-polynomials.md). Invertible changes in the three slots multiply the discriminant by a nonzero square. A square stays a square. A nonsquare cannot become a square, since we could divide back.
 
 The sign that distinguished two real examples has given way to a question we can ask even where there is no ordering of the field.
 
@@ -336,7 +336,7 @@ What about our original question? The hypotenuse never went anywhere. Its ends s
 
 ### Notes and sources
 
-For the determinant pencil and its transformation law see pages 671-672 and reference 40 in Chapter 32. The inverse pairing on page 1072 proves Wilson's theorem for odd primes along the way. The rank calculations count bilinear products over the stated field. They give no estimate for the cost of implementing field arithmetic.
+For the determinant pencil and its transformation law see [pages 671-672 (Chapter 32)](32-polynomials.md) and reference 40 in Chapter 32. The inverse pairing on page 1072 proves Wilson's theorem for odd primes along the way. The rank calculations count bilinear products over the stated field. They give no estimate for the cost of implementing field arithmetic.
 
 The same four integer lamps have taken three payments, then two, then three again. The loss of a direction at two looks quite unlike its absence at three. At three the two roots are missing from our field. At two they have met.
 

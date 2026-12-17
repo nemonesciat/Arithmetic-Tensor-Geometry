@@ -24,7 +24,7 @@ Now compare two instructions. First read modulo two and then divide. Or first di
 
 In the first instruction the unit board and the empty board have already given the same answer. No operation on that one answer can tell us which board we used. The second instruction preserves the determinant.
 
-Go back to the two orders on page 878. There, reversing three wires gave opposite signs. Here two reversals gave equal signs. At the prime two these quite different ways of getting zero have become indistinguishable.
+Go back to the two orders on [page 878 (Chapter 42)](42-wires.md). There, reversing three wires gave opposite signs. Here two reversals gave equal signs. At the prime two these quite different ways of getting zero have become indistinguishable.
 
 ## How much belongs to the instrument?
 
@@ -72,7 +72,7 @@ That word some cannot be dropped. We could have a perfect instrument and be hold
 
 ## Did the ring cost us twelve?
 
-The six-chair ring on page 907 gave 12 times a product of five scores. Is twelve the content of the entire drawing?
+The six-chair ring on [page 907 (Chapter 43)](43-chairs.md) gave 12 times a product of five scores. Is twelve the content of the entire drawing?
 
 The calculation on that page had already put eleven of the sixteen scores equal to zero. Erase enough terms from a polynomial and the greatest common divisor of the coefficients can grow.
 
@@ -106,7 +106,7 @@ A seating fixed by this reflection would give equal addresses to the two ends of
 
 Every coefficient is even. The reading two on the previous board proves that no larger positive integer divides them all.
 
-On the five lamps the primitive ring therefore reads six times the score product. The factor three was real on that family. It was never a universal property of the instrument.
+On the corner and four neighbors of Chapter 43 the primitive ring therefore reads six times the score product. The factor three was real on that family. It was never a universal property of the instrument.
 
 ## When two boards agree at a prime
 
@@ -142,7 +142,7 @@ List the four columns of J in order 11, 12, 21, 22. Show that applying it twice 
 
 ### 5    The ring at a prime
 
-On the five unit lamps compare the full ring and primitive ring modulo two, three and five. At which of these primes does taking out the content restore a nonzero reading?
+Give the corner and four neighbors unit scores. Compare the full ring and primitive ring modulo two, three and five. At which of these primes does taking out the content restore a nonzero reading?
 
 ### 6    A more revealing pair
 
@@ -202,7 +202,7 @@ Now watch the determinant. It stays one even before we compare places. The same 
 
 ### Notes and sources
 
-The wire rule is on page 798. For the arithmetic of minors return to Chapters 23 and 24. The degree argument on page 947 is repeated univariate interpolation over a field. The proof of the ring content uses the indicated reflection and an integer evaluation. No classification of invariants over a finite field is assumed.
+The wire rule is on [page 798 (Chapter 38)](38-wires.md). For the arithmetic of minors return to Chapters 23 and 24. The degree argument on page 947 is repeated univariate interpolation over a field. The proof of the ring content uses the indicated reflection and an integer evaluation. No classification of invariants over a finite field is assumed.
 
-When we drew a wire on page 906, we never asked how long it was. In Volume I the very first bill for a wire depended on its length. How did the same word come to mean two such different things?
+When we drew a wire on [page 906 (Chapter 43)](43-chairs.md), we never asked how long it was. In Volume I the very first bill for a wire depended on its length. How did the same word come to mean two such different things?
 

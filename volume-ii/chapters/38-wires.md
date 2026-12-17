@@ -2,7 +2,7 @@
 
 ## Two zeros that mean different things
 
-Here are two four-switch tensors in the square arrangement of page 778. A blank square means zero. Each board gives the same answer to the opposite-pair test.
+Here are two four-switch tensors in the square arrangement of [page 778 (Chapter 37)](37-certificates.md). A blank square means zero. Each board gives the same answer to the opposite-pair test.
 
 ![A zero board and a diagonal board with scores one, one, one and minus one.](figures/twin38.svg)
 
@@ -40,9 +40,16 @@ There appear to be 16 × 16 choices. After we pick the first address, however, o
 
 ## Why a factor of two appears
 
-Take the five lamps from page 777. A wire contributes a minus sign exactly when the first copy supplies a 2 and the second a 1. Thus the number of minus signs is the number of twos in the first address, provided every wire survives.
+Take the pyramid from Chapter 37, page 777. A wire contributes a minus sign exactly when the first copy supplies a 2 and the second a 1. Thus the number of minus signs is the number of twos in the first address, provided every wire survives.
 
 ![Four nonzero ordered contributions from the five lamps add to six.](figures/signs38.svg)
+
+| Copies read in order | Wire signs | Contribution |
+| --- | --- | --- |
+| 1111, 2222 | + + + + | 2 |
+| 2222, 1111 | − − − − | 2 |
+| 1212, 2121 | + − + − | 1 |
+| 2121, 1212 | − + − + | 1 |
 
 The lamp at 1112 has no lit opposite. The remaining four choices contribute six. In Chapter 37 the pair sum H was three. We have counted each pair twice, once in each order.
 
@@ -118,6 +125,12 @@ To obtain any nonzero pairing on four digits we need two ones and two twos. Othe
 
 ![For 1122, 1212 and 1221 the last column B minus A agrees with C.](figures/agree38.svg)
 
+| Digits | A | B | C | B − A |
+| --- | --- | --- | --- | --- |
+| 1122 | 0 | 1 | 1 | 1 |
+| 1212 | 1 | 0 | −1 | −1 |
+| 1221 | −1 | −1 | 0 | 0 |
+
 > C(x) = B(x) − A(x).
 
 Substituting this identity in any slot replaces a drawing containing C by the difference of two drawings. All the other slots stay as they were. Repetition leaves at most sixteen words using only A and B.
@@ -136,6 +149,12 @@ Exchange the first two copies, moving both digits of each address together. A re
 
 ![The outer exchanges send A to minus A and B to B minus A. The middle exchange swaps A and B. Each reverses E.](figures/alternate38.svg)
 
+| Exchange | New A | New B | Effect on A B − B A |
+| --- | --- | --- | --- |
+| 1 and 2 | −A | B − A | Reverses sign |
+| 2 and 3 | B | A | Reverses sign |
+| 3 and 4 | −A | B − A | Reverses sign |
+
 For the first exchange the new expression is
 
 > −A(x)(B(y) − A(y)) + (B(x) − A(x))A(y).
@@ -149,6 +168,11 @@ Any rearrangement can be made by neighboring exchanges. E therefore behaves like
 Put the row addresses in the usual order 11, 12, 21, 22. Their first digits read 1122. Their second digits read 1212. Use the pairing table on page 805.
 
 ![For the ordered list the first digits give A zero and B one. The second give A one and B zero.](figures/order38.svg)
+
+| Pair list | Digits | A | B |
+| --- | --- | --- | --- |
+| First positions | 1122 | 0 | 1 |
+| Second positions | 1212 | 1 | 0 |
 
 We obtain E = 0 × 0 − 1 × 1 = −1. An even permutation still gives −1 and an odd permutation gives 1.
 
@@ -184,6 +208,12 @@ Summing over columns gives the determinant D of the flattened board. If we first
 
 ![Every ordering of the four rows contributes D after summing over the columns. All twenty-four give 24D.](figures/count38.svg)
 
+| Rows in order | Column orders | Signed sum |
+| --- | --- | --- |
+| 11, 12, 21, 22 | 24 | D |
+| 12, 11, 21, 22 | 24 | D |
+| All 24 orders | 24 each | 24D |
+
 All 24 row orders contribute equally. Thus J = 24D. Compare with page 808 and divide by two.
 
 > W(ABAB) − W(ABBA) = 12D.
@@ -192,11 +222,11 @@ For the signed diagonal board, D = −1 and W(ABBA) = 4. So W(ABAB) must be −8
 
 Even the divisibility has an explanation. On integer arrays the difference of the two sums is always divisible by twelve, however irregular the entries.
 
-## Return to the five lamps
+## Return to the pyramid
 
-On page 790 we left the capacity of our five-lamp example between 6 and 20/3. Every invariant we have just built survives each allowed move. Which lamp could disappear without disturbing those readings?
+On [page 790 (Chapter 37)](37-certificates.md) we left the capacity of our five-lamp example between 6 and 20/3. Every invariant we have just built survives each allowed move. Which lamp could disappear without disturbing those readings?
 
-Repeat only the first squeeze on page 789. The four diagonal scores are now √2, 1, 1, √2. Their squares alone add to 6. The extra score at 1112 is √2. This time leave the shear aside.
+Repeat only the first squeeze on [page 789 (Chapter 37)](37-certificates.md). The four diagonal scores are now √2, 1, 1, √2. Their squares alone add to 6. The extra score at 1112 is √2. This time leave the shear aside.
 
 Use factors s and 1/s on the second switch and the reciprocal factors 1/s and s on the fourth, with s positive.
 
@@ -250,9 +280,9 @@ An integer tensor gives W(ABBA) = 10. A calculation reports W(ABAB) = 28. Can bo
 
 For four copies and four slots there are sixteen digits to choose in a direct expansion. If the drawing is fixed, how many independent digit choices remain after every wire has been required to give a nonzero weight? Count before checking which tensor entries vanish.
 
-### 7    The five lamps again
+### 7    The pyramid again
 
-Use the original five scores on page 777. Calculate W(AAAA), W(ABBA) and W(ABAB) without listing the sixteen-digit choices. Which step lets you ignore the extra lamp?
+Use the pyramid scores on [page 777 (Chapter 37)](37-certificates.md). Calculate W(AAAA), W(ABBA) and W(ABAB) without listing the sixteen-digit choices. Which step lets you ignore the extra lamp?
 
 ### 8    Put in the opposite
 
@@ -286,7 +316,7 @@ The difference is 18. It cannot equal twelve times an integer. With D = 2 we wou
 
 There are eight wires. Pick a digit at each tail. Its head must then take the other digit. The wires have distinct endpoints, so there are 2^8 = 256 choices, down from 65,536. Zero entries may eliminate many more.
 
-### 7    The five lamps again
+### 7    The pyramid again
 
 The opposite sum is H = 3, so W(AAAA) = 36. Page 811 excludes the extra lamp from every surviving term. On the original diagonal, ad = 2 and bc = 1. The calculation on page 804 gives W(ABBA) = 2(4 + 1) = 10. Since D = 2, the other reading is W(ABAB) = 10 + 24 = 34.
 
@@ -302,7 +332,7 @@ Even a large collection of such readings can have a common blind spot. The last 
 
 ### Notes and sources
 
-For the four binary slots and their polynomial invariants see Luque and Thibon, reference 43 on page 796. The wire weights here are the entries of the alternating determinant form. Our factor of twelve uses the copy order, address order and arrow directions fixed in this chapter.
+For the four binary slots and their polynomial invariants see Luque and Thibon, reference 43 on [page 796 (Chapter 37)](37-certificates.md). The wire weights here are the entries of the alternating determinant form. Our factor of twelve uses the copy order, address order and arrow directions fixed in this chapter.
 
 We have constructed a family of invariants. We have not proved that every invariant polynomial can be expressed by such drawings. Nor does failure to find a nonzero reading at one degree establish collapse.
 

@@ -212,7 +212,7 @@ Full row rank persists along the path because the entries of the Jacobian are un
 
 Take an integer Jacobian J with rows (1, 1) and (1, 6). We need Jt to equal a demand b modulo 5. In ordinary integer arithmetic the determinant is 5. Where will the obstruction appear?
 
-Subtract row one from row two. Then subtract column one from column two. Keep track of the demand just as on page 506.
+Subtract row one from row two. Then subtract column one from column two. Keep track of the demand just as on [page 506 (Chapter 25)](25-smith.md).
 
 ![The second Smith step is five. The same row change exposes the difference between the demands.](figures/smith26.svg)
 

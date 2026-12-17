@@ -12,7 +12,7 @@ The third product now returns −3. Its destination Q receives a different contr
 
 The fifth product reads (a + b)h. Its value grew from 1 to 3. The two changes cancel in Q.
 
-On page 553 we found fourteen ways to change coefficients while keeping each individual contribution fixed. Here the products have to cooperate. How much freedom does that give us?
+On [page 553 (Chapter 27)](27-recipe.md) we found fourteen ways to change coefficients while keeping each individual contribution fixed. Here the products have to cooperate. How much freedom does that give us?
 
 ## Three places to choose a basis
 
@@ -160,7 +160,7 @@ A change of basis gives a true identity for the complete multiplication table. A
 
 ![Fourteen scaling directions and three groups of three basis directions fill a kernel of dimension twenty-three.](figures/count28.svg)
 
-We have exhibited fourteen independent scaling directions and nine more directions independent even after scalings are allowed. Their total is 23. Page 553 proved that the entire kernel has dimension 23.
+We have exhibited fourteen independent scaling directions and nine more directions independent even after scalings are allowed. Their total is 23. [Page 553 (Chapter 27)](27-recipe.md) proved that the entire kernel has dimension 23.
 
 Consequently every binary coefficient motion that leaves the answer unchanged to the next digit is a sum of these motions. With our corner convention its 23 bits are unique.
 
@@ -200,7 +200,7 @@ This carries Blue to Gold modulo 2m. It also gives us a way to carry along any f
 
 ## Carry a whole path across
 
-Recall the warning on page 555. We had found millions of next digits but had produced only one path known to continue forever. We can now settle the question for this recipe.
+Recall the warning on [page 555 (Chapter 27)](27-recipe.md). We had found millions of next digits but had produced only one path known to continue forever. We can now settle the question for this recipe.
 
 Start with the exact signed formula. Choose any successful lift modulo 4. Page 573 supplies changes taking the signed formula to that lift at this precision.
 
@@ -330,6 +330,6 @@ Which group of ranks belongs to each of the seven products? Which groups could n
 
 ### Notes and sources
 
-[27] V. Strassen, Gaussian Elimination Is Not Optimal. The proof uses the particular order of readings on page 354.
+[27] V. Strassen, Gaussian Elimination Is Not Optimal. The proof uses the particular order of readings on [page 354 (Chapter 17)](17-seven.md).
 
 [34] V. P. Burichenko, On symmetries of the Strassen algorithm. Compare symmetries that preserve the set of terms with the changes here, which may move the terms while preserving the full multiplication rule.

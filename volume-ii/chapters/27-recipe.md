@@ -30,7 +30,7 @@ A single input experiment with a = e = 1 and all other entries zero reads four a
 
 ## Read one product as a box
 
-Here is Strassen’s recipe from page 354 with every minus sign replaced by a plus sign. At our starting precision they have the same meaning. The last column lists all destinations of each product.
+Here is Strassen’s recipe from [page 354 (Chapter 17)](17-seven.md) with every minus sign replaced by a plus sign. At our starting precision they have the same meaning. The last column lists all destinations of each product.
 
 ![The seven products reduced modulo two, with the affected output positions.](figures/recipe27.svg)
 
@@ -48,7 +48,7 @@ Keep product 2 in view. Add 2a to its left reading. Its other two lists still se
 
 ![The change creates two marked positions, aeR and aeS, on different boards.](figures/pair27.svg)
 
-Divide the change by 2 and read it modulo 2. We get a 1 at each marked address. Call this a move. A move is one column of the Jacobian described on page 538.
+Divide the change by 2 and read it modulo 2. We get a 1 at each marked address. Call this a move. A move is one column of the Jacobian described on [page 538 (Chapter 26)](26-lifting.md).
 
 If we make several changes at once, terms involving two new digits carry a factor 4. They disappear modulo 4. The moves therefore add independently at this precision.
 
@@ -138,6 +138,14 @@ The first three rounds use only moves with two marks. Start with home. Each roun
 
 ![The first three rounds grow the list from one address to ten.](figures/start27.svg)
 
+| Round 1 | Round 2 | Round 3 |
+| --- | --- | --- |
+| 13 aeS | 29 aeQ | 15 ceR |
+|  | 61 afS | 24 deS |
+|  | 65 ceS | 31 afQ |
+|  |  | 36 ahS |
+|  |  | 63 cfS |
+
 Look now at move 12. It changes the destination S in product 1. The two unchanged readings are a + d and e + h. Its four marks are
 
 > aeS,       ahS,       deS,       dhS.
@@ -146,13 +154,24 @@ The first three have appeared. The fourth has not. By page 547 the move reaches 
 
 Notice how little of the large Jacobian we have had to hold in mind. For this step we needed one row of the recipe and three entries of our list.
 
-The next two pages give the entire construction. Each entry pairs a move number with the one new address it reaches. A reader can check any entry without repeating the search that found it.
+These three pages give the entire construction. Each entry pairs a move number with the one new address it reaches. A reader can check any entry without repeating the search that found it.
 
 ## From ten addresses to thirty
 
 Read each column downwards. Complete the entire fourth round before using its results in the fifth.
 
 ![Round four adds seven addresses, round five adds five, and round six adds eight.](figures/middle27.svg)
+
+| Round 4 | Round 5 | Round 6 |
+| --- | --- | --- |
+| 12 dhS | 41 deP | 1 aeP |
+| 16 deR | 46 dgR | 4 dhP |
+| 25 ahQ | 49 ahP | 21 ceP |
+| 48 dgS | 59 bhQ | 33 afP |
+| 60 bhS | 84 bgS | 40 dgP |
+| 64 dfS |  | 50 bhP |
+| 68 chS |  | 73 agP |
+|  |  | 77 beP |
 
 For instance, move 84 acts on S in product 7. Its four marks are bgS, bhS, dgS and dhS. The last three arrived together in round four. That leaves bgS for round five.
 
@@ -167,6 +186,21 @@ Starting with home, the first three rounds gave 1 + 1 + 3 + 5 = 10 addresses. Th
 Three rounds remain. The same rule applies. All the helpers for each column are already present before that column starts.
 
 ![The last three rounds add ten, twelve and ten addresses.](figures/end27.svg)
+
+| Round 7 | Round 8 | Round 9 |
+| --- | --- | --- |
+| 2 beS | 10 ahR | 18 cgR |
+| 3 chP | 11 deQ | 19 cfR |
+| 6 agS | 14 beR | 23 ceQ |
+| 7 dfP | 20 chR | 26 bfQ |
+| 37 agR | 28 dfQ | 27 cfQ |
+| 44 dhR | 30 agQ | 34 afR |
+| 52 dhQ | 43 dfR | 38 bgR |
+| 53 beQ | 51 chQ | 47 dgQ |
+| 69 cfP | 62 bfS | 54 bgQ |
+| 74 bgP | 66 cgS | 58 bhR |
+|  | 75 cgP |  |
+|  | 79 bfP |  |
 
 Try the last entry of round nine. Move 58 is the tenth position of product 5, so it changes the destination R. The two readings a + b and h give ahR and bhR. Move 10 supplied ahR in round eight.
 
@@ -198,6 +232,8 @@ There are 62 usable addresses. Prescribe any bits at the 61 addresses away from 
 
 ![Each nonhome address has a separate pair with home. Its own coordinate distinguishes it from every other pair.](figures/basis27.svg)
 
+Our count depends on every entry in the nine rounds. The program check.py verifies the 61 moves, round by round, starting at aeR. That gives 62 addresses including home.
+
 The 61 home pairs are independent. To see this, look at a nonhome address. Exactly one pair contains it. If a sum of pairs vanishes, the coefficient of that particular pair must vanish too. Repeat for all 61.
 
 The pairs also span the entire image by page 551. Thus the binary Jacobian has rank 61.
@@ -210,7 +246,7 @@ This fraction describes the space of all demands. Errors produced by changing a 
 
 ## Twenty-three free digits
 
-Our Jacobian has 84 columns and rank 61. The kernel therefore has dimension 23. For every attainable demand the solutions form a translated copy of this kernel, just as on page 529.
+Our Jacobian has 84 columns and rank 61. The kernel therefore has dimension 23. For every attainable demand the solutions form a translated copy of this kernel, just as on [page 529 (Chapter 26)](26-lifting.md).
 
 > 2^(23) = 8,388,608.
 
@@ -240,7 +276,7 @@ We have the luxury of knowing the signed formula already. Its signs will give on
 
 ## Six moves repair twelve errors
 
-To turn 1 into −1 modulo 4, add 2. Find every negative coefficient in the three lists of the original recipe on page 354.
+To turn 1 into −1 modulo 4, add 2. Find every negative coefficient in the three lists of the original recipe on [page 354 (Chapter 17)](17-seven.md).
 
 ![Six sign changes in the left, right and output lists. Each row shows the two addresses toggled by the move.](figures/signs27.svg)
 
@@ -340,6 +376,6 @@ We have seen how to count motions that work for one digit. Which motions arise f
 
 ### Notes and sources
 
-[27] V. Strassen, Gaussian Elimination Is Not Optimal. We use the ordering of the seven products on page 354.
+[27] V. Strassen, Gaussian Elimination Is Not Optimal. We use the ordering of the seven products on [page 354 (Chapter 17)](17-seven.md).
 
 [33] Charlotte Vermeylen, Tensor Methods: Fast Matrix Multiplication and Rank Adaptation, p. 80. Compare the Jacobian rank discussion there with the direct binary construction in this chapter.

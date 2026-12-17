@@ -2,7 +2,7 @@
 
 ## Move one lamp
 
-Take the two boards of page 1073. On the second board cover the minus one. Put a sliding dial in its place. Allow its reading c to run from minus one to plus one.
+Take the two boards of [page 1073 (Chapter 52)](52-hypotenuse.md). On the second board cover the minus one. Put a sliding dial in its place. Allow its reading c to run from minus one to plus one.
 
 ![The identity stays fixed while the upper right corner of the second slice changes.](figures/dial56.svg)
 
@@ -82,7 +82,7 @@ The moving board at zero has rows (x, 0) and (y, x). It vanishes only for the ze
 
 ![Two different first-input kernels would both have to fit on the single vertical line.](figures/line56.svg)
 
-The two first-input forms of a successful recipe would be independent. Otherwise some nonzero pair would silence both. Each of their distinct kernels must supply a singular mixture by page 1082. We have only one.
+The two first-input forms of a successful recipe would be independent. Otherwise some nonzero pair would silence both. Each of their distinct kernels must supply a singular mixture by [page 1082 (Chapter 52)](52-hypotenuse.md). We have only one.
 
 Thus the exact rank at the meeting is three. The answer about the slope was exact too. Where did the argument with two payments spend something it was no longer entitled to spend?
 
@@ -236,6 +236,6 @@ Take h = 5. The two real visitors stand ten units apart. At five they occupy the
 
 ### Notes and sources
 
-For the earlier approach to W see pages 623-627. The meeting here gives a real border rank of two. A smaller limit rank is excluded because the two independent slices of W give a nonzero flattening minor, while every such minor vanishes on every rank-one tensor and its limits. The error estimate on page 1144 assumes bounded additive errors in the two products alone.
+For the earlier approach to W see [pages 623-627 (Chapter 30)](30-boundary.md). The meeting here gives a real border rank of two. A smaller limit rank is excluded because the two independent slices of W give a nonzero flattening minor, while every such minor vanishes on every rank-one tensor and its limits. The error estimate on page 1144 assumes bounded additive errors in the two products alone.
 
 Go to the next arithmetic board, modulo twenty-five. The visitors occupy different places again. Does that give us permission to divide by their separation?

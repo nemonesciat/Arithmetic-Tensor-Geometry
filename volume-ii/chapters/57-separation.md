@@ -22,7 +22,7 @@ Cancel a factor of five in that divisibility statement. We need 2d divisible by 
 
 We can read this in the Smith coordinates of Chapter 26. Adding and subtracting are reversible together here. Halve both results. The table is now diagonal with entries one and five. The first channel passes both digits. The second passes only one.
 
-All five possibilities occur. Multiply (1, 0) by (s, t) in the rule on page 1138.
+All five possibilities occur. Multiply (1, 0) by (s, t) in the rule on [page 1138 (Chapter 56)](56-meeting.md).
 
 The failure belongs to these two reports. Before declaring two products impossible we have to consider every other pair of instructions someone might invent.
 
@@ -34,9 +34,9 @@ Suppose a recipe at twenty-five uses two products of linear forms and distribute
 
 Take any inputs downstairs. Choose representatives upstairs. The recipe works upstairs by assumption. Since addition and multiplication commute with reduction, its reduced version gives the right answer downstairs.
 
-But the dial c = 25 becomes zero there. We would have computed (xa, xb + ya) with two products over the field at five. The kernel argument on page 1141 forbids it.
+But the dial c = 25 becomes zero there. We would have computed (xa, xb + ya) with two products over the field at five. The kernel argument on [page 1141 (Chapter 56)](56-meeting.md) forbids it.
 
-Three products suffice by the last solution on page 1149. The price at twenty-five is exactly three. We did not have to try one alternative recipe.
+Three products suffice by the last solution on [page 1149 (Chapter 56)](56-meeting.md). The price at twenty-five is exactly three. We did not have to try one alternative recipe.
 
 ## Pay with a digit instead
 
@@ -104,7 +104,7 @@ Divide by p^k and ask only for the next digit modulo p. The last term has disapp
 
 At seven we have D = 2 and 2m leaves four at five. We need j = 2. The new root is 57. Check that 1 + 57² is 26 times 125.
 
-On page 520 we found a derivative without a limit. Now the coefficient that measures the slope of our real curve is choosing the next arithmetic digit. This time a successful lift will buy us a multiplication.
+On [page 520 (Chapter 26)](26-lifting.md) we found a derivative without a limit. Now the coefficient that measures the slope of our real curve is choosing the next arithmetic digit. This time a successful lift will buy us a multiplication.
 
 ## One root, five roots, no roots
 
@@ -162,7 +162,7 @@ Take least nonnegative representatives from the board of five to the board of tw
 
 ### 4    An inverse at twenty-five
 
-Use the two roots of minus one on page 1158 to give both multipliers needed for reconstruction. Test the recipe on the two input pairs of page 1075.
+Use the two roots of minus one on page 1158 to give both multipliers needed for reconstruction. Test the recipe on the two input pairs of [page 1075 (Chapter 52)](52-hypotenuse.md).
 
 ## Workshop    /    The fate of a root
 
@@ -212,7 +212,7 @@ The square is divisible by 125 exactly when the entry is divisible by twenty-fiv
 
 ### 7    Why did we exclude two?
 
-Reduce any proposed two-product rule modulo two. We get the repeated direction on page 1082. The lower bound there still applies. Buy xa, yb and (x + y)(a + b). Add the first two for s. Subtract both from the last for t.
+Reduce any proposed two-product rule modulo two. We get the repeated direction on [page 1082 (Chapter 52)](52-hypotenuse.md). The lower bound there still applies. Buy xa, yb and (x + y)(a + b). Add the first two for s. Subtract both from the last for t.
 
 ### 8    Beyond the examples
 
@@ -222,12 +222,12 @@ Expand each power of m + jp^k. After subtracting the old value, terms containing
 
 Ask the visitors at 5 and -5 to report on a single light at position one. Their answers differ by ten. They certainly disagree. Yet on page 1153 a whole family of five slopes passed between them unseen.
 
-Put the square of page 1066 on the table once more. At five its sides fell together. At twenty-five the old square opened. We found another tilt that closed it, then another at 125. Each time we carried the previous drawing with us in the lower digits.
+Put the square of [page 1066 (Chapter 52)](52-hypotenuse.md) on the table once more. At five its sides fell together. At twenty-five the old square opened. We found another tilt that closed it, then another at 125. Each time we carried the previous drawing with us in the lower digits.
 
 Now put our two drawings side by side. The slopes 5 and -5 agree at the very first digit. The slopes 7 and -7 already disagree there. At twenty-five the first pair loses a digit of the answer. The second pair loses nothing.
 
 ### Notes and sources
 
-For Hensel's lemma return to page 523 and references 31 and 32 on page 538. There we asked whether an entire tensor recipe would lift. On page 1162 we lift a single root that supplies the recipe. The two larger-room products on page 1155 use different operations.
+For Hensel's lemma return to [page 523 (Chapter 26)](26-lifting.md) and references 31 and 32 on [page 538 (Chapter 26)](26-lifting.md). There we asked whether an entire tensor recipe would lift. On page 1162 we lift a single root that supplies the recipe. The two larger-room products on page 1155 use different operations.
 
 We spent much of this book asking what one measurement misses. Then we learned to take a second measurement. The last thing we had to measure was how far apart the measurements themselves were.

@@ -1,6 +1,6 @@
 # What Survives Transformation? · Volume II
 
-*The Arithmetic of Tensors* · Reader draft 0.57a
+*The Arithmetic of Tensors* · Reader draft 0.57b
 
 [Read Volume II](Volume-II.pdf) · [Reading routes](../prerequisites.md#volume-ii) · [Glossary](../reference.md#volume-ii) · [Part guides](../part-guides.md#volume-ii) · [Teaching plan](../COURSE.md#volume-ii) · [Curriculum](../CURRICULUM.md#volume-ii)
 
@@ -90,6 +90,8 @@ Use [requirements.txt](../requirements.txt) in the repository root and the fonts
 python build.py
 python check.py
 ```
+
+The [notation guide](../reference.md#letters-by-chapter) includes both five-lamp examples. The Markdown chapters supply text copies of the move, alternation, candidate and timing tables. The checks compare those copies with the figures.
 
 Run `python borrow.py` separately to repeat the timing experiment on page 1127. It uses the standard library and prints the median of eleven calls per method. The chapter timings are observations from one run. The crossover depends on the machine and implementation.
 

@@ -2,13 +2,13 @@
 
 ## A lamp at either end
 
-Put a lamp of score one at 111 and another at 222. Leave the other six places dark. Join two copies as we did on page 799.
+Put a lamp of score one at 111 and another at 222. Leave the other six places dark. Join two copies as we did on [page 799 (Chapter 38)](38-wires.md).
 
 ![The only two choices of opposite addresses. All three arrows point from the first copy to the second.](figures/ends42.svg)
 
 Read the top drawing. Every wire sees a 1 followed by a 2. We collect three plus signs. Read the bottom drawing. All three signs change. Our two lamps have earned us a total of zero.
 
-Try the test on page 866. At every switch the two slices are perpendicular unit arrows. The board is already shortest. Its capacity is two. How did a perfectly balanced board manage to give us nothing?
+Try the test on [page 866 (Chapter 41)](41-survival.md). At every switch the two slices are perpendicular unit arrows. The board is already shortest. Its capacity is two. How did a perfectly balanced board manage to give us nothing?
 
 On two copies, exchanging the lamps reversed three signs. Give yourself four copies. Can you arrange the wires so that the two orders help each other?
 

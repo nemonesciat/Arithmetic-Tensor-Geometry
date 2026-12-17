@@ -74,7 +74,7 @@ Will eighteen additions suffice under our counting rule? Only four dots pass tha
 
 Replace the cost of a particular recipe by the least cost anywhere in its orbit. This new number is invariant. Starting from another dot in the same orbit leaves exactly the same set of candidates.
 
-The minimum here is 18 by page 601. Finding it took work. Knowing that a measurement is invariant tells us where its answer applies. It makes no promise about the effort needed to obtain it.
+The minimum here is 18 by [page 601 (Chapter 29)](29-orbits.md). Finding it took work. Knowing that a measurement is invariant tells us where its answer applies. It makes no promise about the effort needed to obtain it.
 
 ## A shear with a vanishing tilt
 

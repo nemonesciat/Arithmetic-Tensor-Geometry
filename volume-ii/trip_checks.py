@@ -27,6 +27,16 @@ a=[1,2,0,0,0,0,0,-1]
 b=[2,-1,1,0,0,0,0,0]
 c=[3,2,-1,2,0,0,0,-2]
 assert direct(a,b)==c
+from pathlib import Path
+wheel_text = (Path(__file__).parent / 'chapters/54-wheel.md').read_text('utf8')
+products = list(map(int, tab('bill54')[-1][1:]))
+assert products == [x*y % 17 for x,y in zip(read(a,2,17),read(b,2,17))]
+total = sum(products)
+assert f'The products add to {total}.' in wheel_text
+inverse = pow(len(products), -1, 17)
+q, remainder = divmod(total * inverse, 17)
+assert remainder == c[0]
+assert f'{total} × {inverse} = {total*inverse} = {q} × 17 + {remainder}.' in wheel_text
 assert [[int(t) for t in r[1:]] for r in tab('bill54')[1:]]==[read(v,2,17) for v in [a,b,c]]
 for p,w in [(17,2),(97,33)]:
     assert pow(w,4,p)==p-1

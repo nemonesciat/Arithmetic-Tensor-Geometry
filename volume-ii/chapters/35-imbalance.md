@@ -30,7 +30,7 @@ For the columns the overlap is 1 + 2 − 2 − 1 = 0. We have now collected enou
 
 ## Give the two slopes one reading
 
-Write a and c for the two weights at a switch and b for the overlap. The two probes on page 732 gave slopes 2(a − c) and 4b. Take half the ordinary length of that pair of slopes. Call the result g, the gap.
+Write a and c for the two weights at a switch and b for the overlap. The two probes on [page 732 (interlude after Chapter 34)](34b-motion.md) gave slopes 2(a − c) and 4b. Take half the ordinary length of that pair of slopes. Call the result g, the gap.
 
 > g² = (a − c)² + 4b² = S² − 4 det G.
 
@@ -40,7 +40,7 @@ Here G is the Gram matrix, with trace S = a + c and determinant ac − b². Ever
 
 The first switch wins the contest of slopes. Its gap is 12. The other two give 6 and 4. A turn can trade a difference of weights for an overlap while leaving g unchanged.
 
-There is a simpler way to see what g measures. Turn until the slices are perpendicular, as on page 693. The overlap now vanishes. The gap is exactly the difference between the heavier and lighter weights in those axes.
+There is a simpler way to see what g measures. Turn until the slices are perpendicular, as on [page 693 (Chapter 33)](33-balance.md). The overlap now vanishes. The gap is exactly the difference between the heavier and lighter weights in those axes.
 
 ## From a slope to a saving
 
@@ -80,7 +80,7 @@ Each board weighs 26. The overlap between boards is −4 + 9 − 13 = −8, givi
 
 ### A useful check on the scale
 
-Restore the common factor to the total. The squared length is 52/(2√13) = 2√13, just as predicted. The first switch has no saving left at this instant. We saw on page 711 how easily another adjustment can change that verdict.
+Restore the common factor to the total. The squared length is 52/(2√13) = 2√13, just as predicted. The first switch has no saving left at this instant. We saw on [page 711 (Chapter 34)](34-scaling.md) how easily another adjustment can change that verdict.
 
 ## A fraction with no units
 
@@ -132,17 +132,17 @@ Suppose B is positive. Every reading is at least B. The previous estimate says t
 
 ![Absolute gaps vanish in both cases. Relative gaps must vanish when the squared length has a positive limit.](figures/fork35.svg)
 
-If B is zero, every gap tends to zero because g is at most S. The shares can still keep moving, as on page 718. If B is positive, the absolute gaps also tend to zero because g is at most R times the initial squared length.
+If B is zero, every gap tends to zero because g is at most S. The shares can still keep moving, as on [page 718 (Chapter 34)](34-scaling.md). If B is positive, the absolute gaps also tend to zero because g is at most R times the initial squared length.
 
-The eight entries stay bounded. Choose a convergent subsequence as on page 707. Every gap is a continuous function of the entries. Its limit is zero, so the limiting array is balanced and has squared length B.
+The eight entries stay bounded. Choose a convergent subsequence as on [page 707 (Chapter 33)](33-balance.md). Every gap is a continuous function of the entries. Its limit is zero, so the limiting array is balanced and has squared length B.
 
 We have found a balanced limit along a subsequence. We have yet to identify its reading. Could a different strategy finish lower?
 
 ## When the area bound is exact
 
-On page 679 we proved 4|Δ| ≤ S². To identify B we will show that every balanced real two by two by two array gives equality. This is where the size of our boards matters.
+On [page 679 (Chapter 32)](32-polynomials.md) we proved 4|Δ| ≤ S². To identify B we will show that every balanced real two by two by two array gives equality. This is where the size of our boards matters.
 
-Take a balanced array. By the turn on page 678 we can arrange that the coefficient of xy in det(xU + yV) vanishes. Keep those two slices. Now turn rows and columns to make U diagonal, allowing signed entries.
+Take a balanced array. By the turn on [page 678 (Chapter 32)](32-polynomials.md) we can arrange that the coefficient of xy in det(xU + yV) vanishes. Keep those two slices. Now turn rows and columns to make U diagonal, allowing signed entries.
 
 ![A diagonal first board U and a general second board V. The letters here denote individual entries.](figures/diagonal35.svg)
 
@@ -200,7 +200,7 @@ On page 743 the column weights in the displayed units are 8 and 44. Find the lea
 
 ### 4    A different run of W
 
-On W, start with equal weights. Break the first tie in favor of the first switch. After that adjustment the ledger reads (2, 1, 1). Which switches can the greedy rule choose next? With the stated tie rule, which one follows? Compare the next two rows with page 712.
+On W, start with equal weights. Break the first tie in favor of the first switch. After that adjustment the ledger reads (2, 1, 1). Which switches can the greedy rule choose next? With the stated tie rule, which one follows? Compare the next two rows with [page 712 (Chapter 34)](34-scaling.md).
 
 ## Workshop    /    What can be promised?
 
@@ -210,7 +210,7 @@ Start at squared length 100. Every time the largest relative gap is at least 1/2
 
 ### 6    The missing slice
 
-Start with a single unit lamp at 111. Apply our rule five times. What are S, the largest absolute gap and the largest relative gap? Compare with the different squeeze on page 723.
+Start with a single unit lamp at 111. Apply our rule five times. What are S, the largest absolute gap and the largest relative gap? Compare with the different squeeze on [page 723 (Chapter 34)](34-scaling.md).
 
 ### 7    The sign of the discriminant
 
@@ -248,7 +248,7 @@ Each large correction leaves a factor at most 7/8. The intervening steps cannot 
 
 ### 6    The missing slice
 
-Every switch has a single occupied slice. Each step halves S. After five steps S and every absolute gap equal 1/32. Each relative gap is still one. On page 723 we halved the entry itself, so each step quartered the squared length.
+Every switch has a single occupied slice. Each step halves S. After five steps S and every absolute gap equal 1/32. Each relative gap is still one. On [page 723 (Chapter 34)](34-scaling.md) we halved the entry itself, so each step quartered the squared length.
 
 ### 7    The sign of the discriminant
 
@@ -278,7 +278,7 @@ If B is a constant times a power of the absolute discriminant, this test forces 
 
 ## Three views of the same number
 
-Return to the four lamps on page 702. At each switch the two slices are perpendicular and weigh 17 and 2. All three Gram determinants therefore equal 34. Yet the absolute discriminant is 16.
+Return to the four lamps on [page 702 (Chapter 33)](33-balance.md). At each switch the two slices are perpendicular and weigh 17 and 2. All three Gram determinants therefore equal 34. Yet the absolute discriminant is 16.
 
 The squeeze in all three slots changes the four scores to √2 apiece. Each slice now weighs 4. Each Gram determinant has fallen to 16. The discriminant has stayed fixed throughout.
 
@@ -292,7 +292,7 @@ The starting array already had three equal Gram determinants. What balance adds 
 
 ### Notes and sources
 
-For alternating minimization see reference 41 on page 685. For minimum vectors see reference 42 on page 707. We use the real determinant-one action and the discriminant convention of Chapter 32.
+For alternating minimization see reference 41 on [page 685 (Chapter 32)](32-polynomials.md). For minimum vectors see reference 42 on [page 707 (Chapter 33)](33-balance.md). We use the real determinant-one action and the discriminant convention of Chapter 32.
 
 The one-switch estimate uses two slices. The equality proof on pages 748 and 749 also needs two by two boards.
 

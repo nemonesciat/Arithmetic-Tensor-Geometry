@@ -39,7 +39,7 @@ Use the [chapter table](volume-ii/README.md) for opening pages and workshops. Al
 | 46–47 | 11, 15–16, 31 through page 653 | Price shared labels and sums, then apply the two-error bound |
 | 48–51 | 6, 23–24, 32, 45, 47 | Recover the squared length, use projection, then test integer boards and cubes |
 | 52 | 18, 23, 50–51 for the motivating examples | Decide when a right angle collapses modulo a prime |
-| 53–55 | 1, 18, 52, polynomial multiplication | Recover signed coefficients, invert a wheel of roots and compare costs |
+| 53–55 | 1, 18, 52, polynomial multiplication and the mixer in 48 for Chapter 54 | Recover signed coefficients, invert a wheel of roots and compare costs |
 | 56–57 | 23, 25–26, 30, 52–54 | Follow colliding roots from a real limit to lost digits |
 
 ### Short routes

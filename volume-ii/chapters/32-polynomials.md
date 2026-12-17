@@ -8,7 +8,7 @@ Press the sides of a unit square inward until its width is half what it was. Thi
 
 Halve the width again. The height doubles again. If we wanted to hide the frame inside a small box, the second squeeze has made our problem worse.
 
-On page 628 we could shrink every entry of any tensor simply by multiplying one whole slot by a small positive number. Now require each change of coordinates to have determinant one. A squeeze in one direction must be paid for somewhere else.
+On [page 628 (Chapter 30)](30-boundary.md) we could shrink every entry of any tensor simply by multiplying one whole slot by a small positive number. Now require each change of coordinates to have determinant one. A squeeze in one direction must be paid for somewhere else.
 
 Can a tensor still disappear? The drawing suggests a reason for saying no. The three lamps of Chapter 30 will give a reason for saying yes. We need a way to decide which answer belongs to which tensor.
 
@@ -20,7 +20,7 @@ These matrices form the special linear group, written SL(2, R). Here R stands fo
 
 ![Three separate coordinate planes undergo a shear, a reciprocal stretch and a quarter turn. Each image encloses unit area.](figures/moves32.svg)
 
-A triple g = (A, B, C) sends a pure term xyz to the term with lists Ax, By and Cz. Extend by addition as on page 622. Write gT for the result on an array T.
+A triple g = (A, B, C) sends a pure term xyz to the term with lists Ax, By and Cz. Extend by addition as on [page 622 (Chapter 30)](30-boundary.md). Write gT for the result on an array T.
 
 We impose the area condition on each of the three planes. The drawing of eight entries as corners of a cube is an address system. Its apparent volume on the page has no role in the rule.
 
@@ -106,7 +106,7 @@ These observations use division by two. In characteristic two this particular pr
 
 ## Three determinants, each twice
 
-On page 626 the first two moves multiplied the mixture determinant by det A and det B. The third move replaced the weight column z by the transpose of C applied to z.
+On [page 626 (Chapter 30)](30-boundary.md) the first two moves multiplied the mixture determinant by det A and det B. The third move replaced the weight column z by the transpose of C applied to z.
 
 ![The two board moves scale the quadratic. The third substitutes two new variables. Both effects reach the discriminant with exponent two.](figures/law32.svg)
 
@@ -124,13 +124,13 @@ Chapter 30 took D arbitrarily close to W. The construction is still correct. Wha
 
 ## The bill for approaching W
 
-On page 623 we used p = e + tf and q = e − tf. The second and third matrices both had columns p and q. Each determinant was −2t.
+On [page 623 (Chapter 30)](30-boundary.md) we used p = e + tf and q = e − tf. The second and third matrices both had columns p and q. Each determinant was −2t.
 
 The first matrix had columns p/(2t) and −q/(2t). Its determinant was (−2t) times the two column multipliers, giving 1/(2t).
 
 ![Three positive settings show the product of the three determinants and its square. The square equals the discriminant at every setting.](figures/bill32.svg)
 
-The product of the three determinants is 2t. Its square is 4t². Starting at D with reading one, our transformation law predicts exactly the value 4t² computed from the endpoint family on page 627.
+The product of the three determinants is 2t. Its square is 4t². Starting at D with reading one, our transformation law predicts exactly the value 4t² computed from the endpoint family on [page 627 (Chapter 30)](30-boundary.md).
 
 At t = 1/2 even the two descriptions of the cost deserve a second look. The product is one, yet the individual determinants are 1, −1 and −1. Our particular triple fails the rule in two slots. Equality of one reading alone does not certify that a proposed triple is allowed.
 

@@ -2,7 +2,7 @@
 
 ## The lamp that reads three, again
 
-A lamp ought to read zero. It reads three. The inspector with a ruler allows one unit of error. The inspector with a grid accepts any multiple of four. On page 315 we persuaded them to share the discrepancy.
+A lamp ought to read zero. It reads three. The inspector with a ruler allows one unit of error. The inspector with a grid accepts any multiple of four. On [page 315 (Chapter 15)](15-split.md) we persuaded them to share the discrepancy.
 
 > 3 = 4 + (-1).
 
@@ -62,9 +62,9 @@ At ten copies we get 1/32. Suppose instead we allow sixteen such mistakes at dis
 
 ## The estimate from the manuscript
 
-Fix a finite set S of at least two distinct planar sites. Put R equal to its diameter and Δ equal to half the perimeter of its hull, with the segment convention on page 963. Take a product Y of shared labels in the standard bases. Let D count every entry of Y, zeros included.
+Fix a finite set S of at least two distinct planar sites. Put R equal to its diameter and Δ equal to half the perimeter of its hull, with the segment convention on [page 963 (Chapter 46)](46-travel.md). Take a product Y of shared labels in the standard bases. Let D count every entry of Y, zeros included.
 
-Use the supremum P of the complex measurements on page 964. Page 972 compares them with Chapter 31. For a split as on pages 974-975 put
+Use the supremum P of the complex measurements on [page 964 (Chapter 46)](46-travel.md). [Page 972 (Chapter 46)](46-travel.md) compares them with Chapter 31. For a split as on pages 974-975 put
 
 > r = ‖L‖ / ‖Y‖,       α = log(1 + 3r),
 
@@ -112,7 +112,7 @@ We needed no monotonicity in n. An occasional bad stage is allowed early. Infini
 
 ## Return the bill to an actual wire supply
 
-Suppose the output at stage n is the sum of m local restrictions of wire products at our sites. Write B for the largest weighted wire length among those input products. From page 965,
+Suppose the output at stage n is the sum of m local restrictions of wire products at our sites. Write B for the largest weighted wire length among those input products. From [page 965 (Chapter 46)](46-travel.md),
 
 > B/n ≥ P(Z)/n - Δ log(m)/n.
 
@@ -246,6 +246,6 @@ Keep the sixteen separate mistakes of page 976. The grid inspector sees exactly 
 
 [3] OpenAI, Arithmetic tensor geometry, 11 December 2026. The theorem entitled Planar spectral functionals and the two-error bound and the corollary Lower bound per copy are the sources for pages 977-980. We stated the estimate and proved the deduction from it. The stability estimate itself is not proved here.
 
-For the earlier grid model see page 317. There we could choose centers entry by entry. Here the proposed output must have a common construction by local maps. The example on page 981 supplies one. The estimate applies to every admissible split, including ones we do not know how to find.
+For the earlier grid model see [page 317 (Chapter 15)](15-split.md). There we could choose centers entry by entry. Here the proposed output must have a common construction by local maps. The example on page 981 supplies one. The estimate applies to every admissible split, including ones we do not know how to find.
 
 Give two lamps scores of three and four. The three rulers on page 983 will disagree. Can we decide between them without measuring a diagonal?

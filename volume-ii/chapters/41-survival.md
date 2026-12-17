@@ -120,7 +120,7 @@ We are assuming positive capacity, so L has at least one light. We have made no 
 
 Try an allowed move h on L. If it lowered the squared length, it would do the same job well enough on a late member of our sequence to beat the infimum. Thus L is already as short as it can be under real moves.
 
-On page 842 we drew a shortest line to a hull of addresses. Here we have drawn one to the closure of a collection of boards. Can we still use the argument that gave us a perpendicular? Two boards on the journey need not have a reachable midpoint. Which straight lines can we actually walk?
+On [page 842 (Chapter 40)](40-speed.md) we drew a shortest line to a hull of addresses. Here we have drawn one to the closure of a collection of boards. Can we still use the argument that gave us a perpendicular? Two boards on the journey need not have a reachable midpoint. Which straight lines can we actually walk?
 
 ## Listen to two slices
 
@@ -128,7 +128,7 @@ Choose a slot of L and lay its slices out as rows. Call two of them U and V. Add
 
 > 2t(U · V) + t²‖V‖².
 
-Here we do have a whole straight line of boards. Its nearest point occurs at t = 0. Either sign of a nonzero dot product would let us shorten L by choosing a small t of the opposite sign. Thus U and V are perpendicular. The change is exactly the square of the step. What if we could move only forwards? Keep that question for page 1010.
+Here we do have a whole straight line of boards. Its nearest point occurs at t = 0. Either sign of a nonzero dot product would let us shorten L by choosing a small t of the opposite sign. Thus U and V are perpendicular. The change is exactly the square of the step. What if we could move only forwards? Keep that question for [page 1010 (Chapter 49)](49-foot.md).
 
 Next multiply U by exp(t) and V by exp(-t). At zero the slope of the squared length is
 

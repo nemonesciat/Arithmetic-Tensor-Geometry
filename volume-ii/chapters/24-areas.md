@@ -68,7 +68,7 @@ Let U be the four-by-two board of its sides. To find the new shadow in rows 1 an
 
 ![Each intermediate pair supplies one product in the new area.](figures/routes24.svg)
 
-Page 468 lets us choose two intermediate positions at a time. Each choice supplies a minor from the selected rows of A times the corresponding shadow of U.
+[Page 468 (Chapter 23)](23-dial.md) lets us choose two intermediate positions at a time. Each choice supplies a minor from the selected rows of A times the corresponding shadow of U.
 
 Sum all six products. This is exactly row 14 of C₂(A) acting on our six readings. Every other row works the same way.
 
@@ -110,7 +110,7 @@ This division counts pairs in the ordinary integers, even when the entries of th
 
 ## The dial revisited
 
-At three quarters the operation from page 460 removes the common diagonal part of a matrix. Call this direction I. Three independent directions remain fixed. Name them U, V and D, where U and V are the two off-diagonal units and D has diagonal entries 1 and −1.
+At three quarters the operation from [page 460 (Chapter 23)](23-dial.md) removes the common diagonal part of a matrix. Call this direction I. Three independent directions remain fixed. Name them U, V and D, where U and V are the two off-diagonal units and D has diagonal entries 1 and −1.
 
 ![In a basis adapted to the dial, three pairs stay fixed and three acquire the dial factor.](figures/dial24.svg)
 

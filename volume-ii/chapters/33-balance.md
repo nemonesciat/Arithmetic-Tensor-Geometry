@@ -278,7 +278,7 @@ Use squeezes with factors 2, 3 and 1/6 on D. Check both occupied addresses. What
 
 ### 6    Two routes to eight
 
-For the original four-lamp tensor of page 702 find the two slices at the third switch. Compute the determinant of their mixture and the discriminant. Does the lower bound on page 679 also certify the minimum squared length eight?
+For the original four-lamp tensor of page 702 find the two slices at the third switch. Compute the determinant of their mixture and the discriminant. Does the lower bound on [page 679 (Chapter 32)](32-polynomials.md) also certify the minimum squared length eight?
 
 ### 7    One repair upsets another
 
@@ -334,6 +334,6 @@ For D we could start at the minimum. For the four lamps we found the right squee
 
 [42] R. W. Richardson and P. J. Slodowy, Minimum Vectors for Real Reductive Algebraic Groups (1990). The minimum and rotation statements here are a concrete real instance of the theory of minimum vectors associated with Kempf and Ness.
 
-For tensor scaling and the null cone see reference 41 on page 685. We have proved the criterion here using only two-dimensional changes in real coordinates.
+For tensor scaling and the null cone see reference 41 on [page 685 (Chapter 32)](32-polynomials.md). We have proved the criterion here using only two-dimensional changes in real coordinates.
 
 The sequence we just chose presupposes that we can get arbitrarily close to the best length. Can we construct such a sequence by adjusting one Gram matrix at a time?

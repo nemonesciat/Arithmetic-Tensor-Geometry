@@ -10,7 +10,7 @@ Our own desk needs three. Shall we accept the offer?
 
 There are two difficulties. If we send the work to both rooms we shall be paying for four products. If we send it to just one room we may not recognize the answer when it comes back.
 
-Leave the meeting of roots on page 1087 for a little while. We have a chance to find out what the separation of two roots is worth.
+Leave the meeting of roots on [page 1087 (Chapter 52)](52-hypotenuse.md) for a little while. We have a chance to find out what the separation of two roots is worth.
 
 ## A perfectly correct wrong answer
 
@@ -84,7 +84,7 @@ Let m be the root in either room. We need the two products
 
 Their sum is 2s. Their difference is 2mt. The two operators have each chosen a pair of directions along which a four-entry calculation separates into two independent products.
 
-On page 1078 we were counting the multiplications between the two inputs. If we mean to buy time, we had better count the work of finding those directions in the data as well.
+On [page 1078 (Chapter 52)](52-hypotenuse.md) we were counting the multiplications between the two inputs. If we mean to buy time, we had better count the work of finding those directions in the data as well.
 
 ## The first invoice
 
@@ -108,7 +108,7 @@ Subtract a from b in the second room. Multiply by forty there. Bring the least n
 
 Prepare z - 1649. Compare z with 824. If z is larger, select the prepared difference. Otherwise keep z. This puts the answer between -824 and 824.
 
-We spent seven marks on each of two outputs. The whole journey cost forty-six. At home the recipe on page 1075 needs two input sums, three products and three subtractions. Eight marks.
+We spent seven marks on each of two outputs. The whole journey cost forty-six. At home the recipe on [page 1075 (Chapter 52)](52-hypotenuse.md) needs two input sums, three products and three subtractions. Eight marks.
 
 It was a poor bargain. Which charges did we pay more often than we needed to?
 
@@ -228,6 +228,6 @@ In problem 7 we used the ordinary ruler to reduce the number of arithmetic readi
 
 ### Notes and sources
 
-For the multiplication tensor return to pages 1073-1078. The reconstruction on pages 1090-1092 proves the case of the Chinese remainder theorem used here. All costs refer to the stated arithmetic instructions. The count assumes serial execution. The rooms may work independently.
+For the multiplication tensor return to [pages 1073-1078 (Chapter 52)](52-hypotenuse.md). The reconstruction on pages 1090-1092 proves the case of the Chinese remainder theorem used here. All costs refer to the stated arithmetic instructions. The count assumes serial execution. The rooms may work independently.
 
 Let a visitor to the wheel report just one number. Require the number for the output wheel to be the product of the reports for the two input wheels. What must a visitor charge for a single light at position one?

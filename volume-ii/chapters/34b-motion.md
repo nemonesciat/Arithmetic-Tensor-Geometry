@@ -56,7 +56,7 @@ The initial velocity rule sends (x, y) to (x, −y). Its matrix H has diagonal e
 
 the first diagonal position collects the series for exp(t). The second collects the series for exp(−t). Each off-diagonal position stays zero.
 
-This is the squeeze from page 710 with a new clock. There the multiplier itself was called t. Here the multiplier is exp(t). Waiting another time s multiplies the width by exp(s), just as waiting a total time t + s should.
+This is the squeeze from [page 710 (Chapter 34)](34-scaling.md) with a new clock. There the multiplier itself was called t. Here the multiplier is exp(t). Waiting another time s multiplies the width by exp(s), just as waiting a total time t + s should.
 
 ## How trace controls area
 
@@ -116,7 +116,7 @@ For any moving board U, the derivative of U · U is twice U · U′. Apply this 
 
 ![Three pairs of velocities measure the diagonal difference, the overlap and the zero slope of a rotation.](figures/probes34b.svg)
 
-Each row comes from a traceless matrix. The two boards can have equal lengths and still give a nonzero reading in the middle row. For the repeated unit boards on page 686 we get 4. Reversing time gives −4, an immediate way downhill.
+Each row comes from a traceless matrix. The two boards can have equal lengths and still give a nonzero reading in the middle row. For the repeated unit boards on [page 686 (Chapter 33)](33-balance.md) we get 4. Reversing time gives −4, an immediate way downhill.
 
 For the general traceless matrix H with rows (r, s) and (q, −r), substitute U′ = rU + sV and V′ = qU − rV. The result is
 
@@ -136,7 +136,7 @@ For the first switch of W the two weights are 2 and 1. Along our squeeze the met
 
 > S(t) = 2 exp(2t) + exp(−2t).
 
-Its slope at zero is 2. Move toward negative t to shorten the tensor. The derivative vanishes when exp(4t) = 1/2, exactly the adjustment of page 710. Here S″ = 4S is positive everywhere. The meter is stationary at the bottom and rises on either side.
+Its slope at zero is 2. Move toward negative t to shorten the tensor. The derivative vanishes when exp(4t) = 1/2, exactly the adjustment of [page 710 (Chapter 34)](34-scaling.md). Here S″ = 4S is positive everywhere. The meter is stationary at the bottom and rises on either side.
 
 ## How far does the argument travel?
 
@@ -210,4 +210,4 @@ Try it on the boards from problem 4. Before the turn the entire reading comes fr
 
 Roger Penrose, The Road to Reality, sections 14.3 and 14.6, discusses the tensor product rule and exponentiation of vector fields. Exercise 14.18 treats translation by exponentiating differentiation. The flow argument here concerns scalar readings and requires no choice of parallel transport.
 
-For the minimum theorem see page 707. Our last calculation leaves a quantitative question. How much squared length could the best move in a single slot save, given only the trace and determinant?
+For the minimum theorem see [page 707 (Chapter 33)](33-balance.md). Our last calculation leaves a quantitative question. How much squared length could the best move in a single slot save, given only the trace and determinant?

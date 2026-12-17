@@ -183,3 +183,28 @@ Page numbers below refer to [The Arithmetic of Tensors](volume-ii/Volume-II.pdf)
 | Spectral point | 645–646 | A nonnegative measurement normalized at zero and the unit. It adds on direct sums, multiplies on products and cannot increase under restriction. |
 
 On pages 656–659, H is geometric over K and P_v is local. On pages 964–977, H ranges over compatible complex measurements and P takes their supremum. To compare a shared label, divide the natural-log reading by ln 2. The product Δ on page 655 records Smith factors.
+
+### Two sets of five lamps
+
+| Example | Occupied addresses and scores | Capacity |
+| --- | --- | --- |
+| [Pyramid](volume-ii/chapters/37-certificates.md), Chapters 37–39 | The square base has 1111, 1212, 2121 and 2222. Only 2222 scores two. The apex 1112 and the other three base lamps score one. | 6 |
+| [Corner and four neighbors](volume-ii/chapters/43-chairs.md), page 836 and Chapters 43–45 | Light 1111 and the four neighbors of the dark corner 2222. The addresses 1222, 2122, 2212, 2221 and 1111 all score one. | 6 / ∛2 |
+
+Look first at 2222. In the pyramid it is the brightest lamp. In the second picture it is dark. The six chairs in Chapter 43 count copies, so their number need not equal capacity.
+
+### Letters by chapter
+
+| Chapter | What the letters measure or name |
+| --- | --- |
+| 27–29 and the interlude | H records a digit of a basis change in 28. P(i,j) denotes a projection in 29. In the interlude P(t) changes scale and D(u,v) is signed area. |
+| 30–31 | D and W are the two opposite lamps and the three neighbors respectively. H(u) is a family in 30. In 31 W(S) measures sites, H is geometric and P_v is local. |
+| 34 interlude and 35 | H gives a velocity, b is a Gram overlap and B is the infimum later called capacity. |
+| 36 | B is an array, W a board and P a degree-six invariant. |
+| 37–38 | D(T) is a flattening determinant and H sums opposite pairs. In W(ABBA), W reads a drawing and each letter inside selects a pairing. |
+| 40 and 42 | D measures the best decay rate in 40. In 42 D erases and B selects a pairing. |
+| 43 | P, A, B, C, D name lamps. The least balanced count b concerns one term. The least count w requires the entire reading to survive. The determinant bound D belongs to the later linear system. |
+| 44–45 | W applied to a list of pairings reads a closed drawing. A common factor of its coefficients may affect reduction at a prime. |
+| 46–47 | H is one complex measurement, P their supremum and B a budget for wire products. D counts entries including zeros. Lowercase b counts denominator bits. |
+| 51–52 | B is the middle coefficient of a quadratic pencil. |
+| 52–57 | P can label a product in a recipe. In Chapter 55 the interval from −B to B bounds signed coefficients. In Chapter 57 the quotient D records the digit exposed by dividing f(m) by the old modulus. |

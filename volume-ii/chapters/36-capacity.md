@@ -26,7 +26,7 @@ For a real tensor T of any format let g range over all independent real determin
 
 > cap(T) = inf ‖gT‖².
 
-We use the sum of the squares of all entries. This is the quantity called B on page 755. The new name lets us discuss it even when we know no formula for computing it.
+We use the sum of the squares of all entries. This is the quantity called B on [page 755 (Chapter 35)](35-imbalance.md). The new name lets us discuss it even when we know no formula for computing it.
 
 The identity move is available, so capacity lies between zero and the starting squared length. A zero capacity means we can come arbitrarily close to the zero tensor. We call the set of such arrays the null cone for this action.
 
@@ -130,7 +130,7 @@ For a positive volume, equality throughout requires three perpendicular boards o
 
 ## A number that forbids collapse
 
-Regard N as a two by two board again. Its squared length is at least twice its absolute determinant, by the area bound on page 679. Combine this fact with the volume estimate.
+Regard N as a two by two board again. Its squared length is at least twice its absolute determinant, by the area bound on [page 679 (Chapter 32)](32-polynomials.md). Combine this fact with the volume estimate.
 
 ![The chain of inequalities runs from twice the absolute determinant through the squared length of N to the cube of the average board weight.](figures/floor36.svg)
 
@@ -206,7 +206,7 @@ We have computed capacity for every real two by two by three array under the thr
 
 ![The degree-four invariant enters through a square root. The degree-six invariant enters through a cube root.](figures/compare36.svg)
 
-We are still adding the squares of the entries. The cube root appears because the new invariant has degree six. It converts that degree to two. As on page 755, scaling predicts the exponent once we know a single power will do. The constructions explain why it does.
+We are still adding the squares of the entries. The cube root appears because the new invariant has degree six. It converts that degree to two. As on [page 755 (Chapter 35)](35-imbalance.md), scaling predicts the exponent once we know a single power will do. The constructions explain why it does.
 
 ### A first arithmetic consequence
 
@@ -296,7 +296,7 @@ In this format the answer decides whether the original array can approach zero. 
 
 ### Notes and sources
 
-For the invariant-theoretic setting of capacity and the null cone see reference 41 on page 685. Here capacity uses squared Euclidean length, real matrices and a determinant-one action in every slot. Reference 40 on that page gives background on hyperdeterminants. We specified the signs of the minors explicitly so the normalization of P can be checked directly.
+For the invariant-theoretic setting of capacity and the null cone see reference 41 on [page 685 (Chapter 32)](32-polynomials.md). Here capacity uses squared Euclidean length, real matrices and a determinant-one action in every slot. Reference 40 on that page gives background on hyperdeterminants. We specified the signs of the minors explicitly so the normalization of P can be checked directly.
 
 The lower bound used far less than the exact formula. We needed a polynomial that stayed fixed, an estimate for its size on short tensors and a reason its initial value could not be arbitrarily small.
 

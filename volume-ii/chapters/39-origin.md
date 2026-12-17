@@ -10,7 +10,7 @@ Place a movable mass at each marked corner. The masses may differ, but none may 
 
 This drawing puts a three-dimensional question on a flat page. A slight turn of the cube could make O appear inside the triangle. We need a test that survives a change of viewpoint.
 
-The test will also explain why the three lamps could fade together and why the extra lamp on page 811 never appeared in a surviving product.
+The test will also explain why the three lamps could fade together and why the extra lamp on [page 811 (Chapter 38)](38-wires.md) never appeared in a surviving product.
 
 ## One sum settles the puzzle
 
@@ -102,7 +102,7 @@ What if O lies in the hull but has room to move only on one side?
 
 ## The fifth lamp above a square
 
-For the five lamps of page 777 the first and third digits always agree. We can therefore draw the four-dimensional addresses in three coordinates. Keep the first sign. For the other two coordinates use the average and half the difference of the second and fourth signs.
+For the pyramid of Chapter 37, page 777, the first and third digits always agree. We can therefore draw the four-dimensional addresses in three coordinates. Keep the first sign. For the other two coordinates use the average and half the difference of the second and fourth signs.
 
 ![Oblique view of the four diagonal lamps forming a square base around O. The address 1112 is the single apex above the base.](figures/pyramid39.svg)
 
@@ -110,7 +110,7 @@ The four diagonal addresses have height zero. The extra lamp has height one. O i
 
 The base is a supporting face. It is the part of the hull where the height reaches its least value. O is inside the square when viewed in its plane, yet on the relative boundary of the whole pyramid.
 
-Double the height to get the exponent v₂ − v₄. This reproduces the squeeze on page 810. Every finite diagonal move leaves the apex lit. Applying the squeeze afterwards strictly improves any such reading. The infimum is six, but no finite diagonal move attains it.
+Double the height to get the exponent v₂ − v₄. This reproduces the squeeze on [page 810 (Chapter 38)](38-wires.md). Every finite diagonal move leaves the apex lit. Applying the squeeze afterwards strictly improves any such reading. The infimum is six, but no finite diagonal move attains it.
 
 ## Why an edge always gives a squeeze
 
@@ -212,7 +212,7 @@ Outside the hull, the nearest point gave a direction decreasing every occupied s
 
 ### Three earlier calculations
 
-The three lamps of W occupy the first row of the table. The five lamps before the extra one fades occupy the second. The two opposite lamps of D occupy the third, even though their hull is only a segment.
+The three lamps of W occupy the first row of the table. The lamps of the pyramid before the apex fades occupy the second. The two opposite lamps of D occupy the third, even though their hull is only a segment.
 
 These are statements about where a light can sit, where it can move and whether a limiting reading can be attained. The sizes of the scores remain necessary to calculate that reading. The signs return as soon as we permit different addresses to mix.
 
@@ -250,7 +250,7 @@ Return to page 824. Recover the four signs from the three displayed coordinates 
 
 ### 8    The derivative that went missing
 
-For the board of all ones, change only the row pair with initial velocities (−V, −U), using the notation of page 732. Find the initial derivative of S. Why is a negative answer consistent with the diagonal minimum?
+For the board of all ones, change only the row pair with initial velocities (−V, −U), using the notation of [page 732 (interlude after Chapter 34)](34b-motion.md). Find the initial derivative of S. Why is a negative answer consistent with the diagonal minimum?
 
 ## Worked solutions    /    The center
 
@@ -274,7 +274,7 @@ There are at most n + 1 independent columns in n + 1 coordinates. Thus at most n
 
 ### 5    Four copies are necessary
 
-Each digit occurs twice in each slot. No address has its opposite in the list, so two copies cannot work. Number the copies in the stated order. The slot lists read 1122, 1212 and 1221. Use patterns B, A and A respectively from page 802.
+Each digit occurs twice in each slot. No address has its opposite in the list, so two copies cannot work. Number the copies in the stated order. The slot lists read 1122, 1212 and 1221. Use patterns B, A and A respectively from [page 802 (Chapter 38)](38-wires.md).
 
 ### 6    A zero average with no spare room
 
@@ -290,7 +290,7 @@ Both rows have dot product two with one another. The derivative is −4 times th
 
 ### A six-copy example for problem 4
 
-Use 1111 and the four addresses with a single 1. Give 1111 two copies and each other address one. At every switch the share on 1111 plus the share on the unique other address with a 1 must equal 1/2. The four other shares are equal. The total forces each to be 1/6.
+Keep 1111. Turn off the other four lamps of the pyramid. Light the four neighbors of 2222. Each has a single 1. Call this the corner and four neighbors. Give 1111 two copies and each other address one. At every switch the share on 1111 plus the share on the unique other address with a 1 must equal 1/2. The four other shares are equal. The total forces each to be 1/6.
 
 ## The support and the tensor
 
