@@ -380,7 +380,7 @@ The last exercise shrinks the error at two places at once. For t = (2/3)^m the r
 
 ![The ordinary size is four ninths to the m, the 2-adic size is one fourth to the m and the 3-adic size is nine to the m.](figures/places13.svg)
 
-Every other prime gives size 1. Multiply the displayed sizes. We are back at the product formula on page 73.
+Every other prime gives size 1. Multiply the displayed sizes. We are back at the product formula on page 74.
 
 There are now two different costs to keep track of. Even in ordinary geometry the two pure components must become large as their sum approaches W. In arithmetic geometry the small rational error itself can acquire a large size elsewhere.
 

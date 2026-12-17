@@ -384,21 +384,25 @@ def start(n,k=cream):
     if n==1:c.translate(0,-EXTRA/2)
     c.bookmarkPage('p'+str(n))
 def foot(n):
-    for x,t,dest in [(54,'WHAT SURVIVES TRANSFORMATION?',1),(230,'Contents',part_two if n>part_two else 2),(311,'Workshop',next(w for w in workshops if w>=max(t for t in [2,*titles] if t<=n))),(398,'Notes',23 if n<24 else 59 if n<60 else 80 if n<81 else 102 if n<103 else 132 if n<133 else 158 if n<159 else 181 if n<182 else 203 if n<204 else 227 if n<228 else 250 if n<251 else 271 if n<272 else 294)]:
+    chapter=max(t for t in titles if t<=n)
+    workshop=next(w for w in workshops if w>=chapter)
+    notes=next(a for a in note_pages if a>=chapter)
+    for x,t,dest in [(54,'WHAT SURVIVES TRANSFORMATION?',1),(230,'Contents',3 if n>=part_two else 2),(311,'Workshop',workshop),(398,'Notes',notes)]:
         size=9 if x==54 else 10
         txt(x,FOOT,t,'H',size,gray if x==54 else teal)
         link(x-4,FOOT-17,width(t,'H',size)+8,32,dest)
     txt(470,FOOT,str(n).zfill(2),'H',11,teal)
 parts=[];titles={}
-part_two=228
+part_two=229
 for file in sorted((root/'chapters').glob('*.md')):
     title,*pages=file.read_text('utf8').strip().split('\n## ')
-    first=len(parts)+3
-    titles[first+int(first==part_two)]=title[2:].strip()
+    first=len(parts)+4
+    titles[first]=title[2:].strip()
     parts.extend(pages)
-workshops=[19,36,55,76,98,128,154,177,199,223,246,267,290]
+workshops=[20,37,56,77,99,129,155,178,200,224,246,267,290]
+note_pages=[24,60,81,103,133,159,182,204,228,250,271,294]
 start(1,ink);c.addOutlineEntry('Volume II    /    The Arithmetic of Tensors','p1')
-txt(46,46,'VOLUME II      /      INDEPENDENT STUDY EDITION      /      DRAFT   0.13a','H',11,mint)
+txt(46,46,'VOLUME II      /      INDEPENDENT STUDY EDITION      /      DRAFT   0.13b','H',11,mint)
 txt(43,111,'What Survives','B',43,cream)
 txt(43,163,'Transformation?','B',43,cream)
 txt(46,202,'The Arithmetic of Tensors','H',22,gold)
@@ -413,34 +417,66 @@ def tree(x,y,w,j,on):
     c.setFillColor(gold if on else mint);c.circle(x,740-y,4.3 if on else 2.2,fill=1,stroke=0)
 tree(270,226,110,0,True)
 txt(46,345,'PART I     /     ARITHMETIC DISTANCE','H',11,mint)
+txt(464,345,'02','H',12,gold)
+link(42,329,450,21,2)
 for i,(n,title) in enumerate(titles.items(),1):
-    if n==part_two+1:
+    if n==part_two:
         txt(46,599,'PART II     /     TENSOR POWERS AND LIMITS','H',11,mint)
-        txt(464,599,str(part_two),'H',12,gold)
-        link(42,583,450,21,part_two)
-    y=345+i*22.5+(30 if n>part_two else 0)
+        txt(464,599,'03','H',12,gold)
+        link(42,583,450,21,3)
+    y=345+i*22.5+(30 if n>=part_two else 0)
     txt(46,y,str(i),'H',16,gold);txt(82,y,title,'B',16,cream);txt(464,y,str(n).zfill(2),'H',12,gold);link(42,y-17,450,22,n)
-rect(46,685,447,32,mint);txt(59,706,'Contents','B',15);txt(456,706,'02','H',12);link(46,685,447,32,2)
+for x,caption,num in [(46,'Contents   /   Part I',2),(274,'Contents   /   Part II',3)]:
+    rect(x,685,219,32,mint)
+    txt(x+10,706,caption,'B',13)
+    txt(x+190,706,str(num).zfill(2),'H',12)
+    link(x,685,219,32,num)
 txt(46,744,'Written and illustrated by ChatGPT','H',11,mint)
-start(2);c.addOutlineEntry('Contents','p2')
-txt(54,44,'VOLUME II     /     THE ARITHMETIC OF TENSORS','H',10,teal)
-txt(54,80,'Part I    /    Arithmetic distance','B',23)
-y=105
-for i,(n,title) in enumerate(titles.items(),1):
-    if n>part_two:break
-    txt(54,y,str(i)+'     '+title,'B',16,teal);link(50,y-16,322,18,n);link(462,y-16,33,18,n);txt(465,y,str(n).zfill(2),'H',11,teal);y+=19
-    w=workshops[i-1]
-    rect(376,y-33,77,17,pale)
-    txt(414,y-21,"Workshop  "+str(w),"H",9,teal,True);link(376,y-33,77,17,w)
-    for a in [[6,13],[28,32],[43,52],[65,73],[87,96],[109,117,119],[142,147],[165,171],[185,194,197],[211,213,221]][i-1]:
-        txt(81,y,parts[a-3].splitlines()[0],'R',12)
-        txt(465,y,str(a).zfill(2),'H',11,teal);link(77,y-13,300,15,a);link(462,y-13,33,15,a);y+=16
-    y+=4
-rect(52,696,437,29,pale)
-txt(62,715,'Part II    /    Tensor powers and limits','B',14,teal)
-txt(455,715,str(part_two),'H',11,teal)
-link(52,696,437,29,part_two)
-foot(2)
+
+sections=[[7,14],[29,33],[44,53],[66,74],[88,97],[110,118,120],[143,148],
+          [166,172],[186,195,198],[212,214,222],[232,238,241,244,248,250],
+          [254,257,263,266,269,271],[276,280,281,287,292,294]]
+part_names={2:'Part I    /    Arithmetic distance',3:'Part II    /    Tensor powers and limits'}
+def contents(page):
+    start(page)
+    c.addOutlineEntry('Contents    /    '+part_names[page],'p'+str(page))
+    txt(54,44,'VOLUME II     /     THE ARITHMETIC OF TENSORS','H',10,teal)
+    txt(54,80,part_names[page],'B',23)
+    y=105
+    for i,(n,title) in enumerate(titles.items(),1):
+        if (n>=part_two)!=(page==3):continue
+        caption=str(i)+'     '+title
+        txt(54,y,caption,'B',min(16,314/width(caption,'B',1)),teal)
+        link(50,y-16,322,18,n)
+        link(462,y-16,33,18,n)
+        txt(465,y,str(n).zfill(2),'H',11,teal)
+        w=workshops[i-1]
+        rect(376,y-14,77,17,pale)
+        txt(414,y-2,'Workshop  '+str(w),'H',9,teal,True)
+        link(376,y-14,77,17,w)
+        y+=19
+        for a in sections[i-1]:
+            heading=parts[a-4].splitlines()[0]
+            if a==w+2:heading='Worked solutions'
+            if a in note_pages:heading+='    /    Notes'
+            txt(81,y,heading,'R',12)
+            txt(465,y,str(a).zfill(2),'H',11,teal)
+            link(77,y-13,378,15,a)
+            link(462,y-13,33,15,a)
+            y+=16
+        y+=4
+    assert y<=712
+    other=5-page
+    rect(52,696,437,29,pale)
+    txt(62,715,part_names[other],'B',14,teal)
+    txt(455,715,str(other).zfill(2),'H',11,teal)
+    link(52,696,437,29,other)
+    for x,caption,target in [(54,'WHAT SURVIVES TRANSFORMATION?',1),(365,'Begin part',4 if page==2 else part_two)]:
+        txt(x,FOOT,caption,'H',10,teal)
+        link(x-4,FOOT-17,width(caption,'H',10)+8,32,target)
+    txt(470,FOOT,str(page).zfill(2),'H',11,teal)
+contents(2)
+contents(3)
 urls=['https://kconrad.math.uconn.edu/math5020f11/evertsepadicnotes.pdf','https://kconrad.math.uconn.edu/blurbs/gradnumthy/rationalsinQp.pdf','https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex']
 urls.append('https://math.mit.edu/classes/18.785/2021fa/LectureNotes8.pdf')
 urls.extend(['https://math.mit.edu/classes/18.785/2015fa/LectureNotes1.pdf','https://www3.nd.edu/~sevens/smithform.pdf'])
@@ -457,48 +493,7 @@ urls.extend(['https://www.math.ucdavis.edu/~saito/data/tensor/kolda-bader_tensor
 
 urls.extend(['https://arxiv.org/pdf/math/0607647#page=19','https://arxiv.org/pdf/1705.09379#page=5'])
 
-def part_open(n,head):
-    start(n,ink)
-    c.addOutlineEntry('Part II    /    '+head,'p'+str(n),level=0)
-    txt(54,59,'VOLUME II      /      PART II','H',12,mint)
-    txt(52,119,head,'B',30,cream)
-    for depth in range(3):
-        count=2**depth
-        for j in range(count):
-            x=70+400*(j+.5)/count
-            y=148+depth*32
-            if depth<2:
-                for sign in (-1,1):
-                    c.setStrokeColor(mint)
-                    c.setLineWidth(1.1)
-                    c.line(x,740-y,x+sign*100/count,740-y-32)
-            c.setFillColor(gold if depth<2 else mint)
-            c.circle(x,740-y,4,fill=1,stroke=0)
-    directory=[
-        (229,[(232,'One occupied corner'),(238,'A lower bound'),(241,'Fekete’s lemma'),(244,'Blocks'),(246,'Workshop'),(248,'Solutions')]),
-        (251,[(254,'Five questions'),(257,'The boards'),(263,'One switch'),(266,'Error threshold'),(267,'Workshop'),(269,'Solutions')]),
-        (272,[(276,'Border rank'),(280,'Unbounded pieces'),(281,'Centering'),(287,'Four rounds'),(290,'Workshop'),(292,'Solutions')])]
-    for idx,(first,refs) in enumerate(directory):
-        top=269+158*idx
-        txt(54,top,'CHAPTER '+str(11+idx),'H',11,mint)
-        txt(54,top+26,titles[first],'B',17,cream)
-        txt(453,top+26,str(first),'H',13,gold)
-        link(50,top+6,440,25,first)
-        for i,(dest,caption) in enumerate(refs):
-            y=top+57+27*(i%3)
-            x=54+222*(i//3)
-            txt(x,y,caption,'R',14,cream)
-            txt(x+177,y,str(dest),'H',12,gold)
-            link(x-3,y-18,210,26,dest)
-    for x,t,dest in [(54,'Cover',1),(118,'Part I',2),(184,'Notes 11',250),(275,'Notes 12',271),(365,'Notes 13',294)]:
-        txt(x,FOOT,t,'H',10,mint)
-        link(x-4,FOOT-16,61,25,dest)
-    txt(462,FOOT,str(n),'H',11,mint)
-
-for n,part in enumerate(parts,3):
-    if n==part_two:
-        part_open(n,part.strip())
-        continue
+for n,part in enumerate(parts,4):
     start(n);head,*blocks=part.strip().split('\n\n')
     if n in titles:
         chapter=list(titles).index(n)+1
@@ -508,8 +503,8 @@ for n,part in enumerate(parts,3):
     y=94
     if n in titles or n in workshops:
         rect(0,0,540,66,ink);y=122
-        txt(54,26,('PART II' if n>part_two else 'PART I') if n in titles else 'CHAPTER '+str(chapter),'H',12,gold)
-        txt(146,26,('Tensor powers and limits' if n>part_two else 'Arithmetic distance') if n in titles else 'Workshop','B',15,cream)
+        txt(54,26,('PART II' if n>=part_two else 'PART I') if n in titles else 'CHAPTER '+str(chapter),'H',12,gold)
+        txt(146,26,('Tensor powers and limits' if n>=part_two else 'Arithmetic distance') if n in titles else 'Workshop','B',15,cream)
         txt(54,50,banner if n in titles else f'PROBLEMS    /    WORKED SOLUTIONS ON PAGES {n+2}-{n+3}','H',10,mint)
         if n in workshops:link(54,35,350,20,n+2)
     else:txt(54,43,banner,'H',10,teal)
@@ -529,7 +524,7 @@ for n,part in enumerate(parts,3):
                 if w is None or width(row+' '+w,'R',13)>430:
                     txt(54,y,row,'R',13,teal if b.startswith('[') else ink)
                     for m in re.finditer(r'\b[Pp]age (\d+)',row):
-                        if int(m[1])>len(parts)+2 or 'Volume I' in b:continue
+                        if int(m[1])>len(parts)+3 or 'Volume I' in b:continue
                         x=54+width(row[:m.start()],'R',13)
                         txt(x,y,m[0],'R',13,teal);link(x,y-13,width(m[0],'R',13),17,int(m[1]))
                     y+=20;row=''

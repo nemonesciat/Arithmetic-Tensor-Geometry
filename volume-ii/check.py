@@ -386,8 +386,8 @@ for n,page in enumerate(r.pages,1):
     assert (page.mediabox.width,page.mediabox.height)==(500,780),n
     text=page.extract_text()
     assert not re.search(r'\^|\\n|\ufffd|\x00',text),(n,text)
-    if 3<=n<13:assert '-adic' not in text.lower()
-    if n>=3:assert src.split('\n## ')[n-2].splitlines()[0] in text
+    if 4<=n<14:assert '-adic' not in text.lower()
+    if n>=4:assert src.split('\n## ')[n-3].splitlines()[0] in text
     dest=[];boxes=[]
     for a in page.get('/Annots',[]):
         obj=a.get_object()
@@ -401,13 +401,15 @@ for n,page in enumerate(r.pages,1):
             assert obj['/A']['/URI'].startswith('https://')
     for a,b in combinations(boxes,2):
         assert min(a[2],b[2])<=max(a[0],b[0]) or min(a[3],b[3])<=max(a[1],b[1]),(n,a,b)
-    if n==1:assert set(dest)=={2,3,24,40,60,81,103,133,159,182,204,228,229,251,272}
-    if n==2:assert {3,6,13,19,24,28,32,36,40,43,52,55,60,65,73,76,81,87,96,98,103,109,117,119,128,133,142,147,154,159,165,171,177,182,185,194,197,199,204,211,213,221,223,228}<=set(dest)
-    if n==18:assert 59 not in dest
-    if 3<=n<=227:assert {1,2,19 if n<24 else 36 if n<40 else 55 if n<60 else 76 if n<81 else 98 if n<103 else 128 if n<133 else 154 if n<159 else 177 if n<182 else 199 if n<204 else 223,23 if n<24 else 59 if n<60 else 80 if n<81 else 102 if n<103 else 132 if n<133 else 158 if n<159 else 181 if n<182 else 203 if n<204 else 227}<=set(dest)
-    if n==228:assert {1,2,229,232,238,241,244,246,248,250,251,254,257,263,266,267,269,271,272,276,280,281,287,290,292,294}<=set(dest),dest
-    if 229<=n<=250:assert {1,228,246,250}<=set(dest),dest
-    if 251<=n<=271:assert {1,228,267,271}<=set(dest),dest
-    if n>=272:assert {1,228,290,294}<=set(dest),dest
+    if n==1:assert set(dest)=={2,3,4,25,41,61,82,104,134,160,183,205,229,251,272}
+    if n==2:assert {1,3,4,7,14,20,25,29,33,37,41,44,53,56,61,66,74,77,82,88,97,99,104,110,118,120,129,134,143,148,155,160,166,172,178,183,186,195,198,200,205,212,214,222,224}==set(dest)
+    if n==3:assert {1,2,229,232,238,241,244,246,248,250,251,254,257,263,266,267,269,271,272,276,280,281,287,290,292,294}==set(dest)
+    if n==19:assert 60 not in dest
+    if n>=4:
+        workshop,notes=next((w,a) for first,w,a in reversed([
+            (4,20,24),(25,37,60),(41,56,60),(61,77,81),(82,99,103),
+            (104,129,133),(134,155,159),(160,178,182),(183,200,204),(205,224,228),
+            (229,246,250),(251,267,271),(272,290,294)]) if first<=n)
+        assert {1,2 if n<229 else 3,workshop,notes}<=set(dest),(n,dest)
 assert external==26
 print('Passed',4*len(vals)**2,'rational pair tests and all chapter checks.',internal,'internal links and',external,'source links.')

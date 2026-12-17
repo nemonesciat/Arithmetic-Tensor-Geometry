@@ -1,7 +1,5 @@
 # The cost of repetition
 
-## Tensor powers and limits
-
 ## A saving of one
 
 Imagine that making two copies of something separately costs 1505. Making them together costs 1504. Is that enough of a saving to matter?
@@ -10,7 +8,7 @@ Imagine that making two copies of something separately costs 1505. Making them t
 
 For the lattices in this chapter, cost means Euclidean length. Independent choices of arrows combine by tensor product, so their costs multiply. A saving on one pair can be used again on the next pair.
 
-There is a catch. On page 221 the first arrow came from a lattice and the second came from its dual. If we want to repeat a single lattice, we owe ourselves an explanation of how to arrange the first saving.
+There is a catch. On page 222 the first arrow came from a lattice and the second came from its dual. If we want to repeat a single lattice, we owe ourselves an explanation of how to arrange the first saving.
 
 ### The plan
 
@@ -18,11 +16,11 @@ We shall recover two integer grids from Chapter 10, place them at right angles i
 
 ## Bring back the two grids
 
-Here are the facts we need from pages 215 to 221. In 1024 coordinates we found, by an existence proof, two full integer lattices P and Q. They have two special properties.
+Here are the facts we need from pages 216 to 222. In 1024 coordinates we found, by an existence proof, two full integer lattices P and Q. They have two special properties.
 
 First, every nonzero arrow in either grid has squared length strictly greater than 1504. Because the entries are integers, its squared length is at least 1505.
 
-Second, Q is the dual of P enlarged by a factor of 47. In symbols, Q = 47 P*. Take a basis of P and its dual partners as on page 213. Multiply each partner by 47. The new partners belong to Q.
+Second, Q is the dual of P enlarged by a factor of 47. In symbols, Q = 47 P*. Take a basis of P and its dual partners as on page 214. Multiply each partner by 47. The new partners belong to Q.
 
 ![A basis paired with its dual sums to the identity. Scaling every partner by 47 scales the whole sum.](figures/partner11.svg)
 
@@ -162,7 +160,7 @@ Taking the minimum and then the n-th root bounds every r(n) below by 1/D. Repeat
 
 The unit square grid has the ordinary perpendicular unit basis. Its dual partners are the same two arrows. Thus D = 1 and the bounds on page 238 agree. Every tensor power has minimum 1.
 
-Now describe that same grid by the basis (1,0), (3,1). We met its partners on page 212. They are (1,-3) and (0,1).
+Now describe that same grid by the basis (1,0), (3,1). We met its partners on page 213. They are (1,-3) and (0,1).
 
 ![Two bases of the same square grid and the corresponding intervals for the length per copy.](figures/basis11.svg)
 
@@ -248,7 +246,7 @@ Group the first n - 1 slots as one large lattice. Keep the last slot as the orig
 
 Starting at a(1) = √2, this gives a(n) = (√2)^n and R(L) = √2. The number of coordinates in the other factor can grow without affecting the argument.
 
-This also explains the strength of the E-type property on page 222. It allows the other factor to be any lattice whatsoever, including an arbitrarily large tensor power. The same induction works for every lattice of E-type.
+This also explains the strength of the E-type property on page 223. It allows the other factor to be any lattice whatsoever, including an arbitrarily large tensor power. The same induction works for every lattice of E-type.
 
 ## Measuring the same rate in blocks
 
@@ -362,7 +360,7 @@ Multiply Q by 4/9. Its shortest length is now at least 4. In the direct sum ever
 
 ## A change of question
 
-We have spent a chapter asking how short a nonzero array can be. That freedom to choose the array was crucial. The identity won on page 221 because any nonzero table was an acceptable answer.
+We have spent a chapter asking how short a nonzero array can be. That freedom to choose the array was crucial. The identity won on page 222 because any nonzero table was an acceptable answer.
 
 Now fix the answer in advance. Imagine three lists of lamps, each labeled from 1 to 5. Light a triple precisely when all three labels agree. The resulting array has five ones among 125 entries. A shorter array that lights the wrong triples is useless.
 

@@ -44,7 +44,7 @@ We have a reading from zero. To measure the gap between two numbers, move one of
 
 > d(a,b) = R(a − b).
 
-Now return to the two runs on page 4. Both numbers gave 1/8. If we subtract the readings we get zero. If we measure the difference we get
+Now return to the two runs on page 5. Both numbers gave 1/8. If we subtract the readings we get zero. If we measure the difference we get
 
 > d(40,24) = R(16) = 1/16.
 
@@ -54,7 +54,7 @@ On an ordinary number line, −3 and 3 are both three units from zero. Their dis
 
 For 48 and 49 the new distance is R(−1) = 1. For 48 and 16 it is R(32) = 1/32. A difference of thirty-two has made two numbers especially close.
 
-The drawing on page 3 shows distances from zero. We cannot use the gaps between its marks to measure arbitrary pairs.
+The drawing on page 4 shows distances from zero. We cannot use the gaps between its marks to measure arbitrary pairs.
 
 ## A neighborhood of five
 
@@ -114,7 +114,7 @@ If either term is zero the inequality holds with equality. This deals with every
 
 ### Try to defeat it
 
-Take a number with reading 1/4 and another with reading 1/16. Can their sum have reading 1/8? The inequality allows it. We will find out on page 10 whether the arithmetic does.
+Take a number with reading 1/4 and another with reading 1/16. Can their sum have reading 1/8? The inequality allows it. We will find out on page 11 whether the arithmetic does.
 
 ## Does it deserve to be a distance?
 
@@ -128,7 +128,7 @@ Insert b between a and c by writing
 
 > a − c = (a − b) + (b − c).
 
-Apply the addition rule of page 8 to these two pieces.
+Apply the addition rule of page 9 to these two pieces.
 
 > d(a,c) ≤ max(d(a,b), d(b,c)).
 
@@ -142,7 +142,7 @@ On the ordinary line, sixteen steps of length 1/16 can take us a full unit. Here
 
 ## When the larger reading wins
 
-Return to the challenge on page 8. A reading of 1/4 means four times an odd number. A reading of 1/16 means sixteen times an odd number. Write the sum as
+Return to the challenge on page 9. A reading of 1/4 means four times an odd number. A reading of 1/16 means sixteen times an odd number. Write the sum as
 
 > 4u + 16v = 4(u + 4v).
 
@@ -152,7 +152,7 @@ An odd number plus an even number is odd. The button locks after two presses. Th
 
 ### An argument using only the ruler
 
-Suppose R(a) > R(b). We already know R(a + b) ≤ R(a). If the sum were strictly smaller, write a = (a + b) − b. Both terms on the right would have readings smaller than R(a). Page 8 would make their sum smaller too, a contradiction.
+Suppose R(a) > R(b). We already know R(a + b) ≤ R(a). If the sum were strictly smaller, write a = (a + b) − b. Both terms on the right would have readings smaller than R(a). Page 9 would make their sum smaller too, a contradiction.
 
 Thus unequal readings force the larger one to survive. Cancellation that reduces the larger reading requires a tie.
 
@@ -194,11 +194,11 @@ Write the product as ac divided by bd. The integer rule applies separately to th
 
 ### Check addition
 
-Over the common denominator bd, the new numerator is ad + bc. Page 8 bounds its reading by the larger of R(a)R(d) and R(b)R(c). Divide both by R(b)R(d). We obtain
+Over the common denominator bd, the new numerator is ad + bc. Page 9 bounds its reading by the larger of R(a)R(d) and R(b)R(c). Divide both by R(b)R(d). We obtain
 
 > R(a/b + c/d) ≤ max(R(a/b), R(c/d)).
 
-Signs and zero behave as before. Consequently the distance proof on page 9 works word for word on all rational numbers. The argument on page 10 using only the ruler comes with it.
+Signs and zero behave as before. Consequently the distance proof on page 10 works word for word on all rational numbers. The argument on page 11 using only the ruler comes with it.
 
 These are the tests for an absolute value. The reading is nonnegative, detects zero exactly, multiplies on products and satisfies the triangle inequality. We have even proved the stronger maximum bound.
 
@@ -220,7 +220,7 @@ Here v is nonzero and k can be negative. Strip the factors of two from the numer
 
 For zero use |0|₂ = 0. It is customary to write v₂(0) = +∞ since zero passes every divisibility test. This symbol records a convention. We never have to divide by infinity.
 
-The distance d₂(x,y) = |x − y|₂ is an ultrametric. This means it obeys the stronger triangle inequality of page 9.
+The distance d₂(x,y) = |x − y|₂ is an ultrametric. This means it obeys the stronger triangle inequality of page 10.
 
 ## What was special about two?
 
@@ -298,7 +298,7 @@ For an integer error table E let M(E) be the largest 2-adic absolute value of an
 
 > M(E) ≤ 1/2^q
 
-means exactly that every entry is divisible by 2^q, for any integer q ≥ 0. This follows entry by entry from page 6. It includes the zero table.
+means exactly that every entry is divisible by 2^q, for any integer q ≥ 0. This follows entry by entry from page 7. It includes the zero table.
 
 ### Change the size of the one error
 
@@ -334,15 +334,15 @@ Before drawing a conclusion from one fraction, try replacing 45/28 by 11/2. Whic
 
 ### 5   Two calibrations
 
-Squaring ordinary distance fails a test on page 15. Exhibit the failure. Prove that raising every distance of an ultrametric to a fixed positive real power preserves the strong triangle inequality.
+Squaring ordinary distance fails a test on page 16. Exhibit the failure. Prove that raising every distance of an ultrametric to a fixed positive real power preserves the strong triangle inequality.
 
 ### 6   A different destination
 
-Write S(n) for the first n terms of 1 + 2 + 4 + … as on page 16. What is the remainder of −1 modulo 2^k between 0 and 2^k − 1? When does S(n) first share it? Now find the 2-adic limit of the first n terms of 1 + 4 + 16 + … .
+Write S(n) for the first n terms of 1 + 2 + 4 + … as on page 17. What is the remainder of −1 modulo 2^k between 0 and 2^k − 1? When does S(n) first share it? Now find the 2-adic limit of the first n terms of 1 + 4 + 16 + … .
 
 ### 7   Can both inspectors be satisfied?
 
-Keep the target on page 18 and allow any integer error table. Require every error to be divisible by 8 and the relative Frobenius error to be strictly below 1/2. Can a nonzero error pass both?
+Keep the target on page 19 and allow any integer error table. Require every error to be divisible by 8 and the relative Frobenius error to be strictly below 1/2. Can a nonzero error pass both?
 
 What changes if equality is allowed? What if we keep the strict inequality and use ten tensor copies?
 
@@ -372,7 +372,7 @@ Write 45/28 = (3² × 5)/(2² × 7). The four readings in order are 4, 1/9, 1/5 
 
 ### 5   Squaring a distance
 
-On the ordinary line the squared direct distance from 0 to 2 is 4. The two squared legs through 1 add to 2. For an ultrametric, apply the increasing function t raised to the positive power r to the inequality on page 9. It preserves the maximum, symmetry and the zero test.
+On the ordinary line the squared direct distance from 0 to 2 is 4. The two squared legs through 1 add to 2. For an ultrametric, apply the increasing function t raised to the positive power r to the inequality on page 10. It preserves the maximum, symmetry and the zero test.
 
 ### 6   A second series
 
@@ -398,8 +398,8 @@ Could three distinct points ever give three different distances? Could the two s
 
 ### Further reading
 
-[1] Jan-Hendrik Evertse, p-adic numbers (2011), section 1. Compare the absolute value axioms and the prime-based construction with pages 7–14.
+[1] Jan-Hendrik Evertse, p-adic numbers (2011), section 1. Compare the absolute value axioms and the prime-based construction with pages 8–15.
 
-[2] Keith Conrad, The p-adic Expansion of Rational Numbers. For a second route from remainders to infinite expansions, compare the examples with page 16.
+[2] Keith Conrad, The p-adic Expansion of Rational Numbers. For a second route from remainders to infinite expansions, compare the examples with page 17.
 
-[3] OpenAI, Arithmetic tensor geometry, 11 December 2026 edition, introduction. This is the research context for pages 17–18. The two tables are elementary examples. The general two-error lower bound is outside this chapter.
+[3] OpenAI, Arithmetic tensor geometry, 11 December 2026 edition, introduction. This is the research context for pages 18–19. The two tables are elementary examples. The general two-error lower bound is outside this chapter.
