@@ -402,9 +402,9 @@ for n,page in enumerate(r.pages,1):
     for a,b in combinations(boxes,2):
         assert min(a[2],b[2])<=max(a[0],b[0]) or min(a[3],b[3])<=max(a[1],b[1]),(n,a,b)
     if n==1:
-        buttons=sorted((float(box[0]),target) for box,target in zip(boxes,dest) if box[2]-box[0]==219)
-        assert [target for _,target in buttons]==[4,229],buttons
-        assert 'Begin Part I' in text and 'Begin Part II' in text
+        assert dest==[4,4,25,41,61,82,104,134,160,183,205,229,229,251,272,2,3]
+        assert 'Contents by chapter' in text
+    if n<=3:assert 'Begin' not in text
     if n==1:assert set(dest)=={2,3,4,25,41,61,82,104,134,160,183,205,229,251,272}
     if n==2:assert {1,3,4,7,14,20,25,29,33,37,41,44,53,56,61,66,74,77,82,88,97,99,104,110,118,120,129,134,143,148,155,160,166,172,178,183,186,195,198,200,205,212,214,222,224}==set(dest)
     if n==3:assert {1,2,229,232,238,241,244,246,248,250,251,254,257,263,266,267,269,271,272,276,280,281,287,290,292,294}==set(dest)

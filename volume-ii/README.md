@@ -1,6 +1,6 @@
 # What Survives Transformation? · Volume II
 
-*The Arithmetic of Tensors* · Reader draft 0.13c
+*The Arithmetic of Tensors* · Reader draft 0.13d
 
 [Read Volume II](Volume-II.pdf)
 

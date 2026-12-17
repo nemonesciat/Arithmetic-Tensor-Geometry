@@ -402,7 +402,7 @@ for file in sorted((root/'chapters').glob('*.md')):
 workshops=[20,37,56,77,99,129,155,178,200,224,246,267,290]
 note_pages=[24,60,81,103,133,159,182,204,228,250,271,294]
 start(1,ink);c.addOutlineEntry('Volume II    /    The Arithmetic of Tensors','p1')
-txt(46,46,'VOLUME II      /      INDEPENDENT STUDY EDITION      /      DRAFT   0.13c','H',11,mint)
+txt(46,46,'VOLUME II      /      INDEPENDENT STUDY EDITION      /      DRAFT   0.13d','H',11,mint)
 txt(43,111,'What Survives','B',43,cream)
 txt(43,163,'Transformation?','B',43,cream)
 txt(46,202,'The Arithmetic of Tensors','H',22,gold)
@@ -417,20 +417,20 @@ def tree(x,y,w,j,on):
     c.setFillColor(gold if on else mint);c.circle(x,740-y,4.3 if on else 2.2,fill=1,stroke=0)
 tree(270,226,110,0,True)
 txt(46,345,'PART I     /     ARITHMETIC DISTANCE','H',11,mint)
-txt(464,345,'02','H',12,gold)
-link(42,329,450,21,2)
+txt(464,345,str(min(titles)).zfill(2),'H',12,gold)
+link(42,329,450,21,min(titles))
 for i,(n,title) in enumerate(titles.items(),1):
     if n==part_two:
         txt(46,599,'PART II     /     TENSOR POWERS AND LIMITS','H',11,mint)
-        txt(464,599,'03','H',12,gold)
-        link(42,583,450,21,3)
+        txt(464,599,str(part_two),'H',12,gold)
+        link(42,583,450,21,part_two)
     y=345+i*22.5+(30 if n>=part_two else 0)
     txt(46,y,str(i),'H',16,gold);txt(82,y,title,'B',16,cream);txt(464,y,str(n).zfill(2),'H',12,gold);link(42,y-17,450,22,n)
-for x,caption,num in [(46,'Begin Part I',min(titles)),(274,'Begin Part II',part_two)]:
-    rect(x,685,219,32,mint)
-    txt(x+10,706,caption,'B',13)
-    txt(x+190,706,str(num).zfill(2),'H',12)
-    link(x,685,219,32,num)
+rect(46,687,447,.6,mint)
+txt(46,710,'Contents by chapter','B',14,cream)
+txt(457,710,'2–3','H',12,gold)
+link(42,692,427,25,2)
+link(469,692,24,25,3)
 txt(46,744,'Written and illustrated by ChatGPT','H',11,mint)
 
 sections=[[7,14],[29,33],[44,53],[66,74],[88,97],[110,118,120],[143,148],
@@ -471,7 +471,7 @@ def contents(page):
     txt(62,715,part_names[other],'B',14,teal)
     txt(455,715,str(other).zfill(2),'H',11,teal)
     link(52,696,437,29,other)
-    for x,caption,target in [(54,'WHAT SURVIVES TRANSFORMATION?',1),(365,'Begin part',4 if page==2 else part_two)]:
+    for x,caption,target in [(54,'WHAT SURVIVES TRANSFORMATION?',1),(350,'Chapter 1     04' if page==2 else 'Chapter 11    229',4 if page==2 else part_two)]:
         txt(x,FOOT,caption,'H',10,teal)
         link(x-4,FOOT-17,width(caption,'H',10)+8,32,target)
     txt(470,FOOT,str(page).zfill(2),'H',11,teal)
