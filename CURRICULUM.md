@@ -127,19 +127,23 @@ Use the [prerequisite map](prerequisites.md#volume-ii) to select a sequence. The
 
 | Chapters | Ask the student to demonstrate | Workshop |
 | --- | --- | --- |
-| 1–4 | Balance the ordinary and prime contributions of a rational determinant. | 77 |
-| 5–10 | Bound a minor by row lengths and explain how a short vector affects the bound. | 224 |
-| 11–16 | Group two copies and compare a grid correction with a small ordinary residual. | 345 |
-| 17–23 | Reduce a recipe at a prime and locate a collision in a moving matrix. | 472 |
-| 24–26 | Compute Smith factors from minors and decide which solutions gain a digit. | 534 |
-| 27–30 | Separate a basis change from a new recipe and exhibit a one-way limit. | 639 |
-| 31 | Compute width by projection and by perimeter. Explain why the local losses at a prime carry weights. | 660 |
-| 32–36 | Test every slice Gram matrix and bound the infimum of squared length. | 772 |
-| 37–38 | Draw a contraction and turn a nonzero integer reading into a capacity bound. | 812 |
-| 39–40 | Find a nearest point and explain how the choice of unit speed enters. | 853 |
-| 41–44 | Use a denominator to exclude small copy counts. Explain why an allowed count need not give a nonzero test. | 938 |
-| 45 | Remove a common factor before interpreting a zero at a prime. | 952 |
-| 46–47 | Price a shared bit, account for competing constructions and check the strict hypothesis on t. | 984 |
-| 48–51 | Use a perpendicular projection to bound squared length and test whether an integer array can attain the bound. | 1058 |
-| 52–55 | Choose roots, prove a signed recovery bound and compare operation counts with timings. | 1131 |
-| 56–57 | Exhibit two inputs with identical readings at one precision and separate them at the next. | 1163 |
+| 1–4 | Balance the ordinary and prime contributions of a rational determinant. | 78 |
+| 5–10 | Bound a minor by row lengths and explain how a short vector affects the bound. | 225 |
+| 11–16 | Group two copies and compare a grid correction with a small ordinary residual. | 346 |
+| 17–23 | Reduce a recipe at a prime and locate a collision in a moving matrix. | 473 |
+| 24–26 | Compute Smith factors from minors and decide which solutions gain a digit. | 535 |
+| 27–30 | Separate a basis change from a new recipe and exhibit a one-way limit. | 640 |
+| 31 | Compute width by projection and by perimeter. Explain why the local losses at a prime carry weights. | 661 |
+| 32–36 | Test every slice Gram matrix and bound the infimum of squared length. | 773 |
+| 37–38 | Draw a contraction and turn a nonzero integer reading into a capacity bound. | 813 |
+| 39–40 | Find a nearest point and explain how the choice of unit speed enters. | 854 |
+| 41–44 | Use a denominator to exclude small copy counts. Explain why an allowed count need not give a nonzero test. | 939 |
+| 45 | Remove a common factor before interpreting a zero at a prime. | 953 |
+| 46–47 | Price a shared bit, account for competing constructions and check the strict hypothesis on t. | 985 |
+| 48–51 | Use a perpendicular projection to bound squared length and test whether an integer array can attain the bound. | 1059 |
+| 52–55 | Choose roots, prove a signed recovery bound and compare operation counts with timings. | 1132 |
+| 56–57 | Exhibit two inputs with identical readings at one precision and separate them at the next. | 1164 |
+| 58–65 | Compare two placements of the visitors and test what survives a turn. | 1272 |
+| 66–68 | Separate the height contribution from the two entropy terms. | 1313 |
+| 69–72 | Recover a capacity from a perpendicular space and account for indivisible steps. | 1368 |
+| 73–75 | Distinguish the two pencils with discriminant −3 and verify both products. | 1407 |

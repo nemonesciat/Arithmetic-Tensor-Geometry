@@ -106,7 +106,7 @@ This proves that the new lists are compatible. It also explains why the ordinary
 
 ### Check the fraction
 
-Triple the row for −1/3 on page 46. In every column we get the row for −1. The congruence on page 42 has become an exact equation.
+Triple the row for −1/3 on page 47. In every column we get the row for −1. The congruence on page 43 has become an exact equation.
 
 ## How far apart are two paths?
 
@@ -142,7 +142,7 @@ Try solving ux = 1 in Z₂. In the very first column, an even u gives zero whate
 
 ![Inverses of three at successively higher resolutions, with products one more than a multiple of the modulus.](figures/inverse3.svg)
 
-At each level use the odd entry of u as the multiplier on page 42. Exactly one entry solves the problem. When we reduce a solution by one level, it is still a solution there. Uniqueness makes the answers compatible.
+At each level use the odd entry of u as the multiplier on page 43. Exactly one entry solves the problem. When we reduce a solution by one level, it is still a solution there. Uniqueness makes the answers compatible.
 
 So every odd path has a reciprocal. Such an invertible element is called a unit. In particular, every ordinary fraction with odd denominator belongs to Z₂.
 
@@ -190,7 +190,7 @@ Every rational belongs to Q₂. Factor its denominator into a power of two and a
 
 In a Cauchy sequence, choose a tail whose terms are within 1 of its first term a. Every term of this tail has reading at most the larger of 1 and |a|₂. Multiply the entire tail by a single power of two large enough to bring that bound down to 1.
 
-The scaled tail is still Cauchy and now lies in Z₂. It converges by page 49. Dividing back scales every distance by a fixed factor, so the original sequence converges too.
+The scaled tail is still Cauchy and now lies in Z₂. It converges by page 50. Dividing back scales every distance by a fixed factor, so the original sequence converges too.
 
 Finally, approximate x in x/2^m by ordinary integers and divide them by 2^m. This gives arbitrarily close rationals. A complete space containing a dense copy of the rationals with their chosen distance is a completion.
 
@@ -240,7 +240,7 @@ Beginning at the units position, repeat the three bits 1, 1, 0 forever. Call the
 
 ### 4   A path without a partner
 
-Replace the squares on page 44 by the positions 1, 2, 4, 8, 16, … . Explain why the path exists and why it cannot be rational. Identify exactly where the size of the gaps enters the proof.
+Replace the squares on page 45 by the positions 1, 2, 4, 8, 16, … . Explain why the path exists and why it cannot be rational. Identify exactly where the size of the gaps enters the proof.
 
 ## Workshop · what survives a limit?
 
@@ -276,7 +276,7 @@ Multiplication by 8 inserts three zeros before the repeating pattern. Fill the f
 
 ### 4   A long silence
 
-Each column settles once the lit positions pass it. If the last lit position used is j, the partial sum is less than 2^(j+1). The next power added is 2^(2j). Their ratio is less than 2^(1−j), which tends to zero. The positive-integer contradiction on page 45 applies unchanged.
+Each column settles once the lit positions pass it. If the last lit position used is j, the partial sum is less than 2^(j+1). The next power added is 2^(2j). Their ratio is less than 2^(1−j), which tends to zero. The positive-integer contradiction on page 46 applies unchanged.
 
 ## Solutions · units and recovery
 

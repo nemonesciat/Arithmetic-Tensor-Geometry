@@ -210,7 +210,7 @@ with C positive. Put a nonzero reading behind the windows. If distinct primes di
 
 Raise Q/C to the power 2/d to get a lower bound on squared length. For the determinant we used C = 1/2. For the discriminant we used C = 1/4.
 
-Before installing the windows, check the instrument on [page 945 (Chapter 45)](45-instrument.md). A prime dividing every coefficient may be reporting a fact about the maker of the meter.
+Before installing the windows, check the instrument on [page 946 (Chapter 45)](45-instrument.md). A prime dividing every coefficient may be reporting a fact about the maker of the meter.
 
 ## Workshop    /    Without opening the box
 
@@ -228,13 +228,13 @@ In the winning box negate the spare lamp. Then restore it and negate one of the 
 
 ### 4    An entire dial
 
-For integer t on page 1054 find exactly when all three windows are dark. Which of these values give the lowest price in that family?
+For integer t on page 1055 find exactly when all three windows are dark. Which of these values give the lowest price in that family?
 
 ## Workshop    /    A window of your own
 
 ### 5    A cheaper real move
 
-For the winning box use the best shear from page 1056 and then equalize the resulting slices. Compare the result with using the stretch alone. Does it attain the capacity?
+For the winning box use the best shear from page 1057 and then equalize the resulting slices. Compare the result with using the stretch alone. Does it attain the capacity?
 
 ### 6    The other way round
 
@@ -252,7 +252,7 @@ Replace the three primes by a single odd prime p. Give a finite search, with a p
 
 ### 1    One face too bright
 
-The opposite face weighs eight. The equalized price is twice the square root of 104. Square it and use the bound on page 1046. No sign information was used.
+The opposite face weighs eight. The equalized price is twice the square root of 104. Square it and use the bound on page 1047. No sign information was used.
 
 ### 2    All eight choices
 
@@ -290,9 +290,9 @@ Use opposite lamps with scores one and p. Their discriminant is p² and their bi
 
 Twice the square root of three rounds up to four. With a budget of exactly four we can light one lamp of magnitude two or four lamps of magnitude one. A solitary lamp fails.
 
-The only possible nonzero multiple of three within our bound that can be a discriminant is -3. We need an odd number of fully lit opposite pairs. With four lamps there must be exactly one. Name its ends a and h as on page 1049.
+The only possible nonzero multiple of three within our bound that can be a discriminant is -3. We need an odd number of fully lit opposite pairs. With four lamps there must be exactly one. Name its ends a and h as on page 1050.
 
-Now B² is one. Can AC supply the missing unit? Expand as on page 1052. A second opposite pair is forbidden and neither triple can be lit with only two spare lamps. Thus AC is zero.
+Now B² is one. Can AC supply the missing unit? Expand as on page 1053. A second opposite pair is forbidden and neither triple can be lit with only two spare lamps. Thus AC is zero.
 
 ![The identity beside a board with rows zero, minus one and one, one.](figures/three51.svg)
 
@@ -316,7 +316,7 @@ Before trying to explain the count, put a finger on the three in our winning box
 
 Eight. Once the three is placed, the one sits opposite. The three twos are each two digit changes from the three. How much freedom have we left in the signs?
 
-Return the three to a. The nonzero entries are a, d, f, g and h. This time their magnitudes are 3, 2, 2, 2 and 1. Our calculation on page 1052 now gives
+Return the three to a. The nonzero entries are a, d, f, g and h. This time their magnitudes are 3, 2, 2, 2 and 1. Our calculation on page 1053 now gives
 
 > Δ = (ah)² + 4adfg.
 
@@ -332,13 +332,13 @@ These are symmetries of the counting problem. A single exchange can have determi
 
 Lay the first square of Volume I beside the last box. When we pushed the frame we could lower the area without changing a single side. We learned to ask what a measurement might miss.
 
-This time we had an area hidden inside a polynomial. We kept the discriminant fixed and tried to change the lengths. On page 1056 we even found the precise fraction of a step that would pay us for moving.
+This time we had an area hidden inside a polynomial. We kept the discriminant fixed and tried to change the lengths. On page 1057 we even found the precise fraction of a step that would pay us for moving.
 
 ![One line of possible motions. A real step can reach the foot. The nearest whole step stays home.](figures/last51.svg)
 
 ### Notes and sources
 
-The real bound and capacity formula come from [pages 679 (Chapter 32)](32-polynomials.md) and 748-750. The minimum on page 1053 has a proof by hand. The conclusion that the list on page 1064 is complete uses the finite count in closing_checks.py in the source edition. How large can the extra bill grow if we change the primes?
+The real bound and capacity formula come from [pages 680 (Chapter 32)](32-polynomials.md) and 748-750. The minimum on page 1054 has a proof by hand. The conclusion that the list on page 1065 is complete uses the finite count in closing_checks.py in the source edition. How large can the extra bill grow if we change the primes?
 
 Leave the hinges loose, we said at the end of Volume I.
 

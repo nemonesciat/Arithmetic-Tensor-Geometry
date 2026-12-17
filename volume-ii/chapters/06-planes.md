@@ -24,7 +24,7 @@ Our shadows are coordinate projections. For the view labeled 13, keep coordinate
 
 Follow the teal arrow U first. Turn toward the rust arrow V through the smaller angle. A counterclockwise turn gives positive area. A clockwise turn gives negative area. Parallel arrows, or a vanished arrow, give zero.
 
-In view 23 the first arrow points straight up and the second leans right. The turn is clockwise. This explains the minus sign on page 103.
+In view 23 the first arrow points straight up and the second leans right. The turn is clockwise. This explains the minus sign on page 104.
 
 ### Keep the order
 
@@ -154,7 +154,7 @@ An ordered frame remembers the two arrows. A shear changes the arrows but can le
 
 If ad − bc is nonzero, the new edges span the same plane. All the wedge coordinates scale together. Taking their projective point forgets that last common factor.
 
-The resulting homogeneous coordinates are called Plücker coordinates. In three dimensions the equation on page 109 proves that equal projective data give equal planes. We will prove the corresponding assertion with four coordinates shortly.
+The resulting homogeneous coordinates are called Plücker coordinates. In three dimensions the equation on page 110 proves that equal projective data give equal planes. We will prove the corresponding assertion with four coordinates shortly.
 
 ## Which basis changed?
 
@@ -182,7 +182,7 @@ The real ruler notices the doubling of all three areas. The binary ruler notices
 
 ### Why this always works
 
-For any rational change of basis inside the plane, the multiplying factor on page 113 is a nonzero rational determinant. Each local maximum picks up its absolute value there. The product formula cancels these factors exactly.
+For any rational change of basis inside the plane, the multiplying factor on page 114 is a nonzero rational determinant. Each local maximum picks up its absolute value there. The product formula cancels these factors exactly.
 
 The resulting height is independent of the rational basis spanning the plane. This argument works with any number of ambient coordinates.
 
@@ -198,7 +198,7 @@ The squared lengths of U and V are 5 and 10. Their dot product is 6. By the Gram
 
 The same answer appears in the shadows. For any two real vectors, square each two-column minor and add. In the expansion of the product of squared lengths minus the squared dot product, the equal-index terms cancel. Each remaining unordered pair contributes exactly the square of its minor.
 
-For this primitive list the Euclidean height from page 96 is √14. The maximum height is 3. If the list had a common integer factor, we would first have to remove it to read off these heights.
+For this primitive list the Euclidean height from page 97 is √14. The maximum height is 3. If the list had a common integer factor, we would first have to remove it to read off these heights.
 
 ## Will any three numbers work?
 
@@ -238,7 +238,7 @@ Read across each row. We keep this order throughout.
 
 Cover view 34. Keep the first five numbers. Could a different plane produce these five and have last area −4?
 
-The first area is 1. We can take the first two columns to be the identity by page 108. This change has determinant 1, so all six areas stay exactly as they were.
+The first area is 1. We can take the first two columns to be the identity by page 109. This change has determinant 1, so all six areas stay exactly as they were.
 
 ![A two-row table with its first two columns fixed. The measurements thirteen and twenty-three determine the third column. Fourteen and twenty-four determine the fourth.](figures/hidden6.svg)
 
@@ -286,7 +286,7 @@ Each term cancels a partner. The second component is
 
 Expanding again gives zero.
 
-Take the determinant of the entire vector identity against column 4 as the second argument. Linearity gives exactly the three products on page 120. The proof works even if the first two columns are parallel or zero.
+Take the determinant of the entire vector identity against column 4 as the second argument. Linearity gives exactly the three products on page 121. The proof works even if the first two columns are parallel or zero.
 
 ## Three pairings, one equation
 
@@ -308,11 +308,11 @@ This is the negative of the old expression. Swapping 2 with 3 or 3 with 4 likewi
 
 ## Can every passing list be built?
 
-Take six rational numbers, at least one nonzero, satisfying the equation. We have no frame yet. Relabel as on page 122 to make p₁₂ nonzero, then divide through by p₁₂.
+Take six rational numbers, at least one nonzero, satisfying the equation. We have no frame yet. Relabel as on page 123 to make p₁₂ nonzero, then divide through by p₁₂.
 
 ![Choose a nonzero pair of columns, normalize them to the identity, then check the final minor.](figures/flow6.svg)
 
-Build two rows using the table on page 120. The first five normalized minors are correct by construction. The equation guarantees the last one. The rows are independent because the first two columns form the identity.
+Build two rows using the table on page 121. The first five normalized minors are correct by construction. The equation guarantees the last one. The rows are independent because the first two columns form the identity.
 
 To obtain the exact original scale multiply just one row by p₁₂. Undo the column permutation. We now have all six requested numbers.
 
@@ -330,7 +330,7 @@ Try the list (0,2,4,3,6,1). The equation gives 0 − 12 + 12 = 0. To avoid divid
 
 ![Exchanging columns two and three turns the list into two zero four negative three one six. The old area in view twenty-three has changed sign.](figures/pivot6.svg)
 
-The reordered list is (2,0,4,−3,1,6). In particular the old 23 area changes sign. Divide through by 2. The normalized rows from page 120 are
+The reordered list is (2,0,4,−3,1,6). In particular the old 23 area changes sign. Divide through by 2. The normalized rows from page 121 are
 
 > (1,0,3/2,−1/2)      and      (0,1,0,2).
 
@@ -362,7 +362,7 @@ Two simple pieces were enough to make W. We have proved that two are necessary. 
 
 A camera reports only ordinary, unsigned areas. It gives the six numbers 1, 3, 1, 2, 1, 5. Substituting all six as positive numbers produces 5 − 3 + 2 = 4.
 
-Yet the camera was looking at the frame on page 118. The signed list gives −5 + 3 + 2 = 0.
+Yet the camera was looking at the frame on page 119. The signed list gives −5 + 3 + 2 = 0.
 
 ![The same six magnitudes with all positive signs and with the signs from the working example.](figures/signs6.svg)
 
@@ -370,7 +370,7 @@ One cannot reject a photograph by treating the missing signs as positive. Even k
 
 ### Reflect a coordinate
 
-Negate coordinate 4 of both rows on page 118. Every minor involving 4 reverses sign. The new list is
+Negate coordinate 4 of both rows on page 119. Every minor involving 4 reverses sign. The new list is
 
 > (1,3,1,−2,1,5).
 
@@ -402,7 +402,7 @@ If the test gives zero modulo an integer m greater than 3B², then F is a multip
 
 ![Between negative seventy-five and seventy-five the only multiple of eighty-eight is zero. The adjacent multiples lie outside the shaded interval.](figures/bound6.svg)
 
-At height 5 the bound is 75. Suppose the expression vanishes modulo 8 and modulo 11. These moduli are coprime, so their product 88 divides F. The exact identity follows, and page 123 supplies the plane.
+At height 5 the bound is 75. Suppose the expression vanishes modulo 8 and modulo 11. These moduli are coprime, so their product 88 divides F. The exact identity follows, and page 124 supplies the plane.
 
 We needed both an ordinary size bound and divisibility. Either one by itself would have left room for false positives.
 
@@ -418,11 +418,11 @@ Take U = (1,2,0) and V = (0,2,2). Compute the minors and the squared Euclidean a
 
 ### 3   A fourth entry
 
-Extend the frame on page 104 by appending a to U and b to V. Express the three new minors in terms of a and b. If the 14 and 24 readings are 4 and −3, predict the 34 reading without solving any quadratic equation.
+Extend the frame on page 105 by appending a to U and b to V. Express the three new minors in terms of a and b. If the 14 and 24 readings are 4 and −3, predict the 34 reading without solving any quadratic equation.
 
 ### 4   A different observer
 
-In the original three-dimensional example a new vertical unit is twice the old one. Apply the unmodified maximum-height formula to the new coordinate list on page 114. What answer do you obtain? How would you recover the old measurement?
+In the original three-dimensional example a new vertical unit is twice the old one. Apply the unmodified maximum-height formula to the new coordinate list on page 115. What answer do you obtain? How would you recover the old measurement?
 
 ## Workshop · possible or impossible?
 
@@ -440,7 +440,7 @@ Show that e₁ ∧ e₃ + e₂ ∧ e₄ needs two wedges. Then show that e₁ �
 
 ### 8   A finite certificate
 
-A primitive six-entry list has height at most 7. The Plücker expression is zero modulo 16 and modulo 9. Does the bound on page 128 alone certify it? Which extra test, modulo 2 or modulo 5, would suffice if it also passed? Why does coprimality matter?
+A primitive six-entry list has height at most 7. The Plücker expression is zero modulo 16 and modulo 9. Does the bound on page 129 alone certify it? Which extra test, modulo 2 or modulo 5, would suffice if it also passed? Why does coprimality matter?
 
 ## Solutions · read the signs
 
@@ -472,7 +472,7 @@ Take (1,2,0,3) and (0,0,1,2). Columns 1 and 3 are the identity. The first two co
 
 ### 7   Two different sums
 
-The first list is (0,1,0,0,1,0). The Plücker expression is −1, so two summands are necessary. After relabeling, the first square forces both remaining columns to vanish as on page 125. In the second sum the common edge e₃ lets us factor the expression as (e₁ + e₂) ∧ e₃. It gives one frame with the shared edge as a side.
+The first list is (0,1,0,0,1,0). The Plücker expression is −1, so two summands are necessary. After relabeling, the first square forces both remaining columns to vanish as on page 126. In the second sum the common edge e₃ lets us factor the expression as (e₁ + e₂) ∧ e₃. It gives one frame with the shared edge as a side.
 
 ### 8   The gap in the bound
 
@@ -490,6 +490,6 @@ This question takes us back to the geometry of numbers. We now have an arithmeti
 
 ### Further reading
 
-[9] Keith Conrad, Exterior Powers. The construction from tensors and the basis theorem give a broader setting for pages 110–112.
+[9] Keith Conrad, Exterior Powers. The construction from tensors and the basis theorem give a broader setting for pages 111–113.
 
 [10] Alexander Postnikov, Positive Grassmannian, lecture notes, Example 1.3. Compare the six coordinates and the quadratic equation for Gr(2,4).

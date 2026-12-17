@@ -150,7 +150,7 @@ The closing investigation separates a product in a chosen basis from reciprocal 
 
 ## Volume II
 
-For a full reading, follow the [six parts](part-guides.md#volume-ii) and use the [curriculum](CURRICULUM.md#volume-ii) for assessment. For a shorter course choose one row below. Each column is a meeting. Assign the preparation in the [reading map](prerequisites.md#volume-ii) before the first meeting and the workshop of the last chapter afterwards.
+For a full reading, follow the [eight parts](part-guides.md#volume-ii) and use the [curriculum](CURRICULUM.md#volume-ii) for assessment. For a shorter course choose one row below. Each column is a meeting. Assign the preparation in the [reading map](prerequisites.md#volume-ii) before the first meeting and the workshop of the last chapter afterwards.
 
 | Course | First meeting | Second meeting | Third meeting |
 | --- | --- | --- | --- |
@@ -158,11 +158,15 @@ For a full reading, follow the [six parts](part-guides.md#volume-ii) and use the
 | Seven products | 27, correct one digit | 28–29, count equivalent recipes | 30, take a limit |
 | Invariants, first sequence | 32–33, test balance | 34–35, choose a squeeze | 36–38, certify a lower bound |
 | Invariants, continuation | 39–40, draw the nearest point | 41–42, construct the tests | 43–45, count copies and reduce |
-| Planar measurement | 31, pages 644–653 | 46, price a sum | 47, split the error |
+| Planar measurement | 31, pages 645–654 | 46, price a sum | 47, split the error |
 | Fast multiplication | 52–53, recover signed answers | 54, invert the transform | 55, compare two clocks |
 
 ### A closing experiment for the planar course
 
 Put a shared binary label at the vertices of a right triangle with legs three and four. Predict its reading before turning the projection line. Compare six times the natural logarithm of two with six in binary units. Slide one vertex onto the opposite edge. Which price changes? Which cut ranks change if the three sites remain distinct?
 
-Now keep the triangle fixed. Put the errors three and four at distinct addresses, then at one address with the same sign. Ask which term on page 977 changes. Require students to identify the theorem they borrowed and the calculation they supplied.
+Now keep the triangle fixed. Put the errors three and four at distinct addresses, then at one address with the same sign. Ask which term on page 978 changes. Require students to identify the theorem they borrowed and the calculation they supplied.
+
+### Measurement and recovery
+
+Use the [measurement guide](volume-ii/PART-VII.md) for Chapters 58–65. Continue with the [two seminar routes](volume-ii/PART-VIII.md) through entropy and local capacity. Ask students to compare the two relations of Chapter 66 before reading the final page of Chapter 75.

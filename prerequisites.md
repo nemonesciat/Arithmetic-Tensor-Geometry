@@ -30,22 +30,26 @@ Use the [chapter table](volume-ii/README.md) for opening pages and workshops. Al
 | 17–23 | Matrix rank, 11–16 | Seven products, reduction and the determinant of a moving board |
 | 24–26 | 4, 6, 18, 23 | Track minors, read Smith factors, then test a lift by one digit |
 | 27–30 | 17, 26, linear maps | Correct a recipe, factor out basis changes, then take limits. The interlude after 29 compares geometries. |
-| 31 | 30 for the two cubes, 4 and 25 for the arithmetic test | Restrictions and mean width on pages 644–653 can be read separately from the comparison theorem |
+| 31 | 30 for the two cubes, 4 and 25 for the arithmetic test | Restrictions and mean width on pages 645–654 can be read separately from the comparison theorem |
 | 32–36 | 23, 30, Gram matrices | From the discriminant to balance and capacity. Use the interlude after 34 for the continuous motion. |
 | 37–38 | 32, 36, determinants | Bound capacity with integer invariants and construct contractions |
 | 39–40 | 33–36, projection onto a line | Locate the origin in a hull and price a direction of escape |
 | 41–44 | 37–40 | Connect survival, wires, the number of copies and the limits of the tests |
 | 45 | 18, 38, 44 | Separate a common integer factor of a test from a property of the input |
-| 46–47 | 11, 15–16, 31 through page 653 | Price shared labels and sums, then apply the two-error bound |
+| 46–47 | 11, 15–16, 31 through page 654 | Price shared labels and sums, then apply the two-error bound |
 | 48–51 | 6, 23–24, 32, 45, 47 | Recover the squared length, use projection, then test integer boards and cubes |
 | 52 | 18, 23, 50–51 for the motivating examples | Decide when a right angle collapses modulo a prime |
 | 53–55 | 1, 18, 52, polynomial multiplication and the mixer in 48 for Chapter 54 | Recover signed coefficients, invert a wheel of roots and compare costs |
 | 56–57 | 23, 25–26, 30, 52–54 | Follow colliding roots from a real limit to lost digits |
+| 58–65 | 4, 24–25, 57 | Place visitors and recover their reports under different rulers |
+| 66–68 | 8, 25, 31, 65 | Factor the volume and recover the missing terms in the inequality |
+| 69–72 | 35–37, 67 | Compare complementary spaces and integer changes of basis |
+| 73–75 | 35, interlude after 63, 72 | Compare a local minimum with its invariant bound |
 
 ### Short routes
 
 - **Integer grids.** Read 24–26, then the two visitors in 56 and 57. Skip the timing experiment in 55.
 - **Recipes.** From 17 and 26 go to 27–30. Stop at the one-way limit before introducing spectral points.
 - **Capacity.** From the cube in 30 go to 32–44. The number-field theorem in 31 can wait. Add 45 to see what can go wrong at a prime.
-- **Planar prices.** From 15–16 read pages 644–653, then 46–47. Skip 32–45. For the comparison across places return to 654–659 with Chapter 25.
+- **Planar prices.** From 15–16 read pages 645–654, then 46–47. Skip 32–45. For the comparison across places return to 655–660 with Chapter 25.
 - **Fast multiplication.** With modular arithmetic and quadratic roots in hand, start at 52 and finish at 55. Chapters 56–57 ask what breaks when the evaluation points cease to separate inputs.

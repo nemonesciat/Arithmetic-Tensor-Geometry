@@ -16,7 +16,7 @@ Keep the left input fixed at the identity. Leave the other six products at full 
 
 ## Where the four came from
 
-Write I for the two-by-two identity matrix. With both inputs equal to I, the first product on page 354 is
+Write I for the two-by-two identity matrix. With both inputs equal to I, the first product on page 355 is
 
 > (a + d)(e + h) = (1 + 1)(1 + 1) = 4.
 
@@ -66,7 +66,7 @@ On diagonal inputs there are just two coordinates to watch. Plot e horizontally 
 
 ![A square in the diagonal plane collapses onto the trace-zero line and then opens with the opposite orientation.](figures/fold23.svg)
 
-In the basis on page 460, the full four-dimensional operation is diagonal. Its factors are 1, 1, 1 and 4t - 3. Their product gives
+In the basis on page 461, the full four-dimensional operation is diagonal. Its factors are 1, 1, 1 and 4t - 3. Their product gives
 
 > det F(t) = 4t - 3.
 
@@ -76,7 +76,7 @@ The machine at half strength gives the wrong matrix in general. It does, however
 
 ## How can a matrix have two ranks?
 
-The first product contributes a multiple of I. As a two-by-two matrix, I has rank two. Yet page 448 says that an individual product gives a map of rank at most one. Where did the other rank go?
+The first product contributes a multiple of I. As a two-by-two matrix, I has rank two. Yet page 449 says that an individual product gives a map of rank at most one. Where did the other rank go?
 
 ![The two-by-two identity is the output direction. The four-by-four contribution board has two identical nonzero columns.](figures/ranks23.svg)
 
@@ -142,7 +142,7 @@ Take a board with rows (1, 0) and (0, 0). A contribution with rows (0, 0) and (0
 
 In the first case the new product restores a missing direction whenever s is nonzero. In the second case every answer is still horizontal.
 
-Both determinants obey page 463. The shortcut on page 464 that solves Ax = u requires an invertible A. The column argument keeps working even when that shortcut fails.
+Both determinants obey page 464. The shortcut on page 465 that solves Ax = u requires an invertible A. The column argument keeps working even when that shortcut fails.
 
 ## Give every product a dial
 
@@ -156,7 +156,7 @@ Place the columns u(i) side by side in U. Stack the reading rows b(i) in B. Put 
 
 We read the operations from right to left. For Strassen’s recipe the four input entries produce seven readings, then seven scaled readings, then four outputs.
 
-Page 463 says no individual dial can occur twice in a surviving determinant term. Each of the n columns supplies one dial. A surviving term must therefore draw upon n distinct products.
+Page 464 says no individual dial can occur twice in a surviving determinant term. Each of the n columns supplies one dial. A surviving term must therefore draw upon n distinct products.
 
 Which groups of n can carry a nonzero contribution? We shall first look at a device with two inputs and three products.
 
@@ -200,7 +200,7 @@ The order convention keeps the signs consistent. Exchanging two selected product
 
 ## Four routes out of seven
 
-Return to the identity as left input. Products 1, 2, 3 and 7 formed the active set for a different left input on page 449. Select those same four here. Put the other three dials at zero.
+Return to the identity as left input. Products 1, 2, 3 and 7 formed the active set for a different left input on page 450. Select those same four here. Put the other three dials at zero.
 
 ![The selected output columns and reading rows for products one, two, three and seven in column order.](figures/minors23.svg)
 
@@ -234,7 +234,7 @@ This is why counting active products gave only part of the story in Chapter 22.
 
 ## What happens at the prime 2?
 
-The identity det F(t) = 4t - 3 was obtained over the reals. The calculation on page 470 uses only integer coefficients, so we may reduce the polynomial modulo any prime.
+The identity det F(t) = 4t - 3 was obtained over the reals. The calculation on page 471 uses only integer coefficients, so we may reduce the polynomial modulo any prime.
 
 ![The critical dial setting in the fields with two, three, five and seven elements.](figures/prime23.svg)
 
@@ -244,9 +244,9 @@ Modulo 2 the first product is already zero when the left input is I. Its left fa
 
 ### Which argument travels?
 
-On page 460 we divided the trace by 2. That proof cannot be copied into the field with two elements. Even the identity matrix has trace zero there. The line we separated from the trace-zero space now lies inside it.
+On page 461 we divided the trace by 2. That proof cannot be copied into the field with two elements. Even the identity matrix has trace zero there. The line we separated from the trace-zero space now lies inside it.
 
-The independent expansion on page 470 still applies. Two proofs of the same real identity have taught us different things about changing the arithmetic.
+The independent expansion on page 471 still applies. Two proofs of the same real identity have taught us different things about changing the arithmetic.
 
 ## Workshop    /    Turning one dial
 
@@ -270,7 +270,7 @@ A three-by-three board has diagonal entries 1, 0, 0 and all other entries zero. 
 
 ### 5    A sign check
 
-On page 469 use the row e of the reading calculation, namely the row (1, 0, 0, 0), to remove one column. Compute the remaining determinant, including the sign of the expansion.
+On page 470 use the row e of the reading calculation, namely the row (1, 0, 0, 0), to remove one column. Compute the remaining determinant, including the sign of the expansion.
 
 ### 6    An absent group
 
@@ -278,7 +278,7 @@ Show that products 1, 2, 3 and 4 contribute zero together in the Cauchy–Binet 
 
 ### 7    Two dials at once
 
-Keep the identity on the left. Give product 1 strength t times its original strength and product 7 strength u times its original strength. All other settings remain at one. Use page 470 to determine the polynomial in t and u. Find the singular setting of t when u is zero.
+Keep the identity on the left. Give product 1 strength t times its original strength and product 7 strength u times its original strength. All other settings remain at one. Use page 471 to determine the polynomial in t and u. Find the singular setting of t when u is zero.
 
 ### 8    One more prime
 
@@ -328,11 +328,11 @@ The determinant is 16 - 3 = 13. Only reduction modulo 13 kills it. The identity 
 
 Until now the left matrix has been fixed at I for our dial experiments. Let it vary again. Each of the seven strengths becomes a linear expression in a, b, c and d. The reading rows and output directions stay fixed.
 
-For example, the contribution from group 1237 on page 469 becomes
+For example, the contribution from group 1237 on page 470 becomes
 
 > -(a + d)(c + d)a(b - d).
 
-Its two small determinants still multiply to -1. We have simply restored the four left factors. Adding all groups must reproduce (ad - bc)^2 by page 442.
+Its two small determinants still multiply to -1. We have simply restored the four left factors. Adding all groups must reproduce (ad - bc)^2 by page 443.
 
 ### A test that can miss a mistake
 
@@ -346,4 +346,4 @@ Which smaller parts of a board should we inspect if we want to detect a mistake 
 
 ### Notes and sources
 
-[30] Andrew Putman, The Cauchy–Binet formula, Theorem 0.1. Compare his proof with page 468. Our seven weights can be absorbed into the columns of U.
+[30] Andrew Putman, The Cauchy–Binet formula, Theorem 0.1. Compare his proof with page 469. Our seven weights can be absorbed into the columns of U.

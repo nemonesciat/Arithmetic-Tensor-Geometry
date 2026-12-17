@@ -42,7 +42,7 @@ For each output make a board. Rows select the entry of X. Columns select the ent
 
 Read the board Q. Its lit cells are (a,f) and (b,h). With arbitrary inputs, weight the first cell by af and the second by bh. Adding gives Q.
 
-Every input is a sum of its four single-entry matrices with the appropriate weights. Distribute a bilinear rule over the first sum and then over the second. The result is exactly the weighted sum of its single-entry tests. This proves the claim on page 351.
+Every input is a sum of its four single-entry matrices with the appropriate weights. Distribute a bilinear rule over the first sum and then over the second. The result is exactly the weighted sum of its single-entry tests. This proves the claim on page 352.
 
 ### The three agreements
 
@@ -118,13 +118,13 @@ Every nonzero combination of output boards therefore has matrix rank at least tw
 
 Suppose four products suffice. Ignore their output weights for a moment. Each product of two linear forms supplies a rank-one coefficient board, the outer product of its input lists. We may assume no product is zero.
 
-All four output boards must belong to the span of those four rank-one boards. The output boards are independent by page 355. Their span already has dimension four.
+All four output boards must belong to the span of those four rank-one boards. The output boards are independent by page 356. Their span already has dimension four.
 
-The two spans must therefore coincide. Each product board would itself be a nonzero combination of the output boards. Page 356 says such a board has rank at least two. A contradiction.
+The two spans must therefore coincide. Each product board would itself be a nonzero combination of the output boards. Page 357 says such a board has rank at least two. A contradiction.
 
 ### One step further than the lamp test
 
-We have proved that at least five products are necessary. This is the same reasoning that settled the three-switch puzzle on page 264. There the slice space lacked enough independent rank-one directions. Here it has none at all.
+We have proved that at least five products are necessary. This is the same reasoning that settled the three-switch puzzle on page 265. There the slice space lacked enough independent rank-one directions. Here it has none at all.
 
 With five or six products their span can extend outside the space of the four answers. The argument breaks at precisely the sentence claiming that the spans coincide.
 
@@ -154,7 +154,7 @@ We would like the first retained answer to be exactly ae + bg. We can arrange th
 
 ![Add lambda times the second column to the first before sending Y through the proposed recipe.](figures/shear17.svg)
 
-Supply e + λf and g + λh in the first column. Leave f and h alone. The four outputs before subtraction become P + λQ, Q, R + λS and S. Here P, Q, R and S still mean the original formulas on page 351.
+Supply e + λf and g + λh in the first column. Leave f and h alone. The four outputs before subtraction become P + λQ, Q, R + λS and S. Here P, Q, R and S still mean the original formulas on page 352.
 
 After the subtraction we have at most r - 1 products for
 
@@ -188,13 +188,13 @@ We cannot assume the hidden recipe supplies two such pairs. The task itself must
 
 ## The bottom row forces two choices
 
-Use the three retained answers from page 359. Temporarily set a = b = 0 and e = g = 0. Then P, Q and R vanish. The last answer is simply
+Use the three retained answers from page 360. Temporarily set a = b = 0 and e = g = 0. Then P, Q and R vanish. The last answer is simply
 
 > S = cf + dh.
 
 As a board with rows c,d and columns f,h this is the identity. Its rank is two. If every surviving Y list restricted to f,h lay on one line, every row of this board would lie on that line. This is impossible.
 
-Thus two products have independent coefficient pairs on f,h. We have identified the two pivots needed on page 360.
+Thus two products have independent coefficient pairs on f,h. We have identified the two pivots needed on page 361.
 
 ### Release the temporary settings
 
@@ -220,7 +220,7 @@ The first answer has never depended on c or d. It remains ae + bg, with a,b,e,g 
 
 > r - 5 ≥ 2          hence          r ≥ 7.
 
-Together with page 354 this proves that the exact bilinear rank is seven over any field, including the field with two elements. The last surviving task was just the cost of a single dot product.
+Together with page 355 this proves that the exact bilinear rank is seven over any field, including the field with two elements. The last surviving task was just the cost of a single dot product.
 
 ## Audit the proof
 
@@ -232,7 +232,7 @@ The temporary settings do not become conditions on the final inputs. If a and b 
 
 ### Try it on Strassen's seven rows
 
-Choose row 3 on page 354. It feeds Q and S equally, so keep P, R and S - Q. Row 3 vanishes. Set h = 0 and f = -e. This erases rows 5 and 6. Drop the last answer. Set c = d = 0 to erase rows 2 and 4. Keep only P.
+Choose row 3 on page 355. It feeds Q and S equally, so keep P, R and S - Q. Row 3 vanishes. Set h = 0 and f = -e. This erases rows 5 and 6. Drop the last answer. Set c = d = 0 to erase rows 2 and 4. Keep only P.
 
 Rows 1 and 7 survive. They give ae and bg. In this particular run every deletion saved exactly one product. If additional rows had vanished in a proposed recipe, the lower bound would only become stronger.
 
@@ -240,7 +240,7 @@ This proof of Winograd's two-by-two result [28] adapts the substitution argument
 
 ## One size does not settle the exponent
 
-Make a four-by-four product by treating each input as a two-by-two matrix of blocks. Page 354 works with square blocks too. Every expansion keeps the X factor to the left of the Y factor, so the cancellations require no exchange of the two factors.
+Make a four-by-four product by treating each input as a two-by-two matrix of blocks. Page 355 works with square blocks too. Every expansion keeps the X factor to the left of the Y factor, so the cancellations require no exchange of the two factors.
 
 Using seven smaller products for each of the seven block products gives 49 scalar products. Repeating gives at most 7^k products at side 2^k.
 
@@ -248,7 +248,7 @@ Using seven smaller products for each of the seven block products gives 49 scala
 
 We proved optimality for side two. Why is 49 only an upper bound for side four?
 
-A new recipe may mix entries from different blocks before it multiplies. To turn the seven-product lower bound into a lower bound of 49 we would have to rule out every such saving. The proof on page 362 never examined those larger lists.
+A new recipe may mix entries from different blocks before it multiplies. To turn the seven-product lower bound into a lower bound of 49 we would have to rule out every such saving. The proof on page 363 never examined those larger lists.
 
 The distinction is the one we met in Chapter 11. One excellent block gives a repeated construction. The infimum ranges over all blocks.
 
@@ -274,7 +274,7 @@ After reducing modulo 4 it still costs two ordinary units. The old allowance of 
 
 ![Two test pairs for each output. One family uses inner label one, the other inner label two. Each family produces an identity.](figures/layers17.svg)
 
-There is a safer operation. Read selected columns without mixing any scores. On page 355 we fixed the inner label at 1. We could equally have used 2. The two collections use disjoint coefficient addresses.
+There is a safer operation. Read selected columns without mixing any scores. On page 356 we fixed the inner label at 1. We could equally have used 2. The two collections use disjoint coefficient addresses.
 
 If the squared allowance is less than 2, at most one coefficient in the entire array can have the wrong parity. At least one complete identity survives modulo 2. The determinant argument gives four necessary products.
 
@@ -292,7 +292,7 @@ Some collection has at most floor(R²/n) bad columns. Otherwise the total would 
 
 > r ≥ max(0, n² - floor(R²/n)).
 
-This holds for any r-term bilinear proposal under the integer split rule on page 365. For example, with n = 3 and R = 2 there are at most four bad columns among the three collections. One collection loses at most one. At least eight products are necessary.
+This holds for any r-term bilinear proposal under the integer split rule on page 366. For example, with n = 3 and R = 2 there are at most four bad columns among the three collections. One collection loses at most one. At least eight products are necessary.
 
 ### Where the count stops
 
@@ -302,19 +302,19 @@ Even with no error this test alone gives only n². The two-by-two proof succeede
 
 ### 1    Read the boards
 
-Which output receives dg? Which receives bf? Write the two terms of S without consulting the formula on page 351. Explain why each output board has exactly two lit cells.
+Which output receives dg? Which receives bf? Write the two terms of S without consulting the formula on page 352. Explain why each output board has exactly two lit cells.
 
 ### 2    Finish the seven-product check
 
-Use page 354 to expand the expressions for the bottom left and bottom right entries. Cancel identical terms with opposite signs. Which product reaches both diagonal entries with positive sign?
+Use page 355 to expand the expressions for the bottom left and bottom right entries. Cancel identical terms with opposite signs. Which product reaches both diagonal entries with positive sign?
 
 ### 3    A board with no cheap direction
 
-Use weights 1, 2, 0, 1 on P, Q, R, S respectively. Write out the reordered coefficient board of page 356. What is its matrix rank? Which single output alone would give rank two?
+Use weights 1, 2, 0, 1 on P, Q, R, S respectively. Write out the reordered coefficient board of page 357. What is its matrix rank? Which single output alone would give rank two?
 
 ### 4    Silence one product
 
-A product contributes to P, Q, R, S with weights (6,2,-4,8). Normalize the list at Q. What change to the first column of Y protects P? After both output subtractions on page 359, which three answers remain?
+A product contributes to P, Q, R, S with weights (6,2,-4,8). Normalize the list at Q. What change to the first column of Y protects P? After both output subtractions on page 360, which three answers remain?
 
 ## Test the lower bounds
 
@@ -324,7 +324,7 @@ The Y forms are e + 2f + h and g + 4f + 2h. Can both vanish for every choice of 
 
 ### 6    Over a field of two elements
 
-The numerical example on page 360 divides by 2. Does that invalidate the general lower bound modulo 2? Give a pair of usable forms in this field and explain why the proof finds a usable pair whenever needed.
+The numerical example on page 361 divides by 2. Does that invalidate the general lower bound modulo 2? Give a pair of usable forms in this field and explain why the proof finds a usable pair whenever needed.
 
 ### 7    A wrong parity
 
@@ -332,7 +332,7 @@ Use the two-by-two coefficient boards. Flip one correct 1 to zero in the collect
 
 ### 8    Many questions
 
-Let the side be 4 and the ordinary allowance be 3. Give the bound from page 367. What is the least allowance that lets this particular bound fall below 16? What happens if the allowance is strictly below 1?
+Let the side be 4 and the ordinary allowance be 3. Give the bound from page 368. What is the least allowance that lets this particular bound fall below 16? What happens if the allowance is strictly below 1?
 
 ## Solutions    /    1 through 4
 
@@ -380,7 +380,7 @@ We obtain 16 - floor(9/4) = 14. The first drop occurs at allowance 2. Below 1 th
 
 Imagine that each individual weight of a device is an integer. Reduce every list modulo 2. Each product remains pure or becomes zero. If the device's final coefficients agree with the target modulo 4, the reduced device computes the exact target modulo 2.
 
-For side two the proof on page 362 then forces seven terms. In this more restrictive setting the error allowance below 1 has given us the full lower bound.
+For side two the proof on page 363 then forces seven terms. In this more restrictive setting the error allowance below 1 has given us the full lower bound.
 
 Now consider two rational contributions, 1/2 and 1/2. Their sum is the integer 1. Neither summand can be reduced directly modulo 2. Knowing that the total is integral is weaker than knowing that every list is integral.
 
@@ -388,8 +388,8 @@ What information about the pieces can we recover from the arithmetic of their su
 
 ### Further reading
 
-[27] V. Strassen, Gaussian Elimination Is Not Optimal (1969). Page 354 uses the seven-product construction, with the same ordering as Volume I.
+[27] V. Strassen, Gaussian Elimination Is Not Optimal (1969). Page 355 uses the seven-product construction, with the same ordering as Volume I.
 
 [28] S. Winograd, On Multiplication of 2 × 2 Matrices (1971). The exact minimum is seven.
 
-[29] M. Bläser, M. Christandl and J. Zuiddam, The Border Support Rank of Two-by-Two Matrix Multiplication Is Seven (arXiv 1705.09652). Pages 358 to 362 adapt the substitution proof of Theorem 1 for ordinary multiplication. We use the exact argument here. The paper also treats a stronger question about limits.
+[29] M. Bläser, M. Christandl and J. Zuiddam, The Border Support Rank of Two-by-Two Matrix Multiplication Is Seven (arXiv 1705.09652). Pages 359 to 362 adapt the substitution proof of Theorem 1 for ordinary multiplication. We use the exact argument here. The paper also treats a stronger question about limits.

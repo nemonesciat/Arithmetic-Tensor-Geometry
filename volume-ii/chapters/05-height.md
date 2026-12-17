@@ -12,7 +12,7 @@ Which marked dot is closest to the origin? The answer will change as soon as som
 
 Ask for the nearest nonzero integer point. Now the answer is (2,3), together with its opposite. To see why, take any integer point (x,y) on the line. It satisfies 3x = 2y. Thus x is even. Writing x = 2t forces y = 3t with t an integer.
 
-We have found a way to choose a scale by asking where the line first meets a lattice. What became of the prime measurements on page 81?
+We have found a way to choose a scale by asking where the line first meets a lattice. What became of the prime measurements on page 82?
 
 ## One name for all the dots
 
@@ -92,7 +92,7 @@ The prime 2 sees a denominator in the second entry. The prime 5 sees one in both
 
 > (6/5) × 2 × (1/3) × 5 = 4.
 
-This is exactly the height on page 85. Clearing denominators and removing common factors have both happened inside the product.
+This is exactly the height on page 86. Clearing denominators and removing common factors have both happened inside the product.
 
 ### Where does the table end?
 
@@ -110,11 +110,11 @@ Now multiply these equalities over all places. We use the capital Greek letter �
 
 > Πᵥ Mᵥ(qX) = (Πᵥ |q|ᵥ) (Πᵥ Mᵥ(X)).
 
-The first parenthesis equals 1 by the product formula on page 74. The product of the maxima therefore depends only on the direction.
+The first parenthesis equals 1 by the product formula on page 75. The product of the maxima therefore depends only on the direction.
 
 ### The second definition
 
-Choose a primitive integer representative. Its prime maxima are all 1 by page 86. Its ordinary maximum is the height from the square. We have proved
+Choose a primitive integer representative. Its prime maxima are all 1 by page 87. Its ordinary maximum is the height from the square. We have proved
 
 > H([X]) = Πᵥ Mᵥ(X).
 
@@ -186,7 +186,7 @@ The reading vanishes exactly when the two directions coincide. At a prime it is 
 
 ## A second use of the product formula
 
-Assume the directions P and Q are distinct. Their determinant is a nonzero rational number. Its readings multiply to 1. The two products in the denominator of page 92 are the two heights. Thus
+Assume the directions P and Q are distinct. Their determinant is a nonzero rational number. Its readings multiply to 1. The two products in the denominator of page 93 are the two heights. Thus
 
 > Πᵥ Dᵥ = 1 / (H(P) H(Q)).
 
@@ -212,7 +212,7 @@ Indeed, 5 × 3 = 15 is congruent to −1 modulo 16. The determinant of the primi
 
 ### Check every factor
 
-The heights are 3 and 5. The ordinary reading from page 92 is 16/15. The reading at 2 is 1/16. Every other prime contributes 1. Their product is 1/15, exactly as predicted.
+The heights are 3 and 5. The ordinary reading from page 93 is 16/15. The reading at 2 is 1/16. Every other prime contributes 1. Their product is 1/15, exactly as predicted.
 
 Why can the ordinary reading exceed 1? We divided area by two maximum norms. With Euclidean lengths the area ratio would be the absolute sine of the angle and could never exceed 1. The choice of ruler is visible in the answer.
 
@@ -228,7 +228,7 @@ If the two fractions agree modulo 2^k, multiplying by the odd denominators shows
 
 Two such fractions that agree modulo a power of two strictly greater than 2B² must be equal. At height at most 5, agreement modulo 64 suffices because 64 exceeds 50.
 
-We have proved a sufficient test. We have not claimed that it uses the fewest possible digits. The example on page 94 shows why four digits would be unsafe at this height.
+We have proved a sufficient test. We have not claimed that it uses the fewest possible digits. The example on page 95 shows why four digits would be unsafe at this height.
 
 ### Remove the height bound
 
@@ -240,7 +240,7 @@ Keep the maximum at every prime. At the ordinary place replace the maximum by Eu
 
 ![The vector three four meets a square of half-width four and a circle of radius five.](figures/circle5.svg)
 
-Both ordinary measurements scale by |q|∞. The proof on page 88 works without alteration. For the primitive pair (3,4), we get H = 4 and E = 5.
+Both ordinary measurements scale by |q|∞. The proof on page 89 works without alteration. For the primitive pair (3,4), we get H = 4 and E = 5.
 
 ### How different can they be?
 
@@ -298,7 +298,7 @@ Find the height of [5/6 : −7/9] by clearing denominators. Then compute the ord
 
 ### 3   The next square
 
-Page 90 found eight directions of height at most 2. List all the new ones of height exactly 3. Follow the same sign convention. How many directions have height at most 3?
+Page 91 found eight directions of height at most 2. List all the new ones of height exactly 3. Follow the same sign convention. How many directions have height at most 3?
 
 ### 4   A different ruler
 
@@ -308,7 +308,7 @@ At the ordinary place use |x| + |y|. Keep every prime maximum. Does the result d
 
 ### 5   A shared remainder
 
-Take [1 : 3] and [2 : 1]. Find their heights and their determinant. Compute the local comparisons from page 92. At which prime do the fractions agree through the first digit? Verify by multiplication.
+Take [1 : 3] and [2 : 1]. Find their heights and their determinant. Compute the local comparisons from page 93. At which prime do the fractions agree through the first digit? Verify by multiplication.
 
 ### 6   Two rulers at once
 

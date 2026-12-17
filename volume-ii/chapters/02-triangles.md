@@ -12,7 +12,7 @@ The first difference is 8 and the second is 16. Their readings are 1/8 and 1/16.
 
 ### What the dial remembers
 
-To get from 13 to 21 by way of 5 we take steps of −8 and 16. Their sum has the larger reading by page 11. So the hidden distance is 1/8.
+To get from 13 to 21 by way of 5 we take steps of −8 and 16. Their sum has the larger reading by page 12. So the hidden distance is 1/8.
 
 The arithmetic is easy to check. The surprise is how little of it we needed. Erase the three addresses and leave only the two unequal readings. Would the answer change?
 
@@ -66,7 +66,7 @@ The first requirement means t can be written as u/v with u and v both odd. But t
 
 The numerator is even. The denominator is odd. Hence |t − 1|₂ ≤ 1/2, a contradiction.
 
-So every triangle of distinct rational points in this particular distance has exactly two longest sides. The stronger statement needed the arithmetic of two. The triangle rule on page 26 needed only the inequality.
+So every triangle of distinct rational points in this particular distance has exactly two longest sides. The stronger statement needed the arithmetic of two. The triangle rule on page 27 needed only the inequality.
 
 ### A small distinction
 
@@ -74,7 +74,7 @@ Equal readings of 1/8 from one point force the remaining distance to be at most 
 
 ## How far does a neighborhood reach?
 
-For the moment work among integers. Fix 5 and accept every address at distance at most 1/8. Page 7 tells us exactly which addresses pass.
+For the moment work among integers. Fix 5 and accept every address at distance at most 1/8. Page 8 tells us exactly which addresses pass.
 
 > …,  −11,  −3,  5,  13,  21,  29,  …
 
@@ -114,7 +114,7 @@ That drawing makes a promise our new distances cannot keep.
 
 ![Euclidean disks overlap in a lens. Ultrametric balls sharing a point have nested membership. Outlines on the right record inclusion only.](figures/nest2.svg)
 
-Take two closed balls of radii r ≤ s. Suppose both contain z. By page 30 we may use z as the center of either ball. Every point within r of z is within s of z. The smaller ball is contained in the larger.
+Take two closed balls of radii r ≤ s. Suppose both contain z. By page 31 we may use z as the center of either ball. Every point within r of z is within s of z. The smaller ball is contained in the larger.
 
 If r = s, one shared point forces equality. The argument also works for two open balls.
 
@@ -124,7 +124,7 @@ Among integers let one ball have center 5 and radius 1/4. Give a second ball cen
 
 ## The view from outside
 
-Both balls on page 31 contain 13. The address 1 lies in the first alone, since 1 − 13 = −12 has reading 1/4.
+Both balls on page 32 contain 13. The address 1 lies in the first alone, since 1 − 13 = −12 has reading 1/4.
 
 Now stand at 2. Which member of the first ball is closest to you?
 
@@ -158,7 +158,7 @@ The reordering changes no measurement. It makes a hierarchy of repeated measurem
 
 ## An agreement test becomes a matrix
 
-Keep the order on the right of page 33. Enter 1 when two addresses agree modulo 4, and 0 otherwise. This asks whether their distance is at most 1/4.
+Keep the order on the right of page 34. Enter 1 when two addresses agree modulo 4, and 0 otherwise. This asks whether their distance is at most 1/4.
 
 ![Four diagonal two-by-two blocks of ones, and the identity and all-ones factors that generate them.](figures/blocks2.svg)
 
@@ -172,7 +172,7 @@ Every entry is a product of two instructions. The first instruction checks agree
 
 ## Averaging inside a ball
 
-Place eight real brightnesses at the addresses in the same order. Multiply their column by the agreement matrix on page 34. The first output is the sum of the first two brightnesses. The second repeats that sum.
+Place eight real brightnesses at the addresses in the same order. Multiply their column by the agreement matrix on page 35. The first output is the sum of the first two brightnesses. The second repeats that sum.
 
 Divide the whole output by two. Call this averaging operation P.
 
@@ -228,11 +228,11 @@ Index a matrix by the integers from 0 to 31. Put 1 when the distance between two
 
 ### 6   What disappeared?
 
-In the order used on page 33 take the brightness list
+In the order used on page 34 take the brightness list
 
 > (7, 1, 3, 5, 2, 2, 0, 8).
 
-Apply P from page 35. Find the squared Euclidean length of the input, the output and their difference. Explain the relation among your answers without expanding eight squares again.
+Apply P from page 36. Find the squared Euclidean length of the input, the output and their difference. Explain the relation among your answers without expanding eight squares again.
 
 ### 7   Two trips through the machine
 
@@ -240,13 +240,13 @@ On the same eight addresses let Q average within the even and odd groups separat
 
 ### 8   Two possible owners
 
-Suppose two integers follow the same choices at every split on page 36. Show they agree. Then prove the corresponding assertion for two rational points that are at distance at most 1/2^k from the same center for every k. The center may change with k.
+Suppose two integers follow the same choices at every split on page 37. Show they agree. Then prove the corresponding assertion for two rational points that are at distance at most 1/2^k from the same center for every k. The center may change with k.
 
 ## Solutions • test the longest side
 
 ### 1   Two possibilities
 
-A side of 1/4 would be the unique longest side. A side of 1/8 would make the triangle equilateral, impossible here by page 28. Use the three addresses 0, 8, 24 for a remaining side of 1/16. Use 0, 8, 72 for a remaining side of 1/64.
+A side of 1/4 would be the unique longest side. A side of 1/8 would make the triangle equilateral, impossible here by page 29. Use the three addresses 0, 8, 24 for a remaining side of 1/16. Use 0, 8, 72 for a remaining side of 1/64.
 
 ### 2   The same set
 
@@ -254,7 +254,7 @@ A reading strictly below 1/4 is at most 1/8. Both tests therefore ask for remain
 
 ### 3   One distance for a rectangle
 
-Take x from the first ball and y from the second. The center b lies outside the first. Thus d(x,b) = d(a,b) by page 32. Also x lies outside the second, so d(x,y) = d(x,b). Together these give the assertion.
+Take x from the first ball and y from the second. The center b lies outside the first. Thus d(x,b) = d(a,b) by page 33. Also x lies outside the second, so d(x,y) = d(x,b). Together these give the assertion.
 
 ### 4   Three exits
 
@@ -264,7 +264,7 @@ The integers 0, 9 and 18 work. For any proposed family subtract its first member
 
 ### 5   Eight groups
 
-There are eight classes modulo 8 with four addresses apiece. Each row has four ones. One row per class gives eight independent rows. Divide the matrix by four to average. In the smaller example on page 34, testing modulo 8 replaces the all-ones factor by a two-by-two identity.
+There are eight classes modulo 8 with four addresses apiece. Each row has four ones. One row per class gives eight independent rows. Divide the matrix by four to average. In the smaller example on page 35, testing modulo 8 replaces the all-ones factor by a two-by-two identity.
 
 ### 6   Three squared lengths
 

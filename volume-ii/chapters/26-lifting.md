@@ -16,7 +16,7 @@ Why did both attempts fail in exactly the same way?
 
 ## One more digit
 
-Write 3 in three binary places as 011. We can put either 0 or 1 on the left without disturbing a single old digit. That gives 0011 and 1011, the two attempts on page 517.
+Write 3 in three binary places as 011. We can put either 0 or 1 on the left without disturbing a single old digit. That gives 0011 and 1011, the two attempts on page 518.
 
 ![One new binary digit gives two candidates of each old residue.](figures/bits26.svg)
 
@@ -66,7 +66,7 @@ This is an exact identity. In Volume I we kept the linear term by making a chang
 
 ## The test for the next digit
 
-Take f(a) divisible by m and put h = mt in the identity on page 520. Divide by m before reducing modulo p. The last term still has a factor m, so it disappears.
+Take f(a) divisible by m and put h = mt in the identity on page 521. Divide by m before reducing modulo p. The last term still has a factor m, so it disappears.
 
 > q + f′(a)t ≡ 0   (mod p),       q = f(a)/m.
 
@@ -102,7 +102,7 @@ The place value was multiplied by 7 at every step. The derivative stayed the sam
 
 A root of f modulo p is called simple when its derivative is nonzero there. Start with any simple root of an integer polynomial.
 
-Every lift agrees with that starting root modulo p. Since the derivative is itself an integer polynomial, its value also stays the same modulo p. The one-digit test on page 521 therefore gives exactly one child at every level.
+Every lift agrees with that starting root modulo p. Since the derivative is itself an integer polynomial, its value also stays the same modulo p. The one-digit test on page 522 therefore gives exactly one child at every level.
 
 ![The roots three and four each determine one unbroken path of roots of x squared minus two.](figures/paths26.svg)
 
@@ -174,7 +174,7 @@ This matrix is the Jacobian J. For a list F of integer polynomials and an old so
 
 Why does it work? Expand each polynomial at a + mt. A term that uses one change contributes to exactly one partial derivative. Every term using two or more changes contains at least two factors m. After division by m it vanishes modulo p.
 
-At (1, 2) the determinant is 1 − 2 = −1. The Jacobian is invertible modulo 5. Every later Jacobian reduces to the same board. We have proved existence and uniqueness along this path exactly as on page 523.
+At (1, 2) the determinant is 1 − 2 = −1. The Jacobian is invertible modulo 5. Every later Jacobian reduces to the same board. We have proved existence and uniqueness along this path exactly as on page 524.
 
 ## Two errors ask for the same change
 
@@ -212,7 +212,7 @@ Full row rank persists along the path because the entries of the Jacobian are un
 
 Take an integer Jacobian J with rows (1, 1) and (1, 6). We need Jt to equal a demand b modulo 5. In ordinary integer arithmetic the determinant is 5. Where will the obstruction appear?
 
-Subtract row one from row two. Then subtract column one from column two. Keep track of the demand just as on [page 506 (Chapter 25)](25-smith.md).
+Subtract row one from row two. Then subtract column one from column two. Keep track of the demand just as on [page 507 (Chapter 25)](25-smith.md).
 
 ![The second Smith step is five. The same row change exposes the difference between the demands.](figures/smith26.svg)
 
@@ -242,7 +242,7 @@ This is the product rule from Volume I with an arithmetic job. Which of the four
 
 ## Three entries choose the fourth
 
-Use indices 1 and 2 for the two entries of each list. Expand the correction on page 531 into its four positions.
+Use indices 1 and 2 for the two entries of each list. Expand the correction on page 532 into its four positions.
 
 ![The four correction entries and the effects of the four digits.](figures/entries26.svg)
 
@@ -258,13 +258,13 @@ If we ask instead for a change of 1 in the lower right alone, the rule predicts 
 
 ## Five descriptions of one answer
 
-The successful correction on page 532 gives the lists (1, 17) and (6, 3). Their product has rows (6, 3) and (102, 51). Modulo 25 these are (6, 3) and (2, 1), exactly the requested board.
+The successful correction on page 533 gives the lists (1, 17) and (6, 3). Their product has rows (6, 3) and (102, 51). Modulo 25 these are (6, 3) and (2, 1), exactly the requested board.
 
 Where are the other four corrections promised by the rank count? Replace u by u + ca and v by v − cb. The two extra contributions cancel.
 
 ![Five different correction pairs. The first entry of u runs through all five residues.](figures/scale26.svg)
 
-As c runs through the five residues, the first entry of u runs through all five choices. Once it is fixed, the first three equations on page 532 determine the remaining digits. We have found them all.
+As c runs through the five residues, the first entry of u runs through all five choices. Once it is fixed, the first three equations on page 533 determine the remaining digits. We have found them all.
 
 The two lists can change together while their product stays fixed to the precision under study. The free direction records a freedom of description.
 
@@ -274,25 +274,25 @@ In a sum of products we can make one such correction for each term. Could differ
 
 ### 1    Two children or none
 
-For x² = 1 modulo 16, test the parents 7 and 15. Find all their children modulo 32 using the quotient on page 521.
+For x² = 1 modulo 16, test the parents 7 and 15. Find all their children modulo 32 using the quotient on page 522.
 
 ### 2    The other square root
 
-Starting at 4 modulo 7, lift a square root of 2 first to modulus 49 and then to 343. Check both answers against page 522 by a symmetry of the equation.
+Starting at 4 modulo 7, lift a square root of 2 first to modulus 49 and then to 343. Check both answers against page 523 by a symmetry of the equation.
 
 ### 3    A different representative
 
-In the first step on page 522 represent the old root by 10 instead of 3. Find the correction digit. Why has the digit changed even though the lifted residue has stayed the same?
+In the first step on page 523 represent the old root by 10 instead of 3. Find the correction digit. Why has the digit changed even though the lifted residue has stayed the same?
 
 ### 4    The last child standing
 
-Of the five lifts of the sum 2, product 1 problem on page 528, which admit a further lift modulo 125? Use the sum equation to eliminate one variable. How many children does each successful parent have?
+Of the five lifts of the sum 2, product 1 problem on page 529, which admit a further lift modulo 125? Use the sum equation to eliminate one variable. How many children does each successful parent have?
 
 ## Workshop    /    Correct a board
 
 ### 5    The next pair of digits
 
-Lift the pair (11, 22) on page 526 from modulus 25 to 125. Keep the sum target 8 and the product target 17. Check both errors directly.
+Lift the pair (11, 22) on page 527 from modulus 25 to 125. Keep the sum target 8 and the product target 17. Check both errors directly.
 
 ### 6    One demand, three digits
 
@@ -300,7 +300,7 @@ At p = 3 solve x + yz = 2 starting at (1, 1, 1). How many lifts are there modulo
 
 ### 7    A forbidden corner
 
-Take the old tensor on page 531. Add 5 to its lower right entry and leave the others unchanged. Check the impossibility of a pure product modulo 25 by computing a determinant. Does this test require the two original lists to be fixed?
+Take the old tensor on page 532. Add 5 to its lower right entry and leave the others unchanged. Check the impossibility of a pure product modulo 25 by computing a determinant. Does this test require the two original lists to be fixed?
 
 ### 8    When two terms cooperate
 
@@ -314,7 +314,7 @@ For 7 the quotient is 48/16 = 3. The derivative is even, so neither digit works.
 
 ### 2    The other square root
 
-At 4 the quotient is 2 and the derivative is 1 modulo 7. Take digit 5 to reach 39. Now (39² − 2)/49 = 31, which is 3 modulo 7. The derivative still reads 1. Take digit 4 to reach 235. Negating the roots on page 522 gives 49 − 10 = 39 and 343 − 108 = 235.
+At 4 the quotient is 2 and the derivative is 1 modulo 7. Take digit 5 to reach 39. Now (39² − 2)/49 = 31, which is 3 modulo 7. The derivative still reads 1. Take digit 4 to reach 235. Negating the roots on page 523 gives 49 − 10 = 39 and 343 − 108 = 235.
 
 ### 3    A different representative
 
@@ -358,4 +358,4 @@ An inconsistent digit system rules out that particular starting recipe at the ne
 
 [31] Keith Conrad, Hensel’s Lemma. Compare the simple-root argument in Chapter 26 with the stronger estimates in these notes.
 
-[32] Keith Conrad, A Multivariable Hensel’s Lemma. Compare the case of an invertible determinant with page 527.
+[32] Keith Conrad, A Multivariable Hensel’s Lemma. Compare the case of an invertible determinant with page 528.

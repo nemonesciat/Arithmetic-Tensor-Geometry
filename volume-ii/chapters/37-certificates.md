@@ -32,7 +32,7 @@ Mix the two positions of the first switch by a matrix A. Among rows whose second
 
 Each operation multiplies the determinant by det A. We could put the paired rows next to one another first and undo that permutation afterwards. Its sign would appear twice and cancel. The net factor is (det A)².
 
-We saw this doubled action when we froze one input of matrix multiplication on [page 439 (Chapter 22)](22-columns.md). The table gives the same conclusion for each of our four switches. Every mixing matrix has determinant one.
+We saw this doubled action when we froze one input of matrix multiplication on [page 440 (Chapter 22)](22-columns.md). The table gives the same conclusion for each of our four switches. Every mixing matrix has determinant one.
 
 > D(gT) = D(T) = 2.
 
@@ -100,7 +100,7 @@ There is still waste. Every term takes one entry from each of the same four rows
 
 ## Four rows enclose a volume
 
-Call the four row lengths a, b, c and d. The absolute determinant is their four-dimensional volume. As on [page 765 (Chapter 36)](36-capacity.md), replace each successive edge by the part perpendicular to the preceding edges. This keeps the volume and can only shorten the edges.
+Call the four row lengths a, b, c and d. The absolute determinant is their four-dimensional volume. As on [page 766 (Chapter 36)](36-capacity.md), replace each successive edge by the part perpendicular to the preceding edges. This keeps the volume and can only shorten the edges.
 
 Thus |D| ≤ abcd. Here the four squared row lengths add to exactly S. The estimate on the preceding page now applies once to the entire volume.
 
@@ -124,7 +124,7 @@ Modulo two we learn that the determinant is even. It might be zero. Modulo three
 
 ### Use both scraps of evidence
 
-An even nonzero integer has magnitude at least two. The two small computations together recover the full guarantee of page 784 without determining the integer itself. For instance, −4 and 8 would also pass both remainder tests.
+An even nonzero integer has magnitude at least two. The two small computations together recover the full guarantee of page 785 without determining the integer itself. For instance, −4 and 8 would also pass both remainder tests.
 
 These tests belong to the original integer board. We never reduce an arbitrary real change of coordinates modulo a prime. The real identity D(gT) = D(T) carries the conclusion for us.
 
@@ -196,7 +196,7 @@ At the original board we could have saved at most two units. Our two moves have 
 
 To reach the determinant estimate we would need S = 4√2. The pair sum forbids even approaching that value. Equality in a volume estimate for some boards does not make it the exact capacity formula for every board.
 
-The flattening hid a restriction. We have four rows, but an allowed row operation must come from changes on two binary switches. Page 779 showed how a single move repeats. We cannot freely redesign the four rows independently.
+The flattening hid a restriction. We have four rows, but an allowed row operation must come from changes on two binary switches. Page 780 showed how a single move repeats. We cannot freely redesign the four rows independently.
 
 ## How much does a denominator cost?
 
@@ -206,23 +206,23 @@ Let T now have rational entries. Choose a positive integer q that clears all den
 
 ![Dividing the original array by two or three scales the determinant to the fourth power and the pair sum to the second power.](figures/rational37.svg)
 
-Suppose an integer polynomial invariant F of degree d obeys the bound for a homogeneous polynomial on page 781 and F(T) is nonzero. Apply the integer argument to qT and divide the resulting bound by q².
+Suppose an integer polynomial invariant F of degree d obeys the bound for a homogeneous polynomial on page 782 and F(T) is nonzero. Apply the integer argument to qT and divide the resulting bound by q².
 
 > cap(T) ≥ (1/C)^(2/d) / q².
 
 The denominator costs a square whatever the degree of the invariant. Clearing denominators contributes d powers to the polynomial. Converting back to squared length leaves two.
 
-A larger common denominator still works but weakens this guarantee. If we know the actual value of F(T), use it directly. The certificate on page 781 applies to real inputs whenever the value is known.
+A larger common denominator still works but weakens this guarantee. If we know the actual value of F(T), use it directly. The certificate on page 782 applies to real inputs whenever the value is known.
 
 ## Workshop    /    How much is enough?
 
 ### 1    Four distinct entries
 
-Starting with 2|ab| ≤ a² + b², prove the four-entry bound on page 783. When can a nonzero product give equality?
+Starting with 2|ab| ≤ a² + b², prove the four-entry bound on page 784. When can a nonzero product give equality?
 
 ### 2    A little more arithmetic
 
-A determinant is divisible by three and has remainder two modulo five. Find the smallest possible absolute value. What lower bound on squared length follows for a four by four flattening of the kind on page 778?
+A determinant is divisible by three and has remainder two modulo five. Find the smallest possible absolute value. What lower bound on squared length follows for a four by four flattening of the kind on page 779?
 
 ### 3    Reverse one lamp
 
@@ -240,7 +240,7 @@ Start with a four by four identity board. Reverse the sign of its bottom right e
 
 ### 6    The best fraction
 
-Complete the square in 2(1 − x)² + x². Find the minimizing fraction and the saving relative to x = 0. Check D and H on the board after the shear on page 789.
+Complete the square in 2(1 − x)² + x². Find the minimizing fraction and the saving relative to x = 0. Check D and H on the board after the shear on page 790.
 
 ### 7    Two ways to clear a denominator
 
@@ -280,7 +280,7 @@ The expression is 3(x − 2/3)² + 2/3. At x = 2/3 we save 2 − 2/3 = 4/3. The 
 
 ### 7    Two ways to clear a denominator
 
-Clearing with q = 3 gives a nonzero integer pair sum, so the squared length of the cleared tensor is at least 2. Dividing by nine gives 2/9. The actual rational pair sum is 1/3, raising the lower bound to 2/3. Scaling the move on page 789 gives an upper bound of 20/27.
+Clearing with q = 3 gives a nonzero integer pair sum, so the squared length of the cleared tensor is at least 2. Dividing by nine gives 2/9. The actual rational pair sum is 1/3, raising the lower bound to 2/3. Scaling the move on page 790 gives an upper bound of 20/27.
 
 ### 8    Manufacturing a larger integer
 
@@ -294,8 +294,8 @@ One nonzero invariant is enough to exclude collapse. One zero invariant settles 
 
 ### Notes and sources
 
-[43] J.-G. Luque and J.-Y. Thibon, The polynomial invariants of four qubits (2003). For the degree-two and degree-four invariants of four binary slots. The address order, signs and normalization used here are specified on pages 778 and 786. We use real arrays and prove the invariance we need directly.
+[43] J.-G. Luque and J.-Y. Thibon, The polynomial invariants of four qubits (2003). For the degree-two and degree-four invariants of four binary slots. The address order, signs and normalization used here are specified on pages 779 and 787. We use real arrays and prove the invariance we need directly.
 
-For the broader connection between capacity and invariant polynomials see reference 41 on [page 685 (Chapter 32)](32-polynomials.md). Our argument uses only the implication from a nonzero invariant of positive degree to positive capacity. It gives no converse and no general bound on the degree needed.
+For the broader connection between capacity and invariant polynomials see reference 41 on [page 686 (Chapter 32)](32-polynomials.md). Our argument uses only the implication from a nonzero invariant of positive degree to positive capacity. It gives no converse and no general bound on the degree needed.
 
 The next difficulty is to find useful invariants systematically. The determinant inside the opposite pairs suggests a place to start. What happens if we take several copies of the same tensor and pair their slots in different ways?

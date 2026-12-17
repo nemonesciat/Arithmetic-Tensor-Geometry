@@ -56,7 +56,7 @@ The initial velocity rule sends (x, y) to (x, −y). Its matrix H has diagonal e
 
 the first diagonal position collects the series for exp(t). The second collects the series for exp(−t). Each off-diagonal position stays zero.
 
-This is the squeeze from [page 710 (Chapter 34)](34-scaling.md) with a new clock. There the multiplier itself was called t. Here the multiplier is exp(t). Waiting another time s multiplies the width by exp(s), just as waiting a total time t + s should.
+This is the squeeze from [page 711 (Chapter 34)](34-scaling.md) with a new clock. There the multiplier itself was called t. Here the multiplier is exp(t). Waiting another time s multiplies the width by exp(s), just as waiting a total time t + s should.
 
 ## How trace controls area
 
@@ -90,7 +90,7 @@ Thus every starting radius is preserved. The velocity matrix J now satisfies J²
 
 This is the familiar rotation matrix. The same argument for lengths works whenever the transpose of a real matrix is its negative. Such a matrix is called skew-symmetric. The dot product of x with Jx then equals its own negative, hence is zero.
 
-A rotation keeps all lengths fixed. The squeeze on page 728 keeps signed area fixed. Each conservation law can be read from its velocity rule.
+A rotation keeps all lengths fixed. The squeeze on page 729 keeps signed area fixed. Each conservation law can be read from its velocity rule.
 
 ## Three slots start moving
 
@@ -116,7 +116,7 @@ For any moving board U, the derivative of U · U is twice U · U′. Apply this 
 
 ![Three pairs of velocities measure the diagonal difference, the overlap and the zero slope of a rotation.](figures/probes34b.svg)
 
-Each row comes from a traceless matrix. The two boards can have equal lengths and still give a nonzero reading in the middle row. For the repeated unit boards on [page 686 (Chapter 33)](33-balance.md) we get 4. Reversing time gives −4, an immediate way downhill.
+Each row comes from a traceless matrix. The two boards can have equal lengths and still give a nonzero reading in the middle row. For the repeated unit boards on [page 687 (Chapter 33)](33-balance.md) we get 4. Reversing time gives −4, an immediate way downhill.
 
 For the general traceless matrix H with rows (r, s) and (q, −r), substitute U′ = rU + sV and V′ = qU − rV. The result is
 
@@ -126,7 +126,7 @@ The Gram matrix has supplied every number needed to predict the initial slope.
 
 ## A minimum can have zero slope too
 
-The slope on page 732 vanishes for every traceless H precisely when a = c and b = 0. Choose r = 1 and s = q = 0 to test the first equality. Use the middle row of the table for the second. Together they make every term vanish.
+The slope on page 733 vanishes for every traceless H precisely when a = c and b = 0. Choose r = 1 and s = q = 0 to test the first equality. Use the middle row of the table for the second. Together they make every term vanish.
 
 Apply the test at all three switches. We have recovered the balance criterion of Chapter 33. Its minimum theorem tells us more than a test of first derivatives alone could establish.
 
@@ -136,7 +136,7 @@ For the first switch of W the two weights are 2 and 1. Along our squeeze the met
 
 > S(t) = 2 exp(2t) + exp(−2t).
 
-Its slope at zero is 2. Move toward negative t to shorten the tensor. The derivative vanishes when exp(4t) = 1/2, exactly the adjustment of [page 710 (Chapter 34)](34-scaling.md). Here S″ = 4S is positive everywhere. The meter is stationary at the bottom and rises on either side.
+Its slope at zero is 2. Move toward negative t to shorten the tensor. The derivative vanishes when exp(4t) = 1/2, exactly the adjustment of [page 711 (Chapter 34)](34-scaling.md). Here S″ = 4S is positive everywhere. The meter is stationary at the bottom and rises on either side.
 
 ## How far does the argument travel?
 
@@ -164,7 +164,7 @@ For a constant matrix H, differentiate the series for exp(tH) term by term. Show
 
 ### 3    Keep track of area
 
-Suppose A′ = kA for a constant k and A(0) = 1. Differentiate exp(−kt) A(t). What does this prove about signed area on page 729?
+Suppose A′ = kA for a constant k and A(0) = 1. Differentiate exp(−kt) A(t). What does this prove about signed area on page 730?
 
 ### 4    A hidden slope
 
@@ -198,7 +198,7 @@ The readings are t² and 1. Both slopes vanish at time zero. Only the second slo
 
 ## What the Gram matrix predicts
 
-The first two probes on page 732 gave us two numbers, 2(a − c) and 4b. We can now combine them. Square the slopes, add and divide by four.
+The first two probes on page 733 gave us two numbers, 2(a − c) and 4b. We can now combine them. Square the slopes, add and divide by four.
 
 > (a − c)² + 4b² = (a + c)² − 4(ac − b²).
 
@@ -210,4 +210,4 @@ Try it on the boards from problem 4. Before the turn the entire reading comes fr
 
 Roger Penrose, The Road to Reality, sections 14.3 and 14.6, discusses the tensor product rule and exponentiation of vector fields. Exercise 14.18 treats translation by exponentiating differentiation. The flow argument here concerns scalar readings and requires no choice of parallel transport.
 
-For the minimum theorem see [page 707 (Chapter 33)](33-balance.md). Our last calculation leaves a quantitative question. How much squared length could the best move in a single slot save, given only the trace and determinant?
+For the minimum theorem see [page 708 (Chapter 33)](33-balance.md). Our last calculation leaves a quantitative question. How much squared length could the best move in a single slot save, given only the trace and determinant?

@@ -48,11 +48,11 @@ A vector supported only in the upper half cannot cancel a nonzero vector support
 
 > rank L = 2 times rank X.
 
-The possible ranks are 0, 2 and 4. We saw the middle case on page 439. Four input coordinates left only two independent output directions.
+The possible ranks are 0, 2 and 4. We saw the middle case on page 440. Four input coordinates left only two independent output directions.
 
 ## How the square appears
 
-A term of the determinant chooses one entry from each row and uses each column once. Look again at the board on page 441.
+A term of the determinant chooses one entry from each row and uses each column once. Look again at the board on page 442.
 
 Any choice crossing into a zero block contributes nothing. Within each copy of X there are two choices. Take the diagonal for ad or exchange the two columns for -bc.
 
@@ -138,7 +138,7 @@ The determinant multiplies those factors together. To see where they went, keep 
 
 ## What the prime sees
 
-In the two families on page 446 put t = 3. The matrices now have diagonals (1, 9) and (3, 3). Both operations on two-column inputs have determinant 81. Work modulo 3.
+In the two families on page 447 put t = 3. The matrices now have diagonals (1, 9) and (3, 3). Both operations on two-column inputs have determinant 81. Work modulo 3.
 
 The first operation keeps the top row. Each of its two entries has three possible values. The second operation gives only the zero matrix.
 
@@ -166,15 +166,15 @@ Every possible contribution lies on the line spanned by w. If c is zero this pro
 
 If only three products are active, every output belongs to the span of at most three columns w. It cannot fill four-dimensional space.
 
-Whenever X is invertible, page 442 gives a nonzero determinant for L. At least four products must then be active. This is a test we can perform on a proposed recipe one input at a time.
+Whenever X is invertible, page 443 gives a nonzero determinant for L. At least four products must then be active. This is a test we can perform on a proposed recipe one input at a time.
 
 ## Seven products, four active
 
-Take X with rows (1, -1) and (1, 0). Its determinant is 1. Substitute those four entries into the seven products on page 354. Keep Y free.
+Take X with rows (1, -1) and (1, 0). Its determinant is 1. Substitute those four entries into the seven products on page 355. Keep Y free.
 
 ![The first, second, third and seventh products remain active. The other three left factors vanish.](figures/active22.svg)
 
-Only four products remain active. Call their values m1, m2, m3 and m7, keeping the original numbering. Follow the distribution of signs on page 354.
+Only four products remain active. Call their values m1, m2, m3 and m7, keeping the original numbering. Follow the distribution of signs on page 355.
 
 > P = m1 + m7,        Q = m3,
 
@@ -202,7 +202,7 @@ The rows are independent, so X is invertible. Yet its first factor vanishes. The
 
 ## Even with only two choices
 
-In the plane over the field with two elements, a line has just two points. Does the argument on page 450 still work?
+In the plane over the field with two elements, a line has just two points. Does the argument on page 451 still work?
 
 The equation G(v) = -1 still has two solutions. Choose a coordinate with nonzero coefficient. Set the other coordinate freely to 0 or 1 and solve for the chosen coordinate. Neither solution is zero.
 
@@ -214,17 +214,17 @@ The line through u contains only zero and u. At least one solution remains outsi
 
 If only F is nonzero, choose a nonzero u in its kernel and complete it with any independent row v. If only G is nonzero, reverse the roles. If both vanish the product was silent from the start.
 
-This finishes a second proof that four products cannot suffice. Page 357 reached the same conclusion by studying the space of output boards. Chapter 17 needed further work to reach seven. The square in the determinant alone never counted seven products.
+This finishes a second proof that four products cannot suffice. Page 358 reached the same conclusion by studying the space of output boards. Chapter 17 needed further work to reach seven. The square in the determinant alone never counted seven products.
 
 ## Workshop    /    Seeing the blocks
 
 ### 1    Find both missing directions
 
-Use X from page 439. Write two independent two-by-two matrices that it sends to zero by left multiplication. Explain why every matrix it sends to zero is a combination of those two.
+Use X from page 440. Write two independent two-by-two matrices that it sends to zero by left multiplication. Explain why every matrix it sends to zero is a combination of those two.
 
 ### 2    Read across instead
 
-Order the input coordinates as e, f, g, h and the outputs as P, Q, R, S. Write the four rows of the new coefficient board. Which two exchanges take the board on page 441 to this one? What happens to its determinant?
+Order the input coordinates as e, f, g, h and the outputs as P, Q, R, S. Write the four rows of the new coefficient board. Which two exchanges take the board on page 442 to this one? What happens to its determinant?
 
 ### 3    A third reversal
 
@@ -238,7 +238,7 @@ Fix a two-by-two matrix Z and let Y vary over three-by-two matrices. The rule se
 
 ### 5    The number of preimages
 
-Return to the two operations on page 447. Modulo 3, how many input matrices give the zero matrix in each case? Repeat modulo 9. Explain your answers by counting the choices for individual entries.
+Return to the two operations on page 448. Modulo 3, how many input matrices give the zero matrix in each case? Repeat modulo 9. Explain your answers by counting the choices for individual entries.
 
 ### 6    A root of any order
 
@@ -246,7 +246,7 @@ Let X have diagonal entries 1 and t^5. Find the determinant of left multiplicati
 
 ### 7    Test the seven products again
 
-Freeze X at the identity matrix. Which of the seven left factors on page 354 are active over the rationals? Which are active over the field with two elements? Does the dimension bound distinguish the answers?
+Freeze X at the identity matrix. Which of the seven left factors on page 355 are active over the rationals? Which are active over the field with two elements? Does the dimension bound distinguish the answers?
 
 ### 8    Silence a particular product
 
@@ -294,7 +294,7 @@ Take the diagonal entries 1 and -1 and both other entries zero. The left factor 
 
 For the operation on two-column inputs the determinant is squared. That 2 counts columns. A third column changes it to 3.
 
-For the family on page 446 the determinant of the whole operation vanishes to order four at zero. That 4 counts factors of t along the chosen path. A different path can change it without changing the matrix at zero.
+For the family on page 447 the determinant of the whole operation vanishes to order four at zero. That 4 counts factors of t along the chosen path. A different path can change it without changing the matrix at zero.
 
 The exponent of matrix multiplication asks how the cost of the best algorithms grows as the side length grows. We have kept the side length fixed through most of this chapter. Neither of the preceding counts settles that question.
 
@@ -310,4 +310,4 @@ The next step is to see how much of an entire recipe can be recovered by varying
 
 ### Notes and sources
 
-[27] V. Strassen, Gaussian Elimination Is Not Optimal. The seven products on page 354 supply our example. The squared determinant follows from the two columns alone.
+[27] V. Strassen, Gaussian Elimination Is Not Optimal. The seven products on page 355 supply our example. The squared determinant follows from the two columns alone.

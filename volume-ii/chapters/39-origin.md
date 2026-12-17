@@ -10,7 +10,7 @@ Place a movable mass at each marked corner. The masses may differ, but none may 
 
 This drawing puts a three-dimensional question on a flat page. A slight turn of the cube could make O appear inside the triangle. We need a test that survives a change of viewpoint.
 
-The test will also explain why the three lamps could fade together and why the extra lamp on [page 811 (Chapter 38)](38-wires.md) never appeared in a surviving product.
+The test will also explain why the three lamps could fade together and why the extra lamp on [page 812 (Chapter 38)](38-wires.md) never appeared in a surviving product.
 
 ## One sum settles the puzzle
 
@@ -68,7 +68,7 @@ The right derivative at zero cannot be negative. Otherwise a short move toward v
 
 > p · v ≥ ‖p‖² > 0.
 
-Take u = p on page 819. Every occupied address has a positive exponent. A single family of allowed squeezes sends the entire array toward zero.
+Take u = p on page 820. Every occupied address has a positive exponent. A single family of allowed squeezes sends the entire array toward zero.
 
 ## A direction we can calculate
 
@@ -78,7 +78,7 @@ This equality proves that p is nearest. Expand the squared length of v as the sq
 
 ![Multiplying the nearest vector by three produces integral exponents. All three scores acquire a factor t.](figures/outside39.svg)
 
-Multiplying the direction by three makes the powers easier to read. We recover the move of page 818. The nearest point has found a path that Chapter 34 approached by adjusting one switch at a time.
+Multiplying the direction by three makes the powers easier to read. We recover the move of page 819. The nearest point has found a path that Chapter 34 approached by adjusting one switch at a time.
 
 ### The diagonal criterion
 
@@ -102,7 +102,7 @@ What if O lies in the hull but has room to move only on one side?
 
 ## The fifth lamp above a square
 
-For the pyramid of Chapter 37, page 777, the first and third digits always agree. We can therefore draw the four-dimensional addresses in three coordinates. Keep the first sign. For the other two coordinates use the average and half the difference of the second and fourth signs.
+For the pyramid of Chapter 37, page 778, the first and third digits always agree. We can therefore draw the four-dimensional addresses in three coordinates. Keep the first sign. For the other two coordinates use the average and half the difference of the second and fourth signs.
 
 ![Oblique view of the four diagonal lamps forming a square base around O. The address 1112 is the single apex above the base.](figures/pyramid39.svg)
 
@@ -110,7 +110,7 @@ The four diagonal addresses have height zero. The extra lamp has height one. O i
 
 The base is a supporting face. It is the part of the hull where the height reaches its least value. O is inside the square when viewed in its plane, yet on the relative boundary of the whole pyramid.
 
-Double the height to get the exponent v₂ − v₄. This reproduces the squeeze on [page 810 (Chapter 38)](38-wires.md). Every finite diagonal move leaves the apex lit. Applying the squeeze afterwards strictly improves any such reading. The infimum is six, but no finite diagonal move attains it.
+Double the height to get the exponent v₂ − v₄. This reproduces the squeeze on [page 811 (Chapter 38)](38-wires.md). Every finite diagonal move leaves the apex lit. Applying the squeeze afterwards strictly improves any such reading. The infimum is six, but no finite diagonal move attains it.
 
 ## Why an edge always gives a squeeze
 
@@ -118,7 +118,7 @@ Suppose O belongs to K but lies on its relative boundary. Work in the smallest f
 
 ![A point z outside the hull and its nearest point p. Both are near the boundary point O.](figures/edge39.svg)
 
-Move the origin of the calculation on page 821 to z. The vector p − z has nonnegative dot product with every v − p for v in K. Divide p − z by its length and call the unit direction u.
+Move the origin of the calculation on page 822 to z. The vector p − z has nonnegative dot product with every v − p for v in K. Divide p − z by its length and call the unit direction u.
 
 Since O was available, ‖p − z‖ ≤ ‖z‖. Thus p approaches O too. Choose a subsequence of the unit directions converging to a unit vector w. Passing to the limit in u · (v − p) ≥ 0 gives
 
@@ -140,7 +140,7 @@ This constructs positive shares with no requirement that they be squared scores 
 
 ## Why the minimum cannot run away
 
-Use the logarithms u of the position 1 factors as on page 820. The squared length after a move is a continuous function of u. For two opposite unit lamps it has the shape below, where x is the dot product of u with the first address vector.
+Use the logarithms u of the position 1 factors as on page 821. The squared length after a move is a continuous function of u. For two opposite unit lamps it has the shape below, where x is the dot product of u with the first address vector.
 
 ![The graph of exp(2x) plus exp(−2x) has minimum two at zero and rises in both directions.](figures/bowl39.svg)
 
@@ -190,7 +190,7 @@ The hull test decides whether some drawing admits a nonzero term. The drawing it
 
 ## A turn changes the support
 
-Take the two by two board of all ones. Its four addresses fill the corners of a square around O. Every row and column weighs two. Page 828 says its diagonal minimum is four.
+Take the two by two board of all ones. Its four addresses fill the corners of a square around O. Every row and column weighs two. Page 829 says its diagonal minimum is four.
 
 Now turn the row pair so that the new first row is the sum divided by √2 and the other is the difference (second minus first) divided by √2. Perform the same turn on the columns.
 
@@ -232,7 +232,7 @@ Give the two opposite lamps of D nonzero real scores a and b. Find the diagonal 
 
 ### 4    The smallest list of shares
 
-In a space of n coordinates, how many independent columns can the construction on page 829 have after appending the extra coordinate? Deduce a bound on the number of distinct addresses needed to average to O. Does this also bound the number of copies by the same number?
+In a space of n coordinates, how many independent columns can the construction on page 830 have after appending the extra coordinate? Deduce a bound on the number of distinct addresses needed to average to O. Does this also bound the number of copies by the same number?
 
 ## Workshop    /    A term that survives
 
@@ -246,11 +246,11 @@ The preceding four vectors have one or three positive coordinates. Show that the
 
 ### 7    A face of the pyramid
 
-Return to page 824. Recover the four signs from the three displayed coordinates u, v and z, where u is the first sign, v is the average and z the half difference. Why does taking these coordinates preserve the question of membership of O in the hull?
+Return to page 825. Recover the four signs from the three displayed coordinates u, v and z, where u is the first sign, v is the average and z the half difference. Why does taking these coordinates preserve the question of membership of O in the hull?
 
 ### 8    The derivative that went missing
 
-For the board of all ones, change only the row pair with initial velocities (−V, −U), using the notation of [page 732 (interlude after Chapter 34)](34b-motion.md). Find the initial derivative of S. Why is a negative answer consistent with the diagonal minimum?
+For the board of all ones, change only the row pair with initial velocities (−V, −U), using the notation of [page 733 (interlude after Chapter 34)](34b-motion.md). Find the initial derivative of S. Why is a negative answer consistent with the diagonal minimum?
 
 ## Worked solutions    /    The center
 
@@ -274,7 +274,7 @@ There are at most n + 1 independent columns in n + 1 coordinates. Thus at most n
 
 ### 5    Four copies are necessary
 
-Each digit occurs twice in each slot. No address has its opposite in the list, so two copies cannot work. Number the copies in the stated order. The slot lists read 1122, 1212 and 1221. Use patterns B, A and A respectively from [page 802 (Chapter 38)](38-wires.md).
+Each digit occurs twice in each slot. No address has its opposite in the list, so two copies cannot work. Number the copies in the stated order. The slot lists read 1122, 1212 and 1221. Use patterns B, A and A respectively from [page 803 (Chapter 38)](38-wires.md).
 
 ### 6    A zero average with no spare room
 
@@ -304,4 +304,4 @@ The nearest-point argument gave us a way to prove that the equation has no solut
 
 The reduction to at most n + 1 occupied vectors is the usual linear dependence proof of Carathéodory’s convex hull theorem. The Euclidean nearest-point argument supplies the separation used in this chapter.
 
-The board on page 831 leaves us with a sharper question. Suppose some sequence of arbitrary determinant-one moves drives a tensor to zero. Is there always a single choice of axes in which a diagonal squeeze can do the entire job?
+The board on page 832 leaves us with a sharper question. Suppose some sequence of arbitrary determinant-one moves drives a tensor to zero. Is there always a single choice of axes in which a diagonal squeeze can do the entire job?

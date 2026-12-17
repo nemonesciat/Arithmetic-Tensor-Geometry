@@ -172,24 +172,29 @@ Page numbers below refer to [The Arithmetic of Tensors](volume-ii/Volume-II.pdf)
 
 | Term | Page | Meaning |
 | --- | --- | --- |
-| Asymptotic spectrum | 646 | All spectral points for the fixed field, players and grouping. Each point is an entire rule. |
-| Balanced tensor | 688–689 | In every slot the slices are perpendicular and have equal length. Each slot Gram matrix is a scalar multiple of the identity. |
-| Border rank | 623–627, 1151 | For the real limits here, the least r for which tensors of rank at most r approach the given tensor arbitrarily closely. The limiting tensor can have larger rank. |
-| Capacity | 758 | The infimum of the squared Frobenius length under independent determinant-one changes of basis. The infimum need not be attained. |
-| Mean width, normalized | 650, 963 | Average projection length over a half turn, multiplied by π/2. This gives half the perimeter of the convex hull, a segment its length and a point zero. Written W(S) or Δ(S). |
-| Null cone | 669, 758 | Tensors whose allowed determinant-one changes bring them arbitrarily close to zero. Equivalently their capacity is zero. |
-| Placed tensor | 649 | A tensor with bases and a planar site for each factor. At a common site factors can be grouped for a single local map. |
-| Soft maximum | 653, 972 | At positive width w, exponentiate readings divided by w, add, take the matching logarithm and multiply by w. At zero width take the maximum. |
-| Spectral point | 645–646 | A nonnegative measurement normalized at zero and the unit. It adds on direct sums, multiplies on products and cannot increase under restriction. |
+| Asymptotic spectrum | 647 | All spectral points for the fixed field, players and grouping. Each point is an entire rule. |
+| Balanced tensor | 689–690 | In every slot the slices are perpendicular and have equal length. Each slot Gram matrix is a scalar multiple of the identity. |
+| Border rank | 624–628, 1152 | For the real limits here, the least r for which tensors of rank at most r approach the given tensor arbitrarily closely. The limiting tensor can have larger rank. |
+| Capacity | 759 | The infimum of the squared Frobenius length under independent determinant-one changes of basis. The infimum need not be attained. |
+| Mean width, normalized | 651, 964 | Average projection length over a half turn, multiplied by π/2. This gives half the perimeter of the convex hull, a segment its length and a point zero. Written W(S) or Δ(S). |
+| Null cone | 670, 759 | Tensors whose allowed determinant-one changes bring them arbitrarily close to zero. Equivalently their capacity is zero. |
+| Placed tensor | 650 | A tensor with bases and a planar site for each factor. At a common site factors can be grouped for a single local map. |
+| Soft maximum | 654, 973 | At positive width w, exponentiate readings divided by w, add, take the matching logarithm and multiply by w. At zero width take the maximum. |
+| Spectral point | 646–647 | A nonnegative measurement normalized at zero and the unit. It adds on direct sums, multiplies on products and cannot increase under restriction. |
+| Euclidean height of a space | 1291–1295 | Length of the primitive list of maximal minors of a rational basis. |
+| Relative entropy | 1306–1309 | Average logarithmic excess of a proposed allocation over the allocation matched to demand. |
+| Complementary capacities | 1327 | Capacity comparison with the full integer lattice of the perpendicular space. |
+| Saturation | 1349 | All the integer points of the rational row span. |
+| Local cost | 1375 | Infimum of the squared maximum entry size after the permitted moves over the local field. |
 
-On pages 656–659, H is geometric over K and P_v is local. On pages 964–977, H ranges over compatible complex measurements and P takes their supremum. To compare a shared label, divide the natural-log reading by ln 2. The product Δ on page 655 records Smith factors.
+On pages 657–660, H is geometric over K and P_v is local. On pages 965–978, H ranges over compatible complex measurements and P takes their supremum. To compare a shared label, divide the natural-log reading by ln 2. The product Δ on page 656 records Smith factors.
 
 ### Two sets of five lamps
 
 | Example | Occupied addresses and scores | Capacity |
 | --- | --- | --- |
 | [Pyramid](volume-ii/chapters/37-certificates.md), Chapters 37–39 | The square base has 1111, 1212, 2121 and 2222. Only 2222 scores two. The apex 1112 and the other three base lamps score one. | 6 |
-| [Corner and four neighbors](volume-ii/chapters/43-chairs.md), page 836 and Chapters 43–45 | Light 1111 and the four neighbors of the dark corner 2222. The addresses 1222, 2122, 2212, 2221 and 1111 all score one. | 6 / ∛2 |
+| [Corner and four neighbors](volume-ii/chapters/43-chairs.md), page 837 and Chapters 43–45 | Light 1111 and the four neighbors of the dark corner 2222. The addresses 1222, 2122, 2212, 2221 and 1111 all score one. | 6 / ∛2 |
 
 Look first at 2222. In the pyramid it is the brightest lamp. In the second picture it is dark. The six chairs in Chapter 43 count copies, so their number need not equal capacity.
 
@@ -208,3 +213,6 @@ Look first at 2222. In the pyramid it is the brightest lamp. In the second pictu
 | 46–47 | H is one complex measurement, P their supremum and B a budget for wire products. D counts entries including zeros. Lowercase b counts denominator bits. |
 | 51–52 | B is the middle coefficient of a quadratic pencil. |
 | 52–57 | P can label a product in a recipe. In Chapter 55 the interval from −B to B bounds signed coefficients. In Chapter 57 the quotient D records the digit exposed by dividing f(m) by the old modulus. |
+| 58–65 | A visitor supplies a report. The addresses determine a measurement matrix. |
+| 66–72 | δ is the Smith product. V is the length of the list of maximal nonzero-order minors. H is entropy and K is relative entropy in Chapter 68. |
+| 73–75 | Δ is the pencil discriminant. C is the original local cost and G permits finite extensions. |

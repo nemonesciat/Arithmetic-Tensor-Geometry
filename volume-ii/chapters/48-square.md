@@ -126,7 +126,7 @@ We wanted to know whether a geometrical motion ever closes. The inspector at the
 
 Mark the first m + 1 positions starting with e. Divide the circle into m equal arcs, assigning each boundary to just one arc. Two marks share an arc.
 
-Subtract their turn counts. We obtain a move less than one arc from home. It is not exactly home by page 996. Use the inverse if necessary to make the small step go forwards.
+Subtract their turn counts. We obtain a move less than one arc from home. It is not exactly home by page 997. Use the inverse if necessary to make the small step go forwards.
 
 ![Two nearby positions give a short step. Repeating it comes within a step of a chosen mark.](figures/near48.svg)
 
@@ -140,7 +140,7 @@ We now have every angle in this one plane. There are still six directions outsid
 
 Recall the arrow u with equal entries on the last seven lamps. Change the signs of any of those entries. Call the resulting unit arrow w. We can turn through every angle in the plane of e and w.
 
-To do it, change the chosen signs, use the turn on page 997 and change the signs back. The first lamp never changed sign in the preparations.
+To do it, change the chosen signs, use the turn on page 998 and change the signs back. The first lamp never changed sign in the preparations.
 
 ![Two sign lists differ in one position. Their dot products with the same list differ by twice the entry there, before normalization.](figures/aim48.svg)
 
@@ -156,7 +156,7 @@ Start with an arbitrary list x. Among all lists we can reach, including limits, 
 
 There is such a list. Our moves preserve E, so no coordinate can grow without bound. Take a sequence approaching the supremum of the first entry and pass to a convergent subsequence. The limit still has the same readings E and N.
 
-Suppose a tail lamp remains lit. Choose w as on page 998. Let a be the first entry of y and let b = y · w. We have b different from zero.
+Suppose a tail lamp remains lit. Choose w as on page 999. Let a be the first entry of y and let b = y · w. We have b different from zero.
 
 Turn in the plane of e and w to put the entire projection along positive e. The first entry becomes
 
@@ -172,9 +172,9 @@ This contradicts our choice of y. All the other lamps are dark. The first must r
 
 Take a family of norms on finite lists. Allow rearrangement and padding by zeros. At every even length require a constant gain on mixing all pairs. Normalize a unit lamp to one.
 
-On a longer even list choose eight positions. Plan the three rounds of page 993 there, pairing the remaining positions among themselves in each round. Apply the inverse of this plan, flip the chosen first sign and replay the plan forwards, just as on page 994.
+On a longer even list choose eight positions. Plan the three rounds of page 994 there, pairing the remaining positions among themselves in each round. Apply the inverse of this plan, flip the chosen first sign and replay the plan forwards, just as on page 995.
 
-The extra lamps return exactly to their starting values. The flip on the chosen lamp is itself available by page 992. Thus the mirror and all the limiting turns work inside any chosen eight positions while leaving the rest alone.
+The extra lamps return exactly to their starting values. The flip on the chosen lamp is itself available by page 993. Thus the mirror and all the limiting turns work inside any chosen eight positions while leaving the rest alone.
 
 Pad to an even length of at least eight. If any tail lamp is lit, choose eight positions including it and the first. The brightest-lamp proof works again. Remove the padding.
 
@@ -184,9 +184,9 @@ We have recovered the Euclidean norm on every finite real list. We did not assum
 
 Volume I asked for multiplication on independent copies and a calibration on two lamps. Here we allowed a change of partners inside a longer list and demanded a fixed gain for a simultaneous round. We never took a tensor power of the input list.
 
-Can we discard both demands and keep just the test on one isolated pair? The octagon on page 991 agrees with every gain we measured there. It still gives the wrong answer on (2, 1).
+Can we discard both demands and keep just the test on one isolated pair? The octagon on page 992 agrees with every gain we measured there. It still gives the wrong answer on (2, 1).
 
-On [page 961 (Chapter 46)](46-travel.md) the quadratic change in a price came from measuring a sloping side by Pythagoras. On [page 974 (Chapter 47)](47-errors.md) the research theorem had specified the Frobenius ruler. On [page 937 (Chapter 44)](44-rulers.md) clearing a denominator cost a square because capacity was defined with squared length.
+On [page 962 (Chapter 46)](46-travel.md) the quadratic change in a price came from measuring a sloping side by Pythagoras. On [page 975 (Chapter 47)](47-errors.md) the research theorem had specified the Frobenius ruler. On [page 938 (Chapter 44)](44-rulers.md) clearing a denominator cost a square because capacity was defined with squared length.
 
 In the present experiment, the square root of two came from doing an operation twice. The prime two kept a turn from closing. A limiting argument supplied the angles we had never asked for.
 
@@ -232,11 +232,11 @@ Spread a single lamp over four positions instead of eight. Compute the cosine of
 
 ### 3    How much can we bring home?
 
-For a fixed tail choose the seven signs to agree with its nonzero entries. Give the resulting b on page 999. Prove that a turn can transfer at least one seventh of the squared length of the tail to the first lamp in the eight-lamp experiment.
+For a fixed tail choose the seven signs to agree with its nonzero entries. Give the resulting b on page 1000. Prove that a turn can transfer at least one seventh of the squared length of the tail to the first lamp in the eight-lamp experiment.
 
 ### 4    Find the missing angle
 
-Two vectors have lengths three and four and their sum has length five under the family of meters on page 1000. Must their dot product vanish? Which part of the book licenses your calculation?
+Two vectors have lengths three and four and their sum has length five under the family of meters on page 1001. Must their dot product vanish? Which part of the book licenses your calculation?
 
 ## Workshop    /    Make the bounds meet
 
@@ -272,7 +272,7 @@ The dot product b is the sum of the seven absolute tail entries divided by √7.
 
 ### 4    Find the missing angle
 
-Page 1000 identifies the meter on all finite real lists. Expand the square of the Euclidean length of the sum. Twice the dot product is 25 - 9 - 16 = 0. Until we identified the meter, the three readings alone did not license that expansion.
+Page 1001 identifies the meter on all finite real lists. Expand the square of the Euclidean length of the sum. Twice the dot product is 25 - 9 - 16 = 0. Until we identified the meter, the three readings alone did not license that expansion.
 
 ## Worked solutions    /    Make the bounds meet
 
@@ -296,7 +296,7 @@ Let Q be the product of the primes. Every two-row minor is divisible by Q. If th
 
 Put the two scores three and four in the top row of a board. Can we find a second row that makes the determinant minus twenty-five while spending only twenty-five more units of squared length?
 
-Try (4, -3). We have drawn a square. Push the top sideways by a shear. Its area stays twenty-five. Its squared length rises. In Chapter 41, on page 860, we measured the excess by the failure of two rows to fit after a quarter turn. How much excess will we pay if we add the first row to the second?
+Try (4, -3). We have drawn a square. Push the top sideways by a shear. Its area stays twenty-five. Its squared length rises. In Chapter 41, on page 861, we measured the excess by the failure of two rows to fit after a quarter turn. How much excess will we pay if we add the first row to the second?
 
 ![The same pair of lamps before and after mixing. Both outputs together determine both inputs.](figures/last48.svg)
 

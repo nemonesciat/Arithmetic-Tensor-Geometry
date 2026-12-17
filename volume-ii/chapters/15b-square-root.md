@@ -28,7 +28,7 @@ For the maximum norm the corresponding lower bound is h whenever s is positive.
 
 ### Ask the lamps again
 
-At a finite q, each wrong column on page 324 now costs at least one unit of the q-th power of the allowance. Omitting a term attains that price. Replace floor(R²) by floor(R^q) in the answer.
+At a finite q, each wrong column on page 325 now costs at least one unit of the q-th power of the allowance. Omitting a term attains that price. Replace floor(R²) by floor(R^q) in the answer.
 
 With five labels and allowance 2 the sum norm requires three terms. The Euclidean norm requires one. Under the maximum norm the zero device already passes. The same determinant argument is present in all three cases. Its power to force a large rank depends on the ruler.
 

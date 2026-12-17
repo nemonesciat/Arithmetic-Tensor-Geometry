@@ -74,11 +74,11 @@ Will eighteen additions suffice under our counting rule? Only four dots pass tha
 
 Replace the cost of a particular recipe by the least cost anywhere in its orbit. This new number is invariant. Starting from another dot in the same orbit leaves exactly the same set of candidates.
 
-The minimum here is 18 by [page 601 (Chapter 29)](29-orbits.md). Finding it took work. Knowing that a measurement is invariant tells us where its answer applies. It makes no promise about the effort needed to obtain it.
+The minimum here is 18 by [page 602 (Chapter 29)](29-orbits.md). Finding it took work. Knowing that a measurement is invariant tells us where its answer applies. It makes no promise about the effort needed to obtain it.
 
 ## A shear with a vanishing tilt
 
-From here on, our objects are real two by two matrices. Each describes a motion of the plane. We allow the same change of coordinates on the way in and on the way out. This is a different rule from the independent row and column moves on page 609.
+From here on, our objects are real two by two matrices. Each describes a motion of the plane. We allow the same change of coordinates on the way in and on the way out. This is a different rule from the independent row and column moves on page 610.
 
 Consider the shear S that sends (x, y) to (x + y, y). Mark the points of the unit square and watch what the shear does to them.
 
@@ -132,7 +132,7 @@ Let f assign a real number to every real two by two matrix. Assume that changing
 
 ![The nonzero off-diagonal entry tends to zero. The invariant reading stays at c along the sequence. Continuity fills the endpoint at c.](figures/forced29b.svg)
 
-Set t = 1/n for the positive integers n. Page 613 gives f(S(1/n)) = c for every n. Three entries of the matrix stay fixed. The fourth, in the upper right, tends to zero. Thus the matrices approach I entry by entry.
+Set t = 1/n for the positive integers n. Page 614 gives f(S(1/n)) = c for every n. Three entries of the matrix stay fixed. The fourth, in the upper right, tends to zero. Thus the matrices approach I entry by entry.
 
 Now assume f is continuous at I. This means that whenever matrices approach I, their readings approach f(I). Apply that rule to our sequence.
 
@@ -140,7 +140,7 @@ Now assume f is continuous at I. This means that whenever matrices approach I, t
 
 We never chose a formula for f. The argument works for every continuous real-valued invariant of this action. Even an infinite list of such measurements must agree, one reading at a time.
 
-Yet the fixed line on page 614 proves the two motions inequivalent. Where did that measurement escape the argument?
+Yet the fixed line on page 615 proves the two motions inequivalent. Where did that measurement escape the argument?
 
 ## The measurement that jumps
 
@@ -182,7 +182,7 @@ At 2 a nonzero rational number has absolute value 8. At 3 it has absolute value 
 
 ### 2    A motion that dies in two steps
 
-Subtract I from S and call the resulting map N. Thus N(x, y) = (y, 0). Apply it twice. Compare its rank with that of the zero map. Use the scale change from page 613 to decide whether a continuous similarity invariant can distinguish N from zero.
+Subtract I from S and call the resulting map N. Thus N(x, y) = (y, 0). Apply it twice. Compare its rank with that of the zero map. Use the scale change from page 614 to decide whether a continuous similarity invariant can distinguish N from zero.
 
 ![Two applications of N carry (2,1) to (1,0) and then to the origin, shown on a common grid.](figures/twice29b.svg)
 
@@ -200,7 +200,7 @@ The reading 8 is 2 cubed, so the exponent of 2 in the fraction is −3. The read
 
 After one step the image lies on the horizontal axis. The second step sends the whole axis to zero. Thus N has rank one and its square is zero. The zero map has rank zero, so the two maps cannot be similar.
 
-Conjugation distributes over subtraction. Since P I P^(-1) = I, subtracting I from the equation on page 613 gives
+Conjugation distributes over subtraction. Since P I P^(-1) = I, subtracting I from the equation on page 614 gives
 
 > P(t) N P(t)^(-1) = S(t) − I = tN.
 
@@ -212,7 +212,7 @@ Every conjugate of I is I. A sequence consisting entirely of I has only I as its
 
 ## What the painter could never see
 
-Return to the painter on page 607. A square and its sheared image require equal amounts of paint. We might have blamed the choice of area for missing the tilt. Perhaps a more sensitive instrument could detect it.
+Return to the painter on page 608. A square and its sheared image require equal amounts of paint. We might have blamed the choice of area for missing the tilt. Perhaps a more sensitive instrument could detect it.
 
 ![A square is carried to a slanted image and to a nearly square image. The unchanged square at the right represents the identity motion.](figures/return29b.svg)
 

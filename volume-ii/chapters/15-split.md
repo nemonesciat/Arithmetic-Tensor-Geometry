@@ -38,7 +38,7 @@ We accept the proposal if there are integer arrays U and V with
 
 and every entry of V divisible by m. The length is the Frobenius norm. Either piece may be zero.
 
-For m = 2^k, k a positive integer, the divisibility condition is exactly M₂(V) ≤ 1/2^k. This connects the rule to page 19. For m = 12 we could instead require divisibility by 4 and by 3 on that same piece V.
+For m = 2^k, k a positive integer, the divisibility condition is exactly M₂(V) ≤ 1/2^k. This connects the rule to page 20. For m = 12 we could instead require divisibility by 4 and by 3 on that same piece V.
 
 ### What is free to vary?
 
@@ -64,7 +64,7 @@ When m is even and r = m/2, either sign works. The score 2 sits equally far from
 
 ## The exact cost of a split
 
-For a fixed modulus m write C(E) for the least ordinary length of U in a split E = U + V. The letter C here denotes a cost. On page 281 it denoted a particular two-piece construction.
+For a fixed modulus m write C(E) for the least ordinary length of U in a split E = U + V. The letter C here denotes a cost. On page 282 it denoted a particular two-piece construction.
 
 List the entries of E as e₁, e₂ and so on. For every choice of V the absolute value of each ordinary step is at least its own d(e). Squaring and adding gives a lower bound.
 
@@ -112,7 +112,7 @@ Consequently C(A - T) measures distance between residue classes. Two different i
 
 ## A cheaper device
 
-Return to the five lamps of page 251. The target D has five ones, one at each matching triple. Set m = 4 and R = 1. How many pure terms are needed if the device only has to pass the split test?
+Return to the five lamps of page 252. The target D has five ones, one at each matching triple. Set m = 4 and R = 1. How many pure terms are needed if the device only has to pass the split test?
 
 Keep the first four unit products and omit the fifth. This leaves exactly one error of -1. It fits the allowance.
 
@@ -128,7 +128,7 @@ We know nothing yet about its position. Fortunately we can afford to lose a whol
 
 ## Four replies survive
 
-Ask the five matching questions of page 254. These select a five-by-five board from A. Its target is the identity. At most one selected entry can have the wrong parity.
+Ask the five matching questions of page 255. These select a five-by-five board from A. Its target is the identity. At most one selected entry can have the wrong parity.
 
 Discard the column containing that entry and the row with the same index as the discarded column. If there is no bad entry, discard the last column and last row.
 
@@ -138,7 +138,7 @@ The remaining four-by-four board agrees with the identity modulo 2. Its determin
 
 An odd integer cannot be zero. Thus these four columns are independent even over the real numbers. Each pure term supplies only multiples of a single first list. At least four terms are required.
 
-The four-term construction on page 322 is optimal. We never had to reduce the individual lists modulo 2. Only the final scores had to be integers.
+The four-term construction on page 323 is optimal. We never had to reduce the individual lists modulo 2. Only the final scores had to be integers.
 
 ## A price for each missing lamp
 
@@ -146,7 +146,7 @@ Replace five by N labels. Keep an even modulus and require integer scores. Suppo
 
 Let b be the number of columns of the selected N-by-N board containing at least one parity error. Each such column consumes at least one squared unit. Thus b ≤ R².
 
-Deleting those columns and the rows with the same labels leaves an identity modulo 2 of size N - b. The argument on page 323 gives r ≥ N - b. When no columns remain this just says r ≥ 0.
+Deleting those columns and the rows with the same labels leaves an identity modulo 2 of size N - b. The argument on page 324 gives r ≥ N - b. When no columns remain this just says r ≥ 0.
 
 Conversely, each omitted diagonal term costs one squared unit. We can omit as many as the allowance permits, up to all N.
 
@@ -178,11 +178,11 @@ Every center must be divisible by 4 and by 3. Find the least ordinary cost for (
 
 ### 5    A lamp count
 
-There are 25 labels in the grouped game on page 261. Require integer scores, modulus 8 and allowance 5/2. Determine the least number of terms. How large must the allowance be to save a seventh term?
+There are 25 labels in the grouped game on page 262. Require integer scores, modulus 8 and allowance 5/2. Determine the least number of terms. How large must the allowance be to save a seventh term?
 
 ### 6    An odd modulus
 
-Does the formula on page 324 survive at modulus 9? Find a prime that can replace 2. Explain why a wrong residue still costs at least one squared unit. How far can you generalize?
+Does the formula on page 325 survive at modulus 9? Find a prime that can replace 2. Explain why a wrong residue still costs at least one squared unit. How far can you generalize?
 
 ### 7    Coupled centers
 
@@ -242,4 +242,4 @@ Before repeating a construction we should understand which part of its price we 
 
 ### Further reading
 
-[3] Arithmetic tensor geometry, introduction. Compare the use of two error allowances with the integer model on page 317. We imposed an unrestricted grid of centers and studied a diagonal target. The proofs here concern that model alone.
+[3] Arithmetic tensor geometry, introduction. Compare the use of two error allowances with the integer model on page 318. We imposed an unrestricted grid of centers and studied a diagonal target. The proofs here concern that model alone.

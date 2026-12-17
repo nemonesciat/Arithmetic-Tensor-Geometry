@@ -78,7 +78,7 @@ Suppose every product contributes a 2-integral number at every address. Some of 
 
 ### Apply the repair separately
 
-By page 376 we can rewrite each product with 2-integral lists. Reduce those lists modulo 2. Each surviving product still costs one multiplication.
+By page 377 we can rewrite each product with 2-integral lists. Reduce those lists modulo 2. Each surviving product still costs one multiplication.
 
 If the final coefficients agree with the desired coefficients modulo 2, we have built exact matrix multiplication over the field with two elements. Chapter 17 proves that this requires at least seven products.
 
@@ -120,7 +120,7 @@ Since A and B are independent, the two boards would have to span exactly the sam
 
 Over the field with two elements the only nonzero choices are A, B and A + B. Both A and A + B have determinant 1 in this field. Only B has rank one.
 
-One board cannot supply two directions. The three products on page 378 are necessary.
+One board cannot supply two directions. The three products on page 379 are necessary.
 
 ## What went wrong with the count?
 
@@ -138,7 +138,7 @@ For matrices, reduction of an integral matrix cannot increase rank. A minor that
 
 ### A consequence about every description
 
-No two-product rational description of T can have both products 2-integral entry by entry. Otherwise page 376 would give a description of W with at most two products.
+No two-product rational description of T can have both products 2-integral entry by entry. Otherwise page 377 would give a description of W with at most two products.
 
 This conclusion reaches beyond the particular fractions we wrote down. It rules out every attempt to repair both products at once while keeping the count at two.
 
@@ -190,13 +190,13 @@ Replace (2, 4) in problem 2 by (1, 4). Find one address proving that no redistri
 
 ### 4    A small obstruction
 
-In the two slices on page 379 replace the 1 in the lower left of A by zero. Can two products now give the table? Exhibit them, or prove impossibility.
+In the two slices on page 380 replace the 1 in the lower left of A by zero. Can two products now give the table? Exhibit them, or prove impossibility.
 
 ## Workshop    /    Beyond parity
 
 ### 5    Another prime
 
-Repeat page 378 with u = e + 3f and divide the difference by 3. Write the four readings for zero, one, two and three switches on. Which survive modulo 3?
+Repeat page 379 with u = e + 3f and divide the difference by 3. Write the four readings for zero, one, two and three switches on. Which survive modulo 3?
 
 ### 6    More boards to check
 
@@ -244,7 +244,7 @@ The quotient is determined modulo 9. Take the pairs (9, 0) and (90, 0). The inpu
 
 ### 8    Where a proof stops
 
-Yes. If all six pure tables were 2-integral, page 377 would give an exact six-product device over the field with two elements. That contradicts Chapter 17.
+Yes. If all six pure tables were 2-integral, page 378 would give an exact six-product device over the field with two elements. That contradicts Chapter 17.
 
 The switch example shows that rank can rise. It says nothing about whether it can rise for this particular multiplication target in the proposed way.
 
@@ -262,7 +262,7 @@ Suppose all lists are p-integral and each replacement agrees with the original m
 
 ### Notes and sources
 
-[1] J.-H. Evertse, p-adic numbers, §1. Compare the test for p-integrality with page 376. Page 379 shows why a sum can pass while its terms fail.
+[1] J.-H. Evertse, p-adic numbers, §1. Compare the test for p-integrality with page 377. Page 380 shows why a sum can pass while its terms fail.
 
 The next difficulty is easy to state. We may know that two whole tables agree modulo a power of p without knowing that their lists agree. How much of the agreement can we recover from a single well-chosen entry?
 

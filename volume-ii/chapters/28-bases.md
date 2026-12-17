@@ -12,7 +12,7 @@ The third product now returns −3. Its destination Q receives a different contr
 
 The fifth product reads (a + b)h. Its value grew from 1 to 3. The two changes cancel in Q.
 
-On [page 553 (Chapter 27)](27-recipe.md) we found fourteen ways to change coefficients while keeping each individual contribution fixed. Here the products have to cooperate. How much freedom does that give us?
+On [page 554 (Chapter 27)](27-recipe.md) we found fourteen ways to change coefficients while keeping each individual contribution fixed. Here the products have to cooperate. How much freedom does that give us?
 
 ## Three places to choose a basis
 
@@ -44,7 +44,7 @@ The new readings are still linear combinations of four entries. The new output b
 
 ### Follow the third product
 
-On page 561 only the middle basis changes. B has rows (1, 2) and (0, 1). The entry a stays put. The entry f becomes f − 2h, while h stays put. So the new third reading on the right is f − 3h.
+On page 562 only the middle basis changes. B has rows (1, 2) and (0, 1). The entry a stays put. The entry f becomes f − 2h, while h stays put. So the new third reading on the right is f − 3h.
 
 No relabeling of the original list by a single scalar can keep the coefficient of f equal to 1 and change only the coefficient of h. This gives us a first motion beyond rescaling.
 
@@ -100,7 +100,7 @@ Take any two-by-two binary board H. If its lower right entry is 1, add I. If tha
 
 ![Two binary boards differing by the identity give the same motion up to scaling. Exactly one has a zero lower right corner.](figures/normalize28.svg)
 
-We can do this independently to H, K and L. Page 566 tells us how to absorb the discarded scalar parts into the list scalings. Each board now has three free entries.
+We can do this independently to H, K and L. Page 567 tells us how to absorb the discarded scalar parts into the list scalings. Each board now has three free entries.
 
 ### Why this corner?
 
@@ -150,7 +150,7 @@ Product 5 reads h. Its change vg can be a multiple of h only if v = 0.
 
 Product 6 reads e + f. Its change is now ue. Comparing the two coefficients gives u = 0.
 
-All three normalized boards are zero. If a combination of basis changes and list scalings produces no motion, the basis part has therefore vanished. Page 565 then forces every scaling bit to vanish too.
+All three normalized boards are zero. If a combination of basis changes and list scalings produces no motion, the basis part has therefore vanished. Page 566 then forces every scaling bit to vanish too.
 
 That is the independence test we needed. The output lists were essential to making our changes preserve multiplication, yet we never had to inspect them to prove independence.
 
@@ -160,7 +160,7 @@ A change of basis gives a true identity for the complete multiplication table. A
 
 ![Fourteen scaling directions and three groups of three basis directions fill a kernel of dimension twenty-three.](figures/count28.svg)
 
-We have exhibited fourteen independent scaling directions and nine more directions independent even after scalings are allowed. Their total is 23. [Page 553 (Chapter 27)](27-recipe.md) proved that the entire kernel has dimension 23.
+We have exhibited fourteen independent scaling directions and nine more directions independent even after scalings are allowed. Their total is 23. [Page 554 (Chapter 27)](27-recipe.md) proved that the entire kernel has dimension 23.
 
 Consequently every binary coefficient motion that leaves the answer unchanged to the next digit is a sum of these motions. With our corner convention its 23 bits are unique.
 
@@ -178,9 +178,9 @@ Suppose the reading a changes by a + c and the reading d changes by zero. These 
 
 ![The observed changes expose one off-diagonal bit of H. A possible scaling leaves the coefficient of a ambiguous.](figures/decode28.svg)
 
-Page 568 forces h(1,2) = 1. The other three off-diagonal entries in H and K vanish. A scaling of a could have supplied the extra a, so its coefficient alone cannot settle the diagonal bits.
+Page 569 forces h(1,2) = 1. The other three off-diagonal entries in H and K vanish. A scaling of a could have supplied the extra a, so its coefficient alone cannot settle the diagonal bits.
 
-Now suppose the change of c + d is c. Comparing the two coefficients as on page 569 gives k(1,1) = 1. The known upper shear in H affects only the first row of X and contributes nothing here.
+Now suppose the change of c + d is c. Comparing the two coefficients as on page 570 gives k(1,1) = 1. The known upper shear in H affects only the first row of X and contributes nothing here.
 
 This is why we listened for letters missing from a reading and for unequal changes in a sum. Those observations survive arbitrary rescalings of the individual lists.
 
@@ -194,15 +194,15 @@ Their coefficients agree modulo m. Subtract the two coefficient lists and divide
 
 Both corrections meet the same demand. Their difference must therefore meet demand zero. Equivalently, expand the products at Blue. Terms involving two differences vanish modulo 2m, and the remaining coefficients reduce to the original binary lists.
 
-By page 571 the difference is given by scaling bits and three normalized basis boards. Apply those changes to Blue using actual factors 1 + mu and matrices I + mH, and likewise for the other parameters.
+By page 572 the difference is given by scaling bits and three normalized basis boards. Apply those changes to Blue using actual factors 1 + mu and matrices I + mH, and likewise for the other parameters.
 
 This carries Blue to Gold modulo 2m. It also gives us a way to carry along any further precision that Blue already possessed.
 
 ## Carry a whole path across
 
-Recall the warning on [page 555 (Chapter 27)](27-recipe.md). We had found millions of next digits but had produced only one path known to continue forever. We can now settle the question for this recipe.
+Recall the warning on [page 556 (Chapter 27)](27-recipe.md). We had found millions of next digits but had produced only one path known to continue forever. We can now settle the question for this recipe.
 
-Start with the exact signed formula. Choose any successful lift modulo 4. Page 573 supplies changes taking the signed formula to that lift at this precision.
+Start with the exact signed formula. Choose any successful lift modulo 4. Page 574 supplies changes taking the signed formula to that lift at this precision.
 
 ![A continuing solution and an alternative child. Applying the same reversible changes to the continuing path extends the chosen child.](figures/branch28.svg)
 
@@ -216,7 +216,7 @@ Induction proves that every successful finite lift above our fixed starting reci
 
 ## Count the branches
 
-Above a correct node we now have at least one child. The difference from that child can be any of the 23 independent bits on page 571. Conversely, each choice gives a child and different choices give different coefficient lists.
+Above a correct node we now have at least one child. The difference from that child can be any of the 23 independent bits on page 572. Conversely, each choice gives a child and different choices give different coefficient lists.
 
 ![At each new binary digit the number of labeled recipes grows by a factor of two to the twenty-third power.](figures/levels28.svg)
 
@@ -258,13 +258,13 @@ A gauge is a convention for choosing one representative. A student asks for zero
 
 ### 4    Read a missing letter
 
-A right reading e acquires a correction e + f. The right reading h acquires g. Assume K is zero and allow arbitrary scalings. Which entries of the normalized board L on page 570 are forced? What further reading would determine the last one?
+A right reading e acquires a correction e + f. The right reading h acquires g. Assume K is zero and allow arbitrary scalings. Which entries of the normalized board L on page 571 are forced? What further reading would determine the last one?
 
 ## Workshop    /    Count and continue
 
 ### 5    Two motions together
 
-In page 564 take m = 4. Let H have a single 1 in the upper right and K a single 1 in the lower left. Find the correction to a and to d. Verify the first correction by multiplying out the exact change modulo 8.
+In page 565 take m = 4. Let H have a single 1 in the upper right and K a single 1 in the lower left. Find the correction to a and to d. Verify the first correction by multiplying out the exact change modulo 8.
 
 ### 6    A unit that changes its inverse
 
@@ -276,7 +276,7 @@ Fix one successful node modulo 8. How many descendants does it have modulo 32? H
 
 ### 8    An infinite choice
 
-For the number on page 576 list the occupied binary positions below 16. Find its residue modulo 32 and the inverse of that residue. Explain why taking larger and larger truncations cannot eventually give one fixed integer.
+For the number on page 577 list the occupied binary positions below 16. Find its residue modulo 32 and the inverse of that residue. Explain why taking larger and larger truncations cannot eventually give one fixed integer.
 
 ## Solutions    /    1 through 4
 
@@ -324,12 +324,12 @@ A short count has just produced a remarkable number of correct descriptions. We 
 
 Our proof used a fixed binary starting point. It leaves a different question. If two recipes have genuinely different starting digits, how can we tell whether a change of basis connects them?
 
-One inexpensive test is already available. A linear reading of four entries can itself be arranged as a two-by-two board. If the left reading has coefficient board M, then replacing X by the new X on page 562 gives coefficient board (A^(-1))^T M B^T. Here T means transpose. Expand one entry to check it. Both outside matrices are invertible, so the rank survives. The right reading works the same way. So does the rank of the output board.
+One inexpensive test is already available. A linear reading of four entries can itself be arranged as a two-by-two board. If the left reading has coefficient board M, then replacing X by the new X on page 563 gives coefficient board (A^(-1))^T M B^T. Here T means transpose. Expand one entry to check it. Both outside matrices are invertible, so the rank survives. The right reading works the same way. So does the rank of the output board.
 
 Which group of ranks belongs to each of the seven products? Which groups could never be exchanged?
 
 ### Notes and sources
 
-[27] V. Strassen, Gaussian Elimination Is Not Optimal. The proof uses the particular order of readings on [page 354 (Chapter 17)](17-seven.md).
+[27] V. Strassen, Gaussian Elimination Is Not Optimal. The proof uses the particular order of readings on [page 355 (Chapter 17)](17-seven.md).
 
 [34] V. P. Burichenko, On symmetries of the Strassen algorithm. Compare symmetries that preserve the set of terms with the changes here, which may move the terms while preserving the full multiplication rule.

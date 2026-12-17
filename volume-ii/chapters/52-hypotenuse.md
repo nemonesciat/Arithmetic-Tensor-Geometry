@@ -68,7 +68,7 @@ If x is zero then y² is zero, so y is zero too. Otherwise divide both coordinat
 
 At five both 2 and -2 work. Their lines share only the origin. This accounts for nine dots. There can be no third slope, since m² - 4 factors as (m - 2)(m + 2).
 
-At three the only squares are zero and one. There the origin stands alone. We met that lonely dot on [page 1028 (Chapter 50)](50-grid.md). It kept us from buying a square of area 105.
+At three the only squares are zero and one. There the origin stands alone. We met that lonely dot on [page 1029 (Chapter 50)](50-grid.md). It kept us from buying a square of area 105.
 
 ## Which primes let the square fold?
 
@@ -192,7 +192,7 @@ We have proved that three multiplications are necessary at three. The same argum
 
 ![The number of singular directions and the exact product count over the reals and three odd prime fields.](figures/rank52.svg)
 
-At an odd prime with a square root m of minus one, replace two by m in the recipe on page 1076. Recover the outputs by dividing the sum by two and the difference by 2m. One product never suffices, since (x, y) = (1, 0) gives the identity.
+At an odd prime with a square root m of minus one, replace two by m in the recipe on page 1077. Recover the outputs by dividing the sum by two and the difference by 2m. One product never suffices, since (x, y) = (1, 0) gives the identity.
 
 The least number of payments is the tensor rank of this bilinear map. Each payment uses one linear form on each input and one fixed output column. Those are the three factors of a simple tensor.
 
@@ -206,7 +206,7 @@ Both are nonzero. Had we installed only a window that lights up when the discrim
 
 Dividing -4 by the nonzero square four recovers -1. At an odd prime the discriminant is a square precisely when our two slopes are available.
 
-Recall [page 672 (Chapter 32)](32-polynomials.md). Invertible changes in the three slots multiply the discriminant by a nonzero square. A square stays a square. A nonsquare cannot become a square, since we could divide back.
+Recall [page 673 (Chapter 32)](32-polynomials.md). Invertible changes in the three slots multiply the discriminant by a nonzero square. A square stays a square. A nonsquare cannot become a square, since we could divide back.
 
 The sign that distinguished two real examples has given way to a question we can ask even where there is no ordering of the field.
 
@@ -260,7 +260,7 @@ We found a zero on the hypotenuse and still could not save the multiplication. W
 
 ### 1    A companion at five
 
-List the four nonzero arrows on the second zero line at five. Find the multiplier by which J acts on that line. Is it the same multiplier as on page 1069?
+List the four nonzero arrows on the second zero line at five. Find the multiplier by which J acts on that line. Is it the same multiplier as on page 1070?
 
 ### 2    Perpendicular to what?
 
@@ -268,7 +268,7 @@ At five let w = (1, 2). Find every arrow perpendicular to w. Then find a vector 
 
 ### 3    A square at seventeen
 
-Use opposite pairs as on page 1072 to obtain a root of minus one at seventeen. Find both zero directions and count all the zeros of Q, including the origin.
+Use opposite pairs as on page 1073 to obtain a root of minus one at seventeen. Find both zero directions and count all the zeros of Q, including the origin.
 
 ### 4    The prime follows the pencil
 
@@ -278,11 +278,11 @@ Let p be an odd prime leaving three on division by four. Show that if p divides 
 
 ### 5    Two silent outputs
 
-At five take the inputs on page 1075. Locate the zero factor in each product on page 1076. Now keep the first input and change the second to (1, 0). Recover both outputs from the two payments.
+At five take the inputs on page 1076. Locate the zero factor in each product on page 1077. Now keep the first input and change the second to (1, 0). Recover both outputs from the two payments.
 
 ### 6    Two prices at thirteen
 
-At thirteen write a two-product recipe using the root found on page 1072. Give the exact multipliers for recovering s and t. How many multiplications would the same integer board need at eleven?
+At thirteen write a two-product recipe using the root found on page 1073. Give the exact multipliers for recovering s and t. How many multiplications would the same integer board need at eleven?
 
 ### 7    The missing mixture
 
@@ -308,7 +308,7 @@ The product from one through eight is 40320, leaving thirteen at seventeen. Its 
 
 ### 4    The prime follows the pencil
 
-There is no root of minus one by the four-step circuit on page 1071. Thus the only zero pair modulo p is the origin. Both integer entries are multiples of p. Each square is divisible by p². Seven divides 77 just once, so the proposed side cannot exist.
+There is no root of minus one by the four-step circuit on page 1072. Thus the only zero pair modulo p is the origin. Both integer entries are multiples of p. Each square is divisible by p². Seven divides 77 just once, so the proposed side cannot exist.
 
 ## Worked solutions    /    Count the products
 
@@ -330,13 +330,13 @@ The two directions give independent combinations of U and V. Neither board obtai
 
 ## What survived the turn?
 
-Go back to the square on page 1066. At five its sides fell on the same line. Take that very square to the inspector at two. Its area is odd. It survives. We had to draw a different square, with first side (1, 1), to make the area vanish at two.
+Go back to the square on page 1067. At five its sides fell on the same line. Take that very square to the inspector at two. Its area is odd. It survives. We had to draw a different square, with first side (1, 1), to make the area vanish at two.
 
 What about our original question? The hypotenuse never went anywhere. Its ends stayed apart. What we lost was the right to infer from a zero sum of squares that those ends had met.
 
 ### Notes and sources
 
-For the determinant pencil and its transformation law see [pages 671-672 (Chapter 32)](32-polynomials.md) and reference 40 in Chapter 32. The inverse pairing on page 1072 proves Wilson's theorem for odd primes along the way. The rank calculations count bilinear products over the stated field. They give no estimate for the cost of implementing field arithmetic.
+For the determinant pencil and its transformation law see [pages 672-673 (Chapter 32)](32-polynomials.md) and reference 40 in Chapter 32. The inverse pairing on page 1073 proves Wilson's theorem for odd primes along the way. The rank calculations count bilinear products over the stated field. They give no estimate for the cost of implementing field arithmetic.
 
 The same four integer lamps have taken three payments, then two, then three again. The loss of a direction at two looks quite unlike its absence at three. At three the two roots are missing from our field. At two they have met.
 

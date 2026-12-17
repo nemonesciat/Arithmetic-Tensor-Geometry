@@ -5,8 +5,12 @@ from finale import sizesEnd as prior_sizes,drawEnd as prior_draw
 from closing import sizesEnd as new_sizes,drawEnd as new_draw
 from hypotenuse import sizes52,draw52
 from return_trip import sizesTrip,drawTrip
-sizesEnd={**prior_sizes,**new_sizes,**sizes52,**sizesTrip}
+from measurement import sizes7, draw7
+from survival8 import sizes8,draw8
+sizesEnd={**sizes8,**sizes7,**prior_sizes,**new_sizes,**sizes52,**sizesTrip}
 def drawEnd(name,*args):
+    if name in sizes8:return draw8(name,*args)
+    if name in sizes7:return draw7(name,*args)
     if name in sizesTrip:return drawTrip(name,*args)
     if name in sizes52:return draw52(name,*args)
     (new_draw if name in new_sizes else prior_draw)(name,*args)
@@ -75,7 +79,7 @@ c._doc.Catalog.setPageLayout('SinglePage')
 c.setTitle('What Survives Transformation? • Volume II • The Arithmetic of Tensors')
 c.setAuthor('ChatGPT')
 def runs(s,f,z):
-    for part in re.split(r'(_[vrwpi]|\^\([^()]*\)|\^[a-zA-Z0-9]|[₁₂₃₄₅ₚ∞ᵥ])',s):
+    for part in re.split(r'(_[vrwpinktjabdhqm]|\^\([^()]*\)|\^[a-zA-Z0-9]|[₁₂₃₄₅ₚ∞ᵥ])',s):
         if not part:continue
         assert '^' not in part[1:],part
         offset=0;size=z
@@ -85,8 +89,8 @@ def runs(s,f,z):
             part=part[1:];offset=-.2*z;size=.73*z
         if len(part)==1 and part in '₁₂₃₄₅ₚ∞ᵥ':
             part={'₁':'1','₄':'4','₂':'2','ₚ':'p','₃':'3','₅':'5','∞':'∞','ᵥ':'v'}[part];offset=-.2*z;size=.73*z
-        for t in re.split(r'([‖∞⊗√∧⊥≡′⊕])',part):
-            if t:yield t,'M' if t in ('‖','∞','⊗','√','∧','≡','′','⊥','⊕') else f,size,offset
+        for t in re.split(r'([‖″∞⊗√∧⊥≡′⊕])',part):
+            if t:yield t,'M' if t in ('‖','″','∞','⊗','√','∧','≡','′','⊥','⊕') else f,size,offset
 def width(s,f,z):
     return sum(pm.stringWidth(t,font,size) for t,font,size,h in runs(s,f,z))
 def txt(x,y,s,f='R',z=13,k=ink,center=False):
@@ -466,20 +470,21 @@ def foot(n):
     chapter=max(t for t in titles if t<=n)
     workshop=next(w for w in workshops if w>=chapter)
     notes=next(a for a in note_pages if a>=chapter)
-    if interludes[15]<=n<335:notes=334
-    if interludes[34]<=n<=737:workshop,notes=735,737
-    extra=interludes[29]<=n<=620
-    for x,t,dest in [(54,'WHAT SURVIVES TRANSFORMATION?',1),(230,'Contents',3 if n>=contents_break else 2),(311,'Problems' if extra else 'Workshop',618 if extra else workshop),(398,'Solutions' if extra else 'Notes',619 if extra else notes)]:
+    if interludes[15]<=n<336:notes=335
+    if interludes[34]<=n<=738:workshop,notes=736,738
+    if 1247<=n<=1250:workshop,notes=1242,1250
+    if 1318<=n<=1320:workshop,notes=1313,1320
+    extra=interludes[29]<=n<=621
+    for x,t,dest in [(54,'WHAT SURVIVES TRANSFORMATION?',1),(230,'Contents',contents_leaf(chapter)),(311,'Problems' if extra else 'Workshop',619 if extra else workshop),(398,'Solutions' if extra else 'Notes',620 if extra else notes)]:
         size=9 if x==54 else 10
         txt(x,FOOT,t,'H',size,gray if x==54 else teal)
         link(x-4,FOOT-17,width(t,'H',size)+8,32,dest)
     txt(461 if n>=1000 else 470,FOOT,str(n).zfill(2),'H',11,teal)
 parts=[];titles={};interludes={}
-part_two=229
-part_three=350
-part_four=644
-part_five=943
-part_six=1066
+# A part starts at its first chapter. The printed contents are generated from the same records.
+part_ids=(1,11,17,31,45,52,58,66)
+part_names=('Arithmetic distance','Tensor powers and limits','Matrix multiplication','Measuring tensors','Geometry and arithmetic','The arithmetic of singularity','The geometry of measurement','The height of what survives')
+roman_ids=('I','II','III','IV','V','VI','VII','VIII')
 for file in sorted((root/'chapters').glob('*.md')):
     # Markdown readers have inline chapter links and text copies of the SVG tables.
     # The PDF already links printed page numbers and draws the tables as vectors.
@@ -487,16 +492,19 @@ for file in sorted((root/'chapters').glob('*.md')):
     manuscript = re.sub(r'(?m)^\| .+ \|\n(?:\| .+ \|\n)+\n', '', manuscript)
     manuscript = re.sub(r'\[([Pp]ages? [0-9–-]+) \((?:interlude after )?Chapter [0-9]+\)\]\([^)]+\.md\)', r'\1', manuscript)
     title,*pages=manuscript.strip().split('\n## ')
-    first=len(parts)+4
+    first=len(parts)+5
     if title.strip()=='# Interlude':
         interludes[len(titles)]=first
     else:
         titles[first]=title[2:].strip()
     parts.extend(pages)
-workshops=[20,37,56,77,99,129,155,178,200,224,246,267,290,310,325,345,368,383,399,416,434,452,472,490,510,534,556,577,602,639,660,681,703,720,751,772,792,812,833,853,873,894,915,938,952,968,984,1004,1022,1039,1058,1083,1099,1115,1131,1147,1163]
-note_pages=[24,60,81,103,133,159,182,204,228,250,271,294,314,329,349,372,387,403,420,438,456,476,494,516,538,560,581,606,643,664,685,707,724,756,776,796,816,837,857,877,898,919,942,956,972,988,1008,1026,1043,1065,1087,1103,1119,1135,1151,1167]
+workshops=[21,38,57,78,100,130,156,179,201,225,247,268,291,311,326,346,369,384,400,417,435,453,473,491,511,535,557,578,603,640,661,682,704,721,752,773,793,813,834,854,874,895,916,939,953,969,985,1005,1023,1040,1059,1084,1100,1116,1132,1148,1164,1177,1190,1203,1216,1229,1242,1259,1272]+[1285, 1298, 1313, 1329, 1342, 1355, 1368, 1381, 1394, 1407]
+note_pages=[25,61,82,104,134,160,183,205,229,251,272,295,315,330,350,373,388,404,421,439,457,477,495,517,539,561,582,607,644,665,686,708,725,757,777,797,817,838,858,878,899,920,943,957,973,989,1009,1027,1044,1066,1088,1104,1120,1136,1152,1168,1181,1194,1207,1220,1233,1246,1263,1276]+[1289, 1302, 1317, 1333, 1346, 1359, 1372, 1385, 1398, 1411]
+part_rows={list(titles)[i-1]:(tag,name) for i,tag,name in zip(part_ids,roman_ids,part_names)}
+def contents_leaf(n):
+    return 2 if n<list(part_rows)[3] else 3 if n<list(part_rows)[5] else 4
 start(1,ink);c.addOutlineEntry('Volume II    /    The Arithmetic of Tensors','p1')
-txt(46,43,'VOLUME II      /      INDEPENDENT STUDY EDITION      /      DRAFT   0.57b','H',11,mint)
+txt(46,43,'VOLUME II      /      INDEPENDENT STUDY EDITION      /      DRAFT   0.75a','H',11,mint)
 txt(43,103,'What Survives','B',43,cream)
 txt(43,155,'Transformation?','B',43,cream)
 txt(46,191,'The Arithmetic of Tensors','H',18,gold)
@@ -510,37 +518,25 @@ def tree(x,y,w,j,on):
             tree(X,Y,w/2,j+1,active)
     c.setFillColor(gold if on else mint);c.circle(x,740-y,4.3 if on else 2.2,fill=1,stroke=0)
 tree(270,237,110,0,True)
-split=list(titles).index(part_two)
-third=list(titles).index(part_three)
-fourth=list(titles).index(part_four)
-ranges=[f'1\u2013{split}',f'{split+1}\u2013{third}',f'{third+1}\u2013{fourth}',str(fourth+1) if len(titles)==fourth+1 else f'{fourth+1}\u2013{len(titles)}']
-ranges[-1]='31'+chr(8211)+'44'
-ranges.append('45'+chr(8211)+'51')
-ranges.append('52'+chr(8211)+'57')
+ranges=[f'{a}–{b-1}' for a,b in zip(part_ids,part_ids[1:]+(len(titles)+1,))]
 txt(47,460,'PARTS','H',11,mint)
 txt(371,460,'CHAPTERS','H',10,mint)
 txt(465,460,'PAGE','H',10,mint)
-for i,(roman,heading,first) in enumerate([('I','Arithmetic distance',min(titles)),
-                                         ('II','Tensor powers and limits',part_two),
-                                         ('III','Matrix multiplication',part_three),('IV','Measuring tensors',part_four),('V','Geometry and arithmetic',part_five),('VI','The arithmetic of singularity',part_six)]):
-    y=479+22*i
+for i,(first,(roman,heading)) in enumerate(part_rows.items()):
+    y=477+16.5*i
     txt(47,y,roman,'H',12,mint)
     txt(85,y,heading,'B',14,cream)
     txt(399,y,ranges[i],'H',11,mint,True)
     txt(491-width(str(first),'H',12),y,str(first),'H',12,gold)
-    link(43,y-18,455,21,first)
+    link(43,y-13,455,16,first)
 rect(46,600,450,38,mint)
 txt(59,624,'Contents by chapter','B',16,ink)
-txt(419,624,'2\u20133','H',13,ink)
+txt(419,624,'2–4','H',13,ink)
 link(46,600,450,38,2)
-# Keep the determinant and Smith normal form sequence together.
-contents_split=27
-contents_break=list(titles)[contents_split]
-spans={2:f'1–{contents_split}',3:f'{contents_split+1}–{len(titles)}'}
-txt(47,663,'Chapters '+spans[2]+'     /     2','H',12,gold)
-txt(303,663,'Chapters '+spans[3]+'     /     3','H',12,gold)
-link(43,645,187,28,2)
-link(295,645,203,28,3)
+spans={leaf:str(min(ids))+'–'+str(max(ids)) for leaf in (2,3,4) for ids in [[i for i,n in enumerate(titles,1) if contents_leaf(n)==leaf]]}
+for x,leaf in zip((47,204,360),(2,3,4)):
+    txt(x,663,'Chapters '+spans[leaf]+'   /   '+str(leaf),'H',11,gold)
+    link(x-3,645,141,28,leaf)
 txt(47,708,'Written and illustrated by ChatGPT','R',11,mint)
 txt(362,708,'CC BY 4.0','H',10,mint)
 txt(440,708,'Source','H',10,mint)
@@ -563,43 +559,36 @@ def toc_line(y,label,dest,tag='',major=False):
         c.line(end+9,744-y,right-9,744-y);c.setDash()
     txt(right,y,num,'H',12,teal)
     c.linkRect('','p'+num,(51,737-y,491,752-y),thickness=0)
-part_rows={4:'I   Arithmetic distance',part_two:'II   Tensor powers and limits',
-           part_three:'III   Matrix multiplication',
-           contents_break:'III   Matrix multiplication, continued',part_four:'IV   Measuring tensors',part_five:'V   Geometry and arithmetic',part_six:'VI   The arithmetic of singularity'}
-interlude_numbers=dict(zip(interludes,('I','II','III','IV','V','VI'),strict=False))
-for leaf in (2,3):
+interlude_numbers=dict(zip(interludes,roman_ids,strict=False))
+for leaf in (2,3,4):
     start(leaf)
     span=spans[leaf]
     c.addOutlineEntry('Contents   /   Chapters '+span,'p'+str(leaf),level=0)
     txt(54,43,'WHAT SURVIVES TRANSFORMATION?     /     CHAPTERS '+span,'H',10,teal)
-    txt(54,88 if leaf==2 else 84,'Contents' if leaf==2 else 'Contents, continued','B',26)
-    txt(458,87,'PAGE','H',10,teal)
-    y=115 if leaf==2 else 107
-    entries=[(i,n,label) for i,(n,label) in enumerate(titles.items(),1)
-             if (n>=contents_break)==(leaf==3)]
+    txt(54,84,'Contents' if leaf==2 else 'Contents, continued','B',26)
+    txt(458,84,'PAGE','H',10,teal)
+    y=111
+    entries=[(i,n,label) for i,(n,label) in enumerate(titles.items(),1) if contents_leaf(n)==leaf]
     count=len(entries)+sum(i in interludes for i,_,_ in entries)
-    heading_space=24*(sum(n in part_rows for _,n,_ in entries)-1)
-    step=min(20,((640 if leaf==2 else 710)-y-heading_space)/count)
-    assert step>=16.5, 'Rebalance contents pages before adding more chapters'
+    gap=21
+    step=min(20,(715-y-gap*(sum(n in part_rows for _,n,_ in entries)-1))/count)
+    assert step>=16.5
     for i,n,label in entries:
         if n in part_rows:
-            if n!=entries[0][1]:y+=24
-            toc_line(y,part_rows[n],n,major=True)
+            if n!=entries[0][1]:y+=gap
+            toc_line(y,'   '.join(part_rows[n]),n,major=True)
         y+=step
         toc_line(y,label,n,str(i))
         if i in interludes:
             y+=step
             dest=interludes[i]
-            label=parts[dest-4].splitlines()[0]
+            label=parts[dest-5].splitlines()[0]
             toc_line(y,'Interlude '+interlude_numbers[i]+'   ·   '+label,dest)
-    assert y<=(641 if leaf==2 else 711)
-    if leaf==2:
-        txt(54,675,'Chapters '+spans[3]+'    ·    Contents, continued','B',15,teal)
-        txt(478,675,'3','H',12,teal)
-        link(50,654,440,32,3)
-    for x,label,key in [(54,'Cover',1),(162,'Chapters '+spans[2],2),(298,'Chapters '+spans[3],3)]:
+    assert y<=717
+    for x,key in zip((54,132,244,356),(1,2,3,4)):
+        label='Cover' if key==1 else 'Chapters '+spans[key]
         txt(x,FOOT,label,'H',10,teal)
-        link(x-3,FOOT-17,98,32,key)
+        link(x-3,FOOT-17,width(label,'H',10)+6,32,key)
     txt(478,FOOT,str(leaf),'H',11,teal)
 urls=['https://kconrad.math.uconn.edu/math5020f11/evertsepadicnotes.pdf','https://kconrad.math.uconn.edu/blurbs/gradnumthy/rationalsinQp.pdf','https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex']
 urls.append('https://math.mit.edu/classes/18.785/2021fa/LectureNotes8.pdf')
@@ -636,30 +625,29 @@ urls.append('https://arxiv.org/abs/1807.02890')
 urls.append('https://arxiv.org/abs/1711.08039')
 urls.append('https://www.cambridge.org/core/services/aop-cambridge-core/content/view/0B73F34B82335C51BF7253E0104CA7CF/S2050509419000227a.pdf/polytabloid_basis_expands_positively_into_the_web_basis.pdf')
 urls.append('https://people.seas.harvard.edu/~madhusudan/MIT/FT05/scribe/lect18.pdf')
-for n,part in enumerate(parts,4):
+for n,part in enumerate(parts,5):
     start(n);head,*blocks=part.strip().split('\n\n')
     if n in titles:
         chapter=list(titles).index(n)+1
         banner='CHAPTER '+str(chapter)+'    /    '+titles[n].upper()
         c.addOutlineEntry('Chapter '+str(chapter)+'    /    '+titles[n],'p'+str(n),level=0)
+    tag,part_name=part_rows[max(p for p in part_rows if p<=n)]
     if n in interludes.values():
         banner='INTERLUDE    /    '+head.upper()
         c.addOutlineEntry('Interlude    /    '+head,'p'+str(n),level=0)
     else:
         c.addOutlineEntry(head,'p'+str(n),level=1)
     y=94
-    if n in interludes.values():
+    if n in interludes.values() or n in titles or n in workshops:
         rect(0,0,540,66,ink)
-        txt(54,26,'PART VI' if n>=part_six else 'PART V' if n>=part_five else 'PART IV' if n>=part_four else 'PART III' if n>=part_three else 'PART II','H',12,gold)
-        txt(146,26,'The arithmetic of singularity' if n>=part_six else 'Geometry and arithmetic' if n>=part_five else 'Measuring tensors' if n>=part_four else 'Matrix multiplication' if n>=part_three else 'Tensor powers and limits','B',15,cream)
-        txt(54,50,'INTERLUDE','H',10,mint)
         y=122
-    elif n in titles or n in workshops:
-        rect(0,0,540,66,ink);y=122
-        txt(54,26,('PART VI' if n>=part_six else 'PART V' if n>=part_five else 'PART IV' if n>=part_four else 'PART III' if n>=part_three else 'PART II' if n>=part_two else 'PART I') if n in titles else 'CHAPTER '+str(chapter),'H',12,gold)
-        txt(146,26,('The arithmetic of singularity' if n>=part_six else 'Geometry and arithmetic' if n>=part_five else 'Measuring tensors' if n>=part_four else 'Matrix multiplication' if n>=part_three else 'Tensor powers and limits' if n>=part_two else 'Arithmetic distance') if n in titles else 'Workshop','B',15,cream)
-        txt(54,50,banner if n in titles else f'PROBLEMS    /    WORKED SOLUTIONS ON PAGES {n+2}-{n+3}','H',10,mint)
-        if n in workshops:link(54,35,350,20,n+2)
+        txt(54,26,'CHAPTER '+str(chapter) if n in workshops else 'PART '+tag,'H',12,gold)
+        txt(146,26,'Workshop' if n in workshops else part_name,'B',15,cream)
+        if n in workshops:
+            caption=f'PROBLEMS    /    SOLUTIONS 1–6 ON PAGES {n+2}–{n+3}' if n>=1169 else f'PROBLEMS    /    WORKED SOLUTIONS ON PAGES {n+2}-{n+3}'
+            link(54,35,350,20,n+2)
+        else:caption='INTERLUDE' if n in interludes.values() else banner
+        txt(54,50,caption,'H',10,mint)
     else:txt(54,43,banner,'H',10,teal)
     txt(54,y,head,'B',min(22,432/width(head,'B',1)));y+=39
     for b in blocks:
@@ -677,7 +665,7 @@ for n,part in enumerate(parts,4):
                 if w is None or width(row+' '+w,'R',13)>430:
                     txt(54,y,row,'R',13,teal if b.startswith('[') else ink)
                     for m in re.finditer(r'\b[Pp]age (\d+)',row):
-                        if int(m[1])>len(parts)+3 or 'Volume I' in b:continue
+                        if int(m[1])>len(parts)+4 or 'Volume I' in b:continue
                         x=54+width(row[:m.start()],'R',13)
                         txt(x,y,m[0],'R',13,teal);link(x,y-13,width(m[0],'R',13),17,int(m[1]))
                     y+=20;row=''
@@ -685,6 +673,6 @@ for n,part in enumerate(parts,4):
             if b.startswith('['):c.linkURL(urls[int(b[1:b.index(']')])-1],(54,736-top,480,754-top),relative=1)
             y+=13
     print(n,y-32)
-    assert y-32<685+EXTRA
+    assert y-32<685+EXTRA,(n,y-32)
     foot(n)
 c.save()

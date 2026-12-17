@@ -30,7 +30,7 @@ A single input experiment with a = e = 1 and all other entries zero reads four a
 
 ## Read one product as a box
 
-Here is Strassen’s recipe from [page 354 (Chapter 17)](17-seven.md) with every minus sign replaced by a plus sign. At our starting precision they have the same meaning. The last column lists all destinations of each product.
+Here is Strassen’s recipe from [page 355 (Chapter 17)](17-seven.md) with every minus sign replaced by a plus sign. At our starting precision they have the same meaning. The last column lists all destinations of each product.
 
 ![The seven products reduced modulo two, with the affected output positions.](figures/recipe27.svg)
 
@@ -48,7 +48,7 @@ Keep product 2 in view. Add 2a to its left reading. Its other two lists still se
 
 ![The change creates two marked positions, aeR and aeS, on different boards.](figures/pair27.svg)
 
-Divide the change by 2 and read it modulo 2. We get a 1 at each marked address. Call this a move. A move is one column of the Jacobian described on [page 538 (Chapter 26)](26-lifting.md).
+Divide the change by 2 and read it modulo 2. We get a 1 at each marked address. Call this a move. A move is one column of the Jacobian described on [page 539 (Chapter 26)](26-lifting.md).
 
 If we make several changes at once, terms involving two new digits carry a factor 4. They disappear modulo 4. The moves therefore add independently at this precision.
 
@@ -60,7 +60,7 @@ In any move, one of the three lists supplies a single chosen letter. The other t
 
 ![Each move has either two or four marks. The number depends on which list changes.](figures/size27.svg)
 
-Every row on page 541 has at least two lists containing two letters. At least one of those lists remains intact. Every move therefore makes an even number of marks.
+Every row on page 542 has at least two lists containing two letters. At least one of those lists remains intact. Every move therefore makes an even number of marks.
 
 Overlaps remove marks in pairs. Any sum of moves still has even weight, where weight means the number of marked addresses.
 
@@ -106,13 +106,13 @@ We will need a compact way to check a long construction. Give each product twelv
 
 ![The offsets in every block follow a b c d, then e g f h, then P R Q S.](figures/key27.svg)
 
-For product j add 12(j − 1) to the position in this list. Thus move 13 changes the coefficient of a in product 2. Move 29 changes the coefficient of e in product 3. Those are the two moves on page 545.
+For product j add 12(j − 1) to the position in this list. Thus move 13 changes the coefficient of a in product 2. Move 29 changes the coefficient of e in product 3. Those are the two moves on page 546.
 
 ### Try move 61
 
 Subtract 60. This is the first position of product 6. Replace its left reading by the single letter a for the purpose of computing the change. The right reading e + f and the sole destination S give aeS and afS.
 
-We already have aeS, so afS is reached. By the same rule move 65 reaches ceS. Check it against the sixth row on page 541.
+We already have aeS, so afS is reached. By the same rule move 65 reaches ceS. Check it against the sixth row on page 542.
 
 For a move we always use the original two unchanged lists. Products of corrections belong to a later digit.
 
@@ -128,7 +128,7 @@ Add all four constructions. The three known addresses cancel. Home occurs three 
 
 ### A rule for checking the next pages
 
-Write down the addresses already reached. Expand the proposed move using page 541. Cross out its known addresses. When exactly one address remains, add that address to the list.
+Write down the addresses already reached. Expand the proposed move using page 542. Cross out its known addresses. When exactly one address remains, add that address to the list.
 
 This argument uses parity twice. The old marks cancel in pairs, and the odd number of home marks leaves one behind.
 
@@ -150,7 +150,7 @@ Look now at move 12. It changes the destination S in product 1. The two unchange
 
 > aeS,       ahS,       deS,       dhS.
 
-The first three have appeared. The fourth has not. By page 547 the move reaches dhS.
+The first three have appeared. The fourth has not. By page 548 the move reaches dhS.
 
 Notice how little of the large Jacobian we have had to hold in mind. For this step we needed one row of the recipe and three entries of our list.
 
@@ -204,7 +204,7 @@ Three rounds remain. The same rule applies. All the helpers for each column are 
 
 Try the last entry of round nine. Move 58 is the tenth position of product 5, so it changes the destination R. The two readings a + b and h give ahR and bhR. Move 10 supplied ahR in round eight.
 
-We have reached 30 + 10 + 12 + 10 = 62 distinct addresses. The two exclusions on page 544 account for the entire remainder.
+We have reached 30 + 10 + 12 + 10 = 62 distinct addresses. The two exclusions on page 545 account for the entire remainder.
 
 ### How to use the list
 
@@ -212,13 +212,13 @@ For any requested address, look up the move that first reached it. Replace the o
 
 ## A complete test for one digit
 
-Let B be a requested binary change in the multiplication table. The starting recipe is the one on page 541. All 84 coefficient digits may vary independently.
+Let B be a requested binary change in the multiplication table. The starting recipe is the one on page 542. All 84 coefficient digits may vary independently.
 
 ![Two fixed zero positions and one parity test decide whether a request can be met.](figures/test27.svg)
 
 A change is possible exactly when it is zero at bfR and cgQ and its total weight is even.
 
-Necessity came from the sizes of the moves and the two missing addresses. For sufficiency, pair the requested marks in any order. The construction on pages 548–550 supplies a way to make each pair. Adding these constructions gives B.
+Necessity came from the sizes of the moves and the two missing addresses. For sufficiency, pair the requested marks in any order. The construction on pages 549–551 supplies a way to make each pair. Adding these constructions gives B.
 
 ### What the test measures
 
@@ -236,7 +236,7 @@ Our count depends on every entry in the nine rounds. The program check.py verifi
 
 The 61 home pairs are independent. To see this, look at a nonhome address. Exactly one pair contains it. If a sum of pairs vanishes, the coefficient of that particular pair must vanish too. Repeat for all 61.
 
-The pairs also span the entire image by page 551. Thus the binary Jacobian has rank 61.
+The pairs also span the entire image by page 552. Thus the binary Jacobian has rank 61.
 
 ### A count of demands
 
@@ -246,7 +246,7 @@ This fraction describes the space of all demands. Errors produced by changing a 
 
 ## Twenty-three free digits
 
-Our Jacobian has 84 columns and rank 61. The kernel therefore has dimension 23. For every attainable demand the solutions form a translated copy of this kernel, just as on [page 529 (Chapter 26)](26-lifting.md).
+Our Jacobian has 84 columns and rank 61. The kernel therefore has dimension 23. For every attainable demand the solutions form a translated copy of this kernel, just as on [page 530 (Chapter 26)](26-lifting.md).
 
 > 2^(23) = 8,388,608.
 
@@ -262,7 +262,7 @@ There are nine more dimensions to explain. Before asking where they come from, l
 
 ## Where the minus signs went
 
-Start with the printed plus signs on page 541 and use the ordinary integer 1 for every active coefficient. Now compute modulo 4. Terms that cancelled modulo 2 can leave a 2 behind.
+Start with the printed plus signs on page 542 and use the ordinary integer 1 for every active coefficient. Now compute modulo 4. Terms that cancelled modulo 2 can leave a 2 behind.
 
 ![Twelve addresses occur twice in the unsigned recipe. The eight correct addresses occur once.](figures/error27.svg)
 
@@ -272,21 +272,21 @@ The twelve errors avoid both forbidden positions and their number is even. The t
 
 ### A known route
 
-We have the luxury of knowing the signed formula already. Its signs will give one particular solution of the correction system. Once we have that solution, any of the kernel changes on page 553 may be added.
+We have the luxury of knowing the signed formula already. Its signs will give one particular solution of the correction system. Once we have that solution, any of the kernel changes on page 554 may be added.
 
 ## Six moves repair twelve errors
 
-To turn 1 into −1 modulo 4, add 2. Find every negative coefficient in the three lists of the original recipe on [page 354 (Chapter 17)](17-seven.md).
+To turn 1 into −1 modulo 4, add 2. Find every negative coefficient in the three lists of the original recipe on [page 355 (Chapter 17)](17-seven.md).
 
 ![Six sign changes in the left, right and output lists. Each row shows the two addresses toggled by the move.](figures/signs27.svg)
 
-Each row changes two addresses. Together the rows cover the twelve errors on page 554 exactly once.
+Each row changes two addresses. Together the rows cover the twelve errors on page 555 exactly once.
 
 The resulting coefficients are still written using nonnegative digits. A 3 in one of those positions represents −1 modulo 4. At the next level, 7 represents −1 modulo 8. Continuing with all higher binary digits equal to 1 gives the signed formula as a path.
 
 ### A distinction about precision
 
-We have exhibited one path that continues forever. The number on page 553 counts choices at one step. To know how many of those choices continue, we must examine more than the rank at the starting point.
+We have exhibited one path that continues forever. The number on page 554 counts choices at one step. To know how many of those choices continue, we must examine more than the rank at the starting point.
 
 ## Workshop    /    Follow the marks
 
@@ -342,7 +342,7 @@ The two extra marks ceS and afS require attention. Move 61 removes afS and aeS. 
 
 ### 4    The smallest possible change
 
-A move covering exactly aeR and aeQ must keep the destination pair R, Q together. No row on page 541 has that pair. A change to an output list selects just one destination. Thus one move cannot work. Moves 13 and 29 suffice.
+A move covering exactly aeR and aeQ must keep the destination pair R, Q together. No row on page 542 has that pair. A change to an output list selects just one destination. Thus one move cannot work. Moves 13 and 29 suffice.
 
 ## Solutions    /    5 through 8
 
@@ -376,6 +376,6 @@ We have seen how to count motions that work for one digit. Which motions arise f
 
 ### Notes and sources
 
-[27] V. Strassen, Gaussian Elimination Is Not Optimal. We use the ordering of the seven products on [page 354 (Chapter 17)](17-seven.md).
+[27] V. Strassen, Gaussian Elimination Is Not Optimal. We use the ordering of the seven products on [page 355 (Chapter 17)](17-seven.md).
 
 [33] Charlotte Vermeylen, Tensor Methods: Fast Matrix Multiplication and Rank Adaptation, p. 80. Compare the Jacobian rank discussion there with the direct binary construction in this chapter.

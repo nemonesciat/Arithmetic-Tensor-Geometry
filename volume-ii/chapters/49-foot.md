@@ -22,7 +22,7 @@ Suppose the pin is at the left end. We may try a small positive t. If the dot pr
 
 ![A step into the interval is available at the end. At the foot both steps are available.](figures/steps49.svg)
 
-We have earned p · w ≥ 0. Put w = v - p. There is the inequality on [page 842 (Chapter 40)](40-speed.md).
+We have earned p · w ≥ 0. Put w = v - p. There is the inequality on [page 843 (Chapter 40)](40-speed.md).
 
 At an interior point we can also take the opposite step. The very same argument now gives p · w ≤ 0.
 
@@ -94,7 +94,7 @@ The chord to the board at r = 2 points somewhere else.
 
 At a shortest board the first change in squared length vanishes along any differentiable motion available on both sides. Indeed, differentiate the sum of the squares. We get twice the dot product of the board with its velocity.
 
-On [page 866 (Chapter 41)](41-survival.md) the shear had a special advantage. Every chord was already pointing along the velocity. We got Pythagoras for the entire journey.
+On [page 867 (Chapter 41)](41-survival.md) the shear had a special advantage. Every chord was already pointing along the velocity. We got Pythagoras for the entire journey.
 
 ## Let the visitor try again
 
@@ -176,7 +176,7 @@ In higher dimensions put any two nonparallel unit arrows into their common plane
 
 We knew where all the perpendiculars were. In Chapter 48 we supplied a machine for adding and subtracting pairs instead. Those are very different experimental privileges.
 
-Try to repeat the shear on page 1012 with integer entries and only whole steps. That particular pin was easy to reach. Now replace (3, 1) by (3, 0), leaving (1, 1) alone.
+Try to repeat the shear on page 1013 with integer entries and only whole steps. That particular pin was easy to reach. Now replace (3, 1) by (3, 0), leaving (1, 1) alone.
 
 The two best whole steps tie. Between them sits the board we really wanted. How much will we have to pay for the missing half step?
 
@@ -184,7 +184,7 @@ The two best whole steps tie. Between them sits the board we really wanted. How 
 
 ### 1    Recover the twelve
 
-In the second walk on page 1011 find the mixed term. Give a direction with the same step length that would make this term zero.
+In the second walk on page 1012 find the mixed term. Give a direction with the same step length that would make this term zero.
 
 ### 2    A pin on a ray
 
@@ -192,7 +192,7 @@ Take p = (1, 2) and w = (2, -3). Find the nearest point of p + tw for t ≥ 0. R
 
 ### 3    An empty second row
 
-The rule on page 1013 divides by c. Describe all minimizing t when c is zero. Can the first row be shortened by that shear?
+The rule on page 1014 divides by c. Describe all minimizing t when c is zero. Can the first row be shortened by that shear?
 
 ### 4    The whole walk
 
@@ -202,7 +202,7 @@ For U = (3, 0) and V = (1, 1) compare the best real and integer values of t. Fin
 
 ### 5    The fourth-power pin
 
-Express both coordinates on page 1017 using the cube root of two. Without decimals show that the new pin is reached by travelling forward.
+Express both coordinates on page 1018 using the cube root of two. Without decimals show that the new pin is reached by travelling forward.
 
 ### 6    A single false witness
 
@@ -260,6 +260,6 @@ One change still bothers us. Mark equally spaced dots along the edge. Allow the 
 
 ### Notes and sources
 
-For the nearest point on a convex hull return to [page 821 (Chapter 39)](39-origin.md). For the minimum under all the real moves see Chapters 33 and 41. The pin test here is proved directly by the small turns on pages 1018-1020. It uses the given Euclidean perpendiculars.
+For the nearest point on a convex hull return to [page 822 (Chapter 39)](39-origin.md). For the minimum under all the real moves see Chapters 33 and 41. The pin test here is proved directly by the small turns on pages 1019-1021. It uses the given Euclidean perpendiculars.
 
 Two neighbors can be equally good because the foot falls between them. If we are free to choose a different edge as well, can the arithmetic still keep us away from a square?

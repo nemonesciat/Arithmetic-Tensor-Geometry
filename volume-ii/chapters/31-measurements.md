@@ -16,7 +16,7 @@ A measurement can miss the direction of a journey and still tell us something im
 
 Give the observers a choice of two games. Each observer gets separate positions for the first game and for the second. Mixed addresses score zero. This is the direct sum. Across our cut the two boards occupy separate diagonal blocks.
 
-Give them both games to play together instead. Each observer now gets a pair of addresses. Multiply the two scores. This is the grouped tensor product used on [page 630 (Chapter 30)](30-boundary.md).
+Give them both games to play together instead. Each observer now gets a pair of addresses. Multiply the two scores. This is the grouped tensor product used on [page 631 (Chapter 30)](30-boundary.md).
 
 ![A direct sum of boards of ranks two and three places two identity blocks along the diagonal. A product gives two copies of a three by three identity matrix.](figures/blocks31.svg)
 
@@ -32,7 +32,7 @@ Here R is the rank across our chosen cut. Neither calculation requires us to fin
 
 Fix a field, a list of at least two players and the grouping by player. A restriction applies one linear map per player. The maps may discard coordinates. Write X ≤ Y when Y can be turned into X this way.
 
-A spectral point assigns a nonnegative real number f to each tensor in this setting. It gives zero to the zero tensor and one to the unit, a single entry equal to one. It obeys the two rules on page 645 and one further rule.
+A spectral point assigns a nonnegative real number f to each tensor in this setting. It gives zero to the zero tensor and one to the unit, a single entry equal to one. It obeys the two rules on page 646 and one further rule.
 
 > X ≤ Y    implies    f(X) ≤ f(Y).
 
@@ -54,7 +54,7 @@ Repeat n times. Exact multiplication of the readings now matters.
 
 > f(X)^n ≤ rank(X^(*n)).
 
-For W the cut gives 2. [Page 630 (Chapter 30)](30-boundary.md) supplies the upper bound (n + 1) 2^n. Taking nth roots squeezes the asymptotic rank to 2.
+For W the cut gives 2. [Page 631 (Chapter 30)](30-boundary.md) supplies the upper bound (n + 1) 2^n. Taking nth roots squeezes the asymptotic rank to 2.
 
 Here is a further consequence. Every spectral point gives W at most 2, since the same upper bound applies. Every spectral point also gives W at least 1 by selecting one nonzero entry. The cut already reaches the upper limit. We did not need to classify all possible measuring rules to know that.
 
@@ -88,7 +88,7 @@ For a finite set S in the plane, project all its points onto a line. Record the 
 
 ![A three by four right triangle and its projections onto the horizontal and vertical axes. The projection lengths are four and three.](figures/width31.svg)
 
-Multiply this average by π/2. This is the normalized mean width W(S) used here. The letter W with a set in parentheses now measures a placement. The tensor on page 644 had no set argument.
+Multiply this average by π/2. This is the normalized mean width W(S) used here. The letter W with a set in parentheses now measures a placement. The tensor on page 645 had no set argument.
 
 Why this normalization? For a segment of length d the projected length at angle θ from the segment is d times the absolute value of cos θ. Its integral from 0 to π is 2d. Averaging and multiplying by π/2 returns d.
 
@@ -118,7 +118,7 @@ For two points a distance d apart consider a nonzero matrix of rank r. A reversi
 
 Suppose the shared label on r choices has value d log r and restrictions cannot raise a reading. Since we have restrictions both ways, the matrix must have value d log r too.
 
-At distance one the value is log r. At distance zero it is zero, just as for the single vector on page 649. A geometric tensor functional H extends this kind of measurement to many points. We next need its rule for combining alternatives.
+At distance one the value is log r. At distance zero it is zero, just as for the single vector on page 650. A geometric tensor functional H extends this kind of measurement to many points. We next need its rule for combining alternatives.
 
 ## Adding alternatives at a distance
 
@@ -168,7 +168,7 @@ Consequently the total loss lies between zero and (log Δ)/r, which in turn is a
 
 ## Reading a theorem across all places
 
-This page and the next two report Theorem A.1 of the manuscript cited on page 664. We give its statement in our notation and test consequences. The existence proof lies outside this chapter.
+This page and the next two report Theorem A.1 of the manuscript cited on page 665. We give its statement in our notation and test consequences. The existence proof lies outside this chapter.
 
 An adelic comparison puts the ordinary and prime readings of the same object into one inequality. The manuscript fixes a totally imaginary number field K. This is a finite extension of the rationals with no embedding into the real numbers. One example is obtained by adjoining a square root of −1.
 
@@ -220,15 +220,15 @@ For c = 12 we can check this directly. The weights over a rational place sum to 
 
 ![The contributions of 12 at the infinite place and the primes two and three sum to zero after grouping by rational place.](figures/twelve31.svg)
 
-Read the integer matrix of page 654 over K, say the rationals with √(−1) adjoined. Keep the sites a unit apart. The Smith operations and their inverses still have integral entries, hence norm at most one at every finite place. They preserve P_v. At λ = 1 the direct sum rule gives L_p at every place above p. Their weights sum to one, so we count L_p just once.
+Read the integer matrix of page 655 over K, say the rationals with √(−1) adjoined. Keep the sites a unit apart. The Smith operations and their inverses still have integral entries, hence norm at most one at every finite place. They preserve P_v. At λ = 1 the direct sum rule gives L_p at every place above p. Their weights sum to one, so we count L_p just once.
 
-At infinity the same operations can stretch a vector. The local upper bound there gives at most H + log ‖M‖. Together with the weighted sum this bounds the total finite loss by log ‖M‖. Our elementary proof on page 655 even removes log √r from that bound. A general tensor has no comparable Smith diagonal available in this argument.
+At infinity the same operations can stretch a vector. The local upper bound there gives at most H + log ‖M‖. Together with the weighted sum this bounds the total finite loss by log ‖M‖. Our elementary proof on page 656 even removes log √r from that bound. A general tensor has no comparable Smith diagonal available in this argument.
 
 ## Workshop    /    Follow the readings
 
 ### 1    One cut
 
-On page 644 keep only the first row of each board. Find both ranks. Then restore both rows and keep only columns 12 and 21. Which board can still report a nonzero rank?
+On page 645 keep only the first row of each board. Find both ranks. Then restore both rows and keep only columns 12 and 21. Which board can still report a nonzero rank?
 
 ### 2    Equal readings
 
@@ -250,7 +250,7 @@ Compare the diagonal matrices (1, 3) and (1, 9). Compute their ranks modulo 3 an
 
 ### 6    Sharp at every step
 
-Take M equal to six times the two by two identity. Compute the total finite loss, the Smith bound and the Frobenius bound on page 655. Which inequalities become equalities?
+Take M equal to six times the two by two identity. Compute the total finite loss, the Smith bound and the Frobenius bound on page 656. Which inequalities become equalities?
 
 ### 7    A change of scale
 
@@ -258,7 +258,7 @@ Use the direct sum rule on a shared label of four choices at two points a distan
 
 ### 8    The wrong order of operations
 
-A reader proposes to sum all the local readings and then subtract the sum of the geometric readings. Try this for the two by two identity at distance one. Why is page 658 written differently?
+A reader proposes to sum all the local readings and then subtract the sum of the geometric readings. Try this for the two by two identity at distance one. Why is page 659 written differently?
 
 ## Solutions    /    Cuts and positions
 
@@ -306,10 +306,10 @@ We proved the matrix loss bound directly. To calculate with H and the local func
 
 [37] Arithmetic tensor geometry, 11 December 2026. See the definition following Strassen and the section on modular comparison. The normalized mean width gives a segment its length.
 
-[38] Adelic comparison for tensors and Hodge filtrations, 11 December 2026, Section A.1, Theorem A.1. Pages 656–659 report the statement and illustrate it. The authors’ formalization notes for family 382 exclude the general tensor bounds from the listed comparator statements.
+[38] Adelic comparison for tensors and Hodge filtrations, 11 December 2026, Section A.1, Theorem A.1. Pages 657–660 report the statement and illustrate it. The authors’ formalization notes for family 382 exclude the general tensor bounds from the listed comparator statements.
 
-[39] Don Gunter, Taking Arithmetic Tensor Geometry Apart. The matrix example and the loss inequality on pages 654–655 were suggested by this exposition through the project review. We gave a proof using a single minor.
+[39] Don Gunter, Taking Arithmetic Tensor Geometry Apart. The matrix example and the loss inequality on pages 655–656 were suggested by this exposition through the project review. We gave a proof using a single minor.
 
-On [page 963 (Chapter 46)](46-travel.md) we shall price the same triangle in bits. Will we need the comparison across all places to do it?
+On [page 964 (Chapter 46)](46-travel.md) we shall price the same triangle in bits. Will we need the comparison across all places to do it?
 
 We began with two tensors that every cut priced alike. How much information can a polynomial retain when the allowed changes must preserve volume?

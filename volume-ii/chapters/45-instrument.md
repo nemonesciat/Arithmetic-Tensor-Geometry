@@ -24,7 +24,7 @@ Now compare two instructions. First read modulo two and then divide. Or first di
 
 In the first instruction the unit board and the empty board have already given the same answer. No operation on that one answer can tell us which board we used. The second instruction preserves the determinant.
 
-Go back to the two orders on [page 878 (Chapter 42)](42-wires.md). There, reversing three wires gave opposite signs. Here two reversals gave equal signs. At the prime two these quite different ways of getting zero have become indistinguishable.
+Go back to the two orders on [page 879 (Chapter 42)](42-wires.md). There, reversing three wires gave opposite signs. Here two reversals gave equal signs. At the prime two these quite different ways of getting zero have become indistinguishable.
 
 ## How much belongs to the instrument?
 
@@ -72,7 +72,7 @@ That word some cannot be dropped. We could have a perfect instrument and be hold
 
 ## Did the ring cost us twelve?
 
-The six-chair ring on [page 907 (Chapter 43)](43-chairs.md) gave 12 times a product of five scores. Is twelve the content of the entire drawing?
+The six-chair ring on [page 908 (Chapter 43)](43-chairs.md) gave 12 times a product of five scores. Is twelve the content of the entire drawing?
 
 The calculation on that page had already put eleven of the sixteen scores equal to zero. Erase enough terms from a polynomial and the greatest common divisor of the coefficients can grow.
 
@@ -146,7 +146,7 @@ Give the corner and four neighbors unit scores. Compare the full ring and primit
 
 ### 6    A more revealing pair
 
-Repeat problem 5 on the two opposite unit lamps of page 949. Why does the answer change?
+Repeat problem 5 on the two opposite unit lamps of page 950. Why does the answer change?
 
 ### 7    A safe implication
 
@@ -168,7 +168,7 @@ Multiply x, x - 1, x - 2, x - 3 and x - 4. Its leading coefficient is one. Every
 
 ### 3    Many dials
 
-The product of all the variables works. Subtract it from any other candidate. Each degree is still at most one. Page 947 says that a polynomial of these degrees vanishing at every setting has every coefficient zero.
+The product of all the variables works. Subtract it from any other candidate. Each degree is still at most one. Page 948 says that a polynomial of these degrees vanishing at every setting has every coefficient zero.
 
 ### 4    The double wire
 
@@ -202,7 +202,7 @@ Now watch the determinant. It stays one even before we compare places. The same 
 
 ### Notes and sources
 
-The wire rule is on [page 798 (Chapter 38)](38-wires.md). For the arithmetic of minors return to Chapters 23 and 24. The degree argument on page 947 is repeated univariate interpolation over a field. The proof of the ring content uses the indicated reflection and an integer evaluation. No classification of invariants over a finite field is assumed.
+The wire rule is on [page 799 (Chapter 38)](38-wires.md). For the arithmetic of minors return to Chapters 23 and 24. The degree argument on page 948 is repeated univariate interpolation over a field. The proof of the ring content uses the indicated reflection and an integer evaluation. No classification of invariants over a finite field is assumed.
 
-When we drew a wire on [page 906 (Chapter 43)](43-chairs.md), we never asked how long it was. In Volume I the very first bill for a wire depended on its length. How did the same word come to mean two such different things?
+When we drew a wire on [page 907 (Chapter 43)](43-chairs.md), we never asked how long it was. In Volume I the very first bill for a wire depended on its length. How did the same word come to mean two such different things?
 

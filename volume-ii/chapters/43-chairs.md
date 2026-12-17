@@ -2,7 +2,7 @@
 
 ## Five lamps and six chairs
 
-How much can we learn about the number of copies with the scores still covered? Fetch the corner and four neighbors from Chapter 39, page 836. The pyramid had 2222 lit. Here it is dark. At first sight we seem to have one chair too many.
+How much can we learn about the number of copies with the scores still covered? Fetch the corner and four neighbors from Chapter 39, page 837. The pyramid had 2222 lit. Here it is dark. At first sight we seem to have one chair too many.
 
 ![The five addresses P, A, B, C and D. P has four ones. Each other address has a single one.](figures/chairs43.svg)
 
@@ -30,7 +30,7 @@ We learned more than a minimum. Eight chairs will be just as useless as four. So
 
 ## Read the bill off the hull
 
-Put the sign vectors back in place. The origin has a unique description as a center of mass on these five corners. We did the calculation on page 900. Divide each count by d.
+Put the sign vectors back in place. The origin has a unique description as a center of mass on these five corners. We did the calculation on page 901. Divide each count by d.
 
 ![The four equal shares collected into a single point Q. The origin lies one third of the way from Q to P.](figures/line43.svg)
 
@@ -54,7 +54,7 @@ Here there is only one list. For a larger support there may be a whole family of
 
 ### A name for the first count
 
-Write b for the least positive number of copies that can balance the occupied addresses in the chosen axes. If there is no such number we write infinity. By Chapter 39, page 830, this is exactly the first size at which some drawing has a nonzero term.
+Write b for the least positive number of copies that can balance the occupied addresses in the chosen axes. If there is no such number we write infinity. By Chapter 39, page 831, this is exactly the first size at which some drawing has a nonzero term.
 
 The word term is doing some work. We have yet to add.
 
@@ -68,7 +68,7 @@ The first count uses only the addresses. The second sees the scores. The first c
 
 ![For the two lamps of Chapter 42 the first term occurs at two copies. A full reading first survives at four.](figures/counts43.svg)
 
-The two lamps at 111 and 222 already warn us against equating these numbers. They balance with one copy each. The only two-copy wiring cancels in pairs. Four copies work by [page 879 (Chapter 42)](42-wires.md).
+The two lamps at 111 and 222 already warn us against equating these numbers. They balance with one copy each. The only two-copy wiring cancels in pairs. Four copies work by [page 880 (Chapter 42)](42-wires.md).
 
 For the corner and four neighbors we have b = 6. We also know that w, if finite, must be a multiple of six. How shall we decide between six and twelve without expanding every drawing?
 
@@ -152,7 +152,7 @@ So six times each original share is an integer. In this example we needed the fu
 
 ### A bound before we know the shares
 
-Suppose the hull in n switches contains the origin. By the elimination on [page 829 (Chapter 39)](39-origin.md) we can keep r independent columns after appending the row of ones. Changing from signs to zero and one coordinates preserves that independence.
+Suppose the hull in n switches contains the origin. By the elimination on [page 830 (Chapter 39)](39-origin.md) we can keep r independent columns after appending the row of ones. Changing from signs to zero and one coordinates preserves that independence.
 
 Select r rows giving a nonsingular square matrix. Call the absolute determinant D. The selected equations already determine the shares. Double their target, apply the determinant rule and divide back by two.
 
@@ -170,7 +170,7 @@ Opposite corners already balance, so b is two in both pictures. On the left the 
 
 The two-copy drawing reads twice that sum. Reversing any wires merely changes the overall sign. No two-copy drawing can rescue the board on the right.
 
-On [page 805 (Chapter 38)](38-wires.md) we found that ABBA reads twice the sum of the squares of the two products. On the right this gives four. Thus the first whole readings occur at two and four copies respectively.
+On [page 806 (Chapter 38)](38-wires.md) we found that ABBA reads twice the sum of the squares of the two products. On the right this gives four. Thus the first whole readings occur at two and four copies respectively.
 
 Cover the signs again. We have the same hull, the same shares and even the same Gram tables at every switch. The two-copy reading sees the sign change. The four-copy reading misses it. Why was it useful to be blind to that sign?
 
@@ -212,7 +212,7 @@ At any switch the first slice contains P and one small lamp. Its squared length 
 
 Could the slices have a nonzero dot product? That would require two lit addresses differing at just this switch. Two small lamps differ in two places. P differs from a small lamp in n - 1 places. Neither is one.
 
-Every slot is balanced. [Pages 867-868 (Chapter 41)](41-survival.md) show that no allowed move can shorten this board. Its capacity is exactly 2(n - 1). By Chapter 42 some drawing must read nonzero.
+Every slot is balanced. [Pages 868-869 (Chapter 41)](41-survival.md) show that no allowed move can shorten this board. Its capacity is exactly 2(n - 1). By Chapter 42 some drawing must read nonzero.
 
 We have produced genuine survivors for which no fixed supply of chairs will always do as the number of switches grows.
 
@@ -224,7 +224,7 @@ Double every score. The capacity quadruples. The occupied corners stay put. A re
 
 ![For the weighted four-switch board, doubling all scores changes capacity from six to twenty-four. Both copy counts stay at six.](figures/double43.svg)
 
-Run the construction backwards. Divide each squared score by the total squared length, as on [page 698 (Chapter 33)](33-balance.md). We get the shares of the pin again. On doubling the scores both top and bottom pick up a four. The shares survive.
+Run the construction backwards. Divide each squared score by the total squared length, as on [page 699 (Chapter 33)](33-balance.md). We get the shares of the pin again. On doubling the scores both top and bottom pick up a four. The shares survive.
 
 The hull supplied the proportions. The Gram tables asked one question more. Why were the slices perpendicular? Look for two lit addresses differing in just one place.
 
@@ -232,7 +232,7 @@ The hull supplied the proportions. The Gram tables asked one question more. Why 
 
 ### 1    A misleading ruler
 
-At the four corners of the square on page 910 put shares 1/6, 1/3, 1/3 and 1/6 in the printed address order. Check the center. Does the denominator six force six copies? Describe all possible shares.
+At the four corners of the square on page 911 put shares 1/6, 1/3, 1/3 and 1/6 in the printed address order. Check the center. Does the denominator six force six copies? Describe all possible shares.
 
 ### 2    Two triangles in a square
 
@@ -240,17 +240,17 @@ Use all four binary addresses in two slots. Choose the triangle with zero and on
 
 ### 3    The extra factor
 
-For the family on page 912 use the n unit columns followed by the column of ones. Append the total row. Compute the absolute determinant for general n. Compare the bound on page 909 with the exact count.
+For the family on page 913 use the n unit columns followed by the column of ones. Append the total row. Compute the absolute determinant for general n. Compare the bound on page 910 with the exact count.
 
 ### 4    A large but finite ruler
 
-Each of the r columns in the selected square on page 909 has length at most √r. Use the volume of a parallelepiped to obtain a bound depending only on the number of switches for the first nonzero term whenever one exists.
+Each of the r columns in the selected square on page 910 has length at most √r. Use the volume of a parallelepiped to obtain a bound depending only on the number of switches for the first nonzero term whenever one exists.
 
 ## Workshop    /    After the signs are added
 
 ### 5    One lamp goes dark
 
-On page 907 extinguish C and leave the other scores alone. The ring now reads zero. Can a different drawing succeed? Give a reason that applies to every number of copies.
+On page 908 extinguish C and leave the other scores alone. The ring now reads zero. Can a different drawing succeed? Give a reason that applies to every number of copies.
 
 ### 6    A ring with a twist
 
@@ -258,11 +258,11 @@ Reverse just one wire of the six-chair drawing. Then reverse the other wire on t
 
 ### 7    A capacity we left unpaid
 
-Give the corner and four neighbors on page 899 unit scores again. At every switch multiply digit 1 by t and digit 2 by 1/t. Find a positive t that makes the squared score at P twice the squared score at each small lamp. Obtain the exact capacity.
+Give the corner and four neighbors on page 900 unit scores again. At every switch multiply digit 1 by t and digit 2 by 1/t. Find a positive t that makes the squared score at P twice the squared score at each small lamp. Obtain the exact capacity.
 
 ### 8    When does the square go silent?
 
-At the addresses on page 910 give the four lamps arbitrary nonzero real scores a, b, c and e in address order. Describe exactly where the two-copy test fails. Could all four-copy tests fail there? Can a board with this support have first successful size six?
+At the addresses on page 911 give the four lamps arbitrary nonzero real scores a, b, c and e in address order. Describe exactly where the two-copy test fails. Could all four-copy tests fail there? Can a board with this support have first successful size six?
 
 ## Worked solutions    /    Counting before drawing
 
@@ -286,7 +286,7 @@ Volume is base times perpendicular height at each stage. Each height is at most 
 
 ### 5    One lamp goes dark
 
-The count of C is zero. Page 900 forces every small count to equal that one and then forces the count of P to be zero too. There is no positive balanced list. Every drawing vanishes. Chapter 42 therefore gives capacity zero.
+The count of C is zero. Page 901 forces every small count to equal that one and then forces the count of P to be zero too. There is no positive balanced list. Every drawing vanishes. Chapter 42 therefore gives capacity zero.
 
 ### 6    A ring with a twist
 
@@ -296,7 +296,7 @@ The score product is -12. Twelve copies of this product give -144. Reversing one
 
 P acquires the score t^4. A small lamp acquires t divided by the cube of t, hence 1/t². The ratio of squared scores is t^(12). Choose t to be the positive twelfth root of two.
 
-Each small squared score is now the reciprocal of the cube root of two. The new board is a common multiple of the balanced board on page 913. It therefore has the least squared length on the orbit. Adding the six units of mass gives
+Each small squared score is now the reciprocal of the cube root of two. The new board is a common multiple of the balanced board on page 914. It therefore has the least squared length on the orbit. Adding the six units of mass gives
 
 > cap(T) = 6 / cube root of 2.
 

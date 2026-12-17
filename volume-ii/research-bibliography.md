@@ -6,10 +6,10 @@ These notes connect the chapters to the manuscripts. Each entry identifies the c
 
 ## Where the book uses the theorems
 
-- **Adelic comparison.** Volume II, pages 656–659, reports Theorem A.1 of *Adelic comparison for tensors and Hodge filtrations* (reference 38 on page 664). The scalar and Smith matrix tests illustrate the statement. The elementary loss estimate on page 655 has its own proof.
-- **Planar prices and two errors.** Pages 963–965 invoke the planar measurements of *Arithmetic tensor geometry* (reference 3 on page 972) and derive the allowance for a sum. Page 977 states the two-error bound. Read pages 974–975 first for the split and its precision. The existence and comparison proofs remain in the manuscripts.
+- **Adelic comparison.** Volume II, pages 657–660, reports Theorem A.1 of *Adelic comparison for tensors and Hodge filtrations* (reference 38 on page 665). The scalar and Smith matrix tests illustrate the statement. The elementary loss estimate on page 656 has its own proof.
+- **Planar prices and two errors.** Pages 964–966 invoke the planar measurements of *Arithmetic tensor geometry* (reference 3 on page 973) and derive the allowance for a sum. Page 978 states the two-error bound. Read pages 975–976 first for the split and its precision. The existence and comparison proofs remain in the manuscripts.
 
-For a common example, compare the triangle on page 650 with page 963. Page 972 explains which rules the two accounts share.
+For a common example, compare the triangle on page 651 with page 964. Page 973 explains which rules the two accounts share.
 
 ## 1. Ten points and a moving lattice
 
@@ -54,7 +54,7 @@ The 2026 abstract explicitly credits Inaba's argument. The sources reviewed here
 
 ## 2. A tensor that every cut misreads
 
-**Start in [Chapter 1](chapters/01-ruler.md), “Two inspectors at the same table,” and in Volume I, pages 58–59.** Three sites sit at the corners of a triangle with unit sides. Each holds a dial with $d$ settings. We compare two tables with three indices.
+**Start in [Chapter 1](chapters/01-ruler.md), “Two inspectors at the same table,” and in Volume I, pages 59–60.** Three sites sit at the corners of a triangle with unit sides. Each holds a dial with $d$ settings. We compare two tables with three indices.
 
 The first table $Y$ has a 1 exactly when all three dials agree. This is one label shared by three sites. The second table $U$ singles out the first setting. It has a 1 when one dial shows the first setting and the other two agree on any of the remaining $d-1$ settings.
 
@@ -97,7 +97,7 @@ For small $d$ the table settles nothing. The estimate for the sum has spent $\tf
 ### What is proved where
 
 - The cut ranks and the three-wire description are elementary. Check them by hand for $d=3$, where $U$ has six nonzero entries.
-- The existence of a cost that cannot increase under local maps, adds over independent labels and charges half the perimeter for a three-way label is the theorem of [Euclidean geometry in the asymptotic spectrum of tensors](https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026) (24 November 2026). Volume I, page 58 proves the half-perimeter bound for one exact network by cut tests. The general statement is quoted.
+- The existence of a cost that cannot increase under local maps, adds over independent labels and charges half the perimeter for a three-way label is the theorem of [Euclidean geometry in the asymptotic spectrum of tensors](https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026) (24 November 2026). Volume I, page 59 proves the half-perimeter bound for one exact network by cut tests. The general statement is quoted.
 - The comparison of $U$ with $Y$ is in the introduction to [Arithmetic tensor geometry](https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026) (11 December 2026). The paper identifies $U$ for $d\geq3$ with the little Coppersmith–Winograd tensor.
 
 ### Questions for a workshop
@@ -108,7 +108,7 @@ For small $d$ the table settles nothing. The estimate for the sum has spent $\tf
 
 ## 3. Why a triangle gives two and a tripod gives nine fourths
 
-**Start in Volume I, Chapter 7, “Where nine fourths enters,” page 104.** The matrix multiplication table for side $n$ has three indices $i,j,k$. Each is shared by exactly two of the three sites. A recipe with $r$ products rebuilds the same table from a single label with $r$ values seen by all three sites.
+**Start in Volume I, Chapter 7, “Where nine fourths enters,” page 105.** The matrix multiplication table for side $n$ has three indices $i,j,k$. Each is shared by exactly two of the three sites. A recipe with $r$ products rebuilds the same table from a single label with $r$ values seen by all three sites.
 
 ### A calculation you can reproduce
 
@@ -134,11 +134,11 @@ The second row places the three sites at the tips of a tripod, three unit arms m
 - The inequality and the two rows of arithmetic are the opening of section 1.3 of [The matrix multiplication exponent is nine fourths](https://github.com/openai/math/tree/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026) (24 November 2026).
 - That such a tripod of prices exists, with that three-way price, is the substance of the paper. The arithmetic above shows where the number 9/4 comes from. It is no proof of the lower bound.
 - The paper credits the upper bound of 9/4 to an earlier OpenAI manuscript over the complex numbers and to Amanov, van den Berg and Zuiddam over every field. It lists a tensor-value proof and explicit algorithms by Shpilka as further routes.
-- Its convention allows division gates, and it shows an exact bilinear recipe at side $n$ needs at least $\lceil n^{9/4}\rceil$ products. At side 4 this estimate gives a lower bound of 23. The independent finite bound on page 868 of Volume I gives 31. Neither count asserts that the bound is attainable.
+- Its convention allows division gates, and it shows an exact bilinear recipe at side $n$ needs at least $\lceil n^{9/4}\rceil$ products. At side 4 this estimate gives a lower bound of 23. The independent finite bound on page 869 of Volume I gives 31. Neither count asserts that the bound is attainable.
 
 ### Question for further reading
 
-Volume I, page 58 found the half-perimeter by weighting three cut tests. Which step of that argument uses a flat triangle? What would have to change for a three-way label to cost less than half the perimeter?
+Volume I, page 59 found the half-perimeter by weighting three cut tests. Which step of that argument uses a flat triangle? What would have to change for a three-way label to cost less than half the perimeter?
 
 ## 4. Where the theory goes next
 
@@ -147,7 +147,7 @@ These manuscripts in the [OpenAI mathematics repository](https://github.com/open
 | Date | Manuscript | What a reader of this course can look for |
 | --- | --- | --- |
 | 24 Nov 2026 | Euclidean geometry in the asymptotic spectrum of tensors | The costs used throughout. A shared bit costs the mean width of the convex hull of its sites. |
-| 11 Dec 2026 | Arithmetic tensor geometry | The two-error bound of Volume I, pages 58–59, and the trace argument that carries it between places. |
+| 11 Dec 2026 | Arithmetic tensor geometry | The two-error bound of Volume I, pages 59–60, and the trace argument that carries it between places. |
 | 14 Dec 2026 | Simultaneous adelic comparison and arithmetic tensor geometry | One geometric functional and one probability law per prime, compared with the Frobenius norm at infinity. Read after Chapter 4's product formula. |
 | 14 Dec 2026 | Absolute spectral height inequalities on the projective line | How closely algebraic points can approach rational targets at several finite places. Read after Chapter 5, which builds the height of a point on the projective line. |
 | 14 Dec 2026 | Beal’s conjecture and primes of order three | An application of the height inequalities to sums of perfect powers. |

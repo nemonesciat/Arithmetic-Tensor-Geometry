@@ -2,7 +2,7 @@
 
 ## The hundred extra steps
 
-Here are the two integer arrows we left on page 133.
+Here are the two integer arrows we left on page 134.
 
 > U = (1,0,2)          W = (100,1,203).
 
@@ -64,7 +64,7 @@ Let A,B be any independent integer arrows in P. Form the list of all their two-c
 
 If every coordinate of A is divisible by p, replace A by A/p. The plane stays fixed and every area is divided by p.
 
-Otherwise choose a coordinate i where A has a nonzero remainder modulo p. There is a multiplier t such that B and tA agree at i modulo p. This uses the reciprocal of a nonzero remainder from page 73.
+Otherwise choose a coordinate i where A has a nonzero remainder modulo p. There is a multiplier t such that B and tA agree at i modulo p. This uses the reciprocal of a nonzero remainder from page 74.
 
 ### Why one coordinate is enough
 
@@ -76,7 +76,7 @@ Thus (B − tA)/p is an integer arrow. Replacing B by it divides every minor by 
 
 ## Find the missing step
 
-Try the rule on A = (1,1,5) and B = (1,−1,−1) from page 137. Every minor is even. The first coordinates agree modulo 2, so take t = 1.
+Try the rule on A = (1,1,5) and B = (1,−1,−1) from page 138. Every minor is even. The first coordinates agree modulo 2, so take t = 1.
 
 > (B − A)/2 = (0,−1,−3) = −V.
 
@@ -86,7 +86,7 @@ The diagram measures floor areas. Both actual areas are larger by the same facto
 
 ### How long can this continue?
 
-For a general pair take the greatest common divisor g of the absolute minors, ignoring zeros. Independence guarantees at least one nonzero minor. Each step on page 138 divides g by a prime factor.
+For a general pair take the greatest common divisor g of the absolute minors, ignoring zeros. Independence guarantees at least one nonzero minor. Each step on page 139 divides g by a prime factor.
 
 A positive integer cannot keep decreasing forever. We arrive at a pair whose minors have greatest common divisor 1. We call the list primitive. There is still a proof to supply. Why does this guarantee that every integer point is reachable?
 
@@ -102,9 +102,9 @@ The left side has integer entries. Each minor of A,B becomes an integer when mul
 
 ### The denominator has nowhere to go
 
-Write s in lowest terms. Its denominator must divide every minor, by the argument on page 85. Their common divisor is 1. So s is an integer. Using A ∧ X = t(A ∧ B) proves the same for t.
+Write s in lowest terms. Its denominator must divide every minor, by the argument on page 86. Their common divisor is 1. So s is an integer. Using A ∧ X = t(A ∧ B) proves the same for t.
 
-This proves existence of a lattice basis. It proves the converse test as well. If a prime divides every minor, page 138 supplies an integer point having a coefficient 1/p on one of the old arrows. Uniqueness of the real coefficients rules out an integer expression in that pair.
+This proves existence of a lattice basis. It proves the converse test as well. If a prime divides every minor, page 139 supplies an integer point having a coefficient 1/p on one of the old arrows. Uniqueness of the real coefficients rules out an integer expression in that pair.
 
 An integer frame reaches the full lattice exactly when its minors are primitive.
 
@@ -114,7 +114,7 @@ Tile P by translating the parallelogram of a lattice basis along its two edges. 
 
 ![Two tilings of one lattice by sheared cells with equal area. A highlighted cell in each has one lattice point per tile when boundaries are assigned consistently.](figures/tile7.svg)
 
-By page 140 any lattice basis has primitive minors. Their list is unique up to an overall sign, since all frames of P give the same projective point. By page 116 the Euclidean length of this list equals the area of the frame.
+By page 141 any lattice basis has primitive minors. Their list is unique up to an overall sign, since all frames of P give the same projective point. By page 117 the Euclidean length of this list equals the area of the frame.
 
 ### Two heights, two rulers
 
@@ -174,7 +174,7 @@ We are left with C,U. Their squared lengths are 3 and 5 and the squared area is 
 
 ## A stopping rule
 
-Order the arrows so that A is no longer than B. If the component of B along A is at most half a copy in absolute value, stop. Otherwise make the nearest-integer slide from page 143. Order the resulting arrows again and repeat.
+Order the arrows so that A is no longer than B. If the component of B along A is at most half a copy in absolute value, stop. Otherwise make the nearest-integer slide from page 144. Order the resulting arrows again and repeat.
 
 ![Starting with a lattice basis, order the arrows and test the projection. A failed test leads to a strictly shorter second arrow and another ordering.](figures/loop7.svg)
 
@@ -214,7 +214,7 @@ Every lattice point is mA + nB for integers m,n. Fix n and vary m. The points fo
 
 On row zero the shortest nonzero choices are A and −A. On row one our final B is already as close to the origin as any tip on that row. This is precisely the nearest-integer test. Negation gives the same conclusion on row minus one.
 
-On every remaining row, perpendicular distance alone is at least 2h. By page 146 this is at least √3 times b, which exceeds b.
+On every remaining row, perpendicular distance alone is at least 2h. By page 147 this is at least √3 times b, which exceeds b.
 
 We have exhausted the whole lattice. A is a shortest nonzero arrow. B is a shortest arrow independent of A. No distant combination can improve either choice.
 
@@ -224,7 +224,7 @@ Grow a disk in the plane starting at the origin. Its first nonzero lattice conta
 
 ![Two concentric circles around the origin. The smaller reaches a first pair of opposite points, the larger reaches an independent pair.](figures/disks7.svg)
 
-Page 147 shows that λ₁ = a and λ₂ = b. In particular any two independent integer arrows, ordered by length, have lengths at least a and b respectively. At least one must leave the line of A.
+Page 148 shows that λ₁ = a and λ₂ = b. In particular any two independent integer arrows, ordered by length, have lengths at least a and b respectively. At least one must leave the line of A.
 
 ### Short arrows in a rational plane
 
@@ -240,7 +240,7 @@ Since λ₁ ≤ λ₂, the square of the first minimum cannot exceed the product
 
 > λ₁² ≤ 2Δ/√3          λ₂ ≤ 2Δ/√3.
 
-If only the maximum height H is available, replace Δ on the right by √N times H from page 142. In three ambient coordinates there are three shadows. The square roots cancel and we obtain
+If only the maximum height H is available, replace Δ on the right by √N times H from page 143. In three ambient coordinates there are three shadows. The square roots cancel and we obtain
 
 > λ₁² ≤ 2H          λ₂ ≤ 2H.
 
@@ -270,7 +270,7 @@ Can two planes agree on both heights and still require different arrow lengths? 
 
 ![The first lattice has perpendicular spacings one and five. The second has perpendicular spacings square root of five in both directions. Both cells have area five.](figures/twins7.svg)
 
-For the first plane use (1,0,0,0) and (0,3,4,0). Its nonzero minors are 3 and 4. For the second use (1,0,2,0) and (0,1,0,2). Its minors in the order of page 118 are (1,0,2,−2,0,4).
+For the first plane use (1,0,0,0) and (0,3,4,0). Its nonzero minors are 3 and 4. For the second use (1,0,2,0) and (0,1,0,2). Its minors in the order of page 119 are (1,0,2,−2,0,4).
 
 Both lists are primitive. Both maximum heights are 4. Both Euclidean heights are 5. Each pair is perpendicular and therefore reduced.
 
@@ -290,7 +290,7 @@ The pair is reduced, so both successive minima equal √2. The area is √3. Con
 
 > λ₁ λ₂ = 2 = 2Δ/√3.
 
-The upper constant is sharp even for planes cut out by a single integer equation in ordinary three-dimensional space. Perpendicular bases on page 151 show the lower constant is sharp too.
+The upper constant is sharp even for planes cut out by a single integer equation in ordinary three-dimensional space. Perpendicular bases on page 152 show the lower constant is sharp too.
 
 ## Read an equation as a plane
 
@@ -298,9 +298,9 @@ Suppose we are given a single equation rather than two arrows.
 
 > 2x + 3y + 5z = 0.
 
-The coefficient triple is primitive. By page 109 a normal vector to the plane is obtained from its three areas by reversing their order and changing the middle sign. Reversing that operation gives the primitive list (5,−3,2), up to sign.
+The coefficient triple is primitive. By page 110 a normal vector to the plane is obtained from its three areas by reversing their order and changing the middle sign. Reversing that operation gives the primitive list (5,−3,2), up to sign.
 
-Thus H = 5 and Δ = √38. Page 149 guarantees a nonzero integer solution of squared length at most 10. Can we beat that by inspection?
+Thus H = 5 and Δ = √38. Page 150 guarantees a nonzero integer solution of squared length at most 10. Can we beat that by inspection?
 
 ### Begin with a small relation
 
@@ -318,7 +318,7 @@ The wedge A ∧ B measures area. For a lattice basis the Euclidean length of its
 
 ### What reduction achieved
 
-Among all lattice bases of this plane, the least possible Frobenius norm of the product table is λ₁ λ₂. The theorem on page 148 places that minimum between Δ and 2Δ/√3.
+Among all lattice bases of this plane, the least possible Frobenius norm of the product table is λ₁ λ₂. The theorem on page 149 places that minimum between Δ and 2Δ/√3.
 
 Changing the basis usually changes the tensor A ⊗ B itself. We optimized over different product tables subject to a common lattice condition. Compare this with the next question. What happens when the tensor itself must stay fixed?
 
@@ -338,7 +338,7 @@ A student divides each row by its own greatest common divisor and declares the r
 
 ### 4   The cost of a shear
 
-In the plane from page 134 let W = V + kU for an arbitrary integer k. Find the squared length of W in terms of k. Show by completing the square that the best k is −1. Why does that agree with subtracting 101 copies on page 144?
+In the plane from page 135 let W = V + kU for an arbitrary integer k. Find the squared length of W in terms of k. Show by completing the square that the best k is −1. Why does that agree with subtracting 101 copies on page 145?
 
 ## Workshop · prove the lengths
 
@@ -348,7 +348,7 @@ Start with the integer arrows (2,1,0) and (7,4,1). Check that they reach the ful
 
 ### 6   The halfway choice
 
-Use the plane x + y + z = 0 on page 152. Find all six shortest nonzero arrows. Show that both nearest-integer choices at a halfway projection give the same second length.
+Use the plane x + y + z = 0 on page 153. Find all six shortest nonzero arrows. Show that both nearest-integer choices at a halfway projection give the same second length.
 
 ### 7   An equation with a common factor
 
@@ -356,7 +356,7 @@ Find the maximum and Euclidean heights of the plane 6x − 8y + 10z = 0. Why is 
 
 ### 8   Equal heights revisited
 
-For the two planes on page 151 count the nonzero lattice points inside or on a disk of radius 2 centered at the origin. What happens to each count when the radius grows to √5? Explain why the area of a fundamental cell does not settle either count.
+For the two planes on page 152 count the nonzero lattice points inside or on a disk of radius 2 centered at the origin. What happens to each count when the radius grows to √5? Explain why the area of a fundamental cell does not settle either count.
 
 ## Solutions · the missing points
 
@@ -378,7 +378,7 @@ The squared length is k² + 1 + (3 + 2k)². Rewriting gives
 
 > 5k² + 12k + 10 = 5(k + 6/5)² + 14/5.
 
-The nearest integer to −6/5 is −1. The starting coefficient on page 144 was 100. To finish at −1 we must subtract 101.
+The nearest integer to −6/5 is −1. The starting coefficient on page 145 was 100. To finish at −1 we must subtract 101.
 
 ## Solutions · two shortest directions
 
@@ -408,6 +408,6 @@ In three coordinates we passed between a plane and its normal by rearranging thr
 
 ### Further reading
 
-[11] Anthony Poëls and Damien Roy, Simultaneous rational approximation to successive powers of a real number, §2, formula (2.1). Their H denotes the Euclidean height written E here. Compare their covolume definition with page 141.
+[11] Anthony Poëls and Damien Roy, Simultaneous rational approximation to successive powers of a real number, §2, formula (2.1). Their H denotes the Euclidean height written E here. Compare their covolume definition with page 142.
 
-[12] Ravi Kannan, Algorithmic Geometry of Numbers, §2.5. Compare the discussion of two-dimensional reduction with pages 143–148. The proof here uses the rows of the lattice to explain why both shortest lengths are attained.
+[12] Ravi Kannan, Algorithmic Geometry of Numbers, §2.5. Compare the discussion of two-dimensional reduction with pages 144–149. The proof here uses the rows of the lattice to explain why both shortest lengths are attained.

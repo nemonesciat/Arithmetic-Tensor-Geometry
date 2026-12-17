@@ -8,7 +8,7 @@ Imagine that making two copies of something separately costs 1505. Making them t
 
 For the lattices in this chapter, cost means Euclidean length. Independent choices of arrows combine by tensor product, so their costs multiply. A saving on one pair can be used again on the next pair.
 
-There is a catch. On page 222 the first arrow came from a lattice and the second came from its dual. If we want to repeat a single lattice, we owe ourselves an explanation of how to arrange the first saving.
+There is a catch. On page 223 the first arrow came from a lattice and the second came from its dual. If we want to repeat a single lattice, we owe ourselves an explanation of how to arrange the first saving.
 
 ### The plan
 
@@ -16,11 +16,11 @@ We shall recover two integer grids from Chapter 10, place them at right angles i
 
 ## Bring back the two grids
 
-Here are the facts we need from pages 216 to 222. In 1024 coordinates we found, by an existence proof, two full integer lattices P and Q. They have two special properties.
+Here are the facts we need from pages 217 to 222. In 1024 coordinates we found, by an existence proof, two full integer lattices P and Q. They have two special properties.
 
 First, every nonzero arrow in either grid has squared length strictly greater than 1504. Because the entries are integers, its squared length is at least 1505.
 
-Second, Q is the dual of P enlarged by a factor of 47. In symbols, Q = 47 P*. Take a basis of P and its dual partners as on page 214. Multiply each partner by 47. The new partners belong to Q.
+Second, Q is the dual of P enlarged by a factor of 47. In symbols, Q = 47 P*. Take a basis of P and its dual partners as on page 215. Multiply each partner by 47. The new partners belong to Q.
 
 ![A basis paired with its dual sums to the identity. Scaling every partner by 47 scales the whole sum.](figures/partner11.svg)
 
@@ -52,7 +52,7 @@ Take two arrows from L. Their outer product has four rectangular blocks. The row
 
 Choose (x,0) as the first arrow and (0,y) as the second. Only the upper right block survives. It contains exactly x ⊗ y.
 
-Now do this for every pair used on page 230. The sum T has 47I in that corner and zero everywhere else. Adding zeros changes no length.
+Now do this for every pair used on page 231. The sum T has 47I in that corner and zero everywhere else. Adding zeros changes no length.
 
 > T belongs to L ⊗ L          ‖T‖ = 1504.
 
@@ -74,7 +74,7 @@ The shortest nonzero table has length 4. We can occupy the upper right corner at
 
 ### What made the large example work?
 
-The direct sum gives access to every corner. It promises no saving by itself. The essential extra fact on page 230 was that the mixed table already cost less than the square of the shorter minimum.
+The direct sum gives access to every corner. It promises no saving by itself. The essential extra fact on page 231 was that the mixed table already cost less than the square of the shorter minimum.
 
 ## Copies have addresses
 
@@ -106,11 +106,11 @@ Each entry of U multiplies a whole copy of V. Summing squares gives ‖U ⊗ V�
 
 This property is called submultiplicativity. Equality would say that separating the two groups costs nothing. A strict inequality means the best separate choices can be beaten by allowing a general sum across the division.
 
-On page 232 we proved a(2) < a(1)² for a particular L.
+On page 233 we proved a(2) < a(1)² for a particular L.
 
 ## Reusing a saving
 
-Take q copies of the table T from page 232 and tensor them together. We obtain a candidate on 2q slots of length 1504^q. The cheapest completely pure product on those same slots has length a(1)^(2q), at least 1505^q.
+Take q copies of the table T from page 233 and tensor them together. We obtain a candidate on 2q slots of length 1504^q. The cheapest completely pure product on those same slots has length a(1)^(2q), at least 1505^q.
 
 The ratio of the actual minimum to the pure minimum is therefore at most
 
@@ -134,7 +134,7 @@ To see why the root matters, imagine a supplier offering a single slot at cost 2
 
 ![Orders from one to six filled with pairs and singles. The per-slot root dips and rises.](figures/orders11.svg)
 
-The cost per slot drops from 2 to √3, then rises to the cube root of 6. The supplier's best costs obey the inequality on page 235 because two orders can always be combined.
+The cost per slot drops from 2 to √3, then rises to the cube root of 6. The supplier's best costs obey the inequality on page 236 because two orders can always be combined.
 
 ### A warning about the graph
 
@@ -144,7 +144,7 @@ This is a model of the inequality. We have not claimed that a lattice realizes t
 
 For an integer lattice every tensor power has integer entries, so a nonzero array has length at least one. But a Euclidean lattice may have a very small unit of length. We need a bound that respects the scale.
 
-Choose a lattice basis and its dual partners. Let D be the greatest length among those partners. An array X in the n-th power is an integer combination of the product basis on page 234.
+Choose a lattice basis and its dual partners. Let D be the greatest length among those partners. An array X in the n-th power is an integer combination of the product basis on page 235.
 
 ![A dual product selects exactly one nonzero coefficient from a two-by-two integer coefficient table.](figures/read11.svg)
 
@@ -158,9 +158,9 @@ Taking the minimum and then the n-th root bounds every r(n) below by 1/D. Repeat
 
 ## One grid, two estimates
 
-The unit square grid has the ordinary perpendicular unit basis. Its dual partners are the same two arrows. Thus D = 1 and the bounds on page 238 agree. Every tensor power has minimum 1.
+The unit square grid has the ordinary perpendicular unit basis. Its dual partners are the same two arrows. Thus D = 1 and the bounds on page 239 agree. Every tensor power has minimum 1.
 
-Now describe that same grid by the basis (1,0), (3,1). We met its partners on page 213. They are (1,-3) and (0,1).
+Now describe that same grid by the basis (1,0), (3,1). We met its partners on page 214. They are (1,-3) and (0,1).
 
 ![Two bases of the same square grid and the corresponding intervals for the length per copy.](figures/basis11.svg)
 
@@ -192,7 +192,7 @@ The final piece may be expensive compared with one full block. But as n grows we
 
 ## Fekete's lemma, in lengths
 
-Fix k and write b = r(k). Since a(k) = b^k, the estimate on page 240 becomes
+Fix k and write b = r(k). Since a(k) = b^k, the estimate on page 241 becomes
 
 > a(n) ≤ b^n × a(s) / b^s.
 
@@ -204,7 +204,7 @@ The n-th root of a fixed C tends to 1. Indeed, for any positive h, the first two
 
 ### Now choose the block
 
-Let R be the infimum of all the roots, their greatest lower bound. By page 238 it is positive. Give yourself any positive tolerance. Choose k so that b lies less than half that tolerance above R. Such a k exists by the meaning of infimum.
+Let R be the infimum of all the roots, their greatest lower bound. By page 239 it is positive. Give yourself any positive tolerance. Choose k so that b lies less than half that tolerance above R. Such a k exists by the meaning of infimum.
 
 Keep this k fixed. Eventually b C^(1/n) lies less than the other half of the tolerance above b. Every sufficiently late root is therefore between R and R plus the full tolerance.
 
@@ -224,7 +224,7 @@ Indeed, if a(k) < a(1)^k, then R(L) ≤ r(k) < a(1). Conversely, if R(L) < a(1),
 
 ### The lattice we built
 
-For the lattice of page 232 we have
+For the lattice of page 233 we have
 
 > R(L) ≤ √1504 < √1505 ≤ a(1).
 
@@ -246,7 +246,7 @@ Group the first n - 1 slots as one large lattice. Keep the last slot as the orig
 
 Starting at a(1) = √2, this gives a(n) = (√2)^n and R(L) = √2. The number of coordinates in the other factor can grow without affecting the argument.
 
-This also explains the strength of the E-type property on page 223. It allows the other factor to be any lattice whatsoever, including an arbitrarily large tensor power. The same induction works for every lattice of E-type.
+This also explains the strength of the E-type property on page 224. It allows the other factor to be any lattice whatsoever, including an arbitrarily large tensor power. The same induction works for every lattice of E-type.
 
 ## Measuring the same rate in blocks
 
@@ -284,7 +284,7 @@ Take shortest arrays on n slots of L and n slots of M. Pair the first slot of on
 
 > R(L ⊗ M) ≤ R(L) R(M).
 
-We know equality when M is another copy of L. The shortcut on page 232 compares finite minima. It does not settle equality for two different limiting rates.
+We know equality when M is another copy of L. The shortcut on page 233 compares finite minima. It does not settle equality for two different limiting rates.
 
 ## Repetition on paper
 
@@ -302,17 +302,17 @@ Suppose the cheapest separate choice for two slots costs 10 and an allowed pair 
 
 ### 4    Up after down
 
-For the supplier on page 237 find the best cost for 11 slots. Show that the roots for even orders are constant and the roots for odd orders approach that same value from above. Why does the sequence of roots rise infinitely often?
+For the supplier on page 238 find the best cost for 11 slots. Show that the roots for even orders are constant and the roots for odd orders approach that same value from above. Why does the sequence of roots rise infinitely often?
 
 ## Testing a proposed rate
 
 ### 5    An inconvenient basis
 
-For a positive integer m, show that (1,0) and (m,1) generate the ordinary square grid. Find the two dual partners and the lower bound on page 238. How small can this bound get while the true rate remains fixed?
+For a positive integer m, show that (1,0) and (m,1) generate the ordinary square grid. Find the two dual partners and the lower bound on page 239. How small can this bound get while the true rate remains fixed?
 
 ### 6    Pay for the remainder
 
-Suppose a(1) = 3 and a(2) = 7. Using only these data, bound a(9). Find the constant C in the proof on page 241 for k = 2. Check that the root estimate with this C agrees with your bound for nine slots.
+Suppose a(1) = 3 and a(2) = 7. Using only these data, bound a(9). Find the constant C in the proof on page 242 for k = 2. Check that the root estimate with this C agrees with your bound for nine slots.
 
 ### 7    No best block
 
@@ -326,7 +326,7 @@ Suppose all nonzero arrows in P have length at least 4 and all nonzero arrows in
 
 ### 1    A tiny direct sum
 
-Ordering the addresses as on page 234 gives 8, 12, 12, 18, 12, 18, 18, 27. The weights 12 and 18 tie at three appearances each. Each basis table occupies its own slot. In n copies the smallest weight is 2^n, attained by choosing the first arrow every time. A nonzero integer combination has at least one occupied slot, so it cannot be shorter.
+Ordering the addresses as on page 235 gives 8, 12, 12, 18, 12, 18, 18, 27. The weights 12 and 18 tie at three appearances each. Each basis table occupies its own slot. In n copies the smallest weight is 2^n, attained by choosing the first arrow every time. A nonzero integer combination has at least one occupied slot, so it cannot be shorter.
 
 ### 2    A product in one corner
 
@@ -360,7 +360,7 @@ Multiply Q by 4/9. Its shortest length is now at least 4. In the direct sum ever
 
 ## A change of question
 
-We have spent a chapter asking how short a nonzero array can be. That freedom to choose the array was crucial. The identity won on page 222 because any nonzero table was an acceptable answer.
+We have spent a chapter asking how short a nonzero array can be. That freedom to choose the array was crucial. The identity won on page 223 because any nonzero table was an acceptable answer.
 
 Now fix the answer in advance. Imagine three lists of lamps, each labeled from 1 to 5. Light a triple precisely when all three labels agree. The resulting array has five ones among 125 entries. A shorter array that lights the wrong triples is useless.
 
@@ -370,6 +370,6 @@ These were the two tests at the beginning of this volume. We can now ask how the
 
 ### Further reading
 
-[19] Functional Analysis, Princeton University MAT520 lecture notes, Lemma 6.24. Compare the additive version of Fekete's lemma there with the direct proof for lengths on page 241. Taking logarithms turns our products into sums.
+[19] Functional Analysis, Princeton University MAT520 lecture notes, Lemma 6.24. Compare the additive version of Fekete's lemma there with the direct proof for lengths on page 242. Taking logarithms turns our products into sums.
 
 [3] OpenAI, Arithmetic tensor geometry, 11 December 2026 edition, introduction. The shared-index problem motivates the next question. This chapter proves statements about lattice minima. It does not derive the paper's lower bound for reproducing a prescribed tensor.

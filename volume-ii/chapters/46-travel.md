@@ -24,7 +24,7 @@ A can replace its jth unit vector by a column u(j). B can independently replace 
 
 The output has rank at most d. Conversely choose a basis of the column space of any rank d matrix. The coordinates of its columns in that basis give the rows needed at B. The shared label suffices.
 
-Measured in bits, the charge at unit distance is log d. All logarithms in this part are to base two. At distance r the charge is r log d. For one bit at unit distance we pay one. On [page 657 (Chapter 31)](31-measurements.md) we paid log 2 in natural units. Divide by the natural logarithm of two to change units.
+Measured in bits, the charge at unit distance is log d. All logarithms in this part are to base two. At distance r the charge is r log d. For one bit at unit distance we pay one. On [page 658 (Chapter 31)](31-measurements.md) we paid log 2 in natural units. Divide by the natural logarithm of two to change units.
 
 ## What one site can do alone
 
@@ -50,7 +50,7 @@ Thus twice x is b + c - a. The triangle inequality makes it nonnegative. The oth
 
 To supply a common label of d settings, the product of the dimensions crossing each one-site cut must be at least d by matrix rank. Take logs. Multiply the three inequalities by x, y and z and add.
 
-Each edge is now charged exactly its length per bit. The lower bound is half the perimeter times log d. For a unit triangle and a single bit this is 3/2. A single exact network of binary edges has integral cost there. It needs at least two. The construction on page 959 reaches two.
+Each edge is now charged exactly its length per bit. The lower bound is half the perimeter times log d. For a unit triangle and a single bit this is 3/2. A single exact network of binary edges has integral cost there. It needs at least two. The construction on page 960 reaches two.
 
 ## Move the third pin
 
@@ -90,7 +90,7 @@ For a nonempty set I of sites in the plane write Δ(I) for half the perimeter of
 
 ![Adding the central site leaves the hull of a rectangle unchanged. Moving it above the top edge changes the hull.](figures/hull46.svg)
 
-Turn the projection line of [page 650 (Chapter 31)](31-measurements.md) once more. Our three, four, five triangle still gives six. Here we follow the manuscript and write Δ(I) for that normalized mean width W(I). The Smith product Δ on [page 655 (Chapter 31)](31-measurements.md) was an integer.
+Turn the projection line of [page 651 (Chapter 31)](31-measurements.md) once more. Our three, four, five triangle still gives six. Here we follow the manuscript and write Δ(I) for that normalized mean width W(I). The Smith product Δ on [page 656 (Chapter 31)](31-measurements.md) was an integer.
 
 Group independent labels at each site in their tensor product Y. Add their weights to get w(Y).
 
@@ -102,7 +102,7 @@ We have drawn another convex hull. Its points are physical sites in the plane. T
 
 For three sites we paid for one exact network by adding cut inequalities. To compare arbitrary sums we need a stronger result. We state the part of the planar spectral theorem we use, in the convention of reference 3.
 
-For nonempty finite sets S of sites in the plane there are compatible measurements H of complex tensors. Every shared label has the weight on page 963. Adding or removing trivial one-dimensional sites leaves H unchanged.
+For nonempty finite sets S of sites in the plane there are compatible measurements H of complex tensors. Every shared label has the weight on page 964. Adding or removing trivial one-dimensional sites leaves H unchanged.
 
 When Δ(S) is positive write
 
@@ -112,13 +112,13 @@ The nonnegative function f is one on nonzero simple tensors and zero at zero. It
 
 Take the supremum of H over all such compatible systems on the plane and call it P. For a product Y of shared labels, all systems agree. Hence P(Y) = w(Y). For a general output we do not assume that they agree.
 
-This P is neither a local reading P_v of Chapter 31 nor the invariant polynomial of Chapter 36. How much of Chapter 31 have we used? See page 972.
+This P is neither a local reading P_v of Chapter 31 nor the invariant polynomial of Chapter 36. How much of Chapter 31 have we used? See page 973.
 
 ## How much can a sum conceal?
 
 Give each of m competing constructions its own block at every site. These blocks form a direct sum. Map each block into the intended common output space at its site. The result is the ordinary sum of the outputs.
 
-Suppose no input product of wires cost more than B. For each measurement on page 964 every output has f at most two raised to B divided by Δ(S). Adding the m block readings gives at most m times this amount.
+Suppose no input product of wires cost more than B. For each measurement on page 965 every output has f at most two raised to B divided by Δ(S). Adding the m block readings gives at most m times this amount.
 
 Take logs, multiply by Δ(S), then take the supremum. If Z is the sum,
 
@@ -138,7 +138,7 @@ At the corners of a unit equilateral triangle take d settings, d at least two. L
 
 Separate A from the other two. In Y the d rows are distinct unit vectors. In U the first row uses columns (j, j) for j above one. Each other row j uses (1, j) and (j, 1). All rows are nonempty with disjoint supports. The rank is d again.
 
-The other two cuts give the same reports by symmetry. Yet U is a sum of just three constructions. Each fixes one site at 1 and supplies a wire of d - 1 settings to the other two. Apply page 965.
+The other two cuts give the same reports by symmetry. Yet U is a sum of just three constructions. Each fixes one site at 1 and supplies a wire of d - 1 settings to the other two. Apply page 966.
 
 > P(U) ≤ log(d - 1) + (3/2) log 3.
 
@@ -168,15 +168,15 @@ Write the two by two matrix sending the first coordinate vector to the second an
 
 ### 2    A site on the line
 
-A is at zero, B at six and C at two on a line. Find all three endpoint weights on page 960. Which cut contributes nothing? Build the common bit with cost six.
+A is at zero, B at six and C at two on a line. Find all three endpoint weights on page 961. Which cut contributes nothing? Build the common bit with cost six.
 
 ### 3    A fourth point
 
-Move the center of the three by four rectangle on page 963 to a point one unit above the midpoint of its horizontal side of length four. Find the increase in weight for a common label of eight settings.
+Move the center of the three by four rectangle on page 964 to a point one unit above the midpoint of its horizontal side of length four. Find the increase in weight for a common label of eight settings.
 
 ### 4    A changed ruler
 
-Use the sum of absolute coordinate differences to measure the sloping sides on page 961. Compute the extra half-perimeter. What happened to the quadratic behavior? Do we have permission to use the planar spectral theorem for this new distance?
+Use the sum of absolute coordinate differences to measure the sloping sides on page 962. Compute the extra half-perimeter. What happened to the quadratic behavior? Do we have permission to use the planar spectral theorem for this new distance?
 
 ## Workshop    /    Price the sum
 
@@ -194,7 +194,7 @@ On the unit triangle let the number of terms at stage n be n². What is the menu
 
 ### 8    A claim that goes too far
 
-At d = 24 can we conclude from page 967 that U converts to Y? Can we conclude that Y converts to U? Identify the direction of every inequality you use.
+At d = 24 can we conclude from page 968 that U converts to Y? Can we conclude that Y converts to U? Identify the direction of every inequality you use.
 
 ## Worked solutions    /    Draw the supply
 
@@ -234,19 +234,19 @@ At 24 the upper bound for P(U) exceeds P(Y). The actual P(U) might be smaller. E
 
 ## The pin that moved and the pin that stayed
 
-On page 961 moving a site changed a price. On page 966 we kept all sites still and changed which labels were shared. Every cut rank stayed fixed, yet the geometric measurement could distinguish the tables.
+On page 962 moving a site changed a price. On page 967 we kept all sites still and changed which labels were shared. Every cut rank stayed fixed, yet the geometric measurement could distinguish the tables.
 
 There is one more way to change the experiment. Keep the target and the sites. Allow the output to miss.
 
 ### The two readings called H
 
-[Page 657 (Chapter 31)](31-measurements.md) gives one H over a number field K together with local readings at all its places. Page 964 uses a different theorem about complex tensors. Each H here adds on products and prices a shared bit by half the perimeter. When f adds on blocks, taking its logarithm and multiplying by Δ gives the soft maximum of [page 653 (Chapter 31)](31-measurements.md) in binary units.
+[Page 658 (Chapter 31)](31-measurements.md) gives one H over a number field K together with local readings at all its places. Page 965 uses a different theorem about complex tensors. Each H here adds on products and prices a shared bit by half the perimeter. When f adds on blocks, taking its logarithm and multiplying by Δ gives the soft maximum of [page 654 (Chapter 31)](31-measurements.md) in binary units.
 
 These rules explain why the triangle agrees. We have neither identified the H of reference 38 with a member of this family nor used the adelic comparison to take our supremum.
 
 ### Notes and sources
 
-[3] OpenAI, Arithmetic tensor geometry, 11 December 2026 manuscript. See the introduction on planar spectral functionals and the two-error bound. Page 964 invokes the existence and normalization of the measurements. The sum estimate follows from the direct sum argument there.
+[3] OpenAI, Arithmetic tensor geometry, 11 December 2026 manuscript. See the introduction on planar spectral functionals and the two-error bound. Page 965 invokes the existence and normalization of the measurements. The sum estimate follows from the direct sum argument there.
 
 For the example of Y and U see section 2 of the annotated research bibliography accompanying this volume. The comparison at twenty-five is a sufficient obstruction. We do not identify the exact price of U.
 

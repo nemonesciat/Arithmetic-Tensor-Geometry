@@ -154,7 +154,7 @@ Suppose the three shares approached a fixed list. The first share is exactly 1/2
 
 The shares cannot converge. The tensor does. At zero there is no longer a total by which we can divide to obtain shares.
 
-This is the boundary we met on [page 707 (Chapter 33)](33-balance.md). Every finite move is invertible. None sends W to zero. We now have an explicit sequence that gets arbitrarily close.
+This is the boundary we met on [page 708 (Chapter 33)](33-balance.md). Every finite move is invertible. None sends W to zero. We now have an explicit sequence that gets arbitrarily close.
 
 ## When the rule needs help
 
@@ -182,11 +182,11 @@ Two perpendicular slices have weights 9 and 4. The first receives the entry mult
 
 ### 3    The seventh step
 
-Start at the end of the table on page 712. Which number changes next? Find the new divisor and the squared length. Check by computing the geometric mean of the previous two slice weights.
+Start at the end of the table on page 713. Which number changes next? Find the new divisor and the squared length. Check by computing the geometric mean of the previous two slice weights.
 
 ### 4    An idle move
 
-Starting at W, use switches 1, 2, 2, 3. Write down all four rows of the ledger. Which part of the proof on page 717 fails for this order?
+Starting at W, use switches 1, 2, 2, 3. Write down all four rows of the ledger. Which part of the proof on page 718 fails for this order?
 
 ## Workshop    /    A second proof
 
@@ -200,7 +200,7 @@ A program stops when the absolute difference of the two slice weights is less th
 
 ### 7    Another beginning
 
-Use the same three addresses with starting weights 4, 1, 1. Start the ledger at these numbers with divisor one. Balance the first switch. What is the new divisor? Repair the square-root shortcut on page 713 for this starting row.
+Use the same three addresses with starting weights 4, 1, 1. Start the ledger at these numbers with divisor one. Balance the first switch. What is the new divisor? Repair the square-root shortcut on page 714 for this starting row.
 
 ### 8    The empty board
 
@@ -250,12 +250,12 @@ Each visit quarters the weight. Four visits leave 1/256. Five leave 1/1024, the 
 
 On W the address pattern told us what to do next. For a larger array we may have no such guide. Imagine instead that we inspect all three Gram matrices before choosing a move.
 
-A natural first guess is to compare the two diagonal entries of each matrix. Recall the repeated boards on [page 686 (Chapter 33)](33-balance.md). Their lengths agreed exactly, yet a turn could empty one of them. A sensible comparison must include the overlap.
+A natural first guess is to compare the two diagonal entries of each matrix. Recall the repeated boards on [page 687 (Chapter 33)](33-balance.md). Their lengths agreed exactly, yet a turn could empty one of them. A sensible comparison must include the overlap.
 
 ### Notes and sources
 
-The method of adjusting one factor while keeping the others fixed is called alternating minimization. See reference 41 on [page 685 (Chapter 32)](32-polynomials.md) for tensor scaling and its connection to the null cone. The three-lamp calculation here is a worked example with a prescribed order of moves.
+The method of adjusting one factor while keeping the others fixed is called alternating minimization. See reference 41 on [page 686 (Chapter 32)](32-polynomials.md) for tensor scaling and its connection to the null cone. The three-lamp calculation here is a worked example with a prescribed order of moves.
 
 The ledger records relative squared entries. Dividing by the sum to form shares is a separate operation performed by the observer. It is never one of the determinant-one moves in the proof.
 
-On page 716 the saving was a square we could read from two perpendicular slices. Can we predict that saving directly from a Gram matrix before we even know which way to turn?
+On page 717 the saving was a square we could read from two perpendicular slices. Can we predict that saving directly from a Gram matrix before we even know which way to turn?

@@ -1334,7 +1334,7 @@ src = ''.join(sources.values())
 destinations = [name for name, body in sources.items() for _ in range(body.count('\n## '))]
 chapter_links = re.findall(r'\[[Pp]ages? (\d+)(?:[–-]\d+)? \((?:interlude after )?Chapter (\d+)\)\]\(([^)]+\.md)\)',src)
 for page, chapter_number, target_file in chapter_links:
-    assert destinations[int(page)-4] == target_file and int(target_file[:2]) == int(chapter_number), (page,target_file)
+    assert destinations[int(page)-5] == target_file and int(target_file[:2]) == int(chapter_number), (page,target_file)
 table_names = set()
 for figure, block in re.findall(r'\]\(figures/(\w+)\.svg\)\n\n((?:\| .+ \|\n)+)',src):
     rows = [[v.strip() for v in line.strip('|').split('|')] for line in block.splitlines()]
@@ -1348,20 +1348,22 @@ print('Checked',len(table_names),'text tables and',len(chapter_links),'chapter l
 import closing_checks
 import field_checks
 import trip_checks
+import measurement_checks
+import height_checks
 figs=set(re.findall(r'\]\(figures/([^)]+)\)',src))
-assert len(figs)==802 and figs=={p.name for p in (root/'chapters/figures').glob('*.svg')}
+assert len(figs)==934 and figs=={p.name for p in (root/'chapters/figures').glob('*.svg')}
 for name in figs:assert ET.parse(root/'chapters/figures'/name).getroot().tag.endswith('svg')
 r=PdfReader(root/'Volume-II.pdf')
-assert len(r.pages)==1167
+assert len(r.pages)==1411
 idx={p.indirect_reference.idnum:n for n,p in enumerate(r.pages,1)}
 internal=external=0
 for n,page in enumerate(r.pages,1):
     assert (page.mediabox.width,page.mediabox.height)==(500,780),n
     text=page.extract_text()
-    if n in {387,403,420,438,456,476,494,516,538,560,581,606,643,664,685,707,724,737,756,776,796,816,837,857,877,898,919,942,956,972,988,1008,1026,1043,1065,1087,1103,1119,1135,1151,1167}:assert "Notes and sources" in text,n
+    if n in {388,404,421,439,457,477,495,517,539,561,582,607,644,665,686,708,725,738,757,777,797,817,838,858,878,899,920,943,957,973,989,1009,1027,1044,1066,1088,1104,1120,1136,1152,1168,1250,1181,1194,1207,1220,1233,1246,1263,1276,1320,1289,1302,1317,1333,1346,1359,1372,1385,1398,1411}:assert "Notes and sources" in text,n
     assert not re.search(r'\^|\\n|\ufffd|\x00',text),(n,text)
-    if 4<=n<14:assert '-adic' not in text.lower()
-    if n>=4:assert src.split('\n## ')[n-3].splitlines()[0] in text
+    if 5<=n<15:assert '-adic' not in text.lower()
+    if n>=5:assert src.split('\n## ')[n-4].splitlines()[0] in text
     dest=[];boxes=[]
     for a in page.get('/Annots',[]):
         obj=a.get_object()
@@ -1375,26 +1377,30 @@ for n,page in enumerate(r.pages,1):
             assert obj['/A']['/URI'].startswith('https://')
     for a,b in combinations(boxes,2):
         assert min(a[2],b[2])<=max(a[0],b[0]) or min(a[3],b[3])<=max(a[1],b[1]),(n,a,b)
+    # Volume I convention. No part-only leaves or local tables of contents.
+    starts=[5,230,351,645,944,1067,1169,1277]
+    chapter_starts=[i+5 for i,f in enumerate(destinations) if (i==0 or destinations[i-1]!=f) and f[2]=='-']
     if n==1:
-        assert dest==[4,229,350,644,943,1066,2,2,3]
-        assert all(t in text for t in ('PARTS','CHAPTERS','PAGE','Chapters 1\u201327','Chapters 28\u201357'))
-        assert 'Contents by chapter' in text
-    if n<=3:assert 'Begin' not in text
-    if n in (2,3):
-        assert 'Contents' in text and 'PAGE' in text and 'Workshop' not in text
-        assert 'Chapters 1–27' in text and 'Chapters 28–57' in text
-        assert dest[-3:]==[1,2,3]
-    if n==2:
-        assert dest[:-3]==[4,4,25,41,61,82,104,134,160,183,205,229,229,251,272,295,315,330,335,350,350,373,388,404,421,439,457,477,495,517,539,3]
-    if n==3:
-        assert "Matrix multiplication, continued" in text
-        assert dest[:-3]==[561,561,582,607,621,644,644,665,686,708,725,738,757,777,797,817,838,858,878,899,920,943,943,957,973,989,1009,1027,1044,1066,1066,1088,1104,1120,1136,1152]
-    if n==19:assert 60 not in dest
-    if n>=4:
+        assert dest==starts+[2,2,3,4]
+        assert len(chapter_starts)==75
+        assert [chapter_starts[i-1] for i in (1,11,17,31,45,52,58,66)]==starts
+    if n in starts:
+        assert 'CHAPTER '+str(chapter_starts.index(n)+1)+' ' in text and 'A WAY IN' not in text
+    if n<=4:
+        assert all('Chapters '+span in text for span in ('1–30','31–51','52–75'))
+    if n in (2,3,4):
+        assert 'Contents' in text and 'PAGE' in text and dest[-4:]==[1,2,3,4]
+        lo,hi={2:(5,645),3:(645,1067),4:(1067,1412)}[n]
+        rows=starts+[i+5 for i,f in enumerate(destinations) if i==0 or destinations[i-1]!=f]
+        assert dest[:-4]==sorted(p for p in rows if lo<=p<hi)
+    if n==20:assert 61 not in dest
+    if n>=5:
         workshop,notes=next((w,a) for first,w,a in reversed([
-            (4,20,24),(25,37,60),(41,56,60),(61,77,81),(82,99,103),
-            (104,129,133),(134,155,159),(160,178,182),(183,200,204),(205,224,228),
-            (229,246,250),(251,267,271),(272,290,294),(295,310,314),(315,325,329),(330,325,334),(335,345,349),(350,368,372),(373,383,387),(388,399,403),(404,416,420),(421,434,438),(439,452,456),(457,472,476),(477,490,494),(495,510,516),(517,534,538),(539,556,560),(561,577,581),(582,602,606),(607,618,619),(621,639,643),(644,660,664),(665,681,685),(686,703,707),(708,720,724),(725,735,737),(738,751,756),(757,772,776),(777,792,796),(797,812,816),(817,833,837),(838,853,857),(858,873,877),(878,894,898),(899,915,919),(920,938,942),(943,952,956),(957,968,972),(973,984,988),(989,1004,1008),(1009,1022,1026),(1027,1039,1043),(1044,1058,1065),(1066,1083,1087),(1088,1099,1103),(1104,1115,1119),(1120,1131,1135),(1136,1147,1151),(1152,1163,1167)]) if first<=n)
-        assert {1,2 if n<561 else 3,workshop,notes}<=set(dest),(n,dest)
+            (5,21,25),(26,38,61),(42,57,61),(62,78,82),(83,100,104),
+            (105,130,134),(135,156,160),(161,179,183),(184,201,205),(206,225,229),
+            (230,247,251),(252,268,272),(273,291,295),(296,311,315),(316,326,330),(331,326,335),(336,346,350),(351,369,373),(374,384,388),(389,400,404),(405,417,421),(422,435,439),(440,453,457),(458,473,477),(478,491,495),(496,511,517),(518,535,539),(540,557,561),(562,578,582),(583,603,607),(608,619,620),(622,640,644),(645,661,665),(666,682,686),(687,704,708),(709,721,725),(726,736,738),(739,752,757),(758,773,777),(778,793,797),(798,813,817),(818,834,838),(839,854,858),(859,874,878),(879,895,899),(900,916,920),(921,939,943),(944,953,957),(958,969,973),(974,985,989),(990,1005,1009),(1010,1023,1027),(1028,1040,1044),(1045,1059,1066),(1067,1084,1088),(1089,1100,1104),(1105,1116,1120),(1121,1132,1136),(1137,1148,1152),(1153,1164,1168),(1169, 1177, 1181),(1182, 1190, 1194),(1195, 1203, 1207),(1208, 1216, 1220),(1221, 1229, 1233),(1234, 1242, 1246),(1251, 1259, 1263),(1264, 1272, 1276),(1277, 1285, 1289), (1290, 1298, 1302), (1303, 1313, 1317), (1321, 1329, 1333), (1334, 1342, 1346), (1347, 1355, 1359), (1360, 1368, 1372), (1373, 1381, 1385), (1386, 1394, 1398), (1399, 1407, 1411)]) if first<=n)
+        if 1247<=n<=1250:workshop,notes=1242,1250
+        if 1318<=n<=1320:workshop,notes=1313,1320
+        assert {1,2 if n<645 else 3 if n<1067 else 4,workshop,notes}<=set(dest),(n,dest)
 assert external==72
 print('Passed',4*len(vals)**2,'rational pair tests and all chapter checks.',internal,'internal links and',external,'source links.')

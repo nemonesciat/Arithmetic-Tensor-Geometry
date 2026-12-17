@@ -16,7 +16,7 @@ Could a more ingenious choice of two products get by with two powers? The search
 
 ## A price we can compare
 
-Call the target W. As on page 378, it has a 1 at 100, 010 and 001 and zero elsewhere. Choose a prime p and a positive integer k. We want a sum of two pure rational tables that agrees with W modulo p^k at all eight addresses.
+Call the target W. As on page 379, it has a 1 at 100, 010 and 001 and zero elsewhere. Choose a prime p and a positive integer k. We want a sum of two pure rational tables that agrees with W modulo p^k at all eight addresses.
 
 This means that every error divided by p^k is p-integral. The sum itself must be p-integral. The summands may have denominators divisible by p.
 
@@ -44,7 +44,7 @@ Recall the two recipes from Chapter 13.
 
 For Q(16) the paired switches give 16 and the triple gives 256. At 000 each piece needs four powers of 2 cleared.
 
-For C(4) the paired switches cancel. The triple gives 16. Each piece needs only three powers cleared. This is the device on page 404.
+For C(4) the paired switches cancel. The triple gives 16. Each piece needs only three powers cleared. This is the device on page 405.
 
 In both recipes all entries of the numerator tables are integers and 000 contains a 1 in each. So the denominators we see there really do measure the full cost.
 
@@ -98,7 +98,7 @@ The two multipliers were hidden inside a proposed construction. We have recovere
 
 ## What the target tells the roots
 
-Start with the exact target boards on page 408. Subtract z times the first from the second.
+Start with the exact target boards on page 409. Subtract z times the first from the second.
 
 ![The determinant of the target board with rows one, minus z and minus z, zero is minus z squared.](figures/double20.svg)
 
@@ -108,7 +108,7 @@ Divide by det A, which agrees with -1 and is a unit. The resulting polynomial ha
 
 > (z - r)(z - s) = z^2 - (r + s)z + rs.
 
-Thus both r + s and rs are divisible by p^k in the sense of page 405.
+Thus both r + s and rs are divisible by p^k in the sense of page 406.
 
 ### A small precaution
 
@@ -150,7 +150,7 @@ The factor of 2 that cost us a digit in the centered construction has reappeared
 
 ## Where the denominator hides
 
-Solve the two board equations on page 408 for U. Subtract s times A from B. The contribution V cancels.
+Solve the two board equations on page 409 for U. Subtract s times A from B. The contribution V cancels.
 
 > U = (B - sA)/(r - s).
 
@@ -176,7 +176,7 @@ At odd primes the minimum is h. At 2 it is h + 1 for k at least 2, and 1 for k =
 
 ### Why these are minima
 
-Pages 411 and 412 force this much divisibility in the difference of the two multipliers. Page 413 turns that divisibility into a denominator in each product. Page 407 supplies constructions attaining the bounds.
+Pages 412 and 413 force this much divisibility in the difference of the two multipliers. Page 414 turns that divisibility into a denominator in each product. Page 408 supplies constructions attaining the bounds.
 
 For the opening puzzle, four binary digits require three clearing powers. At 000 each product has 2-adic size at least 8. Their sum has size at most 1/16. It can even be zero.
 
@@ -262,7 +262,7 @@ The constant readings cancel. The singles read 1. The pairs read r + s = 9. The 
 
 ### 6    A tempting division
 
-Take 4 and -4. The sum is zero and the product is -16. Neither number is divisible by 8. Their difference is 8, exactly as the argument on page 412 requires.
+Take 4 and -4. The sum is zero and the product is -16. Neither number is divisible by 8. Their difference is 8, exactly as the argument on page 413 requires.
 
 ### 7    A denominator out of sight
 

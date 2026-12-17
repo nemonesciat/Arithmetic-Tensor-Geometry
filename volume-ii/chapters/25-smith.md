@@ -12,7 +12,7 @@ Every move changes the second coordinate by an even number. That rules out (5, 9
 
 Does every point on every even row admit a route?
 
-Put the two moves side by side. We are holding the columns of X from [page 489 (Chapter 24)](24-areas.md). We already know its determinant is 2. We shall find exactly where that 2 lives.
+Put the two moves side by side. We are holding the columns of X from [page 490 (Chapter 24)](24-areas.md). We already know its determinant is 2. We shall find exactly where that 2 lives.
 
 ## Change the moves
 
@@ -34,7 +34,7 @@ What would it mean to do the same thing to the rows?
 
 Keep every point, but give the point (x, y) the new address (x, y − 2x). The inverse address rule adds twice the first coordinate back. Both rules work at every integer point.
 
-The two moves from page 496 now have addresses (1, 0) and (0, 2).
+The two moves from page 497 now have addresses (1, 0) and (0, 2).
 
 ![A shear straightens the first move. Points and target receive the same new coordinates.](figures/address25.svg)
 
@@ -134,11 +134,11 @@ This is a Smith normal form. Its number r of positive entries is the rank over t
 
 ## The diagonal has left a record
 
-Recall the determinantal divisors from [page 489 (Chapter 24)](24-areas.md). Write Δ(k) for the greatest common divisor of all minors of order k, and put Δ(0) = 1.
+Recall the determinantal divisors from [page 490 (Chapter 24)](24-areas.md). Write Δ(k) for the greatest common divisor of all minors of order k, and put Δ(0) = 1.
 
 The elementary moves preserve these numbers. Even if someone hands us unfamiliar unimodular changes U and V, we can see directly why the record survives.
 
-For a selected k-by-k minor of UA, keep the chosen rows of U and the chosen columns of A. By the Cauchy–Binet formula on [page 468 (Chapter 23)](23-dial.md) its determinant is a sum of products.
+For a selected k-by-k minor of UA, keep the chosen rows of U and the chosen columns of A. By the Cauchy–Binet formula on [page 469 (Chapter 23)](23-dial.md) its determinant is a sum of products.
 
 ![Each term is an integer weight times an old minor. Applying the inverse gives the reverse comparison.](figures/weights25.svg)
 
@@ -186,7 +186,7 @@ The record tells us which steps are possible in suitable coordinates. Finding a 
 
 ## Keep the change of address
 
-To solve Ax = b in integers, keep the two matrices from page 502. Set x = Vz and multiply the equation by U.
+To solve Ax = b in integers, keep the two matrices from page 503. Set x = Vz and multiply the equation by U.
 
 > Dz = Ub.
 
@@ -196,7 +196,7 @@ Compute the new address Ub. For each positive diagonal entry d(i), the correspon
 
 For the original walk the row move sends (5, 8) to (5, −2). The diagonal 1, 2 gives z = (5, −1).
 
-The new second move was v − 2u. Hence five copies of u and minus one copy of the new move give seven copies of u and minus one of v. This is x = (7, −1), just as on page 495.
+The new second move was v − 2u. Hence five copies of u and minus one copy of the new move give seven copies of u and minus one of v. This is x = (7, −1), just as on page 496.
 
 The distinction matters. Divisibility is tested on the transformed target, and the coefficients must be translated back to the original moves.
 
@@ -204,7 +204,7 @@ The distinction matters. Divisibility is tested on the transformed target, and t
 
 Reduce UAV = D modulo a prime p. The changes U and V have determinants ±1, so they remain invertible. The rank is the number of invariant factors not divisible by p.
 
-Return to the apparently unrelated diagonals on page 505.
+Return to the apparently unrelated diagonals on page 506.
 
 ![At each of the primes 2, 3 and 5 the surviving position changes on the original diagonal. The Smith diagonal keeps the same first position.](figures/primes25.svg)
 
@@ -224,7 +224,7 @@ Take two diagonal maps. The first has steps 1 and 2, the second 1 and 3. Each is
 
 Reading the pairs in order gives 1, 3, 2, 6. Sorting gives 1, 2, 3, 6. Two still fails to divide three.
 
-Apply page 504 to the middle pair alone. Its common divisor is 1 and its determinant is 6. Replace that block by its Smith form and obtain
+Apply page 505 to the middle pair alone. Its common divisor is 1 and its determinant is 6. Replace that block by its Smith form and obtain
 
 > 1, 1, 6, 6.
 
@@ -240,7 +240,7 @@ Apply the same row and column reductions independently in the two copies. Their 
 
 ![Two copies of the same map give the steps a, a, b, b after reordering.](figures/copies25.svg)
 
-Here sorting succeeds because the two lists are identical. For the matrix on page 495 the steps become 1, 1, 2, 2. The successive products are 1, 1, 2, 4. We have recovered the record on [page 489 (Chapter 24)](24-areas.md).
+Here sorting succeeds because the two lists are identical. For the matrix on page 496 the steps become 1, 1, 2, 2. The successive products are 1, 1, 2, 4. We have recovered the record on [page 490 (Chapter 24)](24-areas.md).
 
 The determinant was squared because each column passed through the same map. Now we can say something finer. Every invariant factor was repeated.
 
@@ -250,7 +250,7 @@ If X has only one positive step a, the same argument gives a, a, 0, 0. Even when
 
 ### 1    A return walk
 
-Using the moves on page 495, reach (−3, 4). Give the counts in both the straightened grid and the original grid. Explain why no different pair of original counts works.
+Using the moves on page 496, reach (−3, 4). Give the counts in both the straightened grid and the original grid. Explain why no different pair of original counts works.
 
 ### 2    An illegal shortcut
 
@@ -258,7 +258,7 @@ A student divides the second row of the diagonal board 4, 6 by 2. Which new targ
 
 ### 3    Finish the corner
 
-Use the two-by-two diagonal board 6, 10. Perform the move on page 501 and continue until you reach Smith form. Keep track of any sign reversal.
+Use the two-by-two diagonal board 6, 10. Perform the move on page 502 and continue until you reach Smith form. Keep track of any sign reversal.
 
 ### 4    A rectangular board
 
@@ -350,7 +350,7 @@ The three exponents, in increasing order, are 0, 1 and 3. We have recovered the 
 
 Suppose we also know the absolute determinant is 144. Its prime divisors are 2 and 3. No other prime can divide a step, since the product of the steps is 144.
 
-Repeat page 515 with 3 in place of 2. Suppose the counts for moduli 1, 3 and 9 are 1, 9 and 9. The jump by 9 means two steps contain a factor of 3. Neither contains a second one.
+Repeat page 516 with 3 in place of 2. Suppose the counts for moduli 1, 3 and 9 are 1, 9 and 9. The jump by 9 means two steps contain a factor of 3. Neither contains a second one.
 
 ![The divisibility order aligns the powers of two and three. The invariant factors are 1, 6 and 24.](figures/align25.svg)
 
@@ -362,4 +362,4 @@ Multiplying down the columns gives 1, 6 and 24. Their product checks against 144
 
 [6] Smith normal form over the integers, University of Notre Dame. Compare the integer moves with the local calculation in Chapter 4.
 
-[30] Andrew Putman, The Cauchy–Binet formula. For the argument on page 503, select the rows and columns before applying the formula.
+[30] Andrew Putman, The Cauchy–Binet formula. For the argument on page 504, select the rows and columns before applying the formula.

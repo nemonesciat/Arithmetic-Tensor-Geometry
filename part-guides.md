@@ -182,7 +182,7 @@ How can a large integer be small? Measure a determinant at every prime, then use
 
 ### II · Tensor powers and limits · Chapters 11–16
 
-One wrong lamp and sixteen wrong lamps make different demands on the ruler. Put the sixteen errors at different addresses, then at the same address. Which answer survives repetition? Return to this experiment on page 976.
+One wrong lamp and sixteen wrong lamps make different demands on the ruler. Put the sixteen errors at different addresses, then at the same address. Which answer survives repetition? Return to this experiment on page 977.
 
 ### III · Matrix multiplication · Chapters 17–30
 
@@ -199,3 +199,11 @@ A bit travels around a three, four, five triangle for a price of six. A single e
 ### VI · The arithmetic of singularity · Chapters 52–57
 
 The perpendicular to (1, 2) is (−2, 1). Their determinant is five. Reduce both arrows modulo five and find the multiple that carries one to the other. The same question follows us into fast multiplication. When two readings collapse into one, how many digits will separate them again?
+
+### VII · The geometry of measurement · Chapters 58–65
+
+Place three visitors on a line. Which placement best protects a single answer? Which maximizes the determinant? [Teaching guide and workshops](volume-ii/PART-VII.md).
+
+### VIII · The height of what survives · Chapters 66–75
+
+A fifth visitor turns a redundant report into an indispensable one. Follow the signed minors into height, entropy and complementary spaces. [Teaching guide and workshops](volume-ii/PART-VIII.md).

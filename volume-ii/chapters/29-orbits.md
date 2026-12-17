@@ -86,11 +86,11 @@ Take a measurement f. If f(gx) = f(x) for every allowed g and every x, we call f
 
 ![The same question of invariance in Euclidean, projective and integer geometry.](figures/rulers29.svg)
 
-The distance between our two marks even distinguishes the two orbits on page 586. Such a measurement is called a complete invariant for this problem.
+The distance between our two marks even distinguishes the two orbits on page 587. Such a measurement is called a complete invariant for this problem.
 
 Completeness needs a second argument. Knowing that equivalent objects have equal readings gives only one implication. To go backwards we must show that equal readings allow us to construct a move.
 
-For example, the two integer boards on [page 491 (Chapter 24)](24-areas.md) have the same determinant and different ranks modulo 2. Their absolute determinant is invariant under reversible integer row and column operations. It does not distinguish every orbit.
+For example, the two integer boards on [page 492 (Chapter 24)](24-areas.md) have the same determinant and different ranks modulo 2. Their absolute determinant is invariant under reversible integer row and column operations. It does not distinguish every orbit.
 
 We shall meet both kinds of measurement in the seven-product problem.
 
@@ -112,15 +112,15 @@ There are six such matrices. They form the group GL(2, 2), the general linear gr
 
 ## Three planes, 216 choices
 
-Return to [page 562 (Chapter 28)](28-bases.md). We may choose an invertible binary matrix A for the final plane, B for the middle and C for the starting plane. These choices are independent.
+Return to [page 563 (Chapter 28)](28-bases.md). We may choose an invertible binary matrix A for the final plane, B for the middle and C for the starting plane. These choices are independent.
 
 > 6 × 6 × 6 = 216.
 
-We apply each triple to the seven products as on [page 563 (Chapter 28)](28-bases.md), including the conversion of the output. All arithmetic in the rest of our count is modulo 2.
+We apply each triple to the seven products as on [page 564 (Chapter 28)](28-bases.md), including the conversion of the output. All arithmetic in the rest of our count is modulo 2.
 
 ![The same three planes as in Chapter 28, with six possible basis changes at each.](figures/choices29.svg)
 
-The group operation multiplies corresponding matrices. We will check the action rule explicitly on page 591.
+The group operation multiplies corresponding matrices. We will check the action rule explicitly on page 592.
 
 ### What counts as one answer?
 
@@ -166,11 +166,11 @@ The other two positions work the same way. This is the change belonging to the c
 
 In product 1 the two readings are a + d and e + h. Each is the trace of its input. The product goes to P and S. Thus its three boards are (I, I, I).
 
-Every other row of the recipe on [page 541 (Chapter 27)](27-recipe.md) gives three boards of rank one. A single entry, a full row or a full column of ones gives rank one in each of these cases.
+Every other row of the recipe on [page 542 (Chapter 27)](27-recipe.md) gives three boards of rank one. A single entry, a full row or a full column of ones gives rank one in each of these cases.
 
 ![The first term is the lone triple of full-rank boards. The other six have rank one in every position.](figures/ranks29.svg)
 
-If a change returns the same collection, it must send the one full-rank term to itself. By page 591 its new boards are
+If a change returns the same collection, it must send the one full-rank term to itself. By page 592 its new boards are
 
 > B A^(-1),          C B^(-1),          A C^(-1).
 
@@ -186,7 +186,7 @@ Call it P(i,j). This is a projection. Apply it twice and the second application 
 
 ![The projection P(w,u) fixes w and kills u. The third arrow v goes to w.](figures/project29.svg)
 
-For example, the left board of product 2 on page 590 sends (x, y) to (y, y). It fixes w and kills u. We can write its name in two letters, wu.
+For example, the left board of product 2 on page 591 sends (x, y) to (y, y). It fixes w and kills u. We can write its name in two letters, wu.
 
 What does G P(i,j) G^(-1) do? Feed in Gi. The inverse takes it to i, the projection keeps it and G returns Gi. Feed in Gj and the result is zero.
 
@@ -210,13 +210,13 @@ For example, interchange u and v everywhere in row 2. The names become wv, vu, u
 
 ## The stabilizer has size six
 
-Every common G permutes the three arrows. By page 593 it makes the same substitution throughout each row of the table. Since every ordering occurs, every transformed row is already present. The first term stays fixed as well.
+Every common G permutes the three arrows. By page 594 it makes the same substitution throughout each row of the table. Since every ordering occurs, every transformed row is already present. The first term stays fixed as well.
 
-This proves the converse we needed. All six common choices work, and page 592 proves that no other choices work.
+This proves the converse we needed. All six common choices work, and page 593 proves that no other choices work.
 
 ![The 216 triples fall into 36 groups of six giving identical unordered results.](figures/orbit29.svg)
 
-Apply the orbit–stabilizer theorem from page 585.
+Apply the orbit–stabilizer theorem from page 586.
 
 > 216 / 6 = 36.
 
@@ -238,7 +238,7 @@ The labeled orbit under basis changes alone has 216 members. Forget the numbers 
 
 If we also allow arbitrary renumbering, every one of the 36 collections has 7! different lists because its terms are distinct. The larger experiment therefore gives 36 × 5,040 = 181,440 ordered lists.
 
-The seventy trillion on [page 575 (Chapter 28)](28-bases.md) counted something else again. We held one labeled binary starting point fixed and extended its coefficients to modulus 8. Here we are changing the starting point itself.
+The seventy trillion on [page 576 (Chapter 28)](28-bases.md) counted something else again. We held one labeled binary starting point fixed and extended its coefficients to modulus 8. Here we are changing the starting point itself.
 
 ## Recognize a recipe without searching
 
@@ -246,7 +246,7 @@ Suppose someone hands us seven binary terms in an unfamiliar order. We want to d
 
 Find the unique term of rank pattern (2, 2, 2). If there is no such unique term, reject the candidate. Call its boards D, E and W.
 
-Page 592 tells us that D = BA^(-1) and E = CB^(-1). Hence WED must equal I. We can now try
+Page 593 tells us that D = BA^(-1) and E = CB^(-1). Hence WED must equal I. We can now try
 
 > A = I,          B = D,          C = ED.
 
@@ -326,7 +326,7 @@ Put a red mark and a blue mark on different corners. Count the orbits and their 
 
 ### 3    Recover a binary change
 
-Find the binary matrix G sending u to w and v to u. Where must w go? Which numbered product on page 594 receives the image of product 2 under the common change G?
+Find the binary matrix G sending u to w and v to u. Where must w go? Which numbered product on page 595 receives the image of product 2 under the common change G?
 
 ### 4    A projection by hand
 
@@ -336,7 +336,7 @@ Construct P(v,w) as an ordinary matrix. Verify its action on all three arrows an
 
 ### 5    Recover the three changes
 
-The full-rank term of a candidate has D and E both equal to the shear on page 598. What must W be? Find the normalized triple of changes. Is checking W enough to certify the entire collection?
+The full-rank term of a candidate has D and E both equal to the shear on page 599. What must W be? Find the normalized triple of changes. Is checking W enough to certify the entire collection?
 
 ### 6    A missing cost
 
@@ -348,7 +348,7 @@ Forget the order of all terms except product 2, which must stay distinguished. H
 
 ### 8    A count across precisions
 
-Allow any of the 216 labeled binary starting recipes obtained by basis changes alone. How many labeled coefficient arrays modulo 4 above those starting points give correct multiplication? Explain why the count on [page 575 (Chapter 28)](28-bases.md) applies at every one of them.
+Allow any of the 216 labeled binary starting recipes obtained by basis changes alone. How many labeled coefficient arrays modulo 4 above those starting points give correct multiplication? Explain why the count on [page 576 (Chapter 28)](28-bases.md) applies at every one of them.
 
 ## Solutions    /    1 through 4
 
@@ -392,7 +392,7 @@ The product numbers stay attached throughout this count.
 
 ## What would a new algorithm look like?
 
-The square we locked on page 582 gave eight motions and four possible positions for a dot. There was no conflict between these counts. The observer had simply forgotten which neighbor was which.
+The square we locked on page 583 gave eight motions and four possible positions for a dot. There was no conflict between these counts. The observer had simply forgotten which neighbor was which.
 
 In multiplication we forgot the order of the seven terms. Then we grouped whole recipes by changes of basis. Finally we went back inside a single orbit to study a cost that those changes could alter.
 
@@ -406,4 +406,4 @@ The binary group in this chapter is finite. To ask a question about such limits 
 
 [34] V. P. Burichenko, On symmetries of the Strassen algorithm. Here we keep the three roles fixed and count over the field of two elements.
 
-[35] L. Chiantini, C. Ikenmeyer, J. M. Landsberg and G. Ottaviani, The geometry of rank decompositions of matrix multiplication I. Compare the geometric treatment of the six rank-one terms with the binary calculation on pages 593–595.
+[35] L. Chiantini, C. Ikenmeyer, J. M. Landsberg and G. Ottaviani, The geometry of rank decompositions of matrix multiplication I. Compare the geometric treatment of the six rank-one terms with the binary calculation on pages 594–596.
