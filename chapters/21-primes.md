@@ -24,9 +24,9 @@ For many primes we need the same argument with divisibility in place of parity.
 
 ### The rule behind cancellation
 
-If a prime p divides a product ab and does not divide a, then p divides b. Here is a reminder from page 226. Work modulo p. Since a has an inverse, multiply both sides of ab ≡ 0 by that inverse to get b ≡ 0.
+If a prime p divides a product ab and does not divide a, then p divides b. Page 856 proves this from scratch. It writes 1 = up + va with integers u, v. Multiply by b. Then p divides both terms of upb + vab, so p divides b.
 
-One can also obtain the inverse directly by the ordinary Euclidean algorithm. Since the greatest common divisor of a and p is 1, reading the divisions backward writes 1 as an integer combination of a and p. The coefficient of a is its inverse modulo p.
+Reduced modulo p, the same equation says v is an inverse of a, as on page 226. One can also obtain it by the ordinary Euclidean algorithm. Since the greatest common divisor of a and p is 1, reading the divisions backward writes 1 as an integer combination of a and p. The coefficient of a is its inverse modulo p.
 
 If p divides a longer product, apply the two-factor rule repeatedly. It must divide one of the factors.
 

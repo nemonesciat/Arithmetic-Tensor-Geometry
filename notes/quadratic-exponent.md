@@ -1,6 +1,6 @@
 # Why two? A tensor product and a pair of lamps
 
-*Reading note for Interlude III, pages 457–460. The classification is a published result. The calculation with the lamps is an application for the reader. No claim of novelty or priority is made.*
+*Reading note for Chapter 29, pages 533–537, with the mixer from Interlude III, page 459. The classification is a published result. The calculation with the lamps is an application for the reader. No claim of novelty or priority is made.*
 
 Suppose the label on a measuring instrument has worn off. We can feed it a finite list of real numbers and read its size. We know that the instrument measures a norm. We do **not** know whether it squares anything.
 

@@ -136,7 +136,7 @@ Both square cells have area 13. Neither grid contains the other. The integer add
 
 Now look back at the little matrix on page 5. Which sign of the rule for 5 will its columns obey?
 
-## The matrix on page three
+## The matrix on page five
 
 Read the columns of matrix B from Chapter 1. We will keep its original name on this page.
 

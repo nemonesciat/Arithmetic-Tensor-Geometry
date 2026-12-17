@@ -28,13 +28,13 @@ The addition law for the exponential gives the laws for multiplying powers. In p
 
 > n^(−s) = n^(−x) exp(−iy log n).
 
-![The same vertical step turns the arrows for 2, 4 and 8 through a quarter, half and full turn clockwise.](figures/clock40.svg)
+![The same vertical step turns the arrows for 2, 4 and 8 through a quarter, a half and three quarters of a turn clockwise.](figures/clock40.svg)
 
 Hold x fixed. As y increases, the arrow keeps its length and turns clockwise for n > 1. The arrow for 1 never moves.
 
 ### A step we can see
 
-Take y = π/(2 log 2). Since log 4 = 2 log 2, the arrow for 4 has turned twice as far as the one for 2. The arrow for 8 points home. The drawing gives each arrow unit length to show the turns.
+Take y = π/(2 log 2). Since log 4 = 2 log 2, the arrow for 4 has turned twice as far as the one for 2. The arrow for 8 has made three quarters of a turn. The arrow for 16 would point home. The drawing gives each arrow unit length to show the turns.
 
 What happens to the lengths if we move one step to the right instead?
 

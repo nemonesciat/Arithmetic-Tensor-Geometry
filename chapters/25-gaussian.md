@@ -198,11 +198,11 @@ The first strip has area 1 − e^(−h). Bound it by rectangles of width h.
 
 > h e^(−h) ≤ 1 − e^(−h) ≤ h.
 
-Choose h so that e^(h) = 1 + 1/n, for a positive integer n. Such an h exists since the powers rise continuously from 1 without bound. Now e^(−h) = n/(n + 1). The strip has area 1/(n + 1). The right inequality gives h ≥ 1/(n + 1). The left gives h ≤ 1/n.
+Take h = 1/n for a positive integer n. Multiply the left inequality by e^(h). It becomes 1 + 1/n ≤ e^(1/n), so (1 + 1/n)^n ≤ e. With h = 1/(n + 1) the right inequality gives e^(−h) ≥ n/(n + 1), so e ≤ (1 + 1/n)^(n + 1).
 
-Multiply through by n. The number nh tends to one, so by continuity
+The two bounds differ by the single factor 1 + 1/n, which tends to one. Hence
 
-> (1 + 1/n)^n = e^(nh) tends to e.
+> (1 + 1/n)^n tends to e.
 
 The same number arises when a deposit of one earns 100 percent annual interest compounded n times in one year. Here it arose by choosing a unit of area.
 
@@ -234,7 +234,7 @@ Does the sum of the integer samples also stay fixed? The taller curve already co
 
 For the first curve put q = e^(−π). We know e ≥ 2 from the first two terms of the binomial expansion of (1 + 1/n)^n and its limit. Since π > 3 we have q < 1/8.
 
-The central sample contributes 1. By the geometric ceiling from page 442 all other samples together contribute at most 2q/(1 − q) < 2/7.
+The central sample contributes 1. By the geometric ceiling from page 377 all other samples together contribute at most 2q/(1 − q) < 2/7.
 
 So one sample total is below 9/7 and the other is at least 2. Equal continuous area leaves room for very different arithmetic.
 
