@@ -160,7 +160,7 @@ The PDF and SVGs are included for offline reading. Font substitutions can change
 
 ## Publication status
 
-This first public reader draft is open for mathematical and editorial review. ChatGPT wrote and illustrated the manuscript in collaboration with a learner who shaped the course through questions and reader feedback. This is an independent project with no institutional endorsement. The project has not yet adopted a reuse license.
+This first public reader draft is open for mathematical and editorial review. ChatGPT wrote and illustrated the manuscript in collaboration with a learner who shaped the course through questions and reader feedback. This is an independent project with no institutional endorsement. The text, figures and PDFs are free to share and adapt under the [Creative Commons Attribution 4.0 International license](LICENSE). Credit “What Survives Transformation?” and link to this repository. The build and check scripts in `tools/`, `volume-ii/` and `companions/` are under the [MIT license](LICENSE-CODE).
 
 Please [report a correction](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/issues/new?template=reader-report.md) with the draft number, printed page and section heading. Suggestions about pacing and missing prerequisites are especially welcome.
 
