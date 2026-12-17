@@ -258,13 +258,7 @@ Page 58 proved a bound for one exact network. The next paragraph is optional. We
 
 ### What the authors report
 
-Fix finitely many planar sites and a product of shared indices of weight w. For n copies let Z be a sum of restricted wire products on these sites. The base-two logarithm of the number of terms, divided by n, must tend to zero. Two errors are allowed in the equation
-
-> target = Z + G + L.
-
-Every entry of G must be an integer multiple of 2 raised to a positive integer power q. Each entry of the sum Z is an integer multiple of 2^(−b), with b a nonnegative integer. The ratio b/q must tend to zero. The Euclidean size of L divided by the size of the target must also tend to zero.
-
-Some wire product must cost at least nw up to a shortfall tending to zero per copy. See page 854.
+The authors allow two kinds of error at once. One lands on a coarse integer grid. The other is small compared with the target in Euclidean length. Under restrictions on the grid, the number of terms and the allowed networks, they report that some term must still pay nearly the full geometric cost per copy. See page 854 for the scope of the claim.
 
 ### Where the elementary proof stops
 

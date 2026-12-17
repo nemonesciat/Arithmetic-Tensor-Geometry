@@ -232,7 +232,7 @@ Keep the lattice in exercise 2. Replace b by b + 2a. Explain why the lattice sta
 
 ### 4   Area one
 
-A lattice is called self-dual when it equals its dual. Must a full-rank self-dual lattice have covolume one? Does every lattice of covolume one qualify? Test the rectangle on page 305.
+A lattice is called self-dual when it equals its dual. Full rank means the lattice spans the ambient space. Must a full-rank self-dual lattice have covolume one? Does every lattice of covolume one qualify? Test the rectangle on page 305.
 
 ### 5   Hear a fraction
 

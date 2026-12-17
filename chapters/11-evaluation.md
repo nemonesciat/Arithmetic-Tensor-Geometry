@@ -72,7 +72,7 @@ The same reasoning works with any number of columns. Five rows alone can never g
 
 Our entries are rational. Finding the rank by elimination involves swapping rows, multiplying a row by a nonzero number, and adding multiples of one row to another. With rational entries we can use rational numbers throughout. The same steps work over the reals, and the same nonzero pivots survive.
 
-A pivot is the nonzero entry we use to clear the other entries in its column. Finishing the elimination identifies the independent columns. We therefore get the same rank over the rationals and over the reals for this table.
+A pivot is the nonzero entry we use to clear the other entries in its column. Each pivot needs its own row. Hence m rows allow at most m independent columns (page 866). We therefore get the same rank over the rationals and over the reals for this table.
 
 ### Now change one entry
 
@@ -162,7 +162,9 @@ Over the rationals, this same polynomial fails already at x = 2. Its reading the
 
 This is another reason to name the allowed numbers before announcing a rank. Even a perfectly exact calculation can answer a different question.
 
-## How does rank begin to change?
+## Optional study   A changing determinant
+
+Pages 169–172 follow a small motion. For the arithmetic argument continue at page 173.
 
 Stand at the sixth point (3, 9). Here the determinant is zero. Move right by h and up by k. These letters can be negative. Substitution gives an exact formula.
 
@@ -234,11 +236,11 @@ The determinant calculation describes the local linear map. The explicit inverse
 
 ## Why the choice of columns matters
 
-Apply F to all six points with the last one at (3, 8). The first five land on the horizontal axis. The last lands at (3, −1). Can a quadratic now vanish at all six?
+Apply F(s, t) = (s, t − s²) to the six points, ending at (3, 8). The first five land on the horizontal axis. The last lands at (3, −1). Can a quadratic now vanish at all six?
 
 ![Five transformed points on the horizontal axis and the last point on the parallel line of height negative one.](figures/twolines.svg)
 
-Yes. The two lines together are described by v(v + 1) = 0. So our new quadratic table has rank below six. Yet the transformation is reversible and its Jacobian determinant is 1 everywhere.
+Yes. The two lines together are described by v(v + 1) = 0. So our new quadratic table has rank below six. Yet adding s² back reverses the change. Page 172 also shows why it preserves area.
 
 ### Follow the equation back
 

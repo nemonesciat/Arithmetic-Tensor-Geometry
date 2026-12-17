@@ -55,7 +55,7 @@ $$
 U=\sum_{j=2}^{d}\bigl(e_1\otimes e_j\otimes e_j+e_j\otimes e_1\otimes e_j+e_j\otimes e_j\otimes e_1\bigr).
 $$
 
-For $d=2$ this is the three-term table of Volume I, Chapter 28, whose rank is three and whose border rank is two.
+For $d=2$, exchange the names of the two settings at every site. This gives the three-term table of Volume I, Chapter 28, with rank three and real border rank two.
 
 ### A calculation you can reproduce
 
@@ -83,7 +83,7 @@ $$
 | 100 | 1,000,000 | 264,627 | 9.966 | 9.007 |
 | 1000 | $10^9$ | 26,946,027 | 14.949 | 12.342 |
 
-From $d=25$ onward the bound certifies that $U$ is cheaper than $Y$. The gap grows like $\tfrac12\log_2 d$. No amount of local work at the three corners can turn copies of $U$ into as many copies of $Y$, although every matrix test across a cut scores them equally.
+From $d=25$ onward the bound certifies that $U$ is cheaper than $Y$. The gap grows like $\tfrac12\log_2 d$. No amount of local work at the three corners can turn copies of $U$ into as many copies of $Y$, although the matrix ranks across every cut agree. Even a simple count can distinguish the tables. For $d=25$ the two tables have 72 and 25 nonzero entries respectively.
 
 For small $d$ the table settles nothing. The estimate for the sum has spent $\tfrac32\log_2 3\approx2.377$ bits on the choice among three terms. This is a limit of the estimate. It makes no claim that $U$ costs more than $Y$ there.
 
@@ -127,7 +127,7 @@ The second row places the three sites at the tips of a tripod, three unit arms m
 - The inequality and the two rows of arithmetic are the opening of section 1.3 of [The matrix multiplication exponent is nine fourths](https://github.com/openai/math/tree/main/preprints/The-matrix-multiplication-exponent-is-nine-fourths-November-24-2026) (24 November 2026).
 - That such a tripod of prices exists, with that three-way price, is the substance of the paper. The arithmetic above shows where the number 9/4 comes from. It is no proof of the lower bound.
 - The paper credits the upper bound of 9/4 to an earlier OpenAI manuscript over the complex numbers and to Amanov, van den Berg and Zuiddam over every field. It lists a tensor-value proof and explicit algorithms by Shpilka as further routes.
-- Its convention allows division gates, and it shows an exact bilinear recipe at side $n$ needs at least $\lceil n^{9/4}\rceil$ products. At side 4 that is 23. Compare Solution 4 on page 109 of Volume I.
+- Its convention allows division gates, and it shows an exact bilinear recipe at side $n$ needs at least $\lceil n^{9/4}\rceil$ products. At side 4 this estimate gives a lower bound of 23. The independent finite bound on page 868 of Volume I gives 31. Neither count asserts that the bound is attainable.
 
 ### Question for further reading
 

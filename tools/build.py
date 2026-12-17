@@ -3125,7 +3125,7 @@ def new_page(k):
 c.translate(-SIDE, EXTRA)
 bg(ink)
 c.translate(0,-EXTRA/2)
-txt(46,43,'VOLUME I     /     INDEPENDENT STUDY EDITION     /     DRAFT     0.54','H',11,mint)
+txt(46,43,'VOLUME I     /     INDEPENDENT STUDY EDITION     /     DRAFT     0.55','H',11,mint)
 txt(43,103,'What Survives','B',43,cream)
 txt(43,155,'Transformation?','B',43,cream)
 txt(46,191,'A First Course in Arithmetic Tensor Geometry','H',18,gold)
@@ -3257,7 +3257,12 @@ c.linkRect('','toc2',(43,67,230,95),thickness=0)
 c.linkRect('','toc3',(295,67,498,95),thickness=0)
 
 txt(47,708,'Written and illustrated by ChatGPT','R',11,mint)
+txt(362,708,'CC BY 4.0','H',10,mint)
+txt(440,708,'Source','H',10,mint)
+c.linkURL('https://creativecommons.org/licenses/by/4.0/',(356,26,425,47),relative=1,thickness=0)
+c.linkURL('https://github.com/nemonesciat/Arithmetic-Tensor-Geometry',(434,26,494,47),relative=1,thickness=0)
 sources={
+    '[C]':'https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026',
     '[23]':'https://doi.org/10.1007/BF02165411',
     '[24]':'https://www.jirka.org/ra/realanal.pdf',
     '[25]':'https://press.princeton.edu/books/ebook/9781400831234/fourier-analysis-0',
@@ -3362,7 +3367,7 @@ for leaf in (2,3):
     txt(478,FOOT,str(leaf),'H',11,teal)
 def linked_line(row,y,page,color):
     txt(54,y,row,'R',13,color)
-    for m in re.finditer(r'\b[Pp]age (\d+)|\[(?:\d+|A|B)\]',row):
+    for m in re.finditer(r'\b[Pp]age (\d+)|\[(?:\d+|A|B|C)\]',row):
         if m[1] and page==546 and m[1] in ('117','119','639'):continue
         if not m[1] and m[0] not in sources:continue
         x=54+sum(run[3] for run in text_runs(row[:m.start()],'R',13))
@@ -3546,13 +3551,13 @@ txt(465,FOOT,str(map_start),'H',11,teal)
 txt(54,684,'Notes and sources     '+str(map_start+1),'H',12,teal)
 c.linkRect('','p'+str(map_start+1),(53,51,270,71),thickness=0)
 notes=supplement('reading-notes.md')
-assert len(notes)==14 and map_start==851
+assert len(notes)==17 and map_start==851
 for j,leaf in enumerate(notes):
     n=map_start+1+j
     title,body=leaf.strip().split('\n',1)
     new_page(cream);c.bookmarkPage('p'+str(n))
     c.addOutlineEntry('Notes and sources' if j==0 else title,'p'+str(n),level=int(j>0))
-    txt(54,43,'VOLUME I     /     '+('NOTES AND SOURCES' if j==0 else 'READING NOTES' if j<10 else 'SOURCES AND ATTRIBUTION'),'H',10,teal)
+    txt(54,43,'VOLUME I     /     '+('NOTES AND SOURCES' if j==0 else 'READING NOTES' if j<10 or j>=14 else 'SOURCES AND ATTRIBUTION'),'H',10,teal)
     txt(54,91,title,'B',21)
     y=127
     for block in body.strip().split('\n\n'):

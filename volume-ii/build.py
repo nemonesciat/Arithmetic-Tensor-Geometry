@@ -461,6 +461,10 @@ txt(303,663,'Chapters '+f'{split+1}\u2013{len(titles)}'+'     /     3','H',12,go
 link(43,645,187,28,2)
 link(295,645,203,28,3)
 txt(47,708,'Written and illustrated by ChatGPT','R',11,mint)
+txt(362,708,'CC BY 4.0','H',10,mint)
+txt(440,708,'Source','H',10,mint)
+c.linkURL('https://creativecommons.org/licenses/by/4.0/',(356,26,425,47),relative=1,thickness=0)
+c.linkURL('https://github.com/nemonesciat/Arithmetic-Tensor-Geometry',(434,26,494,47),relative=1,thickness=0)
 
 sections=[[7,14],[29,33],[44,53],[66,74],[88,97],[110,118,120],[143,148],
           [166,172],[186,195,198],[212,214,222],[241],

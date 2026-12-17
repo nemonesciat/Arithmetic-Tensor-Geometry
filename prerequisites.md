@@ -1,5 +1,7 @@
 # Where should I start?
 
+[What we import](reading-notes.md#what-we-import) on page 866 collects the background facts. Page 867 works through a circle reading and uniform continuity. Page 868 separates finite bounds from reported results.
+
 Start on page 4 for the full course. For a particular goal, try the check below. If you can explain the answer, open the destination. Otherwise follow the review pages first.
 
 | Goal | Review | Destination | Check |

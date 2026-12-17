@@ -310,7 +310,7 @@ Give each ideal of norm n weight 1/n². The sum begins
 
 > 1 + 1/4 + 0 + 1/16 + 2/25 + …
 
-Equivalently, give each nonzero dot (x, y) weight 1/(x² + y²)² and divide the total by four. The four quarter turns generate one ideal. The sum is the Dedekind zeta function at 2 for the field of numbers a + bi with rational a and b. [20]
+Equivalently, give each nonzero dot (x, y) weight 1/(x² + y²)² and divide the total by four. The four quarter turns generate one ideal. This is the Dedekind zeta value at 2 for the numbers a + bi with rational a and b. They form a field. We can add, subtract, multiply and divide by nonzero members. [20]
 
 ### Count by square borders
 
@@ -318,7 +318,7 @@ For k = 1, 2, … the square with corners (±k, ±k) has 8k dots on its border. 
 
 Group k from 1 through 1, then 2 through 3, then 4 through 7, doubling each time. A group starting at m has m terms, each at most 2/m³. Its total is at most 2/m². These bounds shrink by a factor of four each time, giving a finite geometric sum.
 
-The circles and the square borders group the same points in two ways.
+Page 345 justifies regrouping these positive weights.
 
 ## Workshop • count before you search
 

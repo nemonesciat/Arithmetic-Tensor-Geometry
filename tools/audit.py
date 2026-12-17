@@ -7,7 +7,7 @@ from pypdf import PdfReader
 root=Path(__file__).resolve().parents[1]
 r=PdfReader(root/'First-Course.pdf')
 pages=[None]+list(r.pages)
-assert len(pages)==866
+assert len(pages)==869
 ids={p.indirect_reference.idnum:n for n,p in enumerate(pages) if n}
 targets=[[] for _ in pages]
 uris=set()
@@ -52,7 +52,7 @@ assert {797,814,816,826,831,851,852,865}<=set(targets[3])
 assert all(831 in row for row in targets[4:816])
 assert all(805 in row for row in targets[797:805])
 assert all(798 in row for row in targets[805:814])
-assert set(range(853,866))<=set(targets[852])
+assert set(range(853,869))<=set(targets[852])
 assert sum(len(row)-3 for row in targets[832:851])==156
 missing=[]
 for n,p in enumerate(pages[1:],1):

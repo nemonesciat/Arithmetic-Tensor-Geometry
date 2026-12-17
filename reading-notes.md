@@ -2,7 +2,7 @@
 
 ## What the arguments use
 
-The same picture can play several roles in a proof. The hinged frame supplies a bound, the tilted grid tests whether a factorization is necessary, and the lamp at the origin supplies a term that would otherwise be easy to lose. Each note below follows one such dependency. The page numbers lead back into the argument.
+The same picture can play several roles in a proof. The hinged frame supplies a bound, the tilted grid tests whether a factorization is necessary, and the lamp at the origin supplies a term that would otherwise be easy to lose. See page 866 for background facts, page 867 for a worked circle and page 868 for quoted results.
 
 ### The nine parts
 
@@ -214,7 +214,7 @@ The next page identifies manuscripts by edition. A statement of what a manuscrip
 
 ## Research editions and scope
 
-[4] OpenAI, Arithmetic tensor geometry, 11 December 2026. The opening definitions and planar two-error statement are the source of the preview on pages 58–59. The earlier exact three-site bound has its own proof. The half-perimeter cost itself comes from [C].
+[4] OpenAI, Arithmetic tensor geometry, 11 December 2026. Pages 58–59 preview the planar two-error statement. The exact cut bound is proved separately. See [C] for the geometric cost.
 
 [9] OpenAI, The matrix multiplication exponent is nine fourths, 24 November 2026. The reported value is an external input on pages 104–105 and in the comparison on page 109. Page 103 proves the connection with asymptotic rank without that value.
 
@@ -227,3 +227,57 @@ The next page identifies manuscripts by edition. A statement of what a manuscrip
 [B] OpenAI, The abc conjecture, 11 December 2026. The outline describes the geometric tensor functional on an identity matrix and a shared index. Agreement on these examples gives no automatic transfer of a proof.
 
 [33] OpenAI mathematics repository, revision history. Check the edition before comparing theorem statements. The entries above describe the named editions only.
+
+## What we import
+
+### Rank and determinant
+
+We use Gaussian elimination. In echelon form the nonzero rows are independent. The pivot columns are independent and span the columns. Reversible row operations preserve row space and all column relations. Both ranks therefore count pivots. With m rows there are at most m pivots.
+
+We use the determinant in arbitrary dimension, linear in each column separately, zero on repeated columns and one on the identity. Scaling the columns gives the diagonal rule. Adding a multiple of another column adds a determinant with a repeated column, hence zero.
+
+For rows (1, 2, 0), (0, 3, 4), (2, 0, 5), expand along the first row. The first minor gives 15. The second gives 0 − 8. Including the alternating sign gives 15 − 2(−8) = 31.
+
+### Length, area and change
+
+Chapter 3 takes the triangle inequality for p-norms with p at least one as given. The rational-to-real step in polarization is explained on page 853. From Chapter 20 we assume the usual real powers of positive bases, circle area and circumference.
+
+We use volume over a disk for continuous bounded heights. Inner and outer grids differ only near the circle. Their area gap tends to zero, so multiplying it by a height bound makes the possible volume gap vanish. Integrability passes to a subinterval by inserting its endpoints into the partition and keeping only its part of the upper and lower sum gap.
+
+Chapter 30 takes arc length and addition of signed angles in radians from geometry. It identifies the velocity of an existing rotation. Uniqueness alone would not construct the motion.
+
+## A circle before the general law
+
+### A numerical reading for Chapter 39
+
+Take f(z) = 1/(1 − z) on the circle z = E(u)/2, where E(u) makes one positive turn as u goes from zero to one. At u = 0 the reading is 2. Halfway round it is 2/3. How much of the profile belongs to the second wave?
+
+Add the powers of z from degree zero through N. Multiplying this sum by 1 − z leaves 1 minus the next power. The omitted tail of f therefore has length at most twice (1/2) raised to N + 1, at every angle.
+
+Correct by E(−2u) and average. In the finite sum only the term z² survives for N at least two. It gives 1/4. The tail changes the average by at most its uniform bound, so the exact reading is 1/4. At radius 1/3 the same calculation gives 1/9. Return to page 726 to find out why the square appears.
+
+### One distance for the entire rectangle
+
+Suppose a continuous function on a closed bounded rectangle fails to have one distance for some positive output tolerance. For each positive n choose two points less than 1/n apart with outputs separated by at least the tolerance.
+
+Quarter the rectangle and keep a closed quarter containing infinitely many first points. Repeat. Choose a pair from each retained rectangle by its first point, always increasing the index. The first points approach the common point of the nested rectangles because their diameters shrink to zero.
+
+The second points approach it too. Their distance to it is bounded by the distance of the first point plus the gap between partners. Both tend to zero. Continuity forces both outputs toward the same value, a contradiction. Apply this on page 728.
+
+## Which bounds do we quote?
+
+### An algorithm and a lower bound
+
+Strassen’s seven products [23] give the construction on page 98. Expanding it checks the upper bound. Proving that six cannot work is a different question.
+
+For multiplication in a finite-dimensional associative algebra with identity, the Alder–Strassen lower bound for bilinear rank is twice the dimension minus the number of maximal two-sided ideals. We quote this theorem. See A. Alder and V. Strassen, On the algorithmic complexity of associative algebras (1981).
+
+For square matrices the only proper two-sided ideal is zero. Indeed, if a matrix in an ideal has a nonzero entry, multiplication on the left and right by single-entry matrices selects that entry and places it anywhere. Scaling and adding then gives every matrix. So at side four the bound is twice 16 minus one, or 31.
+
+### The circuit convention
+
+Page 101 counts exact operations over the reals. Allowing division by nonzero rational functions in an identity does not lower this exponent. Strassen’s division elimination for bounded-degree outputs gives constant-factor overhead here because the outputs have degree two. We quote this result from V. Strassen, Vermeidung von Divisionen (1973).
+
+### Research comparisons
+
+Page 865 identifies the research manuscripts separately. The reported exponent enters the numerical comparisons in Chapter 7. Neither the seven-product expansion nor the finite bound above uses it. The conditional argument on page 155 and the elementary construction on page 152 also have different premises.

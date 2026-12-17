@@ -186,7 +186,7 @@ Call the number 2^(C) by its usual name e. The area under e^(−s) for s ≥ 0 i
 
 ### The power laws in use
 
-We use the ordinary continuous real powers of a positive base. For example, 2^(1/3) is the positive cube root of 2. We take the extension from rational to real exponents, with its usual product and continuity laws, as background here.
+We use the ordinary continuous real powers of a positive base. For example, 2^(1/3) is the positive cube root of 2. Continuity means that for every positive tolerance, all inputs sufficiently close to a given input give outputs within that tolerance of its value. See page 477. We assume these power laws and continuity.
 
 ## A check on the name e
 

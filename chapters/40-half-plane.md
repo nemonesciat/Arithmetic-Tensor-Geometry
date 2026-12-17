@@ -6,7 +6,7 @@ Imagine covering the right half of a drawing with a sheet of paper. Two curves e
 
 Our two formulas agree along a thin real interval. We now want to move straight up off that interval, from 2 to 2 + i. One formula already works there.
 
-> ξ(s) = 1/2 + s(s − 1) J(s) / 2.
+> ξ(s) = 1/2 + s(s − 1) S(s) / 2.
 
 The other records an experiment. We measured the area contributed by every positive lamp, then added the areas.
 

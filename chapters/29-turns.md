@@ -92,9 +92,9 @@ In the plane write v′ = ωJv as on page 526. The operation J merely interchang
 
 The first term changes the signed speed. The second bends the path. If ω is constant, only the second term remains.
 
-We have extracted part of the acceleration from the geometry before specifying a force law.
+Continue the motion on page 543. For a separate question about the ruler itself, take the interlude on pages 530–542 and the octagon test on page 547.
 
-## A trap in the question
+## Interlude   Why this ruler?
 
 We seem to keep rediscovering the square. But page 525 began with a circle described by a sum of squares. Could that calculation possibly explain why we chose that sum?
 
@@ -148,7 +148,7 @@ The opposite point −v can be reached in two trips, using a perpendicular unit 
 
 Each path has perpendicular velocity by page 528. The hypothesis on page 531 makes the derivative of N along it zero. Page 497 makes N constant on each trip. Call the common reading c. Scaling any unit vector now gives N(x) = c‖x‖, including zero by inspection.
 
-## A test with no derivative
+## Optional comparison   A track test
 
 Put a straight track through x in direction w. Slide the end of the arrow along it. Can the reading ever fall below its starting value?
 
@@ -202,7 +202,7 @@ The left sum runs over all pairs (i,j). The largest absolute product is also the
 
 ### Where the real work lies
 
-Checking a proposed ruler is easier than ruling out every other one. We will first apply the published classification. Then we will prove the conclusion needed here directly, to see how a restriction on two entries can reach a list of a million.
+The classification gives context. Pages 538–541 prove the case we need directly, without assuming [21].
 
 ## Two lamps with the label rubbed off
 

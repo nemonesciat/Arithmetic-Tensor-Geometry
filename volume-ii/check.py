@@ -642,5 +642,5 @@ for n,page in enumerate(r.pages,1):
             (104,129,133),(134,155,159),(160,178,182),(183,200,204),(205,224,228),
             (229,246,250),(251,267,271),(272,290,294),(295,310,314),(315,325,329),(330,325,334),(335,345,349),(350,368,372),(373,383,387),(388,399,403),(404,416,420),(421,434,438),(439,452,456)]) if first<=n)
         assert {1,2 if n<229 else 3,workshop,notes}<=set(dest),(n,dest)
-assert external==36
+assert external==38
 print('Passed',4*len(vals)**2,'rational pair tests and all chapter checks.',internal,'internal links and',external,'source links.')

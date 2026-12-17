@@ -66,7 +66,7 @@ A wave of frequency v agrees with itself after a shift by a precisely when av is
 
 ### Why divide by a?
 
-The stack on page 623 repeats after a units. Its constant Fourier coefficient is its average height over one period. Unfold the pieces as on page 600. The area under one period is the whole area B(0) of the original bell.
+The stack on page 623 repeats after a units. Its constant Fourier coefficient is its average height over one period. Translate each summand back to its own interval of length a. The adjacent intervals tile the line. A finite stack fills a growing window, and the tail estimate on page 623 lets us pass to the limit. The area under one period is the whole area B(0) of the original bell.
 
 Average height is area divided by width. Hence the constant coefficient has to be B(0)/a. The same averaging convention applies to every corrected wave.
 

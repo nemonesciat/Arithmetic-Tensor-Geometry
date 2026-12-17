@@ -1,6 +1,6 @@
 # How far does agreement travel?
 
-## A very short witness
+## I   How agreement spreads
 
 Two functions are drawn on the complex plane. We can see their values only on a tiny stretch of the real axis, from 2 to 2.001. On that stretch they agree exactly.
 
@@ -136,9 +136,9 @@ The identity theorem gives uniqueness from exact data within the stated class of
 
 Nor does it promise that an extension exists. The function 1/z has no continuous extension across zero. If a proposed entire extension agreed with it on an interval away from zero, multiplying by z would give an entire function equal to one there. Once we prove the identity theorem for holomorphic functions, evaluating at zero will expose the contradiction.
 
-## Listen around a circle
+## II   Where the series come from
 
-Now for the second question. Suppose f is holomorphic on a disk of radius R about c. For the next few pages also suppose f′ is continuous. We will remove that additional assumption on pages 734–738.
+Try the worked circle on page 867 first. Suppose f is holomorphic on a disk of radius R about c. For the next few pages also suppose f′ is continuous. We will remove that additional assumption on pages 734–738.
 
 Choose 0 < r < R. Walk around the circle by setting
 
@@ -160,7 +160,7 @@ Stand on a circle at c + rE(u). Increase r while holding u still. The input velo
 
 ![At one point of a circle a radial velocity and an angular velocity meet at right angles. Multiplication by the derivative preserves their quarter turn and length ratio when the derivative is nonzero.](figures/radial39.svg)
 
-Denote the rate of F in r by P and the rate in u by Q. Both input velocities are multiplied by the same complex number f′(z). This follows from the first-order estimate on page 699. The step in z divided by the change in the parameter tends to the input velocity.
+Denote the rate of F in r by P and the rate in u by Q. Both input velocities are multiplied by the same complex number f′(z). Apply the chain rule on page 709 to each path.
 
 > P = f′(z) E(u),     Q = f′(z) 2πir E(u).
 
@@ -180,9 +180,7 @@ Choose a small closed interval of positive radii around r lying strictly below R
 
 ### One step size for every angle
 
-A continuous function on a closed bounded rectangle is uniformly continuous. Here is a short proof. If it failed, pairs of inputs could approach each other while their outputs stayed a fixed distance apart.
-
-Quarter the rectangle repeatedly, each time retaining a closed piece containing infinitely many first members of the pairs. Choose successively later pairs from these pieces. Their first members approach the common point of the nested rectangles. Their second members approach it too. Continuity there contradicts the fixed output gap.
+A continuous function on a closed bounded rectangle is uniformly continuous. Given a tolerance for output error, one distance works at every point. Page 867 proves this using nested rectangles. Here the distance works at every angle, including the seam at u = 0 and u = 1.
 
 ### Apply the guarantee
 
@@ -328,7 +326,7 @@ Keep such a triangle and repeat. At stage n the retained integral has length at 
 
 ### Where the triangles lead
 
-Let P be the original perimeter and D the longest side. At stage n the perimeter is P/2^n and the longest side is D/2^n. No two points in a triangle are farther apart than its longest side, by convexity and the triangle inequality.
+Let T be the original perimeter and H the longest side. At stage n the perimeter is T/2^n and the longest side is H/2^n. No two points in a triangle are farther apart than its longest side, by convexity and the triangle inequality.
 
 Choose a vertex from each retained triangle. They form a Cauchy sequence, convergent by page 861. Its limit p belongs to every triangle because each is closed. Now use differentiability at just that one point.
 
@@ -340,15 +338,15 @@ Given any positive ε, complex differentiability at p says that for z sufficient
 
 The large expression inside the length is the error after subtracting a constant and a linear term. By page 734, removing those terms leaves every triangle integral unchanged.
 
-Take n large enough to fit the retained triangle into the chosen neighborhood. Every boundary point is within D/2^n of p. The error is at most ε D/2^n along a path of length P/2^n.
+Take n large enough to fit the retained triangle into the chosen neighborhood. Every boundary point is within H/2^n of p. The error is at most ε H/2^n along a path of length T/2^n.
 
 ### The two factors of one half
 
 Multiply these bounds. Compare with the lower bound on page 735.
 
-> B/4^n ≤ ε D P / 4^n.
+> B/4^n ≤ ε H T / 4^n.
 
-The same factor appears on each side. Cancel it. We have B ≤ ε D P for every positive ε. The only possible value of B is zero.
+The same factor appears on each side. Cancel it. We have B ≤ ε H T for every positive ε. The only possible value of B is zero.
 
 This is the triangle form of Goursat’s theorem. The proof never asked whether the derivative changes continuously. The first-order estimate at the limiting point was enough.
 
@@ -438,7 +436,7 @@ Consider the punctured plane, all complex numbers except zero. Define
 
 > F(z) = exp(2πi/z) − 1.
 
-The reciprocal has complex derivative −1/z² away from zero, as the difference quotient shows. The chain rule follows by composing the first-order approximations on page 699. Together with page 709 this makes F holomorphic on the punctured plane.
+The reciprocal has complex derivative −1/z² away from zero, as the difference quotient shows. Apply the complex parameter case of the chain rule on page 709 to the inner function 2πi/z and the exponential. Thus F is holomorphic on the punctured plane.
 
 ### Infinitely many agreements
 
@@ -506,7 +504,7 @@ Each new perimeter and longest side is one third of the old one. Interior edges 
 
 After n subdivisions we have
 
-> B/9^n ≤ ε D P / 9^n.
+> B/9^n ≤ ε H T / 9^n.
 
 The two factors of three balance the nine small triangles. Cancel as before and let ε decrease to zero.
 

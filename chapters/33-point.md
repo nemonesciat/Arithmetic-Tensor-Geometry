@@ -234,7 +234,7 @@ Where does that area go? Ask what the kernel does to a continuous test function.
 
 ### The Dirac delta
 
-The unit point mass at a is called the Dirac delta at a. Write it as δₐ. It assigns mass one to a set containing a and zero to a set missing a. Integration against this mass simply evaluates a function.
+A measure assigns nonnegative mass to measurable sets, adding masses over countably many disjoint pieces. The unit point mass at a is the Dirac delta at a. Write it as δₐ. It assigns mass one to a set containing a and zero to a set missing a. Integration against this mass simply evaluates a function.
 
 > ∫ f(x) dδₐ(x) = f(a).
 
@@ -242,7 +242,7 @@ Here the integral is over the ring. With all the mass at a, only one value enter
 
 > ∫₀¹ f(x) K(N,a − x) dx tends to f(a).
 
-An ordinary bounded height supported at a single point has integral zero. We proved the essential estimate on page 600. Giving that point a larger finite height never changes the answer.
+A height bounded by M at one point and zero elsewhere has absolute integral at most Mw for every enclosing width w. Its integral is zero.
 
 Each finite kernel spreads its mass over a region. The point mass is the limiting rule for taking measurements. That distinction lets us talk precisely about a point made from waves.
 

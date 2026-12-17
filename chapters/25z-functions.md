@@ -184,7 +184,7 @@ Enclose the exceptional point strictly inside an interval of width w. The lower 
 
 ### Two honest repairs
 
-We can restrict ourselves to continuous functions. A nonzero value then forces a whole interval on which the magnitude exceeds half that value in absolute size. Its squared integral is positive, even if the interval has to be one-sided at an endpoint.
+Restrict to continuous functions (page 450). If the value at x has magnitude m > 0, take tolerance m/2. Throughout a small interval about x the magnitude exceeds m/2. The squared integral is positive. At an endpoint a one-sided interval suffices.
 
 Or we can treat functions at distance zero as representatives of the same vector. Their comparisons with every other function agree by Cauchy–Schwarz, applied to the difference. For complex functions apply the real inequality to the individual components.
 

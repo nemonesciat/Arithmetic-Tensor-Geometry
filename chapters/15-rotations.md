@@ -306,7 +306,9 @@ Take z = 2 + 3i. Multiply it by every Gaussian integer m + ni. The coordinate pa
 
 That is exactly the lattice on page 232. An entire lattice has become the set of multiples of a single number.
 
-And 13 itself factors as (2 + 3i)(2 − 3i). Each factor has norm 13. Neither can have an inverse among Gaussian integers, because two nonnegative integer norms could multiply to 1 only if both were 1.
+### Units and cancellation
+
+A unit has an inverse in the grid. Its norm must divide 1, so the units are 1, −1, i and −i. Each has its conjugate as inverse. Nonzero factors have positive norms, so their product cannot vanish. Thus zx = zy with z nonzero forces x = y by factoring z(x − y).
 
 ## Workshop • one arrow, many jobs
 

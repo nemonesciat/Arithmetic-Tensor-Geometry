@@ -180,7 +180,7 @@ Thus R(T(n)) counts the least number of such products in a bilinear algorithm. B
 
 ## Seven products instead of eight
 
-Let the rows of X be (a, b) and (c, d). Let the rows of Y be (e, f) and (g, h). Ordinary multiplication uses eight scalar products. Strassen’s construction uses these seven. [8]
+Let the rows of X be (a, b) and (c, d). Let the rows of Y be (e, f) and (g, h). Ordinary multiplication uses eight scalar products. Strassen’s construction uses these seven. [23] [8]
 
 ![Seven Strassen products, each built from one linear form in X and one in Y.](figures/seven.svg)
 
@@ -236,7 +236,7 @@ In both cases the exponent of this recursive upper bound is log r divided by log
 
 ## Paying for the whole algorithm
 
-Define ω, pronounced omega, using exact arithmetic over the real numbers. Our circuits start with entries and constants. Each gate adds, subtracts or multiplies two earlier values. We allow reuse. We require identities of polynomials, meaning expressions made by adding and multiplying variables and constants. After expanding, the coefficients of matching terms must agree. We exclude division in this discussion.
+Define ω, pronounced omega, over the real numbers. Circuits start with entries and constants. Each gate adds, subtracts or multiplies two earlier values. We allow reuse and require matching polynomial coefficients. The division-free convention gives the usual exponent by a separate theorem. See page 868.
 
 An exponent s is achievable if some constant K lets us multiply at every side N using at most K times N raised to s operations. This is the meaning of a cost of order O(N to the power s). The infimum of achievable exponents is ω.
 
@@ -400,7 +400,7 @@ We never move an entry from the right matrix ahead of one from the left. For exa
 
 ### 4   What can one block prove?
 
-A 24-product recipe would imply ω ≤ log₂(24)/2, about 2.2925. That is compatible with 2.25. A 22-product recipe would give about 2.2297. If the reported lower bound applies, such a recipe cannot exist. The comparison uses exact bilinear products over the same field, with the same rules. Independently of any report, the classical bound of Brockett and Dobkin requires at least 2n² − 1 products at side n. At side four that is 31, so neither recipe exists.
+At side four, 24 products would give an exponent at most log₂(24)/2, about 2.2925. That alone is compatible with 2.25. For 22 products the ceiling is about 2.2297, below the reported value. A separate finite bound rules out both exact bilinear recipes. At side four it requires at least 31 products. See page 868.
 
 ### 5   A reverse conversion
 

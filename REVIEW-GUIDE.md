@@ -1,4 +1,6 @@
-# Reviewing Volume I · draft 0.53
+# Reviewing Volume I · draft 0.55
+
+[Review dispositions for draft 0.55](REVIEW-055.md) record the changes and the choices about pacing. Pages 866–868 supplement the original page range.
 
 Thank you for reading *What Survives Transformation?* The manuscript is an independent educational project, written and illustrated with ChatGPT. It introduces foundations for studying arithmetic tensor geometry. It does not certify the research manuscripts it discusses.
 

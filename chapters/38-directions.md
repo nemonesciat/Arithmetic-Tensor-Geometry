@@ -232,9 +232,11 @@ By page 706 the complex derivative exists everywhere. Reading the first column g
 
 > exp′(z) = exp(z).
 
-### A line through the plane
+### Along a moving point
 
-Fix a complex arrow w and move along the line rw with r real. By the derivative just found, the rate of exp(rw) with respect to r is w exp(rw). For w different from zero this follows by dividing the change by the complex step wΔr and then multiplying by w. The constant path also obeys the formula.
+Let z change with a real or complex parameter by Δz when the parameter changes by h. If Δz/h tends to v and f has complex derivative D at z, write Δf = DΔz + error. For small steps the error is at most ε|Δz|, even if Δz = 0. Since |Δz/h| stays bounded, the error divided by h tends to zero. The rate is Dv.
+
+Along z = rw this gives w exp(rw).
 
 Integrate both real coordinates from zero to one. We obtain
 
@@ -266,9 +268,9 @@ For a tiny step the error contains two factors of its length. Dividing by one of
 
 For a complex label s define the weight at positive t by
 
-> t^(s/2) = exp(s L),      L = (log t)/2.
+> t^(s/2) = exp(s K),      K = (log t)/2.
 
-Here L depends on t. On our upper interval t ≥ 1 it is nonnegative. Write x = Re s. The length of the weight is t^(x/2). Thus the integral
+Here K depends on t. On our upper interval t ≥ 1 it is nonnegative. Write x = Re s. The length of the weight is t^(x/2). Thus the integral
 
 > A(s) = ∫₁∞ R(t) t^(s/2) dt/t
 
@@ -276,23 +278,23 @@ converges absolutely by the real estimate on page 680. We integrate the two real
 
 ### Change the label by h
 
-At a fixed scale the new weight is the old one multiplied by exp(hL). The expected derivative is L times the old weight. Page 710 gives, for 0 < |h| ≤ 1,
+At a fixed scale the new weight is the old one multiplied by exp(hK). The expected derivative is K times the old weight. Page 710 gives, for 0 < |h| ≤ 1,
 
-> |[exp(hL) − 1]/h − L| ≤ |h| L² exp(L)/2.
+> |[exp(hK) − 1]/h − K| ≤ |h| K² exp(K)/2.
 
-Indeed |hL| = |h|L and exp(|h|L) ≤ exp(L). The last exponential is simply √t.
+Indeed |hK| = |h|K and exp(|h|K) ≤ exp(K). The last exponential is simply √t.
 
 We have a bound with a small factor |h|. Can we afford the other factors when we add contributions from every scale above one?
 
 ## One estimate for all directions
 
-For t ≥ 1, log t is the integral of 1/v from one to t. The integrand never exceeds one, so log t ≤ t − 1. In particular 0 ≤ L ≤ t.
+For t ≥ 1, log t is the integral of 1/v from one to t. The integrand never exceeds one, so log t ≤ t − 1. In particular 0 ≤ K ≤ t.
 
-The proposed derivative has integrand R(t) L t^(s/2) with relative width dt/t. Its absolute integral is bounded by A(x + 2), since multiplying by t adds two to the real label. This is finite by page 680.
+The proposed derivative has integrand R(t) K t^(s/2) with relative width dt/t. Its absolute integral is bounded by A(x + 2), since multiplying by t adds two to the real label. This is finite by page 680.
 
 ### Add the errors
 
-Multiply the last estimate on page 711 by R(t) t^(x/2). The remaining factor L² exp(L) is at most t²√t. This raises the real label by five.
+Multiply the last estimate on page 711 by R(t) t^(x/2). The remaining factor K² exp(K) is at most t²√t. This raises the real label by five.
 
 Therefore the distance between the difference quotient of A and the proposed derivative is at most
 
@@ -300,17 +302,17 @@ Therefore the distance between the difference quotient of A and the proposed der
 
 Here x is fixed while h shrinks. The bound tends to zero independently of direction. We have proved
 
-> A′(s) = ∫₁∞ R(t) L t^(s/2) dt/t.
+> A′(s) = ∫₁∞ R(t) K t^(s/2) dt/t.
 
 The upper integral is entire. The same real tail estimate that made the integral exist has absorbed the cost of taking a complex derivative.
 
 ## Assemble an entire function
 
-Define J(s) = A(s) + A(1 − s) for complex s. The derivative of the second term is −A′(1 − s), since the step in its input is −h. Hence J is entire.
+Define S(s) = A(s) + A(1 − s) for complex s. The derivative of the second term is −A′(1 − s), since the step in its input is −h. Hence S is entire.
 
 We can now reuse the formula from page 687 on the whole plane.
 
-> ξ(s) = 1/2 + s(s − 1) J(s) / 2.
+> ξ(s) = 1/2 + s(s − 1) S(s) / 2.
 
 ### Why the product rule still works
 
@@ -322,13 +324,13 @@ where each Δ means the new value minus the old one. Divide by h. Complex differ
 
 This proves the product rule and shows that our formula defines an entire function. It agrees with the real function of Chapter 37. It also gives ξ(0) = ξ(1) = 1/2 directly.
 
-The two terms of J exchange places under s becoming 1 − s. The polynomial factor is unchanged. We conclude for every complex s that
+The two terms of S exchange places under s becoming 1 − s. The polynomial factor is unchanged. We conclude for every complex s that
 
 > ξ(1 − s) = ξ(s).
 
 ## Real values on the middle line
 
-Conjugating the weight exp(sL) changes the sign of its angle and leaves its length unchanged, because L is real. The stack R(t) is real too. Conjugation passes through the integral by reversing the imaginary coordinate of every strip.
+Conjugating the weight exp(sK) changes the sign of its angle and leaves its length unchanged, because K is real. The stack R(t) is real too. Conjugation passes through the integral by reversing the imaginary coordinate of every strip.
 
 Consequently A(conj(s)) = conj(A(s)). All the remaining operations in the formula on page 713 respect conjugation.
 
@@ -386,7 +388,7 @@ For the function on page 705 take y = 2x². What is the quotient? More generally
 
 ### 5   A real value from two turns
 
-For s = 1/2 + iy show that J(s) is twice the real part of A(s). Compute s(s − 1) and express ξ(s) using only real quantities. What sign of the real part of A(s) would be necessary for a zero on this line?
+For s = 1/2 + iy show that S(s) is twice the real part of A(s). Compute s(s − 1) and express ξ(s) using only real quantities. What sign of the real part of A(s) would be necessary for a zero on this line?
 
 ## Solutions • what the arrows require
 
@@ -418,7 +420,7 @@ The general substitution gives c/(1 + c²). Even though all the parabolas have t
 
 ### 5   A real value from two turns
 
-The second term of J is A(conj(s)), the conjugate of the first. Adding the two gives twice the real part of A(s). Direct multiplication gives
+The second term of S is A(conj(s)), the conjugate of the first. Adding the two gives twice the real part of A(s). Direct multiplication gives
 
 > s(s − 1) = −1/4 − y².
 

@@ -11,7 +11,7 @@
 | Aliasing | 313 | Different waves give the same samples. At integer positions, adding one turn per unit to a frequency leaves every sampled arrow unchanged. |
 | Antiderivative | 501 | A function whose derivative is the specified function. On an interval two such functions differ by a constant. |
 | Approximate identity | 614 | A family of kernels whose weighted averages approach the input function under specified conditions. |
-| Associates | 286 | Elements obtained from each other by multiplying by a unit. In the Gaussian integers, nonzero associates differ by quarter turns. |
+| Associates | 259 | Elements obtained from each other by multiplying by a unit. In the Gaussian integers, nonzero associates differ by quarter turns. |
 | Asymptotic rank | 96 | The limiting kth root of the rank of the kth tensor power. This rate need not be the rank of a single copy. |
 | Basis | 198 | Independent vectors that generate every allowed point. A vector space uses scalar coefficients. A lattice basis uses integers. |
 | Birkhoff–James orthogonality | 533 | An arrow x has this relation to w if moving any real distance along w never reduces the norm of x. |
@@ -131,7 +131,7 @@
 | Transpose | 63 | Interchange rows and columns. In the real case this lets us form a Gram matrix from a matrix of column vectors. |
 | Trivial zeros | 783 | The zeros of zeta at the negative even integers. |
 | Uniform convergence | 591 | For any error tolerance, one cutoff works at every point in the domain for all later approximations. |
-| Unit | 286 | An element with a multiplicative inverse in the same ring. The Gaussian units are 1, −1, i and −i. |
+| Unit | 247 | An element with a multiplicative inverse in the same ring. The Gaussian units are 1, −1, i and −i. |
 | Unitary matrix | 404 | A square complex matrix whose conjugate transpose is its inverse. It preserves inner products and lengths. |
 
 ## Notation
