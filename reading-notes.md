@@ -214,9 +214,11 @@ The next page identifies manuscripts by edition. A statement of what a manuscrip
 
 ## Research editions and scope
 
-[4] OpenAI, Arithmetic tensor geometry, 11 December 2026. The opening definitions and planar two-error statement are the source of the preview on pages 58–59. The earlier exact three-site bound has its own proof.
+[4] OpenAI, Arithmetic tensor geometry, 11 December 2026. The opening definitions and planar two-error statement are the source of the preview on pages 58–59. The earlier exact three-site bound has its own proof. The half-perimeter cost itself comes from [C].
 
 [9] OpenAI, The matrix multiplication exponent is nine fourths, 24 November 2026. The reported value is an external input on pages 104–105 and in the comparison on page 109. Page 103 proves the connection with asymptotic rank without that value.
+
+[C] OpenAI, Euclidean geometry in the asymptotic spectrum of tensors, 24 November 2026. A bit shared among several sites costs the mean width of their convex hull. For a triangle this is half its perimeter.
 
 [13] OpenAI, Schanuel’s conjecture, 11 December 2026. Page 155 proves a conditional implication for π − e. Our constructed pair on page 152 uses a separate elementary argument.
 
