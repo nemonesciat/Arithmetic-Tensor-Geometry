@@ -16,7 +16,7 @@ Meanwhile the largest unwanted score of the complete device has fallen from 1/10
 
 How small can the error become? How large must the pieces become to achieve it? The dark lamp lets us see the second question even where the error itself is always zero.
 
-We shall work with real lists and ordinary Euclidean length. Every construction in the chapter will also admit rational choices.
+We use real lists and Euclidean length to study limits. The exact rank of our example is the same over the rationals and the reals. Every construction admits rational choices.
 
 ## Eight readings at once
 

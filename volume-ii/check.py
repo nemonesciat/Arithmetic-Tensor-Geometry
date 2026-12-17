@@ -601,17 +601,43 @@ for e,f,g,h in tuples17(range(-2,3),repeat=4):
     assert v==[e+h,e,f-h,0,0,0,-g-h]
     assert (v[0]+v[6],v[2],v[1],v[0]-v[1]+v[2])==(e-g,f-h,e,f)
 print('Chapter 22 block determinants, modular images and active products verified.')
+# Chapter 23: compare the actual routed products, minor expansion and dial polynomial.
+from dial import read23,out23,groups23
+from math import prod
+minor23={}
+for subset in combinations(range(7),4):
+    minor23[subset]=det22([out23[i] for i in subset])*det22([read23[i] for i in subset])
+weights23=[2,1,1,1,1,-1,-1]
+assert {''.join(str(i+1) for i in S):v*prod(weights23[i] for i in S)
+        for S,v in minor23.items() if v}=={s:k for k,L in groups23.items() for s in L}
+for a,b,c,d in tuples17(range(-2,3),repeat=4):
+    m=[a+d,c+d,a,d,a+b,c-a,b-d]
+    assert sum(v*prod(m[i] for i in S) for S,v in minor23.items())==(a*d-b*c)**2
+    for j in range(4):
+        e,g,f,h=[int(k==j) for k in range(4)]
+        assert rows17(a,b,c,d,e,f,g,h)==[m[i]*read23[i][j] for i in range(7)]
+for t,u in tuples17((0,F20(1,2),F20(3,4),1,2,4),repeat=2):
+    m=[2*t,1,1,1,1,-1,-u]
+    B=[[sum(out23[i][r]*m[i]*read23[i][j] for i in range(7)) for j in range(4)] for r in range(4)]
+    assert det22(B)==2*t*u+2*t-2*u-1
+    if u==1:
+        assert all(B[r][j]==int(r==j)+2*(t-1)*int(r in (0,3) and j in (0,3))
+                   for r,j in tuples17(range(4),repeat=2))
+for p,roots in [(2,[]),(3,[0]),(5,[2]),(7,[6]),(13,[4])]:
+    assert [t for t in range(p) if (4*t-3)%p==0]==roots
+print('Chapter 23: all 35 groups, 625 left inputs, two dials and five primes verified.')
 src=''.join(p.read_text('utf8') for p in sorted((root/'chapters').glob('*.md')))
 figs=set(re.findall(r'\]\(figures/([^)]+)\)',src))
-assert len(figs)==295 and figs=={p.name for p in (root/'chapters/figures').glob('*.svg')}
+assert len(figs)==308 and figs=={p.name for p in (root/'chapters/figures').glob('*.svg')}
 for name in figs:assert ET.parse(root/'chapters/figures'/name).getroot().tag.endswith('svg')
 r=PdfReader(root/'Volume-II.pdf')
-assert len(r.pages)==456
+assert len(r.pages)==476
 idx={p.indirect_reference.idnum:n for n,p in enumerate(r.pages,1)}
 internal=external=0
 for n,page in enumerate(r.pages,1):
     assert (page.mediabox.width,page.mediabox.height)==(500,780),n
     text=page.extract_text()
+    if n in {387,403,420,438,456,476}:assert "Notes and sources" in text,n
     assert not re.search(r'\^|\\n|\ufffd|\x00',text),(n,text)
     if 4<=n<14:assert '-adic' not in text.lower()
     if n>=4:assert src.split('\n## ')[n-3].splitlines()[0] in text
@@ -630,17 +656,17 @@ for n,page in enumerate(r.pages,1):
         assert min(a[2],b[2])<=max(a[0],b[0]) or min(a[3],b[3])<=max(a[1],b[1]),(n,a,b)
     if n==1:
         assert dest==[4,229,350,2,2,3]
-        assert all(t in text for t in ('PARTS','CHAPTERS','PAGE','Chapters 1\u201310','Chapters 11\u201322'))
+        assert all(t in text for t in ('PARTS','CHAPTERS','PAGE','Chapters 1\u201310','Chapters 11\u201323'))
         assert 'Contents by chapter' in text
     if n<=3:assert 'Begin' not in text
     if n==2:assert {1,3,4,7,14,20,25,29,33,37,41,44,53,56,61,66,74,77,82,88,97,99,104,110,118,120,129,134,143,148,155,160,166,172,178,183,186,195,198,200,205,212,214,222,224}==set(dest)
-    if n==3:assert {1,2,229,241,246,251,263,267,272,276,290,295,308,310,315,324,325,330,335,344,345,350,354,362,368,373,379,383,388,392,397,399,404,409,414,416,421,426,431,434,439,442,449,452}==set(dest),dest
+    if n==3:assert {1,2,229,241,246,251,263,267,272,276,290,295,308,310,315,324,325,330,335,344,345,350,354,368,373,379,383,388,397,399,404,414,416,421,431,434,439,442,449,452,457,464,470,472}==set(dest),dest
     if n==19:assert 60 not in dest
     if n>=4:
         workshop,notes=next((w,a) for first,w,a in reversed([
             (4,20,24),(25,37,60),(41,56,60),(61,77,81),(82,99,103),
             (104,129,133),(134,155,159),(160,178,182),(183,200,204),(205,224,228),
-            (229,246,250),(251,267,271),(272,290,294),(295,310,314),(315,325,329),(330,325,334),(335,345,349),(350,368,372),(373,383,387),(388,399,403),(404,416,420),(421,434,438),(439,452,456)]) if first<=n)
+            (229,246,250),(251,267,271),(272,290,294),(295,310,314),(315,325,329),(330,325,334),(335,345,349),(350,368,372),(373,383,387),(388,399,403),(404,416,420),(421,434,438),(439,452,456),(457,472,476)]) if first<=n)
         assert {1,2 if n<229 else 3,workshop,notes}<=set(dest),(n,dest)
-assert external==38
+assert external==43
 print('Passed',4*len(vals)**2,'rational pair tests and all chapter checks.',internal,'internal links and',external,'source links.')

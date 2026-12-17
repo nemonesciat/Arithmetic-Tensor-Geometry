@@ -234,7 +234,7 @@ Where does that area go? Ask what the kernel does to a continuous test function.
 
 ### The Dirac delta
 
-A measure assigns nonnegative mass to measurable sets, adding masses over countably many disjoint pieces. The unit point mass at a is the Dirac delta at a. Write it as δₐ. It assigns mass one to a set containing a and zero to a set missing a. Integration against this mass simply evaluates a function.
+The sets we agree to weigh are called measurable. We include the whole ring and allow complements and countable unions. A measure assigns nonnegative masses that add over countably many disjoint pieces. The Dirac delta δₐ is a point mass. Every subset has mass one if it contains a and zero otherwise.
 
 > ∫ f(x) dδₐ(x) = f(a).
 

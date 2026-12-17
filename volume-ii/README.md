@@ -1,6 +1,6 @@
 # What Survives Transformation? · Volume II
 
-*The Arithmetic of Tensors* · Reader draft 0.22
+*The Arithmetic of Tensors* · Reader draft 0.23a
 
 [Read Volume II](Volume-II.pdf)
 
@@ -31,8 +31,9 @@ This edition uses the same 500 × 780 point portrait pages as Volume I. For one 
 | [The price of cancellation](chapters/20-price.md) | 404 | 416 | 418 |
 | [One account for all places](chapters/21-height.md) | 421 | 434 | 436 |
 | [The same map twice](chapters/22-columns.md) | 439 | 452 | 454 |
+| [Inside the determinant](chapters/23-dial.md) | 457 | 472 | 474 |
 
-The contents for Parts I, II and III are together on pages 2 and 3. The PDF outline lists every page. Notes and sources appear on pages 24, 60, 81, 103, 133, 159, 182, 204, 228, 250, 271, 294, 314, 329, 334, 349, 372, 387, 403, 420, 438 and 456.
+The contents for Parts I, II and III are together on pages 2 and 3. The PDF outline lists every page. Notes and sources appear on pages 24, 60, 81, 103, 133, 159, 182, 204, 228, 250, 271, 294, 314, 329, 334, 349, 372, 387, 403, 420, 438, 456 and 476.
 
 The [annotated research bibliography](research-bibliography.md) follows selected examples beyond the course. Its first entry takes Chapter 7's triangular lattice into a disk-covering problem. The second and third work through two examples from the arithmetic tensor geometry papers. The fourth lists the papers that develop the theory.
 

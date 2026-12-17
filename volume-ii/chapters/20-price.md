@@ -2,7 +2,7 @@
 
 ## The cost of a dark lamp
 
-At the address 000 our three switches should give zero. One product contributes 1/8. The other contributes -1/8. Connect them and the lamp goes dark.
+Here P(t) and Q(t) name whole tables. In Chapter 17, P and Q named individual output entries. At address 000 our three switches should give zero. One product contributes 1/8. The other contributes -1/8. Connect them and the lamp goes dark.
 
 Under the ordinary absolute value each contribution is small. Under the 2-adic absolute value each has size 8.
 
@@ -293,3 +293,7 @@ This last reading is easy to miss if we decide in advance to watch only the ordi
 For a single nonzero rational number the product formula accounts for every place. A tensor has many entries. The entry with the largest reading at one place may be quite different from the entry with the largest reading at another.
 
 Can we still keep one account for all the places when the object we are pricing is a whole product table?
+
+### Notes and sources
+
+[23] V. de Silva and Lim, Propositions 4.6 and 4.9. Compare the growth of the real components in Chapter 13 with the powers of a prime needed to clear denominators here.

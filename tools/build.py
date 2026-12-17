@@ -3125,7 +3125,7 @@ def new_page(k):
 c.translate(-SIDE, EXTRA)
 bg(ink)
 c.translate(0,-EXTRA/2)
-txt(46,43,'VOLUME I     /     INDEPENDENT STUDY EDITION     /     DRAFT     0.55','H',11,mint)
+txt(46,43,'VOLUME I     /     INDEPENDENT STUDY EDITION     /     DRAFT     0.55a','H',11,mint)
 txt(43,103,'What Survives','B',43,cream)
 txt(43,155,'Transformation?','B',43,cream)
 txt(46,191,'A First Course in Arithmetic Tensor Geometry','H',18,gold)

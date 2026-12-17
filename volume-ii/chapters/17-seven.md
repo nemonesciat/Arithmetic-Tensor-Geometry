@@ -220,7 +220,7 @@ The first answer has never depended on c or d. It remains ae + bg, with a,b,e,g 
 
 > r - 5 ≥ 2          hence          r ≥ 7.
 
-Together with page 354 this proves that the exact bilinear rank is seven. The last surviving task was just the cost of a single dot product.
+Together with page 354 this proves that the exact bilinear rank is seven over any field, including the field with two elements. The last surviving task was just the cost of a single dot product.
 
 ## Audit the proof
 

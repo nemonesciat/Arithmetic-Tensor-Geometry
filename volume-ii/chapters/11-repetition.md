@@ -174,7 +174,7 @@ The lower estimate came from one choice of measuring arrows. It can be weak and 
 
 ## Four blocks and a remainder
 
-In Volume I we filled an order of 23 with four blocks of five and three leftovers. Let us use precisely that order again.
+We can group 23 tensor factors just as in Volume I. Four blocks of five leave three factors to handle together.
 
 ![Twenty-three positions grouped into four blocks of five and a last group of three.](figures/repeat11.svg)
 
@@ -372,4 +372,4 @@ These were the two tests at the beginning of this volume. We can now ask how the
 
 [19] Functional Analysis, Princeton University MAT520 lecture notes, Lemma 6.24. Compare the additive version of Fekete's lemma there with the direct proof for lengths on page 241. Taking logarithms turns our products into sums.
 
-[20] OpenAI, Arithmetic tensor geometry, December 2026 preprint, introduction. The shared-index problem motivates the next question. This chapter proves statements about lattice minima. It does not derive the paper's lower bound for reproducing a prescribed tensor.
+[3] OpenAI, Arithmetic tensor geometry, 11 December 2026 edition, introduction. The shared-index problem motivates the next question. This chapter proves statements about lattice minima. It does not derive the paper's lower bound for reproducing a prescribed tensor.

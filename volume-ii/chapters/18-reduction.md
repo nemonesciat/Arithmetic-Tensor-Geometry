@@ -260,9 +260,9 @@ Expand the right side. Two intermediate tables cancel. This identity holds befor
 
 Suppose all lists are p-integral and each replacement agrees with the original modulo p. Divide the identity by p. Each of the three differences absorbs the divisor in its own position. The quotient therefore reduces to a sum of at most three pure products.
 
-### Looking back
+### Notes and sources
 
-Page 376 repaired a single product by moving scalar factors. Page 379 showed why that repair cannot always be made separately in a sum. Here the intermediate tables let us divide the difference without dividing either original product alone.
+[1] J.-H. Evertse, p-adic numbers, §1. Compare the test for p-integrality with page 376. Page 379 shows why a sum can pass while its terms fail.
 
 The next difficulty is easy to state. We may know that two whole tables agree modulo a power of p without knowing that their lists agree. How much of the agreement can we recover from a single well-chosen entry?
 

@@ -54,7 +54,7 @@ This argument imports the ordinary rotations. They already know what a circle is
 
 ### Start instead with a law of addition
 
-Demand the parallelogram identity from Volume I.
+The parallelogram identity from Volume I equates the sum of the squared diagonal lengths with the sum of the four squared side lengths.
 
 > ‖x + y‖² + ‖x - y‖² = 2‖x‖² + 2‖y‖².
 

@@ -82,7 +82,7 @@ For the rest of this chapter we shall record the two heights separately and mult
 
 Let X and Y be any two pure rational products on three switches. We want X + Y to resemble the three single lamps W.
 
-First require the ordinary absolute value of every error to be at most E, where E is positive and at most 1/16. Next choose a whole number N greater than 1. Require every error to be divisible by N in the following sense.
+Earlier we bounded the Frobenius norm of the whole error. Here E bounds the ordinary absolute value of each entry separately, with 0 < E ≤ 1/16. Next choose a whole number N greater than 1. Require every error to be divisible by N in the following sense.
 
 ![Seventy-two specifies three digits at two and two digits at three.](figures/tests21.svg)
 
@@ -299,3 +299,7 @@ In two-by-two matrix multiplication, one input has four entries. Freeze that inp
 What does that determinant see? Start with a matrix that sends two different vectors to the same place. Ask what it does to each of the two columns of its partner.
 
 There is a reason to expect the same loss twice.
+
+### Notes and sources
+
+[7] Z. Gao, An Introduction to Diophantine Geometry, §1.2. Compare the projective height in Chapter 5. Here the entries form a single coordinate list, even when different entries attain the local maxima.

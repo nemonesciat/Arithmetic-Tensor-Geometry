@@ -190,7 +190,7 @@ Chapter 17 requires at least seven. Hence r is at least six.
 
 Five products cannot work under this hypothesis. Six would leave exactly enough room in the count. To rule out six by this route, we would need to know more than the number of products.
 
-We do know something more. The three terms on page 394 share lists in a very particular arrangement. Counting them has thrown that information away.
+Counting loses the shared lists on page 394. We leave unanswered in this book whether six rational products can have a 2-integral sum that gives correct multiplication modulo 2.
 
 ## Workshop    /    Reading a box
 
@@ -276,11 +276,11 @@ Over the reals this is the velocity at t = 0. Over the field with p elements we 
 
 ### A distinction worth keeping
 
-The integers modulo 4 and the dual numbers over the field with two elements both have four elements. In the first system the number 2 is nonzero and its square vanishes. In the second the new symbol is nonzero and its square vanishes.
+Modulo 4, the nonzero element 2 squares to zero. In the dual numbers over the field with two elements the new symbol does the same. Yet 1 + 1 is nonzero in the first system and zero in the second.
 
-Yet adding 1 to itself gives 2 in the first system and zero in the second. These arithmetic systems are different. The product expansion explains why the same first-order formula appears in both.
+### Notes and sources
 
-### Back to the three lamps
+See Volume I, Chapter 28, for dual numbers. The product rule explains the shared first-order term. The count on page 398 assumes that all products outside the pair are 2-integral.
 
 The switch example has a special freedom. In place of 2 we may put a real fraction close to zero or a high power of a prime. Each choice makes the unwanted lamps faint under its own ruler.
 

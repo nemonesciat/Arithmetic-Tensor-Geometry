@@ -60,7 +60,7 @@ Repeat for each matching pair. Write 11 for (1,1), 22 for (2,2), and so on. Arra
 
 The columns are independent. If a weighted sum of them is zero, its first entry tells us the first weight is zero. Each remaining entry gives the same verdict for its own weight.
 
-We could have lined up all 25 pairs as columns. This is the flattening we met in Volume I. The five chosen here already span the entire five-dimensional space of possible response lists.
+Give each of the 25 pairs its own column. Turning two indices into one column label is the flattening from Volume I. The five chosen here already span the entire five-dimensional space of possible response lists.
 
 What does the same test read from a single component?
 

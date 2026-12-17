@@ -2,7 +2,7 @@
 
 ## Two different ways to disappear
 
-Put the column (1, 1) into a machine. It returns (6, 3). Put in (3, 0). It returns (6, 3) again.
+X and Y are matrices again. Before measuring a product at each prime, let us see which directions multiplication can erase. Put the column (1, 1) into a machine. It returns (6, 3). Put in (3, 0). It returns (6, 3) again.
 
 Inside sits a matrix X with rows (2, 4) and (1, 2). Its rule is
 
@@ -307,3 +307,7 @@ The determinant of a four-by-four board might seem able to produce four powers o
 Those two columns are proportional. A determinant with both of them vanishes.
 
 The next step is to see how much of an entire recipe can be recovered by varying its products one at a time.
+
+### Notes and sources
+
+[27] V. Strassen, Gaussian Elimination Is Not Optimal. The seven products on page 354 supply our example. The squared determinant follows from the two columns alone.
