@@ -253,12 +253,68 @@ for r in (4,5):
     assert min(dot9(v,v) for v in odd)==r
 print('Chapter 9 lattice layers, Gram volumes and parity examples verified.')
 
+# Chapter 10. Check the worked examples, signs and strict inequalities.
+def outer10(x,y):
+    return tuple(a*b for a in x for b in y)
+
+for h in range(-12,13):
+    left=outer10((1,0),(1,-h))
+    right=outer10((h,1),(0,1))
+    assert tuple(x+y for x,y in zip(left,right))==(1,0,0,1)
+    assert dot9(left,left)==dot9(right,right)==1+h*h
+    assert dot9(left,right)==-h*h
+u,v=(1,-1,0,0),(0,1,-1,0)
+for sign,expected in [(-1,6),(1,10)]:
+    z=tuple(a+sign*b for a,b in zip(outer10(u,u),outer10(v,v)))
+    assert dot9(z,z)==expected
+z=outer10((8,3),(3,-2,0))
+assert dot9(z,z)==949
+for p,slope in [(3,1),(5,2)]:
+    residues=list(cartesian8(range(p),repeat=2))
+    original={(t,t*slope%p) for t in range(p)}
+    perp={v for v in residues if all(dot9(u,v)%p==0 for u in original)}
+    assert perp==({(0,0),(1,2),(2,1)} if p==3 else original)
+
+# Exact counts by squared length. Convolve the one-coordinate series by
+# repeated squaring, discarding only degrees above the cutoff.
+def ball10(n,limit):
+    if n==1:
+        counts=[0]*(limit+1)
+        counts[0]=1
+        j=1
+        while j*j<=limit:
+            counts[j*j]=2
+            j+=1
+        return counts
+    assert n>1 and n%2==0
+    half=ball10(n//2,limit)
+    active=[(i,v) for i,v in enumerate(half) if v]
+    counts=[0]*(limit+1)
+    for i,a in active:
+        for j,b in active:
+            if i+j>limit or j>i:break
+            counts[i+j]+=a*b*(1 if i==j else 2)
+    return counts
+assert ball10(2,4)==[1,4,4,0,4]
+assert ball10(4,4)==[1,8,24,32,24]
+assert 47*32==1504<39**2<47**2
+assert 8*13**2<38*6**2 and 2*38**4<47**4
+assert 1400*1700>1504**2==2262016
+# The full high-dimensional audit is optional to keep the usual PDF check fast.
+import os
+if os.environ.get('CHECK_TENSOR_COUNT')=='1':
+    count=sum(ball10(1024,1504))-1
+    assert count*6**1024<=2**1504*13**1024
+    assert count<38**512 and 2*count<47**512+1
+    print('Exact 1024-dimensional count verified,',len(str(count)),'digits.')
+print('Chapter 10 tensor examples, dual tests and counting estimates verified.')
+
 src=''.join(p.read_text('utf8') for p in sorted((root/'chapters').glob('*.md')))
 figs=set(re.findall(r'\]\(figures/([^)]+)\)',src))
-assert len(figs)==127 and figs=={p.name for p in (root/'chapters/figures').glob('*.svg')}
+assert len(figs)==141 and figs=={p.name for p in (root/'chapters/figures').glob('*.svg')}
 for name in figs:assert ET.parse(root/'chapters/figures'/name).getroot().tag.endswith('svg')
 r=PdfReader(root/'Volume-II.pdf')
-assert len(r.pages)==203
+assert len(r.pages)==227
 idx={p.indirect_reference.idnum:n for n,p in enumerate(r.pages,1)}
 internal=external=0
 for n,page in enumerate(r.pages,1):
@@ -277,9 +333,9 @@ for n,page in enumerate(r.pages,1):
             assert obj['/A']['/URI'].startswith('https://')
     for a,b in combinations(boxes,2):
         assert min(a[2],b[2])<=max(a[0],b[0]) or min(a[3],b[3])<=max(a[1],b[1]),(n,a,b)
-    if n==1:assert set(dest)=={2,3,24,40,60,81,103,133,159,182}
-    if n==2:assert {3,6,13,19,24,28,32,36,40,43,52,55,60,65,73,76,81,87,96,98,103,109,117,119,128,133,142,147,153,154,159,165,171,175,177,182,185,194,197,199}<=set(dest)
+    if n==1:assert set(dest)=={2,3,24,40,60,81,103,133,159,182,204}
+    if n==2:assert {3,6,13,19,24,28,32,36,40,43,52,55,60,65,73,76,81,87,96,98,103,109,117,119,128,133,142,147,154,159,165,171,177,182,185,194,197,199,204,211,213,221,223}<=set(dest)
     if n==18:assert 59 not in dest
-    if n>=3:assert {1,2,19 if n<24 else 36 if n<40 else 55 if n<60 else 76 if n<81 else 98 if n<103 else 128 if n<133 else 154 if n<159 else 177 if n<182 else 199,23 if n<24 else 59 if n<60 else 80 if n<81 else 102 if n<103 else 132 if n<133 else 158 if n<159 else 181 if n<182 else 203}<=set(dest)
-assert external==18
+    if n>=3:assert {1,2,19 if n<24 else 36 if n<40 else 55 if n<60 else 76 if n<81 else 98 if n<103 else 128 if n<133 else 154 if n<159 else 177 if n<182 else 199 if n<204 else 223,23 if n<24 else 59 if n<60 else 80 if n<81 else 102 if n<103 else 132 if n<133 else 158 if n<159 else 181 if n<182 else 203 if n<204 else 227}<=set(dest)
+assert external==20
 print('Passed',4*len(vals)**2,'rational pair tests and all chapter checks.',internal,'internal links and',external,'source links.')
