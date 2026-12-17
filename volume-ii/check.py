@@ -539,12 +539,43 @@ for r,s in ((3,6),(4,-4),(2,0),(F20(4,17),F20(-4,17))):
         a,b,c,d=readings
         assert (b-z*a)*(d-z*c)-(c-z*b)**2==-(z-r)*(z-s)
 print('Chapter 20 root bounds, clearing costs and board determinants verified.')
+# Chapter 21. Recover heights from primitive integer coordinates.
+from math import lcm
+def height21(xs):
+    den=lcm(*(v.denominator for v in xs))
+    ints=[abs(int(den*v)) for v in xs]
+    return max(ints)//gcd(*ints)
+def pieces21(r,s):
+    return [[F20(t**sum(j),gap) for j in tuples17(range(2),repeat=3)]
+            for t,gap in [(r,r-s),(s,s-r)]]
+def test21(r,s,N,E):
+    X,Y=pieces21(r,s)
+    total=[a+b for a,b in zip(X,Y)]
+    errors=[v-int(sum(j)==1) for v,j in zip(total,tuples17(range(2),repeat=3))]
+    assert max(map(abs,errors))<=E and all(divisible20(v,N) for v in errors)
+    assert height21(X)*height21(Y)>=(N/(4*E))**3
+    return height21(X),height21(Y),height21(total)
+for a,b,N,E in [(4,17,16,F20(1,16)),(4,101,16,F20(1,16)),(12,61,72,F20(1,25))]:
+    assert test21(F20(a,b),F20(-a,b),N,E)==(b**3,b**3,b*b)
+assert test21(F20(16,257),0,16,F20(1,16))[:2]==(16974593,1)
+for n in range(4,65):
+    t=F20(n,n*n+1)
+    u=F20(n*n,n**4+1)
+    assert test21(t,-t,n*n,F20(1,n*n))[:2]==((n*n+1)**3,)*2
+    assert test21(u,0,n*n,F20(1,n*n))[:2]==((n**4+1)**3,1)
+for signs in tuples17((-1,1),repeat=8):
+    a,b,c,d,e,f,g,h=[t+F20(s,16) for t,s in zip((0,1,1,0,1,0,0,0),signs)]
+    det=a*d-b*c
+    assert abs(det)>=F20(7,8)
+    assert abs((e*h-f*g)/det)<=F20(2,16)
+    assert abs((-e*d-a*h+f*c+b*g)/det)<=F20(4,16)
+print('Chapter 21 primitive heights, joint accuracy tests and coefficient estimates verified.')
 src=''.join(p.read_text('utf8') for p in sorted((root/'chapters').glob('*.md')))
 figs=set(re.findall(r'\]\(figures/([^)]+)\)',src))
-assert len(figs)==269 and figs=={p.name for p in (root/'chapters/figures').glob('*.svg')}
+assert len(figs)==282 and figs=={p.name for p in (root/'chapters/figures').glob('*.svg')}
 for name in figs:assert ET.parse(root/'chapters/figures'/name).getroot().tag.endswith('svg')
 r=PdfReader(root/'Volume-II.pdf')
-assert len(r.pages)==420
+assert len(r.pages)==438
 idx={p.indirect_reference.idnum:n for n,p in enumerate(r.pages,1)}
 internal=external=0
 for n,page in enumerate(r.pages,1):
@@ -568,17 +599,17 @@ for n,page in enumerate(r.pages,1):
         assert min(a[2],b[2])<=max(a[0],b[0]) or min(a[3],b[3])<=max(a[1],b[1]),(n,a,b)
     if n==1:
         assert dest==[4,229,350,2,2,3]
-        assert all(t in text for t in ('PARTS','CHAPTERS','PAGE','Chapters 1\u201310','Chapters 11\u201320'))
+        assert all(t in text for t in ('PARTS','CHAPTERS','PAGE','Chapters 1\u201310','Chapters 11\u201321'))
         assert 'Contents by chapter' in text
     if n<=3:assert 'Begin' not in text
     if n==2:assert {1,3,4,7,14,20,25,29,33,37,41,44,53,56,61,66,74,77,82,88,97,99,104,110,118,120,129,134,143,148,155,160,166,172,178,183,186,195,198,200,205,212,214,222,224}==set(dest)
-    if n==3:assert {1,2,229,238,241,246,251,254,263,267,272,276,287,290,295,297,308,310,315,316,324,325,330,335,338,344,345,350,354,362,368,373,376,379,383,388,392,397,399,404,409,414,416}==set(dest),dest
+    if n==3:assert {1,2,229,238,241,246,251,254,263,267,272,276,287,290,295,308,310,315,324,325,330,335,344,345,350,354,362,368,373,376,379,383,388,392,397,399,404,409,414,416,421,426,431,434}==set(dest),dest
     if n==19:assert 60 not in dest
     if n>=4:
         workshop,notes=next((w,a) for first,w,a in reversed([
             (4,20,24),(25,37,60),(41,56,60),(61,77,81),(82,99,103),
             (104,129,133),(134,155,159),(160,178,182),(183,200,204),(205,224,228),
-            (229,246,250),(251,267,271),(272,290,294),(295,310,314),(315,325,329),(330,325,334),(335,345,349),(350,368,372),(373,383,387),(388,399,403),(404,416,420)]) if first<=n)
+            (229,246,250),(251,267,271),(272,290,294),(295,310,314),(315,325,329),(330,325,334),(335,345,349),(350,368,372),(373,383,387),(388,399,403),(404,416,420),(421,434,438)]) if first<=n)
         assert {1,2 if n<229 else 3,workshop,notes}<=set(dest),(n,dest)
 assert external==36
 print('Passed',4*len(vals)**2,'rational pair tests and all chapter checks.',internal,'internal links and',external,'source links.')
