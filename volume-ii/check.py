@@ -450,12 +450,37 @@ for n in range(1,8):
 assert 4**2-3**2==7>16//4
 print('Split costs, binary boards, norm products and repeated errors through seven rounds verified.')
 
+# Chapter 17. Use all basis inputs to test each of the 64 coefficients.
+from itertools import product as tuples17
+from seven import products17
+def rows17(a,b,c,d,e,f,g,h):
+    return [(a+d)*(e+h),(c+d)*e,a*(f-h),d*(g-e),(a+b)*h,(c-a)*(e+f),(b-d)*(g+h)]
+for i,j in tuples17(range(4),repeat=2):
+    x=[int(t==i) for t in range(4)]
+    y=[int(t==j) for t in range(4)]
+    z=dict.fromkeys('PQRS',0)
+    for (_,_,destinations),v in zip(products17,rows17(*x,*y)):
+        for dest in destinations.split(', '):
+            z[dest[-1]]+=-v if dest.startswith('-') else v
+    assert list(z.values())==[int(i%2==j//2 and k==2*(i//2)+j%2) for k in range(4)]
+for a,b,e,g in tuples17(range(-2,3),repeat=4):
+    assert rows17(a,b,0,0,e,-e,g,0)==[a*e,0,-a*e,0,0,0,b*g]
+    for L,M,N in [(0,0,1),(3,-2,4),(-1,4,0)]:
+        c,d,f,h=1,-2,g,-e
+        P,Q,R,S=a*e+b*g,a*f+b*h,c*e+d*g,c*f+d*h
+        assert a*(e+L*f)+b*(g+L*h)-L*Q==P
+        assert c*(e+L*f)+d*(g+L*h)-M*Q-L*(S-N*Q)==R-(M-L*N)*Q
+for n in range(2,6):
+    probes=[{((i,k),(k,j)) for i,j in tuples17(range(n),repeat=2)} for k in range(n)]
+    assert len(set.union(*probes))==n**3
+print('Chapter 17 basis tests, signed outputs, substitutions and disjoint probes verified.')
+
 src=''.join(p.read_text('utf8') for p in sorted((root/'chapters').glob('*.md')))
 figs=set(re.findall(r'\]\(figures/([^)]+)\)',src))
-assert len(figs)==224 and figs=={p.name for p in (root/'chapters/figures').glob('*.svg')}
+assert len(figs)==238 and figs=={p.name for p in (root/'chapters/figures').glob('*.svg')}
 for name in figs:assert ET.parse(root/'chapters/figures'/name).getroot().tag.endswith('svg')
 r=PdfReader(root/'Volume-II.pdf')
-assert len(r.pages)==349
+assert len(r.pages)==372
 idx={p.indirect_reference.idnum:n for n,p in enumerate(r.pages,1)}
 internal=external=0
 for n,page in enumerate(r.pages,1):
@@ -478,18 +503,18 @@ for n,page in enumerate(r.pages,1):
     for a,b in combinations(boxes,2):
         assert min(a[2],b[2])<=max(a[0],b[0]) or min(a[3],b[3])<=max(a[1],b[1]),(n,a,b)
     if n==1:
-        assert dest==[4,229,2,2,3]
-        assert all(t in text for t in ('PARTS','CHAPTERS','PAGE','Chapters 1\u201310','Chapters 11\u201316'))
+        assert dest==[4,229,350,2,2,3]
+        assert all(t in text for t in ('PARTS','CHAPTERS','PAGE','Chapters 1\u201310','Chapters 11\u201317'))
         assert 'Contents by chapter' in text
     if n<=3:assert 'Begin' not in text
     if n==2:assert {1,3,4,7,14,20,25,29,33,37,41,44,53,56,61,66,74,77,82,88,97,99,104,110,118,120,129,134,143,148,155,160,166,172,178,183,186,195,198,200,205,212,214,222,224}==set(dest)
-    if n==3:assert {1,2,229,232,238,241,246,248,251,254,257,263,267,269,272,276,280,287,290,292,295,297,301,308,310,312,315,316,319,324,325,327,330,335,338,341,344,345,347}==set(dest),dest
+    if n==3:assert {1,2,229,232,238,241,246,251,254,257,263,267,272,276,280,287,290,295,297,301,308,310,315,316,319,324,325,330,335,338,341,344,345,350,354,358,362,367,368}==set(dest),dest
     if n==19:assert 60 not in dest
     if n>=4:
         workshop,notes=next((w,a) for first,w,a in reversed([
             (4,20,24),(25,37,60),(41,56,60),(61,77,81),(82,99,103),
             (104,129,133),(134,155,159),(160,178,182),(183,200,204),(205,224,228),
-            (229,246,250),(251,267,271),(272,290,294),(295,310,314),(315,325,329),(330,325,334),(335,345,349)]) if first<=n)
+            (229,246,250),(251,267,271),(272,290,294),(295,310,314),(315,325,329),(330,325,334),(335,345,349),(350,368,372)]) if first<=n)
         assert {1,2 if n<229 else 3,workshop,notes}<=set(dest),(n,dest)
-assert external==33
+assert external==36
 print('Passed',4*len(vals)**2,'rational pair tests and all chapter checks.',internal,'internal links and',external,'source links.')

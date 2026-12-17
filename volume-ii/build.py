@@ -1,6 +1,7 @@
 """Build Volume II from its chapter source with the Volume I type and color palette."""
 from pathlib import Path
 import re, math
+from seven import seven_sizes, draw_seven
 from split import split_sizes, draw_split
 from error_cost import error_sizes, draw_error
 from approximation import approx_sizes, draw_approx
@@ -60,7 +61,7 @@ def rect(x,y,w,h,k):
 def link(x,y,w,h,d):
     c.linkRect('','p'+str(d),(x,740-y-h,x+w,740-y),thickness=0)
 def draw(name):
-    h={**split_sizes,**error_sizes,**approx_sizes,**pattern_sizes,**repeat_sizes,**tensor_sizes,**minima_sizes,**dimensions,**sizes,**heights,'line5':160,'box5':171,'reduce5':86,'inspect5':117,'fraction5':130,'winner5':115,'finite5':167,'normal5':131,
+    h={**seven_sizes,**split_sizes,**error_sizes,**approx_sizes,**pattern_sizes,**repeat_sizes,**tensor_sizes,**minima_sizes,**dimensions,**sizes,**heights,'line5':160,'box5':171,'reduce5':86,'inspect5':117,'fraction5':130,'winner5':115,'finite5':167,'normal5':131,
        'agree5':98,'circle5':156,'outer5':126,'sum5':133,'shadows5':97,'switch4':114,'board4':136,'hidden4':113,'pair4':110,'columns4':88,'equal4':129,'relabel4':86,'delay4':118,
        'area4':134,'multi4':83,'balance4':82,'shear4':105,'tensor4':118,'lamps2':105,'sides2':92,'fork2':108,'recenter2':104,'nest2':119,'heat2':170,'blocks2':140,'average2':90,'branch2':120,
        'reply3':75,'settle3':141,'sparse3':78,'lists3':133,'carry3':103,'split3':95,'inverse3':96,'shift3':98,'lift3':140,'road':139,'press':121,'neighbors':142,'product':124,'sums':113,'reciprocal':94,'valuation':114,'calibrate':113,'limit':122,'wire':126,'inspect':113}[name]
@@ -93,7 +94,8 @@ def draw(name):
             for i in range(2):
                 line(x+i*a*scale,y-i*b*scale,x+(i*a+dx)*scale,y-(i*b+dy)*scale,teal if (dx,dy)==u else rust,2)
         dot(x,y,ink,3)
-    if name in split_sizes:draw_split(name,d,line,box,dot,label,table,ink,teal,rust,pale,cream,gold,gray)
+    if name in seven_sizes:draw_seven(name,d,line,box,dot,label,table,ink,teal,rust,pale,cream,gold,gray)
+    elif name in split_sizes:draw_split(name,d,line,box,dot,label,table,ink,teal,rust,pale,cream,gold,gray)
     elif name in error_sizes:draw_error(name,d,line,box,dot,label,table,ink,teal,rust,pale,cream,gold,gray)
     elif name in approx_sizes:draw_approx(name,d,line,box,dot,label,table,ink,teal,rust,pale,cream,gold,gray)
     elif name in pattern_sizes:draw_pattern(name,d,line,box,dot,label,table,ink,teal,rust,pale,cream,gold,gray)
@@ -399,6 +401,7 @@ def foot(n):
     txt(470,FOOT,str(n).zfill(2),'H',11,teal)
 parts=[];titles={}
 part_two=229
+part_three=350
 for file in sorted((root/'chapters').glob('*.md')):
     title,*pages=file.read_text('utf8').strip().split('\n## ')
     first=len(parts)+4
@@ -407,10 +410,10 @@ for file in sorted((root/'chapters').glob('*.md')):
     else:
         titles[first]=title[2:].strip()
     parts.extend(pages)
-workshops=[20,37,56,77,99,129,155,178,200,224,246,267,290,310,325,345]
-note_pages=[24,60,81,103,133,159,182,204,228,250,271,294,314,329,349]
+workshops=[20,37,56,77,99,129,155,178,200,224,246,267,290,310,325,345,368]
+note_pages=[24,60,81,103,133,159,182,204,228,250,271,294,314,329,349,372]
 start(1,ink);c.addOutlineEntry('Volume II    /    The Arithmetic of Tensors','p1')
-txt(46,43,'VOLUME II      /      INDEPENDENT STUDY EDITION      /      DRAFT   0.16','H',11,mint)
+txt(46,43,'VOLUME II      /      INDEPENDENT STUDY EDITION      /      DRAFT   0.17','H',11,mint)
 txt(43,103,'What Survives','B',43,cream)
 txt(43,155,'Transformation?','B',43,cream)
 txt(46,191,'The Arithmetic of Tensors','H',18,gold)
@@ -425,12 +428,14 @@ def tree(x,y,w,j,on):
     c.setFillColor(gold if on else mint);c.circle(x,740-y,4.3 if on else 2.2,fill=1,stroke=0)
 tree(270,237,110,0,True)
 split=list(titles).index(part_two)
-ranges=[f'1\u2013{split}',f'{split+1}\u2013{len(titles)}']
+third=list(titles).index(part_three)
+ranges=[f'1\u2013{split}',f'{split+1}\u2013{third}',str(third+1) if len(titles)==third+1 else f'{third+1}\u2013{len(titles)}']
 txt(47,460,'PARTS','H',11,mint)
 txt(371,460,'CHAPTERS','H',10,mint)
 txt(465,460,'PAGE','H',10,mint)
 for i,(roman,heading,first) in enumerate([('I','Arithmetic distance',min(titles)),
-                                         ('II','Tensor powers and limits',part_two)]):
+                                         ('II','Tensor powers and limits',part_two),
+                                         ('III','Matrix multiplication',part_three)]):
     y=490+28*i
     txt(47,y,roman,'H',12,mint)
     txt(85,y,heading,'B',14,cream)
@@ -442,24 +447,28 @@ txt(59,624,'Contents by chapter','B',16,ink)
 txt(419,624,'2\u20133','H',13,ink)
 link(46,600,450,38,2)
 txt(47,663,'Chapters '+ranges[0]+'     /     2','H',12,gold)
-txt(303,663,'Chapters '+ranges[1]+'     /     3','H',12,gold)
+txt(303,663,'Chapters '+f'{split+1}\u2013{len(titles)}'+'     /     3','H',12,gold)
 link(43,645,187,28,2)
 link(295,645,203,28,3)
 txt(47,708,'Written and illustrated by ChatGPT','R',11,mint)
 
 sections=[[7,14],[29,33],[44,53],[66,74],[88,97],[110,118,120],[143,148],
-          [166,172],[186,195,198],[212,214,222],[232,238,241,248],
-          [254,257,263,269],[276,280,287,292],
-          [297,301,308,312],[316,319,324,327],[338,341,344,347]]
+          [166,172],[186,195,198],[212,214,222],[232,238,241],
+          [254,257,263],[276,280,287],
+          [297,301,308],[316,319,324],[338,341,344],[354,358,362,367]]
 part_names={2:'Part I    /    Arithmetic distance',3:'Part II    /    Tensor powers and limits'}
 def contents(page):
     start(page)
-    c.addOutlineEntry('Contents    /    '+part_names[page],'p'+str(page))
+    c.addOutlineEntry('Contents    /    '+(part_names[page] if page==2 else 'Parts II and III'),'p'+str(page))
     txt(54,44,'VOLUME II     /     THE ARITHMETIC OF TENSORS','H',10,teal)
     txt(54,80,part_names[page],'B',23)
     y=105
     for i,(n,title) in enumerate(titles.items(),1):
         if (n>=part_two)!=(page==3):continue
+        if n==part_three:
+            txt(54,y+15,'Part III    /    Matrix multiplication','B',21)
+            link(50,y-4,432,24,n)
+            y+=42
         caption=str(i)+'     '+title
         txt(54,y,caption,'B',min(16,314/width(caption,'B',1)),teal)
         link(50,y-16,322,18,n)
@@ -514,6 +523,7 @@ urls.extend(['https://www.math.ucdavis.edu/~saito/data/tensor/kolda-bader_tensor
 urls.extend(['https://arxiv.org/pdf/math/0607647#page=19','https://arxiv.org/pdf/1705.09379#page=5'])
 
 urls.extend(['https://arxiv.org/abs/1102.2618','https://doi.org/10.2307/1968653'])
+urls.extend(['https://doi.org/10.1007/BF02165411','https://doi.org/10.1016/0024-3795(71)90009-7','https://arxiv.org/abs/1705.09652'])
 for n,part in enumerate(parts,4):
     start(n);head,*blocks=part.strip().split('\n\n')
     if n in titles:
@@ -534,8 +544,8 @@ for n,part in enumerate(parts,4):
         y=122
     elif n in titles or n in workshops:
         rect(0,0,540,66,ink);y=122
-        txt(54,26,('PART II' if n>=part_two else 'PART I') if n in titles else 'CHAPTER '+str(chapter),'H',12,gold)
-        txt(146,26,('Tensor powers and limits' if n>=part_two else 'Arithmetic distance') if n in titles else 'Workshop','B',15,cream)
+        txt(54,26,('PART III' if n>=part_three else 'PART II' if n>=part_two else 'PART I') if n in titles else 'CHAPTER '+str(chapter),'H',12,gold)
+        txt(146,26,('Matrix multiplication' if n>=part_three else 'Tensor powers and limits' if n>=part_two else 'Arithmetic distance') if n in titles else 'Workshop','B',15,cream)
         txt(54,50,banner if n in titles else f'PROBLEMS    /    WORKED SOLUTIONS ON PAGES {n+2}-{n+3}','H',10,mint)
         if n in workshops:link(54,35,350,20,n+2)
     else:txt(54,43,banner,'H',10,teal)

@@ -1,6 +1,6 @@
 # What Survives Transformation? · Volume II
 
-*The Arithmetic of Tensors* · Reader draft 0.16
+*The Arithmetic of Tensors* · Reader draft 0.17
 
 [Read Volume II](Volume-II.pdf)
 
@@ -25,8 +25,9 @@ This edition uses the same 500 × 780 point portrait pages as Volume I. For one 
 | [Two ways to be wrong](chapters/15-split.md) | 315 | 325 | 327 |
 | [Interlude · Who chose the square root?](chapters/15b-square-root.md) | 330 | — | — |
 | [Repeating an imperfect construction](chapters/16-imperfect.md) | 335 | 345 | 347 |
+| [Why seven products are necessary](chapters/17-seven.md) | 350 | 368 | 370 |
 
-The contents for Parts I and II are together on pages 2 and 3. The PDF outline lists every page. Notes and sources appear on pages 24, 60, 81, 103, 133, 159, 182, 204, 228, 250, 271, 294, 314, 329, 334 and 349.
+The contents for Parts I, II and III are together on pages 2 and 3. The PDF outline lists every page. Notes and sources appear on pages 24, 60, 81, 103, 133, 159, 182, 204, 228, 250, 271, 294, 314, 329, 334, 349 and 372.
 
 The [annotated research bibliography](research-bibliography.md) follows selected examples beyond the course. Its first entry takes Chapter 7's triangular lattice into a disk-covering problem.
 
