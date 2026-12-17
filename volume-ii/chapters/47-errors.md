@@ -64,7 +64,7 @@ At ten copies we get 1/32. Suppose instead we allow sixteen such mistakes at dis
 
 Fix a finite set S of at least two distinct planar sites. Put R equal to its diameter and Δ equal to half the perimeter of its hull, with the segment convention on page 963. Take a product Y of shared labels in the standard bases. Let D count every entry of Y, zeros included.
 
-Use the compatible complex measurements and their supremum P from page 964. For a split as on pages 974-975 put
+Use the supremum P of the complex measurements on page 964. Page 972 compares them with Chapter 31. For a split as on pages 974-975 put
 
 > r = ‖L‖ / ‖Y‖,       α = log(1 + 3r),
 

@@ -4,7 +4,9 @@
 
 **Volume I · Reader draft 0.55a** · [Read the PDF](First-Course.pdf) · [Prerequisite map](prerequisites.md) · [Glossary and notation](reference.md) · [Part guides](part-guides.md) · [Review of Chapters 1–17](study-guide.md) · [Workshop I](workshop.md)
 
-**Volume II · Reader draft 0.57** · [Read the PDF](volume-ii/Volume-II.pdf) · [Chapters 1–57 and workshops](volume-ii/README.md) · [Research bibliography](volume-ii/research-bibliography.md) · [Interactive companions](companions/README.md) · [Reproducible experiments](experiments/README.md)
+**Volume II · Reader draft 0.57a** · [Read the PDF](volume-ii/Volume-II.pdf) · [Chapters 1–57 and workshops](volume-ii/README.md) · [Research bibliography](volume-ii/research-bibliography.md) · [Interactive companions](companions/README.md) · [Reproducible experiments](experiments/README.md)
+
+**Volume II study aids** · [Reading routes](prerequisites.md#volume-ii) · [Glossary](reference.md#volume-ii) · [Part guides](part-guides.md#volume-ii) · [Teaching plan](COURSE.md#volume-ii) · [Curriculum](CURRICULUM.md#volume-ii)
 
 Can a measurement miss the difference between two shapes and still tell us which primes matter? We start with a hinged square, find an exact answer for two arrows, and rotate the layers of a small tensor.
 

@@ -491,7 +491,7 @@ for file in sorted((root/'chapters').glob('*.md')):
 workshops=[20,37,56,77,99,129,155,178,200,224,246,267,290,310,325,345,368,383,399,416,434,452,472,490,510,534,556,577,602,639,660,681,703,720,751,772,792,812,833,853,873,894,915,938,952,968,984,1004,1022,1039,1058,1083,1099,1115,1131,1147,1163]
 note_pages=[24,60,81,103,133,159,182,204,228,250,271,294,314,329,349,372,387,403,420,438,456,476,494,516,538,560,581,606,643,664,685,707,724,756,776,796,816,837,857,877,898,919,942,956,972,988,1008,1026,1043,1065,1087,1103,1119,1135,1151,1167]
 start(1,ink);c.addOutlineEntry('Volume II    /    The Arithmetic of Tensors','p1')
-txt(46,43,'VOLUME II      /      INDEPENDENT STUDY EDITION      /      DRAFT   0.57','H',11,mint)
+txt(46,43,'VOLUME II      /      INDEPENDENT STUDY EDITION      /      DRAFT   0.57a','H',11,mint)
 txt(43,103,'What Survives','B',43,cream)
 txt(43,155,'Transformation?','B',43,cream)
 txt(46,191,'The Arithmetic of Tensors','H',18,gold)

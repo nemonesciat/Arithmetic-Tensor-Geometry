@@ -1,4 +1,8 @@
-# A curriculum for Volume I
+# A curriculum for both volumes
+
+[Jump to Volume II](#volume-ii)
+
+## Volume I
 
 Each row names a skill a student can demonstrate without repeating a definition. Try the exercise before using the answer page. For each proposed interactive experiment, make a prediction on paper first. A successful numerical test is an invitation to explain why the result persists.
 
@@ -116,3 +120,26 @@ A student should be able to draw a symmetric quartet without assuming it is an a
 Workshop I on page 826 is a synthesis after Chapter 23. Workshop II on page 797 follows Chapter 44. Use pages 798–803 as the assignment, page 804 for hints and pages 805–813 for checking the reasoning. The epilogue follows the last solution.
 
 A future workbook can take one item from each row and change the data, remove the intermediate prompts, then ask the student to construct a counterexample to a weakened hypothesis. An interactive version should reveal an exact answer or a certified bound after a prediction and offer a static accessible alternative. No scoring or pacing assumptions have been tested with a class.
+
+## Volume II
+
+Use the [prerequisite map](prerequisites.md#volume-ii) to select a sequence. The last column gives the opening page of a workshop to use after the task.
+
+| Chapters | Ask the student to demonstrate | Workshop |
+| --- | --- | --- |
+| 1–4 | Balance the ordinary and prime contributions of a rational determinant. | 77 |
+| 5–10 | Bound a minor by row lengths and explain how a short vector affects the bound. | 224 |
+| 11–16 | Group two copies and compare a grid correction with a small ordinary residual. | 345 |
+| 17–23 | Reduce a recipe at a prime and locate a collision in a moving matrix. | 472 |
+| 24–26 | Compute Smith factors from minors and decide which solutions gain a digit. | 534 |
+| 27–30 | Separate a basis change from a new recipe and exhibit a one-way limit. | 639 |
+| 31 | Compute width by projection and by perimeter. Explain why the local losses at a prime carry weights. | 660 |
+| 32–36 | Test every slice Gram matrix and bound the infimum of squared length. | 772 |
+| 37–38 | Draw a contraction and turn a nonzero integer reading into a capacity bound. | 812 |
+| 39–40 | Find a nearest point and explain how the choice of unit speed enters. | 853 |
+| 41–44 | Use a denominator to exclude small copy counts. Explain why an allowed count need not give a nonzero test. | 938 |
+| 45 | Remove a common factor before interpreting a zero at a prime. | 952 |
+| 46–47 | Price a shared bit, account for competing constructions and check the strict hypothesis on t. | 984 |
+| 48–51 | Use a perpendicular projection to bound squared length and test whether an integer array can attain the bound. | 1058 |
+| 52–55 | Choose roots, prove a signed recovery bound and compare operation counts with timings. | 1131 |
+| 56–57 | Exhibit two inputs with identical readings at one precision and separate them at the next. | 1163 |

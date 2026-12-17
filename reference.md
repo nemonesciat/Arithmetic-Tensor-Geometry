@@ -165,3 +165,21 @@
 | √N | 414 | Positive square root of N. Dividing the Fourier table by this number preserves Euclidean length. |
 | ∫₀¹ f(x) dx | 422 | The integral of f over the unit interval. The width variable is x. |
 | c(m) | 431 | In Chapter 24 the Fourier coefficient at frequency m. The same letter denotes an ideal count in Chapter 20. |
+
+## Volume II
+
+Page numbers below refer to [The Arithmetic of Tensors](volume-ii/Volume-II.pdf). Letters belong to the calculation in which they occur.
+
+| Term | Page | Meaning |
+| --- | --- | --- |
+| Asymptotic spectrum | 646 | All spectral points for the fixed field, players and grouping. Each point is an entire rule. |
+| Balanced tensor | 688–689 | In every slot the slices are perpendicular and have equal length. Each slot Gram matrix is a scalar multiple of the identity. |
+| Border rank | 623–627, 1151 | For the real limits here, the least r for which tensors of rank at most r approach the given tensor arbitrarily closely. The limiting tensor can have larger rank. |
+| Capacity | 758 | The infimum of the squared Frobenius length under independent determinant-one changes of basis. The infimum need not be attained. |
+| Mean width, normalized | 650, 963 | Average projection length over a half turn, multiplied by π/2. This gives half the perimeter of the convex hull, a segment its length and a point zero. Written W(S) or Δ(S). |
+| Null cone | 669, 758 | Tensors whose allowed determinant-one changes bring them arbitrarily close to zero. Equivalently their capacity is zero. |
+| Placed tensor | 649 | A tensor with bases and a planar site for each factor. At a common site factors can be grouped for a single local map. |
+| Soft maximum | 653, 972 | At positive width w, exponentiate readings divided by w, add, take the matching logarithm and multiply by w. At zero width take the maximum. |
+| Spectral point | 645–646 | A nonnegative measurement normalized at zero and the unit. It adds on direct sums, multiplies on products and cannot increase under restriction. |
+
+On pages 656–659, H is geometric over K and P_v is local. On pages 964–977, H ranges over compatible complex measurements and P takes their supremum. To compare a shared label, divide the natural-log reading by ln 2. The product Δ on page 655 records Smith factors.

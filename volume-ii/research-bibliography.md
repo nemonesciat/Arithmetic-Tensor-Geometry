@@ -2,7 +2,14 @@
 
 *What Survives Transformation?* · Updated 17 December 2026
 
-These notes follow questions beyond the chapters. Each entry identifies the calculation a reader can reproduce, the sources that document its history, and any claims still awaiting review. The chapter references in the PDF remain the starting point for the course.
+These notes connect the chapters to the manuscripts. Each entry identifies the calculation a reader can reproduce, the sources that document its history, and any claims still awaiting review. The chapter references in the PDF remain the starting point for the course.
+
+## Where the book uses the theorems
+
+- **Adelic comparison.** Volume II, pages 656–659, reports Theorem A.1 of *Adelic comparison for tensors and Hodge filtrations* (reference 38 on page 664). The scalar and Smith matrix tests illustrate the statement. The elementary loss estimate on page 655 has its own proof.
+- **Planar prices and two errors.** Pages 963–965 invoke the planar measurements of *Arithmetic tensor geometry* (reference 3 on page 972) and derive the allowance for a sum. Page 977 states the two-error bound. Read pages 974–975 first for the split and its precision. The existence and comparison proofs remain in the manuscripts.
+
+For a common example, compare the triangle on page 650 with page 963. Page 972 explains which rules the two accounts share.
 
 ## 1. Ten points and a moving lattice
 

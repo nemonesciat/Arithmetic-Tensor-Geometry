@@ -220,7 +220,7 @@ For c = 12 we can check this directly. The weights over a rational place sum to 
 
 ![The contributions of 12 at the infinite place and the primes two and three sum to zero after grouping by rational place.](figures/twelve31.svg)
 
-Now take any nonzero integer matrix M as on page 654 with its two points a unit apart. At a finite place the reversible integer row and column operations and their inverses have norm at most one. Hence they preserve P_v. Apply the direct sum rule to the diagonal at λ = 1. Each diagonal entry contributes log |s_i|_p before combining. The result is L_p.
+Read the integer matrix of page 654 over K, say the rationals with √(−1) adjoined. Keep the sites a unit apart. The Smith operations and their inverses still have integral entries, hence norm at most one at every finite place. They preserve P_v. At λ = 1 the direct sum rule gives L_p at every place above p. Their weights sum to one, so we count L_p just once.
 
 At infinity the same operations can stretch a vector. The local upper bound there gives at most H + log ‖M‖. Together with the weighted sum this bounds the total finite loss by log ‖M‖. Our elementary proof on page 655 even removes log √r from that bound. A general tensor has no comparable Smith diagonal available in this argument.
 
@@ -309,5 +309,7 @@ We proved the matrix loss bound directly. To calculate with H and the local func
 [38] Adelic comparison for tensors and Hodge filtrations, 11 December 2026, Section A.1, Theorem A.1. Pages 656–659 report the statement and illustrate it. The authors’ formalization notes for family 382 exclude the general tensor bounds from the listed comparator statements.
 
 [39] Don Gunter, Taking Arithmetic Tensor Geometry Apart. The matrix example and the loss inequality on pages 654–655 were suggested by this exposition through the project review. We gave a proof using a single minor.
+
+On page 963 we shall price the same triangle in bits. Will we need the comparison across all places to do it?
 
 We began with two tensors that every cut priced alike. How much information can a polynomial retain when the allowed changes must preserve volume?

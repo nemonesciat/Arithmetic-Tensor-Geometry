@@ -1,8 +1,17 @@
 # What Survives Transformation? · Volume II
 
-*The Arithmetic of Tensors* · Reader draft 0.57
+*The Arithmetic of Tensors* · Reader draft 0.57a
 
-[Read Volume II](Volume-II.pdf)
+[Read Volume II](Volume-II.pdf) · [Reading routes](../prerequisites.md#volume-ii) · [Glossary](../reference.md#volume-ii) · [Part guides](../part-guides.md#volume-ii) · [Teaching plan](../COURSE.md#volume-ii) · [Curriculum](../CURRICULUM.md#volume-ii)
+
+| Part | Chapters | Pages |
+| --- | --- | --- |
+| I · Arithmetic distance | 1–10 | 4–228 |
+| II · Tensor powers and limits | 11–16 | 229–349 |
+| III · Matrix multiplication | 17–30 | 350–643 |
+| IV · Measuring tensors | 31–44 | 644–942 |
+| V · Geometry and arithmetic | 45–51 | 943–1065 |
+| VI · The arithmetic of singularity | 52–57 | 1066–1167 |
 
 This edition uses the same 500 × 780 point portrait pages as Volume I. For one page at a time, choose single-page view and fit to page in your reader.
 
@@ -69,20 +78,20 @@ This edition uses the same 500 × 780 point portrait pages as Volume I. For one 
 | [When two roots meet](chapters/56-meeting.md) | 1136 | 1147 | 1149 |
 | [How far apart is enough?](chapters/57-separation.md) | 1152 | 1163 | 1165 |
 
-Page 2 lists Chapters 1–27. Part III continues on page 3, which lists Chapters 28–57. Chapter footers link directly to the workshops. The PDF outline lists every page. Notes and sources appear on pages 24, 60, 81, 103, 133, 159, 182, 204, 228, 250, 271, 294, 314, 329, 334, 349, 372, 387, 403, 420, 438, 456, 476, 494, 516, 538, 560, 581, 606, 643, 664, 685, 707, 724, 737, 756, 776, 796, 816, 837, 857, 877, 898, 919, 942, 956, 972, 988, 1008, 1026, 1043, 1065, 1087, 1103, 1119, 1135, 1151 and 1167.
+Page 2 lists Chapters 1–27. Page 3 finishes Part III with Chapters 28–30 and lists Parts IV–VI. Chapter footers link directly to the workshops. The PDF outline lists every page. Notes and sources appear on pages 24, 60, 81, 103, 133, 159, 182, 204, 228, 250, 271, 294, 314, 329, 334, 349, 372, 387, 403, 420, 438, 456, 476, 494, 516, 538, 560, 581, 606, 643, 664, 685, 707, 724, 737, 756, 776, 796, 816, 837, 857, 877, 898, 919, 942, 956, 972, 988, 1008, 1026, 1043, 1065, 1087, 1103, 1119, 1135, 1151 and 1167.
 
 The [annotated research bibliography](research-bibliography.md) follows selected examples beyond the course. Its first entry takes Chapter 7's triangular lattice into a disk-covering problem. The second and third work through two examples from the arithmetic tensor geometry papers. The fourth lists the papers that develop the theory.
 
 The five turns of the gold path on the cover follow the integer 5 through finer remainder tests. At each fork the left branch preserves the old least nonnegative remainder and the right branch adds the previous modulus. Starting modulo 1, the remainders are 0, 1, 1, 5, 5, 5.
 
-Use the included requirements.txt and the fonts specified in build.py. Run both commands from this directory.
+Use [requirements.txt](../requirements.txt) in the repository root and the fonts specified in build.py. Run both commands from this directory.
 
 ```sh
 python build.py
 python check.py
 ```
 
-Run `python borrow.py` separately to repeat the timing experiment on page 1127. It uses the standard library and prints the median of eleven calls per method. The chapter timings are observations from one run.
+Run `python borrow.py` separately to repeat the timing experiment on page 1127. It uses the standard library and prints the median of eleven calls per method. The chapter timings are observations from one run. The crossover depends on the machine and implementation.
 
 The build and check scripts only rebuild and inspect this volume. The exact-arithmetic checks test examples. The chapter supplies the general arguments.
 

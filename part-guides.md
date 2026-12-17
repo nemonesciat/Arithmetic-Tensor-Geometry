@@ -1,4 +1,8 @@
-# A guide to the seven parts
+# A guide to both volumes
+
+[Jump to Volume II](#volume-ii)
+
+# Volume I
 
 ## Geometry and invariance
 
@@ -169,3 +173,29 @@ The full integral diverges at zero. The formula on page 684 nevertheless gives B
 ### Bring the methods together
 
 Why does the proof on page 782 compare three heights at once? Try the two-height experiment on page 785.
+
+## Volume II
+
+### I · Arithmetic distance · Chapters 1–10
+
+How can a large integer be small? Measure a determinant at every prime, then use the ordinary ruler to bound what the primes can take. Keep one nonzero minor in view. It will return in Chapter 31.
+
+### II · Tensor powers and limits · Chapters 11–16
+
+One wrong lamp and sixteen wrong lamps make different demands on the ruler. Put the sixteen errors at different addresses, then at the same address. Which answer survives repetition? Return to this experiment on page 976.
+
+### III · Matrix multiplication · Chapters 17–30
+
+Begin with seven products. Change one digit of the recipe. Did the output change? Did we merely choose new coordinates? By the end we can ask whether a sequence of reversible changes can approach a table from which there is no way back.
+
+### IV · Measuring tensors · Chapters 31–44
+
+Two cubes give the same cut ranks. Try a polynomial, then try squeezing each cube. If the origin lies outside a convex hull, draw the perpendicular from zero to its nearest point. What does its direction tell us? What does its length tell us? Keep the distinction when counting copies in Chapter 43.
+
+### V · Geometry and arithmetic · Chapters 45–51
+
+A bit travels around a three, four, five triangle for a price of six. A single error of size three beside one of size four costs five in ordinary length. Draw both pictures before asking where the two measurements enter the same inequality. Then ask how much squared length is needed to satisfy several primes at once.
+
+### VI · The arithmetic of singularity · Chapters 52–57
+
+The perpendicular to (1, 2) is (−2, 1). Their determinant is five. Reduce both arrows modulo five and find the multiple that carries one to the other. The same question follows us into fast multiplication. When two readings collapse into one, how many digits will separate them again?

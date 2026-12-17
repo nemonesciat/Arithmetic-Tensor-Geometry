@@ -24,7 +24,7 @@ A can replace its jth unit vector by a column u(j). B can independently replace 
 
 The output has rank at most d. Conversely choose a basis of the column space of any rank d matrix. The coordinates of its columns in that basis give the rows needed at B. The shared label suffices.
 
-Measured in bits, the charge at unit distance is log d. All logarithms in this part are to base two. At distance r the charge is r log d. A binary label travels at a price equal to its distance.
+Measured in bits, the charge at unit distance is log d. All logarithms in this part are to base two. At distance r the charge is r log d. For one bit at unit distance we pay one. On page 657 we paid log 2 in natural units. Divide by the natural logarithm of two to change units.
 
 ## What one site can do alone
 
@@ -90,7 +90,9 @@ For a nonempty set I of sites in the plane write Δ(I) for half the perimeter of
 
 ![Adding the central site leaves the hull of a rectangle unchanged. Moving it above the top edge changes the hull.](figures/hull46.svg)
 
-Multiply independent shared labels by taking their tensor product and grouping factors at each site. Add their weights. Call the result w(Y) for the resulting supply Y.
+Turn the projection line of page 650 once more. Our three, four, five triangle still gives six. Here we follow the manuscript and write Δ(I) for that normalized mean width W(I). The Smith product Δ on page 655 was an integer.
+
+Group independent labels at each site in their tensor product Y. Add their weights to get w(Y).
 
 At a rectangle of sides three and four, one bit shared at all four corners has weight seven. Include the center and the weight stays seven. The new site receives information. This particular measurement registers no increase.
 
@@ -110,7 +112,7 @@ The nonnegative function f is one on nonzero simple tensors and zero at zero. It
 
 Take the supremum of H over all such compatible systems on the plane and call it P. For a product Y of shared labels, all systems agree. Hence P(Y) = w(Y). For a general output we do not assume that they agree.
 
-The existence assertion is a theorem we invoke. We can now do the accounting ourselves.
+This P is neither a local reading P_v of Chapter 31 nor the invariant polynomial of Chapter 36. How much of Chapter 31 have we used? See page 972.
 
 ## How much can a sum conceal?
 
@@ -235,6 +237,12 @@ At 24 the upper bound for P(U) exceeds P(Y). The actual P(U) might be smaller. E
 On page 961 moving a site changed a price. On page 966 we kept all sites still and changed which labels were shared. Every cut rank stayed fixed, yet the geometric measurement could distinguish the tables.
 
 There is one more way to change the experiment. Keep the target and the sites. Allow the output to miss.
+
+### The two readings called H
+
+Page 657 gives one H over a number field K together with local readings at all its places. Page 964 uses a different theorem about complex tensors. Each H here adds on products and prices a shared bit by half the perimeter. When f adds on blocks, taking its logarithm and multiplying by Δ gives the soft maximum of page 653 in binary units.
+
+These rules explain why the triangle agrees. We have neither identified the H of reference 38 with a member of this family nor used the adelic comparison to take our supremum.
 
 ### Notes and sources
 

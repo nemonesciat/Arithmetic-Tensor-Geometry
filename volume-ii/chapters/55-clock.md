@@ -98,7 +98,7 @@ The table gives milliseconds in one serial run of the two Python routines suppli
 
 ![Median milliseconds, including both transformations of the inputs and signed reconstruction.](figures/time55.svg)
 
-At thirty-two the arithmetic marks chose the wrong winner. At sixty-four they were still wrong. By 128 the journey paid. At 1,024 it took about a tenth of the direct time.
+At thirty-two the arithmetic marks chose the wrong winner. At sixty-four they were still wrong. By 128 the journey paid. On another machine, or with another implementation, the lead can change hands at a different size. At 1,024 it took about a tenth of the direct time.
 
 How could a correct count give the wrong prediction? Every little meeting has to find its partner. The recursive routine builds lists, visits functions and takes remainders. The home desk has an especially simple walk through memory.
 
