@@ -4,6 +4,8 @@
 
 **Volume I · Reader draft 0.54** · [Read the PDF](First-Course.pdf) · [Prerequisite map](prerequisites.md) · [Glossary and notation](reference.md) · [Part guides](part-guides.md) · [Review of Chapters 1–17](study-guide.md) · [Workshop I](workshop.md)
 
+**Volume II · Reader draft 0.10** · [Read the PDF](volume-ii/Volume-II.pdf) · [Chapters 1–10 and workshops](volume-ii/README.md) · [Research bibliography](volume-ii/research-bibliography.md) · [Interactive companions](companions/README.md)
+
 Can a measurement miss the difference between two shapes and still tell us which primes matter? We start with a hinged square, find an exact answer for two arrows, and rotate the layers of a small tensor.
 
 For offline study, save the PDF above. The earlier **First-Course-0.53.pdf** remains available from the [Volume I release](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/releases/tag/v0.53). Open it in a PDF reader to use the chapter links, bookmarks and glossary.
