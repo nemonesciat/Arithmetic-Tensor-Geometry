@@ -140,15 +140,15 @@ Hence A is continuous throughout the chosen range. We can put any real label ins
 
 ## Two exceptional labels
 
-Set J(s) = A(s) + A(1 − s). This is a continuous function on the whole real line. Away from zero and one we have
+Set S(s) = A(s) + A(1 − s). This is a continuous function on the whole real line. Away from zero and one we have
 
-> B(s) = J(s) + 1/[s(s − 1)].
+> B(s) = S(s) + 1/[s(s − 1)].
 
 What happens if we multiply by the distance to an exceptional label, keeping track of the sign?
 
 ### Near one
 
-Multiply by s − 1. The result is (s − 1)J(s) + 1/s. The first term tends to zero by continuity. The second tends to one.
+Multiply by s − 1. The result is (s − 1)S(s) + 1/s. The first term tends to zero by continuity. The second tends to one.
 
 ### Near zero
 
@@ -170,11 +170,11 @@ For s different from zero and one put
 
 The lowercase Greek letter ξ is pronounced xi. Substitution gives a second formula.
 
-> ξ(s) = 1/2 + s(s − 1) J(s) / 2.
+> ξ(s) = 1/2 + s(s − 1) S(s) / 2.
 
 ### Which formula should define the endpoints?
 
-The second expression makes sense at every real s. Use it to define ξ on the whole real line. Continuity of J immediately gives
+The second expression makes sense at every real s. Use it to define ξ on the whole real line. Continuity of S immediately gives
 
 > ξ(0) = ξ(1) = 1/2,      ξ(1 − s) = ξ(s).
 
@@ -184,7 +184,7 @@ At s > 1 the new function is exactly the completed zeta product from page 672 mu
 
 ## Could the middle dip to zero?
 
-For s outside the interval from zero to one the product s(s − 1) is positive. The integrals making up J(s) are positive too. Thus ξ(s) is greater than 1/2 there.
+For s outside the interval from zero to one the product s(s − 1) is positive. The integrals making up S(s) are positive too. Thus ξ(s) is greater than 1/2 there.
 
 Inside the interval the sign changes. We must estimate how much is subtracted from 1/2.
 
@@ -194,7 +194,7 @@ If 0 ≤ s ≤ 1 and t ≥ 1, then t^(s/2 − 1) ≤ 1. In ordinary width the in
 
 > A(s) ≤ (3/2) ∫₁∞ e^(−πt) dt = 3e^(−π)/(2π).
 
-The same estimate holds at 1 − s. Since π > 3 and e^(−π) < 1/10, we get J(s) < 1/10.
+The same estimate holds at 1 − s. Since π > 3 and e^(−π) < 1/10, we get S(s) < 1/10.
 
 ### Bound the multiplier too
 
@@ -214,7 +214,7 @@ The shading shows what the bounds permit. We have drawn no curve through it. The
 
 ### At the center
 
-At s = 1/2 the two upper measurements coincide, so J(1/2) = 2A(1/2). The formula simplifies to
+At s = 1/2 the two upper measurements coincide, so S(1/2) = 2A(1/2). The formula simplifies to
 
 > ξ(1/2) = 1/2 − A(1/2)/4.
 
@@ -346,7 +346,7 @@ At two the factor s(s − 1)/2 equals one. Hence ξ(2) = ζ(2)/π and by reflect
 
 Take c = −ξ(1/2). Since T(1/2) = 1, the modified value is zero there. The new function is continuous and symmetric. It retains every value outside the open interval from zero to one.
 
-The positive lower bound on page 688 fails. That bound depended on the actual integrals defining J. The modified function no longer has that formula. Nothing in this example asserts that the modified function is analytic.
+The positive lower bound on page 688 fails. That bound depended on the actual integrals defining S. The modified function no longer has that formula. Nothing in this example asserts that the modified function is analytic.
 
 ### 5   A point and its partners
 
