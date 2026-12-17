@@ -415,12 +415,47 @@ for D,p,q,step in [(30,2,2,8),(60,3,2,27)]:
     assert all((local14(F14(a,D),p)<=F14(1,p**q))==(a%step==0) for a in range(-200,201))
 print('Chapter 14 prime readings, grid spacings, support bounds and error denominators verified.')
 
+# Chapters 15 and 16. Check nearest centers, small binary rank costs,
+# and the independent product counts by explicit enumeration.
+from itertools import product as cartesian
+from math import comb
+def step15(e,m):
+    return min(e%m,(-e)%m)
+for m in range(2,13):
+    for e in range(-32,33):
+        assert step15(e,m)==min(abs(e-m*k) for k in range(-33,34))
+        for f in range(-12,13):
+            assert step15(e+f,m)<=step15(e,m)+step15(f,m)
+assert sum(step15(e,4)**2 for e in [3,6,-5,2])==10
+assert sum(step15(e,8)**2 for e in [-13,-12,-11])==34
+assert sum(step15(e,12)**2 for e in [11,14,-6])==41
+for size in range(1,4):
+    target=sum(1<<(j*size+j) for j in range(size))
+    pieces={sum(((a>>i)&(b>>j)&1)<<(i*size+j) for i,j in cartesian(range(size),repeat=2))
+            for a,b in cartesian(range(2**size),repeat=2)}
+    boards={0}
+    for r in range(size+1):
+        assert min((target^v).bit_count() for v in boards)==size-r
+        boards={v^p for v in boards for p in pieces}
+for q in (1,2,3,4):
+    assert sum(x**q for x in (3,4,6,8))==(1+2**q)*(3**q+4**q)
+for n in range(1,8):
+    ks=[w.count(2) for w in cartesian(range(3),repeat=n) if 2 in w]
+    for m,a in cartesian((4,8),range(1,6)):
+        total=sum(step15(a**k,m)**2 for k in ks)
+        assert total==sum(comb(n,k)*2**(n-k)*step15(a**k,m)**2 for k in range(1,n+1))
+        if m==4 and a%2:assert total==3**n-2**n
+        if m==4 and a==2:assert total==4*n*2**(n-1)
+        if m==8 and a==2:assert total==2*n*n*2**n
+assert 4**2-3**2==7>16//4
+print('Split costs, binary boards, norm products and repeated errors through seven rounds verified.')
+
 src=''.join(p.read_text('utf8') for p in sorted((root/'chapters').glob('*.md')))
 figs=set(re.findall(r'\]\(figures/([^)]+)\)',src))
-assert len(figs)==205 and figs=={p.name for p in (root/'chapters/figures').glob('*.svg')}
+assert len(figs)==224 and figs=={p.name for p in (root/'chapters/figures').glob('*.svg')}
 for name in figs:assert ET.parse(root/'chapters/figures'/name).getroot().tag.endswith('svg')
 r=PdfReader(root/'Volume-II.pdf')
-assert len(r.pages)==314
+assert len(r.pages)==349
 idx={p.indirect_reference.idnum:n for n,p in enumerate(r.pages,1)}
 internal=external=0
 for n,page in enumerate(r.pages,1):
@@ -444,17 +479,17 @@ for n,page in enumerate(r.pages,1):
         assert min(a[2],b[2])<=max(a[0],b[0]) or min(a[3],b[3])<=max(a[1],b[1]),(n,a,b)
     if n==1:
         assert dest==[4,229,2,2,3]
-        assert all(t in text for t in ('PARTS','CHAPTERS','PAGE','Chapters 1\u201310','Chapters 11\u201314'))
+        assert all(t in text for t in ('PARTS','CHAPTERS','PAGE','Chapters 1\u201310','Chapters 11\u201316'))
         assert 'Contents by chapter' in text
     if n<=3:assert 'Begin' not in text
     if n==2:assert {1,3,4,7,14,20,25,29,33,37,41,44,53,56,61,66,74,77,82,88,97,99,104,110,118,120,129,134,143,148,155,160,166,172,178,183,186,195,198,200,205,212,214,222,224}==set(dest)
-    if n==3:assert {1,2,229,232,238,241,244,246,248,250,251,254,257,263,266,267,269,271,272,276,280,281,287,290,292,294,295,297,301,304,308,310,312,314}==set(dest)
+    if n==3:assert {1,2,229,232,238,241,246,248,251,254,257,263,267,269,272,276,280,287,290,292,295,297,301,308,310,312,315,316,319,324,325,327,330,335,338,341,344,345,347}==set(dest),dest
     if n==19:assert 60 not in dest
     if n>=4:
         workshop,notes=next((w,a) for first,w,a in reversed([
             (4,20,24),(25,37,60),(41,56,60),(61,77,81),(82,99,103),
             (104,129,133),(134,155,159),(160,178,182),(183,200,204),(205,224,228),
-            (229,246,250),(251,267,271),(272,290,294),(295,310,314)]) if first<=n)
+            (229,246,250),(251,267,271),(272,290,294),(295,310,314),(315,325,329),(330,325,334),(335,345,349)]) if first<=n)
         assert {1,2 if n<229 else 3,workshop,notes}<=set(dest),(n,dest)
-assert external==28
+assert external==33
 print('Passed',4*len(vals)**2,'rational pair tests and all chapter checks.',internal,'internal links and',external,'source links.')

@@ -1,6 +1,6 @@
 # What Survives Transformation? · Volume II
 
-*The Arithmetic of Tensors* · Reader draft 0.14
+*The Arithmetic of Tensors* · Reader draft 0.16
 
 [Read Volume II](Volume-II.pdf)
 
@@ -22,8 +22,11 @@ This edition uses the same 500 × 780 point portrait pages as Volume I. For one 
 | [The price of a prescribed pattern](chapters/12-pattern.md) | 251 | 267 | 269 |
 | [Exact and approximate reconstruction](chapters/13-approximation.md) | 272 | 290 | 292 |
 | [The cost of error](chapters/14-error.md) | 295 | 310 | 312 |
+| [Two ways to be wrong](chapters/15-split.md) | 315 | 325 | 327 |
+| [Interlude · Who chose the square root?](chapters/15b-square-root.md) | 330 | — | — |
+| [Repeating an imperfect construction](chapters/16-imperfect.md) | 335 | 345 | 347 |
 
-The contents for Parts I and II are together on pages 2 and 3. The PDF outline lists every page. Notes and sources appear on pages 24, 60, 81, 103, 133, 159, 182, 204, 228, 250, 271, 294 and 314.
+The contents for Parts I and II are together on pages 2 and 3. The PDF outline lists every page. Notes and sources appear on pages 24, 60, 81, 103, 133, 159, 182, 204, 228, 250, 271, 294, 314, 329, 334 and 349.
 
 The [annotated research bibliography](research-bibliography.md) follows selected examples beyond the course. Its first entry takes Chapter 7's triangular lattice into a disk-covering problem.
 
