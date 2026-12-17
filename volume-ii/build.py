@@ -402,7 +402,7 @@ for file in sorted((root/'chapters').glob('*.md')):
 workshops=[20,37,56,77,99,129,155,178,200,224,246,267,290]
 note_pages=[24,60,81,103,133,159,182,204,228,250,271,294]
 start(1,ink);c.addOutlineEntry('Volume II    /    The Arithmetic of Tensors','p1')
-txt(46,46,'VOLUME II      /      INDEPENDENT STUDY EDITION      /      DRAFT   0.13b','H',11,mint)
+txt(46,46,'VOLUME II      /      INDEPENDENT STUDY EDITION      /      DRAFT   0.13c','H',11,mint)
 txt(43,111,'What Survives','B',43,cream)
 txt(43,163,'Transformation?','B',43,cream)
 txt(46,202,'The Arithmetic of Tensors','H',22,gold)
@@ -426,7 +426,7 @@ for i,(n,title) in enumerate(titles.items(),1):
         link(42,583,450,21,3)
     y=345+i*22.5+(30 if n>=part_two else 0)
     txt(46,y,str(i),'H',16,gold);txt(82,y,title,'B',16,cream);txt(464,y,str(n).zfill(2),'H',12,gold);link(42,y-17,450,22,n)
-for x,caption,num in [(46,'Contents   /   Part I',2),(274,'Contents   /   Part II',3)]:
+for x,caption,num in [(46,'Begin Part I',min(titles)),(274,'Begin Part II',part_two)]:
     rect(x,685,219,32,mint)
     txt(x+10,706,caption,'B',13)
     txt(x+190,706,str(num).zfill(2),'H',12)
