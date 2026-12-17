@@ -102,7 +102,7 @@ So every unmarked point has a neighborhood free of green points. The two pieces 
 
 Two analytic functions on a connected open region that agree on a set with an accumulation point inside the region agree everywhere there.
 
-The short interval on page 719 supplies a first green disk. The argument above takes care of the rest of the plane.
+By page 722 the accumulation point itself is green, so a first green disk exists. On page 719 the short interval supplies it. The argument above takes care of the rest of the plane.
 
 ## Travel by overlapping disks
 

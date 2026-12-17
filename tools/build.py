@@ -76,7 +76,7 @@ def draw(name):
         if name in ('clock40','dials44'):
             for j in range(3):
                 x=73+142*j
-                a=([-pi/2,-pi,-2*pi] if name=='clock40' else [pi/2,pi/3,5*pi/6])[j]
+                a=([-pi/2,-pi,-3*pi/2] if name=='clock40' else [pi/2,pi/3,5*pi/6])[j]
                 circle(x,78,41)
                 line(x-47,78,x+47,78,gray,.6);line(x,32,x,124,gray,.6)
                 arc(x,78,32,a,rust,1.2);arr(x,78,*coord(x,78,41,a));point(x,78,ink)

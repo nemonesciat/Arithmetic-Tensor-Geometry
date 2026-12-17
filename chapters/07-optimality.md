@@ -400,7 +400,7 @@ We never move an entry from the right matrix ahead of one from the left. For exa
 
 ### 4   What can one block prove?
 
-A 24-product recipe would imply ω ≤ log₂(24)/2, about 2.2925. That is compatible with 2.25. A 22-product recipe would give about 2.2297. If the reported lower bound applies, such a recipe cannot exist. The comparison uses exact bilinear products over the same field, with the same rules.
+A 24-product recipe would imply ω ≤ log₂(24)/2, about 2.2925. That is compatible with 2.25. A 22-product recipe would give about 2.2297. If the reported lower bound applies, such a recipe cannot exist. The comparison uses exact bilinear products over the same field, with the same rules. Independently of any report, the classical bound of Brockett and Dobkin requires at least 2n² − 1 products at side n. At side four that is 31, so neither recipe exists.
 
 ### 5   A reverse conversion
 

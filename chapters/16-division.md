@@ -146,7 +146,7 @@ We have another tie. Choose the nearby Gaussian integer −2i. The multiple is (
 
 ![The second entries in the successive pairs are 3 plus 2i, minus 1 plus i, one and zero. Their norms are thirteen, two, one and zero.](figures/fallingnorms.svg)
 
-Every common divisor of our original pair divides 1 and 0. So the only common divisors are the four units from page 250. Such a pair is called coprime.
+Every common divisor of our original pair divides 1 and 0. So the only common divisors are the four units 1, −1, i and −i. These are the Gaussian integers with a Gaussian integer inverse, found on page 250. Such a pair is called coprime.
 
 ### Why every run stops
 

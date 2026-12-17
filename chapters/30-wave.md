@@ -42,7 +42,7 @@ The closing question on page 546 asked what happens when we double the number of
 
 > Two half ticks give (1 + h²/4)².
 
-The second expression expands to 1 + h²/2 + h⁴/16. For 0 < |h| ≤ 1 it is smaller than the full factor. Repeating the comparison for every tick proves that the final excess in squared length decreases.
+The second expression expands to 1 + h²/2 + h⁴/16. For 0 < |h| ≤ 1 it is smaller than the full factor. Once n ≥ |t| every tick qualifies. Repeating the comparison for every tick proves that the final excess in squared length decreases.
 
 ### Is it exactly halved?
 

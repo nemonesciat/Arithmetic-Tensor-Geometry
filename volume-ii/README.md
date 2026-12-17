@@ -34,7 +34,7 @@ This edition uses the same 500 × 780 point portrait pages as Volume I. For one 
 
 The contents for Parts I, II and III are together on pages 2 and 3. The PDF outline lists every page. Notes and sources appear on pages 24, 60, 81, 103, 133, 159, 182, 204, 228, 250, 271, 294, 314, 329, 334, 349, 372, 387, 403, 420, 438 and 456.
 
-The [annotated research bibliography](research-bibliography.md) follows selected examples beyond the course. Its first entry takes Chapter 7's triangular lattice into a disk-covering problem.
+The [annotated research bibliography](research-bibliography.md) follows selected examples beyond the course. Its first entry takes Chapter 7's triangular lattice into a disk-covering problem. The second and third work through two examples from the arithmetic tensor geometry papers. The fourth lists the papers that develop the theory.
 
 The five turns of the gold path on the cover follow the integer 5 through finer remainder tests. At each fork the left branch preserves the old least nonnegative remainder and the right branch adds the previous modulus. Starting modulo 1, the remainders are 0, 1, 1, 5, 5, 5.
 

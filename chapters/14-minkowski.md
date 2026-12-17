@@ -78,7 +78,7 @@ Page 216 puts u − v in K. Since u and v are distinct, their difference is nonz
 
 We did the counting in Chapter 13. We did the geometry on the previous page. Each part tells us one thing about the very same arrow.
 
-The theorem also holds for disks and other bounded convex regions with area. The cut-and-slide proof works for these pieces too. For the arithmetic application ahead we will need only polygons.
+The theorem also holds for disks and other bounded convex regions with area. That needs a cut-and-slide argument for curved pieces, which we have not given. We prove and use the polygonal case only.
 
 ## Try it on the lattice we know
 
@@ -116,7 +116,7 @@ Even with the boundary included, 4 is the best universal factor. There is still 
 
 ## The boundary at equality
 
-For a closed bounded convex region symmetric about the origin, area equal to 4D is enough. Closed means that a limit of points in the region still belongs to the region.
+For a closed bounded convex polygonal region symmetric about the origin, area equal to 4D is enough. Closed means that a limit of points in the region still belongs to the region.
 
 Imagine enlarging the region about the origin by a factor of 1 + 1/n, first for n = 1, then 2, then 3, and so on. Each enlarged copy has area strictly above the threshold. Each therefore contains a nonzero lattice point.
 

@@ -20,7 +20,7 @@ Pages 2–3 list all chapters. Part titles open the first chapter of each part. 
 
 Follow one question from a hinged square to arithmetic tensor geometry. Which measurements survive an allowed change, and what can those measurements rule out? Try each workshop before reading its solutions. The course develops the necessary linear algebra as it goes.
 
-Bring basic algebra, negative numbers and the Pythagorean theorem. Graph paper helps. Allow 20–30 minutes for each of the first two chapters and about 45 minutes each for Chapters 3 and 4.
+Bring basic algebra, negative numbers and the Pythagorean theorem. From Chapter 20 on we also take as background real powers of positive numbers and the circle facts C = 2πr and A = πr². Graph paper helps. Allow 20–30 minutes for each of the first two chapters and about 45 minutes each for Chapters 3 and 4.
 
 The proofs in the main text can be studied separately from the research reading notes. Those notes identify claims from preprints and state when an argument uses an external result.
 
@@ -160,7 +160,7 @@ The PDF and SVGs are included for offline reading. Font substitutions can change
 
 ## Publication status
 
-This first public reader draft is open for mathematical and editorial review. ChatGPT wrote and illustrated the manuscript in collaboration with a learner who shaped the course through questions and reader feedback. This is an independent project with no institutional endorsement. The project has not yet adopted a reuse license.
+This first public reader draft is open for mathematical and editorial review. ChatGPT wrote and illustrated the manuscript in collaboration with a learner who shaped the course through questions and reader feedback. This is an independent project with no institutional endorsement. The text, figures and PDFs are free to share and adapt under the [Creative Commons Attribution 4.0 International license](LICENSE). Credit “What Survives Transformation?” and link to this repository. The build and check scripts in `tools/`, `volume-ii/` and `companions/` are under the [MIT license](LICENSE-CODE).
 
 Please [report a correction](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/issues/new?template=reader-report.md) with the draft number, printed page and section heading. Suggestions about pacing and missing prerequisites are especially welcome.
 
