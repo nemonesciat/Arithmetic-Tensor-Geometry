@@ -341,12 +341,45 @@ for t in (Q12(1,100),Q12(1,10000),Q12(-1,7)):
 assert sum([Q12(4,5)]+[Q12(-1,5)]*4)==0
 print('Chapter 12 lamp probes, grouped addresses, slice determinants and errors verified.')
 
+# Chapter 13. Compute every reading from the two pure terms.
+from fractions import Fraction as F13
+from itertools import product as product13
+from math import prod as multiply13
+def sample13(t,bits):
+    return multiply13(t if b else 1 for b in bits)
+def centered13(t,bits):
+    return (sample13(t,bits)-sample13(-t,bits))/(2*t)
+for t in map(F13,('1/100','-1/10','1','2','3','2/3')):
+    errors=[]
+    for bits in product13((0,1),repeat=3):
+        target=int(sum(bits)==1)
+        errors.append((sample13(t,bits)-sample13(F13(0),bits))/t-target)
+        assert centered13(t,bits)==target+t*t*int(sum(bits)==3)
+    assert sum(e*e for e in errors)==3*t*t+t**4
+for n in range(1,10):
+    nodes=[F13(i*i) for i in range(1,n+2)]
+    weights=[multiply13(v/(v-s) for v in nodes if v!=s) for s in nodes]
+    for k in range(n+1):
+        assert sum(w*s**k for w,s in zip(weights,nodes))==int(k==0)
+    if n==2:
+        assert weights==[F13(15,10),F13(-6,10),F13(1,10)]
+        assert sum(w*y for w,y in zip(weights,(6,33,158)))==5
+    if n<=4:
+        # Test every address of the grouped product over the rationals.
+        trials=[[centered13(F13(i),b) for b in product13((0,1),repeat=3)] for i in range(1,n+2)]
+        for address in product13(range(8),repeat=n):
+            exact=sum(w*multiply13(row[j] for j in address) for row,w in zip(trials,weights))
+            assert exact==int(all(j in (1,2,4) for j in address))
+    assert ((n+1)*2**n < 3**n)==(n>=4)
+    assert F13(4,9)**n*F13(1,4)**n*9**n==1
+print('Chapter 13 errors, interpolation, all addresses through four rounds and product formula verified.')
+
 src=''.join(p.read_text('utf8') for p in sorted((root/'chapters').glob('*.md')))
 figs=set(re.findall(r'\]\(figures/([^)]+)\)',src))
-assert len(figs)==172 and figs=={p.name for p in (root/'chapters/figures').glob('*.svg')}
+assert len(figs)==189 and figs=={p.name for p in (root/'chapters/figures').glob('*.svg')}
 for name in figs:assert ET.parse(root/'chapters/figures'/name).getroot().tag.endswith('svg')
 r=PdfReader(root/'Volume-II.pdf')
-assert len(r.pages)==271
+assert len(r.pages)==294
 idx={p.indirect_reference.idnum:n for n,p in enumerate(r.pages,1)}
 internal=external=0
 for n,page in enumerate(r.pages,1):
@@ -368,12 +401,13 @@ for n,page in enumerate(r.pages,1):
             assert obj['/A']['/URI'].startswith('https://')
     for a,b in combinations(boxes,2):
         assert min(a[2],b[2])<=max(a[0],b[0]) or min(a[3],b[3])<=max(a[1],b[1]),(n,a,b)
-    if n==1:assert set(dest)=={2,3,24,40,60,81,103,133,159,182,204,228,229,251}
+    if n==1:assert set(dest)=={2,3,24,40,60,81,103,133,159,182,204,228,229,251,272}
     if n==2:assert {3,6,13,19,24,28,32,36,40,43,52,55,60,65,73,76,81,87,96,98,103,109,117,119,128,133,142,147,154,159,165,171,177,182,185,194,197,199,204,211,213,221,223,228}<=set(dest)
     if n==18:assert 59 not in dest
     if 3<=n<=227:assert {1,2,19 if n<24 else 36 if n<40 else 55 if n<60 else 76 if n<81 else 98 if n<103 else 128 if n<133 else 154 if n<159 else 177 if n<182 else 199 if n<204 else 223,23 if n<24 else 59 if n<60 else 80 if n<81 else 102 if n<103 else 132 if n<133 else 158 if n<159 else 181 if n<182 else 203 if n<204 else 227}<=set(dest)
-    if n==228:assert {1,2,229,232,238,241,244,246,248,250,251,254,257,263,266,267,269,271}<=set(dest),dest
+    if n==228:assert {1,2,229,232,238,241,244,246,248,250,251,254,257,263,266,267,269,271,272,276,280,281,287,290,292,294}<=set(dest),dest
     if 229<=n<=250:assert {1,228,246,250}<=set(dest),dest
-    if n>=251:assert {1,228,267,271}<=set(dest),dest
-assert external==24
+    if 251<=n<=271:assert {1,228,267,271}<=set(dest),dest
+    if n>=272:assert {1,228,290,294}<=set(dest),dest
+assert external==26
 print('Passed',4*len(vals)**2,'rational pair tests and all chapter checks.',internal,'internal links and',external,'source links.')
