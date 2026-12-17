@@ -144,7 +144,7 @@ We can also go back, so B = CV for an integer matrix V. Substitution gives B = B
 
 ### A small fact with large consequences
 
-Recall the signed area rule on page 68. A linear map U scales signed areas by det U. Applying V and then U multiplies the two factors, so det(UV) = det U × det V. Here UV leaves the unit square unchanged.
+Let U have rows (a,b), (c,d) and V have rows (e,f), (g,h). Multiplying out UV and expanding shows (ae + bg)(cf + dh) − (af + bh)(ce + dg) = (ad − bc)(eh − fg). So det(UV) = det U × det V. Here UV leaves the unit square unchanged.
 
 > det U × det V = 1.
 

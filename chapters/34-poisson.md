@@ -60,7 +60,7 @@ The spacing inside B and the multiplier outside the sum each came from the same 
 
 ## Spacing and weight
 
-A wave of frequency v agrees with itself after a shift by a precisely when av is an integer. The allowed frequencies are k/a. That is the dual lattice calculation from Chapter 17.
+A wave of frequency v agrees with itself after a shift by a precisely when av is an integer. The allowed frequencies are k/a. That is the dual lattice calculation from Chapter 18.
 
 ![The grid with spacing two and the dual grid with spacing one half drawn using the same unit of length.](figures/grids34.svg)
 

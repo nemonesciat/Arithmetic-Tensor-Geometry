@@ -338,7 +338,7 @@ Try s = 2. Its partner is −1. At s = 2 our integral is finite. At s = −1 the
 
 ### Two obstacles
 
-The full theta sum keeps the central lamp. At large scales that lamp alone makes the full integral diverge for s > 1.
+The full theta sum keeps the central lamp. At large scales that lamp alone makes the full integral diverge for every s > 0. No real s rescues the full sum.
 
 The positive stack R removes the lamp and cures that problem. But the exact formula on page 646 then carries the correction (1/√t − 1)/2. We cannot discard it when we reflect the scale.
 

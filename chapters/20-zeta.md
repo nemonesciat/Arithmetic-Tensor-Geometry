@@ -156,7 +156,7 @@ Look back at page 321. We multiplied by a rotation and subtracted. There the fin
 
 ## The boundary at one
 
-Take s greater than 1. We use the ordinary rules for positive bases and real powers. In particular powers of the same base multiply by adding exponents, and a positive power of 2 exceeds one.
+Take s greater than 1. We take real powers of positive bases, with their ordinary rules, as background. Page 450 says more. In particular powers of the same base multiply by adding exponents, and a positive power of 2 exceeds one.
 
 In the block starting at m the total weight is at most
 
