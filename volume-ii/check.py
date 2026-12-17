@@ -570,12 +570,43 @@ for signs in tuples17((-1,1),repeat=8):
     assert abs((e*h-f*g)/det)<=F20(2,16)
     assert abs((-e*d-a*h+f*c+b*g)/det)<=F20(4,16)
 print('Chapter 21 primitive heights, joint accuracy tests and coefficient estimates verified.')
+# Chapter 22. Leibniz expansion with integer arithmetic, including singular inputs.
+from itertools import permutations
+def det22(M):
+    n=len(M)
+    total=0
+    for perm in permutations(range(n)):
+        term=1
+        for i,j in enumerate(perm):
+            term*=M[i][j]*(-1)**sum(k>j for k in perm[:i])
+        total+=term
+    return total
+def left22(a,b,c,d,m):
+    return [[((a,b),(c,d))[i%2][j%2] if i//2==j//2 else 0
+             for j in range(2*m)] for i in range(2*m)]
+for a,b,c,d in tuples17(range(-2,3),repeat=4):
+    assert det22(left22(a,b,c,d,2))==(a*d-b*c)**2
+    if a*d!=b*c:
+        weights=(a+d,c+d,a,d,a+b,c-a,b-d)
+        assert sum(x!=0 for x in weights)>=4
+        for p in (2,3,5):
+            if (a*d-b*c)%p:assert sum(x%p!=0 for x in weights)>=4
+assert det22(left22(0,2,1,0,3))==-8
+for m in (3,9):
+    for a,d,count in ((1,9,9 if m==3 else 81),(3,3,1 if m==3 else 81)):
+        outputs=[(a*e%m,d*g%m,a*f%m,d*h%m) for e,g,f,h in tuples17(range(m),repeat=4)]
+        assert len(set(outputs))==count and outputs.count((0,0,0,0))==m**4//count
+for e,f,g,h in tuples17(range(-2,3),repeat=4):
+    v=rows17(1,-1,1,0,e,f,g,h)
+    assert v==[e+h,e,f-h,0,0,0,-g-h]
+    assert (v[0]+v[6],v[2],v[1],v[0]-v[1]+v[2])==(e-g,f-h,e,f)
+print('Chapter 22 block determinants, modular images and active products verified.')
 src=''.join(p.read_text('utf8') for p in sorted((root/'chapters').glob('*.md')))
 figs=set(re.findall(r'\]\(figures/([^)]+)\)',src))
-assert len(figs)==282 and figs=={p.name for p in (root/'chapters/figures').glob('*.svg')}
+assert len(figs)==295 and figs=={p.name for p in (root/'chapters/figures').glob('*.svg')}
 for name in figs:assert ET.parse(root/'chapters/figures'/name).getroot().tag.endswith('svg')
 r=PdfReader(root/'Volume-II.pdf')
-assert len(r.pages)==438
+assert len(r.pages)==456
 idx={p.indirect_reference.idnum:n for n,p in enumerate(r.pages,1)}
 internal=external=0
 for n,page in enumerate(r.pages,1):
@@ -599,17 +630,17 @@ for n,page in enumerate(r.pages,1):
         assert min(a[2],b[2])<=max(a[0],b[0]) or min(a[3],b[3])<=max(a[1],b[1]),(n,a,b)
     if n==1:
         assert dest==[4,229,350,2,2,3]
-        assert all(t in text for t in ('PARTS','CHAPTERS','PAGE','Chapters 1\u201310','Chapters 11\u201321'))
+        assert all(t in text for t in ('PARTS','CHAPTERS','PAGE','Chapters 1\u201310','Chapters 11\u201322'))
         assert 'Contents by chapter' in text
     if n<=3:assert 'Begin' not in text
     if n==2:assert {1,3,4,7,14,20,25,29,33,37,41,44,53,56,61,66,74,77,82,88,97,99,104,110,118,120,129,134,143,148,155,160,166,172,178,183,186,195,198,200,205,212,214,222,224}==set(dest)
-    if n==3:assert {1,2,229,238,241,246,251,254,263,267,272,276,287,290,295,308,310,315,324,325,330,335,344,345,350,354,362,368,373,376,379,383,388,392,397,399,404,409,414,416,421,426,431,434}==set(dest),dest
+    if n==3:assert {1,2,229,241,246,251,263,267,272,276,290,295,308,310,315,324,325,330,335,344,345,350,354,362,368,373,379,383,388,392,397,399,404,409,414,416,421,426,431,434,439,442,449,452}==set(dest),dest
     if n==19:assert 60 not in dest
     if n>=4:
         workshop,notes=next((w,a) for first,w,a in reversed([
             (4,20,24),(25,37,60),(41,56,60),(61,77,81),(82,99,103),
             (104,129,133),(134,155,159),(160,178,182),(183,200,204),(205,224,228),
-            (229,246,250),(251,267,271),(272,290,294),(295,310,314),(315,325,329),(330,325,334),(335,345,349),(350,368,372),(373,383,387),(388,399,403),(404,416,420),(421,434,438)]) if first<=n)
+            (229,246,250),(251,267,271),(272,290,294),(295,310,314),(315,325,329),(330,325,334),(335,345,349),(350,368,372),(373,383,387),(388,399,403),(404,416,420),(421,434,438),(439,452,456)]) if first<=n)
         assert {1,2 if n<229 else 3,workshop,notes}<=set(dest),(n,dest)
 assert external==36
 print('Passed',4*len(vals)**2,'rational pair tests and all chapter checks.',internal,'internal links and',external,'source links.')
