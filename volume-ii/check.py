@@ -309,12 +309,22 @@ if os.environ.get('CHECK_TENSOR_COUNT')=='1':
     print('Exact 1024-dimensional count verified,',len(str(count)),'digits.')
 print('Chapter 10 tensor examples, dual tests and counting estimates verified.')
 
+# Chapter 11. Compare the pair bound using exact integers.
+assert 47**2*1024==1504**2
+assert 2*1504**1042>1505**1042 and 2*1504**1043<1505**1043
+assert 2*1504**1504<1505**1504
+def order11(n):
+    return 3**(n//2)*2**(n%2)
+assert order11(2)**3 < order11(3)**2
+assert all(order11(m+n)<=order11(m)*order11(n) for m in range(40) for n in range(40))
+print('Chapter 11 pair savings and block orders verified.')
+
 src=''.join(p.read_text('utf8') for p in sorted((root/'chapters').glob('*.md')))
 figs=set(re.findall(r'\]\(figures/([^)]+)\)',src))
-assert len(figs)==141 and figs=={p.name for p in (root/'chapters/figures').glob('*.svg')}
+assert len(figs)==155 and figs=={p.name for p in (root/'chapters/figures').glob('*.svg')}
 for name in figs:assert ET.parse(root/'chapters/figures'/name).getroot().tag.endswith('svg')
 r=PdfReader(root/'Volume-II.pdf')
-assert len(r.pages)==227
+assert len(r.pages)==250
 idx={p.indirect_reference.idnum:n for n,p in enumerate(r.pages,1)}
 internal=external=0
 for n,page in enumerate(r.pages,1):
@@ -336,9 +346,11 @@ for n,page in enumerate(r.pages,1):
             assert obj['/A']['/URI'].startswith('https://')
     for a,b in combinations(boxes,2):
         assert min(a[2],b[2])<=max(a[0],b[0]) or min(a[3],b[3])<=max(a[1],b[1]),(n,a,b)
-    if n==1:assert set(dest)=={2,3,24,40,60,81,103,133,159,182,204}
-    if n==2:assert {3,6,13,19,24,28,32,36,40,43,52,55,60,65,73,76,81,87,96,98,103,109,117,119,128,133,142,147,154,159,165,171,177,182,185,194,197,199,204,211,213,221,223}<=set(dest)
+    if n==1:assert set(dest)=={2,3,24,40,60,81,103,133,159,182,204,228,229}
+    if n==2:assert {3,6,13,19,24,28,32,36,40,43,52,55,60,65,73,76,81,87,96,98,103,109,117,119,128,133,142,147,154,159,165,171,177,182,185,194,197,199,204,211,213,221,223,228}<=set(dest)
     if n==18:assert 59 not in dest
-    if n>=3:assert {1,2,19 if n<24 else 36 if n<40 else 55 if n<60 else 76 if n<81 else 98 if n<103 else 128 if n<133 else 154 if n<159 else 177 if n<182 else 199 if n<204 else 223,23 if n<24 else 59 if n<60 else 80 if n<81 else 102 if n<103 else 132 if n<133 else 158 if n<159 else 181 if n<182 else 203 if n<204 else 227}<=set(dest)
-assert external==20
+    if 3<=n<=227:assert {1,2,19 if n<24 else 36 if n<40 else 55 if n<60 else 76 if n<81 else 98 if n<103 else 128 if n<133 else 154 if n<159 else 177 if n<182 else 199 if n<204 else 223,23 if n<24 else 59 if n<60 else 80 if n<81 else 102 if n<103 else 132 if n<133 else 158 if n<159 else 181 if n<182 else 203 if n<204 else 227}<=set(dest)
+    if n==228:assert {1,2,229,232,238,241,244,246,248,250}<=set(dest),dest
+    if n>=229:assert {1,228,246,250}<=set(dest),dest
+assert external==22
 print('Passed',4*len(vals)**2,'rational pair tests and all chapter checks.',internal,'internal links and',external,'source links.')

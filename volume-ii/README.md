@@ -1,6 +1,6 @@
 # What Survives Transformation? · Volume II
 
-*The Arithmetic of Tensors* · Reader draft 0.10
+*The Arithmetic of Tensors* · Reader draft 0.11
 
 [Read Volume II](Volume-II.pdf)
 
@@ -18,8 +18,9 @@ This edition uses the same 500 × 780 point portrait pages as Volume I. For one 
 | [The height of what is missing](chapters/08-complements.md) | 159 | 177 | 179 |
 | [How many short solutions?](chapters/09-minima.md) | 182 | 199 | 201 |
 | [Can cancellation win?](chapters/10-cancellation.md) | 204 | 223 | 225 |
+| [The cost of repetition](chapters/11-repetition.md) | 229 | 246 | 248 |
 
-The contents on page 2 link to selected sections. The PDF outline lists every page. Notes and sources appear on pages 23, 59, 80, 102, 132, 158, 181, 203 and 227.
+The contents on page 2 link to Part I and to the Part II opening on page 228. The PDF outline lists every page. Notes and sources appear on pages 23, 59, 80, 102, 132, 158, 181, 203, 227 and 250.
 
 The [annotated research bibliography](research-bibliography.md) follows selected examples beyond the course. Its first entry takes Chapter 7's triangular lattice into a disk-covering problem.
 
