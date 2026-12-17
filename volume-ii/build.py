@@ -398,7 +398,7 @@ for file in sorted((root/'chapters').glob('*.md')):
     parts.extend(pages)
 workshops=[19,36,55,76,98,128,154,177,199,223,246,267,290]
 start(1,ink);c.addOutlineEntry('Volume II    /    The Arithmetic of Tensors','p1')
-txt(46,46,'VOLUME II      /      INDEPENDENT STUDY EDITION      /      DRAFT   0.13','H',11,mint)
+txt(46,46,'VOLUME II      /      INDEPENDENT STUDY EDITION      /      DRAFT   0.13a','H',11,mint)
 txt(43,111,'What Survives','B',43,cream)
 txt(43,163,'Transformation?','B',43,cream)
 txt(46,202,'The Arithmetic of Tensors','H',22,gold)
@@ -457,7 +457,7 @@ urls.extend(['https://www.math.ucdavis.edu/~saito/data/tensor/kolda-bader_tensor
 
 urls.extend(['https://arxiv.org/pdf/math/0607647#page=19','https://arxiv.org/pdf/1705.09379#page=5'])
 
-def part_open(n,head,question):
+def part_open(n,head):
     start(n,ink)
     c.addOutlineEntry('Part II    /    '+head,'p'+str(n),level=0)
     txt(54,59,'VOLUME II      /      PART II','H',12,mint)
@@ -474,31 +474,22 @@ def part_open(n,head,question):
                     c.line(x,740-y,x+sign*100/count,740-y-32)
             c.setFillColor(gold if depth<2 else mint)
             c.circle(x,740-y,4,fill=1,stroke=0)
-    y=252
-    row=''
-    for w in question.split():
-        if width(row+' '+w,'R',16)>428:
-            txt(54,y,row,'R',16,cream)
-            y+=25
-            row=''
-        row=(row+' '+w).strip()
-    txt(54,y,row,'R',16,cream)
     directory=[
         (229,[(232,'One occupied corner'),(238,'A lower bound'),(241,'Fekete’s lemma'),(244,'Blocks'),(246,'Workshop'),(248,'Solutions')]),
         (251,[(254,'Five questions'),(257,'The boards'),(263,'One switch'),(266,'Error threshold'),(267,'Workshop'),(269,'Solutions')]),
         (272,[(276,'Border rank'),(280,'Unbounded pieces'),(281,'Centering'),(287,'Four rounds'),(290,'Workshop'),(292,'Solutions')])]
     for idx,(first,refs) in enumerate(directory):
-        top=354+132*idx
+        top=269+158*idx
         txt(54,top,'CHAPTER '+str(11+idx),'H',11,mint)
         txt(54,top+26,titles[first],'B',17,cream)
         txt(453,top+26,str(first),'H',13,gold)
         link(50,top+6,440,25,first)
         for i,(dest,caption) in enumerate(refs):
-            y=top+51+23*(i%3)
+            y=top+57+27*(i%3)
             x=54+222*(i//3)
-            txt(x,y,caption,'R',13,cream)
+            txt(x,y,caption,'R',14,cream)
             txt(x+177,y,str(dest),'H',12,gold)
-            link(x-3,y-16,210,22,dest)
+            link(x-3,y-18,210,26,dest)
     for x,t,dest in [(54,'Cover',1),(118,'Part I',2),(184,'Notes 11',250),(275,'Notes 12',271),(365,'Notes 13',294)]:
         txt(x,FOOT,t,'H',10,mint)
         link(x-4,FOOT-16,61,25,dest)
@@ -506,7 +497,7 @@ def part_open(n,head,question):
 
 for n,part in enumerate(parts,3):
     if n==part_two:
-        part_open(n,*part.strip().split('\n\n'))
+        part_open(n,part.strip())
         continue
     start(n);head,*blocks=part.strip().split('\n\n')
     if n in titles:

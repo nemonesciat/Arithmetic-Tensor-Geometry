@@ -2,8 +2,6 @@
 
 ## Tensor powers and limits
 
-One short table can be used twice. Two copies can be used four times. What does a single saving tell us about the cost of a thousand copies?
-
 ## A saving of one
 
 Imagine that making two copies of something separately costs 1505. Making them together costs 1504. Is that enough of a saving to matter?
