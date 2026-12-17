@@ -402,36 +402,42 @@ for file in sorted((root/'chapters').glob('*.md')):
 workshops=[20,37,56,77,99,129,155,178,200,224,246,267,290]
 note_pages=[24,60,81,103,133,159,182,204,228,250,271,294]
 start(1,ink);c.addOutlineEntry('Volume II    /    The Arithmetic of Tensors','p1')
-txt(46,46,'VOLUME II      /      INDEPENDENT STUDY EDITION      /      DRAFT   0.13d','H',11,mint)
-txt(43,111,'What Survives','B',43,cream)
-txt(43,163,'Transformation?','B',43,cream)
-txt(46,202,'The Arithmetic of Tensors','H',22,gold)
+txt(46,43,'VOLUME II      /      INDEPENDENT STUDY EDITION      /      DRAFT   0.13e','H',11,mint)
+txt(43,103,'What Survives','B',43,cream)
+txt(43,155,'Transformation?','B',43,cream)
+txt(46,191,'The Arithmetic of Tensors','H',18,gold)
 def tree(x,y,w,j,on):
     if j<5:
         for sign in (-1,1):
-            X=x+sign*w;Y=y+18
+            X=x+sign*w;Y=y+32
             active=on and sign==[1,-1,1,-1,-1][j]
             c.setLineWidth(2.5 if active else 1.05);c.setStrokeColor(gold if active else mint)
             c.line(x,740-y,X,740-Y)
             tree(X,Y,w/2,j+1,active)
     c.setFillColor(gold if on else mint);c.circle(x,740-y,4.3 if on else 2.2,fill=1,stroke=0)
-tree(270,226,110,0,True)
-txt(46,345,'PART I     /     ARITHMETIC DISTANCE','H',11,mint)
-txt(464,345,str(min(titles)).zfill(2),'H',12,gold)
-link(42,329,450,21,min(titles))
-for i,(n,title) in enumerate(titles.items(),1):
-    if n==part_two:
-        txt(46,599,'PART II     /     TENSOR POWERS AND LIMITS','H',11,mint)
-        txt(464,599,str(part_two),'H',12,gold)
-        link(42,583,450,21,part_two)
-    y=345+i*22.5+(30 if n>=part_two else 0)
-    txt(46,y,str(i),'H',16,gold);txt(82,y,title,'B',16,cream);txt(464,y,str(n).zfill(2),'H',12,gold);link(42,y-17,450,22,n)
-rect(46,687,447,.6,mint)
-txt(46,710,'Contents by chapter','B',14,cream)
-txt(457,710,'2–3','H',12,gold)
-link(42,692,427,25,2)
-link(469,692,24,25,3)
-txt(46,744,'Written and illustrated by ChatGPT','H',11,mint)
+tree(270,237,110,0,True)
+split=list(titles).index(part_two)
+ranges=[f'1\u2013{split}',f'{split+1}\u2013{len(titles)}']
+txt(47,460,'PARTS','H',11,mint)
+txt(371,460,'CHAPTERS','H',10,mint)
+txt(465,460,'PAGE','H',10,mint)
+for i,(roman,heading,first) in enumerate([('I','Arithmetic distance',min(titles)),
+                                         ('II','Tensor powers and limits',part_two)]):
+    y=490+28*i
+    txt(47,y,roman,'H',12,mint)
+    txt(85,y,heading,'B',14,cream)
+    txt(399,y,ranges[i],'H',11,mint,True)
+    txt(491-width(str(first),'H',12),y,str(first),'H',12,gold)
+    link(43,y-18,455,25,first)
+rect(46,600,450,38,mint)
+txt(59,624,'Contents by chapter','B',16,ink)
+txt(419,624,'2\u20133','H',13,ink)
+link(46,600,450,38,2)
+txt(47,663,'Chapters '+ranges[0]+'     /     2','H',12,gold)
+txt(303,663,'Chapters '+ranges[1]+'     /     3','H',12,gold)
+link(43,645,187,28,2)
+link(295,645,203,28,3)
+txt(47,708,'Written and illustrated by ChatGPT','R',11,mint)
 
 sections=[[7,14],[29,33],[44,53],[66,74],[88,97],[110,118,120],[143,148],
           [166,172],[186,195,198],[212,214,222],[232,238,241,244,248,250],
