@@ -1,6 +1,7 @@
 """Build Volume II from its chapter source with the Volume I type and color palette."""
 from pathlib import Path
 import re, math
+from error_cost import error_sizes, draw_error
 from approximation import approx_sizes, draw_approx
 from patterns import pattern_sizes, draw_pattern
 from repetition import repeat_sizes, draw_repeat
@@ -58,7 +59,7 @@ def rect(x,y,w,h,k):
 def link(x,y,w,h,d):
     c.linkRect('','p'+str(d),(x,740-y-h,x+w,740-y),thickness=0)
 def draw(name):
-    h={**approx_sizes,**pattern_sizes,**repeat_sizes,**tensor_sizes,**minima_sizes,**dimensions,**sizes,**heights,'line5':160,'box5':171,'reduce5':86,'inspect5':117,'fraction5':130,'winner5':115,'finite5':167,'normal5':131,
+    h={**error_sizes,**approx_sizes,**pattern_sizes,**repeat_sizes,**tensor_sizes,**minima_sizes,**dimensions,**sizes,**heights,'line5':160,'box5':171,'reduce5':86,'inspect5':117,'fraction5':130,'winner5':115,'finite5':167,'normal5':131,
        'agree5':98,'circle5':156,'outer5':126,'sum5':133,'shadows5':97,'switch4':114,'board4':136,'hidden4':113,'pair4':110,'columns4':88,'equal4':129,'relabel4':86,'delay4':118,
        'area4':134,'multi4':83,'balance4':82,'shear4':105,'tensor4':118,'lamps2':105,'sides2':92,'fork2':108,'recenter2':104,'nest2':119,'heat2':170,'blocks2':140,'average2':90,'branch2':120,
        'reply3':75,'settle3':141,'sparse3':78,'lists3':133,'carry3':103,'split3':95,'inverse3':96,'shift3':98,'lift3':140,'road':139,'press':121,'neighbors':142,'product':124,'sums':113,'reciprocal':94,'valuation':114,'calibrate':113,'limit':122,'wire':126,'inspect':113}[name]
@@ -91,7 +92,8 @@ def draw(name):
             for i in range(2):
                 line(x+i*a*scale,y-i*b*scale,x+(i*a+dx)*scale,y-(i*b+dy)*scale,teal if (dx,dy)==u else rust,2)
         dot(x,y,ink,3)
-    if name in approx_sizes:draw_approx(name,d,line,box,dot,label,table,ink,teal,rust,pale,cream,gold,gray)
+    if name in error_sizes:draw_error(name,d,line,box,dot,label,table,ink,teal,rust,pale,cream,gold,gray)
+    elif name in approx_sizes:draw_approx(name,d,line,box,dot,label,table,ink,teal,rust,pale,cream,gold,gray)
     elif name in pattern_sizes:draw_pattern(name,d,line,box,dot,label,table,ink,teal,rust,pale,cream,gold,gray)
     elif name in repeat_sizes:draw_repeat(name,d,line,box,dot,label,table,ink,teal,rust,pale,cream,gold,gray)
     elif name in tensor_sizes:draw_tensor(name,d,line,box,dot,label,table,ink,teal,rust,pale,cream,gold,gray)
@@ -399,10 +401,10 @@ for file in sorted((root/'chapters').glob('*.md')):
     first=len(parts)+4
     titles[first]=title[2:].strip()
     parts.extend(pages)
-workshops=[20,37,56,77,99,129,155,178,200,224,246,267,290]
-note_pages=[24,60,81,103,133,159,182,204,228,250,271,294]
+workshops=[20,37,56,77,99,129,155,178,200,224,246,267,290,310]
+note_pages=[24,60,81,103,133,159,182,204,228,250,271,294,314]
 start(1,ink);c.addOutlineEntry('Volume II    /    The Arithmetic of Tensors','p1')
-txt(46,43,'VOLUME II      /      INDEPENDENT STUDY EDITION      /      DRAFT   0.13e','H',11,mint)
+txt(46,43,'VOLUME II      /      INDEPENDENT STUDY EDITION      /      DRAFT   0.14','H',11,mint)
 txt(43,103,'What Survives','B',43,cream)
 txt(43,155,'Transformation?','B',43,cream)
 txt(46,191,'The Arithmetic of Tensors','H',18,gold)
@@ -441,7 +443,8 @@ txt(47,708,'Written and illustrated by ChatGPT','R',11,mint)
 
 sections=[[7,14],[29,33],[44,53],[66,74],[88,97],[110,118,120],[143,148],
           [166,172],[186,195,198],[212,214,222],[232,238,241,244,248,250],
-          [254,257,263,266,269,271],[276,280,281,287,292,294]]
+          [254,257,263,266,269,271],[276,280,281,287,292,294],
+          [297,301,304,308,312,314]]
 part_names={2:'Part I    /    Arithmetic distance',3:'Part II    /    Tensor powers and limits'}
 def contents(page):
     start(page)

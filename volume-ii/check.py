@@ -374,12 +374,53 @@ for n in range(1,10):
     assert F13(4,9)**n*F13(1,4)**n*9**n==1
 print('Chapter 13 errors, interpolation, all addresses through four rounds and product formula verified.')
 
+# Chapter 14. Verify the local-to-global formula and the grid thresholds.
+from fractions import Fraction as F14
+from math import gcd, lcm, prod
+def local14(x,p):
+    if not x:return F14(0)
+    a,b=abs(x.numerator),x.denominator
+    v=F14(1)
+    while a%p==0:
+        v/=p
+        a//=p
+    while b%p==0:
+        v*=p
+        b//=p
+    return v
+def grid14(E):
+    D=lcm(*(x.denominator for x in E))
+    A=[int(D*x) for x in E]
+    g=gcd(*A)
+    B=[a//g for a in A]
+    primes=(2,3,5,7,11,13,17)
+    readings=[max(local14(x,p) for x in E) for p in primes]
+    assert prod(x for x in readings if x>1)==D
+    assert prod(x for x in readings if x<1)==F14(1,g)
+    assert sum(x*x for x in E)*prod(readings)**2==sum(b*b for b in B)
+    assert sum(b*b for b in B)>=sum(b!=0 for b in B)
+    return D,g,max(map(abs,B)),sum(b*b for b in B)
+for a in range(-8,9):
+    for b in range(1,12):
+        for c in range(1,11):
+            grid14([F14(a,b),F14(c,12),F14(0)])
+assert grid14([F14(2,15),F14(3,10)])==(30,1,9,97)
+assert grid14([F14(3,14),F14(5,21)])==(42,1,10,181)
+u=F14(4,9)
+assert grid14([u]*6+[u*u])==(81,4,9,502)
+for tolerance,first,square in [(50,201,225),(100,401,441)]:
+    assert next(d for d in range(1,500,2) if 4*tolerance<=d)==first
+    assert next(b*b for b in range(1,30,2) if 4*tolerance<=b*b)==square
+for D,p,q,step in [(30,2,2,8),(60,3,2,27)]:
+    assert all((local14(F14(a,D),p)<=F14(1,p**q))==(a%step==0) for a in range(-200,201))
+print('Chapter 14 prime readings, grid spacings, support bounds and error denominators verified.')
+
 src=''.join(p.read_text('utf8') for p in sorted((root/'chapters').glob('*.md')))
 figs=set(re.findall(r'\]\(figures/([^)]+)\)',src))
-assert len(figs)==189 and figs=={p.name for p in (root/'chapters/figures').glob('*.svg')}
+assert len(figs)==205 and figs=={p.name for p in (root/'chapters/figures').glob('*.svg')}
 for name in figs:assert ET.parse(root/'chapters/figures'/name).getroot().tag.endswith('svg')
 r=PdfReader(root/'Volume-II.pdf')
-assert len(r.pages)==294
+assert len(r.pages)==314
 idx={p.indirect_reference.idnum:n for n,p in enumerate(r.pages,1)}
 internal=external=0
 for n,page in enumerate(r.pages,1):
@@ -403,17 +444,17 @@ for n,page in enumerate(r.pages,1):
         assert min(a[2],b[2])<=max(a[0],b[0]) or min(a[3],b[3])<=max(a[1],b[1]),(n,a,b)
     if n==1:
         assert dest==[4,229,2,2,3]
-        assert all(t in text for t in ('PARTS','CHAPTERS','PAGE','Chapters 1\u201310','Chapters 11\u201313'))
+        assert all(t in text for t in ('PARTS','CHAPTERS','PAGE','Chapters 1\u201310','Chapters 11\u201314'))
         assert 'Contents by chapter' in text
     if n<=3:assert 'Begin' not in text
     if n==2:assert {1,3,4,7,14,20,25,29,33,37,41,44,53,56,61,66,74,77,82,88,97,99,104,110,118,120,129,134,143,148,155,160,166,172,178,183,186,195,198,200,205,212,214,222,224}==set(dest)
-    if n==3:assert {1,2,229,232,238,241,244,246,248,250,251,254,257,263,266,267,269,271,272,276,280,281,287,290,292,294}==set(dest)
+    if n==3:assert {1,2,229,232,238,241,244,246,248,250,251,254,257,263,266,267,269,271,272,276,280,281,287,290,292,294,295,297,301,304,308,310,312,314}==set(dest)
     if n==19:assert 60 not in dest
     if n>=4:
         workshop,notes=next((w,a) for first,w,a in reversed([
             (4,20,24),(25,37,60),(41,56,60),(61,77,81),(82,99,103),
             (104,129,133),(134,155,159),(160,178,182),(183,200,204),(205,224,228),
-            (229,246,250),(251,267,271),(272,290,294)]) if first<=n)
+            (229,246,250),(251,267,271),(272,290,294),(295,310,314)]) if first<=n)
         assert {1,2 if n<229 else 3,workshop,notes}<=set(dest),(n,dest)
-assert external==26
+assert external==28
 print('Passed',4*len(vals)**2,'rational pair tests and all chapter checks.',internal,'internal links and',external,'source links.')

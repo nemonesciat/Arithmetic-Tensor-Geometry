@@ -1,6 +1,6 @@
 # What Survives Transformation? · Volume II
 
-*The Arithmetic of Tensors* · Reader draft 0.13e
+*The Arithmetic of Tensors* · Reader draft 0.14
 
 [Read Volume II](Volume-II.pdf)
 
@@ -21,8 +21,9 @@ This edition uses the same 500 × 780 point portrait pages as Volume I. For one 
 | [The cost of repetition](chapters/11-repetition.md) | 229 | 246 | 248 |
 | [The price of a prescribed pattern](chapters/12-pattern.md) | 251 | 267 | 269 |
 | [Exact and approximate reconstruction](chapters/13-approximation.md) | 272 | 290 | 292 |
+| [The cost of error](chapters/14-error.md) | 295 | 310 | 312 |
 
-The contents for Parts I and II are together on pages 2 and 3. The PDF outline lists every page. Notes and sources appear on pages 24, 60, 81, 103, 133, 159, 182, 204, 228, 250, 271 and 294.
+The contents for Parts I and II are together on pages 2 and 3. The PDF outline lists every page. Notes and sources appear on pages 24, 60, 81, 103, 133, 159, 182, 204, 228, 250, 271, 294 and 314.
 
 The [annotated research bibliography](research-bibliography.md) follows selected examples beyond the course. Its first entry takes Chapter 7's triangular lattice into a disk-covering problem.
 
