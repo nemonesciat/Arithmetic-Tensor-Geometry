@@ -1,0 +1,111 @@
+1.1 For a prime absolute value R on the rationals, if R(a) > R(b), then R(a + b) = R(a).
+2.1 In an ultrametric space two closed balls that meet are nested. For equal radii they coincide.
+3.1 Every Cauchy sequence of p-adic integers converges to a p-adic integer. Agreement modulo each fixed power of p determines its limit uniquely.
+4.1 For a two by two matrix over the 2-adic integers, an odd determinant is equivalent both to invertibility modulo 2 and to invertibility modulo every positive power of 2. These conditions are also equivalent to preserving the maximum 2-adic distance between every pair of inputs.
+4.2 For any nonzero rational q, multiply its ordinary absolute value by its normalized prime absolute values, with |p|_p = 1/p. The product is one.
+5.1 For a nonzero rational pair, the product over all places of the larger coordinate magnitude is unchanged by common nonzero rational scaling. It equals the larger absolute coordinate of a primitive integer representative.
+6.1 For independent rows U,V in three dimensions let M(i,j) be their minor in columns i,j. Their span consists exactly of the points satisfying M(2,3)x − M(1,3)y + M(1,2)z = 0.
+7.1 Independent integer rows generate all integer points of their rational span precisely when their maximal minors have greatest common divisor one.
+8.1 In oriented Euclidean coordinates the signed complementary minors of a basis of a plane give the minors of its orthogonal complement up to a common nonzero factor. For primitive integer lists that factor is a sign.
+9.1 If B has r real rows and at least r columns, its Gram determinant is the sum of squares of all r-column minors M(I).
+10.1 Let a and b be the shortest nonzero lengths in Euclidean lattices L and M. Every tensor X of matrix rank two in their tensor product has squared length at least 3a²b²/2.
+11.1 For a nonzero Euclidean lattice let a(n) be the shortest nonzero length in its nth tensor power. For positive m,n the length a(m + n) is at most a(m)a(n).
+12.1 For a diagonal tensor with five nonzero labels and at least two factors, n grouped copies have tensor rank 5^n over the given field.
+13.1 Over the reals put P(t) = (1,t) ⊗ (1,t) ⊗ (1,t). Its derivative at zero is the tensor W supported with coefficient one at the three single changes. In particular W is a limit of sums of two pure tensors.
+14.1 Let E be a nonzero rational array with common positive denominator D and numerator gcd g. The largest p-adic magnitude of an entry is |g/D|_p at each prime p.
+14.2 If a rational error array with positive common denominator D and numerator gcd g has s positive or negative entries in total, its Euclidean length is at least (g/D)√s.
+15.1 For a finite real list E and independent choices of a grid point in each coordinate, the least squared distance to the product grid is the sum of the squared distances to the individual grids.
+16.1 Suppose two unit entries are reproduced exactly, one extra entry reads three instead of zero and all remaining entries vanish. For n copies the least Euclidean discrepancy modulo four is √(3^n − 2^n).
+17.1 Over any field, multiplying two square matrices of side two takes at most seven products of linear forms in the bilinear model.
+17.2 Every exact bilinear algorithm for multiplying two square matrices of side two over a field uses at least seven products.
+18.1 For three nonzero rational lists the least p-adic valuation among entries of their outer product is the sum of the three least valuations. Assign zero entries infinite valuation.
+19.1 Over the integers modulo a prime power, a pure tensor with a unit at one corner is determined by that corner and the entries obtained by varying one coordinate at a time.
+20.1 Let A = U + V be an invertible two by two matrix with both summands of rank one. If B = rU + sV, the roots of det(B − zA) are r and s, with multiplicity.
+20.2 Approximate the three unit entries of W and its five zeros modulo p^k by a sum of two rational pure tensors. For k ≥ 1 and h = ⌈k/2⌉, the least exponent clearing both summands at p is h for odd p. At two it is one for k = 1 and h + 1 otherwise.
+21.1 For a nonzero rational array X, the product H(X) of its local maximum entry magnitudes, including the ordinary maximum, depends only on its rational projective class.
+21.2 Let X,Y be rational pure binary cubes whose sum differs from W by at most E in each entry, with 0 < E ≤ 1/16. If each error is zero modulo the positive integer N, the product of their projective heights is at least (N/(4E))³.
+22.1 For a square matrix X of side two over a field, left multiplication L on the space of two by two matrices has determinant (det X)² and rank twice the rank of X.
+23.1 For any square matrix A over a field, column u and row b of matching sizes, det(A + s ub) is affine in s, even when A is singular.
+24.1 For a matrix of rank r over a field, the matrix C₂ of its two-row, two-column minors has rank r(r − 1)/2.
+26.1 Let a solve the integer polynomial system F = 0 modulo m = p^k with k ≥ 1. Put q = F(a)/m. A lift a + mt solves it modulo pm exactly when the Jacobian J(a) sends t to −q modulo p.
+27.1 At the binary reduction of Strassen’s ordered seven products, varying all three lists of coefficients gives a linear map from 84 changes to 64 entries. Its rank over the two-element field is 61.
+27.2 For the signed Strassen decomposition, the derivative of the sum of seven pure tensors has rank 61 over every field. Its nonzero integer Smith factors are all one.
+28.1 Above the specified binary Strassen recipe, the number of ordered seven-product coefficient lists solving the multiplication equations modulo 2^k is 2^(23k − 23) for k ≥ 1.
+29.1 Over the two-element field, independent changes of the three underlying two-dimensional bases preserve the unordered Strassen recipe exactly when they induce the same permutation of the three lines.
+30.1 Over the rational or real field, n grouped copies of the binary tensor W with three unit entries at weight one have rank at most (n + 1)2^n.
+31.2 For the three unit entries of W at weight one, let S be the three planar sites, ℓ their diameter and W(S) half their hull perimeter, counting a segment twice before halving. A geometric height H satisfying the restriction and normalization rules lies between ℓ log 2 and W(S) log 2.
+31.3 With three collinear sites of diameter one, the shared diagonal D and the single-change tensor W both have geometric height log 2. Their real determinant-one squared-length infima are respectively two and zero.
+32.1 The real binary cube D with unit entries only at 000 and 111 has minimum Euclidean length √2 under independent determinant-one changes of basis.
+34.1 Start with the three equal unit entries of W. Balance its three binary switches cyclically by opposite positive diagonal scalings. After 2m moves its squared length is at most 3(8/9)^m.
+35.1 For a real two by two by two tensor with pencil discriminant Δ, the infimum of the squared Euclidean length under separate determinant-one maps is 2√|Δ|.
+36.1 Flatten a real three by two by two tensor into three rows of length four. Fold their signed maximal minors into a two by two matrix with determinant P. Under independent determinant-one moves the squared-length infimum is at least 3(2|P|)^(1/3).
+37.1 If F is a homogeneous invariant of degree d > 0 for the allowed determinant-one moves and C > 0 is the sum of the absolute coefficients, every real tensor T has squared-length infimum at least (|F(T)|/C)^(2/d).
+38.1 For a real tensor with four binary slots, write D for the determinant across the first two slots versus the last two in lexicographic order. In four copies contract each slot by the oriented pairings A = (12)(34) or B = (13)(24), directed from smaller to larger copy. The difference W(ABAB) − W(ABBA) is 12D.
+39.1 If p is nearest to the origin in a convex hull, every point v of the hull satisfies p · v ≥ ‖p‖².
+40.1 For a nonzero real tensor let D be the largest distance from zero to the convex hull of occupied weights over orthogonal axes. With Euclidean log-scaling budget s ≥ 0, the minimum length M(s) lies between C exp(−Ds) and ‖T‖ exp(−Ds) for some C > 0 independent of s.
+41.1 If a homogeneous integer invariant of degree d > 0 is nonzero on an integer tensor T, its coefficient absolute sum C gives the lower bound C^(−2/d) on the squared-length infimum.
+42.1 For a real tensor under independent special linear changes of basis, the squared-length infimum is positive exactly when some complete contraction of a positive number of copies with alternating volume forms is nonzero.
+43.1 For a minimal affinely independent support of balanced weights in binary slots, take independent equations for its shares, including normalization. If the resulting zero-one matrix has absolute determinant D, at most 2D copies suffice for a balanced term.
+44.1 A complete pairing of d copies of a real binary tensor T by the two-dimensional alternating form has absolute value at most ‖T‖^d.
+45.1 Over the field with p elements a nonzero polynomial of degree less than p in each variable is nonzero at some point of the coordinate grid.
+46.1 For planar sites S of positive half-perimeter Δ(S), a spectral point f gives the logarithmic reading H(X) = Δ(S) log f(X) on nonzero tensors. It is monotone under nonzero restrictions and additive on tensor products.
+47.1 For planar sites of diameter R and half-perimeter Δ let Y be a product of shared labels with D entries. Write Y = Z + G + L with Z on the grid of step 2^(−b) and G on the grid of step 2^q for integers b ≥ 0 and q > 0. For t = log₂(1 + 3‖L‖/‖Y‖) + b/(b + q) < 1 the supremum P of the planar measurements satisfies the bound below.
+48.1 If cos θ = −3/4, then 2 cos(jθ) in lowest terms has denominator 2^j for every positive integer j.
+49.1 For unit vectors u,v separated by t < π/2, suppose a norm N cannot increase under orthogonal projection onto either line. Then cos t ≤ N(v)/N(u) ≤ 1/cos t.
+50.1 For integers x,y,u,v satisfying u² + v² − x² − y² = 4N, with x,u and y,v matched in parity, the inverse sum and difference formulas give an integer matrix of determinant N.
+51.1 For an integer binary cube with odd discriminant the mixed coefficient of its determinant pencil is odd. Some opposite pair of entries must both be odd.
+52.1 If −1 is a square modulo an odd prime p, then four divides p − 1.
+53.1 Over a field of characteristic different from two containing m with m² = −1, multiplication of pairs with the complex multiplication rule takes two scalar products.
+54.1 In a field with a primitive eighth root, the sum of the first eight powers starting at exponent zero of any eighth root z is zero unless z = 1, when it is eight.
+55.1 With n = 2^k, two forward radix-two transforms and one inverse transform use 9nk/2 meeting operations when each meeting charges one multiplication and two additions or subtractions.
+56.1 Over a field the quotient by a monic quadratic with a repeated root in the field has coordinates (x,y) in the basis one and the displacement from that root. Multiplying by (a,b) gives (xa, xb + ya).
+57.1 For an odd prime p, let m² + 1 be divisible by p^k with k ≥ 1 and put D = (m² + 1)/p^k. Exactly one digit j modulo p lifts m to a root modulo p^(k + 1), determined by D + 2mj ≡ 0 modulo p.
+58.1 For a quadratic evaluated at 0,h,2h with h nonzero, the evaluation determinant is 2h³. At h = 5 the three pairwise distances contribute 5, 10 and 5.
+59.1 For n evaluation points and columns in ascending powers from zero through n − 1, the determinant is the product of x_j − x_i over all i < j.
+60.1 For a real matrix V with n columns and at least n rows, det(V^T V) equals the sum of the squared determinants of its n-row selections.
+61.1 Among four ordered points in [−1,1] the product of their six distances is largest at the endpoints and the two points ±1/√5.
+62.1 For four distinct nodes in [−1,1], recovering the leading coefficient of a cubic from values with independent errors of magnitude at most one has worst error at least four. The nodes −1, −1/2, 1/2, 1 attain four.
+63.1 Among n distinct integer nodes, consecutive integers minimize the valuation of the Vandermonde determinant simultaneously at every prime. The product of the factorials from zero through n − 1 therefore divides every such determinant.
+63.2 For interpolation at n distinct integers, the smallest possible worst loss of p-adic digits is the valuation of (n − 1)! at p. Consecutive nodes attain it.
+63A.1 For a rational binary cube with nonzero discriminant Δ, use real squared capacity divided by two and the least squared maximum entry magnitude over the local determinant-one groups at finite primes. Their product is at least one.
+64.1 For polynomial interpolation with repeated nodes, take the Taylor coefficients at each node in ascending order starting at zero. With columns in increasing powers, the determinant is the product of the later minus earlier node differences, each raised to the product of the two multiplicities.
+65.1 On a rectangular product of two distinct-node integer lists, take the full polynomial basis with each degree below its list size. If the two worst interpolation losses at p are e and g, the grid requires exactly e + g extra digits for uniform coefficient recovery.
+66.1 For a five by four integer matrix of rank four, the volume spanned by the columns equals their lattice index in the saturated image times the length of a primitive integer normal.
+67.1 For an integer matrix M of positive rank r let V be the Euclidean length of its list of r-rowed minors and δ their positive gcd. If E measures the length of a primitive minor list, the column and row spaces C,R satisfy the following identity.
+67.2 Let M,N be integer matrices of positive ranks r,s. For any rank d > 0 write η = log(V/δ)/d, where V is the length of the maximal minor list and δ its positive gcd. Then η(M ⊗ N) = η(M) + η(N).
+68.1 For a rank r > 0 integer matrix M let u be uniform on r places, w the normalized squared singular values and q(p) the normalized p-adic magnitudes of its positive Smith factors. Write D_p for minus the log of their mean magnitude, L = log(‖M‖/√r) and η for the logarithm of the ratio of volume to minor gcd, divided by r. With K denoting relative entropy, the accounting identity is
+69.1 For a matrix M with r independent rows in a real Euclidean space with volume V, the least squared Frobenius norm under determinant-one row operations is r V^(2/r).
+69.2 Flatten an integer tensor T into r independent rows of length n with r < n. Put q = n − r and let δ be the gcd of its r-rowed minors. With T⊥ formed from a full lattice basis of its orthogonal complement, the real squared capacities under independent determinant-one moves satisfy
+70.1 Form three rows by appending the same sign to each row of the three-dimensional identity and folding each into a two by two matrix. The two resulting tensors have identical singular values across every corresponding single cut but unequal real squared capacities.
+71.1 Replace the r independent rows of an integer tensor flattening T by a basis of the saturated row lattice to obtain S. If the original rows have index δ, the real squared capacities satisfy
+72.1 For r independent rational rows, let a be the minimum p-adic valuation of their nonzero maximal minors and k = floor(a/r). Under determinant-one row operations over the p-adic field, the least squared maximum entry magnitude is p^(−2k).
+72.2 For three rational two by two matrices let P be the nonzero determinant of the folded signed maximal minors. Allow determinant-one operations in all three slots. Write C_p for the least squared maximum entry magnitude and C∞ for the real squared capacity divided by 3 times the cube root of two.
+73.1 For a binary cube over the p-adic field with nonzero discriminant Δ whose pencil splits there, the least squared maximum entry magnitude under determinant-one moves is
+74.1 Over the 2-adic field the cubes with pencils having rows (x + y,−y),(y,x) and (2x + y,−y/2),(y,x) both have discriminant −3. Their least squared maximum entry magnitudes are respectively one and four.
+75.1 For a rational binary cube with nonzero discriminant write Δ = d a⁴ with d a signed fourth-power-free integer and a positive rational. At p let m be the best common entry valuation under determinant-one moves. Put j = floor(v_p(Δ)/4) − m and N = ∏_p p^j. For the squared local costs, dividing the real one by two, we have
+76.1 For a nonzero real list x and relative squared loss 0 < ε < 1, the smallest coordinate support N(x,ε) retaining at least 1 − ε of the squared length is obtained by keeping the largest squared entries.
+77.1 In n independent draws with total probability 1/3 of a light letter, let h count light letters. For any t > 0, the probability of |h/n − 1/3| ≥ t is at most 2/(9nt²).
+78.1 For a nonzero finite real list with squared shares p, let N_n be the least number of coordinates retaining a fixed fraction 1 − ε of the squared length of its nth power, with 0 < ε < 1. The limiting number of bits per copy is the entropy H(p).
+79.1 For independent copies of a finite distribution of entropy H bits, an address budget of rate R < H captures a fraction tending to zero. For R > H it can capture a fraction tending to one, when the assignment of addresses is known.
+80.1 For probability lists p,q on the same alphabet let c be the dot product of their entrywise square roots. After n independent draws the angle θ_n between the two square-root lists satisfies
+81.1 Let a real matrix have singular values in decreasing order. The least squared Frobenius error among matrices of rank at most k equals the sum of the squared singular values beyond k.
+81.2 For repeated grouped copies of a nonzero matrix at fixed relative squared error strictly between zero and one, the base-two logarithm of the least approximating rank per copy tends to the entropy of the normalized squared singular values.
+82.1 For an invertible real matrix A, nonzero x and additive error in Ax, inversion can amplify relative squared error by at most the square of the Euclidean condition number κ(A). The factor is sharp.
+83.1 Let A be a unimodular integer matrix with inverse B and at most s nonzeros per column of B. If applying B to a k-sparse list recovers nonzero x within relative squared loss ε, the least coordinate count N(x,ε) obeys the chain below when s is the actual maximum column support.
+83.2 For n copies of a nonzero finite list with squared-share entropy H, suppose unimodular changes have upper limiting log condition number per copy at most α. At fixed relative squared loss strictly between zero and one the retained count k_n satisfies
+84.1 Choose one subset of indices in each slot of a nonzero tensor. Let e_i be the squared fraction lost by restriction in slot i alone and e the fraction lost by imposing all restrictions. Then
+85.1 On a rooted binary tree with m vertices and depth h, record the root value and each child minus its parent. The Euclidean condition number of this integer transform obeys
+86.1 For two real linear polynomials a + bx and c + dx the discriminant of their product is the squared determinant of their coefficient rows.
+87.1 Let x be a list of m > 0 real entries with sum s and mean u. Its squared length splits into the squared lengths of the constant list and its perpendicular remainder.
+88.1 For real lists (a,b) and (c,d), let E be the product of their squared lengths and F the squared length of their convolution. The following bounds are sharp.
+89.1 Let F(z,w) = (1 + z)² + w(1 − z²). For independent uniform unit phases z,w, the fourth moment of |F| is the sum of three squared coefficient norms from the powers of w in F².
+90.1 For a nonempty finite set A of N positive integers let M count its distinct products and E(A) count ordered quadruples with equal pair products. Then M ≥ N⁴/E(A).
+91.1 Let E_N count ordered quadruples of integers from 1 through N with equal pair products. With φ denoting Euler’s totient, the exact count is
+91.2 For N ≥ 2 the number of ordered equal-product quadruples from 1 through N is bounded above and below by positive absolute constants times N² log N.
+91.3 For E_N counting ordered quadruples from 1 through N with equal pair products, with natural logarithms, the leading asymptotic is
+92.1 For a finite Dirichlet polynomial D(t) with complex coefficients a(n), put c(m) equal to the sum of a(j)a(k) over ordered factorizations jk = m. The long-time fourth mean is
+93.1 Let M ≥ 1 be an integer and B(t) = Σ_(j=1)^M b(j) exp(−it log j) with complex coefficients. Put S = Σ_j |b(j)|² and V = (1/T) ∫₀ᵀ |B(t)|² dt for T > 0. Write H_j = Σ_(h=1)^j 1/h and H₀ = 0. Then
+94.1 Let σ > 1/2 and L be a positive integer. If a finite prime exponent box contains every integer through L, the squared length it omits from the list n^(−σ) is bounded by
+95.1 For real σ > 1/2 and τ(n) the number of positive divisors of n, the following series converges and has the indicated Euler product value.
+96.1 For the evaluation vectors with coordinates n^(−u) and n^(−v), set u = 1/2 + a and v = 1/2 + ca, where c > 0 is fixed. As a decreases to zero their angle has
+97.1 For a unit complex number q let D be the Dirichlet polynomial with coefficients 1,1,1,q at 1,2,3,6 respectively and zero elsewhere. If V denotes the long-time mean of |D(t)|⁴, the two diagonals of the frame with sides 1 and q satisfy

@@ -1,0 +1,55 @@
+r₂(n) = 4 × the sum of χ(d) over positive divisors d of n.|r₂(n) = 4 Σ_(d∣n) χ(d).
+5 divided by (1/5) equals 25.|5 / (1/5) = 25.
+P(N,s) = product of 1/(1 − p^(−s)) over p ≤ N.|P(N,s) = ∏_(p≤N) 1/(1 − p^(−s)).
+det(BB^T) = sum of M(I)² over all I.|det(BB^T) = Σ_I M(I)².
+det U(S) times det B(S) times the product of c(i) in S.|det U(S) · det B(S) · ∏_(i∈S) c(i).
+sum over j of u(j) times transpose(v(j)).|Σ_j u(j) v(j)^T.
+sum over i, j, k of a(i,j)b(j,k)c(k,i).|Σ_(i,j,k) a(i,j)b(j,k)c(k,i).
+|rs| at most 2E,     |r + s| at most 4E.@|rs| ≤ 2E,     |r + s| ≤ 4E.
+Q(t) = product of the factors (1 − xt).|Q(t) = ∏_x (1 − xt).
+−tQ′(t) / Q(t) = sum of xt / (1 − xt).|−tQ′(t) / Q(t) = Σ_x xt / (1 − xt).
+e = largest of the counts v_p(d(t)).|e = max_t v_p(d(t)).
+v_p(d(t)) ≥ sum of floor((n − 1)/p^j) for j ≥ 1.|v_p(d(t)) ≥ Σ_(j≥1) floor((n − 1)/p^j).
+p^(k−1) times the product of (x − a) over a different from t.|p^(k−1) ∏_(a≠t) (x − a).
+C∞ times the product of the C_p is at least one.|C∞ ∏_p C_p ≥ 1.
+sum over i,j of (u_i w_j)² = ‖u‖² ‖w‖².|Σ_(i,j) (u_i w_j)² = ‖u‖² ‖w‖².
+log(A/r) − (1/r) sum of log a_i.|log(A/r) − (1/r) Σ_i log a_i.
+(1/r) sum of log((1/r)/q_i).|(1/r) Σ_i log((1/r)/q_i).
+K(p,q) = sum of p_i log(p_i/q_i).|K(p,q) = Σ_i p_i log(p_i/q_i).
+− sum of p_i log q_i.|−Σ_i p_i log q_i.
+H(p) = − sum of p_i log p_i.|H(p) = −Σ_i p_i log p_i.
+L − sum of D_p = sum of K(u,q(p)) + η(M) + K(u,w)/2.|L − Σ_p D_p = Σ_p K(u,q(p)) + η(M) + K(u,w)/2.
+Minimum squared length = r V^(2/r).|min_(det A=1) ‖AM‖² = r V^(2/r).
+‖x − y‖² = sum outside of x_i² + sum inside of (x_i − y_i)².|‖x − y‖² = Σ_(i∉S) x_i² + Σ_(i∈S) (x_i − y_i)².
+M at h + 1 divided by M at h = (n − h) / [2(h + 1)].|M_(h + 1) / M_h = (n − h) / [2(h + 1)].
+P(w) = 2^(−S),       H = sum of p_i L_i.|P(w) = 2^(−S),       H = Σ_i p_i L_i.
+c = sum of √p_i √q_i.|c = Σ_i √p_i √q_i.
+Best average error = (sum of min(P,Q))/2 ≤ c^n/2.|(1/2) Σ_w min(P(w),Q(w)) ≤ (1/2)c^n.
+M = sum of σ_i u_i v_i^T.|M = Σ_i σ_i u_i v_i^T.
+‖PM‖² = sum of σ_i² ‖Pu_i‖².|‖PM‖² = Σ_i σ_i² ‖Pu_i‖².
+Least squared error = sum of σ_i² over i > k.|min_(rank A≤k) ‖M − A‖² = Σ_(i>k) σ_i².
+max of e_i ≤ e ≤ sum of e_i.|max_i e_i ≤ e ≤ Σ_i e_i.
+sum x_j² = s²/m + sum (x_j − u)².|Σ_j x_j² = s²/m + Σ_j (x_j − u)².
+sum over i < j of (x_i − x_j)² = m sum x_j² − s².|Σ_(i<j) (x_i − x_j)² = m Σ_j x_j² − s².
+c_k = sum over i of a_i b_(k−i).|c_k = Σ_i a_i b_(k−i).
+‖c‖ ≤ (sum of magnitudes of a_i) ‖b‖.|‖c‖ ≤ (Σ_i |a_i|) ‖b‖.
+c(n) = sum over d dividing n of a(d)b(n/d).|c(n) = Σ_(d∣n) a(d)b(n/d).
+E(A) = sum over n of r(n)².|E(A) = Σ_n r(n)².
+E(A) = N⁴/M + sum of squared departures.|E(A) = N⁴/M + Σ_(r(n)>0) (r(n) − N²/M)².
+E_N = N² + 2 sum for m = 2 to N of φ(m) floor(N/m)².|E_N = N² + 2 Σ_(m=2)^N φ(m) floor(N/m)².
+D(t) = sum of a(n) exp(−it log n).|D(t) = Σ_n a(n) exp(−it log n).
+limiting mean of |D|⁴ = sum over m of |c(m)|².@lim_(T→∞) (1/T) ∫₀ᵀ |D(t)|⁴ dt = Σ_m |c(m)|².
+sum for n > L of n^(−2σ) ≤ L^(1−2σ)/(2σ − 1).|Σ_(n>L) n^(−2σ) ≤ L^(1−2σ)/(2σ − 1).
+sum of τ(n)² n^(−2σ) = ζ(2σ)⁴ / ζ(4σ).|Σ_(n≥1) τ(n)² n^(−2σ) = ζ(2σ)⁴ / ζ(4σ).
+sum for n > N of τ(n)² n^(−2σ).|Σ_(n>N) τ(n)² n^(−2σ).
+D_a(s) = the inner product of a with k_s.|D_a(s) = ⟨a,k_s⟩.
+det G ≤ product of the original squared lengths.|det G ≤ ∏_i G(i,i).
+det V = product of all later minus earlier gaps.|det V = ∏_(i<j) (x_j − x_i).
+max over ‖u‖ ≤ 1 of min over v of u · v.|max_(‖u‖≤1) min_v u · v.
+exp(nH)/(n + 1) ≤ number of lists ≤ exp(nH).|exp(nH)/(n + 1) ≤ C(n,n/4) ≤ exp(nH).
+Number of wrong words = 3^n - 2^n.|3^n − 2^n.
+0! · 1! · 2! · · · (n − 1)!    divides    det V.|0! · 1! · 2! · · · (n − 1)! ∣ det V.
+Mean of |F|² = 1 + 4 + 1 + 1 + 0 + 1 = 8.@⟨|F|²⟩ = 1 + 4 + 1 + 1 + 0 + 1 = 8.
+Limiting mean of |D(iy)|² = Σ |a(n)|² = 8.@lim_(T→∞) (1/T) ∫₀ᵀ |D(iy)|² dy = Σ_n |a(n)|² = 8.
+Limiting mean of |D(x + iy)|² = Σ |a(n)|² n^(−2x).@lim_(T→∞) (1/T) ∫₀ᵀ |D(x + iy)|² dy = Σ_n |a(n)|² n^(−2x).
+Limiting mean of |ζ(x + iy)|² = ζ(2x),    x > 1.@lim_(T→∞) (1/T) ∫₀ᵀ |ζ(x + iy)|² dy = ζ(2x),    x > 1.

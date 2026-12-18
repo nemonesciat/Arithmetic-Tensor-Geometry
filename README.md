@@ -8,9 +8,9 @@ That question follows us from right triangles to tensors, prime numbers and the 
 
 ## Read the book
 
-**Textbook layout for review** · [Volume I, 618 pages](https://raw.githubusercontent.com/nemonesciat/Arithmetic-Tensor-Geometry/main/review/ATG-Volume-I-Math.pdf) · [Volume II, 1,064 pages](https://raw.githubusercontent.com/nemonesciat/Arithmetic-Tensor-Geometry/main/review/ATG-Volume-II-Math.pdf)
+**Textbook layout for review** · [Volume I, 617 pages](https://raw.githubusercontent.com/nemonesciat/Arithmetic-Tensor-Geometry/main/review/ATG-Volume-I-Math.pdf) · [Volume II, 1,088 pages](https://raw.githubusercontent.com/nemonesciat/Arithmetic-Tensor-Geometry/main/review/ATG-Volume-II-Math.pdf)
 
-The new PDFs retain the original page numbers in the text. Use the [page map](review/Page-Map.csv) or the linked contents to find a passage. The reader drafts below use the original pagination.
+The textbook proofs use numbered sections and equations. See the [review guide](review/README.md) for sample revisions and the [page map](review/Page-Map.csv) for the corresponding passages in the original reader drafts.
 
 | Volume | Reader draft | Find a chapter |
 | --- | --- | --- |

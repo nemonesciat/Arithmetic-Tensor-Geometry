@@ -1,0 +1,279 @@
+58.6|Where did the third factor go?
+Imagine moving all three visitors twice as far apart. Nothing happens to the column of ones. The column of first powers doubles. The column of squares grows fourfold. So the volume grows by eight. Can we see all three factors of two without computing a determinant?
+
+Subtract the first row from each of its successors. The lower square now has rows (h,h²) and (2h,4h²). Remove twice the first of those rows from the second. The last entry becomes 2h². Beside the first pivot one we have h and 2h². Their product is 2h³.
+
+At five, the valuations of these three pivots are zero, one and two. Adding them gives three. Yet the last unknown costs only two extra digits. A volume counts every loss together. Recovering a single list of coefficients asks how deep the worst loss goes.
+
+59.4|What forces the last factor?
+Try the addresses 0, 2 and 5. The first pair contributes two. Keeping that pair fixed, slide the last address to t. The determinant is a polynomial of degree at most two in t, and two entire rows agree at each of 0 and 2. Its shape is settled except for a multiplier.
+
+To read that multiplier, cover the last row and the last column. Only the last entry of the moving row can contribute t². Its cofactor has positive sign and determinant two. The polynomial is therefore 2t(t − 2). At five it gives thirty. The third visitor has paid five for one neighbor and three for the other.
+
+For the nth row the same argument leaves n − 1 factors. Its leading coefficient is precisely the determinant for the visitors already seated. If any two of them coincide both sides vanish. Otherwise all the roots just used are distinct.
+
+60.5|Why do we get a square?
+Take the three rows (1,0), (0,1) and (1,1). The two columns have squared lengths two and dot product one. Their squared area is 2 × 2 − 1 = 3. The three signed shadows are 1, 1 and −1. Adding them would give one. Adding their squares gives three.
+
+Follow a single choice of n distinct rows in the column expansion of the Gram determinant. Fix their order once. Every permutation changes the sign of the determinant of their transposes by the sign of that permutation. Its scalar coefficient is a product with one entry from each selected row and each column.
+
+Add these signed coefficients. We have just read the determinant of the selected rows a second time. The first copy came from the vectors and the second from the coefficients. Their signs disappear together. Any repeated row already gave zero.
+
+61.4|Try to improve a nearly perfect arrangement
+At s = 1/2 the four points divide the interval into gaps of one half, one and one half. Their six distances have product 9/8. Bring the inside points a little closer to the center. We sacrifice the middle gap. Four other factors change. Which side wins?
+
+Differentiate the product before cancelling anything. Its derivative is 4(1 − s²)(1 − 5s²). On the open interval from zero to one the first parenthesis is positive. The second changes sign exactly once. At either boundary a collision kills the product.
+
+Substitution gives 64/(25√5), a little more than 9/8. The gain is small enough to miss in a drawing. In the next experiment it will matter that the outer gaps and the middle one serve different purposes.
+
+62.5|One error that defeats every choice
+Suppose all four readings come back zero. Two different cubics might have produced them. Use T(x) = 4x³ − 3x and its negative. At any four nodes in the interval, errors of size at most one can erase every value of either polynomial. The leading coefficients are four and minus four.
+
+What answer could we safely report? A number within less than four of the first cannot lie within less than four of the second. This argument also reaches a reader who never uses a linear formula.
+
+At the four extremal nodes the leading-coefficient weights are −2/3, 4/3, −4/3 and 2/3. Their absolute values add to four. We have both a way to recover the coefficient and a pair of indistinguishable inputs proving its price.
+
+63.4|Count a pair twice on purpose
+At the prime three put seven visitors at the integers zero through six. The first floor has populations three, two and two. It charges three pairs in the first box and one in each of the others. The next floor separates everybody. The entire product of differences has valuation five.
+
+Now replace six by nine. The first floor is unchanged. Zero and nine still agree on the next floor, so we charge them again. Their difference contains two factors of three. Counting the same pair twice is exactly how we detect the second factor.
+
+In a box with a occupants there are a(a − 1)/2 pairs. Moving one occupant from size a to size b saves a − 1 − b pairs. As long as the sizes differ by at least two the saving is positive. Consecutive integers achieve these balanced sizes at every floor at once.
+
+64.6|Separate two chairs before letting them meet
+Use the columns 1,x,x² and the addresses a,a + h,b. Subtract the first row from the second and divide the new row by h. It becomes (0,1,2a + h). At h = 0 we have the first derivative row. The ordinary determinant has been divided by precisely the gap that vanished.
+
+The two other factors are b − a and b − a − h. Both become b − a. The value and slope at a therefore leave a squared gap to the value at b.
+
+This calculation can be made in polynomials before any substitution. In particular we did not invert zero in a finite field. Higher collisions call for the coefficient of the corresponding power of h. A factorial in an ordinary higher derivative could vanish in that field.
+
+65.5|Where do the losses meet?
+Measure a polynomial a + bx + cy + dxy at the four corners with x in {0,2} and y in {0,4}. Subtract the two horizontal differences. The result is 8d. At two, one pass loses one digit and the other loses two.
+
+Could a joint calculation avoid one of those losses? Change d by one and leave the other three coefficients fixed. Only the far corner changes. Its value changes by eight, invisible modulo eight. Even the parity of d is uncertain if we are given only three digits.
+
+For arbitrary grids, a column of the inverse evaluation matrix gives the coefficients of the polynomial equal to one at a single node and zero elsewhere. Choose a worst column in each direction. Their product is one at a single corner and zero elsewhere. A worst coefficient in each list supplies a product whose valuations add. No other corner can cancel it.
+
+66.6|Remove the scale before measuring the normal
+Take a simpler example with three reports. Send (x,y) to (2x,y,2x + y). The three signed minors, in normal order, are −2,−2,2. Change the overall sign if desired. Their length is 2√3. But every report obeys just the one equation that the third entry equals the sum of the first two.
+
+The shortest integral normal is (1,1,−1), of length √3. What counts the remaining factor two? The compatible report (1,0,1) is missing. Doubling it puts it in the image. Every compatible report falls into one of two classes according to the parity of its first entry.
+
+In five coordinates there are again exactly enough maximal minors to supply one normal vector. Dividing by their gcd removes the lattice index. Taking the length before dividing would charge for both the tilt of the hyperplane and the missing integer points.
+
+67.2|Is six a length?
+Try the input (0,1,0) and then any integer multiple of it. The row difference before division always returns a multiple of six. Dividing that row by six preserves which inputs it kills. It changes which integer outputs can arrive.
+
+There is a useful experiment here for any integer matrix. First allow rational inputs and keep the integer points of the image. Then require integer inputs from the start. The first procedure gives the saturation. The second gives the image lattice. To compare the answers, count the residue classes of the second lattice inside the first.
+
+A change of integer coordinates with integer inverse relabels those classes one for one. In Smith coordinates their number is the product of the positive diagonal entries. That is why the gcd will survive a calculation that changes every visible row.
+
+68.3|Which way round does the logarithm go?
+Reverse the opening piles so the smaller one comes first. Their arithmetic mean is two. Their geometric mean is √3. Write q = (1/4,3/4). If we count each pile once, the weights in the average of the logarithms are still one half and one half.
+
+Half the logarithm of 2 plus half the logarithm of 2/3 is the logarithm of 2/√3. This is the exact gap we just measured. Interchanging the two lists of weights would give one quarter of log(1/2) plus three quarters of log(3/2). That is a different experiment.
+
+Now draw a point uniformly from the four points in the piles. We visit the second pile three times as often. The average surprise of its pile label uses q itself. The same logarithm that measured a failure of equality has become a cost per observation.
+
+69.3|A two-row trial
+Take the rows (2,0) and (1,1). Their squared lengths add to six. Their area is two. Subtract half the first row from the second. The area stays put while the total drops to five. The rows are perpendicular. Can the total still fall?
+
+Multiply the first by 1/√2 and the second by √2. We kept the determinant of the operation equal to one. Both new squared lengths are two. Any pair enclosing area two must have product of lengths at least two, so their squared lengths sum to at least four.
+
+In r rows the same two operations have separate jobs. Subtractions remove the projections on earlier rows. The new lengths multiply to V. To make them all equal, divide each into V^(1/r). The product of those scaling factors is one. This gives a legal move attaining the arithmetic mean bound.
+
+70.5|What did the cut throw away?
+Each row has its own coordinate and shares the last one. The common sign therefore enters every row dot product twice. Neither the diagonal nor the off-diagonal part of that Gram matrix can remember the sign.
+
+But the perpendicular list has four ordered entries. Write it as (1,1,1,−s). Its squared length is four for either choice. Fold it into a square. The two diagonal products are −s and one. Subtract them. For one choice they agree. For the other their difference has magnitude two.
+
+The norm looked at each entry by itself. The determinant asked which entry sits opposite which. The distinction was already present in the normal before we drew the square.
+
+71.4|Why does the exponent involve the number of rows?
+Suppose two primitive rows generate every integer point in their plane. Multiply the second row by nine. A determinant-one change multiplying the first by three and the second by one third spreads that factor nine evenly. Both rows now carry three. Every squared length carries nine.
+
+With r rows an index δ can be spread by a common real multiplier δ^(1/r). To justify this when the rows are mixed, choose the orientation of the primitive basis so the change matrix A has positive determinant δ. Divide A by that common multiplier. Its determinant is now one.
+
+The remaining matrix is already among the moves allowed in the infimum. It can be undone before any trial, or inserted before any trial in the other direction. This gives equality of the two infima after scaling, even if neither has a minimizing basis.
+
+72.5|One digit left over
+Take the two rows of diag(1,8). At two, their determinant has valuation three. If every entry could be made divisible by four, both products in the determinant would be divisible by sixteen. The determinant would have at least four factors of two.
+
+The move diag(2,1/2) produces diag(2,4). Its smallest entry valuation is one. We have achieved the greatest whole number below three halves. Its squared maximum 2-adic magnitude is one quarter.
+
+In Smith coordinates write the r diagonal valuations as a list. To reach a target list with the same sum, scale each row by the prime raised to the difference between target and original valuation. The exponents add to zero. The product of the scalings is exactly one. Give every row the quotient and distribute the remainder one at a time.
+
+73.3|A bound with no available move
+Take opposite entries one and five. The discriminant is twenty-five. Its 5-adic square root in magnitude is one fifth. If a change over the original field made the maximum entry magnitude strictly smaller than one, all entries would have valuation at least one. Every quartic term would have valuation at least four.
+
+The actual valuation of the discriminant is two. Thus no such change exists. Doing nothing gives squared maximum one, the exact minimum.
+
+Adjoin a square root of five. On one switch use diagonal factors √5 and its inverse, in the appropriate order. Both entries now read √5. Squaring their common magnitude gives one fifth. The invariant stayed fixed. What changed was the set of possible lengths of a step.
+
+74.2|Look at the first surviving bit
+Suppose x and y are 2-adic integers with at least one odd. Modulo two their possible nonzero pairs are (1,0), (0,1) and (1,1). Substitute them in x² + xy + y². All three answers are one modulo two. There is no primitive pair giving even a single factor of two.
+
+For an arbitrary nonzero pair take out the smaller valuation j. Both coordinates then contain the factor 2^j, even when j is negative. Homogeneity takes out 2^(2j). The primitive calculation tells us there is no further factor.
+
+Multiplying the form by two shifts that entire list of valuations by one. A reversible substitution only permutes the nonzero pairs. It cannot turn the even list into the odd list. This is the extra information a common discriminant failed to carry.
+
+75.3|Read one factor before taking the product
+At two the white and ochre examples have the same discriminant valuation zero. Thus the quotient and remainder on division by four both vanish. In the white case we reach common valuation zero. In the ochre case the best is minus one. The missed step is one.
+
+Why does the product see four instead of two? A missed step doubles the largest 2-adic magnitude. The cost records its square. At three the valuation of the discriminant is one. Even a successful integral reduction leaves the quarter-step remainder, worth √3 in the squared cost.
+
+The two contributions have different origins. One is forced by division with remainder. The other required a proof about the particular pencil. Keeping the two columns separate lets us tell which question to ask about the next cube.
+
+76.3|A tie and a threshold
+Take x = (3,2,2,1). Its squared length is eighteen. We may lose a quarter of that, or four and a half. The nine in the first position buys half the length squared. Add either four. We are still half a unit short of the required thirteen and a half.
+
+Could we fill those two positions with cleverer numbers? The missing two positions already cost five before we touch the retained ones. A mistake in a retained position adds another square. It cannot cancel the five. Keeping both twos with the three leaves just one unit outside.
+
+Change the allowance to five eighteenths. Now two places suffice and we have two different optimal choices. The minimum count is a number even when there is no preferred set of coordinates.
+
+77.4|Count a move in both directions
+Use six places. A word with one light letter has five heavy positions that can be changed to light. At each such position either of two light letters can enter. That makes ten departures. At the other end a word with two light letters has just two ways to return.
+
+Count the edges between the two layers. The second layer therefore has five times as many words. Each new word weighs only a quarter as much. The layer as a whole has gained a factor of five fourths.
+
+Try the next step. Eight departures compete with three returns. After dividing by four the factor is two thirds. The second layer wins against both neighbors. This is why finding the heaviest word alone did so little to locate the weight.
+
+78.5|Give the rival the heaviest exceptions
+Suppose a band carries at least 0.98 of the squared length and every word in the band has share at most one millionth. A rival wants 0.90. Let the rival keep everything outside the band for free. At most 0.02 has arrived. The remaining 0.88 must come in portions no larger than one millionth. At least 880000 places are needed.
+
+The upper bound counts in the opposite direction. If every word in the same band weighs at least one four-millionth, there can be at most four million of them. Retaining them all is already sufficient. Neither argument assumes that the shares inside the band are equal.
+
+For n draws the two prices per word differ by the factors from H − t and H + t. Keep t fixed while the exceptional mass falls to zero. Only after taking the large n limit can we close the gap by letting t decrease. Choosing t zero at the start would leave no room for fluctuations.
+
+79.6|What happens at equality?
+Take a fair source with two letters. Every one of the 2^n words weighs 1/2^n. A device with n switches retains everything. Remove just one switch. Its best possible retained fraction is now one half. Remove the integer part of √n switches and that fraction tends to zero.
+
+All three budgets divided by n approach one. We have the same entropy and the same limiting rate, with three different answers to the recovery question. The strict inequalities in the threshold statement do real work.
+
+This also tells us what the unit measures. A switch selects between addresses. We have charged nothing yet for the precision of a number stored at an address, or for teaching the receiver a new ordering.
+
+80.4|Watch one angle become two
+Let p = (3/4,1/4) and q = (1/4,3/4). Their square-root vectors have length one and inner product √3/2. For two trials the extreme coordinates contribute 3/16 apiece to the inner product. So do the two mixed coordinates. The sum is 3/4.
+
+Why did we square a cosine? An ordered pair has one factor from each draw. In the inner product we can sum over the second letter first. Whatever first letter we fixed, the sum over second letters contributes the original cosine. The remaining sum supplies it again.
+
+Two distributions can stay close for a long time when their first cosine is near one. Yet any fixed gap from one is enough. The angle approaches a right angle without either of the original two arrows turning.
+
+81.4|Spend one direction twice
+Suppose the two singular values are three and one. A single retained direction makes angle θ with the first left singular vector. Projecting both columns onto it captures 9 cos² θ + sin² θ. We have only one unit to distribute between the two squares. Moving any part of it to the second direction loses eight times that part.
+
+For a projection P of rank k the analogous shares are ‖Pu_i‖². Each lies between zero and one. Complete the left singular vectors to an orthonormal basis, including zero stretches. The sum of the shares is k because each of the k unit directions in the projection has squared coordinates summing to one.
+
+Transfer a share from a smaller squared stretch to an unfilled larger one. The captured length cannot decrease. Allowing arbitrary shares could have given an unrealistically generous bound. Here a real projection reaches it by keeping the first k directions.
+
+82.3|A small error with the wrong direction
+Take A = diag(10,1) and x = (1,0). The reading is (10,0). Add (0,1/10). The error has length one hundredth of the reading. The inverse leaves the new second coordinate alone. At the input we have lost a tenth of the original length.
+
+Try the same error length along the first axis. The inverse divides it by ten. This time the input error is only one hundredth. The device has the same condition number in both trials. A worst case needs a comparison of directions.
+
+In the first trial the relative squared errors were one ten-thousandth and one hundredth. The factor one hundred is the square of ten. We have already paid for moving the input and the error in opposite directions. Squaring converts that single comparison to the units of our storage problem.
+
+83.3|Where integrality enters the argument
+Take a column (1,−1,0,2). Its squared length is six. It reaches three places. What prevents a vector of squared length six from reaching six thousand places? Over the reals nothing does. Give each of six thousand entries magnitude 1/√1000.
+
+An integer column pays at least one square for each place it reaches. Its squared length is at most the squared operator norm because it is the image of a unit coordinate vector. Thus one retained number can influence at most that many output places, even if the number itself is enormous.
+
+Take the union of the supports of k such columns. Overlap can only reduce the count. Outside the union the reconstruction is zero, so the original squared entries there are a compulsory part of the error. This is the point where a restriction on the inverse becomes a lower bound on storage.
+
+84.2|Draw the discarded sets
+In a two by two array place squared shares 0.7, 0.1, 0.1, 0.1 in row order. Retain the first row and the first column. The row test alone loses 0.2. The column test alone loses 0.2. Together they lose 0.3. The bottom right entry was charged twice.
+
+Move the last tenth into the top left entry. Now the two discarded sets have no common weight. The losses add exactly. Instead put the two off-diagonal tenths into the bottom right entry. Now the two losses coincide and the larger one is already the whole bill.
+
+After each observer has fixed a basis, the same argument applies in any number of slots. We must use one common array for the count. Changing the basis again between the separate counts would change the sets we are trying to compare.
+
+85.4|Follow a single error down the tree
+Change the stored root by one and leave every difference alone. Each reconstructed entry has changed by one. The input error to the inverse has length one and the output error has length √m. This gives the expensive column of the inverse immediately.
+
+For the other bound fix a vertex. Its value is the sum of the stored readings on its path from the root. The square of a sum of at most h + 1 numbers is at most h + 1 times the sum of their squares. Sum over all vertices. A reading appears once for each of its descendants, including itself, and hence at most m times.
+
+The forward map has a different geometry. An entry occurs in at most three differences, once as a child and twice as a parent. The root has at most two children and one separate reading. Charging two squares per endpoint gives the bound six. Multiplying the two norm estimates proves the stated price.
+
+86.5|The missing sign
+Take the factors 1 + 2x and 3 + x. The product reads 3 + 7x + 2x². Its discriminant is 49 − 24 = 25. The determinant of the two rows is 1 − 6 = −5. Exchange the factors. The polynomial does not change, but the determinant is now positive.
+
+We can recover the unordered middle contributions. They sum to seven and their product is the product of the two outside coefficients, namely six. They must be one and six. The square root of the discriminant measures their separation. Which came from the first row?
+
+This is the same loss as in measuring an area without an orientation. The two orders coincide precisely when the separation vanishes.
+
+87.3|Read a difference two ways
+Place 1, 2 and 6 together. Their sum is nine. Replacing them all by three preserves the sum and reduces the squared length from 41 to 27. The discarded list (−2,−1,3) has sum zero and squared length fourteen.
+
+Compare each pair instead. The squared differences are one, twenty-five and sixteen. Their sum is forty-two. Each departure from the mean has been charged three times. Why three?
+
+Allow both orders of a pair and divide the final sum by two. In the expanded squares each individual square now occurs twice for every possible partner. The mixed terms sum to minus twice the square of the total. Dividing by two gives exactly the same loss multiplied by the number of entries.
+
+88.2|When can both inequalities be tight?
+For the two rows (1,1) and (1,1), the output is (1,2,1). Its squared length is six. Negate the last entry of the second input. Now the middle coefficient disappears and the output has squared length two. Each input has kept its own length.
+
+The only change in the accounting is the sign of 2abcd. Its magnitude reaches half the input product precisely when both nonzero rows have equal magnitudes in their two positions. Indeed equality in twice the absolute product bounded by the sum of squares requires equal magnitudes.
+
+This gives more than two examples. It identifies every nonzero equality case and tells us which end of the interval each sign pattern reaches.
+
+89.5|Keep the three rows apart
+Put A = (1 + z)² and B = 1 − z². In the square of A + wB, the three rows in ascending powers of w are A², 2AB and B². No power of z can move an entry from one of these rows to another.
+
+The coefficients of A² are 1,4,6,4,1. Their squares sum to seventy. For AB the coefficients are 1,2,0,−2,−1. Their squared sum is ten. Doubling every coefficient multiplies that answer by four. Finally B² has nonzero coefficients 1,−2,1. Their squares sum to six.
+
+The middle zero is worth keeping in sight. Two ways of reaching the same monomial have cancelled before we take a square. Rows with different powers of w separate only afterward, when we average. Interchanging those two operations would give a different answer.
+
+90.3|Make the bound pay for its own error
+Take A = {1,2,4}. In order of increasing product the multiplicities are 1,2,3,2,1. Their sum is nine and their squared sum is nineteen. The lower bound for the number of occupied products is 81/19. Round up and we recover all five.
+
+The average multiplicity is 9/5. Subtract it from each of the five counts. Their squared departures sum to 14/5, precisely nineteen minus 81/5. This small remainder explains the rounding success.
+
+Equality before rounding would require every product to have the same multiplicity. For positive integers the least product has just one representation. Two distinct factors already give two orders. Thus for more than one element equality is impossible even though the rounded bound can be exact.
+
+91.2|Trace one primitive pair
+Choose the reduced ratio 2/3 and stop at N = 12. Its representatives are (2,3), (4,6), (6,9) and (8,12). Choose any one of these four as the first pair and any one as the second. Cross multiplication gives an equality of products. This slope contributes sixteen ordered choices.
+
+For a general reduced pair with larger coordinate m there are floor(N/m) multiples, and each equality chooses two of them independently. The square in the count comes from this independence. Swapping the two coordinates gives a different slope unless they agree.
+
+The only primitive equal pair is (1,1). Its N multiples contribute N². On each later border the larger coordinate can sit on either side. The smaller one must be coprime to it. This explains both the separate diagonal and the factor two in the totient sum.
+
+92.4|Isolate one stubborn frequency
+Try coefficients one at 1,2,4. In the square of this Dirichlet polynomial the product four arises from (1,4), (2,2) and (4,1). All three terms turn at exactly the same speed. No increase in listening time will separate them.
+
+The five product coefficients are 1,2,3,2,1. Their squared sum is nineteen, the count we met in Chapter 90. If we had squared the nine contributions separately we would have obtained only nine.
+
+For different products m and n, the remaining frequency is log(m/n), a fixed nonzero number. Its integral over any interval has magnitude at most two divided by that frequency in absolute value. Divide by the duration. Each such term vanishes in the limit. There are only finitely many pairs here, so we can take those limits one at a time.
+
+93.3|How much did the diameter cost?
+Keep just the two terms with indices one and two and give each coefficient one. The squared magnitude is 2 + 2 cos(t log 2). At T = π/log 2 the observed mean already equals two. The rotating terms have not completed a full turn. Their real parts have cancelled over half a turn.
+
+For this example the harmonic estimate allows an absolute error of 16/T. Direct integration allows at most 2/(T log 2). The first estimate was designed to work without examining a single coefficient or a stopping phase. Neither bound can predict the exact zero we just found.
+
+This distinction matters when M grows. A sufficient duration obtained by paying separately for every pair need not be necessary. To improve it we would have to keep some information about how the cross terms fit together.
+
+94.3|Which integer gets past the box first?
+With primes two and three and exponents at most two and one respectively, our list is 1,2,3,4,6,12. It contains twelve and misses five. We can safely use L = 4. Using twelve would silently throw away the contribution from five.
+
+For a prescribed L include every prime through L. For each such prime allow every exponent whose prime power is at most L. Every factor of an integer through L obeys these separate tests. Its entire address therefore fits inside the box.
+
+All terms are nonnegative after squaring. The omitted terms form a subset of the tail beyond L. Since x raised to −2σ decreases, the rectangle of height n raised to −2σ over the preceding unit interval fits under the curve. Adding those rectangles gives the claimed bound.
+
+95.2|Multiply away the denominator
+At one prime the number of divisors of its kth power is k + 1. Write the first five squared counts as coefficients of a power series. They are 1,4,9,16,25. Multiply by 1 − x. Consecutive differences give 1,3,5,7,9.
+
+Repeat the subtraction. We get 1,2,2,2,2. One more subtraction leaves just 1,1. Every later coefficient vanishes because the third difference of a quadratic vanishes. Thus the original series is (1 + x)/(1 − x)³.
+
+Multiply numerator and denominator by 1 − x. The numerator becomes 1 − x². Substituting x = p^(−2σ) now explains the argument 4σ of the zeta function downstairs. The fourth power upstairs and the doubled argument downstairs record different pieces of the same local count.
+
+96.4|Cancel the divergence before taking a limit
+Write Z(t) = t ζ(1 + t). The integral bounds put Z(t) between one and 1 + t for every positive t. Unlike the zeta value itself this number has a finite limit at zero.
+
+The numerator of the cosine uses t = (1 + c)a. The two squared lengths use 2a and 2ca. Replace each zeta value by Z(t)/t. Pull the three explicit denominators outside the square root. Their ratio is 2√c/(1 + c), independent of a.
+
+The remaining factor is Z((1 + c)a) divided by the square root of Z(2a)Z(2ca). It tends to one. For c and its reciprocal the same cosine results. Interchanging the two visitors had to leave the angle unchanged.
+
+97.3|Count the paths that still meet
+Square the polynomial supported at 1,2,3,6. The four identical-factor products 1,4,9,36 each contribute one to the squared length. Four other products, 2,3,12,18, each have two orders with identical phase. Each contributes four. We have accounted for twenty.
+
+At six there are four orders. The two using one and six contribute 2q together. The two using two and three contribute two. Their combined square is 4|1 + q|². All sixteen ordered pairs have now been used.
+
+The listener has measured twenty plus four times the square of a diagonal. A right angle makes that square two. The reading is then twenty-eight. Fold the frame one way and we get thirty-six. Fold it the other way and we get twenty. The side lengths never changed.
