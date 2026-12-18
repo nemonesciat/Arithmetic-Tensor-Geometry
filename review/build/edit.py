@@ -30,7 +30,7 @@ def revise(v,key,seq):
   sec=keys[v,n];bs=[]
   h=words_in(h,ch)
   for b in blocks:
-   if b.startswith('|'):bs.append(b);continue
+   if b.startswith('|'):bs.append(b.replace('δT','ωT') if ch=='93' else b);continue
    if b.startswith('!['):
     alt,img=b.split('](',1)
     bs.append('!['+refs(words_in(alt[2:],ch),v,n)+']('+img);continue
@@ -39,7 +39,7 @@ def revise(v,key,seq):
     b='> '+t
    b=words_in(b,ch)
    if ch=='67' and b.startswith('Repeat with the two Smith'):
-    b="""Start with Smith forms U M V = A and X N Y = B. Every change here has an integer inverse. On pairs of coordinates the corresponding changes are U ⊗ X and V ⊗ Y. For example, the inverse of U ⊗ X is the tensor product of their inverses. Apply them to M ⊗ N. The middle factors multiply separately, leaving A ⊗ B.
+    b="""Start with Smith forms P M Q = A and X N Y = B. Every change here has an integer inverse. On pairs of coordinates the corresponding changes are P ⊗ X and Q ⊗ Y. For example, the inverse of P ⊗ X is the tensor product of their inverses. Apply them to M ⊗ N. The middle factors multiply separately, leaving A ⊗ B.
 
 Why can we compute the gcd there? By Cauchy–Binet each minor of order rs after an integer row change is an integer linear combination of minors of that order before it. The old gcd divides the new one. Apply the integer inverse to get the reverse divisibility. Transposition settles column changes.
 
@@ -65,8 +65,8 @@ Restore the coefficients. The product has magnitude |b(j)| |b(k)|. Its conjugate
 For a fixed gap h the preceding estimate gives at most 4MS/(Th) after all pairs at that gap are counted. Sum from one through M − 1. The diagonal terms contribute exactly S, so it is only the difference V − S that needs this bound. When M = 1 the empty sum is zero, as it should be."""
    if ch=='68' and b.startswith('> L −'):b=b.replace('Σ_p D_p','Σ_p D_p')
    if ch=='97' and ix==0 and b.startswith('> a(1)'):b+='\n\nThese are the coefficients of a Dirichlet polynomial. The term at n is a(n) exp(−it log n).'
-   if ch in ('89','90','91','92','94','95','96') and ix==0 and not bs:
-    lead={'89':'For a Dirichlet polynomial, multiplying terms adds their frequencies log n. Which indices give the same frequency after multiplication?','90':'In the square of a Dirichlet polynomial, the coefficient at a product counts all ordered ways to make it when the original coefficients are ones.','91':'Take the Dirichlet polynomial with coefficient one at every integer from 1 through N. How much can we learn about its square by counting just one coefficient?','92':'A Dirichlet polynomial is a finite sum of terms a(n) exp(−it log n). The same time t moves every term.','94':'Each finite choice of indices gives a Dirichlet polynomial. To pass to a series we need a bound that knows which indices are still missing.','95':'Squaring the Dirichlet polynomial with coefficients one through a cutoff counts ordered factors. What happens to a fixed coefficient as that cutoff grows?','96':'A Dirichlet polynomial can be evaluated by a finite dot product. How far does this picture extend when we remove the cutoff?'}[ch]
+   if ch in ('89','91','92','94','95','96') and ix==0 and not bs:
+    lead={'89':'For a Dirichlet polynomial, multiplying terms adds their frequencies log n. Which indices give the same frequency after multiplication?','91':'Take the Dirichlet polynomial with coefficient one at every integer from 1 through N. How much can we learn about its square by counting just one coefficient?','92':'A Dirichlet polynomial is a finite sum of terms a(n) exp(−it log n). The same time t moves every term.','94':'Each finite choice of indices gives a Dirichlet polynomial. To pass to a series we need a bound that knows which indices are still missing.','95':'Squaring the Dirichlet polynomial with coefficients one through a cutoff counts ordered factors. What happens to a fixed coefficient as that cutoff grows?','96':'A Dirichlet polynomial can be evaluated by a finite dot product. How far does this picture extend when we remove the cutoff?'}[ch]
     bs.append(lead)
    if b.startswith('### Result ') and v==2:
     num=b.split()[2]
@@ -83,7 +83,7 @@ For a fixed gap h the preceding estimate gives at most 4MS/(Th) after all pairs 
    if ch=='82' and b.startswith('A squared error fraction'):b=b[b.index('Take x'):] if 'Take x' in b else ''
    if b:bs.extend(b.split('\n\n'))
   if v==2 and ch in vocab and ix==0:
-   if ch in ('67','70','71','72','73','79','81','82','83','85','86','87','88'):bs.insert(0,vocab[ch])
+   if int(ch)>=90 or ch in ('67','70','71','72','73','79','81','82','83','85','86','87','88'):bs.insert(0,vocab[ch])
    else:bs.insert(1,vocab[ch])
   if v==2 and sec in extras:bs+=extras[sec]
   out.append((n,h,[refs(b,v,n) for b in bs]))

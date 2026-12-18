@@ -78,7 +78,11 @@ original=src/('Volume-II.pdf' if V==2 else 'First-Course.pdf')
 out=dest/('ATG-Volume-'+roman+'.pdf')
 archive=zipfile.ZipFile(dest/'sources.zip')
 @functools.lru_cache(40)
-def image(n):return ET.fromstring(archive.read(f'{V}/{n}.svg'))
+def image(n):
+ data=archive.read(f'{V}/{n}.svg')
+ if V==2 and n=='trial1593':
+  data=data.decode('utf8').replace('δT','ωT').encode('utf8')
+ return ET.fromstring(data)
 pm.registerFont(TTFont('S','C:/Windows/Fonts/seguisym.ttf'))
 glyphs={f:pm.getFont(f).face.charToGlyph for f in ['R','B','H','M','S','I']}
 miss=set()
@@ -106,7 +110,7 @@ def base_token(s,z,mode):
   else:
    f='M' if mode=='eq' else 'R'
    if re.fullmatch('[a-zA-Z]',t) and (mode=='eq' or t not in ('a','A','I')):f='I'
-   if (mode=='eq' or t in 'ac bd im mx ab bc cd ad xy uv rs aj bj nk jk mn pq rs st wx yz jk ax by bx ay cx dx dy xt tx fx ix iy iz iz nt it ij ji nm xy jk lm pq pu vx uw abcd abc abd bcd acd xy ijk xyz'.split()) and t.isalpha() and (len(t)==2 or t in ('abc','abcd','xyz','ijk')) and t not in ['if','or','of','in','to','is','at','on','by','as','an']:f='I'
+   if (mode=='eq' or t in 'Th MS ac bd im mx ab bc cd ad xy uv rs aj bj nk jk mn pq rs st wx yz jk ax by bx ay cx dx dy xt tx fx ix iy iz iz nt it ij ji nm xy jk lm pq pu vx uw abcd abc abd bcd acd xy ijk xyz'.split()) and t.isalpha() and (len(t)==2 or t in ('abc','abcd','xyz','ijk')) and t not in ['if','or','of','in','to','is','at','on','by','as','an']:f='I'
    pieces.append(box(t,z,f))
  return join(*pieces)
 def endscript(t,pos):

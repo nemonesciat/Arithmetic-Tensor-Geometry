@@ -200,7 +200,7 @@ tab(bl,['Picture','Mathematical use'],[147,357],[
  ('Visitor','An evaluation point or a request for a linear measurement.'),
  ('Ticket','A residue class in Chapter 66 or a unit of weight in Chapter 68.'),
  ('Clock or hand','A rotating complex phase. Its angular speed is the absolute frequency.'),
- ('Window','The interval over which a time average is taken.'),
+ ('Window','A square submatrix (Ch. 67) or time interval (Ch. 93).'),
  ('Clerk','A specified operation on the data, such as adding a dependent row.'),
  ('Song','A finite sum of oscillating terms. Frequencies log n give a Dirichlet polynomial.')]])
 layout('symbols','Symbols by part','VOLUME II     /     NOTATION AND VOCABULARY',bl)

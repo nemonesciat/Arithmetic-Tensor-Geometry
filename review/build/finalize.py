@@ -67,3 +67,30 @@ Path(f'check{v}.txt').write_text('\f'.join(pages),'utf8')
 
 assert not missing,missing
 assert not any(int(n)>len(x) for n in re.findall(r'(?i)\bpages?\s+(\d+)', '\n'.join(pages)))
+
+# The printed glossary pointer and its destination must agree. The
+# rotation table comes from an SVG, independently of the Markdown.
+if v==1:
+ field_page=int(next(r[2] for r in csv.reader(open("map1.csv",encoding="utf-8-sig")) if r[1]=="288"))
+ guide=next(i for i,t in enumerate(pages) if f"Field Page {field_page}" in t)
+ assert "form a field" in " ".join(pages[field_page-1].split())
+ assert any(o.get_object()["/Dest"][0].idnum==b.pages[field_page-1].indirect_reference.idnum
+            for o in b.pages[guide]["/Annots"] if "/Dest" in o.get_object())
+else:
+ text=" ".join(" ".join(pages).split())
+ assert "Start with Smith forms P M Q = A" in text
+ assert "transpose(X) J X J" not in text
+ assert "ωT 0.100 0.995" in text and "δT 0.100" not in text
+ assert any("Symbols by part" in page and "A square submatrix (Ch. 67)" in page for page in pages)
+ pos=next(i for i,t in enumerate(pages) if "4MS/(Th)" in t)
+ from ctypes import create_string_buffer
+ import pypdfium2.raw as raw
+ pg=y[pos]
+ tp=pg.get_textpage()
+ start=tp.search("4MS/(Th)").get_next()[0]
+ for offset in (5,6):
+  buf=create_string_buffer(128)
+  raw.FPDFText_GetFontInfo(tp,start+offset,buf,128,None)
+  assert b"Italic" in buf.value,buf.value
+ tp.close()
+ pg.close()

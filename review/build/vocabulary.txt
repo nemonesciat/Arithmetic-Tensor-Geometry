@@ -28,3 +28,11 @@
 86 A slip carries a term of a polynomial product. A drawer collects the terms of the same degree.
 87 Each drawer represents one output coordinate. Compare the incoming squared lengths with the square of the sum.
 88 Each hand supplies one factor of a polynomial product. The output coefficients form the convolution of the two input lists.
+90 In the square of a Dirichlet polynomial with unit coefficients, the drawer at n counts ordered pairs of indices with product n.
+91 A shelf is a finite range of indices. It restricts both factors that can contribute to a product.
+92 A lamp represents one term of the polynomial. Its score is the coefficient, and its rotating hand supplies the phase.
+93 A listening window is the time interval over which we average the squared magnitude of a Dirichlet polynomial.
+94 The address n is the index of a term. Its prime exponents tell us where the term lies in a box.
+95 The drawer at a prime power collects all pairs of exponents with the same sum. We will add their contributions to find one coefficient.
+96 A visitor chooses a coefficient vector. The reading at a point is the value of the corresponding Dirichlet series there.
+97 Each of the four lamps represents one term of a Dirichlet polynomial. Can a change in one coefficient tell us how a frame has turned?

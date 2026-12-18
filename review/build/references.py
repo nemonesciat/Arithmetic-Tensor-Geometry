@@ -22,6 +22,12 @@ for i,path in enumerate(paths,1):
  for n in range(start,len(src.pages)+1):
   num=mapping[n];p=w.pages[num-1];q=src.pages[n-1]
   anns=p['/Annots']
+  # The glossary needs the field operations, not just a choice of weights.
+  if i==1 and n==837:
+   links=[a.get_object()['/Dest'] for a in anns if '/Dest' in a.get_object()]
+   field=[d for d in links if d[0].idnum==w.pages[mapping[164]-1].indirect_reference.idnum]
+   assert len(field)==1
+   field[0][0]=w.pages[mapping[288]-1].indirect_reference
   assert len(anns)==len(q['/Annots'])+1
   del anns[0]
   for a,o in zip(anns,q['/Annots']):
@@ -38,6 +44,7 @@ for i,path in enumerate(paths,1):
      found+=1
      lines[j]=l.replace('('+m[4]+')','('+str(num)+')')
     elif (x>=350 or n==851 and x>275) and digit in mapping and (n<=825 or 831<=n<=852):
+     if i==1 and n==837 and digit==164:digit=288
      lines[j]=l.replace(m[4]+') Tj',str(mapping[digit])+') Tj')
    # In the source a linked phrase can be drawn twice, once in teal.
    # Translate both copies once, including an en dash in the font subset.
