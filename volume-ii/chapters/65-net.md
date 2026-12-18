@@ -174,11 +174,11 @@ At two the worst losses are the exponents in 2! and 3!, both one. At three they 
 
 Send 4x(x − 1)y(y − 1)(y − 2). Only (2,3) hears anything. Its report is 4 · 2 · 6 = 48. This is zero at sixteen. The top score four survives at eight. At thirty-two the last visitor notices.
 
-## Worked solutions    /    What a turn can cost
-
 ### 4    Any fourth pin
 
 Replace the third column by y − x as before. The determinant is −2(v − u). Over the reals the forbidden set is the diagonal. At two every last pin fails.
+
+## Worked solutions    /    What a turn can cost
 
 ### 5    A broken curve
 

@@ -173,11 +173,11 @@ The ratio is 2187/2048. The increase is 139/2048 of the original, about 6.79 per
 
 Here s = 1/2 and m = 1/4. The paired products start at 3/16 and 35/16. They rise to 4/16 and 36/16. The gain factor is 144/105 or 48/35. The middle gap and the full length stay fixed.
 
-## Worked solutions    /    The listening polynomial
-
 ### 4    No calculus at four
 
 Multiply q and four copies of (1 − q)/4. The product is greatest when all five quantities equal 1/5. Multiplying back by 4⁴ leaves the same winner.
+
+## Worked solutions    /    The listening polynomial
 
 ### 5    A coefficient that knows the room
 

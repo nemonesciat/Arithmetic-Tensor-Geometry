@@ -192,11 +192,11 @@ The reports are 10, 2, 26 and 4. Start with ten. At zero the change is minus eig
 
 Divide successively by x, x − 1 and x − 3. The quotient is any linear polynomial, including constants and zero. At two the product of the first three factors is nonzero. The quotient must therefore be a multiple of x − 2. One free scalar remains.
 
-## Worked solutions    /    New rulers
-
 ### 4    How many chairs?
 
 Use 0 through 4. Every positive gap is at most four and hence prime to 35. Among six integers two agree at five. This forces a nonunit gap. In general the smallest prime divisor supplies the limit by the same argument.
+
+## Worked solutions    /    New rulers
 
 ### 5    A stretch
 

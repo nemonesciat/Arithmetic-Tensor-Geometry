@@ -183,6 +183,6 @@ The two lamps on [page 1249 (interlude after Chapter 63)](63b-places.md) support
 
 ### Notes and sources
 
-The local elimination is the valuation-ring version of Chapter 25. The complementary transformation is the signed list of Chapter 36 or the codimension-one case of Chapter 69. All products here have only finitely many nonunit factors. In Result 72.2 the normalization depends on the format.
+The local elimination is the valuation-ring version of Chapter 25. The complementary transformation is the signed list of Chapter 36 or the codimension-one case of Chapter 69. All products here have only finitely many nonunit factors. To choose the real unit here, take the reference board with unit invariant in each formula. Its minimum squared length supplies the divisor. The identity rows cost r. Three boards cost 3 times the cube root of two at |P| = 1. The next cube costs two at |Δ| = 1. We need a fresh calculation before using this prescription in another format.
 
 When the ruler cannot see the desired position, should we put more marks on it or give it more directions?

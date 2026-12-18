@@ -178,11 +178,11 @@ The absolute sum is (1 + s²)/(1 − s²). Send the inner pair toward zero. The 
 
 Take 0, π/3, 2π/3 and π. Their cosines give the four pins in reverse order. The proposed cubic could supply four admissible errors and move the cubic score by five where the bound is four.
 
-## Worked solutions    /    The shared allowance
-
 ### 4    The wrong equilibrium
 
 The squares are 75/16 and 40/9. The second is smaller. The increasing polynomial 2q² + 3q − 1 is negative at 1/4 and positive at 1/3, proving the bracket.
+
+## Worked solutions    /    The shared allowance
 
 ### 5    A silent visitor
 

@@ -1,6 +1,15 @@
 # What survives transformation? · Two-volume review
 
-Volume I 0.55a · Volume II 0.97a · First editorial pass
+Volume I 0.55a · Volume II 0.97b · First editorial pass
+
+## Changes during review
+
+The first complete review copy was 0.97a at b345bd5. The [six points in review 24](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/issues/24) are addressed in 0.97b without moving chapter starts.
+
+- On pp. 1169–1170, identify the measurement tensor and distinguish the prediction 82 from the value 32 obtained by erasing the third lamp. The actual report is 132.
+- In Chapters 58–65, worked solution 4 now sits with problems 1–3 in the first set of solutions.
+- On p. 1373, state the real reference values for the three formulas used here. The normalization is tied to a proved minimum in each format. No prescription for arbitrary formats follows merely from having a unit invariant.
+- On pp. 1399–1400, distinguish equal local cost from orbit equivalence at three and tabulate the price conventions. The elementary residue test settles this example. The [later research note](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/The-cost-of-a-cube-at-an-inert-prime) discusses what reciprocity can constrain. A sign constraint on local classes alone would not give a parity rule for the number of cost changes.
 
 ## Reading copy for the complete Volume II review
 

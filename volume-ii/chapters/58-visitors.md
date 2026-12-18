@@ -17,6 +17,8 @@ All three visitors report darkness.
 
 Send the middle visitor home. Have we lost anything? On this particular test we seem to have lost nothing at all. Try the second lamp before deciding.
 
+Keep this board. Each visitor supplies a row and each lamp a column. When the reports reach a second desk we shall have a tensor of measurements. Its Smith factors will tell us which digits vanish. In Chapter 67 we shall ask what volume survives.
+
 ## A message with three entries
 
 Write a, b and c on the three lamps. The visitor at x receives
@@ -35,7 +37,7 @@ Allow integer scores for now. Ask for the entire reports. Take a = 2, b = 3 and 
 
 The first visitor gives away a. Subtract that report from the second. We get 40. Do the same at ten and we get 130. Twice the journey has brought us more than twice the change.
 
-If the third lamp were dark, what would we have obtained at ten? The answer would be 82. Our excess is fifty. We have just measured c without asking either of the first two lamps to turn off.
+Continue the first two reports in a straight line. At ten we would expect 42 + 40 = 82. Switching off the third lamp would give a different answer, 2 + 30 = 32. The actual report exceeds the straight prediction by fifty. We have just measured c without asking either of the first two lamps to turn off.
 
 ## The price of a second difference
 
@@ -200,11 +202,11 @@ At nine the third score is free. Only the first digit of b is fixed at three, gi
 
 The second difference is 18c. Four binary digits leave three after division by two. Nine and three are both reversible at eight, so we recover c and then b. Change c by four and b by minus twelve. The change 4x(x − 3) vanishes at the first two sites and gives 72 at the third, invisible at eight.
 
-## Worked solutions    /    The bill
-
 ### 4    A rectangle of answers
 
 Take the three differences of page 1174 with step h. Below the first row the two nonzero rows end in (h, h²) and (0, 2h²). Subtract h times column two from column three. Each diagonal entry divides the next. A diagonal entry d allows gcd(d,m) inputs at zero, since each input must be a multiple of m/gcd(d,m). Multiply the counts for h and 2h².
+
+## Worked solutions    /    The bill
 
 ### 5    Trade two primes
 

@@ -1,6 +1,7 @@
 """Part X. Product addresses, clocks and the return of the hinge."""
 from math import cos,log
 sizes10=dict.fromkeys('file86 diag86 gain87 corners88 ramp88 six89 square89 shops90 rays90 pairs91 borders91 bill92 beat93 box94 strip95 project96 hinge97 meet97'.split(),142)
+sizes10['ledger75prices']=112
 def draw10(name,d,line,box,dot,label,table,ink,teal,rust,pale,cream,gold,gray):
     def grid(x,y,w,h,rows,hit=()):
         for i,row in enumerate(rows):
@@ -10,7 +11,9 @@ def draw10(name,d,line,box,dot,label,table,ink,teal,rust,pale,cream,gold,gray):
                 label(x+j*w+w/2-1,y+i*h+h/2+3,s,ink if k==pale else cream)
     def path(ps,k=teal,t=1.7):
         for a,b in zip(ps,ps[1:]):line(*a,*b,k,t)
-    if name=='file86':
+    if name=='ledger75prices':
+        table([['Reading','At p','Real normalization here'],['c','Row player only','Divide by row count'],['C','All players over the base field','Divide by two for cubes'],['G','Allow finite extensions','Compare with cube C at ∞'],['I','Invariant bound','Square root of size of Δ']],[62,193,175])
+    elif name=='file86':
         for x,u,s in zip([58,161,269,372],[75,215,215,355],['00','01','10','11']):
             col=rust if u==215 else teal
             line(x,35,u,95,col,2)

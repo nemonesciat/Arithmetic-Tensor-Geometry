@@ -1353,8 +1353,9 @@ import height_checks
 import compression_checks
 import interference_checks
 import comparison_checks
+import audit_checks
 figs=set(re.findall(r'\]\(figures/([^)]+)\)',src))
-assert len(figs)==997 and figs=={p.name for p in (root/'chapters/figures').glob('*.svg')}
+assert len(figs)==998 and figs=={p.name for p in (root/'chapters/figures').glob('*.svg')}
 for name in figs:assert ET.parse(root/'chapters/figures'/name).getroot().tag.endswith('svg')
 r=PdfReader(root/'Volume-II.pdf')
 assert len(r.pages)==1640

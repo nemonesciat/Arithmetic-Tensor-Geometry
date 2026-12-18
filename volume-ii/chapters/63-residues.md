@@ -181,11 +181,11 @@ The four remainders at four are all distinct. At two there are two visitors of e
 
 Use 25!. At five we count five multiples of five and one further factor from twenty-five. We need six extra digits. At seven there are three multiples and no multiple of forty-nine, so three extra digits suffice and are necessary.
 
-## Worked solutions    /    The worst visitor
-
 ### 4    A hidden message
 
 Send 4(x − 8)(x − 1)(x − 3). The leading four survives at eight. The only nonzero report is −96 at zero. It vanishes at thirty-two and leaves thirty-two at sixty-four.
+
+## Worked solutions    /    The worst visitor
 
 ### 5    A single floor
 

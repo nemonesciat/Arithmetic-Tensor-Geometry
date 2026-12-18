@@ -194,13 +194,13 @@ The rows (3,4,6), (4,6,10), (6,10,18) have consecutive differences (1,2,4) and (
 
 The ordinary calculation gives 4 − 20 = −16. The first sums are 2, −2 and −6. The determinant gives 2(−6) − 4 = −16. The roots are −1 plus or minus 2i. The absolute gap is four and its square is sixteen.
 
-## Worked solutions    /    A longer arrow
-
 ### 4    Four pins, two lamps
 
 The gaps are 1, 3, 6, 2, 5 and 3. Their squares add to 84. The column sum is fourteen and the sum of squares is seventy.
 
 > 4 · 70 − 14² = 84.
+
+## Worked solutions    /    A longer arrow
 
 ### 5    A balance point
 

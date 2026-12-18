@@ -198,11 +198,11 @@ Two extra digits suffice for the last score. Adding 5^(k−1) times (x − 1)² 
 
 The rows are (1,a,a²), (0,1,2a) and (0,0,1). The determinant is one. Doubling the last row gives determinant two. At two the last report becomes useless.
 
-## Worked solutions    /    A longer queue
-
 ### 4    Which sign?
 
 Write d = b − a. The payments are 1, d, −d, d² and d². Their product is −d⁶. We exchanged two neighboring chairs from different sites once.
+
+## Worked solutions    /    A longer queue
 
 ### 5    Two slopes at a distance
 

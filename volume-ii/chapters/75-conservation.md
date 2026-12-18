@@ -13,9 +13,20 @@ The white and ochre cubes have discriminant −3. Divide the real minimum square
 
 Away from two both displays on [page 1388 (Chapter 74)](74-pencils.md) are integral. Only at three can the discriminant permit any improvement. There it has valuation one. To move every entry inward a whole step we would need at least four.
 
+Equal prices at three do not mean equal orbits. Write f = x² + xy + y². In 4f = (2x + y)² + 3y² the nonzero terms have opposite valuation parity. For f to be a unit the first term must be a unit and the second divisible by three. Thus every unit value of f is 1 modulo 3. The ochre pencil 2f(x,y/2) has unit values 2 modulo 3. No invertible change of variables can equate these value sets.
+
 The product formula for a rational number has never failed us. Which rational number were we multiplying here?
 
 ## Let each inspector bring the directions
+
+![The row player, the three players and the discriminant use different permissions.](figures/ledger75prices.svg)
+
+| Reading | At p | Real normalization here |
+| --- | --- | --- |
+| c | Row player only | Divide by row count |
+| C | All players over the base field | Divide by two for cubes |
+| G | Allow finite extensions | Compare with cube C at ∞ |
+| I | Invariant bound | Square root of size of Δ |
 
 Write Δ for the nonzero discriminant of a rational binary cube. Put C∞ = cap(T)/2. By Chapter 35 this is √|Δ|. By [page 1378 (Chapter 73)](73-field.md) the geometric price G_p is √|Δ|_p.
 

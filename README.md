@@ -4,7 +4,7 @@
 
 **Volume I · Reader draft 0.55a** · [Read the PDF](First-Course.pdf) · [Prerequisite map](prerequisites.md) · [Glossary and notation](reference.md) · [Part guides](part-guides.md) · [Review of Chapters 1–17](study-guide.md) · [Workshop I](workshop.md)
 
-**Volume II · Reader draft 0.97a** · [Read the PDF](volume-ii/Volume-II.pdf) · [Chapters 1–97 and workshops](volume-ii/README.md) · [Research bibliography](volume-ii/research-bibliography.md) · [Interactive companions](companions/README.md) · [Reproducible experiments](experiments/README.md)
+**Volume II · Reader draft 0.97b** · [Read the PDF](volume-ii/Volume-II.pdf) · [Chapters 1–97 and workshops](volume-ii/README.md) · [Research bibliography](volume-ii/research-bibliography.md) · [Interactive companions](companions/README.md) · [Reproducible experiments](experiments/README.md)
 
 **Volume II review copies** · [Part VII, Chapters 58–65](volume-ii/Part-VII.pdf) · [Part VIII, Chapters 66–75](volume-ii/Part-VIII.pdf) · [Part IX, Chapters 76–85](volume-ii/Part-IX.pdf) · [Part X, Chapters 86–97](volume-ii/Part-X.pdf) · [Measurement guide](volume-ii/PART-VII.md) · [Height and capacity guide](volume-ii/PART-VIII.md)
 
