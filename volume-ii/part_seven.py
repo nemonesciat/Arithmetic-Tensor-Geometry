@@ -1,5 +1,6 @@
 """Extract Part VII with its own linked contents and original printed folios."""
 from io import BytesIO
+from reading_copy import append_publication_page
 from pathlib import Path
 from reportlab.pdfgen.canvas import Canvas
 from reportlab.pdfbase import pdfmetrics as pm
@@ -47,10 +48,11 @@ for j,(num,t,page) in enumerate(entries):
 txt(32,675,'The page numbers continue those of The Arithmetic of Tensors.','R',12)
 txt(32,696,'References before page 1178 point into the complete volume.','R',12)
 txt(32,746,'INDEPENDENT STUDY EDITION     /     DRAFT  0.99',s=10,col=gray)
+txt(306,746,'Rights',s=10,col=teal)
 txt(395,746,'CC BY 4.0',s=10,col=gray)
 c.save()
 src=PdfReader(root/'Volume-II.pdf')
-assert len(src.pages)==1682
+assert len(src.pages)==1683
 out=PdfWriter()
 out.add_metadata({'/Title':'The geometry of measurement · Part VII','/Author':'ChatGPT'})
 out.add_page(PdfReader(file).pages[0])
@@ -71,14 +73,21 @@ for i,p in enumerate(src.pages[1177:1285],1):
         out.add_annotation(i,Link(rect=tuple(obj['/Rect']),target_page_index=max(0,n-1177)))
 out.set_page_label(0,0,prefix='Contents')
 out.set_page_label(1,108,style=PageLabelStyle.DECIMAL,start=1178)
+append_publication_page(src, out)
 out.page_layout='/SinglePage'
 pdf=root/'Part-VII.pdf'
 out.write(pdf)
 reader=PdfReader(pdf)
-assert len(reader.pages)==109 and reader.page_labels[-1]=='1285'
+assert len(reader.pages)==110 and reader.page_labels[-2]=='1285'
+assert reader.page_labels[-1]=='1683'
+assert 'Acknowledgements and rights' in reader.pages[-1].extract_text()
 targets={p.indirect_reference.idnum for p in reader.pages}
 for page in reader.pages:
     assert len(page['/Annots'])>=4
     for a in page['/Annots']:
-        assert a.get_object()['/Dest'][0].idnum in targets
+        obj=a.get_object()
+        if '/Dest' in obj:
+            assert obj['/Dest'][0].idnum in targets
+        else:
+            assert str(obj['/A']['/URI']).startswith('https://')
 print('Checked all Part VII links and page labels.')

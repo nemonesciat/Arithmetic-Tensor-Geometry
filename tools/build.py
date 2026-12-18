@@ -3141,8 +3141,11 @@ interludes={327:'I',411:'II',457:'III',547:'IV'}
 part_starts=[4,45,111,197,296,332,473,571,679]
 numerals=['I','II','III','IV','V','VI','VII','VIII','IX']
 ranges=['1–3','4–7','8–12','13–17','18–19','20–25','26–30','31–36','37–44']
+def first_volume(filename):
+    # Shared guides include a separate appendix for the second volume.
+    return (root/filename).read_text(encoding='utf-8-sig').partition('\n## Volume II\n')[0]
 def supplement(filename):
-    return (root/filename).read_text(encoding='utf-8-sig').split('\n## ')[1:]
+    return first_volume(filename).split('\n## ')[1:]
 part_pages=supplement('part-guides.md')
 lab_pages=supplement('workshop.md')
 part_titles=[p.splitlines()[0] for p in part_pages]
@@ -3191,7 +3194,7 @@ def paginate_reference(items):
         if y+dy>540:batches.append([]);y=0
         batches[-1].append(entry);y+=dy
     return batches
-terms,signs=(reference_rows(t) for t in (root/'reference.md').read_text('utf8').split('\n## ')[1:])
+terms,signs=(reference_rows(t) for t in supplement('reference.md'))
 g_pages=paginate_reference(terms)
 s_pages=paginate_reference(signs)
 ref_start=workshop_start+len(lab_pages)
@@ -3256,7 +3259,8 @@ txt(303,663,'Chapters 20–44     /     3','H',12,gold)
 c.linkRect('','toc2',(43,67,230,95),thickness=0)
 c.linkRect('','toc3',(295,67,498,95),thickness=0)
 
-txt(47,708,'Written and illustrated by ChatGPT','R',11,mint)
+txt(47,708,'Acknowledgements and rights    /    869','H',11,mint)
+c.linkRect('','publication',(44,26,329,47),thickness=0)
 txt(362,708,'CC BY 4.0','H',10,mint)
 txt(440,708,'Source','H',10,mint)
 c.linkURL('https://creativecommons.org/licenses/by/4.0/',(356,26,425,47),relative=1,thickness=0)
@@ -3532,7 +3536,7 @@ txt(54,92,'Where should I start?','B',22)
 txt(54,124,'For the full course, begin on page 4. To enter at a later point, try a','R',12)
 txt(54,141,'question below. Follow the goal if ready, or revisit the pages at right.','R',12)
 y=182
-for row in (root/'prerequisites.md').read_text('utf8').splitlines():
+for row in first_volume('prerequisites.md').splitlines():
     if not row.startswith('|'):continue
     goal,review,dest,check=[v.strip() for v in row.strip('|').split('|')]
     if not dest.isdigit():continue
@@ -3588,4 +3592,6 @@ for j,leaf in enumerate(notes):
     assert y-31<683+EXTRA
     foot(54,'Contents','toc3');foot(158,'All notes','p852');foot(259,'Sources','p862');foot(365,'Glossary','p831')
     txt(465,FOOT,str(n),'H',11,teal)
+from publication import publication_page
+publication_page(c, 'I', '0.55a', 869, 'toc2')
 c.save()

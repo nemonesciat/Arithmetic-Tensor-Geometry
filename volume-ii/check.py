@@ -1375,7 +1375,7 @@ figs=set(re.findall(r'\]\(figures/([^)]+)\)',src))
 assert len(figs)==1044 and figs=={p.name for p in (root/'chapters/figures').glob('*.svg')}
 for name in figs:assert ET.parse(root/'chapters/figures'/name).getroot().tag.endswith('svg')
 r=PdfReader(root/'Volume-II.pdf')
-assert len(r.pages)==1682
+assert len(r.pages)==1683
 idx={p.indirect_reference.idnum:n for n,p in enumerate(r.pages,1)}
 internal=external=0
 for n,page in enumerate(r.pages,1):
@@ -1384,7 +1384,7 @@ for n,page in enumerate(r.pages,1):
     if n in [25, 42, 62, 83, 105, 135, 161, 184, 206, 230, 252, 273, 296, 316, 331, 336, 351, 374, 389, 405, 422, 440, 458, 478, 496, 518, 540, 564, 585, 610, 647, 674, 695, 717, 734, 747, 766, 786, 806, 826, 847, 867, 887, 908, 929, 952, 966, 982, 998, 1018, 1036, 1053, 1075, 1097, 1113, 1129, 1145, 1161, 1177, 1190, 1203, 1216, 1229, 1242, 1255, 1259, 1272, 1285, 1299, 1312, 1327, 1330, 1343, 1356, 1369, 1382, 1395, 1408, 1422, 1434, 1446, 1458, 1470, 1482, 1494, 1502, 1514, 1526, 1538, 1554, 1565, 1575, 1585, 1595, 1605, 1617, 1627, 1638, 1648, 1658, 1669, 1682]:assert "Notes and sources" in text,n
     assert not re.search(r'\^|\\n|\ufffd|\x00',text),(n,text)
     if 5<=n<15:assert '-adic' not in text.lower()
-    if n>=5:assert src.split('\n## ')[n-4].splitlines()[0] in text
+    if 5<=n<=1682:assert src.split('\n## ')[n-4].splitlines()[0] in text
     dest=[];boxes=[]
     for a in page.get('/Annots',[]):
         obj=a.get_object()
@@ -1402,7 +1402,7 @@ for n,page in enumerate(r.pages,1):
     starts=[5,231,352,648,953,1076,1178,1286,1423,1555]
     chapter_starts=[i+5 for i,f in enumerate(destinations) if (i==0 or destinations[i-1]!=f) and f[2]=='-']
     if n==1:
-        assert dest==starts+[2,2,3,4]
+        assert dest==starts+[2,2,3,4,1683]
         assert len(chapter_starts)==97
         assert [chapter_starts[i-1] for i in (1,11,17,31,45,52,58,66,76,86)]==starts
     if n in starts:
@@ -1415,7 +1415,10 @@ for n,page in enumerate(r.pages,1):
         rows=starts+[i+5 for i,f in enumerate(destinations) if i==0 or destinations[i-1]!=f]
         assert dest[:-4]==sorted(p for p in rows if lo<=p<hi)
     if n==20:assert 62 not in dest
-    if n>=5:
+    if n==1683:
+        assert dest==[2] and "Acknowledgements and rights" in text
+        assert all(word in text for word in ("Claude", "ChatGPT", "Codex", "CC BY 4.0", "MIT License"))
+    if 5<=n<=1682:
         workshop,notes=next((w,a) for first,w,a in reversed([
             (5, 21, 25),
             (26, 38, 42),
@@ -1522,5 +1525,5 @@ for n,page in enumerate(r.pages,1):
             (1670, 1678, 1682),
         ]) if first<=n)
         assert {1,2 if n<648 else 3 if n<1286 else 4,workshop,notes}<=set(dest),(n,dest)
-assert external==72
+assert external==77
 print('Passed',4*len(vals)**2,'rational pair tests and all chapter checks.',internal,'internal links and',external,'source links.')

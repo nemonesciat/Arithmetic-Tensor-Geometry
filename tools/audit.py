@@ -7,7 +7,7 @@ from pypdf import PdfReader
 root=Path(__file__).resolve().parents[1]
 r=PdfReader(root/'First-Course.pdf')
 pages=[None]+list(r.pages)
-assert len(pages)==869
+assert len(pages)==870
 ids={p.indirect_reference.idnum:n for n,p in enumerate(pages) if n}
 targets=[[] for _ in pages]
 uris=set()
@@ -68,6 +68,8 @@ for n,p in enumerate(pages[1:],1):
 assert not missing, missing[:15]
 print('All pages, section starts, singular page references and guide links checked.')
 assert not collisions
+assert 869 in targets[1] and targets[869] == [2]
+assert 'Acknowledgements and rights' in pages[869].extract_text()
 
 # Test the handoffs between the manuscript and the curriculum as well.
 readme=read(root/'README.md')
@@ -100,7 +102,11 @@ for doc in root.glob('*.md'):
         if link.startswith(('http:','https:','#')):continue
         name,_,anchor=link.partition('#')
         assert (root/name).is_file(),(doc,name)
-        if anchor:
+        if anchor and name.endswith('.pdf'):
+            assert re.fullmatch(r'page=[1-9][0-9]*', anchor), (name, anchor)
+            reader = PdfReader(root/name)
+            assert int(anchor[5:]) <= len(reader.pages), (name, anchor)
+        elif anchor:
             headings=re.findall(r'^#+ (.+)$',read(root/name),re.M)
             assert anchor in [re.sub(r'[^\w -]','',h.lower()).replace(' ','-') for h in headings],(name,anchor)
 print('Chapter ranges, curriculum rows and repository document links passed.')

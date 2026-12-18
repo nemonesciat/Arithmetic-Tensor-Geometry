@@ -644,7 +644,8 @@ spans={leaf:str(min(ids))+'–'+str(max(ids)) for leaf in (2,3,4) for ids in [[i
 for x,leaf in zip((47,204,360),(2,3,4)):
     txt(x,663,'Chapters '+spans[leaf]+'   /   '+str(leaf),'H',11,gold)
     link(x-3,645,141,28,leaf)
-txt(47,708,'Written and illustrated by ChatGPT','R',11,mint)
+txt(47,708,'Acknowledgements and rights    /    1683','H',11,mint)
+c.linkRect('','publication',(44,26,329,47),thickness=0)
 txt(362,708,'CC BY 4.0','H',10,mint)
 txt(440,708,'Source','H',10,mint)
 c.linkURL('https://creativecommons.org/licenses/by/4.0/',(356,26,425,47),relative=1,thickness=0)
@@ -782,4 +783,8 @@ for n,part in enumerate(parts,5):
     print(n,y-32)
     assert y-32<685+EXTRA,(n,y-32)
     foot(n)
+import sys
+sys.path.insert(0, str(root.parent/'tools'))
+from publication import publication_page
+publication_page(c, 'II', '0.99', 1683, 'p2')
 c.save()
