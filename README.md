@@ -8,6 +8,10 @@ That question follows us from right triangles to tensors, prime numbers and the 
 
 ## Read the book
 
+**Textbook layout for review** · [Volume I, 618 pages](review/ATG-Volume-I-Math.pdf) · [Volume II, 1,064 pages](review/ATG-Volume-II-Math.pdf)
+
+The new PDFs retain the original page numbers in the text. Use the [page map](review/Page-Map.csv) or the linked contents to find a passage. The reader drafts below use the original pagination.
+
 | Volume | Reader draft | Find a chapter |
 | --- | --- | --- |
 | **[I · First Course](First-Course.pdf)** | 0.55a | [Chapters 1–44 and workshops](#volume-i--nine-parts-nine-skills) |
