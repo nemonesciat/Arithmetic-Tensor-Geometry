@@ -2,39 +2,42 @@
 
 *A First Course in Arithmetic Tensor Geometry*
 
-**Volume I · Reader draft 0.55a** · [Read the PDF](First-Course.pdf) · [Prerequisite map](prerequisites.md) · [Glossary and notation](reference.md) · [Part guides](part-guides.md) · [Review of Chapters 1–17](study-guide.md) · [Workshop I](workshop.md)
+A square has a hinge at each corner. Push it sideways. Its four sides keep their lengths, but what happens to the diagonals and the area? If we could measure only one diagonal, how much of the drawing could we recover?
 
-**Volume II · Reader draft 0.98** · [Read the PDF](volume-ii/Volume-II.pdf) · [Chapters 1–97 and workshops](volume-ii/README.md) · [Research bibliography](volume-ii/research-bibliography.md) · [Interactive companions](companions/README.md) · [Reproducible experiments](experiments/README.md)
+That question follows us from right triangles to tensors, prime numbers and the zeta function. At each step we ask which changes are allowed, which measurements survive them and what those measurements leave hidden.
 
-**Volume II review copies** · [Part VII, Chapters 58–65](volume-ii/Part-VII.pdf) · [Part VIII, Chapters 66–75](volume-ii/Part-VIII.pdf) · [Part IX, Chapters 76–85](volume-ii/Part-IX.pdf) · [Part X, Chapters 86–97](volume-ii/Part-X.pdf) · [Measurement guide](volume-ii/PART-VII.md) · [Height and capacity guide](volume-ii/PART-VIII.md)
+## Read the book
 
-[Two-volume audit](AUDIT.md) · [Reader index](INDEX.md) · [Workshop proofs](volume-ii/AUDIT-SOLUTIONS.md) · [Adelic comparison companion](volume-ii/ADELIC-COMPARISON.md) · [Compression guide](volume-ii/PART-IX.md) · [Interference guide](volume-ii/PART-X.md)
+| Volume | Reader draft | Find a chapter |
+| --- | --- | --- |
+| **[I · First Course](First-Course.pdf)** | 0.55a | [Chapters 1–44 and workshops](#volume-i--nine-parts-nine-skills) |
+| **[II · The Arithmetic of Tensors](volume-ii/Volume-II.pdf)** | 0.98 | [Chapters 1–97 and workshops](volume-ii/README.md) |
 
-**Volume II editorial pass** · [Review guide](volume-ii/EDITORIAL-PASS.md) · [Interlude VI after Chapter 81](volume-ii/chapters/81b-hypotenuse.md)
+**Start with Volume I** if you know basic algebra, negative numbers and the Pythagorean theorem. We develop the linear algebra as we go. A pencil and graph paper will help.
 
-**Volume II study aids** · [Reading routes](prerequisites.md#volume-ii) · [Glossary](reference.md#volume-ii) · [Part guides](part-guides.md#volume-ii) · [Teaching plan](COURSE.md#volume-ii) · [Curriculum](CURRICULUM.md#volume-ii)
+**Volume II** begins with a different way to measure distance. It follows the cost of transforming a tensor through arithmetic, measurement and compression, then returns to the hinged square. In [How large is a hypotenuse?](volume-ii/chapters/81b-hypotenuse.md) a unit stick and a thread lead back to the rank of a matrix.
 
-Can a measurement miss the difference between two shapes and still tell us which primes matter? We start with a hinged square, find an exact answer for two arrows, and rotate the layers of a small tensor.
-
-For offline study, save the PDF above. The earlier **First-Course-0.53.pdf** remains available from the [Volume I release](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/releases/tag/v0.53). Open it in a PDF reader to use the chapter links, bookmarks and glossary.
-
-[Curriculum map](CURRICULUM.md) · [Notes and sources](reading-notes.md) · [Guide for reviewers](REVIEW-GUIDE.md)
-
-Volume I develops foundations through the zeta functional equation and the finite Bohr lift. It proves the open critical strip for nontrivial zeros. It does not establish the Riemann hypothesis. Research reports and conditional inputs are identified on page 865.
+[Reader index](INDEX.md) · [Prerequisites](prerequisites.md) · [Glossary and notation](reference.md) · [Interactive companions](companions/README.md) · [Research wiki](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki)
 
 ## How to use this book
 
+Try the opening experiment before reading its explanation. When you reach a workshop, put the solutions aside until you have a prediction to check. For offline reading, save the PDFs and use their linked contents and bookmarks.
+
+| Study aid | Volume I | Volume II |
+| --- | --- | --- |
+| Plan a route | [Prerequisites](prerequisites.md) | [Prerequisites](prerequisites.md#volume-ii) |
+| Work through an example | [Part guides](part-guides.md) | [Part guides](part-guides.md#volume-ii) |
+| Look up a symbol | [Notation](reference.md) | [Notation](reference.md#volume-ii) |
+| Teach a course | [Teaching plan](COURSE.md) · [Curriculum](CURRICULUM.md) | [Teaching plan](COURSE.md#volume-ii) · [Curriculum](CURRICULUM.md#volume-ii) |
+
+## Volume I · Nine parts, nine skills
+
+<details>
+<summary><strong>Volume I · Browse the chapters, interludes and workshops</strong></summary>
+
 Pages 2–3 list all chapters. Part titles open the first chapter of each part. Each Review guide link opens a worked example and local chapter list. After the epilogue, the review directory starts on page 816. Notes and sources start on page 852.
 
-Follow one question from a hinged square to arithmetic tensor geometry. Which measurements survive an allowed change, and what can those measurements rule out? Try each workshop before reading its solutions. The course develops the necessary linear algebra as it goes.
-
-Bring basic algebra, negative numbers and the Pythagorean theorem. From Chapter 20 on we also take as background real powers of positive numbers and the circle facts C = 2πr and A = πr². Graph paper helps. Allow 20–30 minutes for each of the first two chapters and about 45 minutes each for Chapters 3 and 4.
-
-The proofs in the main text can be studied separately from the research reading notes. Those notes identify claims from preprints and state when an argument uses an external result.
-
-Written and illustrated by ChatGPT.
-
-## Nine parts, nine skills
+From Chapter 20 on we also take as background real powers of positive numbers and the circle facts C = 2πr and A = πr². Graph paper helps. Allow 20–30 minutes for each of the first two chapters and about 45 minutes each for Chapters 3 and 4.
 
 ### Part I · Geometry and invariance
 
@@ -131,23 +134,47 @@ Follow the central lamp through inversion and distinguish a formula on the real 
 - [Workshop II · From a square to the zeta function](chapters/45-workshop.md) Pages 797–813.
 - [Epilogue · The hinged square](chapters/46-epilogue.md) Pages 814–815.
 
-## Put the methods to work
+### Put the methods to work
 
 [Workshop I · Build a test and prove its cost](workshop.md) (pages 826–830). Encode a three-dial rule, use a wave filter to build a short recipe, and prove optimality by choosing a flattening. The final project changes the number of settings and leaves the general theorem to the reader.
 
 [Workshop II · From a square to the zeta function](chapters/45-workshop.md) (pages 797–813). Try the 22 questions, then use the separate hints and solutions. The closing argument asks what survives when the rods lean.
 
-## Where the course is going
-
-The current volume develops foundations and practice problems. The formal theory, a comparison of research applications and further independent projects are planned in the [teaching plan](COURSE.md).
-
 Solutions appear on pages 13, 23, 41–42, 61, 70, 86–87, 108–109, 125–126, 140–141, 157–159, 176–178, 195–196, 212–213, 230–231, 249–250, 270–271, 290–291, 308–309, 325–326, 348–349, 369–370, 389–390, 409–410, 438–439, 455–456, 472, 488, 504, 523–524, 545–546, 569–570, 585–586, 599–600, 619–620, 637–638, 655–656, 677–678, 695–696, 717–718, 743–744, 755, 766, 775, 786 and 796. Workshop II hints appear on page 804 and solutions on pages 805–813.
 
-[Editorial notes and mathematical checks](REVIEW.md)
+[Review of Chapters 1–17](study-guide.md) · [Notes and sources](reading-notes.md) · [Earlier reader draft 0.53](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/releases/tag/v0.53)
+
+</details>
+
+## Volume II · The arithmetic of tensors
+
+The [Volume II directory](volume-ii/README.md) lists all ten parts, with opening pages, workshops and solutions. The last four parts are also available as separate PDFs with the same printed page numbers.
+
+| Part | Chapters | Study guide |
+| --- | --- | --- |
+| [VII · The geometry of measurement](volume-ii/Part-VII.pdf) | 58–65 | [Measurement](volume-ii/PART-VII.md) |
+| [VIII · The height of what survives](volume-ii/Part-VIII.pdf) | 66–75 | [Height and capacity](volume-ii/PART-VIII.md) |
+| [IX · The geometry of compression](volume-ii/Part-IX.pdf) | 76–85 | [Compression](volume-ii/PART-IX.md) |
+| [X · The arithmetic of interference](volume-ii/Part-X.pdf) | 86–97 | [Interference](volume-ii/PART-X.md) |
+
+## Research and review
+
+The [open questions](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Open-questions) connect the chapters to ongoing investigations. The [research bibliography](volume-ii/research-bibliography.md) and [reproducible experiments](experiments/README.md) give starting points for checking the arguments.
+
+- **Volume I** · [Editorial notes and mathematical checks](REVIEW.md) · [Guide for reviewers](REVIEW-GUIDE.md)
+- **Volume II** · [Second editorial pass](volume-ii/EDITORIAL-PASS.md) · [Workshop proofs](volume-ii/AUDIT-SOLUTIONS.md) · [Adelic comparison](volume-ii/ADELIC-COMPARISON.md)
+- **Across both volumes** · [First audit](AUDIT.md) · [How many primes can geometry accommodate?](notes/prime-capacity.md)
+
+Volume I derives the functional equation and places the nontrivial zeros of the zeta function in the open critical strip. The Riemann hypothesis remains open. Page 865 identifies research reports and conditional inputs.
 
 ## Reader feedback
 
+Please [report a correction](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/issues/new?template=reader-report.md) with the draft number, printed page and section heading. Suggestions about pacing and missing prerequisites are especially welcome.
+
 A useful comment can be as short as “On page 8, I understood the shadow but lost track of why we divided by r.” Tell us where you paused and what you thought the next sentence would say. No mathematical diagnosis required.
+
+<details>
+<summary><strong>Reading on a tablet and building the PDFs</strong></summary>
 
 ## Reading on a tablet
 
@@ -166,10 +193,10 @@ python tools/audit.py
 
 The PDF and SVGs are included for offline reading. Font substitutions can change line breaks. The build checks page boundaries and glyph coverage. Run without Python optimization so assertions remain active.
 
+For Volume II, follow the [build instructions](volume-ii/README.md) in its own directory.
+
+</details>
+
 ## Publication status
 
-This first public reader draft is open for mathematical and editorial review. ChatGPT wrote and illustrated the manuscript in collaboration with a learner who shaped the course through questions and reader feedback. This is an independent project with no institutional endorsement. The text, figures and PDFs are free to share and adapt under the [Creative Commons Attribution 4.0 International license](LICENSE). Credit “What Survives Transformation?” and link to this repository. The build and check scripts in `tools/`, `volume-ii/` and `companions/` are under the [MIT license](LICENSE-CODE).
-
-Please [report a correction](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/issues/new?template=reader-report.md) with the draft number, printed page and section heading. Suggestions about pacing and missing prerequisites are especially welcome.
-
-Future chapter opening: [How many primes can geometry accommodate?](notes/prime-capacity.md)
+Both reader drafts are open for mathematical and editorial review. ChatGPT wrote and illustrated the manuscript in collaboration with a learner who shaped the course through questions and reader feedback. This is an independent project with no institutional endorsement. The text, figures and PDFs are free to share and adapt under the [Creative Commons Attribution 4.0 International license](LICENSE). Credit “What Survives Transformation?” and link to this repository. The build and check scripts in `tools/`, `volume-ii/` and `companions/` are under the [MIT license](LICENSE-CODE).
