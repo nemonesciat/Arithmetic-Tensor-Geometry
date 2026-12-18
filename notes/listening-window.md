@@ -2,7 +2,7 @@
 
 [Chapter 91](../volume-ii/chapters/91-divisors.md) · [Chapter 93](../volume-ii/chapters/93-clock.md) · [Open questions](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Open-questions)
 
-**Proof submitted for review.** This note concerns the unweighted shelf of all positive integers through $N$, with natural logarithms and angular frequency $\log n$. No priority claim is intended. The first estimate and the boundary calculation can be checked separately.
+**Unrefereed project argument.** [Review 27](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/issues/27) rederived uniform sufficiency and the short-window obstruction. The reviewer followed the boundary argument without independently redoing every limit. This note concerns the unweighted shelf of all positive integers through $N$, with natural logarithms and angular frequency $\log n$. No priority claim is intended. The first estimate and the boundary calculation can be checked separately.
 
 ## The claim
 
@@ -193,6 +193,21 @@ In particular
 For $T=O(L_N)$ the coefficient $TE_N/N^4$ stays bounded. Approximate the indicator of $[-1,1]$ from above and below by smooth compactly supported functions **both equal to one near zero**. Their integrals can approach two arbitrarily closely. Positivity squeezes the normalized integral to $2TE_N/N^4+\pi/2+o(1)$. Since $F_N$ is even, halve this expression. That proves assertion 2.
 
 For a fixed scaled interval $[\alpha T,\beta T]$ with $0<\alpha<\beta$, both smooth approximations can vanish near zero. Its integral is $(\beta-\alpha)TE_N+o(N^4)$ in the same range. At the critical scale this gives relative agreement even though the window beginning at zero fails. When $T=o(L_N)$ this last error alone is too large to infer relative agreement.
+
+## What the earlier fourth-moment estimate gives
+
+[Dong, Wang, Zhang and Zhao, Theorem 1.4(iii), version 2](https://arxiv.org/html/2612.12677v2) identify the same scale and a two-sided constant. Their supremum is over bounded coefficients on a translated interval. Here is the exact overlap.
+
+Suppose $T$ tends to infinity and $T=o(L_N)$. Set $U=2\max(T,N)$ and take the coefficients $a(n)=n^{-3iU/2}$. The interval $[U,2U]$ becomes $[-U/2,U/2]$. Evenness and positivity give
+
+```math
+2\int_0^T F_N(t)\,dt \le \int_{-U/2}^{U/2}F_N(t)\,dt
+\le (\pi/2+o(1))N^4.
+```
+
+For each fixed $t$, the Riemann sum for $x^{it}$ gives $F_N(t)/N^4\to(1+t^2)^{-2}$. Integrate first over a fixed initial interval, using the bound one, then let its endpoint grow. The matching lower bound is $\pi/4$. Thus the short-window constant follows from their theorem.
+
+The questions to compare separately are uniform asymptotic equivalence for all long windows and the additive contribution when $T/L_N$ tends to a finite positive constant. [Ganguly and Guria](https://arxiv.org/abs/2508.14793) study nonzero determinants with smooth weights. Section 3 needs the location of the product as well as the gap. A total count alone does not supply that joint distribution. Priority remains open.
 
 ## Points for independent review
 

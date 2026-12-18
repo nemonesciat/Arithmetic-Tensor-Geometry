@@ -67,7 +67,13 @@ Put d equal to the sign of Δ times the product of p^r over the primes. Put a eq
 
 Here N is a positive integer. Multiply the ratios on [page 1411 (Chapter 75)](75-conservation.md) and use the geometric product. This proves the formula even with denominators in the starting cube.
 
-The formula tells us something quite specific before we have solved any of the difficult local minimizations. Once the fourth powers are removed, all further disagreement comes in perfect squares. It does not calculate N from the discriminant. The two colors show why that would be impossible.
+The formula tells us something quite specific before we have solved any of the difficult local minimizations. Once the fourth powers are removed, all further disagreement comes in perfect squares. Even the discriminant and one pencil together can miss a factor. White and grey on page 1408 give the same answers to both questions.
+
+### Which primes can enter?
+
+The project note on local costs gives a further rule, still unrefereed. N is square-free. An odd prime can enter only when the quadratic extension is unramified and nonsplit and r = 0. In that case it enters exactly when some pencil has odd valuation on its nonzero values. This test also works at inert two when r = 0.
+
+At ramified two something different happens. If r = 1, removing the fourth power leaves a discriminant congruent to 2 modulo 4. No integral pencil can have it. Both 2 and 32 force the extra step, whichever cube we choose.
 
 ## Could a minus sign slip through?
 

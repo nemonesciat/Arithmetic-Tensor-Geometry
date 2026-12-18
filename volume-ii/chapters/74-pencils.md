@@ -193,6 +193,16 @@ For one and five we already had directions. A new field let us take half a step.
 
 Both difficulties disappear when arbitrary algebraic moves are available. To keep the arithmetic of the original experiment we ought to record what it cost to stay at home.
 
+### Turn the grey cube
+
+Keep U equal to the identity. Give V the rows (0,−2) and (1/2,1). The pencil is still the white f(x,y) = x² + xy + y². Has the half disappeared?
+
+Stand at a different face. For the column z = (x,y) put Uz and Vz side by side. Their determinant is
+
+> x²/2 + xy + 2y² = f(x,2y)/2.
+
+Every nonzero value has odd valuation at two. The three tests on page 1400 rule out an integral position. The half on display gives cost four. Using the transposed slices instead gives a third pencil, with value −2 at (1,0). Which face we inspect matters.
+
 ### Notes and sources    /    Project argument, unrefereed
 
 The valuation argument uses only reduction of a primitive pair and homogeneity of degree two. The calculation on [page 1401 (Chapter 74)](74-pencils.md) uses uniqueness of the extension of the absolute value on a complete local field. Our examples separate two costs. They give no general classification of nonsplit orbits.

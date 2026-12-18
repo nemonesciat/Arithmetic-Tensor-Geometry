@@ -2,7 +2,7 @@
 
 [Chapter 75](../volume-ii/chapters/75-conservation.md) · [The inert-prime argument](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/The-cost-of-a-cube-at-an-inert-prime) · [Question 24](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Open-questions)
 
-**Project proof for independent review.** This uses the companion-matrix strategy of the wiki's inert-prime proof. The new step for this discussion is to keep the determinant of the conjugating matrix as a unit whenever possible. Its exact unit class need never be removed. No novelty or orbit-classification claim is intended.
+**Unrefereed project proof.** [Review 28](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/issues/28) rederived the local argument. This uses the companion-matrix strategy of the wiki's inert-prime proof. The new step for this discussion is to keep the determinant of the conjugating matrix as a unit whenever possible. Its exact unit class need never be removed. No novelty or orbit-classification claim is intended.
 
 ## The rule
 
@@ -22,6 +22,16 @@ Then the squared local cost is $p^{-2m}$. Chapter 75 writes the global product a
 All odd ramified primes have $j=0$. Split primes also have $j=0$. In particular $N$ is square-free. At an unramified nonsquare prime two pencils suffice for the **cost** test, even though all three furnish useful orbit data.
 
 For practical use, after removing the full even power of $p$ from a discriminant of even valuation, an odd prime is inert precisely for a nonsquare residue unit. At two the corresponding unit is 5 modulo 8 for the unramified quadratic case and 1 modulo 8 for the split case. Units 3 and 7 give ramification. An odd valuation gives ramification. See [Katz, discussion of quadratic extensions at two, p. 12](https://web.math.princeton.edu/~nmk/newratio30.pdf#page=12).
+
+### Consequences for Chapter 75
+
+An odd prime dividing $N$ must be inert in the quadratic algebra and satisfy $4\mid v_p(\Delta)$. In particular $N$ is square-free by the bound on $j$. At two, $r=1$ forces $D$ to be 2 modulo 4. Thus $2\mid N$ for every cube of discriminant 2 or 32. At a ramified place the discriminant alone decides this extra cost.
+
+The [grey cube of review 23](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/issues/23) has $U=I$ and $V$ with rows $(0,-2),(1/2,1)$. For $f=x^2+xy+y^2$ the three readings are $f(x,y)$, $f(x,2y)/2$ and $-f(2x,-y)/2$. They have even, odd and odd valuation at two. White has the same first pencil but no surcharge. At three both cubes have $j=0$, so grey has $N=2$ and white has $N=1$.
+
+### Related work
+
+[Gan and Savin, §12](https://arxiv.org/abs/1306.0133) describe generic local orbits for a Levi group. [O’Dorney, §5](https://doi.org/10.1186/s40687-016-0054-0) describes integral cubes through balanced ideal triples. Here the question is how far a specified rational orbit under three special linear groups can be scaled and still meet the integral lattice. The congruence at two follows immediately from the pencil formula below. We use neither a count of orbits nor a claim of priority.
 
 ## 1. What prevents a whole step?
 
