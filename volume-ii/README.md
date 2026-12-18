@@ -2,7 +2,7 @@
 
 *The Arithmetic of Tensors* · Reader draft 0.99
 
-[Volume II in the new textbook layout](../review/ATG-Volume-II-Math.pdf) · [Page map](../review/Page-Map.csv)
+[Volume II in the new textbook layout](https://raw.githubusercontent.com/nemonesciat/Arithmetic-Tensor-Geometry/main/review/ATG-Volume-II-Math.pdf) · [Page map](../review/Page-Map.csv)
 
 The page ranges below refer to the original reader draft.
 
