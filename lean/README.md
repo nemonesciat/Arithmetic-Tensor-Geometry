@@ -1,0 +1,58 @@
+# Lean proofs for the two diagonal matrices
+
+[Research note and paper references](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/A-sharp-block-count-for-two-diagonal-matrices) · [Project wiki](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki)
+
+**Status on 18 December 2026.** The finite threshold model, quadratic obstruction and rate lower bound have unconditional proofs. The final limit theorem is conditional on two analytic estimates. The correspondence with arbitrary rectangular matrix maps over the local ring remains a separate formalization task.
+
+## Reproduce the check
+
+With [Elan](https://lean-lang.org/install/) available, run these commands from the repository root. The toolchain file selects Lean 4.24.0 and the Lake manifest pins mathlib and its dependencies.
+
+~~~sh
+cd lean
+lake exe cache get Mathlib.Data.Real.Sqrt Mathlib.Tactic.Linarith Mathlib.Tactic.LinearCombination Mathlib.Tactic.Ring Mathlib.Tactic.FieldSimp Mathlib.Tactic.Positivity Mathlib.Analysis.SpecificLimits.Basic
+lake build
+lake env lean ATG.lean
+~~~
+
+The last command prints the axioms of selected theorems. Expect at most the standard Lean axioms `propext`, `Classical.choice` and `Quot.sound`. Explicit hypotheses appear in theorem types, not in that list. Inspect them with `#check ATG.saving_limit` or read [Limits.lean](ATG/Limits.lean).
+
+For a quick check using only the Lean distribution, run `lean ATG/Counts.lean` and `lean ATG/Quadratic.lean` from this directory.
+
+## Read the formal statements
+
+In the threshold model, T is the exponent list [0, 1] and Q is [0, 2]. Each occurrence is a diagonal entry. Tensor multiplication adds exponents with multiplicity. A block carries m extra copies of T on **each** side of the comparison. The target and source have n principal factors.
+
+| Module | What Lean checks |
+| --- | --- |
+| [Counts](ATG/Counts.lean) | `matching_iff` equates all cumulative inequalities with sorted coordinate matching. `finite_check` reduces them to occupied target exponents. `common_factor` applies to every extra exponent list. |
+| [Certificates](ATG/Certificates.lean) | `cumulative_correct` proves the recursive count. `certificate` uses a finite upper check and a single lower witness to establish the exact minimum. |
+| [Blocks](ATG/Blocks.lean) | `blocks_exact` proves existence and minimality. `blocks_antitone` proves monotonicity in m. |
+| [Fifty](ATG/Fifty.lean) | Kernel-checked certificates at 50 repetitions and two growing-schedule examples. |
+| [Quadratic](ATG/Quadratic.lean) | Integer descent from a solution of $a^2=2b^2$ with positive a to a smaller one. |
+| [Price](ATG/Price.lean) | `price_gap`, `price_le`, `price_eq` establish the peak and its uniqueness. `fixed_obstruction` proves $H(1-\sqrt2)\ne0$ for every natural coefficient list with positive constant term. |
+| [Limits](ATG/Limits.lean) | Convergence of the proposed coefficients, the two directions of the conditional squeeze and the exact saved fraction. |
+| [Bias](ATG/Bias.lean) | The proposed coefficient strictly exceeds K for every fixed admissible polynomial. Tensor multiplication multiplies generating functions. `bias_power` computes the parity bias of repeated T. |
+| [Bound](ATG/Bound.lean) | Every feasible threshold comparison respects the weighted price. `rate_bound` proves $R^n\le c_n$ for every n and m. `task_size` proves each list has length $2^n 2^m$. |
+| [Tilt](ATG/Tilt.lean) | The geometric-noise identity, cancellation at an arbitrary positive dial, the peak quotient and its bound summed over any finite event. |
+
+### Finite checks
+
+| n | Original | One extra T | Growing schedule |
+| ---: | ---: | ---: | ---: |
+| 2 | 3 | 2 | — |
+| 10 | 16 | 11 | 9 with m = 4 |
+| 50 | 31,451 | 21,925 | 18,048 with m = 6 |
+
+The counts use Lean's kernel reduction. The cost is a number of blocks. Each added T doubles each block, so the percentage saved cannot be read as a memory or time saving.
+
+## Handoff for the analytic proof
+
+Start with [Limits.lean](ATG/Limits.lean). Here $r=\sqrt2-1$, $R=(1+\sqrt2)/2$, $K=\sqrt{1+\sqrt2}$ and `normalized n m` is the least integer count divided by $R^n$.
+
+1. **Prove `FixedEstimate`.** For every fixed b the normalized cost must converge to $K/(1-r^{b+1})$. The upper bound needs localization of the worst threshold and the binomial atom estimate near its moving mean. For the matching lower bound use the nearest threshold of the thinner parity. See §§3–4 of the note. The present algebraic identity `coefficient_power` does not prove convergence.
+2. **Prove `LowerEstimate m` from sublinear growth.** This is an eventual lower bound for every real x below K. Apply §5 to the common central interval after normalizing both cumulative count laws. For m extras, the variance contribution is $m r/2$. This is where the assumption $m(n)/n\to0$ must enter. The Lean hypothesis `LowerEstimate` itself makes no assertion that sublinearity suffices.
+3. With these lemmas, `optimal_iff` and `saving_limit` apply directly. Divergence of m is already an explicit argument. The two estimates are ordinary arguments to the theorems. There are no postulated analytic facts.
+4. **Independent algebra task.** Connect `matching_iff` to the matrix equation in §1 for arbitrary rectangular maps over the localization of the integers at p. Sorted coordinate matching supplies the combinatorial part. Necessity still needs the generator-count argument modulo powers of p, and sufficiency needs the actual selection and scaling maps.
+
+Start the next file with `import ATG.Tilt`. The finite identity and `event_bound` are ready to use. To prove `LowerEstimate`, it suffices to exhibit, for each x below K, finite windows whose target mass eventually exceeds x times their source mass. Establish the asymptotics of these two window sums before tackling localization. Keep the fixed-factor and moving-factor limits separate.
