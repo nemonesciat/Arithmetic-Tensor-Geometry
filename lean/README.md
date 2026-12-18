@@ -35,6 +35,7 @@ In the threshold model, T is the exponent list [0, 1] and Q is [0, 2]. Each occu
 | [Bias](ATG/Bias.lean) | The proposed coefficient strictly exceeds K for every fixed admissible polynomial. Tensor multiplication multiplies generating functions. `bias_power` computes the parity bias of repeated T. |
 | [Bound](ATG/Bound.lean) | Every feasible threshold comparison respects the weighted price. `rate_bound` proves $R^n\le c_n$ for every n and m. `task_size` proves each list has length $2^n 2^m$. |
 | [Tilt](ATG/Tilt.lean) | The geometric-noise identity, cancellation at an arbitrary positive dial, the peak quotient and its bound summed over any finite event. |
+| [Window](ATG/Window.lean) | `lower_of_windows` reduces `LowerEstimate` to exhibiting finite windows whose target mass exceeds x times their source mass. `tally_target` and `tally_source` identify both cumulative counts with explicit sums of binomial coefficients. |
 
 ### Finite checks
 
@@ -55,4 +56,6 @@ Start with [Limits.lean](ATG/Limits.lean). Here $r=\sqrt2-1$, $R=(1+\sqrt2)/2$, 
 3. With these lemmas, `optimal_iff` and `saving_limit` apply directly. Divergence of m is already an explicit argument. The two estimates are ordinary arguments to the theorems. There are no postulated analytic facts.
 4. **Independent algebra task.** Connect `matching_iff` to the matrix equation in §1 for arbitrary rectangular maps over the localization of the integers at p. Sorted coordinate matching supplies the combinatorial part. Necessity still needs the generator-count argument modulo powers of p, and sufficiency needs the actual selection and scaling maps.
 
-Start the next file with `import ATG.Tilt`. The finite identity and `event_bound` are ready to use. To prove `LowerEstimate`, it suffices to exhibit, for each x below K, finite windows whose target mass eventually exceeds x times their source mass. Establish the asymptotics of these two window sums before tackling localization. Keep the fixed-factor and moving-factor limits separate.
+**Added 18 December.** [Window.lean](ATG/Window.lean) takes the first two steps. By `lower_of_windows` it now suffices to prove `WindowEstimate m` from sublinear growth of m. By `tally_target` and `tally_source` the masses in that statement are explicit binomial sums, so the remaining work is a statement about two binomial laws. Mathlib at this revision has no central limit or local limit theorem for binomials, so the window asymptotics must be built from Stirling's formula or from characteristic functions.
+
+Start the next file with `import ATG.Window`. The finite identity and `event_bound` are ready to use. To prove `LowerEstimate`, it suffices to exhibit, for each x below K, finite windows whose target mass eventually exceeds x times their source mass. Establish the asymptotics of these two window sums before tackling localization. Keep the fixed-factor and moving-factor limits separate.

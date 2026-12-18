@@ -1,5 +1,6 @@
 import ATG.Fifty
 import ATG.Tilt
+import ATG.Window
 
 /-! Formalization entry point. See README.md for the two analytic hypotheses. -/
 #print axioms ATG.fixed_obstruction
@@ -11,3 +12,6 @@ import ATG.Tilt
 #print axioms ATG.rate_bound
 #print axioms ATG.task_size
 #print axioms ATG.event_bound
+#print axioms ATG.lower_of_windows
+#print axioms ATG.tally_target
+#print axioms ATG.tally_source
