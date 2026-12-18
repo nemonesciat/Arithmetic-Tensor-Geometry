@@ -1,6 +1,10 @@
-# Textbook proofs for review
+# Current textbook editions
 
-These editions incorporate the editorial pass prompted by [issue 29](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/issues/29). The reader drafts retain their original text and pagination. Download the [Volume I PDF](https://raw.githubusercontent.com/nemonesciat/Arithmetic-Tensor-Geometry/main/review/ATG-Volume-I-Math.pdf) or [Volume II PDF](https://raw.githubusercontent.com/nemonesciat/Arithmetic-Tensor-Geometry/main/review/ATG-Volume-II-Math.pdf) to use the internal links.
+**[Volume I · First Course](ATG-Volume-I-Math.pdf)** · **[Volume II · The Arithmetic of Tensors](ATG-Volume-II-Math.pdf)**
+
+These editions incorporate the revisions from [issue 29](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/issues/29). For offline reading and internal links, use GitHub’s download button on either PDF.
+
+Earlier reader editions are available for [Volume I (0.55a)](../First-Course.pdf) and [Volume II (0.99)](../volume-ii/Volume-II.pdf).
 
 ## Finding a passage
 

@@ -1,12 +1,12 @@
 # What Survives Transformation? · Volume II
 
-*The Arithmetic of Tensors* · Reader draft 0.99
+*The Arithmetic of Tensors*
 
-[Volume II in the new textbook layout](https://raw.githubusercontent.com/nemonesciat/Arithmetic-Tensor-Geometry/main/review/ATG-Volume-II-Math.pdf) · [Page map](../review/Page-Map.csv)
+**[Read Volume II · 1,088 pages](../review/ATG-Volume-II-Math.pdf)** · [Volume I](../review/ATG-Volume-I-Math.pdf)
 
-The page ranges below refer to the original reader draft.
+[Reading routes](../prerequisites.md#volume-ii) · [Glossary](../reference.md#volume-ii) · [Part guides](../part-guides.md#volume-ii) · [Teaching plan](../COURSE.md#volume-ii) · [Curriculum](../CURRICULUM.md#volume-ii)
 
-[Read Volume II](Volume-II.pdf) · [Reading routes](../prerequisites.md#volume-ii) · [Glossary](../reference.md#volume-ii) · [Part guides](../part-guides.md#volume-ii) · [Teaching plan](../COURSE.md#volume-ii) · [Curriculum](../CURRICULUM.md#volume-ii)
+The page ranges below follow the [earlier reader edition 0.99](Volume-II.pdf). Use the [page map](../review/Page-Map.csv) to find the corresponding sections in the current edition.
 
 | Part | Chapters | Pages |
 | --- | --- | --- |

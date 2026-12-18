@@ -8,20 +8,26 @@ That question follows us from right triangles to tensors, prime numbers and the 
 
 ## Read the book
 
-**Textbook layout for review** · [Volume I, 617 pages](review/ATG-Volume-I-Math.pdf) · [Volume II, 1,088 pages](review/ATG-Volume-II-Math.pdf)
-
-The textbook proofs use numbered sections and equations. See the [review guide](review/README.md) for sample revisions and the [page map](review/Page-Map.csv) for the corresponding passages in the original reader drafts.
-
-| Volume | Reader draft | Find a chapter |
-| --- | --- | --- |
-| **[I · First Course](First-Course.pdf)** | 0.55a | [Chapters 1–44 and workshops](#volume-i--nine-parts-nine-skills) |
-| **[II · The Arithmetic of Tensors](volume-ii/Volume-II.pdf)** | 0.99 | [Chapters 1–97 and workshops](volume-ii/README.md) |
+| Current edition | Pages | Find a chapter |
+| --- | ---: | --- |
+| **[Volume I · First Course](review/ATG-Volume-I-Math.pdf)** | 617 | [Chapters 1–44 and workshops](#volume-i--nine-parts-nine-skills) |
+| **[Volume II · The Arithmetic of Tensors](review/ATG-Volume-II-Math.pdf)** | 1,088 | [Chapters 1–97 and workshops](volume-ii/README.md) |
 
 **Start with Volume I** if you know basic algebra, negative numbers and the Pythagorean theorem. We develop the linear algebra as we go. A pencil and graph paper will help.
 
 **Volume II** begins with a different way to measure distance. It follows the cost of transforming a tensor through arithmetic, measurement and compression, then returns to the hinged square. In [How large is a hypotenuse?](volume-ii/chapters/81b-hypotenuse.md) a unit stick and a thread lead back to the rank of a matrix.
 
 [Reader index](INDEX.md) · [Prerequisites](prerequisites.md) · [Glossary and notation](reference.md) · [Interactive companions](companions/README.md) · [Research wiki](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki)
+
+<details>
+<summary>Earlier reader editions</summary>
+
+- [Volume I · Reader draft 0.55a](First-Course.pdf)
+- [Volume II · Reader draft 0.99](volume-ii/Volume-II.pdf)
+
+The [page map](review/Page-Map.csv) connects the original page numbers to sections in the current editions.
+
+</details>
 
 ## How to use this book
 
@@ -39,7 +45,7 @@ Try the opening experiment before reading its explanation. When you reach a work
 <details>
 <summary><strong>Volume I · Browse the chapters, interludes and workshops</strong></summary>
 
-Pages 2–3 list all chapters. Part titles open the first chapter of each part. Each Review guide link opens a worked example and local chapter list. After the epilogue, the review directory starts on page 816. Notes and sources start on page 852.
+Page numbers in this directory refer to reader draft 0.55a. Pages 2–3 list all chapters. Part titles open the first chapter of each part. Each Review guide link opens a worked example and local chapter list. After the epilogue, the review directory starts on page 816. Notes and sources start on page 852.
 
 From Chapter 20 on we also take as background real powers of positive numbers and the circle facts C = 2πr and A = πr². Graph paper helps. Allow 20–30 minutes for each of the first two chapters and about 45 minutes each for Chapters 3 and 4.
 
@@ -152,7 +158,7 @@ Solutions appear on pages 13, 23, 41–42, 61, 70, 86–87, 108–109, 125–126
 
 ## Volume II · The arithmetic of tensors
 
-The [Volume II directory](volume-ii/README.md) lists all ten parts, with opening pages, workshops and solutions. The last four parts are also available as separate PDFs with the same printed page numbers.
+The [Volume II directory](volume-ii/README.md) lists all ten parts, with opening pages, workshops and solutions. The last four parts are also available as separate PDFs with the page numbers of reader draft 0.99.
 
 | Part | Chapters | Study guide |
 | --- | --- | --- |
@@ -203,4 +209,4 @@ For Volume II, follow the [build instructions](volume-ii/README.md) in its own d
 
 ## Publication status
 
-Both reader drafts are open for mathematical and editorial review. The acknowledgements and rights pages in [Volume I, page 869](First-Course.pdf#page=869) and [Volume II, page 1683](volume-ii/Volume-II.pdf#page=1683) give credits, suggested attribution and links for reporting corrections. Both editions are dated 17 December 2026. The course grew from questions and editorial direction by nemonesciat. ChatGPT (Astra) wrote and illustrated the manuscript, Codex assisted with production and testing, and Claude contributed mathematical and editorial review. This is an independent project with no institutional endorsement. The text, figures and PDFs are free to share and adapt under the [Creative Commons Attribution 4.0 International license](LICENSE). Credit “What Survives Transformation?” and link to this repository. The build and check scripts in `tools/`, `volume-ii/` and `companions/` are under the [MIT license](LICENSE-CODE).
+The [current editions](review/README.md) use numbered sections and equations. The earlier reader editions include acknowledgements and rights on [Volume I, page 869](First-Course.pdf#page=869) and [Volume II, page 1683](volume-ii/Volume-II.pdf#page=1683). These pages give credits, suggested attribution and links for reporting corrections. Both reader drafts are dated 17 December 2026. The course grew from questions and editorial direction by nemonesciat. ChatGPT (Astra) wrote and illustrated the manuscript, Codex assisted with production and testing, and Claude contributed mathematical and editorial review. This is an independent project with no institutional endorsement. The text, figures and PDFs are free to share and adapt under the [Creative Commons Attribution 4.0 International license](LICENSE). Credit “What Survives Transformation?” and link to this repository. The build and check scripts in `tools/`, `volume-ii/` and `companions/` are under the [MIT license](LICENSE-CODE).
