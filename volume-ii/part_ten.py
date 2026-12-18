@@ -38,7 +38,7 @@ for i in range(6):
     for A,B in zip(p,p[1:]+p[:1]):c.line(*A,*B)
     c.setStrokeColor(gold)
     c.line(*p[0],*p[2])
-entries=[('86', 'When two addresses become one', 1526), ('87', 'The arithmetic of interference', 1536), ('88', 'What multiplication does to length', 1545), ('89', 'The return of the prime dials', 1554), ('90', 'How many products share an address?', 1563), ('91', 'The price of a repeated product', 1572), ('92', 'What a fourth power remembers', 1582), ('93', 'How long must we listen?', 1591), ('94', 'When the number of primes grows', 1601), ('95', 'What survives an infinite product?', 1610), ('96', 'The geometry of a Dirichlet series', 1619), ('97', 'A return to the mirror', 1629)]
+entries=[('86', 'When two addresses become one', 1555), ('87', 'The arithmetic of interference', 1566), ('88', 'What multiplication does to length', 1576), ('89', 'The return of the prime dials', 1586), ('90', 'How many products share an address?', 1596), ('91', 'The price of a repeated product', 1606), ('92', 'What a fourth power remembers', 1618), ('93', 'How long must we listen?', 1628), ('94', 'When the number of primes grows', 1639), ('95', 'What survives an infinite product?', 1649), ('96', 'The geometry of a Dirichlet series', 1659), ('97', 'A return to the mirror', 1670)]
 txt(32,297,'CONTENTS',col=teal)
 txt(416,297,'PAGE',col=teal)
 for j,(num,t,page) in enumerate(entries):
@@ -47,37 +47,37 @@ for j,(num,t,page) in enumerate(entries):
     txt(82,y,t,'R',13,ink)
     txt(421,y,str(page),col=teal)
 txt(32,675,'The page numbers continue those of The Arithmetic of Tensors.','R',12)
-txt(32,696,'References before page 1526 point into the complete volume.','R',12)
-txt(32,746,'INDEPENDENT STUDY EDITION     /     DRAFT  0.97b',s=10,col=gray)
+txt(32,696,'References before page 1555 point into the complete volume.','R',12)
+txt(32,746,'INDEPENDENT STUDY EDITION     /     DRAFT  0.98',s=10,col=gray)
 txt(395,746,'CC BY 4.0',s=10,col=gray)
 c.save()
 src=PdfReader(root/'Volume-II.pdf')
-assert len(src.pages)==1640
+assert len(src.pages)==1682
 out=PdfWriter()
 out.add_metadata({'/Title':'The arithmetic of interference · Part X','/Author':'ChatGPT'})
 out.add_page(PdfReader(file).pages[0])
 ids={p.indirect_reference.idnum:i for i,p in enumerate(src.pages,1)}
-for p in src.pages[1525:]:
+for p in src.pages[1554:]:
     out.add_page(p,excluded_keys=['/Annots'])
 out.add_outline_item('Contents',0)
 for j,(num,t,page) in enumerate(entries):
     y=780-325-j*28
-    out.add_annotation(0, Link(rect=(26,y-8,470,y+19),target_page_index=page-1525))
-    out.add_outline_item(num+'   '+t,page-1525)
-for i,p in enumerate(src.pages[1525:],1):
+    out.add_annotation(0, Link(rect=(26,y-8,470,y+19),target_page_index=page-1554))
+    out.add_outline_item(num+'   '+t,page-1554)
+for i,p in enumerate(src.pages[1554:],1):
     for a in p.get('/Annots',[]):
         obj=a.get_object()
         if '/Dest' not in obj:continue
         n=ids[obj['/Dest'][0].idnum]
-        if 4<n<1526:continue
-        out.add_annotation(i,Link(rect=tuple(obj['/Rect']),target_page_index=max(0,n-1525)))
+        if 4<n<1555:continue
+        out.add_annotation(i,Link(rect=tuple(obj['/Rect']),target_page_index=max(0,n-1554)))
 out.set_page_label(0,0,prefix='Contents')
-out.set_page_label(1,115,style=PageLabelStyle.DECIMAL,start=1526)
+out.set_page_label(1,128,style=PageLabelStyle.DECIMAL,start=1555)
 out.page_layout='/SinglePage'
 pdf=root/'Part-X.pdf'
 out.write(pdf)
 reader=PdfReader(pdf)
-assert len(reader.pages)==116 and reader.page_labels[-1]=='1640'
+assert len(reader.pages)==129 and reader.page_labels[-1]=='1682'
 targets={p.indirect_reference.idnum for p in reader.pages}
 for page in reader.pages:
     assert len(page['/Annots'])>=4

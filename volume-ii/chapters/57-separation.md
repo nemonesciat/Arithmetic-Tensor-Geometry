@@ -22,7 +22,7 @@ Cancel a factor of five in that divisibility statement. We need 2d divisible by 
 
 We can read this in the Smith coordinates of Chapter 26. Adding and subtracting are reversible together here. Halve both results. The table is now diagonal with entries one and five. The first channel passes both digits. The second passes only one.
 
-All five possibilities occur. Multiply (1, 0) by (s, t) in the rule on [page 1139 (Chapter 56)](56-meeting.md).
+All five possibilities occur. Multiply (1, 0) by (s, t) in the rule on [page 1148 (Chapter 56)](56-meeting.md).
 
 The failure belongs to these two reports. Before declaring two products impossible we have to consider every other pair of instructions someone might invent.
 
@@ -34,9 +34,9 @@ Suppose a recipe at twenty-five uses two products of linear forms and distribute
 
 Take any inputs downstairs. Choose representatives upstairs. The recipe works upstairs by assumption. Since addition and multiplication commute with reduction, its reduced version gives the right answer downstairs.
 
-But the dial c = 25 becomes zero there. We would have computed (xa, xb + ya) with two products over the field at five. The kernel argument on [page 1142 (Chapter 56)](56-meeting.md) forbids it.
+But the dial c = 25 becomes zero there. We would have computed (xa, xb + ya) with two products over the field at five. The kernel argument on [page 1151 (Chapter 56)](56-meeting.md) forbids it.
 
-Three products suffice by the last solution on [page 1150 (Chapter 56)](56-meeting.md). The price at twenty-five is exactly three. We did not have to try one alternative recipe.
+Three products suffice by the last solution on [page 1159 (Chapter 56)](56-meeting.md). The price at twenty-five is exactly three. We did not have to try one alternative recipe.
 
 ## Pay with a digit instead
 
@@ -68,7 +68,7 @@ We have exchanged a multiplication for precision. Whether the trade saves time i
 
 ## How many digits must we rent?
 
-Let p be an odd prime. Set h equal to p^r times an integer u not divisible by p. Ask for both answers modulo p^k, with k positive. Use the same two evaluations as on page 1156.
+Let p be an odd prime. Set h equal to p^r times an integer u not divisible by p. Ask for both answers modulo p^k, with k positive. Use the same two evaluations as on page 1165.
 
 The difference is 2ht. Read it modulo p^(k+r). Divide an integer representative by p^r. The result is 2ut modulo p^k. Both two and u are invertible there.
 
@@ -92,6 +92,8 @@ Our visitors can do the original multiplication of Chapter 52 in two products at
 
 ## The derivative returns
 
+### Result 57.1    Derived here
+
 Write f(m) = 1 + m². Suppose f(m) is divisible by p^k. Replace m by m + jp^k. The new value is
 
 > f(m) + 2mjp^k + j²p^(2k).
@@ -104,7 +106,7 @@ Divide by p^k and ask only for the next digit modulo p. The last term has disapp
 
 At seven we have D = 2 and 2m leaves four at five. We need j = 2. The new root is 57. Check that 1 + 57² is 26 times 125.
 
-On [page 521 (Chapter 26)](26-lifting.md) we found a derivative without a limit. Now the coefficient that measures the slope of our real curve is choosing the next arithmetic digit. This time a successful lift will buy us a multiplication.
+On [page 522 (Chapter 26)](26-lifting.md) we found a derivative without a limit. Now the coefficient that measures the slope of our real curve is choosing the next arithmetic digit. This time a successful lift will buy us a multiplication.
 
 ## One root, five roots, no roots
 
@@ -136,7 +138,7 @@ Over a field a quadratic with ten different roots would have to be the zero poly
 
 Choose an odd prime p and a positive k. Keep the moving multiplication with an integer dial c. Work modulo p^k. When can two products suffice?
 
-If c is a nonzero square modulo p, start with a root m there. The calculation on page 1160 works unchanged for m² - c. At every stage 2m is invertible modulo p. Lift the root one digit at a time.
+If c is a nonzero square modulo p, start with a root m there. The calculation on page 1169 works unchanged for m² - c. At every stage 2m is invertible modulo p. Lift the root one digit at a time.
 
 The two visitors m and -m have invertible difference. Their products recover s and t. One product fails even after reduction since x = 1 and y = 0 must give the identity.
 
@@ -158,21 +160,21 @@ Take h = 45 and ask for answers modulo 81. At what power of three do our two rep
 
 ### 3    Is the lift a ring operation?
 
-Take least nonnegative representatives from the board of five to the board of twenty-five. Compare lifting after adding four and three with adding after lifting. Why did page 1156 still work?
+Take least nonnegative representatives from the board of five to the board of twenty-five. Compare lifting after adding four and three with adding after lifting. Why did page 1165 still work?
 
 ### 4    An inverse at twenty-five
 
-Use the two roots of minus one on page 1159 to give both multipliers needed for reconstruction. Test the recipe on the two input pairs of [page 1076 (Chapter 52)](52-hypotenuse.md).
+Use the two roots of minus one on page 1168 to give both multipliers needed for reconstruction. Test the recipe on the two input pairs of [page 1085 (Chapter 52)](52-hypotenuse.md).
 
 ## Workshop    /    The fate of a root
 
 ### 5    Follow the other child
 
-Lift eighteen modulo twenty-five to a root of 1 + m² modulo 125. Check by substitution and by comparing with the root on page 1160.
+Lift eighteen modulo twenty-five to a root of 1 + m² modulo 125. Check by substitution and by comparing with the root on page 1169.
 
 ### 6    A crowded room
 
-Count the solutions of m² = 0 modulo 125. Compare their number with the ten roots on page 1162. Give two distinct roots whose difference cannot be inverted.
+Count the solutions of m² = 0 modulo 125. Compare their number with the ten roots on page 1171. Give two distinct roots whose difference cannot be inverted.
 
 ### 7    Why did we exclude two?
 
@@ -212,7 +214,7 @@ The square is divisible by 125 exactly when the entry is divisible by twenty-fiv
 
 ### 7    Why did we exclude two?
 
-Reduce any proposed two-product rule modulo two. We get the repeated direction on [page 1083 (Chapter 52)](52-hypotenuse.md). The lower bound there still applies. Buy xa, yb and (x + y)(a + b). Add the first two for s. Subtract both from the last for t.
+Reduce any proposed two-product rule modulo two. We get the repeated direction on [page 1092 (Chapter 52)](52-hypotenuse.md). The lower bound there still applies. Buy xa, yb and (x + y)(a + b). Add the first two for s. Subtract both from the last for t.
 
 ### 8    Beyond the examples
 
@@ -220,14 +222,14 @@ Expand each power of m + jp^k. After subtracting the old value, terms containing
 
 ## The distance between two readings
 
-Ask the visitors at 5 and -5 to report on a single light at position one. Their answers differ by ten. They certainly disagree. Yet on page 1154 a whole family of five slopes passed between them unseen.
+Ask the visitors at 5 and -5 to report on a single light at position one. Their answers differ by ten. They certainly disagree. Yet on page 1163 a whole family of five slopes passed between them unseen.
 
-Put the square of [page 1067 (Chapter 52)](52-hypotenuse.md) on the table once more. At five its sides fell together. At twenty-five the old square opened. We found another tilt that closed it, then another at 125. Each time we carried the previous drawing with us in the lower digits.
+Put the square of [page 1076 (Chapter 52)](52-hypotenuse.md) on the table once more. At five its sides fell together. At twenty-five the old square opened. We found another tilt that closed it, then another at 125. Each time we carried the previous drawing with us in the lower digits.
 
 Now put our two drawings side by side. The slopes 5 and -5 agree at the very first digit. The slopes 7 and -7 already disagree there. At twenty-five the first pair loses a digit of the answer. The second pair loses nothing.
 
-### Notes and sources
+### Notes and sources    /    Classical
 
-For Hensel's lemma return to [page 524 (Chapter 26)](26-lifting.md) and references 31 and 32 on [page 539 (Chapter 26)](26-lifting.md). There we asked whether an entire tensor recipe would lift. On page 1163 we lift a single root that supplies the recipe. The two larger-room products on page 1156 use different operations.
+For Hensel's lemma return to [page 525 (Chapter 26)](26-lifting.md) and references 31 and 32 on [page 540 (Chapter 26)](26-lifting.md). There we asked whether an entire tensor recipe would lift. On page 1172 we lift a single root that supplies the recipe. The two larger-room products on page 1165 use different operations.
 
 We spent much of this book asking what one measurement misses. Then we learned to take a second measurement. The last thing we had to measure was how far apart the measurements themselves were.

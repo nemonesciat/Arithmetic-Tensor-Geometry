@@ -36,7 +36,27 @@ Twelve is at column two, row one, counting from zero. The two orders of 1 and 12
 
 Six was empty and has filled. Twelve was occupied and has emptied. The support of a product can lose an address to disagreement even when there are plenty of ways to reach it.
 
+## Give the empty lamp a voice
+
+Replace the minus sign at twelve by a plus. The six original squares still cost eight. The ordered pairs still cost 64. Which row in the square of the polynomial will notice?
+
+Write A = (1 + z)². The two choices for B are 1 − z² and 1 + z². Keep the three rows separate while squaring.
+
+![Only the middle row changes its squared bill when the last sign turns.](figures/trial1556.svg)
+
+| Row | Minus | Plus | Bills |
+| --- | --- | --- | --- |
+| A² | 1 4 6 4 1 | 1 4 6 4 1 | 70, 70 |
+| 2AB | 2 4 0 −4 −2 | 2 4 4 4 2 | 40, 56 |
+| B² | 1 0 −2 0 1 | 1 0 2 0 1 | 6, 6 |
+
+At exponent two in the middle row we are standing at 2² times 3. The two routes through twelve and the two routes through three formerly paid opposite amounts. Now all four agree. A new square of sixteen has appeared at a single place.
+
+Even the bottom row changed a sign. The squared bill cannot tell us that. If we were given only the total 132, could we tell whether it was the sign at three or at twelve that had turned? Reverse the whole middle row to check.
+
 ## An audit in three rows
+
+### Result 89.1    Worked example
 
 The original six squares total eight. Before filing the ordered pairs we therefore had 64. Count the squares in each row after filing.
 
@@ -47,6 +67,8 @@ The first row alone costs more than the entire board cost before filing. Its mid
 Check the arithmetic another way. Put z = w = 1. The original sum is four, the new sum sixteen. The last two rows each sum to zero. This test checks the total signed reading. We could pass it with a very different distribution of squares.
 
 Save the number 116. Later we shall try to measure it while the lamps are moving.
+
+![The middle row before and after changing the last sign.](figures/split89.svg)
 
 ## Workshop
 
@@ -76,11 +98,11 @@ Expand 2AB directly and check its contribution of 40. How much does that row now
 
 Prove that filing the first two boards before multiplying by a third gives the same answer as filing the last two first. Does the argument survive signs?
 
-### 7    A missing prime
+### 7    No solution printed    /    A missing prime
 
 If a product of two nonzero finite lists is supported on powers of two, can either factor contain a nonzero entry at a multiple of three? Examine the highest power of the third dial involved.
 
-### 8    Another board
+### 8    Investigation    /    Another board
 
 Find two boards with the same squared length and the same occupied addresses whose squares have different squared lengths. Can the entries all have magnitude one on their support?
 
@@ -124,7 +146,7 @@ The eight units of light depended on the scores assigned to the six places. But 
 
 Erase the scores. Keep the addresses. Write a one in every available place, including those that previously held zero. A drawer now reports how many ways it can be reached.
 
-### Notes and sources
+### Notes and sources    /    Derived here
 
 The six-term Dirichlet polynomial and its finite Bohr lift appear together in Volume I, Chapter 44. We use only polynomial identities here. The two variables can be formal letters, free dials or functions of a single time. The coefficient table is the same in each case.
 

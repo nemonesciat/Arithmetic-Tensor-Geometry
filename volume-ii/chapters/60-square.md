@@ -42,7 +42,7 @@ Now we know the product of the three ordinary distances. It is six. The box migh
 
 For a monic polynomial with roots x₁ through x_n counted with repetitions, multiply the squares of all pair differences. The result is its discriminant. An empty product is one.
 
-For our box try 0, 1 and 3. Their powers give exactly the reports on page 1195. Their polynomial is
+For our box try 0, 1 and 3. Their powers give exactly the reports on page 1204. Their polynomial is
 
 > X(X − 1)(X − 3) = X³ − 4X² + 3X.
 
@@ -102,7 +102,7 @@ Take addresses 0, 1, 2, 3. Omit each visitor in turn. We get four square boards 
 | 2 | 0, 1, 3 | 6 | 36 |
 | 3 | 0, 1, 2 | 2 | 4 |
 
-The sums of powers are 4, 6, 14, 36 and 98. Use them as on page 1195. The Gram determinant is eighty.
+The sums of powers are 4, 6, 14, 36 and 98. Use them as on page 1204. The Gram determinant is eighty.
 
 > 80 = 2² + 6² + 6² + 2².
 
@@ -125,7 +125,7 @@ Expand the determinant by choosing one row for each column. Any repeated choice 
 
 For two rows (a,b) and (c,d) the little sum is ad − bc. Fix a set of n different rows in their original order. Every ordering gives the determinant of that little square board times the sign of the ordering, multiplied by the chosen entries. Add over the orderings. The signed entry products give the very same determinant again.
 
-Each set therefore pays its square. Sum over the sets. This is the Gram case of the Cauchy–Binet formula. It explains the eighty on page 1200 and the single square on page 1196.
+Each set therefore pays its square. Sum over the sets. This is the Gram case of the Cauchy–Binet formula. It explains the eighty on page 1209 and the single square on page 1205.
 
 ## Which product survives?
 
@@ -157,7 +157,6 @@ Use X² + 2X + 5. Compute the discriminant first from the coefficients and then 
 
 Let the columns be ones and the four numbers 1, 2, 4 and 7. Compute the squared length of the arrow of minors by its six entries and by the Gram board.
 
-
 ## Workshop    /    A longer arrow
 
 ### 5    A balance point
@@ -168,9 +167,9 @@ For n real numbers show that the sum of squared gaps over unordered pairs is n t
 
 Add twice the first column to the second in problem 4. Which of the following survive? The length of the second column, each pair gap, the Gram board, the Gram determinant. Now double just the first column. What happens to the arrow of minors?
 
-### 7    A missing power    /    Unsolved
+### 7    No solution printed    /    A missing power
 
-The first four sums from page 1195 are known and the fifth is lost. Recover it assuming exactly three real visitors. Try removing the third sum instead.
+The first four sums from page 1204 are known and the fifth is lost. Recover it assuming exactly three real visitors. Try removing the third sum instead.
 
 ### 8    Investigation    /    When the box lies
 
@@ -214,10 +213,10 @@ The second column becomes 3, 4, 6, 9. Its squared length rises to 142. The off-d
 
 A list of numbers can be passed to us in three different envelopes. One contains the gaps. One contains sums of powers. The third contains coefficients of a monic polynomial. Each can tell us the same discriminant.
 
-When we added a visitor on page 1200 we kept the number of lamps fixed. There were now several competing volumes. Pythagoras kept them all.
+When we added a visitor on page 1209 we kept the number of lamps fixed. There were now several competing volumes. Pythagoras kept them all.
 
-### Notes and sources
+### Notes and sources    /    Classical
 
-For the earlier arrow of minors see Chapters 6 and 24. The coefficient calculation on page 1199 is a form of Newton’s identities. The argument on page 1201 proves the case of Cauchy–Binet used here. All length interpretations on page 1202 assume real columns unless a conjugate is specified.
+For the earlier arrow of minors see Chapters 6 and 24. The coefficient calculation on page 1208 is a form of Newton’s identities. The argument on page 1210 proves the case of Cauchy–Binet used here. All length interpretations on page 1211 assume real columns unless a conjugate is specified.
 
 Put the visitors back in a room with walls at minus one and one. Give us four lamps and four chairs. Where should we put the chairs to make their single volume as large as possible?

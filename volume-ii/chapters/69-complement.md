@@ -87,7 +87,7 @@ Every allowed h has an allowed partner k. Take the inverse transpose separately 
 
 Choose an integer basis of the whole lattice in the perpendicular space. Make its q rows into a tensor T⊥ with the original other switches. Its list of minors is star z up to sign. There is no new index to pay.
 
-As h runs through the allowed moves, so does its partner. [Page 1326 (Chapter 69)](69-complement.md) gives us the same infimum m on the two sides. Apply the last player’s calculation twice.
+As h runs through the allowed moves, so does its partner. [Page 1336 (Chapter 69)](69-complement.md) gives us the same infimum m on the two sides. Apply the last player’s calculation twice.
 
 > cap(T) = r(δm)^(2/r),      cap(T⊥) = q m^(2/q).
 
@@ -101,7 +101,7 @@ A change of orientation of the complementary basis makes no difference. A reflec
 
 ## Open the seven boards
 
-For our stack r = 7, q = 1 and δ = 1. The single cube on [page 1322 (Chapter 69)](69-complement.md) supplies the right side of the identity. We obtain
+For our stack r = 7, q = 1 and δ = 1. The single cube on [page 1332 (Chapter 69)](69-complement.md) supplies the right side of the identity. We obtain
 
 > cap(T) = 7 · 2^(1/7).
 
@@ -126,7 +126,7 @@ Two rows are (3,0) and (1,2). Find explicit determinant-one moves bringing their
 
 ### 2    The seven-board stretch
 
-Find the seven diagonal factors for the first stack on [page 1328 (Chapter 69)](69-complement.md). Multiply them. Repeat after the seventh board is tripled.
+Find the seven diagonal factors for the first stack on [page 1338 (Chapter 69)](69-complement.md). Multiply them. Repeat after the seventh board is tripled.
 
 ### 3    Recover Chapter 36
 
@@ -146,7 +146,7 @@ Exchange a full row tensor with its primitive complement and then exchange again
 
 Four rows in the space of two by three boards are the coordinate units outside the positions (1,1) and (2,1). Find the complementary tensor. Which unused settings let you determine the capacity of the four-row tensor?
 
-### 7    Unsolved    /    Change the diagonal
+### 7    No solution printed    /    Change the diagonal
 
 In the seven-board construction replace the seventh row by scores a and −b on the opposite corners, with a and b positive integers. Determine the primitive normal, index and exact capacity.
 
@@ -190,12 +190,12 @@ The number of missing rows was two. We could no longer put the entire answer on 
 
 ## What did the length conceal?
 
-Write down the missing cube of [page 1322 (Chapter 69)](69-complement.md) again. Move the second lamp to a neighbor of the first. The new cube still has squared length two. But one switch stays fixed, so we can squeeze this cube to zero.
+Write down the missing cube of [page 1332 (Chapter 69)](69-complement.md) again. Move the second lamp to a neighbor of the first. The new cube still has squared length two. But one switch stays fixed, so we can squeeze this cube to zero.
 
 Knowing the height of the missing line gave the starting price. To obtain the best price we needed to know where the eight coordinates of that line went when we folded them back into a cube.
 
-### Notes and sources
+### Notes and sources    /    Project argument, unrefereed
 
-The complementary-space exchange is commonly called castling in invariant theory. The calculation on pages 1323–1327 proves the quantitative relation for the squared Euclidean convention used here. It uses the complementary minors of Chapter 8 and the volume operations of Chapter 24. The infimum in Chapter 36 is over independent slot changes.
+The complementary-space exchange is commonly called castling in invariant theory. The calculation on pages 1333–1337 proves the quantitative relation for the squared Euclidean convention used here. It uses the complementary minors of Chapter 8 and the volume operations of Chapter 24. The infimum in Chapter 36 is over independent slot changes.
 
 Could we recover the missing information by measuring every cut before folding the list back up?

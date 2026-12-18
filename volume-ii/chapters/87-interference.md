@@ -12,6 +12,8 @@ One precaution will save us trouble. We shall count all positions assigned to a 
 
 ## A subtraction we can measure
 
+### Result 87.1    Derived here
+
 Call the readings in one drawer x₁ through x_m. Let s be their sum and let u = s/m. Replace every reading by u. The sum survives. How much has the squared length fallen?
 
 Write x_j = u + (x_j − u). The last quantities add to zero, so all the mixed terms disappear when we square and add.
@@ -21,6 +23,8 @@ Write x_j = u + (x_j − u). The last quantities add to zero, so all the mixed t
 The first term belongs to a constant row. The second belongs to a row perpendicular to it. Multiply through by m. The difference between the ceiling m times the original bill and the reported square s² is itself a sum of squares.
 
 For complex readings take squared magnitudes throughout. The cross term is twice the real part of the product of one reading with the conjugate of the other. Its sum still vanishes.
+
+![A common reading stands perpendicular to the silent part.](figures/orth87.svg)
 
 ## Ask every pair
 
@@ -33,6 +37,25 @@ Expand the squared difference of every unordered pair. Each original square occu
 > sum over i < j of (x_i − x_j)² = m sum x_j² − s².
 
 The pairwise differences that allowed the visitors to check one another now measure the loss from perfect agreement. A drawer can be silent while its occupants have a great deal to say about one another.
+
+## The sound of a silent drawer
+
+Three slips carry 1, 2 and 6. Remove the common reading three from each. The drawer, which just announced nine, now announces zero.
+
+How much did we have to spend to silence it? Try spending everything on the loudest slip instead.
+
+![Two changes silence the same drawer at different squared costs.](figures/trial1538.svg)
+
+| Change | New slips | Sum | Cost |
+| --- | --- | --- | --- |
+| −3, −3, −3 | −2, −1, 3 | 0 | 27 |
+| 0, 0, −9 | 1, 2, −3 | 0 | 81 |
+
+Look at the changes themselves. The second is the first plus (3,3,−6). This extra arrow has sum zero, so it stands at right angles to the first change. Its square is 54. We have found the excess 81 − 27 without looking at the slips again.
+
+Draw the plane of all silent lists. Its perpendicular is the line through (1,1,1). The shortest repair had to follow that line. Now give the drawer its voice back. The projection on that line has length 9/√3. Why did the clerk announce nine?
+
+The clerk used a ruler of length √3. When we merge coordinates we must account for the ruler as well as for the part of the arrow that disappeared.
 
 ## One ceiling for all the drawers
 
@@ -72,11 +95,11 @@ For drawers of sizes 2, 4, 4, find all real lists attaining the common ceiling. 
 
 Only the sum s in each nonempty drawer is known. Find the least possible original squared length. Can there be two minimizers?
 
-### 7    Opposite requests
+### 7    No solution printed    /    Opposite requests
 
 Can a board with positive squared length both attain the ceiling for one filing and give zero for a different filing? Try a two by two board filed by rows and by columns.
 
-### 8    A product constraint
+### 8    Investigation    /    A product constraint
 
 On an r by r board file by the sum of the indices, starting at zero. Which drawer is largest? Can a nonzero product board live entirely in that drawer and be constant there for r greater than one?
 
@@ -120,7 +143,7 @@ Let a drawer send its sum divided by the square root of its size. The squares of
 
 Ordinary multiplication insists on the unscaled sum. It gives a louder voice to a larger drawer. To predict the strength of that voice we also need to know how closely the slips agree.
 
-### Notes and sources
+### Notes and sources    /    Classical
 
 This is orthogonal projection onto the span of disjoint normalized indicator vectors. The gap identity is the pairwise form of the variance calculation in Part VII. Each statement here concerns finite nonempty drawers.
 

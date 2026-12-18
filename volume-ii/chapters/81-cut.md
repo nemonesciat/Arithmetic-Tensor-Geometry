@@ -67,7 +67,7 @@ This holds both for approximation by a board of rank at most k and for retaining
 
 The two budgets have the same error curve here. A general rank-k board still needs a description of its directions. The formula prices the number of terms. It assigns no storage cost to their numerical data.
 
-For the identity square the squared stretches are one and one. The first reading on [page 1467 (Chapter 81)](81-cut.md) was already optimal.
+For the identity square the squared stretches are one and one. The first reading on [page 1483 (Chapter 81)](81-cut.md) was already optimal.
 
 ## What the cut remembers after repetition
 
@@ -79,9 +79,29 @@ Pair the singular arrows of two copies. Their inner products multiply, so they g
 
 > lim (log r_n)/n = H(w).
 
-For the diagonal board with scores √3 and one, the counts on [page 1447 (Chapter 79)](79-dimension.md) now have a second meaning. They are optimal ranks even when each observer may mix the addresses of a hundred visits.
+For the diagonal board with scores √3 and one, the counts on [page 1461 (Chapter 79)](79-dimension.md) now have a second meaning. They are optimal ranks even when each observer may mix the addresses of a hundred visits.
 
 If a side contains several switches, we have granted its owner the right to mix them. We shall take that privilege back in Chapter 84.
+
+## Tilt the shelf by one triangle
+
+Keep one direction of the board with diagonal entries three and four. Take a unit arrow (3/5,4/5) for the line we shall keep. Project the columns onto it. The first column has projection length 9/5 and the second 16/5.
+
+One might add the two lengths and announce five. Where have we heard that number before?
+
+![Squared lengths count the two projected columns separately.](figures/trial1472.svg)
+
+| Line | First square | Second square | Total |
+| --- | --- | --- | --- |
+| Horizontal | 9 | 0 | 9 |
+| Tilted | 3.24 | 10.24 | 13.48 |
+| Vertical | 0 | 16 | 16 |
+
+The entire board had length five. If the tilted shelf really kept five we could reproduce a rank-two board with one direction.
+
+The projections are parallel in the output room but occupy different columns in the board. Their squared contributions add. The loss is 25 − 13.48 = 11.52. For a unit arrow (u,v) the retained square is 9u² + 16v² = 16 − 7u². Every tilt away from vertical costs something.
+
+We have asked what can be kept on a line. What if we stand each column on a unit leg of its own and keep the entire sloping figure?
 
 ## Workshop    /    A share of the board
 
@@ -111,7 +131,7 @@ If the largest squared singular share is w, prove a finite lower bound for the r
 
 For the wide cut of Chapter 70 the squared stretches are 4,1,1. Find the rank rate and identify a familiar distribution. Can this rate tell the stacks apart?
 
-### 7    Unsolved    /    No gain by turning
+### 7    No solution printed    /    No gain by turning
 
 Prove that among all orthogonal basis pairs, the entropy of the squared entry shares is least on a singular diagonal. Use the ordering of all partial sums from Result 81.1 or apply it to many copies.
 
@@ -155,10 +175,10 @@ Both stacks have this rate. One has positive capacity while the other can disapp
 
 The diagonal board with scores √3 and one has returned a rate that the two observers cannot lower by turning their respective papers. Yet a single observer holding the unfolded arrow could make the rate zero.
 
-The same object now has two compression laws. We can point to the exact step at which they part company. The first row on [page 1467 (Chapter 81)](81-cut.md) had to be a product.
+The same object now has two compression laws. We can point to the exact step at which they part company. The first row on [page 1483 (Chapter 81)](81-cut.md) had to be a product.
 
-### Notes and sources
+### Notes and sources    /    Classical
 
-Result 81.1 is the Frobenius norm case of the Eckart–Young theorem. The proof uses the real spectral theorem for a symmetric matrix. The repeated-copy conclusion uses the elementary typical-set estimate on [page 1439 (Chapter 78)](78-almost.md). No theorem about approximation by three-way tensor rank has been used.
+Result 81.1 is the Frobenius norm case of the Eckart–Young theorem. The proof uses the real spectral theorem for a symmetric matrix. The repeated-copy conclusion uses the elementary typical-set estimate on [page 1452 (Chapter 78)](78-almost.md). No theorem about approximation by three-way tensor rank has been used.
 
-The observers made no errors when they turned the paper back. How much does it matter if we replace a turn by a squeeze?
+Before putting down the board, stand a unit leg at right angles to each of its columns. Can we still read the singular values in the new figure?

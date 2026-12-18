@@ -24,6 +24,8 @@ Pay for the pairs in order of their distance h = k − j. A pair ten places apar
 
 ## A bill for each distance
 
+### Result 93.1    Derived here
+
 At distance h the sum of products of magnitudes is at most S. Indeed, twice each product is at most the sum of its two squares. A score occurs at most twice for one distance, once at each end.
 
 Let H_j be the sum of reciprocals through j, with H₀ = 0. Write V for the observed mean of |B|² from zero to T. Adding the allowances gives
@@ -33,6 +35,27 @@ Let H_j be the sum of reciprocals through j, with H₀ = 0. Write V for the obse
 The bound remains true if we begin at another time. That merely turns each score before we begin, preserving its magnitude.
 
 We have paid for every possible disagreement as if it acted against us. The estimate is sufficient. It makes no claim to tell the earliest safe moment for a particular song.
+
+![For two equal unit lamps the second mean approaches two in waves.](figures/wait93.svg)
+
+## How many turns count as a long wait?
+
+Let two unit lamps differ in angular speed by δ > 0. The square of their sum in magnitude is 2 + 2 cos(δt) when they start together. Its mean from zero to T is
+
+> 2 + 2 sin(δT)/(δT).
+
+Take δ = log(101/100). The close pair on our first page takes about 631 time units for one extra turn. Suppose the observer has only a hundred.
+
+![The observed mean oscillates around two as the slower beat unfolds.](figures/trial1593.svg)
+
+| T | 10 | 100 | 300 | 600 |
+| --- | --- | --- | --- | --- |
+| δT | 0.100 | 0.995 | 2.985 | 5.970 |
+| Mean | 3.997 | 3.686 | 2.104 | 1.897 |
+
+At three hundred the answer looks remarkably good. Stop instead when δT = 3π/2 and the mean has fallen to 2 − 4/(3π). A near hit at one stopping time gave us no promise about the next one.
+
+For a guarantee within one tenth at every later time it suffices that δT ≥ 20. We bought this certainty by throwing away the phase and keeping the bound one on the sine. Now imagine paying for every pair of drawers this way. The harmonic sum measures the expense of that decision.
 
 ## Let the shelf grow
 
@@ -82,11 +105,11 @@ Write out the scores after the clock starts at u. Why does the argument for the 
 
 With all scores one take T = N^(3/2). Prove the observed fourth mean divided by the long mean still tends to infinity.
 
-### 7    An unpaid logarithm
+### 7    No solution printed    /    An unpaid logarithm
 
 Locate the step where our upper bound paid for the harmonic sum. Try to keep the signs of the unequal terms in that step.
 
-### 8    A window away from zero
+### 8    Investigation    /    A window away from zero
 
 For t between N and 2N, which of the two estimates in this chapter applies without change? What information would be needed for a new lower bound?
 
@@ -128,7 +151,7 @@ For 8. A time shift preserves the upper bound. A lower bound from a short interv
 
 First let time grow and then enlarge the shelf. Or take a single journey on which both grow. On one journey we proved agreement and on another we proved disagreement. Neither was a numerical accident.
 
-### Notes and sources
+### Notes and sources    /    Derived here
 
 The elementary bound uses the triangle inequality on the integrated cross terms. It loses information about their phases. We need only its stated sufficient range. All logarithms of addresses come from ordinary positive real numbers.
 

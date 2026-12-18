@@ -96,7 +96,7 @@ Write F(x) for the monic polynomial of all the addresses. At an interior root t 
 
 > F(x) = (x − t)G(x).
 
-At t the first derivative gives G(t). The second gives 2G′(t). Differentiating the product for G and dividing by its value at t gives precisely the reciprocal sum on page 1213.
+At t the first derivative gives G(t). The second gives 2G′(t). Differentiating the product for G and dividing by its value at t gives precisely the reciprocal sum on page 1222.
 
 ![The two interior roots of a fourth degree polynomial are also the zeros of its second derivative at equilibrium.](figures/listen61.svg)
 
@@ -130,7 +130,7 @@ Use the reciprocal pushes to seat three visitors on the interval from two to eig
 
 ### 2    A fair comparison
 
-For the two arrangements on page 1208 find the percentage gain on moving from equal spacing to the half positions. Compare the half positions with the optimum by squaring the volumes.
+For the two arrangements on page 1217 find the percentage gain on moving from equal spacing to the half positions. Compare the half positions with the optimum by squaring the volumes.
 
 ### 3    A tilted pair
 
@@ -140,18 +140,17 @@ Start with middle visitors at −1/4 and 3/4. Keep their distance fixed. By what
 
 Put q = s². Apart from a constant, V² is q(1 − q)⁴. Divide one unit into five pieces, the first of size q and the others equal. Use the arithmetic and geometric means to locate the winner.
 
-
 ## Workshop    /    The listening polynomial
 
 ### 5    A coefficient that knows the room
 
-For n at least three write the first terms of F as x^n + ax^(n−1) + bx^(n−2). Compare coefficients in the equation on page 1214. Find the sum of the squares of the winning addresses.
+For n at least three write the first terms of F as x^n + ax^(n−1) + bx^(n−2). Compare coefficients in the equation on page 1223. Find the sum of the squares of the winning addresses.
 
 ### 6    Remove a wall
 
 Give the four visitors the entire real line. Can the reciprocal equations hold for all four? Can the sum of all four signed pushes vanish even so?
 
-### 7    One fixed visitor    /    Unsolved
+### 7    No solution printed    /    One fixed visitor
 
 Pin one of four visitors at zero, keeping the walls at −1 and 1. Find all arrangements of greatest volume. How does the reflection argument change?
 
@@ -185,7 +184,7 @@ The coefficient equation for a reads (n − 1)(n − 2)a = n(n − 1)a, forcing 
 
 > (n − 2)(n − 3)b − n(n − 1) = n(n − 1)b.
 
-Hence b = −n(n − 1)/(4n − 6). The sum of the roots vanishes. As on [page 1198 (Chapter 60)](60-square.md) the sum of their squares is −2b, or n(n − 1)/(2n − 3).
+Hence b = −n(n − 1)/(4n − 6). The sum of the roots vanishes. As on [page 1207 (Chapter 60)](60-square.md) the sum of their squares is −2b, or n(n − 1)/(2n − 3).
 
 ### 6    Remove a wall
 
@@ -197,8 +196,8 @@ The end visitors could never have balanced their own accounts. They sit against 
 
 The inner visitors, on the other hand, settled their bills down to the last reciprocal. We found their positions without specifying a single score to be sent.
 
-### Notes and sources
+### Notes and sources    /    Classical
 
-Maximizers of the product of pair distances on a compact set are called Fekete points for the ordinary unweighted problem. Pages 1208–1213 give the interval argument used here. The equation on page 1214 also connects this question with Legendre polynomials. We have needed no facts about those polynomials.
+Maximizers of the product of pair distances on a compact set are called Fekete points for the ordinary unweighted problem. Pages 1217–1222 give the interval argument used here. The equation on page 1223 also connects this question with Legendre polynomials. We have needed no facts about those polynomials.
 
 One draft of our instructions to the visitors has been missing. How accurately must they report? Give each a pencil that can miss by one unit.

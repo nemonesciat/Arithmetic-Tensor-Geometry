@@ -146,8 +146,7 @@ How many extra digits at five are necessary and sufficient for recovering all co
 
 ### 4    A hidden message
 
-Use the second arrangement of page 1241. Request all scores modulo eight. Construct a nonzero message modulo eight that is invisible modulo thirty-two. Check the first precision at which your message becomes visible.
-
+Use the second arrangement of page 1250. Request all scores modulo eight. Construct a nonzero message modulo eight that is invisible modulo thirty-two. Check the first precision at which your message becomes visible.
 
 ## Workshop    /    The worst visitor
 
@@ -159,7 +158,7 @@ Divide n by m with quotient q and remainder r. Find the smallest possible number
 
 Prove that any arrangement minimizing the determinant loss at p must minimize the largest individual loss. Find four addresses showing the converse fails, or show why four do not suffice at two.
 
-### 7    No consecutive seats    /    Unsolved
+### 7    No solution printed    /    No consecutive seats
 
 Find five nonconsecutive integers that minimize the determinant loss at two and three together. How many different residue restrictions must you impose?
 
@@ -193,7 +192,7 @@ Give all m boxes q visitors and add one to each of r boxes. The bill is mq(q −
 
 ### 6    The other implication
 
-Every floor has a lower bound attained simultaneously by consecutive integers. A tie in the sum forces a tie on each floor. No visitor can exceed the ceiling bound of page 1240.
+Every floor has a lower bound attained simultaneously by consecutive integers. A tie in the sum forces a tie on each floor. No visitor can exceed the ceiling bound of page 1249.
 
 At two with four visitors the best worst bill is one. No box at two may hold three and no pair may agree at four. This forces the minimum total. Try five visitors instead. The list 0, 2, 4, 1, 9 has worst bill three. Its odd pair spends three digits together, two more than necessary.
 
@@ -205,8 +204,8 @@ What made this possible? A list that fills every box as evenly as it can also gi
 
 At a prime dividing the factorial we have just proposed an illegal division. Yet evaluate this divided lamp at any nonnegative integer and the answer is a whole number. It counts subsets.
 
-### Notes and sources
+### Notes and sources    /    Classical
 
-The floor count on page 1240 is Legendre’s formula for the valuation of a factorial. The proof here counts pairs and companions separately. The coefficient guarantee assumes integer inputs, distinct integer addresses and exact reports reduced to a common precision.
+The floor count on page 1249 is Legendre’s formula for the valuation of a factorial. The proof here counts pairs and companions separately. The coefficient guarantee assumes integer inputs, distinct integer addresses and exact reports reduced to a common precision.
 
 Where can we keep the division when the two addresses themselves become equal?

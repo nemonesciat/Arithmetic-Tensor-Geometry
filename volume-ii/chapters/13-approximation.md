@@ -2,7 +2,7 @@
 
 ## The lamp that stays dark
 
-Set t = 1/100 in the device on page 272. Leave all three switches off. The lamp stays dark, just as it should. Now disconnect the second component.
+Set t = 1/100 in the device on page 273. Leave all three switches off. The lamp stays dark, just as it should. Now disconnect the second component.
 
 The score jumps to 100.
 
@@ -54,7 +54,7 @@ The choice can be made after someone names the tolerance. That is the force of �
 
 Imagine a contest. Each entrant may submit a sum of at most two pure tensors. The smallest Euclidean distance to W wins.
 
-Take any entry and call its distance d. Page 265 rules out d = 0, even with real coefficients. Page 275 gives a new entry at distance less than d/2. Every entrant can be beaten.
+Take any entry and call its distance d. Page 266 rules out d = 0, even with real coefficients. Page 276 gives a new entry at distance less than d/2. Every entrant can be beaten.
 
 ![Distances along the positive ray accumulate at an open endpoint. The dots show possible distances from a sequence of trials.](figures/race13.svg)
 
@@ -72,7 +72,7 @@ The real border rank of an array is the least number r for which arrays of real 
 
 We have proved that W has border rank at most two. Could one piece do the job?
 
-Keep the third switch off. The required board is the first slice on page 264. Its determinant is -1. The corresponding slice of every pure tensor has determinant zero.
+Keep the third switch off. The required board is the first slice on page 265. Its determinant is -1. The corresponding slice of every pure tensor has determinant zero.
 
 ![The determinant of the target board is minus one. A rank-one board has determinant zero.](figures/minor13.svg)
 
@@ -82,7 +82,7 @@ This proves both prices exactly.
 
 > border rank(W) = 2          rank(W) = 3.
 
-For the five lamps these prices coincide. The error threshold on page 267 rules out even approaching the diagonal pattern with four pieces.
+For the five lamps these prices coincide. The error threshold on page 268 rules out even approaching the diagonal pattern with four pieces.
 
 ## A tangent made of two points
 
@@ -92,7 +92,7 @@ Think of P(t) as a moving point in the space of eight readings. It stays among t
 
 The chord from P(0) to P(t), divided by t, gives Q(t). In the drawing its two coordinates are (1,t). As t shrinks to zero the direction settles to (1,0).
 
-The drawing shows only two coordinates. Page 275 controls all eight. By the definition of a derivative we have proved
+The drawing shows only two coordinates. Page 276 controls all eight. By the definition of a derivative we have proved
 
 > P'(0) = W.
 
@@ -132,11 +132,11 @@ For more coordinates bisect every interval. The number of boxes at one step may 
 
 Suppose a sequence of two-piece sums approaches W. Write the sums as U + V, with U and V varying along the sequence.
 
-Imagine that infinitely often both lengths are at most M. Keep just those trials. Normalize the pieces as on page 279 and place the two scales and all six unit lists side by side. Each trial gives one point in a box of fourteen real coordinates.
+Imagine that infinitely often both lengths are at most M. Keep just those trials. Normalize the pieces as on page 280 and place the two scales and all six unit lists side by side. Each trial gives one point in a box of fourteen real coordinates.
 
-By page 280 some subsequence of these points converges. Along it, each entry of each piece is a product of converging numbers. The limiting lists and scales therefore give two pure products, possibly zero, whose sum is W.
+By page 281 some subsequence of these points converges. Along it, each entry of each piece is a product of converging numbers. The limiting lists and scales therefore give two pure products, possibly zero, whose sum is W.
 
-Page 265 forbids this. For every fixed ceiling, only finitely many trials can keep both pieces beneath it.
+Page 266 forbids this. For every fixed ceiling, only finitely many trials can keep both pieces beneath it.
 
 ### Could one stay small?
 
@@ -168,7 +168,7 @@ The remaining error occupies one known address. That is enough structure to try 
 
 ## Use the error twice
 
-Take two perfectly ordinary steps, 1 and 2. Neither is small. Page 282 gives two exact equations.
+Take two perfectly ordinary steps, 1 and 2. Neither is small. Page 283 gives two exact equations.
 
 > C(1) = W + Z          C(2) = W + 4Z.
 
@@ -192,9 +192,9 @@ To keep the powers readable, name the error coefficient u and write
 
 > H(u) = W + u Z.
 
-When u is a nonzero rational square, say u = t², we can build H(u) with two rational pieces using page 282. H(0) is the expensive answer we want. This distinction will matter.
+When u is a nonzero rational square, say u = t², we can build H(u) with two rational pieces using page 283. H(0) is the expensive answer we want. This distinction will matter.
 
-Play two rounds with the same u. As on page 262, group the first player's two settings together, then the second player's and the third player's. Write X * Y for this grouped product of two arrays.
+Play two rounds with the same u. As on page 263, group the first player's two settings together, then the second player's and the third player's. Write X * Y for this grouped product of two arrays.
 
 > H(u) * H(u) = W * W + u M + u² Z * Z,
 
@@ -230,7 +230,7 @@ Build a polynomial that is 1 at the first point and 0 at the other two. The zero
 
 ![A quadratic through the values one, zero and zero at 1,4,9 takes the value three halves at zero.](figures/lagrange13.svg)
 
-At zero its value is 36/24 = 15/10. We have just rediscovered the first weight on page 285.
+At zero its value is 36/24 = 15/10. We have just rediscovered the first weight on page 286.
 
 For each sample point s, form L(s,u) by multiplying (u - v)/(s - v) over all the other sample points v. There are n factors and no denominator vanishes. At s all factors are 1. At any other sample point one factor is zero.
 
@@ -270,7 +270,7 @@ The gain comes from sharing the parameter. Giving each round its own interpolati
 
 ## A floor for every power
 
-Can cleverer methods drive the price per round below two? Return to the two independent replies on page 264.
+Can cleverer methods drive the price per round below two? Return to the two independent replies on page 265.
 
 For the last two players use the setting pair (1,1) to request the first player's reply (0,1). Use (1,2) to request (1,0). Each question singles out one setting.
 
@@ -286,7 +286,7 @@ We have our lower bound.
 
 ## Three prices for one pattern
 
-Take n-th roots in the bounds on page 289.
+Take n-th roots in the bounds on page 290.
 
 > 2 ≤ r(n)^(1/n) ≤ 2 (n + 1)^(1/n).
 
@@ -308,7 +308,7 @@ Use the one-sided recipe Q(t) at t = 1/10. Find its largest individual error and
 
 ### 2    No escape by rescaling
 
-A pure tensor has lists (3,4), (0,2) and (1,0). Write it in the normalized form of page 279. Multiply the first list by 100 and the second by 1/100. What changes in the normalized description?
+A pure tensor has lists (3,4), (0,2) and (1,0). Write it in the normalized form of page 280. Multiply the first list by 100 and the second by 1/100. What changes in the normalized description?
 
 ### 3    A closed door
 
@@ -336,7 +336,7 @@ Compare the counts for six rounds played separately, in two blocks of three usin
 
 Take t = 1/2^m for positive integers m. In C(t) the only error is t². Find its ordinary and 2-adic absolute values. Now choose a rational sequence of nonzero steps for which that error tends to zero under both rulers. Hint. A denominator can be large and odd.
 
-## Solutions    /    1 through 4
+## Worked solutions    /    1 through 4
 
 ### 1    An error budget
 
@@ -352,9 +352,9 @@ Each diagonal entry has absolute value at most 1/4, so their product is at most 
 
 ### 4    The two stubborn readings
 
-The curve is (t,t³). Subtracting the values at opposite steps and dividing by 2t gives (1,t²). The cubic term changes sign, so subtraction doubles it. This is exactly the last error found on page 282.
+The curve is (t,t³). Subtracting the values at opposite steps and dividing by 2t gives (1,t²). The cubic term changes sign, so subtraction doubles it. This is exactly the last error found on page 283.
 
-## Solutions    /    5 through 8
+## Worked solutions    /    5 through 8
 
 ### 5    Choose different samples
 
@@ -362,7 +362,7 @@ The weights must add to 1 and must give 0 when multiplied by 4 and 9 respectivel
 
 ### 6    Recover a missing score
 
-Page 285 gives (15 x 6 - 6 x 33 + 158)/10 = 5. Add any nonzero multiple of (u - 1)(u - 4)(u - 9). The three readings stay fixed, but the new term contributes -36 times that multiple at zero.
+Page 286 gives (15 x 6 - 6 x 33 + 158)/10 = 5. Add any nonzero multiple of (u - 1)(u - 4)(u - 9). The three readings stay fixed, but the new term contributes -36 times that multiple at zero.
 
 ### 7    Six rounds
 
@@ -380,13 +380,13 @@ The last exercise shrinks the error at two places at once. For t = (2/3)^m the r
 
 ![The ordinary size is four ninths to the m, the 2-adic size is one fourth to the m and the 3-adic size is nine to the m.](figures/places13.svg)
 
-Every other prime gives size 1. Multiply the displayed sizes. We are back at the product formula on page 75.
+Every other prime gives size 1. Multiply the displayed sizes. We are back at the product formula on page 76.
 
 There are now two different costs to keep track of. Even in ordinary geometry the two pure components must become large as their sum approaches W. In arithmetic geometry the small rational error itself can acquire a large size elsewhere.
 
 The first conclusion is general for W. The second calculation uses one rational family. For a general array, different entries may carry the largest error at different places. How should we measure them together?
 
-### Further reading
+### Notes and sources    /    Classical
 
 [23] V. de Silva and L.-H. Lim, Tensor Rank and the Ill-Posedness of the Best Low-Rank Approximation Problem (2008), Propositions 4.6 and 4.9. The bounded-box argument treats the two-component case directly.
 

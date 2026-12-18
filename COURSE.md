@@ -158,14 +158,14 @@ For a full reading, follow the [ten parts](part-guides.md#volume-ii) and use the
 | Seven products | 27, correct one digit | 28–29, count equivalent recipes | 30, take a limit |
 | Invariants, first sequence | 32–33, test balance | 34–35, choose a squeeze | 36–38, certify a lower bound |
 | Invariants, continuation | 39–40, draw the nearest point | 41–42, construct the tests | 43–45, count copies and reduce |
-| Planar measurement | 31, pages 645–654 | 46, price a sum | 47, split the error |
+| Planar measurement | 31, pages 648–657 | 46, price a sum | 47, split the error |
 | Fast multiplication | 52–53, recover signed answers | 54, invert the transform | 55, compare two clocks |
 
 ### A closing experiment for the planar course
 
 Put a shared binary label at the vertices of a right triangle with legs three and four. Predict its reading before turning the projection line. Compare six times the natural logarithm of two with six in binary units. Slide one vertex onto the opposite edge. Which price changes? Which cut ranks change if the three sites remain distinct?
 
-Now keep the triangle fixed. Put the errors three and four at distinct addresses, then at one address with the same sign. Ask which term on page 978 changes. Require students to identify the theorem they borrowed and the calculation they supplied.
+Now keep the triangle fixed. Put the errors three and four at distinct addresses, then at one address with the same sign. Ask which term on page 987 changes. Require students to identify the theorem they borrowed and the calculation they supplied.
 
 ### Measurement and recovery
 
@@ -173,6 +173,6 @@ Use the [measurement guide](volume-ii/PART-VII.md) for Chapters 58–65. Continu
 
 ### The last two experiments
 
-Give one group the two primitive relations of Chapter 66. Have them predict the shorter list after a hundred copies at a fixed error allowance. Require a definition of length before accepting either answer. Compare pp. 1447 and 1518. For the stronger version let a second group determine a reading order before the first group chooses the entries.
+Give one group the two primitive relations of Chapter 66. Have them predict the shorter list after a hundred copies at a fixed error allowance. Require a definition of length before accepting either answer. Compare pp. 1461 and 1546. For the stronger version let a second group determine a reading order before the first group chooses the entries.
 
-Return to the frame of Volume I. Keep the lamp at six out of sight. Ask for its possible positions after measuring the fourth mean. Then offer a reference lamp and ask what changed. Use pp. 1636–1639 for assessment. The [review guide](AUDIT.md) separates conclusions available in these volumes from questions carried into Volume III.
+Return to the frame of Volume I. Keep the lamp at six out of sight. Ask for its possible positions after measuring the fourth mean. Then offer a reference lamp and ask what changed. Use pp. 1678–1681 for assessment. The [review guide](AUDIT.md) separates conclusions available in these volumes from questions carried into Volume III.

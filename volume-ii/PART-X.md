@@ -1,6 +1,6 @@
 # Part X · The arithmetic of interference
 
-[Read Part X](Part-X.pdf) · [Volume II](Volume-II.pdf) · Reader draft 0.97a · Chapters 86–97 · pp. 1526–1640
+[Read Part X](Part-X.pdf) · [Volume II](Volume-II.pdf) · Reader draft 0.98 · Chapters 86–97 · pp. 1555–1682
 
 Place four slips marked 00, 01, 10 and 11 on a desk. When the slips are filed under the sum of their digits, two different journeys end at the same address. Whether they reinforce or cancel depends on the readings. The last workshop uses that meeting to measure the diagonal of a hidden frame.
 
@@ -16,13 +16,14 @@ Place four slips marked 00, 01, 10 and 11 on a desk. When the slips are filed un
 
 | Result | Conditions | Where to check |
 | --- | --- | --- |
-| The fourth mean counts equal products | Finite shelf, then time tending to infinity | 1584–1585 |
-| A sufficient joint limit | Shelf through N with listening time N³ | 1593–1594 |
-| A counterexample to uniform agreement | Unit scores, interval beginning at zero, time N | 1595 |
-| The squared length of the divisor list | Real part greater than one half, time limit taken first for each finite shelf | 1612–1613 |
-| Norm of the evaluation functional | Square-summable coefficients, real part greater than one half | 1620 |
-| Fourth mean of the zeta function proved here | Real part greater than one, uniform approximation in time | 1623 |
-| The unit-area lattice mirror | Gaussian exchange from Volume I, Chapter 45 | 1634–1635 |
+| The leading coefficient of the square shelf is 12/π² | Positive integers up to N, counting ordered pairs of orders | 1615–1616 |
+| The fourth mean counts equal products | Finite shelf, then time tending to infinity | 1620–1621 |
+| A sufficient joint limit | Shelf through N with listening time N³ | 1630–1632 |
+| A counterexample to uniform agreement | Unit scores, interval beginning at zero, time N | 1633 |
+| The squared length of the divisor list | Real part greater than one half, time limit taken first for each finite shelf | 1651–1653 |
+| Norm of the evaluation functional | Square-summable coefficients, real part greater than one half | 1660 |
+| Fourth mean of the zeta function proved here | Real part greater than one, uniform approximation in time | 1664 |
+| The unit-area lattice mirror | Gaussian exchange from Volume I, Chapter 45 | 1676–1677 |
 
 ## Vocabulary
 
@@ -35,7 +36,7 @@ Place four slips marked 00, 01, 10 and 11 on a desk. When the slips are filed un
 
 ## Closing workshop
 
-On pp. 1636–1639 the first six problems have worked solutions. For the two investigations, try the hints before reading further.
+On pp. 1678–1681 the first six problems have worked solutions. For the two investigations, try the hints before reading further.
 
 **7.** Write the Gaussian sum as one plus the number of shortest arrows times exp(−πt), plus a remainder. After multiplying the remainder by exp(πt), every term tends to zero and the comparison series in the hint converges. The two scaled remainders therefore vanish. Multiplying the difference between the square and sheared sums by exp(πt) gives a limit of 4 − 2 = 2. The sums differ for all sufficiently large t despite obeying the same reciprocal law.
 

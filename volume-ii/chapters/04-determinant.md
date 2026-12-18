@@ -38,7 +38,7 @@ At every positive number of digits precisely half the lamps light. One restricti
 
 ## Which digit was lost?
 
-At three digits the settings (2,1) and (0,3) from page 63 give different readings. Their full outputs are (3,5) and (3,9), which reduce to (3,5) and (3,1) modulo 8. We have separated the pair.
+At three digits the settings (2,1) and (0,3) from page 64 give different readings. Their full outputs are (3,5) and (3,9), which reduce to (3,5) and (3,1) modulo 8. We have separated the pair.
 
 But a new ambiguity has appeared. To reach (3,1) modulo 8 we need y equal to 3 or 7. The two settings are now (0,3) and (4,7).
 
@@ -102,7 +102,7 @@ The same number stands between us and either input. Write D = ad − bc, the det
 
 ### An odd determinant
 
-If D is odd it has a reciprocal in Z₂ by page 51. The two equations give an inverse with integral coefficients. Substitution verifies the inverse for every output pair. By page 66 the matrix preserves all distances.
+If D is odd it has a reciprocal in Z₂ by page 52. The two equations give an inverse with integral coefficients. Substitution verifies the inverse for every output pair. By page 67 the matrix preserves all distances.
 
 For A we obtain D = 1 − 4 = −3. Its sign reverses orientation in the real plane. Its oddness lets us recover both inputs at every binary resolution.
 
@@ -124,7 +124,7 @@ An even determinant therefore supplies an input of norm 1 whose output has norm 
 
 For a two-by-two matrix over Z₂ the following tests are equivalent. The determinant is odd. The first board lights every lamp. On every finite board the map is a permutation, reaching each lamp exactly once. The map preserves every distance.
 
-The inverse on page 67 proves all the positive assertions at once. The collision proves all the failures.
+The inverse on page 68 proves all the positive assertions at once. The collision proves all the failures.
 
 ## The same determinant, different boards
 
@@ -158,7 +158,7 @@ Each operation has an integral inverse. Swap back, subtract the same multiple, o
 
 Give the inputs new names u = x + y and v = y. We can recover x = u − v. The outputs become (u,u + 2v). Replace the second output by the second minus the first.
 
-We are left with (u,2v). The checkerboard on page 63 becomes a board with every other row lit. Only the labels changed.
+We are left with (u,2v). The checkerboard on page 64 becomes a board with every other row lit. Only the labels changed.
 
 ## A diagonal hidden inside a matrix
 
@@ -180,7 +180,7 @@ This is the two-dimensional case of Smith normal form over Z₂. Since each chan
 
 A wire multiplied by 2^r shows r initial zeros if the display is wide enough. On a k-digit display the number of forced zeros is the smaller of k and r. Every remaining digit can be chosen freely.
 
-Apply this observation to both wires on page 71. The fraction of all lamps reached is
+Apply this observation to both wires on page 72. The fraction of all lamps reached is
 
 > 1 / 2^m      where m = min(k,r) + min(k,s)
 
@@ -196,7 +196,7 @@ Counting finite sets has given us an arithmetic analogue of area scaling. Every 
 
 ### A check
 
-If the determinant is 4 then r + s = 2. Two digits always suffice. For E on page 69 one already suffices.
+If the determinant is 4 then r + s = 2. Two digits always suffice. For E on page 70 one already suffices.
 
 ## A square in two geometries
 
@@ -204,7 +204,7 @@ Return to A. Its two columns are (1,2) and (2,1). Draw the parallelogram they sp
 
 ![The real image parallelogram has area three. The three reachable output pairs modulo three are zero zero, one two and two one.](figures/area4.svg)
 
-The real area is 3. On the board the second column is twice the first modulo 3. We reach just three of the nine lamps. The binary board on page 62 had no hint of this obstruction.
+The real area is 3. On the board the second column is twice the first modulo 3. We reach just three of the nine lamps. The binary board on page 63 had no hint of this obstruction.
 
 ### Does the fraction stay at a third?
 
@@ -214,9 +214,9 @@ On every board modulo 3^k with k positive the second wire has one forced ternary
 
 ## Every prime gets a board
 
-For a prime p use labels modulo p^k. Here k is positive. The first digit has p choices. Multiplication by p shifts each digit one place and inserts a zero. Multiplication by an integer coprime to p permutes all labels by the argument of page 43.
+For a prime p use labels modulo p^k. Here k is positive. The first digit has p choices. Multiplication by p shifts each digit one place and inserts a zero. Multiplication by an integer coprime to p permutes all labels by the argument of page 44.
 
-The proof on page 71 works here as well. To see this without constructing a new field, start with an ordinary integer matrix. During elimination allow fractions with denominators coprime to p. They have remainders at every level because their denominators are invertible there.
+The proof on page 72 works here as well. To see this without constructing a new field, start with an ordinary integer matrix. During elimination allow fractions with denominators coprime to p. They have remainders at every level because their denominators are invertible there.
 
 Choose the entry with the fewest factors of p, remove its unit factor and clear its row and column. Every operation and its inverse works on every board. The same count gives the eventual fraction |det M|ₚ.
 
@@ -256,7 +256,7 @@ The vertical unit vector becomes (N,1). Its ordinary length grows beyond any bou
 
 Now take the diagonal map (x,y) to (2x,y/2). Its determinant is again 1. Over Q₂ it takes a vector of norm 1, namely (0,1), to a vector of norm 2. It sends (1,0) to a vector of norm 1/2.
 
-The integral hypothesis on page 68 did real work. The second output may leave Z₂ altogether. A determinant of 1 alone does not make this map a permutation of the binary boards.
+The integral hypothesis on page 69 did real work. The second output may leave Z₂ altogether. A determinant of 1 alone does not make this map a permutation of the binary boards.
 
 ## Two copies of the same wire
 
@@ -278,7 +278,7 @@ Try predicting the delays for three copies before turning to the workshop. How o
 
 ### 1   A lamp that never lights
 
-Use B from page 62. Find every input modulo 16 giving output (7,3). Give a nearby output with no possible input. How many solutions does (7,3) have in pairs of 2-adic integers?
+Use B from page 63. Find every input modulo 16 giving output (7,3). Give a nearby output with no possible input. How many solutions does (7,3) have in pairs of 2-adic integers?
 
 ### 2   Which disagreement survives?
 
@@ -304,13 +304,13 @@ A diagonal map has multipliers 9/2 and 5/3. Compute its determinant and all its 
 
 ### 7   Three tensor factors
 
-For three copies of T on page 77 list the eight delays. Compute the fractions of reachable lamps at one, two and three binary digits. Check the final fraction against the ordinary determinant.
+For three copies of T on page 78 list the eight delays. Compute the fractions of reachable lamps at one, two and three binary digits. Check the final fraction against the ordinary determinant.
 
 ### 8   Does the product still equal one?
 
 Measure a pair of rational numbers by the maximum absolute value of its coordinates at every prime and also at the real place, meaning the ordinary ruler. Multiply those readings for (2,3), then for (10,15). Does the product formula fail? Explain why scaling both coordinates by any nonzero rational preserves this new product.
 
-## Solutions · the finite boards
+## Worked solutions    /    the finite boards
 
 ### 1   Two settings and one limit
 
@@ -328,7 +328,7 @@ The smallest valuation is 1. The determinant 32 has valuation 5, leaving delay 4
 
 The first step forces two zeros, so both delays are positive. The second forces only one more, so the smaller delay is 1. The third still forces one more, and the fourth adds none. The larger delay is 3.
 
-## Solutions · the product across places
+## Worked solutions    /    the product across places
 
 ### 5   Area ten
 
@@ -344,7 +344,7 @@ The delays in order from 000 to 111 are 0, 1, 1, 2, 1, 2, 2, 3. At one digit sev
 
 ### 8   A different invariant
 
-The real maximum for (2,3) is 3. Every prime maximum is 1. For (10,15) the real maximum is 15, and only the maximum at 5 differs from 1, giving 15 × 1/5 = 3. Multiplying a pair by q scales each maximum by the corresponding reading of q. Those factors multiply to 1 by page 75.
+The real maximum for (2,3) is 3. Every prime maximum is 1. For (10,15) the real maximum is 15, and only the maximum at 5 differs from 1, giving 15 × 1/5 = 3. Multiplying a pair by q scales each maximum by the corresponding reading of q. Those factors multiply to 1 by page 76.
 
 ## When the ruler measures a direction
 
@@ -358,8 +358,8 @@ Only the ordinary maximum remains. This is the multiplicative projective height 
 
 A line needs one vector to describe it. A plane needs two, and we can change the basis in many more ways. Which numbers built from two vectors all change by the same factor when we replace that basis?
 
-### Notes on Chapter 4
+### Notes and sources    /    Classical
 
 [5] Andrew V. Sutherland, MIT 18.785, Lecture 1 (2015), Theorem 1.9. The product formula uses the conventional normalization at each prime.
 
-[6] Smith normal form over the integers, University of Notre Dame. Compare the integer diagonal form with the local argument on page 71. The allowed changes of coordinates depend on the ring.
+[6] Smith normal form over the integers, University of Notre Dame. Compare the integer diagonal form with the local argument on page 72. The allowed changes of coordinates depend on the ring.

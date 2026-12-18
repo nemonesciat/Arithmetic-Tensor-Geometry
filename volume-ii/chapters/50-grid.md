@@ -2,7 +2,7 @@
 
 ## Ten units to spare
 
-Two columns of integers become dependent at three, five and seven. On [page 1003 (Chapter 48)](48-square.md) we gave them two hundred units of squared length and proved that they had to be dependent over the reals.
+Two columns of integers become dependent at three, five and seven. On [page 1012 (Chapter 48)](48-square.md) we gave them two hundred units of squared length and proved that they had to be dependent over the reals.
 
 Give them ten more units.
 
@@ -36,7 +36,7 @@ The area is 56 + 49. The squared lengths are 113 and 98. We have spent 211.
 
 Turn the first column a quarter turn to (7, 8). The second misses the tip by one unit. The square of that miss is exactly the extra unit on our bill.
 
-Can we find that board without having to guess the eight and the two sevens? Let us try running the calculation of Chapter 41, page 861, backwards.
+Can we find that board without having to guess the eight and the two sevens? Let us try running the calculation of Chapter 41, page 870, backwards.
 
 ## Keep both turns
 
@@ -55,6 +55,8 @@ Call the smaller bill r. Then the other bill is 4N + r. Both must be sums of two
 Here are two pictures of the same board. We have kept only a length from each. Could that possibly be enough to build a board back?
 
 ## Four letters for the two pictures
+
+### Result 50.1    Derived here
 
 Suppose we have found
 
@@ -146,7 +148,7 @@ One prime has separated two starting boards with the same real minimum.
 
 ## Two ways of losing a point
 
-On [page 1025 (Chapter 49)](49-foot.md) the best point on a line was halfway between two allowed steps. We knew how to pay for the rounding because we knew the direction of the line.
+On [page 1034 (Chapter 49)](49-foot.md) the best point on a line was halfway between two allowed steps. We knew how to pay for the rounding because we knew the direction of the line.
 
 Here we let both columns move. Rounding their entries independently can change the very area we wanted to keep.
 
@@ -164,7 +166,7 @@ Show that every integer square frame of area divisible by three has both side ve
 
 ### 2    Find the missing board
 
-Give the four entries obtained on page 1033 after the swap. Check both squared misses and the determinant.
+Give the four entries obtained on page 1042 after the swap. Check both squared misses and the determinant.
 
 ### 3    A gap of two
 
@@ -186,7 +188,7 @@ Fix the first column (2, 1) and require determinant seven. Describe all integer 
 
 ### 7    Did we need all the primes?
 
-Require only divisibility of the determinant by 105 and real independence. Explain why no larger multiple can improve the winner on page 1030.
+Require only divisibility of the determinant by 105 and real independence. Explain why no larger multiple can improve the winner on page 1039.
 
 ### 8    A stopping rule of your own
 
@@ -196,7 +198,7 @@ Design a search for all possible excesses up to a given bound B without looping 
 
 ### 1    A third of a side
 
-The sum of the two squares in the first column vanishes modulo three. Both entries vanish there by page 1029. The second column is a signed quarter turn of the first. For nine take three times the identity.
+The sum of the two squares in the first column vanishes modulo three. Both entries vanish there by page 1038. The second column is a signed quarter turn of the first. For nine take three times the identity.
 
 ### 2    Find the missing board
 
@@ -232,9 +234,9 @@ Mark every sum of two squares up to 4N + B. Each coordinate lies between zero an
 
 We did not have to reconstruct the original board. We needed some board that could have produced both pictures. That small freedom let us exchange two entries before undoing the mixers.
 
-### Notes and sources
+### Notes and sources    /    Derived here
 
-The real area bound is on [page 680 (Chapter 32)](32-polynomials.md). The elementary residue arguments in this chapter need no classification of sums of two squares. For the arithmetic retained by a particular board see Chapters 23 and 24. The two-miss criterion follows by the explicit inverse on pages 1032-1033.
+The real area bound is on [page 689 (Chapter 32)](32-polynomials.md). The elementary residue arguments in this chapter need no classification of sums of two squares. For the arithmetic retained by a particular board see Chapters 23 and 24. The two-miss criterion follows by the explicit inverse on pages 1041-1042.
 
 Now put a second board behind the first. Give the new switch its two settings. The determinant becomes a polynomial in two letters. Its discriminant was our old friend in Chapter 35.
 

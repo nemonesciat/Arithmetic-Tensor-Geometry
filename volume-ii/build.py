@@ -9,8 +9,10 @@ from measurement import sizes7, draw7
 from survival8 import sizes8,draw8
 from compression import sizes9,draw9
 from interference import sizes10,draw10
-sizesEnd={**sizes10,**sizes9,**sizes8,**sizes7,**prior_sizes,**new_sizes,**sizes52,**sizesTrip}
+from editorial import sizes_edit,draw_edit
+sizesEnd={**sizes_edit,**sizes10,**sizes9,**sizes8,**sizes7,**prior_sizes,**new_sizes,**sizes52,**sizesTrip}
 def drawEnd(name,*args):
+    if name in sizes_edit:return draw_edit(name,*args)
     if name in sizes10:return draw10(name,*args)
     if name in sizes9:return draw9(name,*args)
     if name in sizes8:return draw8(name,*args)
@@ -474,14 +476,9 @@ def start(n,k=cream):
     c.bookmarkPage('p'+str(n))
 def foot(n):
     chapter=max(t for t in titles if t<=n)
-    workshop=next(w for w in workshops if w>=chapter)
-    notes=next(a for a in note_pages if a>=chapter)
-    if interludes[15]<=n<336:notes=335
-    if interludes[34]<=n<=738:workshop,notes=736,738
-    if 1247<=n<=1250:workshop,notes=1242,1250
-    if 1318<=n<=1320:workshop,notes=1313,1320
-    extra=interludes[29]<=n<=621
-    for x,t,dest in [(54,'WHAT SURVIVES TRANSFORMATION?',1),(230,'Contents',contents_leaf(chapter)),(311,'Problems' if extra else 'Workshop',619 if extra else workshop),(398,'Solutions' if extra else 'Notes',620 if extra else notes)]:
+    workshop,notes=next((w,a) for first,w,a in reversed(navigation) if first<=n)
+    extra=interludes[29]<=n<=624
+    for x,t,dest in [(54,'WHAT SURVIVES TRANSFORMATION?',1),(230,'Contents',contents_leaf(chapter)),(311,'Problems' if extra else 'Exercises' if interludes[81]<=n<list(titles)[81] else 'Workshop',workshop),(398,'Solutions' if extra else 'Notes',notes)]:
         size=9 if x==54 else 10
         txt(x,FOOT,t,'H',size,gray if x==54 else teal)
         link(x-4,FOOT-17,width(t,'H',size)+8,32,dest)
@@ -504,17 +501,117 @@ for file in sorted((root/'chapters').glob('*.md')):
     else:
         titles[first]=title[2:].strip()
     parts.extend(pages)
-workshops=[21,38,57,78,100,130,156,179,201,225,247,268,291,311,326,346,369,384,400,417,435,453,473,491,511,535,557,578,603,640,661,682,704,721,752,773,793,813,834,854,874,895,916,939,953,969,985,1005,1023,1040,1059,1084,1100,1116,1132,1148,1164,1177,1190,1203,1216,1229,1242,1259,1272]+[1285, 1298, 1313, 1329, 1342, 1355, 1368, 1381, 1394, 1407]
-note_pages=[25,61,82,104,134,160,183,205,229,251,272,295,315,330,350,373,388,404,421,439,457,477,495,517,539,561,582,607,644,665,686,708,725,757,777,797,817,838,858,878,899,920,943,957,973,989,1009,1027,1044,1066,1088,1104,1120,1136,1152,1168,1181,1194,1207,1220,1233,1246,1263,1276]+[1289, 1302, 1317, 1333, 1346, 1359, 1372, 1385, 1398, 1411]
-workshops+=[1418, 1429, 1440, 1451, 1462, 1473, 1484, 1495, 1506, 1521]
-note_pages+=[1422, 1433, 1444, 1455, 1466, 1477, 1488, 1499, 1510, 1525]
-workshops+=[1531, 1540, 1549, 1558, 1567, 1577, 1586, 1596, 1605, 1614, 1624, 1636]
-note_pages+=[1535, 1544, 1553, 1562, 1571, 1581, 1590, 1600, 1609, 1618, 1628, 1640]
+navigation=[
+    (5, 21, 25),
+    (26, 38, 42),
+    (43, 58, 62),
+    (63, 79, 83),
+    (84, 101, 105),
+    (106, 131, 135),
+    (136, 157, 161),
+    (162, 180, 184),
+    (185, 202, 206),
+    (207, 226, 230),
+    (231, 248, 252),
+    (253, 269, 273),
+    (274, 292, 296),
+    (297, 312, 316),
+    (317, 327, 331),
+    (332, 327, 336),
+    (337, 347, 351),
+    (352, 370, 374),
+    (375, 385, 389),
+    (390, 401, 405),
+    (406, 418, 422),
+    (423, 436, 440),
+    (441, 454, 458),
+    (459, 474, 478),
+    (479, 492, 496),
+    (497, 512, 518),
+    (519, 536, 540),
+    (541, 558, 564),
+    (565, 581, 585),
+    (586, 606, 610),
+    (611, 622, 623),
+    (625, 643, 647),
+    (648, 670, 674),
+    (675, 691, 695),
+    (696, 713, 717),
+    (718, 730, 734),
+    (735, 745, 747),
+    (748, 761, 766),
+    (767, 782, 786),
+    (787, 802, 806),
+    (807, 822, 826),
+    (827, 843, 847),
+    (848, 863, 867),
+    (868, 883, 887),
+    (888, 904, 908),
+    (909, 925, 929),
+    (930, 948, 952),
+    (953, 962, 966),
+    (967, 978, 982),
+    (983, 994, 998),
+    (999, 1014, 1018),
+    (1019, 1032, 1036),
+    (1037, 1049, 1053),
+    (1054, 1068, 1075),
+    (1076, 1093, 1097),
+    (1098, 1109, 1113),
+    (1114, 1125, 1129),
+    (1130, 1141, 1145),
+    (1146, 1157, 1161),
+    (1162, 1173, 1177),
+    (1178, 1186, 1190),
+    (1191, 1199, 1203),
+    (1204, 1212, 1216),
+    (1217, 1225, 1229),
+    (1230, 1238, 1242),
+    (1243, 1251, 1255),
+    (1256, 1251, 1259),
+    (1260, 1268, 1272),
+    (1273, 1281, 1285),
+    (1286, 1294, 1299),
+    (1300, 1308, 1312),
+    (1313, 1323, 1327),
+    (1328, 1323, 1330),
+    (1331, 1339, 1343),
+    (1344, 1352, 1356),
+    (1357, 1365, 1369),
+    (1370, 1378, 1382),
+    (1383, 1391, 1395),
+    (1396, 1404, 1408),
+    (1409, 1417, 1422),
+    (1423, 1430, 1434),
+    (1435, 1441, 1446),
+    (1447, 1454, 1458),
+    (1459, 1466, 1470),
+    (1471, 1478, 1482),
+    (1483, 1490, 1494),
+    (1495, 1502, 1502),
+    (1503, 1510, 1514),
+    (1515, 1522, 1526),
+    (1527, 1534, 1538),
+    (1539, 1550, 1554),
+    (1555, 1561, 1565),
+    (1566, 1571, 1575),
+    (1576, 1581, 1585),
+    (1586, 1591, 1595),
+    (1596, 1601, 1605),
+    (1606, 1611, 1617),
+    (1618, 1623, 1627),
+    (1628, 1634, 1638),
+    (1639, 1644, 1648),
+    (1649, 1654, 1658),
+    (1659, 1665, 1669),
+    (1670, 1678, 1682),
+]
+workshops=[21, 38, 58, 79, 101, 131, 157, 180, 202, 226, 248, 269, 292, 312, 327, 347, 370, 385, 401, 418, 436, 454, 474, 492, 512, 536, 558, 581, 606, 643, 670, 691, 713, 730, 761, 782, 802, 822, 843, 863, 883, 904, 925, 948, 962, 978, 994, 1014, 1032, 1049, 1068, 1093, 1109, 1125, 1141, 1157, 1173, 1186, 1199, 1212, 1225, 1238, 1251, 1268, 1281, 1294, 1308, 1323, 1339, 1352, 1365, 1378, 1391, 1404, 1417, 1430, 1441, 1454, 1466, 1478, 1490, 1510, 1522, 1534, 1550, 1561, 1571, 1581, 1591, 1601, 1611, 1623, 1634, 1644, 1654, 1665, 1678]
 part_rows={list(titles)[i-1]:(tag,name) for i,tag,name in zip(part_ids,roman_ids,part_names)}
 def contents_leaf(n):
     return 2 if n<list(part_rows)[3] else 3 if n<list(part_rows)[7] else 4
 start(1,ink);c.addOutlineEntry('Volume II    /    The Arithmetic of Tensors','p1')
-txt(46,43,'VOLUME II      /      INDEPENDENT STUDY EDITION      /      DRAFT   0.97b','H',11,mint)
+txt(46,43,'VOLUME II      /      INDEPENDENT STUDY EDITION      /      DRAFT   0.98','H',11,mint)
 txt(43,103,'What Survives','B',43,cream)
 txt(43,155,'Transformation?','B',43,cream)
 txt(46,191,'The Arithmetic of Tensors','H',18,gold)
@@ -654,7 +751,7 @@ for n,part in enumerate(parts,5):
         txt(54,26,'CHAPTER '+str(chapter) if n in workshops else 'PART '+tag,'H',12,gold)
         txt(146,26,'Workshop' if n in workshops else part_name,'B',15,cream)
         if n in workshops:
-            caption=f'PROBLEMS    /    SOLUTIONS 1–6 ON PAGES {n+2}–{n+3}' if n>=1169 else f'PROBLEMS    /    WORKED SOLUTIONS ON PAGES {n+2}-{n+3}'
+            caption=f'PROBLEMS    /    SOLUTIONS 1–6 ON PAGES {n+2}–{n+3}' if n>=1178 else f'PROBLEMS    /    WORKED SOLUTIONS ON PAGES {n+2}-{n+3}'
             link(54,35,350,20,n+2)
         else:caption='INTERLUDE' if n in interludes.values() else banner
         txt(54,50,caption,'H',10,mint)

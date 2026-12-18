@@ -6,9 +6,9 @@ Take a nonzero integer N. Suppose we can prove that 105 divides it. Suppose geom
 
 ### Four appearances of the same argument
 
-In Chapter 31, on page 656, the product of the Smith factors divides every maximal minor. The prime losses are bounded by counting factors in that product. Row lengths bound the minor from above.
+In Chapter 31, on page 659, the product of the Smith factors divides every maximal minor. The prime losses are bounded by counting factors in that product. Row lengths bound the minor from above.
 
-In Chapter 37, on page 782, a surviving integer polynomial has absolute value at least one. An upper bound in terms of length then keeps the tensor away from zero. Chapter 44 gets the floor one for the capacity of an integer survivor in its binary setting. There the choice of the test and control of its size do real work.
+In Chapter 37, on page 791, a surviving integer polynomial has absolute value at least one. An upper bound in terms of length then keeps the tensor away from zero. Chapter 44 gets the floor one for the capacity of an integer survivor in its binary setting. There the choice of the test and control of its size do real work.
 
 In Chapters 48 and 51 the primes three, five and seven raise the floor from one to 105 for a nonzero determinant or discriminant. The square of an ordinary length meets the bill.
 
@@ -60,7 +60,7 @@ A two-input wire is a different matter. For two columns with three entries we mu
 
 The product argument used two quite specific gifts. The discriminant was an integral invariant and Chapter 35 knew the exact real infimum from it. Even Chapter 36 needed a different calculation for a different format. No corresponding formula for arbitrary formats follows here.
 
-### Notes and sources
+### Notes and sources    /    Classical
 
 The local size is a definition for this experiment. We used the real capacity formula, the elementary invariance of the pencil discriminant and the rational product formula. We constructed no local spectral functionals or probability laws. In particular this is no proof of Theorem A.1 from Chapter 31, even for a cube.
 

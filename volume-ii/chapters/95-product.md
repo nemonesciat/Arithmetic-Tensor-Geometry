@@ -26,7 +26,11 @@ Subtract once more to get 1 + 2q + 2q² + 2q³ + … . A third subtraction leave
 
 Why keep the longer fraction? Look at the exponent in q². We have already paid for exactly this factor at twice the old scale.
 
+![Slice a five by five square by differences to count the twenty-five choices.](figures/double95.svg)
+
 ## Assemble the strips
+
+### Result 95.1    Derived here
 
 Use all powers of a finite set of primes. Each local squared bill multiplies the others, since the divisor choices are independent across different primes. Include successive primes in increasing order.
 
@@ -38,9 +42,27 @@ To identify the left side, every finite shelf eventually lies among the allowed 
 
 We have an exact bill for the infinite product of the two lists. We still owe an explanation of which finite measurements converge to it.
 
+## Which four choices did we count twice?
+
+At one prime give four travelers nonnegative exponents with total k. Their number is the coefficient of q^k in the fourth power of the geometric series. Our two routes to the same exponent give only (k + 1)² choices.
+
+In the four-traveler list strike out every row in which the first two travelers both paid at least one. Subtract one from each of those two. We recognize exactly the old list at k − 2.
+
+![Deleting a translated copy gives the squares of the successive counts.](figures/trial1612.svg)
+
+| Total k | 0 | 1 | 2 | 3 | 4 | 5 |
+| --- | --- | --- | --- | --- | --- | --- |
+| Four choices | 1 | 4 | 10 | 20 | 35 | 56 |
+| Removed | 0 | 0 | 1 | 4 | 10 | 20 |
+| Left | 1 | 4 | 9 | 16 | 25 | 36 |
+
+Why a square? On the surviving list fix the difference j of the first two exponents. One must be zero, so this fixes both. The remaining pair has k − |j| + 1 choices. Start at j = −k and walk to k. The counts rise from one to k + 1 and fall again to one. Two triangular piles fit into a square.
+
+The numerator 1 − q² has acquired a job. It crosses out a whole translated copy of a list at each prime.
+
 ## Cut before or after?
 
-Cut both original lists at N. The new product has readings r_N(n)n^(−σ), using the restricted divisor count on [page 1573 (Chapter 91)](91-divisors.md). Its squared length is exactly the long fourth mean from Chapter 92 with the new scores.
+Cut both original lists at N. The new product has readings r_N(n)n^(−σ), using the restricted divisor count on [page 1607 (Chapter 91)](91-divisors.md). Its squared length is exactly the long fourth mean from Chapter 92 with the new scores.
 
 For each n through N, r_N(n) = τ(n). Elsewhere it lies between zero and τ(n). Thus the shortfall from the infinite bill is between zero and
 
@@ -78,11 +100,11 @@ Count ordered pairs of divisors of p^j by the larger of their two exponents. Rec
 
 First form the infinite convolution and keep only addresses through N. Compare term by term with first cutting the inputs at N. Which bill is larger? When is the inequality strict?
 
-### 7    Three strips
+### 7    No solution printed    /    Three strips
 
 At a single prime find the multiplicity at exponent j for three factors. Can you bound the corresponding squared bill by a product converging for every σ greater than one half?
 
-### 8    Approach the edge
+### 8    Investigation    /    Approach the edge
 
 As σ decreases toward one half, compare the growth of the fourth bill with the square of the second. Use an integral estimate for ζ(u) near one.
 
@@ -126,6 +148,6 @@ The numerator alone would count four unrestricted choices of prime exponents add
 
 For general j the choices number (j + 3)(j + 2)(j + 1)/6, by inserting three separators. Subtract the count at j − 2, taking negative indices as zero. The difference is (j + 1)². The denominator has a local job to do.
 
-### Notes and sources
+### Notes and sources    /    Classical
 
 This is the Dirichlet series for the square of the divisor function. The proof has used the Euler product only in its region of absolute convergence. Which of these computations gives a mean of the zeta function itself?

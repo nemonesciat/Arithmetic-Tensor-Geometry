@@ -11,7 +11,7 @@ The white and ochre cubes have discriminant −3. Divide the real minimum square
 | White | √3 | 1 | 1 | 1 | √3 |
 | Ochre | √3 | 4 | 1 | 1 | 4√3 |
 
-Away from two both displays on [page 1388 (Chapter 74)](74-pencils.md) are integral. Only at three can the discriminant permit any improvement. There it has valuation one. To move every entry inward a whole step we would need at least four.
+Away from two both displays on [page 1398 (Chapter 74)](74-pencils.md) are integral. Only at three can the discriminant permit any improvement. There it has valuation one. To move every entry inward a whole step we would need at least four.
 
 Equal prices at three do not mean equal orbits. Write f = x² + xy + y². In 4f = (2x + y)² + 3y² the nonzero terms have opposite valuation parity. For f to be a unit the first term must be a unit and the second divisible by three. Thus every unit value of f is 1 modulo 3. The ochre pencil 2f(x,y/2) has unit values 2 modulo 3. No invertible change of variables can equate these value sets.
 
@@ -28,7 +28,7 @@ The product formula for a rational number has never failed us. Which rational nu
 | G | Allow finite extensions | Compare with cube C at ∞ |
 | I | Invariant bound | Square root of size of Δ |
 
-Write Δ for the nonzero discriminant of a rational binary cube. Put C∞ = cap(T)/2. By Chapter 35 this is √|Δ|. By [page 1378 (Chapter 73)](73-field.md) the geometric price G_p is √|Δ|_p.
+Write Δ for the nonzero discriminant of a rational binary cube. Put C∞ = cap(T)/2. By Chapter 35 this is √|Δ|. By [page 1388 (Chapter 73)](73-field.md) the geometric price G_p is √|Δ|_p.
 
 > C∞ ∏ G_p = 1.
 
@@ -65,7 +65,7 @@ Put d equal to the sign of Δ times the product of p^r over the primes. Put a eq
 
 > C∞ ∏ C_p = √|d| N².
 
-Here N is a positive integer. Multiply the ratios on [page 1401 (Chapter 75)](75-conservation.md) and use the geometric product. This proves the formula even with denominators in the starting cube.
+Here N is a positive integer. Multiply the ratios on [page 1411 (Chapter 75)](75-conservation.md) and use the geometric product. This proves the formula even with denominators in the starting cube.
 
 The formula tells us something quite specific before we have solved any of the difficult local minimizations. Once the fourth powers are removed, all further disagreement comes in perfect squares. It does not calculate N from the discriminant. The two colors show why that would be impossible.
 
@@ -75,7 +75,7 @@ A product of one forces |d| = N = 1. If d is negative, then Δ = −a⁴. At two
 
 Divide all entries of that position by a. We now have an integral cube at two with discriminant −1. The discriminant of an integral pencil is zero or one modulo four. Minus one is three. This disposes of the negative sign.
 
-Conversely if Δ = a⁴, the discriminant splits at every prime and each valuation is divisible by four. [Page 1377 (Chapter 73)](73-field.md) gives j = r = 0 everywhere.
+Conversely if Δ = a⁴, the discriminant splits at every prime and each valuation is divisible by four. [Page 1387 (Chapter 73)](73-field.md) gives j = r = 0 everywhere.
 
 ### Result 75.2    Equality
 
@@ -104,7 +104,7 @@ Take natural logarithms of Result 75.1.
 
 > log(C∞ ∏ C_p) = ∑ (r/2) log p + 2 ∑ j log p.
 
-Return to the inequality of [page 1311 (Chapter 68)](68-entropy.md). There too we kept the excess at each desk. There the desk compared two distributions of shares. Here it counts missed steps.
+Return to the inequality of [page 1321 (Chapter 68)](68-entropy.md). There too we kept the excess at each desk. There the desk compared two distributions of shares. Here it counts missed steps.
 
 ![Two additive accounts. One measures a discrepancy between shares, the other the number and size of missed steps.](figures/charges75.svg)
 
@@ -134,7 +134,7 @@ For opposite lamps 1 and 1/5 find d,a,N and the product. Verify the calculation 
 
 ### 2    A forbidden sign
 
-Use the cube of [page 1393 (Chapter 74)](74-pencils.md) with c = 4. Find d and N. Locate the entire excess.
+Use the cube of [page 1403 (Chapter 74)](74-pencils.md) with c = 4. Find d and N. Locate the entire excess.
 
 ### 3    Common denominators
 
@@ -148,17 +148,17 @@ Double the white and ochre cubes. Recompute the entire product for each using th
 
 ### 5    The fourth visitor to the printer
 
-Take n = 4 on [page 1406 (Chapter 75)](75-conservation.md). Compute the width of one list in the chosen group, the total mass of the group and the ratio of the upper bound on the count to the true count.
+Take n = 4 on [page 1416 (Chapter 75)](75-conservation.md). Compute the width of one list in the chosen group, the total mass of the group and the ratio of the upper bound on the count to the true count.
 
 ### 6    Other proportions
 
-Let the smaller pile have rational share b between zero and one half. For n with nb integral prove the rate statement of [page 1406 (Chapter 75)](75-conservation.md) with this new share.
+Let the smaller pile have rational share b between zero and one half. For n with nb integral prove the rate statement of [page 1416 (Chapter 75)](75-conservation.md) with this new share.
 
-### 7    Unsolved    /    The invariant alone
+### 7    Worked return    /    The invariant alone
 
 For a homogeneous integral invariant F of degree d with F(T) nonzero and |F(X)| ≤ L ‖X‖^d over the reals, prove that real capacity times the product of the unnormalized squared local minima is at least L^(−2/d). State the group and integrality assumptions you need.
 
-### 8    Investigation    /    A new visitor
+### 8    Return in Chapter 77    /    A new visitor
 
 Return to the five measurements of Chapter 66. For n independent visits, group addresses with the same counts. Which groups carry the largest total squared length? What changes if a single address is measured with a different gain?
 
@@ -196,9 +196,29 @@ At h = nb − 1 this is greater than one. At h = nb it is less than one. The rat
 
 Divide these bounds by the common width. After taking logarithms and dividing by n the gap is log(n + 1)/n, which tends to zero along the allowed multiples. Both bounds give H.
 
+## One number no desk can change
+
+### Return to problem 7
+
+Let T have rational entries. At each completion let the special linear groups in the chosen slots act separately. Take a homogeneous polynomial F of degree d > 0 with integer coefficients, invariant under all these moves, with F(T) nonzero.
+
+Use the infimum of the squared length in each orbit, without any divisors. At infinity use Euclidean length and suppose |F(X)| ≤ L ‖X‖^d with L positive. Every point of our orbit must pay at least
+
+> (|F(T)|/L)^(2/d).
+
+At a prime use the maximum absolute entry. Each coefficient costs at most one. The strong triangle inequality bounds the whole polynomial by the largest term, hence by the dth power of that maximum. The squared bill here is at least
+
+> |F(T)|_p^(2/d).
+
+Outside finitely many primes T has integral entries and F(T) is a unit. The original board supplies an upper bound of one and the second display supplies the matching lower bound.
+
+Multiply. All readings of the same rational number cancel by the product formula. The product of the squared infima is at least L^(−2/d). No move had to attain an infimum.
+
+If the polynomial acquires a multiplier under a move, check that multiplier first. The proof needs it to be one on the allowed groups. This argument uses no existence assertion from Chapter 31.
+
 ## Where should the fifth visitor stand?
 
-Before the turn the fifth report was the average of two others. Afterwards it was indispensable. Take the two primitive relations on [page 1280 (Chapter 66)](66-fifth.md). Square the entries and divide by their sum. Ignore the empty positions.
+Before the turn the fifth report was the average of two others. Afterwards it was indispensable. Take the two primitive relations on [page 1289 (Chapter 66)](66-fifth.md). Square the entries and divide by their sum. Ignore the empty positions.
 
 > Before      (1/6, 1/6, 2/3)          After      (1/4, 1/4, 1/4, 1/4).
 
@@ -206,8 +226,10 @@ The height fell from √6 to two. The entropy rose from log 3 − (log 2)/3 to l
 
 Take n copies of the relation itself. The squared shares multiply. After the turn every one of the 4^n surviving addresses carries exactly the same share. Before the turn one address alone carries (2/3)^n. Even this largest share tends to zero.
 
-### Notes and sources
+### Notes and sources    /    Project argument, unrefereed
 
-The product for binary cubes with nonzero discriminant completes the comparison of [page 1249 (interlude after Chapter 63)](63b-places.md). The count on [page 1406 (Chapter 75)](75-conservation.md) is the two-letter case of the method of types.
+The local calculation and the invariant bound are project arguments, unrefereed.
+
+The product for binary cubes with nonzero discriminant completes the comparison of [page 1258 (interlude after Chapter 63)](63b-places.md). The count on [page 1416 (Chapter 75)](75-conservation.md) is the two-letter case of the method of types.
 
 If a tensor is repeated many times, can a small part of the long list of coordinates carry almost all the squared length? And whose choice of coordinates should we use?

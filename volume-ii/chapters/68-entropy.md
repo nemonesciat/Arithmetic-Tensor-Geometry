@@ -99,7 +99,7 @@ Give the allowance equally to all r labels. The excess becomes log r − H(p). G
 
 ## Back to the prime inspector
 
-Return to the positive Smith factors of an integer board of rank r. At p give pile i the size a_i = |s_i|_p. Their sum A appeared on [page 655 (Chapter 31)](31-measurements.md). Let u be the equal shares and q the shares of these local piles.
+Return to the positive Smith factors of an integer board of rank r. At p give pile i the size a_i = |s_i|_p. Their sum A appeared on [page 658 (Chapter 31)](31-measurements.md). Let u be the equal shares and q the shares of these local piles.
 
 The reading lost at this prime was D = log r − log A. The arithmetic mean is A/r. Its logarithm is therefore −D. The geometric mean has logarithm (log |δ|_p)/r.
 
@@ -112,7 +112,7 @@ The reading lost at this prime was D = log r − log A. The arithmetic mean is A
 | 1 | 1 | 2/3 |
 | 2 | 1/2 | 1/3 |
 
-The inequality of [page 656 (Chapter 31)](31-measurements.md) kept the first term on the right as an allowance for D. What it failed to spend is the relative entropy on the left. We can now account for every prime separately.
+The inequality of [page 659 (Chapter 31)](31-measurements.md) kept the first term on the right as an allowance for D. What it failed to spend is the relative entropy on the left. We can now account for every prime separately.
 
 ## The ordinary inspector
 
@@ -130,7 +130,7 @@ Our two inspectors have independently returned the same function. Are their answ
 
 ## Three pieces of change
 
-Write L = log(‖M‖/√r). For each prime p use the local loss D_p and the shares q(p) of [page 1309 (Chapter 68)](68-entropy.md). All but finitely many losses and local relative entropies vanish.
+Write L = log(‖M‖/√r). For each prime p use the local loss D_p and the shares q(p) of [page 1319 (Chapter 68)](68-entropy.md). All but finitely many losses and local relative entropies vanish.
 
 Add the local equations. The product formula turns the sum of the negative logarithms of |δ|_p into log δ. Add the ordinary equation as well. There is a gap between (log δ)/r and (log V)/r. Chapter 67 gave it a name.
 
@@ -186,9 +186,9 @@ Find all three terms of Result 68.1 for the single row (3,4). What does the tota
 
 ### 6    No change on the counter
 
-Characterize all integer boards of positive rank for which the account on [page 1311 (Chapter 68)](68-entropy.md) has zero on the left. Allow unused coordinate positions. You may use Chapter 67, problem 3.
+Characterize all integer boards of positive rank for which the account on [page 1321 (Chapter 68)](68-entropy.md) has zero on the left. Allow unused coordinate positions. You may use Chapter 67, problem 3.
 
-### 7    Unsolved    /    Turn up the prime ruler
+### 7    No solution printed    /    Turn up the prime ruler
 
 Replace each local size by its positive power λ. Recompute the shares and losses. Which terms on the right acquire a factor λ when the ordinary allowance becomes λL?
 
@@ -204,7 +204,7 @@ The means are 10/3 and two. The gap is log(5/3). Both means grow fivefold on the
 
 ### 2    Which way round?
 
-With equal demand we have half the logarithm of (2/3) · 2, giving half of log(4/3). With the other demand we have a quarter of the logarithm of (3/2)³ times 1/2. This gives log(27/16)/4, the excess paid by the uniform printer on the strip of [page 1307 (Chapter 68)](68-entropy.md).
+With equal demand we have half the logarithm of (2/3) · 2, giving half of log(4/3). With the other demand we have a quarter of the logarithm of (3/2)³ times 1/2. This gives log(27/16)/4, the excess paid by the uniform printer on the strip of [page 1317 (Chapter 68)](68-entropy.md).
 
 ### 3    The uniform printer
 
@@ -236,8 +236,8 @@ We counted each Smith step once. We counted each perpendicular direction once. T
 
 Go back to the printer. A desk matched to its own frequencies still pays H. The extra charge for using the wrong desk is K. It was the extra charge that had been sitting inside our inequalities.
 
-### Notes and sources
+### Notes and sources    /    Classical
 
-The entropy convention is Shannon’s with natural logarithms. Relative entropy is also called Kullback–Leibler divergence. We proved the finite positive case used here. The strip calculation measures logarithmic narrowing and asserts no exact whole-number code length. The arithmetic input was Chapter 31, pages 655–656.
+The entropy convention is Shannon’s with natural logarithms. Relative entropy is also called Kullback–Leibler divergence. We proved the finite positive case used here. The strip calculation measures logarithmic narrowing and asserts no exact whole-number code length. The arithmetic input was Chapter 31, pages 658–659.
 
 If K is a kind of cost of missing a target, can we drop a perpendicular and make two such costs add?

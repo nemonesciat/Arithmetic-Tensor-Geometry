@@ -27,7 +27,7 @@ The second sum can be brought to zero. The first is beyond our friend’s reach.
 
 ![Before the turn one heavy slip and either light slip retain five sixths. After the turn three slips retain three quarters.](figures/slips76.svg)
 
-Before the turn two open drawers suffice. One would hold at most four sixths. After the turn we need three. That shorter arrow of [page 1411 (Chapter 75)](75-conservation.md) has become more expensive to keep.
+Before the turn two open drawers suffice. One would hold at most four sixths. After the turn we need three. That shorter arrow of [page 1422 (Chapter 75)](75-conservation.md) has become more expensive to keep.
 
 ## Buy the largest first
 
@@ -91,9 +91,27 @@ drawers. Even our favorite drawer disappears into the crowd. At the other end we
 | 4 | 4 | 81 |
 | 8 | 20 | 6561 |
 
-We are a long way from an answer. Look again at the nine entries on [page 1415 (Chapter 76)](76-addresses.md). We had nine addresses to sort but only three different prices. What decided the price of a drawer?
+We are a long way from an answer. Look again at the nine entries on [page 1426 (Chapter 76)](76-addresses.md). We had nine addresses to sort but only three different prices. What decided the price of a drawer?
 
 Count its letters E. We can forget the order long enough to do the arithmetic.
+
+## Two envelopes for the same shelf
+
+Give a clerk both sets of slips from the beginning of the chapter. Seal them separately. Let the clerk choose three drawers before learning which envelope will arrive. Can we promise to lose at most a quarter either way?
+
+To protect the first list we need E. Without it we lose four of six. We need one of A and B too. Open the second envelope. Its four occupied positions have equal shares. To keep three quarters we must have chosen three of those four.
+
+![A third drawer cannot cover both lists at a quarter loss.](figures/trial1417.svg)
+
+| Drawers | Before, kept | After, kept |
+| --- | --- | --- |
+| A B E | 5 of 6 | 2 of 4 |
+| A B C | 2 of 6 | 3 of 4 |
+| A B C E | 6 of 6 | 3 of 4 |
+
+We are one place short. The first two rows each illustrate a failure. The argument above them rules out every arrangement of three. Four suffice.
+
+Give the clerk one extra bit in advance, indicating which envelope is coming. We can meet the same allowance with at most three drawers. Would sending that bit be worth the trouble for one letter? What if the same envelope supplies a thousand visits?
 
 ## Workshop    /    Keeping a check
 
@@ -123,7 +141,7 @@ For the turned relation repeated three times give the exact count at loss one qu
 
 For the old relation repeated four times, find the first two groups of equal largest squared scores. Do they carry three quarters? Finish the count.
 
-### 7    Unsolved    /    An exchange with a price
+### 7    No solution printed    /    An exchange with a price
 
 Suppose each address has its own positive integer storage cost. Find three addresses for which taking the largest share per unit price first fails at a fixed budget.
 
@@ -169,8 +187,8 @@ A tensor power of a known list can be specified by the list and a repetition cou
 
 If the receiver knows the old relation, writing “take four copies” is a perfectly good instruction. If the receiver must open actual drawers and read scores there, twenty-two drawers may be necessary. Both answers belong in our account.
 
-### Notes and sources
+### Notes and sources    /    Classical
 
-The original check equations are on [page 1280 (Chapter 66)](66-fifth.md). The optimality argument is the coordinate form of orthogonal projection followed by a finite exchange. Storage of addresses, precision of scores and the cost of reconstruction have yet to enter.
+The original check equations are on [page 1289 (Chapter 66)](66-fifth.md). The optimality argument is the coordinate form of orthogonal projection followed by a finite exchange. Storage of addresses, precision of scores and the cost of reconstruction have yet to enter.
 
 The heaviest drawer is easy to find. Is it anywhere near the drawers that carry most of the weight together?

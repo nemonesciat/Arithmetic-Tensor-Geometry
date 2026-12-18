@@ -16,17 +16,23 @@ Let A be a finite nonempty set of positive integers. Write r(n) for the number o
 
 > E(A) = sum over n of r(n)².
 
+The energy E(A) is the filed bill F of Chapter 87 for a board of ones. Its old bill E was N² for N choices in A.
+
 Each order in a drawer has exactly r(n) choices of partner. Thus E counts ordered quadruples (a,b,c,d) in A with ab = cd.
 
 In the first shop the counts in increasing order of area are 1, 2, 2, 3, 2, 2, 1, 2, 1. The squares give 32. In the second they are 1, 2, 3, 4, 3, 2, 1. The squares give 44.
 
 A customer choosing two independent orders uniformly finds an agreement with probability E(A)/256 in these shops. We can hear the difference between a row of integers and a row of powers.
 
+![The two shops distribute sixteen orders among nine and seven drawers.](figures/price90.svg)
+
 ## The room a product needs
+
+### Result 90.1    Derived here
 
 Let N count the choices in A and let M count the distinct products. Spread the N² orders among the M occupied drawers. If each drawer carried the mean, its reading would be N²/M.
 
-By the calculation on [page 1537 (Chapter 87)](87-interference.md),
+By the calculation on [page 1567 (Chapter 87)](87-interference.md),
 
 > E(A) = N⁴/M + sum of squared departures.
 
@@ -40,9 +46,28 @@ Divide ab = cd by bc. The two points (c,a) and (b,d) have equal slope from the o
 
 ![The lattice square of side four with three rays marked, including the ray through (2,1).](figures/rays90.svg)
 
-At slope one there are four points. Slopes 2 and 1/2 have two each. The remaining eight points are alone on their rays. The squares give 16 + 8 + 8 = 32.
+At slope one there are four points. Slopes 2 and 1/2 have two each. The remaining eight points are alone on their rays. The squares give 16 + (4 + 4) + 8 = 32.
 
 The first count sorted rectangles by area. The second sorted arrows by direction. Why should a greatest common divisor now enter the count?
+
+## Follow one agreement across the room
+
+We have two ways of counting 32. Find the particular agreement 2 times 4 equals 4 times 2 in each picture. At the counter it is one of four ordered choices of partners in drawer eight. On the floor it joins (4,2) to (4,2). It has become a point paired with itself.
+
+Try changing only the order of the second purchase.
+
+![The same drawer supplies agreements on three different rays.](figures/trial1566.svg)
+
+| First | Second | Points (c,a) and (b,d) | Slope |
+| --- | --- | --- | --- |
+| 2 × 4 | 4 × 2 | (4,2) (4,2) | ½ |
+| 2 × 4 | 2 × 4 | (2,2) (4,4) | 1 |
+| 4 × 2 | 4 × 2 | (4,4) (2,2) | 1 |
+| 4 × 2 | 2 × 4 | (2,4) (2,4) | 2 |
+
+A single drawer broke into three rays. We cannot match a drawer to a ray even though the two totals agree.
+
+To run the journey backwards write two points (x,y), (u,v) on one ray. Their equal slopes say yu = xv. Hand the clerk the two orders (y,u) and (x,v). We recovered all four labels in their original positions. This is why the change of picture loses no agreements.
 
 ## Workshop
 
@@ -72,11 +97,11 @@ Show that there are always at least 2N² − N agreements. Give a shop attaining
 
 Take the first N nonnegative powers of two. Count the energy and compare with the upper bound.
 
-### 7    A different equality
+### 7    No solution printed    /    A different equality
 
 For two distinct shops A and B count pairs ab with a from A and b from B. Express their energy as a sum of products of two slope counts.
 
-### 8    A collision entropy
+### 8    Investigation    /    A collision entropy
 
 Give drawer n probability r(n)/N². Express the negative base-two logarithm of the agreement probability using E(A). When does it equal the logarithm of the number of products?
 
@@ -118,7 +143,7 @@ For 8. Use the formula for the sum of squared departures from the mean. Equality
 
 Along the ray through (4,2) the first integer point is (2,1). Dividing by the greatest common divisor removes the common stretch. The room left for copies depends on the longer coordinate of this first point.
 
-### Notes and sources
+### Notes and sources    /    Classical
 
 Multiplicative energy here counts ordered quadruples and includes coincidences. The quantity in Problem 8 is Rényi entropy of order two. The slope calculation is a finite rearrangement and supplies a second proof of the count.
 

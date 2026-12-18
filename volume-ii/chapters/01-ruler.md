@@ -232,7 +232,7 @@ This breaks multiplication. The same trap catches every composite button m. Writ
 
 ### Give the button a prime
 
-For a prime p, two integers indivisible by p have a product indivisible by p. This is Euclid’s lemma. A proof appears in Volume I, page 856. Thus the counts add in a product. The common-factor proof for addition still works, as does the extension to fractions.
+For a prime p, two integers indivisible by p have a product indivisible by p. This is Euclid’s lemma. Indeed both residues have inverses, so their product has one too. Thus the counts add in a product. The common-factor proof for addition still works, as does the extension to fractions.
 
 For nonzero rational x let vₚ(x) count the factors of p upstairs minus those downstairs. Write k = vₚ(x). The usual p-adic absolute value is
 
@@ -350,7 +350,7 @@ What changes if equality is allowed? What if we keep the strict inequality and u
 
 Three points A, B and C satisfy d(A,B) = 1/4 and d(B,C) = 1/16 in our new distance. Determine d(A,C). Does an ordinary line permit the same answer with these two given distances?
 
-## Solutions • reading differences
+## Worked solutions    /    reading differences
 
 ### 1   A nested neighborhood
 
@@ -368,7 +368,7 @@ The readings of 12 and 40 are 1/4 and 1/8. The larger survives, so |12 + 40|₂ 
 
 Write 45/28 = (3² × 5)/(2² × 7). The four readings in order are 4, 1/9, 1/5 and 7. Their product is 28/45. Including the ordinary reading gives 1. For 11/2 the same four primes give product 2. The ordinary reading brings that to 11. The omitted prime 11 supplies a factor of 1/11.
 
-## Solutions • what the ruler permits
+## Worked solutions    /    what the ruler permits
 
 ### 5   Squaring a distance
 
@@ -396,7 +396,7 @@ Now imagine you receive three distance readings from a machine like ours. You ne
 
 Could three distinct points ever give three different distances? Could the two shorter sides agree while the longest stands alone? Put your finger on the longest side and try the detour through the opposite corner.
 
-### Further reading
+### Notes and sources    /    Classical
 
 [1] Jan-Hendrik Evertse, p-adic numbers (2011), section 1. Compare the absolute value axioms and the prime-based construction with pages 9–16.
 

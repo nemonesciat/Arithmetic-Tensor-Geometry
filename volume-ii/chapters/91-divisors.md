@@ -12,7 +12,9 @@ For n at most N we get the full divisor count. Beyond N the loss depends on wher
 
 ## Count the first points
 
-Write E_N for the energy of the shelf. Return to the rays in the square on [page 1566 (Chapter 90)](90-energy.md). A first point (u,v) has relatively prime positive coordinates. Put m = max(u,v). The number of points on this ray is the integer part of N/m. Write this as floor(N/m).
+### Result 91.1    Derived here
+
+Write E_N for the energy of the shelf. Return to the rays in the square on [page 1599 (Chapter 90)](90-energy.md). A first point (u,v) has relatively prime positive coordinates. Put m = max(u,v). The number of points on this ray is the integer part of N/m. Write this as floor(N/m).
 
 At m = 1 only (1,1) occurs. For m greater than one, let φ(m) count the integers from 1 through m relatively prime to m. Put m on the right edge or on the top edge. The two lists have no common corner since (m,m) has a common factor.
 
@@ -26,7 +28,7 @@ Replace φ(m) by m and floor(N/m) by N/m. The first replacement counts unwanted 
 
 > E_N ≤ N²(1 + 2 log N).
 
-Here and through the rest of this part log without a base means the natural logarithm. To get the displayed bound, pay for 1/m by the area under 1/x from m − 1 to m.
+To get the displayed bound, pay for 1/m by the area under 1/x from m − 1 to m.
 
 A shelf twice as long gives about twice as many choices of a first point along an edge. A typical ray in the next range can fit about half as many copies. We need to know how many first points survive the common-factor test.
 
@@ -38,9 +40,13 @@ In the positive square through L, at most floor(L/j)² points have both coordina
 
 The tail beginning at 4 is paid for by the integral of 1/x² from 3 to infinity. The right side is 25/36. Hence at least 11L²/36 points are primitive.
 
-Remove the entire square through L/2, even its nonprimitive points. At least L²/18 primitive points remain. Every one has larger coordinate between L/2 and L, with the left end excluded.
+For even L remove the entire square through L/2, even its nonprimitive points. At least L²/18 primitive points remain. Every one has larger coordinate between L/2 and L, with the left end excluded.
+
+![Removing the inner square at side ten leaves a border of primitive points.](figures/sieve91plot.svg)
 
 ## The same payment at every scale
+
+### Result 91.2    Derived here
 
 Use L = 2, 4, 8 and so on up to N. The square borders we just counted are disjoint. Each first point in one border supplies at least floor(N/L) points of the large square.
 
@@ -80,11 +86,11 @@ Prove that at least N²/(1 + 2 log N) distinct products occur. Does this say a p
 
 Use only the number of first points in each border L/2 < m ≤ L to give another upper estimate of order N² log N. Include the last incomplete border.
 
-### 7    A more careful bill
+### 7    Worked return    /    A more careful bill
 
 In the exact formula replace floor(N/m)² by (N/m)². Prove that the total change is at most 4N². What weighted sum of φ would now determine a leading constant?
 
-### 8    A different room
+### 8    Investigation    /    A different room
 
 In a cube with three positive coordinates, count ordered pairs of points on common rays. Does the same logarithm appear? Compare the number of directions with the square of the number of steps.
 
@@ -122,14 +128,53 @@ For 7. For x at least one, compare x² and floor(x)² by factoring their differe
 
 For 8. Each new border in a cube has a third power of the side available. A pair on a ray still costs only a square of the number of steps. Try summing from the largest border downward.
 
+## How much did the last step cost?
+
+### Return to problem 7
+
+Write x = N/m. Replacing floor(x)² by x² adds less than 2x. Since φ(m) ≤ m, each of the N − 1 prices changes by less than 4N. The total error is bounded by 4N². Count the m = 1 term twice for a moment, taking φ(1) = 1. The extra N² is of the same size as our allowance.
+
+> E_N / N² = 2 Σ_(m≤N) φ(m)/m² + O(1).
+
+Here O(1) means an error bounded independently of N. The logarithm will grow past any fixed error, however slowly. What fraction of the harmonic sum survives?
+
+![The three exclusions at thirty have to give back their overlaps.](figures/sieve91.svg)
+
+| Divisors of 30 | 1 | 2, 3, 5 | 6, 10, 15 | 30 |
+| --- | --- | --- | --- | --- |
+| Signed count | 30 | −15 −10 −6 | 5 +3 +2 | −1 |
+
+Eight numbers survive. Divide the row by thirty. Each divisor d has contributed 1/d with alternating sign. A repeated prime never enters the list of distinct exclusions twice. Call this sign μ(d), setting it to zero for a repeated prime factor and to one for d = 1.
+
+This is inclusion and exclusion applied to the prime divisors of m. It gives φ(m)/m as the sum of μ(d)/d over d dividing m.
+
+
+## The density that the square remembers
+
+Insert that last sum. Write m = dj. Write H(j) for the sum of the first j reciprocals.
+
+> Σ_(m≤N) φ(m)/m² = Σ_(d≤N) μ(d) H(floor(N/d))/d².
+
+The integral comparison gives H_(floor(x)) = log x + O(1) uniformly for x ≥ 1. Replace log(N/d) by log N − log d. Both the bounded errors and the log d terms together cost a bounded amount, since Σ (1 + log d)/d² converges by integration. Extending the coefficient of log N to infinity costs at most (log N)/N.
+
+Multiply Σ μ(d)/d² by Σ 1/j². Both converge absolutely. At product m the numerator is the sum of μ(d) over its divisors. For m > 1 a prime divisor pairs each square-free choice omitting it with one containing it. The signs cancel. Only m = 1 remains.
+
+Use the classical Basel sum Σ 1/j² = π²/6, quoted here. The coefficient we wanted is its reciprocal. Remember the two edges of the square.
+
+### Result 91.3    The leading price
+
+> E_N = (12/π²) N² log N + O(N²).
+
+One factor of two came from the two edges. The reciprocal square sum came from asking both coordinates to avoid a common divisor. The logarithm came from paying at every scale. Each part of the answer belongs to a different step in the drawing.
+
 ## Why the square was special
 
 In a cube a border has at most L³ directions. The square of the step count costs at most 4N²/L². The resulting upper bounds now grow with L. Adding them as a geometric progression costs only a constant times N³. Pair each point with itself for the reverse bound.
 
 In the plane we had to pay again at every scale. The logarithm marked the equality of two exponents.
 
-### Notes and sources
+### Notes and sources    /    Classical
 
-The proof gives bounds up to constant factors. It leaves the leading constant undetermined. The only input about primitive directions was a union bound over common divisors.
+The border proof needs only a union bound. The sharper estimate uses the classical Möbius inversion for the totient and the quoted Basel sum. Neither argument assumes an error estimate for the distribution of primes.
 
 We have put a logarithm into a count of equal products. Can we make it appear in the average of a moving wave?

@@ -77,7 +77,7 @@ The two losses add exactly. Our witness is itself a single tensor product. No se
 
 ## Leave the grid
 
-Come back to four pins and four lamps. Keep the first three diagonal pins of page 1264. Move just the last pin from (3,3) to (3,3 + u).
+Come back to four pins and four lamps. Keep the first three diagonal pins of page 1273. Move just the last pin from (3,3) to (3,3 + u).
 
 ![Three pins stay on the diagonal. The fourth moves vertically by u. The message y minus x is visible there alone.](figures/lift65.svg)
 
@@ -95,7 +95,7 @@ Could four pins fail without lying on a line? Give the visitors horizontal addre
 
 ![Four points on a curved branch all silence the same message xy minus one.](figures/curve65.svg)
 
-The constant lamp and the mixed lamp have become indistinguishable. A curve has done the work of the straight line on page 1264.
+The constant lamp and the mixed lamp have become indistinguishable. A curve has done the work of the straight line on page 1273.
 
 Over a field our four by four board fails exactly when there is a nonzero list of coefficients satisfying
 
@@ -135,8 +135,7 @@ In problem 2 request the scores modulo eight. Construct an integer message invis
 
 ### 4    Any fourth pin
 
-Keep the first three pins of page 1269. Put the last at (u,v). Determine every place where the real experiment fails. How does the answer change over the field of two elements?
-
+Keep the first three pins of page 1278. Put the last at (u,v). Determine every place where the real experiment fails. How does the answer change over the field of two elements?
 
 ## Workshop    /    What a turn can cost
 
@@ -148,7 +147,7 @@ Factor 6 − 3x − 2y + xy. Find four invisible pins for this message with no t
 
 Supply the two square lamps. Show that all polynomials of total degree at most two remain in the new list under any rotation of coordinates. Do four pins now suffice to recover six scores? Find six integer pins that work over the rationals.
 
-### 7    A rectangular failure    /    Unsolved
+### 7    No solution printed    /    A rectangular failure
 
 Find four integer pins with four distinct horizontal and four distinct vertical addresses whose board fails over the rationals. Require that no three be on a line.
 
@@ -192,12 +191,12 @@ Use the origin and positions one and two on each positive axis. The two univaria
 
 ## The drawing we turned
 
-The square on page 1271 has followed us a long way. In Chapter 52 two perpendicular arrows lost their area at a prime. Here the arrows kept their lengths, their right angle and their area. We lost a measurement anyway.
+The square on page 1280 has followed us a long way. In Chapter 52 two perpendicular arrows lost their area at a prime. Here the arrows kept their lengths, their right angle and their area. We lost a measurement anyway.
 
 Place a lamp at every monomial of degree at most two as in the last problem. We have repaired the list of questions under rotation. We have also made the list longer. Two more visitors are needed.
 
-### Notes and sources
+### Notes and sources    /    Project argument, unrefereed
 
-The two passes on page 1267 give tensor product interpolation. For the cost of an individual visitor see Chapter 63, page 1238. The arguments on pages 1269–1271 use the four specified lamps throughout. A rotation of a complete polynomial space is a different experiment.
+The two passes on page 1276 give tensor product interpolation. For the cost of an individual visitor see Chapter 63, page 1247. The arguments on pages 1278–1280 use the four specified lamps throughout. A rotation of a complete polynomial space is a different experiment.
 
 We began by measuring how far apart the visitors were. We ended by turning a square without altering a single distance. Which questions must travel with a drawing if we want to recognize it after the turn?

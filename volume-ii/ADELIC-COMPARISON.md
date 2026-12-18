@@ -2,11 +2,11 @@
 
 [Volume II, Chapter 31](chapters/31-measurements.md) · [Claude’s questions and proof map](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/The-adelic-comparison-theorem#questions) · [Primary manuscript, Section A](https://github.com/openai/math/blob/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/build/main.tex#L326-L433)
 
-Keep the board on page 655. Its rows are $(1,1)$ and $(1,1+p)$. At the prime $p$, subtracting the first row and then the first column exposes $1,p$. If we make the same moves at infinity, the squared length falls from $p^2+2p+4$ to $1+p^2$. Which diagonal can we trust there?
+Keep the board on page 658. Its rows are $(1,1)$ and $(1,1+p)$. At the prime $p$, subtracting the first row and then the first column exposes $1,p$. If we make the same moves at infinity, the squared length falls from $p^2+2p+4$ to $1+p^2$. Which diagonal can we trust there?
 
 ## Scope of the answer
 
-The existence of a common geometric functional and compatible laws on all local functionals is the assertion of Theorem A.1 of the December 11 manuscript. The arguments below check consequences of its stated rules. The matrix inequalities can also be proved separately by elementary means. We have not verified the full existence proof or any application to Hodge filtrations. The book reports the theorem on pp. 657–659 and tests it on p. 660. Here logarithms are natural.
+The existence of a common geometric functional and compatible laws on all local functionals is the assertion of Theorem A.1 of the December 11 manuscript. The arguments below check consequences of its stated rules. The matrix inequalities can also be proved separately by elementary means. We have not verified the full existence proof or any application to Hodge filtrations. The book reports the theorem on pp. 660–662 and tests it on p. 663. Results 31.1–31.3 on pages 665–669 develop the matrix and three-lamp arguments. Here logarithms are natural.
 
 ### 1. Why the complex places appear
 
@@ -41,7 +41,7 @@ $$
 
 For the last inequality keep any one nonzero minor throughout and use its product formula. In the square full-rank case $C$ has one component so its height vanishes. For a rectangular board it can add a positive term. This is exactly where the surviving-volume calculation in [Chapter 67](chapters/67-volume.md) enters. The lower bound need not equal the actual surplus. Its remaining slack is the sum of the local logarithmic AM–GM gaps multiplied by $s_v$.
 
-Combining this lower bound at unit distance with the local upper bound at infinity for an integer matrix gives a total finite loss of at most $\lambda(\log(F_\infty(M)/\sqrt r)-h(C)/r)$. At parameter one, dropping the nonnegative height correction recovers the bound on page 656.
+Combining this lower bound at unit distance with the local upper bound at infinity for an integer matrix gives a total finite loss of at most $\lambda(\log(F_\infty(M)/\sqrt r)-h(C)/r)$. At parameter one, dropping the nonnegative height correction recovers the bound on page 659.
 
 **Try two examples.** For $p=2$ on the opening board, the two singular values are $2+\sqrt2$ and $2-\sqrt2$. The Smith entries are $1,2$. At $\lambda=1$ the finite reading at 2 is $\log(3/2)$, while the infinite reading is $\tfrac32\log((2+\sqrt2)^{2/3}+(2-\sqrt2)^{2/3})$. As a rectangular test use rows $(1,0,1),(0,1,1)$. Its minors are $1,1,-1$. Thus $h(C)=\tfrac12\log 3$ and the extra guaranteed term is $\lambda\log(3)/4$. Both examples can be read over $\mathbb Q(i)$ by grouping the weights above each rational place.
 
@@ -77,7 +77,7 @@ This proves convergence in mean absolute deviation and in probability as $\lambd
 
 ### 5. Two prices for the three lamps
 
-Place the three legs of $W=e_{100}+e_{010}+e_{001}$ at sites $S$. Distinguish the tensor name $W$ from the width $W(S)$. Project the third leg on its zero coordinate to obtain a rank-two wire between the other sites. Choose the longest pair and call its distance $\ell$. For the reverse estimate, put $f(t)=(e_0+t e_1)^{\otimes3}-e_0^{\otimes3}$. Each value is a sum of two simple tensors. The coefficient of $t^n$ in the grouped $n$th power is $W^{\otimes n}$. Interpolation at $3n+1$ distinct field elements expresses it using at most $(3n+1)2^n$ simple terms. Each such sum is a restriction of a shared label of that size. Divide by $n$ and pass to the limit.
+Place the three legs of $W=e_{100}+e_{010}+e_{001}$ at sites $S$. Distinguish the tensor name $W$ from the width $W(S)$. Project the third leg on its zero coordinate to obtain a rank-two wire between the other sites. The unused leg has dimension one and can move to an endpoint for $d\log 1=0$ by the movement rule. Choose the longest pair and call its distance $\ell$. For the reverse estimate, put $f(t)=(e_0+t e_1)^{\otimes3}-e_0^{\otimes3}$. Each value is a sum of two simple tensors. The coefficient of $t^n$ in the grouped $n$th power is $W^{\otimes n}$. Interpolation at $3n+1$ distinct field elements expresses it using at most $(3n+1)2^n$ simple terms. Each such sum is a restriction of a shared label of that size. Divide by $n$ and pass to the limit.
 
 $$
 \ell\log 2\ \le H(W)\le W(S)\log 2 .

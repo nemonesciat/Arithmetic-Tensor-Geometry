@@ -2,7 +2,7 @@
 
 ## One more ticket
 
-On [page 1271 (Chapter 65)](65-net.md) a square turned through half a right angle. We lost the use of a lamp. A fifth visitor has offered to help. Give her the best seat we have, right in the center.
+On [page 1280 (Chapter 65)](65-net.md) a square turned through half a right angle. We lost the use of a lamp. A fifth visitor has offered to help. Give her the best seat we have, right in the center.
 
 To keep the addresses integral, draw the square two units wide. Send each pin (x,y) to (x − y,x + y). This turns the paper and stretches every distance by √2. The lamps stay at the desk.
 
@@ -69,13 +69,13 @@ Write one row (1,x,y,xy) on a board M for each pin. Strike one row at a time and
 | Before | −8 | −8 | 0 | 0 | 16 |
 | After | 8 | −8 | −8 | 8 | 0 |
 
-Check the last entry before the turn. The mixed difference on [page 1266 (Chapter 65)](65-net.md) gives the square of the area, sixteen. After the turn check the entry at D. On rows A,B,C,E replace xy by xy − 2x. Only E contributes, with value −1. The other three rows give determinant eight on 1,x,y. Apply the alternating sign at D.
+Check the last entry before the turn. The mixed difference on [page 1275 (Chapter 65)](65-net.md) gives the square of the area, sixteen. After the turn check the entry at D. On rows A,B,C,E replace xy by xy − 2x. Only E contributes, with value −1. The other three rows give determinant eight on 1,x,y. Apply the alternating sign at D.
 
 Why should all five entries line up with our two short equations? Append any one column of M to M. The square determinant is zero. Expand along the repeated column. The list we made is perpendicular to it.
 
 ## Two ways of reading the list
 
-The four columns are independent. In five dimensions their common perpendicular is a line. Divide each list by the greatest common divisor of its entries. Up to sign the two primitive arrows are precisely those on [page 1280 (Chapter 66)](66-fifth.md).
+The four columns are independent. In five dimensions their common perpendicular is a line. Divide each list by the greatest common divisor of its entries. Up to sign the two primitive arrows are precisely those on [page 1289 (Chapter 66)](66-fifth.md).
 
 ![The same divisor and two different heights.](figures/ledger66x6.svg)
 
@@ -118,7 +118,7 @@ For integer scores the first two entries are free. The third must be even and th
 
 ### Result 66.1    One missing direction
 
-For five integral reports on four independent columns, the four-volume is the index in the lattice of admissible integer reports times the length of the primitive relation. The determinant expansion on [page 1281 (Chapter 66)](66-fifth.md) and the Smith count prove it.
+For five integral reports on four independent columns, the four-volume is the index in the lattice of admissible integer reports times the length of the primitive relation. The determinant expansion on [page 1290 (Chapter 66)](66-fifth.md) and the Smith count prove it.
 
 What if there are two relations? Which length will take the place of this one?
 
@@ -150,11 +150,11 @@ Before the turn the relation A + B − 2E reads six. Over the reals find the cor
 
 Place E at A before the turn. Compute the primitive relation, index and column volume. Would you trust a large column volume by itself to predict whether E will be useful after turning?
 
-### 7    Unsolved    /    A longer edge
+### 7    No solution printed    /    A longer edge
 
 Make the side length 2h for a positive integer h. Keep E at the bottom midpoint. Find the Smith factors in both drawings as functions of h.
 
-### 8    Investigation    /    A spare ticket
+### 8    Worked return    /    A spare ticket
 
 Can one extra visitor inside a square guarantee recovery through every angle of rotation? Keep the desk fixed and allow real addresses. Start by finding all angles at which the four old corners fail.
 
@@ -190,13 +190,31 @@ The relation is A − E = 0 and has length √2. Exactly two of the four-row det
 
 This exceeds the earlier 8√6. Yet E merely repeats A through every turn. A volume measures one experiment with its present lamps and positions. We were asking for insurance against a change of experiment.
 
+## A seat for every turn
+
+Fix the extra seat on the paper. Take the center as origin and choose units so the four corners have u and v equal to ±1. Translation and common rescaling preserve the span of 1, x, y, xy. Write c and s for the cosine and sine of the turn.
+
+> x = cu − sv,     y = su + cv.
+
+> xy = cs(u² − v²) + (c² − s²)uv.
+
+![The diagonals exclude seats. The marked midpoint inside the right half works at every angle.](figures/seat66all.svg)
+
+On the corners the first term vanishes. The columns 1, u, v, uv are perpendicular there. The linear pair merely turns. The fourth column disappears precisely when c² = s², a forty-five degree turn followed by any number of quarter turns.
+
+At just those moments the new seat supplies ±(u² − v²)/2 in a column otherwise empty. The first three columns are still independent on the corners. Every interior seat off both diagonals works through every turn. Every seat on either line fails.
+
+Move the seat very close to a diagonal. We still have uniqueness. Would we still want to work with a ruler marked only in tenths?
+
 ## The price of an extra answer
 
 The visitor at the center failed even though we gave her two lines of sight. The visitor halfway along the edge succeeded. She gave us a report we could already have written down before the turn.
 
-Look once more at the two short equations on [page 1280 (Chapter 66)](66-fifth.md). Each knows a fact about the geometry without knowing any score. Each can be read at every prime. We turned them into numbers by squaring their coefficients and adding.
+Look once more at the two short equations on [page 1289 (Chapter 66)](66-fifth.md). Each knows a fact about the geometry without knowing any score. Each can be read at every prime. We turned them into numbers by squaring their coefficients and adding.
 
-### Notes and sources
+### Notes and sources    /    Project argument, unrefereed
+
+The all-angle test is a project argument, unrefereed.
 
 For the integer grid use Chapters 24 and 25. The perpendicular calculation is the codimension-one instance of Chapter 8. The least repair uses the projection of Chapter 49. Chapter 65 fixes the four lamps throughout the turn.
 

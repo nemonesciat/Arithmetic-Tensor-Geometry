@@ -34,7 +34,7 @@ The first part gives K(p,m). In the second the ratio is constant inside each dra
 
 The same proof works for any partition into nonempty drawers and any fixed positive proportions inside each drawer. Give m the observed totals and the prescribed proportions. Every competing q with those proportions pays the extra K(m,q).
 
-We have found the best printer and the exact penalty for leaving it, as on [page 1228 (Chapter 62)](62-noise.md) when we added a perpendicular arrow.
+We have found the best printer and the exact penalty for leaving it, as on [page 1237 (Chapter 62)](62-noise.md) when we added a perpendicular arrow.
 
 ## How much of a right angle?
 
@@ -48,8 +48,8 @@ Try a small change instead. Start with equal halves. Move a fraction t of the wh
 
 Divide by t² and let t tend to zero. The answer is two since −log(1 − x)/x tends to one. Close to agreement the cost begins with a square. Farther away the parabola stays finite at a half while the logarithmic charge escapes to infinity.
 
-### Notes and sources
+### Notes and sources    /    Classical
 
-The drawer calculation is the finite partition form of the chain rule for relative entropy. The exact addition on [page 1319 (interlude after Chapter 68)](68b-right.md) depends on the intermediate choice m. We have neither symmetry nor a Euclidean distance on the whole set of printers.
+The drawer calculation is the finite partition form of the chain rule for relative entropy. The exact addition on [page 1329 (interlude after Chapter 68)](68b-right.md) depends on the intermediate choice m. We have neither symmetry nor a Euclidean distance on the whole set of printers.
 
 In our next experiment the perpendicular is once more an actual subspace. It will take the place of a player.

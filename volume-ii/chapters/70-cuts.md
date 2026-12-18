@@ -61,7 +61,7 @@ There are only three ways to separate one switch from the other two. Reversing a
 | Row | 1, 1 | √7 | √7 |
 | Column | 1, 1 | √7 | √7 |
 
-All the local losses on [page 655 (Chapter 31)](31-measurements.md) are zero. The shares of squared stretch on each cut are identical between stacks. Even the three separate bills of Chapter 68 agree.
+All the local losses on [page 658 (Chapter 31)](31-measurements.md) are zero. The shares of squared stretch on each cut are identical between stacks. Even the three separate bills of Chapter 68 agree.
 
 Take another copy, then another. On each fixed grouped cut we get pairwise products of stretches. The integer step lists stay primitive because the unit windows survive in tensor products.
 
@@ -69,7 +69,7 @@ If we record only these receipts, repeating the experiment will never settle our
 
 ## Fold the normal
 
-A vector perpendicular to the three rows on [page 1335 (Chapter 70)](70-cuts.md) must have its first three entries equal to minus s times its last entry. Give the last entry the value −s.
+A vector perpendicular to the three rows on [page 1345 (Chapter 70)](70-cuts.md) must have its first three entries equal to minus s times its last entry. Give the last entry the value −s.
 
 ![The two normal lists fold into two square boards with three shared ones and opposite final signs.](figures/fold70.svg)
 
@@ -79,7 +79,7 @@ Both missing arrows have length two. Fold each into two rows. One has equal rows
 
 ### Result 70.1    A pair the scalar cuts cannot separate
 
-The common index is one. Apply [page 1331 (Chapter 69)](69-complement.md) or Chapter 36. The capacities are
+The common index is one. Apply [page 1341 (Chapter 69)](69-complement.md) or Chapter 36. The capacities are
 
 > cap(Minus) = 0,       cap(Plus) = 3 · 4^(1/3).
 
@@ -143,7 +143,7 @@ For the eight sign choices of problem 2 show that every displayed scalar receipt
 
 ### 4    A finite escape
 
-How small does t have to be in the construction on [page 1340 (Chapter 70)](70-cuts.md) to bring the squared length below 1/100? Give one rational t making all three slot changes rational too.
+How small does t have to be in the construction on [page 1350 (Chapter 70)](70-cuts.md) to bring the squared length below 1/100? Give one rational t making all three slot changes rational too.
 
 ## Workshop    /    Who may act?
 
@@ -155,7 +155,7 @@ Suppose we wish to multiply the four positions of every two by two board by pres
 
 For the wide cut of a stack paired with another copy, compute the multiplicities of the squared stretches, the index and the volume. What can the height tell us about the three original corner signs?
 
-### 7    Unsolved    /    The least cost
+### 7    No solution printed    /    The least cost
 
 Construct explicit determinant-one moves attaining the real minimum of Plus. Try equalizing the three Gram directions at the wide cut after inspecting the folded normal.
 
@@ -195,12 +195,12 @@ The result agrees with Result 67.2. The original logarithm of the height divided
 
 ## The answer kept by the paper
 
-The two arrows on [page 1338 (Chapter 70)](70-cuts.md) could be laid along one another by an ordinary orthogonal transformation. We needed the crease down the middle of the paper. The crease told us which two entries would be multiplied together and which product would be subtracted.
+The two arrows on [page 1348 (Chapter 70)](70-cuts.md) could be laid along one another by an ordinary orthogonal transformation. We needed the crease down the middle of the paper. The crease told us which two entries would be multiplied together and which product would be subtracted.
 
 We have used that crease before. It turned a perpendicular direction into a polynomial invariant in Chapter 36. The distinction survives even when we bring every prime inspector to the desk.
 
-### Notes and sources
+### Notes and sources    /    Project argument, unrefereed
 
-The counterexample concerns the three scalar cut profiles specified on pages 1335–1337. The actual Gram boards can differ. We make no claim about all possible measurements on a cut. The additive reading of Chapter 67 uses a fixed grouping of slots.
+The counterexample concerns the three scalar cut profiles specified on pages 1345–1347. The actual Gram boards can differ. We make no claim about all possible measurements on a cut. The additive reading of Chapter 67 uses a fixed grouping of slots.
 
 Suppose the paper itself comes in packets of p sheets. Can we strip off every common packet? Will the order of unpacking matter?

@@ -242,7 +242,7 @@ On the same eight addresses let Q average within the even and odd groups separat
 
 Suppose two integers follow the same choices at every split on page 37. Show they agree. Then prove the corresponding assertion for two rational points that are at distance at most 1/2^k from the same center for every k. The center may change with k.
 
-## Solutions • test the longest side
+## Worked solutions    /    test the longest side
 
 ### 1   Two possibilities
 
@@ -260,7 +260,7 @@ Take x from the first ball and y from the second. The center b lies outside the 
 
 The integers 0, 9 and 18 work. For any proposed family subtract its first member and divide by 9. The results are integers because all differences from the first are multiples of 9. Pairwise distances are now 1. No two may agree modulo 3, leaving room for at most three.
 
-## Solutions • the information retained
+## Worked solutions    /    the information retained
 
 ### 5   Eight groups
 
@@ -279,3 +279,15 @@ After Q every pair already agrees. Applying P does nothing. Applying P first pre
 The integer difference would be divisible by arbitrarily large powers of two. Only zero can do that. More generally the common ball forces the distance between the two rational points to be at most 1/2^k for every k. Any positive distance eventually fails this test.
 
 We have proved uniqueness. Existence is the question for Chapter 3.
+
+## Which side looked long?
+
+We can now manufacture triangles as readily as we like. Choose any three different integers. Subtract them in pairs and mark the last board on which each pair still agrees. Two of the marks must coincide. Which two?
+
+If all three agree down to the same board and the next board offers only two children, two of the integers must travel together for at least one more step. They give the short side. The two journeys across the fork have equal length.
+
+### Notes and sources    /    Classical
+
+This is the strong triangle inequality of Chapter 1 read on nested residue classes. The description by successive digits continues in Chapter 3. The references at the end of that chapter serve both constructions.
+
+Let one traveler keep choosing a child forever. Will an ordinary integer always be waiting at the end?

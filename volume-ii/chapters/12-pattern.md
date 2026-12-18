@@ -12,7 +12,7 @@ There are five ones to produce. There are also 120 zeros to protect.
 
 ### A change in the rules
 
-On page 233 we could choose whichever nonzero table gave us a short length. Here the table is settled before we begin. Our freedom lies in how we build it.
+On page 234 we could choose whichever nonzero table gave us a short length. Here the table is settled before we begin. Our freedom lies in how we build it.
 
 Can a single component help with several lights without spoiling the darkness between them?
 
@@ -48,7 +48,7 @@ At a matching triple exactly one term contributes 1. Everywhere else every term 
 
 The tensor rank of D is the smallest number of pure tensors whose sum equals D. We have proved rank(D) ≤ 5. List entries may be as large as we please. We charge one for each component, regardless of its length or the effort to evaluate it.
 
-A four-piece design can use every trick allowed on page 253. How do we rule them all out at once?
+A four-piece design can use every trick allowed on page 254. How do we rule them all out at once?
 
 ## Ask five questions
 
@@ -76,7 +76,7 @@ Moving the two dials can stretch a, reverse it or erase it. Every answer still l
 
 With four components, every answer is a combination of four fixed first lists. Even if we could choose the four weights freely for each question, their span would have dimension at most four.
 
-Page 255 requires five independent answers. Four components cannot supply them. Together with the construction on page 254 this gives
+Page 256 requires five independent answers. Four components cannot supply them. Together with the construction on page 255 this gives
 
 > rank(D) = 5.
 
@@ -98,11 +98,11 @@ Two independent columns force a cost of at least two. Both designs reach it. In 
 
 ### Back to three dials
 
-Could the five-piece solution on page 254 hide a similar freedom? Perhaps the pieces spread out across the boards and cancel so neatly that we never see the overlap.
+Could the five-piece solution on page 255 hide a similar freedom? Perhaps the pieces spread out across the boards and cancel so neatly that we never see the overlap.
 
 ## Keep the boards intact
 
-This time hold just the third dial fixed. Each answer is a whole five-by-five matrix, called a slice. The target slices are the five boards on page 252. Denote them by E₁ through E₅.
+This time hold just the third dial fixed. Each answer is a whole five-by-five matrix, called a slice. The target slices are the five boards on page 253. Denote them by E₁ through E₅.
 
 A single component supplies the same board B at every setting k, multiplied by c(k). The entry of B in row i and column j is a(i)b(j). Here is a smaller example with a two-by-two board and three settings for the third dial.
 
@@ -132,7 +132,7 @@ The whole component is exactly e₃ ⊗ e₃ ⊗ e₃. The argument applies to e
 
 ## What freedom remains?
 
-Every shortest decomposition has precisely the five pure tensors on page 254, in some order. We can still write the same pure tensor with different lists.
+Every shortest decomposition has precisely the five pure tensors on page 255, in some order. We can still write the same pure tensor with different lists.
 
 ![Three rescalings by 2, minus 3 and minus one sixth keep the product equal to one.](figures/scale12.svg)
 
@@ -158,7 +158,7 @@ The recovered columns are independent, as are the two rows. Thus the device real
 
 Could a different two-piece explanation fit the data? Undo the two changes in that explanation. Invertible maps take nonzero pure products to nonzero pure products, acting on their lists separately. We would have another decomposition of the original diagonal pattern.
 
-The proof on page 259 works for two labels as well. It leaves exactly the same freedom to reorder and rescale. This is a small example of recovering hidden factors from measurements.
+The proof on page 260 works for two labels as well. It leaves exactly the same freedom to reorder and rescale. This is a small example of recovering hidden factors from measurements.
 
 ## Two rounds, one address
 
@@ -182,7 +182,7 @@ Write d(n) for this grouped tensor rank. Every word needs its own independent an
 
 > d(n) = 5^n          d(n)^(1/n) = 5.
 
-The argument on page 258 works for any number of labels. Even the optimal components are forced, one for each word.
+The argument on page 259 works for any number of labels. Even the optimal components are forced, one for each word.
 
 ### Two uses of repetition
 
@@ -200,7 +200,7 @@ Read the first board A. The third player is off, so the first two players must d
 
 The three lit triples are (2,1,1), (1,2,1) and (1,1,2). A unit product for each gives rank at most three.
 
-Try the questions from page 255. Fix the last two dials at (1,1) and then at (1,2). The replies are (0,1) and (1,0). Two components are necessary.
+Try the questions from page 256. Fix the last two dials at (1,1) and then at (1,2). The replies are (0,1) and (1,0). Two components are necessary.
 
 No more such questions can force a third independent reply. There are only two entries in a reply, whichever player we leave free. Is there a two-piece solution?
 
@@ -230,7 +230,7 @@ In this arithmetic 1 + 1 = 0. Two identical contributions erase each other. A pr
 
 ![A comparison of the nonzero squares and their negatives for the two possible residues.](figures/mod12.svg)
 
-The matching questions for D still return unit lists. Independence survives, and the five obvious components still work. For W the determinant on page 265 becomes x². Its only zero is still x = 0. The obstruction survives too.
+The matching questions for D still return unit lists. Independence survives, and the five obvious components still work. For W the determinant on page 266 becomes x². Its only zero is still x = 0. The obstruction survives too.
 
 ### What was actually used?
 
@@ -240,7 +240,7 @@ This is a statement about these particular arrays. In general, before asking for
 
 ## A distinction we can measure
 
-Imagine looking at a five-lamp device whose scores are only approximately right. From page 255 we can still extract a square table of five replies. Suppose each entry differs from its target by less than 1/5 in ordinary absolute value.
+Imagine looking at a five-lamp device whose scores are only approximately right. From page 256 we can still extract a square table of five replies. Suppose each entry differs from its target by less than 1/5 in ordinary absolute value.
 
 Could those columns be dependent? Suppose a nonzero list of weights makes their weighted sum zero. Divide all weights by the largest absolute weight. Now none exceeds 1 in absolute value, and some weight has absolute value 1.
 
@@ -260,7 +260,7 @@ A pure component gives nonzero scores at (1,1,1), (3,3,3) and (5,5,5). How many 
 
 ### 2    Fewer questions
 
-A device is tested only at the five lit triples. Find a one-piece device that passes. Now suppose all 25 entries on page 255 are tested. Can a device of rank five pass and still give a wrong answer elsewhere?
+A device is tested only at the five lit triples. Find a one-piece device that passes. Now suppose all 25 entries on page 256 are tested. Can a device of rank five pass and still give a wrong answer elsewhere?
 
 ### 3    A weighted diagonal
 
@@ -282,13 +282,13 @@ In the three-switch puzzle change the lower right entry of B from 0 to 1. The ne
 
 ### 7    The missing endpoint
 
-On page 267 can “less than 1/5” be replaced by “at most 1/5” in the independence argument? Subtract 1/5 from every entry of the five-by-five identity matrix. What happens when you add the columns?
+On page 268 can “less than 1/5” be replaced by “at most 1/5” in the independence argument? Subtract 1/5 from every entry of the five-by-five identity matrix. What happens when you add the columns?
 
 ### 8    Design a test
 
 You can inspect only nine entries of a three-label device. You wish to certify that its rank is at least three if it gives the ideal answers. Choose your entries. Can your test also certify that the entire device is correct if you are promised rank three? Give evidence.
 
-## Solutions    /    1 through 4
+## Worked solutions    /    1 through 4
 
 ### 1    A false positive
 
@@ -306,7 +306,7 @@ Over the rationals four diagonal weights survive. Absorb each into one list of i
 
 Use first lists (3,1) and (2,4), second lists (1,2) and (1,-1), and third lists (1,0) and (0,1), respectively. Each component fills one slice. The slices are independent, since their first rows are nonproportional. One component would make both slices multiples of a single board.
 
-## Solutions    /    5 through 8
+## Worked solutions    /    5 through 8
 
 ### 5    Repeat and regroup
 
@@ -326,18 +326,18 @@ Read all triples (i,j,j) for i and j from 1 to 3. The identity matrix certifies 
 
 ## How close can two pieces come?
 
-Take the two settings of page 264. Start with the list (1,t) on each dial. Its pure tensor gives a score of 1 when nobody is on, t when one is on, t² when two are on and t³ when all three are on.
+Take the two settings of page 265. Start with the list (1,t) on each dial. Its pure tensor gives a score of 1 when nobody is on, t when one is on, t² when two are on and t³ when all three are on.
 
 Subtract the unit product at (1,1,1). Divide the result by a nonzero t. Both operations together leave a sum of just two pure terms, since a scalar can be absorbed into one list.
 
 ![By number of switches on, the new scores are zero, one, t and t squared. The two errors shrink as t tends to zero.](figures/near12.svg)
 
-Set t = 1/100. Then try 1/10000. Every wrong score can be made as small as we wish in ordinary absolute value. Yet page 265 proves that no pair of terms ever gives the exact answer.
+Set t = 1/100. Then try 1/10000. Every wrong score can be made as small as we wish in ordinary absolute value. Yet page 266 proves that no pair of terms ever gives the exact answer.
 
 Where is the cost hiding? Look at the two individual contributions at (1,1,1) before they cancel.
 
-### Further reading
+### Notes and sources    /    Classical
 
 [21] T. G. Kolda and B. W. Bader, Tensor Decompositions and Applications (2009), Section 3. The diagonal example gives an elementary special case of uniqueness under Kruskal's criterion.
 
-[22] V. de Silva and L.-H. Lim, Tensor Rank and the Ill-Posedness of the Best Low-Rank Approximation Problem (2008), Proposition 4.6. Compare the three-term example with W on page 264.
+[22] V. de Silva and L.-H. Lim, Tensor Rank and the Ill-Posedness of the Best Low-Rank Approximation Problem (2008), Proposition 4.6. Compare the three-term example with W on page 265.

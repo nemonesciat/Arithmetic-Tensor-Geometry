@@ -1,5 +1,7 @@
 # What would be the hypotenuse of a tensor?
 
+[Interlude VI](chapters/81b-hypotenuse.md) develops this calculation on pages 1495–1502. The weighted mean and twice the variance below come from the same counting of layers as in Chapter 77.
+
 A study note for [Chapter 24](chapters/24-areas.md), [Chapter 67](chapters/67-volume.md) and [Chapter 81](chapters/81-cut.md). The name in the question is descriptive. The constructions below use ordinary Euclidean lengths, the positive square root of a Gram matrix and the volume of a graph.
 
 ## Add a single perpendicular

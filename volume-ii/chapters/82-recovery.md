@@ -91,6 +91,27 @@ For instance, a squeeze of any severity leaves (1,0) exactly recoverable from it
 
 From now on we shall usually measure the actual error after recovery. We may also limit κ in advance to control sensitivity. These are separate requirements. Does a limit on sensitivity alone prevent a change of basis from concentrating the scores?
 
+## Keep the smaller reading instead
+
+Return to (0,1) and the shear with m = 3. The clerk has two tickets, three and one. We blamed the clerk for keeping the larger. Hand the choice to the receiver.
+
+Undo the shear by subtracting three times the second coordinate from the first. Try every possible shelf.
+
+![Losing both can beat either one-coordinate choice.](figures/trial1483.svg)
+
+| Kept | Restored | Squared error |
+| --- | --- | --- |
+| Both | (0,1) | 0 |
+| First | (3,0) | 10 |
+| Second | (−3,1) | 9 |
+| Neither | (0,0) | 1 |
+
+Even the receiver would prefer an empty shelf to either single ticket. We have found an experiment in which adding a reading makes the result worse. The receiver had to restore each retained reading at its old value and set the rest to zero.
+
+Allow the receiver instead to choose the best multiple of the second inverse column (−3,1). Its dot product with our message is one and its squared length is ten. The projection coefficient is one tenth. The squared error falls to nine tenths.
+
+That last improvement has a price. The number on the ticket has been rewritten. Which promise about recovery would allow the change?
+
 ## Workshop    /    Two rulers
 
 ### 1    Repeat the opening
@@ -103,7 +124,7 @@ For the same board take x = (1,0) and e = (0,b). Check Result 82.1 with equality
 
 ### 3    Undo a deletion
 
-For m = 3 on [page 1482 (Chapter 82)](82-recovery.md), retain only the smaller output instead. Find the recovered error. Which single retained output is better?
+For m = 3 on [page 1507 (Chapter 82)](82-recovery.md), retain only the smaller output instead. Find the recovered error. Which single retained output is better?
 
 ### 4    Turn and scale
 
@@ -117,9 +138,9 @@ At each of n visits use a board of condition number two. Each extra precision bi
 
 ### 6    The projection that leans
 
-For the shear on [page 1482 (Chapter 82)](82-recovery.md) write the entire map that keeps only the first transformed score and reconstructs. Verify that applying the map twice changes nothing. Find the largest output length for unit input.
+For the shear on [page 1507 (Chapter 82)](82-recovery.md) write the entire map that keeps only the first transformed score and reconstructs. Verify that applying the map twice changes nothing. Find the largest output length for unit input.
 
-### 7    Unsolved    /    The correct inner product
+### 7    No solution printed    /    The correct inner product
 
 Find an inner product on the transformed room for which A becomes an isometry. When are the original coordinate drawers in that room still mutually perpendicular under this new product?
 
@@ -161,9 +182,9 @@ The map fixes the horizontal axis and kills (−m,1). Except when m = 0 these tw
 
 Real rotations have condition number one and can align any single real arrow with the first axis. What if our new drawers must be obtainable by integer additions, sign changes and swaps, with every old drawer recoverable by the same kinds of moves?
 
-The rotation at the beginning of Chapter 80 is already barred. But the dangerous shear of [page 1482 (Chapter 82)](82-recovery.md) is allowed. We need a calculation that uses the arithmetic restriction together with the price of recovery.
+The rotation at the beginning of Chapter 80 is already barred. But the dangerous shear of [page 1507 (Chapter 82)](82-recovery.md) is allowed. We need a calculation that uses the arithmetic restriction together with the price of recovery.
 
-### Notes and sources
+### Notes and sources    /    Classical
 
 The condition number is the spectral condition number. The proof treats perturbations of the transformed data with the matrix fixed. Errors in the matrix itself require a different estimate. The shear is an example of oblique projection.
 

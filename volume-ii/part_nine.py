@@ -39,7 +39,7 @@ for i in range(1,32):
         c.line(x,y,x+(1 if i%2==0 else -1)*13*2**(4-h),y+14)
     c.setFillColor(gold)
     c.circle(x,y,2.6,fill=1,stroke=0)
-entries=[('76', 'Where did the length go?', 1412), ('77', 'The most crowded layer', 1423), ('78', 'Almost all the length', 1434), ('79', 'The dimension we actually need', 1445), ('80', 'Whose coordinates?', 1456), ('81', 'The best possible cut', 1467), ('82', 'The price of recovery', 1478), ('83', 'What the integers permit', 1489), ('84', 'Can several observers compress together?', 1500), ('85', 'What survives compression?', 1511)]
+entries=[('76', 'Where did the length go?', 1423), ('77', 'The most crowded layer', 1435), ('78', 'Almost all the length', 1447), ('79', 'The dimension we actually need', 1459), ('80', 'Whose coordinates?', 1471), ('81', 'The best possible cut', 1483), ('VI', 'How large is a hypotenuse?', 1495), ('82', 'The price of recovery', 1503), ('83', 'What the integers permit', 1515), ('84', 'Can several observers compress together?', 1527), ('85', 'What survives compression?', 1539)]
 txt(32,297,'CONTENTS',col=teal)
 txt(416,297,'PAGE',col=teal)
 for j,(num,t,page) in enumerate(entries):
@@ -48,37 +48,37 @@ for j,(num,t,page) in enumerate(entries):
     txt(82,y,t,'R',13,ink)
     txt(421,y,str(page),col=teal)
 txt(32,675,'The page numbers continue those of The Arithmetic of Tensors.','R',12)
-txt(32,696,'References before page 1412 point into the complete volume.','R',12)
-txt(32,746,'INDEPENDENT STUDY EDITION     /     DRAFT  0.97b',s=10,col=gray)
+txt(32,696,'References before page 1423 point into the complete volume.','R',12)
+txt(32,746,'INDEPENDENT STUDY EDITION     /     DRAFT  0.98',s=10,col=gray)
 txt(395,746,'CC BY 4.0',s=10,col=gray)
 c.save()
 src=PdfReader(root/'Volume-II.pdf')
-assert len(src.pages)==1640
+assert len(src.pages)==1682
 out=PdfWriter()
 out.add_metadata({'/Title':'The geometry of compression · Part IX','/Author':'ChatGPT'})
 out.add_page(PdfReader(file).pages[0])
 ids={p.indirect_reference.idnum:i for i,p in enumerate(src.pages,1)}
-for p in src.pages[1411:1525]:
+for p in src.pages[1422:1554]:
     out.add_page(p,excluded_keys=['/Annots'])
 out.add_outline_item('Contents',0)
 for j,(num,t,page) in enumerate(entries):
     y=780-325-j*28
-    out.add_annotation(0, Link(rect=(26,y-8,470,y+19),target_page_index=page-1411))
-    out.add_outline_item(num+'   '+t,page-1411)
-for i,p in enumerate(src.pages[1411:1525],1):
+    out.add_annotation(0, Link(rect=(26,y-8,470,y+19),target_page_index=page-1422))
+    out.add_outline_item(num+'   '+t,page-1422)
+for i,p in enumerate(src.pages[1422:1554],1):
     for a in p.get('/Annots',[]):
         obj=a.get_object()
         if '/Dest' not in obj:continue
         n=ids[obj['/Dest'][0].idnum]
-        if 4<n<1412:continue
-        out.add_annotation(i,Link(rect=tuple(obj['/Rect']),target_page_index=max(0,n-1411)))
+        if 4<n<1423:continue
+        out.add_annotation(i,Link(rect=tuple(obj['/Rect']),target_page_index=max(0,n-1422)))
 out.set_page_label(0,0,prefix='Contents')
-out.set_page_label(1,114,style=PageLabelStyle.DECIMAL,start=1412)
+out.set_page_label(1,132,style=PageLabelStyle.DECIMAL,start=1423)
 out.page_layout='/SinglePage'
 pdf=root/'Part-IX.pdf'
 out.write(pdf)
 reader=PdfReader(pdf)
-assert len(reader.pages)==115 and reader.page_labels[-1]=='1525'
+assert len(reader.pages)==133 and reader.page_labels[-1]=='1554'
 targets={p.indirect_reference.idnum for p in reader.pages}
 for page in reader.pages:
     assert len(page['/Annots'])>=4

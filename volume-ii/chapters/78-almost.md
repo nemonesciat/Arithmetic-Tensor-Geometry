@@ -34,7 +34,7 @@ The exact mean need not be a possible individual reading. In a single visit neit
 
 Let V be the average of (L_i − H)² with weights p_i. We use V for a variance here. The number of occupied letters is finite, so V is finite.
 
-Subtract H at each position. The cross terms between distinct positions disappear for exactly the reason on [page 1427 (Chapter 77)](77-crowd.md). Thus the average square of S/n − H is V/n.
+Subtract H at each position. The cross terms between distinct positions disappear for exactly the reason on [page 1439 (Chapter 77)](77-crowd.md). Thus the average square of S/n − H is V/n.
 
 ![A shrinking interval about the mean charge per letter. Its total squared share approaches one.](figures/band78.svg)
 
@@ -95,11 +95,30 @@ If V is zero all positive shares are equal and the band holds every occupied add
 
 In the first drawing the rate is about 1.252 bits. In the turned drawing it is two. Which answer would we have got if we had insisted on keeping everything?
 
+## Sixteen words on a shelf
+
+Take a heavy letter of share 3/4 and a light one of share 1/4. Put four letters in a word. A particular word of share 27/256 seems a reasonable representative. How many words can we safely price at that rate?
+
+Arrange the tickets by the number of light letters. Keep the denominator 256 off to one side.
+
+![A word and its entire layer have different prices.](figures/trial1439.svg)
+
+| Light letters | 0 | 1 | 2 | 3 | 4 |
+| --- | --- | --- | --- | --- | --- |
+| One word | 81 | 27 | 9 | 3 | 1 |
+| Whole layer | 81 | 108 | 54 | 12 | 1 |
+
+The average number of light letters is one. A word in that layer costs log(256/27) bits, exactly four times the entropy. Yet all four such words together carry only 108/256 of the weight.
+
+Give the typical band zero width. In four visits we have failed to collect even half. In five visits the average light count is 5/4 and the shelf is empty.
+
+In the proof we fixed a positive tolerance per visit before letting the number of visits increase. That order of instructions gave a growing room in which a crowd could gather. What would happen if the total tolerance stayed below half the gap between two charges?
+
 ## Workshop    /    Prices of words
 
 ### 1    The first check
 
-Compute V exactly for the three shares of [page 1434 (Chapter 78)](78-almost.md). Use only the price difference.
+Compute V exactly for the three shares of [page 1447 (Chapter 78)](78-almost.md). Use only the price difference.
 
 ### 2    Zero letters
 
@@ -123,7 +142,7 @@ Give the rival at most 2^a positions with a = n(H − 2t) for a fixed t with 0 <
 
 Find the rate for ε = 0. Prove exactly when it agrees with the answer for positive fixed ε.
 
-### 7    Unsolved    /    A moving target
+### 7    No solution printed    /    A moving target
 
 Allow loss 1/√n. Use a shrinking band to prove that the same entropy rate still holds.
 
@@ -135,7 +154,7 @@ Give one of two letters share 1/n on trial n and repeat this changing distributi
 
 ### 1    The first check
 
-The charge is a constant plus twice a light indicator. Subtracting its mean removes the constant. Squaring the multiplier gives four. [Page 1427 (Chapter 77)](77-crowd.md) gives V = 4 · 2/9 = 8/9.
+The charge is a constant plus twice a light indicator. Subtracting its mean removes the constant. Squaring the multiplier gives four. [Page 1439 (Chapter 77)](77-crowd.md) gives V = 4 · 2/9 = 8/9.
 
 ### 2    Zero letters
 
@@ -169,7 +188,7 @@ If H is less than log d, choose t smaller than the difference. Even the upper sh
 
 For a single shelf sequence achieving the limiting rate and vanishing loss, use t = n^(−1/4). The outside share is at most V/√n. The lower estimate at any fixed allowance eventually applies as well.
 
-### Notes and sources
+### Notes and sources    /    Classical
 
 This is the finite independent source argument called asymptotic equipartition. The two shelf estimates are the direct and converse arguments for fixed-length source coding. Our operational count refers to coordinate support. The unit called a bit measures its logarithm.
 

@@ -26,7 +26,7 @@ So any third independent solution must have w different from zero. Set w equal t
 
 ![Three parallel layers of the solution lattice. D connects the origin to the middle of the layer above it.](figures/layers9.svg)
 
-The hexagon on page 184 is now seen almost edge-on. All three sheets lie inside the solution space. Each step by D raises w by one.
+The hexagon on page 185 is now seen almost edge-on. All three sheets lie inside the solution space. Each step by D raises w by one.
 
 D has length 2. Could a shorter arrow escape? Below squared length 4 every entry is 0, 1 or -1. With one unit spent on w, at most two units remain. They cannot supply a sum of magnitude 3.
 
@@ -56,7 +56,7 @@ Inside a lattice of dimension r, expand a closed ball about the origin. Record t
 
 ![The dimension of the span jumps from zero to two at square root of two, then to three at two.](figures/jump9.svg)
 
-The first two records coincide on page 184. One radius can supply several new independent directions.
+The first two records coincide on page 185. One radius can supply several new independent directions.
 
 ### Choose arrows in order
 
@@ -116,7 +116,7 @@ This is the Gram case of the Cauchy-Binet formula. The list is primitive, so the
 
 ## A floor under the product
 
-Take any r independent lattice arrows. Use the lattice basis from page 189 to express them as rows of a square integer matrix T. Its determinant is a nonzero integer.
+Take any r independent lattice arrows. Use the lattice basis from page 190 to express them as rows of a square integer matrix T. Its determinant is a nonzero integer.
 
 The new cell has volume |det T| times E. Thus every such volume is a positive integer multiple of E.
 
@@ -124,7 +124,7 @@ The new cell has volume |det T| times E. Thus every such volume is a positive in
 
 On the other hand the volume cannot exceed the product of the edge lengths. Build the cell one edge at a time. Only the component perpendicular to the previous span contributes to the next height, and that component is at most the full length.
 
-Let P be the product of the lengths chosen on page 187.
+Let P be the product of the lengths chosen on page 188.
 
 > E ≤ |det T| E ≤ P.
 
@@ -166,7 +166,7 @@ Along the first new axis mark a distance λ(1) on each side of zero. Along the s
 
 ![A cutaway of the ellipsoid for the running example with its circular equator and taller third axis.](figures/egg9.svg)
 
-For the example on page 184 the first two semiaxes have length √2 and the third has length 2. In the perpendicular coordinates (a,b,c) the interior is given by
+For the example on page 185 the first two semiaxes have length √2 and the third has length 2. In the perpendicular coordinates (a,b,c) the interior is given by
 
 > a²/2 + b²/2 + c²/4 < 1.
 
@@ -194,9 +194,9 @@ The two inequalities contradict each other. The open ellipsoid contains no nonze
 
 ## Minkowski's second theorem
 
-Let b(r) be the volume of the r-dimensional Euclidean unit ball. Each stretch on page 194 multiplies volume by the length of one semiaxis. Together they multiply it by P.
+Let b(r) be the volume of the r-dimensional Euclidean unit ball. Each stretch on page 195 multiplies volume by the length of one semiaxis. Together they multiply it by P.
 
-The open ellipsoid has volume b(r)P. By page 195 it passes the empty-region test of page 192. Combine the result with page 191.
+The open ellipsoid has volume b(r)P. By page 196 it passes the empty-region test of page 193. Combine the result with page 192.
 
 > E ≤ P ≤ (2^r / b(r)) E.
 
@@ -208,11 +208,11 @@ In the plane the upper factor is 4/π, about 1.273. Chapter 7 gave the smaller f
 
 ### The number to watch
 
-In three dimensions the factor is 6/π, about 1.910. Before turning the page, compare this number with the possible values of |det T| on page 191. What has become impossible?
+In three dimensions the factor is 6/π, about 1.910. Before turning the page, compare this number with the possible values of |det T| on page 192. What has become impossible?
 
 ## Less than two cells
 
-Take three independent lattice arrows attaining the successive minima of a three-dimensional lattice. With T as on page 191, divide the volume estimates by E.
+Take three independent lattice arrows attaining the successive minima of a three-dimensional lattice. With T as on page 192, divide the volume estimates by E.
 
 > 1 ≤ |det T| ≤ P / E ≤ 6/π < 2.
 
@@ -224,7 +224,7 @@ There is only one integer in that interval. The determinant is 1 or -1. The cofa
 
 In dimension three, any independent triple attaining the minima is a lattice basis. This follows even for lattices with no rational coordinates. Once a lattice basis is given, the change of rows still has integer entries and the volume argument uses only Euclidean lengths.
 
-For our machine, A, B and D generate every integer solution. We already checked that by subtraction on page 186. The volume proof explains why the same conclusion holds without a conveniently placed perpendicular step.
+For our machine, A, B and D generate every integer solution. We already checked that by subtraction on page 187. The volume proof explains why the same conclusion holds without a conveniently placed perpendicular step.
 
 ## Five dimensions can hide a point
 
@@ -246,7 +246,7 @@ The five doubled arrows span the whole space over the reals. To reach the missin
 
 Suppose a system of homogeneous rational equations in n variables has k independent rows, with 0 < k < n. Discard redundant rows. Clear denominators, form the maximal minors and divide out their common divisor. Call the Euclidean length of this primitive list E.
 
-The row space has height E. By Chapter 8 so does the solution space. By page 190 the lattice of integer solutions therefore has covolume E.
+The row space has height E. By Chapter 8 so does the solution space. By page 191 the lattice of integer solutions therefore has covolume E.
 
 ![The row space and perpendicular space have matching heights. The solution lattice yields a product of lengths.](figures/bridge9.svg)
 
@@ -256,7 +256,7 @@ Put r = n - k. There exist r independent integer solutions whose Euclidean lengt
 
 > (2^r / b(r)) E.
 
-Indeed, choose the arrows on page 187 and apply page 196. At least one of these lengths is at most the r-th root of the displayed bound. Otherwise their product would exceed it.
+Indeed, choose the arrows on page 188 and apply page 197. At least one of these lengths is at most the r-th root of the displayed bound. Otherwise their product would exceed it.
 
 A change of rational row basis leaves the primitive list unchanged up to sign. The guarantee survives every such rewriting of the equations.
 
@@ -274,21 +274,21 @@ The cube root of 6.62 is less than 1.88. Our third arrow must have length at lea
 
 A deeper theorem of Bombieri and Vaaler gives a related result for integer equations. Measure each solution by its largest absolute coordinate. One can choose r independent integer solutions whose product of these sizes is at most E.
 
-That last assertion is a theorem quoted for comparison. Our ellipsoid argument gives the factor on page 199. Replacing Euclidean length by a smaller measurement alone would retain that factor. Removing it requires more information.
+That last assertion is a theorem quoted for comparison. Our ellipsoid argument gives the factor on page 200. Replacing Euclidean length by a smaller measurement alone would retain that factor. Removing it requires more information.
 
 ## Finding the missing step
 
 ### 1    Six and only six
 
-List all solutions of squared length 2 for the machine on page 184. Explain why none uses the fourth coordinate. Why do these six points form a regular hexagon in their sheet?
+List all solutions of squared length 2 for the machine on page 185. Explain why none uses the fourth coordinate. Why do these six points form a regular hexagon in their sheet?
 
 ### 2    A taller stack
 
-Use m = 2 on page 186. Find the three minima, the primitive height E and the ratio P / E. Explain why the ratio would be the same with m = 100.
+Use m = 2 on page 187. Find the three minima, the primitive height E and the ratio P / E. Explain why the ratio would be the same with m = 100.
 
 ### 3    Repair a grid
 
-In three coordinates start with (1,1,0), (1,-1,0) and (0,0,3). Find the determinant. Apply the repair on page 189 first at 2 and then at 3. Show that your final arrows reach (0,1,0).
+In three coordinates start with (1,1,0), (1,-1,0) and (0,0,3). Find the determinant. Apply the repair on page 190 first at 2 and then at 3. Show that your final arrows reach (0,1,0).
 
 ### 4    A volume in four coordinates
 
@@ -302,7 +302,7 @@ In perpendicular coordinates take an ellipsoid with semiaxes 1, 2 and 5. Test (0
 
 ### 6    The fourth dimension
 
-The four-dimensional unit ball has volume π²/2. Use this value to calculate the upper factor on page 196. Can the integer argument on page 197 still force determinant magnitude 1? Next try the parity construction on page 198 with four coordinates. What happens to the length of the all-ones arrow?
+The four-dimensional unit ball has volume π²/2. Use this value to calculate the upper factor on page 197. Can the integer argument on page 198 still force determinant magnitude 1? Next try the parity construction on page 199 with four coordinates. What happens to the length of the all-ones arrow?
 
 ### 7    One odd row
 
@@ -312,7 +312,7 @@ In the five-dimensional parity lattice keep the first four doubled coordinate ar
 
 Add 7x + 7y + 7z + 21w = 0 to the opening machine. What goes wrong if we take all two-column minors of the two rows? Repair the calculation and recover the product bound.
 
-## Solutions    /    1 through 4
+## Worked solutions    /    1 through 4
 
 ### 1    Six and only six
 
@@ -332,7 +332,7 @@ The determinant is -6. Replace the first row by half the sum of the first two ro
 
 The Gram table has rows (2,-1,0), (-1,2,0) and (0,0,4). Its determinant is (4 - 1) × 4 = 12. The four minors are -3, 1, -1 and 1. Their squares give 9 + 1 + 1 + 1 = 12. Their gcd is 1.
 
-## Solutions    /    5 through 8
+## Worked solutions    /    5 through 8
 
 ### 5    A point in the wrong ball
 
@@ -354,7 +354,7 @@ The second row is seven times the first. All two-column minors vanish, so there 
 
 ## What survives a product?
 
-Imagine two machines like the one on page 184. Each returns zero on its own space of solutions. Form a rectangular table by multiplying every coordinate of one solution by every coordinate of the other.
+Imagine two machines like the one on page 185. Each returns zero on its own space of solutions. Form a rectangular table by multiplying every coordinate of one solution by every coordinate of the other.
 
 > ‖U ⊗ V‖ = ‖U‖ ‖V‖.
 
@@ -366,8 +366,8 @@ We can also add those tables and use negative integer coefficients. Entries may 
 
 The first step is to describe exactly which tables belong to this lattice.
 
-### Further reading
+### Notes and sources    /    Classical
 
-[15] Notes on geometry of numbers, Theorems 1 and 2. Compare the general convex-body upper bound with the proof for balls on pages 192 to 195. Throughout this chapter a lattice basis must generate by integer coefficients.
+[15] Notes on geometry of numbers, Theorems 1 and 2. Compare the general convex-body upper bound with the proof for balls on pages 193 to 196. Throughout this chapter a lattice basis must generate by integer coefficients.
 
-[16] Louna Seppälä, Siegel’s Lemma and Minkowski’s Theorems, University of Oulu, 2015, §6.2. Compare the Bombieri-Vaaler estimate there with page 200. The gcd of the maximal minors is the factor removed when making our list primitive.
+[16] Louna Seppälä, Siegel’s Lemma and Minkowski’s Theorems, University of Oulu, 2015, §6.2. Compare the Bombieri-Vaaler estimate there with page 201. The gcd of the maximal minors is the factor removed when making our list primitive.

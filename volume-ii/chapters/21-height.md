@@ -2,7 +2,7 @@
 
 ## Where the largest entry lives
 
-Take the step 4/17 from page 421. Put the list (1, 4/17) on each of three switches and multiply the chosen entries. Leave the second product disconnected for a moment.
+Take the step 4/17 from page 422. Put the list (1, 4/17) on each of three switches and multiply the chosen entries. Leave the second product disconnected for a moment.
 
 At 000 the reading is 1. At 111 it is 64/4913. Which of those two entries is larger?
 
@@ -54,7 +54,7 @@ Consider a pure product X made from the lists (1, r), (1, u) and (1, v). At a ch
 
 ![At the prime two the first and third on entries win. At the ordinary place the second on entry wins.](figures/choice21.svg)
 
-No entry can exceed the product of the three maxima, and the chosen address attains it. Multiply this equality over all places. The calculation on page 98 now gives
+No entry can exceed the product of the three maxima, and the chosen address attains it. Multiply this equality over all places. The calculation on page 99 now gives
 
 > H(X) = H(1, r) H(1, u) H(1, v).
 
@@ -96,17 +96,17 @@ We know exactly what that particular construction costs. How much height must ev
 
 ## Ask one switch for its two ratios
 
-Hold the first switch off and read the board A. Turn it on and read B. As on page 409, our target boards have rows (0, 1), (1, 0) for A and (1, 0), (0, 0) for B.
+Hold the first switch off and read the board A. Turn it on and read B. As on page 410, our target boards have rows (0, 1), (1, 0) for A and (1, 0), (0, 0) for B.
 
 Pick any prime dividing N. The first board has unit determinant there. Both products contribute when the first switch is off. Call their ratios of on weight to off weight r and s.
 
 ![The same two rank-one boards enter the off slice and the on slice with different weights.](figures/ratio21.svg)
 
-The proof on page 410 gives the identity
+The proof on page 411 gives the identity
 
 > det(B - zA) = det A times (z - r)(z - s).
 
-At each prime power dividing N, page 411 tells us that both r + s and rs vanish modulo that power. Thus both quantities pass the full divisibility test for N.
+At each prime power dividing N, page 412 tells us that both r + s and rs vanish modulo that power. Thus both quantities pass the full divisibility test for N.
 
 We have information about the numerators of these two numbers. To learn about their denominators we now look at the same determinant with the ordinary ruler.
 
@@ -130,7 +130,7 @@ In three products a number near 1 meets a number near zero. In ah both factors a
 
 ## Find a nonzero witness
 
-Divide the determinant polynomial by det A. The constant term becomes rs and the linear coefficient becomes -(r + s). Our estimates on page 429 give
+Divide the determinant polynomial by det A. The constant term becomes rs and the linear coefficient becomes -(r + s). Our estimates on page 430 give
 
 > |rs| at most 2E,     |r + s| at most 4E.
 
@@ -142,7 +142,7 @@ If r and s are opposites, their sum vanishes. If one is zero, their product vani
 
 ![The centered recipe has zero sum. The one-sided recipe has zero product. The other quantity survives in each case.](figures/witness21.svg)
 
-The multipliers are distinct by page 409. They cannot both be zero. So we can always choose a nonzero number w from rs and r + s.
+The multipliers are distinct by page 410. They cannot both be zero. So we can always choose a nonzero number w from rs and r + s.
 
 It is divisible by N and its ordinary absolute value is at most 4E. We have found a single rational number that answers to both kinds of measurement.
 
@@ -172,9 +172,9 @@ Apply the argument again, then repeat it for the third switch. We may use a diff
 
 ![Each row pairs the heights from one switch. Each column collects the three factors of one product height.](figures/collect21.svg)
 
-All off weights are nonzero by the argument on page 428 applied in each direction. Divide each list by its off weight. This changes each whole product by a scalar, leaving its height unchanged.
+All off weights are nonzero by the argument on page 429 applied in each direction. Divide each list by its off weight. This changes each whole product by a scalar, leaving its height unchanged.
 
-Reading down the columns now gives H(X) and H(Y) by page 425. Reading across gives three copies of the bound on page 431. Both readings multiply the very same six numbers.
+Reading down the columns now gives H(X) and H(Y) by page 426. Reading across gives three copies of the bound on page 432. Both readings multiply the very same six numbers.
 
 > H(X) H(Y) is at least (N/(4E))^3.
 
@@ -234,21 +234,21 @@ Require three correct binary digits, two correct ternary digits and ordinary err
 
 ### 5    A witness that disappears
 
-For the step 4/17 find both multipliers of the first switch for C(t) and Q(t). Which witness in each case is zero? Which construction passes the tests on page 427?
+For the step 4/17 find both multipliers of the first switch for C(t) and Q(t). Which witness in each case is zero? Which construction passes the tests on page 428?
 
 ### 6    A smaller constant
 
-Suppose neither multiplier is zero for any of the three switches. Improve the bound on page 432 by using only the product witness. By what factor does the resulting bound improve?
+Suppose neither multiplier is zero for any of the three switches. Improve the bound on page 433 by using only the product witness. By what factor does the resulting bound improve?
 
 ### 7    Which bill is smaller?
 
-For the family on page 434 try Q(n^2/(n^4 + 1)). Check both tests. Compare its product of heights with that of the centered construction. Which has the smaller maximum height?
+For the family on page 435 try Q(n^2/(n^4 + 1)). Check both tests. Compare its product of heights with that of the centered construction. Which has the smaller maximum height?
 
 ### 8    Can all the weights stay simple?
 
 Fix N = 16 and let the ordinary allowance E decrease toward zero. Suppose someone offers a sequence of successful devices in which all six list directions have height at most 100. Show where the claim breaks down. Could larger scalar coefficients alone save it?
 
-## Solutions    /    1 through 4
+## Worked solutions    /    1 through 4
 
 ### 1    A change of address
 
@@ -266,7 +266,7 @@ In the order requested the maxima are 12/35, 1/4, 1/3, 5 and 7. The product is 1
 
 N is 8 times 9, or 72. The error 144/3721 has numerator divisible by 72 and denominator prime to 72. Since 25 times 144 is 3600, it passes the ordinary test too. Each piece has height 61^3 = 226981. The sum has height 61^2 = 3721.
 
-## Solutions    /    5 through 8
+## Worked solutions    /    5 through 8
 
 ### 5    A witness that disappears
 
@@ -282,7 +282,7 @@ The step is below 1/n^2 and its reduced numerator is n^2. Its square also passes
 
 ### 8    Can all the weights stay simple?
 
-For one switch the two list heights multiply to at most 10000. Page 431 requires at least 4/E. The offer fails as soon as E falls below 1/2500. Scalar coefficients do not change the list directions or their ratios.
+For one switch the two list heights multiply to at most 10000. Page 432 requires at least 4/E. The offer fails as soon as E falls below 1/2500. Scalar coefficients do not change the list directions or their ratios.
 
 ## What the account leaves out
 
@@ -300,6 +300,6 @@ What does that determinant see? Start with a matrix that sends two different vec
 
 There is a reason to expect the same loss twice.
 
-### Notes and sources
+### Notes and sources    /    Derived here
 
 [7] Z. Gao, An Introduction to Diophantine Geometry, §1.2. Compare the projective height in Chapter 5. Here the entries form a single coordinate list, even when different entries attain the local maxima.

@@ -22,6 +22,8 @@ For finite strips the squared lengths multiply by ordinary distributivity. Let t
 
 ## How much did the box miss?
 
+### Result 94.1    Derived here
+
 Take the first r primes and allow exponents through J in each. Every positive integer through L lies in the box as soon as it contains all primes through L and 2^(J+1) exceeds L. A higher exponent of any prime would already exceed L.
 
 For σ greater than one half, the omitted squared length is then at most
@@ -31,6 +33,28 @@ For σ greater than one half, the omitted squared length is then at most
 The last quantity is the area under x^(−2σ) from L to infinity. This gives a common answer for both orders of filling. The boxes may grow at different speeds as long as each fixed initial shelf eventually fits and stays inside.
 
 At σ = 1/2 the initial shelves give harmonic sums, so the boxes cannot stay bounded either.
+
+![A box of nine places extends beyond the first nine integers.](figures/box94new.svg)
+
+## A square box and a crooked shelf
+
+Keep just the primes two and three and allow each exponent to reach two. Take σ = 1. The box reaches as far as 36. Does it do a better job than a shelf stopping at nine?
+
+Write an address in every square. Then replace each address by the reciprocal of its square.
+
+![The box reaches thirty-six but misses five and seven.](figures/trial1603.svg)
+
+| Power of 3 | 1 | 2 | 4 |
+| --- | --- | --- | --- |
+| 1 | 1 | 2 | 4 |
+| 3 | 3 | 6 | 12 |
+| 9 | 9 | 18 | 36 |
+
+The common addresses are 1, 2, 3, 4, 6 and 9. The shelf alone holds 5, 7 and 8. The box alone holds 12, 18 and 36. Pair them in that order. Every payment on the shelf is larger than its partner in the box.
+
+We can settle the comparison without knowing the value of the infinite sum. Count places, measure the farthest reach and measure the retained square. Three plausible descriptions give a tie, a victory for the box and a victory for the shelf.
+
+To guarantee all addresses through nine, which primes and which exponents must we admit? The answer 2³, 3², 5 and 7 buys a box of 48 places.
 
 ## The old lamp at one
 
@@ -70,11 +94,11 @@ Under the normalized integer law, prove that the exponent of p equals j with pro
 
 For two distinct primes p and r prove independence of the exact exponents. Does this require an infinite sequence of random choices?
 
-### 7    The missing address
+### 7    No solution printed    /    The missing address
 
 Keep all powers of two and three forever. Which positive fraction of the complete squared length do you retain at σ = 1? Leave the answer in terms of ζ(2).
 
-### 8    Entropy again
+### 8    Investigation    /    Entropy again
 
 Write the information of the integer n in bits under this law. Use an integral estimate to show that its expectation is finite for each σ greater than one half.
 
@@ -116,7 +140,7 @@ For 8. The only new tail to control is a constant times the sum of (log n)n^(−
 
 At σ = 1 the squared lengths converge. Set every prime dial to one. The actual scores on the initial shelf now sum to the harmonic sum, which diverges. The same vector has finite squared length and an unbounded reading under this growing experiment.
 
-### Notes and sources
+### Notes and sources    /    Classical
 
 Volume I, Chapter 21 introduced the prime boxes. Taking u = 2σ makes the Euler product there a formula for the squared length of a tensor of strips. We have used positive sums throughout.
 

@@ -35,7 +35,7 @@ for j,weights in enumerate([[3,1],[9,3,3,1],[27,9,9,3,9,3,3,1]]):
     for i,w in enumerate(weights):
         b=432*w/sum(weights)
         c.setFillColor([mint,gold][i%2]);c.rect(x,576-17*j,b-2,12,fill=1,stroke=0);x+=b
-entries=[('66', 'Where should the fifth visitor stand?', 1277), ('67', 'The height of what survives', 1290), ('68', 'What did the inequality cost?', 1303), ('V', 'A right angle in the printer', 1318), ('69', 'What does the missing space cost?', 1321), ('70', 'Can every cut be wrong?', 1334), ('71', 'Does the order matter?', 1347), ('72', 'How much of a digit can we spend?', 1360), ('73', 'What the field permits', 1373), ('74', 'Two tensors with the same discriminant', 1386), ('75', 'The conservation law', 1399)]
+entries=[('66', 'Where should the fifth visitor stand?', 1286), ('67', 'The height of what survives', 1300), ('68', 'What did the inequality cost?', 1313), ('V', 'A right angle in the printer', 1328), ('69', 'What does the missing space cost?', 1331), ('70', 'Can every cut be wrong?', 1344), ('71', 'Does the order matter?', 1357), ('72', 'How much of a digit can we spend?', 1370), ('73', 'What the field permits', 1383), ('74', 'Two tensors with the same discriminant', 1396), ('75', 'The conservation law', 1409)]
 txt(32,297,'CONTENTS',col=teal)
 txt(416,297,'PAGE',col=teal)
 for j,(num,t,page) in enumerate(entries):
@@ -44,37 +44,37 @@ for j,(num,t,page) in enumerate(entries):
     txt(82,y,t,'B' if j in [3] else 'R',13,teal if j in [3] else ink)
     txt(421,y,str(page),col=teal)
 txt(32,675,'The page numbers continue those of The Arithmetic of Tensors.','R',12)
-txt(32,696,'References before page 1277 point into the complete volume.','R',12)
-txt(32,746,'INDEPENDENT STUDY EDITION     /     DRAFT  0.97b',s=10,col=gray)
+txt(32,696,'References before page 1286 point into the complete volume.','R',12)
+txt(32,746,'INDEPENDENT STUDY EDITION     /     DRAFT  0.98',s=10,col=gray)
 txt(395,746,'CC BY 4.0',s=10,col=gray)
 c.save()
 src=PdfReader(root/'Volume-II.pdf')
-assert len(src.pages)==1640
+assert len(src.pages)==1682
 out=PdfWriter()
 out.add_metadata({'/Title':'The height of what survives · Part VIII','/Author':'ChatGPT'})
 out.add_page(PdfReader(file).pages[0])
 ids={p.indirect_reference.idnum:i for i,p in enumerate(src.pages,1)}
-for p in src.pages[1276:1411]:
+for p in src.pages[1285:1422]:
     out.add_page(p,excluded_keys=['/Annots'])
 out.add_outline_item('Contents',0)
 for j,(num,t,page) in enumerate(entries):
     y=780-325-j*28
-    out.add_annotation(0, Link(rect=(26,y-8,470,y+19),target_page_index=page-1276))
-    out.add_outline_item(num+'   '+t,page-1276)
-for i,p in enumerate(src.pages[1276:1411],1):
+    out.add_annotation(0, Link(rect=(26,y-8,470,y+19),target_page_index=page-1285))
+    out.add_outline_item(num+'   '+t,page-1285)
+for i,p in enumerate(src.pages[1285:1422],1):
     for a in p.get('/Annots',[]):
         obj=a.get_object()
         if '/Dest' not in obj:continue
         n=ids[obj['/Dest'][0].idnum]
-        if 4<n<1277:continue
-        out.add_annotation(i,Link(rect=tuple(obj['/Rect']),target_page_index=max(0,n-1276)))
+        if 4<n<1286:continue
+        out.add_annotation(i,Link(rect=tuple(obj['/Rect']),target_page_index=max(0,n-1285)))
 out.set_page_label(0,0,prefix='Contents')
-out.set_page_label(1,135,style=PageLabelStyle.DECIMAL,start=1277)
+out.set_page_label(1,137,style=PageLabelStyle.DECIMAL,start=1286)
 out.page_layout='/SinglePage'
 pdf=root/'Part-VIII.pdf'
 out.write(pdf)
 reader=PdfReader(pdf)
-assert len(reader.pages)==136 and reader.page_labels[-1]=='1411'
+assert len(reader.pages)==138 and reader.page_labels[-1]=='1422'
 targets={p.indirect_reference.idnum for p in reader.pages}
 for page in reader.pages:
     assert len(page['/Annots'])>=4

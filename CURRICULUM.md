@@ -127,32 +127,32 @@ Use the [prerequisite map](prerequisites.md#volume-ii) to select a sequence. The
 
 | Chapters | Ask the student to demonstrate | Workshop |
 | --- | --- | --- |
-| 1–4 | Balance the ordinary and prime contributions of a rational determinant. | 78 |
-| 5–10 | Bound a minor by row lengths and explain how a short vector affects the bound. | 225 |
-| 11–16 | Group two copies and compare a grid correction with a small ordinary residual. | 346 |
-| 17–23 | Reduce a recipe at a prime and locate a collision in a moving matrix. | 473 |
-| 24–26 | Compute Smith factors from minors and decide which solutions gain a digit. | 535 |
-| 27–30 | Separate a basis change from a new recipe and exhibit a one-way limit. | 640 |
-| 31 | Compute width by projection and by perimeter. Explain why the local losses at a prime carry weights. | 661 |
-| 32–36 | Test every slice Gram matrix and bound the infimum of squared length. | 773 |
-| 37–38 | Draw a contraction and turn a nonzero integer reading into a capacity bound. | 813 |
-| 39–40 | Find a nearest point and explain how the choice of unit speed enters. | 854 |
-| 41–44 | Use a denominator to exclude small copy counts. Explain why an allowed count need not give a nonzero test. | 939 |
-| 45 | Remove a common factor before interpreting a zero at a prime. | 953 |
-| 46–47 | Price a shared bit, account for competing constructions and check the strict hypothesis on t. | 985 |
-| 48–51 | Use a perpendicular projection to bound squared length and test whether an integer array can attain the bound. | 1059 |
-| 52–55 | Choose roots, prove a signed recovery bound and compare operation counts with timings. | 1132 |
-| 56–57 | Exhibit two inputs with identical readings at one precision and separate them at the next. | 1164 |
-| 58–65 | Compare two placements of the visitors and test what survives a turn. | 1272 |
-| 66–68 | Separate the height contribution from the two entropy terms. | 1313 |
-| 69–72 | Recover a capacity from a perpendicular space and account for indivisible steps. | 1368 |
-| 73–75 | Distinguish the two pencils with discriminant −3 and verify both products. | 1407 |
-| 76–78 | Prove both bounds on the number of coordinates carrying a fixed share. | 1440 |
-| 79–80 | Compare the exact shelf count with the exponential rate and explain the lost signs. | 1462 |
-| 81–84 | State the admissible moves before giving an optimal dimension. | 1506 |
-| 85 | Fix a reading order before revealing the vector and justify its coefficient rate. | 1521 |
-| 86–88 | Reconstruct a product bill and find a sharp two-entry gain. | 1549 |
-| 89–91 | Calculate one energy by drawers and again by primitive rays. | 1577 |
-| 92–93 | State the order of limits and exhibit a growing shelf that breaks agreement. | 1596 |
-| 94–96 | Distinguish point evaluation from a fourth mean of the zeta function. | 1624 |
-| 97 | Use two means to recover the direction of a hidden unit arrow. | 1636 |
+| 1–4 | Balance the ordinary and prime contributions of a rational determinant. | 79 |
+| 5–10 | Bound a minor by row lengths and explain how a short vector affects the bound. | 226 |
+| 11–16 | Group two copies and compare a grid correction with a small ordinary residual. | 347 |
+| 17–23 | Reduce a recipe at a prime and locate a collision in a moving matrix. | 474 |
+| 24–26 | Compute Smith factors from minors and decide which solutions gain a digit. | 536 |
+| 27–30 | Separate a basis change from a new recipe and exhibit a one-way limit. | 643 |
+| 31 | Compute width by projection and by perimeter. Explain why the local losses at a prime carry weights. | 670 |
+| 32–36 | Test every slice Gram matrix and bound the infimum of squared length. | 782 |
+| 37–38 | Draw a contraction and turn a nonzero integer reading into a capacity bound. | 822 |
+| 39–40 | Find a nearest point and explain how the choice of unit speed enters. | 863 |
+| 41–44 | Use a denominator to exclude small copy counts. Explain why an allowed count need not give a nonzero test. | 948 |
+| 45 | Remove a common factor before interpreting a zero at a prime. | 962 |
+| 46–47 | Price a shared bit, account for competing constructions and check the strict hypothesis on t. | 994 |
+| 48–51 | Use a perpendicular projection to bound squared length and test whether an integer array can attain the bound. | 1068 |
+| 52–55 | Choose roots, prove a signed recovery bound and compare operation counts with timings. | 1141 |
+| 56–57 | Exhibit two inputs with identical readings at one precision and separate them at the next. | 1173 |
+| 58–65 | Compare two placements of the visitors and test what survives a turn. | 1281 |
+| 66–68 | Separate the height contribution from the two entropy terms. | 1323 |
+| 69–72 | Recover a capacity from a perpendicular space and account for indivisible steps. | 1378 |
+| 73–75 | Distinguish the two pencils with discriminant −3 and verify both products. | 1417 |
+| 76–78 | Prove both bounds on the number of coordinates carrying a fixed share. | 1454 |
+| 79–80 | Compare the exact shelf count with the exponential rate and explain the lost signs. | 1478 |
+| 81–84 | State the admissible moves before giving an optimal dimension. | 1534 |
+| 85 | Fix a reading order before revealing the vector and justify its coefficient rate. | 1550 |
+| 86–88 | Reconstruct a product bill and find a sharp two-entry gain. | 1581 |
+| 89–91 | Calculate one energy by drawers and again by primitive rays. | 1611 |
+| 92–93 | State the order of limits and exhibit a growing shelf that breaks agreement. | 1634 |
+| 94–96 | Distinguish point evaluation from a fourth mean of the zeta function. | 1665 |
+| 97 | Use two means to recover the direction of a hidden unit arrow. | 1678 |

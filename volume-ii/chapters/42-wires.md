@@ -2,13 +2,13 @@
 
 ## A lamp at either end
 
-Put a lamp of score one at 111 and another at 222. Leave the other six places dark. Join two copies as we did on [page 800 (Chapter 38)](38-wires.md).
+Put a lamp of score one at 111 and another at 222. Leave the other six places dark. Join two copies as we did on [page 809 (Chapter 38)](38-wires.md).
 
 ![The only two choices of opposite addresses. All three arrows point from the first copy to the second.](figures/ends42.svg)
 
 Read the top drawing. Every wire sees a 1 followed by a 2. We collect three plus signs. Read the bottom drawing. All three signs change. Our two lamps have earned us a total of zero.
 
-Try the test on [page 867 (Chapter 41)](41-survival.md). At every switch the two slices are perpendicular unit arrows. The board is already shortest. Its capacity is two. How did a perfectly balanced board manage to give us nothing?
+Try the test on [page 876 (Chapter 41)](41-survival.md). At every switch the two slices are perpendicular unit arrows. The board is already shortest. Its capacity is two. How did a perfectly balanced board manage to give us nothing?
 
 On two copies, exchanging the lamps reversed three signs. Give yourself four copies. Can you arrange the wires so that the two orders help each other?
 
@@ -140,7 +140,7 @@ When we meet a 2, close the most recently opened wire that is still waiting. Try
 
 Closing an older wire while a newer one waits would force the newer wire to cross it later. Thus each legal word gives exactly one drawing without crossings, and every such drawing occurs.
 
-There are our five candidates. Is the agreement with the last column on page 887 an accident?
+There are our five candidates. Is the agreement with the last column on page 896 an accident?
 
 ## The first time we go into debt
 
@@ -172,7 +172,7 @@ We have filled every available place. Every separately linear invariant of one r
 
 ## Give the copies different names
 
-We left a difficulty behind on page 881. A polynomial of degree d uses the same tensor d times. Our visitors were free to bring different columns. How can we separate the copies without losing invariance?
+We left a difficulty behind on page 890. A polynomial of degree d uses the same tensor d times. Our visitors were free to bring different columns. How can we separate the copies without losing invariance?
 
 Try the square of a score. Replace the score by ru + sv and pick out the coefficient of rs. We get 2uv. Set u and v equal and divide by two to recover the original square.
 
@@ -194,13 +194,15 @@ Expand P in entries. A term chooses an address in each copy. Write those address
 
 Fix all digits below the first row. In each copy these fixed digits leave just two scores to choose from. They form a column for our first switch. Comparing coefficients with those lower digits fixed gives a separately linear invariant of that row.
 
-Expand it in the basis on page 890. Its multipliers depend on the remaining rows. Why must they still obey all the other switches?
+Expand it in the basis on page 899. Its multipliers depend on the remaining rows. Why must they still obey all the other switches?
 
 Move the second switch. It mixes only the lower digits. The first-row drawings stay put. Since their expansion is unique, each multiplier must stay put as a function of the remaining rows. Otherwise we would have two expansions of the same reading.
 
 Repeat one row at a time. At the bottom we have only numbers multiplying complete drawings.
 
 ## Can one drawing do the job?
+
+### Result 42.1    Derived here
 
 Put T back into every place and divide by d factorial. We have expressed F as a sum of multiples of closed drawings on d copies. No row needs a crossing.
 
@@ -214,7 +216,7 @@ exactly when some closed drawing on a positive number of copies reads nonzero.
 
 ### What happened to uniqueness?
 
-With different visitors the row drawings were independent. Identifying all the copies can destroy that independence. Our very first two-copy drawing on page 879 became zero when we gave both copies the same tensor.
+With different visitors the row drawings were independent. Identifying all the copies can destroy that independence. Our very first two-copy drawing on page 888 became zero when we gave both copies the same tensor.
 
 We need only one surviving reading. We need not recover the coefficients of F to use it.
 
@@ -250,17 +252,17 @@ A proposed reading on four visitors has coefficients 3, -1, -2, -2, -1, 3 in the
 
 ### 4    Erase and replace
 
-Start with marks at 1 and 3 among five seats. List the sets other than the starting set obtained by adding and then erasing. How many times does the starting set appear in each order? Check the squared length identity of page 887 for the list with a single coefficient one at this set.
+Start with marks at 1 and 3 among five seats. List the sets other than the starting set obtained by adding and then erasing. How many times does the starting set appear in each order? Check the squared length identity of page 896 for the list with a single coefficient one at this set.
 
 ## Workshop    /    A better price
 
 ### 5    Which side of the cut?
 
-For four copies and three rows take A, B and C once each. Can the copies be split into two groups so that every wire goes between groups? What does this tell us about applying page 894?
+For four copies and three rows take A, B and C once each. Can the copies be split into two groups so that every wire goes between groups? What does this tell us about applying page 903?
 
 ### 6    Stop before the last row
 
-For any real three-switch tensor take its two slices at the last switch. Read the first two wires between a pair of copies whose last digits are i and j. Call the resulting number M(i,j). Why is M symmetric? Calculate it for the board on page 879.
+For any real three-switch tensor take its two slices at the last switch. Read the first two wires between a pair of copies whose last digits are i and j. Call the resulting number M(i,j). Why is M symmetric? Calculate it for the board on page 888.
 
 ### 7    Finish the drawing
 
@@ -286,7 +288,7 @@ The first available seat has seven possible partners, then five, three and one. 
 
 ### 3    Checking the bills
 
-Every row of the table on page 883 receives 3, -1 and -2 in some order. All bills are paid. At 1122 only C contributes, so its multiplier is 3. At 1212 we need the multiplier of A less 3 to be -1. The result is 2A + 3C.
+Every row of the table on page 892 receives 3, -1 and -2 in some order. All bills are paid. At 1122 only C contributes, so its multiplier is 3. At 1212 we need the multiplier of A less 3 to be -1. The result is 2A + 3C.
 
 ### 4    Erase and replace
 
@@ -320,7 +322,7 @@ The pair of lamps gave us zero on two copies. Four copies gave us a number. Cutt
 
 We came looking for a yes or no answer. In this example the drawing even paid the entire bill. We used a familiar piece of geometry to collect it. The length of a list of minors was the area of a parallelogram.
 
-### Notes and sources
+### Notes and sources    /    Derived here
 
 [47] B. Rhoades, The polytabloid basis expands positively into the web basis. For a wider view of the noncrossing drawings see the discussion of the web basis for two rows.
 

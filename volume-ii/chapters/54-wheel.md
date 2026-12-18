@@ -4,7 +4,7 @@
 
 Set out the eight lamps. Our visitor writes down a weight for each position. To read a wheel, multiply every score by its weight and add.
 
-We insist on a weight of one at position zero. We also insist that multiplying two wheels by the rule on [page 1099 (Chapter 53)](53-borrow.md) must multiply their readings.
+We insist on a weight of one at position zero. We also insist that multiplying two wheels by the rule on [page 1108 (Chapter 53)](53-borrow.md) must multiply their readings.
 
 ![The first six weights are forced once the visitor writes w under lamp one.](figures/ticket54.svg)
 
@@ -54,6 +54,8 @@ In Volume I we watched waves cancel over a long interval. Here a complete turn f
 
 ## Collect a whole turn
 
+### Result 54.1    Derived here
+
 Let z be any eighth root. Write H for the sum of the eight powers beginning with one. Slide every term along by one place.
 
 > zH = z + z² + ... + z⁷ + 1 = H.
@@ -76,7 +78,7 @@ Lamp three now contributes its score eight times. Lamp j contributes its score t
 
 Divide by eight. At seventeen this means multiply by fifteen. We have recovered a single lamp while hearing from every lamp in every report.
 
-To recover all eight, run the same table with two replaced by its reciprocal and divide the results by eight. The symmetry on page 1107 tells us why this exchanges the roles correctly.
+To recover all eight, run the same table with two replaced by its reciprocal and divide the results by eight. The symmetry on page 1116 tells us why this exchanges the roles correctly.
 
 ## An entire multiplication
 
@@ -126,7 +128,7 @@ Where have we met that pair of instructions before?
 
 ## The mixer in company again
 
-It is the machine on [page 991 (Chapter 48)](48-square.md). There we asked what a simultaneous round of sums and differences could tell us about a norm. Here a multiplication has prepared the second input.
+It is the machine on [page 1000 (Chapter 48)](48-square.md). There we asked what a simultaneous round of sums and differences could tell us about a norm. Here a multiplication has prepared the second input.
 
 ![Eight single lamps form four pairs at each of three successive levels.](figures/levels54.svg)
 
@@ -142,7 +144,7 @@ Keep the eight reports of one wheel. Multiply each report by the report at the o
 
 ![The frequency pairs under reversal. Zero and four are their own partners.](figures/reverse54.svg)
 
-A product of scores at addresses i and j acquires the factor 2^(ki-kj) from that pair of reports. Sum over k. By page 1109 the factor totals zero unless i = j. Then it totals eight.
+A product of scores at addresses i and j acquires the factor 2^(ki-kj) from that pair of reports. Sum over k. By page 1118 the factor totals zero unless i = j. Then it totals eight.
 
 The sum of the frequency products is eight times the sum of the original squares.
 
@@ -162,11 +164,11 @@ At ninety-seven try 33. Find its square and fourth power. Give the inverse of ei
 
 ### 3    Read lamp seven
 
-Use the products on page 1111. To isolate position seven, which powers of two should you use? Recover the remainder.
+Use the products on page 1120. To isolate position seven, which powers of two should you use? Recover the remainder.
 
 ### 4    Turn the wheel one step
 
-What does advancing every lamp one place do to report k? Deduce the answer to problem 8 on [page 1101 (Chapter 53)](53-borrow.md) without moving a single pair of lamps by hand.
+What does advancing every lamp one place do to report k? Deduce the answer to problem 8 on [page 1110 (Chapter 53)](53-borrow.md) without moving a single pair of lamps by hand.
 
 ## Workshop    /    The price of separation
 
@@ -180,7 +182,7 @@ Repeat the splitting for sixteen positions. How many meetings occur in one trans
 
 ### 7    A false energy
 
-Check the last experiment on page 1115. Give a nonzero wheel whose sum of squared scores vanishes at seventeen. What does the frequency identity say about that wheel?
+Check the last experiment on page 1124. Give a nonzero wheel whose sum of squared scores vanishes at seventeen. What does the frequency identity say about that wheel?
 
 ### 8    Open the wheel
 
@@ -216,7 +218,7 @@ Four levels of eight meetings give thirty-two. Three transforms at three marks p
 
 ### 7    A false energy
 
-The squares of the weights at lamp one are powers of four. Their sum vanishes by page 1109. The wheel beginning (1, 4) with all other entries zero has squared sum seventeen. Its reversed frequency products therefore sum to zero too.
+The squares of the weights at lamp one are powers of four. Their sum vanishes by page 1118. The wheel beginning (1, 4) with all other entries zero has squared sum seventeen. Its reversed frequency products therefore sum to zero too.
 
 ### 8    Open the wheel
 
@@ -226,8 +228,8 @@ Two terms at position four would land on zero instead of eight. Sixteen position
 
 On a wheel with n places, n a power of two, a primitive root gives us n visitors. The recovery proof uses a full turn and division by n. The splitting proof uses the fact that half a turn gives minus one. Both arguments work at any odd prime admitting the required root.
 
-### Notes and sources
+### Notes and sources    /    Classical
 
-The argument on pages 1105-1115 derives the finite Fourier inversion and convolution rules and the radix-two splitting used here. For the earlier wave experiment see Volume I, Chapter 44. The distinction between variable products and actual operations goes back to Chapter 52.
+The argument on pages 1114-1124 derives the finite Fourier inversion and convolution rules and the radix-two splitting used here. For the earlier wave experiment see Volume I, Chapter 44. The distinction between variable products and actual operations goes back to Chapter 52.
 
 We know exactly how many variable products a room needs. We know how to compute the reports. Put the arithmetic marks on the table again. At what size can we afford a second room?

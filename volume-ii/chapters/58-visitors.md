@@ -75,7 +75,7 @@ At this precision the visitor at ten can go home. In fact twice the middle repor
 
 ## Pay for one more digit
 
-At 125 the second difference from page 1171 reads 50c modulo 125. Cancel twenty-five on both sides, including in the modulus. We know 2c modulo five and therefore c modulo five.
+At 125 the second difference from page 1180 reads 50c modulo 125. Cancel twenty-five on both sides, including in the modulus. We know 2c modulo five and therefore c modulo five.
 
 To recover c modulo twenty-five we need reports modulo 625. Cancel the same twenty-five, then undo the factor two. What about b?
 
@@ -110,7 +110,7 @@ The new rows give the first report, the first step and the difference of the ste
 
 Chapter 25 has sent us three Smith factors. Their product is 250. The three distances between our visitors are 5, 5 and 10. Their product is also 250.
 
-Why did we have 125 answers on page 1172 rather than 250? Which inspector would notice the missing factor?
+Why did we have 125 answers on page 1181 rather than 250? Which inspector would notice the missing factor?
 
 ## Move just one visitor
 
@@ -167,7 +167,6 @@ For the same three addresses ask for the scores modulo eight. How many binary di
 
 For any positive h show by reversible integer operations that the evaluation board at 0, h and 2h has Smith factors 1, h and 2h². Count the boards giving zero reports modulo a positive integer m.
 
-
 ## Workshop    /    The bill
 
 ### 5    Trade two primes
@@ -178,7 +177,7 @@ Compare the steps 6 and 10. Calculate the ratio of the ordinary determinants and
 
 Keep the ends at zero and ten. Put the middle visitor at an integer k strictly between them. Without trying all nine positions find the one with the largest ordinary determinant. How many of the nine positions have the smallest possible loss in the determinant at five?
 
-### 7    Move the origin    /    Unsolved
+### 7    No solution printed    /    Move the origin
 
 Seat the three visitors at 7, 12 and 17. Does the old digit bill survive for every score separately? Try changing the origin of the message as well as the addresses.
 
@@ -204,7 +203,7 @@ The second difference is 18c. Four binary digits leave three after division by t
 
 ### 4    A rectangle of answers
 
-Take the three differences of page 1174 with step h. Below the first row the two nonzero rows end in (h, h²) and (0, 2h²). Subtract h times column two from column three. Each diagonal entry divides the next. A diagonal entry d allows gcd(d,m) inputs at zero, since each input must be a multiple of m/gcd(d,m). Multiply the counts for h and 2h².
+Take the three differences of page 1183 with step h. Below the first row the two nonzero rows end in (h, h²) and (0, 2h²). Subtract h times column two from column three. Each diagonal entry divides the next. A diagonal entry d allows gcd(d,m) inputs at zero, since each input must be a multiple of m/gcd(d,m). Multiply the counts for h and 2h².
 
 ## Worked solutions    /    The bill
 
@@ -222,8 +221,8 @@ Our last problem gave an odd answer. The best middle position for the ordinary r
 
 Place the visitor at 5 + u. The product of the two short distances is 25 − u². The first little motion either way costs us the square of the motion. We have met a right angle in this calculation before. Draw a circle of radius five on the long segment as diameter. What is the squared height above our visitor?
 
-### Notes and sources
+### Notes and sources    /    Derived here
 
-The integer operations are those of Chapter 25, page 496. The step from three reports to neighboring differences is the beginning of finite differences. The count on page 1180 uses only the single congruence for one Smith factor. For the product formula return to Chapter 4, page 62.
+The integer operations are those of Chapter 25, page 497. The step from three reports to neighboring differences is the beginning of finite differences. The count on page 1189 uses only the single congruence for one Smith factor. For the product formula return to Chapter 4, page 63.
 
 Three lengths have accounted for a volume. How many lengths will we need for four visitors?

@@ -1,8 +1,8 @@
 # Four returns to the workshops
 
-[Two-volume audit](../AUDIT.md) · [Finite checks](audit_checks.py) · Supplement to reader draft 0.97a
+[Two-volume audit](../AUDIT.md) · [Finite checks](audit_checks.py) · Supplement to reader draft 0.98
 
-The chapter pages remain fixed for review. These are arguments for checking and possible integration. No priority claims are intended.
+The four worked returns now appear in Chapters 27, 66, 75 and 77. These notes give their proofs in compact form. No priority claims are intended.
 
 ## 1. Which sign did the binary test forget?
 
@@ -32,7 +32,7 @@ Weigh an address by multiplying its three weights. Modulo two this just counts t
 
 Every first-order move changes just one factor. At least one unchanged factor still has pairing zero. Thus the signed test annihilates every derivative column over the integers. Two further tests read the inaccessible positions bfR and cgQ. The signed test has value one at aeR, so the three tests are independent over any field. This gives the ceiling 61.
 
-**A matching minor.** The recipe coefficients are zero or signed units. Consequently a derivative column has exactly the same support over the integers as modulo two. Start with aeR. For every new address in the growth tables on pp. 549–551 take the indicated column, recording the address as a new row. Each such column has a signed unit at its new row and vanishes at all later rows. Omitting the home row leaves a triangular minor of order 61 with determinant $1$ or $-1$. This proves the lower bound, including the Smith assertion.
+**A matching minor.** The recipe coefficients are zero or signed units. Consequently a derivative column has exactly the same support over the integers as modulo two. Start with aeR. For every new address in the growth tables on pp. 550–552 take the indicated column, recording the address as a new row. Each such column has a signed unit at its new row and vanishes at all later rows. Omitting the home row leaves a triangular minor of order 61 with determinant $1$ or $-1$. This proves the lower bound, including the Smith assertion.
 
 **A complete repair test.** Given a demand with zero at the two forbidden positions, solve backwards in the triangular minor. The only remaining discrepancy can be at home. If the signed weighted sum of the demand was zero, its home discrepancy vanishes too. All divisions used only signed units. This argument works even modulo a composite integer. Over the field of three elements each attainable demand has $3^{23}$ one-step solutions. This is a statement about the derivative at this recipe. Continuation of a chosen solution through every higher power is a different question.
 

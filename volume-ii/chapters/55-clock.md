@@ -46,11 +46,13 @@ At a destination j the operator at home pairs the score at i with the score at j
 
 ![The home desk counts one row, then repeats it at every address.](figures/home55.svg)
 
-The machine will of course have to locate those entries. Our first clock counts arithmetic on scores, including the conversions specified on [page 1095 (Chapter 53)](53-borrow.md). The time clock sees addressing too.
+The machine will of course have to locate those entries. Our first clock counts arithmetic on scores, including the conversions specified on [page 1104 (Chapter 53)](53-borrow.md). The time clock sees addressing too.
 
 We have chosen a particular opponent, the direct sum of products. A faster integer method is welcome to beat either desk. Winning this race establishes no lower bound on all possible integer algorithms.
 
 ## Count one room
+
+### Result 55.1    Worked example
 
 Write n = 2^k. Each of k levels contains n/2 meetings. Each meeting spends one multiplication and two additions or subtractions. Even multiplication by one pays.
 
@@ -66,7 +68,7 @@ One room has now spent 9nk/2 + 5n - 2. We still owe for the second room and a re
 
 ## Bring back lamp zero
 
-In one run the two readings at zero were 813 and 9085. Replace the forty on [page 1091 (Chapter 53)](53-borrow.md) by 5853. Check the ticket.
+In one run the two readings at zero were 813 and 9085. Replace the forty on [page 1100 (Chapter 53)](53-borrow.md) by 5853. Check the ticket.
 
 > 12,289 × 5853 = 40,961 × 1756 + 1.
 
@@ -74,7 +76,7 @@ The difference 8272 times 5853 leaves 114 at the second prime. Take 114 steps fr
 
 ![An example of an actual reconstruction in the measured run.](figures/stitch55.svg)
 
-This is already in the centered interval. Our procedure nevertheless prepares the negative alternative. We are keeping the seven-mark rule on [page 1096 (Chapter 53)](53-borrow.md) for every lamp.
+This is already in the centered interval. Our procedure nevertheless prepares the negative alternative. We are keeping the seven-mark rule on [page 1105 (Chapter 53)](53-borrow.md) for every lamp.
 
 Double the single-room bill. Add 7n. The full price for this recipe is
 
@@ -132,7 +134,7 @@ Put a score of 123 at position zero on one wheel and 100 at zero on the other. L
 
 The first room reports eleven. The same report would have come from multiplying a single eleven by a single one. Every other report on the resulting wheels agrees as well.
 
-We can test the error without an expensive reference multiplication. Ask for the sum of the scores. The visitor charging one on [page 1106 (Chapter 54)](54-wheel.md) knows what it ought to be.
+We can test the error without an expensive reference multiplication. Ask for the sum of the scores. The visitor charging one on [page 1115 (Chapter 54)](54-wheel.md) knows what it ought to be.
 
 Would passing that one test settle the matter?
 
@@ -146,7 +148,7 @@ Try a second visitor with price z. The false answer has gained 1 - z. Any choice
 
 Could a more ingenious error escape every visitor in one room? Add that room's prime to one entry. Every visitor in that room agrees. Even the entire invertible transform cannot restore the missing integer.
 
-The transform and the trip into a room lose different amounts of information. Within one room the transform has an inverse. To come home from the rooms we used the bound on page 1122.
+The transform and the trip into a room lose different amounts of information. Within one room the transform has an inverse. To come home from the rooms we used the bound on page 1131.
 
 ## What the saving depended on
 
@@ -172,7 +174,7 @@ List every item of the two-room bill at sixteen positions. Count the two tables 
 
 ### 3    A negative answer
 
-The 512-place run returned 9184 and 25497 at position zero. Use the ticket on page 1126. Check that -1,244,294 has those readings and show why it is the unique allowed answer.
+The 512-place run returned 9184 and 25497 at position zero. Use the ticket on page 1135. Check that -1,244,294 has those readings and show why it is the unique allowed answer.
 
 ### 4    One new table
 
@@ -236,10 +238,10 @@ In the recorded run the first winning sample was 128. The script already alterna
 
 We did save time, even with two rooms. We had to wait longer than our arithmetic suggested.
 
-### Notes and sources
+### Notes and sources    /    Derived here
 
-The table on page 1128 records a local run of borrow.py using 64-bit Python 3.12.16. For each n the program generated two lists with seed 52000 + n and uniform integer entries from -400 through 400. It checked the full answers before timing and after each trial. The table reports medians of eleven warm calls per method.
+The table on page 1137 records a local run of borrow.py using 64-bit Python 3.12.16. For each n the program generated two lists with seed 52000 + n and uniform integer entries from -400 through 400. It checked the full answers before timing and after each trial. The table reports medians of eleven warm calls per method.
 
-The timed calls include the power tables, input reductions, transforms, output assembly and signed recovery. They exclude generating data, choosing the fixed parameters, program startup and checking the answers. Timings are specific to the implementations and machine. Compare the counts on pages 1124-1127 with the actual routines.
+The timed calls include the power tables, input reductions, transforms, output assembly and signed recovery. They exclude generating data, choosing the fixed parameters, program startup and checking the answers. Timings are specific to the implementations and machine. Compare the counts on pages 1133-1136 with the actual routines.
 
 We owe the visitor at the end of Chapter 52 a return trip. Put the two prices on the ordinary real line. Start moving them together.

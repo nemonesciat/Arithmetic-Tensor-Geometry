@@ -64,9 +64,9 @@ As in Chapter 32, e means switch position 1 and f means position 2. Products of 
 
 ## A diagonal that tells half the story
 
-Use the first pair from page 687. In our compact notation the tensor is eee + eef. For the last switch the Gram matrix has four ones. Its diagonal looks balanced.
+Use the first pair from page 696. In our compact notation the tensor is eee + eef. For the last switch the Gram matrix has four ones. Its diagonal looks balanced.
 
-The rotation from page 687 replaces U and V by √2 U and zero. Their new squared lengths are two and zero. A squeeze can now reduce the total as far as we wish.
+The rotation from page 696 replaces U and V by √2 U and zero. Their new squared lengths are two and zero. A squeeze can now reduce the total as far as we wish.
 
 ![A rotation transfers the overlap of two repeated boards into unequal diagonal entries. A squeeze then reduces the occupied board.](figures/hidden33.svg)
 
@@ -90,7 +90,7 @@ The product of the two summands stays ac. Their sum is smallest when they are eq
 
 The best choice satisfies t^4 = c/a. If a = 4 and c = 1, take t = 1/√2. The total falls from five to four. Taking t = 1/2 instead merely exchanges the shares.
 
-If one slice is zero, shrink the other toward zero as on page 691. A nonzero tensor cannot reach zero by an invertible move.
+If one slice is zero, shrink the other toward zero as on page 700. A nonzero tensor cannot reach zero by an invertible move.
 
 We can now draw our first conclusion. If even one slot fails its balance test, a rotation followed by a squeeze in that slot makes the tensor strictly shorter.
 
@@ -114,13 +114,13 @@ Can we always attain that lower bound by working in just this slot?
 
 Turn the two lists continuously. At a quarter turn they have become −V and U. Their dot product is now −b. Somewhere along the way the dot product must have been zero. If it started at zero, no turn was needed.
 
-For independent lists both lengths are still positive. Use page 692 to equalize them. Their product is the preserved area, so we have attained the lower bound.
+For independent lists both lengths are still positive. Use page 701 to equalize them. Their product is the preserved area, so we have attained the lower bound.
 
 > Least squared length in one slot = 2√(ac − b²).
 
 ![Starting with squared lengths five and five and overlap three, a turn gives eight and two with no overlap. A squeeze gives four and four.](figures/orthogonal33.svg)
 
-For example, take the lists (2, 1, 0, 0) and (2, −1, 0, 0). The turn on page 687 gives perpendicular lists of squared lengths eight and two. The best squeeze brings their sum down to eight.
+For example, take the lists (2, 1, 0, 0) and (2, −1, 0, 0). The turn on page 696 gives perpendicular lists of squared lengths eight and two. The best squeeze brings their sum down to eight.
 
 For dependent lists the same expression gives the infimum. Once they are perpendicular, at least one must be zero. Unless both are zero the infimum is never reached.
 
@@ -174,9 +174,9 @@ Operations in different slots commute. On a pure tensor the first operation chan
 
 ![Three parallel rows of moves grouped into initial rotations, simultaneous squeezes and final rotations.](figures/stages33.svg)
 
-Decompose the three changes by page 697. Now gather all the initial rotations together, followed by all the squeezes and then all the final rotations.
+Decompose the three changes by page 706. Now gather all the initial rotations together, followed by all the squeezes and then all the final rotations.
 
-The initial rotations may alter every entry. They preserve the length and, by page 695, every balance condition. Call the rotated tensor X.
+The initial rotations may alter every entry. They preserve the length and, by page 704, every balance condition. Call the rotated tensor X.
 
 The final rotations cannot alter the length reached by the squeezes. It remains to check just one calculation. Starting with any balanced X, can three simultaneous diagonal squeezes reduce its length?
 
@@ -198,7 +198,7 @@ We needed the off-diagonal Gram entries before this step. They guaranteed that f
 
 Let the three squeezes multiply their first directions by r, s and t, all positive. The second directions receive the reciprocals. Let m be the multiplier at an address. At 121, for instance, m = rt/s.
 
-The new squared length divided by the old one is the weighted average of m², using the probabilities on page 699.
+The new squared length divided by the old one is the weighted average of m², using the probabilities on page 708.
 
 ![Each first position contributes a positive signed logarithm and each second position the opposite. Both positions carry total probability one half.](figures/logs33.svg)
 
@@ -212,21 +212,23 @@ No independence was needed. But we want the average of m² itself. Taking a loga
 
 ## From a local test to a global minimum
 
+### Result 33.1    Derived here
+
 For any positive number z we have z ≥ 1 + log z. Indeed, the difference z − 1 − log z has derivative 1 − 1/z. It decreases up to one and increases afterward. Its minimum value is zero.
 
 ![The curve z minus one minus log z touches the horizontal axis at one. It is positive on both sides.](figures/gap33.svg)
 
-Apply this inequality to z = m² at every address and take the weighted average. Page 700 gives
+Apply this inequality to z = m² at every address and take the weighted average. Page 709 gives
 
 > Average of m² ≥ 1 + 0 = 1.
 
-The three squeezes cannot reduce squared length. Neither can the entire triple of changes, since we accounted for its rotations on page 698.
+The three squeezes cannot reduce squared length. Neither can the entire triple of changes, since we accounted for its rotations on page 707.
 
 ### The balance criterion
 
 A real two by two by two tensor has minimum Euclidean length in its orbit under independent determinant-one changes exactly when all three slice Gram matrices equal half the total squared length times the identity.
 
-The forward direction was page 692. We have just proved the reverse direction for nonzero tensors. The zero tensor satisfies both conditions directly.
+The forward direction was page 701. We have just proved the reverse direction for nonzero tensors. The zero tensor satisfies both conditions directly.
 
 ## Can two shortest answers look different?
 
@@ -236,7 +238,7 @@ All the multipliers are positive, so each occupied entry is multiplied by one. E
 
 ![Opposite squeezes in the first two slots cancel at both occupied addresses of D. The third slot is unchanged.](figures/still33.svg)
 
-Return to the full triple of moves on page 698. If the starting and ending tensors are both shortest in the same orbit, the intervening squeezes have just been shown to fix the initially rotated tensor. Only the rotations matter to the result.
+Return to the full triple of moves on page 707. If the starting and ending tensors are both shortest in the same orbit, the intervening squeezes have just been shown to fix the initially rotated tensor. Only the rotations matter to the result.
 
 Thus two shortest representatives of the same orbit differ by rotations in their three planes. The changes that connect them need not themselves be rotations. On D, stretch the first e direction by two and the second by one half, with reciprocal factors on f. The two occupied entries stay exactly as they were.
 
@@ -250,7 +252,7 @@ Use the same positive squeeze factor t in every slot. The first score becomes 4t
 
 Equal scores require 4t^4 = 1. Take t = 1/√2. Each of the four scores is now √2. Each switch has two scores on each side and the slices are still perpendicular. All three Gram matrices are 4I.
 
-The new squared length is eight. Page 701 certifies that no combination of allowed changes can improve it. We found the move by looking at four numbers. The proof of optimality covers even moves that would light up all eight positions.
+The new squared length is eight. Page 710 certifies that no combination of allowed changes can improve it. We found the move by looking at four numbers. The proof of optimality covers even moves that would light up all eight positions.
 
 ## Workshop    /    Read the overlap
 
@@ -264,7 +266,7 @@ Let V = 2U, with ‖U‖ = 1. Find the trace and determinant of the Gram matrix.
 
 ### 3    A fair switch that cheats
 
-Put score one at all eight addresses. What probability does page 699 give each address? Are all the switches fair? Compute one Gram matrix and explain the verdict.
+Put score one at all eight addresses. What probability does page 708 give each address? Are all the switches fair? Compute one Gram matrix and explain the verdict.
 
 ### 4    Read the three cuts
 
@@ -278,17 +280,17 @@ Use squeezes with factors 2, 3 and 1/6 on D. Check both occupied addresses. What
 
 ### 6    Two routes to eight
 
-For the original four-lamp tensor of page 703 find the two slices at the third switch. Compute the determinant of their mixture and the discriminant. Does the lower bound on [page 680 (Chapter 32)](32-polynomials.md) also certify the minimum squared length eight?
+For the original four-lamp tensor of page 712 find the two slices at the third switch. Compute the determinant of their mixture and the discriminant. Does the lower bound on [page 689 (Chapter 32)](32-polynomials.md) also certify the minimum squared length eight?
 
 ### 7    One repair upsets another
 
-Use the four addresses of page 703 with positive scores whose squares, in the same order, are 1, 4, 2 and 3. Verify that the first switch is balanced. Squeeze only the second switch with t² = 3/2. Does the total fall? Does the first switch stay balanced?
+Use the four addresses of page 712 with positive scores whose squares, in the same order, are 1, 4, 2 and 3. Verify that the first switch is balanced. Squeeze only the second switch with t² = 3/2. Does the total fall? Does the first switch stay balanced?
 
 ### 8    At the edge of the orbit
 
 Suppose a sequence of allowed transforms of a fixed tensor has lengths approaching the infimum. Suppose also that the tensors themselves converge to Y. Must Y be balanced? Must it belong to the original orbit? Try W for the second question.
 
-## Solutions    /    1 through 4
+## Worked solutions    /    1 through 4
 
 ### 1    Same diagonal, different verdict
 
@@ -306,11 +308,11 @@ Every address has probability 1/8. Each switch is fair. Both boards consist of f
 
 The first and third Gram matrices are I. The middle one is diagonal with entries 2 and 0. Squeezing the middle slot multiplies the whole tensor by t. The two other Gram matrices become t²I, so those slots remain balanced.
 
-## Solutions    /    5 through 8
+## Worked solutions    /    5 through 8
 
 ### 5    A weight that never moves
 
-The two multipliers are 2 × 3 × (1/6) and its reciprocal. Both equal one. In general the product of the three positive factors must equal one, by the equality test on page 702.
+The two multipliers are 2 × 3 × (1/6) and its reciprocal. Both equal one. In general the product of the three positive factors must equal one, by the equality test on page 711.
 
 ### 6    Two routes to eight
 
@@ -322,7 +324,7 @@ The first shares begin at five and five. The second shares begin at three and se
 
 ### 8    At the edge of the orbit
 
-By continuity Y has the limiting length. If a fixed allowed move shortened Y, it would also carry sufficiently late members of the sequence below the original infimum. That is impossible. Thus Y is balanced by page 701. For W the limit can be zero, which lies outside its orbit.
+By continuity Y has the limiting length. If a fixed allowed move shortened Y, it would also carry sufficiently late members of the sequence below the original infimum. That is impossible. Thus Y is balanced by page 710. For W the limit can be zero, which lies outside its orbit.
 
 ## A shortest answer at the boundary
 
@@ -330,10 +332,10 @@ Take any nonzero tensor and choose a sequence of orbit points whose lengths tend
 
 For D we could start at the minimum. For the four lamps we found the right squeeze. For W we had to leave the orbit to reach zero. In each case the closure contains a shortest answer.
 
-### Notes and sources
+### Notes and sources    /    Classical
 
 [42] R. W. Richardson and P. J. Slodowy, Minimum Vectors for Real Reductive Algebraic Groups (1990). The minimum and rotation statements here are a concrete real instance of the theory of minimum vectors associated with Kempf and Ness.
 
-For tensor scaling and the null cone see reference 41 on [page 686 (Chapter 32)](32-polynomials.md). We have proved the criterion here using only two-dimensional changes in real coordinates.
+For tensor scaling and the null cone see reference 41 on [page 695 (Chapter 32)](32-polynomials.md). We have proved the criterion here using only two-dimensional changes in real coordinates.
 
 The sequence we just chose presupposes that we can get arbitrarily close to the best length. Can we construct such a sequence by adjusting one Gram matrix at a time?

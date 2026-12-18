@@ -81,7 +81,7 @@ The white cube costs one and the ochre cube costs four at two. Both have geometr
 
 ## Change the directions alone
 
-Adjoin a root z of z² + z + 1. The polynomial has no root in the original field. A root would give a nonzero pair (z,1) with zero value on [page 1387 (Chapter 74)](74-pencils.md). In the larger field the first pencil factors, and so does the second by substitution.
+Adjoin a root z of z² + z + 1. The polynomial has no root in the original field. A root would give a nonzero pair (z,1) with zero value on [page 1397 (Chapter 74)](74-pencils.md). In the larger field the first pencil factors, and so does the second by substitution.
 
 Have we also slipped in half steps? Every element has the form a + bz. The product with its conjugate is a² − ab + b². For a nonzero element this has valuation twice the smaller valuation of a,b by our table with a sign changed.
 
@@ -125,7 +125,7 @@ In the first example the target valuation was exactly one. There was no rounding
 
 ### 1    A denominator
 
-Evaluate the valuations of both pencils on [page 1387 (Chapter 74)](74-pencils.md) at (1/4,1/2). Check directly.
+Evaluate the valuations of both pencils on [page 1397 (Chapter 74)](74-pencils.md) at (1/4,1/2). Check directly.
 
 ### 2    A failed argument
 
@@ -133,11 +133,11 @@ A reader tests the prospective integral position only at (1,0) and (0,1). Give a
 
 ### 3    The common scale
 
-Double both cubes of [page 1388 (Chapter 74)](74-pencils.md). Compute the new discriminants and both local costs at two. Are the examples now integer tensors?
+Double both cubes of [page 1398 (Chapter 74)](74-pencils.md). Compute the new discriminants and both local costs at two. Are the examples now integer tensors?
 
 ### 4    Unequal images
 
-Explain why the image sets used on [page 1389 (Chapter 74)](74-pencils.md) are unequal even though both contain zero. Does the proof need every number of even valuation to occur in the white image?
+Explain why the image sets used on [page 1399 (Chapter 74)](74-pencils.md) are unequal even though both contain zero. Does the proof need every number of even valuation to occur in the white image?
 
 ## Workshop    /    Looking at another prime
 
@@ -149,9 +149,9 @@ Choose C with B = 0 giving a white and an ochre pair at five. Give the two penci
 
 Suppose v₂(Δ) = 4k + r with 0 ≤ r < 4. What residue test is necessary for attaining valuation k? Which r is always excluded?
 
-### 7    Unsolved    /    The other places
+### 7    No solution printed    /    The other places
 
-For the white and ochre cubes on [page 1388 (Chapter 74)](74-pencils.md) compute every finite cost away from two. Give a reason that works at the prime dividing the discriminant as well.
+For the white and ochre cubes on [page 1398 (Chapter 74)](74-pencils.md) compute every finite cost away from two. Give a reason that works at the prime dividing the discriminant as well.
 
 ### 8    Investigation    /    How much information?
 
@@ -179,7 +179,7 @@ The value one occurs in the white set and cannot occur in the ochre set. This su
 
 ### 5    A pair at five
 
-Nonzero squares modulo five are one and four. Take C = −2. The pencils are x² − 2y² and 5x² − 2y²/5. Both discriminants are eight. The first cube has cost one. All nonzero values of the second have odd valuation by removing a common power from x and y/5. The three tests exclude integral positions. The displayed realization on [page 1392 (Chapter 74)](74-pencils.md) costs twenty-five.
+Nonzero squares modulo five are one and four. Take C = −2. The pencils are x² − 2y² and 5x² − 2y²/5. Both discriminants are eight. The first cube has cost one. All nonzero values of the second have odd valuation by removing a common power from x and y/5. The three tests exclude integral positions. The displayed realization on [page 1402 (Chapter 74)](74-pencils.md) costs twenty-five.
 
 ### 6    A necessary residue
 
@@ -193,8 +193,8 @@ For one and five we already had directions. A new field let us take half a step.
 
 Both difficulties disappear when arbitrary algebraic moves are available. To keep the arithmetic of the original experiment we ought to record what it cost to stay at home.
 
-### Notes and sources
+### Notes and sources    /    Project argument, unrefereed
 
-The valuation argument uses only reduction of a primitive pair and homogeneity of degree two. The calculation on [page 1391 (Chapter 74)](74-pencils.md) uses uniqueness of the extension of the absolute value on a complete local field. Our examples separate two costs. They give no general classification of nonsplit orbits.
+The valuation argument uses only reduction of a primitive pair and homogeneity of degree two. The calculation on [page 1401 (Chapter 74)](74-pencils.md) uses uniqueness of the extension of the absolute value on a complete local field. Our examples separate two costs. They give no general classification of nonsplit orbits.
 
 When we multiply the answers from all the inspectors, will these extra costs disappear against one another?

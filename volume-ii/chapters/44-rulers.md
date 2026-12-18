@@ -44,13 +44,13 @@ Now put four binary switches on the table. How many tests shall we keep? We must
 
 ## A board that asks for another test
 
-Set out three boards from earlier chapters. On the first put unit scores at 1111 and 2222. On the second use the signed square of [page 911 (Chapter 43)](43-chairs.md). On the third use the corner and four neighbors of Chapter 43, page 900, with unit scores.
+Set out three boards from earlier chapters. On the first put unit scores at 1111 and 2222. On the second use the signed square of [page 920 (Chapter 43)](43-chairs.md). On the third use the corner and four neighbors of Chapter 43, page 909, with unit scores.
 
 ![The first successful sizes for the three boards are two, four and six.](figures/three44.svg)
 
 Start with an empty drawer. The opposite-pair drawing reads two on the first board. Keep it. The second board escapes this test but ABBA reads four. Keep ABBA.
 
-The third board escapes both. We already know that every two-copy and every four-copy reading vanishes there. The ring on [page 907 (Chapter 43)](43-chairs.md) reads twelve. Into the drawer it goes.
+The third board escapes both. We already know that every two-copy and every four-copy reading vanishes there. The ring on [page 916 (Chapter 43)](43-chairs.md) reads twelve. Into the drawer it goes.
 
 We have earned three tests. We have yet to show that we can ever stop. There are infinitely many real boards to bring to the table, even with four switches.
 
@@ -98,7 +98,7 @@ Starting at (2, 1) we can reach (5, 2) by multiplying by x³y. We cannot reach (
 
 Every product we can reach lies in the corner extending to the right and upwards, including both edges. A product lies there exactly when it is divisible by the product at the tip.
 
-The coordinates on this page count uses of scores. On [page 902 (Chapter 43)](43-chairs.md) the coordinates recorded the digits at an address. Here a single address gets a whole axis of its own.
+The coordinates on this page count uses of scores. On [page 911 (Chapter 43)](43-chairs.md) the coordinates recorded the digits at an address. Here a single address gets a whole axis of its own.
 
 ## Which term comes first?
 
@@ -114,7 +114,7 @@ The two leading terms cancel. All the other terms involved stand lower in the or
 
 ## What the next board protects
 
-When a new drawing earns its place, copy its polynomial onto the scratch paper. As long as its leader lies in the corner of any earlier scratch leader, carry out the subtraction on page 928.
+When a new drawing earns its place, copy its polynomial onto the scratch paper. As long as its leader lies in the corner of any earlier scratch leader, carry out the subtraction on page 937.
 
 The degree cannot go up. With a fixed finite number of scores there are only finitely many products up to that degree. Each subtraction lowers the leader. We must stop.
 
@@ -162,7 +162,7 @@ Fix a positive number of binary switches. List all the closed drawings on positi
 
 Keep a drawing precisely when some real board escapes every drawing kept so far and gives this one a nonzero reading. We are describing a mathematical selection. Deciding whether such a board exists could itself be hard work.
 
-If we kept infinitely many drawings, page 929 would give us infinitely many tips and page 931 would rule them out. So we keep only finitely many.
+If we kept infinitely many drawings, page 938 would give us infinitely many tips and page 940 would rule them out. So we keep only finitely many.
 
 A rejected drawing read zero on every board then still waiting. It certainly reads zero on every board left at the end. By Chapter 42 those final boards are exactly the ones that can disappear.
 
@@ -176,7 +176,7 @@ We chose the supply before seeing the board. The argument has given us no numeri
 
 Can we simply stop at the first size that gives no new information?
 
-Imagine testing the corner and four neighbors of [page 900 (Chapter 43)](43-chairs.md). Two copies give nothing. Four copies give nothing. Six give twelve. This warns us about one board. Our selection rule on page 932 concerns all boards at once.
+Imagine testing the corner and four neighbors of [page 909 (Chapter 43)](43-chairs.md). Two copies give nothing. Four copies give nothing. Six give twelve. This warns us about one board. Our selection rule on page 941 concerns all boards at once.
 
 Here is a small experiment that makes the distinction precise. Read, in order, the following polynomials in two real scores.
 
@@ -208,7 +208,7 @@ We have spent a long time proving that a finite drawer exists. Suppose our immed
 
 Must we wait until we know what is in the drawer?
 
-On [page 894 (Chapter 42)](42-wires.md) we split a drawing into two sides and read a dot product. [Page 898 (Chapter 42)](42-wires.md) supplied a drawing that refused to split. With the three pairings A, B and C on four copies every copy is joined to every other.
+On [page 903 (Chapter 42)](42-wires.md) we split a drawing into two sides and read a dot product. [Page 907 (Chapter 42)](42-wires.md) supplied a drawing that refused to split. With the three pairings A, B and C on four copies every copy is joined to every other.
 
 ![The six connections among four copies. The three connections of a triangle already prevent a division into two sides.](figures/knot44.svg)
 
@@ -232,7 +232,9 @@ Thus the length of the joined board is at most the product of the two original l
 
 ## Keep joining
 
-Join two pieces along all the wires between them. This last instruction matters. If we left one such wire for later it would have both ends on a single piece, and our proof on page 936 used two separate lists of free choices.
+### Result 44.1    Derived here
+
+Join two pieces along all the wires between them. This last instruction matters. If we left one such wire for later it would have both ends on a single piece, and our proof on page 945 used two separate lists of free choices.
 
 ![Joining copies one and two leaves two wires to copy three and two to copy four. The last join settles three wires.](figures/merge44.svg)
 
@@ -268,7 +270,7 @@ None. For that purpose we could have come straight here from Chapter 42.
 
 ### 1    The other diagonal
 
-For the frame on page 921 use u = (1, 0) and v = (4/5, 3/5). Find the squared lengths of both diagonals. Recover the dot product and the absolute area from these numbers and the known unit lengths. Which part of the answer would change in a mirror?
+For the frame on page 930 use u = (1, 0) and v = (4/5, 3/5). Find the squared lengths of both diagonals. Recover the dot product and the absolute area from these numbers and the known unit lengths. Which part of the answer would change in a mirror?
 
 ### 2    A different second test
 
@@ -276,7 +278,7 @@ Keep F = x² - y. A visitor offers G = x³ + x² - xy - y. Reduce G using F unti
 
 ### 3    A vacant place
 
-For the four tips on page 930 list all the unshaded lattice points in the first quadrant, including its axes. How many more tips could we add at most? Can we attain the maximum?
+For the four tips on page 939 list all the unshaded lattice points in the first quadrant, including its axes. How many more tips could we add at most? Can we attain the maximum?
 
 ### 4    The order matters
 
@@ -290,11 +292,11 @@ Suppose a sufficient drawer has drawings F, G and H of degrees two, four and six
 
 ### 6    The wire we left behind
 
-Let a two by two board have rows (0, 1) and (-1, 0). Join its two slots to each other by one directed wire, first slot to second. Compare the absolute reading with the length of the board. Why does this cause no trouble on page 937?
+Let a two by two board have rows (0, 1) and (-1, 0). Join its two slots to each other by one directed wire, first slot to second. Compare the absolute reading with the length of the board. Why does this cause no trouble on page 946?
 
 ### 7    The missing exponent
 
-Give the corner and four neighbors of Chapter 43 unit scores. Use the ring reading twelve and page 937 to obtain a lower bound for capacity. Compare it with one and with the exact answer on [page 919 (Chapter 43)](43-chairs.md). What if all five scores are divided by three?
+Give the corner and four neighbors of Chapter 43 unit scores. Use the ring reading twelve and page 946 to obtain a lower bound for capacity. Compare it with one and with the exact answer on [page 928 (Chapter 43)](43-chairs.md). What if all five scores are divided by three?
 
 ### 8    Two meanings of zero
 
@@ -322,11 +324,11 @@ The first order keeps x², skips xy because x is already zero, and keeps y². In
 
 ### 5    Twelve chairs
 
-Use the sum of the twelfth power of F, the sixth power of G and the fourth power of H. These are the squares of the readings on page 934. Over the complex numbers the squares of 1 and i add to zero. That step used the order on the real line.
+Use the sum of the twelfth power of F, the sixth power of G and the fourth power of H. These are the squares of the readings on page 943. Over the complex numbers the squares of 1 and i add to zero. That step used the order on the real line.
 
 ### 6    The wire we left behind
 
-The wire reads the upper right entry less the lower left entry, giving two. The board has length √2. The two ends belong to the same board. The estimate on page 936 is for joining two separate pieces. Settling every connection between them at once keeps us from creating just such a loop.
+The wire reads the upper right entry less the lower left entry, giving two. The board has length √2. The two ends belong to the same board. The estimate on page 945 is for joining two separate pieces. Settling every connection between them at once keeps us from creating just such a loop.
 
 ### 7    The missing exponent
 
@@ -344,11 +346,10 @@ We began by asking whether the strips had folded together. The determinant answe
 
 In the last problem that harmless doubling cost us the very distinction we wanted to make. We kept the frame still and changed the arithmetic.
 
-### Notes and sources
+### Notes and sources    /    Derived here
 
-[48] Algebra and Computation, lecture 18. See the discussion of leading terms, Dickson's lemma and the Hilbert basis theorem. Pages 925-932 use the corner argument directly on a sequence of separating tests.
+[48] Algebra and Computation, lecture 18. See the discussion of leading terms, Dickson's lemma and the Hilbert basis theorem. Pages 934-941 use the corner argument directly on a sequence of separating tests.
 
 The finite drawer decides a common zero set. We have made no assertion that all invariant polynomials can be written as polynomials in the drawings we kept.
 
 Before we blame the board for disappearing at a prime, how can we tell whether the measuring instrument itself has gone silent?
-

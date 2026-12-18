@@ -85,7 +85,7 @@ A monomial acquires a power of t given by the difference of its two row counts. 
 
 > F(T) = δ^(d/r) F(S).
 
-This follows also by taking out the common h on [page 1350 (Chapter 71)](71-primitive.md). Now the remaining factor is a nonzero integer. If |F(X)| ≤ L ‖X‖^d for all X, Chapter 37 gives
+This follows also by taking out the common h on [page 1360 (Chapter 71)](71-primitive.md). Now the remaining factor is a nonzero integer. If |F(X)| ≤ L ‖X‖^d for all X, Chapter 37 gives
 
 > cap(T) ≥ δ^(2/r) L^(−2/d).
 
@@ -93,7 +93,7 @@ We can multiply the successive charges along a collection route. Use the index a
 
 ## Follow the two routes
 
-Replace the two threes on [page 1347 (Chapter 71)](71-primitive.md) by a prime p. More generally put u at the first position and v at the second. In the order 11, 12, 21, 22 a signed normal to the boards is (−v,0,0,uv), up to overall sign. Fold it into a square and take its determinant P.
+Replace the two threes on [page 1357 (Chapter 71)](71-primitive.md) by a prime p. More generally put u at the first position and v at the second. In the order 11, 12, 21, 22 a signed normal to the boards is (−v,0,0,uv), up to overall sign. Fold it into a square and take its determinant P.
 
 > |P| = u v²,       cap = 3 (2u v²)^(1/3)
 
@@ -129,7 +129,7 @@ Could the prime inspector use part of the factor still locked in P? We shall hav
 
 ### 1    Three indices
 
-For general positive u,v on [page 1353 (Chapter 71)](71-primitive.md) find the three initial indices directly from minors.
+For general positive u,v on [page 1363 (Chapter 71)](71-primitive.md) find the three initial indices directly from minors.
 
 ### 2    A hidden packet
 
@@ -137,7 +137,7 @@ Use the rows (1,1,0) and (1,7,12). Give a saturation, a restoring matrix and the
 
 ### 3    A zero invariant
 
-Why could the argument on [page 1352 (Chapter 71)](71-primitive.md) fail to give a positive lower bound for three boards with signed normal (1,0,0,0)? Give such boards with primitive board desk.
+Why could the argument on [page 1362 (Chapter 71)](71-primitive.md) fail to give a positive lower bound for three boards with signed normal (1,0,0,0)? Give such boards with primitive board desk.
 
 ### 4    The wrong product
 
@@ -153,7 +153,7 @@ Take u = p² and v = p³. Collect rows first and then boards. Reverse the order.
 
 For slots of sizes 2, 3 and 5, what divisibility condition does the row count impose on a nonzero homogeneous invariant? Does this prove existence at the smallest allowed degree?
 
-### 7    Unsolved    /    A different basis
+### 7    No solution printed    /    A different basis
 
 Prove that changing the oriented saturation basis at one visit does not affect the indices at subsequent visits in a fixed order. Allow arbitrary choices of oriented bases at those visits as well.
 
@@ -199,8 +199,8 @@ The second collector was right to stop. Every desk could produce a unit minor. Y
 
 We could still measure its contribution to real capacity. There it produced a cube root. Put the same question to the inspector at three and we shall encounter a small difficulty with the ruler.
 
-### Notes and sources
+### Notes and sources    /    Project argument, unrefereed
 
-Saturation here always takes place in the rational row span with the ambient integer lattice fixed. Chapter 25 supplied the Smith steps. The capacity identity uses homogeneity and the group action. The invariant estimate uses Chapter 37, [page 782 (Chapter 37)](37-certificates.md). The order example uses the signed normal formula of Chapter 36.
+Saturation here always takes place in the rational row span with the ambient integer lattice fixed. Chapter 25 supplied the Smith steps. The capacity identity uses homogeneity and the group action. The invariant estimate uses Chapter 37, [page 791 (Chapter 37)](37-certificates.md). The order example uses the signed normal formula of Chapter 36.
 
 If a volume contains a single factor of three and we must distribute it equally over three directions, how much can each direction actually receive?

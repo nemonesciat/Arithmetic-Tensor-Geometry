@@ -54,7 +54,7 @@ The quadratic score survived. A visitor reporting derivatives alone has lost it.
 
 Write D_k f(t) for the coefficient of u^k in f(t + u). To get this report from a single power x^m, choose the k factors that contribute a u. All the other factors supply t.
 
-Over the integers the kth ordinary derivative at t is k! times this reading. The factorial on [page 1246 (Chapter 63)](63-residues.md) is back. Dividing it out after reduction may be impossible. Asking for the coefficient from the beginning works at every prime.
+Over the integers the kth ordinary derivative at t is k! times this reading. The factorial on [page 1255 (Chapter 63)](63-residues.md) is back. Dividing it out after reduction may be impossible. Asking for the coefficient from the beginning works at every prime.
 
 ## Give one chair two jobs
 
@@ -161,8 +161,7 @@ Write the board for the first three local coefficients at a on the lamps 1, x, x
 
 ### 4    Which sign?
 
-Use the queue a, b, a, b, b of page 1256. Calculate every diagonal factor and the sign relative to the order a, a, b, b, b.
-
+Use the queue a, b, a, b, b of page 1265. Calculate every diagonal factor and the sign relative to the order a, a, b, b, b.
 
 ## Workshop    /    A longer queue
 
@@ -174,7 +173,7 @@ Give two chairs each to zero and d, in that order. Use 1, x, x² and x²(x − d
 
 At prime p consider x^p − x. Why do value reports at every residue give zero? Which local coefficient at zero first detects the message? Can any number of additional value reports at those same residues do the job?
 
-### 7    A missing order    /    Unsolved
+### 7    No solution printed    /    A missing order
 
 Ask for value and second local coefficient at zero and value at one. Which quadratic scores come back? Replace one by a variable address and find the failing moduli.
 
@@ -218,12 +217,12 @@ Fermat’s little theorem gives every value zero. At zero the linear coefficient
 
 ## The lamp we had to invent
 
-On page 1262 the determinant paid four digits. The leading score cost three. No individual diagonal payment in our construction cost more than two. A debt can pass from one step to the next.
+On page 1271 the determinant paid four digits. The leading score cost three. No individual diagonal payment in our construction cost more than two. A debt can pass from one step to the next.
 
 The two slopes at a distance make a useful warning. A triangular board is excellent for computing a determinant. Reading its diagonal alone as a list of Smith factors would have led us astray.
 
-### Notes and sources
+### Notes and sources    /    Derived here
 
-The coefficients D_k are Hasse derivatives. The queue on page 1256 proves the confluent Vandermonde formula in this normalization. For values and ordinary first derivatives the interpolation on page 1255 is cubic Hermite interpolation. Chapter 56 gives the earlier meeting of two roots.
+The coefficients D_k are Hasse derivatives. The queue on page 1265 proves the confluent Vandermonde formula in this normalization. For values and ordinary first derivatives the interpolation on page 1264 is cubic Hermite interpolation. Chapter 56 gives the earlier meeting of two roots.
 
 We have given one visitor several jobs. Now give a visitor two coordinates. Will a collection of well separated pins still promise a good measurement?

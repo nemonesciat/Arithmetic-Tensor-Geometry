@@ -182,7 +182,7 @@ How can a large integer be small? Measure a determinant at every prime, then use
 
 ### II · Tensor powers and limits · Chapters 11–16
 
-One wrong lamp and sixteen wrong lamps make different demands on the ruler. Put the sixteen errors at different addresses, then at the same address. Which answer survives repetition? Return to this experiment on page 977.
+One wrong lamp and sixteen wrong lamps make different demands on the ruler. Put the sixteen errors at different addresses, then at the same address. Which answer survives repetition? Return to this experiment on page 986.
 
 ### III · Matrix multiplication · Chapters 17–30
 
@@ -210,7 +210,7 @@ A fifth visitor turns a redundant report into an indispensable one. Follow the s
 
 ### IX · The geometry of compression · Chapters 76–85
 
-A shorter relation can need more room. Start with the two rows from Chapter 75. Distinguish the space for the coordinates from the work of undoing a transformation. On pp. 1516–1518 ask who knows the signs when the trees are built. [Workshops and proofs](volume-ii/PART-IX.md).
+A shorter relation can need more room. Start with the two rows from Chapter 75. Distinguish the space for the coordinates from the work of undoing a transformation. On pp. 1544–1546 ask who knows the signs when the trees are built. [Workshops and proofs](volume-ii/PART-IX.md).
 
 ### X · The arithmetic of interference · Chapters 86–97
 

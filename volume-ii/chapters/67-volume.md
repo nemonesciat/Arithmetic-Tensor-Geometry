@@ -72,7 +72,7 @@ Choose r reports I and r scores J. The square window of M is the product of thre
 
 The two lists of minors are primitive. At any given prime each has some entry free of that prime. Pick those two entries together. No prime divides all the pair products.
 
-Consequently the common divisor δ of all the rank-r minors is exactly |det A|. This is the Smith product written Δ on [page 656 (Chapter 31)](31-measurements.md). We use the small letter here so we can keep the discriminant nearby.
+Consequently the common divisor δ of all the rank-r minors is exactly |det A|. This is the Smith product written Δ on [page 659 (Chapter 31)](31-measurements.md). We use the small letter here so we can keep the discriminant nearby.
 
 The transpose of W maps the whole input lattice onto the integer r-grid, since it has an integer right inverse. A skips cells of index δ. U carries the full grid onto the saturated output lattice. We have recovered the meaning of the eight tickets.
 
@@ -132,7 +132,7 @@ Take the outer product of (2,4) and (3,6,6). Find the rank, Smith product, two h
 
 ### 2    Let the clerk subtract
 
-Replace the last report on [page 1292 (Chapter 67)](67-volume.md) by two times A minus B. Without expanding nine determinants find the new volume and index.
+Replace the last report on [page 1302 (Chapter 67)](67-volume.md) by two times A minus B. Without expanding nine determinants find the new volume and index.
 
 ### 3    A very small height
 
@@ -140,19 +140,19 @@ An integer board has V = δ. What can you say about the two surviving spaces in 
 
 ### 4    Orthogonal moves
 
-For a tall matrix with independent columns, prove that an orthogonal change of the output coordinates preserves the norm of its maximal minors. Extend the argument to arbitrary rank using the factorization on [page 1293 (Chapter 67)](67-volume.md).
+For a tall matrix with independent columns, prove that an orthogonal change of the output coordinates preserves the norm of its maximal minors. Extend the argument to arbitrary rank using the factorization on [page 1303 (Chapter 67)](67-volume.md).
 
 ## Workshop    /    One desk beside another
 
 ### 5    Separate alternatives
 
-Place M and N in separate diagonal blocks with zeros elsewhere. Find η of the resulting board. Why does the answer differ from [page 1297 (Chapter 67)](67-volume.md)?
+Place M and N in separate diagonal blocks with zeros elsewhere. Find η of the resulting board. Why does the answer differ from [page 1307 (Chapter 67)](67-volume.md)?
 
 ### 6    Two copies of the clerk
 
-For the board on [page 1292 (Chapter 67)](67-volume.md) find the rank, Smith product and volume of its tensor square. Check the factor of two in η.
+For the board on [page 1302 (Chapter 67)](67-volume.md) find the rank, Smith product and volume of its tensor square. Check the factor of two in η.
 
-### 7    Unsolved    /    A quiet clerk
+### 7    No solution printed    /    A quiet clerk
 
 Append a report uA + vB with integer u,v. Determine all pairs giving the same height as in problem 2. Do all choices produce the same Smith factors?
 
@@ -176,7 +176,7 @@ Both heights must be one. A primitive integer list of length one has just one no
 
 ### 4    Orthogonal moves
 
-The column Gram board stays unchanged. Apply Chapter 60. For arbitrary rank use the two lists of minors of U and W from [page 1293 (Chapter 67)](67-volume.md). The output move affects only U, whose columns are independent. Here we need the real factorization and the norm calculation alone.
+The column Gram board stays unchanged. Apply Chapter 60. For arbitrary rank use the two lists of minors of U and W from [page 1303 (Chapter 67)](67-volume.md). The output move affects only U, whose columns are independent. Here we need the real factorization and the norm calculation alone.
 
 ## Worked solutions    /    One desk beside another
 
@@ -198,7 +198,7 @@ We can check directly by making the two lists of pairwise stretches. Each of the
 
 ## The passage we skipped
 
-On [page 656 (Chapter 31)](31-measurements.md) we took a single nonzero minor. We knew it could pay the Smith product. We bounded it by the lengths of its rows and then by the length of the entire board.
+On [page 659 (Chapter 31)](31-measurements.md) we took a single nonzero minor. We knew it could pay the Smith product. We bounded it by the lengths of its rows and then by the length of the entire board.
 
 We have just calculated what we would have obtained by keeping all the minors. Put their volume between the two ends of that argument.
 
@@ -206,8 +206,8 @@ We have just calculated what we would have obtained by keeping all the minors. P
 
 The first inequality now has an exact price. The second uses the arithmetic and geometric means of the squared stretches. The same two means appeared at every prime.
 
-### Notes and sources
+### Notes and sources    /    Classical
 
-The saturated lattice calculation uses Chapters 7–9 and 25. For the sum of squared minors see Result 60.1 on [page 1201 (Chapter 60)](60-square.md). The perpendicular coordinates in the product argument come from diagonalizing the real symmetric Gram board and normalizing the nonzero output arrows.
+The saturated lattice calculation uses Chapters 7–9 and 25. For the sum of squared minors see Result 60.1 on [page 1210 (Chapter 60)](60-square.md). The perpendicular coordinates in the product argument come from diagonalizing the real symmetric Gram board and normalizing the nonzero output arrows.
 
 Suppose we refuse to discard the difference between the two means. What have we been throwing away?

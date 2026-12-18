@@ -23,7 +23,7 @@ Seat the fourth visitor at two. Only this visitor reports anything. The score is
 
 Keep the order 0, 1, 3, 2. Give each new lamp the job of hiding from all earlier visitors. The first lamp may simply shine.
 
-![Reports of the successive lamps one, x, x times x minus one and the cubic from page 1182.](figures/tri59.svg)
+![Reports of the successive lamps one, x, x times x minus one and the cubic from page 1191.](figures/tri59.svg)
 
 | Visitor | Lamp 1 | Lamp 2 | Lamp 3 | Lamp 4 |
 | --- | --- | --- | --- | --- |
@@ -159,7 +159,6 @@ Over the rationals find every polynomial of degree at most four invisible at 0, 
 
 At modulus 35 how many visitors can sit down if the square evaluation board must be reversible? Exhibit a winning arrangement and prove it cannot be enlarged.
 
-
 ## Workshop    /    New rulers
 
 ### 5    A stretch
@@ -170,7 +169,7 @@ Send each address x to u + vx. How does the determinant of n visitors change? Tr
 
 For a = 1, t = 3, b = 9 calculate the height on the semicircle, the determinant and the ordinary triangle area on the parabola. Check by taking a horizontal or vertical distance to the chord of the parabola.
 
-### 7    One more modulus    /    Unsolved
+### 7    No solution printed    /    One more modulus
 
 Construct a four-visitor experiment with all addresses distinct modulo fifteen that fails there and works modulo sixteen. Can you reverse the roles of the moduli?
 
@@ -210,10 +209,10 @@ The height is √12. The determinant is 8 · 12 = 96. The triangle has area 48. 
 
 Forget the order in which the visitors arrived. Hand somebody the polynomial whose roots are their addresses. Every rearrangement gives the same polynomial. Could its coefficients alone tell us the signed determinant?
 
-An exchange of two visitors settles the question. The polynomial stays still and a nonzero determinant changes sign. Yet our height calculation on page 1189 suggests a way out. Keep the square.
+An exchange of two visitors settles the question. The polynomial stays still and a nonzero determinant changes sign. Yet our height calculation on page 1198 suggests a way out. Keep the square.
 
-### Notes and sources
+### Notes and sources    /    Classical
 
-The triangular change of lamps on page 1185 is the Newton basis for polynomial interpolation. The determinant formula is the Vandermonde identity. Both are proved here. Chapter 23, page 458, treats a moving determinant and Chapter 25 explains why reversible integer moves are especially useful before reduction.
+The triangular change of lamps on page 1194 is the Newton basis for polynomial interpolation. The determinant formula is the Vandermonde identity. Both are proved here. Chapter 23, page 459, treats a moving determinant and Chapter 25 explains why reversible integer moves are especially useful before reduction.
 
 For two roots, taking the square has already given us a very familiar polynomial. What happens to the third pair of gaps when we add a third root?

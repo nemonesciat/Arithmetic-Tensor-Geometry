@@ -10,7 +10,7 @@ Place a movable mass at each marked corner. The masses may differ, but none may 
 
 This drawing puts a three-dimensional question on a flat page. A slight turn of the cube could make O appear inside the triangle. We need a test that survives a change of viewpoint.
 
-The test will also explain why the three lamps could fade together and why the extra lamp on [page 812 (Chapter 38)](38-wires.md) never appeared in a surviving product.
+The test will also explain why the three lamps could fade together and why the extra lamp on [page 821 (Chapter 38)](38-wires.md) never appeared in a surviving product.
 
 ## One sum settles the puzzle
 
@@ -56,6 +56,8 @@ Even if a different lamp survives each time, S stays at least the smallest origi
 
 ## The nearest point supplies a direction
 
+### Result 39.1    Derived here
+
 Suppose O lies outside K. Choose a point p of K nearest to O. Such a point exists. Take averages whose distances approach the infimum. Their shares lie between zero and one. A convergent subsequence of these finite lists gives shares attaining the infimum.
 
 ![A segment from O hits the hull at p. A second segment joins p to a point v inside the hull. The line through p perpendicular to Op supports the hull.](figures/nearest39.svg)
@@ -68,7 +70,7 @@ The right derivative at zero cannot be negative. Otherwise a short move toward v
 
 > p · v ≥ ‖p‖² > 0.
 
-Take u = p on page 820. Every occupied address has a positive exponent. A single family of allowed squeezes sends the entire array toward zero.
+Take u = p on page 829. Every occupied address has a positive exponent. A single family of allowed squeezes sends the entire array toward zero.
 
 ## A direction we can calculate
 
@@ -78,7 +80,7 @@ This equality proves that p is nearest. Expand the squared length of v as the sq
 
 ![Multiplying the nearest vector by three produces integral exponents. All three scores acquire a factor t.](figures/outside39.svg)
 
-Multiplying the direction by three makes the powers easier to read. We recover the move of page 819. The nearest point has found a path that Chapter 34 approached by adjusting one switch at a time.
+Multiplying the direction by three makes the powers easier to read. We recover the move of page 828. The nearest point has found a path that Chapter 34 approached by adjusting one switch at a time.
 
 ### The diagonal criterion
 
@@ -102,7 +104,7 @@ What if O lies in the hull but has room to move only on one side?
 
 ## The fifth lamp above a square
 
-For the pyramid of Chapter 37, page 778, the first and third digits always agree. We can therefore draw the four-dimensional addresses in three coordinates. Keep the first sign. For the other two coordinates use the average and half the difference of the second and fourth signs.
+For the pyramid of Chapter 37, page 787, the first and third digits always agree. We can therefore draw the four-dimensional addresses in three coordinates. Keep the first sign. For the other two coordinates use the average and half the difference of the second and fourth signs.
 
 ![Oblique view of the four diagonal lamps forming a square base around O. The address 1112 is the single apex above the base.](figures/pyramid39.svg)
 
@@ -110,7 +112,7 @@ The four diagonal addresses have height zero. The extra lamp has height one. O i
 
 The base is a supporting face. It is the part of the hull where the height reaches its least value. O is inside the square when viewed in its plane, yet on the relative boundary of the whole pyramid.
 
-Double the height to get the exponent v₂ − v₄. This reproduces the squeeze on [page 811 (Chapter 38)](38-wires.md). Every finite diagonal move leaves the apex lit. Applying the squeeze afterwards strictly improves any such reading. The infimum is six, but no finite diagonal move attains it.
+Double the height to get the exponent v₂ − v₄. This reproduces the squeeze on [page 820 (Chapter 38)](38-wires.md). Every finite diagonal move leaves the apex lit. Applying the squeeze afterwards strictly improves any such reading. The infimum is six, but no finite diagonal move attains it.
 
 ## Why an edge always gives a squeeze
 
@@ -118,7 +120,7 @@ Suppose O belongs to K but lies on its relative boundary. Work in the smallest f
 
 ![A point z outside the hull and its nearest point p. Both are near the boundary point O.](figures/edge39.svg)
 
-Move the origin of the calculation on page 822 to z. The vector p − z has nonnegative dot product with every v − p for v in K. Divide p − z by its length and call the unit direction u.
+Move the origin of the calculation on page 831 to z. The vector p − z has nonnegative dot product with every v − p for v in K. Divide p − z by its length and call the unit direction u.
 
 Since O was available, ‖p − z‖ ≤ ‖z‖. Thus p approaches O too. Choose a subsequence of the unit directions converging to a unit vector w. Passing to the limit in u · (v − p) ≥ 0 gives
 
@@ -140,7 +142,7 @@ This constructs positive shares with no requirement that they be squared scores 
 
 ## Why the minimum cannot run away
 
-Use the logarithms u of the position 1 factors as on page 821. The squared length after a move is a continuous function of u. For two opposite unit lamps it has the shape below, where x is the dot product of u with the first address vector.
+Use the logarithms u of the position 1 factors as on page 830. The squared length after a move is a continuous function of u. For two opposite unit lamps it has the shape below, where x is the dot product of u with the first address vector.
 
 ![The graph of exp(2x) plus exp(−2x) has minimum two at zero and rises in both directions.](figures/bowl39.svg)
 
@@ -190,7 +192,7 @@ The hull test decides whether some drawing admits a nonzero term. The drawing it
 
 ## A turn changes the support
 
-Take the two by two board of all ones. Its four addresses fill the corners of a square around O. Every row and column weighs two. Page 829 says its diagonal minimum is four.
+Take the two by two board of all ones. Its four addresses fill the corners of a square around O. Every row and column weighs two. Page 838 says its diagonal minimum is four.
 
 Now turn the row pair so that the new first row is the sum divided by √2 and the other is the difference (second minus first) divided by √2. Perform the same turn on the columns.
 
@@ -232,7 +234,7 @@ Give the two opposite lamps of D nonzero real scores a and b. Find the diagonal 
 
 ### 4    The smallest list of shares
 
-In a space of n coordinates, how many independent columns can the construction on page 830 have after appending the extra coordinate? Deduce a bound on the number of distinct addresses needed to average to O. Does this also bound the number of copies by the same number?
+In a space of n coordinates, how many independent columns can the construction on page 839 have after appending the extra coordinate? Deduce a bound on the number of distinct addresses needed to average to O. Does this also bound the number of copies by the same number?
 
 ## Workshop    /    A term that survives
 
@@ -246,11 +248,11 @@ The preceding four vectors have one or three positive coordinates. Show that the
 
 ### 7    A face of the pyramid
 
-Return to page 825. Recover the four signs from the three displayed coordinates u, v and z, where u is the first sign, v is the average and z the half difference. Why does taking these coordinates preserve the question of membership of O in the hull?
+Return to page 834. Recover the four signs from the three displayed coordinates u, v and z, where u is the first sign, v is the average and z the half difference. Why does taking these coordinates preserve the question of membership of O in the hull?
 
 ### 8    The derivative that went missing
 
-For the board of all ones, change only the row pair with initial velocities (−V, −U), using the notation of [page 733 (interlude after Chapter 34)](34b-motion.md). Find the initial derivative of S. Why is a negative answer consistent with the diagonal minimum?
+For the board of all ones, change only the row pair with initial velocities (−V, −U), using the notation of [page 742 (interlude after Chapter 34)](34b-motion.md). Find the initial derivative of S. Why is a negative answer consistent with the diagonal minimum?
 
 ## Worked solutions    /    The center
 
@@ -274,7 +276,7 @@ There are at most n + 1 independent columns in n + 1 coordinates. Thus at most n
 
 ### 5    Four copies are necessary
 
-Each digit occurs twice in each slot. No address has its opposite in the list, so two copies cannot work. Number the copies in the stated order. The slot lists read 1122, 1212 and 1221. Use patterns B, A and A respectively from [page 803 (Chapter 38)](38-wires.md).
+Each digit occurs twice in each slot. No address has its opposite in the list, so two copies cannot work. Number the copies in the stated order. The slot lists read 1122, 1212 and 1221. Use patterns B, A and A respectively from [page 812 (Chapter 38)](38-wires.md).
 
 ### 6    A zero average with no spare room
 
@@ -298,10 +300,10 @@ We have met three ways of reading the same equation. An average of sign vectors 
 
 The nearest-point argument gave us a way to prove that the equation has no solution. It did so by constructing a motion. The very vector that rules out balanced shares tells us which way to squeeze.
 
-### Notes and sources
+### Notes and sources    /    Classical
 
 [44] P. Bürgisser, M. L. Doğan, V. Makam, M. Walter and A. Wigderson, Polynomial time algorithms in invariant theory for torus actions (2021). For the general setting of weights, supports and orbit closures. Here we proved the diagonal statements directly for binary slots and real positive factors.
 
 The reduction to at most n + 1 occupied vectors is the usual linear dependence proof of Carathéodory’s convex hull theorem. The Euclidean nearest-point argument supplies the separation used in this chapter.
 
-The board on page 832 leaves us with a sharper question. Suppose some sequence of arbitrary determinant-one moves drives a tensor to zero. Is there always a single choice of axes in which a diagonal squeeze can do the entire job?
+The board on page 841 leaves us with a sharper question. Suppose some sequence of arbitrary determinant-one moves drives a tensor to zero. Is there always a single choice of axes in which a diagonal squeeze can do the entire job?

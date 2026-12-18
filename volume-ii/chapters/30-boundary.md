@@ -6,9 +6,9 @@ Light two opposite corners of a cube. Now light three corners, one step from a c
 
 ![Two switch cubes. D has the all-off and all-on corners lit. W has just the three neighbors of the all-off corner lit. Edges represent changing one switch.](figures/cubes30.svg)
 
-Call the first array D and the second W. We use the switch convention of [page 274 (Chapter 13)](13-approximation.md). Each address has three digits, with 1 for off and 2 for on. The corner 111 is marked on both cubes.
+Call the first array D and the second W. We use the switch convention of [page 275 (Chapter 13)](13-approximation.md). Each address has three digits, with 1 for off and 2 for on. The corner 111 is marked on both cubes.
 
-D takes two pure terms. W takes three by [page 277 (Chapter 13)](13-approximation.md). Yet we can change the three coordinate systems of D reversibly and come as close to W as we please.
+D takes two pure terms. W takes three by [page 278 (Chapter 13)](13-approximation.md). Yet we can change the three coordinate systems of D reversibly and come as close to W as we please.
 
 In the interlude a fixed line grew into a plane. This time the quantity that grows at the endpoint is the very cost we are trying to reduce. How could that ever save work?
 
@@ -36,7 +36,7 @@ Choose t positive. Give the second and third slots identical instructions. Send 
 
 The determinant of the columns p and q is −2t. Neither multiplier in the first slot vanishes, so all three changes are invertible.
 
-Apply the first row of instructions to eee and the second to fff. Their sum is the centered expression from [page 282 (Chapter 13)](13-approximation.md).
+Apply the first row of instructions to eee and the second to fff. Their sum is the centered expression from [page 283 (Chapter 13)](13-approximation.md).
 
 > C(t) = (ppp − qqq) / (2t).
 
@@ -114,7 +114,7 @@ Let h be any real-valued continuous invariant on the whole tensor space. Along t
 
 > h(X) = h(0).
 
-This holds for every X. All such invariants are constant. Nevertheless, page 628 excluded a return from W to D.
+This holds for every X. All such invariants are constant. Nevertheless, page 631 excluded a return from W to D.
 
 We used a continuous polynomial whose zero set survives the moves. Its actual value was free to change. The difference between these two requirements is large enough to restore a direction to the journey.
 
@@ -122,7 +122,7 @@ We used a continuous polynomial whose zero set survives the moves. Its actual va
 
 A machine asked for an exact zero at 222 will reject every positive t. A machine allowed to combine several runs can do something quite different.
 
-Set u = t². Write H(u) = W + uZ. At any positive square u we can run the two-term recipe on page 624. In particular,
+Set u = t². Write H(u) = W + uZ. At any positive square u we can run the two-term recipe on page 627. In particular,
 
 > H(1) = W + Z.          H(4) = W + 4Z.
 
@@ -134,6 +134,8 @@ This uses four pure terms to recover an answer that takes three directly. The ca
 
 ## A single dial for many copies
 
+### Result 30.1    Derived here
+
 Use the grouped product from Chapter 13. In W * W the first player receives both first switches, the second both second switches and the third both third switches. Write W^(*n) for n copies grouped this way.
 
 ![Two triples regroup into three pairs. Each player keeps the same color from one round to the next.](figures/group30.svg)
@@ -142,7 +144,7 @@ Use H(u) in every copy with the very same u. On expanding, each copy contributes
 
 Thus each entry is a polynomial of degree at most n. Its constant coefficient comes from choosing W in every copy. The whole constant array is W^(*n).
 
-By [page 287 (Chapter 13)](13-approximation.md), n + 1 distinct samples recover this coefficient. Choose the squares of 1 through n + 1. Each sample uses at most 2^n pure terms. A scalar interpolation weight can go into the first list of each term.
+By [page 288 (Chapter 13)](13-approximation.md), n + 1 distinct samples recover this coefficient. Choose the squares of 1 through n + 1. Each sample uses at most 2^n pure terms. A scalar interpolation weight can go into the first list of each term.
 
 > rank(W^(*n)) ≤ (n + 1) 2^n.
 
@@ -156,7 +158,7 @@ The same expansion gives degree at most nd. The same interpolation at nd + 1 set
 
 > rank(Y^(*n)) ≤ (nd + 1) r^n.
 
-Take nth roots. For fixed d the factor (nd + 1)^(1/n) tends to 1, just as on [page 290 (Chapter 13)](13-approximation.md). The limiting cost per copy is at most r.
+Take nth roots. For fixed d the factor (nd + 1)^(1/n) tends to 1, just as on [page 291 (Chapter 13)](13-approximation.md). The limiting cost per copy is at most r.
 
 ### What did the work?
 
@@ -164,7 +166,7 @@ A sequence of increasingly accurate readings by itself supplies no degree bound.
 
 ## Two copies deserve another look
 
-The general method gives twelve terms for two copies of W. Playing the copies separately takes nine. On [page 288 (Chapter 13)](13-approximation.md) the first improvement over separate play arrived at four copies.
+The general method gives twelve terms for two copies of W. Playing the copies separately takes nine. On [page 289 (Chapter 13)](13-approximation.md) the first improvement over separate play arrived at four copies.
 
 Can we improve on nine by looking directly at the paired addresses?
 
@@ -196,7 +198,7 @@ Take a linear expression L = a + b − c. Its coefficient list in our four posit
 
 ![The same four-entry list supplies all three slots. A scalar multiplier may be put into the last slot.](figures/list30.svg)
 
-Thus each weighted cube supplies one pure tensor. Every such tensor is symmetric, so the test on page 634 will certify the entire answer.
+Thus each weighted cube supplies one pure tensor. Every such tensor is symmetric, so the test on page 637 will certify the entire answer.
 
 ### Three cubes for a double win
 
@@ -216,7 +218,7 @@ Consider a monomial containing j copies of b and k copies of c. Including the mu
 
 To survive, j and k must both be odd. At degree three this forces j = k = 1 and leaves one a. Each row contributes 6abc after its sign is applied. Averaging keeps exactly 6abc.
 
-Join these four cubes to the three on page 635. We have constructed W * W with seven pure terms. The next question concerns every possible recipe, even one whose three lists are entirely different.
+Join these four cubes to the three on page 638. We have constructed W * W with seven pure terms. The next question concerns every possible recipe, even one whose three lists are entirely different.
 
 ## The seven actual multiplications
 
@@ -230,7 +232,7 @@ The proof by cubics already checked all 64 entries. This table explains how to r
 
 ## A board that refuses to shrink
 
-Fix the first player’s weights to (a, b, c, d). Leave the second and third players free. Fill their four by four board from the nine winning addresses on page 633.
+Fix the first player’s weights to (a, b, c, d). Leave the second and third players free. Fill their four by four board from the nine winning addresses on page 636.
 
 ![The weighted board with first row d,c,b,a. Reversing its columns produces an upper triangular board with a on the diagonal.](figures/tri30.svg)
 
@@ -244,7 +246,7 @@ We can use the three free numbers b, c and d to silence three terms in any propo
 
 Consider the first-player readings of any exact recipe. Set a = 0. They are now linear functions of b, c and d. Together they must detect every nonzero triple.
 
-Indeed, if they all vanished, the recipe would return a zero board. But the first row on page 638 contains d, c and b. A nonzero triple cannot disappear.
+Indeed, if they all vanished, the recipe would return a zero board. But the first row on page 641 contains d, c and b. A nonzero triple cannot disappear.
 
 ![Three independent readings are set to zero. The surviving terms must still build a rank-four board.](figures/silent30.svg)
 
@@ -260,15 +262,15 @@ No symmetry was imposed on the competing recipes. Even allowing different lists 
 
 ### 1    Read a corner
 
-Set t = 1/3 on page 624. Compute the two signed contributions at 111, 211 and 222. Which address exhibits the largest cancellation?
+Set t = 1/3 on page 627. Compute the two signed contributions at 111, 211 and 222. Which address exhibits the largest cancellation?
 
 ### 2    The missing coefficient
 
-For H(u) = W + uZ, form the mixture xU + yV. Find its determinant and discriminant. Check the middle row of the table on page 628.
+For H(u) = W + uZ, form the mixture xU + yV. Find its determinant and discriminant. Check the middle row of the table on page 631.
 
 ### 3    How much can an invariant tell us?
 
-A colleague proposes the squared Euclidean length of an array as an invariant under the full group of page 623. Find a single move that disproves the claim. What if each of the three changes must be orthogonal?
+A colleague proposes the squared Euclidean length of an array as an invariant under the full group of page 626. Find a single move that disproves the claim. What if each of the three changes must be orthogonal?
 
 ### 4    The price of a higher degree
 
@@ -278,15 +280,15 @@ Suppose a three-term recipe moves through a polynomial family of degree two. At 
 
 ### 5    A false cubic test
 
-Build a nonzero table whose cubic is identically zero. Which assumption on page 634 does it violate?
+Build a nonzero table whose cubic is identically zero. Which assumption on page 637 does it violate?
 
 ### 6    A pair of single wins
 
-Use page 637 with the first input selecting b and the second selecting c. Compute the four output coordinates. Explain them in terms of winners.
+Use page 640 with the first input selecting b and the second selecting c. Compute the four output coordinates. Explain them in terms of winners.
 
 ### 7    Silence three rows by hand
 
-In the seven-row recipe set a = 1. Choose b, c and d to silence rows 1, 4 and 5. Evaluate the other four readings and compare with page 639.
+In the seven-row recipe set a = 1. Choose b, c and d to silence rows 1, 4 and 5. Evaluate the other four readings and compare with page 642.
 
 ### 8    Which construction should we run?
 
@@ -294,7 +296,7 @@ Compare three upper bounds for four copies and again for sixteen copies. Use sep
 
 A further question to keep in mind is whether the method that wins for sixteen copies must be fastest on a particular machine.
 
-## Solutions    /    1 through 4
+## Worked solutions    /    1 through 4
 
 ### 1    Read a corner
 
@@ -312,7 +314,7 @@ Double the first slot of a nonzero array. All entries double and the squared len
 
 Five copies have degree at most ten. Eleven settings suffice. Each uses at most 3^5 = 243 terms, so the total is at most 2,673. The estimate uses the same setting in all five copies of each run.
 
-## Solutions    /    5 through 8
+## Worked solutions    /    5 through 8
 
 ### 5    A false cubic test
 
@@ -336,10 +338,10 @@ At two copies a direct construction wins. At sixteen copies the interpolation co
 
 ![Term counts for one, two, four and sixteen copies. Separate play, paired play and interpolation exchange places.](figures/bills30.svg)
 
-The seven products on page 637 exploit the pattern of the nine addresses. The longer calculation exploits a polynomial path through an orbit. Its extra factor grows only linearly while the number of terms in separate play grows exponentially.
+The seven products on page 640 exploit the pattern of the nine addresses. The longer calculation exploits a polynomial path through an orbit. Its extra factor grows only linearly while the number of terms in separate play grows exponentially.
 
-### Notes and sources
+### Notes and sources    /    Derived here
 
-[36] N. Yu, E. Chitambar, C. Guo and R. Duan, Tensor Rank of the Tripartite State W^(⊗n) (2010). Their two-copy result concerns the grouped product. Pages 634–639 give a real construction and a direct lower bound.
+[36] N. Yu, E. Chitambar, C. Guo and R. Duan, Tensor Rank of the Tripartite State W^(⊗n) (2010). Their two-copy result concerns the grouped product. Pages 637–642 give a real construction and a direct lower bound.
 
-For interpolation see reference 24 on [page 295 (Chapter 13)](13-approximation.md). For a general tensor we may have no convenient path to try. Can we find a polynomial like the one on page 628 that rules out a proposed journey before we start?
+For interpolation see reference 24 on [page 296 (Chapter 13)](13-approximation.md). For a general tensor we may have no convenient path to try. Can we find a polynomial like the one on page 631 that rules out a proposed journey before we start?

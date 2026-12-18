@@ -48,7 +48,7 @@ Every discarded squared entry occurs in the sum at least once. Each individual d
 
 Take a fixed nonzero tensor with d slots. For each slot i unfold against all the others. Let H_i be the entropy of the positive squared singular shares of that unfolding. Repeat the tensor n times, grouping copies at each desk.
 
-Give each desk loss allowance ε/d. Choose its leading left singular space as in Chapter 81. Each projection acting alone meets its allowance. By [page 1502 (Chapter 84)](84-observers.md) the joint loss is at most ε.
+Give each desk loss allowance ε/d. Choose its leading left singular space as in Chapter 81. Each projection acting alone meets its allowance. By [page 1529 (Chapter 84)](84-observers.md) the joint loss is at most ε.
 
 > Desk i needs dimension with rate H_i.
 
@@ -82,6 +82,24 @@ Chapter 81 let the observers on the far side of a cut cooperate without restrict
 
 In particular we have calculated neither the least number of pure three-way products nor the shortest description of W. We have calculated exactly the simultaneous rates of the separate space dimensions.
 
+## Three hands and one missing lamp
+
+Keep digit zero at every desk. Light only 100, 010 and 001 with unit scores. Each desk, acting alone, would lose one lamp. Acting together they lose all three.
+
+Move all the light to 111. Each desk can now claim responsibility for the entire loss. Did we lose three times what we had?
+
+![The union of discarded positions can attain either end of the shared allowance.](figures/trial1505.svg)
+
+| Lit positions | Individual losses | Joint loss |
+| --- | --- | --- |
+| 100, 010, 001 | One third each | 1 |
+| 111 | One each | 1 |
+| 000, 111 | One half each | One half |
+
+On the last board the individual fractions total three halves. The single rejected address has appeared on three lists. Circle the address the first time it is rejected and cross out its later appearances. Only half the squared length was lost.
+
+The proof could use exactly this accounting because we took the three projections in separate slots. Turn the basis at each desk first to put its retained directions along coordinate axes. The three turns can be made together. On a single sheet, two different lines need not admit that convenience.
+
 ## Workshop    /    Missing lamps
 
 ### 1    Double counting
@@ -110,9 +128,9 @@ Light only 111 and 222 with nonzero scores a,b. Let H be the entropy of their sq
 
 Can the same optimal local rates be achieved with joint loss tending to zero? Give a proof and specify the order of choices.
 
-### 7    Unsolved    /    A moving number of desks
+### 7    No solution printed    /    A moving number of desks
 
-Locate the step of [page 1503 (Chapter 84)](84-observers.md) that needs more work when the number of slots grows with n. Give a sufficient condition using the variances of the single-slot charges.
+Locate the step of [page 1530 (Chapter 84)](84-observers.md) that needs more work when the number of slots grows with n. Give a sufficient condition using the variances of the single-slot charges.
 
 ### 8    Investigation    /    Three owners of a sign
 
@@ -154,7 +172,7 @@ The three owners of W have a reason to insist on separate controls. Connecting t
 
 Now give the operator of a single memory the entire array. Permit integer additions and subtractions between any two addresses. Require the inverse to have integer entries too. We have returned to the question at the end of Chapter 83.
 
-### Notes and sources
+### Notes and sources    /    Derived here
 
 This is the orthogonal product-space estimate used in truncated higher-order singular value decomposition and Tucker approximation. The proof uses commuting mode projections. It gives an asymptotic statement for multilinear ranks. It does not identify the ordinary tensor rank.
 

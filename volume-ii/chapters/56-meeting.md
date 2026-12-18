@@ -2,7 +2,7 @@
 
 ## Move one lamp
 
-Take the two boards of [page 1074 (Chapter 52)](52-hypotenuse.md). On the second board cover the minus one. Put a sliding dial in its place. Allow its reading c to run from minus one to plus one.
+Take the two boards of [page 1083 (Chapter 52)](52-hypotenuse.md). On the second board cover the minus one. Put a sliding dial in its place. Allow its reading c to run from minus one to plus one.
 
 ![The identity stays fixed while the upper right corner of the second slice changes.](figures/dial56.svg)
 
@@ -62,6 +62,8 @@ We have encountered the product rule for differentiation by asking a pair of mul
 
 ## A lamp for a slope
 
+### Result 56.1    Derived here
+
 Represent a linear expression by its value and slope at zero. Thus x + yz comes to the desk as (x, y). On multiplying two expressions keep the constant and linear terms. Put the quadratic term aside.
 
 ![The multiplication table for a unit and a marker whose square is zero.](figures/dual56.svg)
@@ -82,7 +84,7 @@ The moving board at zero has rows (x, 0) and (y, x). It vanishes only for the ze
 
 ![Two different first-input kernels would both have to fit on the single vertical line.](figures/line56.svg)
 
-The two first-input forms of a successful recipe would be independent. Otherwise some nonzero pair would silence both. Each of their distinct kernels must supply a singular mixture by [page 1083 (Chapter 52)](52-hypotenuse.md). We have only one.
+The two first-input forms of a successful recipe would be independent. Otherwise some nonzero pair would silence both. Each of their distinct kernels must supply a singular mixture by [page 1092 (Chapter 52)](52-hypotenuse.md). We have only one.
 
 Thus the exact rank at the meeting is three. The answer about the slope was exact too. Where did the argument with two payments spend something it was no longer entitled to spend?
 
@@ -154,7 +156,7 @@ For a path to have zero first change we need B = 0. Our first family on the wind
 
 Read the graphs from left to right as t increases. Height records signed area. At the zero board every first change vanishes. We have no single tangent plane given by the first change there. This is a singular point of the surface itself.
 
-The two shadows on page 1146 have finally come apart.
+The two shadows on page 1155 have finally come apart.
 
 ## Workshop    /    Read the slope
 
@@ -172,7 +174,7 @@ In dual numbers cube the pair (x, y). Predict the second coordinate of its nth p
 
 ### 4    Where did the light go?
 
-Write all four addresses after the exchange on page 1143 when c is negative. Does changing its sign change the Frobenius distance from W? Does it change the real rank compared with a positive c of the same magnitude?
+Write all four addresses after the exchange on page 1152 when c is negative. Does changing its sign change the Frobenius distance from W? Does it change the real rank compared with a positive c of the same magnitude?
 
 ## Workshop    /    Contact
 
@@ -182,7 +184,7 @@ For d = 1/1000 show that the optimal h lies between 96/1000 and 97/1000. Which e
 
 ### 6    Stay on the surface
 
-At the board on page 1147 with c = 1 and all other entries zero, give a nonzero straight motion with vanishing first change that never leaves the singular boards. Give another with nonzero first change.
+At the board on page 1156 with c = 1 and all other entries zero, give a nonzero straight motion with vanishing first change that never leaves the singular boards. Give another with nonzero first change.
 
 ### 7    A double shadow without a spare coordinate
 
@@ -190,7 +192,7 @@ Suppose U and V are independent and det(xU + yV) = x². Can the mixture at (0, 1
 
 ### 8    A third listener
 
-Use the three reports F(-1), F(0), F(1) to recover the full quadratic on page 1140. Why is this a genuine three-product recipe for the truncated answer even though one coefficient will be discarded? Which step fails at two?
+Use the three reports F(-1), F(0), F(1) to recover the full quadratic on page 1149. Why is this a genuine three-product recipe for the truncated answer even though one coefficient will be discarded? Which step fails at two?
 
 ## Worked solutions    /    Read the slope
 
@@ -226,7 +228,7 @@ The mixture is V, which cannot be zero by independence. No nonzero setting gives
 
 ### 8    A third listener
 
-The constant is F(0). Half the difference of the outer readings gives the linear coefficient. Half their sum less F(0) gives the quadratic coefficient. Each report is a product of two linear forms. At two the outer settings coincide and we cannot divide by two. The direct three-term formula on page 1142 still works.
+The constant is F(0). Half the difference of the outer readings gives the linear coefficient. Half their sum less F(0) gives the quadratic coefficient. Each report is a product of two linear forms. At two the outer settings coincide and we cannot divide by two. The direct three-term formula on page 1151 still works.
 
 ## A visit to the grid
 
@@ -234,8 +236,8 @@ In the real experiment we chose h so small that two different settings seemed al
 
 Take h = 5. The two real visitors stand ten units apart. At five they occupy the very same place.
 
-### Notes and sources
+### Notes and sources    /    Classical
 
-For the earlier approach to W see [pages 624-628 (Chapter 30)](30-boundary.md). The meeting here gives a real border rank of two. A smaller limit rank is excluded because the two independent slices of W give a nonzero flattening minor, while every such minor vanishes on every rank-one tensor and its limits. The error estimate on page 1145 assumes bounded additive errors in the two products alone.
+For the earlier approach to W see [pages 627-631 (Chapter 30)](30-boundary.md). The meeting here gives a real border rank of two. A smaller limit rank is excluded because the two independent slices of W give a nonzero flattening minor, while every such minor vanishes on every rank-one tensor and its limits. The error estimate on page 1154 assumes bounded additive errors in the two products alone.
 
 Go to the next arithmetic board, modulo twenty-five. The visitors occupy different places again. Does that give us permission to divide by their separation?

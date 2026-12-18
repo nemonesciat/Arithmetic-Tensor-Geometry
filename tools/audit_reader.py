@@ -11,7 +11,7 @@ def md(t):return t.replace('|',r'\|')
 def clean(t):
     t=re.sub(r'\[([^]]+)\]\([^)]+\)',r'\1',t)
     return re.sub(r'\s+',' ',t).strip('# ')
-cue=re.compile(r'\b(?:we (?:will|shall|have not|do not know|cannot yet|leave)|remains? (?:open|to be)|unproved|unknown whether|not yet|left open|outside (?:this|our)|beyond (?:this|our)|no general|do(?:es)? not (?:establish|prove|settle|give a general)|[Uu]nsolved|[Ii]nvestigation|carry forward|next chapter|later chapter|next volume|open question|conjecture)\b',re.I)
+cue=re.compile(r'\b(?:we (?:will|shall|have not|do not know|cannot yet|leave)|remains? (?:open|to be)|unproved|unknown whether|not yet|left open|outside (?:this|our)|beyond (?:this|our)|no general|do(?:es)? not (?:establish|prove|settle|give a general)|[Nn]o solution printed|[Ii]nvestigation|carry forward|next chapter|later chapter|next volume|open question|conjecture)\b',re.I)
 topics={
 'Adelic and local comparison':r'adelic|product formula|local cost|local reading|all places|orbit minimum|local minim',
 'Angles, orthogonality and squares':r'perpendicular|Pythagor|polarization|parallelogram|right angle|orthogon|two.squares',
@@ -23,6 +23,7 @@ topics={
 'Fourier analysis and the prime dials':r'Fourier|Bohr lift|prime dial|Parseval|Dirichlet polynomial|fourth mean',
 'Geometry of numbers':r'Minkowski|covolume|primitive (arrow|point|direction)|fundamental (region|cell)|shortest (vector|arrow)',
 'Height, volume and saturation':r'projective height|height of|surviving volume|saturat|exterior power|Plücker|Smith (form|factor|product|step)',
+'Graph volume and the hypotenuse':r'graph volume|hypotenuse|order of minor|slanting arrow',
 'Hinge, mirror and orientation':r'hinge|leaning frame|reciprocal lattice|reference phase|orientation',
 'Integer algorithms':r'Chinese remainder|CRT\b|modular multiplication|moduli|root of unity|roots of unity|digit lift',
 'Invariants, drawings and wires':r'invariant polynomial|polynomial invariant|closed drawing|pairing diagram|wire product',
@@ -37,7 +38,7 @@ topics={
 index=['# Reader index · Volumes I and II','','[Audit](AUDIT.md) · [Notation and glossary](reference.md) · [Question inventory](notes/reader-questions.csv)','','Page numbers are printed folios. The topic lists use explicit word and phrase matches in the body and headings, including workshops. They provide a concordance. A mention alone does not identify a theorem. Each chapter link opens its source.','','## Topics','']
 catalog=[];questions=[];hits={t:{} for t in topics}
 links=0
-for vol,base,start,end in [('I',root,4,815),('II',root/'volume-ii',5,1640)]:
+for vol,base,start,end in [('I',root,4,815),('II',root/'volume-ii',5,1682)]:
     book=rd(base/'README.md')
     cursor=start
     catalog.extend(['','## Volume '+vol,'','| Chapter or interlude | Pages | Heading of the closing page | Questions and cues |','| --- | --- | --- | ---: |'])

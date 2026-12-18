@@ -68,7 +68,7 @@ Let U be the four-by-two board of its sides. To find the new shadow in rows 1 an
 
 ![Each intermediate pair supplies one product in the new area.](figures/routes24.svg)
 
-[Page 469 (Chapter 23)](23-dial.md) lets us choose two intermediate positions at a time. Each choice supplies a minor from the selected rows of A times the corresponding shadow of U.
+[Page 470 (Chapter 23)](23-dial.md) lets us choose two intermediate positions at a time. Each choice supplies a minor from the selected rows of A times the corresponding shadow of U.
 
 Sum all six products. This is exactly row 14 of C₂(A) acting on our six readings. Every other row works the same way.
 
@@ -86,7 +86,7 @@ Does every square collapse? Try the two starting pairs 12 and 13.
 
 ![Pair 12 gives proportional columns. Pair 13 uses separate copies of the surviving line.](figures/survive24.svg)
 
-For 12 the second image is twice the first. For 13 we still have exactly the arrows on page 481. Their area is still 5.
+For 12 the second image is twice the first. For 13 we still have exactly the arrows on page 482. Their area is still 5.
 
 Each output column of XY must lie on the line through (1, 2). We can choose its multiple independently in the two columns. The entire image therefore has dimension two.
 
@@ -94,13 +94,15 @@ Every surviving parallelogram lies in that same plane. Its six shadows can chang
 
 ## Count the pairs that survive
 
+### Result 24.1    Derived here
+
 A linear map of rank r has r independent output directions. Choose input vectors giving these outputs, then complete the input basis with a basis of the kernel. Start the output basis with those r images.
 
 In these coordinates the first r directions pass through unchanged and all others vanish. A square survives exactly when both its directions pass through.
 
 ![Four possible directions give six pairs. The survivors form smaller triangles.](figures/count24.svg)
 
-Why are we free to change bases in a question about minors? By page 482 the area board of an invertible change has an inverse. Just use the area board of the reverse change. Multiplying on either side by an invertible board preserves rank.
+Why are we free to change bases in a question about minors? By page 483 the area board of an invertible change has an inverse. Just use the area board of the reverse change. Multiplying on either side by an invertible board preserves rank.
 
 There are r choices for the first surviving direction and r − 1 for the second. Each unordered pair has been counted twice. Thus
 
@@ -110,11 +112,11 @@ This division counts pairs in the ordinary integers, even when the entries of th
 
 ## The dial revisited
 
-At three quarters the operation from [page 461 (Chapter 23)](23-dial.md) removes the common diagonal part of a matrix. Call this direction I. Three independent directions remain fixed. Name them U, V and D, where U and V are the two off-diagonal units and D has diagonal entries 1 and −1.
+At three quarters the operation from [page 462 (Chapter 23)](23-dial.md) removes the common diagonal part of a matrix. Call this direction I. Three independent directions remain fixed. Name them U, V and D, where U and V are the two off-diagonal units and D has diagonal entries 1 and −1.
 
 ![In a basis adapted to the dial, three pairs stay fixed and three acquire the dial factor.](figures/dial24.svg)
 
-Every coordinate parallelogram using I acquires the factor 4t − 3. The other three keep their areas. At the critical setting the area board has rank three, exactly as page 484 predicts.
+Every coordinate parallelogram using I acquires the factor 4t − 3. The other three keep their areas. At the critical setting the area board has rank three, exactly as page 485 predicts.
 
 Now turn the dial to one half. The lost direction returns with a minus sign. The three affected squares return with reversed orientations.
 
@@ -168,7 +170,7 @@ Over the field with two elements the two signs coincide. In this case agreement 
 
 ### A limit of the proof
 
-We used the inverse of A on page 486. For a rank-one map every square collapses. Many different maps then have the very same area board.
+We used the inverse of A on page 487. For a rank-one map every square collapses. Many different maps then have the very same area board.
 
 ## A prime can erase a volume
 
@@ -178,7 +180,7 @@ Return to X with rows (1, 2) and (2, 6). Its determinant is 2. The operation A o
 
 The reduced X keeps the top entry of a column and erases the bottom. The operation A keeps positions 1 and 3. Its only surviving coordinate square is 13.
 
-The same answer is already present on page 481. Among the six readings for square 13, only the 1 stays nonzero. Every other input square uses direction 2 or 4 and disappears.
+The same answer is already present on page 482. Among the six readings for square 13, only the 1 stays nonzero. Every other input square uses direction 2 or 4 and disappears.
 
 Taking a minor uses only multiplication and subtraction. We can therefore reduce the entries first or take the minor first.
 
@@ -200,11 +202,11 @@ The diagonal board gives Δ₁, Δ₂, Δ₃, Δ₄ equal to 1, 1, 2, 4. The fir
 
 ### 1    Follow the order
 
-For the exchange on page 480, follow square 14 through one exchange and then a second. Give the sign at each step.
+For the exchange on page 481, follow square 14 through one exchange and then a second. Give the sign at each step.
 
 ### 2    A spread of shadows
 
-For X on page 481, find the six readings for input square 24. Check the area using both lengths and shadows.
+For X on page 482, find the six readings for input square 24. Check the area using both lengths and shadows.
 
 ### 3    Three surviving directions
 
@@ -212,13 +214,13 @@ A four-by-four board has a second compound of rank three. Find the rank of the o
 
 ### 4    A second turn of the dial
 
-On page 485 take t = 5/8. Which squares change sign? By what factor does the determinant of the six-by-six area board change from its full-strength value?
+On page 486 take t = 5/8. Which squares change sign? By what factor does the determinant of the six-by-six area board change from its full-strength value?
 
 ## Workshop    /    What can the tests decide?
 
 ### 5    The tilted input
 
-Use the X on page 481. The sides of a parallelogram are (1, 0, 1, 0) and (0, 1, 0, 0). Find its new shadow in rows 1 and 4 directly and by summing over intermediate pairs.
+Use the X on page 482. The sides of a parallelogram are (1, 0, 1, 0) and (0, 1, 0, 0). Find its new shadow in rows 1 and 4 directly and by summing over intermediate pairs.
 
 ### 6    An impostor of rank two
 
@@ -232,7 +234,7 @@ Replace the 6 in X by 10. Compute all four determinantal divisors of the operati
 
 Two integer boards have diagonal entries (1, 1, 2, 2) and (1, 1, 1, 4), respectively, and zero elsewhere. Compare their determinants, their ranks modulo 2 and their third determinantal divisors. Which measurement distinguishes the two losses?
 
-## Solutions    /    1 through 4
+## Worked solutions    /    1 through 4
 
 ### 1    Follow the order
 
@@ -250,7 +252,7 @@ The ranks 0, 1, 2, 3, 4 give pair counts 0, 0, 1, 3, 6. Thus three surviving pai
 
 The factor 4t − 3 is −1/2. The three pairs through I change sign. The determinant on the six pairs is multiplied by (−1/2)³ = −1/8.
 
-## Solutions    /    5 through 8
+## Worked solutions    /    5 through 8
 
 ### 5    The tilted input
 
@@ -262,7 +264,7 @@ Use 2, 1/2, 0, 0. The only nonzero reading is still the one from square 12 to it
 
 ### 7    A second prime
 
-The row and column moves on page 490 give 1 and 6 in each copy. The divisors are 1, 1, 6, 36. Modulo 2 or 3 only the two ones survive. Modulo 5 all four survive.
+The row and column moves on page 491 give 1 and 6 in each copy. The divisors are 1, 1, 6, 36. Modulo 2 or 3 only the two ones survive. Modulo 5 all four survive.
 
 ### 8    How much survives?
 
@@ -270,15 +272,15 @@ Both determinants are 4. The ranks modulo 2 are two and three. The first board h
 
 ## A choice of ruler
 
-There was a small liberty in the proof on page 490. We could subtract twice a row because the multiplier was an integer. What if we had simply divided a row by 2?
+There was a small liberty in the proof on page 491. We could subtract twice a row because the multiplier was an integer. What if we had simply divided a row by 2?
 
 Over the rationals the move is reversible. On the integer grid it can move a point off the grid. Even if every entry of that row is even, dividing it may change what survives at the prime 2.
 
 For instance, the diagonal board with entries 1 and 2 has determinant 2. Divide its second row by 2 and the determinant becomes 1. We just restored a direction modulo 2 by changing which moves we allow.
 
-### Notes and sources
+### Notes and sources    /    Classical
 
-[9] Keith Conrad, Exterior Powers. The exterior square of a linear map acts on pairs. Compare the calculation on page 482. The six coordinates use the same order as Chapter 6.
+[9] Keith Conrad, Exterior Powers. The exterior square of a linear map acts on pairs. Compare the calculation on page 483. The six coordinates use the same order as Chapter 6.
 
 [30] Andrew Putman, The Cauchy–Binet formula. Apply the formula to a selected pair of rows and a selected pair of columns to recover the composition rule.
 

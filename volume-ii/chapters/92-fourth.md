@@ -32,11 +32,13 @@ For a finite list a(n) let
 
 As time runs, the prime dials turn together at different speeds. They cannot choose their angles independently. Can their single journey still give the right answer?
 
-Square D. The waves at j and k combine to the wave at jk because logarithms add. Thus D² has coefficient c(m) at m given by the drawer sum on [page 1556 (Chapter 89)](89-dials.md).
+Square D. The waves at j and k combine to the wave at jk because logarithms add. Thus D² has coefficient c(m) at m given by the drawer sum on [page 1588 (Chapter 89)](89-dials.md).
 
 In the squared magnitude of D², two different drawers m and l leave a rotating factor exp(it log(l/m)). Integrating gives an endpoint difference of two unit arrows divided by i log(l/m). Divide again by T for the mean over 0 to T. Each distinct pair therefore fades.
 
 ## What the clock keeps
+
+### Result 92.1    Derived here
 
 There are only finitely many pairs for this experiment. We can wait long enough for all the unequal ones. Each equal pair stays at one.
 
@@ -47,6 +49,29 @@ Opening the drawers gives another description. Choose four addresses j,k,l,m wit
 With one lamp of score one at each integer through N we get E_N. Thus the limiting fourth mean has order N² log N. The second mean is N. Its square misses an entire logarithm.
 
 We have taken a limit in time for each fixed N. We have yet to give a clock setting that works for a growing shelf.
+
+![With only lamps one and two the fourth power has mean six.](figures/time92.svg)
+
+## A clock with only two lamps
+
+Start lamps one and two together, with score one each. Put u = t log 2. Their sum has squared magnitude 2 + 2 cos u. Square once more and replace twice the squared cosine by one plus the cosine of twice the angle.
+
+> |D(t)|⁴ = 6 + 8 cos u + 2 cos(2u).
+
+The drawers at one, two and four carry 1, 2 and 1. We recognize the six before the clock has completed a single turn.
+
+![Direct time averages from zero separate the permanent six from the changing terms.](figures/trial1585.svg)
+
+| Stop at u | π/2 | π | 2π |
+| --- | --- | --- | --- |
+| Last reading | 4 | 0 | 16 |
+| Average | 6 + 16/π | 6 | 6 |
+
+During the first quarter turn the average of cos u is 2/π. The second cosine already averages to zero. At half a turn both have averaged to zero although the lamps are now pointing in opposite directions.
+
+Move the starting time. A half turn from π/2 to 3π/2 keeps the second cancellation but reverses the sign of the first cosine throughout the interval. Its average is −2/π. A full turn still works wherever we begin.
+
+Add a lamp at three. A common whole turn would force a positive power of two to equal a positive power of three. How did the proof avoid having to find one?
 
 ## Workshop
 
@@ -76,11 +101,11 @@ Let the second and fourth means of a finite polynomial be U and V. Show that V �
 
 For unit scores on 1 and 2 compute the sixth mean. Interpret the answer using six integer addresses.
 
-### 7    A disappearing sign
+### 7    No solution printed    /    A disappearing sign
 
 Change the sign of the lamp at 4 on the shelf 1, 2, 4. Predict the new fourth mean. Why did the two-lamp phase change in Problem 3 behave differently?
 
-### 8    Many dials
+### 8    Investigation    /    Many dials
 
 Prove for any finite list that independent prime dials give the same even moments as the long clock average. Identify the step that uses unique factorization.
 
@@ -122,7 +147,7 @@ For 8. Raise the finite polynomial to the required half power first. Ask when tw
 
 An independent average erases an unequal pair as soon as we finish a full turn of one disagreeing dial. A single clock only approaches that erasure. Two almost equal products may continue to sound together long after the separate dials would have finished the experiment.
 
-### Notes and sources
+### Notes and sources    /    Classical
 
 Chapter 44 of Volume I proved the second mean by integrating individual waves. The fourth mean here is that same finite theorem applied to a square. No statement about an infinite series on the critical line follows by this argument.
 

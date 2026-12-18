@@ -68,7 +68,7 @@ A reader objects that eight is a very small allowance for a room containing sixt
 
 Let A_n be the board at n copies, with condition number κ_n. Suppose the upper limiting value of (log κ_n)/n is at most α, a nonnegative number. We call this the conditioning budget. Fix the squared error fraction ε strictly between zero and one.
 
-Take logarithms of Result 83.1 and divide by n. The left count has rate H by [page 1439 (Chapter 78)](78-almost.md). Eventually log κ_n divided by n is at most α + t for any fixed positive t. The coefficient count k_n cannot fall below one.
+Take logarithms of Result 83.1 and divide by n. The left count has rate H by [page 1452 (Chapter 78)](78-almost.md). Eventually log κ_n divided by n is at most α + t for any fixed positive t. The coefficient count k_n cannot fall below one.
 
 ### Result 83.2    A necessary rate
 
@@ -95,6 +95,24 @@ For an invertible integer A the least such q is the last Smith step. Indeed the 
 
 The denominator estimate treats every column as if it had to use the worst denominator. A sharper count can use the actual denominator and length of each selected column. We shall leave the extent of the improvement as a question.
 
+## How expensive is a wide column?
+
+A receiver proposes to restore the list (1,1,1,1) from one integer ticket of value one. Its first inverse column must be that list. Place it in front of the last three columns of the identity.
+
+The resulting integer board has determinant one. To encode, keep the first coordinate and subtract it from each of the other three.
+
+![The receiver repeats the first coordinate and then adds each reserved difference.](figures/trial1494.svg)
+
+| Input | Ticket and differences | After dropping differences |
+| --- | --- | --- |
+| 1 1 1 1 | 1 0 0 0 | 1 1 1 1 |
+| 1 2 1 0 | 1 1 0 −1 | 1 1 1 1 |
+| 0 1 1 1 | 0 1 1 1 | 0 0 0 0 |
+
+A single ticket has reached four positions. Test the inverse on the first unit arrow. Its length has doubled. The inverse norm must therefore be at least two. We can read this price straight from the support.
+
+Replace four ones by m ones. The same construction costs at least √m in inverse norm. The subtraction board also has a long first column. Can we distribute the work so no single parent has to speak to every child?
+
 ## Workshop    /    Counting the lamps
 
 ### 1    Six units
@@ -103,7 +121,7 @@ List the possible support sizes of a nonzero integer column of squared length ex
 
 ### 2    Two keys
 
-Take the two columns on [page 1490 (Chapter 83)](83-integers.md). Find the largest possible support of a linear combination and exhibit coefficients attaining it.
+Take the two columns on [page 1516 (Chapter 83)](83-integers.md). Find the largest possible support of a linear combination and exhibit coefficients attaining it.
 
 ### 3    A one-key instrument
 
@@ -123,7 +141,7 @@ For the original relation of Chapter 66, allow condition number at most n³. Fin
 
 Give a real orthogonal board contradicting Result 83.1 if integrality is dropped. Make the ratio of the required coordinate count to the retained count arbitrarily large.
 
-### 7    Unsolved    /    Different denominators
+### 7    No solution printed    /    Different denominators
 
 For a chosen support J of z write q_j for the least denominator of column j of B. State and prove a bound using a sum over J. When can this be strictly better than the common bound?
 
@@ -163,11 +181,13 @@ At loss one half the original count is at least d/2. The inverse first column di
 
 ## Can the square be earned?
 
-A single column of m ones has length √m. Its presence forces the inverse norm to be at least √m. To earn the factor two on [page 1493 (Chapter 83)](83-integers.md) we would like a forward board with small norm and an inverse whose norm grows scarcely faster than this single column.
+A single column of m ones has length √m. Its presence forces the inverse norm to be at least √m. To earn the factor two on [page 1519 (Chapter 83)](83-integers.md) we would like a forward board with small norm and an inverse whose norm grows scarcely faster than this single column.
 
 The first attempt in problem 8 makes the first reading responsible for almost every subtraction. The second sends each correction down a very long line. Put these difficulties aside for one chapter. We must first decide who is entitled to connect a lamp to its neighbor.
 
-### Notes and sources
+### Notes and sources    /    Project argument, unrefereed
+
+The integer recovery estimates are project arguments, unrefereed.
 
 The support estimate is the elementary argument recorded in the project note Compression and integer recovery. We assume exact real coefficients and count their number. The estimate includes arbitrary sparse reconstruction and thus applies to truncation. It places no bound on the description length of the board.
 

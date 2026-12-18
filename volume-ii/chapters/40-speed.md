@@ -24,7 +24,7 @@ A direction u of length one lets us spend s units by taking x = su, with s posit
 
 > exp(−s u · v).
 
-Digit 1 contributes a plus sign to v and digit 2 a minus sign, just as on [page 820 (Chapter 39)](39-origin.md). A positive reading u · v means decay.
+Digit 1 contributes a plus sign to v and digit 2 a minus sign, just as on [page 829 (Chapter 39)](39-origin.md). A positive reading u · v means decay.
 
 The price is a choice. A different rule for paying the switches could reward a different direction.
 
@@ -62,7 +62,7 @@ Can a single direction make both inequalities equalities?
 
 ## The pin gives the best angle
 
-Aim straight from O to p. The calculation on [page 822 (Chapter 39)](39-origin.md) gave p · v ≥ ‖p‖² for every point v in the hull. Divide by ‖p‖.
+Aim straight from O to p. The calculation on [page 831 (Chapter 39)](39-origin.md) gave p · v ≥ ‖p‖² for every point v in the hull. Divide by ‖p‖.
 
 ![A perpendicular support line through the nearest point p. The segment Op meets the line at a right angle. Every occupied point lies on or beyond the line.](figures/pin40.svg)
 
@@ -92,7 +92,7 @@ For any nonempty finite set of occupied weights, the distance from O to their hu
 
 Outside the hull the winning arrow uses the whole budget. Inside or on the boundary, an average of the readings is zero, so the least reading is at most zero. Staying still gives zero.
 
-Here a zero rate leaves room for the fifth lamp on [page 825 (Chapter 39)](39-origin.md) to fade while four others stay lit.
+Here a zero rate leaves room for the fifth lamp on [page 834 (Chapter 39)](39-origin.md) to fade while four others stay lit.
 
 ## Three lamps share the bill
 
@@ -126,7 +126,7 @@ The slowest lamps have drawn a face of the hull.
 
 Our winning arrow for W has irrational entries. The same path can be run with three integer speeds (1, 1, 1) by changing the clock. Does this always work with binary switches when O is outside?
 
-Write p as an average of as few occupied points as possible. The argument on [page 830 (Chapter 39)](39-origin.md) shows that the differences from the first selected point a to the others are independent. Call those differences b₁, b₂ and so on.
+Write p as an average of as few occupied points as possible. The argument on [page 839 (Chapter 39)](39-origin.md) shows that the differences from the first selected point a to the others are independent. Call those differences b₁, b₂ and so on.
 
 Every selected point lies on the touching face. Indeed, their readings average to the minimum and each selected share is positive. So p is perpendicular to each difference.
 
@@ -140,7 +140,7 @@ With t positive the switch factors are now integer powers of t and their recipro
 
 ## The board that hid a direction
 
-The board of four ones has the origin in its square of weights. In these axes the best rate with a unit budget is zero. Turn both sets of axes as on [page 832 (Chapter 39)](39-origin.md).
+The board of four ones has the origin in its square of weights. In these axes the best rate with a unit budget is zero. Turn both sets of axes as on [page 841 (Chapter 39)](39-origin.md).
 
 ![A full square of occupied signs becomes the single sign pair (1, 1) after the two turns. The second hull consists of one point.](figures/turn40.svg)
 
@@ -192,13 +192,13 @@ The marked entries now decay geometrically. The unmarked ones start at exactly z
 
 A real tensor with finitely many binary slots can be driven to zero by determinant-one moves exactly when some choice of input turns puts the origin outside its support hull.
 
-One direction follows from the saved squeeze and [page 821 (Chapter 39)](39-origin.md). The reverse follows from the nearest point. Page 847 even lets us use integer speeds. To express the motion in the original frame, undo the input turns after each total squeeze. This conjugation preserves length and gives a one-parameter subgroup acting on T.
+One direction follows from the saved squeeze and [page 830 (Chapter 39)](39-origin.md). The reverse follows from the nearest point. Page 856 even lets us use integer speeds. To express the motion in the original frame, undo the input turns after each total squeeze. This conjugation preserves length and gives a one-parameter subgroup acting on T.
 
 ## Can changing axes win the race?
 
 For each choice of input turns measure the distance to the resulting hull. Let D be the largest of these distances. A largest value exists. There are infinitely many turns but only finitely many subsets of the address cube. Take the largest distance among the subsets that actually occur.
 
-Give a whole move the cost r = ‖x‖ from its decomposition on page 849. Swapping the two perpendicular stretches changes a sign in x and leaves the price alone. The stretch lengths are determined by A since they are the shortest and longest lengths of images of unit arrows.
+Give a whole move the cost r = ‖x‖ from its decomposition on page 858. Swapping the two perpendicular stretches changes a sign in x and leaves the price alone. The stretch lengths are determined by A since they are the shortest and longest lengths of images of unit arrows.
 
 ### A bound that survives moving axes
 
@@ -209,6 +209,8 @@ If r > 0, apply the distance formula to the limiting support with arrow x/r. Som
 The mark may change at every attempt. The floor c works for all of them. Thus some positive constant C depending on T bounds every final length below by C exp(−Dr).
 
 ## A pair of parallel lines
+
+### Result 40.1    Derived here
 
 Give the operator a budget s. Write M(s) for the smallest length achievable within that budget. The turns and the closed ball of squeeze lists form a compact set, so continuity gives a minimum.
 
@@ -226,7 +228,7 @@ This leaves room to improve a particular finite purchase. It also leaves open ho
 
 ### 1    The first crossing
 
-At what real time do the two lamps on page 841 have equal scores? What is the decay rate per tick of their combined length, using natural logarithms?
+At what real time do the two lamps on page 850 have equal scores? What is the decay rate per tick of their combined length, using natural logarithms?
 
 ### 2    An expensive switch
 
@@ -234,7 +236,7 @@ Light only 11. Change the price to √(4x² + y²). Find the largest reading x +
 
 ### 3    The spare lamp
 
-Give all four lamps on page 846 unit scores. Use the winning direction shown there. Find the squared length after spending s. Compensate the scores for the common decay and find the limiting length.
+Give all four lamps on page 855 unit scores. Use the winning direction shown there. Find the squared length after spending s. Compensate the scores for the common decay and find the limiting length.
 
 ### 4    A whole-number direction
 
@@ -300,10 +302,10 @@ The nearest point began as an answer to a question about location. Its direction
 
 One distinction matters here. In a fixed frame outside the hull the winning unit arrow is unique. Our argument over all frames gives an optimal choice. It makes no assertion that a list of winning frames is unique.
 
-### Notes and sources
+### Notes and sources    /    Derived here
 
 [45] G. R. Kempf, Instability in invariant theory. This transcription of an early manuscript gives historical context for optimal one-parameter subgroups. The general theory studies the structure shared by optimal choices.
 
-For real group actions see also Richardson and Slodowy [42]. Pages 849–853 give a direct argument for the real binary-slot setting. The cost counts the logarithms of the larger singular values in quadrature, with turns free. It measures the final transformation, independent of how many operations produced it.
+For real group actions see also Richardson and Slodowy [42]. Pages 858–862 give a direct argument for the real binary-slot setting. The cost counts the logarithms of the larger singular values in quadrature, with turns free. It measures the final transformation, independent of how many operations produced it.
 
 One question remains even when the best rate is zero. How can we tell whether a positive lower bound comes from a quantity that every allowed move preserves?

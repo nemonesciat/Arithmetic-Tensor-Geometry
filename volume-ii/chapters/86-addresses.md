@@ -12,6 +12,8 @@ Change the sign on the slips whose last digit is 1. Hand them back. This time sh
 
 Did she gain two units the first time, or lose two the second?
 
+We leave the bits of Part IX here. In this part log means the natural logarithm unless a base is specified.
+
 ## Let each hand turn its own dial
 
 Put the first digit on a dial z and the second on a dial w. The four slips first read
@@ -56,7 +58,11 @@ We have seen this square before. The first opening looks along one diagonal. The
 
 With u = v the discarded reading is zero. With u = −v the discarded reading is everything the middle pair had to say.
 
+![Transpose interchanges the hidden values while their sum stays fixed.](figures/fold86.svg)
+
 ## Can the product tell us the factors?
+
+### Result 86.1    Derived here
 
 Turn the four slips over again. Mark the first list of choices (a,b) and the second (c,d). We know the three readings ac, ad + bc, bd.
 
@@ -69,6 +75,25 @@ The discriminant has returned. It tells us the square of the very reading that t
 If the middle sum is 5 and the outside readings are 2 and 3, the difference has magnitude one. The hidden pair is 2 and 3 in some order.
 
 The three drawers were insufficient for a general board of four numbers. The promise that it was a product made a fourth measurement available. Can we tell how much squared length the board had before it was filed?
+
+## Turn the middle drawer over
+
+On one side of a card write 2, 5, 3. On the other side draw a square with empty middle positions. Ask two people to fill it. The first puts two above three. The second puts three above two. Has either made a mistake?
+
+The missing readings have sum five and product six. Both orders pass the test. Read each board one row at a time.
+
+![The rows can come from either order of the two factors.](figures/trial1530.svg)
+
+| First hand | Second hand | Top row | Bottom row |
+| --- | --- | --- | --- |
+| (1,1) | (2,3) | 2 3 | 2 3 |
+| (2,3) | (1,1) | 2 2 | 3 3 |
+
+Choose the first board. Its middle readings have squares nine and four. After filing we see twenty-five in their place. The price of losing the order was an increase of twelve. That is twice the product of the hidden readings. By the product promise we could have calculated it from the two outside drawers alone.
+
+Try to fool the clerk. Put zero and five in the middle. The three reports still read 2, 5, 3. The old bill has changed from 26 to 38. Where does this board betray itself?
+
+Its determinant is six. No two hands choosing independently can write it. The missing condition was an area.
 
 ## Workshop
 
@@ -98,11 +123,11 @@ A visitor claims the real product of two lists of length two gave drawers 2, 1, 
 
 Write the three real readings as A, B, C. Express the original squared length using these alone. Test the formula on 2, −1, −6.
 
-### 7    A second filing rule
+### 7    No solution printed    /    A second filing rule
 
 File by the difference of the digits. Which two readings meet? Can both rules together recover a completely arbitrary board?
 
-### 8    Three hands
+### 8    Investigation    /    Three hands
 
 Write eight slips for three independent binary choices. Join all the dials. Which drawer can receive the most slips? What new information would a discriminant have to supply?
 
@@ -148,7 +173,7 @@ The sixth problem gives the original squared length as the square of the middle 
 
 We have recovered the two-squares identity by asking a clerk to undo the filing. Set z equal to i. The two sides of the triangle are the real and imaginary parts of the product.
 
-### Notes and sources
+### Notes and sources    /    Derived here
 
 The two-squares identity and the rotation of a lattice appeared in Volume I, Chapter 15. The other sign convention comes from conjugating one factor. The discriminant here belongs to an ordinary quadratic. The square is forced by the two possible orders of its roots.
 

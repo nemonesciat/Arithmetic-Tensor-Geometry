@@ -58,7 +58,7 @@ Repeat the experiment with different boxes. Each uses integer lists and reports 
 
 In either box any switch left off supplies a zero. Only when every switch is on can we tell whether the first list ends in 1 or 2.
 
-The identity on page 390 still holds. It now says that zero times the far reading is zero. The far reading could be anything.
+The identity on page 391 still holds. It now says that zero times the far reading is zero. The far reading could be anything.
 
 ### Which entry should we choose?
 
@@ -78,7 +78,7 @@ Hold two dials fixed at 0. Read the three lines and form lists by the following 
 
 > b(j) = T(0,j,0)/q     c(k) = T(0,0,k)/q
 
-Their product at (i,j,k) equals T(i,j,k). Indeed, multiply the three line readings. As on page 390 the original factors appear once at the desired address and twice at the pivot. Division by q squared removes those extra copies.
+Their product at (i,j,k) equals T(i,j,k). Indeed, multiply the three line readings. As on page 391 the original factors appear once at the desired address and twice at the pivot. Division by q squared removes those extra copies.
 
 The formulas give exact rational lists when we have exact entries. If we know only remainders, the same formulas work modulo any power of p.
 
@@ -98,7 +98,7 @@ The numerator is divisible by p^d and the denominator is a unit. The inverses th
 
 ![Two baselines differ by nine. Their inverses and normalized line readings agree modulo nine.](figures/match19.svg)
 
-Apply page 393 to both tables. We obtain two exact factorizations whose corresponding lists agree modulo p^d.
+Apply page 394 to both tables. We obtain two exact factorizations whose corresponding lists agree modulo p^d.
 
 The word exact matters. We have kept each original table intact while arranging for its factors to match those of the other table to the required precision.
 
@@ -148,7 +148,7 @@ We can now use a unit pivot. Dividing a pure table by 4 preserves purity because
 
 ### A second possibility
 
-If every entry of both tables is already divisible by 32, divide each table by 32 separately. By page 377 each quotient reduces to at most one pure product. There is no need to find a common pivot.
+If every entry of both tables is already divisible by 32, divide each table by 32 separately. By page 378 each quotient reduces to at most one pure product. There is no need to find a common pivot.
 
 ## A bound for two rational products
 
@@ -158,7 +158,7 @@ Let R be a three-list tensor with p-integral entries. Suppose R is the sum of at
 
 Write R = X + Y. Include a zero product if needed. Choose the smallest nonnegative integer d such that both p^d X and p^d Y have p-integral entries. Such a d exists because there are only finitely many denominators.
 
-If d is zero, reduce each product separately. This costs at most two products by page 377.
+If d is zero, reduce each product separately. This costs at most two products by page 378.
 
 ### When division is unavoidable
 
@@ -168,11 +168,11 @@ If d is positive, put T = p^d X and S = -p^d Y. Then
 
 The two tables agree modulo p^d. At least one has a unit entry. Otherwise we could have used d - 1. Their agreement makes the same entry a unit in both.
 
-Match the lists by page 394. Apply page 395 to the quotient (T - S)/p^d, which is exactly R. At most three pure products survive.
+Match the lists by page 395. Apply page 396 to the quotient (T - S)/p^d, which is exactly R. At most three pure products survive.
 
 ### Can the bound be lowered?
 
-Page 381 gave an integral tensor of rational rank two whose reduction modulo 2 has rank three. That example attains the bound. We now know why even very large powers of 2 in the denominators cannot push the answer to four.
+Page 382 gave an integral tensor of rational rank two whose reduction modulo 2 has rank three. That example attains the bound. We now know why even very large powers of 2 in the denominators cannot push the answer to four.
 
 ## One troublesome pair in a device
 
@@ -182,7 +182,7 @@ Subtract those well-behaved tables from the total. The remaining pair must have 
 
 ![Three individual products and one pair give at most six products after reduction.](figures/budget19.svg)
 
-By page 398 the pair costs at most three products after reduction. The other r - 2 tables each cost at most one. The reduced device therefore uses at most r + 1 products.
+By page 399 the pair costs at most three products after reduction. The other r - 2 tables each cost at most one. The reduced device therefore uses at most r + 1 products.
 
 Chapter 17 requires at least seven. Hence r is at least six.
 
@@ -190,13 +190,13 @@ Chapter 17 requires at least seven. Hence r is at least six.
 
 Five products cannot work under this hypothesis. Six would leave exactly enough room in the count. To rule out six by this route, we would need to know more than the number of products.
 
-Counting loses the shared lists on page 395. We leave unanswered in this book whether six rational products can have a 2-integral sum that gives correct multiplication modulo 2.
+Counting loses the shared lists on page 396. We leave unanswered in this book whether six rational products can have a 2-integral sum that gives correct multiplication modulo 2.
 
 ## Workshop    /    Reading a box
 
 ### 1    Two switches at a time
 
-Without using the reconstructed lists on page 391, find the reading at 101 from the original readings 2, 4 and 8 modulo 9. How many extra copies of the baseline do you have to remove?
+Without using the reconstructed lists on page 392, find the reading at 101 from the original readings 2, 4 and 8 modulo 9. How many extra copies of the baseline do you have to remove?
 
 ### 2    Start at the far corner
 
@@ -204,7 +204,7 @@ A pure box displays 5 at 111 and displays 1, 2 and 4 at 011, 101 and 110 respect
 
 ### 3    Catch an impostor
 
-A box has the four starting readings from page 389 and displays 5 at 110. Could it multiply three integer lists? Give a test using only four readings, including the suspect one.
+A box has the four starting readings from page 390 and displays 5 at 110. Could it multiply three integer lists? Give a test using only four readings, including the suspect one.
 
 ### 4    How many readings?
 
@@ -214,7 +214,7 @@ Three dials have 4, 5 and 6 settings. A unit pivot is marked. How many distinct 
 
 ### 5    A change in the baseline
 
-Keep the original lists (1, 1) from page 396. Replace them by (4, 1), (1, 7) and (1, 4). Find the first change at 000 and 111 by the three-term rule. Verify directly.
+Keep the original lists (1, 1) from page 397. Replace them by (4, 1), (1, 7) and (1, 4). Find the first change at 000 and 111 by the three-term rule. Verify directly.
 
 ### 6    A silent first change
 
@@ -222,13 +222,13 @@ Work modulo 5. In the expression ubc + avc + abw put u = 2a, v = 3b and w = 0. E
 
 ### 7    A deeper denominator
 
-Let e = (1, 0), f = (0, 1) and g = e + 25f. Form the difference of three copies of g and three copies of e, divided by 25, as on page 379. Which addresses survive modulo 5? What is the rank there?
+Let e = (1, 0), f = (0, 1) and g = e + 25f. Form the difference of three copies of g and three copies of e, divided by 25, as on page 380. Which addresses survive modulo 5? What is the rank there?
 
 ### 8    An extra dial
 
-Suppose a p-integral table with four dials is a sum of two rational pure products. Adapt page 398. Give an upper bound for its rank after reduction. You need not decide whether the bound is attained.
+Suppose a p-integral table with four dials is a sum of two rational pure products. Adapt page 399. Give an upper bound for its rank after reduction. You need not decide whether the bound is attained.
 
-## Solutions    /    1 through 4
+## Worked solutions    /    1 through 4
 
 ### 1    Two switches at a time
 
@@ -248,7 +248,7 @@ Count the pivot once. Moving away from it gives 3, 4 and 5 further readings, for
 
 Without the promise of purity we could change any uninspected entry. The 13 readings alone cannot certify that the promise was kept.
 
-## Solutions    /    5 through 8
+## Worked solutions    /    5 through 8
 
 ### 5    A change in the baseline
 
@@ -260,11 +260,11 @@ The expression is 5abc, zero modulo 5. The new product is 176abc. For a nonzero 
 
 ### 7    A deeper denominator
 
-With one switch on the quotient is 1. With two or three on it is 25 or 625. The all-off address gives zero. We recover the three single lamps. Problem 6 on page 385 and its solution on page 387 show that this pattern has rank three over the field with five elements.
+With one switch on the quotient is 1. With two or three on it is 25 or 625. The all-off address gives zero. We recover the three single lamps. Problem 6 on page 386 and its solution on page 388 show that this pattern has rank three over the field with five elements.
 
 ### 8    An extra dial
 
-Clear the smallest sufficient power of p. If it is positive, use the common unit pivot to normalize three of the four lists, leaving the baseline in the first. Expand the difference and divide as on page 395. Only the four choices of one changed list can survive. If no clearing was necessary the bound is already two. In either case four is an upper bound.
+Clear the smallest sufficient power of p. If it is positive, use the common unit pivot to normalize three of the four lists, leaving the baseline in the first. Expand the difference and divide as on page 396. Only the four choices of one changed list can survive. If no clearing was necessary the bound is already two. In either case four is an upper bound.
 
 ## A direction at a product
 
@@ -278,9 +278,9 @@ Over the reals this is the velocity at t = 0. Over the field with p elements we 
 
 Modulo 4, the nonzero element 2 squares to zero. In the dual numbers over the field with two elements the new symbol does the same. Yet 1 + 1 is nonzero in the first system and zero in the second.
 
-### Notes and sources
+### Notes and sources    /    Derived here
 
-See Volume I, Chapter 28, for dual numbers. The product rule explains the shared first-order term. The count on page 399 assumes that all products outside the pair are 2-integral.
+See Volume I, Chapter 28, for dual numbers. The product rule explains the shared first-order term. The count on page 400 assumes that all products outside the pair are 2-integral.
 
 The switch example has a special freedom. In place of 2 we may put a real fraction close to zero or a high power of a prime. Each choice makes the unwanted lamps faint under its own ruler.
 

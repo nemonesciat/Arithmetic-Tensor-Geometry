@@ -20,7 +20,7 @@ Arrange the first round down the rows and the second across the columns. We can 
 
 The upper left square contains the four correct ones. The last column and last row supply the wrong scores. There are four threes and one nine.
 
-The raw squared error is 4 x 9 + 81 = 117. After taking nearest multiples of 4, each of the five wrong entries costs one squared unit. Page 320 proves that the best ordinary cost is √5.
+The raw squared error is 4 x 9 + 81 = 117. After taking nearest multiples of 4, each of the five wrong entries costs one squared unit. Page 321 proves that the best ordinary cost is √5.
 
 The second round has produced five errors from one. Only one of them used the faulty address twice. The other four arose when a fault met a perfectly correct light.
 
@@ -80,7 +80,7 @@ What if the extra score is 2? A word with two or more faults gives a multiple of
 
 ![For three rounds an extra score of two leaves only the twelve single-fault words visible after reduction.](figures/wire16.svg)
 
-Read the boards as on page 339. There are n choices for that single fault and two choices for each remaining letter. The squared cost is 4n 2^(n-1). Dividing by the target's squared length 2^n gives relative squared cost 2n.
+Read the boards as on page 340. There are n choices for that single fault and two choices for each remaining letter. The squared cost is 4n 2^(n-1). Dividing by the target's squared length 2^n gives relative squared cost 2n.
 
 For scores 2, 3 and 4 we have found three different behaviors. The number of factors of 2 in a fault determines how many times it must occur before it disappears modulo 4.
 
@@ -98,7 +98,7 @@ Add these quantities for k from 1 through n. This is an exact formula for the sq
 
 For modulus 8 and score 2 we can stop after k = 2. The third power is already divisible by 8, and every later power stays divisible.
 
-For modulus 4 and odd score a, all powers remain odd, so every distance is 1. We recover the count on page 339 for every odd a.
+For modulus 4 and odd score a, all powers remain odd, so every distance is 1. We recover the count on page 340 for every odd a.
 
 The rule depends on a single faulty address and two unit scores. If different addresses carry different faults, the number of occurrences alone may no longer determine the product.
 
@@ -106,13 +106,13 @@ The rule depends on a single faulty address and two unit scores. If different ad
 
 Until now the device has been fixed. Its extra wire was a convenient way to study how errors travel. It was never necessary for producing the two desired lights.
 
-Let us allow a completely new design for each number n of rounds. Each of three players has a word of length n over two settings. We demand 1 when all three words agree and zero otherwise. As on page 262, this is a diagonal tensor with 2^n labels.
+Let us allow a completely new design for each number n of rounds. Each of three players has a word of length n over two settings. We demand 1 when all three words agree and zero otherwise. As on page 263, this is a diagonal tensor with 2^n labels.
 
 A component may now use an arbitrary list indexed by whole words for each player. The three selected list entries are multiplied. Require the final scores to be integers and retain modulus 4.
 
 ![The four words of length two serve as labels on the matching-question board.](figures/labels16.svg)
 
-With an ordinary allowance R, page 325 immediately gives the least number of components.
+With an ordinary allowance R, page 326 immediately gives the least number of components.
 
 > max(0, 2^n - floor(R²)).
 
@@ -126,11 +126,11 @@ Write L(n) for the minimum number of components under these rules. With r = 1/2 
 
 ![At half relative allowance the first four rounds require two, three, six and twelve components.](figures/rank16.svg)
 
-For general r the exact formula on page 343 gives
+For general r the exact formula on page 344 gives
 
 > (1 - r²) 2^n ≤ L(n) ≤ 2^n.
 
-Take n-th roots. The fixed positive factor 1 - r² has n-th root tending to 1, by the argument on page 242 applied to its reciprocal. Thus the limiting price per round is 2.
+Take n-th roots. The fixed positive factor 1 - r² has n-th root tending to 1, by the argument on page 243 applied to its reciprocal. Thus the limiting price per round is 2.
 
 The saving in the number of terms can grow without bound. For r = 1/2 it is 2^(n-2) when n ≥ 2. Its effect on the limiting root still disappears.
 
@@ -148,9 +148,9 @@ The first block met its allowance. The second did too. Their product fails the s
 
 ### Where Chapter 11 needs care
 
-Our limit argument on page 242 depended on joining two valid constructions to obtain another valid construction at the product cost. Here L(2) = 3 and L(4) = 12. The inequality L(4) ≤ L(2)² would say 12 ≤ 9.
+Our limit argument on page 243 depended on joining two valid constructions to obtain another valid construction at the product cost. Here L(2) = 3 and L(4) = 12. The inequality L(4) ≤ L(2)² would say 12 ≤ 9.
 
-The limit on page 344 came from two direct bounds. Reusing the earlier proof without checking its joining step would have given a false inequality.
+The limit on page 345 came from two direct bounds. Reusing the earlier proof without checking its joining step would have given a false inequality.
 
 ## The repetition workshop
 
@@ -186,9 +186,9 @@ Suppose an exact diagonal target has N labels. A device keeps K of them and omit
 
 ### 8    A moving allowance
 
-In the two-label game choose a different relative allowance r for each n by requiring r² = 1 - 1/2^n. Find the least number of components and its limiting n-th root. Which hypothesis of page 344 has disappeared?
+In the two-label game choose a different relative allowance r for each n by requiring r² = 1 - 1/2^n. Find the least number of components and its limiting n-th root. Which hypothesis of page 345 has disappeared?
 
-## Solutions    /    1 through 4
+## Worked solutions    /    1 through 4
 
 ### 1    Three faulty letters
 
@@ -206,7 +206,7 @@ One fault gives squared cost 4 at n 2^(n-1) addresses. Two faults give 16 at B(n
 
 Take n = 5. There are 243 - 32 = 211 wrong words among 32768. We have 21100 < 32768. The relative cost exceeds 2 since 211 > 4 x 32.
 
-## Solutions    /    5 through 8
+## Worked solutions    /    5 through 8
 
 ### 5    A second measuring rule
 
@@ -222,11 +222,11 @@ Exactly K^b lights survive among N^b desired ones. All missing scores have discr
 
 ### 8    A moving allowance
 
-The squared ordinary allowance is 2^n - 1. All but one light can be omitted. The empty sum would omit one too many, so the minimum is exactly 1. Its root is 1. The positive factor 1 - r² from page 344 now shrinks exponentially. Its n-th root is 1/2 instead of tending to 1.
+The squared ordinary allowance is 2^n - 1. All but one light can be omitted. The empty sum would omit one too many, so the minimum is exactly 1. Its root is 1. The positive factor 1 - r² from page 345 now shrinks exponentially. Its n-th root is 1/2 instead of tending to 1.
 
 ## What a repetition must preserve
 
-The device on page 336 failed because multiplying its scores gave the faulty address many partners. The design on page 345 failed for the opposite reason. It omitted lights, and multiplication kept only those words for which every block survived.
+The device on page 337 failed because multiplying its scores gave the faulty address many partners. The design on page 346 failed for the opposite reason. It omitted lights, and multiplication kept only those words for which every block survived.
 
 Both effects could be seen by counting. We knew exactly which addresses were occupied. We also knew that each term used to construct the diagonal target lit just one address.
 
@@ -234,8 +234,8 @@ Now replace a list of separate lights by a table of products. To compute one ent
 
 Which questions could we ask of such a device to force independent replies? How much information about its wiring would survive the two error allowances?
 
-### Further reading
+### Notes and sources    /    Classical
 
 [3] Arithmetic tensor geometry, introduction. Our grouped diagonal examples isolate a counting argument. A lower bound for a different target or a different class of constructions requires a separate proof.
 
-[24] M. Christandl, A. K. Jensen and J. Zuiddam, Tensor Rank Is Not Multiplicative under the Tensor Product. Compare the distinction between keeping slots separate and grouping them. Page 345 concerns the additional requirement of a fixed relative allowance.
+[24] M. Christandl, A. K. Jensen and J. Zuiddam, Tensor Rank Is Not Multiplicative under the Tensor Product. Compare the distinction between keeping slots separate and grouping them. Page 346 concerns the additional requirement of a fixed relative allowance.

@@ -26,7 +26,7 @@ If a whole layer is insufficient, deduct its price and go on. Otherwise divide R
 
 ![The last selected layer divides into a retained prefix and a discarded remainder. All earlier layers are full.](figures/last79.svg)
 
-We need only one binomial coefficient at a time. [Page 1426 (Chapter 77)](77-crowd.md) gives the next by multiplication and exact division. The largest integers grow in number of digits. We have avoided a list of 2^n separate scores.
+We need only one binomial coefficient at a time. [Page 1438 (Chapter 77)](77-crowd.md) gives the next by multiplication and exact division. The largest integers grow in number of digits. We have avoided a list of 2^n separate scores.
 
 ## What a hundred visits buy
 
@@ -85,6 +85,25 @@ Divide by n. The limit of B_n/n is H. If a device offers at most Rn switches wit
 
 At the threshold the limiting rate alone does not decide a finite budget. For the turned relation 2n switches hold everything. What fraction could we keep if we took away a single switch? Would its absence appear in the limiting rate?
 
+## Where did the last bit go?
+
+Let the same sixteen words return, with a demand for 99 percent. The denominator is 256. How many units can we afford to lose? Two, since three already cost more than one percent.
+
+We may discard the lone word of weight one. The next cheapest word weighs three. We must stop. Suppose we relax the contract by very small amounts.
+
+![The address length drops only when the shelf crosses a power of two.](figures/trial1450.svg)
+
+| Allowed units lost | 1 | 4 | 13 | 40 |
+| --- | --- | --- | --- | --- |
+| Words kept | 15 | 14 | 11 | 8 |
+| Address bits | 4 | 4 | 4 | 3 |
+
+Moving from eleven words to eight gives back three words of weight nine. The lost bill rises from thirteen to forty. Only now can a binary address lose a digit.
+
+A fixed width of three bits can carry eight names. To see that forty really is necessary, keep the five heaviest words and three of the next six. Their weight is 81 + 108 + 27 = 216. Any replacement is an exchange for an equal or lighter word.
+
+We have had three stopping points in one calculation. The error takes an integer step, the word count changes, and sometimes the width of an address changes too.
+
 ## Workshop    /    A finite order
 
 ### 1    Buy another layer
@@ -93,7 +112,7 @@ For four visits find the least count for 95 percent. How many slots on a shelf o
 
 ### 2    The eighth visit
 
-Verify the second line of [page 1447 (Chapter 79)](79-dimension.md) without listing individual words. How many members of layer five must be purchased?
+Verify the second line of [page 1461 (Chapter 79)](79-dimension.md) without listing individual words. How many members of layer five must be purchased?
 
 ### 3    Two addresses
 
@@ -107,13 +126,13 @@ Among sixteen positions keep ten. Find the minimum whole number of bits to disti
 
 ### 5    The missing switch
 
-Solve the question on [page 1450 (Chapter 79)](79-dimension.md). Generalize to the loss of j switches with j fixed and then with j equal to the integer part of √n.
+Solve the question on [page 1464 (Chapter 79)](79-dimension.md). Generalize to the loss of j switches with j fixed and then with j equal to the integer part of √n.
 
 ### 6    Two kinds of error
 
 The omitted coordinates consume squared error fraction 1/100. Each of k retained entries is rounded with absolute error at most a. For a unit input, how small should a be to guarantee total squared error at most 2/100?
 
-### 7    Unsolved    /    The partial layer
+### 7    No solution printed    /    The partial layer
 
 Explain how to recover the word at a given index within a layer in dictionary order. Use the count of completions starting with the first letter. Prove that the procedure always terminates.
 
@@ -159,7 +178,7 @@ The answer to a question about domain size depends on what a domain element must
 
 Write the two scores √3 and one on a piece of squared paper. Draw the arrow from the origin. Turn the paper until the arrow is horizontal. How many places does the arrow now occupy?
 
-### Notes and sources
+### Notes and sources    /    Classical
 
 The finite table uses only integer arithmetic. The accompanying compression checks implement the stopping rule. The limiting argument is Chapter 78 applied to a binary address space. No assertion about elapsed computation time follows from these counts.
 

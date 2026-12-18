@@ -54,7 +54,7 @@ Write a = rk + b with 0 ≤ b < r. Give k + 1 steps to b rows and k to the other
 
 > c_p = p^(−2k).
 
-For an integer board define c∞ as the minimum real squared length divided by r. [Page 1323 (Chapter 69)](69-complement.md) gives V^(2/r). Since V = δ E(R), multiplication gives
+For an integer board define c∞ as the minimum real squared length divided by r. [Page 1333 (Chapter 69)](69-complement.md) gives V^(2/r). Since V = δ E(R), multiplication gives
 
 > c∞ ∏ c_p = E(R)^(2/r) ∏ p^(2b/r).
 
@@ -97,7 +97,7 @@ Write v_p(P) = 6k + b with 0 ≤ b < 6. For rational boards and P nonzero,
 
 > C_p = p^(−2k),       C∞ ∏ C_p = ∏ p^(b/3).
 
-The product follows by factoring the positive rational |P|. Try the family of [page 1353 (Chapter 71)](71-primitive.md) with v = 1.
+The product follows by factoring the positive rational |P|. Try the family of [page 1363 (Chapter 71)](71-primitive.md) with v = 1.
 
 ![The local cost falls as soon as a complete group of six arrives.](figures/ledger72x8.svg)
 
@@ -121,7 +121,7 @@ At five take the diagonal entries 1, 25, 625. Give a determinant-one move attain
 
 ### 3    Changing scale
 
-Multiply a full row board by a nonzero rational t. What changes in the remainders and in the product of [page 1364 (Chapter 72)](72-digits.md)?
+Multiply a full row board by a nonzero rational t. What changes in the remainders and in the product of [page 1374 (Chapter 72)](72-digits.md)?
 
 ### 4    Equality
 
@@ -131,13 +131,13 @@ Characterize the integer full row boards with product one in Result 72.1. Give a
 
 ### 5    Return to the collectors
 
-For u = v = p on [page 1353 (Chapter 71)](71-primitive.md) compute the three-player product directly from P. Repeat on each terminal tensor. Why can the answers differ?
+For u = v = p on [page 1363 (Chapter 71)](71-primitive.md) compute the three-player product directly from P. Repeat on each terminal tensor. Why can the answers differ?
 
 ### 6    Six digits by hand
 
 Use u = p⁶, v = 1. Find diagonal powers on the two square slots and the board slot which bring each of the four scores to valuation at least one. Verify each determinant.
 
-### 7    Unsolved    /    When P vanishes
+### 7    No solution printed    /    When P vanishes
 
 Treat separately the cases of dependent boards and three independent boards with rank-one normal. Show that the local infimum is zero in each case.
 
@@ -179,9 +179,9 @@ On the boards use exponents −2,0,2. They sum to zero, as do both earlier pairs
 
 We have twice answered the inspector by dividing a valuation by a degree and rounding down. For three boards the degree was six. A binary cube carries an invariant of degree four. Try dividing by four.
 
-The two lamps on [page 1249 (interlude after Chapter 63)](63b-places.md) support the guess. So do all the cubes whose two lamps we can find by changing coordinates over the inspector’s field. The last qualification is where the trouble lies.
+The two lamps on [page 1258 (interlude after Chapter 63)](63b-places.md) support the guess. So do all the cubes whose two lamps we can find by changing coordinates over the inspector’s field. The last qualification is where the trouble lies.
 
-### Notes and sources
+### Notes and sources    /    Project argument, unrefereed
 
 The local elimination is the valuation-ring version of Chapter 25. The complementary transformation is the signed list of Chapter 36 or the codimension-one case of Chapter 69. All products here have only finitely many nonunit factors. To choose the real unit here, take the reference board with unit invariant in each formula. Its minimum squared length supplies the divisor. The identity rows cost r. Three boards cost 3 times the cube root of two at |P| = 1. The next cube costs two at |Δ| = 1. We need a fresh calculation before using this prescription in another format.
 

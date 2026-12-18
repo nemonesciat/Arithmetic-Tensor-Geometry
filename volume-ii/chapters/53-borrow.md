@@ -10,7 +10,7 @@ Our own desk needs three. Shall we accept the offer?
 
 There are two difficulties. If we send the work to both rooms we shall be paying for four products. If we send it to just one room we may not recognize the answer when it comes back.
 
-Leave the meeting of roots on [page 1088 (Chapter 52)](52-hypotenuse.md) for a little while. We have a chance to find out what the separation of two roots is worth.
+Leave the meeting of roots on [page 1097 (Chapter 52)](52-hypotenuse.md) for a little while. We have a chance to find out what the separation of two roots is worth.
 
 ## A perfectly correct wrong answer
 
@@ -72,6 +72,8 @@ Notice when we made the promise. We could choose the rooms before anyone supplie
 
 ## What did the operators buy?
 
+### Result 53.1    Worked example
+
 At seventeen a square root of minus one is four. At ninety-seven take twenty-two. Its square is 484, one short of five times ninety-seven.
 
 Let m be the root in either room. We need the two products
@@ -84,7 +86,7 @@ Let m be the root in either room. We need the two products
 
 Their sum is 2s. Their difference is 2mt. The two operators have each chosen a pair of directions along which a four-entry calculation separates into two independent products.
 
-On [page 1079 (Chapter 52)](52-hypotenuse.md) we were counting the multiplications between the two inputs. If we mean to buy time, we had better count the work of finding those directions in the data as well.
+On [page 1088 (Chapter 52)](52-hypotenuse.md) we were counting the multiplications between the two inputs. If we mean to buy time, we had better count the work of finding those directions in the data as well.
 
 ## The first invoice
 
@@ -108,7 +110,7 @@ Subtract a from b in the second room. Multiply by forty there. Bring the least n
 
 Prepare z - 1649. Compare z with 824. If z is larger, select the prepared difference. Otherwise keep z. This puts the answer between -824 and 824.
 
-We spent seven marks on each of two outputs. The whole journey cost forty-six. At home the recipe on [page 1076 (Chapter 52)](52-hypotenuse.md) needs two input sums, three products and three subtractions. Eight marks.
+We spent seven marks on each of two outputs. The whole journey cost forty-six. At home the recipe on [page 1085 (Chapter 52)](52-hypotenuse.md) needs two input sums, three products and three subtractions. Eight marks.
 
 It was a poor bargain. Which charges did we pay more often than we needed to?
 
@@ -132,7 +134,7 @@ Try the same instruction on a starting number of 51.
 
 ![Identical inputs at seventeen require distinct answers after exact integer division.](figures/divide53.svg)
 
-No rule on the single residue zero can return both two and three. Division by a fixed number that has an inverse in the room is quite different. We used that liberty on page 1094.
+No rule on the single residue zero can return both two and three. Division by a fixed number that has an inverse in the room is quite different. We used that liberty on page 1103.
 
 Suppose instead we kept the reading modulo 289. Two possible dividends with the same reading now differ by a multiple of 289. After exact division by seventeen the quotients differ by a multiple of seventeen.
 
@@ -154,7 +156,7 @@ At home we have a new problem. In a room that can separate the eight lamps we mi
 
 ### 1    Before leaving
 
-Verify the second room's readings on page 1090 by reducing the two integer outputs. Find the next smaller and next larger integer with the same two readings as 35.
+Verify the second room's readings on page 1099 by reducing the two integer outputs. Find the next smaller and next larger integer with the same two readings as 35.
 
 ### 2    A narrow escape
 
@@ -166,7 +168,7 @@ Use five and thirteen. Recover a signed answer of magnitude at most thirty from 
 
 ### 4    Counting at home
 
-For the hundred products on page 1097 count the marks in both methods. Start each sum with its first term. Do we ever need the exact individual integer products?
+For the hundred products on page 1106 count the marks in both methods. Start each sum with its first term. Do we ever need the exact individual integer products?
 
 ## Workshop    /    What was lost?
 
@@ -184,7 +186,7 @@ The inputs to a single product have coordinates of magnitude at most twenty. Sup
 
 ### 8    A spin backwards
 
-Turn one of the two input wheels of page 1099 three places forward and the other three places back. Predict the output. What happens if we turn both forward by three?
+Turn one of the two input wheels of page 1108 three places forward and the other three places back. Predict the output. What happens if we turn both forward by three?
 
 ## Worked solutions    /    A return ticket
 
@@ -226,8 +228,8 @@ Adding three to one address and subtracting it from the other keeps every destin
 
 In problem 7 we used the ordinary ruler to reduce the number of arithmetic readings we might need. The same cancellation that allowed us to split a product in the rooms helped us decide how many rooms to rent.
 
-### Notes and sources
+### Notes and sources    /    Derived here
 
-For the multiplication tensor return to [pages 1074-1079 (Chapter 52)](52-hypotenuse.md). The reconstruction on pages 1091-1093 proves the case of the Chinese remainder theorem used here. All costs refer to the stated arithmetic instructions. The count assumes serial execution. The rooms may work independently.
+For the multiplication tensor return to [pages 1083-1088 (Chapter 52)](52-hypotenuse.md). The reconstruction on pages 1100-1102 proves the case of the Chinese remainder theorem used here. All costs refer to the stated arithmetic instructions. The count assumes serial execution. The rooms may work independently.
 
 Let a visitor to the wheel report just one number. Require the number for the output wheel to be the product of the reports for the two input wheels. What must a visitor charge for a single light at position one?

@@ -96,7 +96,7 @@ So we may count addresses in a narrow band and still capture nearly all the leng
 
 ### 1    The second total
 
-Add the address column and the total column on [page 1424 (Chapter 77)](77-crowd.md). Predict both answers before adding.
+Add the address column and the total column on [page 1436 (Chapter 77)](77-crowd.md). Predict both answers before adding.
 
 ### 2    Two peaks
 
@@ -118,9 +118,9 @@ Use Result 77.1 at n = 900 and t = 1/10. What lower bound do we have for the sha
 
 ### 6    Keep the cross term
 
-Repeat the two-position variance calculation if the second letter must be exactly the first. Keep the old distribution at the first position. Which step of [page 1427 (Chapter 77)](77-crowd.md) fails?
+Repeat the two-position variance calculation if the second letter must be exactly the first. Keep the old distribution at the first position. Which step of [page 1439 (Chapter 77)](77-crowd.md) fails?
 
-### 7    Unsolved    /    A moving band
+### 7    No solution printed    /    A moving band
 
 Set t = n^(−1/4). Prove both that the fractional band narrows to zero and that the share outside tends to zero. Could our estimate establish both claims with t = 1/√n?
 
@@ -160,14 +160,33 @@ The two cross terms now add to 4/9. Although each centered indicator has average
 
 In the weighted inner product obtained by averaging products, the two indicators now point along the very same line. The root mean square width doubles when we repeat the same mark twice.
 
+## Move a single visitor
+
+Return to the printer of Chapter 75. Delete letters of weight zero. For positive squared shares p_i summing to one, the pile with counts h_i summing to n weighs n! times the product of p_i^(h_i)/h_i!. Transfer one count from i to j. Only two factorials change. New weight divided by old is
+
+> h_i p_j / ((h_j + 1)p_i).
+
+If every permitted transfer has ratio at most one, could a long journey still win? Pick any rival. Send counts only from positions with a surplus over that rival to positions with a deficit. Donors only shrink. Receivers only grow. Each ratio is at most its value at departure. Multiply along the route. This proves the test, ties included.
+
+![Four visits with squared shares four fifths and one fifth have two heaviest piles.](figures/gains77.svg)
+
+| Light count | 0 | 1 | 2 | 3 | 4 |
+| --- | --- | --- | --- | --- | --- |
+| Words | 1 | 4 | 6 | 4 | 1 |
+| Mass × 625 | 256 | 256 | 96 | 16 | 1 |
+
+Begin with equal amplitudes and double the first. The first share becomes 4/5. One heavy word now ties four lighter words. Double a measured report instead, keeping its old relation intact, and its coefficient must be halved. The winning end changes places.
+
+A gain on one completed word can split a pile. Which step of the argument then loses its meaning?
+
 ## A new perpendicular
 
 For lists of real readings f and g on the occupied addresses, multiply each reading by the square root of its address share. The ordinary dot product of the resulting lists is the average of fg.
 
-Thus the vanished cross terms on [page 1427 (Chapter 77)](77-crowd.md) are actual right angles. A square root has put the weights into the arrows. This time we introduced the weights ourselves by squaring an arrow in the first place.
+Thus the vanished cross terms on [page 1439 (Chapter 77)](77-crowd.md) are actual right angles. A square root has put the weights into the arrows. This time we introduced the weights ourselves by squaring an arrow in the first place.
 
-### Notes and sources
+### Notes and sources    /    Classical
 
-The estimate on [page 1428 (Chapter 77)](77-crowd.md) is Chebyshev’s inequality proved in the finite case. Chapter 75 used the largest binomial layer to bound a count from below. Here we needed control of all the weight beyond a chosen distance.
+The estimate on [page 1440 (Chapter 77)](77-crowd.md) is Chebyshev’s inequality proved in the finite case. Chapter 75 used the largest binomial layer to bound a count from below. Here we needed control of all the weight beyond a chosen distance.
 
 What one-position reading could we add along a word to find its share, even with a hundred different kinds of letters?

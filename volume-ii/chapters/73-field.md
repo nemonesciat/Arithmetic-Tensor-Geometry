@@ -101,7 +101,7 @@ Interchange the slices with a sign so that the single lamp sits on the second sl
 
 Use the diagonal entries t and 1/t at each switch. The corner receives t³. Each neighbor receives t. Take t through positive powers of p. Thus C_p and G_p are both zero when Δ is zero.
 
-The argument never needed a new field. The first trouble therefore comes neither from a repeated root nor from the absence of an invariant. Look again at the two questions on [page 1378 (Chapter 73)](73-field.md). Could we lack directions even when the required valuation is a whole number?
+The argument never needed a new field. The first trouble therefore comes neither from a repeated root nor from the absence of an invariant. Look again at the two questions on [page 1388 (Chapter 73)](73-field.md). Could we lack directions even when the required valuation is a whole number?
 
 ## Workshop    /    Locating the minimum
 
@@ -115,7 +115,7 @@ Take the pencil 6xy + 9y². Give two independent singular directions and a deter
 
 ### 3    Preserving the axes
 
-The left factors are (1,2) and (3,1). Write down the corrected inverse on [page 1377 (Chapter 73)](73-field.md). Check its determinant and both images.
+The left factors are (1,2) and (3,1). Write down the corrected inverse on [page 1387 (Chapter 73)](73-field.md). Check its determinant and both images.
 
 ### 4    An odd score
 
@@ -131,7 +131,7 @@ Take slices with rows (1,0),(0,0) and (0,1),(1,0). Compute the pencil and exhibi
 
 For three square boards with P nonzero, adjoin a sixth root of P. Show that the local cost can reach |P|_p^(1/3). Use the two successive balances of Chapter 72.
 
-### 7    Unsolved    /    The best grid bound
+### 7    No solution printed    /    The best grid bound
 
 For a nonzero discriminant split over a field with step 1/e, give the precise rounded formula. Explain why the calculation works with negative valuations.
 
@@ -161,13 +161,13 @@ The target is 5/2. On the three grids the largest available steps at or below it
 
 ### 5    A repeated root
 
-The determinant of the square with rows (x,y),(y,0) is −y². Put the second slice first and the negative of the first slice second. This interchange has determinant one. The addresses are 112, 121 and 211. Each entry acquires one power of t under the move on [page 1380 (Chapter 73)](73-field.md). Take t = p^n with n increasing.
+The determinant of the square with rows (x,y),(y,0) is −y². Put the second slice first and the negative of the first slice second. This interchange has determinant one. The addresses are 112, 121 and 211. Each entry acquires one power of t under the move on [page 1390 (Chapter 73)](73-field.md). Take t = p^n with n increasing.
 
 ### 6    The sixfold mark
 
 Put w = v_p(P)/6. A sixth root supplies a step of valuation w, possibly negative. On the normal square the two diagonal valuations after elimination sum to 6w. Shift them to 3w each. The inverse transpose move needed to do this comes from a legal square player.
 
-The least valuation of the board minors is now 3w. After elimination on the board desk the three valuations sum to 3w, so bring each to w. All shifts used are differences of available valuations. Undo the integral column assistants as on [page 1363 (Chapter 72)](72-digits.md). The squared maximum is p^(−2w), as claimed.
+The least valuation of the board minors is now 3w. After elimination on the board desk the three valuations sum to 3w, so bring each to w. All shifts used are differences of available valuations. Undo the integral column assistants as on [page 1373 (Chapter 72)](72-digits.md). The squared maximum is p^(−2w), as claimed.
 
 ## Two gifts
 
@@ -175,8 +175,8 @@ A fourth root did two jobs. Its square separated the two singular directions. Th
 
 We have yet to see an occasion for the first gift alone. For that we should look for an example in which the ruler already carries the right mark.
 
-### Notes and sources
+### Notes and sources    /    Project argument, unrefereed
 
-The pencil and the real minimum come from Chapter 35. The local question began in the interlude on pages 1247–1250. We use the usual extension of the p-adic absolute value to finite extensions and the discrete valuation there. The computations of the minima, including the collapse, were given above.
+The pencil and the real minimum come from Chapter 35. The local question began in the interlude on pages 1256–1259. We use the usual extension of the p-adic absolute value to finite extensions and the discrete valuation there. The computations of the minima, including the collapse, were given above.
 
 Can two cubes have exactly the same discriminant and still disagree about the cost at a single prime?

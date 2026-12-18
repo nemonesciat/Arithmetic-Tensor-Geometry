@@ -8,7 +8,7 @@ Press the sides of a unit square inward until its width is half what it was. Thi
 
 Halve the width again. The height doubles again. If we wanted to hide the frame inside a small box, the second squeeze has made our problem worse.
 
-On [page 629 (Chapter 30)](30-boundary.md) we could shrink every entry of any tensor simply by multiplying one whole slot by a small positive number. Now require each change of coordinates to have determinant one. A squeeze in one direction must be paid for somewhere else.
+On [page 632 (Chapter 30)](30-boundary.md) we could shrink every entry of any tensor simply by multiplying one whole slot by a small positive number. Now require each change of coordinates to have determinant one. A squeeze in one direction must be paid for somewhere else.
 
 Can a tensor still disappear? The drawing suggests a reason for saying no. The three lamps of Chapter 30 will give a reason for saying yes. We need a way to decide which answer belongs to which tensor.
 
@@ -20,7 +20,7 @@ These matrices form the special linear group, written SL(2, R). Here R stands fo
 
 ![Three separate coordinate planes undergo a shear, a reciprocal stretch and a quarter turn. Each image encloses unit area.](figures/moves32.svg)
 
-A triple g = (A, B, C) sends a pure term xyz to the term with lists Ax, By and Cz. Extend by addition as on [page 623 (Chapter 30)](30-boundary.md). Write gT for the result on an array T.
+A triple g = (A, B, C) sends a pure term xyz to the term with lists Ax, By and Cz. Extend by addition as on [page 626 (Chapter 30)](30-boundary.md). Write gT for the result on an array T.
 
 We impose the area condition on each of the three planes. The drawing of eight entries as corners of a cube is an address system. Its apparent volume on the page has no role in the rule.
 
@@ -106,11 +106,11 @@ These observations use division by two. In characteristic two this particular pr
 
 ## Three determinants, each twice
 
-On [page 627 (Chapter 30)](30-boundary.md) the first two moves multiplied the mixture determinant by det A and det B. The third move replaced the weight column z by the transpose of C applied to z.
+On [page 630 (Chapter 30)](30-boundary.md) the first two moves multiplied the mixture determinant by det A and det B. The third move replaced the weight column z by the transpose of C applied to z.
 
 ![The two board moves scale the quadratic. The third substitutes two new variables. Both effects reach the discriminant with exponent two.](figures/law32.svg)
 
-Apply the two rules on page 672. Since a matrix and its transpose have the same determinant, we obtain
+Apply the two rules on page 681. Since a matrix and its transpose have the same determinant, we obtain
 
 > Δ(gT) = (det A det B det C)² Δ(T).
 
@@ -124,13 +124,13 @@ Chapter 30 took D arbitrarily close to W. The construction is still correct. Wha
 
 ## The bill for approaching W
 
-On [page 624 (Chapter 30)](30-boundary.md) we used p = e + tf and q = e − tf. The second and third matrices both had columns p and q. Each determinant was −2t.
+On [page 627 (Chapter 30)](30-boundary.md) we used p = e + tf and q = e − tf. The second and third matrices both had columns p and q. Each determinant was −2t.
 
 The first matrix had columns p/(2t) and −q/(2t). Its determinant was (−2t) times the two column multipliers, giving 1/(2t).
 
 ![Three positive settings show the product of the three determinants and its square. The square equals the discriminant at every setting.](figures/bill32.svg)
 
-The product of the three determinants is 2t. Its square is 4t². Starting at D with reading one, our transformation law predicts exactly the value 4t² computed from the endpoint family on [page 628 (Chapter 30)](30-boundary.md).
+The product of the three determinants is 2t. Its square is 4t². Starting at D with reading one, our transformation law predicts exactly the value 4t² computed from the endpoint family on [page 631 (Chapter 30)](30-boundary.md).
 
 At t = 1/2 even the two descriptions of the cost deserve a second look. The product is one, yet the individual determinants are 1, −1 and −1. Our particular triple fails the rule in two slots. Equality of one reading alone does not certify that a proposed triple is allowed.
 
@@ -172,7 +172,7 @@ The first board can contain entries at 111, 121 and 211. The second can contain 
 
 ![The four permitted corners of the switch cube form a star about 111. The remaining four corners are empty.](figures/star32.svg)
 
-Apply S(t) in all three planes, just as on page 669. The coefficient at 111 is multiplied by t³. Each other possible coefficient is multiplied by t. Every entry tends to zero.
+Apply S(t) in all three planes, just as on page 678. The coefficient at 111 is multiplied by t³. Each other possible coefficient is multiplied by t. Every entry tends to zero.
 
 ### The complete test in this format
 
@@ -212,9 +212,11 @@ In these new coordinates we have Δ = −4 det U det V. Now the area bound from 
 
 ## The least possible length of D
 
+### Result 32.1    Derived here
+
 For any board U with columns of lengths r and s, its absolute determinant is at most rs. Since (r − s)² is nonnegative, twice this area is at most r² + s². That sum is the squared Frobenius length of U.
 
-Write m and n for the squared lengths of the two boards after the rotation on page 679. The two area bounds give
+Write m and n for the squared lengths of the two boards after the rotation on page 688. The two area bounds give
 
 > |Δ(T)| ≤ 4(m/2)(n/2) = mn.
 
@@ -236,7 +238,7 @@ For W, the first board has two unit entries and the second has one. Squeezing on
 
 ![The starting shares of D are equal. In W the larger first share shrinks and the smaller second share grows.](figures/shares32.svg)
 
-The imbalance in W supplied a direction of improvement. Moving in all three slots together did even more. Page 669 drove the length all the way toward zero.
+The imbalance in W supplied a direction of improvement. Moving in all three slots together did even more. Page 678 drove the length all the way toward zero.
 
 One warning remains. Equal board lengths in a chosen basis need not persist after a rotation. A test for balance that depends on where we draw the axes can miss a direction of improvement. The last workshop problem gives an example.
 
@@ -266,17 +268,17 @@ Take U and V to have top rows (1, 0) and (0, 1), respectively, with both bottom 
 
 ### 6    One triple at half scale
 
-At t = 1/2 the changes on page 674 have determinants 1, −1 and −1. Start with D. Can we change the instructions so that each determinant is one and the final tensor stays the same? Try exchanging e and f in two slots. Check carefully whether D survives that exchange.
+At t = 1/2 the changes on page 683 have determinants 1, −1 and −1. Start with D. Can we change the instructions so that each determinant is one and the final tensor stays the same? Try exchanging e and f in two slots. Check carefully whether D survives that exchange.
 
 ### 7    How sharp is the bound?
 
-For the two boards of problem 4 compute the squared length of the full tensor. Does it achieve equality on page 680?
+For the two boards of problem 4 compute the squared length of the full tensor. Does it achieve equality on page 689?
 
 ### 8    Equal shares can deceive
 
 Let both boards be the same nonzero board M. Their lengths are equal. Rotate the pair to the boards (U + V)/√2 and (V − U)/√2. What can a squeeze do now? Which additional measurement of the original boards would have warned us?
 
-## Solutions    /    1 through 4
+## Worked solutions    /    1 through 4
 
 ### 1    A squeeze without a loss of area
 
@@ -292,9 +294,9 @@ Every entry triples. Degree four gives the factor 81. The first determinant is 9
 
 ### 4    A negative reading
 
-The mixture has rows (x, −y) and (y, x). Its determinant is x² + y² and its discriminant is −4. Since D has reading 1, their closures under G are disjoint. Even for unrestricted invertible real changes the multiplier on page 673 is strictly positive. The sign cannot switch.
+The mixture has rows (x, −y) and (y, x). Its determinant is x² + y² and its discriminant is −4. Since D has reading 1, their closures under G are disjoint. Even for unrestricted invertible real changes the multiplier on page 682 is strictly positive. The sign cannot switch.
 
-## Solutions    /    5 through 8
+## Worked solutions    /    5 through 8
 
 ### 5    Every mixture is singular
 
@@ -320,10 +322,10 @@ For D, one fourth-degree polynomial puts an exact floor under the length. For W,
 
 A spectral point in Chapter 31 respected all restrictions. The polynomial in this chapter is more selective. Its numerical value stays fixed under the special linear group. Its zero set survives all invertible changes. Each rule answers a different question.
 
-### Notes and sources
+### Notes and sources    /    Classical
 
 [40] G. Ottaviani, Introduction to the Hyperdeterminant and to the Rank of Multidimensional Matrices. For background on Cayley’s polynomial and the discriminant construction.
 
-[41] P. Bürgisser, A. Garg, R. Oliveira, M. Walter and A. Wigderson, Alternating Minimization, Scaling Algorithms, and the Null-Cone Problem from Invariant Theory. For the wider connection with tensor scaling. Our proof on pages 675–677 is confined to real two by two by two arrays.
+[41] P. Bürgisser, A. Garg, R. Oliveira, M. Walter and A. Wigderson, Alternating Minimization, Scaling Algorithms, and the Null-Cone Problem from Invariant Theory. For the wider connection with tensor scaling. Our proof on pages 684–686 is confined to real two by two by two arrays.
 
 We ended with two boards of equal length that repeated the same information. Can we keep track of both their lengths and their overlap in a single small matrix?

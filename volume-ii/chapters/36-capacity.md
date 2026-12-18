@@ -26,7 +26,7 @@ For a real tensor T of any format let g range over all independent real determin
 
 > cap(T) = inf ‖gT‖².
 
-We use the sum of the squares of all entries. This is the quantity called B on [page 756 (Chapter 35)](35-imbalance.md). The new name lets us discuss it even when we know no formula for computing it.
+We use the sum of the squares of all entries. This is the quantity called B on [page 765 (Chapter 35)](35-imbalance.md). The new name lets us discuss it even when we know no formula for computing it.
 
 The identity move is available, so capacity lies between zero and the starting squared length. A zero capacity means we can come arbitrarily close to the zero tensor. We call the set of such arrays the null cone for this action.
 
@@ -94,7 +94,7 @@ Now a measurement unavailable to an unstructured list of four numbers suggests i
 
 > P(T) = N₁N₄ − N₂N₃.
 
-For the family on page 762 this gives −h. The normal is nonzero in both opening examples. Its two rows enclose zero area in one and unit area in the other.
+For the family on page 771 this gives −h. The normal is nonzero in both opening examples. Its two rows enclose zero area in one and unit area in the other.
 
 Each normal entry is a determinant of size three. Scaling all original entries by a number multiplies every normal entry by its cube. Taking the new determinant makes P a polynomial of degree six.
 
@@ -120,7 +120,7 @@ Let the three boards have squared lengths a, b and c. Their volume is at most th
 
 ![A sheared box beside a box with perpendicular edges. Removing the sideways component preserves volume and shortens the leaning edge.](figures/volume36.svg)
 
-These subtractions preserve volume. Each perpendicular remainder is at most as long as its original edge. The dependent case has volume zero. Squaring and using the normal from page 763 gives
+These subtractions preserve volume. Each perpendicular remainder is at most as long as its original edge. The dependent case has volume zero. Squaring and using the normal from page 772 gives
 
 > ‖N‖² ≤ abc ≤ (S/3)³.
 
@@ -130,7 +130,9 @@ For a positive volume, equality throughout requires three perpendicular boards o
 
 ## A number that forbids collapse
 
-Regard N as a two by two board again. Its squared length is at least twice its absolute determinant, by the area bound on [page 680 (Chapter 32)](32-polynomials.md). Combine this fact with the volume estimate.
+### Result 36.1    Derived here
+
+Regard N as a two by two board again. Its squared length is at least twice its absolute determinant, by the area bound on [page 689 (Chapter 32)](32-polynomials.md). Combine this fact with the volume estimate.
 
 ![The chain of inequalities runs from twice the absolute determinant through the squared length of N to the cube of the average board weight.](figures/floor36.svg)
 
@@ -140,7 +142,7 @@ The left end is unchanged by every allowed move. At the right end we can put the
 
 For B the absolute determinant is one. Its squared length can never fall below three times the cube root of two, about 3.780. If all twelve entries had magnitude less than one thousandth, their squares would sum to less than 0.000012.
 
-One number has ruled out every conceivable sequence of allowed moves. For A the bound reads zero. That lower bound alone would tell us nothing. It was the explicit construction on page 760 that settled A.
+One number has ruled out every conceivable sequence of allowed moves. For A the bound reads zero. That lower bound alone would tell us nothing. It was the explicit construction on page 769 that settled A.
 
 The bound for B lies close to its original reading of four. Can we actually reach it?
 
@@ -182,7 +184,7 @@ The normal now has just its lower right entry occupied. Perpendicularity forces 
 
 ![Three coordinate boards form a basis for the space of boards with lower right entry zero.](figures/missing36.svg)
 
-Choose the three displayed boards as the new basis. By page 769 we can realize them up to a common factor. This is A again. The squeeze on page 760 sends every occupied entry toward zero, whatever that common factor is.
+Choose the three displayed boards as the new basis. By page 778 we can realize them up to a common factor. This is A again. The squeeze on page 769 sends every occupied entry toward zero, whatever that common factor is.
 
 We now know that P = 0 always implies zero capacity in this format. Either the normal vanishes or its only surviving direction can be turned into a missing corner. The reverse implication follows from the lower bound.
 
@@ -190,13 +192,13 @@ We now know that P = 0 always implies zero capacity in this format. Either the n
 
 Let p = det N be nonzero. Put s = 1 for positive p and s = −1 for negative p. Choose a target normal K with diagonal entries √|p| and s√|p|. It has the same determinant as N.
 
-The matrix K times the inverse of N has determinant one and takes N to K by left multiplication. Use its inverse transpose as the row move on the original tensor. Page 765 shows why this produces exactly the desired normal.
+The matrix K times the inverse of N has determinant one and takes N to K by left multiplication. Use its inverse transpose as the row move on the original tensor. Page 774 shows why this produces exactly the desired normal.
 
 A board perpendicular to K has lower right entry equal to −s times its upper left entry. Here is a perpendicular basis of that space.
 
 ![The first board has diagonal entries one and minus s. The other two are the off-diagonal coordinate boards.](figures/model36.svg)
 
-Change to this basis up to a common factor k as on page 769. The unscaled model has |P| = 1 by page 764 with h = −s. Therefore |p| = |k|^6. The adjustment on page 768 now gives squared length 3k² times the cube root of two. This equals three times the cube root of 2|p|.
+Change to this basis up to a common factor k as on page 778. The unscaled model has |P| = 1 by page 773 with h = −s. Therefore |p| = |k|^6. The adjustment on page 777 now gives squared length 3k² times the cube root of two. This equals three times the cube root of 2|p|.
 
 The lower bound is attained for every nonzero p.
 
@@ -206,7 +208,7 @@ We have computed capacity for every real two by two by three array under the thr
 
 ![The degree-four invariant enters through a square root. The degree-six invariant enters through a cube root.](figures/compare36.svg)
 
-We are still adding the squares of the entries. The cube root appears because the new invariant has degree six. It converts that degree to two. As on [page 756 (Chapter 35)](35-imbalance.md), scaling predicts the exponent once we know a single power will do. The constructions explain why it does.
+We are still adding the squares of the entries. The cube root appears because the new invariant has degree six. It converts that degree to two. As on [page 765 (Chapter 35)](35-imbalance.md), scaling predicts the exponent once we know a single power will do. The constructions explain why it does.
 
 ### A first arithmetic consequence
 
@@ -218,7 +220,7 @@ The entries after the first move may already be irrational. The integer that mat
 
 ### 1    The mean of three weights
 
-Let x, y and z be the nonnegative cube roots of a, b and c. Expand the following expression and use it to prove the estimate on page 766.
+Let x, y and z be the nonnegative cube roots of a, b and c. Expand the following expression and use it to prove the estimate on page 775.
 
 > (x + y + z)((x − y)² + (y − z)² + (z − x)²)/2.
 
@@ -228,7 +230,7 @@ Replace the first board of A by the board with rows (2, 0) and (0, 3). Keep the 
 
 ### 3    A smaller escape route
 
-On A try row and column factors t and 1/t instead of t³ and 1/t³. Keep the board factors from page 760. Does this work? Find a different set of board factors that makes all three entries tend to zero.
+On A try row and column factors t and 1/t instead of t³ and 1/t³. Keep the board factors from page 769. Does this work? Find a different set of board factors that makes all three entries tend to zero.
 
 ### 4    A repeated board
 
@@ -242,11 +244,11 @@ On B multiply the first row by 3 and the second by 1/3. Give the new normal usin
 
 ### 6    All three switches
 
-After the adjustment on page 768 the squared length is 3w. Check directly that both row slices have weight 3w/2 and zero overlap. Do the same for the columns. Why would requiring all seven slice weights to agree be a mistake?
+After the adjustment on page 777 the squared length is 3w. Check directly that both row slices have weight 3w/2 and zero overlap. Do the same for the columns. Why would requiring all seven slice weights to agree be a mistake?
 
 ### 7    A rational lamp
 
-In the family on page 762 set h equal to 1/54. Find the capacity. Explain why the arithmetic lower bound on page 772 does not apply. What happens to capacity if every entry is multiplied by 54?
+In the family on page 771 set h equal to 1/54. Find the capacity. Explain why the arithmetic lower bound on page 781 does not apply. What happens to capacity if every entry is multiplied by 54?
 
 ### 8    How close can positive get to zero?
 
@@ -268,7 +270,7 @@ At 111 the exponent becomes 1 + 1 − 4 = −2. This entry grows. Choose board f
 
 ### 4    A repeated board
 
-Subtract the first and second boards from the third, leaving the other boards untouched. Adding multiples of other rows to a row of a mixing matrix preserves its determinant, here one. Now shrink both surviving boards as on page 769. Invertibility of a particular board need not survive arbitrary mixing of boards.
+Subtract the first and second boards from the third, leaving the other boards untouched. Adding multiples of other rows to a row of a mixing matrix preserves its determinant, here one. Now shrink both surviving boards as on page 778. Invertibility of a particular board need not survive arbitrary mixing of boards.
 
 ## Worked solutions    /    The reach
 
@@ -294,9 +296,9 @@ The normal in Chapter 8 recorded a plane by pointing away from it. The normal he
 
 In this format the answer decides whether the original array can approach zero. With more missing directions, a single perpendicular arrow may no longer describe the space. The definition of capacity still works.
 
-### Notes and sources
+### Notes and sources    /    Derived here
 
-For the invariant-theoretic setting of capacity and the null cone see reference 41 on [page 686 (Chapter 32)](32-polynomials.md). Here capacity uses squared Euclidean length, real matrices and a determinant-one action in every slot. Reference 40 on that page gives background on hyperdeterminants. We specified the signs of the minors explicitly so the normalization of P can be checked directly.
+For the invariant-theoretic setting of capacity and the null cone see reference 41 on [page 695 (Chapter 32)](32-polynomials.md). Here capacity uses squared Euclidean length, real matrices and a determinant-one action in every slot. Reference 40 on that page gives background on hyperdeterminants. We specified the signs of the minors explicitly so the normalization of P can be checked directly.
 
 The lower bound used far less than the exact formula. We needed a polynomial that stayed fixed, an estimate for its size on short tensors and a reason its initial value could not be arbitrarily small.
 

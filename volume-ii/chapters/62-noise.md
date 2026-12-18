@@ -28,7 +28,7 @@ Multiply each visitor’s polynomial by the report and add. The sum fits at ever
 
 ## A reciprocal bill
 
-For any arrangement the leading coefficient of L_t is the reciprocal of the product of t − a over all other visitors. That product is F′(t) from [page 1214 (Chapter 61)](61-pins.md). Write w(t) for its reciprocal.
+For any arrangement the leading coefficient of L_t is the reciprocal of the product of t − a over all other visitors. That product is F′(t) from [page 1223 (Chapter 61)](61-pins.md). Write w(t) for its reciprocal.
 
 ![The two outer weights have magnitude one over twice one minus s squared. Each inner magnitude is larger by the factor one over s.](figures/weights62.svg)
 
@@ -87,7 +87,7 @@ Replace four individual allowances by a single one. The sum of the four squared 
 
 ![A square of individual allowances and a disk of shared allowance in two coordinates, with different supporting points.](figures/balls62.svg)
 
-Write q = s². By page 1223 the squared worst change is
+Write q = s². By page 1232 the squared worst change is
 
 > (1 + q) / (2q(1 − q)²).
 
@@ -113,7 +113,7 @@ The full volume is the three-column volume times ‖e‖. Our squared-error insp
 
 A fifth visitor arrives. Four scores now give five reports. A mistake can take us outside the space of possible reports. The four conditions on a row that reads the cubic still make sense.
 
-Drop D onto the first three columns in this larger space. The formula of page 1227 still works. Every other qualifying arrow differs by a vector z perpendicular to all four columns.
+Drop D onto the first three columns in this larger space. The formula of page 1236 still works. Every other qualifying arrow differs by a vector z perpendicular to all four columns.
 
 ![The shortest reading arrow and a longer one with an invisible perpendicular component.](figures/extra62.svg)
 
@@ -135,12 +135,11 @@ Keep the symmetric positions. Find the four weights recovering the constant scor
 
 ### 3    The four angles
 
-Recover the four winning positions from cos(3θ) on the half turn. Why would a cubic with leading coefficient five and absolute value at most one on the shelf contradict page 1224?
+Recover the four winning positions from cos(3θ) on the half turn. Why would a cubic with leading coefficient five and absolute value at most one on the shelf contradict page 1233?
 
 ### 4    The wrong equilibrium
 
 Compute the squared length of the weight row for q = 1/5 and q = 1/4. Which does the shared allowance prefer? Verify that the new optimum lies between 1/4 and 1/3.
-
 
 ## Workshop    /    The shared allowance
 
@@ -152,7 +151,7 @@ Add a fifth visitor at zero to the symmetric arrangement. Show that keeping the 
 
 Instead add a second independent report at the right wall, keeping the same total squared allowance. How should the two visitors there divide the former weight? What is the saving in squared length when s = 1/2?
 
-### 7    Tilted pencils    /    Unsolved
+### 7    No solution printed    /    Tilted pencils
 
 At the four half positions let the right wall report twice as accurately as the others. Find the exact worst cubic error. Can a small move of just one interior pin improve it?
 
@@ -186,7 +185,7 @@ The squares are 75/16 and 40/9. The second is smaller. The increasing polynomial
 
 ### 5    A silent visitor
 
-The old row is odd under reflection. Append zero at the center. All four demands still hold. This row belongs to the column span since every odd pair of values on the two positive addresses can be fitted by ux + vx³. Divide by x and interpolate at s² and one. The resulting polynomial gives zero at the center too. Apply page 1228.
+The old row is odd under reflection. Append zero at the center. All four demands still hold. This row belongs to the column span since every odd pair of values on the two positive addresses can be fitted by ux + vx³. Divide by x and interpolate at s² and one. The resulting polynomial gives zero at the center too. Apply page 1237.
 
 ### 6    A second pencil
 
@@ -200,8 +199,8 @@ Choose our four addresses. Give us the greatest volume. Protect the last lamp ag
 
 A question about the best experiment is incomplete until we know what must be recovered and how the errors will be charged.
 
-### Notes and sources
+### Notes and sources    /    Derived here
 
-The wave on page 1225 is the third Chebyshev polynomial. Our proof concerns its leading coefficient on the real interval. The perpendicular construction on pages 1227–1228 is a least squares calculation for a single coefficient. No probability law for the errors has been used.
+The wave on page 1234 is the third Chebyshev polynomial. Our proof concerns its leading coefficient on the real interval. The perpendicular construction on pages 1236–1237 is a least squares calculation for a single coefficient. No probability law for the errors has been used.
 
 What replaces the perpendicular when an inspector counts missing digits?

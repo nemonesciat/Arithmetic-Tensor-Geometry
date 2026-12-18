@@ -12,7 +12,7 @@ At the prime 2 the distinction goes the other way. At 5 both denominators have e
 
 ### One array, several answers
 
-The last error on page 295 occupied a single address. We could follow the same number from ruler to ruler. Even with just two errors we have a choice to make.
+The last error on page 296 occupied a single address. We could follow the same number from ruler to ruler. Even with just two errors we have a choice to make.
 
 Shall we follow each lamp separately and then keep the largest result? Or shall we keep the largest reading at each place and then multiply?
 
@@ -24,7 +24,7 @@ Let E be the array of actual scores minus desired scores. We can set aside the z
 
 For instance, 2/15 has one factor of 2 upstairs and one factor each of 3 and 5 downstairs. This gives 1/2, 3 and 5 in the prime columns. Every unlisted prime gives 1 for both entries.
 
-Multiply along either lamp's row. The product formula on page 75 gives 1. Keep the larger of these two products and we still have 1.
+Multiply along either lamp's row. The product formula on page 76 gives 1. Keep the larger of these two products and we still have 1.
 
 Now take the larger number in each column first. Multiplying the last row gives
 
@@ -68,7 +68,7 @@ Thus g/D is already in lowest terms. It is the scale that projective height disc
 
 Fix a prime p. Every entry of B is an integer, so each p-adic reading is at most 1. Because B is primitive, some entry escapes division by p. That entry gives exactly 1.
 
-The escaping entry may change with the prime. The maximum cannot change. From page 299 we obtain
+The escaping entry may change with the prime. The maximum cannot change. From page 300 we obtain
 
 > Mₚ(E) = |g/D|ₚ.
 
@@ -84,7 +84,7 @@ For the first two lamps the readings above 1 were 2, 3 and 5. None was below 1. 
 
 At the ordinary place we can keep the largest entry, or measure the Euclidean length of the entire list. For an array this length is the Frobenius norm. Keep the prime maxima unchanged in both cases.
 
-Call their product over all primes F. Only finitely many factors differ from 1. Page 300 gives F = D/g. Since E = (g/D) B we obtain
+Call their product over all primes F. Only finitely many factors differ from 1. Page 301 gives F = D/g. Since E = (g/D) B we obtain
 
 > M(E) F = M(B)          ‖E‖ F = ‖B‖.
 
@@ -92,7 +92,7 @@ Call their product over all primes F. Only finitely many factors differ from 1. 
 
 For the original lamps the two heights are 9 and √97. The two axes record the first and second entries of B. Its tip touches the square at the top edge. The circle through that same tip has radius √(4² + 9²).
 
-This is the choice of ruler we met on page 97. Either product forgets a common nonzero rational scale. Neither product alone tells us whether the actual error is small enough.
+This is the choice of ruler we met on page 98. Either product forgets a common nonzero rational scale. Neither product alone tells us whether the actual error is small enough.
 
 ## How many lamps are wrong?
 
@@ -100,7 +100,7 @@ Suppose s entries of E are nonzero. This count is the size of its support. The p
 
 > ‖B‖² ≥ s.
 
-Combine this with the grid spacing on page 299.
+Combine this with the grid spacing on page 300.
 
 > ‖E‖ ≥ (g/D) √s.
 
@@ -146,7 +146,7 @@ The grid was specified before the inspection. Its denominator need not be the le
 
 Suppose a nonzero error array has ordinary length at most 1/50 and largest 2-adic reading at most 1/4. No grid was specified. What common denominator must we be prepared to see?
 
-By page 300 the reduced scale g/D has at least two factors of 2 in its numerator. Thus g ≥ 4 and D is odd. Even one wrong entry forces
+By page 301 the reduced scale g/D has at least two factors of 2 in its numerator. Thus g ≥ 4 and D is odd. Even one wrong entry forces
 
 > 1/50 ≥ ‖E‖ ≥ g/D ≥ 4/D.
 
@@ -176,9 +176,9 @@ N counts the ones in the target. The wrong entries can occur anywhere, including
 
 ## Back to the three switches
 
-The centered construction on page 282 gave C(t) = W + t² Z. Only the all-on address is wrong. Let t = a/b with positive coprime integers a and b.
+The centered construction on page 283 gave C(t) = W + t² Z. Only the all-on address is wrong. Let t = a/b with positive coprime integers a and b.
 
-There is one nonzero error, already in lowest terms. Its numerator is a² and its denominator is b². Its primitive list contains just one 1 among zeros. Both heights on page 301 are therefore 1, however small the step.
+There is one nonzero error, already in lowest terms. Its numerator is a² and its denominator is b². Its primitive list contains just one 1 among zeros. Both heights on page 302 are therefore 1, however small the step.
 
 ![For steps one half, one fourth and one eighth the error shrinks while the denominator grows. The height stays one.](figures/steps14.svg)
 
@@ -186,11 +186,11 @@ Take t = 1/100. The error is 1/10000, the smallest nonzero step on its actual gr
 
 ### An extra restriction
 
-The denominator 201 on page 305 was possible for an arbitrary rational error. It is impossible for the nonzero error in this particular centered family. A reduced rational square has a square denominator. Our construction carries information that the general estimate never used.
+The denominator 201 on page 306 was possible for an arbitrary rational error. It is impossible for the nonzero error in this particular centered family. A reduced rational square has a square denominator. Our construction carries information that the general estimate never used.
 
 ## The price of a square
 
-Impose the same two tests as on page 305, this time on the error t² of the centered construction. Its ordinary size must be at most 1/50. Its 2-adic size must be at most 1/4.
+Impose the same two tests as on page 306, this time on the error t² of the centered construction. Its ordinary size must be at most 1/50. Its 2-adic size must be at most 1/4.
 
 In lowest terms a must be even and b odd. Since a ≥ 2 we have
 
@@ -258,11 +258,11 @@ A target has 1024 ones and zeros elsewhere. Every error is a multiple of 3. Find
 
 ### 5    A second square test
 
-Repeat page 308 with ordinary tolerance 1/100 and the same 2-adic tolerance of 1/4. Compare the least denominator for one arbitrary nonzero rational error with the least denominator for the centered family.
+Repeat page 309 with ordinary tolerance 1/100 and the same 2-adic tolerance of 1/4. Compare the least denominator for one arbitrary nonzero rational error with the least denominator for the centered family.
 
 ### 6    Two rounds at every place
 
-In the example on page 310 take u = 4/9. Find the least common denominator of the seven wrong entries and the gcd after clearing it. Compute both heights on page 301 from the primitive list.
+In the example on page 311 take u = 4/9. Find the least common denominator of the seven wrong entries and the gcd after clearing it. Compute both heights on page 302 from the primitive list.
 
 ### 7    Three rounds
 
@@ -272,7 +272,7 @@ Continue with W + u Z for nonzero u. In three rounds, how many errors equal u, u
 
 An integer discrepancy of 3 in one position fails both an ordinary allowance of 1 and a requirement of divisibility by 4. Can you write it as the sum of an integer of ordinary size at most 1 and an integer divisible by 4? Which step of the single-array argument would fail if applied to this split?
 
-## Solutions    /    1 through 4
+## Worked solutions    /    1 through 4
 
 ### 1    Follow the largest reading
 
@@ -290,7 +290,7 @@ In a/60 the denominator consumes one factor of 3. To leave two factors upstairs 
 
 The target length is 32, so the allowed length is 8. Each wrong entry consumes at least 9 of the 64 available squared units. Seven entries of size 3 cost 63 squared units. Eight would cost at least 72.
 
-## Solutions    /    5 through 8
+## Worked solutions    /    5 through 8
 
 ### 5    A second square test
 
@@ -306,7 +306,7 @@ With one Z choose its round in three ways and one of three lights in each remain
 
 ### 8    Two inspectors, two arrays
 
-Write 3 = -1 + 4. The ordinary test sees -1 and the divisibility test sees 4. The proof on page 304 required one and the same number to lie on the grid and pass the prime test before applying the ordinary bound to it. Here the two bounds concern different summands.
+Write 3 = -1 + 4. The ordinary test sees -1 and the divisibility test sees 4. The proof on page 305 required one and the same number to lie on the grid and pass the prime test before applying the ordinary bound to it. Here the two bounds concern different summands.
 
 ## A choice at every address
 
@@ -320,8 +320,8 @@ With many addresses we must choose a center at each one. The steps then share a 
 
 In the next chapter we shall ask what remains of a prescribed tensor when we can pay for different pieces of its error in different ways.
 
-### Further reading
+### Notes and sources    /    Classical
 
-[7] Z. Gao, An Introduction to Diophantine Geometry, Section 1.2. Compare the projective height on page 298 with the height of a rational point. We use products throughout.
+[7] Z. Gao, An Introduction to Diophantine Geometry, Section 1.2. Compare the projective height on page 299 with the height of a rational point. We use products throughout.
 
-[8] W. Gubler, Basic Properties of Heights of Subvarieties, Section 1.1. The local factors on page 300 are an elementary instance of the product formula approach to heights.
+[8] W. Gubler, Basic Properties of Heights of Subvarieties, Section 1.1. The local factors on page 301 are an elementary instance of the product formula approach to heights.

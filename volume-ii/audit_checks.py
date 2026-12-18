@@ -55,3 +55,31 @@ for a,b,c,d in product(range(-4,5),repeat=4):
 assert 1+3**2+4**2+12**2==170
 assert 25+2*144==313
 print("Graph volume verified on 6561 integer boards.")
+
+# Interlude VI. Check both derivatives in logarithmic scale using exact shares.
+from fractions import Fraction
+for t in (Fraction(1,10),Fraction(1,4),Fraction(1),Fraction(10)):
+    layers=(1,25*t*t,144*t**4)
+    mean=sum(k*w for k,w in enumerate(layers))/sum(layers)
+    variance=sum(w*(k-mean)**2 for k,w in enumerate(layers))/sum(layers)
+    slopes=[(t*s)**2/(1+(t*s)**2) for s in (3,4)]
+    assert mean==sum(slopes)
+    assert 2*variance==sum(2*p*(1-p) for p in slopes)
+
+# Chapter 91. Compare ordered products, primitive rays and the floor error.
+from collections import Counter
+from math import gcd
+phi=[0]+[sum(gcd(i,m)==1 for i in range(1,m+1)) for m in range(1,81)]
+for n in range(1,81):
+    drawers=Counter(i*j for i,j in product(range(1,n+1),repeat=2))
+    energy=sum(count**2 for count in drawers.values())
+    assert energy==n*n+2*sum(phi[m]*(n//m)**2 for m in range(2,n+1))
+    upper=n*n+2*sum(phi[m]*Fraction(n,m)**2 for m in range(2,n+1))
+    assert 0<=upper-energy<4*n*n
+
+# Chapter 97. A pair of individually feasible reports can fail the joint test.
+for fourth,radius2 in [(148,Fraction(17,25)),(164,1)]:
+    x=1-(36-Fraction(fourth,5))/8
+    y=(Fraction(33,5)-5)/2
+    assert x*x+y*y==radius2
+print("Checked graph slopes and variances, square shelves through 80 and both hinge reports.")

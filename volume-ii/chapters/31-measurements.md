@@ -16,7 +16,7 @@ A measurement can miss the direction of a journey and still tell us something im
 
 Give the observers a choice of two games. Each observer gets separate positions for the first game and for the second. Mixed addresses score zero. This is the direct sum. Across our cut the two boards occupy separate diagonal blocks.
 
-Give them both games to play together instead. Each observer now gets a pair of addresses. Multiply the two scores. This is the grouped tensor product used on [page 631 (Chapter 30)](30-boundary.md).
+Give them both games to play together instead. Each observer now gets a pair of addresses. Multiply the two scores. This is the grouped tensor product used on [page 634 (Chapter 30)](30-boundary.md).
 
 ![A direct sum of boards of ranks two and three places two identity blocks along the diagonal. A product gives two copies of a three by three identity matrix.](figures/blocks31.svg)
 
@@ -32,7 +32,7 @@ Here R is the rank across our chosen cut. Neither calculation requires us to fin
 
 Fix a field, a list of at least two players and the grouping by player. A restriction applies one linear map per player. The maps may discard coordinates. Write X ≤ Y when Y can be turned into X this way.
 
-A spectral point assigns a nonnegative real number f to each tensor in this setting. It gives zero to the zero tensor and one to the unit, a single entry equal to one. It obeys the two rules on page 646 and one further rule.
+A spectral point assigns a nonnegative real number f to each tensor in this setting. It gives zero to the zero tensor and one to the unit, a single entry equal to one. It obeys the two rules on page 649 and one further rule.
 
 > X ≤ Y    implies    f(X) ≤ f(Y).
 
@@ -54,7 +54,7 @@ Repeat n times. Exact multiplication of the readings now matters.
 
 > f(X)^n ≤ rank(X^(*n)).
 
-For W the cut gives 2. [Page 631 (Chapter 30)](30-boundary.md) supplies the upper bound (n + 1) 2^n. Taking nth roots squeezes the asymptotic rank to 2.
+For W the cut gives 2. [Page 634 (Chapter 30)](30-boundary.md) supplies the upper bound (n + 1) 2^n. Taking nth roots squeezes the asymptotic rank to 2.
 
 Here is a further consequence. Every spectral point gives W at most 2, since the same upper bound applies. Every spectral point also gives W at least 1 by selecting one nonzero entry. The cut already reaches the upper limit. We did not need to classify all possible measuring rules to know that.
 
@@ -88,7 +88,7 @@ For a finite set S in the plane, project all its points onto a line. Record the 
 
 ![A three by four right triangle and its projections onto the horizontal and vertical axes. The projection lengths are four and three.](figures/width31.svg)
 
-Multiply this average by π/2. This is the normalized mean width W(S) used here. The letter W with a set in parentheses now measures a placement. The tensor on page 645 had no set argument.
+Multiply this average by π/2. This is the normalized mean width W(S) used here. The letter W with a set in parentheses now measures a placement. The tensor on page 648 had no set argument.
 
 Why this normalization? For a segment of length d the projected length at angle θ from the segment is d times the absolute value of cos θ. Its integral from 0 to π is 2d. Averaging and multiplying by π/2 returns d.
 
@@ -118,7 +118,7 @@ For two points a distance d apart consider a nonzero matrix of rank r. A reversi
 
 Suppose the shared label on r choices has value d log r and restrictions cannot raise a reading. Since we have restrictions both ways, the matrix must have value d log r too.
 
-At distance one the value is log r. At distance zero it is zero, just as for the single vector on page 650. A geometric tensor functional H extends this kind of measurement to many points. We next need its rule for combining alternatives.
+At distance one the value is log r. At distance zero it is zero, just as for the single vector on page 653. A geometric tensor functional H extends this kind of measurement to many points. We next need its rule for combining alternatives.
 
 ## Adding alternatives at a distance
 
@@ -168,9 +168,9 @@ Consequently the total loss lies between zero and (log Δ)/r, which in turn is a
 
 ## Reading a theorem across all places
 
-Pages 657 to 659 report Theorem A.1 of [38] on page 665. We assume the existence assertion.
+Pages 660 to 662 report Theorem A.1 of [38] on page 674. We assume the existence assertion.
 
-The manuscript uses a totally imaginary number field K, a finite extension of the rationals with no real embedding. We may adjoin √(−1). Why? In the trace step of Section A.6 one lift is singled out above each chosen complex embedding. Its conjugate lies over the other embedding. Over a real embedding the two could lie over the same one.
+The manuscript uses a totally imaginary number field K, a finite extension of the rationals with no real embedding. We may adjoin √(−1). Why? In the trace step of Section A.6 one lift is singled out above each chosen complex embedding. Its conjugate lies over the other embedding. Over a real embedding the two could lie over the same one. This explains the choice in that proof. A variant over real fields may still be possible.
 
 A place v specifies an absolute value. Complete K for that distance to get K_v. At a finite place over p use the extension of the usual p-adic absolute value. At an infinite place choose one complex embedding from its conjugate pair and use the usual modulus.
 
@@ -220,19 +220,128 @@ For c = 12 we can check this directly. The weights over a rational place sum to 
 
 ![The contributions of 12 at the infinite place and the primes two and three sum to zero after grouping by rational place.](figures/twelve31.svg)
 
-Read the integer matrix of page 655 over K, say the rationals with √(−1) adjoined. Keep the sites a unit apart. The Smith operations and their inverses still have integral entries, hence norm at most one at every finite place. They preserve P_v. At λ = 1 the direct sum rule gives L_p at every place above p. Their weights sum to one, so we count L_p just once.
+Read the integer matrix of page 658 over K, say the rationals with √(−1) adjoined. Keep the sites a unit apart. The Smith operations and their inverses still have integral entries, hence norm at most one at every finite place. They preserve P_v. At λ = 1 the direct sum rule gives L_p at every place above p. Their weights sum to one, so we count L_p just once.
 
-At infinity change to orthonormal bases instead. These moves and their inverses have norm one. The singular values now play the part of the Smith factors. At λ = 1 the scale is 3/2. For positive singular values u_j we get
+Try those row operations at infinity. Can a move which shortens the list be an isometry there?
 
-> P at infinity = (3/2) log(sum of u_j^(2/3)).
+## Two diagonals for one board
 
-Try the two diagonals for the same board. The companion to Chapter 31 works out why their answers fit together.
+Set p = 2. Our rows are (1,1) and (1,3). Their squared lengths add to twelve. After the two subtractions we have a diagonal board with squared length five. We have caught the very operation that the real ruler detects.
+
+The board is symmetric. Its eigenvalues solve x² − 4x + 2 = 0. Both are positive, so perpendicular unit eigenvectors give the singular directions as well.
+
+![Both diagonals give product two. Only one preserves the sum of squares.](figures/diags31.svg)
+
+| Moves | Diagonal | Squares | Product |
+| --- | --- | --- | --- |
+| Integer | 1 and 2 | 5 | 2 |
+| Orthogonal | 2 ± √2 | 12 | 2 |
+
+Why does the product escape? Both changes have determinants of absolute value one on either side. The whole square survives even when the sum of the squared sides changes.
+
+At infinity use unitary changes of basis. Each and its inverse has norm one. Transposing the second map to act on the second leg still gives a unitary map. Delete the empty rows and columns by coordinate projections. Insert them again by coordinate inclusions. Neither journey can increase the reading.
+
+The diagonal that remains is a direct sum of scalars. We can finally apply the addition rule.
+
+
+## A price that cannot vary
+
+### Result 31.1    The two diagonals
+
+Assume the rules on pages 661–662. Put the sites a unit apart. For any matrix of positive rank r over K let b_i be the positive singular values at infinity and the absolute values of the nonzero local Smith entries at a finite place. Use s = 1 + λ/2 at infinity and s = 1 elsewhere.
+
+> H = log r,     P_v = s log Σ_i b_i^(λ/s).
+
+Indeed, unrestricted basis changes reduce the board to r ones for H. At a finite place clear denominators, take Smith form over the valuation ring, then undo the common scalar. The basis changes and their inverses have integral entries. They contract the maximum norm. Remove the zeros as before.
+
+Each surviving scalar reads λ log b_i. Divide by s, exponentiate, add, take the logarithm and multiply by s. Every allowed choice gives the same answer. At λ = 1 our two readings at two and at infinity are
+
+> log(1 + 1/2),     (3/2) log(u^(2/3) + v^(2/3)),
+
+where u and v are the two roots on the preceding page. At every other rational prime we get log 2. Where can the money to meet the loss at two come from?
+
+
+## Keep one minor in sight
+
+Collect all minors of order r into one list C. At infinity the sum of their squares in modulus is the product of the squared singular values. Apply Cauchy–Binet to the induced map on r-dimensional volumes, which has just one nonzero singular value.
+
+At a prime, each new minor is an integral combination of the old ones by the same expansion. Apply the inverse moves too. The largest absolute value is unchanged, and on the diagonal only one minor survives. Thus at every place
+
+> F_v(C) = b₁ … b_r.
+
+The arithmetic mean of the r powers in Result 31.1 is at least their geometric mean. Taking logarithms gives
+
+> P_v − log r ≥ (s − 1) log r + (λ/r) log F_v(C).
+
+### Result 31.1 continued    The surplus
+
+Write h(C) = Σ_v n_v log F_v(C). The weights at infinity sum to one. Adding gives
+
+> Σ_v n_v (P_v − H) ≥ (λ/2) log r + (λ/r) h(C).
+
+Keep a single nonzero minor in every maximum and Euclidean length. Its weighted logarithms sum to zero. Hence h(C) ≥ 0. For the displayed diagonal formulas this proof of the inequality needs no existence theorem.
+
+
+## What an extra column buys
+
+Take two rows (1,0,1) and (0,1,1). Cover the last column. Uncover it and calculate the three signed areas in column order.
+
+![The three maximal minors have squared length three and no common prime.](figures/areas31.svg)
+
+| Columns | 1, 2 | 1, 3 | 2, 3 |
+| --- | --- | --- | --- |
+| Area | 1 | 1 | −1 |
+| Square | 1 | 1 | 1 |
+
+At every finite place the list has length one. At infinity it has length √3. Our guaranteed surplus has risen by (λ/4) log 3 above the term for rank alone. We can see the increase even before diagonalizing the board.
+
+Could it be larger still? The row Gram matrix has diagonal entries two and off-diagonal entries one. Its eigenvalues are three and one. The two positive singular values differ, so the arithmetic mean beats the geometric mean strictly at infinity.
+
+For the opposite estimate put θ = λ/(2 + λ). Concavity gives mean of (b_i²)^(θ) at most (mean of b_i²)^(θ). Take logarithms and use sθ = λ/2. We recover P at infinity at most log r + λ log F at infinity. At a prime simply bound every b_i by the largest.
+
+One board has settled the price at every place. Try adding a third player.
+
+
+## How far apart are the three lamps?
+
+Write W for the sum of the three addresses 100, 010 and 001, each with score one. Put the players at three sites S. Let ℓ be the greatest distance between two sites and W(S) the normalized mean width of the set.
+
+### Result 31.2    Under the geometric rules
+
+> ℓ log 2 ≤ H(W) ≤ W(S) log 2.
+
+Choose the longest pair. Keep only digit zero at the remaining site. The surviving board has ones on the other diagonal and rank two. The unused leg now has dimension one. Move it to either endpoint for a cost of d log 1 = 0. Dilation gives the lower bound.
+
+For the upper bound take the cube of the arrow e_(0) + t e_(1) by tensor multiplication. Subtract the cube of e_(0). Call the result f(t). Its constant term has vanished and its first coefficient is W.
+
+Multiply n copies. To make degree n we must take the first term every time. We can recover that coefficient by interpolation at 3n + 1 distinct values of t, since the degree is at most 3n.
+
+Each sample expands into at most 2^n simple terms. Absorb the interpolation weights into one leg. A shared label with (3n + 1)2^n choices can supply the entire sum by sending each choice to its three factors. Thus nH(W) is at most W(S) times the logarithm of that count. Divide by n. The extra log(3n + 1)/n disappears.
+
+
+## What a straight line hides
+
+Let the middle player walk along a unit thread between the other two. Diameter and width both stay at one. The bounds have met.
+
+![The middle player moves while the extreme sites remain one unit apart.](figures/thread31.svg)
+
+### Result 31.3    One price and two minima
+
+The shared label D with lamps 000 and 111 reads log 2, just as W does here. Yet their least possible squared lengths, understood as infima under separate real determinant-one moves, are two and zero respectively.
+
+Give digit zero a multiplier t > 0 and digit one its reciprocal at every desk. Every lamp of W receives t twice and its reciprocal once. The squared bill is 3t². Let t decrease to zero.
+
+For D let the two columns of the move at desk i be paired. Write x_i for their inner product. Their lengths have product √(1 + x_i²) by the unit area condition. The sum of the squares of the two product lengths is at least twice their product. The cross term can cost at most 2|x₁ x₂ x₃|.
+
+In the product of the three factors 1 + x_i², the terms 1, x₁², x₂² x₃² and (x₁ x₂ x₃)² cover (1 + |x₁ x₂ x₃|)² by the arithmetic–geometric mean. The bill is at least two. The identity attains it.
+
+Only the common price needs the geometric rules.
 
 ## Workshop    /    Follow the readings
 
 ### 1    One cut
 
-On page 645 keep only the first row of each board. Find both ranks. Then restore both rows and keep only columns 12 and 21. Which board can still report a nonzero rank?
+On page 648 keep only the first row of each board. Find both ranks. Then restore both rows and keep only columns 12 and 21. Which board can still report a nonzero rank?
 
 ### 2    Equal readings
 
@@ -254,7 +363,7 @@ Compare the diagonal matrices (1, 3) and (1, 9). Compute their ranks modulo 3 an
 
 ### 6    Sharp at every step
 
-Take M equal to six times the two by two identity. Compute the total finite loss, the Smith bound and the Frobenius bound on page 656. Which inequalities become equalities?
+Take M equal to six times the two by two identity. Compute the total finite loss, the Smith bound and the Frobenius bound on page 659. Which inequalities become equalities?
 
 ### 7    A change of scale
 
@@ -262,9 +371,9 @@ Use the direct sum rule on a shared label of four choices at two points a distan
 
 ### 8    The wrong order of operations
 
-A reader proposes to sum all the local readings and then subtract the sum of the geometric readings. Try this for the two by two identity at distance one. Why is page 659 written differently?
+A reader proposes to sum all the local readings and then subtract the sum of the geometric readings. Try this for the two by two identity at distance one. Why is page 662 written differently?
 
-## Solutions    /    Cuts and positions
+## Worked solutions    /    Cuts and positions
 
 ### 1    One cut
 
@@ -282,7 +391,7 @@ The price falls from nine bits to six. The loss of three bits attains the bound,
 
 Every projected interval has the same extremes as for the segment from 0 to 5. Its normalized width is five in either arrangement.
 
-## Solutions    /    Local losses
+## Worked solutions    /    Local losses
 
 ### 5    Same rank at the prime
 
@@ -304,16 +413,18 @@ Each finite reading is log 2. The weights sum to one over each prime, so the two
 
 A cut rank is a spectral point. A shared choice on two points at unit distance has geometric reading equal to the logarithm of its rank. At a prime the same matrix can carry less, and the Smith factors tell us how much less in our example.
 
-We proved the matrix loss bound directly. To calculate with H and the local functionals we assumed the existence statement of Theorem A.1. A calculation consistent with a theorem cannot establish its existence claim.
+The matrix loss bound was elementary. The examples do not establish the existence assertion of Theorem A.1.
 
-### Notes and sources
+### Notes and sources    /    Project argument, unrefereed
+
+Theorem A.1 is quoted. Results 31.1–31.3 are unrefereed project arguments under the indicated rules.
 
 [37] Arithmetic tensor geometry, 11 December 2026. See the definition following Strassen and the section on modular comparison. The normalized mean width gives a segment its length.
 
-[38] Adelic comparison for tensors and Hodge filtrations, 11 December 2026, Section A.1, Theorem A.1. Pages 657–660 report the statement and illustrate it. The authors’ formalization notes for family 382 exclude the general tensor bounds from the listed comparator statements.
+[38] Adelic comparison for tensors and Hodge filtrations, 11 December 2026, Section A.1, Theorem A.1. Pages 660–663 report the statement and illustrate it. The authors’ formalization notes for family 382 exclude the general tensor bounds from the listed comparator statements.
 
-[39] Don Gunter, Taking Arithmetic Tensor Geometry Apart. The matrix example and the loss inequality on pages 655–656 were suggested by this exposition through the project review. We gave a proof using a single minor.
+[39] Don Gunter, Taking Arithmetic Tensor Geometry Apart. The matrix example and the loss inequality on pages 658–659 were suggested by this exposition through the project review. We gave a proof using a single minor.
 
-On [page 964 (Chapter 46)](46-travel.md) we shall price the same triangle in bits. Will we need the comparison across all places to do it?
+On [page 973 (Chapter 46)](46-travel.md) we shall price the same triangle in bits. Will we need the comparison across all places to do it?
 
 We began with two tensors that every cut priced alike. How much information can a polynomial retain when the allowed changes must preserve volume?

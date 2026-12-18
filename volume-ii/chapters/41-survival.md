@@ -48,7 +48,7 @@ Can we always find a conserved polynomial that explains why the capacity is posi
 
 ## Where did the two products come from?
 
-Cover the subtraction on page 860. Allow only the diagonal switches again. Which pairs of lamps can we multiply together without having to watch either switch?
+Cover the subtraction on page 869. Allow only the diagonal switches again. Which pairs of lamps can we multiply together without having to watch either switch?
 
 ![The two diagonals shown separately. Each pair visits each row and column once.](figures/pairs41.svg)
 
@@ -120,7 +120,7 @@ We are assuming positive capacity, so L has at least one light. We have made no 
 
 Try an allowed move h on L. If it lowered the squared length, it would do the same job well enough on a late member of our sequence to beat the infimum. Thus L is already as short as it can be under real moves.
 
-On [page 843 (Chapter 40)](40-speed.md) we drew a shortest line to a hull of addresses. Here we have drawn one to the closure of a collection of boards. Can we still use the argument that gave us a perpendicular? Two boards on the journey need not have a reachable midpoint. Which straight lines can we actually walk?
+On [page 852 (Chapter 40)](40-speed.md) we drew a shortest line to a hull of addresses. Here we have drawn one to the closure of a collection of boards. Can we still use the argument that gave us a perpendicular? Two boards on the journey need not have a reachable midpoint. Which straight lines can we actually walk?
 
 ## Listen to two slices
 
@@ -128,7 +128,7 @@ Choose a slot of L and lay its slices out as rows. Call two of them U and V. Add
 
 > 2t(U · V) + t²‖V‖².
 
-Here we do have a whole straight line of boards. Its nearest point occurs at t = 0. Either sign of a nonzero dot product would let us shorten L by choosing a small t of the opposite sign. Thus U and V are perpendicular. The change is exactly the square of the step. What if we could move only forwards? Keep that question for [page 1011 (Chapter 49)](49-foot.md).
+Here we do have a whole straight line of boards. Its nearest point occurs at t = 0. Either sign of a nonzero dot product would let us shorten L by choosing a small t of the opposite sign. Thus U and V are perpendicular. The change is exactly the square of the step. What if we could move only forwards? Keep that question for [page 1020 (Chapter 49)](49-foot.md).
 
 Next multiply U by exp(t) and V by exp(-t). At zero the slope of the squared length is
 
@@ -210,15 +210,17 @@ We have an ordinary polynomial vanishing at every point of the unit circle. A no
 
 In particular it vanishes for every positive stretch paired with its reciprocal. Such pairs build any positive diagonal of product one. Set each position in turn against the last.
 
-In the singular value decomposition on page 868 the two unitary determinants multiply to one. Multiply the first unitary matrix by a unit scalar making its determinant one and the other by the reciprocal scalar. The scalars cancel.
+In the singular value decomposition on page 877 the two unitary determinants multiply to one. Multiply the first unitary matrix by a unit scalar making its determinant one and the other by the reciprocal scalar. The scalars cancel.
 
 So F survives every complex move. Since F is constant along the real sequence tending to L, we have F(T) = F(L) = 1.
 
 ## Where the integers enter
 
+### Result 41.1    Derived here
+
 Separate F into pieces by degree. Apply invariance to tX and compare coefficients of t. Each piece is invariant on its own. The constant is zero and some positive degree piece is nonzero at T.
 
-Fix that degree. Leave a blank for the coefficient of each possible monomial. Require that adding u times one row to another leave the polynomial unchanged. Compare coefficients of all powers of u and all products of scores, just as on page 863.
+Fix that degree. Leave a blank for the coefficient of each possible monomial. Require that adding u times one row to another leave the polynomial unchanged. Compare coefficients of all powers of u and all products of scores, just as on page 872.
 
 These are homogeneous linear equations in the blanks. Their entries are integers from expanding powers. Include every ordered pair in every slot. Row additions generate the determinant-one groups by elimination.
 
@@ -246,7 +248,7 @@ Start with all quadratic monomials in a, b, c and d, including squares. Prove th
 
 ### 4    Four addresses
 
-Use the addresses on page 864. Prove that any balanced list of copies uses each of the four addresses equally often. Could a nonzero quadratic invariant detect an array supported on just these addresses?
+Use the addresses on page 873. Prove that any balanced list of copies uses each of the four addresses equally often. Could a nonzero quadratic invariant detect an array supported on just these addresses?
 
 ## Workshop    /    From turns to stretches
 
@@ -256,7 +258,7 @@ Take two binary switches restricted to positive diagonal moves. Light addresses 
 
 ### 6    A finite circle
 
-A polynomial reading has total degree at most three. We test the paired move of page 872 at seven distinct points of the unit circle, including one. If all seven readings equal the starting reading at a fixed input, prove that every positive paired stretch gives that reading at this input.
+A polynomial reading has total degree at most three. We test the paired move of page 881 at seven distinct points of the unit circle, including one. If all seven readings equal the starting reading at a fixed input, prove that every positive paired stretch gives that reading at this input.
 
 ### 7    Build a stretch from additions
 
@@ -270,7 +272,7 @@ For board B use the determinant and the coefficient sum from Chapter 37. What bo
 
 ### 1    A different last lamp
 
-The determinant is x - 1. Only x = 1 permits disappearance, and page 860 supplies the moves. For x at most one, subtracting twice the absolute determinant from 3 + x² gives (x + 1)². For x at least one the difference is (x - 1)² + 4. Only x = -1 gives equality.
+The determinant is x - 1. Only x = 1 permits disappearance, and page 869 supplies the moves. For x at most one, subtracting twice the absolute determinant from 3 + x² gives (x + 1)². For x at least one the difference is (x - 1)² + 4. Only x = -1 gives equality.
 
 ### 2    A better board
 
@@ -300,7 +302,7 @@ On a column (a, b) the first step gives (a + tb, b). The second leaves the botto
 
 ### 8    The cost of a certificate
 
-The coefficient sum is two. With absolute reading two and degree two the bound is only one. The two sums of squares on page 861 and page 876 give the stronger constant one half for either sign. The identity board attains it. This constant recovers the full capacity four of B.
+The coefficient sum is two. With absolute reading two and degree two the bound is only one. The two sums of squares on page 870 and page 885 give the stronger constant one half for either sign. The identity board attains it. This constant recovers the full capacity four of B.
 
 ## What the pin could not tell us
 
@@ -310,10 +312,10 @@ Put the two original boards side by side again. The pin was right both times. Ne
 
 On the left, a change of rows exposed an empty row. On the right, a difference of products ruled out every escape. For a larger array we may have no idea which products to try. We now know that if the array survives, some finite polynomial reading will account for it.
 
-### Notes and sources
+### Notes and sources    /    Derived here
 
 [46] P. Bürgisser, A. Garg, R. Oliveira, M. Walter and A. Wigderson, Alternating minimization, scaling algorithms, and the null-cone problem from invariant theory. See the discussion of capacity and the null cone for the complex setting.
 
-The algebraic input on page 870 is the equality of ordinary and Zariski closures for complex algebraic group orbits. The averaging step uses Haar probability on the product of special unitary groups. Pages 866-869 explain the passage from real moves to complex ones here.
+The algebraic input on page 879 is the equality of ordinary and Zariski closures for complex algebraic group orbits. The averaging step uses Haar probability on the product of special unitary groups. Pages 875-878 explain the passage from real moves to complex ones here.
 
 Can the wires of Chapter 38 produce a surviving reading whenever one exists?

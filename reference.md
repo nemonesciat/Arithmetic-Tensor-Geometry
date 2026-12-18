@@ -172,41 +172,42 @@ Page numbers below refer to [The Arithmetic of Tensors](volume-ii/Volume-II.pdf)
 
 | Term | Page | Meaning |
 | --- | --- | --- |
-| Asymptotic spectrum | 647 | All spectral points for the fixed field, players and grouping. Each point is an entire rule. |
-| Balanced tensor | 689–690 | In every slot the slices are perpendicular and have equal length. Each slot Gram matrix is a scalar multiple of the identity. |
-| Border rank | 624–628, 1152 | For the real limits here, the least r for which tensors of rank at most r approach the given tensor arbitrarily closely. The limiting tensor can have larger rank. |
-| Capacity | 759 | The infimum of the squared Frobenius length under independent determinant-one changes of basis. The infimum need not be attained. |
-| Mean width, normalized | 651, 964 | Average projection length over a half turn, multiplied by π/2. This gives half the perimeter of the convex hull, a segment its length and a point zero. Written W(S) or Δ(S). |
-| Null cone | 670, 759 | Tensors whose allowed determinant-one changes bring them arbitrarily close to zero. Equivalently their capacity is zero. |
-| Placed tensor | 650 | A tensor with bases and a planar site for each factor. At a common site factors can be grouped for a single local map. |
-| Soft maximum | 654, 973 | At positive width w, exponentiate readings divided by w, add, take the matching logarithm and multiply by w. At zero width take the maximum. |
-| Spectral point | 646–647 | A nonnegative measurement normalized at zero and the unit. It adds on direct sums, multiplies on products and cannot increase under restriction. |
-| Euclidean height of a space | 1291–1295 | Length of the primitive list of maximal minors of a rational basis. |
-| Relative entropy | 1306–1309 | Average logarithmic excess of a proposed allocation over the allocation matched to demand. |
-| Complementary capacities | 1327 | Capacity comparison with the full integer lattice of the perpendicular space. |
-| Saturation | 1349 | All the integer points of the rational row span. |
-| Local cost | 1375 | Infimum of the squared maximum entry size after the permitted moves over the local field. |
-| Adelic comparison | 657–660 | Geometric and local readings with a global inequality. See the [matrix calculation](volume-ii/ADELIC-COMPARISON.md). |
-| Squared share | 1412–1414 | One entry’s squared magnitude divided by the total. |
-| Typical set | 1434–1439 | Addresses with information per letter near the entropy. |
-| Overlap of square roots | 1458–1459 | Inner product of the positive unit vectors representing two distributions. |
-| Condition number | 1478–1483 | Product of the operator norms of a change and its inverse. |
-| Type | 1516 | Counts of each letter in a word. The signs of equal-type products agree. |
-| Convolution | 1547 | Sum of products with a fixed sum of indices. |
-| Dirichlet convolution | 1555 | Sum of products at a fixed product of positive integer indices. |
-| Multiplicative energy | 1564 | Count of ordered quadruples with equal pair products. |
-| Fourth mean | 1585 | Time average of the fourth power of the magnitude, in the indicated limit. |
-| Testing row | 1620 | Vector representing point evaluation by an inner product. |
-| Reference phase | 1633 | Direction supplied to detect a reflection that even moments miss. |
+| Asymptotic spectrum | 650 | All spectral points for the fixed field, players and grouping. Each point is an entire rule. |
+| Balanced tensor | 698–699 | In every slot the slices are perpendicular and have equal length. Each slot Gram matrix is a scalar multiple of the identity. |
+| Border rank | 627–631, 1161 | For the real limits here, the least r for which tensors of rank at most r approach the given tensor arbitrarily closely. The limiting tensor can have larger rank. |
+| Capacity | 768 | The infimum of the squared Frobenius length under independent determinant-one changes of basis. The infimum need not be attained. |
+| Mean width, normalized | 654, 973 | Average projection length over a half turn, multiplied by π/2. This gives half the perimeter of the convex hull, a segment its length and a point zero. Written W(S) or Δ(S). |
+| Null cone | 679, 768 | Tensors whose allowed determinant-one changes bring them arbitrarily close to zero. Equivalently their capacity is zero. |
+| Placed tensor | 653 | A tensor with bases and a planar site for each factor. At a common site factors can be grouped for a single local map. |
+| Soft maximum | 657, 982 | At positive width w, exponentiate readings divided by w, add, take the matching logarithm and multiply by w. At zero width take the maximum. |
+| Spectral point | 649–650 | A nonnegative measurement normalized at zero and the unit. It adds on direct sums, multiplies on products and cannot increase under restriction. |
+| Euclidean height of a space | 1301–1305 | Length of the primitive list of maximal minors of a rational basis. |
+| Relative entropy | 1316–1319 | Average logarithmic excess of a proposed allocation over the allocation matched to demand. |
+| Complementary capacities | 1337 | Capacity comparison with the full integer lattice of the perpendicular space. |
+| Saturation | 1359 | All the integer points of the rational row span. |
+| Local cost | 1385 | Infimum of the squared maximum entry size after the permitted moves over the local field. |
+| Adelic comparison | 660–663 | Geometric and local readings with a global inequality. See the [matrix calculation](volume-ii/ADELIC-COMPARISON.md). |
+| Squared share | 1423–1425 | One entry’s squared magnitude divided by the total. |
+| Typical set | 1447–1452 | Addresses with information per letter near the entropy. |
+| Overlap of square roots | 1473–1474 | Inner product of the positive unit vectors representing two distributions. |
+| Graph volume | 1497–1502 | Volume spanned by the columns of the identity stacked above a chosen cut. Its square counts the squared minors of every order, including the empty minor. |
+| Condition number | 1503–1508 | Product of the operator norms of a change and its inverse. |
+| Type | 1544 | Counts of each letter in a word. The signs of equal-type products agree. |
+| Convolution | 1579 | Sum of products with a fixed sum of indices. |
+| Dirichlet convolution | 1587 | Sum of products at a fixed product of positive integer indices. |
+| Multiplicative energy | 1597 | Count of ordered quadruples with equal pair products. |
+| Fourth mean | 1621 | Time average of the fourth power of the magnitude, in the indicated limit. |
+| Testing row | 1660 | Vector representing point evaluation by an inner product. |
+| Reference phase | 1674 | Direction supplied to detect a reflection that even moments miss. |
 
-On pages 657–660, H is geometric over K and P_v is local. On pages 965–978, H ranges over compatible complex measurements and P takes their supremum. To compare a shared label, divide the natural-log reading by ln 2. The product Δ on page 656 records Smith factors.
+On pages 660–663, H is geometric over K and P_v is local. On pages 974–987, H ranges over compatible complex measurements and P takes their supremum. To compare a shared label, divide the natural-log reading by ln 2. The product Δ on page 659 records Smith factors.
 
 ### Two sets of five lamps
 
 | Example | Occupied addresses and scores | Capacity |
 | --- | --- | --- |
 | [Pyramid](volume-ii/chapters/37-certificates.md), Chapters 37–39 | The square base has 1111, 1212, 2121 and 2222. Only 2222 scores two. The apex 1112 and the other three base lamps score one. | 6 |
-| [Corner and four neighbors](volume-ii/chapters/43-chairs.md), page 837 and Chapters 43–45 | Light 1111 and the four neighbors of the dark corner 2222. The addresses 1222, 2122, 2212, 2221 and 1111 all score one. | 6 / ∛2 |
+| [Corner and four neighbors](volume-ii/chapters/43-chairs.md), page 846 and Chapters 43–45 | Light 1111 and the four neighbors of the dark corner 2222. The addresses 1222, 2122, 2212, 2221 and 1111 all score one. | 6 / ∛2 |
 
 Look first at 2222. In the pyramid it is the brightest lamp. In the second picture it is dark. The six chairs in Chapter 43 count copies, so their number need not equal capacity.
 
@@ -229,5 +230,5 @@ Look first at 2222. In the pyramid it is the brightest lamp. In the second pictu
 | 66–72 | δ is the Smith product. V is the length of the list of maximal nonzero-order minors. H is entropy and K is relative entropy in Chapter 68. |
 | 73–75 | Δ is the pencil discriminant. C is the original local cost and G permits finite extensions. |
 | 76–85 | H is Shannon entropy in bits. The error allowance applies to squared length after recovery. The conditioning rate is measured in bits per copy. |
-| 86–93 | E changes from a squared bill to a count of ordered coincidences. H with an integer subscript in 93 is a harmonic sum. |
+| 86–93 | For a board of ones, E(A) in 90 is F in 87, while the earlier E is the number of positions. H with an integer subscript in 93 is a harmonic sum. |
 | 94–97 | σ is the real part of the argument. The local q in 94–95 is a prime weight. In 97 q is a complex number of magnitude one. |

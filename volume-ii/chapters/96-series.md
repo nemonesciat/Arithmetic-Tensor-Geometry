@@ -28,13 +28,15 @@ Stand at two real positions u,v greater than one half. The test arrows have inne
 
 > ζ(u + v) / √(ζ(2u)ζ(2v)).
 
-Their normalized entries are precisely the positive square roots of the integer probabilities in Chapter 94. This is the same measurement that compared two sources on [page 1458 (Chapter 80)](80-axes.md).
+Their normalized entries are precisely the positive square roots of the integer probabilities in Chapter 94. This is the same measurement that compared two sources on [page 1473 (Chapter 80)](80-axes.md).
 
 Hold v fixed. As u falls toward one half the numerator stays finite because v + 1/2 exceeds one. The denominator grows without bound. The two normalized requests approach a right angle.
 
 What if both visitors walk toward the same boundary? Surely if the distance between their positions goes to zero, their arrows must eventually agree?
 
 ## Two visitors at the edge
+
+### Result 96.1    Derived here
 
 Put u = 1/2 + a and v = 1/2 + ca with c fixed and positive. For t > 0, comparison with the integral of x^(−1−t) from one to infinity gives
 
@@ -47,6 +49,27 @@ Multiply by t. The trapped quantity tends to one as t decreases to zero. Use thi
 At c = 4 the visitors approach the same point and their normalized arrows approach an angle with cosine 4/5. Its sine is 3/5.
 
 We have met a familiar triangle. The arithmetic and geometric means of the two distances to the boundary have decided which triangle it is.
+
+![At relative speed four a familiar triangle gives the limiting angle.](figures/angle96.svg)
+
+## Two visitors walk toward the same door
+
+Put the visitors at 1/2 + h and 1/2 + 4h. Their distance is 3h. Choose h so small that the two marks fall within the same pencil stroke. What angle should we draw between the unit arrows that represent their questions?
+
+The limiting cosine is 4/5. We know the other leg. Draw a triangle with sides three, four and five.
+
+![The relative approach fixes a familiar right triangle in the limit.](figures/trial1622.svg)
+
+| Ratio c | 1 | 4 | 9 | 16 |
+| --- | --- | --- | --- | --- |
+| Cosine | 1 | 0.8 | 0.6 | 8/17 |
+| Sine | 0 | 0.6 | 0.8 | 15/17 |
+
+Give the first visitor a unit list pointing exactly along the second testing arrow. How much of the best possible answer does the first receive? The fraction tends to four fifths. The lost squared share tends to nine twenty-fifths.
+
+Keep just the first hundred places and repeat. Each entry of each testing row tends to the same positive number as its partner. The two normalized rows now approach one another. Their cosine tends to one.
+
+We have found another order of limits. With any fixed shelf the angle disappears. To preserve that triangle we had to let the visitors see the whole shelf first.
 
 ## A different visitor called zeta
 
@@ -88,11 +111,11 @@ Take c = 9. Find the limiting cosine and sine. Derive a formula for the sine for
 
 At the real point σ = 1/2, take a(1) = 0 and a(n) = 1/(√n log n) for n at least two. Prove the list has finite squared length and the reading diverges.
 
-### 7    A complex angle
+### 7    No solution printed    /    A complex angle
 
 For two positions on the same vertical line above one half in real part, express the magnitude of the normalized inner product using ζ. Why is it at most one?
 
-### 8    An uneven race
+### 8    Investigation    /    An uneven race
 
 Let the two distances be a and a². Determine the limiting angle. Can both visitors approach the same boundary point while their normalized requests become perpendicular?
 
@@ -136,7 +159,9 @@ The half in the testing problem came from squaring n^(−σ). The half in the fu
 
 It gives no reason for a zero to lie there. Indeed our inner product used ζ at a sum of real parts greater than one. We have never evaluated a zero by this construction.
 
-### Notes and sources
+### Notes and sources    /    Classical
+
+The fourth mean for σ > 1 is an application of the classical mean value theorem for absolutely convergent Dirichlet series, applied to the square of the series.
 
 The testing row is the vector representing point evaluation in the Hilbert space of square-summable Dirichlet coefficients. The angle calculation and the fourth mean above follow from the displayed estimates. Volume I, Chapters 41–43 explain the continuation and the separate issue of zero location.
 

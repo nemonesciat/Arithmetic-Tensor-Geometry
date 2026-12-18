@@ -65,7 +65,7 @@ For the turned relation every occupied entry of n copies is one or minus one. Fl
 | 16 | 256 | 16 |
 | 256 | 256 | 1 |
 
-In separate blocks the operator norm is the largest block norm. Add the squared block estimates to see this. The inverse has the same rule. We therefore pay the common upper bound of [page 1514 (Chapter 85)](85-rate.md) only once.
+In separate blocks the operator norm is the largest block norm. Add the squared block estimates to see this. The inverse has the same rule. We therefore pay the common upper bound of [page 1542 (Chapter 85)](85-rate.md) only once.
 
 Every difference vanishes. Keep every root and undo the entire change. The recovery is exact. How shall we collect entries when they have different magnitudes?
 
@@ -89,7 +89,7 @@ Prescribe α ≥ 0. Use the integer part of 2^(2αn) for m, with at least one pl
 
 The inverse restores every typical score exactly and every omitted score as zero. Thus the final squared error fraction tends to zero. For finitely many early visits we may keep all roots to meet any fixed allowance ε.
 
-The logarithm of m divided by n tends to 2α. The depth is at most 2αn. [Page 1514 (Chapter 85)](85-rate.md) bounds the upper limiting value of (log κ)/n by α.
+The logarithm of m divided by n tends to 2α. The depth is at most 2αn. [Page 1542 (Chapter 85)](85-rate.md) bounds the upper limiting value of (log κ)/n by α.
 
 Finally M ≤ 2^s with s = n(H + t). The sum of two positive numbers is at most twice the larger. Apply this to the root count. After taking logarithms and dividing by n the polynomial contributes rate zero. The upper coefficient rate is at most max(0,H − 2α).
 
@@ -109,9 +109,29 @@ The smallest achievable upper limiting value of (log k_n)/n for the number of re
 
 ![The optimum falls by two bits per bit of conditioning rate until it reaches zero.](figures/rate85.svg)
 
-[Page 1493 (Chapter 83)](83-integers.md) supplies the lower bound even if arbitrary coefficients may be stored. The trees attain it by retaining actual transformed entries. The same rate holds for loss tending to zero. Rate zero can still require an increasing number of coefficients.
+[Page 1519 (Chapter 83)](83-integers.md) supplies the lower bound even if arbitrary coefficients may be stored. The trees attain it by retaining actual transformed entries. The same rate holds for loss tending to zero. Rate zero can still require an increasing number of coefficients.
 
 The same board and order serve every source of this size. The stopping point can vary. We count coefficients alone. Separate slot moves are a different problem.
+
+## What the tree does to a mistake
+
+Draw seven seats. Give seat one two children, two and three. Give seat two children four and five, and seat three children six and seven. Send seven identical readings. Keep the root and the six differences.
+
+Before decoding, add one by mistake to a single ticket. Which recovered seats notice?
+
+![The squared error is the size of the subtree beneath the damaged ticket.](figures/trial1518.svg)
+
+| Ticket changed | Seats affected | Squared error |
+| --- | --- | --- |
+| 1 | All seven | 7 |
+| 2 | 2, 4, 5 | 3 |
+| 5 | 5 | 1 |
+
+The error in a difference propagates precisely along the paths containing that edge. At the root a unit error still costs seven. No change of tree can remove this cost while a single root stands for the entire constant list.
+
+The improvement lies on the other journey. Alter only the first original reading. On a fan all six differences change with it. Here only two do. The squared bill of the change has fallen from seven to three.
+
+Read the norm estimates once more. One large column was unavoidable. We have prevented the opposite journey from charging for all seven seats at the same time.
 
 ## A million directions and twenty-one piles
 
@@ -123,25 +143,23 @@ There are twenty-one piles of diagonal addresses under these shuffles. The large
 
 More symmetry and more independent directions arrived together. A pile describes which entries look alike under our moves. A basis describes what we have to span. Why should the two counts agree?
 
-## Give the moves back to their owners
+## Which entries are allowed to meet?
 
-Return to the spectral points of [page 647 (Chapter 31)](31-measurements.md). Fix the field and the players. Let f be any one of those measurements. A grouped power of T receives the reading f(T)^n. Suppose the players can turn n copies of T into m copies of S by one linear map each. Then
+Write the identity board of order four on a slip. The two middle diagonal positions carry the words 01 and 10. Subtract their readings. We get zero. Can the row observer do that without altering anything else?
 
-> f(S)^m ≤ f(T)^n.
+{pic('rows85change','Subtracting row two from row three also changes an off-diagonal entry.')}
 
-For f(S) greater than one and T nonzero we obtain
+Subtract the second row from the third. The new third row is (0,−1,1,0). Its one is still there. We have written a minus one into an empty place. The column observer can help, but multiplying by invertible matrices on either side will always leave four independent directions.
 
-> m/n ≤ log f(T) / log f(S).
+With the whole board in one hand the two positions were neighbors in a pile. With separate hands they were on different wires. Before we count the directions we can spare, we must say who is holding the paper.
 
-Every such point gets a vote. A single small upper bound can forbid a proposed exchange. For the identity board of the preceding page every point reads 1048576 by addition of units. The number of piles could never have supplied this reading.
-
-An approximate reconstruction with small squared error does not give us that exact restriction. To ask for the best exchange rate we must decide first what counts as a successful return. The distinction will follow us into Volume III.
+Now take away the board. Give the observer just the sum of the two entries. Have we kept a direction, lost a direction, or changed the length of one?
 
 ## Workshop    /    A tree of seven
 
 ### 1    A broken reading
 
-Use the seven-vertex tree on [page 1511 (Chapter 85)](85-rate.md). Place a unit error first at the root, then at vertex two, then at vertex six of the transformed list. Find the squared error after each recovery.
+Use the seven-vertex tree on [page 1539 (Chapter 85)](85-rate.md). Place a unit error first at the root, then at vertex two, then at vertex six of the transformed list. Find the squared error after each recovery.
 
 ### 2    A test away from equality
 
@@ -165,7 +183,7 @@ Require zero error at every n for a list with d occupied letters. Find the optim
 
 Split B into contributions from successive depths j. At that depth an input occurs in the outputs of fewer than 2^(h−j+1) vertices. Use disjointness at fixed depth and the triangle inequality across depths to bound the inverse norm by a constant times √m.
 
-### 7    Unsolved    /    An integer signal
+### 7    No solution printed    /    An integer signal
 
 For a primitive integer vector x, suppose a unimodular move sends x to a single occupied position. What is the absolute value there? Use the inverse column to bound the price of exact one-key recovery of the first visitor relation repeated n times.
 
@@ -195,7 +213,7 @@ Subtract one half from the entropies. The old rate is about 0.752 and the turned
 
 ### 5    Exact recovery
 
-All d^n positions must be reached, so [page 1491 (Chapter 83)](83-integers.md) gives d^n ≤ k_n κ_n². Take every type in place of the typical types on [page 1516 (Chapter 85)](85-rate.md). The same count now uses M = d^n and all entries return exactly. We get max(0, log d − 2α).
+All d^n positions must be reached, so [page 1517 (Chapter 83)](83-integers.md) gives d^n ≤ k_n κ_n². Take every type in place of the typical types on [page 1544 (Chapter 85)](85-rate.md). The same count now uses M = d^n and all entries return exactly. We get max(0, log d − 2α).
 
 ### 6    Remove the depth
 
@@ -211,10 +229,12 @@ With a large enough conditioning budget we compressed the whole list of a repeat
 
 The difference is an actual wire. On the whole list we could subtract one diagonal score from another without touching the other corners. A row operation has to travel across the entire row.
 
-### Notes and sources
+### Notes and sources    /    Project argument, unrefereed
+
+The tree estimates and rate formula are project arguments, unrefereed.
 
 If each hand chooses its own vector, even zero entropy can mislead us. Give each hand either of the two unit coordinate arrows. Together they can name any one of 2^n perpendicular directions. A fixed initial list of k inverse columns spans at most k dimensions. The sums of the squared projections of all these arrows onto that space total at most k. To keep half the length squared for every choice takes at least 2^(n−1) places.
 
-The proof on pages 1516–1518 concerns repeated copies. The further question of choosing arbitrary columns is treated in the research notes. No priority claim is made.
+The proof on pages 1544–1546 concerns repeated copies. The further question of choosing arbitrary columns is treated in the research notes. No priority claim is made.
 
-We have asked how much room one object needs. Give us two objects instead. How many copies of the second can the first supply if every wire must respect the slots? And which measurements can forbid the return journey?
+We have spent a part of this book choosing what to leave out. Recall the prime addresses of Volume I. When two routes reach the same integer, multiplication puts their scores together before we can choose. If we square the new reading, where will the old squared lengths have gone?

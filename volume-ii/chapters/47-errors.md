@@ -2,7 +2,7 @@
 
 ## The lamp that reads three, again
 
-A lamp ought to read zero. It reads three. The inspector with a ruler allows one unit of error. The inspector with a grid accepts any multiple of four. On [page 316 (Chapter 15)](15-split.md) we persuaded them to share the discrepancy.
+A lamp ought to read zero. It reads three. The inspector with a ruler allows one unit of error. The inspector with a grid accepts any multiple of four. On [page 317 (Chapter 15)](15-split.md) we persuaded them to share the discrepancy.
 
 > 3 = 4 + (-1).
 
@@ -62,9 +62,11 @@ At ten copies we get 1/32. Suppose instead we allow sixteen such mistakes at dis
 
 ## The estimate from the manuscript
 
-Fix a finite set S of at least two distinct planar sites. Put R equal to its diameter and Δ equal to half the perimeter of its hull, with the segment convention on [page 964 (Chapter 46)](46-travel.md). Take a product Y of shared labels in the standard bases. Let D count every entry of Y, zeros included.
+### Result 47.1    Quoted
 
-Use the supremum P of the complex measurements on [page 965 (Chapter 46)](46-travel.md). [Page 973 (Chapter 46)](46-travel.md) compares them with Chapter 31. For a split as on pages 975-976 put
+Fix a finite set S of at least two distinct planar sites. Put R equal to its diameter and Δ equal to half the perimeter of its hull, with the segment convention on [page 973 (Chapter 46)](46-travel.md). Take a product Y of shared labels in the standard bases. Let D count every entry of Y, zeros included.
+
+Use the supremum P of the complex measurements on [page 974 (Chapter 46)](46-travel.md). [Page 982 (Chapter 46)](46-travel.md) compares them with Chapter 31. For a split as on pages 984-985 put
 
 > r = ‖L‖ / ‖Y‖,       α = log(1 + 3r),
 
@@ -80,7 +82,7 @@ This inequality is the research input to the chapter. We shall derive its conseq
 
 ## Try the inequality before trusting it
 
-Put the sites at the corners of a unit equilateral triangle. For the n-copy target of page 977 we have R = 1, Δ = 3/2, log D = 3n and P of the target equal to 3n/2.
+Put the sites at the corners of a unit equilateral triangle. For the n-copy target of page 986 we have R = 1, Δ = 3/2, log D = 3n and P of the target equal to 3n/2.
 
 Take integral output, q = 2 and one unit of residual after correction. At n = 10 we get
 
@@ -100,7 +102,7 @@ Try n = 2. The residual is now half as long as the target. The logarithm exceeds
 
 Return to a fixed product Y. Write D for its number of entries. For n copies the number of entries multiplies to D^n. Every compatible H has value n w(Y) there. The norm of the target is the nth power of its original norm.
 
-At stage n write t for that stage's error parameter and Z for the total output. Divide the inequality on page 978 by n and rearrange.
+At stage n write t for that stage's error parameter and Z for the total output. Divide the inequality on page 987 by n and rearrange.
 
 > w(Y) - P(Z)/n ≤ (t R log D + Δ log(3)/n)/(1 - t).
 
@@ -112,11 +114,11 @@ We needed no monotonicity in n. An occasional bad stage is allowed early. Infini
 
 ## Return the bill to an actual wire supply
 
-Suppose the output at stage n is the sum of m local restrictions of wire products at our sites. Write B for the largest weighted wire length among those input products. From [page 966 (Chapter 46)](46-travel.md),
+Suppose the output at stage n is the sum of m local restrictions of wire products at our sites. Write B for the largest weighted wire length among those input products. From [page 975 (Chapter 46)](46-travel.md),
 
 > B/n ≥ P(Z)/n - Δ log(m)/n.
 
-Let log(m)/n tend to zero. Combine this with page 980. For every positive ε and every sufficiently large n, at least one input product must then have weighted length at least
+Let log(m)/n tend to zero. Combine this with page 989. For every positive ε and every sufficiently large n, at least one input product must then have weighted length at least
 
 > n(w(Y) - ε).
 
@@ -130,7 +132,7 @@ We have reached the claim previewed in Volume I. The cut proof there concerned a
 
 It is easy to invent small values of t and forget to supply the arrays. Let the target be the common binary label on the unit triangle, repeated n times. Choose an unlit address. Let E have a single one there.
 
-Take Z equal to the target plus 3E. Take G equal to -4E and L equal to E. At every other address leave the target alone. This is exactly the ledger on page 974.
+Take Z equal to the target plus 3E. Take G equal to -4E and L equal to E. At every other address leave the target alone. This is exactly the ledger on page 983.
 
 ### Give the output a construction
 
@@ -156,7 +158,7 @@ The last case is an actual counterexample to dropping the growth condition on th
 
 ## A question we are entitled to ask
 
-Consider the one-entry residual on page 982. If instead we add the absolute values of all errors, the unit residual is divided by two to the power n. Under the largest-entry ruler it is divided by one.
+Consider the one-entry residual on page 991. If instead we add the absolute values of all errors, the unit residual is divided by two to the power n. Under the largest-entry ruler it is divided by one.
 
 ![One unit of error at stage ten under three relative measurements.](figures/meters47.svg)
 
@@ -170,7 +172,7 @@ We could demand invariance under every Euclidean turn. That would rather give aw
 
 ### 1    A legal split
 
-The target is one. The output is 33/4. Use b = 2 and q = 3. Find the smallest absolute residual. Compute β. Does the estimate on page 978 apply to this one-entry relative error, even if the placement has positive diameter?
+The target is one. The output is 33/4. Use b = 2 and q = 3. Find the smallest absolute residual. Compute β. Does the estimate on page 987 apply to this one-entry relative error, even if the placement has positive diameter?
 
 ### 2    A threshold
 
@@ -182,13 +184,13 @@ A common label has d settings at k sites. Give the number of all entries, the sq
 
 ### 4    Intermittent mistakes
 
-At stage n let the residual have one unit at each of M different addresses on the target of page 977. Give a necessary and sufficient condition on M for the relative Frobenius error to tend to zero.
+At stage n let the residual have one unit at each of M different addresses on the target of page 986. Give a necessary and sufficient condition on M for the relative Frobenius error to tend to zero.
 
 ## Workshop    /    Price a construction
 
 ### 5    A smaller menu
 
-At stage n allow at most two raised to the floor of √n terms. Bound the menu charge per copy on the unit triangle. Does the conclusion on page 981 still apply under its other hypotheses?
+At stage n allow at most two raised to the floor of √n terms. Bound the menu charge per copy on the unit triangle. Does the conclusion on page 990 still apply under its other hypotheses?
 
 ### 6    A long wire
 
@@ -232,7 +234,7 @@ The target has weight 5 log 8 = 15. With t zero the guaranteed price per copy is
 
 ### 7    A false bargain
 
-The menu inequality bounds P(Z)/n above by 1 + (3/2) log(m)/n. Eventually page 980 bounds it below by 3/2 - (3/2)ε. Subtract one and divide by 3/2. The construction must be paying for a large choice among terms.
+The menu inequality bounds P(Z)/n above by 1 + (3/2) log(m)/n. Eventually page 989 bounds it below by 3/2 - (3/2)ε. Subtract one and divide by 3/2. The construction must be paying for a large choice among terms.
 
 ### 8    Change the placement
 
@@ -240,12 +242,12 @@ Put an n-bit wire on each half of the segment. The midpoint sends equal pairs of
 
 ## Which part of the proof used the square?
 
-Keep the sixteen separate mistakes of page 977. The grid inspector sees exactly the same entries whatever ordinary ruler we bring. Add absolute values and the fraction is 16/1024. Take the largest entry and it is one. All three rulers multiply on independent copies. Only one counted the sixteen mistakes as four.
+Keep the sixteen separate mistakes of page 986. The grid inspector sees exactly the same entries whatever ordinary ruler we bring. Add absolute values and the fraction is 16/1024. Take the largest entry and it is one. All three rulers multiply on independent copies. Only one counted the sixteen mistakes as four.
 
-### Notes and sources
+### Notes and sources    /    Quoted result
 
-[3] OpenAI, Arithmetic tensor geometry, 11 December 2026. The theorem entitled Planar spectral functionals and the two-error bound and the corollary Lower bound per copy are the sources for pages 978-981. We stated the estimate and proved the deduction from it. The stability estimate itself is not proved here.
+[3] OpenAI, Arithmetic tensor geometry, 11 December 2026. The theorem entitled Planar spectral functionals and the two-error bound and the corollary Lower bound per copy are the sources for pages 987-990. We stated the estimate and proved the deduction from it. The stability estimate itself is not proved here.
 
-For the earlier grid model see [page 318 (Chapter 15)](15-split.md). There we could choose centers entry by entry. Here the proposed output must have a common construction by local maps. The example on page 982 supplies one. The estimate applies to every admissible split, including ones we do not know how to find.
+For the earlier grid model see [page 319 (Chapter 15)](15-split.md). There we could choose centers entry by entry. Here the proposed output must have a common construction by local maps. The example on page 991 supplies one. The estimate applies to every admissible split, including ones we do not know how to find.
 
-Give two lamps scores of three and four. The three rulers on page 984 will disagree. Can we decide between them without measuring a diagonal?
+Give two lamps scores of three and four. The three rulers on page 993 will disagree. Can we decide between them without measuring a diagonal?

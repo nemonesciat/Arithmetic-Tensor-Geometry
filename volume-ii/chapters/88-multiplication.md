@@ -8,9 +8,11 @@ Draw a square of four lamps. Light the two off the main diagonal equally and lea
 
 Now promise that each lamp receives the product of a row reading and a column reading. To light both lamps we need both rows and both columns. That lights the entire square.
 
-We were free to put a single tree on a diagonal on [page 1519 (Chapter 85)](85-rate.md). Two independent hands have stopped us again. How close to the ceiling can they come?
+We were free to put a single tree on a diagonal on [page 1548 (Chapter 85)](85-rate.md). Two independent hands have stopped us again. How close to the ceiling can they come?
 
 ## The best two hands can do
+
+### Result 88.1    Derived here
 
 Keep the letters a, b and c, d from Chapter 86. The original bill E is (a² + b²)(c² + d²). The three reported squares give E + 2abcd.
 
@@ -21,6 +23,26 @@ Both (a − b)² and (a + b)² are nonnegative. Hence twice the magnitude of ab 
 The bills two and six on the opening page of this part were the two extreme cases for E = 4. Our first experiment had already found the sharp answers.
 
 At either extreme for a nonzero product the two entries in each hand agree in magnitude. The relative signs decide which extreme we reach.
+
+![With the first hand at forty-five degrees the bill oscillates twice in one turn.](figures/swing88.svg)
+
+## A dial for each hand
+
+Keep both hands at unit length. Let the first point at angle u and the second at angle v. Their entries are cosine and sine. The old bill stays at one. The change in the bill is twice the product of the four entries.
+
+> F − 1 = sin(2u) sin(2v) / 2.
+
+Stop the first hand halfway between its axes. Turn the second by eighths of a circle. Before calculating, predict how many times the bill will be exactly one.
+
+![The same unit inputs give a crest and a trough during a half turn.](figures/trial1546.svg)
+
+| Second angle | 0° | 45° | 90° | 135° | 180° |
+| --- | --- | --- | --- | --- | --- |
+| Bill | 1 | 1.5 | 1 | 0.5 | 1 |
+
+At a quarter turn one entry is zero. The clerk has two slips in the middle drawer, but one is blank. At three eighths the two middle readings cancel. Even then the outer readings must pay half the original bill.
+
+Now let the first hand lie on an axis. Turn the other through a whole circle. The meter stays fixed. The filing rule has not changed. We have removed the only possible meeting by our choice of input.
 
 ## Move the second row
 
@@ -74,11 +96,11 @@ Take a strip (1,−1) and s ones. Explain why the lower estimate for two hands o
 
 Set r = s. Show that the gain divided by r tends to 2/3. You may sum consecutive cubes by differences to obtain the sum of squares.
 
-### 7    A circle of positions
+### 7    No solution printed    /    A circle of positions
 
 Wrap the long strip on a wheel so the shifts are cyclic. Can a nonzero pair now have zero product? Find a pair attaining the upper ceiling.
 
-### 8    A phase choice
+### 8    Investigation    /    A phase choice
 
 For complex entries of prescribed magnitudes, prove that replacing all entries by their magnitudes maximizes the output bill. Find other choices attaining the same answer.
 
@@ -122,7 +144,7 @@ The drawers of polynomial multiplication are labeled by sums. In Volume I a prim
 
 If we multiply the two integers 12 and 18, the two hands add their counts of twos and add their counts of threes. Each strip has become a board. The rule for a slide is unchanged in each direction.
 
-### Notes and sources
+### Notes and sources    /    Derived here
 
 The strip bound is the finite case of Young’s convolution inequality with one sum of magnitudes and one Euclidean norm. Chapter 54 uses a wheel. Here we have left the ends of the strip apart.
 

@@ -84,6 +84,25 @@ Thus a device that reports only squared coordinates cannot distinguish these inp
 
 The phrase “how distinguishable” requires the specification of a measurement. And we have so far allowed one observer to handle the entire arrow. Suppose a second observer controls a different switch. Can they still make the whole drawing fit into one drawer?
 
+## An angle we can count
+
+Let the two desks send unit arrows (1,0) and (4/5,3/5). Ask how much of the second message lies along the first. Repeat the experiment with the same desk supplying every visit.
+
+The only word the first desk can send is the unbroken string of first letters. The second desk sends amplitude (4/5)^n there. Everything else stands perpendicular to the first message.
+
+![The projection and the retained square fall at different rates.](figures/trial1461.svg)
+
+| Visits | 1 | 2 | 5 | 10 |
+| --- | --- | --- | --- | --- |
+| Cosine | 0.800 | 0.640 | 0.328 | 0.107 |
+| Squared share | 0.640 | 0.410 | 0.107 | 0.012 |
+
+By five visits the projection is about a third. By ten the projection itself equals the old squared share at five. How much more repetition would put the squared share below one hundredth?
+
+Ten just misses. Multiply once more by 16/25 and we are below. A question about a very wide board has been answered by watching a single address.
+
+Turn both original arrows by the same angle. The privileged address disappears. Why can we still trust every number in the table?
+
 ## Workshop    /    Two nearby desks
 
 ### 1    The opening turn
@@ -92,7 +111,7 @@ Apply the opening board to (1/2,√3/2). Compute the shares of the result. What 
 
 ### 2    Twenty visits
 
-For the two reversed desks find the least n for which the bound of [page 1460 (Chapter 80)](80-axes.md) guarantees error at most one percent.
+For the two reversed desks find the least n for which the bound of [page 1475 (Chapter 80)](80-axes.md) guarantees error at most one percent.
 
 ### 3    Chord and overlap
 
@@ -112,7 +131,7 @@ Compare equal halves with (1/2 + t,1/2 − t). Find the limit of (1 − c)/t² a
 
 Let t = a/√n in problem 5 for fixed a. Find the limiting overlap of n copies. Why does the right angle conclusion need care?
 
-### 7    Unsolved    /    A shared shelf
+### 7    No solution printed    /    A shared shelf
 
 Two unit arrows a,b have nonnegative dot product c. Show that the greatest possible smaller squared projection onto a common line is (1 + c)/2. Try their sum.
 
@@ -158,7 +177,7 @@ If one observer owns every coordinate, the first row can be made to point along 
 
 Take a square with a one at each end of its main diagonal. Where would the two observers have to stand to collect both ones in a single reading?
 
-### Notes and sources
+### Notes and sources    /    Classical
 
 The overlap of the positive square-root arrows is the Bhattacharyya coefficient. With the convention of problem 3 the half squared chord is squared Hellinger distance. The equal-prior decision argument proves the bound we used without assumptions on zero probabilities.
 
