@@ -75,7 +75,8 @@ for start,p in titles.items():
     end=start+len(blocks(p))-1
     entry=next(l for l in readme.splitlines() if p.name in l)
     assert f'{start}–{end}' in entry,(p.name,entry)
-rows=[l.split('|') for l in read(root/'CURRICULUM.md').splitlines() if re.match(r'^\| \d+ \|',l)]
+first,second=read(root/'CURRICULUM.md').split('## Volume II',1)
+rows=[l.split('|') for l in first.splitlines() if re.match(r'^\| \d+ \|',l)]
 assert len(rows)==44
 for k,(row,p) in enumerate(zip(rows,chapters),1):
     assert int(row[1])==k
@@ -83,6 +84,17 @@ for k,(row,p) in enumerate(zip(rows,chapters),1):
     for col in row[2:5]:
         for number in re.findall(r'\d+',col):
             assert start<=int(number)<start+len(blocks(p)),(k,number)
+# Volume II has ranges and singletons and its own printed folios.
+directory=read(root/'volume-ii'/'README.md')
+workshops={int(a):int(b) for a,b in re.findall(r'chapters/(\d+)-[^)]+\.md\) \| \d+ \| (\d+) \|',directory)}
+assert sorted(workshops)==list(range(1,98))
+covered=[]
+for span,pageno in re.findall(r'^\| ([0-9\u2013]+) \| .*? \| (\d+) \|$',second,re.M):
+    pair=[int(n) for n in re.findall(r'\d+',span)]
+    unit=list(range(pair[0],pair[-1]+1))
+    assert int(pageno) in [workshops[n] for n in unit],(span,pageno)
+    covered.extend(unit)
+assert covered==list(range(1,98)),covered
 for doc in root.glob('*.md'):
     for link in re.findall(r'\]\(([^)]+)\)',read(doc)):
         if link.startswith(('http:','https:','#')):continue

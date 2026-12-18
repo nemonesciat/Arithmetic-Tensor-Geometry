@@ -19,6 +19,8 @@
 
 [Chapter 31 companion · Adelic comparison](ADELIC-COMPARISON.md) · [Review and reading guide](../AUDIT.md)
 
+[Workshop supplements](AUDIT-SOLUTIONS.md) · [What would be the hypotenuse of a tensor?](TENSOR-HYPOTENUSE.md) · [Topic index](../INDEX.md)
+
 This edition uses the same 500 × 780 point portrait pages as Volume I. For one page at a time, choose single-page view and fit to page in your reader.
 
 | Chapter source | Opening | Workshop | Solutions |

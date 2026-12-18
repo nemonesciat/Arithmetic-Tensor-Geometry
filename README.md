@@ -8,7 +8,7 @@
 
 **Volume II review copies** · [Part VII, Chapters 58–65](volume-ii/Part-VII.pdf) · [Part VIII, Chapters 66–75](volume-ii/Part-VIII.pdf) · [Part IX, Chapters 76–85](volume-ii/Part-IX.pdf) · [Part X, Chapters 86–97](volume-ii/Part-X.pdf) · [Measurement guide](volume-ii/PART-VII.md) · [Height and capacity guide](volume-ii/PART-VIII.md)
 
-[Two-volume audit](AUDIT.md) · [Adelic comparison companion](volume-ii/ADELIC-COMPARISON.md) · [Compression guide](volume-ii/PART-IX.md) · [Interference guide](volume-ii/PART-X.md)
+[Two-volume audit](AUDIT.md) · [Reader index](INDEX.md) · [Workshop proofs](volume-ii/AUDIT-SOLUTIONS.md) · [Adelic comparison companion](volume-ii/ADELIC-COMPARISON.md) · [Compression guide](volume-ii/PART-IX.md) · [Interference guide](volume-ii/PART-X.md)
 
 **Volume II study aids** · [Reading routes](prerequisites.md#volume-ii) · [Glossary](reference.md#volume-ii) · [Part guides](part-guides.md#volume-ii) · [Teaching plan](COURSE.md#volume-ii) · [Curriculum](CURRICULUM.md#volume-ii)
 
