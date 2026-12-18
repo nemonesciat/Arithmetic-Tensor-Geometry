@@ -77,10 +77,10 @@ This proves convergence in mean absolute deviation and in probability as $\lambd
 
 ### 5. Two prices for the three lamps
 
-Place the three legs of $W=e_{100}+e_{010}+e_{001}$ at sites $S$. Distinguish the tensor name $W$ from the width $W(S)$. Project the third leg on its zero coordinate to obtain a rank-two wire between the other sites. Choose the longest pair. For the reverse estimate, put $f(t)=(e_0+t e_1)^{\otimes3}-e_0^{\otimes3}$. Each value is a sum of two simple tensors. The coefficient of $t^n$ in the grouped $n$th power is $W^{\otimes n}$. Interpolation at $3n+1$ distinct field elements expresses it using at most $(3n+1)2^n$ simple terms. Each such sum is a restriction of a shared label of that size. Divide by $n$ and pass to the limit.
+Place the three legs of $W=e_{100}+e_{010}+e_{001}$ at sites $S$. Distinguish the tensor name $W$ from the width $W(S)$. Project the third leg on its zero coordinate to obtain a rank-two wire between the other sites. Choose the longest pair and call its distance $\ell$. For the reverse estimate, put $f(t)=(e_0+t e_1)^{\otimes3}-e_0^{\otimes3}$. Each value is a sum of two simple tensors. The coefficient of $t^n$ in the grouped $n$th power is $W^{\otimes n}$. Interpolation at $3n+1$ distinct field elements expresses it using at most $(3n+1)2^n$ simple terms. Each such sum is a restriction of a shared label of that size. Divide by $n$ and pass to the limit.
 
 $$
-\operatorname{diam}(S)\log 2\ \le H(W)\le W(S)\log 2 .
+\ell\log 2\ \le H(W)\le W(S)\log 2 .
 $$
 
 For the unit equilateral triangle the interval is $[\log 2,\tfrac32\log 2]$. Collinear sites give equality. For three distinct collinear sites with outer distance one, $D=e_{000}+e_{111}$ has the same geometric price as $W$. The real squared capacities in the book are 2 and 0. Indeed the determinant-one diagonal with entries $t,t^{-1}$ on each leg sends $W$ to $tW$; the balanced diagonal $D$ attains 2 by Chapter 35. Thus a positive geometric price need not imply positive capacity and the single price cannot determine capacity. This leaves room for other comparisons with additional hypotheses.

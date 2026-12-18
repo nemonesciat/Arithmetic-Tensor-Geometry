@@ -81,7 +81,7 @@ $$
 V(A)^2=1+a^2+b^2+c^2+d^2+(ad-bc)^2.
 $$
 
-The new contribution is the square of the old area. For $A=\operatorname{diag}(3,4)$ the single diagonal is $\sqrt{26}$ and the graph volume is $\sqrt{170}$. The difference between their squares is $12^2$.
+The new contribution is the square of the old area. For the matrix $A$ with rows $(3,0)$ and $(0,4)$, the single diagonal is $\sqrt{26}$ and the graph volume is $\sqrt{170}$. The difference between their squares is $12^2$.
 
 ## Which order of minor is carrying the volume?
 
@@ -99,7 +99,13 @@ $$
 =\sum_j\frac{t^2\sigma_j^2}{1+t^2\sigma_j^2}.
 $$
 
-The last equality follows by factoring the determinant in singular directions. A second differentiation gives $2\operatorname{Var}_{p(t)}(k)$ because $dp_k/d\log t=2(k-\sum_j j p_j)p_k$. The slope rises from zero to the rank. At a finite scale it measures an average order of minor. For the board with diagonal 3 and 4 at scale one the three weights are $1,25,144$. The slope is $313/170$.
+The last equality follows by factoring the determinant in singular directions. Call the mean order $\mu=\sum_j j p_j$. Since $dp_k/d\log t=2(k-\mu)p_k$, a second differentiation gives twice the variance of the order,
+
+$$
+\frac{d^2\log V(tA)}{d(\log t)^2}=2\sum_k (k-\mu)^2 p_k(t).
+$$
+
+The slope rises from zero to the rank. At a finite scale it measures an average order of minor. For the board with diagonal 3 and 4 at scale one the three weights are $1,25,144$. The slope is $313/170$.
 
 For a one-entry board this gives $x^2/(1+x^2)$ at scale one, the square of the derivative with which we began. The logarithmic derivative of graph volume has remembered the slope of the old diagonal.
 
