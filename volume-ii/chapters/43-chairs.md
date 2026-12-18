@@ -146,8 +146,6 @@ The determinant measured the columns. We have forgotten to look at the point we 
 
 ## Pay for the target as well
 
-### Result 43.1    Derived here
-
 Double the target column. Its entries are now whole numbers. Solving with this doubled target gives twice the desired shares. By the determinant rule each of those answers has denominator dividing three.
 
 So six times each original share is an integer. In this example we needed the full six. In others a common factor can come out.
@@ -157,6 +155,8 @@ So six times each original share is an integer. In this example we needed the fu
 Suppose the hull in n switches contains the origin. By the elimination on [page 839 (Chapter 39)](39-origin.md) we can keep r independent columns after appending the row of ones. Changing from signs to zero and one coordinates preserves that independence.
 
 Select r rows giving a nonsingular square matrix. Call the absolute determinant D. The selected equations already determine the shares. Double their target, apply the determinant rule and divide back by two.
+
+### Result 43.1    A denominator bound for a surviving term
 
 > b ≤ 2D.
 

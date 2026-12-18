@@ -1,8 +1,14 @@
-# Volume II · Second editorial pass
+# Volume II · Reader revision 0.99
 
-[Draft 0.98](Volume-II.pdf) · [Chapter directory](README.md) · [Review 25](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/issues/25) · [First audit, with its original folios](../AUDIT.md)
+[Draft 0.99](Volume-II.pdf) · [Chapter directory](README.md) · [Review 25](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/issues/25) · [First audit, with its original folios](../AUDIT.md)
 
 This guide uses the new folios. For a stable reference across editions use the chapter number and the heading. In particular, the two chapters on addresses have different numbers. The opening chapters and interludes remain in the continuous volume. Each of Parts VII–X also has a reading copy.
+
+## What changed since 0.98
+
+The printed page numbers are unchanged. Every chapter now has named results. Start with the product formula in 4.2, the lower bound in 17.2 and the simultaneous height bound in 21.2. In Chapter 76 the drawers A, B and E retain all six units of the first envelope. Chapter 84 translates the addresses of W once, then uses settings 1 and 2 throughout.
+
+Read [Result 85.3](chapters/85-rate.md) on page 1548 beside the identity board. A spectral point counts every diagonal unit, even when the shuffles have only twenty-one orbits. Page 1549 shows where the extra entry appears after a row subtraction. The closing question on page 1682 sends the reader back to the bound.
 
 ## Proofs to recheck
 

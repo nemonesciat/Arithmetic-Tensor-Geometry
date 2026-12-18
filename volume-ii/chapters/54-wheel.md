@@ -54,11 +54,11 @@ In Volume I we watched waves cancel over a long interval. Here a complete turn f
 
 ## Collect a whole turn
 
-### Result 54.1    Derived here
-
 Let z be any eighth root. Write H for the sum of the eight powers beginning with one. Slide every term along by one place.
 
 > zH = z + z² + ... + z⁷ + 1 = H.
+
+### Result 54.1    Orthogonality over a complete turn
 
 If z differs from one, we may cancel z - 1 in (z - 1)H = 0. Thus H is zero. For z = 1 we get eight.
 

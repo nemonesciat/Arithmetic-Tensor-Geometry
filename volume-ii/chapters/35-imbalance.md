@@ -172,9 +172,9 @@ Each board weighs S/2 by balance in the third switch. Its two perpendicular rows
 
 ## A destination known at the start
 
-### Result 35.1    Derived here
-
 With the mixed coefficient gone, the discriminant is −4 det U det V. Each absolute determinant is S/4. Thus a balanced array satisfies |Δ| = S²/4.
+
+### Result 35.1    The minimum from the discriminant
 
 Every move in our procedure preserves Δ. It is a polynomial, so the balanced subsequence limit on page 757 has the same Δ as the original array. Its squared length B must satisfy
 

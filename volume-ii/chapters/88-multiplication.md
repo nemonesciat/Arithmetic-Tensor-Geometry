@@ -12,11 +12,11 @@ We were free to put a single tree on a diagonal on [page 1548 (Chapter 85)](85-r
 
 ## The best two hands can do
 
-### Result 88.1    Derived here
-
 Keep the letters a, b and c, d from Chapter 86. The original bill E is (a² + b²)(c² + d²). The three reported squares give E + 2abcd.
 
 Both (a − b)² and (a + b)² are nonnegative. Hence twice the magnitude of ab is at most a² + b². Apply the same argument to c and d.
+
+### Result 88.1    Sharp bounds for two hands
 
 > E/2 ≤ F ≤ 3E/2.
 

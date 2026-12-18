@@ -110,6 +110,8 @@ A repeated column choice contributes zero. Group the surviving choices according
 
 Each product picks one entry from each row and each selected column. Their signed sum is exactly the determinant of B in those columns. This supplies a second copy of M(I).
 
+### Result 9.1    Squared volume from maximal minors
+
 > det(BB^T) = sum of M(I)² over all I.
 
 This is the Gram case of the Cauchy-Binet formula. The list is primitive, so the cell volume equals E(V), the Euclidean height. Write E for this number.

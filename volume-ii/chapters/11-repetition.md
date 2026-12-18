@@ -100,6 +100,8 @@ Take a shortest array U on m slots and a shortest array V on n more. Their tenso
 
 ![Joining the addresses 10 and 011 gives the five positions of 10011.](figures/join11.svg)
 
+### Result 11.1    Submultiplicativity under grouping
+
 Each entry of U multiplies a whole copy of V. Summing squares gives ‖U ⊗ V‖ = ‖U‖ ‖V‖. We have found one nonzero candidate, so
 
 > a(m + n) ≤ a(m) a(n).

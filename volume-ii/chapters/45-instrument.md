@@ -42,8 +42,6 @@ Over the reals dividing an invariant by a positive integer preserves invariance 
 
 ## An instrument with no common factor
 
-### Result 45.1    Derived here
-
 Try a different test. Give it a single integer x and let it read
 
 > x² - x.
@@ -53,6 +51,8 @@ Its coefficients are 1 and -1. There is nothing to remove. Yet the answer is eve
 ![The test vanishes on both settings modulo two and misses one setting modulo three.](figures/field45.svg)
 
 There are two possible meanings of a zero polynomial in an experiment. Every coefficient may have vanished. Or the polynomial may give zero at every input we have available. On a small field those statements differ.
+
+### Result 45.1    A degree test for nonvanishing
 
 Here is a useful safeguard. A nonzero polynomial of degree less than p in one variable cannot vanish at all p residues. A polynomial of degree r over a field has at most r distinct roots unless it is zero. Each root lets us divide out a linear factor.
 

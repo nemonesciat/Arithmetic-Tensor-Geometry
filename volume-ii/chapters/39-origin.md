@@ -56,8 +56,6 @@ Even if a different lamp survives each time, S stays at least the smallest origi
 
 ## The nearest point supplies a direction
 
-### Result 39.1    Derived here
-
 Suppose O lies outside K. Choose a point p of K nearest to O. Such a point exists. Take averages whose distances approach the infimum. Their shares lie between zero and one. A convergent subsequence of these finite lists gives shares attaining the infimum.
 
 ![A segment from O hits the hull at p. A second segment joins p to a point v inside the hull. The line through p perpendicular to Op supports the hull.](figures/nearest39.svg)
@@ -65,6 +63,8 @@ Suppose O lies outside K. Choose a point p of K nearest to O. Such a point exist
 For any v in K, the point p + h(v − p) stays in K for 0 ≤ h ≤ 1. Its squared distance from O is
 
 > ‖p‖² + 2h p · (v − p) + h²‖v − p‖².
+
+### Result 39.1    Separation by the nearest point
 
 The right derivative at zero cannot be negative. Otherwise a short move toward v would bring us closer. Hence p · (v − p) is nonnegative, or
 

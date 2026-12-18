@@ -212,8 +212,6 @@ No independence was needed. But we want the average of m² itself. Taking a loga
 
 ## From a local test to a global minimum
 
-### Result 33.1    Derived here
-
 For any positive number z we have z ≥ 1 + log z. Indeed, the difference z − 1 − log z has derivative 1 − 1/z. It decreases up to one and increases afterward. Its minimum value is zero.
 
 ![The curve z minus one minus log z touches the horizontal axis at one. It is positive on both sides.](figures/gap33.svg)
@@ -224,7 +222,7 @@ Apply this inequality to z = m² at every address and take the weighted average.
 
 The three squeezes cannot reduce squared length. Neither can the entire triple of changes, since we accounted for its rotations on page 707.
 
-### The balance criterion
+### Result 33.1    Balance gives a global minimum
 
 A real two by two by two tensor has minimum Euclidean length in its orbit under independent determinant-one changes exactly when all three slice Gram matrices equal half the total squared length times the identity.
 

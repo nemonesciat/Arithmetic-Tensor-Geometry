@@ -92,13 +92,13 @@ Our visitors can do the original multiplication of Chapter 52 in two products at
 
 ## The derivative returns
 
-### Result 57.1    Derived here
-
 Write f(m) = 1 + m². Suppose f(m) is divisible by p^k. Replace m by m + jp^k. The new value is
 
 > f(m) + 2mjp^k + j²p^(2k).
 
 Divide by p^k and ask only for the next digit modulo p. The last term has disappeared. Write D for the old quotient f(m)/p^k.
+
+### Result 57.1    Lifting a simple root
 
 > D + 2mj = 0    modulo p.
 

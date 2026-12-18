@@ -210,9 +210,9 @@ The mark may change at every attempt. The floor c works for all of them. Thus so
 
 ## A pair of parallel lines
 
-### Result 40.1    Derived here
-
 Give the operator a budget s. Write M(s) for the smallest length achievable within that budget. The turns and the closed ball of squeeze lists form a compact set, so continuity gives a minimum.
+
+### Result 40.1    The distance gives the decay exponent
 
 If D is positive, choose winning axes and run their nearest-point direction. If D is zero, stay still. Together with the last page this gives
 

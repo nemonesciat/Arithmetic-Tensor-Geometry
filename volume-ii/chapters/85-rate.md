@@ -141,13 +141,21 @@ Shuffle the twenty visits. Use the same shuffle on both words. Agreement survive
 
 There are twenty-one piles of diagonal addresses under these shuffles. The largest has C(20,10) = 184756 entries. Yet every diagonal position supplies a separate perpendicular direction. The rank is still 1048576.
 
-More symmetry and more independent directions arrived together. A pile describes which entries look alike under our moves. A basis describes what we have to span. Why should the two counts agree?
+Can the twenty-one piles buy us a cheaper exchange? Each diagonal place is a unit in a direct sum. Every spectral point on [page 650 (Chapter 31)](31-measurements.md) must therefore read 1048576.
+
+### Result 85.3    An upper bound on the exchange rate
+
+Fix the field and the players. Suppose one linear map per player turns n grouped copies of a nonzero T into m grouped copies of S. A spectral point f multiplies on grouped products and cannot increase in the exchange. Thus f(S)^m ≤ f(T)^n. A nonzero entry of T gives a unit by restriction, so f(T) ≥ 1. For f(S) > 1 take logarithms.
+
+> m/n ≤ log f(T) / log f(S).
+
+One such reading can rule out a proposed rate. Agreement among the readings still leaves us the task of making the maps.
 
 ## Which entries are allowed to meet?
 
 Write the identity board of order four on a slip. The two middle diagonal positions carry the words 01 and 10. Subtract their readings. We get zero. Can the row observer do that without altering anything else?
 
-{pic('rows85change','Subtracting row two from row three also changes an off-diagonal entry.')}
+![Subtracting row two from row three puts a minus one in the third row, second column.](figures/rows85change.svg)
 
 Subtract the second row from the third. The new third row is (0,−1,1,0). Its one is still there. We have written a minus one into an empty place. The column observer can help, but multiplying by invertible matrices on either side will always leave four independent directions.
 

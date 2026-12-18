@@ -81,8 +81,6 @@ In particular a score of four, of either sign, would break the rule by itself. T
 
 ## How many odd lamps?
 
-### Result 51.1    Derived here
-
 An odd lamp contributes one modulo four to S. An even lamp contributes zero. Twenty-one leaves one. We have either one odd lamp or five.
 
 Look back at the middle coefficient B. Write the rows of U as (a, b), (c, d) and those of V as (e, f), (g, h).
@@ -90,6 +88,8 @@ Look back at the middle coefficient B. Write the rows of U as (a, b), (c, d) and
 > B = ah + de - bg - cf.
 
 ![Four pairs of opposite addresses, each contributing once to the middle coefficient.](figures/pairs51.svg)
+
+### Result 51.1    Parity of the mixed coefficient
 
 Every product joins opposite corners of the cube. Since Δ is odd, B is odd. At least one opposite pair must be odd at both ends. A solitary odd lamp will never do.
 

@@ -22,14 +22,14 @@ tables = {
     'trial1612': [['Total k', '0', '1', '2', '3', '4', '5'], ['Four choices', '1', '4', '10', '20', '35', '56'], ['Removed', '0', '0', '1', '4', '10', '20'], ['Left', '1', '4', '9', '16', '25', '36']],
     'trial1622': [['Ratio c', '1', '4', '9', '16'], ['Cosine', '1', '0.8', '0.6', '8/17'], ['Sine', '0', '0.6', '0.8', '15/17']],
     'trial1633': [['Fourth mean', 'Real part', 'Imaginary part', 'Squared radius'], ['148/5', '0.2', '0.8', '0.68'], ['164/5', '0.6', '0.8', '1']],
-    'trial1417': [['Drawers', 'Before, kept', 'After, kept'], ['A B E', '5 of 6', '2 of 4'], ['A B C', '2 of 6', '3 of 4'], ['A B C E', '6 of 6', '3 of 4']],
+    'trial1417': [['Drawers', 'Before, kept', 'After, kept'], ['A B E', '6 of 6', '2 of 4'], ['A B C', '2 of 6', '3 of 4'], ['A B C E', '6 of 6', '3 of 4']],
     'trial1439': [['Light letters', '0', '1', '2', '3', '4'], ['One word', '81', '27', '9', '3', '1'], ['Whole layer', '81', '108', '54', '12', '1']],
     'trial1450': [['Allowed units lost', '1', '4', '13', '40'], ['Words kept', '15', '14', '11', '8'], ['Address bits', '4', '4', '4', '3']],
     'trial1461': [['Visits', '1', '2', '5', '10'], ['Cosine', '0.800', '0.640', '0.328', '0.107'], ['Squared share', '0.640', '0.410', '0.107', '0.012']],
     'trial1472': [['Line', 'First square', 'Second square', 'Total'], ['Horizontal', '9', '0', '9'], ['Tilted', '3.24', '10.24', '13.48'], ['Vertical', '0', '16', '16']],
     'trial1483': [['Kept', 'Restored', 'Squared error'], ['Both', '(0,1)', '0'], ['First', '(3,0)', '10'], ['Second', '(−3,1)', '9'], ['Neither', '(0,0)', '1']],
     'trial1494': [['Input', 'Ticket and differences', 'After dropping differences'], ['1 1 1 1', '1 0 0 0', '1 1 1 1'], ['1 2 1 0', '1 1 0 −1', '1 1 1 1'], ['0 1 1 1', '0 1 1 1', '0 0 0 0']],
-    'trial1505': [['Lit positions', 'Individual losses', 'Joint loss'], ['100, 010, 001', 'One third each', '1'], ['111', 'One each', '1'], ['000, 111', 'One half each', 'One half']],
+    'trial1505': [['Lit positions', 'Individual losses', 'Joint loss'], ['211, 121, 112', 'One third each', '1'], ['222', 'One each', '1'], ['111, 222', 'One half each', 'One half']],
     'trial1518': [['Ticket changed', 'Seats affected', 'Squared error'], ['1', 'All seven', '7'], ['2', '2, 4, 5', '3'], ['5', '5', '1']],
 }
 sizes_edit={key:26*len(rows) for key,rows in tables.items()}

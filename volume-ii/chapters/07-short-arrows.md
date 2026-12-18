@@ -106,6 +106,8 @@ Write s in lowest terms. Its denominator must divide every minor, by the argumen
 
 This proves existence of a lattice basis. It proves the converse test as well. If a prime divides every minor, page 140 supplies an integer point having a coefficient 1/p on one of the old arrows. Uniqueness of the real coefficients rules out an integer expression in that pair.
 
+### Result 7.1    The primitive grid criterion
+
 An integer frame reaches the full lattice exactly when its minors are primitive.
 
 ## Height becomes area

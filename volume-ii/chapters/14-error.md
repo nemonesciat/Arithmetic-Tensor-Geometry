@@ -68,6 +68,8 @@ Thus g/D is already in lowest terms. It is the scale that projective height disc
 
 Fix a prime p. Every entry of B is an integer, so each p-adic reading is at most 1. Because B is primitive, some entry escapes division by p. That entry gives exactly 1.
 
+### Result 14.1    The common factor at each prime
+
 The escaping entry may change with the prime. The maximum cannot change. From page 300 we obtain
 
 > Mₚ(E) = |g/D|ₚ.
@@ -101,6 +103,8 @@ Suppose s entries of E are nonzero. This count is the size of its support. The p
 > ‖B‖² ≥ s.
 
 Combine this with the grid spacing on page 300.
+
+### Result 14.2    The cost of s nonzero errors
 
 > ‖E‖ ≥ (g/D) √s.
 

@@ -56,11 +56,11 @@ Here are two pictures of the same board. We have kept only a length from each. C
 
 ## Four letters for the two pictures
 
-### Result 50.1    Derived here
-
 Suppose we have found
 
 > x² + y² = r,      u² + v² = 4N + r.
+
+### Result 50.1    Two sums of squares with a fixed gap
 
 Try x = a - d and u = a + d. For the other pair try y = b + c and v = b - c. Undo the two mixers.
 

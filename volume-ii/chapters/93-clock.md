@@ -24,9 +24,9 @@ Pay for the pairs in order of their distance h = k − j. A pair ten places apar
 
 ## A bill for each distance
 
-### Result 93.1    Derived here
-
 At distance h the sum of products of magnitudes is at most S. Indeed, twice each product is at most the sum of its two squares. A score occurs at most twice for one distance, once at each end.
+
+### Result 93.1    The cost of a finite listening time
 
 Let H_j be the sum of reciprocals through j, with H₀ = 0. Write V for the observed mean of |B|² from zero to T. Adding the allowances gives
 

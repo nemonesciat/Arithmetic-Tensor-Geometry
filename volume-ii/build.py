@@ -611,7 +611,7 @@ part_rows={list(titles)[i-1]:(tag,name) for i,tag,name in zip(part_ids,roman_ids
 def contents_leaf(n):
     return 2 if n<list(part_rows)[3] else 3 if n<list(part_rows)[7] else 4
 start(1,ink);c.addOutlineEntry('Volume II    /    The Arithmetic of Tensors','p1')
-txt(46,43,'VOLUME II      /      INDEPENDENT STUDY EDITION      /      DRAFT   0.98','H',11,mint)
+txt(46,43,'VOLUME II      /      INDEPENDENT STUDY EDITION      /      DRAFT   0.99','H',11,mint)
 txt(43,103,'What Survives','B',43,cream)
 txt(43,155,'Transformation?','B',43,cream)
 txt(46,191,'The Arithmetic of Tensors','H',18,gold)

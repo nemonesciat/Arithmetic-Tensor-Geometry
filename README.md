@@ -11,7 +11,7 @@ That question follows us from right triangles to tensors, prime numbers and the 
 | Volume | Reader draft | Find a chapter |
 | --- | --- | --- |
 | **[I · First Course](First-Course.pdf)** | 0.55a | [Chapters 1–44 and workshops](#volume-i--nine-parts-nine-skills) |
-| **[II · The Arithmetic of Tensors](volume-ii/Volume-II.pdf)** | 0.98 | [Chapters 1–97 and workshops](volume-ii/README.md) |
+| **[II · The Arithmetic of Tensors](volume-ii/Volume-II.pdf)** | 0.99 | [Chapters 1–97 and workshops](volume-ii/README.md) |
 
 **Start with Volume I** if you know basic algebra, negative numbers and the Pythagorean theorem. We develop the linear algebra as we go. A pencil and graph paper will help.
 

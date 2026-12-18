@@ -12,11 +12,11 @@ For n at most N we get the full divisor count. Beyond N the loss depends on wher
 
 ## Count the first points
 
-### Result 91.1    Derived here
-
 Write E_N for the energy of the shelf. Return to the rays in the square on [page 1599 (Chapter 90)](90-energy.md). A first point (u,v) has relatively prime positive coordinates. Put m = max(u,v). The number of points on this ray is the integer part of N/m. Write this as floor(N/m).
 
 At m = 1 only (1,1) occurs. For m greater than one, let φ(m) count the integers from 1 through m relatively prime to m. Put m on the right edge or on the top edge. The two lists have no common corner since (m,m) has a common factor.
+
+### Result 91.1    Counting primitive pairs
 
 > E_N = N² + 2 sum for m = 2 to N of φ(m) floor(N/m)².
 
@@ -46,11 +46,11 @@ For even L remove the entire square through L/2, even its nonprimitive points. A
 
 ## The same payment at every scale
 
-### Result 91.2    Derived here
-
 Use L = 2, 4, 8 and so on up to N. The square borders we just counted are disjoint. Each first point in one border supplies at least floor(N/L) points of the large square.
 
 ![Successive square borders. Each doubling gives a fresh collection of directions.](figures/borders91.svg)
+
+### Result 91.2    Energy on successive scales
 
 For x at least one, floor(x) is at least x/2. Each border therefore contributes at least
 

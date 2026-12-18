@@ -100,11 +100,11 @@ We have drawn another convex hull. Its points are physical sites in the plane. T
 
 ## The result we borrow
 
-### Result 46.1    Quoted
-
 For three sites we paid for one exact network by adding cut inequalities. To compare arbitrary sums we need a stronger result. We state the part of the planar spectral theorem we use, in the convention of reference 3.
 
 For nonempty finite sets S of sites in the plane there are compatible measurements H of complex tensors. Every shared label has the weight on page 973. Adding or removing trivial one-dimensional sites leaves H unchanged.
+
+### Result 46.1    Height from a spectral point
 
 When Δ(S) is positive write
 

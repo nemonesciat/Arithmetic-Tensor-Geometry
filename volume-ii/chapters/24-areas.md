@@ -94,8 +94,6 @@ Every surviving parallelogram lies in that same plane. Its six shadows can chang
 
 ## Count the pairs that survive
 
-### Result 24.1    Derived here
-
 A linear map of rank r has r independent output directions. Choose input vectors giving these outputs, then complete the input basis with a basis of the kernel. Start the output basis with those r images.
 
 In these coordinates the first r directions pass through unchanged and all others vanish. A square survives exactly when both its directions pass through.
@@ -103,6 +101,8 @@ In these coordinates the first r directions pass through unchanged and all other
 ![Four possible directions give six pairs. The survivors form smaller triangles.](figures/count24.svg)
 
 Why are we free to change bases in a question about minors? By page 483 the area board of an invertible change has an inverse. Just use the area board of the reverse change. Multiplying on either side by an invertible board preserves rank.
+
+### Result 24.1    Rank of the second compound
 
 There are r choices for the first surviving direction and r − 1 for the second. Each unordered pair has been counted twice. Thus
 

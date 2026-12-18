@@ -72,9 +72,9 @@ Notice when we made the promise. We could choose the rooms before anyone supplie
 
 ## What did the operators buy?
 
-### Result 53.1    Worked example
-
 At seventeen a square root of minus one is four. At ninety-seven take twenty-two. Its square is 484, one short of five times ninety-seven.
+
+### Result 53.1    Two products after a change of coordinates
 
 Let m be the root in either room. We need the two products
 

@@ -106,8 +106,6 @@ We have made one particular turn with our apparatus. Repeating a quarter turn wo
 
 ## A denominator that will not go away
 
-### Result 48.1    Derived here
-
 Write c(j) for twice the cosine after j turns. The addition formulas give
 
 > c(j + 1) = c(1)c(j) - c(j - 1).
@@ -117,6 +115,8 @@ Here c(0) = 2 and c(1) = -3/2. Multiply c(j) by two to the power j and call the 
 > a(j + 1) = -3a(j) - 4a(j - 1).
 
 ![The first six numerators and the unreduced powers of two underneath them.](figures/odd48.svg)
+
+### Result 48.1    The denominator of a rational cosine
 
 Starting with 2 and -3, every numerator after the first is odd. The first term on the right preserves oddness and the second cannot change it. So every positive step leaves a power of two downstairs.
 

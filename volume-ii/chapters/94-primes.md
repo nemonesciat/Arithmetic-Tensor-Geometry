@@ -22,9 +22,9 @@ For finite strips the squared lengths multiply by ordinary distributivity. Let t
 
 ## How much did the box miss?
 
-### Result 94.1    Derived here
-
 Take the first r primes and allow exponents through J in each. Every positive integer through L lies in the box as soon as it contains all primes through L and 2^(J+1) exceeds L. A higher exponent of any prime would already exceed L.
+
+### Result 94.1    The tail beyond a finite box
 
 For σ greater than one half, the omitted squared length is then at most
 

@@ -100,6 +100,8 @@ The product ub is the matrix whose jth column is b(j) times u. Give it a dial s 
 
 The determinant is linear in each column separately. Expand by choosing the old or the new part in each column. Taking two new parts produces two multiples of u in the same determinant. That term vanishes.
 
+### Result 23.1    A rank-one change gives an affine law
+
 The all-old choice gives det A. Every surviving change uses s exactly once. We have proved
 
 > det(A + s ub) = det A + sD,

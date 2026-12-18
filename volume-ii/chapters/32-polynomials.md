@@ -212,8 +212,6 @@ In these new coordinates we have Δ = −4 det U det V. Now the area bound from 
 
 ## The least possible length of D
 
-### Result 32.1    Derived here
-
 For any board U with columns of lengths r and s, its absolute determinant is at most rs. Since (r − s)² is nonnegative, twice this area is at most r² + s². That sum is the squared Frobenius length of U.
 
 Write m and n for the squared lengths of the two boards after the rotation on page 688. The two area bounds give
@@ -225,6 +223,8 @@ Write m and n for the squared lengths of the two boards after the rotation on pa
 Apply the same inequality once more. The product mn is at most (m + n)²/4. Since m + n is the original squared length, we have proved
 
 > 4|Δ(T)| ≤ ‖T‖^4.
+
+### Result 32.1    The minimum length of D
 
 Every transformed D has discriminant one. Its squared length is therefore at least two. D itself has two unit entries, so its length √2 is already the minimum.
 

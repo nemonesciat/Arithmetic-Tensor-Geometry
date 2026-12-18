@@ -48,6 +48,8 @@ There are three choices per round for a nonzero device score. This gives 3^n wor
 
 In each three-round board the row gives the second letter and the column gives the third, in order A, B, X. Check by a second count. One fault has three possible positions, with two choices at each remaining position. That gives 12. Two faults leave one good position with two choices, giving 6. Three faults give just XXX.
 
+### Result 16.1    The cost of the missing words
+
 The sum 12 + 6 + 1 is 19, exactly 27 - 8. Returning to Euclidean length, write c(n) for the least ordinary cost of the n-round discrepancy at modulus 4. We have proved
 
 > c(n) = √(3^n - 2^n).

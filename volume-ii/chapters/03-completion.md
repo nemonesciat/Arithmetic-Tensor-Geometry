@@ -128,6 +128,8 @@ Take a Cauchy sequence of paths. Focus on the column modulo 8. Eventually all pa
 
 Take any two consecutive columns. Go far enough down the sequence that both have settled. The two recorded entries occur together in that row. They must be compatible because the row is a path.
 
+### Result 3.1    Completeness of the p-adic integers
+
 We have constructed a single path x. For any k, once column k settles, every later row agrees with x through that column. Its distance to x is at most 1/2^k. The rows converge to x.
 
 A space in which every Cauchy sequence converges to a point of the space is called complete. We have proved that Z₂ is complete.

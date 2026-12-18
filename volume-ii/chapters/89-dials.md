@@ -56,9 +56,9 @@ Even the bottom row changed a sign. The squared bill cannot tell us that. If we 
 
 ## An audit in three rows
 
-### Result 89.1    Worked example
-
 The original six squares total eight. Before filing the ordered pairs we therefore had 64. Count the squares in each row after filing.
+
+### Result 89.1    The three contributions to the energy
 
 > 70 + 40 + 6 = 116.
 

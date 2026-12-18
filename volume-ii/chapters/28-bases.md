@@ -216,11 +216,11 @@ Induction proves that every successful finite lift above our fixed starting reci
 
 ## Count the branches
 
-### Result 28.1    Derived here
-
 Above a correct node we now have at least one child. The difference from that child can be any of the 23 independent bits on page 575. Conversely, each choice gives a child and different choices give different coefficient lists.
 
 ![At each new binary digit the number of labeled recipes grows by a factor of two to the twenty-third power.](figures/levels28.svg)
+
+### Result 28.1    The number of lifts above a solution
 
 There is one prescribed starting recipe modulo 2. To reach modulus 2^k, where k is positive, take k − 1 steps. The number of labeled coefficient arrays is
 

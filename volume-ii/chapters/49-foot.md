@@ -138,9 +138,9 @@ Its component along u is cos t. We must divide v by cos t.
 
 ## Two pins give a narrow interval
 
-### Result 49.1    Derived here
-
 The visitor's rule gives N(u) ≤ N(v)/cos t. Interchange the two arrows. The visitor must accept the other pin too.
+
+### Result 49.1    Two nearby directions bound the ratio
 
 > cos t ≤ N(v)/N(u) ≤ 1/cos t.
 

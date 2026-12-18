@@ -202,8 +202,6 @@ We used the fact that all four copies contain the same tensor. For four differen
 
 ## Where the twelve comes from
 
-### Result 38.1    Derived here
-
 Count J again. Only choices using all four rows and all four columns survive. Hold the rows in the usual order. Each ordering of the columns gives four entries, one per row and one per column. The product of the tests is the sign of that column ordering.
 
 Summing over columns gives the determinant D of the flattened board. If we first exchange two rows, the determinant from the column sum reverses sign. The row test supplies a second reversal. We still get D.
@@ -217,6 +215,8 @@ Summing over columns gives the determinant D of the flattened board. If we first
 | All 24 orders | 24 each | 24D |
 
 All 24 row orders contribute equally. Thus J = 24D. Compare with page 818 and divide by two.
+
+### Result 38.1    The difference of two contractions
 
 > W(ABAB) − W(ABBA) = 12D.
 

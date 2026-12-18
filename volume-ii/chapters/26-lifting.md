@@ -164,13 +164,13 @@ Their sum is 33 and their product is 242. Subtract 8 and 17 respectively. The er
 
 ## The Jacobian chooses the digits
 
-### Result 26.1    Derived here
-
 Write the errors as F₁ = x + y − 8 and F₂ = xy − 17. For each error, vary one input at a time. Place the resulting partial derivatives in a row.
 
 ![Rows name the two errors. Columns name the inputs. The evaluated Jacobian sends the correction digits to the required changes.](figures/jac26.svg)
 
 This matrix is the Jacobian J. For a list F of integer polynomials and an old solution a, put q = F(a)/m entry by entry. Write t for the column of new digits.
+
+### Result 26.1    The linear equation for the next digit
 
 > J(a)t ≡ −q   (mod p).
 

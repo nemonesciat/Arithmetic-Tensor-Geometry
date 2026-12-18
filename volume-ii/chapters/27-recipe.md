@@ -228,13 +228,13 @@ This test applies at every binary step whose seven products have the same starti
 
 ## Why the rank is 61
 
-### Result 27.1    Derived here
-
 There are 62 usable addresses. Prescribe any bits at the 61 addresses away from home. The bit at home is then forced by even parity.
 
 ![Each nonhome address has a separate pair with home. Its own coordinate distinguishes it from every other pair.](figures/basis27.svg)
 
 Our count depends on every entry in the nine rounds. The program check.py verifies the 61 moves, round by round, starting at aeR. That gives 62 addresses including home.
+
+### Result 27.1    The rank of the first variation
 
 The 61 home pairs are independent. To see this, look at a nonhome address. Exactly one pair contains it. If a sum of pairs vanishes, the coefficient of that particular pair must vanish too. Repeat for all 61.
 

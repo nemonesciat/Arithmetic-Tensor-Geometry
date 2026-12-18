@@ -62,11 +62,11 @@ We have encountered the product rule for differentiation by asking a pair of mul
 
 ## A lamp for a slope
 
-### Result 56.1    Derived here
-
 Represent a linear expression by its value and slope at zero. Thus x + yz comes to the desk as (x, y). On multiplying two expressions keep the constant and linear terms. Put the quadratic term aside.
 
 ![The multiplication table for a unit and a marker whose square is zero.](figures/dual56.svg)
+
+### Result 56.1    Multiplication at a double root
 
 Write the marker as e. The rule is e² = 0, although e itself is a nonzero second coordinate. These pairs are called dual numbers. The product is
 

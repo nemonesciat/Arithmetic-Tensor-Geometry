@@ -28,9 +28,9 @@ A customer choosing two independent orders uniformly finds an agreement with pro
 
 ## The room a product needs
 
-### Result 90.1    Derived here
-
 Let N count the choices in A and let M count the distinct products. Spread the N² orders among the M occupied drawers. If each drawer carried the mean, its reading would be N²/M.
+
+### Result 90.1    A lower bound for the product set
 
 By the calculation on [page 1567 (Chapter 87)](87-interference.md),
 

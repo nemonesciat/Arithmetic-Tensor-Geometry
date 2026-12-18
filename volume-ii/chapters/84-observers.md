@@ -2,7 +2,7 @@
 
 ## A cube with three owners
 
-Light 211, 121 and 112 with a one apiece. The three neighbors of the first corner give us W again. Hand one binary switch to each observer. A visitor asks how much space to leave at each desk when the cube is repeated.
+Call the two settings 1 and 2. The addresses 100, 010 and 001 of Chapter 31 now read 211, 121 and 112. Light each with a one. The three neighbors of the first corner give us W again. Hand one binary switch to each observer. A visitor asks how much space to leave at each desk when the cube is repeated.
 
 ![At each desk the first setting accounts for two lamps and the second accounts for one. No lamp has two second settings.](figures/three84.svg)
 
@@ -84,17 +84,17 @@ In particular we have calculated neither the least number of pure three-way prod
 
 ## Three hands and one missing lamp
 
-Keep digit zero at every desk. Light only 100, 010 and 001 with unit scores. Each desk, acting alone, would lose one lamp. Acting together they lose all three.
+Keep setting 1 at every desk. Light only 211, 121 and 112 with unit scores. Each desk, acting alone, would lose one lamp. Acting together they lose all three.
 
-Move all the light to 111. Each desk can now claim responsibility for the entire loss. Did we lose three times what we had?
+Move all the light to 222. Each desk can now claim responsibility for the entire loss. Did we lose three times what we had?
 
 ![The union of discarded positions can attain either end of the shared allowance.](figures/trial1505.svg)
 
 | Lit positions | Individual losses | Joint loss |
 | --- | --- | --- |
-| 100, 010, 001 | One third each | 1 |
-| 111 | One each | 1 |
-| 000, 111 | One half each | One half |
+| 211, 121, 112 | One third each | 1 |
+| 222 | One each | 1 |
+| 111, 222 | One half each | One half |
 
 On the last board the individual fractions total three halves. The single rejected address has appeared on three lists. Circle the address the first time it is rejected and cross out its later appearances. Only half the squared length was lost.
 

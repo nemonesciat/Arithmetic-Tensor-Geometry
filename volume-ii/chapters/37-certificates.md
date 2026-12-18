@@ -56,13 +56,13 @@ To finish the argument we need an upper estimate for the size of F on a short ar
 
 ## How the degree sets the exponent
 
-### Result 37.1    Derived here
-
 Suppose every term of F contains d factors of the entries, counting repetitions. Such a polynomial is homogeneous of degree d. Assume d is positive. Suppose also that for every real array X we have
 
 > |F(X)| ≤ C ‖X‖^d
 
 with a fixed positive C. Substitute X = gT. Divide by C, take the positive dth root and square. Every reading obeys the same bound, so its infimum does too.
+
+### Result 37.1    A capacity bound from the degree
 
 > cap(T) ≥ (|F(T)| / C)^(2/d).
 

@@ -130,11 +130,11 @@ For a positive volume, equality throughout requires three perpendicular boards o
 
 ## A number that forbids collapse
 
-### Result 36.1    Derived here
-
 Regard N as a two by two board again. Its squared length is at least twice its absolute determinant, by the area bound on [page 689 (Chapter 32)](32-polynomials.md). Combine this fact with the volume estimate.
 
 ![The chain of inequalities runs from twice the absolute determinant through the squared length of N to the cube of the average board weight.](figures/floor36.svg)
+
+### Result 36.1    The degree-six obstruction to collapse
 
 The left end is unchanged by every allowed move. At the right end we can put the squared length of any transformed array. Taking cube roots gives
 

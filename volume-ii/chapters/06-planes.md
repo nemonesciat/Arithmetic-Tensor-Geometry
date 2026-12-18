@@ -88,7 +88,7 @@ Suppose we have (0,2,3). A floor area of zero means the floor shadow has collaps
 
 Take U = (2,3,0) and V = (0,0,1). These give exactly the three measurements. The plane consists of the points (2t,3t,s), so its equation is 3x − 2y = 0.
 
-### One formula for every view
+### Result 6.1    The plane equation from signed minors
 
 Stack the row (x,y,z) below U and V. A point lies in their plane exactly when the three rows are dependent, so the three-by-three determinant must vanish. Expanding along its last row gives
 

@@ -52,11 +52,11 @@ We have chosen a particular opponent, the direct sum of products. A faster integ
 
 ## Count one room
 
-### Result 55.1    Worked example
-
 Write n = 2^k. Each of k levels contains n/2 meetings. Each meeting spends one multiplication and two additions or subtractions. Even multiplication by one pays.
 
 We run two forward transforms and one backward transform.
+
+### Result 55.1    Counting operations by level
 
 > Meeting charges = 9nk/2.
 

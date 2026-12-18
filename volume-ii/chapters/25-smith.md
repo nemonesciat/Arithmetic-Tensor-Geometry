@@ -116,15 +116,13 @@ That last inspection is what turns diagonalization into a divisibility theorem.
 
 ## Smith normal form
 
-### Result 25.1    Derived here
-
 Leave the finished row and column alone. Repeat the entire procedure inside the remaining rectangle. Every entry starts as a multiple of d, and the allowed moves preserve that fact. The next positive pivot must therefore be a multiple of d.
 
 ![Each completed pivot divides the entries in the remaining rectangle. A zero column is allowed at the end.](figures/chain25.svg)
 
 Continue until the remaining rectangle is zero or one of its dimensions runs out. A zero board needs no moves at all.
 
-### The existence theorem
+### Result 25.1    The Smith divisibility chain
 
 For every m-by-n integer matrix A there are unimodular integer matrices U and V of sizes m and n such that
 

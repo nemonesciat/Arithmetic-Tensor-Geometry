@@ -112,7 +112,7 @@ Now multiply these equalities over all places. We use the capital Greek letter Î
 
 The first parenthesis equals 1 by the product formula on page 76. The product of the maxima therefore depends only on the direction.
 
-### The second definition
+### Result 5.1    Height is independent of scale
 
 Choose a primitive integer representative. Its prime maxima are all 1 by page 88. Its ordinary maximum is the height from the square. We have proved
 

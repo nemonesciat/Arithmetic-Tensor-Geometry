@@ -92,6 +92,8 @@ The polynomial D(z) = det(B - zA) is quadratic. To get the coefficient of z^2 we
 
 We have two distinct roots and the leading coefficient. They determine the entire quadratic.
 
+### Result 20.1    The multipliers as roots of a pencil
+
 > D(z) = det A times (z - r)(z - s).
 
 The two multipliers were hidden inside a proposed construction. We have recovered them, up to their order, from its eight final readings.
@@ -171,6 +173,8 @@ Our first inspection of a single dark lamp was enough. The determinant explains 
 For the three single lamps, require k correct digits at a prime p. Allow any two pure rational products. Let h be half of k rounded up.
 
 ![The minimum cost for odd primes and for two, with the exception at one binary digit.](figures/optimum20.svg)
+
+### Result 20.2    The least clearing cost at one prime
 
 At odd primes the minimum is h. At 2 it is h + 1 for k at least 2, and 1 for k = 1.
 

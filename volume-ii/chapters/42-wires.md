@@ -202,11 +202,11 @@ Repeat one row at a time. At the bottom we have only numbers multiplying complet
 
 ## Can one drawing do the job?
 
-### Result 42.1    Derived here
-
 Put T back into every place and divide by d factorial. We have expressed F as a sum of multiples of closed drawings on d copies. No row needs a crossing.
 
 Now take a real tensor with binary switches and positive capacity. Chapter 41 supplies a homogeneous invariant F of positive degree with F(T) different from zero. In the sum we just made, at least one drawing must have a nonzero reading on T.
+
+### Result 42.1    Detecting positive capacity by contraction
 
 Conversely, every such drawing is itself a positive degree invariant. We have proved
 

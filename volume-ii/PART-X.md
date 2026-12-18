@@ -1,6 +1,6 @@
 # Part X · The arithmetic of interference
 
-[Read Part X](Part-X.pdf) · [Volume II](Volume-II.pdf) · Reader draft 0.98 · Chapters 86–97 · pp. 1555–1682
+[Read Part X](Part-X.pdf) · [Volume II](Volume-II.pdf) · Reader draft 0.99 · Chapters 86–97 · pp. 1555–1682
 
 Place four slips marked 00, 01, 10 and 11 on a desk. When the slips are filed under the sum of their digits, two different journeys end at the same address. Whether they reinforce or cancel depends on the readings. The last workshop uses that meeting to measure the diagonal of a hidden frame.
 

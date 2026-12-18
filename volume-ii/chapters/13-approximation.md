@@ -92,6 +92,8 @@ Think of P(t) as a moving point in the space of eight readings. It stays among t
 
 The chord from P(0) to P(t), divided by t, gives Q(t). In the drawing its two coordinates are (1,t). As t shrinks to zero the direction settles to (1,0).
 
+### Result 13.1    A two-point limit for the tangent
+
 The drawing shows only two coordinates. Page 276 controls all eight. By the definition of a derivative we have proved
 
 > P'(0) = W.

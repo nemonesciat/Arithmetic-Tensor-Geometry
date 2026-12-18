@@ -12,11 +12,11 @@ One precaution will save us trouble. We shall count all positions assigned to a 
 
 ## A subtraction we can measure
 
-### Result 87.1    Derived here
-
 Call the readings in one drawer x₁ through x_m. Let s be their sum and let u = s/m. Replace every reading by u. The sum survives. How much has the squared length fallen?
 
 Write x_j = u + (x_j − u). The last quantities add to zero, so all the mixed terms disappear when we square and add.
+
+### Result 87.1    Loss as a sum of squared differences
 
 > sum x_j² = s²/m + sum (x_j − u)².
 

@@ -216,8 +216,6 @@ So F survives every complex move. Since F is constant along the real sequence te
 
 ## Where the integers enter
 
-### Result 41.1    Derived here
-
 Separate F into pieces by degree. Apply invariance to tX and compare coefficients of t. Each piece is invariant on its own. The constant is zero and some positive degree piece is nonzero at T.
 
 Fix that degree. Leave a blank for the coefficient of each possible monomial. Require that adding u times one row to another leave the polynomial unchanged. Compare coefficients of all powers of u and all products of scores, just as on page 872.
@@ -225,6 +223,8 @@ Fix that degree. Leave a blank for the coefficient of each possible monomial. Re
 These are homogeneous linear equations in the blanks. Their entries are integers from expanding powers. Include every ordered pair in every slot. Row additions generate the determinant-one groups by elimination.
 
 Row reduction gives a rational basis of solutions, also a basis over the complex numbers. If every basis polynomial vanished at T, so would the piece we just found. Choose one that survives and clear denominators.
+
+### Result 41.1    An integral lower bound for capacity
 
 For integral T its absolute reading is at least one. If C is the sum of absolute coefficients and d the degree, Chapter 37 now gives
 

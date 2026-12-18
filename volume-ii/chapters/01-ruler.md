@@ -150,7 +150,7 @@ An odd number plus an even number is odd. The button locks after two presses. Th
 
 ![Two pairs are compared. Unequal readings force the larger output while equal readings can shrink.](figures/sums.svg)
 
-### An argument using only the ruler
+### Result 1.1    Dominance of the larger distance
 
 Suppose R(a) > R(b). We already know R(a + b) ≤ R(a). If the sum were strictly smaller, write a = (a + b) − b. Both terms on the right would have readings smaller than R(a). Page 10 would make their sum smaller too, a contradiction.
 

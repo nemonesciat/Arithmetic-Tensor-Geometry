@@ -64,6 +64,8 @@ A swap in either block reverses the sign. Two swaps restore it. The four choices
 
 Factor the expression.
 
+### Result 22.1    The determinant of left multiplication
+
 > det L = (ad - bc)^2 = (det X)^2.
 
 The exponent counts how many times the same map acts on independent columns. No lengths have been squared in the calculation.

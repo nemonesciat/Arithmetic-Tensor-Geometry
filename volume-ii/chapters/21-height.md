@@ -38,7 +38,7 @@ For any nonzero rational table X, let M at a place mean the largest absolute val
 
 Only finitely many factors differ from 1. Clear denominators and remove any common integer factor. In the resulting primitive list every prime sees a maximum of 1.
 
-### Why we could change the list
+### Result 21.1    Projective height and the missing scale
 
 Multiplying the entire table by a nonzero rational number multiplies every local maximum by the absolute value of that number there. The product formula makes the extra factors cancel.
 
@@ -175,6 +175,8 @@ Apply the argument again, then repeat it for the third switch. We may use a diff
 All off weights are nonzero by the argument on page 429 applied in each direction. Divide each list by its off weight. This changes each whole product by a scalar, leaving its height unchanged.
 
 Reading down the columns now gives H(X) and H(Y) by page 426. Reading across gives three copies of the bound on page 432. Both readings multiply the very same six numbers.
+
+### Result 21.2    The two inspectors and the product of heights
 
 > H(X) H(Y) is at least (N/(4E))^3.
 

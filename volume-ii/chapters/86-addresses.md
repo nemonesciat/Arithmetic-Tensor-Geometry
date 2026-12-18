@@ -62,11 +62,11 @@ With u = v the discarded reading is zero. With u = −v the discarded reading is
 
 ## Can the product tell us the factors?
 
-### Result 86.1    Derived here
-
 Turn the four slips over again. Mark the first list of choices (a,b) and the second (c,d). We know the three readings ac, ad + bc, bd.
 
 We have one extra piece of information. The product of the two hidden readings is (ad)(bc) = (ac)(bd). We know it already.
+
+### Result 86.1    The discriminant of two linear factors
 
 > (ad + bc)² − 4(ac)(bd) = (ad − bc)².
 

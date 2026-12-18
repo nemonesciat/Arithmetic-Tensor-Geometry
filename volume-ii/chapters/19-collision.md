@@ -36,6 +36,8 @@ It was safe to divide by the square of the baseline. It would have been dangerou
 
 We can learn more than the last reading. Decide that the second and third lists will each begin with 1. The entire baseline of 2 must then sit in the first list.
 
+### Result 19.1    Recovery from the corner readings
+
 The first switch alone reads 4. For the other two, solve 2 times a number equals 6 or 8 modulo 9. The three reconstructed lists modulo 9 are
 
 > (2, 4)     (1, 3)     (1, 4).

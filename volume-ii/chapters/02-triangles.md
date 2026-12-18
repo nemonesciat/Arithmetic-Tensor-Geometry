@@ -114,6 +114,8 @@ That drawing makes a promise our new distances cannot keep.
 
 ![Euclidean disks overlap in a lens. Ultrametric balls sharing a point have nested membership. Outlines on the right record inclusion only.](figures/nest2.svg)
 
+### Result 2.1    Intersecting balls are nested
+
 Take two closed balls of radii r ≤ s. Suppose both contain z. By page 31 we may use z as the center of either ball. Every point within r of z is within s of z. The smaller ball is contained in the larger.
 
 If r = s, one shared point forces equality. The argument also works for two open balls.

@@ -130,8 +130,6 @@ The square measures the disagreement between the two slice lengths. Equal length
 
 ## A fixed fraction disappears
 
-### Result 34.1    Derived here
-
 At the first move the pair weighs twice as much as the solitary lamp. At the second it weighs three times as much. From then on the solitary number is the oldest of three consecutive Fibonacci numbers. Each of its companions is at least as large.
 
 Thus the ratio r of pair to solitary weight is always at least two. The common divisor cancels. The fraction of S left after a move is
@@ -141,6 +139,8 @@ Thus the ratio r of pair to solitary weight is always at least two. The common d
 To check the inequality, square both positive sides and clear the denominators. What remains is (2r − 1)(r − 2) ≥ 0.
 
 ![The first thirteen squared lengths, starting at step zero, drawn on one scale.](figures/bound34.svg)
+
+### Result 34.1    Geometric decay under repeated moves
 
 The bound is strictly below one. Every two moves leave at most 8/9 of the preceding squared length. After 2m moves we have S at most 3 times the mth power of 8/9. This tends to zero. The intervening values lie between their neighbors.
 

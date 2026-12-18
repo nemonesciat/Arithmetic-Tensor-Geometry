@@ -134,8 +134,6 @@ This uses four pure terms to recover an answer that takes three directly. The ca
 
 ## A single dial for many copies
 
-### Result 30.1    Derived here
-
 Use the grouped product from Chapter 13. In W * W the first player receives both first switches, the second both second switches and the third both third switches. Write W^(*n) for n copies grouped this way.
 
 ![Two triples regroup into three pairs. Each player keeps the same color from one round to the next.](figures/group30.svg)
@@ -145,6 +143,8 @@ Use H(u) in every copy with the very same u. On expanding, each copy contributes
 Thus each entry is a polynomial of degree at most n. Its constant coefficient comes from choosing W in every copy. The whole constant array is W^(*n).
 
 By [page 288 (Chapter 13)](13-approximation.md), n + 1 distinct samples recover this coefficient. Choose the squares of 1 through n + 1. Each sample uses at most 2^n pure terms. A scalar interpolation weight can go into the first list of each term.
+
+### Result 30.1    An interpolation bound for powers of W
 
 > rank(W^(*n)) ≤ (n + 1) 2^n.
 

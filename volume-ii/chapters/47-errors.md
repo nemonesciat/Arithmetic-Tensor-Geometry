@@ -62,8 +62,6 @@ At ten copies we get 1/32. Suppose instead we allow sixteen such mistakes at dis
 
 ## The estimate from the manuscript
 
-### Result 47.1    Quoted
-
 Fix a finite set S of at least two distinct planar sites. Put R equal to its diameter and Δ equal to half the perimeter of its hull, with the segment convention on [page 973 (Chapter 46)](46-travel.md). Take a product Y of shared labels in the standard bases. Let D count every entry of Y, zeros included.
 
 Use the supremum P of the complex measurements on [page 974 (Chapter 46)](46-travel.md). [Page 982 (Chapter 46)](46-travel.md) compares them with Chapter 31. For a split as on pages 984-985 put
@@ -71,6 +69,8 @@ Use the supremum P of the complex measurements on [page 974 (Chapter 46)](46-tra
 > r = ‖L‖ / ‖Y‖,       α = log(1 + 3r),
 
 > t = α + β,       β = b / (b + q).
+
+### Result 47.1    The perturbation estimate
 
 When t is strictly less than one, the planar two-error theorem of reference 3 gives
 

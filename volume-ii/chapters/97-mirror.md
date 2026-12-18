@@ -34,7 +34,7 @@ There on the right lies the very diagonal we covered. Its squared length is (V â
 
 ## Find the square
 
-### Result 97.1    Derived here
+### Result 97.1    A conservation law for the two diagonals
 
 The other diagonal joins 1 to q. The parallelogram identity gives the sum of the two diagonal squares as four. Hence
 
@@ -181,6 +181,6 @@ If the bargain fails, would a thousand copies help? If it succeeds, can the seco
 
 The four-lamp reconstruction is a project argument, unrefereed.
 
-The hinge opens Volume I. Its reciprocal calculation closes the workshop in Chapter 45 of that volume. The four lamp experiment uses the finite fourth mean on [page 1621 (Chapter 92)](92-fourth.md). The last problem returns to the separate hands of Chapters 30 and 85.
+The hinge opens Volume I. Its reciprocal calculation closes the workshop in Chapter 45 of that volume. The four lamp experiment uses the finite fourth mean on [page 1621 (Chapter 92)](92-fourth.md). Test the proposed bargain against Result 85.3 on [page 1548 (Chapter 85)](85-rate.md). Which reading gives the tightest limit?
 
 Leave the frame with the two visitors. They will need to decide what one copy is worth.

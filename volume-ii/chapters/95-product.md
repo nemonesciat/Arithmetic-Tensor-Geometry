@@ -30,11 +30,11 @@ Why keep the longer fraction? Look at the exponent in q². We have already paid 
 
 ## Assemble the strips
 
-### Result 95.1    Derived here
-
 Use all powers of a finite set of primes. Each local squared bill multiplies the others, since the divisor choices are independent across different primes. Include successive primes in increasing order.
 
 For σ > 1/2 the denominator factors in the last expression give four copies of ζ(2σ) in the numerator of the final answer. The factors 1 − q² supply the reciprocal of ζ(4σ). Both limits exist and the divisor is positive.
+
+### Result 95.1    The series for squared divisor counts
 
 > sum of τ(n)² n^(−2σ) = ζ(2σ)⁴ / ζ(4σ).
 

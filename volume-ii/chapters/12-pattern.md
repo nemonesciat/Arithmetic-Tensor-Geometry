@@ -178,6 +178,8 @@ With n rounds a player holds a word of length n. Each letter has five choices. G
 
 ![The number of addresses and exact rank coincide for one, two and three rounds.](figures/orders12.svg)
 
+### Result 12.1    The exact cost of repeated copies
+
 Write d(n) for this grouped tensor rank. Every word needs its own independent answer, so
 
 > d(n) = 5^n          d(n)^(1/n) = 5.

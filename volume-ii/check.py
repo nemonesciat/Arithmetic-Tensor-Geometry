@@ -1331,6 +1331,23 @@ print('Chapter 48: checked mirror and sign choice on 6561 lists and parity throu
 # In Markdown the same tables and chapter destinations must remain available.
 sources = {p.name:p.read_text('utf8') for p in sorted((root/'chapters').glob('*.md'))}
 src = ''.join(sources.values())
+assert '{pic(' not in src
+for filename, chapter in sources.items():
+    if not re.match(r'^\d\d-', filename):
+        continue
+    numbers = re.findall(r'^### Result (\d+[.]\d+) +(.+)$', chapter, re.M)
+    numbers = [(num, title) for num, title in numbers if not title.startswith('continued    ')]
+    assert numbers, filename
+    for i, (number, title) in enumerate(numbers, 1):
+        assert number == f'{int(filename[:2])}.{i}', (filename, number)
+        assert title.strip() not in {'Derived here', 'Quoted', 'Worked example'}, title
+before = dict(zip('ABCDE', (1, 1, 0, 0, -2)))
+after = dict(zip('ABCDE', (1, -1, -1, 1, 0)))
+for drawers in ('A B E', 'A B C', 'A B C E'):
+    kept = sum(before[x]**2 for x in drawers.split())
+    turned = sum(after[x]**2 for x in drawers.split())
+    assert f'| {drawers} | {kept} of 6 | {turned} of 4 |' in src
+assert 'figures/rows85change.svg' in sources['85-rate.md']
 destinations = [name for name, body in sources.items() for _ in range(body.count('\n## '))]
 chapter_links = re.findall(r'\[[Pp]ages? (\d+)(?:[–-]\d+)? \((?:interlude after )?Chapter (\d+)\)\]\(([^)]+\.md)\)',src)
 for page, chapter_number, target_file in chapter_links:
@@ -1355,7 +1372,7 @@ import interference_checks
 import comparison_checks
 import audit_checks
 figs=set(re.findall(r'\]\(figures/([^)]+)\)',src))
-assert len(figs)==1043 and figs=={p.name for p in (root/'chapters/figures').glob('*.svg')}
+assert len(figs)==1044 and figs=={p.name for p in (root/'chapters/figures').glob('*.svg')}
 for name in figs:assert ET.parse(root/'chapters/figures'/name).getroot().tag.endswith('svg')
 r=PdfReader(root/'Volume-II.pdf')
 assert len(r.pages)==1682

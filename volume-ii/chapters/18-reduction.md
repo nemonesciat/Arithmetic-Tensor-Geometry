@@ -56,6 +56,8 @@ We have repaired this particular description. Will a repair always be possible w
 
 Take a nonzero pure table with three rational lists A, B and C. In each list choose a nonzero entry of least p-adic valuation. Call the three valuations a, b and c.
 
+### Result 18.1    Least valuations add under products
+
 Every nonzero product has valuation at least a + b + c. The three chosen entries meet at an actual address, so the bound is attained.
 
 ![Minimum valuations are attained independently in three lists.](figures/minimum18.svg)

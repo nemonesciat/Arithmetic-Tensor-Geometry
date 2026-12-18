@@ -210,9 +210,9 @@ For example, interchange u and v everywhere in row 2. The names become wv, vu, u
 
 ## The stabilizer has size six
 
-### Result 29.1    Derived here
-
 Every common G permutes the three arrows. By page 597 it makes the same substitution throughout each row of the table. Since every ordering occurs, every transformed row is already present. The first term stays fixed as well.
+
+### Result 29.1    The six symmetries of the three lines
 
 This proves the converse we needed. All six common choices work, and page 596 proves that no other choices work.
 

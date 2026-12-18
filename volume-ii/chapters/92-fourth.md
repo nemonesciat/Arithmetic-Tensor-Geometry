@@ -38,9 +38,9 @@ In the squared magnitude of D², two different drawers m and l leave a rotating 
 
 ## What the clock keeps
 
-### Result 92.1    Derived here
-
 There are only finitely many pairs for this experiment. We can wait long enough for all the unequal ones. Each equal pair stays at one.
+
+### Result 92.1    The fourth mean on the clock
 
 > limiting mean of |D|⁴ = sum over m of |c(m)|².
 

@@ -112,6 +112,8 @@ There is a linear operation on the shadow lists of Chapter 6. Send each entry to
 
 ![Each input view paired with its complementary output view, inversion count, sign and result.](figures/star8.svg)
 
+### Result 8.1    Complementary minors and the Hodge star
+
 With our usual dot product and the orientation fixed by the ordered coordinate axes, this operation is the Hodge star. We write it as *.
 
 > *(1,-1,3,-2,-1,7) = (7,1,-2,3,1,1).

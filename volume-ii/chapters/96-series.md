@@ -36,13 +36,13 @@ What if both visitors walk toward the same boundary? Surely if the distance betw
 
 ## Two visitors at the edge
 
-### Result 96.1    Derived here
-
 Put u = 1/2 + a and v = 1/2 + ca with c fixed and positive. For t > 0, comparison with the integral of x^(−1−t) from one to infinity gives
 
 > 1/t ≤ ζ(1 + t) ≤ 1 + 1/t.
 
 Multiply by t. The trapped quantity tends to one as t decreases to zero. Use this three times in the angle formula, with t equal to (1 + c)a, 2a and 2ca.
+
+### Result 96.1    The limiting cosine at the boundary
 
 > limiting cosine = 2√c / (1 + c).
 

@@ -72,6 +72,8 @@ List the entries of E as e₁, e₂ and so on. For every choice of V the absolut
 
 Choose a nearest multiple at each address and put those multiples in V. The choices fit together because every array of multiples is allowed. Each step now attains its lower bound.
 
+### Result 15.1    Squared distance to the nearest grid point
+
 > C(E)² = d(e₁)² + d(e₂)² + · · · .
 
 The proposal passes precisely when this sum is at most R². This is a decision we can make with integers whenever R² is an integer.

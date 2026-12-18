@@ -105,11 +105,11 @@ To protect the first list we need E. Without it we lose four of six. We need one
 
 | Drawers | Before, kept | After, kept |
 | --- | --- | --- |
-| A B E | 5 of 6 | 2 of 4 |
+| A B E | 6 of 6 | 2 of 4 |
 | A B C | 2 of 6 | 3 of 4 |
 | A B C E | 6 of 6 | 3 of 4 |
 
-We are one place short. The first two rows each illustrate a failure. The argument above them rules out every arrangement of three. Four suffice.
+The first row keeps all six units in the first envelope. In the second it keeps only half. The first two rows each illustrate a failure. The argument above them rules out every arrangement of three. Four suffice.
 
 Give the clerk one extra bit in advance, indicating which envelope is coming. We can meet the same allowance with at most three drawers. Would sending that bit be worth the trouble for one letter? What if the same envelope supplies a thousand visits?
 

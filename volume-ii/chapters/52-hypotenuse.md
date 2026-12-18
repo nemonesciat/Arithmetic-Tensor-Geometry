@@ -72,11 +72,11 @@ At three the only squares are zero and one. There the origin stands alone. We me
 
 ## Which primes let the square fold?
 
-### Result 52.1    Derived here
-
 Try seven, thirteen and seventeen. We need only square the residues up to the halfway mark. The others repeat the same answers in reverse order.
 
 ![Odd primes through seventeen and the slopes that solve the equation.](figures/primes52.svg)
+
+### Result 52.1    Four divides p - 1 if minus one is a square
 
 Suppose m² = -1 at an odd prime p. Pick any nonzero residue a. Multiply by m until we return.
 

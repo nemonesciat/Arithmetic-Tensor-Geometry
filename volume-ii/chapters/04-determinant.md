@@ -122,6 +122,8 @@ The only remaining possibility is two distinct nonzero columns. Check the three 
 
 An even determinant therefore supplies an input of norm 1 whose output has norm at most 1/2. It also makes two settings collide on the first board.
 
+### Result 4.1    The determinant test modulo two
+
 For a two-by-two matrix over Z₂ the following tests are equivalent. The determinant is odd. The first board lights every lamp. On every finite board the map is a permutation, reaching each lamp exactly once. The map preserves every distance.
 
 The inverse on page 68 proves all the positive assertions at once. The collision proves all the failures.
@@ -235,6 +237,8 @@ Factor the numerator and denominator. A prime p occurring with net exponent e co
 ![For minus twelve fifths the real factor is twelve fifths, the factors at two and three are one fourth and one third, and the factor at five is five.](figures/balance4.svg)
 
 All contributions cancel in pairs. This proves the product formula.
+
+### Result 4.2    The rational product formula
 
 > |q|∞ × |q|₂ × |q|₃ × |q|₅ × … = 1.
 

@@ -70,6 +70,8 @@ The product (a + d)(e + h) supplies ae to P and dh to S. It also sends unwanted 
 
 ## Seven products suffice
 
+### Result 17.1    Seven products for two by two boards
+
 Here is Strassen's construction [27]. Each row gives one product and the signed destinations to which it contributes. A minus sign means subtract that product.
 
 ![The seven products and their signed output destinations in Strassen's formula.](figures/seven17.svg)
@@ -217,6 +219,8 @@ Restore a and b. Set those two X lists equal to zero and solve for c and d as li
 ![Starting with r products, successive restrictions leave at most r minus one, r minus three and r minus five.](figures/ledger17.svg)
 
 The first answer has never depended on c or d. It remains ae + bg, with a,b,e,g all free. Its own coefficient board is the identity, so it needs at least two products.
+
+### Result 17.2    Seven products are necessary
 
 > r - 5 ≥ 2          hence          r ≥ 7.
 

@@ -232,11 +232,11 @@ Thus the length of the joined board is at most the product of the two original l
 
 ## Keep joining
 
-### Result 44.1    Derived here
-
 Join two pieces along all the wires between them. This last instruction matters. If we left one such wire for later it would have both ends on a single piece, and our proof on page 945 used two separate lists of free choices.
 
 ![Joining copies one and two leaves two wires to copy three and two to copy four. The last join settles three wires.](figures/merge44.svg)
+
+### Result 44.1    A norm bound for a closed contraction
 
 Continue until the drawing is closed. Disconnected components simply give numbers to multiply. Every original copy contributed its length once. For any drawing W on d copies we have proved
 
