@@ -150,7 +150,7 @@ The closing investigation separates a product in a chosen basis from reciprocal 
 
 ## Volume II
 
-For a full reading, follow the [eight parts](part-guides.md#volume-ii) and use the [curriculum](CURRICULUM.md#volume-ii) for assessment. For a shorter course choose one row below. Each column is a meeting. Assign the preparation in the [reading map](prerequisites.md#volume-ii) before the first meeting and the workshop of the last chapter afterwards.
+For a full reading, follow the [ten parts](part-guides.md#volume-ii) and use the [curriculum](CURRICULUM.md#volume-ii) for assessment. For a shorter course choose one row below. Each column is a meeting. Assign the preparation in the [reading map](prerequisites.md#volume-ii) before the first meeting and the workshop of the last chapter afterwards.
 
 | Course | First meeting | Second meeting | Third meeting |
 | --- | --- | --- | --- |
@@ -170,3 +170,9 @@ Now keep the triangle fixed. Put the errors three and four at distinct addresses
 ### Measurement and recovery
 
 Use the [measurement guide](volume-ii/PART-VII.md) for Chapters 58–65. Continue with the [two seminar routes](volume-ii/PART-VIII.md) through entropy and local capacity. Ask students to compare the two relations of Chapter 66 before reading the final page of Chapter 75.
+
+### The last two experiments
+
+Give one group the two primitive relations of Chapter 66. Have them predict the shorter list after a hundred copies at a fixed error allowance. Require a definition of length before accepting either answer. Compare pp. 1447 and 1518. For the stronger version let a second group determine a reading order before the first group chooses the entries.
+
+Return to the frame of Volume I. Keep the lamp at six out of sight. Ask for its possible positions after measuring the fourth mean. Then offer a reference lamp and ask what changed. Use pp. 1636–1639 for assessment. The [review guide](AUDIT.md) separates conclusions available in these volumes from questions carried into Volume III.

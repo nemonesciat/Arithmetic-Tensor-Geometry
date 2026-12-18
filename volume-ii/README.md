@@ -1,6 +1,6 @@
 # What Survives Transformation? · Volume II
 
-*The Arithmetic of Tensors* · Reader draft 0.75a
+*The Arithmetic of Tensors* · Reader draft 0.97a
 
 [Read Volume II](Volume-II.pdf) · [Reading routes](../prerequisites.md#volume-ii) · [Glossary](../reference.md#volume-ii) · [Part guides](../part-guides.md#volume-ii) · [Teaching plan](../COURSE.md#volume-ii) · [Curriculum](../CURRICULUM.md#volume-ii)
 
@@ -14,6 +14,10 @@
 | VI · The arithmetic of singularity | 52–57 | 1067–1168 |
 | VII · [The geometry of measurement](PART-VII.md) | 58–65 | 1169–1276 |
 | VIII · [The height of what survives](PART-VIII.md) | 66–75 | 1277–1411 |
+| IX · [The geometry of compression](PART-IX.md) | 76–85 | 1412–1525 |
+| X · [The arithmetic of interference](PART-X.md) | 86–97 | 1526–1640 |
+
+[Chapter 31 companion · Adelic comparison](ADELIC-COMPARISON.md) · [Review and reading guide](../AUDIT.md)
 
 This edition uses the same 500 × 780 point portrait pages as Volume I. For one page at a time, choose single-page view and fit to page in your reader.
 
@@ -99,8 +103,30 @@ This edition uses the same 500 × 780 point portrait pages as Volume I. For one 
 | [What the field permits](chapters/73-field.md) | 1373 | 1381 | 1383 |
 | [Two tensors with the same discriminant](chapters/74-pencils.md) | 1386 | 1394 | 1396 |
 | [The conservation law](chapters/75-conservation.md) | 1399 | 1407 | 1409 |
+| [Where did the length go?](chapters/76-addresses.md) | 1412 | 1418 | 1420 |
+| [The most crowded layer](chapters/77-crowd.md) | 1423 | 1429 | 1431 |
+| [Almost all the length](chapters/78-almost.md) | 1434 | 1440 | 1442 |
+| [The dimension we actually need](chapters/79-dimension.md) | 1445 | 1451 | 1453 |
+| [Whose coordinates?](chapters/80-axes.md) | 1456 | 1462 | 1464 |
+| [The best possible cut](chapters/81-cut.md) | 1467 | 1473 | 1475 |
+| [The price of recovery](chapters/82-recovery.md) | 1478 | 1484 | 1486 |
+| [What the integers permit](chapters/83-integers.md) | 1489 | 1495 | 1497 |
+| [Can several observers compress together?](chapters/84-observers.md) | 1500 | 1506 | 1508 |
+| [What survives compression?](chapters/85-rate.md) | 1511 | 1521 | 1523 |
+| [When two addresses become one](chapters/86-addresses.md) | 1526 | 1531 | 1533 |
+| [The arithmetic of interference](chapters/87-interference.md) | 1536 | 1540 | 1542 |
+| [What multiplication does to length](chapters/88-multiplication.md) | 1545 | 1549 | 1551 |
+| [The return of the prime dials](chapters/89-dials.md) | 1554 | 1558 | 1560 |
+| [How many products share an address?](chapters/90-energy.md) | 1563 | 1567 | 1569 |
+| [The price of a repeated product](chapters/91-divisors.md) | 1572 | 1577 | 1579 |
+| [What a fourth power remembers](chapters/92-fourth.md) | 1582 | 1586 | 1588 |
+| [How long must we listen?](chapters/93-clock.md) | 1591 | 1596 | 1598 |
+| [When the number of primes grows](chapters/94-primes.md) | 1601 | 1605 | 1607 |
+| [What survives an infinite product?](chapters/95-product.md) | 1610 | 1614 | 1616 |
+| [The geometry of a Dirichlet series](chapters/96-series.md) | 1619 | 1624 | 1626 |
+| [A return to the mirror](chapters/97-mirror.md) | 1629 | 1636 | 1638 |
 
-The three contents pages list Chapters 1–30, 31–51 and 52–75. Each part begins directly with its first chapter, as in Volume I. Run `python part_seven.py` and `python part_eight.py` after the full build for the separate reading copies. Notes and sources appear on pages 25, 61, 82, 104, 134, 160, 183, 205, 229, 251, 272, 295, 315, 330, 335, 350, 373, 388, 404, 421, 439, 457, 477, 495, 517, 539, 561, 582, 607, 644, 665, 686, 708, 725, 738, 757, 777, 797, 817, 838, 858, 878, 899, 920, 943, 957, 973, 989, 1009, 1027, 1044, 1066, 1088, 1104, 1120, 1136, 1152, 1168, 1181, 1194, 1207, 1220, 1233, 1246, 1250, 1263, 1276, 1289, 1302, 1317, 1320, 1333, 1346, 1359, 1372, 1385, 1398 and 1411.
+The three contents pages list Chapters 1–30, 31–65 and 66–97. Each part begins directly with its first chapter, as in Volume I. Run `python part_seven.py`, `python part_eight.py`, `python part_nine.py` and `python part_ten.py` after the full build for the separate reading copies. Notes and sources appear on pages 25, 61, 82, 104, 134, 160, 183, 205, 229, 251, 272, 295, 315, 330, 335, 350, 373, 388, 404, 421, 439, 457, 477, 495, 517, 539, 561, 582, 607, 644, 665, 686, 708, 725, 738, 757, 777, 797, 817, 838, 858, 878, 899, 920, 943, 957, 973, 989, 1009, 1027, 1044, 1066, 1088, 1104, 1120, 1136, 1152, 1168, 1181, 1194, 1207, 1220, 1233, 1246, 1250, 1263, 1276, 1289, 1302, 1317, 1320, 1333, 1346, 1359, 1372, 1385, 1398, 1411, 1422, 1433, 1444, 1455, 1466, 1477, 1488, 1499, 1510, 1525, 1535, 1544, 1553, 1562, 1571, 1581, 1590, 1600, 1609, 1618, 1628 and 1640.
 
 The [annotated research bibliography](research-bibliography.md) follows selected examples beyond the course. Its first entry takes Chapter 7's triangular lattice into a disk-covering problem. The second and third work through two examples from the arithmetic tensor geometry papers. The fourth lists the papers that develop the theory.
 

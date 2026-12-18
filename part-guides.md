@@ -207,3 +207,11 @@ Place three visitors on a line. Which placement best protects a single answer? W
 ### VIII · The height of what survives · Chapters 66–75
 
 A fifth visitor turns a redundant report into an indispensable one. Follow the signed minors into height, entropy and complementary spaces. [Teaching guide and workshops](volume-ii/PART-VIII.md).
+
+### IX · The geometry of compression · Chapters 76–85
+
+A shorter relation can need more room. Start with the two rows from Chapter 75. Distinguish the space for the coordinates from the work of undoing a transformation. On pp. 1516–1518 ask who knows the signs when the trees are built. [Workshops and proofs](volume-ii/PART-IX.md).
+
+### X · The arithmetic of interference · Chapters 86–97
+
+Follow the middle pair of slips into the same drawer. The same meeting decides a discriminant, counts equal products and lets a listener measure a diagonal. [Reading routes and register of limits](volume-ii/PART-X.md).

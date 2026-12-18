@@ -7,8 +7,12 @@ from hypotenuse import sizes52,draw52
 from return_trip import sizesTrip,drawTrip
 from measurement import sizes7, draw7
 from survival8 import sizes8,draw8
-sizesEnd={**sizes8,**sizes7,**prior_sizes,**new_sizes,**sizes52,**sizesTrip}
+from compression import sizes9,draw9
+from interference import sizes10,draw10
+sizesEnd={**sizes10,**sizes9,**sizes8,**sizes7,**prior_sizes,**new_sizes,**sizes52,**sizesTrip}
 def drawEnd(name,*args):
+    if name in sizes10:return draw10(name,*args)
+    if name in sizes9:return draw9(name,*args)
     if name in sizes8:return draw8(name,*args)
     if name in sizes7:return draw7(name,*args)
     if name in sizesTrip:return drawTrip(name,*args)
@@ -79,12 +83,14 @@ c._doc.Catalog.setPageLayout('SinglePage')
 c.setTitle('What Survives Transformation? • Volume II • The Arithmetic of Tensors')
 c.setAuthor('ChatGPT')
 def runs(s,f,z):
-    for part in re.split(r'(_[vrwpinktjabdhqm]|\^\([^()]*\)|\^[a-zA-Z0-9]|[₁₂₃₄₅ₚ∞ᵥ])',s):
+    for part in re.split(r'(_[vrwpinktjabdhqmoNs]|_\([^()]*\)|\^\([^()]*\)|\^[a-zA-Z0-9]|[₁₂₃₄₅ₚ∞ᵥ])',s):
         if not part:continue
         assert '^' not in part[1:],part
         offset=0;size=z
         if part.startswith('^'):
             part=part[1:].strip('()');offset=z*.42;size=z*.72
+        if part.startswith('_') and len(part)>2:
+            part=part[2:-1];offset=-.2*z;size=.73*z
         if part.startswith('_') and len(part)==2:
             part=part[1:];offset=-.2*z;size=.73*z
         if len(part)==1 and part in '₁₂₃₄₅ₚ∞ᵥ':
@@ -482,9 +488,9 @@ def foot(n):
     txt(461 if n>=1000 else 470,FOOT,str(n).zfill(2),'H',11,teal)
 parts=[];titles={};interludes={}
 # A part starts at its first chapter. The printed contents are generated from the same records.
-part_ids=(1,11,17,31,45,52,58,66)
-part_names=('Arithmetic distance','Tensor powers and limits','Matrix multiplication','Measuring tensors','Geometry and arithmetic','The arithmetic of singularity','The geometry of measurement','The height of what survives')
-roman_ids=('I','II','III','IV','V','VI','VII','VIII')
+part_ids=(1,11,17,31,45,52,58,66,76,86)
+part_names=('Arithmetic distance','Tensor powers and limits','Matrix multiplication','Measuring tensors','Geometry and arithmetic','The arithmetic of singularity','The geometry of measurement','The height of what survives','The geometry of compression','The arithmetic of interference')
+roman_ids=('I','II','III','IV','V','VI','VII','VIII','IX','X')
 for file in sorted((root/'chapters').glob('*.md')):
     # Markdown readers have inline chapter links and text copies of the SVG tables.
     # The PDF already links printed page numbers and draws the tables as vectors.
@@ -500,11 +506,15 @@ for file in sorted((root/'chapters').glob('*.md')):
     parts.extend(pages)
 workshops=[21,38,57,78,100,130,156,179,201,225,247,268,291,311,326,346,369,384,400,417,435,453,473,491,511,535,557,578,603,640,661,682,704,721,752,773,793,813,834,854,874,895,916,939,953,969,985,1005,1023,1040,1059,1084,1100,1116,1132,1148,1164,1177,1190,1203,1216,1229,1242,1259,1272]+[1285, 1298, 1313, 1329, 1342, 1355, 1368, 1381, 1394, 1407]
 note_pages=[25,61,82,104,134,160,183,205,229,251,272,295,315,330,350,373,388,404,421,439,457,477,495,517,539,561,582,607,644,665,686,708,725,757,777,797,817,838,858,878,899,920,943,957,973,989,1009,1027,1044,1066,1088,1104,1120,1136,1152,1168,1181,1194,1207,1220,1233,1246,1263,1276]+[1289, 1302, 1317, 1333, 1346, 1359, 1372, 1385, 1398, 1411]
+workshops+=[1418, 1429, 1440, 1451, 1462, 1473, 1484, 1495, 1506, 1521]
+note_pages+=[1422, 1433, 1444, 1455, 1466, 1477, 1488, 1499, 1510, 1525]
+workshops+=[1531, 1540, 1549, 1558, 1567, 1577, 1586, 1596, 1605, 1614, 1624, 1636]
+note_pages+=[1535, 1544, 1553, 1562, 1571, 1581, 1590, 1600, 1609, 1618, 1628, 1640]
 part_rows={list(titles)[i-1]:(tag,name) for i,tag,name in zip(part_ids,roman_ids,part_names)}
 def contents_leaf(n):
-    return 2 if n<list(part_rows)[3] else 3 if n<list(part_rows)[5] else 4
+    return 2 if n<list(part_rows)[3] else 3 if n<list(part_rows)[7] else 4
 start(1,ink);c.addOutlineEntry('Volume II    /    The Arithmetic of Tensors','p1')
-txt(46,43,'VOLUME II      /      INDEPENDENT STUDY EDITION      /      DRAFT   0.75a','H',11,mint)
+txt(46,43,'VOLUME II      /      INDEPENDENT STUDY EDITION      /      DRAFT   0.97a','H',11,mint)
 txt(43,103,'What Survives','B',43,cream)
 txt(43,155,'Transformation?','B',43,cream)
 txt(46,191,'The Arithmetic of Tensors','H',18,gold)
@@ -517,13 +527,13 @@ def tree(x,y,w,j,on):
             c.line(x,740-y,X,740-Y)
             tree(X,Y,w/2,j+1,active)
     c.setFillColor(gold if on else mint);c.circle(x,740-y,4.3 if on else 2.2,fill=1,stroke=0)
-tree(270,237,110,0,True)
+tree(270,227,110,0,True)
 ranges=[f'{a}–{b-1}' for a,b in zip(part_ids,part_ids[1:]+(len(titles)+1,))]
-txt(47,460,'PARTS','H',11,mint)
-txt(371,460,'CHAPTERS','H',10,mint)
-txt(465,460,'PAGE','H',10,mint)
+txt(47,425,'PARTS','H',11,mint)
+txt(371,425,'CHAPTERS','H',10,mint)
+txt(465,425,'PAGE','H',10,mint)
 for i,(first,(roman,heading)) in enumerate(part_rows.items()):
-    y=477+16.5*i
+    y=442+16.5*i
     txt(47,y,roman,'H',12,mint)
     txt(85,y,heading,'B',14,cream)
     txt(399,y,ranges[i],'H',11,mint,True)
@@ -564,15 +574,15 @@ for leaf in (2,3,4):
     start(leaf)
     span=spans[leaf]
     c.addOutlineEntry('Contents   /   Chapters '+span,'p'+str(leaf),level=0)
-    txt(54,43,'WHAT SURVIVES TRANSFORMATION?     /     CHAPTERS '+span,'H',10,teal)
-    txt(54,84,'Contents' if leaf==2 else 'Contents, continued','B',26)
-    txt(458,84,'PAGE','H',10,teal)
-    y=111
+    txt(54,37,'WHAT SURVIVES TRANSFORMATION?     /     CHAPTERS '+span,'H',10,teal)
+    txt(54,76,'Contents' if leaf==2 else 'Contents, continued','B',26)
+    txt(458,76,'PAGE','H',10,teal)
+    y=100
     entries=[(i,n,label) for i,(n,label) in enumerate(titles.items(),1) if contents_leaf(n)==leaf]
     count=len(entries)+sum(i in interludes for i,_,_ in entries)
-    gap=21
+    gap=19 if leaf==3 else 21
     step=min(20,(715-y-gap*(sum(n in part_rows for _,n,_ in entries)-1))/count)
-    assert step>=16.5
+    assert step>=15
     for i,n,label in entries:
         if n in part_rows:
             if n!=entries[0][1]:y+=gap

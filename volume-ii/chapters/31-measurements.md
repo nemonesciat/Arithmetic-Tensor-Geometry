@@ -168,9 +168,9 @@ Consequently the total loss lies between zero and (log Δ)/r, which in turn is a
 
 ## Reading a theorem across all places
 
-This page and the next two report Theorem A.1 of the manuscript cited on page 665. We give its statement in our notation and test consequences. The existence proof lies outside this chapter.
+Pages 657 to 659 report Theorem A.1 of [38] on page 665. We assume the existence assertion.
 
-An adelic comparison puts the ordinary and prime readings of the same object into one inequality. The manuscript fixes a totally imaginary number field K. This is a finite extension of the rationals with no embedding into the real numbers. One example is obtained by adjoining a square root of −1.
+The manuscript uses a totally imaginary number field K, a finite extension of the rationals with no real embedding. We may adjoin √(−1). Why? In the trace step of Section A.6 one lift is singled out above each chosen complex embedding. Its conjugate lies over the other embedding. Over a real embedding the two could lie over the same one.
 
 A place v specifies an absolute value. Complete K for that distance to get K_v. At a finite place over p use the extension of the usual p-adic absolute value. At an infinite place choose one complex embedding from its conjugate pair and use the usual modulus.
 
@@ -222,7 +222,11 @@ For c = 12 we can check this directly. The weights over a rational place sum to 
 
 Read the integer matrix of page 655 over K, say the rationals with √(−1) adjoined. Keep the sites a unit apart. The Smith operations and their inverses still have integral entries, hence norm at most one at every finite place. They preserve P_v. At λ = 1 the direct sum rule gives L_p at every place above p. Their weights sum to one, so we count L_p just once.
 
-At infinity the same operations can stretch a vector. The local upper bound there gives at most H + log ‖M‖. Together with the weighted sum this bounds the total finite loss by log ‖M‖. Our elementary proof on page 656 even removes log √r from that bound. A general tensor has no comparable Smith diagonal available in this argument.
+At infinity change to orthonormal bases instead. These moves and their inverses have norm one. The singular values now play the part of the Smith factors. At λ = 1 the scale is 3/2. For positive singular values u_j we get
+
+> P at infinity = (3/2) log(sum of u_j^(2/3)).
+
+Try the two diagonals for the same board. The companion to Chapter 31 works out why their answers fit together.
 
 ## Workshop    /    Follow the readings
 

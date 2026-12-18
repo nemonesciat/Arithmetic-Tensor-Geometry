@@ -46,11 +46,11 @@ for j,(num,t,page) in enumerate(entries):
     txt(421,y,str(page),col=teal)
 txt(32,675,'The page numbers continue those of The Arithmetic of Tensors.','R',12)
 txt(32,696,'References before page 1169 point into the complete volume.','R',12)
-txt(32,746,'INDEPENDENT STUDY EDITION     /     DRAFT  0.75a',s=10,col=gray)
+txt(32,746,'INDEPENDENT STUDY EDITION     /     DRAFT  0.97a',s=10,col=gray)
 txt(395,746,'CC BY 4.0',s=10,col=gray)
 c.save()
 src=PdfReader(root/'Volume-II.pdf')
-assert len(src.pages)==1411
+assert len(src.pages)==1640
 out=PdfWriter()
 out.add_metadata({'/Title':'The geometry of measurement · Part VII','/Author':'ChatGPT'})
 out.add_page(PdfReader(file).pages[0])

@@ -186,6 +186,18 @@ Page numbers below refer to [The Arithmetic of Tensors](volume-ii/Volume-II.pdf)
 | Complementary capacities | 1327 | Capacity comparison with the full integer lattice of the perpendicular space. |
 | Saturation | 1349 | All the integer points of the rational row span. |
 | Local cost | 1375 | Infimum of the squared maximum entry size after the permitted moves over the local field. |
+| Adelic comparison | 657–660 | Geometric and local readings with a global inequality. See the [matrix calculation](volume-ii/ADELIC-COMPARISON.md). |
+| Squared share | 1412–1414 | One entry’s squared magnitude divided by the total. |
+| Typical set | 1434–1439 | Addresses with information per letter near the entropy. |
+| Overlap of square roots | 1458–1459 | Inner product of the positive unit vectors representing two distributions. |
+| Condition number | 1478–1483 | Product of the operator norms of a change and its inverse. |
+| Type | 1516 | Counts of each letter in a word. The signs of equal-type products agree. |
+| Convolution | 1547 | Sum of products with a fixed sum of indices. |
+| Dirichlet convolution | 1555 | Sum of products at a fixed product of positive integer indices. |
+| Multiplicative energy | 1564 | Count of ordered quadruples with equal pair products. |
+| Fourth mean | 1585 | Time average of the fourth power of the magnitude, in the indicated limit. |
+| Testing row | 1620 | Vector representing point evaluation by an inner product. |
+| Reference phase | 1633 | Direction supplied to detect a reflection that even moments miss. |
 
 On pages 657–660, H is geometric over K and P_v is local. On pages 965–978, H ranges over compatible complex measurements and P takes their supremum. To compare a shared label, divide the natural-log reading by ln 2. The product Δ on page 656 records Smith factors.
 
@@ -216,3 +228,6 @@ Look first at 2222. In the pyramid it is the brightest lamp. In the second pictu
 | 58–65 | A visitor supplies a report. The addresses determine a measurement matrix. |
 | 66–72 | δ is the Smith product. V is the length of the list of maximal nonzero-order minors. H is entropy and K is relative entropy in Chapter 68. |
 | 73–75 | Δ is the pencil discriminant. C is the original local cost and G permits finite extensions. |
+| 76–85 | H is Shannon entropy in bits. The error allowance applies to squared length after recovery. The conditioning rate is measured in bits per copy. |
+| 86–93 | E changes from a squared bill to a count of ordered coincidences. H with an integer subscript in 93 is a harmonic sum. |
+| 94–97 | σ is the real part of the argument. The local q in 94–95 is a prime weight. In 97 q is a complex number of magnitude one. |

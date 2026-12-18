@@ -45,23 +45,23 @@ for j,(num,t,page) in enumerate(entries):
     txt(421,y,str(page),col=teal)
 txt(32,675,'The page numbers continue those of The Arithmetic of Tensors.','R',12)
 txt(32,696,'References before page 1277 point into the complete volume.','R',12)
-txt(32,746,'INDEPENDENT STUDY EDITION     /     DRAFT  0.75a',s=10,col=gray)
+txt(32,746,'INDEPENDENT STUDY EDITION     /     DRAFT  0.97a',s=10,col=gray)
 txt(395,746,'CC BY 4.0',s=10,col=gray)
 c.save()
 src=PdfReader(root/'Volume-II.pdf')
-assert len(src.pages)==1411
+assert len(src.pages)==1640
 out=PdfWriter()
 out.add_metadata({'/Title':'The height of what survives · Part VIII','/Author':'ChatGPT'})
 out.add_page(PdfReader(file).pages[0])
 ids={p.indirect_reference.idnum:i for i,p in enumerate(src.pages,1)}
-for p in src.pages[1276:]:
+for p in src.pages[1276:1411]:
     out.add_page(p,excluded_keys=['/Annots'])
 out.add_outline_item('Contents',0)
 for j,(num,t,page) in enumerate(entries):
     y=780-325-j*28
     out.add_annotation(0, Link(rect=(26,y-8,470,y+19),target_page_index=page-1276))
     out.add_outline_item(num+'   '+t,page-1276)
-for i,p in enumerate(src.pages[1276:],1):
+for i,p in enumerate(src.pages[1276:1411],1):
     for a in p.get('/Annots',[]):
         obj=a.get_object()
         if '/Dest' not in obj:continue

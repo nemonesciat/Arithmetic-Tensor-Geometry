@@ -45,6 +45,12 @@ Use the [chapter table](volume-ii/README.md) for opening pages and workshops. Al
 | 66–68 | 8, 25, 31, 65 | Factor the volume and recover the missing terms in the inequality |
 | 69–72 | 35–37, 67 | Compare complementary spaces and integer changes of basis |
 | 73–75 | 35, interlude after 63, 72 | Compare a local minimum with its invariant bound |
+| 76–80 | 66–68, Volume I 3 | Convert squared shares to a count and an angle |
+| 81–85 | 31, 33, 78, 80 | Separate rank, support and conditioning |
+| 86–89 | Volume I 15, 17, 44 and Volume II 85 | Reconstruct the diagonal lost in multiplication |
+| 90–93 | 86–89, Volume I 24 and 44 | Count equal products and justify the averaging time |
+| 94–96 | Volume I 20–21, 40–44 and Volume II 80, 92–93 | Separate three orders of limits |
+| 97 | Volume I 1 and 45, Volume II 30–31 and 92 | Recover a hinge and test a reflection |
 
 ### Short routes
 
