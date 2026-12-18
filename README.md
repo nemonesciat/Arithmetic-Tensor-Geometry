@@ -13,7 +13,9 @@ That question follows us from right triangles to tensors, prime numbers and the 
 | **[Volume I · First Course](review/ATG-Volume-I-Math.pdf)** | 617 | [Chapters 1–44 and workshops](#volume-i--nine-parts-nine-skills) |
 | **[Volume II · The Arithmetic of Tensors](review/ATG-Volume-II-Math.pdf)** | 1,088 | [Chapters 1–97 and workshops](volume-ii/README.md) |
 
-**Tablet sample (12 pages)** · [Preview on GitHub](review/ATG-Tablet-Sample.pdf) · [Download PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/raw/refs/heads/main/review/ATG-Tablet-Sample.pdf)
+**Mobile editions** · **[Volume I](review/ATG-Volume-I-Mobile.pdf)** · [Download PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/raw/refs/heads/main/review/ATG-Volume-I-Mobile.pdf)  |  **[Volume II](review/ATG-Volume-II-Mobile.pdf)** · [Download PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/raw/refs/heads/main/review/ATG-Volume-II-Mobile.pdf)
+
+The mobile PDFs trim the side margins for portrait screens. Both formats have the same text, diagrams and page numbers.
 
 **Start with Volume I** if you know basic algebra, negative numbers and the Pythagorean theorem. We develop the linear algebra as we go. A pencil and graph paper will help.
 

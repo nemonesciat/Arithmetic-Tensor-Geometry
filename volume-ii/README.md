@@ -2,7 +2,7 @@
 
 *The Arithmetic of Tensors*
 
-**[Read Volume II · 1,088 pages](../review/ATG-Volume-II-Math.pdf)** · [Volume I](../review/ATG-Volume-I-Math.pdf)
+**[Read Volume II · 1,088 pages](../review/ATG-Volume-II-Math.pdf)** · [Mobile edition](../review/ATG-Volume-II-Mobile.pdf) · [Volume I](../review/ATG-Volume-I-Math.pdf)
 
 [Reading routes](../prerequisites.md#volume-ii) · [Glossary](../reference.md#volume-ii) · [Part guides](../part-guides.md#volume-ii) · [Teaching plan](../COURSE.md#volume-ii) · [Curriculum](../CURRICULUM.md#volume-ii)
 

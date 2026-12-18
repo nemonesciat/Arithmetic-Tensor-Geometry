@@ -2,6 +2,8 @@
 
 **[Volume I · First Course](ATG-Volume-I-Math.pdf)** · **[Volume II · The Arithmetic of Tensors](ATG-Volume-II-Math.pdf)**
 
+**Mobile editions** · **[Volume I](ATG-Volume-I-Mobile.pdf)** · [Download PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/raw/refs/heads/main/review/ATG-Volume-I-Mobile.pdf)  |  **[Volume II](ATG-Volume-II-Mobile.pdf)** · [Download PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/raw/refs/heads/main/review/ATG-Volume-II-Mobile.pdf)
+
 These editions incorporate the revisions from [issue 29](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/issues/29). For offline reading and internal links, use GitHub’s download button on either PDF.
 
 Earlier reader editions are available for [Volume I (0.55a)](../First-Course.pdf) and [Volume II (0.99)](../volume-ii/Volume-II.pdf).
@@ -36,3 +38,12 @@ The build uses the Markdown chapters, figures, study material and both reader PD
 The editorial material lives in [build](build/). See `statements.txt` for result statements, `lessons.txt` for the longer arguments, `vocabulary.txt` for terminology and `formula.txt` for display replacements. The rules in `edit.py` apply them to the reader manuscripts before layout.
 
 The build checks for missing section numbers, empty pages and references beyond the end of the volume. It compares each rendered page and link destination before and after compression. Mathematical correctness and the relevance of each cited passage still require editorial review.
+
+## Mobile editions
+
+The mobile PDFs keep the same page breaks and trim the side margins to 530 × 792 points. Run these commands from the repository root after rebuilding the standard PDFs.
+
+```sh
+python review/build/mobile.py review/ATG-Volume-I-Math.pdf review/ATG-Volume-I-Mobile.pdf
+python review/build/mobile.py review/ATG-Volume-II-Math.pdf review/ATG-Volume-II-Mobile.pdf
+```
