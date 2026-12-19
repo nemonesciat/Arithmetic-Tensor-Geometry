@@ -1,0 +1,159 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue,pdftitle={Transcendental coefficient growth in ternary quadratic iteration}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\vp}{v_p}
+\newcommand{\LB}{L_B}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{myheadings}
+\markright{\small ARITHMETIC TENSOR GEOMETRY\quad / \quad Research draft}
+\emergencystretch=2em
+\raggedbottom
+\begin{document}
+{\small 19 DECEMBER 2026 \hfill DRAFT FOR INDEPENDENT REVIEW}
+
+\vspace{6mm}
+{\huge\bfseries Transcendental coefficient growth\\[3pt] in ternary quadratic iteration\par}
+\vspace{3mm}
+{\large A classification by integer orbits}
+
+\bigskip
+\textbf{Abstract.} We exhibit a family of regular homogeneous quadratic maps with six integer coefficients in three variables. The normalized minimum coefficient valuation of the iterates is a Liouville number, independent of the prime used to construct the map. We classify all polynomial relations among these numbers by a discrete recurrence. A single map realizes any prescribed finite selection of the resulting values at distinct primes. The proof passes from initial forms to a sparse binary expansion and then to simultaneous rational approximations.
+
+\section{The observable and the result}
+For an integral homogeneous map $Q$ and a prime $p$, let $a_n(Q,p)$ be the minimum $p$-adic valuation of the coefficients of the coordinate polynomials of $Q^{\circ n}$, after like terms are collected. Take $\vp(p)=1$, $\vp(0)=+\infty$, and $Q^{\circ0}$ equal to the identity. For quadratics $a_{n+1}\ge 2a_n$, so
+\[
+             L_p(Q)=\lim_{n\to\infty}2^{-n}a_n(Q,p)
+\]
+exists in the extended reals. Our examples have finite limits. For an integer $B\ge30$, set $s=(1,3,B)$ and use cyclic indices modulo three. Define
+\begin{equation}
+ Q_{p,B,i}(X)=X_i\big(p^{s_i}X_i+p^{s_{i-1}-1}X_{i-1}\big).
+ \label{eq:map}
+\end{equation}
+This map evaluates a bilinear tensor on two equal inputs. Regularity here means that the only common zero over an algebraic closure of $\Q_p$ is the origin.
+
+\begin{theorem}\label{main}
+The maps \eqref{eq:map} are regular. Their limits $L_p(Q_{p,B})=L_B$ are transcendental and depend only on $B$. Define
+\[
+ r(B)=\min\{j\ge0:2^j+j+1\ge B\},\qquad
+ C(B)=2^{r(B)}+\binom{B-r(B)}{2}.
+\]
+If the forward $C$-orbits of two starts meet, their limits obey an invertible rational affine relation. One limit from each of any finite number of disjoint orbits forms an algebraically independent set over $\Q$.
+\end{theorem}
+
+For example $C(30)=332$, so $L_{30}$ and $L_{332}$ are dependent. The three values $L_{30},L_{31},L_{32}$ are algebraically independent. Section 4 gives a single integer map realizing different limits at different primes.
+
+\newpage
+\section{From polynomial coefficients to binary digits}
+If a common zero has one zero coordinate, the next vanishes as well. If all coordinates are nonzero, multiplying the three linear equations after division by $X_i$ gives $p^3=-1$, impossible. This proves regularity.
+
+\begin{lemma}\label{rec}
+Let $v_i(n)$ be the minimum coefficient valuation of coordinate $i$ at depth $n$. The shifted values $w_i=v_i+s_i$ start at $s$ and satisfy
+\[
+             w_i'=w_i+\min(w_i,w_{i-1}-1).
+\]
+\end{lemma}
+\begin{proof}
+Divide each coordinate by its content power $p^{v_i}$ and reduce. The resulting three forms are algebraically independent initially. At the next step, dividing by the predicted powers gives, in these forms $Y$, a nonzero scalar multiple of $Y_i^2$ or $Y_iY_{i-1}$, or a sum of both with nonzero coefficients at a tie.
+
+Fix a monomial order in formal variables $Y$. The three leading exponent rows are $2e_i$ or $e_i+e_{i-1}$. If any square occurs the determinant is the product of the diagonal entries. Otherwise it is 2. Thus the rows are independent over $\Q$ as integer exponent vectors, even in residue characteristic two. Distinct products of the new forms have distinct leading monomials. Substitution of the old independent forms preserves independence. No coordinate vanishes after division, proving both the induction and the valuation formula.
+\end{proof}
+
+Write $M=\min_i w_i$. Its difference from the coefficient minimum lies between 1 and $B$. Subtract $M$ from each coordinate to obtain the successive states
+\[
+ (0,2,B-1)\longrightarrow(0,1,B)\longrightarrow(0,0,B)
+ \longrightarrow(1,0,B).
+\]
+The minimum starts at 1 and doubles except at the third step, when it becomes $2M-1$. Rotate cyclically to $(0,B,1)$. From $(0,b,c)$ with $b,c\ge1$ the minimum doubles and the next differences are
+\[
+                  (0,b-1,c+\min(c,b-1)).
+\]
+After $B$ steps the state is $(0,0,C(B))$. Indeed the last coordinate doubles $r(B)$ times and then adds $B-r(B)-1,\ldots,0$. One more step gives a shortfall of one and restarts the same process at $C(B)$.
+
+Put $B_0=B$, $B_{k+1}=C(B_k)$, $n_0=3$, $n_{k+1}=n_k+B_k+1$. Dividing the minimum recurrence by $2^n$ and telescoping gives
+\begin{equation}\label{digits}
+                    L_B=1-\sum_{k\ge0}2^{-n_k}.
+\end{equation}
+For $B=30$ the first four positions are $3,34,367,52883$. The exponents encode the successive shortfalls of the shifted minimum.
+
+\newpage
+\section{Classification of polynomial relations}
+\begin{lemma}\label{sep}
+For $D>B\ge30$,
+\[
+ \frac{C(D)}{C(B)}-1\ \ge\ \frac32\left(\frac DB-1\right).
+\]
+Moreover $C(B)\sim B^2/2$ and $C(B)>B$ on this range.
+\end{lemma}
+\begin{proof}
+Write $r=r(B)$. If $r(B+1)=r$ the first difference is $B-r$. Otherwise $r(B+1)=r+1$ and the difference is $2^r=B-r-1$. Both are at least $3B/4$ since $r+1\le\log_2 B+2\le B/4$. The addition rule gives $C(B)\le1+B(B-1)/2\le B^2/2$. Summing first differences proves the inequality. The formula for $C$ gives the remaining assertions since $2^r\le 2B$ and $B-r\ge 3B/4$.
+\end{proof}
+
+In particular $n_{k+1}\sim B_k$ because successive $B_k$ have ratios tending to infinity. The earlier terms are negligible by a geometric bound. Thus $n_{k+1}/n_k\to\infty$. Truncation in \eqref{digits} gives a rational with denominator dividing $2^{n_k}$ and strictly positive absolute error at most $2^{1-n_{k+1}}$. These are Liouville approximations of arbitrary order.
+
+Dropping the first digit gives
+\[
+              L_B=\tfrac78-2^{-(B+1)}(1-L_{C(B)}).
+\]
+The affine relation follows by iteration. Since $C$ is strictly increasing, orbits meet precisely when one start reaches the other. Gaps in the image grow unboundedly, giving infinitely many disjoint orbits by taking integers outside the image.
+
+For finitely many disjoint orbits advance each to its first value at least $H$, with $H$ larger than all starts. The resulting starts satisfy
+\[
+             H\le D_1<\cdots<D_m<C(H)\le C(D_1).
+\]
+Each change is invertible affine over $\Q$. At level $k$ the iterates $C^k(D_i)$ occur in this order followed by $C^{k+1}(D_1)$. By Lemma~\ref{sep}, the ratio across each adjacent pair tends to infinity, including the last pair by comparing $D_m$ with $C(D_1)$. Since $n_{k+1}(D_i)\sim C^k(D_i)$, the merged digit positions $N_j$ have no ties after a finite prefix and $N_{j+1}/N_j\to\infty$.
+
+Let $x=(L_{D_i})_i$ and let $x_j$ truncate every series through position $N_j$. Suppose $P(x)=0$ for a nonzero integer polynomial of least total degree $d$. The bounded gradient on the unit cube gives $|P(x_j)|\le K2^{1-N_{j+1}}$. A nonzero value is at least $2^{-dN_j}$ by clearing denominators. Hence eventually $P(x_j)=0$. Each successive truncation changes one coordinate, with each coordinate changing infinitely often. Along these steps the difference quotients vanish, so all partial derivatives vanish at $x$. In characteristic zero one derivative is a nonzero polynomial of smaller degree, a contradiction. This proves Theorem~\ref{main}.
+\newpage
+\section{Several primes in one map}
+\begin{corollary}
+For any nonempty finite set $S$ of primes and integers $B_p\ge30$, one regular integral ternary quadratic map has limits $L_{B_p}$ at $p\in S$ and zero elsewhere.
+\end{corollary}
+\begin{proof}
+Set $M=\prod_{p\in S}p$, $A_1=M$, $A_2=M^3$, $A_3=\prod_{p\in S}p^{B_p}$ and
+\[
+               Q_i=X_i(A_iX_i+(A_{i-1}/M)X_{i-1}).
+\]
+Regularity follows as before since $M^3\ne-1$. At $p\in S$ the valuations in \eqref{eq:map} are unchanged with $B=B_p$. The extra units do not affect Lemma~\ref{rec}. At the other primes the coordinate axes supply unit coefficients forever.
+\end{proof}
+
+For $S=\{2,3\}$ and starts 30 and 31, this gives the concrete map
+\[
+ \big(x(6x+2^{29}3^{30}z),\quad y(216y+x),\quad z(2^{30}3^{31}z+36y)\big).
+\]
+Independent values occur even though for fixed $S$ all these maps are rationally conjugate. Indeed put $D=\mathrm{diag}(A_i/M)$ and $F_i(Y)=Y_i(MY_i+Y_{i-1})$. Then $Q=D^{-1}F(DX)$. The input substitution changes the starting lattice. The final $D^{-1}$ changes valuations by a bounded amount. Integral unimodular conjugation preserves every $a_n$ by substitution in both directions.
+
+\section{Scope and verification}
+The invariant uses a fixed integral lift and the coefficient norm. Equivalently, evaluate at the generic tuple in $\Q_p(X_1,X_2,X_3)$ with the Gauss valuation. This need not describe an arbitrarily chosen numerical orbit. The argument leaves open which other classes of numbers such limits can realize.
+
+\textbf{Lean companion.} In \texttt{lean/ATG/TernaryGrowth.lean}, \texttt{start} and \texttt{phase\_switch} check the initial steps and a full phase of the shifted recurrence. Here \texttt{phase\_formula} identifies the descending addition rule with $C$. The theorem \texttt{transcendence} proves transcendence for every integer parameter $B\ge30$ in the natural-number domain. The real number is defined as the infimum of the decreasing dyadic truncations of \eqref{digits}. The proof supplies integer numerators, a two-sided tail bound and gaps of arbitrary multiplicative size, then applies mathlib's Liouville theorem. The polynomial valuation argument, identification of the infinite itinerary, simultaneous independence and the several-prime construction remain paper proofs.
+
+\textbf{Checks for a reader.} For $B=30$, the first two updates give $332$ and $52515$. The first five coefficient minima are $0,1,4,11,25$. For the two-prime map these minima agree at 2 and 3 through depth five. Agreement so early cannot detect independence. The first distinct complementary digit occurs at position 34.
+
+\newpage
+\section{Relation to earlier work}
+Three different comparisons matter here. They concern the normalization of the dynamical quantity, the arithmetic of sparse series, and the source of the exponents.
+
+\textbf{Local dynamics.} DeMarco and Ghioca \cite{DG} encode local heights by an itinerary of valuation corrections and construct irrational local heights over function fields. In particular their constructions on the projective line allow the point to vary. Here the point is fixed by the coefficient norm, the map acts in three homogeneous coordinates, and the prime is a place of the rational numbers. Our recurrence computes its own sparse itinerary from six coefficients.
+
+Li and Luo \cite{LL} obtain a transcendental logarithmic growth coefficient for the Lyapunov exponent of a degenerating holomorphic family of quadratic rational maps. Their Theorem 1.1 concerns a measure of maximal entropy. Our observable is the common divisibility of polynomial coefficients for one map at a time. This paper makes no claim about their Lyapunov exponent or their Question 1.2.
+
+\textbf{Lacunary series.} Nishioka \cite{N} proves algebraic independence results for values of Fredholm series supported at geometric powers $d^h$. In \eqref{digits} consecutive exponents have ratios tending to infinity. The simultaneous approximation argument here exploits that stronger separation even after combining distinct orbits.
+
+Dalpizol \cite{D} reports an equivalence between linear and algebraic independence for same-base Liouville series. This is a particularly close comparison. Only the publisher abstract was available for this comparison. Whether its precise hypotheses subsume the independence step here requires a full-text check. Our proof includes that step to keep the dependence on the orbit calculation explicit.
+
+\textbf{Priority.} The proposed contribution to check is the explicit ternary realization, the orbit criterion for all its affine and polynomial relations, and the simultaneous prescription at distinct primes. We make no claim of priority for the general approximation method or for the individual constants.
+
+\begin{thebibliography}{99}\small
+\bibitem{DG} L. DeMarco and D. Ghioca, \emph{Rationality of dynamical canonical height}, \href{https://arxiv.org/abs/1602.05614}{arXiv:1602.05614}, especially Theorem 1.2 and Section 6.
+\bibitem{LL} Z. Li and Y. Luo, \emph{Transcendence of Lyapunov exponent for holomorphic families of rational maps}, \href{https://arxiv.org/abs/2612.19238}{arXiv:2612.19238}, 2026.
+\bibitem{N} K. Nishioka, \href{https://www.impan.pl/shop/publication/transaction/download/product/82567}{\emph{Algebraic independence of Fredholm series}}, Acta Arithmetica 100 (2001), no. 4, Theorem 1.
+\bibitem{D} L. G. Dalpizol, \emph{A note on the algebraic independence of Liouville numbers}, Bulletin of the Australian Mathematical Society (2026), \href{https://doi.org/10.1017/S0004972726101403}{doi:10.1017/S0004972726101403}.
+\end{thebibliography}
+\end{document}

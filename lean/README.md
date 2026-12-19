@@ -1,4 +1,12 @@
-# Lean proofs for the two diagonal matrices
+# Lean proofs for Arithmetic Tensor Geometry
+
+## Ternary quadratic iteration
+
+[Paper](../notes/ternary-growth/ternary-growth.pdf) · [Formalization](ATG/TernaryGrowth.lean) · [Wiki proof](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Transcendental-coefficient-growth)
+
+From this directory run `lake exe cache get Mathlib.NumberTheory.Transcendental.Liouville.Basic` followed by `lake build ATG.TernaryGrowth`. The module checks the shifted recurrence's initial steps and phase switch, the phase formula, the gap and truncation bounds, and transcendence of the real number defined by the resulting digit recurrence for every natural starting parameter at least 30. The passage from polynomial coefficients to that recurrence, the infinite itinerary identification, algebraic independence and simultaneous prime prescription remain in the paper.
+
+## Two diagonal matrices
 
 [Research note and paper references](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/A-sharp-block-count-for-two-diagonal-matrices) · [Project wiki](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki)
 
