@@ -12,6 +12,7 @@ import ATG.Partition
 import ATG.Visibility
 import ATG.Observation
 import ATG.Questions
+import ATG.Pooling
 
 /-! Formalization entry point. See README.md for the two analytic hypotheses. -/
 #print axioms ATG.fixed_obstruction

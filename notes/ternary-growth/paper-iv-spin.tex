@@ -14,7 +14,7 @@
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\Q}{\mathbb Q}
 \begin{document}
-{\small PAPER IV / REVIEW DRAFT 3 \hfill ARITHMETIC TENSOR GEOMETRY}
+{\small PAPER IV / REVIEW DRAFT 4 \hfill ARITHMETIC TENSOR GEOMETRY}
 
 \vspace{6mm}
 {\huge\bfseries Transcendental arithmetic growth\\[3pt] in integer spin systems\par}
@@ -23,7 +23,7 @@
 \medskip
 \textbf{Review status.} AI-assisted research draft prepared with OpenAI Codex. No independent human review is recorded. Only selected lemmas have been checked in Lean.
 
-\textbf{Abstract.} For each prime we construct a positive sixteen-spin binary tensor. Every assignment has valuation zero, yet the valuation of the sum per leaf tends to a Liouville number $\lambda$. For repeated finite observation rules with visible boundaries we compute all phase limits as $q\lambda+b$, with rational $b$ and $q$ the probability of eventually stopping on a uniform path. A separate test detects sensitivity to input order. Both the binary construction and a three-spin construction on eight-child trees have unit boundary weights.
+\textbf{Abstract.} For each prime we construct a positive sixteen-spin binary tensor. Every assignment has valuation zero, yet the valuation of the sum per leaf tends to a Liouville number $\lambda$. For repeated finite observation rules with visible boundaries we compute all phase limits as $q\lambda+b$, with rational $b$ and $q$ the probability of eventually stopping on a uniform path. With hidden cut roots, a single bit can retain any rational fraction of $\lambda$ for a suitable ordered rule. Both the binary construction and a three-spin construction on eight-child trees have unit boundary weights.
 
 \section{What is counted?}
 An ordered full $d$-ary tree of height $n$ has $d^n$ leaves. A spin lies in $\{1,\dots,r\}$. Each internal vertex contributes the integer $W_{i;j_1,\ldots,j_d}$ determined by its spin and its children's spins in order. Multiply over vertices and sum over assignments. Equivalently, with $F_i(x)=\sum_J W_{i;J}\prod_k x_{j_k}$,
@@ -599,7 +599,75 @@ This is an application of the Hilbert method for equivalence \cite{Hilbert}. It 
 \textbf{A useful separation.} A root-only question is insensitive to order and preserves the full rate. The question whether all spins are one is also insensitive, yet one answer has unit weight in our binary example. Conversely an ordered test on the first two children can detect order while preserving the rate by Proposition 3.
 
 \newpage
+\section{One bit without the cut spins}
+Partition the tree at an antichain meeting every path once. Call the resulting subtrees blocks. Mark some of them, all of height at least two. Denote by $B_n$ the number of blocks, by $N=2^n$ the number of leaves and by $\rho_n$ the fraction of leaves in marked blocks. No spin at a block root or above it is reported.
+
+\textbf{Theorem H.} For the ordered rule of Section 9 the following pooled question has rate
+\[
+             A_n=(1-\rho_n)\lambda+o(1)
+             \qquad\text{whenever }B_n=o(N).
+\]
+In all marked blocks together, ask whether every spin strictly below the children of the block roots is 0. On success report just the combined histogram of the spins of those children. On failure give one common answer. There is also a choice of positive unit ordered weights with the same diagonal as a Section 9 tensor for which a \emph{single bit} suffices. Ask whether in every marked block the two child spins are respectively 0 and 1 and every spin farther down is 0. No blockwise answer is retained.
+
+\textit{Proof of the pooled assertion.} Write $U=(1-\rho_n)N$. In every sector the untouched blocks contribute at least $\sum_{\rm untouched}m_h$ to the exponent, where $h$ is the individual block height. This is $\lambda U-o(N)$ by Section 7. Indeed for any fixed cutoff the smaller blocks have at most $O(B_n)$ leaves, and above a sufficiently large cutoff the loss is at most $\epsilon$ per leaf.
+
+For an upper bound put $u=p^{12}s$. Its entries are units congruent to 1 modulo $p$ by Section 6, preserving this open condition in the approximation. Weight each successful histogram $(d_i)$ by
+\[
+                \prod_i (u_i/W_{i;00})^{d_i}.
+\]
+Each denominator is a unit. At each such child the weight cancels its local factor. All lower vertices contribute a common unit. Summing the child spins therefore inserts $W(u,u)$ at each marked root, up to units. This is a nonzero fixed multiple of $s$. The calculation uses just a linear combination of answers, without access to the locations of the individual histogram entries.
+
+\newpage
+\subsection*{Counting the cost of joining blocks}
+Contract the tree above the cut from the bottom up. Two ordinary branches give an ordinary branch. Two multiples of $s$ give a multiple of $s$ with fixed extra valuation $K+H$. Joining one such branch to an ordinary subtree with $2^h$ leaves costs at most $2^h\lambda-31$ by Section 9, in either order. When there is a mark, every untouched leaf is charged once, at its first meeting with a marked branch. The final readout $b(s)$ is nonzero. The resulting sum has valuation at most
+\[
+                         \lambda U+O(B_n+1).
+\]
+The least sector valuation cannot exceed this. With no marks use the ordinary total. This proves the first assertion.
+
+\textbf{Engineering a single successful answer.} Use the Section 9 rule before clearing denominators. Its $01$ column $w=W(e_0,e_1)$ has unit entries all equal modulo $p$: the unique leading term in Section 6 has output direction $p^{33}S_3\equiv\one$ modulo $p$, and the extra term of Section 9 vanishes modulo $p$. Set $c=w_0/u_0$ and $\delta=cu-w$. Thus $\delta$ is divisible by $p$ locally. With $\epsilon_i$ the coordinate functionals define
+\[
+ \omega=(\epsilon_0-(u_0/u_2)\epsilon_2)
+        \wedge(\epsilon_1-(u_1/u_2)\epsilon_2),
+ \qquad \widetilde W(x,y)=W(x,y)+\delta\,\omega(x,y).
+\]
+Here the wedge is the difference of the two ordered products. It annihilates $s$ in either slot and takes value 1 on $(e_0,e_1)$. Hence all diagonal updates and the propagation identities are unchanged. All entries remain local units. Moreover $\delta$ is independent of $H$, since the only term depending on $H$ is parallel to $u$ and cancels in $cu-w$. Increase $H$ until both rules are strictly positive and clear denominators together by a positive integer prime to $p$.
+
+The successful bit inserts a fixed multiple of $s$ at every marked root because $\widetilde W(e_0,e_1)=cu$ before clearing. All factors below are units. The joining estimate now applies to the successful sector itself, and the untouched-block lower bound applies to both answers. This proves Theorem H. \hfill$\square$
+
+\newpage
+\subsection*{What did the observer pay?}
+For any rational $\rho$ between zero and one use a fixed binary expansion of $\rho$ (all ones for 1). Follow its digits from the root for $n-2$ steps when $n\ge2$. At each step a sibling to the left is marked, a sibling to the right is untouched. Leave the final continuing block untouched. Thus $B_n=n-1$ and $0\le\rho-\rho_n\le 2^{2-n}$. The digits are eventually periodic, so only a finite control and a test for the last two levels are needed. The geometry alone sets the rational multiplier. Supplying an arbitrary infinite digit string would also allow an externally specified real multiplier.
+
+In particular the fixed alternating digits of $2/3$ give $\lambda/3$ with one bit. For $k$ marked blocks the histogram version has at most $1+\binom{2k+15}{15}$ answers. Direct verification reads $2\rho_n N-2k$ spins in the worst case for either rule. This is the number of strict descendants of the marked roots. A sublinear worst-case decision tree cannot attain a strict loss of rate by Section 13. Thus for fixed positive $\rho$ the order of query cost is sharp, even though the optimal constant is unknown. Zero output bits always give the full rate.
+
+\textbf{A separate cost of forgetting orientation.} Consider a tree of height two on spins 0 and 1. Ask whether the two leaves on the left are both 0. With $W_{i;jk}=[i=j](2-j)$ the successful weight is 24. Reversing the rule gives 20: the marked child vector is $(2,0)$ and the ordinary child vector $(4,2)$ in both cases. Add 8 to every entry to obtain positive weights. The sums remain distinct modulo 8. In fact they become 22120 and 22068. If instead the bit asks whether \emph{either} sibling pair is all zero, every subtree swap preserves the event and Theorem G gives universal order insensitivity. Both questions forget every internal spin. Reading the same fixed leaf patterns at the bottom left of larger trees costs bounded queries and preserves the full rate in the models here. Exact sensitivity at a given height and limiting rate are distinct tests.
+
+\newpage
+\section{A second digit in the three-spin test}
+Return to the 8,154 primitive nilpotent patterns in Section 12. Let $r$ be the residue period, one or two. Choose a unit coordinate at a cycle point and normalize it to 1. Write $g$ for the projective return. Modulo four on this residue disk the map on the second digit is affine with linear part $A$ equal to the residue differential. Since $A^2=0$, two returns send every lift to the same fixed lift. More generally two returns gain at least one digit on differences within the disk by Taylor expansion. Thus there is a unique limiting point there, with no doubling of the period.
+
+\textbf{Necessary equations.} For a positive irrational rate every point on this lifted cycle must have zero sum, and both trace and determinant of the projective return derivative must vanish over $\Q_2$. Indeed the distance estimate of Section 12 applies before the differential hypothesis. Its invertible and rank-one nonzero-trace arguments use only the derivative over $\Q_2$. Reduce these $r+2$ equations modulo four.
+
+For a normalized fixed lift $v$ let $F^r(v)=a v$ modulo four, with $a$ odd, and $J$ the ordinary derivative of this iterate. The radial factor is $R=2^r a$ by homogeneity. The trace and determinant to test, up to unit scaling, are
+\[
+ T=\mathrm{tr}(J)-R,\qquad E=e_2(J)-RT,
+\]
+where $e_2$ sums the principal minors of size two. This follows by taking a basis starting with $v$ and passing to the quotient. Use each intermediate unnormalized vector for its zero-sum test.
+
+After division by two the equations are affine in the eighteen new coefficient bits. Indeed all calculations use polynomials and unit inversions at fixed residues, and products of two increments vanish modulo four. Evaluate at zero and the eighteen basis vectors and count the kernel if the target is in the image. The counts below are numbers of residue maps by number of passing lifts per map.
+\[
+\begin{array}{c|rrr}
+ r\backslash\text{lifts}&16384&32768&65536\\\hline
+ 1&0&4488&1248\\
+ 2&552&1818&48
+\end{array}
+\]
+Thus 300,613,632 of 2,137,522,176 lifts pass. No residue map disappears. For the 4,488 and 552 full row rank cases the same equations lift indefinitely: the fixed point equation has invertible derivative $I-A$ modulo two, so each next digit of the point is uniquely determined by the coefficient increments. The linear response modulo two is unchanged at every step, hence surjective for the remaining equations. This gives dyadic solutions of necessary conditions only, without asserting positive integer realizations or the required speed of approach.
+
+\newpage
 \section{Checks, limitations and questions}
+Run \texttt{pool.py} for the one-bit column and the ordered example, and \texttt{lifts.py} for the second-digit counts. The Lean module \texttt{Pooling} checks histogram products, divisibility certificates and selected linear identities. Theorems F--H and the lift argument remain written proofs.
 For $B=30$ the dyadic binary rate is $53+\Lambda_{30}\simeq64.75446290872535$. The following are the coordinate minima in Section 7. They include all scalar shifts.
 \begin{center}
 \begin{tabular}{c|rrrrrr}

@@ -2,8 +2,9 @@
 
 ## Strictly positive spin systems
 
-Paper IV, draft 3, studies [permissible observations](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Permissible-observations). From this directory run the following with assertions enabled.
+Paper IV, draft 4, studies [permissible observations](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Permissible-observations). From this directory run the following with assertions enabled.
 
+- Run pool.py for the alternating correction and order witness, lifts.py for the modulo-four tests, and economy.py for interaction ranges and path budgets. [Pooling.lean](../../lean/ATG/Pooling.lean) checks selected identities. See [the property survey](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Properties-of-tensors-and-questions).
 - `python classify.py` computes the stopping probability and rational offsets for finite rules with visible boundaries and separate answers. Try the one-third rule and the example with two different limits.
 - `python detect.py` tests the binomial counts for order detection on a small tree. The all-height argument is in Section 14.
 - `python observations.py` compares two ordered tensors, checks the dyadic costs for both schedules and enumerates the three-spin quadratic maps modulo two, including the return differential test.
