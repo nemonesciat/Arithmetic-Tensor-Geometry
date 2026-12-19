@@ -23,7 +23,7 @@
 \medskip
 \textbf{Review status.} AI-assisted research draft prepared with OpenAI Codex. No independent human review is recorded. Only selected lemmas have been checked in Lean.
 
-\textbf{Abstract.} For each prime we construct a positive sixteen-spin binary tensor. Every assignment has valuation zero, yet the valuation of the sum per leaf tends to a Liouville number $\lambda$. For repeated finite observation rules with visible boundaries we compute all phase limits as $q\lambda+b$, with rational $b$ and $q$ the probability of eventually stopping on a uniform path. With hidden cut roots, a single bit can retain any rational fraction of $\lambda$ for a suitable ordered rule. We compute one dyadic inspection price on an interval and prove a strict cost of symmetry. At rational prices the normalized lattices cycle. Corners of a restricted cut envelope recover Liouville approximations.
+\textbf{Abstract.} For each prime we construct positive tensors on binary trees with sixteen spins and on eight-child trees with three spins. In the binary model every assignment has valuation zero, yet the valuation of the sum per leaf tends to a Liouville number $\lambda$. For repeated finite observation rules with visible boundaries we compute all phase limits as $q\lambda+b$, with rational $b$ and $q$ the probability of eventually stopping on a uniform path. With hidden cut roots, a single bit can retain any rational fraction of $\lambda$ for a suitable ordered rule. We compute one dyadic inspection price on an interval and prove a strict cost of symmetry. At rational prices the normalized lattices cycle. Corners of a restricted cut envelope recover Liouville approximations.
 
 \section{What is counted?}
 An ordered full $d$-ary tree of height $n$ has $d^n$ leaves. A spin lies in $\{1,\dots,r\}$. Each internal vertex contributes the integer $W_{i;j_1,\ldots,j_d}$ determined by its spin and its children's spins in order. Multiply over vertices and sum over assignments. Equivalently, with $F_i(x)=\sum_J W_{i;J}\prod_k x_{j_k}$,
@@ -36,9 +36,9 @@ An integer weight counts local colours, already summed when the spins are fixed.
 
 \textbf{Theorem B.} Cut the binary tree into complete descendant subtrees meeting every leaf once. Keep the spins at their roots and above, summing all spins below. Take the minimum valuation among the resulting sector counts and divide by $2^n$. This converges to the rate in Theorem A exactly when the cut has $o(2^n)$ blocks. Section 7 gives a quantitative estimate and a family of intermediate rates.
 
-\textbf{Theorems D and E.} For one ordered realization the full limit survives precisely when the number of visible vertices is sublinear, wherever they lie. Equal visible counts at every level permit both rational and Liouville limits.
+\textbf{Theorems C--E.} Section 7 gives the convex hull of cut budgets and rates. For one ordered realization the full limit survives precisely when the number of visible vertices is sublinear, wherever they lie. Equal visible counts at every level permit both rational and Liouville limits.
 
-\textbf{Theorems F and G.} Sections 13--14 classify finite instructions with visible boundaries and test sensitivity to order. Sections 11--12 restrict the three-spin binary problem at two.
+\textbf{Theorems F--K.} Sections 13--15 treat finite instructions, order and one-bit pooling. Sections 17, 19 and 20 give optimal prices, periodicity and corner recovery. Sections 11--12, 16 and 18 form a separate investigation of necessary three-spin conditions at two.
 
 \newpage
 \section{An integer clock and its discounted sum}
@@ -105,7 +105,7 @@ A linear combination with coefficients of pairwise distinct valuations modulo si
 
 \newpage
 \section{Three spins with every interaction allowed}
-We first make the degree-eight model positive and remove the boundary weights. Write $T$ for the map from physical to auxiliary coordinates and $U=T^{-1}$. We want $T\one$ to have valuations $Ls_i$ and the row $\one^tU$ to have distinct valuations modulo six. These are open local conditions. For a witness take $v_i=p^{Ls_i}$ and $b^t=3(1,p,p^2)/((1,p,p^2)v)$. Map $\one$ to $v$ and map the kernel of $\one^t$ isomorphically onto the kernel of $b^t$. This gives $b^tT=\one^t$ even at $p=3$.
+This is an existence proof. There is no computed instance of this section in the accompanying scripts. We first make the degree-eight model positive and remove the boundary weights. Write $T$ for the map from physical to auxiliary coordinates and $U=T^{-1}$. We want $T\one$ to have valuations $Ls_i$ and the row $\one^tU$ to have distinct valuations modulo six. These are open local conditions. For a witness take $v_i=p^{Ls_i}$ and $b^t=3(1,p,p^2)/((1,p,p^2)v)$. Map $\one$ to $v$ and map the kernel of $\one^t$ isomorphically onto the kernel of $b^t$. This gives $b^tT=\one^t$ even at $p=3$.
 
 Allow separate lifts $N_{d,i}$ in the three pairs, using the same lift each time a pair occurs in a given degree. Rational coefficients with the prescribed reductions suffice. At the real place aim for $N_{2,i}=p^{-2L}x^2$ for all $i$, and $N_{3,i}=p^{-L}xy^2$ for $i=1,2$ but $N_{3,3}=p^{-3L}x^3$. The resulting limiting map is
 \[
@@ -167,9 +167,9 @@ For clarity, expand a physical vector $y$ first in the basis $u_0,\ldots,u_{14},
 \]
 Thus on each standard basis vector the $X_1$ component has valuation $-d_0$ and every other component has strictly greater valuation. All entries of $S_3$ have valuation $-33$. All other columns have entries of valuation at least $-26$, including $S_{15}$ by its formula. The $Y_{11}$ output alone therefore gives valuation $-33-2d_0$ at every ordered input and output before scaling. The terms from the other rows have strictly larger valuation. This proves the unit assertion locally.
 
-Over the reals take the first fifteen columns to be $\eta(e_i-e_{15})$ for sufficiently small positive rational $\eta$ and impose the same last-column formula. The last column is positive, and the last inverse row is $p^{12}\one^t/16$, also positive. Approximate the first fifteen columns simultaneously as in Section 3. Preserve the strict local bounds, column sum valuations $d_0-a_i$ and real signs. Then choose $H>12B+50$ large enough that the positive contribution from $q$ dominates each of the finitely many real entries. Increasing $H$ never harms the local bounds. Clear denominators by a positive integer prime to $p$.
+Over the reals take the first fifteen columns to be $\eta(e_i-e_{15})$ for sufficiently small positive rational $\eta$ and impose the same last-column formula. The last column is positive, and the last inverse row is $p^{12}\one^t/16$, also positive. Approximate the first fifteen columns simultaneously as in Section 3. Preserve the strict local bounds, column sum valuations $d_0-a_i$ and real signs. Throughout the binary construction start with $H=6B+100$ and increase it if needed, as in \texttt{positive.py}, so that the positive contribution from $q$ dominates each of the finitely many real entries. Increasing $H$ never harms the local bounds. Clear denominators by a positive integer prime to $p$.
 
-At height $n$ the common valuation shift is $K(2^n-1)+12\cdot2^n$. The auxiliary $q$ valuation apart from this is $H(2^n-1)$, eventually larger than all active valuations. The column sums distinguish the latter modulo six within each group. Hence the total has limiting rate
+At height $n$ the common valuation shift is $K(2^n-1)+12\cdot2^n$. The auxiliary $q$ valuation apart from this is $H(2^n-1)$, eventually larger than all active valuations. Indeed these are bounded by $6B\,2^n$. For the explicit minima used later, at heights one and two the least active valuation before offsets is at most 12 and 42 respectively by $Y_{11}$ and $A_1$. From height three use $u_1=6B+90$ in Section 5, giving an upper bound $(6B+90)2^{n-3}$. Thus the auxiliary square cannot win even after the column offsets. The column sums distinguish the latter modulo six within each group. Hence the total has limiting rate
 \[
  \lambda=K+12+\Lambda_B.
 \]
@@ -253,7 +253,7 @@ Put $C_h=K(2^h-1)+12\cdot2^h$. The active auxiliary valuations apart from $C_h$ 
 \[
  \vp(b(z_h-sq(z_h)))\le C_h+l+d_0\le 2^h\lambda-K+d_0 .
 \]
-The first term in parentheses has valuation $C_h+H2^h$, strictly larger than that of the second since $H>12B+50$ and $\Lambda_B\le6B$. There is no cancellation. Each such pairing increases the scalar valuation by at most
+The first term in parentheses has valuation $C_h+H2^h$, strictly larger than that of the second since $H\ge6B+100$ and $\Lambda_B\le6B$. There is no cancellation. Each such pairing increases the scalar valuation by at most
 \[
  2^h\lambda-L'+d_0=2^h\lambda-31.
 \]
@@ -458,7 +458,7 @@ Theorem A uses three spins at arity eight. Here we consider three spins at arity
 
 \begin{center}\small
 \begin{tabular}{lr}
-Residue behaviour in order of testing & Patterns\\ \hline
+Residue behaviour & Patterns\\ \hline
 Odd return & 146,660\\
 Three distinct nonzero even residues & 564\\
 Invertible even return of length one or two & 11,118\\ \hline
@@ -669,12 +669,12 @@ Thus 300,613,632 of 2,137,522,176 lifts pass. No residue map disappears. For the
 \section{The price of one bit}
 Fix the dyadic tensor of Section 10 with the alternating term, $B=30$. There is no additional column modification from Section 15. Write $N=2^n$. A deterministic observer inspects individual spins and returns a bit. Its cost is the worst-case number of distinct sites inspected divided by $N$. No charge is made here for computation or for a predetermined description depending on $n$. For $0\le a<\lambda$ write $D(a)$ for the infimum of limiting upper costs among sequences with $A_n\to a$. A fixed set of sites may be used, or later choices may depend on earlier answers. Symmetry below means invariance of the returned bit under independent swaps at every internal vertex.
 
-\textbf{Theorem I (a segment of the price function).} With unrestricted orientation, fixed and adaptive access give the same price. On a whole interval it is
+\textbf{Theorem I (computer-assisted).} The symmetric prices use the Section 10 costs 44 for free children and 93 throughout the original two-level slab. With unrestricted orientation, fixed and adaptive access give the same price. On a whole interval it is
 \[
  \boxed{\displaystyle D(a)=\frac{571/12-a}{125/2}
              \quad(49/3\le a\le107/4).}
 \]
-This is a computer-assisted result with finite determinant checks below. In particular for $a=\lambda/3$ the price is about $0.4159762$ reads per leaf. In fact for $22053/1024<a<22$ the symmetric prices are
+In particular for $a=\lambda/3$ the price is about $0.4159762$ reads per leaf. In fact for $22053/1024<a<22$ the symmetric prices are
 \[
  D_{\rm adaptive}^{\rm sym}(a)=2-a/22,\qquad
  D_{\rm fixed}^{\rm sym}(a)=3/2 .
@@ -743,7 +743,7 @@ Eliminating the union of the two normalized bases gives the same last column. Ea
 \subsection*{The effect of symmetry}
 For an invariant event its weight is unchanged if we replace the alternating realization by the original rule of Section 6. Indeed average the assignments over all subtree swaps as in Theorem G. Both rules have the same symmetrized local tensor. This applies to each final answer, even if the probing algorithm itself uses orientation.
 
-In auxiliary coordinates for the original rule measure a vector by the minimum of its fifteen active valuations and its $q$ valuation plus six. A free leaf scores 18 and a pinned leaf at least $-4$ by Section 6. Combining children adds their scores plus at least 41 by integrality of the active forms and $H\ge6$. Reading out a physical coordinate loses at most 33, and returning a pinned coordinate to the auxiliary basis loses at most another four. The final total readout loses at most 33. Thus any transcript with $i$ internal and $l$ leaf pins has exponent at least
+In auxiliary coordinates for the original rule measure a vector by the minimum of its fifteen active valuations and its $q$ valuation plus six. A free leaf scores 18 and a pinned leaf at least $-4$ by Section 6. Combining children adds their scores plus at least 41 by integrality of the active forms and the Section 6 choice of $H$ (here 6 suffices). Reading out a physical coordinate loses at most 33, and returning a pinned coordinate to the auxiliary basis loses at most another four. The final total readout loses at most 33. Thus any transcript with $i$ internal and $l$ leaf pins has exponent at least
 \[
  59N-37i-22l-74\ \ge\ 44N-22(i+l)-74.
 \]
