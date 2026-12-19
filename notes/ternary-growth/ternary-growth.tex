@@ -16,7 +16,7 @@
 \emergencystretch=2em
 \raggedbottom
 \begin{document}
-{\small 19 DECEMBER 2026 \hfill DRAFT FOR INDEPENDENT REVIEW}
+{\small 19 DECEMBER 2026 / REVISION 3 \hfill DRAFT FOR INDEPENDENT REVIEW}
 
 \vspace{6mm}
 {\huge\bfseries Transcendental coefficient growth\\[3pt] in ternary quadratic iteration\par}
@@ -36,7 +36,7 @@ exists in the extended reals. Our examples have finite limits. For an integer $B
  Q_{p,B,i}(X)=X_i\big(p^{s_i}X_i+p^{s_{i-1}-1}X_{i-1}\big).
  \label{eq:map}
 \end{equation}
-This map evaluates a bilinear tensor on two equal inputs. Regularity here means that the only common zero over an algebraic closure of $\Q_p$ is the origin.
+This map evaluates a bilinear tensor on two equal inputs. Changing $p$ rebuilds the map with the same valuation data. This is why the recurrence below is independent of $p$. Regularity here means that the only common zero over an algebraic closure of $\Q_p$ is the origin.
 
 \begin{theorem}\label{main}
 The maps \eqref{eq:map} are regular. Their limits $L_p(Q_{p,B})=L_B$ are transcendental and depend only on $B$. Define
@@ -62,7 +62,7 @@ Let $v_i(n)$ be the minimum coefficient valuation of coordinate $i$ at depth $n$
 \begin{proof}
 Divide each coordinate by its content power $p^{v_i}$ and reduce. The resulting three forms are algebraically independent initially. At the next step, dividing by the predicted powers gives, in these forms $Y$, a nonzero scalar multiple of $Y_i^2$ or $Y_iY_{i-1}$, or a sum of both with nonzero coefficients at a tie.
 
-Fix a monomial order in formal variables $Y$. The three leading exponent rows are $2e_i$ or $e_i+e_{i-1}$. If any square occurs the determinant is the product of the diagonal entries. Otherwise it is 2. Thus the rows are independent over $\Q$ as integer exponent vectors, even in residue characteristic two. Distinct products of the new forms have distinct leading monomials. Substitution of the old independent forms preserves independence. No coordinate vanishes after division, proving both the induction and the valuation formula.
+Fix a monomial order in formal variables $Y$. The three leading exponent rows are $2e_i$ or $e_i+e_{i-1}$. If any square occurs the determinant is the product of the diagonal entries. Otherwise it is 2. Thus the rows are independent over $\Q$ as integer exponent vectors, even in residue characteristic two. Distinct products of the new forms have distinct leading monomials. Thus the three new forms are algebraically independent in formal variables. Substituting the old forms preserves this by the induction hypothesis. This proves nonvanishing after division and supplies the hypothesis for the next step. Only nonzero residues of the unit factors were used, so the recurrence also holds with arbitrary unit multipliers on the six coefficients.
 \end{proof}
 
 Write $M=\min_i w_i$. Its difference from the coefficient minimum lies between 1 and $B$. Subtract $M$ from each coordinate to obtain the successive states
@@ -74,13 +74,13 @@ The minimum starts at 1 and doubles except at the third step, when it becomes $2
 \[
                   (0,b-1,c+\min(c,b-1)).
 \]
-After $B$ steps the state is $(0,0,C(B))$. Indeed the last coordinate doubles $r(B)$ times and then adds $B-r(B)-1,\ldots,0$. One more step gives a shortfall of one and restarts the same process at $C(B)$.
+After $B$ steps the state is $(0,0,C(B))$. Indeed the last coordinate doubles $r(B)$ times and then adds $B-r(B)-1,\ldots,0$. One more step gives a shortfall of one and after rotation gives $(0,C(B),1)$. Since $C(B)>B$ by Lemma~\ref{sep}, induction restarts this rule indefinitely.
 
 Put $B_0=B$, $B_{k+1}=C(B_k)$, $n_0=3$, $n_{k+1}=n_k+B_k+1$. Dividing the minimum recurrence by $2^n$ and telescoping gives
 \begin{equation}\label{digits}
                     L_B=1-\sum_{k\ge0}2^{-n_k}.
 \end{equation}
-For $B=30$ the first four positions are $3,34,367,52883$. The exponents encode the successive shortfalls of the shifted minimum.
+The first term is $1/8$ and the remaining sum lies strictly between zero and $1/8$ since $n_1\ge34$. Thus $3/4<L_B<7/8$. For $B=30$ the first four positions are $3,34,367,52883$. The exponents encode the successive shortfalls of the shifted minimum.
 
 \newpage
 \section{Classification of polynomial relations}
@@ -92,7 +92,7 @@ For $D>B\ge30$,
 Moreover $C(B)\sim B^2/2$ and $C(B)>B$ on this range.
 \end{lemma}
 \begin{proof}
-Write $r=r(B)$. If $r(B+1)=r$ the first difference is $B-r$. Otherwise $r(B+1)=r+1$ and the difference is $2^r=B-r-1$. Both are at least $3B/4$ since $r+1\le\log_2 B+2\le B/4$. The addition rule gives $C(B)\le1+B(B-1)/2\le B^2/2$. Summing first differences proves the inequality. The formula for $C$ gives the remaining assertions since $2^r\le 2B$ and $B-r\ge 3B/4$.
+Write $r=r(B)$. If $r(B+1)=r$ the first difference is $B-r$. Otherwise $r(B+1)=r+1$ and the difference is $2^r=B-r-1$. Both are at least $3B/4$ since $r+1\le\log_2 B+2\le B/4$. The addition rule gives $C(B)\le1+B(B-1)/2\le B^2/2$. Hence $C(D)-C(B)\ge 3B(D-B)/4$ by summation. Dividing by $C(B)\le B^2/2$ gives the claim. The formula for $C$ gives the remaining assertions since $2^r\le 2B$ and $B-r\ge 3B/4$.
 \end{proof}
 
 In particular $n_{k+1}\sim B_k$ because successive $B_k$ have ratios tending to infinity. The earlier terms are negligible by a geometric bound. Thus $n_{k+1}/n_k\to\infty$. Truncation in \eqref{digits} gives a rational with denominator dividing $2^{n_k}$ and strictly positive absolute error at most $2^{1-n_{k+1}}$. These are Liouville approximations of arbitrary order.
@@ -109,7 +109,7 @@ For finitely many disjoint orbits advance each to its first value at least $H$, 
 \]
 Each change is invertible affine over $\Q$. At level $k$ the iterates $C^k(D_i)$ occur in this order followed by $C^{k+1}(D_1)$. By Lemma~\ref{sep}, the ratio across each adjacent pair tends to infinity, including the last pair by comparing $D_m$ with $C(D_1)$. Since $n_{k+1}(D_i)\sim C^k(D_i)$, the merged digit positions $N_j$ have no ties after a finite prefix and $N_{j+1}/N_j\to\infty$.
 
-Let $x=(L_{D_i})_i$ and let $x_j$ truncate every series through position $N_j$. Suppose $P(x)=0$ for a nonzero integer polynomial of least total degree $d$. The bounded gradient on the unit cube gives $|P(x_j)|\le K2^{1-N_{j+1}}$. A nonzero value is at least $2^{-dN_j}$ by clearing denominators. Hence eventually $P(x_j)=0$. Each successive truncation changes one coordinate, with each coordinate changing infinitely often. Along these steps the difference quotients vanish, so all partial derivatives vanish at $x$. In characteristic zero one derivative is a nonzero polynomial of smaller degree, a contradiction. This proves Theorem~\ref{main}.
+Let $x=(L_{D_i})_i$ and let $x_j$ truncate every series through position $N_j$. Suppose $P(x)=0$ for a nonzero integer polynomial of least total degree $d$. The bounded gradient on the unit cube gives $|P(x_j)|\le K2^{1-N_{j+1}}$. A nonzero value is at least $2^{-dN_j}$ by clearing denominators. Hence eventually $P(x_j)=0$. Each successive truncation changes one coordinate, with each coordinate changing infinitely often. On each such step the endpoint values are both zero. The one-variable mean value theorem gives a zero of the corresponding partial derivative between the endpoints. These intermediate points converge to $x$, so every partial derivative vanishes there. In characteristic zero one derivative is a nonzero polynomial of smaller degree, a contradiction. This proves Theorem~\ref{main}.
 \newpage
 \section{Several primes in one map}
 \begin{corollary}
@@ -134,9 +134,46 @@ The invariant uses a fixed integral lift and the coefficient norm. Equivalently,
 
 \textbf{Lean companion.} The theorem \texttt{ATG.Ternary.prime\_growth} starts with a prime $p$ and a natural $B\ge30$. It proves exact common divisibility at every depth for the three iterated polynomials, convergence of the normalized exponents and transcendence of the limit. The polynomials live in three nested polynomial rings over $\Z$. The proof reduces modulo $p$ and tracks leading exponents through ties. It then identifies the orbit with the dyadic truncations of \eqref{digits} and applies mathlib's Liouville theorem.
 
-The separate theorem \texttt{ATG.Sparse.no\_relation} proves the independence criterion for simultaneous approximations with the stated rate and single-coordinate changes. Verification of these hypotheses for the interleaved orbits, the affine classification and the several-prime construction remain paper arguments. See the \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/tree/main/lean}{source and build instructions}.
+In \texttt{ATG.Ternary}, \texttt{meeting\_values} gives the affine relation and \texttt{algebraic\_independence} proves independence over $\Q$ for every finite family with disjoint orbits. The formal proof compares pairs at shifted indices and truncates at the first digit at or after each clock time, allowing repetitions. Regularity and the several-prime construction remain paper arguments. See the \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/tree/main/lean}{source and build instructions}.
 
 \textbf{Checks for a reader.} For $B=30$, the first two updates give $332$ and $52515$. The first five coefficient minima are $0,1,4,11,25$. For the two-prime map these minima agree at 2 and 3 through depth five. Agreement so early cannot detect independence. The first distinct complementary digit occurs at position 34.
+
+\newpage
+\section{Adjoining one more number}
+The same truncations let us change the coefficient field. This section is a paper argument. Write $F=\Q(L_B:B\ge30)$. For a nonzero integer polynomial $P$, write $H(P)$ for its maximum absolute coefficient.
+
+\begin{theorem}\label{extra}
+Let $\theta\in\mathbb C$ satisfy the following condition. For each fixed degree bound $m\ge1$ there is a constant $c_m>0$ such that every nonzero $P\in\Z[T]$ of degree at most $m$ satisfies
+\[
+ |P(\theta)|\ge (2H(P))^{-c_m}.
+\]
+Then $\theta$ is transcendental over $F$. In particular, a finite set of limits from disjoint orbits remains algebraically independent over $\Q(\theta)$.
+\end{theorem}
+\begin{proof}
+If $\theta$ were algebraic over $F$, a relation would involve only finitely many starts. By the affine identities in Section 3 we can retain one per orbit and advance them as in that section. Clearing denominators gives a nonzero $A(X,T)\in\Z[X_1,\ldots,X_r,T]$ with $A(x,\theta)=0$ for the resulting tuple $x$. We may suppose $r>0$, since the hypothesis already excludes algebraic $\theta$ over $\Q$.
+
+Use the simultaneous truncations $x_j$ of Section 3. With $d$ the total degree in the $X$ variables, form
+\[
+ P_j(T)=2^{dN_j}A(x_j,T)\in\Z[T].
+\]
+A nonzero coefficient of $A$ viewed as a polynomial in $T$ is a nonzero polynomial in $X$. It does not vanish at $x$ by Theorem~\ref{main}, so by continuity $P_j$ is nonzero for all sufficiently large $j$. Its degree is bounded by $m=\max(1,\deg_T A)$ independently of $j$.
+
+On the unit cube the coefficients are bounded and $A(X,\theta)$ is Lipschitz. Thus for a fixed $C\ge1$,
+\[
+ H(P_j)\le C2^{dN_j},\qquad
+ |P_j(\theta)|\le C2^{dN_j-N_{j+1}}.
+\]
+The latter is smaller than $(2C2^{dN_j})^{-c_m}$ for large $j$ because $N_{j+1}/N_j\to\infty$. This contradicts the hypothesis. The last assertion follows by clearing rational functions in $\theta$ and using independence over $\Q$.
+\end{proof}
+
+\begin{corollary}
+For any fixed nonzero algebraic $\alpha$ we may take $\theta=e^\alpha$. For algebraic $\alpha\ne0,1$ we may take any one logarithm of $\alpha$.
+\end{corollary}
+\begin{proof}
+For fixed degree, both estimates of Cijsouw \cite[Theorems 1 and 2]{C} give the required bound since the exponent in the exponential lower bound grows at most linearly in $\log H$. Nonzero constants cause no difficulty.
+\end{proof}
+
+Taking $\alpha=1$ in the first assertion gives $e$. Taking $\log(-1)=i\pi$ in the second gives the conclusion for $\pi$ as well, since $i$ is algebraic. Thus $L_{30},L_{31},\pi$ are algebraically independent, as are $L_{30},L_{31},e$. This argument adjoins one number at a time and gives no joint assertion about $e$ and $\pi$.
 
 \newpage
 \section{Relation to earlier work}
@@ -152,9 +189,10 @@ Dalpizol \cite{D} reports an equivalence between linear and algebraic independen
 
 \textbf{Priority.} The proposed contribution to check is the explicit ternary realization, the orbit criterion for all its affine and polynomial relations, and the simultaneous prescription at distinct primes. We make no claim of priority for the general approximation method or for the individual constants.
 
-\textbf{Use of AI.} OpenAI Codex drafted all sections, developed mathematical arguments, wrote the Lean code and assisted with literature searches and citations. Claude provided feedback on earlier project notes. This working draft awaits independent human review of the mathematics, formal statements and references.
+\textbf{Use of AI.} OpenAI Codex drafted all sections, developed mathematical arguments, wrote the Lean code and assisted with literature searches and citations. Claude reviewed an earlier draft and suggested clarifications. This working draft awaits independent human review of the mathematics, formal statements and references.
 
 \begin{thebibliography}{99}\small
+\bibitem{C} P. L. Cijsouw, \href{https://www.numdam.org/article/CM_1974__28_2_163_0.pdf}{\emph{Transcendence measures of exponentials and logarithms of algebraic numbers}}, Compositio Mathematica 28 (1974), 163--178, p.~164.
 \bibitem{DG} L. DeMarco and D. Ghioca, \emph{Rationality of dynamical canonical height}, \href{https://arxiv.org/abs/1602.05614}{arXiv:1602.05614}, especially Theorem 1.2 and Section 6.
 \bibitem{LL} Z. Li and Y. Luo, \emph{Transcendence of Lyapunov exponent for holomorphic families of rational maps}, \href{https://arxiv.org/abs/2612.19238}{arXiv:2612.19238}, 2026.
 \bibitem{N} K. Nishioka, \href{https://www.impan.pl/shop/publication/transaction/download/product/82567}{\emph{Algebraic independence of Fredholm series}}, Acta Arithmetica 100 (2001), no. 4, Theorem 1.

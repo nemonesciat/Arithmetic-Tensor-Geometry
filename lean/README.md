@@ -4,11 +4,11 @@
 
 [Paper](../notes/ternary-growth/ternary-growth.pdf) · [Formalization](ATG/TernaryGrowth.lean) · [Wiki proof](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Transcendental-coefficient-growth)
 
-From this directory run `lake exe cache get` and `lake build ATG`. To check only the ternary work use `lake build ATG.TernaryOrbit ATG.TernaryIndependence` for the second command.
+From this directory run `lake exe cache get` and `lake build ATG`. To check only the ternary work use `lake build ATG.TernaryOrbit ATG.TernaryMerge` for the second command.
 
 Start with [prime_growth](ATG/TernaryOrbit.lean). For every prime and every natural parameter at least 30 it proves exact common divisibility at each iteration, convergence of the normalized exponent and transcendence of the limit. The proof uses [polynomial reduction and leading exponents](ATG/TernaryValuation.lean), the all-depth orbit argument and [Liouville approximations](ATG/TernaryGrowth.lean).
 
-[no_relation](ATG/TernaryIndependence.lean) proves that every integer polynomial vanishing on a finite tuple is zero under explicit common denominator, approximation and single-coordinate change hypotheses. Their application to the interleaved orbits, the affine classification and the several-prime construction are still paper proofs.
+[no_relation](ATG/TernaryIndependence.lean) proves that every integer polynomial vanishing on a finite tuple is zero under explicit common denominator, approximation and single-coordinate change hypotheses. The [separation proof](ATG/TernarySeparation.lean) and [truncation proof](ATG/TernaryCut.lean) supply the inputs to [TernaryMerge](ATG/TernaryMerge.lean). Its theorem `algebraic_independence` proves algebraic independence over the rationals for any finite family of starts at least 30 with pairwise disjoint forward orbits. The theorem `meeting_values` proves an invertible rational affine relation for two starts whose orbits meet. Regularity, the several-prime construction and adjoining an exponential or logarithm are paper proofs.
 
 ## Two diagonal matrices
 
