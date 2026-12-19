@@ -21,7 +21,7 @@ The mobile PDFs trim the side margins for portrait screens. Both formats have th
 
 **Volume II** begins with a different way to measure distance. It follows the cost of transforming a tensor through arithmetic, measurement and compression, then returns to the hinged square. In [How large is a hypotenuse?](volume-ii/chapters/81b-hypotenuse.md) a unit stick and a thread lead back to the rank of a matrix.
 
-[Reader index](INDEX.md) · [Prerequisites](prerequisites.md) · [Glossary and notation](reference.md) · [Interactive companions](companions/README.md) · [Research wiki](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki)
+[Reader index](INDEX.md) · [Prerequisites](prerequisites.md) · [Glossary and notation](reference.md) · [Visual proofs](companions/visual-proofs/README.md) · [Interactive companions](companions/README.md) · [Research wiki](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki)
 
 <details>
 <summary>Earlier reader editions</summary>

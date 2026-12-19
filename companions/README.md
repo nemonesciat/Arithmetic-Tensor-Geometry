@@ -2,6 +2,10 @@
 
 These optional experiments are organized by volume. The books remain complete on their own. Their PDF builds require nothing from this folder.
 
+## Visual proofs
+
+[What did the diagonal lose?](visual-proofs/README.md) follows a cancellation, breaks it by separating the inputs and gives an exact replay. [From a Lean theorem to a picture](visual-proofs/README.md#2-from-a-lean-theorem-to-a-picture) turns a tensor product of exponent lists into an induction on rows. Both examples include instructions for [Tensor Space](https://github.com/nemonesciat/Tensor-Space).
+
 ## Volume II · Chapter 6
 
 [Six shadows of a plane](volume-ii/six-shadows.html) accompanies pages 117–124. Save the HTML file and open it in a browser with JavaScript enabled. It works offline. GitHub’s source view displays the code.
