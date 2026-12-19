@@ -1,12 +1,16 @@
 # Transcendental coefficient growth in ternary quadratic iteration
 
-[Paper, revision 4](ternary-growth.pdf) · [Source](ternary-growth.tex) · [Lean build](../../lean) · [Wiki](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Transcendental-coefficient-growth)
+[Paper, revision 5](ternary-growth.pdf) · [Source](ternary-growth.tex) · [Lean build](../../lean) · [Wiki](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Transcendental-coefficient-growth)
+
+Pages 13–18 distinguish the critical cubic from the discriminant of the net and extend the cancellation obstruction to a line with a conic. For a concrete calculation, start with the four-step return on page 18. The two singular shapes both give 8/15 in that family. The general question for either shape remains open. The proposed argument for a totally invariant line on pages 16–17 especially needs review of the uniform disc estimate and the comparison of projected valuations.
 
 Pages 7–12 explore [what geometry controls transcendence](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/What-geometry-controls-transcendence). A fixed smooth critical cubic supports both rational and Liouville limits as the input lattice varies. When the critical cubic splits into three lines, the exact minimum recurrence forces rationality. The case of persistent cancellation is open. Reviewers can compare the geometric argument on pages 10–11 with the precise hypotheses of [the formal recurrence theorem](../../lean/ATG/SplitDynamics.lean).
 
 This draft is open for independent review. The observable is the largest power of a prime dividing all three iterated polynomials, measured by its exponent and normalized by the degree. Six integer coefficients give a Liouville limit. The proposed classification of relations between limits uses a separate interleaving argument.
 
 ## Where a short review would help
+
+Appendix M (page 19) gives a finite test in arbitrary dimension. Check the distinction between certifying a limit by block endpoints and proving that the full increment sequence repeats. This is a paper proof.
 
 1. **Arithmetic dynamics, page 2.** Compare the three rows of equation (1) with `evolve` and `indets` in [TernaryValuation](../../lean/ATG/TernaryValuation.lean). Does the statement of [prime_growth](../../lean/ATG/TernaryOrbit.lean) capture the intended coefficient norm, including at 2?
 2. **Diophantine approximation, page 3.** Check whether merging any finite set of disjoint orbits gives the claimed separation across each wrap from the last orbit to the first. This is needed to apply [no_relation](../../lean/ATG/TernaryIndependence.lean). Compare the paper with [the formal application](../../lean/ATG/TernaryMerge.lean), which uses a clock that can repeat the same truncation.

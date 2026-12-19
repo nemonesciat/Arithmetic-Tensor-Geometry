@@ -2,6 +2,8 @@
 
 ## Ternary quadratic iteration
 
+Revision 5 adds [SingularCubic](ATG/SingularCubic.lean), proving the determinant factorization in the chosen singular chart. [SplitDynamics](ATG/SplitDynamics.lean) proves rationality for the conic recurrence under its stated minimum and transition hypotheses, the fibre escape alternative given valuation bounds and a rational projected limit, and the value 8/15 given the period and first block. The geometric reductions, analytic covering argument and modular calculation establishing that period are paper proofs.
+
 [Paper](../notes/ternary-growth/ternary-growth.pdf) · [Formalization](ATG/TernaryGrowth.lean) · [Wiki proof](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Transcendental-coefficient-growth)
 
 From this directory run `lake exe cache get` and `lake build ATG`. To check only the ternary work use `lake build ATG.TernaryOrbit ATG.TernaryMerge` for the second command.
