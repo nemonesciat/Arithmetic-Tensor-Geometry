@@ -16,8 +16,8 @@
 \emergencystretch=2em
 \raggedbottom
 \begin{document}
-\small\setlength{\parskip}{3pt}\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
-{\small 19 DECEMBER 2026 / PAPER I / REVIEW DRAFT 1 \hfill DRAFT FOR INDEPENDENT REVIEW}
+\setlength{\parskip}{3pt}\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+{\small 19 DECEMBER 2026 / PAPER I / REVIEW DRAFT 2 \hfill DRAFT FOR INDEPENDENT REVIEW}
 
 \vspace{6mm}
 {\huge\bfseries Transcendental coefficient growth\\[3pt] in ternary quadratic iteration\par}
@@ -28,10 +28,12 @@
 {\small Prepared with OpenAI Codex. Claude reviewed a previous version. See the statement on the use of AI in Section~7.}
 
 \bigskip
-\textbf{Abstract.} Iterate a homogeneous quadratic map with integer coefficients and ask how large a power of a prime $p$ divides every coefficient of the $n$th iterate. We study its ratio to $2^n$. We exhibit a family of regular maps in three variables, each with six integer coefficients, for which $L$ is a Liouville number whose binary digits are given by an explicit integer recurrence. The value does not depend on the prime used to build the map. We determine all polynomial relations among these numbers: two of them are related exactly when two integer orbits meet. A single map realizes any prescribed finite selection of the values at distinct primes. The growth theorem and the classification are formalized in Lean.
+\textbf{Review status.} AI-assisted draft. No independent human review is recorded.
+
+\textbf{Abstract.} Iterate a homogeneous quadratic map with integer coefficients and ask how large a power of a prime $p$ divides every coefficient of the $n$th iterate. Its ratio to $2^n$ has a limit $L$. We exhibit a family of regular maps in three variables, each with six integer coefficients, for which $L$ is a Liouville number whose binary digits are given by an explicit integer recurrence. The value does not depend on the prime used to build the map. We determine all polynomial relations among these numbers: two of them are related exactly when two integer orbits meet. A single map realizes any prescribed finite selection of the values at distinct primes. The growth theorem and the classification are formalized in Lean.
 
 \section{The observable and the result}
-The exponent measures a local escape rate. For $cx^2$ it equals $(2^n-1)\vp(c)$. Three coordinates suffice for a transcendental normalized limit.
+For $cx^2$ the exponent is $(2^n-1)\vp(c)$, so the normalized limit is $\vp(c)$. For regular binary quadratics at odd primes, the \href{../binary-growth/binary-growth.pdf}{companion note} gives rationality. Three coordinates suffice for a transcendental normalized limit.
 
 For an integral homogeneous map $Q$ and a prime $p$, let $a_n(Q,p)$ be the minimum $p$-adic valuation of the coefficients of the coordinate polynomials of $Q^{\circ n}$, after like terms are collected. Take $\vp(p)=1$, $\vp(0)=+\infty$, and $Q^{\circ0}$ equal to the identity. For quadratics $a_{n+1}\ge 2a_n$, so
 \[
@@ -95,7 +97,7 @@ Put $B_0=B$, $B_{k+1}=C(B_k)$, $n_0=3$, $n_{k+1}=n_k+B_k+1$. Dividing the minimu
                     L_B=1-\sum_{k\ge0}2^{-n_k}.
 \end{equation}
 The first term is $1/8$ and the remaining sum lies strictly between zero and $1/8$ since $n_1\ge34$. Thus $3/4<L_B<7/8$. The exponents record the successive shortfalls of the shifted minimum. For $B=30$:
-\begin{center}\small
+\begin{center}
 \begin{tabular}{lrrrr}
 Phase $k$ & 0 & 1 & 2 & 3\\\hline
 Phase length parameter $B_k$ & 30 & 332 & 52515 & $1.38\times10^{9}$\\
@@ -104,7 +106,6 @@ Position of the shortfall $n_k$ & 3 & 34 & 367 & 52883
 \end{center}
 Each phase is a countdown of length $B_k$ during which a second counter grows to about $B_k^2/2$. That counter is the length of the next phase. This explains the sparse positions of the missing digits.
 
-\newpage
 \section{Classification of polynomial relations}
 \begin{lemma}\label{sep}
 For $D>B\ge30$,
@@ -132,7 +133,6 @@ For finitely many disjoint orbits advance each to its first value at least $\tau
 Each change is invertible affine over $\Q$. At level $k$ the iterates $C^k(D_i)$ occur in this order followed by $C^{k+1}(D_1)$. By Lemma~\ref{sep}, the ratio across each adjacent pair tends to infinity, including the last pair by comparing $D_m$ with $C(D_1)$. Since $n_{k+1}(D_i)\sim C^k(D_i)$, the merged digit positions $N_j$ have no ties after a finite prefix and $N_{j+1}/N_j\to\infty$.
 
 Let $x=(L_{D_i})_i$ and let $x_j$ truncate every series through position $N_j$. Suppose $P(x)=0$ for a nonzero integer polynomial of least total degree $d$; then $d\ge1$. The bounded gradient on the unit cube gives $|P(x_j)|\le K2^{1-N_{j+1}}$. A nonzero value is at least $2^{-dN_j}$ by clearing denominators. Hence eventually $P(x_j)=0$. Each successive truncation changes one coordinate, with each coordinate changing infinitely often. On each such step the endpoint values are both zero. The one-variable mean value theorem gives a zero of the corresponding partial derivative between the endpoints. These intermediate points converge to $x$, so every partial derivative vanishes there. In characteristic zero one derivative is a nonzero polynomial of smaller degree, a contradiction. This proves Theorem~\ref{main}.
-\newpage
 \section{Several primes in one map}
 \begin{corollary}
 For any nonempty finite set $S$ of primes and integers $B_p\ge30$, one regular integral ternary quadratic map has limits $L_{B_p}$ at $p\in S$ and zero elsewhere.
@@ -152,13 +152,13 @@ For $S=\{2,3\}$ and starts 30 and 31, this gives the concrete map
 Independent values occur even though for fixed $S$ all these maps are rationally conjugate. Indeed put $D=\mathrm{diag}(A_i/\Pi)$ and $F_i(Y)=Y_i(\Pi Y_i+Y_{i-1})$. Then $Q=D^{-1}F(DX)$. The input substitution changes the starting lattice. The final $D^{-1}$ changes valuations by a bounded amount. Integral unimodular conjugation preserves every $a_n$ by substitution in both directions.
 
 \section{Scope and verification}
-The invariant uses a fixed integral lift and the coefficient norm. Equivalently, evaluate at the generic tuple in $\Q_p(X_1,X_2,X_3)$ with the Gauss valuation. This need not describe an arbitrarily chosen numerical orbit. The argument leaves open which other classes of numbers such limits can realize.
+The invariant uses a fixed integral lift and the coefficient norm. Equivalently, evaluate at the generic tuple in $\Q_p(X_1,X_2,X_3)$ with the Gauss valuation. This need not describe an arbitrarily chosen numerical orbit. For diagonal starting lattices of this map, Paper II, Section 19, gives a rational or Liouville dichotomy. Other maps remain open.
 
 \textbf{Lean companion.} The theorem \texttt{ATG.Ternary.prime\_growth} starts with a prime $p$ and a natural $B\ge30$. It proves exact common divisibility at every depth for the three iterated polynomials, convergence of the normalized exponents and transcendence of the limit. The polynomials live in three nested polynomial rings over $\Z$. The proof reduces modulo $p$ and tracks leading exponents through ties. It then identifies the orbit with the dyadic truncations of \eqref{digits} and applies mathlib's Liouville theorem.
 
 In \texttt{ATG.Ternary}, \texttt{meeting\_values} gives the affine relation and \texttt{algebraic\_independence} proves independence over $\Q$ for every finite family with disjoint orbits. The formal proof compares pairs at shifted indices and truncates at the first digit at or after each clock time, allowing repetitions. Regularity and the several-prime construction remain paper arguments. See the \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/tree/main/lean}{source and build instructions}.
 
-\begin{center}\small
+\begin{center}
 \footnotesize\begin{tabular}{lll}
 Statement & Lean name & Status\\\hline
 Recurrence for the three valuations (Lemma 1) & \texttt{valuation\_recurrence} & formal\\
@@ -174,7 +174,6 @@ Adjoining one more number (Section 6) & & paper only
 
 \textbf{Checks for a reader.} For $B=30$, the first two updates give $332$ and $52515$. The first five coefficient minima are $0,1,4,11,25$. For the two-prime map these minima agree at 2 and 3 through depth five. Agreement so early cannot detect independence. The first distinct complementary digit occurs at position 34.
 
-\newpage
 \section{Adjoining one more number}
 The same truncations let us change the coefficient field. This section is a paper argument. Write $F=\Q(L_B:B\ge30)$. For a nonzero integer polynomial $P$, write $H(P)$ for its maximum absolute coefficient.
 
@@ -202,20 +201,19 @@ On the unit cube the coefficients are bounded and $A(X,\theta)$ is Lipschitz. Th
 The latter is smaller than $(2C2^{dN_j})^{-c_m}$ for large $j$ because $N_{j+1}/N_j\to\infty$. This contradicts the hypothesis. The last assertion follows by clearing rational functions in $\theta$ and using independence over $\Q$.
 \end{proof}
 
-\textbf{Remark.} In Mahler's classification of transcendental numbers, the hypothesis of Theorem~\ref{extra} says that $\theta$ is transcendental and is not a $U$-number, while every $L_B$, being a Liouville number, is a $U$-number. Mahler proved that two algebraically dependent transcendental numbers lie in the same class \cite[Chapter 3]{Bu}. For a single limit the conclusion is therefore classical. What Theorem~\ref{extra} adds is the passage from one limit to the field generated by all of them, which uses the simultaneous truncations.
+\textbf{Remark.} In Mahler's classification of transcendental numbers, the hypothesis of Theorem~\ref{extra} says that $\theta$ is transcendental and is not a $U$-number, while every $L_B$, being a Liouville number, is a $U$-number. For background on the classification see \cite[Section 3.2]{Bu}. The argument above proves the needed statement directly.  What Theorem~\ref{extra} adds is the passage from one limit to the field generated by all of them, which uses the simultaneous truncations.
 
 \begin{corollary}
 For any fixed nonzero algebraic $\alpha$ we may take $\theta=e^\alpha$. For algebraic $\alpha\ne0,1$ we may take any one logarithm of $\alpha$.
 \end{corollary}
 \begin{proof}
-For fixed degree, both estimates of Cijsouw \cite[Theorems 1 and 2]{C} give the required bound since the exponent in the exponential lower bound grows at most linearly in $\log H$. Nonzero constants cause no difficulty.
+With $S=N+\log H$, Cijsouw \cite[Theorems 1 and 2]{C} gives transcendence measures $\exp(-C_4 N^2S)$ and $\exp(-C_5N^2S(1+\log N)^2)$ respectively. For fixed degree bound $N$ and $H\ge2$ each is bounded below by $H^{-C(N,\alpha)}$ after increasing the constant. Nonzero constants cause no difficulty.
 \end{proof}
 
 Taking $\alpha=1$ in the first assertion gives $e$. Taking $\log(-1)=i\pi$ in the second gives the conclusion for $\pi$ as well, since $i$ is algebraic. Thus $L_{30},L_{31},\pi$ are algebraically independent, as are $L_{30},L_{31},e$. This argument adjoins one number at a time and gives no joint assertion about $e$ and $\pi$.
 
-\newpage
 \section{Relation to earlier work}
-Three different comparisons matter here. They concern the normalization of the dynamical quantity, the arithmetic of sparse series, and the source of the exponents.
+We compare the normalization in dynamics and the independence arguments for sparse series.
 
 \textbf{Local dynamics.} DeMarco and Ghioca \cite{DG} encode local heights by an itinerary of valuation corrections and construct irrational local heights over function fields. In particular their constructions on the projective line allow the point to vary. Here the point is fixed by the coefficient norm, the map acts in three homogeneous coordinates, and the prime is a place of the rational numbers. Our recurrence computes its own sparse itinerary from six coefficients. In the language of non-archimedean dynamics, $L_p(Q)$ is the value of the homogeneous escape-rate function of $Q$ at the Gauss point, so the theorem exhibits a transcendental value of that function at a canonical point for a map defined over $\Q$.
 
@@ -229,7 +227,7 @@ Dalpizol \cite{D} reports an equivalence between linear and algebraic independen
 
 \textbf{Use of AI.} OpenAI Codex drafted all sections, developed mathematical arguments, wrote the Lean code and assisted with literature searches and citations. Claude reviewed an earlier draft and suggested clarifications. This working draft awaits independent human review of the mathematics, formal statements and references.
 
-\begin{thebibliography}{99}\small
+\newpage\begin{thebibliography}{99}\small
 \bibitem{Bu} Y. Bugeaud, \emph{Approximation by Algebraic Numbers}, Cambridge Tracts in Mathematics 160, Cambridge University Press, 2004.
 \bibitem{C} P. L. Cijsouw, \href{https://www.numdam.org/article/CM_1974__28_2_163_0.pdf}{\emph{Transcendence measures of exponentials and logarithms of algebraic numbers}}, Compositio Mathematica 28 (1974), 163--178, pp.~164--165.
 \bibitem{DG} L. DeMarco and D. Ghioca, \emph{Rationality of dynamical canonical height}, \href{https://arxiv.org/abs/1602.05614}{arXiv:1602.05614}, especially Theorem 1.2 and Section 6.

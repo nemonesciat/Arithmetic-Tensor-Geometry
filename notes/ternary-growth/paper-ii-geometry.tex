@@ -16,15 +16,17 @@
 \emergencystretch=2em
 \raggedbottom
 \begin{document}
-{\small 19 DECEMBER 2026 / PAPER II / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+{\small 19 DECEMBER 2026 / PAPER II / REVIEW DRAFT 2 \hfill ARITHMETIC TENSOR GEOMETRY}
 \vspace{6mm}
 
 {\huge\bfseries Critical geometry and finite tests\\[3pt] for arithmetic growth\par}\medskip
 {\large When do bounded-degree relations determine a limit?\par}\bigskip
 
-\textbf{Abstract.} For a fixed regular ternary quadratic and prime, rationality of the normalized coefficient valuation is equivalent to determining the remaining growth from finitely many polynomial congruence tests on the primitive iterate. Even a triangular critical divisor admits marked images of unbounded degree. We give finite certificates for all 8,000 trials in a paired experiment at 3. A conic relation supplies the missing division in the final case. Whether every singular critical cubic forces rationality remains open.
+\textbf{Review status.} AI-assisted draft. No independent human review is recorded.
 
-\textbf{Reading guide.} Sections 1--3 formulate the criterion and its limits. Sections 4--8 give the return tests. Sections 9--14 analyze the singular shapes. Sections 15--16 are a proposed analytic extension. Sections 17--20 contrast smooth examples using the companion \href{paper-i-growth.pdf}{Paper I}. Section 21 lists sources and verification limits.\par\bigskip\hrule\medskip\textbf{A diagnostic example.} Trial 133 looked periodic until a relation between the three coordinates forced an extra division at the ninth step. Two passes around a three-step cycle carried a conic into a line. Section 8 shows why this determines the exact value $47/73$. Section 3 explains why tracking every equation of the reduced image would demand too much.
+\textbf{Abstract.} A singular source critical cubic of a regular ternary quadratic in characteristic zero is a triangle or a line meeting a smooth conic transversely. We conjecture rational arithmetic growth in both cases. We derive two obstructions to irrational growth, a flag forced by it, and rationality certificates for 8,000 trials at 3. Even a triangle admits marked images of unbounded degree. A second family rules out a uniform precision bound for the congruence tests considered here. The finite-record equivalence is nonconstructive.
+
+\textbf{Guide.} Sections 1--3 frame the question and its limits. Sections 4--5 give the normal forms. Sections 6--10 develop return tests, the flag and the certificates, including a conic relation at trial 133. Sections 11--14 study obstructions and examples. Sections 15--16 present a proposed analytic extension. Sections 17--20 contrast the smooth family from \href{paper-i-growth.pdf}{Paper I}. Section 21 gives sources and checks.
 
 \small\setlength{\parskip}{3pt}\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
 \newpage
@@ -36,7 +38,7 @@ There is an integer $C$ with $0\le e_n\le C$. Indeed powers of the variables bel
 \[
  L=\lim 2^{-n}a_n,\qquad R_n=2^nL-a_n=\sum_{j\ge0}2^{-j-1}e_{n+j}\in[0,C].
 \]
-Think of $R_n$ as the remaining growth from the primitive input $Y_n$. Our working conjecture is that $L$ is rational whenever the critical cubic is singular. This is stronger than the assertion that transcendence requires smoothness.
+Think of $R_n$ as the remaining growth from the primitive input $Y_n$. \par\textbf{Conjecture 1.} For every regular ternary quadratic and prime, $L$ is rational whenever the critical cubic is singular. This is stronger than the assertion that transcendence requires smoothness.
 
 \subsection*{A precise bounded-degree question}
 
@@ -49,6 +51,8 @@ For positive integers $D,H$, record which homogeneous polynomials over $\mathbb 
 \par 3. For some finite $D,H$ there is a single function of $S_n(D,H)$ alone giving $R_n$ at every depth.
 
 The function may depend on the map and prime. Neither the depth nor the already accumulated minimum is supplied to it. No deterministic update of the entire record is required. A test for rationality that presupposes a denominator bound is not yet an algorithm for finding one.
+
+\textbf{Vocabulary.} A seed is the initial tuple or lattice. Marked coordinates retain a chosen basis. A record lists outcomes of specified tests. An enclosure is a lattice containing the normalized image. A witness is a finite check certifying a claimed bound or return. A trial is one sampled map with its starting lattice.
 
 \newpage
 \section{Proof and limits of the criterion}
@@ -95,153 +99,11 @@ Consider $(px^2,xy+p^b y^2,pz^2)$ with $b\ge1$. This regular map has a triangula
 For any fixed $H$ and $b>H$, at depths $H$ and $H+1$ only the middle coordinate survives modulo $p^H$, with a unit coefficient. Every homogeneous relation test at every degree therefore agrees at those two depths. Yet their remaining values differ by the strictly ordered increment tails. Theorem 1 must allow precision to depend on the map.
 
 \newpage
-\section{Three copies certify a repeating block}
-
-\textbf{Proposition.} Let $Q$ be a homogeneous polynomial self-map of degree $d\ge2$ in $r$ variables over a discretely valued field. Start from the identity tuple. Assume its iterates are nonzero and let $a_n$ be their minimum coefficient valuation, $a_0=0$. Fix $k>0$. If
-\[
- a_{rk}=a_k(1+d^k+\cdots+d^{(r-1)k}),
-\]
-then the limit is $a_k/(d^k-1)$. If the first $r$ blocks of $k$ increments $a_{n+1}-d a_n$ are identical, these increments repeat forever from the start. In three variables, three copies suffice.
-
-\subsection*{Proof}
-
-Normalize the $k$-fold iterate by dividing by $\pi^{a_k}$ for a uniformizer $\pi$, and let $F$ be its reduction. By homogeneity the numerical equality says exactly that the $r$-fold iterate of $F$ is nonzero as a polynomial tuple.
-
-Over an algebraic closure of the residue field, take the Zariski closures of the successive images of affine $r$-space under $F$, starting with the whole space. These are nested irreducible closed sets containing zero. Equality at one inclusion forces equality at every subsequent inclusion by continuity and density. Each strict inclusion drops dimension. After $r$ strict drops only the origin could remain, contrary to the hypothesis. Thus all iterates of $F$ are nonzero. Using the algebraic closure avoids confusing a polynomial with its function on a finite field.
-
-Consequently the same numerical equality holds with any positive number of blocks. This gives the asserted limit along multiples of $k$. The full sequence $a_n/d^n$ is increasing in the weak sense when $Q$ is integral, by composition. In general scale $Q$ to be integral, which shifts every increment by the same constant and leaves the normalized reductions unchanged. Hence the full limit follows. For $0\le j\le k$, composition of integral normalized tuples gives
-\[
- a_{mk+j}\ge d^j a_{mk}+a_j.
-\]
-Now assume the stronger block hypothesis. The last inequality is equality for $m=0,\ldots,r-1$. Indeed the first $j$ increments of each block give the same contribution. Equality means that the reduction of the normalized $j$-step map does not vanish identically on the closure of the $m$th image under $F$. These closures have stabilized by $m=r-1$, so equality holds for every $m$. Subtracting consecutive equalities with the appropriate factor $d$ proves repetition.
-
-\subsection*{How to use the test}
-
-The equality at block endpoints alone suffices to certify the limit. It can also be checked by testing whether the normalized return survives $r$ compositions in the residue field. Section 13 avoids a full degree-4096 expansion by displaying an invariant line with nonconstant return.
-
-A pattern seen only after deleting the first few increments requires another argument. The normalized initial tuple at the start of that tail may reduce into a proper subvariety whose successive images need not be nested. In particular a table of apparent periods after a transient cannot be promoted wholesale to proofs.
-
-\newpage
-\section{A flag forced by irrational growth}
-
-\textbf{Proposition.} Scale a regular ternary quadratic so the minimum coefficient valuation is zero. If its limit is irrational, then over the residue field a simultaneous linear change of variables puts its reduction in the form
-\[
- (xy a + y^2 b + z L(x,y,z),\ z M(x,y,z),\ 0)
-\]
-for linear forms $L,M$. In particular the three reduced quadratic rows are linearly dependent. The same dependence holds for a normalized higher return if its reduced image is a line or point. A higher return may instead have a nonlinear image.
-
-\subsection*{Proof}
-
-Write $F$ for the first reduction. Section 4 forces $F^3=0$, where powers denote composition. Otherwise the limit of the scaled map is zero. More generally every normalized block must give a nilpotent reduction. Work geometrically over the algebraic closure. If $F$ were dominant it would remain dominant under iteration. Its projective image closure is thus a point or an irreducible curve.
-
-Suppose this curve is nonlinear. The next image must be empty or a point by strict dimension drop on affine cones. Thus at least two independent linear combinations of the output coordinates vanish on the image curve when evaluated after applying $F$. If the three quadratic rows are independent these give independent quadrics vanishing on an irreducible nonlinear plane curve, impossible since its equation would divide both. Dependent rows already force the image into a line. This excludes the nonlinear case.
-
-For a line image choose it as $z=0$. Its restriction either vanishes or maps to a point on that line which must itself be killed. Put that point at $[1:0:0]$, choosing any point if the restriction vanishes. Then the second row is divisible by $z$ and the first has no $x^2$ term. For a point image take the point at $[1:0:0]$ and any line through it. These choices descend to the residue field by taking the linear spans of the coefficient vectors. Conversely the displayed form dies in three steps.
-
-\subsection*{Consequence for the smoothness question}
-
-For the singular normal forms the three inner quadrics remain independent modulo the prime when their parameters are integral, by the three square monomials. Hence an integral output matrix with unit determinant in those coordinates excludes irrationality for the standard starting lattice. Even a singular output matrix must pass the flag test. If its rank is two, the surviving pencil must contain a member divisible by the image line, and its restriction must kill the resulting point.
-
-The flag lives in the reduction. It need not lift to a totally invariant line in characteristic zero. This is where Section 15 leaves room for moving lines. The concrete challenge is to follow the flags of successive normalized returns, retaining the initial lattice.
-
-\subsection*{A cubic in the plane of lines}
-
-For the net $(X^2,Y^2+bXZ,Z^2+dXY)$ let the rank-two image line be $\ell=\alpha X+\beta Y+\gamma Z$. It must satisfy
-\[
- b\beta^3+d\gamma^3+2\alpha\beta\gamma=0.
-\]
-Indeed a product $\ell(rX+sY+tZ)$ belongs to the net exactly when its $YZ$ coefficient vanishes and its $XZ,XY$ coefficients are $b,d$ times its $Y^2,Z^2$ coefficients respectively. The three equations on $(r,s,t)$ have rows $(0,\gamma,\beta)$, $(\gamma,-b\beta,\alpha)$ and $(\beta,\alpha,-d\gamma)$. Their determinant is the displayed cubic. Its vanishing tests the whole net. Membership in the surviving pencil is an additional constraint.
-
-At odd residue characteristic with $bd\ne0$ this is an irreducible nodal cubic by the same linear-in-one-variable test as in Section 10. With $b=d=0$ it is a triangle. In particular a rank-two reduction of a mixed diagonal map whose image line avoids all three coordinate points has zero limit for the primitive map. This cubic parametrizes line factors, distinct in meaning from both the source Jacobian and the discriminant in combination coordinates.
-
-\newpage
-\section{Changing the lattice after a transient}
-
-\textbf{A sufficient test.} Work over a discretely valued field. Keep an integral homogeneous map $P$ of degree $d$ and a nonzero integral polynomial seed $S$ in the original generic variables. Initially these are the primitive map and the identity. Track all scalar divisions. A fixed invertible output change alters the coefficient minimum by a bounded amount, by applying it and its inverse.
-
-For any $k\ge1$ put $D=d^k$ and let $H$ be the $k$-fold iterate of $P$ divided by the uniformizer to the power $b$, its minimum coefficient valuation. Suppose one residue input gives a value of the reduced seed whose orbit under the reduction of $H$ never hits zero. A repeated nonzero vector certifies this over a finite field. Then every $H^m(S)$ is primitive. At block endpoints the unnormalized minima are exactly
-\[
- b(1+D+\cdots+D^{m-1}).
-\]
-Thus the limit for this seed and map is $b/(D-1)$ by monotonicity after normalization. Existence of one witness suffices. The witness is evaluated after reduction of the polynomial tuple, so no assumption about typical residue inputs is involved.
-
-\subsection*{How to move}
-
-Choose an integral unimodular matrix $U$ making the bottom rows of $UP$ zero modulo the prime after row reduction. Let $E$ have diagonal entries one on the independent rows and the uniformizer on the remaining rows. Put $B=U^{-1}E$. The new pair is
-\[
- S'=B^{-1}P(S),\qquad P'=B^{-1}P(B\,\cdot).
-\]
-Both are integral. The orbit is advanced by one and expressed in the new basis. If $P'$ has content valuation $a$, replace it by its primitive part. If the resulting limit is $L'$, the old limit is $(L'+a/(d-1))/d$. This identity also proves rationality backwards through any finite sequence of moves.
-
-\subsection*{Paired experiment at 3}
-
-The accompanying script returns.py uses the 4,000 matrices in the review protocol with seed 5. It pairs $(X^2,Y^2,Z^2+cXY)$ with $(X^2,Y^2+XZ,Z^2+c'XY)$ where $c'=c$ for nonzero $c$ and $c'=1$ otherwise. It tests blocks through length four and at most nine lattice moves. Trials may repeat.
-
-For triangles, 3,513 trials had zero limit, 290 positive trials passed a direct block test and 166 more passed after moving. For a line and conic the counts were 3,605, 250 and 108. The 31 and 37 remaining trials respectively were undecided at this stage. Sections 7 and 8 resolve them. These are sufficient tests, with no statistical claim about the two families.
-
-\newpage
-\section{Finite certificates from a cycle of lattices}
-
-\textbf{Return test.} All 68 outstanding trials from Section 6 admit rationality certificates. For 67 of them a cycle of enclosing lattices suffices. The last one needs an extra relation at a single step. The accompanying files exceptional.py and exceptional.csv reproduce the tests from the original generator.
-
-Fix a block $P=Q^k$ of degree $D=2^k$ and a width $w$. Here powers of maps denote iteration. Start with the identity basis $B_0$. At step $j$, take $b_j$ to be the minimum coefficient valuation of $P(B_j X)$. Divide by $3^{b_j}$. Take the lattice spanned over the integers localized at 3 by the coefficient columns of this normalized polynomial tuple, enlarged by $3^w$ times the standard lattice. Choose a lower triangular basis $B_{j+1}$ with positive power-of-three pivots and entries below them reduced against the later columns. Then
-\[
- T_j(X)=3^{-b_j} B_{j+1}^{-1}P(B_jX)
-\]
-is integral. This is an enclosure. New polynomial relations among the actual inputs could make it too large.
-
-\subsection*{Why the test terminates and what it certifies}
-
-There are only finitely many lattices between the two fixed bounds, since they correspond to subgroups of a finite quotient. Use a deterministic canonical basis, or stop on identical bases. The resulting transition list repeats after a transient. Starting at a recorded input over a finite extension of the residue field, follow the reduced maps $T_j$. A repeated pair of phase and nonzero vector certifies survival indefinitely. A failed witness has no converse.
-
-Put $m_0=0$ and $m_{j+1}=Dm_j+b_j$. The original iterate at time $kj$ is $3^{m_j}B_j$ times the composed integral tuple. The witness proves that tuple has a unit coefficient. Applying $B_j$ changes its minimum by between zero and $w$, by the lattice inclusions. Thus if the basis repeats at $i<j$, the limit is
-\[
- L=\frac{m_j-m_i}{D^j-D^i}.
-\]
-Indeed differences a period apart multiply by $D$ at each step. The bounded error disappears and the full normalized sequence converges by monotonicity and the bounded subsequence.
-
-The table gives each trial number, shape, block, width, transient length, period, field size, starting point and answer. Field elements are encoded by base-three digits in increasing powers of a root. For field sizes 9, 27, 81 and 243 the respective relations are $u^2=-1$, $u^3=u+2$, $u^4=u+1$ and $u^5=u+1$. The script checks that multiplication by every nonzero element permutes each field. The calculations concern this finite sample, with no assertion of universality.
-
-\newpage
-\section{When a conic forces an extra division}
-
-\textbf{Trial 133, line and conic.} Put $A=X^2$, $B=Y^2+XZ$, $C=Z^2+XY$. The map is
-\[
- Q=(9A-2C,\ 3B+3C,\ 27A-3B-3C).
-\]
-Its limit at 3 is $47/73$. A lattice cycle alone missed a division because the input to the cycle already lies on a conic after reduction.
-
-\subsection*{A three-step calculation}
-
-Use the bases of Section 7 with width six and block length one. Besides the identity the first four bases, specified by columns, are
-\[
- (e_1,3e_2+24e_3,27e_3),\quad (e_1,9e_2,9e_3),\quad
- (e_1,3e_2,3e_3),\quad (e_1,3e_2+6e_3,9e_3).
-\]
-The second basis after the identity returns after three more steps. The initial divisions have exponents $0,1$, followed by $2,1,1$ per cycle. Use coordinates $(x,y,s)$ with $s=y+z$ in the current basis. If the first two ordinary coordinates after step one are $a,b$, step two gives $(ab,-b^2,a^2)$ modulo 3. Thus $x^2+ys=0$.
-
-By direct substitution the three reduced steps in these coordinates are
-\[
- (x(x+y),xs,x^2),\qquad (xy,xs,x^2),\qquad (xy,xs-y^2,x^2).
-\]
-Their composition is $[x^2(x+y)]^2$ times $U=(xs,s(x+y)-x^2,s^2)$. The first two coordinates of $U^2$ sum to $s^2(x^2+ys+3(xs-x^2))$. Thus after two cycles $x+y=0$ modulo 3, even if a discarded common factor vanishes. This calculation is polynomial and holds at the generic input.
-
-\subsection*{The ninth step}
-
-At time eight the actual normalized tuple therefore belongs to the smaller lattice with columns $(1,18,0),(0,27,0),(0,0,9)$. On this lattice all three rows of $Q$ are divisible by 27. The nine successive exponents are $0,1,2,1,1,2,1,1,3$, giving total content at least 329 by doubling and adding.
-
-Set $H=3^{-329}Q^9$. In the field of nine elements encoded in Section 7, iterating its reduction gives
-\[
- (1,0,4)\longmapsto(3,6,4)\longmapsto(2,8,7)\longmapsto(7,5,1).
-\]
-These values can be checked by lifting the digits to Gaussian integers and dividing after each step. The third image is nonzero, so Section 4 gives $329/(512-1)=47/73$. Lean verifies the conic and cycle identities. The lattice arithmetic and finite witness are checked separately.
-
-\newpage
 \section{When the critical cubic is three lines}
 
 Here completely split means a product of three linear forms over an algebraic closure in characteristic zero. We assume throughout that the quadratic triple has no common projective zero. The calculation distinguishes changes useful for classifying the equations from changes allowed in iteration.
 
-\textbf{Normal forms.} If the critical cubic splits, independent changes of input and output coordinates reduce the triple to
+\textbf{Proposition 1 (Normal forms).} If the critical cubic splits, independent changes of input and output coordinates reduce the triple to
 \[
  (X^2,Y^2,Z^2+cXY),\qquad c=0\ \text{or}\ 1.
 \]
@@ -272,7 +134,7 @@ After a single conjugation there is still an arbitrary invertible output matrix 
 \newpage
 \section{Why a singular critical cubic must split off a line}
 
-\textbf{Proposition.} Over an algebraically closed field of characteristic zero, the critical cubic of a regular ternary quadratic map is either smooth, a smooth conic with a transverse line, or a triangle. In particular an irreducible node or cusp cannot occur.
+\textbf{Proposition 2.} Over an algebraically closed field of characteristic zero, the critical cubic of a regular ternary quadratic map is either smooth, a smooth conic with a transverse line, or a triangle. In particular an irreducible node or cusp cannot occur.
 
 Here the critical cubic is the determinant of the derivative in the input plane. The discriminant of the net of conics is a different cubic in the plane of linear combinations of the outputs. The distinction is essential. Compare \href{https://pbelmans.ncag.info/assets/thesis.pdf#page=164}{Belmans, Table 6.1 and Example 6.61} for the classical net classification. We give a direct source-plane calculation.
 
@@ -286,7 +148,7 @@ where $k=0$ or $1$. On $x=1$ the linear part of the determinant is $2k(ey+2fz)$.
 
 If $k=0$, the determinant is $2x$ times the binary Jacobian of the last two forms. Those forms have no common projective zero, since one could then solve for $x$ in the first row. Their degree-two map has two distinct critical points in characteristic zero. Indeed the ramification divisor has degree two and local degree at most two. This gives a triangle.
 
-If $k=1$, then $e=f=0$. The third row is a nonzero square up to a scalar. Differentiating it exhibits the line $y=0$ as a component. Now apply the restriction calculation in Section 9. Its only nonsplit case is
+If $k=1$, then $e=f=0$. The third row is a nonzero square up to a scalar. Differentiating it exhibits the line $y=0$ as a component. Now apply the restriction calculation in Section 4. Its only nonsplit case is
 \[
  (X^2,Y^2+bXZ,Z^2+dXY),\qquad bd\ne0.
 \]
@@ -297,9 +159,158 @@ The determinant is $2X(4YZ-bdX^2)$. The conic is smooth and meets the line at tw
 For this last triple the discriminant in combination coordinates $[s:t:r]$ has equation $4str-b^2t^3-d^2r^3=0$. At $[1:0:0]$ its tangent cone is $4tr$. It is irreducible since the coefficient of $s$ and the constant term in $s$ are coprime in the polynomial ring in $t,r$. Thus the same map really does carry a nodal cubic, in the other plane. Only the source Jacobian records pointwise ramification for iteration.
 
 \newpage
+\section{Three copies certify a repeating block}
+
+\textbf{Proposition 3.} Let $Q$ be a homogeneous polynomial self-map of degree $d\ge2$ in $r$ variables over a discretely valued field. Start from the identity tuple. Assume its iterates are nonzero and let $a_n$ be their minimum coefficient valuation, $a_0=0$. Fix $k>0$. If
+\[
+ a_{rk}=a_k(1+d^k+\cdots+d^{(r-1)k}),
+\]
+then the limit is $a_k/(d^k-1)$. If the first $r$ blocks of $k$ increments $a_{n+1}-d a_n$ are identical, these increments repeat forever from the start. In three variables, three copies suffice.
+
+\subsection*{Proof}
+
+Normalize the $k$-fold iterate by dividing by $\pi^{a_k}$ for a uniformizer $\pi$, and let $F$ be its reduction. By homogeneity the numerical equality says exactly that the $r$-fold iterate of $F$ is nonzero as a polynomial tuple.
+
+Over an algebraic closure of the residue field, take the Zariski closures of the successive images of affine $r$-space under $F$, starting with the whole space. These are nested irreducible closed sets containing zero. Equality at one inclusion forces equality at every subsequent inclusion by continuity and density. Each strict inclusion drops dimension. After $r$ strict drops only the origin could remain, contrary to the hypothesis. Thus all iterates of $F$ are nonzero. Using the algebraic closure avoids confusing a polynomial with its function on a finite field.
+
+Consequently the same numerical equality holds with any positive number of blocks. This gives the asserted limit along multiples of $k$. The full sequence $a_n/d^n$ is increasing in the weak sense when $Q$ is integral, by composition. In general scale $Q$ to be integral, which shifts every increment by the same constant and leaves the normalized reductions unchanged. Hence the full limit follows. For $0\le j\le k$, composition of integral normalized tuples gives
+\[
+ a_{mk+j}\ge d^j a_{mk}+a_j.
+\]
+Now assume the stronger block hypothesis. The last inequality is equality for $m=0,\ldots,r-1$. Indeed the first $j$ increments of each block give the same contribution. Equality means that the reduction of the normalized $j$-step map does not vanish identically on the closure of the $m$th image under $F$. These closures have stabilized by $m=r-1$, so equality holds for every $m$. Subtracting consecutive equalities with the appropriate factor $d$ proves repetition.
+
+\subsection*{How to use the test}
+
+The equality at block endpoints alone suffices to certify the limit. It can also be checked by testing whether the normalized return survives $r$ compositions in the residue field. Section 13 avoids a full degree-4096 expansion by displaying an invariant line with nonconstant return.
+
+A pattern seen only after deleting the first few increments requires another argument. The normalized initial tuple at the start of that tail may reduce into a proper subvariety whose successive images need not be nested. In particular a table of apparent periods after a transient cannot be promoted wholesale to proofs.
+
+\newpage
+\section{A flag forced by irrational growth}
+
+\textbf{Proposition 4.} Scale a regular ternary quadratic so the minimum coefficient valuation is zero. If its limit is irrational, then over the residue field a simultaneous linear change of variables puts its reduction in the form
+\[
+ (xy a + y^2 b + z L(x,y,z),\ z M(x,y,z),\ 0)
+\]
+for linear forms $L,M$. In particular the three reduced quadratic rows are linearly dependent. The same dependence holds for a normalized higher return if its reduced image is a line or point. A higher return may instead have a nonlinear image.
+
+\subsection*{Proof}
+
+Write $F$ for the first reduction. Section 6 forces $F^3=0$, where powers denote composition. Otherwise the limit of the scaled map is zero. More generally every normalized block must give a nilpotent reduction. Work geometrically over the algebraic closure. If $F$ were dominant it would remain dominant under iteration. Its projective image closure is thus a point or an irreducible curve.
+
+Suppose this curve is nonlinear. The next image must be empty or a point by strict dimension drop on affine cones. Thus at least two independent linear combinations of the output coordinates vanish on the image curve when evaluated after applying $F$. If the three quadratic rows are independent these give independent quadrics vanishing on an irreducible nonlinear plane curve, impossible since its equation would divide both. Dependent rows already force the image into a line. This excludes the nonlinear case.
+
+For a line image choose it as $z=0$. Its restriction either vanishes or maps to a point on that line which must itself be killed. Put that point at $[1:0:0]$, choosing any point if the restriction vanishes. Then the second row is divisible by $z$ and the first has no $x^2$ term. For a point image take the point at $[1:0:0]$ and any line through it. These choices descend to the residue field by taking the linear spans of the coefficient vectors. Conversely the displayed form dies in three steps.
+
+\subsection*{Consequence for the smoothness question}
+
+For the singular normal forms the three inner quadrics remain independent modulo the prime when their parameters are integral, by the three square monomials. Hence an integral output matrix with unit determinant in those coordinates excludes irrationality for the standard starting lattice. Even a singular output matrix must pass the flag test. If its rank is two, the surviving pencil must contain a member divisible by the image line, and its restriction must kill the resulting point.
+
+The flag lives in the reduction. It need not lift to a totally invariant line in characteristic zero. This is where Section 15 leaves room for moving lines. The concrete challenge is to follow the flags of successive normalized returns, retaining the initial lattice.
+
+\subsection*{A cubic in the plane of lines}
+
+For the net $(X^2,Y^2+bXZ,Z^2+dXY)$ let the rank-two image line be $\ell=\alpha X+\beta Y+\gamma Z$. It must satisfy
+\[
+ b\beta^3+d\gamma^3+2\alpha\beta\gamma=0.
+\]
+Indeed a product $\ell(rX+sY+tZ)$ belongs to the net exactly when its $YZ$ coefficient vanishes and its $XZ,XY$ coefficients are $b,d$ times its $Y^2,Z^2$ coefficients respectively. The three equations on $(r,s,t)$ have rows $(0,\gamma,\beta)$, $(\gamma,-b\beta,\alpha)$ and $(\beta,\alpha,-d\gamma)$. Their determinant is the displayed cubic. Its vanishing tests the whole net. Membership in the surviving pencil is an additional constraint.
+
+At odd residue characteristic with $bd\ne0$ this is an irreducible nodal cubic by the same linear-in-one-variable test as in Section 5. With $b=d=0$ it is a triangle. In particular a rank-two reduction of a mixed diagonal map whose image line avoids all three coordinate points has zero limit for the primitive map. This cubic parametrizes line factors, distinct in meaning from both the source Jacobian and the discriminant in combination coordinates.
+
+\textbf{Three planes for the same normal form.} Equations are up to a nonzero scalar in characteristic zero. Section 7 derives the last row.
+\begin{center}\small
+\begin{tabular}{ll}
+Source critical locus & $X(4YZ-bdX^2)=0$\\
+Singular combinations & $4str-b^2t^3-d^2r^3=0$\\
+Linear factors in the net & $b\beta^3+d\gamma^3+2\alpha\beta\gamma=0$
+\end{tabular}\end{center}
+
+\section{Changing the lattice after a transient}
+
+\textbf{Proposition 5 (A sufficient test).} Work over a discretely valued field. Keep an integral homogeneous map $P$ of degree $d$ and a nonzero integral polynomial seed $S$ in the original generic variables. Initially these are the primitive map and the identity. Track all scalar divisions. A fixed invertible output change alters the coefficient minimum by a bounded amount, by applying it and its inverse.
+
+For any $k\ge1$ put $D=d^k$ and let $H$ be the $k$-fold iterate of $P$ divided by the uniformizer to the power $b$, its minimum coefficient valuation. Suppose one residue input gives a value of the reduced seed whose orbit under the reduction of $H$ never hits zero. A repeated nonzero vector certifies this over a finite field. Then every $H^m(S)$ is primitive. At block endpoints the unnormalized minima are exactly
+\[
+ b(1+D+\cdots+D^{m-1}).
+\]
+Thus the limit for this seed and map is $b/(D-1)$ by monotonicity after normalization. Existence of one witness suffices. The witness is evaluated after reduction of the polynomial tuple, so no assumption about typical residue inputs is involved.
+
+\subsection*{How to move}
+
+Choose an integral unimodular matrix $U$ making the bottom rows of $UP$ zero modulo the prime after row reduction. Let $E$ have diagonal entries one on the independent rows and the uniformizer on the remaining rows. Put $B=U^{-1}E$. The new pair is
+\[
+ S'=B^{-1}P(S),\qquad P'=B^{-1}P(B\,\cdot).
+\]
+Both are integral. The orbit is advanced by one and expressed in the new basis. If $P'$ has content valuation $a$, replace it by its primitive part. If the resulting limit is $L'$, the old limit is $(L'+a/(d-1))/d$. This identity also proves rationality backwards through any finite sequence of moves.
+
+\subsection*{Paired experiment at 3}
+
+The accompanying script returns.py uses the 4,000 matrices in the review protocol with seed 5. It pairs $(X^2,Y^2,Z^2+cXY)$ with $(X^2,Y^2+XZ,Z^2+c'XY)$ where $c'=c$ for nonzero $c$ and $c'=1$ otherwise. It tests blocks through length four and at most nine lattice moves. Trials may repeat.
+
+For triangles, 3,513 trials had zero limit, 290 positive trials passed a direct block test and 166 more passed after moving. For a line and conic the counts were 3,605, 250 and 108. The 31 and 37 remaining trials respectively were undecided at this stage. Sections 9 and 10 resolve them. These are sufficient tests, with no statistical claim about the two families.
+
+\newpage
+\section{Finite certificates from a cycle of lattices}
+
+\textbf{Proposition 6 (Return test).} All 68 outstanding trials from Section 8 admit rationality certificates. For 67 of them a cycle of enclosing lattices suffices. The last one needs an extra relation at a single step. The accompanying files exceptional.py and exceptional.csv reproduce the tests from the original generator.
+
+Fix a block $P=Q^k$ of degree $D=2^k$ and a width $w$. Here powers of maps denote iteration. Start with the identity basis $B_0$. At step $j$, take $b_j$ to be the minimum coefficient valuation of $P(B_j X)$. Divide by $3^{b_j}$. Take the lattice spanned over the integers localized at 3 by the coefficient columns of this normalized polynomial tuple, enlarged by $3^w$ times the standard lattice. Choose a lower triangular basis $B_{j+1}$ with positive power-of-three pivots and entries below them reduced against the later columns. Then
+\[
+ T_j(X)=3^{-b_j} B_{j+1}^{-1}P(B_jX)
+\]
+is integral. This is an enclosure. New polynomial relations among the actual inputs could make it too large.
+
+\subsection*{Why the test terminates and what it certifies}
+
+There are only finitely many lattices between the two fixed bounds, since they correspond to subgroups of a finite quotient. Use a deterministic canonical basis, or stop on identical bases. The resulting transition list repeats after a transient. Starting at a recorded input over a finite extension of the residue field, follow the reduced maps $T_j$. A repeated pair of phase and nonzero vector certifies survival indefinitely. A failed witness has no converse.
+
+Put $m_0=0$ and $m_{j+1}=Dm_j+b_j$. The original iterate at time $kj$ is $3^{m_j}B_j$ times the composed integral tuple. The witness proves that tuple has a unit coefficient. Applying $B_j$ changes its minimum by between zero and $w$, by the lattice inclusions. Thus if the basis repeats at $i<j$, the limit is
+\[
+ L=\frac{m_j-m_i}{D^j-D^i}.
+\]
+Indeed differences a period apart multiply by $D$ at each step. The bounded error disappears and the full normalized sequence converges by monotonicity and the bounded subsequence.
+
+The table gives each trial number, shape, block, width, transient length, period, field size, starting point and answer. Field elements are encoded by base-three digits in increasing powers of a root. For field sizes 9, 27, 81 and 243 the respective relations are $u^2=-1$, $u^3=u+2$, $u^4=u+1$ and $u^5=u+1$. The script checks that multiplication by every nonzero element permutes each field. The calculations concern this finite sample, with no assertion of universality.
+
+\newpage
+\section{When a conic forces an extra division}
+
+\textbf{Trial 133, line and conic.} Put $A=X^2$, $B=Y^2+XZ$, $C=Z^2+XY$. The map is
+\[
+ Q=(9A-2C,\ 3B+3C,\ 27A-3B-3C).
+\]
+Its limit at 3 is $47/73$. A lattice cycle alone missed a division because the input to the cycle already lies on a conic after reduction.
+
+\subsection*{A three-step calculation}
+
+Use the bases of Section 9 with width six and block length one. Besides the identity the first four bases, specified by columns, are
+\[
+ (e_1,3e_2+24e_3,27e_3),\quad (e_1,9e_2,9e_3),\quad
+ (e_1,3e_2,3e_3),\quad (e_1,3e_2+6e_3,9e_3).
+\]
+The second basis after the identity returns after three more steps. The initial divisions have exponents $0,1$, followed by $2,1,1$ per cycle. Use coordinates $(x,y,s)$ with $s=y+z$ in the current basis. If the first two ordinary coordinates after step one are $a,b$, step two gives $(ab,-b^2,a^2)$ modulo 3. Thus $x^2+ys=0$.
+
+By direct substitution the three reduced steps in these coordinates are
+\[
+ (x(x+y),xs,x^2),\qquad (xy,xs,x^2),\qquad (xy,xs-y^2,x^2).
+\]
+Their composition is $[x^2(x+y)]^2$ times $U=(xs,s(x+y)-x^2,s^2)$. The first two coordinates of $U^2$ sum to $s^2(x^2+ys+3(xs-x^2))$. Thus after two cycles $x+y=0$ modulo 3, even if a discarded common factor vanishes. This calculation is polynomial and holds at the generic input.
+
+\subsection*{The ninth step}
+
+At time eight the actual normalized tuple therefore belongs to the smaller lattice with columns $(1,18,0),(0,27,0),(0,0,9)$. On this lattice all three rows of $Q$ are divisible by 27. The nine successive exponents are $0,1,2,1,1,2,1,1,3$, giving total content at least 329 by doubling and adding.
+
+Set $H=3^{-329}Q^9$. In the field of nine elements encoded in Section 9, iterating its reduction gives
+\[
+ (1,0,4)\longmapsto(3,6,4)\longmapsto(2,8,7)\longmapsto(7,5,1).
+\]
+These values can be checked by lifting the digits to Gaussian integers and dividing after each step. The third image is nonzero, so Section 6 gives $329/(512-1)=47/73$. Lean verifies the conic and cycle identities. The lattice arithmetic and finite witness are checked separately.
+
+\newpage
 \section{A cancellation obstruction for split cubics}
 
-\textbf{Proposition.} Suppose the three coordinate valuations eventually evolve by taking the least term valuation in every output row of the split form, including when there are ties. Then the limit is rational. Consequently a transcendental split example would require infinitely many strict losses to cancellation in these coordinates.
+\textbf{Proposition 7.} Suppose the three coordinate valuations eventually evolve by taking the least term valuation in every output row of the split form, including when there are ties. Then the limit is rational. Consequently a transcendental split example would require infinitely many strict losses to cancellation in these coordinates.
 
 Write $m_{ij}=v(M_{ij})$, omitting zero entries. Choose weights $t_j$ satisfying
 \[
@@ -330,7 +341,7 @@ The new ratio is $4r^2/(4r-1)$, again nonconstant, and the new difference of squ
 \newpage
 \section{A common obstruction for singular cubics}
 
-\textbf{Proposition.} For either singular shape, choose the coordinates of Sections 9 and 10, retaining the invertible output matrix $M$ and the transformed starting lattice. If each row eventually has exactly its predicted minimum valuation, the limit is rational. Thus every transcendental example in these classes would have infinitely many strict increases above predicted row minima.
+\textbf{Proposition 8.} For either singular shape, choose the coordinates of Sections 4 and 5, retaining the invertible output matrix $M$ and the transformed starting lattice. If each row eventually has exactly its predicted minimum valuation, the limit is rational. Thus every transcendental example in these classes would have infinitely many strict increases above predicted row minima.
 
 The triangle case is Section 11. For the transverse line and conic use the same weights $2t_j=\min_i(v(M_{ij})+t_i)$ and clear denominators. With $w_i$ the weighted coordinate valuations, put $m=\min_i w_i$ and $(x,y,z)=w-m(1,1,1)$. Before applying the adjusted matrix, the relative input gives costs
 \[
@@ -355,7 +366,7 @@ Indeed the first component before division is $g^2-(g+pA_0)^2-pg(g+pC_0)$. In od
 \newpage
 \section{A period of four with a moving residue}
 
-\textbf{Proposition.} The undecided depth-seven example in Claude's review of Section 11 has limit $8/15$ at 3. This also holds for a deformation from a triangle to a transverse line and conic. In fact, for every integer $d$ take
+\textbf{Proposition 9.} The undecided depth-seven example in Claude's review of Section 11 has limit $8/15$ at 3. This also holds for a deformation from a triangle to a transverse line and conic. In fact, for every integer $d$ take
 \[
  A=X^2,\quad B=Y^2+dXZ,\quad C=Z^2+XY,
 \]
@@ -520,7 +531,7 @@ The entire sequence for $Q_{p,B}$ is the inverse image of this one by the single
 
 Fix the smooth example $F$ and let $D_r=\mathrm{diag}(p^{r_1},p^{r_2},p^{r_3})$ for arbitrary nonnegative integers $r_i$. The lift $D_r^{-1}FD_r$ is integral. The following result describes every limit in this class.
 
-\textbf{Proposition.} Every such limit is rational or a Liouville number. The choice is determined by one finite countdown. In particular this family gives no irrational algebraic or non-Liouville transcendental limits.
+\textbf{Proposition 10.} Every such limit is rational or a Liouville number. The choice is determined by one finite countdown. In particular this family gives no irrational algebraic or non-Liouville transcendental limits.
 
 As in Paper I, Section 2, write $v_i$ for the three coefficient minima and $w_i=v_i+r_i+1$. The independent initial forms argument applies unchanged, including ties. One has
 \[
@@ -547,7 +558,7 @@ The meaningful next case keeps $F$ fixed and allows a nondiagonal starting latti
 \newpage
 \section{What the geometry rules out}
 
-\textbf{A deformation test.} No regular triple specializing to $(xz,xy,yz)$ in a fixed integral model can have a completely split critical cubic in characteristic zero. In fact no linear component of its critical cubic is possible. In the first case of the restriction argument in Section 9 there are two independent squares in the span of the outputs. In the second there is at least one square, even before requiring complete splitting.
+\textbf{A deformation test.} No regular triple specializing to $(xz,xy,yz)$ in a fixed integral model can have a completely split critical cubic in characteristic zero. In fact no linear component of its critical cubic is possible. In the first case of the restriction argument in Section 4 there are two independent squares in the span of the outputs. In the second there is at least one square, even before requiring complete splitting.
 
 Over a finite extension write a nonzero combination of the three rows as a scalar times the square of a primitive linear form. Scale the coefficients of the combination to be integral with at least one unit. Independence of the three reduced rows makes the resulting quadratic primitive, so the scalar is a unit. Reduction would put the square of a nonzero linear form in the span of $xz,xy,yz$. Its pure-square coefficients make this impossible, including in residue characteristic two.
 
@@ -557,7 +568,7 @@ This excludes a direct perturbation of the existing normalized example retaining
 
 The example distinguishes a map from a map together with its starting lattice. For the fixed map $F$, applying it to a new lattice means evaluating at the generic input $AX$ with $A$ invertible. The valuation on rational functions obtained by this substitution is the extra datum. It records, for example, the difference between two leading linear forms that become proportional after reduction. The projective inverse curves in Section 18 alone cannot record this.
 
-First, for the split forms of Section 9, can a repeated loss of precision cause nonperiodic defects with irrational sum? For a transcendental example one must control both the cancellations and the size of their eventual tail. An infinite sequence of cancellations with periodic defects does not suffice.
+First, for the split forms of Section 4, can a repeated loss of precision cause nonperiodic defects with irrational sum? For a transcendental example one must control both the cancellations and the size of their eventual tail. An infinite sequence of cancellations with periodic defects does not suffice.
 
 Second, for a smooth critical cubic, can an irrational limit have finite irrationality exponent? Section 19 excludes this for the diagonal family. A candidate would need a different phase structure, for example one in which losses recur often enough to defeat the sparse approximation argument. Even that would require a separate lower bound against other rational approximations.
 
@@ -568,7 +579,7 @@ The Lean module TernaryCritical checks the explicit derivative identities, deter
 \newpage
 \section{Literature, reproducibility and open questions}
 
-\textbf{Nets of conics.} Belmans, Presotto and Van den Bergh, \href{https://arxiv.org/pdf/1811.08810#page=32}{Comparison of two constructions of noncommutative surfaces with exceptional collections of length 4}, Section 4.2, Table 1 and Examples 55 and 61, give the relevant classical types. Their discriminant is in combination coordinates. Here the input Jacobian and the locus in the plane of lines serve different purposes. We claim no new classification of nets.
+\textbf{Nets of conics.} Belmans, Presotto and Van den Bergh, \href{https://arxiv.org/pdf/1811.08810#page=32}{Comparison of two constructions of noncommutative surfaces with exceptional collections of length 4}, Section 6.2, Table 1 and Examples 55 and 61, give the relevant classical types. Their discriminant is in combination coordinates. Here the input Jacobian and the locus in the plane of lines serve different purposes. We claim no new classification of nets.
 
 \textbf{Power images.} Dey, Görlach and Kaihnsa, \href{https://arxiv.org/abs/1807.03295}{Coordinate-wise Powers of Algebraic Varieties}, treat degrees and equations of such images. Section 3 gives a direct argument over the residue field because the exponent is prime to its characteristic. The application here compares the image degree with the information needed to establish a valuation limit.
 
@@ -576,9 +587,9 @@ The Lean module TernaryCritical checks the explicit derivative identities, deter
 
 \subsection*{What to reproduce}
 
-Run returns.py and exceptional.py with Python 3.13 in the \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/tree/main/notes/ternary-growth}{source directory}. The first stage reports 31 and 37 outstanding trials. The second regenerates them and compares all rows with exceptional.csv. In trial 133 the reduction steps are checked by evaluation over the field of three elements, which suffices since the individual variable degrees are at most two. The ninth division also depends on the conic identity.
+Run returns.py and exceptional.py with Python 3.10 or 3.13 from the \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/tree/main/notes/ternary-growth}{source directory}. Keep returns.py on the import path for exceptional.py. The first stage reports 31 and 37 outstanding trials. The second regenerates them and compares all rows with exceptional.csv. In trial 133 the reduction steps are checked by evaluation over the field of three elements, which suffices since the individual variable degrees are at most two. The ninth division also depends on the conic identity.
 
-The \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/tree/main/lean}{Lean directory} records exact theorem scopes. SingularCubic includes the determinant tests, conic identities and scalar transport. MovingPrice checks the separation and repeated-tail calculations. The full finite-record equivalence is a paper proof. The totally invariant line argument depends on a proposed binary theorem and a uniform analytic estimate awaiting specialist review. Neither is needed for Theorem 1 or the sample certificates.
+The \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/tree/main/lean}{Lean directory} records exact theorem scopes. SingularCubic includes the determinant tests, conic identities and scalar transport. The shared module MovingPrice contains the arithmetic lemmas \texttt{tail\_separation} and \texttt{repeated\_tail} used here alongside the price estimates for Paper III. The full finite-record equivalence is a paper proof. The totally invariant line argument depends on a proposed binary theorem and a uniform analytic estimate awaiting specialist review. Neither is needed for Theorem 1 or the sample certificates.
 
 \textbf{Disclosure.} OpenAI Codex drafted the arguments and code. Claude reviewed parts of the earlier combined draft and supplied the original triangle search. The three companion manuscripts are working drafts for independent scrutiny.
 

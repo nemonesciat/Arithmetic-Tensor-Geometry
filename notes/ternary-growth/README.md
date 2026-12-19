@@ -1,4 +1,4 @@
-# Transcendental coefficient growth in ternary quadratic iteration
+# Arithmetic tensor dynamics and spin systems
 
 ## Standalone manuscripts for review
 
@@ -7,8 +7,9 @@
 | I · Transcendental coefficient growth in ternary quadratic iteration | Which limits are algebraically independent? | [PDF](paper-i-growth.pdf) · [Source](paper-i-growth.tex) |
 | II · Critical geometry and finite tests for arithmetic growth | When do bounded polynomial congruences determine the remaining growth? | [PDF](paper-ii-geometry.pdf) · [Source](paper-ii-geometry.tex) |
 | III · Moving prices in arithmetic tensor powers | How far does the character decomposition stay optimal? | [PDF](paper-iii-prices.pdf) · [Source](paper-iii-prices.tex) |
+| IV · Transcendental arithmetic growth in integer spin systems | Which partial sums preserve a Liouville rate? | [PDF](paper-iv-spin.pdf) · [Source](paper-iv-spin.tex) |
 
-Start at the [review index](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Three-papers-for-review). Paper I incorporates proofreading from [PR 32](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/pull/32). Paper II gives a finite-record criterion for each fixed map. The singular-case conjecture remains open. Paper III extends the sharp continuous covering result to five rectangles. The unrestricted price transition is open. All three are working drafts awaiting external review.
+Start at the [review index](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Three-papers-for-review). Paper I incorporates proofreading from [PR 32](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/pull/32). Paper II gives a finite-record criterion for each fixed map. The singular-case conjecture remains open. Paper III extends the sharp continuous covering result to five rectangles. The unrestricted price transition is open. Papers I–III incorporate the [standalone review](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/issues/33). Paper IV gives a positive binary tensor and the attainable region for subtree observations. Reproduce it with [positive.py](../arithmetic-renormalization/positive.py). All four are working drafts awaiting independent human review.
 
 ## Earlier combined manuscript
 

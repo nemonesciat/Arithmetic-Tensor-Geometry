@@ -1,0 +1,227 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,pdftitle={Transcendental arithmetic growth in integer spin systems}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{myheadings}
+\markright{\small ARITHMETIC TENSOR GEOMETRY\quad / \quad IV\qquad Integer spin systems}
+\emergencystretch=2em
+\raggedbottom
+\newcommand{\one}{\mathbf 1}
+\newcommand{\vp}{v_p}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\begin{document}
+{\small 19 DECEMBER 2026 / PAPER IV / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+
+\vspace{6mm}
+{\huge\bfseries Transcendental arithmetic growth\\[3pt] in integer spin systems\par}
+\medskip
+{\large Total counts, positive weights and a threshold for partial observation\par}
+\medskip
+\textbf{Review status.} AI-assisted research draft prepared with OpenAI Codex. No independent human review is recorded. Only selected lemmas have been checked in Lean.
+
+\textbf{Abstract.} Fix a prime. We construct a binary tree model with sixteen spins in which every local weight is a strictly positive integer prime to that prime. Every individual spin assignment therefore has valuation zero. Yet the valuation of their total weight per leaf tends to a Liouville number. A second construction uses only three spins on an eight-child tree. Both have unit boundary weights. For the binary construction, summing complete subtrees while retaining every spin above them preserves the full rate exactly when the number of subtrees is sublinear in the leaf count.
+
+\section{What is counted?}
+An ordered full $d$-ary tree of height $n$ has $d^n$ leaves. A spin lies in $\{1,\dots,r\}$. Each internal vertex contributes the integer $W_{i;j_1,\ldots,j_d}$ determined by its spin and its children's spins in order. Multiply over vertices and sum over assignments. Equivalently, with $F_i(x)=\sum_J W_{i;J}\prod_k x_{j_k}$,
+\[
+ X(0)=\one,\qquad X(n+1)=F(X(n)),\qquad Z_n=\one^tX(n).
+\]
+An integer weight counts local colours, already summed when the spins are fixed. Write $\vp(p)=1$. The observable is $\vp(Z_n)/d^n$. It differs from the real pressure $d^{-n}\log Z_n$ and from the minimum valuation over a list of coefficients.
+
+\textbf{Theorem A.} For every prime $p$ there are strictly positive integer tensors with a Liouville limit for this observable for $(d,r)=(8,3)$ and $(2,16)$. In the latter case every tensor entry is a $p$-unit. The choice of tensor can depend on $p$.
+
+\textbf{Theorem B.} Cut the binary tree into complete descendant subtrees meeting every leaf once. Keep the spins at their roots and above, summing all spins below. Take the minimum valuation among the resulting sector counts and divide by $2^n$. This converges to the rate in Theorem A exactly when the cut has $o(2^n)$ blocks. Section 7 gives a quantitative estimate and a family of intermediate rates.
+
+The three-spin binary problem remains open here. The proofs separate three operations: creating a sparse sequence of arithmetic corrections, making all local interactions positive, and changing the resolution of the measurement.
+
+\newpage
+\section{An integer clock and its discounted sum}
+Fix $B\ge30$ and start $w(0)=(1,3,B)$. Use cyclic indices and put
+\[
+ m_i=\min(w_i+1,w_{i-1}),\qquad w'_i=w_i+m_i-1,\quad
+ T_n=\sum_i w_i(n),\quad S=\sum_{n\ge0}T_n/8^{n+1}.
+\]
+All coordinates lie between 1 and $B2^n$. We recall the phase calculation of Paper I because the discount and the quantity being summed have both changed.
+
+After three steps a cyclic rotation gives $(7,7+B,8)$. Start a phase at time $t$ with differences $(0,b,1)$ from the minimum. While the second gap is positive the minimum doubles and the gaps evolve by
+\[
+ (0,d,c)\longmapsto(0,d-1,c+\min(c,d-1)).
+\]
+At the first $j$ with $2^j\ge b-j-1$, the last gap is $2^j$. From then on the additions form a descending arithmetic progression. At $e=t+b$ the gaps are $(0,0,C)$ with
+\[
+ C=2^j+(b-j)(b-j-1)/2.
+\]
+One further step gives gaps $(1,0,C)$, hence the next phase after rotation. As $j\le\lceil\log_2 b\rceil$, $C>2b$ for $b\ge30$ and $C/b\to\infty$. Thus $t=o(b)$ along phase starts. Also $b=O_B((t+1)^2)$ by the preceding phase, so the spread at time $n$ is $O_B((1+n)^4)$.
+
+\textbf{Lemma 1.} $S$ is Liouville.
+
+\textit{Proof.} In one fixed cyclic order $(x,y,z)$ set $H=133x+112y+98z-30$. Direct expansion with $a_+=\max(a,0)$ gives
+\begin{align*}
+ R(w)&=8H(w)-686(x+y+z)-H(w')\\
+ &=133(x-z+1)_++112(x-1-y)_++98(y-1-z)_+.
+\end{align*}
+Choose $a=t+j$ in the order of that phase. Keeping the order fixed even after the switch, telescoping gives
+\[
+ A_a=\sum_{n<a}T_n/8^{n+1}+\frac{H(w(a))}{686\cdot8^a},\qquad
+ A_a-S=\sum_{n\ge a}\frac{R(w(n))}{686\cdot8^{n+1}}.
+\]
+From $a$ through $e$ the defect vanishes. Relative to twice, then four times, the first coordinate at $e$, the next two states are $(0,-1,C-1)$ and $(0,-2,C-3)$. Thus $R(w(e+2))\ge112$. Since $R(w(n))\le343B2^n$, the error is strictly positive and $O_B(4^{-e})$. As $e/a\to\infty$, it beats every inverse power of the available denominator $686\cdot8^a$. This proves the lemma and also works after any rational affine change of nonzero slope, by multiplying denominators by a fixed integer. \hfill$\square$
+
+\newpage
+\section{A scalar count with three spins}
+For $d=2,3$ homogenize a monic irreducible of degree $d$ over $\mathbb F_p$ and lift its coefficients to nonnegative integers. Call the result $N_d$. Such irreducibles are obtained from generators of finite field extensions. No nonzero residue pair is a zero, including at infinity. Dividing by the common power therefore gives the exact rule
+\[
+ \vp(N_d(x,y))=d\min(\vp(x),\vp(y)).
+\]
+At 2 one may use $x^2+xy+y^2$ and $x^3+x^2y+y^3$. This is the reason equal valuations cause no difficulty.
+
+Take $L=6$, $s=(1,3,B)$, $P_i=(p^L X_i,X_{i-1})$ and iterate the degree-eight map
+\[
+ F_i=X_iN_3(P_i)\prod_{j\ne i}N_2(P_j),\qquad X_i(0)=p^{Ls_i}.
+\]
+The choice of unit parts in the initial triple is immaterial. The pair minima at time $n$ are $h_n+Lm_i$ if $\vp(X_i(n))=h_n+Lw_i(n)$. Counting two copies of every minimum and a third of the $i$th gives this identity by induction, with
+\[
+ h_0=0,\qquad h_{n+1}=8h_n+L(1+2\sum_i m_i)
+                  =8h_n+L(7+2(T_{n+1}-T_n)).
+\]
+Consequently each coordinate has limiting valuation per leaf
+\[
+ \Lambda_B=\lim h_n/8^n=L(1+14S-2T_0).
+\]
+A linear combination with coefficients of pairwise distinct valuations modulo six has a unique term of minimum valuation and the same limit. In particular this holds for root weights $1,p,p^2$. For $B=30$, $a=8$, $e=33$, the preceding tail bound gives
+\[
+ 0<2415787749/205520896-\Lambda_{30}\le210\cdot4^{-34}.
+\]
+
+\textbf{A finite-depth estimate.} Write $l_n,u_n$ for the smallest and largest of the three coordinate valuations. Every pair minimum is in $[l_n,u_n]$ since the second input is unscaled. All next valuations lie in $[8l_n,8u_n]$. Thus $8^n\Lambda_B$ is in $[l_n,u_n]$ and each valuation differs from it by $O_B((1+n)^4)$ by Section 2. The same argument applies to intermediate products of the forms when their degrees are counted.
+
+\textbf{Simultaneous approximation.} Below we choose rational parameters in prescribed open real and $p$-adic sets. For rational targets $a$ locally and $b$ over the reals, $a+(b-a)p^k/(1+p^k)$ tends to $a$ locally and $b$ over the reals. Apply this coordinatewise. Strict inequalities, nonzero determinants and specified finite valuations persist on sufficiently small neighbourhoods.
+
+\newpage
+\section{Three spins with every interaction allowed}
+We first make the degree-eight model positive and remove the boundary weights. Write $T$ for the map from physical to auxiliary coordinates and $U=T^{-1}$. We want $T\one$ to have valuations $Ls_i$ and the row $\one^tU$ to have distinct valuations modulo six. These are open local conditions. For a witness take $v_i=p^{Ls_i}$ and $b^t=3(1,p,p^2)/((1,p,p^2)v)$. Map $\one$ to $v$ and map the kernel of $\one^t$ isomorphically onto the kernel of $b^t$. This gives $b^tT=\one^t$ even at $p=3$.
+
+Allow separate lifts $N_{d,i}$ in the three pairs, using the same lift each time a pair occurs in a given degree. Rational coefficients with the prescribed reductions suffice. At the real place aim for $N_{2,i}=p^{-2L}x^2$ for all $i$, and $N_{3,i}=p^{-L}xy^2$ for $i=1,2$ but $N_{3,3}=p^{-3L}x^3$. The resulting limiting map is
+\[
+ F^*(X)=(X_1X_2X_3)^2(X_3^2,X_1^2,X_3^2).
+\]
+In real coordinates $m=(x_1+x_2+x_3)/3$, $z_i=x_i-m$ for $i=1,2$, choose
+\[
+ Tx=(m+\epsilon^2 z_1,m+\epsilon z_2,m).
+\]
+This is invertible for $\epsilon>0$. Applying $U$ to the output reads off its third coordinate as the new mean, the first minus third divided by $\epsilon^2$ as the first deviation and the second minus third divided by $\epsilon$ as the second deviation. These converge coefficientwise to $m^8,0,0$ respectively: the first difference is identically zero and the second is $O(\epsilon^2)$. Thus all three output polynomials tend to $m^8$.
+
+Every degree-eight coefficient of $m^8$ is strictly positive. Fix a sufficiently small rational $\epsilon$. Now approximate the real and local targets simultaneously for the entries of $T$ and the forms. All polynomial coefficients stay strictly positive, while the local conditions of Section 3 remain valid.
+
+For each monomial divide its coefficient equally among all orderings of its eight inputs. Multiply the resulting tensor by one positive integer $D$ clearing all denominators. All ordered weights are strictly positive integers. Since $U F(Tx)$ iterates by conjugacy, its unweighted total uses the prescribed auxiliary seed and readout. Scaling adds $\vp(D)(8^n-1)/7$ to the valuation. The limiting rate is $\Lambda_B+\vp(D)/7$, proving the first part of Theorem A.
+
+\textbf{Why three spins and eight children?} The two forms protect against cancellation at equal input valuations. The product in Section 3 uses degrees $1+3+2+2$. Decreasing the arity while keeping three spins would require a different implementation of this calculation or another mechanism. The next construction changes the state space.
+
+\newpage
+\section{Three binary levels per update}
+Use the original integer forms of Section 3. Define a simultaneous homogeneous quadratic map $G$ on fifteen coordinates in three groups. Only the arrows displayed below occur.
+\[
+ \underbrace{X_i}_{3}\longrightarrow
+ \underbrace{Y_{ij}}_{6,\ i\le j}\longrightarrow
+ \underbrace{(A_i,B_i)}_{6}\longrightarrow X_i .
+\]
+The first arrow computes $X_iX_j$. The second computes $X_iN_3(P_i)$ and $\prod_{j\ne i}N_2(P_j)$ as quadratics in $Y$: sort each quartic monomial by index and pair consecutive factors. The last arrow computes $A_iB_i$. Fix an order for each quadratic product, thereby specifying a bilinear tensor even on unequal inputs. In particular $Y_{11}$ uses the ordered pair $(X_1,X_1)$.
+
+Start the $X$ group at $v=(p^6,p^{18},p^{6B})$ and the other groups at zero. Exactly one group is active at each time. At time $3j$ the active group is the $j$th iterate of Section 3. Every active valuation is divisible by six by the form identities. At times $3j+r$, $r=0,1,2$, the active valuations lie between $2^r l_j$ and $2^r u_j$. Hence each is
+\[
+ 2^{3j+r}\Lambda_B+O_B((1+j)^4).
+\]
+Adjoin a sixteenth coordinate $q$ with rule $q'=p^H q^2$ and initial value 1. Write $G_H$ for the extension, $w=(v,0,\ldots,0,1)$ for the seed. We may choose $H$ arbitrarily large. This additional coordinate will ensure strict positivity over the reals.
+
+\textbf{The change of coordinates.} Write $S_*$ for a matrix mapping auxiliary coordinates to physical ones and $T_*=S_*^{-1}$. We impose
+\[
+ S_*w=p^{-12}\one .
+\]
+The physical seed $\one$ then starts the auxiliary system at $p^{12}w$. We shall arrange that the readout $\one^t S_*$ distinguishes all valuations within an active group and that the ordered tensor
+\[
+ W=p^{K} S_* G_H(T_*\,\cdot,T_*\,\cdot),\qquad K=33+2\vp(16)
+\]
+has strictly positive rational entries of valuation zero. The notation $G_H(x,y)$ denotes the ordered bilinear rule just specified.
+
+Two features of this step matter. Positivity concerns every ordered tensor entry, including the two orders of a mixed pair. The local unit condition concerns these same entries before adding different spin assignments. The next section verifies both conditions for a single choice of matrix.
+
+\newpage
+\section{A positive binary tensor of units}
+Number the columns from 0 to 15 in the order $X$, lexicographic $Y$, $A$, $B$, $q$. Put $a_0=0$, $a_i=12+i$ for $1\le i\le14$ except $a_3=33$. Write $d_0=\vp(16)$. At the local place let $\ell$ have eight entries $+1$ then eight $-1$. Take $u_0=16e_0$. For $i=1,\ldots,14$ take the vectors
+\[
+ u_i=\one+p(e_k-e_{8\lfloor k/8\rfloor}),\qquad
+ k=1,\ldots,7,9,\ldots,15
+\]
+in that order. Choose columns $S_i=p^{-a_i}u_i$ for $0\le i\le14$ and $S_{15}=p^{-12}\one-\sum_{i=0}^2 v_{i+1}S_i$. Here $v$ is indexed from 1. All $u_i$ have sum 16.
+
+For clarity, expand a physical vector $y$ first in the basis $u_0,\ldots,u_{14},\one$ with coefficients $b_i,b_*$. Then $b_0=\ell y/16$. The common constant remaining in the last eight positions is their average. Subtract it from each non-anchor position and divide by $p$ to get the corresponding $b_i$ for $i>0$. Subtracting their sum from the average gives $b_*$. These formulas prove invertibility and bound all coefficient losses by $d_0+1$ on integral inputs. The inverse matrix reads
+\[
+ q=p^{12}b_*,\quad X_i=p^{a_{i-1}}b_{i-1}+v_i q,\quad
+ (T_*y)_j=p^{a_j}b_j\quad(3\le j\le14).
+\]
+Thus on each standard basis vector the $X_1$ component has valuation $-d_0$ and every other component has strictly greater valuation. All entries of $S_3$ have valuation $-33$. All other columns have entries of valuation at least $-26$, including $S_{15}$ by its formula. The $Y_{11}$ output alone therefore gives valuation $-33-2d_0$ at every ordered input and output before scaling. The terms from the other rows have strictly larger valuation. This proves the unit assertion locally.
+
+Over the reals take the first fifteen columns to be $\eta(e_i-e_{15})$ for sufficiently small positive rational $\eta$ and impose the same last-column formula. The last column is positive, and the last inverse row is $p^{12}\one^t/16$, also positive. Approximate the first fifteen columns simultaneously as in Section 3. Preserve the strict local bounds, column sum valuations $d_0-a_i$ and real signs. Then choose $H>12B+50$ large enough that the positive contribution from $q$ dominates each of the finitely many real entries. Increasing $H$ never harms the local bounds. Clear denominators by a positive integer prime to $p$.
+
+At height $n$ the common valuation shift is $K(2^n-1)+12\cdot2^n$. The auxiliary $q$ valuation apart from this is $H(2^n-1)$, eventually larger than all active valuations. The column sums distinguish the latter modulo six within each group. Hence the total has limiting rate
+\[
+ \lambda=K+12+\Lambda_B.
+\]
+This proves Theorem A. The coordinate minimum $m_n$ has the same limit after normalization, since a fixed invertible matrix changes a vector minimum by a bounded amount (apply the valuation inequality to it and its inverse).
+
+\newpage\section{The density of visible spins}
+Let $m_h$ denote the minimum valuation of the sixteen root-conditioned sums at height $h$ in the final binary model. Integrality gives $m_{h+1}\ge2m_h$. Since $m_h/2^h$ increases weakly to the irrational $\lambda$, every finite value lies strictly below it. More precisely, for constants $c,C>0$ depending only on the model,
+\[
+ c\le 2^h\lambda-m_h\le C(1+h)^4 .
+\]
+The upper bound follows from Section 5 and bounded distortion under $S_*$. For the lower bound take $h=3j$ large. The active minimum $l_j$ is at most $2^h\Lambda_B$. The active column sums have valuations at most $d_0$ and distinguish the terms. Thus $m_h\le\vp(Z_h)\le 2^h\lambda-K+d_0$. The deficit at an intermediate height is at least one quarter of that at the next multiple of three, by $m_{h+1}\ge2m_h$. The finitely many early deficits are positive as well.
+
+Let the cut have $M$ blocks with heights $h_i$, sizes $s_i=2^{h_i}$ and $\sum_i s_i=N=2^n$. Keep each block root and every vertex above it visible. Each sector count is a product of conditional block sums and upper local weights. Those weights are units, and every choice of minimizing block roots can be extended. Therefore the normalized sector minimum is exactly
+\[
+ A=\frac{1}{N}\sum_i m_{h_i},\qquad
+ \lambda-A=\sum_i\frac{s_i}{N}\left(\lambda-\frac{m_{h_i}}{s_i}\right).
+\]
+Writing $\rho=M/N$, concavity of $x\mapsto(4+\log x)^4$ on $[1,\infty)$ and Jensen's inequality give, with a changed constant,
+\[
+ \boxed{\quad c\rho\le\lambda-A\le C'\rho(4+\log(1/\rho))^4.\quad}
+\]
+This proves Theorem B, including nonuniform cuts. The retained skeleton has $2M-1$ spins. In particular the logarithm of the number of possible visible assignments is sublinear exactly in the regime preserving the full rate. This counts labels, without assuming that the assignments are equiprobable.
+
+\textbf{A continuous range of rates.} Keep the first $\lfloor\theta N\rfloor$ leaves as singleton blocks in left-to-right order. Partition the remaining suffix into at most $n+1$ aligned dyadic blocks by its binary expansion. Singletons contribute zero. The other blocks have total deficit $O((1+n)^5)$ before division by $N$. Thus $A\to(1-\theta)\lambda$. For rational $0<\theta<1$ this is still Liouville. In contrast, a uniform cut at fixed height $h$ gives the rational $m_h/2^h$ at the same density $\theta=2^{-h}$. Density decides preservation of the \emph{full value}, but does not by itself decide transcendence of a partial value.
+
+\textbf{Theorem C (all attainable observations).} Put
+\[
+ E=\{(2^{-h},m_h/2^h):h=0,1,\ldots\}\cup\{(0,\lambda)\}.
+\]
+The attainable limits of $(\rho,A)$ form exactly the convex hull of $E$. At any prescribed density the smallest and largest possible rates are the lower and upper boundaries of this hull. Each extremum needs at most two limiting block heights, allowing infinity.
+
+\textit{Proof.} Every finite observation is a convex combination with weights $s_i/N$. The set $E$ is compact by convergence. Its convex hull is compact since every planar convex combination reduces to three points by affine dependence. On a supporting line only points of that line can contribute, so two suffice there.
+
+Conversely choose a finite mixture on $E$. Partition the tree first into $2^{\lfloor n/2\rfloor}$ equal subtrees. Assign them to the mixture components in proportions rounded to integers, distributing leftover subtrees arbitrarily. For finite target height $h$, cut the assigned subtrees uniformly at height $h$, possible for all large $n$. For the limiting point leave the assigned subtrees whole. The leaf proportions converge to the specified weights, proving attainability. \hfill$\square$
+
+\newpage
+\section{Checks, limitations and questions}
+For $B=30$ the dyadic binary rate is $53+\Lambda_{30}\simeq64.75446290872535$. The following are the coordinate minima in Section 7. They include all scalar shifts.
+\begin{center}
+\begin{tabular}{c|rrrrrr}
+height & 1&2&3&4&5&6\\ \hline
+$p=2$ &44&181&466&954&1999&4088\\
+$p=3,5$ &36&157&410&834&1751&3584
+\end{tabular}
+\end{center}
+The \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/tree/main/notes/arithmetic-renormalization}{reproduction directory} contains \texttt{partition.py} for the auxiliary forms and clock, and \texttt{positive.py} for the final binary tensor. Run them with Python 3.13 and assertions enabled. The second uses exact rational matrices, checks all 4,096 positive unit weights for each prime and evaluates modulo $p^{5000}$, checking that the observed valuations lie below the working precision. The weights are large. This construction optimizes neither their size nor the number of states.
+
+\textbf{Formal scope.} In the \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/tree/main/lean/ATG}{Lean sources}, \texttt{TernaryGrowth} treats the clock, \texttt{Partition} checks selected dyadic identities, finite telescoping and stage bounds, and \texttt{Visibility} verifies the averaging estimate and an abstract two-sided limit criterion. The tensor constructions, infinite approximation argument for this new discount and quantitative density estimate are written proofs for review.
+
+\textbf{Context.} De Simoi and Marmi study renormalization maps for hierarchical spin systems with multiple-spin interactions \cite{DM}. The starting clock here comes from the companion draft \cite{I}. Its coefficient result concerns a different observable. The present question requires summing over the root and all leaf assignments before measuring divisibility. No priority claim is made.
+
+\textbf{Open problems.} Can three spins suffice on a binary tree with strictly positive integer weights? If all weights are odd and there are three spins, every conditional sum is odd by induction (nine odd terms per output), and so is the total. A dyadic example would therefore need even entries or a different boundary rule. Can the polylogarithmic factor in Section 7 be reduced? Which other observation rules admit a threshold? No conclusion about transcendence of a real thermodynamic free energy follows.
+
+\begin{thebibliography}{9}
+\bibitem{DM} J. De Simoi and S. Marmi, \href{https://arxiv.org/abs/0708.0616}{Potts models on hierarchical lattices and Renormalization Group dynamics}, arXiv:0708.0616.
+\bibitem{I} Arithmetic Tensor Geometry, \href{paper-i-growth.pdf}{Transcendental coefficient growth in ternary quadratic iteration}, Paper I, research draft.
+\end{thebibliography}
+\end{document}

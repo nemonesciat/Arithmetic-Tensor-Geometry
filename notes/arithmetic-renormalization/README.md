@@ -1,5 +1,9 @@
 # Arithmetic Renormalization
 
+## Strictly positive spin systems
+
+[Paper IV](../ternary-growth/paper-iv-spin.pdf) gives the construction and the observation threshold. Run `python positive.py` in this directory with Python 3.13 and assertions enabled. It imports partition.py, constructs all 4,096 binary weights for each of 2, 3 and 5, verifies positivity and the unit condition, and checks valuations modulo the 5,000th power of each prime through height six. It prints conditional minima. At 2 the total valuation is four greater, as predicted by the column sums. The [Lean module](../../lean/ATG/Visibility.lean) covers the abstract criterion, the averaging estimate and the all-odd obstruction for three spins.
+
 ## Total counts and fluctuations
 
 Run `python third.py` to compare the [third-moment example](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Beyond-the-variance) against its predicted limit. Path multiplicities are exact through depth 400.

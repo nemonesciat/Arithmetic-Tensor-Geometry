@@ -16,25 +16,37 @@
 \emergencystretch=2em
 \raggedbottom
 \begin{document}
-{\small 19 DECEMBER 2026 / PAPER III / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+{\small 19 DECEMBER 2026 / PAPER III / REVIEW DRAFT 2 \hfill ARITHMETIC TENSOR GEOMETRY}
 \vspace{6mm}
 
 {\huge\bfseries Moving prices in arithmetic\\[3pt] tensor powers\par}\medskip
 {\large Walsh projections and weighted triangle covers\par}\bigskip
 
-\textbf{Abstract.} For an odd prime we price rational rank-one terms by their valuations and let the price parameter approach one as the tensor power grows. We prove that the character cost is asymptotically exact through the positive root of $13(e^t-1)e^{3t/2}=2$. Above $(7\log(7/2)+\log 2)/3$ four rectangular projections give a uniform saving. Five rectangles cannot improve that threshold in a continuous covering model. We do not assume a pointwise limiting price curve.
+\textbf{Review status.} AI-assisted draft. No independent human review is recorded.
 
-\textbf{Reading guide.} Sections 1--2 define the observable and the two transition thresholds. Sections 3--4 settle the continuous covering model through five rectangles. Sections 5--8 establish the lower bound. Section 9 compares neighboring literature and identifies the open questions.\par\bigskip\hrule\medskip\textbf{The question.} Can a price that approaches one change the relative cost of a tensor power by a fixed proportion? The bounds put both transition thresholds in the interval\[0.12076198\ldots\le\tau_-\le\tau_+\le3.15416265\ldots .\]The lower bound controls all sequences of nearby parameters. The upper bound comes from disjoint projections at every depth. Whether the two thresholds agree remains open.
+\textbf{Abstract.} We price each rational rank-one term at a moving parameter determined by the tensor power. The character cost is the price of the standard list obtained by tensoring the two evaluation characters. At odd primes it is exactly optimal at every depth through $t_0=0.092478\ldots$ and asymptotically optimal through $t_1=0.12076198\ldots$. The two possible transition thresholds satisfy
+\[
+ t_1\le\tau_-\le\tau_+\le T=(7\log(7/2)+\log 2)/3=3.15416265\ldots .
+\]
+We prove the upper endpoint optimal among covers by at most five rectangles in the continuous model. Existence of a limiting price curve remains open.
+
+\textbf{Theorem A (all depths).} For $13(e^{t_0}-1)e^{5t_0}=2$, $G_n(t)=1$ on $[0,t_0]$ at every depth. Section 1 gives the proof.
+
+\textbf{Theorem B (asymptotic).} For $13(e^{t_1}-1)e^{3t_1/2}=2$, $G_n(u_n)\to1$ whenever $u_n\ge0$ tends to $t\in[0,t_1]$. See Sections 5--8.
+
+\textbf{Theorem C (covers).} For $t>T$ there is a strict saving uniform in depth. In the continuous model five rectangles cannot improve on the four-rectangle threshold $T$. See Sections 3--4.
+
+\textbf{The question.} Can a parameter tending to one lower the relative cost of a tensor power by a fixed proportion? Section 2 defines the thresholds. Section 9 discusses the remaining gap.
 
 \small\setlength{\parskip}{3pt}\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
 \newpage
-\section{A transition in the moving price}
+\section{Setup and exactness at every depth}
 
  For an odd prime $p$, let $W_p$ extract the coefficient of $x$ in the product of three inputs modulo $x^2-p^2$ in the basis $1,x$. A rational rank-one term has exponent $e$ equal to the minimum valuation of its entries, with $v(p)=1$. Write $R_z$ for the infimum of the sum of $z^e$ over finite exact decompositions into nonzero rational rank-one terms. Set
 \[
  F_n(t)=2^{-n}R_{\exp(-t/n)}(W_p^{\otimes n}),\qquad G_n(t)=e^{-t}F_n(t)
 \]
-for $n\ge1$ and $t\ge0$. The earlier \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Two-columns-instead-of-random-cuts}{two-column estimate} gives $G_n(t)=1$ through the positive root $t_0$ of $13(e^t-1)e^{5t}=2$. We show that for every depth
+for $n\ge1$ and $t\ge0$. Negative exponents are allowed because exact decompositions over $\Q$ may have denominators. The infimum need not be attained by a rational list. Oddness makes 2 a unit in the character identity. Equality $F_n(t)=e^t$ means the character list is optimal. We show that for every depth
 \[
  1\le F_n(t)\le\min(e^t,3e^{2t/3}).
 \]
@@ -52,8 +64,53 @@ Project the entire character list separately onto each rectangle. Projection pre
 
 The saving arises because every supported coefficient needs a high slot, while each unprojected character term pays for the empty subset in all three slots.
 
+\newpage\subsection*{Proof of Theorem A}
+Let $N=2^n$. Retain the $N+k$ terms with original exponent $e_i<5n$ and let $x$ count those with $e_i\le-n$, called deep. Let $H$ have the character vectors as rows. Apply $H^{-t}$ in each slot and multiply by $p^n$. Each inverse loses at most $n$ digits since the sign matrix has inverse its transpose divided by $N$. The retained sum becomes
+\[
+ S=\sum_i p^{d_i} A_i\otimes B_i\otimes C_i=D+p^{3n}E,\qquad d_i\ge e_i-2n,
+\]
+with primitive factors, integral $E$ and unit diagonal tensor $D$ by the character identity. For the rank count only, omit nondeep terms with $d_i>0$. Each remaining nondeep term has a factor with two unit coordinates (mixed). Otherwise every factor is carried by $H^t$ to a primitive vector, by its empty coordinate, giving $e_i=d_i-n\le-n$.
+
+Use the full retained list. Its products $B_i C_i^t$ span all first-slot slices of $S$. The slice diagonals form a basis over the valuation ring. Subtract from each product an integral combination of slices matching its diagonal. The resulting $M_i$ lie in a common subspace of dimension at most $k$ by rank-nullity, and agree with the products off diagonal modulo $p^{3n}$.
+
+Take a diagonal $\Lambda$ and columns $u,v$ with independent indeterminates over the Gauss valued field. Then
+\[
+ [\Lambda,M_i]u\equiv(C_i^tu)\Lambda B_i-(C_i^t\Lambda u)B_i\pmod {p^{3n}}.
+\]
+Together with the equation for $v$ this recovers $B_i$ modulo $p^{3n}$ if $C_i$ is mixed. For unit positions $j,l$ the coefficient of $u_jv_l$ in the determinant is up to sign $C_{ij}C_{il}(\Lambda_{jj}-\Lambda_{ll})$, a unit. Thus the two commutator images give a space of dimension at most $2k$. Using the other slot as well gives dimension at most $4k$ whenever either other factor is mixed.
+
+Leave deep terms and the $m_B$ nondeep terms with only $B_i$ mixed unchanged. Replace $B_i$ elsewhere in the rank count by its approximation. Since $d_i>-3n$ there, the change vanishes modulo $p$. Full flattening rank gives $N\le x+m_B+4k$. Applying each slot separately and using $\sum m_\bullet\le N+k-x$ yields $N\le x+13k/2$. At least $N$ nonpositive terms pay one, the extra $k$ pay at least $e^{-5t}$ and each deep term pays a further $e^t-1$. Hence
+\[
+ F_n(t)\ge1+\min(e^t-1,2e^{-5t}/13).
+\]
+The character upper bound proves Theorem A.
+
+\begin{center}
+\setlength{\unitlength}{0.85pt}
+\begin{picture}(380,136)
+\thicklines
+\multiput(15,20)(200,0){2}{\line(1,0){150}}
+\multiput(15,20)(200,0){2}{\line(3,4){75}}
+\multiput(165,20)(200,0){2}{\line(-3,4){75}}
+\thinlines
+\put(40,53.33){\line(1,0){100}}
+\put(65,20){\line(3,4){50}}
+\put(115,20){\line(-3,4){50}}
+\put(245,60){\line(1,0){90}}
+\put(275,20){\line(3,4){45}}
+\put(305,20){\line(-3,4){45}}
+\thicklines
+\put(275,60){\line(1,0){30}}
+\put(275,60){\line(3,-4){15}}
+\put(305,60){\line(-3,-4){15}}
+\put(90,5){\makebox(0,0){Three boxes, $\mu=1/3$}}
+\put(290,5){\makebox(0,0){Four boxes, $\mu=2/5$}}
+\end{picture}
+
+\emph{Figure 1.} On $x_1+x_2+x_3=1$ the lines $x_i=\mu$ meet at a point on the left. On the right the central triangle below all three thresholds requires a fourth box. Assign overlaps by the first high slot.
+\end{center}
 \newpage
-\section{Where the saving begins}
+\section{Thresholds for the relative cost}
 
 \textbf{Two monotone envelopes.} Let $G^+(t)$ and $G^-(t)$ be the upper and lower limits of $G_n(u)$ jointly as $n\to\infty$ and $u\to t$ with $u\ge0$. Equivalently take the supremum or infimum for $n\ge j$, $|u-t|\le1/j$ and then let $j$ tend to infinity. Both functions are nonincreasing.
 
@@ -126,7 +183,7 @@ Let $W=\sum w_i$. Divide each cost of positive weight into $w_i$ equal pieces an
 \[
  W^{3W}2^{6d}\ge7^{7d}\left(\prod w_i^{w_i}\right)^3.
 \]
-Here $0^0=1$ and $e^{3T}=7^7/2^6$. There are just sixteen integer checks, two choices of $m$ and eight sign patterns. The Lean theorem \texttt{five\_boxes} verifies all sixteen. This leaves six or more boxes, and unrestricted decompositions, open.
+Equality holds for $m=2$ with only the first sign positive. Testing a grid alone could miss uncovered slivers. Here $0^0=1$ and $e^{3T}=7^7/2^6$. There are just sixteen integer checks, two choices of $m$ and eight sign patterns. The Lean theorem \texttt{five\_boxes} verifies all sixteen. This leaves six or more boxes, and unrestricted decompositions, open.
 
 \newpage
 \section{A larger interval at moving prices}
@@ -235,7 +292,7 @@ For a doubling step use $c_{i+1}-c_1\le2\alpha_i$. For the last jump use $c_J-c_
 \newpage
 \section{Comparisons and remaining questions}
 
-\textbf{Tensor powers.} The reduction of $W_p$ has exactly the three entries of the ordinary three-party W tensor. Ballico, Bernardi, Christandl and Gesmundo study \href{https://arxiv.org/abs/1803.01623}{tensor products of W-states and other symmetric tensors}. Vrana and Christandl use degenerations and border rank in \href{https://arxiv.org/abs/1310.3244}{Asymptotic entanglement transformation between W and GHZ states}. The scalar here assigns each rational product a cost according to its minimum coefficient valuation before adding the products. Bounds on rank over a field do not automatically bound this price in both directions.
+\textbf{Tensor powers.} The reduction of $W_p$ has exactly the three entries of the ordinary three-party W tensor. Ballico, Bernardi, Christandl and Gesmundo study \href{https://arxiv.org/abs/1803.01623}{On the partially symmetric rank of tensor products of W-states and other symmetric tensors}. Vrana and Christandl use degenerations and border rank in \href{https://arxiv.org/abs/1310.3244}{Asymptotic entanglement transformation between W and GHZ states}. The scalar here assigns each rational product a cost according to its minimum coefficient valuation before adding the products. Bounds on rank over a field do not automatically bound this price in both directions.
 
 \textbf{Triangle covers.} Boyer, \href{https://arxiv.org/abs/2605.04111}{Optimally Covering Large Triangles with Homothetic Unit Triangles}, considers congruent homothetic copies. Our continuous optimization allows different sizes with an exponential charge. A cover of the face is necessary for a rectangular partition of continuous support. Overlaps in an arbitrary cover do not supply a tensor decomposition without additional work. Our upper construction uses disjoint rectangles.
 
