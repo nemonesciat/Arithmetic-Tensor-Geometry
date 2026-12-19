@@ -41,3 +41,11 @@ Appendix M (page 19) gives a finite test in arbitrary dimension. Check the disti
 4. **Literature, page 6.** Which theorem, if any, already gives the independence implication for these same-base series? A precise reference with hypotheses would help, especially for the Dalpizol comparison.
 
 Please [open an issue](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/issues/new) with a page or theorem name, the step in question and any correction, example or reference. Reviewing a single step is useful. The paper discloses AI assistance in section 7. No independent human review or priority claim is implied.
+
+## Inverse problems and tensor operations
+
+- [Recovering a tensor from its own growth](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Recovering-a-tensor-from-its-own-growth)
+- [Recovering products from one growth rate](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Recovering-products-from-one-growth-rate)
+- [Encoding tensor operations in one number](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Encoding-tensor-operations-in-one-number)
+
+[SelfEncoding](../../lean/ATG/SelfEncoding.lean) treats the signal, injectivity and multiplicity uniqueness. [CyclicRecovery](../../lean/ATG/CyclicRecovery.lean) connects polynomial iteration to the signal for terminal gap at least 30 and checks evaluation and index separation. Run `python recovery.py` here for finite checks of cyclic recovery, product minima and signed contraction. The full product theorem and the precision argument are written proofs awaiting independent review.

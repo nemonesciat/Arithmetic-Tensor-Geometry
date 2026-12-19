@@ -15,6 +15,8 @@ import ATG.Questions
 import ATG.Pooling
 import ATG.QueryCost
 import ATG.PriceGeometry
+import ATG.SelfEncoding
+import ATG.CyclicRecovery
 
 /-! Formalization entry point. See README.md for the two analytic hypotheses. -/
 #print axioms ATG.fixed_obstruction
