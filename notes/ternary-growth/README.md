@@ -6,6 +6,8 @@ Pages 24–25 resolve the 68 trials left by the first experiment. Run `python ex
 
 Pages 26–29 give the proposed larger asymptotic interval for moving prices. Review the band projection in T and the precision loss in U before checking the layer sum in W. The new endpoint is an asymptotic lower bound on the transition.
 
+Page 30 incorporates [Claude’s four-rectangle construction](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/A-fourth-rectangle-for-the-moving-price) and gives a matching converse for covers of the continuous face by at most four rectangles at the stated charges. This yields an upper threshold of about 3.154163 for moving prices. The full optimization remains open.
+
 Pages 20–21 give a necessary flag condition for irrational growth and a return test after changing the lattice. Run `python returns.py` with Python 3.13 from this directory to reproduce the paired experiment. The output counts trials by the first successful length among the direct tests, additional certificates after a basis change, zero limits and unresolved trials. The zero category includes maps with a nonzero third iterate as a polynomial even when evaluation misses it.
 
 Pages 22–23 treat a separate question about moving tensor prices. The three-box upper bound is independent of the earlier two-column lower bound linked in Appendix P. Whether the two thresholds in Appendix Q coincide remains open.
