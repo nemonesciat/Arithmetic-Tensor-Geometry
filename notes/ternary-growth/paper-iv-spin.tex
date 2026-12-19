@@ -14,7 +14,7 @@
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\Q}{\mathbb Q}
 \begin{document}
-{\small PAPER IV / REVIEW DRAFT 4 \hfill ARITHMETIC TENSOR GEOMETRY}
+{\small PAPER IV / REVIEW DRAFT 5 \hfill ARITHMETIC TENSOR GEOMETRY}
 
 \vspace{6mm}
 {\huge\bfseries Transcendental arithmetic growth\\[3pt] in integer spin systems\par}
@@ -23,7 +23,7 @@
 \medskip
 \textbf{Review status.} AI-assisted research draft prepared with OpenAI Codex. No independent human review is recorded. Only selected lemmas have been checked in Lean.
 
-\textbf{Abstract.} For each prime we construct a positive sixteen-spin binary tensor. Every assignment has valuation zero, yet the valuation of the sum per leaf tends to a Liouville number $\lambda$. For repeated finite observation rules with visible boundaries we compute all phase limits as $q\lambda+b$, with rational $b$ and $q$ the probability of eventually stopping on a uniform path. With hidden cut roots, a single bit can retain any rational fraction of $\lambda$ for a suitable ordered rule. Both the binary construction and a three-spin construction on eight-child trees have unit boundary weights.
+\textbf{Abstract.} For each prime we construct a positive sixteen-spin binary tensor. Every assignment has valuation zero, yet the valuation of the sum per leaf tends to a Liouville number $\lambda$. For repeated finite observation rules with visible boundaries we compute all phase limits as $q\lambda+b$, with rational $b$ and $q$ the probability of eventually stopping on a uniform path. With hidden cut roots, a single bit can retain any rational fraction of $\lambda$ for a suitable ordered rule. For one dyadic model we determine the exact minimum inspection density on an interval and prove a strict cost of symmetry.
 
 \section{What is counted?}
 An ordered full $d$-ary tree of height $n$ has $d^n$ leaves. A spin lies in $\{1,\dots,r\}$. Each internal vertex contributes the integer $W_{i;j_1,\ldots,j_d}$ determined by its spin and its children's spins in order. Multiply over vertices and sum over assignments. Equivalently, with $F_i(x)=\sum_J W_{i;J}\prod_k x_{j_k}$,
@@ -666,7 +666,163 @@ After division by two the equations are affine in the eighteen new coefficient b
 Thus 300,613,632 of 2,137,522,176 lifts pass. No residue map disappears. For the 4,488 and 552 full row rank cases the same equations lift indefinitely: the fixed point equation has invertible derivative $I-A$ modulo two, so each next digit of the point is uniquely determined by the coefficient increments. The linear response modulo two is unchanged at every step, hence surjective for the remaining equations. This gives dyadic solutions of necessary conditions only, without asserting positive integer realizations or the required speed of approach.
 
 \newpage
+\section{The price of one bit}
+Fix the dyadic tensor of Section 10 with the alternating term, $B=30$. There is no additional column modification from Section 15. Write $N=2^n$. A deterministic observer inspects individual spins and returns a bit. Its cost is the worst-case number of distinct sites inspected divided by $N$. No charge is made here for computation or for a predetermined description depending on $n$. For $0\le a<\lambda$ write $D(a)$ for the infimum of limiting upper costs among sequences with $A_n\to a$. A fixed set of sites may be used, or later choices may depend on earlier answers. Symmetry below means invariance of the returned bit under independent swaps at every internal vertex.
+
+\textbf{Theorem I (a segment of the price function).} With unrestricted orientation, fixed and adaptive access give the same price. On a whole interval it is
+\[
+ \boxed{\displaystyle D(a)=\frac{571/12-a}{125/2}
+             \quad(49/3\le a\le107/4).}
+\]
+This is a computer-assisted result with finite determinant checks below. In particular for $a=\lambda/3$ the price is about $0.4159762$ reads per leaf. In fact for $22053/1024<a<22$ the symmetric prices are
+\[
+ D_{\rm adaptive}^{\rm sym}(a)=2-a/22,\qquad
+ D_{\rm fixed}^{\rm sym}(a)=3/2 .
+\]
+This smaller interval includes $\lambda/3$. The two symmetric observers can choose different events. Only the final bit must be invariant.
+
+The qualifier on the target matters. Retaining any transcendence permits the full rate, obtainable for free with a constant bit or by asking a nonconstant root question at vanishing density. If one requires a strict reduction but can choose its size, the infimum is still zero by Section 15 for its modified tensor, or by the block mixtures below here. Section 13 prevents attaining a fixed strict reduction with vanishing density.
+
+\textbf{Finite reduction.} Call a partial assignment a cylinder. A terminal transcript is a cylinder, so the valuation of either answer sum is at least the minimum over transcripts. Conversely a single cylinder of valuation below the total exponent gives a bit of precisely that exponent by asking membership. For any fixed budget the smallest possible exponent is thus the minimum over cylinders within budget, including the empty prescription. This argument concerns the minimum, so exact intermediate target rates will also need an interpolation argument.
+
+\newpage
+\subsection*{Block bounds with a uniform error}
+For each height $h$ list all cylinders in a block. Record $(k,v)$ where $k$ counts pins (prescribed sites) and $v$ is the least valuation among the nonzero coordinates of the root vector after summing all unpinned spins. Include free blocks. For target $a$ let $d_h(a)$ be the least mean $k/2^h$ for a probability mixture with mean $v/2^h\le a$. The all-pinned block gives zero valuation. Then
+\[
+                   d_h(a)\le D(a)\le d_h(a)+2^{1-h}.
+\]
+For the lower bound take a transcript of valuation at most the observed exponent. Cut it into blocks and ignore inspections above them. Each block contributes its common power regardless of how the upper tree is summed. The empirical distribution therefore gives the lower bound by compactness at fixed $h$.
+
+For the upper bound fix the minimizing spin at each block root and prescribe every higher spin. Their extra cost is at most two sites per block, and all upper weights are units. The resulting cylinder exponent is exactly the sum of the chosen minima. If the mixture falls short of the target, for sufficiently large $h$ mix in empty blocks of rate $m_h/2^h>a$. For smaller $h$ one can instead leave whole larger regions at a higher rate: assemble the chosen height-$h$ blocks inside large subtrees and mix those subtrees with empty ones of the same large height. Prescribe their roots and the tree above them. The extra cost per leaf of this last join tends to zero. Rounding proportions among many subtrees and taking both their height and their number to infinity gives the target. Since $a<\lambda$ membership has the required exponent eventually. This also proves equality of the two access prices by squeezing them as $h$ grows.
+
+\textbf{Pricing a read.} For a rational price $r>0$ let
+\[
+ g_h(r)=\min(v+rk),\qquad F(r)=\lim_h 2^{-h}g_h(r).
+\]
+The limit exists since $g_{h+1}\ge2g_h$ by integrality and the empty prescription bounds it above after normalization. Every attainable pair obeys $a+rD(a)\ge F(r)$. If $F(r)=b+dr$ on an open interval then $(d,b)$ is attainable whenever $b<\lambda$. Indeed take minimizing cylinders at an interior price. Testing them at one fixed price on each side forces $k/2^h\to d$ and then $v/2^h\to b$. Pinning the minimizing root costs at most one more read. Mixtures of any two such pairs follow by the same joining argument.
+
+\newpage
+\subsection*{A finite certificate for the price}
+Work over a dyadic valuation ring with an element of valuation $1/m$ for a common denominator $m$ (adjoin an $m$th root of 2). Let $L_h(r)$ be the lattice generated by each cylinder root vector multiplied by $2^{rk}$. Its least entry valuation is $g_h(r)$. At a leaf use $\one$ and $2^r e_i$. At the next height use all $W(x,y)$ on generators of the preceding lattice, together with their coordinate projections multiplied by $2^r$. This is exact by bilinearity. Write $J_h$ for the minimum determinant valuation of sixteen generator columns. An inclusion of full lattices is equality exactly when their determinant valuations agree, by elimination over the valuation ring.
+
+For clarity, $J_h$ is the minimum of affine functions of $r$, with slopes equal to the total number of reads in sixteen cylinders. For the union of two lists, scaling one list by a power of 2 whose exponent is affine in $r$ has the same concavity property. We use the following integer data. Entries in the second and fourth columns are doubled valuations. The adjacent columns give the read totals of actual minimizing bases.
+\[
+\begin{array}{c|rr|rr|r}
+r&2J_3&k_3&2J_5&k_5&\Delta\\\hline
+62&11834&63&48186&255&1136\\
+62.5&11897&33&48441&161&1142\\
+63&11930&33&48602&161&1146
+\end{array}
+\]
+At each price the determinant valuation for the union of the height-three list and the height-five list scaled by $2^{-\Delta}$ is $J_3$. Thus $L_5=2^\Delta L_3$.
+
+Interpolate $\Delta$ linearly on each half interval. On either interval the minimizing bases at its left endpoint give affine upper bounds agreeing at both ends, by the read totals in the table. Concavity gives equality for both $J_3$ and $J_5$. The union minimum is at most $J_3$ and at least its chord, hence equal as well. This proves the lattice identity at every rational price in each interval.
+
+Bilinearity gives $g_{5+j}=g_{3+j}+2^j\Delta$. Divide by $2^{5+j}$ and pass to the limit to obtain $F=\Delta/24$. Its successive slopes are $1/2$ and $1/3$, with intercepts $49/3$ and $107/4$. The line at $r=125/2$ bounds every mixture from below and both endpoints attain it. This proves the formula.
+
+\newpage
+\subsection*{Replaying the certificate}
+Run \texttt{price.py} with assertions enabled. It uses the integer tensor constructed by \texttt{positive.py}. In the following description $R=2r$ is integral. Store each column as an integer vector times $(\sqrt2)^{Rk\bmod 2}$ after removing a common factor $2^g$. Multiplying two odd-parity columns carries one factor of 2. For a pin add $R$ half-units to the coordinate valuation. For each pinned axis only a cheapest vector need be retained, up to multiplication by a unit.
+
+At each elimination step choose the least entry in half-units. Eliminate the same coordinate from all remaining columns. The multiplier is integral in the extension by the pivot inequality. On the integer parts it suffices to divide out the pivot's ordinary power of two and invert its odd part. If the pivot has odd parity and the target even, the integer quotient is even, as required. Keep the original pivot columns as generators. The sum of pivot valuations is the determinant valuation of this basis.
+
+The computation starts modulo $2^{2304}$. Removing a common ordinary power reduces precision by exactly that exponent. Elimination can be carried out by integral column operations modulo the remaining power, since the odd part is invertible. At heights three and five the common exponents $g$ and the doubled residual determinant valuations are
+\[
+\begin{array}{c|rr|r}
+ r&g_3&g_5&2J_3-32g_3=2J_5-32g_5\\\hline
+ 62&312&1448&1850\\
+ 62.5&313&1455&1881\\
+ 63&314&1460&1882
+\end{array}
+\]
+Eliminating the union of the two normalized bases gives the same last column. Each determinant used is below working precision. In particular a term invisible modulo that power cannot lower the determinant valuation. The integer powers removed at intermediate heights are accounted for twice when the next two branches join.
+
+\textbf{Scope.} The general block bounds use only unit weights and agreement of the two limiting rates. The short lattice cycle and numerical segment concern the specified ordered tensor. The optimizing observations can use height-dependent prescriptions. A finite controller attaining the same price is a separate problem.
+
+\newpage
+\subsection*{The effect of symmetry}
+For an invariant event its weight is unchanged if we replace the alternating realization by the original rule of Section 6. Indeed average the assignments over all subtree swaps as in Theorem G. Both rules have the same symmetrized local tensor. This applies to each final answer, even if the probing algorithm itself uses orientation.
+
+In auxiliary coordinates for the original rule measure a vector by the minimum of its fifteen active valuations and its $q$ valuation plus six. A free leaf scores 18 and a pinned leaf at least $-4$ by Section 6. Combining children adds their scores plus at least 41 by integrality of the active forms and $H\ge6$. Reading out a physical coordinate loses at most 33, and returning a pinned coordinate to the auxiliary basis loses at most another four. The final total readout loses at most 33. Thus any transcript with $i$ internal and $l$ leaf pins has exponent at least
+\[
+ 59N-37i-22l-74\ \ge\ 44N-22(i+l)-74.
+\]
+The bound survives merging. For a fixed read set the essential sites of an invariant bit form whole levels, by transitivity. Omitting the leaves altogether forces rate at least $m_1/2=22$ by summing the bottom pairs. Below 22 all leaves must therefore be read eventually. If the parents of leaves are omitted, condition on all other spins. Each two-level slab then contributes exactly 93 by Section 10 for the original rule. The rate is at least $93/4$. Hence both levels are essential below 22 and fixed access costs at least $3/2$.
+
+\textbf{Optimal adaptive bit.} Read every internal spin. All spins above the parents of leaves must be 0. Each sibling pair of parents must agree and take value 0 or 1. Exactly $j$ of the $M=N/4$ pairs must be 1. Reject immediately on failure of these checks. For those $j$ pairs only, require all four leaves to be 0.
+
+This event is invariant. Every choice of pairs gives the same product because the parents in each pair agree and all higher spins are fixed. An unselected pair contributes $2\cdot44$ to the valuation by Section 10. A selected pair costs zero in valuation, since every weight is a unit. Thus the successful exponent is
+\[
+                   88(M-j)+v_2\binom{M}{j}.
+\]
+The last term is $O(\log M)$ by counting factors of two in factorials. Choose $j/M\to1-a/22$. The cost $(N-1+4j)/N$ tends to $2-a/22$, matching the lower bound. This adaptive formula holds throughout $0\le a\le22$.
+
+\newpage
+\subsection*{Why two bottom levels suffice for fixed access}
+We give a cheaper active block than fixing every spin. In a block of height $h=3r+1$, require every leaf to be 0 and every parent of leaves to be 8 (physical indices start at 0). Ignore the interior except for a prescribed minimizing root. The bottom weights are units. Immediately above them the remaining tree has seed $e_8$ up to a common unit. The diagonal rule is unchanged by the alternating correction.
+
+For the explicit matrix in \texttt{positive.py} the first three coordinates of $T_*e_8$ have valuations $(-4,9,10)$, calculated by exact inversion. The three groups in Section 5 feed one another cyclically, so after every three steps the $X$ group evolves on its own. Omit the scalar shifts. Its valuation vector $x$ updates by
+\[
+ m_i=\min(x_i+6,x_{i-1}),\qquad
+ x'_i=x_i+m_i+2\sum_j m_j .
+\]
+The norm forms in Section 3 justify this even at ties. The first three updates give
+\[
+ (12,19,33),\quad(128,129,150),\quad(1044,1039,1061).
+\]
+The maximum subsequently grows by at most a factor eight per update. Returning to physical coordinates can raise the minimum by at most four since $T_*$ loses at most four. Restoring the scalar valuation $41(2^{3r}-1)$, the active block rate therefore has upper limit at most
+\[
+                     (41+1061/512)/2=22053/1024 .
+\]
+
+Take many such blocks with both $h$ and $n-h$ growing. Group them in fours. Read both bottom levels throughout the tree, all block roots and the tree above. The two parents of the four roots in a group must agree, 1 for active and 0 for inactive, with exactly $j$ active groups. Fix higher spins to 0. In active blocks apply the preceding test and prescribe the same minimizing root. Inactive blocks have just a common ordinary minimizing root prescribed. The bit is invariant. All placements have identical product, so the binomial factor again has negligible normalized valuation.
+
+The inactive rate tends to $\lambda$. For each large height choose the fraction of active groups by linear interpolation between the actual two rates and round to the nearest available fraction. This gives every target strictly between $22053/1024$ and $\lambda$ at cost at most $3/2+o(1)$. Together with the lower bound below 22 this completes Theorem I. \hfill$\square$
+
+\newpage
+\section{Which second digits extend indefinitely?}
+We can decide which of the second digits in Section 16 extend to dyadic coefficients satisfying its cycle equations exactly. This tests the equations only. It does not establish a positive irrational rate.
+
+Use a moving integral basis. For each residue point of the cycle choose a lift on $b=0$, normalizing a fixed odd coordinate to 1. This leaves one free parameter per point. Use these vectors as initial basis vectors and complete by fixed vectors independent modulo two. Prescribe the image of each cycle basis vector as a unit times its successor. This fixes three coefficients per point and leaves the unit free. All other quadratic coefficients in the moving basis are free within their prescribed residues. This parametrization is reversible even modulo four by uniqueness of the lifted projective cycle in Section 16. It leaves $18-r$ second digits before differential conditions.
+
+For a fixed point the four tangent entries (ignoring the common unit denominator) are independent mixed coefficients. With rank one modulo two, trace and determinant have independent linear parts, giving four of the sixteen choices of their second bits, all liftable by successive linear correction. With zero residue derivative write the matrix as twice a matrix. The latter must be nilpotent modulo two, also four choices: zero lifts as zero, and rank one lifts as above. Thus every fixed pattern has $2^{15}$ passing coefficient lifts.
+
+For two points complete the basis with $\one$. With tangent bases given by the other cycle vector and $\one$, the successive derivatives up to unit factors are
+\[
+ A=\begin{pmatrix}X&U\\ Z&V\end{pmatrix},\qquad
+ B=\begin{pmatrix}y&w\\ Z&t\end{pmatrix}.
+\]
+Indeed the mixed coefficient on the cycle pair has coordinates $(X,y,Z)$ and the other two mixed coefficients supply the remaining columns. These seven entries vary independently except for the displayed repetition. The equations are $\mathrm{tr}(BA)=0$ and $\det A\det B=0$.
+
+Choose the singular factor to be $A$, taking the union with the reversed test. If it is zero modulo four choose it exactly zero, keeping the shared entry zero. Otherwise write $A=d\left(\begin{smallmatrix}x&u\\z&v\end{smallmatrix}\right)$ with $d=1$ or 2 and primitive inner matrix. Enumerate all choices modulo four of that inner matrix, including the extra digits when $d=2$.
+
+\newpage
+\subsection*{The extra digit in a singular chart}
+After removing the common factor the required equations are
+\[
+                   xv=uz,\qquad xy+z(w+du)+vt=0.
+\]
+If any of $x,z,v$ is odd, solve the determinant equation using a unit pivot and correct the trace using one of $y,w,t$ with unit coefficient. Thus testing both equations modulo four suffices in this chart.
+
+Otherwise $u$ is odd. Set $z=xv/u$ exactly and put $Y=y+v(d+w/u)$. This invertible change makes the trace equation $xY+vt=0$. When either $Y$ or $t$ is odd solve for the corresponding variable $x$ or $v$ directly. If all four are even, their residues modulo four determine the dot product modulo eight, which must vanish. This suffices: halve all four variables. Their prescribed parities now give a vanishing dot product modulo two. If any is odd solve for its partner, and if all are even take all four zero. Reversing the substitutions keeps every prescribed second digit. This proves necessity and sufficiency of the test in \texttt{jets.py}.
+
+After taking the union of the two singular-factor tests and removing duplicates, multiply each passing seven-entry count by $2^{16-7}$ for the unused digits. The resulting distribution is
+\[
+\begin{array}{c|r|r}
+\text{cycle}&\text{passing lifts per pattern}&\text{patterns}\\\hline
+1&32768&5736\\
+2&16384&1410\\
+2&20480&24\\
+2&24576&612\\
+2&26624&348\\
+2&28672&24
+\end{array}
+\]
+In all, 236,544,000 second-digit lifts of the 8,154 primitive patterns extend to exact solutions of these necessary equations over the dyadic integers. This excludes another 64,069,632 lifts compared with Section 16. The zero-hit patterns remain outside the analysis. Even an exact cycle solution leaves a dynamical question: does the orbit of the specified seed approach at the required rate, with a positive irrational normalized valuation?
+
+\newpage
 \section{Checks, limitations and questions}
+Sections 17 and 18 use \texttt{price.py} and \texttt{jets.py}. The Lean module \texttt{QueryCost} checks selected price inequalities, the cycle recurrence and an elimination identity. The lattice computation and lifting classification have written proofs with executable checks.
 Run \texttt{pool.py} for the one-bit column and the ordered example, and \texttt{lifts.py} for the second-digit counts. The Lean module \texttt{Pooling} checks histogram products, divisibility certificates and selected linear identities. Theorems F--H and the lift argument remain written proofs.
 For $B=30$ the dyadic binary rate is $53+\Lambda_{30}\simeq64.75446290872535$. The following are the coordinate minima in Section 7. They include all scalar shifts.
 \begin{center}
