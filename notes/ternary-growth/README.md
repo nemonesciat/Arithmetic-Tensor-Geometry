@@ -1,0 +1,13 @@
+# Transcendental coefficient growth in ternary quadratic iteration
+
+[Five-page paper](ternary-growth.pdf) · [Source](ternary-growth.tex) · [Lean build](../../lean) · [Wiki](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Transcendental-coefficient-growth)
+
+This draft is open for independent review. The observable is the largest power of a prime dividing all three iterated polynomials, measured by its exponent and normalized by the degree. Six integer coefficients give a Liouville limit. The proposed classification of relations between limits uses a separate interleaving argument.
+
+## Where a short review would help
+
+1. **Arithmetic dynamics, page 2.** Compare the three rows of equation (1) with `evolve` and `indets` in [TernaryValuation](../../lean/ATG/TernaryValuation.lean). Does the statement of [prime_growth](../../lean/ATG/TernaryOrbit.lean) capture the intended coefficient norm, including at 2?
+2. **Diophantine approximation, page 3.** Check whether merging any finite set of disjoint orbits gives the claimed separation across each wrap from the last orbit to the first. This is needed to apply [no_relation](../../lean/ATG/TernaryIndependence.lean). That application remains outside Lean.
+3. **Literature, page 5.** Which theorem, if any, already gives the independence implication for these same-base series? A precise reference with hypotheses would help, especially for the Dalpizol comparison.
+
+Please [open an issue](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/issues/new) with a page or theorem name, the step in question and any correction, example or reference. Reviewing a single step is useful. The paper discloses AI assistance in section 6. No independent human review or priority claim is implied.

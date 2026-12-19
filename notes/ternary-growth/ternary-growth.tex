@@ -132,7 +132,9 @@ Independent values occur even though for fixed $S$ all these maps are rationally
 \section{Scope and verification}
 The invariant uses a fixed integral lift and the coefficient norm. Equivalently, evaluate at the generic tuple in $\Q_p(X_1,X_2,X_3)$ with the Gauss valuation. This need not describe an arbitrarily chosen numerical orbit. The argument leaves open which other classes of numbers such limits can realize.
 
-\textbf{Lean companion.} In \texttt{lean/ATG/TernaryGrowth.lean}, \texttt{start} and \texttt{phase\_switch} check the initial steps and a full phase of the shifted recurrence. Here \texttt{phase\_formula} identifies the descending addition rule with $C$. The theorem \texttt{transcendence} proves transcendence for every integer parameter $B\ge30$ in the natural-number domain. The real number is defined as the infimum of the decreasing dyadic truncations of \eqref{digits}. The proof supplies integer numerators, a two-sided tail bound and gaps of arbitrary multiplicative size, then applies mathlib's Liouville theorem. The polynomial valuation argument, identification of the infinite itinerary, simultaneous independence and the several-prime construction remain paper proofs.
+\textbf{Lean companion.} The theorem \texttt{ATG.Ternary.prime\_growth} starts with a prime $p$ and a natural $B\ge30$. It proves exact common divisibility at every depth for the three iterated polynomials, convergence of the normalized exponents and transcendence of the limit. The polynomials live in three nested polynomial rings over $\Z$. The proof reduces modulo $p$ and tracks leading exponents through ties. It then identifies the orbit with the dyadic truncations of \eqref{digits} and applies mathlib's Liouville theorem.
+
+The separate theorem \texttt{ATG.Sparse.no\_relation} proves the independence criterion for simultaneous approximations with the stated rate and single-coordinate changes. Verification of these hypotheses for the interleaved orbits, the affine classification and the several-prime construction remain paper arguments. See the \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/tree/main/lean}{source and build instructions}.
 
 \textbf{Checks for a reader.} For $B=30$, the first two updates give $332$ and $52515$. The first five coefficient minima are $0,1,4,11,25$. For the two-prime map these minima agree at 2 and 3 through depth five. Agreement so early cannot detect independence. The first distinct complementary digit occurs at position 34.
 
@@ -149,6 +151,8 @@ Li and Luo \cite{LL} obtain a transcendental logarithmic growth coefficient for 
 Dalpizol \cite{D} reports an equivalence between linear and algebraic independence for same-base Liouville series. This is a particularly close comparison. Only the publisher abstract was available for this comparison. Whether its precise hypotheses subsume the independence step here requires a full-text check. Our proof includes that step to keep the dependence on the orbit calculation explicit.
 
 \textbf{Priority.} The proposed contribution to check is the explicit ternary realization, the orbit criterion for all its affine and polynomial relations, and the simultaneous prescription at distinct primes. We make no claim of priority for the general approximation method or for the individual constants.
+
+\textbf{Use of AI.} OpenAI Codex drafted all sections, developed mathematical arguments, wrote the Lean code and assisted with literature searches and citations. Claude provided feedback on earlier project notes. This working draft awaits independent human review of the mathematics, formal statements and references.
 
 \begin{thebibliography}{99}\small
 \bibitem{DG} L. DeMarco and D. Ghioca, \emph{Rationality of dynamical canonical height}, \href{https://arxiv.org/abs/1602.05614}{arXiv:1602.05614}, especially Theorem 1.2 and Section 6.

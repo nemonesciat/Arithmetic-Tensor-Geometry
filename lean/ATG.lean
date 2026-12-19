@@ -1,7 +1,8 @@
 import ATG.Fifty
 import ATG.Tilt
 import ATG.Window
-import ATG.TernaryGrowth
+import ATG.TernaryOrbit
+import ATG.TernaryIndependence
 
 /-! Formalization entry point. See README.md for the two analytic hypotheses. -/
 #print axioms ATG.fixed_obstruction

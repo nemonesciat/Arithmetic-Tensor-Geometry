@@ -4,7 +4,11 @@
 
 [Paper](../notes/ternary-growth/ternary-growth.pdf) · [Formalization](ATG/TernaryGrowth.lean) · [Wiki proof](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Transcendental-coefficient-growth)
 
-From this directory run `lake exe cache get Mathlib.NumberTheory.Transcendental.Liouville.Basic` followed by `lake build ATG.TernaryGrowth`. The module checks the shifted recurrence's initial steps and phase switch, the phase formula, the gap and truncation bounds, and transcendence of the real number defined by the resulting digit recurrence for every natural starting parameter at least 30. The passage from polynomial coefficients to that recurrence, the infinite itinerary identification, algebraic independence and simultaneous prime prescription remain in the paper.
+From this directory run `lake exe cache get` and `lake build ATG`. To check only the ternary work use `lake build ATG.TernaryOrbit ATG.TernaryIndependence` for the second command.
+
+Start with [prime_growth](ATG/TernaryOrbit.lean). For every prime and every natural parameter at least 30 it proves exact common divisibility at each iteration, convergence of the normalized exponent and transcendence of the limit. The proof uses [polynomial reduction and leading exponents](ATG/TernaryValuation.lean), the all-depth orbit argument and [Liouville approximations](ATG/TernaryGrowth.lean).
+
+[no_relation](ATG/TernaryIndependence.lean) proves that every integer polynomial vanishing on a finite tuple is zero under explicit common denominator, approximation and single-coordinate change hypotheses. Their application to the interleaved orbits, the affine classification and the several-prime construction are still paper proofs.
 
 ## Two diagonal matrices
 
