@@ -14,6 +14,7 @@ import ATG.Observation
 import ATG.Questions
 import ATG.Pooling
 import ATG.QueryCost
+import ATG.PriceGeometry
 
 /-! Formalization entry point. See README.md for the two analytic hypotheses. -/
 #print axioms ATG.fixed_obstruction

@@ -14,7 +14,7 @@
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\Q}{\mathbb Q}
 \begin{document}
-{\small PAPER IV / REVIEW DRAFT 5 \hfill ARITHMETIC TENSOR GEOMETRY}
+{\small PAPER IV / REVIEW DRAFT 6 \hfill ARITHMETIC TENSOR GEOMETRY}
 
 \vspace{6mm}
 {\huge\bfseries Transcendental arithmetic growth\\[3pt] in integer spin systems\par}
@@ -23,7 +23,7 @@
 \medskip
 \textbf{Review status.} AI-assisted research draft prepared with OpenAI Codex. No independent human review is recorded. Only selected lemmas have been checked in Lean.
 
-\textbf{Abstract.} For each prime we construct a positive sixteen-spin binary tensor. Every assignment has valuation zero, yet the valuation of the sum per leaf tends to a Liouville number $\lambda$. For repeated finite observation rules with visible boundaries we compute all phase limits as $q\lambda+b$, with rational $b$ and $q$ the probability of eventually stopping on a uniform path. With hidden cut roots, a single bit can retain any rational fraction of $\lambda$ for a suitable ordered rule. For one dyadic model we determine the exact minimum inspection density on an interval and prove a strict cost of symmetry.
+\textbf{Abstract.} For each prime we construct a positive sixteen-spin binary tensor. Every assignment has valuation zero, yet the valuation of the sum per leaf tends to a Liouville number $\lambda$. For repeated finite observation rules with visible boundaries we compute all phase limits as $q\lambda+b$, with rational $b$ and $q$ the probability of eventually stopping on a uniform path. With hidden cut roots, a single bit can retain any rational fraction of $\lambda$ for a suitable ordered rule. We compute one dyadic inspection price on an interval and prove a strict cost of symmetry. At rational prices the normalized lattices cycle. Corners of a restricted cut envelope recover Liouville approximations.
 
 \section{What is counted?}
 An ordered full $d$-ary tree of height $n$ has $d^n$ leaves. A spin lies in $\{1,\dots,r\}$. Each internal vertex contributes the integer $W_{i;j_1,\ldots,j_d}$ determined by its spin and its children's spins in order. Multiply over vertices and sum over assignments. Equivalently, with $F_i(x)=\sum_J W_{i;J}\prod_k x_{j_k}$,
@@ -821,7 +821,116 @@ After taking the union of the two singular-factor tests and removing duplicates,
 In all, 236,544,000 second-digit lifts of the 8,154 primitive patterns extend to exact solutions of these necessary equations over the dyadic integers. This excludes another 64,069,632 lifts compared with Section 16. The zero-hit patterns remain outside the analysis. Even an exact cycle solution leaves a dynamical question: does the orbit of the specified seed approach at the required rate, with a positive irrational normalized valuation?
 
 \newpage
+\section{Finite normalized orbits at every rational price}
+Two price functions will be useful. $F$ in Section 17 charges for individual pins. In Section 20 we charge for blocks in a restricted cut. They have the same limiting height in our example, but their slopes measure different resources.
+
+\textbf{Theorem J.} Let $W$ be any positive integral binary tensor on $s$ spins with all ordered entries units at $p$, free seed $\one$, and arbitrary site pins. At each nonnegative rational price $r$, the normalized lattices of Section 17 are eventually periodic and $F(r)$ is rational. If $m_h/2^h\to\lambda$, then $F(r)\to\lambda$ as $r\to\infty$.
+
+\textit{Proof.} For $r=u/v$ work in the valuation ring $\mathcal O$ of $\Q_p(p^{1/v})$, with $\vp(p)=1$. Remove the common factor from the lattice and write $M_h=p^{-g_h}L_h$. Here and below a fractional power is taken using that fixed root. We claim
+\[
+              p^{3r}\mathcal O^s\subseteq M_h\subseteq\mathcal O^s .
+\]
+Choose a cylinder generator with a coordinate attaining the minimum valuation. Pinning its root there, if necessary, produces that axis at extra cost at most $r$. Thus $M_h$ contains $p^r e_i$ for some $i$. Pair two copies under $W$. All coordinates have valuation $2r$ since every ordered entry is a unit. Projecting at the new root costs $r$ and supplies every axis. The next normalization removes a nonnegative valuation, so the inclusion follows. At the leaves pin directly.
+
+The quotient between the bounds is finite, hence there are finitely many intermediate modules. The new normalized module and the increment $g_{h+1}-2g_h$ depend only on the old normalized module. In particular equal states at $a<b$ give
+\[
+ g_{b+n}-g_{a+n}=2^n(g_b-g_a),\qquad
+ F(r)=\frac{g_b-g_a}{2^b-2^a}.
+\]
+The second equality follows by division by $2^n$ and convergence. Finally $F(r)\le\lambda$. At fixed height $h$ and price $r>m_h$ the empty cylinder wins, so $F(r)\ge m_h/2^h$. \hfill$\square$
+
+\newpage
+\subsection*{Regions under iteration and a quantitative bound}
+Let $P_i$ project onto coordinate $i$. For an integral module $M$ of minimum valuation zero, set
+\[
+ B=\langle W(x,y):x,y\in M\rangle,\quad
+ U=B+\sum_i p^r P_i B,\qquad
+ M'=p^{-\nu(U)}U .
+\]
+Here $\nu$ takes the least coordinate valuation. This is a discrete evolution of regions of attainable linear combinations. The normalization forgets a scale, so keep $\nu(U)$ alongside $M'$. The module includes algebraic combinations used in proofs and can contain vectors unrealizable by a single observation. The update before normalization preserves inclusion. No identification with a curvature flow is required.
+
+Put $d_j=m_{j+1}-2m_j\ge0$. For every $H$,
+\[
+ r\ge\sum_{j=0}^{H-1}d_j
+ \quad\Longrightarrow\quad
+ 0\le\lambda-F(r)\le\lambda-2^{-H}m_H.
+\]
+Indeed the empty height-$H$ tree earns $d_j$ at each vertex of height $j+1$ above its children of height $j$. In a pinned tree count this bonus only where the entire rooted subtree has no pin. Elsewhere the two child minima still add by integrality, even when the output spin is prescribed. One pin destroys at most one bonus per height. Thus the price compensates for every lost bonus and $g_H=m_H$. Now use Section 17.
+
+For the tensor here Section 7 gives $d_j=O((1+j)^4)$, so a price $O((1+H)^5)$ suffices for error $O((1+H)^4 2^{-H})$. Since $F$ is nondecreasing and concave, rationality at rational prices and the irrational limit preclude a constant tail or a finite polygonal graph. They do not prove a discrete sequence of corners for $F$.
+
+As a control take all weights one and let $c=\vp(s)$. Each unpinned nonroot contributes $c$ when the root is conditioned, so $F(r)=2\min(r,c)$. The same tree and allowed sites give a rational plateau. To obtain a Diophantine conclusion one needs error estimates relative to denominators.
+
+\newpage
+\section{Recovering Liouville approximations from cut geometry}
+Use the explicit dyadic model of Section 10. Restrict Section 7 to block heights $3n$ and charge $r$ per block. Set $M_n=m_{3n}$ in this section only. The lower envelope is
+\[
+                  C(r)=\inf_{n\ge0}\frac{M_n+r}{8^n}.
+\]
+Mixtures cannot improve this support value. Each active line has slope $8^{-n}$, and its intercept determines the integer $M_n$. For fixed $n$, prices high enough exclude that line. The envelope tends to $\lambda$ since $M_n/8^n\to\lambda$.
+
+\textbf{Theorem K (corner recovery).} There are infinitely many successive active lines with indices $n,k$ where $k/n\to\infty$. At their intersection $r_*$ form
+\[
+             Q_n=\frac{M_n+\mathrm{round}(392r_*)/392}{8^n}.
+\]
+Along the sequence constructed below, $0<Q_n-\lambda$ is smaller than every fixed inverse power of $392\cdot8^n$ eventually. Thus these corners give a Liouville proof using the clock recurrence without assuming its transcendence. This assertion concerns $C$, not the unrestricted $F$.
+
+\textbf{The quantity behind a corner.} Write $l_n=h_n+6\min w(n)$ as in Section 3 and
+\[
+ E_n=8^n\Lambda_{30}-l_n,\quad D_n=8^n\lambda-M_n,
+ \qquad b_n=l_{n+1}-8l_n .
+\]
+For $n\ge1$ put $x_i=h_n+6w_i(n)$. The three column minima in the explicit binary matrix are $4,-13,-14$. Their offsets are distinct modulo six and the auxiliary square has larger valuation. Hence
+\[
+ M_n=53\cdot8^n-41+\min(x_1+4,x_2-13,x_3-14).
+\]
+In particular $D_n-E_n$ is an integer between 37 and 55. It is constant within a phase wherever both gaps from the minimum are at least four. The early exceptional seed has $M_0=0$.
+
+\newpage
+\subsection*{The descending part of a phase}
+With the notation of Section 2 take a phase starting at $t$ with gaps $(0,b,1)$ in cyclic order. Write $e=t+b$, $a=t+j$ for the first index with $2^j\ge b-j-1$. For gaps $(0,d,c)$ before $e$, substitution in Section 3 gives
+\[
+ b_n=18+12\min(c+1,d),\qquad b_e=12 .
+\]
+Indeed the three pair minima after subtracting the common minimum are $1,0,\min(c+1,d)$. The next minimum of $w$ is twice the old one, except at $e$ where it is one less. Thus $b_n=18+12(e-n)$ from $a$ through $e-1$.
+
+Since $E_n=(b_n+E_{n+1})/8$, compare with
+\[
+ R(d)=\frac{18+12d}{7}-\frac{12}{49},\qquad
+ 8R(d)=18+12d+R(d-1).
+\]
+At the tie $b_e$ falls six short of the continued ramp. At $e+s$ for $s\ge1$ the excess over $18-12s$ is nonnegative and at most $12(2^{s-1}+1+s)$, since the new third gap starts at one, at most doubles each step, and resets at later phases. The discounted sum of these possible excesses is at most
+\[
+        2+12/7+96/49<6.
+\]
+Consequently $\eta=R(0)-E_e$ is strictly positive and less than one. For $a\le n\le e$,
+\[
+                 E_n=R(e-n)-\eta\,8^{n-e}.
+\]
+For $n=a-1$ the corresponding rational part is $(b_{a-1}+R(e-a))/8$ with the same error $\eta\,8^{n-e}$. These rational parts have denominators dividing 392. On the descending part the error has a fixed sign. The short step backwards accounts for the extra factor eight in the rounding grid.
+
+\newpage
+\subsection*{Which lines are visible?}
+For all large phases the maximum of $D_i$ over $0\le i\le e$ is attained at a unique $n\in\{a-1,a\}$, separated from the others by a fixed positive amount. Here are details to control both the early history and the column offsets.
+
+At $a$, $E_a=12b/7+O(\log b)$. On $[a,e]$ the displayed ramp decreases by at least $12/7$ per step. Both gaps are at least four until the last four positions, where $E_i$ is bounded. At $a-1$ the gaps are also large. With $d=e-a$, the difference $E_a-E_{a-1}$ equals
+\[
+ \frac{12(d-2^{j-1}-1)-12/7-7\eta\,8^{a-e}}8 .
+\]
+It stays away from zero by integrality. For $t\le i\le a-2$ the bonus is at most $18+12(1+b/2)$ since $2^{j-1}<d$. Backwards iteration of $E_i=(b_i+E_{i+1})/8$ gives a gap of order $b$ from the larger peak. All earlier bonuses are $O(1+\sqrt b)$ by the preceding phase length and Section 2. The same backward estimate applies there. Bounded column offsets cannot close these gaps.
+
+At price $D_n-\epsilon$ with a sufficiently small fixed $\epsilon>0$ only this peak among indices through $e$ beats $\lambda$. For later indices the possible improvement below $\lambda$ is at most $O((1+e)^4 8^{-e})$ by Section 7. Since $n=o(e)$ this is smaller than $\epsilon 8^{-n}$. Thus $n$ is exposed. At $D_n$ a later, larger peak already beats it. Throughout this bounded price interval only finitely many lines can minimize, since some later line beats $\lambda$ uniformly and the lines converge uniformly to $\lambda$ there.
+
+At the first switch to $k>e$, equality gives
+\[
+ 0<D_n-r_*=(D_k-r_*)8^{n-k}=O((1+e)^4 8^{n-e}).
+\]
+Thus rounding recovers exactly the rational part of $D_n$ for all large phases. It follows that $Q_n-\lambda=\eta\,8^{-e}$. Since $e/n\to\infty$, the asserted approximation and irrationality follow. The jumps can be identified from slopes alone: eventually $k>2n$ selects precisely these exits. Indeed all other indices up to the next peak lie between $e$ and $e+O(\log e)$ by the phase recurrence. \hfill$\square$
+
+\newpage
 \section{Checks, limitations and questions}
+\small
+Run \texttt{geometry.py} for the finite cut hull and the \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/tree/main/companions/price-geometry}{separate replay}. The Lean module \texttt{PriceGeometry} proves rationality from finite normalized dynamics and convergence. The module bound and corner proof remain written arguments.
 Sections 17 and 18 use \texttt{price.py} and \texttt{jets.py}. The Lean module \texttt{QueryCost} checks selected price inequalities, the cycle recurrence and an elimination identity. The lattice computation and lifting classification have written proofs with executable checks.
 Run \texttt{pool.py} for the one-bit column and the ordered example, and \texttt{lifts.py} for the second-digit counts. The Lean module \texttt{Pooling} checks histogram products, divisibility certificates and selected linear identities. Theorems F--H and the lift argument remain written proofs.
 For $B=30$ the dyadic binary rate is $53+\Lambda_{30}\simeq64.75446290872535$. The following are the coordinate minima in Section 7. They include all scalar shifts.
