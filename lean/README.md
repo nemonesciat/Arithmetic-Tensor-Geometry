@@ -10,6 +10,10 @@ Start with [prime_growth](ATG/TernaryOrbit.lean). For every prime and every natu
 
 [no_relation](ATG/TernaryIndependence.lean) proves that every integer polynomial vanishing on a finite tuple is zero under explicit common denominator, approximation and single-coordinate change hypotheses. The [separation proof](ATG/TernarySeparation.lean) and [truncation proof](ATG/TernaryCut.lean) supply the inputs to [TernaryMerge](ATG/TernaryMerge.lean). Its theorem `algebraic_independence` proves algebraic independence over the rationals for any finite family of starts at least 30 with pairwise disjoint forward orbits. The theorem `meeting_values` proves an invertible rational affine relation for two starts whose orbits meet. Regularity, the several-prime construction and adjoining an exponential or logarithm are paper proofs.
 
+### Critical geometry
+
+The full build also checks [TernaryCritical](ATG/TernaryCritical.lean) and [SplitDynamics](ATG/SplitDynamics.lean). The first proves explicit derivative and determinant identities, the absence of nonzero singular triples in characteristic zero for the normalized family, and the quartic projection and invariant identities. The second proves periodic defects and rationality of a convergent normalized minimum **under the stated integer recurrence hypotheses**. Appendices D and E give the paper argument passing from split cubics without persistent cancellation to this recurrence. No theorem here excludes arbitrary split examples.
+
 ## Two diagonal matrices
 
 [Research note and paper references](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/A-sharp-block-count-for-two-diagonal-matrices) · [Project wiki](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki)

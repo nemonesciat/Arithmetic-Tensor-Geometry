@@ -1,6 +1,8 @@
 # Transcendental coefficient growth in ternary quadratic iteration
 
-[Six-page paper](ternary-growth.pdf) · [Source](ternary-growth.tex) · [Lean build](../../lean) · [Wiki](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Transcendental-coefficient-growth)
+[Paper, revision 4](ternary-growth.pdf) · [Source](ternary-growth.tex) · [Lean build](../../lean) · [Wiki](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Transcendental-coefficient-growth)
+
+Pages 7–12 explore [what geometry controls transcendence](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/What-geometry-controls-transcendence). A fixed smooth critical cubic supports both rational and Liouville limits as the input lattice varies. When the critical cubic splits into three lines, the exact minimum recurrence forces rationality. The case of persistent cancellation is open. Reviewers can compare the geometric argument on pages 10–11 with the precise hypotheses of [the formal recurrence theorem](../../lean/ATG/SplitDynamics.lean).
 
 This draft is open for independent review. The observable is the largest power of a prime dividing all three iterated polynomials, measured by its exponent and normalized by the degree. Six integer coefficients give a Liouville limit. The proposed classification of relations between limits uses a separate interleaving argument.
 

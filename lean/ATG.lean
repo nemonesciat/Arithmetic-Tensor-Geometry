@@ -3,6 +3,8 @@ import ATG.Tilt
 import ATG.Window
 import ATG.TernaryOrbit
 import ATG.TernaryMerge
+import ATG.TernaryCritical
+import ATG.SplitDynamics
 
 /-! Formalization entry point. See README.md for the two analytic hypotheses. -/
 #print axioms ATG.fixed_obstruction
