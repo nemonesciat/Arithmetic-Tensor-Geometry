@@ -129,11 +129,10 @@ def adapted(M,c,d):
             return True
     return False
 
-def run():
+def trials():
     random.seed(5)
     entries=[0,1,-1,3,-3,9,4,-2,27]
     total=0
-    counts=[Counter(),Counter()]
     while total<4000:
         M=[[random.choice(entries) for _ in range(3)] for _ in range(3)]
         (a,b,c),(d,e,f),(g,h,i)=M
@@ -143,8 +142,13 @@ def run():
         t=random.choice([0,1,3])
         total+=1
         for j,(u,v) in enumerate([(t,0),(t or 1,1)]):
-            k,m=certificate(M,u,v)
-            counts[j]['zero' if not m else k or ('adapted' if adapted(M,u,v) else 'unknown')]+=1
+            yield total,j,M,u,v
+
+def run():
+    counts=[Counter(),Counter()]
+    for _,j,M,u,v in trials():
+        k,m=certificate(M,u,v)
+        counts[j]['zero' if not m else k or ('adapted' if adapted(M,u,v) else 'unknown')]+=1
     print(counts)
 
 if __name__=='__main__':

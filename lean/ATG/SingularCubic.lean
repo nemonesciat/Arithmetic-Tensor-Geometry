@@ -98,7 +98,39 @@ theorem line_locus {R : Type*} [CommRing R] (a b c u v : R) :
       u*b^3 + v*c^3 + 2*a*b*c := by
   rw [Matrix.det_fin_three]
   simp
-  <;> ring
+  ring
 
 #print axioms line_locus
+
+section Return
+variable {R : Type*} [CommRing R]
+
+/-- Coordinates are x, y and s = y + z. The signs lift the reduced
+maps in the lattice cycle of trial 133. -/
+def firstStep (x y s : R) := (x*(x+y), x*s, x^2)
+def middleStep (x y s : R) := (x*y, x*s, x^2)
+def lastStep (x y s : R) := (x*y, x*s-y^2, x^2)
+def shortY (x y s : R) := s*(x+y)-x^2
+
+theorem cycle_factor (x y s : R) :
+    let u := firstStep x y s
+    let v := middleStep u.1 u.2.1 u.2.2
+    let a := (x^2*(x+y))^2
+    lastStep v.1 v.2.1 v.2.2 = (a*(x*s), a*shortY x y s, a*s^2) := by
+  simp only [firstStep, middleStep, lastStep, shortY, Prod.mk.injEq]
+  exact ⟨by ring, by ring, by ring⟩
+
+theorem conic_seed (a b : R) :
+    (a*b)^2 + (-b^2)*a^2 = 0 := by ring
+
+theorem two_cycles (x y s : R) (h : x^2+y*s = 0) (hc : (3:R) = 0) :
+    (x*s)*s^2 + shortY (x*s) (shortY x y s) (s^2) = 0 := by
+  unfold shortY
+  calc
+    _ = s^2 * (x^2+y*s+3*(x*s-x^2)) := by ring
+    _ = 0 := by rw [h,hc]; ring
+
+#print axioms cycle_factor
+#print axioms two_cycles
+end Return
 end ATG.SingularCubic

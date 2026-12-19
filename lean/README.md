@@ -2,6 +2,8 @@
 
 ## Ternary quadratic iteration
 
+Revision 7 adds `conic_seed`, `cycle_factor` and `two_cycles` in [SingularCubic](ATG/SingularCubic.lean) for the polynomial identities of Appendix S. [MovingPrice](ATG/MovingPrice.lean) checks the precision inequality, the rank count given the three flattening bounds, and a scalar layer inequality. The lattice computations, Fourier recovery and passage to limits remain outside those formal statements.
+
 Revision 6 adds [MovingPrice](ATG/MovingPrice.lean) with the arithmetic degree cuts, the scalar comparison after setting x = exp(t/3), a padding inequality and the dimension descent argument given the stabilization hypothesis. [SingularCubic](ATG/SingularCubic.lean) also checks the determinant for line factors. The projected tensor lists, limiting envelopes, geometric interpretation and search are outside these Lean results.
 
 Revision 5 adds [SingularCubic](ATG/SingularCubic.lean), proving the determinant factorization in the chosen singular chart. [SplitDynamics](ATG/SplitDynamics.lean) proves rationality for the conic recurrence under its stated minimum and transition hypotheses, the fibre escape alternative given valuation bounds and a rational projected limit, and the value 8/15 given the period and first block. The geometric reductions, analytic covering argument and modular calculation establishing that period are paper proofs.

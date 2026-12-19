@@ -1,6 +1,10 @@
 # Transcendental coefficient growth in ternary quadratic iteration
 
-[Paper, revision 6](ternary-growth.pdf) · [Source](ternary-growth.tex) · [Lean build](../../lean) · [Wiki](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Transcendental-coefficient-growth)
+[Paper, revision 7](ternary-growth.pdf) · [Source](ternary-growth.tex) · [Lean build](../../lean) · [Wiki](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Transcendental-coefficient-growth)
+
+Pages 24–25 resolve the 68 trials left by the first experiment. Run `python exceptional.py` from here with Python 3.13 and standard settings. It regenerates the trials, checks the finite witnesses and compares the [recorded answers](exceptional.csv). For trial 133 also check the polynomial identity in Appendix S. The computation supports a rational limit in every sampled case. The question for arbitrary singular critical cubics remains open.
+
+Pages 26–29 give the proposed larger asymptotic interval for moving prices. Review the band projection in T and the precision loss in U before checking the layer sum in W. The new endpoint is an asymptotic lower bound on the transition.
 
 Pages 20–21 give a necessary flag condition for irrational growth and a return test after changing the lattice. Run `python returns.py` with Python 3.13 from this directory to reproduce the paired experiment. The output counts trials by the first successful length among the direct tests, additional certificates after a basis change, zero limits and unresolved trials. The zero category includes maps with a nonzero third iterate as a polynomial even when evaluation misses it.
 

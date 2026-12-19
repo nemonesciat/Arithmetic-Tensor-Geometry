@@ -16,7 +16,7 @@
 \emergencystretch=2em
 \raggedbottom
 \begin{document}
-{\small 19 DECEMBER 2026 / REVISION 6 \hfill DRAFT FOR INDEPENDENT REVIEW}
+{\small 19 DECEMBER 2026 / REVISION 7 \hfill DRAFT FOR INDEPENDENT REVIEW}
 
 \vspace{6mm}
 {\huge\bfseries Transcendental coefficient growth\\[3pt] in ternary quadratic iteration\par}
@@ -47,7 +47,7 @@ The maps \eqref{eq:map} are regular. Their limits $L_p(Q_{p,B})=L_B$ are transce
 If the forward $C$-orbits of two starts meet, their limits obey an invertible rational affine relation. One limit from each of any finite number of disjoint orbits forms an algebraically independent set over $\Q$.
 \end{theorem}
 
-For example $C(30)=332$, so $L_{30}$ and $L_{332}$ are dependent. The three values $L_{30},L_{31},L_{32}$ are algebraically independent. Section 4 gives a single integer map realizing different limits at different primes. Appendices A to O study critical geometry and returns. P and Q treat moving tensor prices.
+For example $C(30)=332$, so $L_{30}$ and $L_{332}$ are dependent. The three values $L_{30},L_{31},L_{32}$ are algebraically independent. Section 4 gives a single integer map realizing different limits at different primes. See A to O and R to S for geometry and returns, P to Q and T to W for moving prices.
 
 \newpage
 \section{From polynomial coefficients to binary digits}
@@ -667,5 +667,166 @@ For any positive integer $m$, partition the first two cardinalities divided by $
  F_n(t)\le m^2 e^{2t/m}.
 \]
 Taking $m=\max(1,\lceil t\rceil)$ gives a uniform quadratic bound. The next question is whether the two transition thresholds agree. Even if they do, the existence and regularity of a limiting curve beyond the threshold require separate arguments.
+
+\newpage
+\section{Finite certificates from a cycle of lattices}
+
+\textbf{Return test.} All 68 outstanding trials from Appendix O admit rationality certificates. For 67 of them a cycle of enclosing lattices suffices. The last one needs an extra relation at a single step. The accompanying files exceptional.py and exceptional.csv reproduce the tests from the original generator.
+
+Fix a block $P=Q^k$ of degree $D=2^k$ and a width $w$. Here powers of maps denote iteration. Start with the identity basis $B_0$. At step $j$, take $b_j$ to be the minimum coefficient valuation of $P(B_j X)$. Divide by $3^{b_j}$. Take the lattice spanned over the integers localized at 3 by the coefficient columns of this normalized polynomial tuple, enlarged by $3^w$ times the standard lattice. Choose a lower triangular basis $B_{j+1}$ with positive power-of-three pivots and entries below them reduced against the later columns. Then
+\[
+ T_j(X)=3^{-b_j} B_{j+1}^{-1}P(B_jX)
+\]
+is integral. This is an enclosure. New polynomial relations among the actual inputs could make it too large.
+
+\subsection*{Why the test terminates and what it certifies}
+
+There are only finitely many lattices between the two fixed bounds, since they correspond to subgroups of a finite quotient. Use a deterministic canonical basis, or stop on identical bases. The resulting transition list repeats after a transient. Starting at a recorded input over a finite extension of the residue field, follow the reduced maps $T_j$. A repeated pair of phase and nonzero vector certifies survival indefinitely. A failed witness has no converse.
+
+Put $m_0=0$ and $m_{j+1}=Dm_j+b_j$. The original iterate at time $kj$ is $3^{m_j}B_j$ times the composed integral tuple. The witness proves that tuple has a unit coefficient. Applying $B_j$ changes its minimum by between zero and $w$, by the lattice inclusions. Thus if the basis repeats at $i<j$, the limit is
+\[
+ L=\frac{m_j-m_i}{D^j-D^i}.
+\]
+Indeed differences a period apart multiply by $D$ at each step. The bounded error disappears and the full normalized sequence converges by monotonicity and the bounded subsequence.
+
+The table gives each trial number, shape, block, width, transient length, period, field size, starting point and answer. Field elements are encoded by base-three digits in increasing powers of a root. For field sizes 9, 27, 81 and 243 the respective relations are $u^2=-1$, $u^3=u+2$, $u^4=u+1$ and $u^5=u+1$. The script checks that multiplication by every nonzero element permutes each field. The calculations concern this finite sample, with no assertion of universality.
+
+\newpage
+\section{When a conic forces an extra division}
+
+\textbf{Trial 133, line and conic.} Put $A=X^2$, $B=Y^2+XZ$, $C=Z^2+XY$. The map is
+\[
+ Q=(9A-2C,\ 3B+3C,\ 27A-3B-3C).
+\]
+Its limit at 3 is $47/73$. A lattice cycle alone missed a division because the input to the cycle already lies on a conic after reduction.
+
+\subsection*{A three-step calculation}
+
+Use the bases of Appendix R with width six and block length one. Besides the identity the first four bases, specified by columns, are
+\[
+ (e_1,3e_2+24e_3,27e_3),\quad (e_1,9e_2,9e_3),\quad
+ (e_1,3e_2,3e_3),\quad (e_1,3e_2+6e_3,9e_3).
+\]
+The second basis after the identity returns after three more steps. The initial divisions have exponents $0,1$, followed by $2,1,1$ per cycle. Use coordinates $(x,y,s)$ with $s=y+z$ in the current basis. If the first two ordinary coordinates after step one are $a,b$, step two gives $(ab,-b^2,a^2)$ modulo 3. Thus $x^2+ys=0$.
+
+By direct substitution the three reduced steps in these coordinates are
+\[
+ (x(x+y),xs,x^2),\qquad (xy,xs,x^2),\qquad (xy,xs-y^2,x^2).
+\]
+Their composition is $[x^2(x+y)]^2$ times $U=(xs,s(x+y)-x^2,s^2)$. The first two coordinates of $U^2$ sum to $s^2(x^2+ys+3(xs-x^2))$. Thus after two cycles $x+y=0$ modulo 3, even if a discarded common factor vanishes. This calculation is polynomial and holds at the generic input.
+
+\subsection*{The ninth step}
+
+At time eight the actual normalized tuple therefore belongs to the smaller lattice with columns $(1,18,0),(0,27,0),(0,0,9)$. On this lattice all three rows of $Q$ are divisible by 27. The nine successive exponents are $0,1,2,1,1,2,1,1,3$, giving total content at least 329 by doubling and adding.
+
+Set $H=3^{-329}Q^9$. In the field of nine elements encoded in Appendix R, iterating its reduction gives
+\[
+ (1,0,4)\longmapsto(3,6,4)\longmapsto(2,8,7)\longmapsto(7,5,1).
+\]
+These values can be checked by lifting the digits to Gaussian integers and dividing after each step. The third image is nonzero, so Appendix M gives $329/(512-1)=47/73$. Lean verifies the conic and cycle identities. The lattice arithmetic and finite witness are checked separately.
+
+\newpage
+\section{A larger interval at moving prices}
+
+\textbf{Proposed asymptotic lower bound.} In the notation of Appendix P, for any sequence $t_n\to t$ of nonnegative parameters,
+\[
+ \liminf F_n(t_n)\ge 1+\min\{e^t-1,\tfrac{2}{13}e^{-3t/2}\}.
+\]
+In particular $\tau_-\ge0.120761$. The endpoint here is the positive root of $13(e^t-1)e^{3t/2}=2$. This extends the asymptotic interval. We retain the earlier bound for exact equality at every finite depth.
+
+\subsection*{Fourier coordinates}
+
+Write $N=2^n$. Use Walsh character vectors $\chi_J$ indexed by subsets of positions on the sign cube. They form a unimodular basis at odd $p$ since the inverse Walsh matrix is its transpose divided by $N$. Let $H$ have columns $p^{|J|}\chi_J$. Apply the inverse transpose in each slot and multiply by $p^n$. By Appendix P the target becomes a diagonal tensor $D$ with diagonal vector $N^{-1}\chi_{[n]}$. A transformed term has form $p^d A\otimes B\otimes C$ with primitive integral factors. Its original exponent is
+\[
+ e=d-n+s(A)+s(B)+s(C),\qquad
+ s(V)=\min_J (|J|+v(\chi_J^t V)).
+\]
+Let $r=\lceil n/4+n^{2/3}\rceil$, $R=2r$, $h=2R+r+u+2+\lceil\alpha n\rceil$, where either $u=r$ with $0<\alpha\le1/4$, or $u=R$ with $\alpha=1$. Work at sufficiently large $n$. Discard original exponents at least $h$. Their complement sums to $S=D+E$. Contracting $E$ against three characters of weights $a,b,c$ gives valuation at least $h+n-a-b-c$ by the inverse transform. The full error need not be integral.
+
+\subsection*{Keep a band of diagonal entries in the Walsh basis}
+
+Use frequencies $K$ of weights from $n-R$ through $R$, numbering $N-f$ with $f=o(N)$ by the variance bound for a binomial variable. For any such $K$, contract the first slot of $S$ with $\chi_{K^c}$ and take the diagonal of the resulting matrix in sign coordinates. Project this diagonal vector onto the band. For $D$ one obtains $\chi_K/N$. For $E$ every projected coefficient has valuation at least $h-2R$. Indeed the two other Walsh frequencies contributing at $J$ have symmetric difference $J$, hence total weight at most $2n-|J|\le n+R$. Thus the projected diagonal vectors form an integral basis of the band.
+
+Suppose $N+k$ products were kept. At least $N$ have $e\le0$ by the original flattening. Their full kept matrix span in slots two and three contains the slices above. From each $BC^t$ subtract an integral combination of those slices matching its projected diagonal. The residuals $M$ lie in a common space of dimension at most $k+f$ by rank-nullity. Appendix U uses only commutators, so every diagonal contribution disappears, including the part outside the band.
+
+\newpage
+\section{Recovering a factor using low frequencies}
+
+\textbf{The recovery lemma.} Write $l_j(V)$ for the minimum valuation of $\chi_J^t V$ over $|J|\le j$, allowing infinity. Call a factor active if $l_u(V)<s(V)$. Suppose $C$ is active and put $l=l_u(C)$. The band projection of $p^l B$ then agrees modulo $p^{n+r+\lceil\alpha n\rceil}$ with a vector in a common space of dimension at most $2(k+f)$. The space is independent of the term.
+
+\subsection*{Two columns}
+
+Over the Gauss field take two generic columns $v,w$ in the Walsh span of weights at most $u+1$, using independent variables for their coefficients. Let $\Lambda$ be diagonal with diagonal vector a generic linear combination of singleton characters using fresh variables. Multiplication by $\Lambda$ moves Walsh weights by one. Write $P$ for the band projection. Apply the two maps
+\[
+ M\longmapsto P[\Lambda,M]v,\qquad M\longmapsto P[\Lambda,M]w
+\]
+to the common residual space from Appendix T. The sum of the images has dimension at most $2(k+f)$.
+
+Replacing $M$ by $BC^t$ in these expressions changes the output by a vector divisible by $p^{h+n-2R-u-2}=p^{n+r+\lceil\alpha n\rceil}$. Indeed the diagonal part of each subtracted slice commutes with $\Lambda$. In either error contraction the Walsh weights sum to at most $2R+u+2$, since a single multiplication by $\Lambda$ is involved. All slice coefficients are integral.
+
+\subsection*{The determinant loss}
+
+The new columns are $(C^t v)P\Lambda B-(C^t\Lambda v)PB$ and its analogue for $w$. Put $m=l_{u+1}(C)\le l$. Choose a subset $J$ of smallest size realizing $m$. It is nonempty because the empty coefficient has valuation at least $s(C)>l$. Delete one position $i$ to obtain $K$. Its coefficient has strictly higher valuation.
+
+In the two by two determinant the monomial corresponding to the $J$ coefficient of $v$, the $K$ coefficient of $w$ and singleton $i$ in $\Lambda$ has coefficient, up to sign,
+\[
+ (\chi_J^t C)^2-(\chi_K^t C)^2.
+\]
+This has valuation $2m$. Hence the determinant has valuation at most $2m$. To solve for $PB$ only the first column of the scalar system is needed in the numerator, with entries divisible by $p^m$. Multiplication by $p^l$ makes both multipliers integral. This proves the lemma, even when the extra frequency layer lowers the minimum.
+
+\newpage
+\section{Counting at several cutoffs}
+
+Project the output of the second flattening of $S$ to the band, and restrict both inputs to weights at most $r$. This matrix is integral with rank $N-f$ modulo $p$. Indeed the error vanishes there by Appendix T. In $D$, each band frequency $K$ occurs by splitting its complement into two disjoint subsets of sizes at most $r$. The corresponding two input characters give a unit multiple of $\chi_K$.
+
+Call a term deep if $e\le-\alpha n$ and count these by $x$. For $u=r$, a nonactive input has $l_r\ge s$ and the band output has valuation at least $s-R$. For $u=R$, a nonactive factor has both band and low valuations at least $s$. Thus a nondeep term without active factors vanishes modulo $p$ after projection, since $e+n-R>0$ in the first case and $e+n>0$ in the second.
+
+\subsection*{Rank with a precision budget}
+
+For a nondeep term with active input $C$, replace the band output using Appendix U, dividing its approximation by $p^{l_u(C)}$. Ignore terms killed by the input restrictions. In the resulting error the exponent is at least
+\[
+ n+r+\lceil\alpha n\rceil+d+l_r(A)+l_r(C)-l_u(C)>0.
+\]
+Indeed $s(A)\le l_r(A)+r$, $s(B),s(C)\le n$ by primitivity and $l_r(C)\ge l_u(C)$. Substitution leaves at least $e+\lceil\alpha n\rceil>0$. The same reasoning applies to an active input $A$. Thus two common spaces of total dimension at most $4(k+f)$ suffice for all replacements. Individual approximating terms need not be integral. Their sum with the untouched terms is integral and retains the modular rank.
+
+Let $m_B$ count nondeep terms active only in the output slot $B$. Then $N-f\le x+m_B+4(k+f)$. Sum the three inequalities and use $\sum m_B\le N+k-x$. We obtain
+\[
+ x+\tfrac{13}{2}k\ge N-\tfrac{15}{2}f.
+\]
+We may cap $x$ at $N$. This matters because only the $N$ smallest exponents will be charged for depth.
+
+\subsection*{Limits of the cutoffs}
+
+For each fixed $\alpha$ in the first range the cutoff ratio $h/n$ tends to $3/2+\alpha$. For $\alpha=1$ it tends to $11/4$. The second estimate catches every term that falls short of full depth. Appendix W combines the inequalities without counting any cost twice.
+
+\newpage
+\section{Paying for all depth layers}
+
+Fix $t_n\to t$ and take finite lists approaching the normalized infimum with error at most $1/n$. Fix any finite increasing sequence of thresholds $\alpha_i$ formed by starting at $2^{-m}$ for integer $m\ge2$, doubling up to $1/4$, and then appending 1. Write $J$ for its length. Put
+\[
+ c_i=\tfrac32+\alpha_i\quad(i<J),\qquad c_J=\tfrac{11}{4},\qquad
+ b_i=e^{-c_i t},\qquad b_{J+1}=0.
+\]
+Along a subsequence realizing the lower limit, pass further so each capped count $x_i/N$ converges to $X_i$ and $k_i/N$ to $K_i$. The latter are bounded since terms below each fixed cutoff have prices bounded away from zero, and the total normalized cost is bounded. Appendix V gives $K_i\ge(2/13)(1-X_i)$.
+
+\subsection*{Separate the first N terms}
+
+Sort by exponent. The first $N$ exponents are nonpositive. Their normalized cost is at least one plus the premiums on the depth layers. With $X_{J+1}=0$ their limiting lower bound is
+\[
+ 1+\sum_{i=1}^J(X_i-X_{i+1})(e^{\alpha_i t}-1).
+\]
+The remaining terms below cutoff $i$ number exactly $k_i$. The cutoffs are eventually increasing. By counting each increment of this nested family at the price of its outer boundary, the remaining normalized price has lower limit at least
+\[
+ \sum_{i=1}^J (b_i-b_{i+1})K_i
+ \ge \tfrac{2}{13}\sum_{i=1}^J (X_i-X_{i+1}) b_{i+1}
+       +\tfrac{2}{13}(1-X_1)b_1.
+\]
+Thus the excess above one is bounded below by a weighted average with weights $1-X_1$ and $X_i-X_{i+1}$. The first value is $2b_1/13$ and the last is $e^t-1$. Every intervening value is at least the first. Indeed
+\[
+ \tfrac{2}{13}(b_1-b_{i+1})
+ \le \tfrac{2}{13}(c_{i+1}-c_1)t
+ \le \alpha_i t\le e^{\alpha_i t}-1.
+\]
+For a doubling step use $c_{i+1}-c_1\le2\alpha_i$. For the last jump use $c_J-c_1\le5/4$ and $\alpha_{J-1}=1/4$. Now let $m$ tend to infinity after the depth limit. This proves Appendix T. The proof leaves open whether a single sharp transition governs all depths.
 
 \end{document}

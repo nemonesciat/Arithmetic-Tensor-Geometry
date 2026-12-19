@@ -52,6 +52,27 @@ theorem survives (r : ℕ) (dim : ℕ → ℕ) (bound : dim 0 ≤ r)
   have := drop r le_rfl
   omega
 
+/-- Appendix V. The output may cost n digits. Only one low input
+recovers the stronger r-digit estimate. All quantities are integral. -/
+theorem replacement (n r a d e A B C lowA lowC testC : ℤ)
+    (orig : e = d-n+A+B+C) (shallow : -a < e)
+    (ha : A ≤ lowA+r) (hb : B ≤ n) (hc : C ≤ n)
+    (ht : testC ≤ lowC) :
+    0 < n+r+a+d+lowA+lowC-testC := by omega
+
+theorem band_count (N f k x a b c : ℕ)
+    (ha : N ≤ f+x+a+4*(k+f)) (hb : N ≤ f+x+b+4*(k+f))
+    (hc : N ≤ f+x+c+4*(k+f)) (hd : a+b+c+x ≤ N+k) :
+    2*N ≤ 2*min x N+13*k+15*f := by omega
+
+/-- One layer of the summation by parts in Appendix W. -/
+theorem layer (alpha t b nextPrice premium : ℝ)
+    (gap : 2*(b-nextPrice) ≤ 13*(alpha*t))
+    (lower : alpha*t ≤ premium) :
+    2*b/13 ≤ premium+2*nextPrice/13 := by linarith
+
+#print axioms replacement
+#print axioms band_count
 #print axioms strict_saving
 #print axioms survives
 end ATG.MovingPrice
