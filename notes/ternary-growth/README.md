@@ -49,3 +49,12 @@ Please [open an issue](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry
 - [Encoding tensor operations in one number](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Encoding-tensor-operations-in-one-number)
 
 [SelfEncoding](../../lean/ATG/SelfEncoding.lean) treats the signal, injectivity and multiplicity uniqueness. [CyclicRecovery](../../lean/ATG/CyclicRecovery.lean) connects polynomial iteration to the signal for terminal gap at least 30 and checks evaluation and index separation. Run `python recovery.py` here for finite checks of cyclic recovery, product minima and signed contraction. The full product theorem and the precision argument are written proofs awaiting independent review.
+
+## Contraction and arithmetic dynamics
+
+- [A proposal for arithmetic tensor dynamics](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/A-proposal-for-arithmetic-tensor-dynamics)
+- [Intrinsic tensor contraction](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Intrinsic-tensor-contraction)
+- [The state needed for repeated contraction](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/The-state-needed-for-repeated-contraction)
+- [When adding two transcendentals erases their growth](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/When-adding-two-transcendentals-erases-their-growth)
+
+[Contraction.lean](../../lean/ATG/Contraction.lean) checks the wiring, divisibility criterion and selected recurrence identities. Run python ports.py here to check finite matrix powers, residue states and small polynomial mixing examples. The complete stability, state classification and drift proofs are written proposals for review.

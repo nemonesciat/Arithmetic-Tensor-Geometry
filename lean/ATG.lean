@@ -1,3 +1,4 @@
+import ATG.Contraction
 import ATG.Fifty
 import ATG.Tilt
 import ATG.Window
