@@ -1,0 +1,191 @@
+\documentclass[10pt]{article}
+\usepackage[a4paper,margin=22mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,pdftitle={Rational coefficient growth for binary maps}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}
+\pagestyle{myheadings}
+\markright{\small ARITHMETIC TENSOR GEOMETRY\quad / \quad Binary iteration}
+\raggedbottom
+\begin{document}
+\setlength{\abovedisplayskip}{5pt}
+\setlength{\belowdisplayskip}{5pt}
+{\small 19 DECEMBER 2026 \hfill DRAFT FOR INDEPENDENT REVIEW}
+
+{\huge\bfseries Rational coefficient growth for binary maps\par}
+\medskip
+{\large Local degrees, conic identities and finite certificates}
+\section{A sufficient condition in every degree}
+Let $Q=(P,R)$ be two integral homogeneous binary forms of the same degree $d\ge2$ over $\mathbb Z_p$ with no common projective zero over an algebraic closure. Write $f=[P:R]$ and $a_n$ for the minimum coefficient valuation of $Q^{\circ n}$.
+
+\textbf{Theorem.} Suppose that at every critical point $c$ in $\mathbb P^1(\mathbb Q_p)$ the local degree $e_c$ is prime to $p$. Then $a_{n+1}-d a_n$ is eventually periodic and $L_p=\lim a_n/d^n$ is rational.
+
+The local degree is the first nonzero order in $f(c+t)-f(c)$ in nonsingular local coordinates. Thus for quartics every prime at least 5 works. At 3 only local degree 3 can obstruct this argument. At 2 the possibilities are 2 and 4. This criterion only concerns base-field critical points. Bad reduction is allowed.
+
+\subsection*{The finite state and the small balls}
+
+Normalize $v(p)=1$. Start at $(U,1)$ with the Gauss valuation. Since forms are homogeneous, dehomogenization keeps all coefficients, and the minimum coordinate valuation is exactly $a_n$. At a primitive representative the next minimum is the increment $a_{n+1}-d a_n$ by homogeneity.
+
+Use the integral affine chart or its reciprocal, resolving ties consistently. Subtract constant residue digits from the current coordinate until it is $x+p^D w$ with $x\in\mathbb Z_p$ and the residue of $w$ transcendental over $\mathbb F_p$. This terminates since the iterate is nonconstant and the base field is complete. The residue field here is $\mathbb F_p(U)$ with constant field $\mathbb F_p$. Valuations of all polynomials in the coordinate, hence also rational functions, are fixed by the chart, $D$ and $x\bmod p^D$. Indeed terms of equal minimum valuation cannot cancel as polynomials in that transcendental residue. A repeated state gives identical increment tails. Bounded depths give finitely many states.
+
+Assume the increments are not eventually periodic, so $D_n\to\infty$. By compactness and regularity there is a uniform bound for the minimum valuation on primitive base-field pairs. Take an integer $M$ strictly larger than this bound and zero. On each closed ball of depth at least $M$ around a base-field point the increment and output chart are constant, even over extensions, by congruence of integral evaluations.
+
+Start sufficiently late and follow a base-field centre $x_{i+1}=f(x_i)$ of the successive balls. In the chosen charts write $f=A/B$ and
+\[
+ f(x+s)-f(x)=\frac{\sum_{j=1}^d b_j(x)s^j}{B(x+s)/B(x)},\qquad
+ g_x(r)=\min_{1\le j\le d}\{jr+v(b_j(x))\}.
+\]
+Here $b_1=f'$ and zero coefficients have infinite valuation. The denominator reduces to 1 on the ball. Thus $g_x(r)$ gives a lower bound on output depth for every input of depth at least $r\ge M$. At the actual generic input we have equality, and the leading residue after scaling is again a nonconstant polynomial in the earlier transcendental residue. This proves the centre assertion by induction.
+
+\newpage
+\subsection*{Why higher terms must matter}
+
+Let $r_i$ be the least \textbf{real} starting depth at least $M$ whose successive images under $g_{x_i},g_{x_{i+1}},\ldots$ all stay at least $M$. The actual depth works and the constraints are closed and upward closed. Every base-field point in this ball has the same future increments. If $r_i$ stayed bounded on a subsequence, compactness would put a later centre inside an earlier such ball and force identical tails. Thus $r_i\to\infty$. Nor can one base-field point lie in two such balls.
+
+On a tail $r_i>M$, so continuity and strict monotonicity imply $r_{i+1}=g_{x_i}(r_i)$ by minimality. Infinitely often some $j\ge2$ attains the minimum, ties included. Otherwise eventually $r_{i+1}=r_i+v(b_1(x_i))$, fixing the fractional part. Every finite positive gap
+\[
+ (j-1)r_i+v(b_j(x_i))-v(b_1(x_i))
+\]
+then lies in one of finitely many translates of the integers. The gaps have a common positive lower bound, or are all infinite. Subtracting a sufficiently small constant from all depths on a late tail therefore keeps the linear branch strictly smallest and the depths above $M$, a contradiction.
+
+\subsection*{The local calculation}
+
+Pass to such times with fixed charts, a fixed minimizing index $j\ge2$ and $x_i\to c$. The functions $b_j$ are bounded near $c$ since $B$ is nonzero there. Hence $v(b_1(x_i))\to\infty$ and $c$ is critical. Discard any exact hit. Put $t=x_i-c$, $m=v(t)$ and $e=e_c$. Write
+\[
+ f(c+T)=f(c)+uT^e+O(T^{e+1}),\qquad u\ne0.
+\]
+For every $1\le k\le e$ the coefficient of $s^k$ in $f(c+t+s)-f(c+t)$ has leading term $u\binom ek t^{e-k}$ as a function of $t$. Multiplication by $B(c+t+s)/B(c+t)$ preserves this term, since the constant coefficient is 1 and lower positive powers of $s$ have higher order in $t$. Thus for sufficiently large $m$,
+\[
+ v(b_k(x_i))=v(u)+v\left(\binom ek\right)+(e-k)m.
+\]
+Suppose $r_i>m$. For $2\le k\le e$ the gap above the linear term is
+\[
+ (k-1)(r_i-m)+v\left(\binom ek\right)-v(e).
+\]
+When $p\nmid e$ it is strictly positive. For $k>e$ boundedness of $b_k$ gives a gap at least $(k-e)m-O(1)$, also positive eventually. Thus a minimizing higher term forces $r_i\le m$, putting the same $c$ in infinitely many controlled balls. This contradiction proves eventual periodicity. Summing the increments with weights $d^{-n-1}$ proves rationality since $a_0=0$.
+
+\subsection*{Even the exceptional width is bounded}
+
+In the exceptional case a minimizing $k$ must eventually satisfy $2\le k\le e$. The identity $k\binom ek=e\binom{e-1}{k-1}$ then gives
+\[
+ 0<r_i-m\le\frac{v(k)}{k-1}\le\frac1{p-1}.
+\]
+The last inequality follows from $k\ge p^{v(k)}\ge1+(p-1)v(k)$. Thus a nonperiodic sequence needs a rational critical accumulation point with $p\mid e$ and visits in this narrow range. This condition does not imply nonperiodicity.
+
+For a quartic at 3, the critical divisor can be found from the homogeneous Jacobian in characteristic zero. A root of multiplicity exactly two gives local degree 3. A triple root gives degree 4 and is harmless at 3. A squarefree critical divisor therefore suffices at 3, including maps with bad reduction. This uses multiplicity of the derivative in characteristic zero, before reducing any coefficients.
+\newpage
+\section{Pythagorean quartics}
+The conic $x^2+y^2=z^2$ has a rational parametrization by lines through a rational point. Clearing denominators gives $(m^2-n^2,2mn,m^2+n^2)$. Taking $n=1$ and even $m\ge2$ already gives infinitely many primitive triples. This is independent of Fermat's Last Theorem, which addresses exponents greater than two.
+
+For coefficient growth the useful step is to replace numerical triples by a polynomial identity.
+
+\subsection*{A theorem at all odd primes}
+
+Let $Q=(P,R)$ be a regular integral binary quartic pair and suppose $P^2+R^2=H^2$ identically for a binary quartic $H$. Then the coefficient growth limit is rational at \textbf{every odd prime}, including 3.
+
+Indeed, over an algebraic closure in characteristic zero, $P+iR$ and $P-iR$ are coprime, since a common projective zero would annul $P,R$. Their product is a square. Unique factorization and absorption of nonzero constants give
+\[
+ P+iR=U^2,\qquad P-iR=V^2
+\]
+for coprime binary quadratics $U,V$. Up to a projective automorphism on the output, the induced map is the composition $[X:Y]\mapsto[U:V]\mapsto[U^2:V^2]$. Local degrees multiply by substitution of local power series. The only possibilities are 1, 2, 4, so the general theorem applies.
+
+More generally \textbf{every composition of two degree-two projective maps} has this property, even if the decomposition exists only over an extension. This is a local-degree argument. We do not change the coordinates in which the coefficient minimum is measured.
+
+Over $\mathbb Q_2$ the two factors $P\pm iR$ cannot vanish at a rational input because $-1$ is not a square. Thus the final squaring in this decomposition cannot ramify at the intermediate image of any rational input. Local degree 4 is excluded there. Degree 2 is still possible.
+
+\subsection*{A family with a formula even at 2}
+
+Take $P+iR=\gamma(X+iY)^d$ for a nonzero Gaussian integer $\gamma$, with $P,R$ the real and imaginary coefficient parts. Fix an extension of $v_p$ to a field containing $i$. Then
+\[
+ L_p=\frac{\min(v_p(\gamma),v_p(\bar\gamma))}{d-1}.
+\]
+In the two linear coordinates $X\pm iY$ iteration raises each coordinate to the $d$th power and multiplies by its own scalar. At depth $n$ the scalar exponent is $(d^n-1)/(d-1)$. The two linear forms have unit content, as do their powers by the pure $X$ term. Recombining the two outputs changes the minimum by at most $v_p(2)$, since the forward matrix is integral and its inverse divides by 2. Divide by $d^n$ and pass to the limit. The minimum is independent of the choice of square root.
+
+For $d=4$, put $A=X^4-6X^2Y^2+Y^4$, $B=4XY(X^2-Y^2)$. Then $A^2+B^2=(X^2+Y^2)^4$. Multiplication by $1+i$ gives $Q=(A-B,A+B)$ with \textbf{$L_2=1/6$}, since both Gaussian factors have valuation $1/2$. This last scaled example has norm twice a square. It illustrates the formula without assuming a square norm.
+
+\subsection*{A limitation}
+
+For any regular pair of binary quadratics $U,V$, the pair $(U^2-V^2,2UV)$ satisfies the Pythagorean identity. The two intermediate quadratics can still have complicated dynamics. Counting integer points on the conic does not control repeated returns near those critical points.
+\newpage
+\section{The standard quadratic lift at 2}
+Take the actual lift
+\[
+ Q=(a(X^2+hXY+Y^2),XY),\quad A=v_2(a)>0,\quad h\in\mathbb Q_2.
+\]
+\textbf{Claim.} Its coefficient increments are eventually periodic for every $h$. Multiplying the lift by a scalar adds the scalar valuation to every increment and to the limit. This allows integral lifts. For integral $h$ the displayed lift has $L_2=A/3$.
+
+The important restriction is that the starting point is the Gauss point \textbf{in these coordinates}. The result also works under integral unimodular conjugacy. General rational changes of the input lattice need not preserve this starting point.
+
+\subsection*{Valuation bookkeeping}
+
+Let $z$ denote the current generic ratio, $f(z)=a(z+1/z+h)$ and $d=v(z)$ with $v=v_2$. The increment is
+\[
+ |d|+\min(0,v(f(z))).
+\]
+Indeed the second coordinate $XY$ on a primitive representative has valuation $|d|$ and the quotient of the outputs is $f(z)$.
+
+If $h$ is integral, the starting unit with transcendental residue maps to valuation $A$ with transcendental normalized residue, since $z+1/z+\bar h$ is nonconstant after reduction. The reciprocal term then dominates and returns a generic unit. The increments repeat $0,A$, giving $A/3$.
+
+Otherwise write $u=-v(h)>0$. If $A<2u$, after the first step the valuation is $D=A-u$ and stays there because $|D|<u$. The first increment is $\min(0,D)$ and all later ones equal $\max(0,D)$. This gives $L_2=D/2$ before any scaling.
+
+\subsection*{A finite comparison for the remaining cases}
+
+Put $Y=1/(hz)$, $e=1/h^2$, $\lambda=ah^2$. Initially $Y$ has valuation $u$ with transcendental residue after division by $2^u$. Call this the generic ball of depth $u$ about zero. The substitution $Y\mapsto Y+e/Y$ takes this generic ball to itself. After normalization its residue map is $w\mapsto w+\bar E/w$ where $E=e/2^{2u}$ is a unit, a nonconstant rational function even in characteristic two.
+
+For $A=2u$, one iterate in the new coordinate is $H(Y+e/Y)$ with $H(t)=1/(\lambda(1+t))$. The matrix of $H$ is integral unimodular. It permutes the residue classes on the projective line modulo $2^u$ and takes generic balls to generic balls of the same depth. Indeed it and its inverse preserve chordal distances, with unit derivative in the appropriate unit charts. At any intermediate class other than zero we have $v(Y)<u$ (using the reciprocal chart near infinity). The correction $e/Y$ has valuation greater than $u$, so it does not change the generic ball. Near infinity this also follows from the reciprocal formula $w\mapsto w/(1+ew^2)$. Thus the generic ball returns when the finite permutation first returns the zero class, in at most $3\cdot2^{u-1}$ steps.
+
+For $A>2u$, use two iterates. They give $G(Y+e/Y)$ where
+\[
+ G(t)=\frac{1+t}{1+\lambda(1+t)+a^2h^2(1+t)^2}.
+\]
+Here $v(\lambda)>0$ and $v(a^2h^2)=2A-2u>0$. The denominator is a unit on $\mathbb Z_2$ and
+\[
+ G(t)-G(s)=(t-s)\frac{1-a^2h^2(1+t)(1+s)}{D(t)D(s)}
+\]
+with $D$ the denominator. This makes $G$ an isometry there. It acts bijectively modulo $2^u$ and carries generic balls to generic balls because its difference quotient is a unit with constant nonzero residue on each such ball. The same intermediate correction argument proves return after at most $2^u$ two-step blocks.
+
+Returning to the same generic ball restores the valuation of every rational function, hence all future increments. The difference from the shell test for individual points is decisive. Two odd scalar residues can cancel, whereas the expression $w+1/w$ with transcendental $w$ cannot vanish. A deep ball around $z=1$ has constant initial residue and the proof no longer applies. See Section 4.
+\newpage
+\section{Computing with enclosing balls}
+The \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/tree/main/notes/binary-growth}{accompanying code} uses exact integer arithmetic. The enclosure certificate allows the actual orbit to move forever inside an enclosing ball.
+
+\subsection*{Transition by minors}
+
+A state represents the generic coordinate $c+p^D W$ in a chosen chart, with $W$ of valuation zero and transcendental residue. Substitute into the two forms, swapping outputs to take the smaller coefficient valuation in the denominator. Call the new polynomials $N,B$, let $e=\min_j v(B_j)$, and choose $i$ with $v(B_i)=e$. Then $e$ is the increment. The new centre and depth are
+\[
+ c'=N_i/B_i\bmod p^{D'},\qquad D'=\min_j v(N_jB_i-N_iB_j)-2e.
+\]
+Subtract the actual ratio $N_i/B_i$ before reducing it to the stated precision. The numerator of the difference has zero coefficient at $i$, whereas the normalized denominator is nonzero there. Thus the normalized quotient after division by the depth power has nonconstant residue. Changing the centre within its congruence class only translates this residue.
+
+\subsection*{A certificate when the depth keeps growing}
+
+Call a step safe if the denominator's constant coefficient is the unique term of least valuation. The valuation then stays fixed throughout the entire closed ball, and the numerator has at least that valuation. The increment is constant there. The minors formula gives containment of its image in the stated output ball even for nongeneric inputs.
+
+A repeated exact state certifies a periodic tail. A later ball inside an earlier ball in the same chart also suffices when every intervening step is safe. Alternatively, replace a deep ball by a larger one, retaining fewer digits of its centre. From that moment require every step to be safe. Further enlargements are allowed. Repeating such an enclosure proves periodicity of the increments by induction, even if the true states never repeat. An unsuccessful choice of precision is discarded.
+
+With an initial block of length $i$ and repeating block of length $k$, let $U,V$ be the integers obtained by accumulating the respective increments in base $d$, allowing digits larger than $d-1$. Then
+\[
+ L_p=\frac{U(d^k-1)+V}{d^i(d^k-1)}.
+\]
+A cutoff alone is never accepted.
+
+\subsection*{Finite results}
+
+For each prime we enumerated all ordered quartic pairs with ten coefficients in $\{0,1,p\}$, removing zero Sylvester determinants. The last row instead changes the lattice of dyadic quadratic maps. The three certificate columns are disjoint in the order used by the program.
+
+\begin{center}\small
+\begin{tabular}{lrrrrr}
+Family & Regular & Repeat & Inclusion & Enclosure & Unresolved\\\hline
+Quartic at 2 & 44494 & 37326 & 7114 & 54 & 0\\
+Quartic at 3 & 45422 & 37626 & 7742 & 54 & 0\\
+Quartic at 5 & 45544 & 37608 & 7882 & 54 & 0\\
+Quadratic at 2, shifted & 8448 & 6196 & 428 & 1824 & 0
+\end{tabular}
+\end{center}
+
+The shifted maps start with $f(z)=a(z+1/z+h)$, $h=2^S b-2$, $a=2^A u$. We used $4\le S\le12$, $A\in\{1,2,S\}$ and odd $b,u$ between 1 and 15. Conjugate by $z=1+2^D t$ with $D\in\{2,3,S-1,S,S+1\}$, counting coincidences once. This probes small balls around a critical point. The numerical limit is for the specific integral lift in the code.
+
+Direct polynomial iteration checked the first three increments for 80 inputs per row. Separate tests checked 1200 standard-model inputs against Section 3 and the scaled Gaussian quartic against Section 2. These are finite computations, with no inference from sampling to the unsolved cases.
+
+\small\textbf{Scope and sources.} For background on wild critical points see Benedetto et al., \href{https://arxiv.org/abs/1806.04980}{\emph{Current Trends and Open Problems in Arithmetic Dynamics}}, Theorem 17.4. The argument here uses the coefficient norm directly. OpenAI Codex developed the proofs, code and draft. Claude contributed review, the initial quadratic algorithm and the standard-model question. No Lean verification or priority claim is made for this note.
+\end{document}
