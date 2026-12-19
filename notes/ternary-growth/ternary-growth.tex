@@ -16,7 +16,7 @@
 \emergencystretch=2em
 \raggedbottom
 \begin{document}
-{\small 19 DECEMBER 2026 / REVISION 5 \hfill DRAFT FOR INDEPENDENT REVIEW}
+{\small 19 DECEMBER 2026 / REVISION 6 \hfill DRAFT FOR INDEPENDENT REVIEW}
 
 \vspace{6mm}
 {\huge\bfseries Transcendental coefficient growth\\[3pt] in ternary quadratic iteration\par}
@@ -47,7 +47,7 @@ The maps \eqref{eq:map} are regular. Their limits $L_p(Q_{p,B})=L_B$ are transce
 If the forward $C$-orbits of two starts meet, their limits obey an invertible rational affine relation. One limit from each of any finite number of disjoint orbits forms an algebraically independent set over $\Q$.
 \end{theorem}
 
-For example $C(30)=332$, so $L_{30}$ and $L_{332}$ are dependent. The three values $L_{30},L_{31},L_{32}$ are algebraically independent. Section 4 gives a single integer map realizing different limits at different primes. Appendices A to M study the critical cubic, the lattice and rationality in singular cases.
+For example $C(30)=332$, so $L_{30}$ and $L_{332}$ are dependent. The three values $L_{30},L_{31},L_{32}$ are algebraically independent. Section 4 gives a single integer map realizing different limits at different primes. Appendices A to O study critical geometry and returns. P and Q treat moving tensor prices.
 
 \newpage
 \section{From polynomial coefficients to binary digits}
@@ -558,5 +558,114 @@ Now assume the stronger block hypothesis. The last inequality is equality for $m
 The equality at block endpoints alone suffices to certify the limit. It can also be checked by testing whether the normalized return survives $r$ compositions in the residue field. Appendix L avoids a full degree-4096 expansion by displaying an invariant line with nonconstant return.
 
 A pattern seen only after deleting the first few increments requires another argument. The normalized initial tuple at the start of that tail may reduce into a proper subvariety whose successive images need not be nested. In particular a table of apparent periods after a transient cannot be promoted wholesale to proofs.
+
+\newpage
+\section{A flag forced by irrational growth}
+
+\textbf{Proposition.} Scale a regular ternary quadratic so the minimum coefficient valuation is zero. If its limit is irrational, then over the residue field a simultaneous linear change of variables puts its reduction in the form
+\[
+ (xy a + y^2 b + z L(x,y,z),\ z M(x,y,z),\ 0)
+\]
+for linear forms $L,M$. In particular the three reduced quadratic rows are linearly dependent. The same dependence holds for a normalized higher return if its reduced image is a line or point. A higher return may instead have a nonlinear image.
+
+\subsection*{Proof}
+
+Write $F$ for the first reduction. Appendix M forces $F^3=0$, where powers denote composition. Otherwise the limit of the scaled map is zero. More generally every normalized block must give a nilpotent reduction. Work geometrically over the algebraic closure. If $F$ were dominant it would remain dominant under iteration. Its projective image closure is thus a point or an irreducible curve.
+
+Suppose this curve is nonlinear. The next image must be empty or a point by strict dimension drop on affine cones. Thus at least two independent linear combinations of the output coordinates vanish on the image curve when evaluated after applying $F$. If the three quadratic rows are independent these give independent quadrics vanishing on an irreducible nonlinear plane curve, impossible since its equation would divide both. Dependent rows already force the image into a line. This excludes the nonlinear case.
+
+For a line image choose it as $z=0$. Its restriction either vanishes or maps to a point on that line which must itself be killed. Put that point at $[1:0:0]$, choosing any point if the restriction vanishes. Then the second row is divisible by $z$ and the first has no $x^2$ term. For a point image take the point at $[1:0:0]$ and any line through it. These choices descend to the residue field by taking the linear spans of the coefficient vectors. Conversely the displayed form dies in three steps.
+
+\subsection*{Consequence for the smoothness question}
+
+For the singular normal forms the three inner quadrics remain independent modulo the prime when their parameters are integral, by the three square monomials. Hence an integral output matrix with unit determinant in those coordinates excludes irrationality for the standard starting lattice. Even a singular output matrix must pass the flag test. If its rank is two, the surviving pencil must contain a member divisible by the image line, and its restriction must kill the resulting point.
+
+The flag lives in the reduction. It need not lift to a totally invariant line in characteristic zero. This is where Appendix J leaves room for moving lines. The concrete challenge is to follow the flags of successive normalized returns, retaining the initial lattice.
+
+\subsection*{A cubic in the plane of lines}
+
+For the net $(X^2,Y^2+bXZ,Z^2+dXY)$ let the rank-two image line be $\ell=\alpha X+\beta Y+\gamma Z$. It must satisfy
+\[
+ b\beta^3+d\gamma^3+2\alpha\beta\gamma=0.
+\]
+Indeed a product $\ell(rX+sY+tZ)$ belongs to the net exactly when its $YZ$ coefficient vanishes and its $XZ,XY$ coefficients are $b,d$ times its $Y^2,Z^2$ coefficients respectively. The three equations on $(r,s,t)$ have rows $(0,\gamma,\beta)$, $(\gamma,-b\beta,\alpha)$ and $(\beta,\alpha,-d\gamma)$. Their determinant is the displayed cubic. Its vanishing tests the whole net. Membership in the surviving pencil is an additional constraint.
+
+At odd residue characteristic with $bd\ne0$ this is an irreducible nodal cubic by the same linear-in-one-variable test as in Appendix G. With $b=d=0$ it is a triangle. In particular a rank-two reduction of a mixed diagonal map whose image line avoids all three coordinate points has zero limit for the primitive map. This cubic parametrizes line factors, distinct in meaning from both the source Jacobian and the discriminant in combination coordinates.
+
+\newpage
+\section{Changing the lattice after a transient}
+
+\textbf{A sufficient test.} Work over a discretely valued field. Keep an integral homogeneous map $P$ of degree $d$ and a nonzero integral polynomial seed $S$ in the original generic variables. Initially these are the primitive map and the identity. Track all scalar divisions. A fixed invertible output change alters the coefficient minimum by a bounded amount, by applying it and its inverse.
+
+For any $k\ge1$ put $D=d^k$ and let $H$ be the $k$-fold iterate of $P$ divided by the uniformizer to the power $b$, its minimum coefficient valuation. Suppose one residue input gives a value of the reduced seed whose orbit under the reduction of $H$ never hits zero. A repeated nonzero vector certifies this over a finite field. Then every $H^m(S)$ is primitive. At block endpoints the unnormalized minima are exactly
+\[
+ b(1+D+\cdots+D^{m-1}).
+\]
+Thus the limit for this seed and map is $b/(D-1)$ by monotonicity after normalization. Existence of one witness suffices. The witness is evaluated after reduction of the polynomial tuple, so no assumption about typical residue inputs is involved.
+
+\subsection*{How to move}
+
+Choose an integral unimodular matrix $U$ making the bottom rows of $UP$ zero modulo the prime after row reduction. Let $E$ have diagonal entries one on the independent rows and the uniformizer on the remaining rows. Put $B=U^{-1}E$. The new pair is
+\[
+ S'=B^{-1}P(S),\qquad P'=B^{-1}P(B\,\cdot).
+\]
+Both are integral. The orbit is advanced by one and expressed in the new basis. If $P'$ has content valuation $a$, replace it by its primitive part. If the resulting limit is $L'$, the old limit is $(L'+a/(d-1))/d$. This identity also proves rationality backwards through any finite sequence of moves.
+
+\subsection*{Paired experiment at 3}
+
+The accompanying script returns.py uses the 4,000 matrices in the review protocol with seed 5. It pairs $(X^2,Y^2,Z^2+cXY)$ with $(X^2,Y^2+XZ,Z^2+c'XY)$ where $c'=c$ for nonzero $c$ and $c'=1$ otherwise. It tests blocks through length four and at most nine lattice moves. Trials may repeat.
+
+For triangles, 3,513 trials had zero limit, 290 positive trials passed a direct block test and 166 more passed after moving. For a line and conic the counts were 3,605, 250 and 108. The 31 and 37 remaining trials respectively are undecided. These are sufficient tests, with no statistical claim about the two families.
+
+\newpage
+\section{A transition in the moving price}
+
+\textbf{A separate question about tensor powers.} For an odd prime $p$, let $W_p$ extract the coefficient of $x$ in the product of three inputs modulo $x^2-p^2$. A rational rank-one term has exponent $e$ equal to the minimum valuation of its entries. Write $R_z$ for the infimum of the sum of $z^e$ over finite exact decompositions into nonzero rational rank-one terms. Set
+\[
+ F_n(t)=2^{-n}R_{\exp(-t/n)}(W_p^{\otimes n}),\qquad G_n(t)=e^{-t}F_n(t)
+\]
+for $n\ge1$ and $t\ge0$. The earlier \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Two-columns-instead-of-random-cuts}{two-column estimate} gives $G_n(t)=1$ through the positive root $t_0$ of $13(e^t-1)e^{5t}=2$. We show that for every depth
+\[
+ 1\le F_n(t)\le\min(e^t,3e^{2t/3}).
+\]
+Thus at every fixed $t>3\log 3$ the relative saving is at least $1-3e^{-t/3}>0$, uniformly as $n$ grows. Neither endpoint is asserted sharp.
+
+\subsection*{Degree cuts}
+
+Index each slot by subsets of the $n$ positions. At each position either one or three of the subsets must contain it for the coefficient to be nonzero. Thus the three cardinalities sum to at least $n$. The flattening has a unit minor of size $2^n$ by fixing the third slot to the empty set and pairing complementary subsets. Discarding positive-exponent terms preserves this minor modulo $p$, proving the lower bound by rational rank.
+
+The one-copy identity is the difference of the tensor cubes of $(1,p)$ and $(1,-p)$ divided by $2p$. Tensoring gives $2^n$ terms with scalar valuation $-n$ and each factor at subset $S$ equal to $\pm p^{|S|}$. This gives the first upper bound.
+
+Call a subset high if $3|S|\ge n$. Partition the support by the first high slot. The three rectangular projections are high in the first slot, low then high, and low then low then high, leaving later slots unrestricted. Their sum recovers the tensor exactly because the omitted all-low box vanishes.
+
+Project the entire character list separately onto each rectangle. Projection preserves simple tensors or kills them. Every surviving term now has exponent at least $-n+\lceil n/3\rceil$. At most $3\cdot 2^n$ terms remain, proving the second upper bound.
+
+The saving arises because every supported coefficient needs a high slot, while each unprojected character term pays for the empty subset in all three slots.
+
+\newpage
+\section{Where the saving begins}
+
+\textbf{Two monotone envelopes.} Let $G^+(t)$ and $G^-(t)$ be the upper and lower limits of $G_n(u)$ jointly as $n\to\infty$ and $u\to t$ with $u\ge0$. Equivalently take the supremum or infimum for $n\ge j$, $|u-t|\le1/j$ and then let $j$ tend to infinity. Both functions are nonincreasing.
+
+Indeed for $m\ge n$ pad a list by $m-n$ character copies at exactly the same price. The extra cost cancels in the relative quotient, so
+\[
+ G_m(v)\le G_n(nv/m).
+\]
+Fix $0<s<t$. Along any sequence $m\to\infty$, $v\to t$, take $n=\lfloor ms/t\rfloor$. This proves $G^+(t)\le G^+(s)$. For the other direction of sequence selection, realize $G^-(s)$ along $n,u$ and put $m=\lceil nt/s\rceil$, $v=mu/n$. This proves $G^-(t)\le G^-(s)$. At zero use $e^{-t}\le G_n(t)\le1$.
+
+Consequently there are two thresholds
+\[
+ t_0\le \tau_-\le\tau_+\le3\log 3,\qquad
+ \tau_\pm=\inf\{t:G^\pm(t)<1\}.
+\]
+Below $\tau_-$ the character quotient is asymptotically exact even under vanishing price-parameter errors. Above $\tau_+$ a fixed positive relative saving holds throughout a neighbourhood at all sufficiently large depths. These statements follow from Appendix P and monotonicity. They do not require the thresholds to coincide. The joint limits avoid assuming equicontinuity of the prices of arbitrary rational lists.
+
+\subsection*{A polynomial bound at large parameter}
+
+For any positive integer $m$, partition the first two cardinalities divided by $n$ into $m$ intervals of width $1/m$, closed on the left, with 1 included only in the last interval. In cell $i,j$ with lower endpoints $i/m,j/m$, retain only third cardinalities divided by $n$ at least $1-(i+j+2)/m$. This removes only zero entries. Projecting the character list as before gives exponents at least $-2n/m$. Hence
+\[
+ F_n(t)\le m^2 e^{2t/m}.
+\]
+Taking $m=\max(1,\lceil t\rceil)$ gives a uniform quadratic bound. The next question is whether the two transition thresholds agree. Even if they do, the existence and regularity of a limiting curve beyond the threshold require separate arguments.
 
 \end{document}

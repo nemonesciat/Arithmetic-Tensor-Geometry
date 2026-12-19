@@ -1,6 +1,10 @@
 # Transcendental coefficient growth in ternary quadratic iteration
 
-[Paper, revision 5](ternary-growth.pdf) · [Source](ternary-growth.tex) · [Lean build](../../lean) · [Wiki](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Transcendental-coefficient-growth)
+[Paper, revision 6](ternary-growth.pdf) · [Source](ternary-growth.tex) · [Lean build](../../lean) · [Wiki](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Transcendental-coefficient-growth)
+
+Pages 20–21 give a necessary flag condition for irrational growth and a return test after changing the lattice. Run `python returns.py` with Python 3.13 from this directory to reproduce the paired experiment. The output counts trials by the first successful length among the direct tests, additional certificates after a basis change, zero limits and unresolved trials. The zero category includes maps with a nonzero third iterate as a polynomial even when evaluation misses it.
+
+Pages 22–23 treat a separate question about moving tensor prices. The three-box upper bound is independent of the earlier two-column lower bound linked in Appendix P. Whether the two thresholds in Appendix Q coincide remains open.
 
 Pages 13–18 distinguish the critical cubic from the discriminant of the net and extend the cancellation obstruction to a line with a conic. For a concrete calculation, start with the four-step return on page 18. The two singular shapes both give 8/15 in that family. The general question for either shape remains open. The proposed argument for a totally invariant line on pages 16–17 especially needs review of the uniform disc estimate and the comparison of projected valuations.
 

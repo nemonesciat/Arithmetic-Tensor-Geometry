@@ -90,4 +90,15 @@ theorem singular_factor (u v w k a b c d e f : K) (h : Singular k e f) :
   exact Or.inr ⟨hk,rfl,rfl,rank_two u v w k a b c d⟩
 
 #print axioms singular_factor
+
+/-- The coefficients of a second line are constrained by the missing YZ
+term and the two mixed coefficients in the net. This works in any characteristic. -/
+theorem line_locus {R : Type*} [CommRing R] (a b c u v : R) :
+    (Matrix.det !![(0:R), c, b; c, -u*b, a; b, a, -v*c]) =
+      u*b^3 + v*c^3 + 2*a*b*c := by
+  rw [Matrix.det_fin_three]
+  simp
+  <;> ring
+
+#print axioms line_locus
 end ATG.SingularCubic
