@@ -2,6 +2,8 @@
 
 ## Total counts and fluctuations
 
+Run `python third.py` to compare the [third-moment example](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Beyond-the-variance) against its predicted limit. Path multiplicities are exact through depth 400.
+
 Run `python partition.py` with assertions enabled. It constructs the [eight-child model](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Transcendental-divisibility-of-a-partition-sum) and the [16-state binary tensor](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/A-binary-tree-with-free-boundary) at primes 2, 3 and 5. It sums exact integer counts before taking valuations. It also checks the defect during three phases and enumerates all uniform paths through depth five for [two different fluctuation laws](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Same-profile-different-fluctuations).
 
 [Partition.lean](../../lean/ATG/Partition.lean) verifies selected arithmetic identities and bounds. The infinite limit proofs and the [general transition theorem](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Classifying-arithmetic-transition-profiles) remain written arguments for independent review.
