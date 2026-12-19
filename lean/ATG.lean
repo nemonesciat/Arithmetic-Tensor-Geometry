@@ -7,6 +7,7 @@ import ATG.TernaryCritical
 import ATG.SplitDynamics
 import ATG.SingularCubic
 import ATG.MovingPrice
+import ATG.Renormalization
 
 /-! Formalization entry point. See README.md for the two analytic hypotheses. -/
 #print axioms ATG.fixed_obstruction
