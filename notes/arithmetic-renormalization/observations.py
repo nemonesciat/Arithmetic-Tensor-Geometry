@@ -19,6 +19,16 @@ def parity():
             image = {f(y ^ z) ^ f(y) ^ f(z) for z in range(8)}
             return len(image) == 4 and f(y) not in image
 
+        def nilpotent_return():
+            # Two turns test nilpotence on the two-dimensional tangent
+            # quotient. Polarization kills the radial vector.
+            for z in (1, 2, 4):
+                for y in cycle*2:
+                    z = f(y ^ z) ^ f(y) ^ f(z)
+                if z not in (0, x):
+                    return False
+            return True
+
         path = []
         x = 7
         while x not in path:
@@ -33,6 +43,8 @@ def parity():
             counts['three-cycle'] += 1
         elif all(invertible(y) for y in cycle):
             counts['invertible return', len(cycle)] += 1
+        elif not nilpotent_return():
+            counts['rank one nonnilpotent', len(cycle)] += 1
         else:
             counts['unresolved primitive', len(cycle)] += 1
     assert sum(counts.values()) == 2**18

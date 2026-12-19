@@ -14,7 +14,7 @@
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\Q}{\mathbb Q}
 \begin{document}
-{\small PAPER IV / REVIEW DRAFT 2 \hfill ARITHMETIC TENSOR GEOMETRY}
+{\small PAPER IV / REVIEW DRAFT 3 \hfill ARITHMETIC TENSOR GEOMETRY}
 
 \vspace{6mm}
 {\huge\bfseries Transcendental arithmetic growth\\[3pt] in integer spin systems\par}
@@ -23,7 +23,7 @@
 \medskip
 \textbf{Review status.} AI-assisted research draft prepared with OpenAI Codex. No independent human review is recorded. Only selected lemmas have been checked in Lean.
 
-\textbf{Abstract.} Fix a prime. We construct a sixteen-spin binary tree model whose local weights are positive integers prime to it. Every assignment has valuation zero, yet the valuation of their total per leaf tends to a Liouville number. Revealing arbitrary spins preserves the full rate exactly when their number is sublinear in the leaf count, for a specified ordered tensor. Two observations revealing equally many spins at every level have limits of different arithmetic types. A second construction uses three spins on an eight-child tree. Both have unit boundary weights.
+\textbf{Abstract.} For each prime we construct a positive sixteen-spin binary tensor. Every assignment has valuation zero, yet the valuation of the sum per leaf tends to a Liouville number $\lambda$. For repeated finite observation rules with visible boundaries we compute all phase limits as $q\lambda+b$, with rational $b$ and $q$ the probability of eventually stopping on a uniform path. A separate test detects sensitivity to input order. Both the binary construction and a three-spin construction on eight-child trees have unit boundary weights.
 
 \section{What is counted?}
 An ordered full $d$-ary tree of height $n$ has $d^n$ leaves. A spin lies in $\{1,\dots,r\}$. Each internal vertex contributes the integer $W_{i;j_1,\ldots,j_d}$ determined by its spin and its children's spins in order. Multiply over vertices and sum over assignments. Equivalently, with $F_i(x)=\sum_J W_{i;J}\prod_k x_{j_k}$,
@@ -36,7 +36,9 @@ An integer weight counts local colours, already summed when the spins are fixed.
 
 \textbf{Theorem B.} Cut the binary tree into complete descendant subtrees meeting every leaf once. Keep the spins at their roots and above, summing all spins below. Take the minimum valuation among the resulting sector counts and divide by $2^n$. This converges to the rate in Theorem A exactly when the cut has $o(2^n)$ blocks. Section 7 gives a quantitative estimate and a family of intermediate rates.
 
-\textbf{Theorems D and E.} For a specified ordered realization the full limit survives precisely when the number of visible vertices is sublinear, wherever they lie. Two observations with identical visible counts at every level give a rational and a Liouville limit respectively. Section 11 restricts the remaining three-spin binary problem at two.
+\textbf{Theorems D and E.} For one ordered realization the full limit survives precisely when the number of visible vertices is sublinear, wherever they lie. Equal visible counts at every level permit both rational and Liouville limits.
+
+\textbf{Theorems F and G.} Sections 13--14 classify finite instructions with visible boundaries and test sensitivity to order. Sections 11--12 restrict the three-spin binary problem at two.
 
 \newpage
 \section{An integer clock and its discounted sum}
@@ -464,7 +466,137 @@ Hits zero & 83,984\\
 Other nonzero even fixed points or two-cycles & 19,818
 \end{tabular}
 \end{center}
-The exhaustive counts are finite computations. The last two rows are unresolved by these tests. They are not existence claims.
+Section 12 refines the last row. The counts are finite computations and provide no existence claim for the remaining lifts.
+
+\newpage
+\section{A stronger exclusion for three spins}
+\textbf{Proposition 2.} A positive irrational limit in the primitive part of the preceding table requires a nilpotent projective return differential modulo two. This excludes another 11,664 patterns. It gives a necessary test on lifts, not a decision procedure for the remaining cases.
+
+\textit{Proof.} Write $s_n=v_2(b(x_n))$ and assume $s_n/2^n\to c>0$. Work after entry to a cycle avoiding zero. All vectors are then primitive, so normalizing by a unit coordinate preserves $s_n$. We first show that either $c$ is integral or the projective orbit approaches a cycle of at most two points with distance $O(2^{-\eta 2^n})$ for some $\eta>0$.
+
+In a unit chart use coordinates $(t,z)$ with $z$ the normalized sum. Both lie in $\mathbb Z_2$. If $b\circ F$ does not vanish identically on $b=0$, its restriction there is a polynomial in $t$ of degree at most two. Its value at $t_n$ has valuation at least $\min(s_n,s_{n+1})$ by subtraction of the terms containing $z$. Factoring over a finite extension gives distance at most a constant times $2^{-\min(s_n,s_{n+1})/2}$ to some root. A nonzero constant restriction cannot occur on a recurrent chart. Only roots in $\Q_2$ can be approached arbitrarily closely. Globally there are at most two projective roots. If $b\circ F=bM$ instead, then $v_2(M(x_n))=s_{n+1}-s_n$ has the same exponential order. Use the linear restriction of $M$ in place of the quadratic. If that too vanishes identically the scalar calculation of Section 11 applies.
+
+The accumulation set is thus finite. Its points have nonzero image modulo two. Continuity sends their sufficiently close orbit visits to visits near their successors. Disjoint small neighbourhoods therefore give an eventual periodic itinerary, and the distance estimate holds along it. Let $r\le2$ be this period, possibly a multiple of the residue period.
+
+Fix one phase, translate its limiting point to the origin and write $g$ for the $r$-step return in this chart. Put $D=2^r$. Its denominators are units locally. A nonnilpotent residue return stays nonnilpotent on taking a positive power. If the derivative is invertible over $\Q_2$, linear dominance gives $\|g(u)\|\ge C\|u\|$ near zero for some $C>0$. This contradicts the distance estimate unless an iterate hits the origin, impossible since positive integer totals never vanish. Otherwise the derivative has rank one and nonzero trace. Choose linear coordinates $(x,y)$ diagonalizing it to $(\alpha,0)$ with $\alpha\ne0$.
+
+\newpage
+\subsection*{Eliminating one coordinate with finite polynomials}
+Write $\beta$ for the normalized sum in these coordinates. At the phase points $u_n$ put $l_n=-\log_2\|u_n\|$ in the maximum norm. The preceding estimates give $l_n\ge\eta'2^n$ eventually. Choose fixed integers $m,K$ large enough that $l_{n+mr}$ and $K l_n$ both exceed $s_{n+r}+s_n+1$ by a quantity tending to infinity.
+
+Let $P$ be the numerator of the first component of $g^{\circ m}$, with denominator a unit at the origin. Its linear term is a nonzero multiple of $x$. There is a polynomial $\phi(y)$ with no constant or linear term such that $P(\phi(y),y)$ is divisible by $y^K$: determine each successive coefficient by division by $P_x(0,0)$. Factor the difference
+\[
+ P(x,y)-P(\phi(y),y)=(x-\phi(y))U(x,y),\qquad U(0,0)\ne0.
+\]
+Consequently $v_2(x_n-\phi(y_n))\ge\min(l_{n+mr},K l_n)-O(1)$. Replacing $x_n$ by $\phi(y_n)$ therefore preserves the valuations of both $\beta$ and $\beta\circ g$ exactly for all sufficiently late visits. Indeed the change in either rational function has valuation at least the replacement precision minus a fixed constant, by factoring differences and bounding the denominators away from zero.
+
+Neither one-variable specialization vanishes identically, since the original valuations are finite. Their first nonzero powers at zero have orders $e,f>0$. For $t_n=v_2(y_n)$, finite eventually by the same replacement, we obtain
+\[
+ s_n=a+e t_n,\qquad s_{n+r}=a'+f t_n .
+\]
+Both constants are fixed integers. Taking the ratio forces $f/e=D$. Hence $s_{n+r}=D s_n+a'-Da$ eventually in this phase. Geometric summation gives a rational limit after division by $2^n$, proving the exclusion. \hfill$\square$
+
+\textbf{New counts.} On a two-dimensional quotient nilpotence is equivalent to the square being zero. Apply two circuits of the polar differentials to the three coordinate vectors and test membership in the radial line. Among the 19,818 patterns in the last row of Section 11, this excludes 9,552 fixed-point and 2,112 two-cycle patterns. There remain 5,736 and 2,418 respectively, in addition to 83,984 patterns hitting zero. The total excluded is 170,006 out of 262,144.
+
+\newpage
+\section{Which questions retain the number?}
+The following two tests concern different descriptions of questions. The first permits adaptive queries. The second classifies a family of repeated local observations, including ones reading a positive fraction of all spins.
+
+\textbf{Proposition 3 (small certificates for the answer functions).} Suppose every answer indicator is a sum, with coefficients integral at $p$, of indicators specifying spins at at most $k_n=o(2^n)$ sites each. The specified sites may vary between summands. Under the hypotheses of Proposition 1 the full rate survives.
+
+Indeed the untouched-block estimate of Section 8 holds uniformly for each summand, with the same $k_n$. Addition preserves that common power regardless of the number of summands. The total sum bounds the exponent from above. This proves the assertion. It includes decision trees of sublinear worst-case query depth: each terminal transcript is a cylinder, and transcripts giving the same answer are disjoint. For example, follow a child selected by the spin at each successive vertex and report the terminal spin. Any leaf may matter, but a run reads only $n+1$ spins.
+
+\textbf{Finite instructions with visible boundaries.} Fix a slab length $L\ge1$, put $d=2^L$, and use a finite set of types with one initial type. Each call reveals its root spin. One type, called stop, sums everything strictly below that root. Each other type:
+\begin{enumerate}
+\item reveals the $d$ bottom spins of the slab and reports any fixed finite-valued function of the slab spins,
+\item sends prescribed types to the $d$ bottom vertices, independently of the spins, and retains every answer separately.
+\end{enumerate}
+For a remaining height below $L$, use any prescribed question for that type and height, still revealing the root. No internal weight is charged twice: the bottom vertices start the next slab. The rule includes exact masks and more general questions about the hidden interior, such as whether two spins coincide.
+
+Follow a random path choosing each bottom position uniformly. Let $q$ be the probability of ever entering stop, computed from the finite type graph.
+
+\textbf{Theorem F.} For any strictly positive binary tensor with root minimum rate $\lambda$, there is an effectively computable period $P$ and rational numbers $b_j$ such that the observed rates along $n\equiv j\bmod P$ converge to
+\[
+                         q\lambda+b_j .
+\]
+For the tensors here $\lambda$ is Liouville. Every phase limit is rational if $q=0$, and every phase limit is Liouville if $q>0$. The full rate is recovered exactly for $q=1$. An ordinary limit exists exactly when all offsets agree. The theorem makes no assertion that all arbitrary observations admit these instructions.
+
+\newpage
+\subsection*{Proof of Theorem F}
+Fix the remainder $u$ in $n=Lk+u$. Let $a_{i,s}(k)$ be the smallest sector valuation for type $i$ at fixed root spin $s$, and $t_i(k)$ its minimum over $s$. For a nonstopping type and specified bottom spins $\sigma$, let $c_i(s,\sigma)$ be the minimum valuation over its possible local answers of the corresponding slab sums. These are finite nonnegative integers by positivity, bounded by a common $C$. The visible interfaces give the exact recursion
+\[
+ a_{i,s}(k+1)=\min_\sigma\left(c_i(s,\sigma)+
+                 \sum_{j=1}^d a_{i_j,\sigma_j}(k)\right).
+\]
+Indeed after fixing the interfaces the sector sum factors. The reports are retained separately, so independently minimizing answers is permissible.
+
+Let $M_{i\ell}$ count children of type $\ell$ in row $i$ and $P_0=M/d$, with stop made absorbing for the random walk. For every active row
+\[
+ 0\le t_i(k+1)-(Mt(k))_i\le C,\qquad 0\le a_{i,s}(k+1)-t_i(k+1)\le C.
+\]
+The upper bounds follow by choosing each child spin minimizing its own cost. In a closed active class the bounded differences update deterministically after subtracting the common child minima. They therefore cycle and the vector of corrections $c(k)=t(k+1)-Mt(k)$ is eventually periodic on that class.
+
+We recall an elementary matrix fact. For a finite rational stochastic matrix $P_0$, powers converge on residue classes modulo a computable period to rational matrices. On each closed irreducible class use the gcd of cycle lengths. At multiples of this period the cyclic subclasses have a positive power on each subclass (path lengths between fixed vertices contain all sufficiently large admissible lengths, by concatenating return walks with the given gcd). A positive stochastic matrix contracts the range of a column by a factor at most one minus the sum of its column minima. This gives convergence to constant columns on each subclass. The invariant probability is rational by solving linear equations. Transient mass decays geometrically since a path of uniformly bounded length can reach a closed class from every transient state. For a common period $h$, the transient block $R$ of $P_0^h$ thus has $(I-R)^{-1}=\sum_{j\ge0}R^j$. This gives rational limiting entrance probabilities by summing first entrances, and multiplication by the remaining power handles other phases.
+
+\newpage
+On a closed active class normalize $z(k)=t(k)/(2^u d^k)$. Iteration gives
+\[
+ z(k)=P_0^k z(0)+\sum_{l=0}^{k-1} P_0^{k-1-l}\frac{c(l)}{2^u d^{l+1}} .
+\]
+Take $k$ in one phase of the matrix period. The tail in $l$ is uniformly geometric. Each limiting matrix depends only on $k-1-l$ modulo the period. The resulting infinite sum is rational by eventual periodicity of $c(l)$ and geometric summation. All data are computable by finite enumeration and rational arithmetic.
+
+At stop the normalized minimum tends to $\lambda$. In transient states write the normalized recursion as
+\[
+ z_T(k+1)=R_1 z_T(k)+B z_{\rm closed}(k)+O(d^{-k})
+\]
+with $R_1$ the one-step transient block. Its powers decay geometrically. Iteration therefore gives a unique asymptotic periodic solution forced by the closed-class limits: the initial term and the vanishing errors disappear by geometric convolution. Solve the periodic linear system over one period using $(I-R_1^h)^{-1}$. Its rational part gives the offsets. The coefficient of $\lambda$ is independent of phase because the stop forcing is constant. It solves the hitting-probability equations with boundary values one at stop and zero in closed active classes. This proves the formula, taking a common period over the finitely many remainders and converting back to height. If $q=1$ there is no accessible closed active class and the rational offset vanishes. Otherwise irrationality precludes equality with $\lambda$. \hfill$\square$
+
+\textbf{Three examples.} A repeated two-level slab with hidden middle layer never stops. The two phases in Section 10 need not agree. At the opposite extreme, a rule that always stops on one child and continues on the other has $q=1$.
+
+For a value strictly between, use four bottom positions. One stops, two enter a type revealing every spin forever, and one repeats the instruction. Then $4q=1+q$. With unit local weights the fully visible type costs zero and the observed rate is $\lambda/3$. Equivalently, after $k$ slabs the counts of continuing, stopped and fully visible paths are
+\[
+ \left(1,\frac{4^k-1}{3},\frac{2(4^k-1)}{3}\right).
+\]
+The stopping rule is fixed independently of the numbers it generates.
+\newpage
+\section{Can a question detect the order of the inputs?}
+Two ordered tensors have the same diagonal map over $\Q$ exactly when they agree on entries $W_{i;jj}$ and sums $W_{i;jk}+W_{i;kj}$ for $j<k$. We ask first whether a question is insensitive to order for \emph{all} such pairs. Here the observable is the exact answer weight, before taking valuations.
+
+\textbf{Theorem G (one height).} Fix a tree height and an answer event $E$ specified independently of the weights. Sort the two child spins at every vertex. Write $m$ for the histogram of parent and sorted child pair over all vertices. For each mixed type $t=(i;\{j,k\})$, $j<k$, let $l_t$ count occurrences with the smaller child on the left. Let $N_E(m,l)$ count spin assignments in $E$ with these statistics. The answer weight is independent of the ordered realization exactly when, for every $m$,
+\[
+ N_E(m,l)=N_E(m,0)\prod_{t\ {\rm mixed}}\binom{m_t}{l_t}
+                   \qquad (0\le l_t\le m_t).
+\]
+This tests each answer separately, including the case of zero counts.
+
+\textit{Proof.} Expand the weight polynomial with independent variables $u_t,v_t$ for the two orders and a single variable for each equal pair. Its coefficients are precisely the counts above. Order independence says that it depends on mixed variables only through $u_t+v_t$. To see this even if the test is restricted to positive integer weights, replace each pair by $(1,u_t+v_t-1)$ and use polynomial identity on the positive integer grid. Setting $u_t=0$ formally then identifies the coefficients of the polynomial in the sums. Binomial expansion proves both directions. \hfill$\square$
+
+For example, a question invariant under independent swaps of the two subtrees at every vertex is insensitive. Average over the independent swaps. For each assignment the expected weight is the product of the symmetrized local weights, and the event is unchanged. Examples include the root spin and histograms at prescribed levels. The counting criterion does not require checking individual swaps.
+
+\textbf{A small experiment.} Fix a parent spin and take two possible slices
+\[
+ A=\begin{pmatrix}2&2&2\\2&2&2\\2&2&2\end{pmatrix},\qquad
+ B=\begin{pmatrix}2&3&2\\1&2&2\\2&2&2\end{pmatrix}.
+\]
+The difference is alternating. Both $x^tAx$ and $x^tBx$ give 18 at $\one$. But $e_1^tAe_2=2$ and $e_1^tBe_2=3$. Reporting the ordered children exposes the difference with one vertex. A difference of answer weights need not change the minimum valuation over all answers.
+
+\newpage
+\subsection*{A finite test over all heights}
+Suppose an observer computes one of finitely many states at each vertex, from the spin and the two ordered child states, using a fixed deterministic rule. At a leaf the state is a fixed function of its spin. The answer is a function of the final state. This permits global questions, including a test that every spin is one, which can depend on the entire tree.
+
+\textbf{Proposition 4.} For fixed rational tensors it is decidable whether all exact answer weights agree at every height for such a question. It is also decidable whether they agree for every pair of ordered realizations of a common diagonal map.
+
+\textit{Proof.} For each tensor keep the root-conditioned counts indexed jointly by spin and observer state. A coordinate of the next vector adds $W_{i;jk}X_{j,a}X_{k,b}$ over all child spins $j,k$ and child states $a,b$ producing the indicated state at parent spin $i$. The two vectors together evolve by a polynomial map $G$ from a specified seed. For each answer let $f$ be the linear difference of the two readouts.
+
+In the rational polynomial ring on the joint state form the ideals
+\[
+ I_h=\big(f\circ G^j:0\le j\le h,\ f\text{ an answer difference}\big).
+\]
+The ascending chain stabilizes by the Hilbert basis theorem. Equality $I_h=I_{h+1}$ is decidable by polynomial ideal membership and implies closure under substitution by $G$, so no later generator is needed. Evaluate the finite list through $h$ at the seed. Vanishing is necessary and sufficient. For the universal version append indeterminates, fixed under $G$, for the common diagonal entries, pair sums and two independent choices of the first order in each mixed pair. Check zero polynomials after substituting the seed. Polynomial identity on the positive grid can equivalently be tested by independently choosing the two first orders and a common sum strictly larger than both. \hfill$\square$
+
+This is an application of the Hilbert method for equivalence \cite{Hilbert}. It supplies no small bound on the required height. Equality at every height implies equality of all valuation statistics obtained from the answers. Failure of equality alone does not decide their asymptotic arithmetic type. Theorem F and Proposition 4 therefore address separate questions.
+
+\textbf{A useful separation.} A root-only question is insensitive to order and preserves the full rate. The question whether all spins are one is also insensitive, yet one answer has unit weight in our binary example. Conversely an ordered test on the first two children can detect order while preserving the rate by Proposition 3.
 
 \newpage
 \section{Checks, limitations and questions}
@@ -480,13 +612,16 @@ The \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/tree/main/no
 
 For the ordered realization in Section 9, run \texttt{observations.py} from the same directory. It verifies the skew difference, positivity and unit condition at 2, 3 and 5, the dyadic two-level costs and the three-spin exclusion counts. The computational examples specify the order of the inputs via the supplied code. The arbitrary-set theorem does not require these enumerations.
 
-\textbf{Formal scope.} In the \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/tree/main/lean/ATG}{Lean sources}, \texttt{TernaryGrowth} treats the clock, \texttt{Partition} checks selected dyadic identities, finite telescoping and stage bounds, and \texttt{Visibility} verifies an abstract limit criterion and the all-odd obstruction. \texttt{Observation} checks divisibility under merging, the scalar recurrences and cost arithmetic. The tensor constructions, asymptotic arguments and observation theorems are written proofs for review.
+\textbf{Reproduction.} Run \texttt{classify.py} for the phase calculator of Section 13. It takes local cost tables and one bottom remainder at a time. It projects onto the recurrent states using fixed vectors of a common power of the transition matrix. The \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/tree/main/notes/arithmetic-renormalization/scenes}{teaching scenes} illustrate the two matrices in Section 14 and the stopping example.
+
+\textbf{Formal scope.} In the \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/tree/main/lean/ATG}{Lean sources}, \texttt{TernaryGrowth} treats the clock. \texttt{Partition}, \texttt{Visibility}, \texttt{Observation} and \texttt{Questions} check selected arithmetic identities, divisibility under merging, recurrence steps and limit criteria. The jet argument, tensor constructions, asymptotic classification and detectability theorems are written proofs for review.
 
 \textbf{Context.} De Simoi and Marmi study renormalization maps for hierarchical spin systems with multiple-spin interactions \cite{DM}. The starting clock here comes from the companion draft \cite{I}. Its coefficient result concerns a different observable. The present question requires summing over the root and all leaf assignments before measuring divisibility. No priority claim is made.
 
 \textbf{Open problems.} Can three spins suffice on a binary tree with strictly positive integer weights? Does necessity in Theorem D hold before the alternating perturbation? What are the extremal rates for a prescribed density of arbitrary visible vertices? No conclusion about transcendence of a real thermodynamic free energy follows.
 
 \begin{thebibliography}{9}
+\bibitem{Hilbert} M. Bojańczyk, \href{https://www.mimuw.edu.pl/~bojan/upload/journalssiglogBojanczyk19a.pdf}{The Hilbert Method for Transducer Equivalence}.
 \bibitem{DM} J. De Simoi and S. Marmi, \href{https://arxiv.org/abs/0708.0616}{Potts models on hierarchical lattices and Renormalization Group dynamics}, arXiv:0708.0616.
 \bibitem{I} Arithmetic Tensor Geometry, \href{paper-i-growth.pdf}{Transcendental coefficient growth in ternary quadratic iteration}, Paper I, research draft.
 \end{thebibliography}

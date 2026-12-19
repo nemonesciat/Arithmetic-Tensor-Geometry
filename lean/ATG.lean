@@ -11,6 +11,7 @@ import ATG.Renormalization
 import ATG.Partition
 import ATG.Visibility
 import ATG.Observation
+import ATG.Questions
 
 /-! Formalization entry point. See README.md for the two analytic hypotheses. -/
 #print axioms ATG.fixed_obstruction
