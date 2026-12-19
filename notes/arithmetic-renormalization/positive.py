@@ -36,7 +36,7 @@ def matrix(p, B, s, ex):
     return cols, t
 
 
-def tensor(p, B=30):
+def tensor(p, B=30, *, alternating=False):
     s = [p**6, p**18, p**(6*B)]
     ex = [0]+list(range(13, 27))
     ex[3] = 33
@@ -65,13 +65,15 @@ def tensor(p, B=30):
     maxcol = [max(map(abs, col)) for col in cols]
     maxrow = [max(map(abs, row)) for row in t]
     bound = sum(c*maxcol[i]*maxrow[j]*maxrow[k] for i, j, k, c in rules)
+    scale = 33+2*val(16, p)
+    L = scale-val(16, p)-2
+    bound += F(2, p**L)*maxcol[15]*maxrow[15]
     while p**H * min(cols[15])*min(t[15])**2 <= bound:
         H += 1
     rules.append((15, 15, 15, p**H))
-    scale = 33+2*val(16, p)
     # Clear separate denominators first for speed.
     a = lcm(*(v.denominator for col in cols for v in col))
-    b = lcm(*(v.denominator for row in t for v in row))
+    b = p**L*lcm(*(v.denominator for row in t for v in row))
     C = [[int(v*a) for v in col] for col in cols]
     T = [[int(v*b) for v in row] for row in t]
     d = a*b*b
@@ -82,6 +84,9 @@ def tensor(p, B=30):
     for j in R:
         for k in R:
             tmp = [0]*16
+            if alternating:
+                tmp[15], rem = divmod((T[15][j]-T[15][k])*b, p**L)
+                assert not rem
             for out, left, right, v in rules:
                 tmp[out] += v*T[left][j]*T[right][k]
             for i in R:

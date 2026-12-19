@@ -1,6 +1,7 @@
 \documentclass[11pt]{article}
 \usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
 \usepackage{amsmath,amssymb,amsthm,hyperref}
+\usepackage{color}
 \hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,pdftitle={Transcendental arithmetic growth in integer spin systems}}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{5pt}
@@ -13,7 +14,7 @@
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\Q}{\mathbb Q}
 \begin{document}
-{\small 19 DECEMBER 2026 / PAPER IV / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+{\small PAPER IV / REVIEW DRAFT 2 \hfill ARITHMETIC TENSOR GEOMETRY}
 
 \vspace{6mm}
 {\huge\bfseries Transcendental arithmetic growth\\[3pt] in integer spin systems\par}
@@ -22,7 +23,7 @@
 \medskip
 \textbf{Review status.} AI-assisted research draft prepared with OpenAI Codex. No independent human review is recorded. Only selected lemmas have been checked in Lean.
 
-\textbf{Abstract.} Fix a prime. We construct a binary tree model with sixteen spins in which every local weight is a strictly positive integer prime to that prime. Every individual spin assignment therefore has valuation zero. Yet the valuation of their total weight per leaf tends to a Liouville number. A second construction uses only three spins on an eight-child tree. Both have unit boundary weights. For the binary construction, summing complete subtrees while retaining every spin above them preserves the full rate exactly when the number of subtrees is sublinear in the leaf count.
+\textbf{Abstract.} Fix a prime. We construct a sixteen-spin binary tree model whose local weights are positive integers prime to it. Every assignment has valuation zero, yet the valuation of their total per leaf tends to a Liouville number. Revealing arbitrary spins preserves the full rate exactly when their number is sublinear in the leaf count, for a specified ordered tensor. Two observations revealing equally many spins at every level have limits of different arithmetic types. A second construction uses three spins on an eight-child tree. Both have unit boundary weights.
 
 \section{What is counted?}
 An ordered full $d$-ary tree of height $n$ has $d^n$ leaves. A spin lies in $\{1,\dots,r\}$. Each internal vertex contributes the integer $W_{i;j_1,\ldots,j_d}$ determined by its spin and its children's spins in order. Multiply over vertices and sum over assignments. Equivalently, with $F_i(x)=\sum_J W_{i;J}\prod_k x_{j_k}$,
@@ -35,7 +36,7 @@ An integer weight counts local colours, already summed when the spins are fixed.
 
 \textbf{Theorem B.} Cut the binary tree into complete descendant subtrees meeting every leaf once. Keep the spins at their roots and above, summing all spins below. Take the minimum valuation among the resulting sector counts and divide by $2^n$. This converges to the rate in Theorem A exactly when the cut has $o(2^n)$ blocks. Section 7 gives a quantitative estimate and a family of intermediate rates.
 
-The three-spin binary problem remains open here. The proofs separate three operations: creating a sparse sequence of arithmetic corrections, making all local interactions positive, and changing the resolution of the measurement.
+\textbf{Theorems D and E.} For a specified ordered realization the full limit survives precisely when the number of visible vertices is sublinear, wherever they lie. Two observations with identical visible counts at every level give a rational and a Liouville limit respectively. Section 11 restricts the remaining three-spin binary problem at two.
 
 \newpage
 \section{An integer clock and its discounted sum}
@@ -203,6 +204,269 @@ The attainable limits of $(\rho,A)$ form exactly the convex hull of $E$. At any 
 Conversely choose a finite mixture on $E$. Partition the tree first into $2^{\lfloor n/2\rfloor}$ equal subtrees. Assign them to the mixture components in proportions rounded to integers, distributing leftover subtrees arbitrarily. For finite target height $h$, cut the assigned subtrees uniformly at height $h$, possible for all large $n$. For the limiting point leave the assigned subtrees whole. The leaf proportions converge to the specified weights, proving attainability. \hfill$\square$
 
 \newpage
+\section{Which observations are permitted?}
+An observation is a fixed map from spin assignments to labels. For each label sum the integer weights in its fibre. Write $\nu$ for the least valuation of the nonempty fibre sums. The observer knows the label, while the local colours remain summed. Throughout the next three sections a permitted observation reveals exactly the spins at a specified set $V$ of vertices. It cannot group assignments by a function of their weights. Write $\nu_n(V)$ for the resulting exponent and $A_n(V)=2^{-n}\nu_n(V)$.
+
+If a second observation is a function of the first, every new fibre is a disjoint union of old ones. Consequently
+\[
+ V\subseteq V'\quad\Longrightarrow\quad
+ \nu_n(V')\le\nu_n(V)\le\nu_n(\varnothing)=\vp(Z_n).
+\]
+This elementary inequality also explains a proof device below. Any linear combination of fibre sums with coefficients integral at $p$ is divisible by the common power. Signed combinations used to bound $\nu$ need not be physical observations.
+
+\textbf{Proposition 1 (sparse observations).} For any fixed positive integer binary tensor suppose the minimum $m_h$ over root-conditioned counts and the total exponent both tend after normalization to the same $\lambda$. Every sequence of visible sets of size $o(2^n)$ preserves $\lambda$.
+
+\textit{Proof.} Partition into blocks of height $h$ fixed. At least $2^{n-h}-|V|$ blocks contain no visible vertex. Conditional on their root spins each contributes a factor divisible by $p^{m_h}$. Expanding the remaining sum preserves this divisibility even if the block roots are hidden. Thus
+\[
+ (2^{-h}-|V|/2^n)_+m_h\le A_n(V)\le 2^{-n}\vp(Z_n).
+\]
+First let $n$ tend to infinity, then $h$. \hfill$\square$
+
+\textbf{What would make a converse universal?} One sufficient mechanism is an independent label with $p$ possible values at each vertex. Replace every spin by a pair and ignore the second coordinate in every weight. Revealing both coordinates at $V$ adds exactly $2^{n+1}-1-|V|$ to $\nu_n(V)$, since each hidden label is summed independently. The full rate increases by two. Monotonicity and Proposition 1 give the converse for this enlarged model. The next construction obtains the same threshold with the original sixteen spins and exactly the original homogeneous rule.
+
+\textbf{Boundary of the claim.} The observation budget counts vertices, not bits of an arbitrary encoding. A binary label that singles out one unit-weight assignment forces $\nu=0$, even though revealing any one vertex preserves the limiting value in our model. What a label is allowed to mean matters.
+
+\newpage
+\section{An arbitrary-set threshold with sixteen spins}
+\textbf{Theorem D.} One may choose the strictly positive binary tensor of Theorem A so that for every sequence of vertex sets
+\[
+ A_n(V_n)\longrightarrow\lambda\quad\Longleftrightarrow\quad
+ |V_n|/2^n\longrightarrow0 .
+\]
+The forward implication below uses a particular ordered realization. We do not claim it for every bilinear realization of the same quadratic map.
+
+\textbf{The extra term.} Use physical vectors $x,y$. Put $s=S_*e_{15}$, $q(x)=(T_*x)_{15}$, $b(x)=\one^t x$ and $L'=K-d_0-2$. Before clearing denominators, add to the ordered rule of Section 6 the vector
+\[
+ p^{K-L'}s\big(q(x)b(y)-q(y)b(x)\big).
+\]
+The term vanishes on equal inputs. The $q$ row has entry valuations at least $12-d_0-1$, and the entries of $s$ have valuations at least $-12$. Every new coefficient contribution therefore has valuation at least one. Increase $H$ if necessary for real positivity of both ordered rules, and use the same positive denominator clearing factor $D$ prime to $p$. Both rules have identical root vectors $z_h$ from the all-ones seed for every height, and identical cut minima in Section 7. They may differ on other observations.
+
+\textbf{Propagation along one branch.} Write $W$ for the modified ordered tensor. A vector proportional to $s$ stays in its span when paired on either side with an ordinary subtree. Indeed
+\[
+ W(s,z_h)=Dp^K s\left(p^H q(z_h)+p^{-L'}b(z_h-sq(z_h))\right),
+\]
+with a minus in place of the plus in the opposite order. Two copies of $s$ give $Dp^{K+H}s$.
+
+Put $C_h=K(2^h-1)+12\cdot2^h$. The active auxiliary valuations apart from $C_h$ have minimum $l$ at most $2^h\Lambda_B$. Indeed this minimum at each binary stage at least doubles at the next by integrality, and its normalized limit is $\Lambda_B$. The column sum offsets on the active group are distinct modulo six. Thus
+\[
+ \vp(b(z_h-sq(z_h)))\le C_h+l+d_0\le 2^h\lambda-K+d_0 .
+\]
+The first term in parentheses has valuation $C_h+H2^h$, strictly larger than that of the second since $H>12B+50$ and $\Lambda_B\le6B$. There is no cancellation. Each such pairing increases the scalar valuation by at most
+\[
+ 2^h\lambda-L'+d_0=2^h\lambda-31.
+\]
+Here $2^h$ is precisely the number of new leaves joined to the selected branch.
+
+\newpage
+\subsection*{Proof of the converse}
+Suppose along a subsequence $|V|\ge\epsilon 2^n$. Choose a fixed $J$ with $2^{-J}<\epsilon/2$. Fewer than $\epsilon 2^n/2$ vertices lie at height greater than $J$ above the leaves. After another subsequence one fixed height $h\le J$ contains at least $\delta 2^n$ visible vertices, with $\delta=\epsilon/(2(J+1))$.
+
+At a visible vertex at that height we can replace $z_h$ by $p^a s$ in a linear combination of the sectors, for some fixed nonnegative integer $a$. Indeed the coefficients for its possible spin values are $p^a s_i/(z_h)_i$. All denominators are nonzero by positivity and $a$ can make all coefficients integral at $p$. At several selected vertices take products of those coefficients. Their descendant subtrees are disjoint. Summing over every other visible label therefore gives exactly the indicated simultaneous replacements by multilinearity.
+
+Choose an integer $D_1>a+K+H+|\vp(b(s))|+1$. Here $b(s)\ne0$ by the last-column formula: before approximation its valuation is $d_0-12$ since the other three summands have valuations $d_0+6,d_0+5,d_0+6B-14$. Preserve this open condition. For large $n$, select one visible vertex from every occupied block of height $h+D_1$. Their number $k$ is at least $\delta 2^{n-D_1}$. Each selected vertex now has $D_1$ successive pairings with ordinary subtrees before it can meet a second selected branch.
+
+In the union of paths to the root, there are exactly $k-1$ meetings of two selected branches and at least $D_1k$ pairings with ordinary subtrees. The latter subtrees contain altogether $2^n-k2^h$ leaves. The final weighted sum is nonzero, with valuation at most
+\[
+ ak+(K+H)(k-1)+\lambda(2^n-k2^h)-31D_1 k+\vp(b(s))
+ \le\lambda 2^n-k.
+\]
+This bounds $\nu_n(V)$ from above, giving a fixed positive gap at least $\delta 2^{-D_1}$ per leaf along the subsequence. Proposition 1 proves the other direction. \hfill$\square$
+
+\textbf{Quantifiers.} The selection of a common height and of widely separated vertices takes place in the proof. The observer need not alter the visible set or compute a signed weight. The theorem concerns precisely the original sector minimum. The resulting gap estimate can be very small. It decides equality of limits without giving the best modulus.
+
+\newpage
+\section{Equal visibility at every level, different arithmetic}
+\textbf{Theorem E.} There are two deterministic observations of the same dyadic tensor with identical visible counts at each depth and limits $\lambda/2$ and $59/4$, respectively. Rationality of the second limit follows from a general argument. Its numerical value uses a finite computation.
+
+In both observations reveal the root and both children. At every deeper level reveal exactly half the spins.
+\begin{itemize}
+\item \textbf{One side.} Reveal the entire left half below the child and none of the right half. The exponent is $m_{n-1}$, since the root and left weights are units and the right child is fixed within a sector. The limit is $\lambda/2$, still Liouville.
+\item \textbf{Alternating sides.} Reveal the left half at even heights above the leaves and the right half at odd heights. Every hidden layer now lies between visible layers or consists of leaves. This observation has a rational limiting rate.
+\end{itemize}
+
+\textbf{Why rationality is general.} For any positive integer binary tensor, let $a_i(h)$ be the minimum sector valuation with the root spin $i$ fixed and visible layers spaced two edges apart down from that root. At height zero the costs are zero. At height one use $\vp(\sum_{j,k}W_{i;jk})$. Define
+\[
+ c_{i;jklm}=\vp\left(\sum_{a,b}W_{i;ab}W_{a;jk}W_{b;lm}\right).
+\]
+These costs are finite by positivity. Independent sectors below the four grandchildren give
+\[
+ a_i(h+2)=\min_{j,k,l,m}\big(c_{i;jklm}+a_j(h)+a_k(h)+a_l(h)+a_m(h)\big).
+\]
+If $t_h=\min_i a_i(h)$ then all next costs are between $4t_h$ and $4t_h+\max c$. Subtracting the new minimum leaves a bounded integer vector updated deterministically. In each parity the corrections $t_{h+2}-4t_h$ are eventually periodic, so $t_h/2^h$ has a rational limit in each parity by a geometric series. The bounded differences disappear upon normalization.
+
+One half has height $h=n-1$ with exactly this schedule. The other has an extra visible root directly above two such subtrees of height $h-1$. The top two levels contribute bounded costs since the tensor is positive. Hence the full rate tends to the average of the two rational limits regardless of parity. This proof extends to periodic bounded spacings read from the leaves by using the corresponding finite slab costs and normalizing by the number of children of the slab.
+
+\newpage
+\subsection*{The dyadic computation}
+Take the ordered tensor produced by \texttt{tensor(2, alternating=True)} in \texttt{positive.py}, with $B=30$. For each output spin $i$ the checks in \texttt{observations.py} give
+\[
+ a_i(1)=44,\qquad \min_{j,k,l,m} c_{i;jklm}=15,\qquad
+ \max_{j,k,l,m} c_{i;jklm}=93.
+\]
+The calculation uses residues modulo $2^{256}$ and verifies that none vanishes. It enumerates all $16^5$ costs by precontracting one child. Since each row has the same minimum and both initial vectors are constant, induction yields
+\[
+ a_i(2r)=5\cdot4^r-5,\qquad a_i(2r+1)=49\cdot4^r-5.
+\]
+The limit for alternating sides is therefore $(5+49/2)/2=59/4$. For comparison $\lambda/2$ is approximately $32.37723145436267$. Both masks reveal exactly $2^n+1$ vertices for $n\ge1$. This proves Theorem E. \hfill$\square$
+
+\begin{center}\setlength{\unitlength}{0.95pt}\begin{picture}(418,134)
+\qbezier(102,122)(78,110.5)(54,99)
+\qbezier(102,122)(126,110.5)(150,99)
+\qbezier(54,99)(42,87.5)(30,76)
+\qbezier(54,99)(66,87.5)(78,76)
+\qbezier(150,99)(138,87.5)(126,76)
+\qbezier(150,99)(162,87.5)(174,76)
+\qbezier(30,76)(24,64.5)(18,53)
+\qbezier(30,76)(36,64.5)(42,53)
+\qbezier(78,76)(72,64.5)(66,53)
+\qbezier(78,76)(84,64.5)(90,53)
+\qbezier(126,76)(120,64.5)(114,53)
+\qbezier(126,76)(132,64.5)(138,53)
+\qbezier(174,76)(168,64.5)(162,53)
+\qbezier(174,76)(180,64.5)(186,53)
+\qbezier(18,53)(15,41.5)(12,30)
+\qbezier(18,53)(21,41.5)(24,30)
+\qbezier(42,53)(39,41.5)(36,30)
+\qbezier(42,53)(45,41.5)(48,30)
+\qbezier(66,53)(63,41.5)(60,30)
+\qbezier(66,53)(69,41.5)(72,30)
+\qbezier(90,53)(87,41.5)(84,30)
+\qbezier(90,53)(93,41.5)(96,30)
+\qbezier(114,53)(111,41.5)(108,30)
+\qbezier(114,53)(117,41.5)(120,30)
+\qbezier(138,53)(135,41.5)(132,30)
+\qbezier(138,53)(141,41.5)(144,30)
+\qbezier(162,53)(159,41.5)(156,30)
+\qbezier(162,53)(165,41.5)(168,30)
+\qbezier(186,53)(183,41.5)(180,30)
+\qbezier(186,53)(189,41.5)(192,30)
+\qbezier(316,122)(292,110.5)(268,99)
+\qbezier(316,122)(340,110.5)(364,99)
+\qbezier(268,99)(256,87.5)(244,76)
+\qbezier(268,99)(280,87.5)(292,76)
+\qbezier(364,99)(352,87.5)(340,76)
+\qbezier(364,99)(376,87.5)(388,76)
+\qbezier(244,76)(238,64.5)(232,53)
+\qbezier(244,76)(250,64.5)(256,53)
+\qbezier(292,76)(286,64.5)(280,53)
+\qbezier(292,76)(298,64.5)(304,53)
+\qbezier(340,76)(334,64.5)(328,53)
+\qbezier(340,76)(346,64.5)(352,53)
+\qbezier(388,76)(382,64.5)(376,53)
+\qbezier(388,76)(394,64.5)(400,53)
+\qbezier(232,53)(229,41.5)(226,30)
+\qbezier(232,53)(235,41.5)(238,30)
+\qbezier(256,53)(253,41.5)(250,30)
+\qbezier(256,53)(259,41.5)(262,30)
+\qbezier(280,53)(277,41.5)(274,30)
+\qbezier(280,53)(283,41.5)(286,30)
+\qbezier(304,53)(301,41.5)(298,30)
+\qbezier(304,53)(307,41.5)(310,30)
+\qbezier(328,53)(325,41.5)(322,30)
+\qbezier(328,53)(331,41.5)(334,30)
+\qbezier(352,53)(349,41.5)(346,30)
+\qbezier(352,53)(355,41.5)(358,30)
+\qbezier(376,53)(373,41.5)(370,30)
+\qbezier(376,53)(379,41.5)(382,30)
+\qbezier(400,53)(397,41.5)(394,30)
+\qbezier(400,53)(403,41.5)(406,30)
+\put(102,122){\color{white}\circle*{7}}\put(102,122){\circle*{7}}
+\put(54,99){\color{white}\circle*{7}}\put(54,99){\circle*{7}}
+\put(150,99){\color{white}\circle*{7}}\put(150,99){\circle*{7}}
+\put(30,76){\color{white}\circle*{7}}\put(30,76){\circle*{7}}
+\put(78,76){\color{white}\circle*{7}}\put(78,76){\circle*{7}}
+\put(126,76){\color{white}\circle*{7}}\put(126,76){\circle{7}}
+\put(174,76){\color{white}\circle*{7}}\put(174,76){\circle{7}}
+\put(18,53){\color{white}\circle*{7}}\put(18,53){\circle*{7}}
+\put(42,53){\color{white}\circle*{7}}\put(42,53){\circle*{7}}
+\put(66,53){\color{white}\circle*{7}}\put(66,53){\circle*{7}}
+\put(90,53){\color{white}\circle*{7}}\put(90,53){\circle*{7}}
+\put(114,53){\color{white}\circle*{7}}\put(114,53){\circle{7}}
+\put(138,53){\color{white}\circle*{7}}\put(138,53){\circle{7}}
+\put(162,53){\color{white}\circle*{7}}\put(162,53){\circle{7}}
+\put(186,53){\color{white}\circle*{7}}\put(186,53){\circle{7}}
+\put(12,30){\color{white}\circle*{7}}\put(12,30){\circle*{7}}
+\put(24,30){\color{white}\circle*{7}}\put(24,30){\circle*{7}}
+\put(36,30){\color{white}\circle*{7}}\put(36,30){\circle*{7}}
+\put(48,30){\color{white}\circle*{7}}\put(48,30){\circle*{7}}
+\put(60,30){\color{white}\circle*{7}}\put(60,30){\circle*{7}}
+\put(72,30){\color{white}\circle*{7}}\put(72,30){\circle*{7}}
+\put(84,30){\color{white}\circle*{7}}\put(84,30){\circle*{7}}
+\put(96,30){\color{white}\circle*{7}}\put(96,30){\circle*{7}}
+\put(108,30){\color{white}\circle*{7}}\put(108,30){\circle{7}}
+\put(120,30){\color{white}\circle*{7}}\put(120,30){\circle{7}}
+\put(132,30){\color{white}\circle*{7}}\put(132,30){\circle{7}}
+\put(144,30){\color{white}\circle*{7}}\put(144,30){\circle{7}}
+\put(156,30){\color{white}\circle*{7}}\put(156,30){\circle{7}}
+\put(168,30){\color{white}\circle*{7}}\put(168,30){\circle{7}}
+\put(180,30){\color{white}\circle*{7}}\put(180,30){\circle{7}}
+\put(192,30){\color{white}\circle*{7}}\put(192,30){\circle{7}}
+\put(316,122){\color{white}\circle*{7}}\put(316,122){\circle*{7}}
+\put(268,99){\color{white}\circle*{7}}\put(268,99){\circle*{7}}
+\put(364,99){\color{white}\circle*{7}}\put(364,99){\circle*{7}}
+\put(244,76){\color{white}\circle*{7}}\put(244,76){\circle*{7}}
+\put(292,76){\color{white}\circle*{7}}\put(292,76){\circle*{7}}
+\put(340,76){\color{white}\circle*{7}}\put(340,76){\circle{7}}
+\put(388,76){\color{white}\circle*{7}}\put(388,76){\circle{7}}
+\put(232,53){\color{white}\circle*{7}}\put(232,53){\circle{7}}
+\put(256,53){\color{white}\circle*{7}}\put(256,53){\circle{7}}
+\put(280,53){\color{white}\circle*{7}}\put(280,53){\circle{7}}
+\put(304,53){\color{white}\circle*{7}}\put(304,53){\circle{7}}
+\put(328,53){\color{white}\circle*{7}}\put(328,53){\circle*{7}}
+\put(352,53){\color{white}\circle*{7}}\put(352,53){\circle*{7}}
+\put(376,53){\color{white}\circle*{7}}\put(376,53){\circle*{7}}
+\put(400,53){\color{white}\circle*{7}}\put(400,53){\circle*{7}}
+\put(226,30){\color{white}\circle*{7}}\put(226,30){\circle*{7}}
+\put(238,30){\color{white}\circle*{7}}\put(238,30){\circle*{7}}
+\put(250,30){\color{white}\circle*{7}}\put(250,30){\circle*{7}}
+\put(262,30){\color{white}\circle*{7}}\put(262,30){\circle*{7}}
+\put(274,30){\color{white}\circle*{7}}\put(274,30){\circle*{7}}
+\put(286,30){\color{white}\circle*{7}}\put(286,30){\circle*{7}}
+\put(298,30){\color{white}\circle*{7}}\put(298,30){\circle*{7}}
+\put(310,30){\color{white}\circle*{7}}\put(310,30){\circle*{7}}
+\put(322,30){\color{white}\circle*{7}}\put(322,30){\circle{7}}
+\put(334,30){\color{white}\circle*{7}}\put(334,30){\circle{7}}
+\put(346,30){\color{white}\circle*{7}}\put(346,30){\circle{7}}
+\put(358,30){\color{white}\circle*{7}}\put(358,30){\circle{7}}
+\put(370,30){\color{white}\circle*{7}}\put(370,30){\circle{7}}
+\put(382,30){\color{white}\circle*{7}}\put(382,30){\circle{7}}
+\put(394,30){\color{white}\circle*{7}}\put(394,30){\circle{7}}
+\put(406,30){\color{white}\circle*{7}}\put(406,30){\circle{7}}
+\put(102,10){\makebox(0,0){One side}}
+\put(316,10){\makebox(0,0){Alternating sides}}
+\end{picture}\par\small Filled vertices are visible. Open vertices are summed over.\end{center}
+
+\textbf{Same diagonal map, different observations.} Run the same enumeration on the original ordered tensor without the added term. The one-level costs are still 44, but now all $16^5$ two-level costs are 93. The same recurrence gives limits $93/3=31$ and $(44+31)/2=75/2$ for the two parities. The resulting alternating rate is $137/4$. Thus even knowing the entire homogeneous map and the observed vertices does not suffice without the ordered interaction. The one-side limit stays $\lambda/2$ in both models.
+
+\textbf{What geometry detects.} A macroscopic complete hidden subtree permits the arithmetic of an unrestricted orbit to accumulate. Regularly spaced visible layers break the calculation into a finite set of bounded depth contractions. The histogram of distances from the leaves is identical in the two examples. The way those vertices connect across levels distinguishes them.
+
+\textbf{A family of intermediate values.} Fix a depth $r$ and reveal all spins through that depth. In each of the $2^r$ descendant trees independently choose either schedule above. The upper factors are units, so normalized minima converge to the average of the selected rates. The visible counts by depth are independent of these choices. By letting $r$ grow with $n-r\to\infty$, arbitrary real mixing proportions are attainable by rounding. This last freedom can encode the chosen proportion. The two fixed schedules of Theorem E require no such encoding.
+
+\textbf{Question for a general theory.} Which observation families admit a finite description of the boundary costs after subtracting a common scalar? Which permit a return of the full unbounded clock on a positive fraction of the leaves? The sparse-set criterion decides recovery of the entire value in Theorem D. It does not classify the arithmetic nature of every smaller value.
+
+\newpage
+\section{Restrictions on three binary spins at two}
+Theorem A uses three spins at arity eight. Here we consider three spins at arity two. Let $F$ be the integral quadratic update, $x_0=\one$, $x_{n+1}=F(x_n)$ and $b(x)=x_1+x_2+x_3$. Assume positive weights. Over $\mathbb F_2$ each output has six coefficients (three diagonal and three sums of mixed terms). Every one of the $2^{18}$ patterns can be lifted with positive ordered weights. The following exclusions concern a positive irrational limit of $2^{-n}\vp(b(x_n))$ at $p=2$.
+
+\textbf{Odd returns.} If the eventual residue cycle contains a vector with odd sum, infinitely many exponents are zero. This includes the all-odd tensor.
+
+\textbf{Invertible returns.} Suppose the eventual cycle avoids zero and the projective differential is invertible at every step of the cycle. Concretely, the image of $z\mapsto F(y+z)-F(y)-F(z)$ must have dimension two and omit $F(y)$ over $\mathbb F_2$. This is the tangent test since the radial direction is killed in characteristic two. Normalize a unit coordinate to one in each residue chart. The induced map from one residue disk to the next is bijective modulo every $2^k$: at precision $k+1$ the new digit is carried by the invertible derivative plus a fixed translation, by expansion of the unit denominators. Induct from $k=1$. Thus the return permutes each finite disk. At any point after entry choose $k$ larger than its finite sum valuation. This valuation recurs infinitely often, excluding a positive limit.
+
+\textbf{Three distinct even residues.} Suppose the exponent has positive normalized limit. Compactness gives a subsequential limit in each of the three nonzero even residue classes on this cycle. They give distinct projective points on $b=0$ over $\Q_2$, and $b\circ F$ vanishes at all three. A binary quadratic on that line has at most two distinct zeros unless identically zero. Hence $b\circ F=bM$ for a linear form $M$. Writing $s_n=v_2(b(x_n))$, we have $v_2(M(x_n))=s_{n+1}-s_n\to\infty$ by the assumed positive limit. Thus $M$ also vanishes on the line, so $b\circ F=c b^2$. Now $s_n/2^n\to s_0+v_2(c)$ is integral.
+
+\begin{center}\small
+\begin{tabular}{lr}
+Residue behaviour in order of testing & Patterns\\ \hline
+Odd return & 146,660\\
+Three distinct nonzero even residues & 564\\
+Invertible even return of length one or two & 11,118\\ \hline
+Hits zero & 83,984\\
+Other nonzero even fixed points or two-cycles & 19,818
+\end{tabular}
+\end{center}
+The exhaustive counts are finite computations. The last two rows are unresolved by these tests. They are not existence claims.
+
+\newpage
 \section{Checks, limitations and questions}
 For $B=30$ the dyadic binary rate is $53+\Lambda_{30}\simeq64.75446290872535$. The following are the coordinate minima in Section 7. They include all scalar shifts.
 \begin{center}
@@ -214,11 +478,13 @@ $p=3,5$ &36&157&410&834&1751&3584
 \end{center}
 The \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/tree/main/notes/arithmetic-renormalization}{reproduction directory} contains \texttt{partition.py} for the auxiliary forms and clock, and \texttt{positive.py} for the final binary tensor. Run them with Python 3.13 and assertions enabled. The second uses exact rational matrices, checks all 4,096 positive unit weights for each prime and evaluates modulo $p^{5000}$, checking that the observed valuations lie below the working precision. The weights are large. This construction optimizes neither their size nor the number of states.
 
-\textbf{Formal scope.} In the \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/tree/main/lean/ATG}{Lean sources}, \texttt{TernaryGrowth} treats the clock, \texttt{Partition} checks selected dyadic identities, finite telescoping and stage bounds, and \texttt{Visibility} verifies the averaging estimate and an abstract two-sided limit criterion. The tensor constructions, infinite approximation argument for this new discount and quantitative density estimate are written proofs for review.
+For the ordered realization in Section 9, run \texttt{observations.py} from the same directory. It verifies the skew difference, positivity and unit condition at 2, 3 and 5, the dyadic two-level costs and the three-spin exclusion counts. The computational examples specify the order of the inputs via the supplied code. The arbitrary-set theorem does not require these enumerations.
+
+\textbf{Formal scope.} In the \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/tree/main/lean/ATG}{Lean sources}, \texttt{TernaryGrowth} treats the clock, \texttt{Partition} checks selected dyadic identities, finite telescoping and stage bounds, and \texttt{Visibility} verifies an abstract limit criterion and the all-odd obstruction. \texttt{Observation} checks divisibility under merging, the scalar recurrences and cost arithmetic. The tensor constructions, asymptotic arguments and observation theorems are written proofs for review.
 
 \textbf{Context.} De Simoi and Marmi study renormalization maps for hierarchical spin systems with multiple-spin interactions \cite{DM}. The starting clock here comes from the companion draft \cite{I}. Its coefficient result concerns a different observable. The present question requires summing over the root and all leaf assignments before measuring divisibility. No priority claim is made.
 
-\textbf{Open problems.} Can three spins suffice on a binary tree with strictly positive integer weights? If all weights are odd and there are three spins, every conditional sum is odd by induction (nine odd terms per output), and so is the total. A dyadic example would therefore need even entries or a different boundary rule. Can the polylogarithmic factor in Section 7 be reduced? Which other observation rules admit a threshold? No conclusion about transcendence of a real thermodynamic free energy follows.
+\textbf{Open problems.} Can three spins suffice on a binary tree with strictly positive integer weights? Does necessity in Theorem D hold before the alternating perturbation? What are the extremal rates for a prescribed density of arbitrary visible vertices? No conclusion about transcendence of a real thermodynamic free energy follows.
 
 \begin{thebibliography}{9}
 \bibitem{DM} J. De Simoi and S. Marmi, \href{https://arxiv.org/abs/0708.0616}{Potts models on hierarchical lattices and Renormalization Group dynamics}, arXiv:0708.0616.

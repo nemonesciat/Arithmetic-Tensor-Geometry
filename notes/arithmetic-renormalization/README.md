@@ -2,6 +2,10 @@
 
 ## Strictly positive spin systems
 
+Paper IV, draft 2, considers [permissible observations](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Permissible-observations). Run `python observations.py` with assertions enabled from this directory. The script compares the original and alternating ordered tensors, checks the dyadic costs for both schedules, and enumerates all three-spin quadratic maps modulo two. [Observation.lean](../../lean/ATG/Observation.lean) checks selected divisibility, recurrence and valuation inequalities. Sections 8–11 of the paper give the written proofs.
+
+![Two choices of visible vertices](masks.svg)
+
 [Paper IV](../ternary-growth/paper-iv-spin.pdf) gives the construction and the observation threshold. Run `python positive.py` in this directory with Python 3.13 and assertions enabled. It imports partition.py, constructs all 4,096 binary weights for each of 2, 3 and 5, verifies positivity and the unit condition, and checks valuations modulo the 5,000th power of each prime through height six. It prints conditional minima. At 2 the total valuation is four greater, as predicted by the column sums. The [Lean module](../../lean/ATG/Visibility.lean) covers the abstract criterion, the averaging estimate and the all-odd obstruction for three spins.
 
 ## Total counts and fluctuations

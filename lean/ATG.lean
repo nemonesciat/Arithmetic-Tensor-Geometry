@@ -10,6 +10,7 @@ import ATG.MovingPrice
 import ATG.Renormalization
 import ATG.Partition
 import ATG.Visibility
+import ATG.Observation
 
 /-! Formalization entry point. See README.md for the two analytic hypotheses. -/
 #print axioms ATG.fixed_obstruction
