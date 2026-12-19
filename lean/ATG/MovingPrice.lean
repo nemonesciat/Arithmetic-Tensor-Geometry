@@ -75,4 +75,49 @@ theorem layer (alpha t b nextPrice premium : ℝ)
 #print axioms band_count
 #print axioms strict_saving
 #print axioms survives
+
+/-- Five boxes. For the three signs of the clipped lower bounds and
+the number of exceptional coordinates, check the integer AM-GM test.
+At the four-box threshold exp(3T) = 7^7 / 2^6. -/
+def fiveTest (two i j k : Bool) : Prop :=
+  let m : ℕ := if two then 2 else 1
+  let a : ℕ := if i then 1 else 0
+  let b : ℕ := if j then m else 0
+  let c : ℕ := if k then 2 else 0
+  let x := b+c
+  let y := m-1+a+c
+  let z := 1+a+b
+  let d := m+a+b+c
+  let w := x+y+z+m+1
+  7^(7*d) * (x^x*y^y*z^z*m^m)^3 ≤ w^(3*w)*2^(6*d)
+
+set_option maxHeartbeats 1000000 in
+theorem five_boxes (two i j k : Bool) : fiveTest two i j k := by
+  cases two <;> cases i <;> cases j <;> cases k <;> unfold fiveTest <;> decide
+
+#print axioms five_boxes
+
+/-- Equal block contents distinguish separated remaining growth values.
+Here d is the block degree, and r' and s' are the two future tails. -/
+theorem tail_separation (r s r' s' b d C gap : ℝ)
+    (hr : d*r = b+r') (hs : d*s = b+s')
+    (br : 0 ≤ r' ∧ r' ≤ C) (bs : 0 ≤ s' ∧ s' ≤ C)
+    (hd : 0 < d) (size : C < d*gap)
+    (sep : r = s ∨ gap ≤ r-s ∨ gap ≤ s-r) : r = s := by
+  rcases sep with e | h | h
+  · exact e
+  · linarith [mul_le_mul_of_nonneg_left h hd.le]
+  · linarith [mul_le_mul_of_nonneg_left h hd.le]
+
+theorem repeated_tail (a : ℕ → ℤ) (L : ℝ) (i j : ℕ) (hij : i < j)
+    (eq : (2:ℝ)^i*L-a i = 2^j*L-a j) :
+    L = (((a j:ℚ)-a i)/(2^j-2^i) : ℚ) := by
+  push_cast
+  have h : (2:ℝ)^j-2^i ≠ 0 :=
+    sub_ne_zero.mpr (ne_of_gt (pow_lt_pow_right₀ (by norm_num) hij))
+  apply (eq_div_iff h).2
+  linarith
+
+#print axioms tail_separation
+#print axioms repeated_tail
 end ATG.MovingPrice

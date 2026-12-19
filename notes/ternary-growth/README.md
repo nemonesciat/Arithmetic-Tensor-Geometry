@@ -1,5 +1,17 @@
 # Transcendental coefficient growth in ternary quadratic iteration
 
+## Standalone manuscripts for review
+
+| Paper | Main question | Files |
+|---|---|---|
+| I · Transcendental coefficient growth in ternary quadratic iteration | Which limits are algebraically independent? | [PDF](paper-i-growth.pdf) · [Source](paper-i-growth.tex) |
+| II · Critical geometry and finite tests for arithmetic growth | When do bounded polynomial congruences determine the remaining growth? | [PDF](paper-ii-geometry.pdf) · [Source](paper-ii-geometry.tex) |
+| III · Moving prices in arithmetic tensor powers | How far does the character decomposition stay optimal? | [PDF](paper-iii-prices.pdf) · [Source](paper-iii-prices.tex) |
+
+Start at the [review index](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Three-papers-for-review). Paper I incorporates proofreading from [PR 32](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/pull/32). Paper II gives a finite-record criterion for each fixed map. The singular-case conjecture remains open. Paper III extends the sharp continuous covering result to five rectangles. The unrestricted price transition is open. All three are working drafts awaiting external review.
+
+## Earlier combined manuscript
+
 [Paper, revision 7](ternary-growth.pdf) · [Source](ternary-growth.tex) · [Lean build](../../lean) · [Wiki](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Transcendental-coefficient-growth)
 
 Pages 24–25 resolve the 68 trials left by the first experiment. Run `python exceptional.py` from here with Python 3.13 and standard settings. It regenerates the trials, checks the finite witnesses and compares the [recorded answers](exceptional.csv). For trial 133 also check the polynomial identity in Appendix S. The computation supports a rational limit in every sampled case. The question for arbitrary singular critical cubics remains open.

@@ -133,4 +133,19 @@ theorem two_cycles (x y s : R) (h : x^2+y*s = 0) (hc : (3:R) = 0) :
 #print axioms cycle_factor
 #print axioms two_cycles
 end Return
+
+/-- The integral split model with a non-unimodular marked input. -/
+theorem square_transport {R : Type*} [CommRing R] (p x y z : R) :
+    p*x^2+p*y^2+p*(2*x*y+2*p*(x+y)*z+p^2*z^2) =
+      p*(x+y+p*z)^2 := by ring
+
+/-- If a normalizing relation forces one extra division, the
+composition rule transports that scalar with the next degree. -/
+theorem scalar_transport {R : Type*} [CommRing R] (p x : R) (a b d : ℕ) :
+    p^b * (p^a*x)^d = p^(a*d+b)*x^d := by
+  rw [mul_pow, pow_add, pow_mul]
+  ring
+
+#print axioms square_transport
+#print axioms scalar_transport
 end ATG.SingularCubic

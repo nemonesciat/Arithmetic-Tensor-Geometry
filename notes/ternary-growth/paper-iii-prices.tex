@@ -1,0 +1,252 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=26mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue,pdftitle={Moving prices in arithmetic tensor powers}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\vp}{v_p}
+\newcommand{\LB}{L_B}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{myheadings}
+\markright{\small ARITHMETIC TENSOR GEOMETRY\quad / \quad Research draft}
+\emergencystretch=2em
+\raggedbottom
+\begin{document}
+{\small 19 DECEMBER 2026 / PAPER III / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+\vspace{6mm}
+
+{\huge\bfseries Moving prices in arithmetic\\[3pt] tensor powers\par}\medskip
+{\large Walsh projections and weighted triangle covers\par}\bigskip
+
+\textbf{Abstract.} For an odd prime we price rational rank-one terms by their valuations and let the price parameter approach one as the tensor power grows. We prove that the character cost is asymptotically exact through the positive root of $13(e^t-1)e^{3t/2}=2$. Above $(7\log(7/2)+\log 2)/3$ four rectangular projections give a uniform saving. Five rectangles cannot improve that threshold in a continuous covering model. We do not assume a pointwise limiting price curve.
+
+\textbf{Reading guide.} Sections 1--2 define the observable and the two transition thresholds. Sections 3--4 settle the continuous covering model through five rectangles. Sections 5--8 establish the lower bound. Section 9 compares neighboring literature and identifies the open questions.\par\bigskip\hrule\medskip\textbf{The question.} Can a price that approaches one change the relative cost of a tensor power by a fixed proportion? The bounds put both transition thresholds in the interval\[0.12076198\ldots\le\tau_-\le\tau_+\le3.15416265\ldots .\]The lower bound controls all sequences of nearby parameters. The upper bound comes from disjoint projections at every depth. Whether the two thresholds agree remains open.
+
+\small\setlength{\parskip}{3pt}\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newpage
+\section{A transition in the moving price}
+
+ For an odd prime $p$, let $W_p$ extract the coefficient of $x$ in the product of three inputs modulo $x^2-p^2$ in the basis $1,x$. A rational rank-one term has exponent $e$ equal to the minimum valuation of its entries, with $v(p)=1$. Write $R_z$ for the infimum of the sum of $z^e$ over finite exact decompositions into nonzero rational rank-one terms. Set
+\[
+ F_n(t)=2^{-n}R_{\exp(-t/n)}(W_p^{\otimes n}),\qquad G_n(t)=e^{-t}F_n(t)
+\]
+for $n\ge1$ and $t\ge0$. The earlier \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Two-columns-instead-of-random-cuts}{two-column estimate} gives $G_n(t)=1$ through the positive root $t_0$ of $13(e^t-1)e^{5t}=2$. We show that for every depth
+\[
+ 1\le F_n(t)\le\min(e^t,3e^{2t/3}).
+\]
+Thus at every fixed $t>3\log 3$ the relative saving is at least $1-3e^{-t/3}>0$, uniformly as $n$ grows. Neither endpoint is asserted sharp.
+
+\subsection*{Degree cuts}
+
+Index each slot by subsets of the $n$ positions. At each position either one or three of the subsets must contain it for the coefficient to be nonzero. Thus the three cardinalities sum to at least $n$. The flattening has a unit minor of size $2^n$ by fixing the third slot to the empty set and pairing complementary subsets. Discarding positive-exponent terms preserves this minor modulo $p$, proving the lower bound by rational rank.
+
+The one-copy identity is the difference of the tensor cubes of $(1,p)$ and $(1,-p)$ divided by $2p$. Tensoring gives $2^n$ terms with scalar valuation $-n$ and each factor at subset $S$ equal to $\pm p^{|S|}$. This gives the first upper bound.
+
+Call a subset high if $3|S|\ge n$. Partition the support by the first high slot. The three rectangular projections are high in the first slot, low then high, and low then low then high, leaving later slots unrestricted. Their sum recovers the tensor exactly because the omitted all-low box vanishes.
+
+Project the entire character list separately onto each rectangle. Projection preserves simple tensors or kills them. Every surviving term now has exponent at least $-n+\lceil n/3\rceil$. At most $3\cdot 2^n$ terms remain, proving the second upper bound.
+
+The saving arises because every supported coefficient needs a high slot, while each unprojected character term pays for the empty subset in all three slots.
+
+\newpage
+\section{Where the saving begins}
+
+\textbf{Two monotone envelopes.} Let $G^+(t)$ and $G^-(t)$ be the upper and lower limits of $G_n(u)$ jointly as $n\to\infty$ and $u\to t$ with $u\ge0$. Equivalently take the supremum or infimum for $n\ge j$, $|u-t|\le1/j$ and then let $j$ tend to infinity. Both functions are nonincreasing.
+
+Indeed for $m\ge n$ pad a list by $m-n$ character copies at exactly the same price. The extra cost cancels in the relative quotient, so
+\[
+ G_m(v)\le G_n(nv/m).
+\]
+Fix $0<s<t$. Along any sequence $m\to\infty$, $v\to t$, take $n=\lfloor ms/t\rfloor$. This proves $G^+(t)\le G^+(s)$. For the other direction of sequence selection, realize $G^-(s)$ along $n,u$ and put $m=\lceil nt/s\rceil$, $v=mu/n$. This proves $G^-(t)\le G^-(s)$. At zero use $e^{-t}\le G_n(t)\le1$.
+
+Consequently there are two thresholds
+\[
+ t_0\le \tau_-\le\tau_+\le3\log 3,\qquad
+ \tau_\pm=\inf\{t:G^\pm(t)<1\}.
+\]
+Below $\tau_-$ the character quotient is asymptotically exact even under vanishing price-parameter errors. Above $\tau_+$ a fixed positive relative saving holds throughout a neighbourhood at all sufficiently large depths. These statements follow from Section 1 and monotonicity. They do not require the thresholds to coincide. The joint limits avoid assuming equicontinuity of the prices of arbitrary rational lists.
+
+\subsection*{A polynomial bound at large parameter}
+
+For any positive integer $m$, partition the first two cardinalities divided by $n$ into $m$ intervals of width $1/m$, closed on the left, with 1 included only in the last interval. In cell $i,j$ with lower endpoints $i/m,j/m$, retain only third cardinalities divided by $n$ at least $1-(i+j+2)/m$. This removes only zero entries. Projecting the character list as before gives exponents at least $-2n/m$. Hence
+\[
+ F_n(t)\le m^2 e^{2t/m}.
+\]
+Taking $m=\max(1,\lceil t\rceil)$ gives a uniform quadratic bound. The first bound for $\tau_+$ improves in Section 3. The next question is whether the two transition thresholds agree. Even if they do, the existence and regularity of a limiting curve beyond the threshold require separate arguments.
+
+\newpage
+\section{The sharp threshold for four rectangles}
+
+\textbf{Proposition.} In the continuous covering problem with at most four coordinate rectangles charged at their degree bounds, the infimum parameter admitting a strict saving is
+\[
+ T=\frac{7\log(7/2)+\log 2}{3}=3.15416265\ldots .
+\]
+This settles the four-rectangle case of the covering question posed in \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/A-fourth-rectangle-for-the-moving-price}{Claude's research note}. The construction there gives $\tau_+\le T$. The converse here concerns this restricted class of covers, not arbitrary decompositions.
+
+\subsection*{Construction from the note}
+
+Take $1/3\le\mu\le1/2$. Repeat the first-high-slot partition of Section 1 at threshold $\lceil\mu n\rceil$. If every cardinality is smaller, each is at least $n-2(\lceil\mu n\rceil-1)$ by the support inequality. Retain one additional box in which all three are between this lower bound and the high threshold, exclusive at the top. These four disjoint projections cover the support. Their total relative cost is at most
+\[
+ 3e^{-t\mu}+e^{-t(3-6\mu)}.
+\]
+Choosing $\mu=(3-(\log 2)/t)/7$ for $t\ge T$ minimizes this expression, giving $(7/2)e^{-3t/7}2^{1/7}$. It is strictly below one above $T$.
+
+\subsection*{Converse for the continuous model}
+
+Cover the face $x_i\ge0$, $\sum x_i=1$ by rectangles with nonnegative lower corners $a$. Charge each $e^{-t\sum a_i}$ in relative units. Enlarge upper endpoints to one for a necessary covering condition. A rectangle covering two vertices already costs one. Otherwise choose a different rectangle at each vertex. Their conditions are $x_i\ge h_i$ for $i=1,2,3$. If $\sum h_i\le1$, convexity gives cost at least $3e^{-t/3}$, enough for $t\le T$.
+
+Otherwise the remaining open region $x_i<h_i$ needs a fourth rectangle. We can assume all $h_i>0$. Its lower corner satisfies $a_i\le\max(0,1-h_j-h_k)$ by taking the infimum of $x_i$ there. Put $q=\sum a_i$. If every pair sums to less than one then $q\le3-2\sum h_i$. Convexity gives the construction's expression as a lower bound with $\mu=\sum h_i/3$. It is at least one at $T$, hence also below that parameter by monotonicity.
+
+If just one pair, say the first two, sums to at least one, then $h_1+h_2+2h_3+q\le2$. Split the third cost into two equal halves. The arithmetic-geometric mean inequality gives a lower bound $5(e^{-2t}/4)^{1/5}$, greater than one even at $T$. If exactly two pairs reach one, $q$ plus the remaining pair sums to at most one, so three costs suffice by the first convexity bound. If all do, $q=0$. This proves the claim.
+
+\newpage
+\section{A fifth rectangle cannot improve the threshold}
+
+\textbf{Proposition.} The same $T$ is sharp for at most five rectangles in the continuous model. It suffices to exclude a saving at $t=T$ since each relative charge decreases with $t$.
+
+Use the three corner thresholds $h_i$ from the preceding proof. Assume their sum exceeds one and each is positive. The uncovered region has $x_i<h_i$ and coordinate infima $l_i=\max(0,1-h_j-h_k)$. Call the remaining two lower corners $a,b$. If either is coordinatewise at most $l$, four boxes suffice. Otherwise the nonempty sets of indices with $a_i>l_i$ and $b_i>l_i$ are disjoint, since points approach each infimum. After swapping and permuting, the first set is $\{1\}$ and the second is $\{2\}$ or $\{2,3\}$. Let its size be $m$.
+
+For each exceptional index $j$ of $b$ the remaining index $k$ satisfies $a_1+b_j+h_k\le1$. Otherwise the three strict upper bounds $\min(h_1,a_1),\min(h_j,b_j),h_k$ admit a point of sum one missed by both boxes. Indeed $a_1\le h_1$ and $b_j\le h_j$, since each box must meet the uncovered region.
+
+\subsection*{An integer check}
+
+Put $A=\sum a_i$, $B=\sum b_i$. Summing the cross inequalities and adding the nonexceptional coordinates gives
+\[
+ mA+B+(m-1)h_2+h_3\le m+l_1+m l_2+2l_3.
+\]
+Use $a',b',c'$ equal respectively to $1,m,2$ when the corresponding $l_i$ is positive and zero otherwise. Expanding the positive parts and collecting terms yields a weighted sum of $(h_1,h_2,h_3,A,B)$ at most $d=m+a'+b'+c'$, with weights
+\[
+ w=(b'+c',\,m-1+a'+c',\,1+a'+b',\,m,\,1).
+\]
+Let $W=\sum w_i$. Divide each cost of positive weight into $w_i$ equal pieces and ignore zero weights. The arithmetic-geometric mean bounds the sum below by $W(e^{-Td}/\prod w_i^{w_i})^{1/W}$. This is at least one because
+\[
+ W^{3W}2^{6d}\ge7^{7d}\left(\prod w_i^{w_i}\right)^3.
+\]
+Here $0^0=1$ and $e^{3T}=7^7/2^6$. There are just sixteen integer checks, two choices of $m$ and eight sign patterns. The Lean theorem \texttt{five\_boxes} verifies all sixteen. This leaves six or more boxes, and unrestricted decompositions, open.
+
+\newpage
+\section{A larger interval at moving prices}
+
+\textbf{Proposed asymptotic lower bound.} In the notation of Section 1, for any sequence $t_n\to t$ of nonnegative parameters,
+\[
+ \liminf F_n(t_n)\ge 1+\min\{e^t-1,\tfrac{2}{13}e^{-3t/2}\}.
+\]
+In particular $\tau_-\ge0.120761$. The endpoint here is the positive root of $13(e^t-1)e^{3t/2}=2$. This extends the asymptotic interval. We retain the earlier bound for exact equality at every finite depth.
+
+\subsection*{Fourier coordinates}
+
+Write $N=2^n$. Use Walsh character vectors $\chi_J$ indexed by subsets of positions on the sign cube. They form a unimodular basis at odd $p$ since the inverse Walsh matrix is its transpose divided by $N$. Let $H$ have columns $p^{|J|}\chi_J$. Apply the inverse transpose in each slot and multiply by $p^n$. By Section 1 the target becomes a diagonal tensor $D$ with diagonal vector $N^{-1}\chi_{[n]}$. A transformed term has form $p^d A\otimes B\otimes C$ with primitive integral factors. Its original exponent is
+\[
+ e=d-n+s(A)+s(B)+s(C),\qquad
+ s(V)=\min_J (|J|+v(\chi_J^t V)).
+\]
+Let $r=\lceil n/4+n^{2/3}\rceil$, $R=2r$, $h=2R+r+u+2+\lceil\alpha n\rceil$, where either $u=r$ with $0<\alpha\le1/4$, or $u=R$ with $\alpha=1$. Work at sufficiently large $n$. Discard original exponents at least $h$. Their complement sums to $S=D+E$. Contracting $E$ against three characters of weights $a,b,c$ gives valuation at least $h+n-a-b-c$ by the inverse transform. The full error need not be integral.
+
+\subsection*{Keep a band of diagonal entries in the Walsh basis}
+
+Use frequencies $K$ of weights from $n-R$ through $R$, numbering $N-f$ with $f=o(N)$ by the variance bound for a binomial variable. For any such $K$, contract the first slot of $S$ with $\chi_{K^c}$ and take the diagonal of the resulting matrix in sign coordinates. Project this diagonal vector onto the band. For $D$ one obtains $\chi_K/N$. For $E$ every projected coefficient has valuation at least $h-2R$. Indeed the two other Walsh frequencies contributing at $J$ have symmetric difference $J$, hence total weight at most $2n-|J|\le n+R$. Thus the projected diagonal vectors form an integral basis of the band.
+
+Suppose $N+k$ products were kept. At least $N$ have $e\le0$ by the original flattening. Their full kept matrix span in slots two and three contains the slices above. From each $BC^t$ subtract an integral combination of those slices matching its projected diagonal. The residuals $M$ lie in a common space of dimension at most $k+f$ by rank-nullity. Section 6 uses only commutators, so every diagonal contribution disappears, including the part outside the band.
+
+\newpage
+\section{Recovering a factor using low frequencies}
+
+\textbf{The recovery lemma.} Write $l_j(V)$ for the minimum valuation of $\chi_J^t V$ over $|J|\le j$, allowing infinity. Call a factor active if $l_u(V)<s(V)$. Suppose $C$ is active and put $l=l_u(C)$. The band projection of $p^l B$ then agrees modulo $p^{n+r+\lceil\alpha n\rceil}$ with a vector in a common space of dimension at most $2(k+f)$. The space is independent of the term.
+
+\subsection*{Two columns}
+
+Over the Gauss field take two generic columns $v,w$ in the Walsh span of weights at most $u+1$, using independent variables for their coefficients. Let $\Lambda$ be diagonal with diagonal vector a generic linear combination of singleton characters using fresh variables. Multiplication by $\Lambda$ moves Walsh weights by one. Write $P$ for the band projection. Apply the two maps
+\[
+ M\longmapsto P[\Lambda,M]v,\qquad M\longmapsto P[\Lambda,M]w
+\]
+to the common residual space from Section 5. The sum of the images has dimension at most $2(k+f)$.
+
+Replacing $M$ by $BC^t$ in these expressions changes the output by a vector divisible by $p^{h+n-2R-u-2}=p^{n+r+\lceil\alpha n\rceil}$. Indeed the diagonal part of each subtracted slice commutes with $\Lambda$. In either error contraction the Walsh weights sum to at most $2R+u+2$, since a single multiplication by $\Lambda$ is involved. All slice coefficients are integral.
+
+\subsection*{The determinant loss}
+
+The new columns are $(C^t v)P\Lambda B-(C^t\Lambda v)PB$ and its analogue for $w$. Put $m=l_{u+1}(C)\le l$. Choose a subset $J$ of smallest size realizing $m$. It is nonempty because the empty coefficient has valuation at least $s(C)>l$. Delete one position $i$ to obtain $K$. Its coefficient has strictly higher valuation.
+
+In the two by two determinant the monomial corresponding to the $J$ coefficient of $v$, the $K$ coefficient of $w$ and singleton $i$ in $\Lambda$ has coefficient, up to sign,
+\[
+ (\chi_J^t C)^2-(\chi_K^t C)^2.
+\]
+This has valuation $2m$. Hence the determinant has valuation at most $2m$. To solve for $PB$ only the first column of the scalar system is needed in the numerator, with entries divisible by $p^m$. Multiplication by $p^l$ makes both multipliers integral. This proves the lemma, even when the extra frequency layer lowers the minimum.
+
+\newpage
+\section{Counting at several cutoffs}
+
+Project the output of the second flattening of $S$ to the band, and restrict both inputs to weights at most $r$. This matrix is integral with rank $N-f$ modulo $p$. Indeed the error vanishes there by Section 5. In $D$, each band frequency $K$ occurs by splitting its complement into two disjoint subsets of sizes at most $r$. The corresponding two input characters give a unit multiple of $\chi_K$.
+
+Call a term deep if $e\le-\alpha n$ and count these by $x$. For $u=r$, a nonactive input has $l_r\ge s$ and the band output has valuation at least $s-R$. For $u=R$, a nonactive factor has both band and low valuations at least $s$. Thus a nondeep term without active factors vanishes modulo $p$ after projection, since $e+n-R>0$ in the first case and $e+n>0$ in the second.
+
+\subsection*{Rank with a precision budget}
+
+For a nondeep term with active input $C$, replace the band output using Section 6, dividing its approximation by $p^{l_u(C)}$. Ignore terms killed by the input restrictions. In the resulting error the exponent is at least
+\[
+ n+r+\lceil\alpha n\rceil+d+l_r(A)+l_r(C)-l_u(C)>0.
+\]
+Indeed $s(A)\le l_r(A)+r$, $s(B),s(C)\le n$ by primitivity and $l_r(C)\ge l_u(C)$. Substitution leaves at least $e+\lceil\alpha n\rceil>0$. The same reasoning applies to an active input $A$. Thus two common spaces of total dimension at most $4(k+f)$ suffice for all replacements. Individual approximating terms need not be integral. Their sum with the untouched terms is integral and retains the modular rank.
+
+Let $m_B$ count nondeep terms active only in the output slot $B$. Then $N-f\le x+m_B+4(k+f)$. Sum the three inequalities and use $\sum m_B\le N+k-x$. We obtain
+\[
+ x+\tfrac{13}{2}k\ge N-\tfrac{15}{2}f.
+\]
+We may cap $x$ at $N$. This matters because only the $N$ smallest exponents will be charged for depth.
+
+\subsection*{Limits of the cutoffs}
+
+For each fixed $\alpha$ in the first range the cutoff ratio $h/n$ tends to $3/2+\alpha$. For $\alpha=1$ it tends to $11/4$. The second estimate catches every term that falls short of full depth. Section 8 combines the inequalities without counting any cost twice.
+
+\newpage
+\section{Paying for all depth layers}
+
+Fix $t_n\to t$ and take finite lists approaching the normalized infimum with error at most $1/n$. Fix any finite increasing sequence of thresholds $\alpha_i$ formed by starting at $2^{-m}$ for integer $m\ge2$, doubling up to $1/4$, and then appending 1. Write $J$ for its length. Put
+\[
+ c_i=\tfrac32+\alpha_i\quad(i<J),\qquad c_J=\tfrac{11}{4},\qquad
+ b_i=e^{-c_i t},\qquad b_{J+1}=0.
+\]
+Along a subsequence realizing the lower limit, pass further so each capped count $x_i/N$ converges to $X_i$ and $k_i/N$ to $K_i$. The latter are bounded since terms below each fixed cutoff have prices bounded away from zero, and the total normalized cost is bounded. Section 7 gives $K_i\ge(2/13)(1-X_i)$.
+
+\subsection*{Separate the first N terms}
+
+Sort by exponent. The first $N$ exponents are nonpositive. Their normalized cost is at least one plus the premiums on the depth layers. With $X_{J+1}=0$ their limiting lower bound is
+\[
+ 1+\sum_{i=1}^J(X_i-X_{i+1})(e^{\alpha_i t}-1).
+\]
+The remaining terms below cutoff $i$ number exactly $k_i$. The cutoffs are eventually increasing. By counting each increment of this nested family at the price of its outer boundary, the remaining normalized price has lower limit at least
+\[
+ \sum_{i=1}^J (b_i-b_{i+1})K_i
+ \ge \tfrac{2}{13}\sum_{i=1}^J (X_i-X_{i+1}) b_{i+1}
+       +\tfrac{2}{13}(1-X_1)b_1.
+\]
+Thus the excess above one is bounded below by a weighted average with weights $1-X_1$ and $X_i-X_{i+1}$. The first value is $2b_1/13$ and the last is $e^t-1$. Every intervening value is at least the first. Indeed
+\[
+ \tfrac{2}{13}(b_1-b_{i+1})
+ \le \tfrac{2}{13}(c_{i+1}-c_1)t
+ \le \alpha_i t\le e^{\alpha_i t}-1.
+\]
+For a doubling step use $c_{i+1}-c_1\le2\alpha_i$. For the last jump use $c_J-c_1\le5/4$ and $\alpha_{J-1}=1/4$. Now let $m$ tend to infinity after the depth limit. This proves Section 5. The proof leaves open whether a single sharp transition governs all depths.
+
+\newpage
+\section{Comparisons and remaining questions}
+
+\textbf{Tensor powers.} The reduction of $W_p$ has exactly the three entries of the ordinary three-party W tensor. Ballico, Bernardi, Christandl and Gesmundo study \href{https://arxiv.org/abs/1803.01623}{tensor products of W-states and other symmetric tensors}. Vrana and Christandl use degenerations and border rank in \href{https://arxiv.org/abs/1310.3244}{Asymptotic entanglement transformation between W and GHZ states}. The scalar here assigns each rational product a cost according to its minimum coefficient valuation before adding the products. Bounds on rank over a field do not automatically bound this price in both directions.
+
+\textbf{Triangle covers.} Boyer, \href{https://arxiv.org/abs/2605.04111}{Optimally Covering Large Triangles with Homothetic Unit Triangles}, considers congruent homothetic copies. Our continuous optimization allows different sizes with an exponential charge. A cover of the face is necessary for a rectangular partition of continuous support. Overlaps in an arbitrary cover do not supply a tensor decomposition without additional work. Our upper construction uses disjoint rectangles.
+
+\textbf{Scope of the search.} We found no direct identification of the moving-price thresholds in these sources. Whether six or more boxes change the critical cost of the continuous cover, and whether unrestricted decompositions yield a lower threshold, remain open here.
+
+\subsection*{A review checklist}
+
+First test the projected slice basis when the discarded tensor is nonintegral. Next check that the recovery determinant is taken over independent formal coefficients and that changes to the three flattenings are made separately. Finally distinguish the joint envelopes from pointwise limits. Our argument requires no prior equicontinuity.
+
+The Lean file \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/MovingPrice.lean}{MovingPrice} verifies degree cuts, precision and counting inequalities, scalar comparisons and the sixteen integer tests. It does not formalize the optimization over tensor lists, the Walsh recovery lemma or convergence.
+
+\textbf{Disclosure.} OpenAI Codex developed the draft with AI assistance throughout. Claude contributed the fourth rectangle and reviewed earlier versions of the estimates. The lower bound and the five-rectangle converse are submitted for further review. No assertion of priority or independent human verification is intended.
+
+\end{document}

@@ -2,6 +2,8 @@
 
 ## Ternary quadratic iteration
 
+The [three manuscripts](../notes/ternary-growth/README.md) refer to a shared build. For Paper II, [MovingPrice](ATG/MovingPrice.lean) checks the tail separation inequality and the repeated-value calculation. [SingularCubic](ATG/SingularCubic.lean) checks the coordinate-change and scalar identities. For Paper III, `five_boxes` verifies the sixteen exact arithmetic comparisons after the geometric reduction. These are partial formalizations. Paper I lists the formalized growth and independence results in Section 5.
+
 Revision 7 adds `conic_seed`, `cycle_factor` and `two_cycles` in [SingularCubic](ATG/SingularCubic.lean) for the polynomial identities of Appendix S. [MovingPrice](ATG/MovingPrice.lean) checks the precision inequality, the rank count given the three flattening bounds, and a scalar layer inequality. The lattice computations, Fourier recovery and passage to limits remain outside those formal statements.
 
 Revision 6 adds [MovingPrice](ATG/MovingPrice.lean) with the arithmetic degree cuts, the scalar comparison after setting x = exp(t/3), a padding inequality and the dimension descent argument given the stabilization hypothesis. [SingularCubic](ATG/SingularCubic.lean) also checks the determinant for line factors. The projected tensor lists, limiting envelopes, geometric interpretation and search are outside these Lean results.
