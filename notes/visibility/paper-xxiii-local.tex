@@ -1,0 +1,309 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{myheadings}
+\emergencystretch=2em
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\tr}{\mathrm{Tr}}
+\newcommand{\pow}[1]{^{\otimes #1}}
+\begin{document}
+\markright{\small ARITHMETIC TENSOR GEOMETRY\quad / \quad XXIII\qquad One law across scales}
+{\small PAPER XXIII / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+
+\vspace{4mm}
+{\LARGE\bfseries Can internal observers tell two worlds apart?\par}
+\medskip
+{\large Local equivalence and the cost of a common arithmetic description\par}
+\smallskip
+{\small AI-assisted research draft prepared with OpenAI Codex. Proofs and priority await independent review.}
+
+\textbf{Abstract.} Two rank-four integral multiplication tensors agree up to isomorphism over the reals and compatibly at every finite modulus. No observer assembled from the specified local experiments can distinguish them, even with feedback or tensor powers. One order nevertheless has a one-dimensional integral direct factor and the other has none. We compute three prices for testing the discrepancy: a common calibration across primes, the height of a lift of a modular projector, and a denominator budget for isolating part of a tensor power. In the second order the minimum nonzero rank at budget $2^j$ on $r$ copies is $4^{r-j}$ for $0\le j\le r$, even for joint masks. The first order allows rank one for free. We relate this to the design of internal instruments and state precisely which experiments the equivalence excludes.
+
+\section{What is an observer allowed to build?}
+A scientist can construct a better clock out of the matter under investigation. It would be unsatisfactory to compare two laws by fixing one poor clock. Instead close the experimental rules under construction of new instruments. The question then becomes whether an isomorphism of the available operations carries each newly constructed experiment to its counterpart.
+
+Our example distinguishes three resources:
+\begin{enumerate}
+\item arbitrary real experiments and compatible modular experiments, with ordinary messages but no shared labels for hidden components across places,
+\item one certified component common to several places,
+\item the ability to test which modular outcomes admit a small representative in the same integral system.
+\end{enumerate}
+The first gives identical evidence. Either of the next two can separate the examples. This is a statement about a specified experimental language. It does not imply that two models of the physical universe are empirically equivalent.
+
+\newpage
+\section{The triangle and the star}
+Give four rational coordinates pointwise multiplication, unit $\mathbf 1$ and trace $\tr(x)=\sum_i x_i$. For an edge labeled by a prime $p$, require its two coordinates to agree modulo $p$. Take the following two orders (full rank unital subrings of $\Z^4$):
+\[
+\begin{aligned}
+ A&=\{(a,b,c,d): b\equiv c\ (2),\ b\equiv d\ (3),\ c\equiv d\ (5)\},\\
+ B&=\{(a,b,c,d): a\equiv d\ (2),\ b\equiv d\ (3),\ c\equiv d\ (5)\}.
+\end{aligned}
+\]
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(360,120)
+\linethickness{0.8pt}
+\put(22,50){\circle*{5}}\put(7,47){$a$}
+\put(58,22){\line(1,0){90}}\put(58,22){\line(3,4){45}}\put(148,22){\line(-3,4){45}}
+\put(58,22){\circle*{5}}\put(148,22){\circle*{5}}\put(103,82){\circle*{5}}
+\put(45,13){$b$}\put(153,13){$c$}\put(101,89){$d$}
+\put(101,8){$2$}\put(66,54){$3$}\put(133,54){$5$}
+\put(270,52){\line(-2,-1){60}}\put(270,52){\line(2,-1){60}}\put(270,52){\line(0,1){38}}
+\put(270,52){\circle*{5}}\put(210,22){\circle*{5}}\put(330,22){\circle*{5}}\put(270,90){\circle*{5}}
+\put(267,38){$d$}\put(197,14){$a$}\put(335,14){$c$}\put(268,97){$b$}
+\put(233,43){$2$}\put(278,70){$3$}\put(303,43){$5$}
+\end{picture}
+
+\small Figure 1. At each prime both diagrams retain one edge or none. With a common labeling, $A$ has an isolated site and $B$ is connected.
+\end{center}
+
+These are generalized integer spline rings \cite{spline}. Congruences are preserved by pointwise products. Explicit integral bases are the columns of
+\[
+ M_A=\begin{pmatrix}1&0&0&0\\0&6&3&1\\0&0&5&1\\0&0&0&1\end{pmatrix},
+ \qquad
+ M_B=\begin{pmatrix}2&0&0&1\\0&3&0&1\\0&0&5&1\\0&0&0&1\end{pmatrix}.
+\]
+Both have index 30, as follows also by independent congruences at three primes. In a basis $M$, the law is $M^{-1}((Mx)\cdot(My))$, with pointwise product. Its structure constants are integral. The positive trace pairing has matrix $M^tM$. Lowering the output gives the symmetric tensor $\sum_i M_{ia}M_{ib}M_{ic}$. We retain the multiplication and pairing as data. An inverse pairing need not be integral at a bad prime.
+
+The diagonal quadratic dynamics is regular in characteristic zero: coordinatewise squaring has no nonzero common zero over any extension of $\Q$. Its rational dynamics is identical for both orders. The distinction concerns which rational operations act integrally.
+
+\newpage
+\section{Equality for an entire class of observers}
+Write $L_p=L\otimes\Z_p$ for the completed order. The experimental data consist of $L_{\R}$, all $L/mL$ with their reduction maps, and the named algebra operations, unit, trace and pairing in each. Scalar data and public outcomes have their usual fixed meanings. The data may include $\Q^4$ with the real side. They exclude a named integral basis, the diagonal embedding of the integral elements across places, and a labeling that identifies a particular rational factor at different primes.
+
+An allowed instrument respects isomorphisms of these data. More concretely, corresponding inputs, apparatus states and public controls must give the same public answer and corresponding next states. Randomized transitions must have the same transported law. This includes circuits built from the named operations, equality tests, local searches invariant under relabeling, tensor products, contractions of dual indices, finite memory and new devices compiled from earlier outcomes. An observer may send the entire isomorphism type of a finite algebra. A list of residues of an externally labeled vector across primes would require an extra preparation.
+
+\begin{theorem}
+The orders $A,B$ give identical public transcript laws for all such observers started in matched states. This holds for any finite number of tensor copies and rounds, compatibly across moduli. Yet $A$ and $B$ are not isomorphic as rings.
+\end{theorem}
+\begin{proof}
+Over $\R$ both are the split algebra. At prime $p$, all congruences with other labels disappear: their moduli are units. More formally, tensor the kernel description of the congruences with the flat ring $\Z_p$. Match the surviving edges by a permutation, fixed once for each prime. This gives isomorphisms $A_p\to B_p$ preserving the trace form. Reduction and the Chinese remainder theorem give a single compatible system at all moduli. This uses the quotient $L/mL$, which need not inject into $(\Z/m)^4$ at bad primes.
+
+Transporting an apparatus also transports its memory. Equal transcripts give equal next controls. Induction using the transition condition gives the same distribution of the next answer and matched next states. Tensoring the isomorphisms transports joint devices. If infinite transcripts are used with the cylinder sigma algebra, agreement on finite prefixes gives agreement there as well.
+
+An idempotent has only zero and one entries. It is constant on each connected component and every such choice works. Thus $A$ has four idempotents while $B$ has two. A ring isomorphism would preserve them.
+\end{proof}
+
+For comparison, primitive idempotents of orders can be computed from a full integral presentation \cite{lenstra}. That presentation is strictly stronger than the uncalibrated data. The obstruction here is absence of a comparison, even with unlimited computation.
+
+\newpage
+\section{Which distinctions can survive?}
+For a deterministic experiment $E$ with fixed public output, define $a\sim_E b$ by equality of outputs. For random experiments use equality of output laws for statistical identification, and overlapping supports for one-shot zero-error questions as in Paper XXII \cite{xxii}. Intersect the statistical equivalences over permitted experiments. Exactly the functions constant on the resulting classes descend to the collection of output laws. This factorization alone promises neither a finite decision procedure nor a sample bound.
+
+A useful resource order on experiments asks whether the second can be simulated from the first by a law-independent channel \cite{black}. For future experiments also record what survives in the system. Here is a precise deterministic version.
+
+\begin{theorem}
+Suppose a finite classical instrument takes a state $s$ to a communicated outcome $y(s)$ and retained memory $r(s)$. A family of questions $q_i$ remains jointly recoverable exactly when the joint answer $q$ is constant on the fibers of $(y,r)$. For a fixed $y$, the smallest possible number of memory symbols with unrestricted encoding is
+\[
+                    \max_u |\{q(s):y(s)=u\}|.
+\]
+For two instruments on the same state set, every future question of the second is recoverable from the first exactly when its joint record factors through the first joint record.
+\end{theorem}
+\begin{proof}
+Distinct answers on one public fiber must receive distinct labels. Number the answers separately on each fiber and reuse labels across fibers. For the final claim take the entire second record as one question. The reverse follows by composition.
+\end{proof}
+
+This counts possible memory states when every function of the final record may be read. A restricted device may need more resources. With noise one must account for overlapping possible outcomes \cite{wit}. If both retained and transmitted registers are freely readable, perfect preservation of an $N$-state input requires the product of their alphabet sizes to be at least $N$. A channel with a large enough alphabet still needs a realizable encoder.
+
+In our example a natural restriction is that a measurement separating two sectors should respect multiplication. A module projection $P$ on the regular module satisfies $P(x)=xP(1)$, so $P^2=P$ forces $e=P(1)$ to be idempotent. Sending $ex$ and retaining $(1-e)x$ preserves $x$ by addition. Sending alone leaves exactly the distinctions carried by that sector. Thus the idempotents that witness Theorem 1 also classify these nondestructive splittings. Arbitrary linear projections obey a different budget.
+
+\newpage
+\section{Can an observer certify its calibration?}
+Suppose one common component of the rational algebra can be followed across primes. No special component needs to be chosen. For $P=30$ provide the vector $w=P e_v$ in each local order for an unknown but common vertex $v$. At $p=2,3,5$ ask whether $w$ is nonzero in $L/pL$. The answer is yes exactly when $v$ is incident to the $p$-edge. Indeed $w/p$ passes every other congruence automatically, and fails the $p$ test precisely at such an endpoint.
+
+\[
+\begin{array}{c|cccc}
+ &a&b&c&d\\ \hline
+ A&000&110&101&011\\
+ B&100&010&001&111
+\end{array}
+\]
+Parity distinguishes the worlds. The ordinary coordinates of $w$ vanish modulo every listed prime. The question is divisibility \emph{inside the order}.
+
+\begin{theorem}
+For this pair, one certified common component suffices and zero do not. If the labels are supplied by untrusted devices that can choose components independently at each place, no protocol of Theorem 1 can certify common origin in general.
+\end{theorem}
+\begin{proof}
+Sufficiency follows from the table and necessity from Theorem 1. Transport a genuine marked vector in $A$ along the local isomorphisms to $B$, and use the real image on the real side. Every local promise and every transported experiment still holds. No single vertex of $B$ has the observed parity, so those local choices cannot come from one common vertex of $B$. The two situations give identical evidence and opposite answers to the certification question.
+\end{proof}
+
+\textbf{Can local devices manufacture agreement by chance?} In the rank-four example require each of the three prime laboratories to output one hidden vertex, with no initial mark or shared frame. Require the joint output law to respect independent local automorphisms. Conditional on the three membership bits, each choice lies in a pair. Independent swaps act transitively on the eight triples with those bits, so they are equiprobable. At most one triple refers to a common vertex, by the table. Success has probability at most $1/8$, even with public coordination. For a known world this is sharp: prescribe an allowed word and choose uniformly within each pair. For an unknown world with the same protocol in both, the distribution of words is common. The two success probabilities sum to $1/8$, so the best worst-case guarantee is $1/16$, attained by uniform words. Success here is scored by an outside comparison. No success flag is available inside.
+
+The assumption being traded is the provenance of a reference. Three final bits suffice for the test. Their availability is stronger than arbitrarily long anonymous transcripts. The result does not price the fabrication of a globally calibrated device. It shows why demanding a certificate from only the untrusted instruments would be circular.
+
+There is a useful converse. If the full integral unit, multiplication and a basis are available to the observer, there is no difficulty constructing the entire multiplication table by evaluating all basis pairs. The table is a description relative to that basis. Unknown simultaneous relabelings require a further comparison up to isomorphism. Self-consistent gate set tomography provides a physical precedent for reconstruction with a residual gauge freedom \cite{gst}.
+
+\newpage
+\section{An arbitrarily deep hierarchy of shared labels}
+For $k\ge3$ take $k$ distinct primes $p_1,\ldots,p_k$. In the first order the vertices are the even subsets of $[k]$, in the second the odd subsets. At $p_i$ require all coordinates on vertices containing $i$ to agree modulo $p_i$. This makes one nonsingleton block of size $2^{k-2}$ at that prime. Both orders have rank $2^{k-1}$. For $k=3$ this is Figure 1.
+
+A calibrated view of a subset of the primes means the corresponding partitions of one vertex set up to a \emph{single} permutation for that subset. It is stronger than receiving a list of separate partition types. Compare different such views without identifying vertices across views. If such identifications are allowed the effective calibrated set grows.
+
+\begin{theorem}
+Every proper calibrated view agrees, but the full views disagree. Within the model of one distinguished nonsingleton block per prime, $2^{k-1}$ is the minimum rank for a pair of unequal full incidence histograms with all proper views equal.
+\end{theorem}
+\begin{proof}
+Toggle an omitted index to match the two parities without changing any visible membership. For the full view every vertex has its own membership word, and the parities differ. The graphs of congruences also separate the orders. All nonempty subsets of a given parity are connected through the blocks, since each pair of indices occurs together in a subset of that parity (use a third index for odd parity). Only the even side has an empty subset, giving a separate integral component.
+
+Let $f(u)$ be the difference of the two multiplicities of a binary word $u$. Equal projections after deleting any one position give $f(u)+f(u\oplus e_i)=0$. Thus $f$ is a constant times the parity sign. A nonzero integer constant requires at least one occurrence on each of $2^{k-1}$ words on each side.
+\end{proof}
+
+The combinatorial cancellation is a particular trade in design theory \cite{trades}. We use it to construct integral algebras. A rational algebra isomorphism permutes the primitive coordinate idempotents. It must preserve which pairs of coordinate maps agree modulo $p_i$ on the order. This is exactly the specified partition: to separate two distinct blocks, assign different residues there and zero at the other primes by the Chinese remainder theorem. The full histogram therefore determines the order up to isomorphism in this model.
+
+One common component, marked by $(\prod p_i)e_v$, again suffices if tested at every prime. If access is limited to querying its individual membership bits, a deterministic exact strategy must in the worst case query all $k$: any incomplete word extends to both parities. The bound concerns this bit interface, not arbitrary global measurements.
+
+\newpage
+\section{Height versus finite precision}
+A second way to compare places is to certify a bound on the size of the same integral element whose residue is being inspected. Put $H(x)=\max_i|x_i|$. This is the spectral radius of multiplication by $x$ over the reals, hence is independent of the ordering of the split coordinates. For a prime power $m>4$ let
+\[
+ h_L(m)=\min\{H(x):x\in L,\quad x^2-x\in mL,\quad
+                              \tr(x)\equiv1\pmod m\}.
+\]
+The conditions inside the modular test refer to the quotient of the order. A simultaneous bound on a representative refers to the integral lattice in its real realization.
+
+\begin{theorem}
+For every odd prime power $m>4$,
+\[
+                       h_A(m)=1,\qquad h_B(m)=m-1.
+\]
+\end{theorem}
+\begin{proof}
+The isolated coordinate in $A$ supplies an integral witness of height one. Zero cannot pass the trace test. In either order each coordinate of a passing candidate is zero or one modulo $m$, since consecutive integers are coprime. At height strictly less than $m-1$ this forces literal zero or one. The trace condition then forces exactly one entry equal to one. A singleton indicator is impossible in the connected star.
+
+For the upper bound take $x=(1-m,0,0,0)$ in $B$. Its first coordinate is even. Also $(x^2-x)/m=(m-1,0,0,0)$ belongs to $B$, and the trace is one modulo $m$. This proves sharpness.
+\end{proof}
+
+For $m=5,9,25,81$ the minimum heights on the star are $4,8,24,80$. Each modular laboratory can exhibit an idempotent with the desired trace. In the star no bounded sequence of integral representatives can keep passing as the precision grows. Individual small integer coordinates of a displayed residue do not certify a small lift in the order.
+
+At fixed odd prime and $m=p^j$ the logarithmic height price in the star is $j\log p+o(1)$. This is an explicit exchange between a finite-place constraint and an Archimedean bound. It is closer to the arithmetic of tensor geometry than a count of bits alone. The comparison with \cite{atg} is methodological: their resource is communication under simultaneous approximation constraints, whereas here we minimize the size of a projector witness. Neither theorem implies the other.
+
+\newpage
+\section{The denominator price of separating a sector}
+A rational projector respecting the regular module is multiplication by an indicator $e_S$ of a subset of the rational components. Define its price $d_L(S)$ as the least positive integer clearing the projector on $L$. This is equivalent to $d e_S\in L$: evaluate at the unit for necessity and multiply for sufficiency. The price is unchanged under an integral algebra isomorphism.
+
+For a graph with prime labels,
+\[
+ d_L(S)=\prod_{p\text{ occurring on a crossing edge}}p ,
+\]
+each prime counted once. Indeed a crossing requires $p\mid d$, and all other congruences are automatic. For the triangle and star this gives:
+\[
+\begin{array}{c|rrrr}
+\text{rank of sector}&1&2&3&4\\ \hline
+\text{least price in } A&1&6&1&1\\
+\text{least price in } B&2&6&2&1
+\end{array}
+\]
+Rank alone need not order experimental cost. If a sensor can measure the complement, the same data suffice to recover the original sector given the input.
+
+\subsection*{Combining copies}
+On $L\pow r$ over $\Z$, embedded in $\Z^{4^r}$ via the split coordinates, allow \emph{every} subset of the $4^r$ words. The projector may correlate the copies arbitrarily. A budget $D\ge1$ bounds the numerical denominator, with any positive integer $d\le D$ allowed. Define
+\[
+ R_L(r,D)=\min_{\varnothing\ne S,\ d_{L\pow r}(S)\le D}|S|.
+\]
+The rank equals the number of rational coordinate lines retained. It measures how selectively the instrument can isolate a nonempty sector. There is no constraint on the cost of specifying $S$ in this budget.
+
+\begin{theorem}
+For $r\ge1$,
+\[
+ R_A(r,D)=1,\qquad
+ R_B(r,D)=4^{\max\{0,r-\lfloor\log_2 D\rfloor\}} .
+\]
+More generally for a connected prime-labeled graph on $N\ge2$ vertices with smallest edge label $p$, the corresponding lower bound is $N^{\max\{0,r-\lfloor\log_p D\rfloor\}}$. It is sharp if a singleton has price $p$.
+\end{theorem}
+
+The construction for $B$ is immediate: specify the first leaf in $j$ copies and permit every coordinate in the rest. This costs at most $2^j$ by tensoring the cleared indicator with itself and the remaining units. The lower bound must rule out cheaper joint masks.
+
+\newpage
+\subsection*{Proof of the lower bound}
+\begin{proof}
+For a nonempty mask with $d e_S\in L\pow r$ split according to the first symbol $v$. Each slice $d e_{S_v}$ belongs to $L\pow{(r-1)}$ because evaluation at $v$ is an integral linear functional on $L$. Across any edge $vw$ labeled $q$ we also have
+\[
+             d(e_{S_v}-e_{S_w})\in q L\pow{(r-1)} .
+\]
+The difference of the evaluation maps divided by $q$ is itself integral on $L$. Tensor it with the identity. This last step retains divisibility in the tensor lattice, which coordinate congruences alone need not guarantee.
+
+If every slice is nonempty, choose a smallest slice. Its size is at most $|S|/N$ at the same price. Otherwise connectivity provides a nonempty slice beside an empty one. The displayed inclusion forces $q\mid d$ since some entry of the nonempty indicator is one. The nonempty slice is feasible at price $d/q$ and has size at most $|S|$.
+
+Repeat down to the unique empty word in zero copies. If the second step occurred $j$ times, then $p^j\le d$ and $|S|\ge N^{r-j}$. This proves the claimed lower bound. A price-$p$ singleton gives equality as above. In $A$ the isolated component has an integral indicator in every power.
+\end{proof}
+
+\subsection*{Five copies}
+\begin{center}
+\begin{tabular}{r|r|r|l}
+Budget & Least rank in $B$ & Fraction & Bits of selection\\ \hline
+1  &1024&$1$&\rule{0pt}{10pt}0\\
+2  &256 &$1/4$&\rule{12pt}{5pt}\ 2\\
+4  &64  &$1/16$&\rule{24pt}{5pt}\ 4\\
+8  &16  &$1/64$&\rule{36pt}{5pt}\ 6\\
+16 &4   &$1/256$&\rule{48pt}{5pt}\ 8\\
+32 &1   &$1/1024$&\rule{60pt}{5pt}\ 10
+\end{tabular}
+\end{center}
+Here selection means the negative binary logarithm of the retained fraction under a uniform label. It is the surprisal of a successful selection, not the average information of a binary reading. One extra bit of denominator budget buys two bits of selection until saturation. In $A$ ten bits of selection already cost denominator one. The local isomorphisms of Theorem 1 persist through all five tensor copies.
+
+\newpage
+\section{An economy of measurement and disturbance}
+For $D_r=\lfloor 2^{\alpha r}\rfloor$ with $\alpha\ge0$, the preceding theorem gives the exact rate
+\[
+ \lim_{r\to\infty}\frac1r\log_2
+      \frac{4^r}{R_B(r,D_r)}=2\min(\alpha,1).
+\]
+Thus the asymptotic profile distinguishes two multiplication tensors with identical local experiments in all powers. The budget requires a \emph{single} rational mask acting on the integral tensor product. Independent local choices would not impose that condition.
+
+\subsection*{What changes with the norm?}
+A cleared mask $d e_S$ has $\ell^q$ cost $d|S|^{1/q}$, with the usual convention at infinity. The best such cost on $B\pow r$ is
+\[
+               \min\{2^r,4^{r/q}\}\qquad(1\le q\le\infty).
+\]
+Indeed for $j=\min(r,\lfloor\log_2 d\rfloor)$ the cost is at least $2^j4^{(r-j)/q}$, and the product masks attain each step. At $q=2$ every step ties. Below two the cheapest choice isolates one component. Above two retaining all components is cheapest. This statement optimizes over cleared nonempty module projectors, not arbitrary observations. In particular it does not predict a thermodynamic phase change.
+
+\subsection*{Which distinctions can be used again?}
+In real split coordinates the projection and its complement are orthogonal. The two records together recover the input. If the instrument sends the projected part and erases the rest, the kernel is the entire complementary sector. For inputs uniformly supported on coordinate vectors the public binary event of falling in $S$ has entropy $h_2(|S|/4^r)$, where $h_2$ is binary entropy. At rank one this may be very small. Selectivity and average information gain are separate objectives.
+
+To implement the split on an integral state one can store $d e_S x$ and $d(1-e_S)x$. Adding them yields $dx$, from which exact division by $d$ recovers the original integral input. This argument need not work after reduction modulo a prime dividing $d$. For example a price-two clearing on the star at modulus two loses the common sum. One must specify whether exact division, retention of the environment, or extra precision is available before claiming conservation of a distinction.
+
+\newpage
+\section{Physics, prediction and the limits of the claim}
+If physics means the full set of permitted experimental probabilities, Theorem 1 gives identical physics within the stated model. The two real algebras with trace are literally the same after choosing split coordinates. Closed diagrams built from this real multiplication, unit, trace and inverse metric agree, as do open diagrams under transport. This has a familiar interpretation in two-dimensional topological field theory \cite{tqft}. The distinct integral forms add information that the real theory has forgotten. We do not obtain inequivalent real quantum theories by this construction.
+
+Tensor diagram invariants already ask what data determine a representation \cite{sch}. Self-consistent quantum tomography treats an analogous freedom to transform preparations, gates and effects together \cite{gst}. In our example the extra issue is whether different places can use the same identification. Local agreement at every prime does not supply an integral change of coordinates.
+
+\subsection*{Why hard dynamics can happen}
+Doron-Arad and Mossel \cite{three} report PSPACE-hardness of a promised approximation problem for Newtonian three-body distances with rational inputs, even for planar collision-free trajectories and fixed prediction time. This is a worst-case assertion about an input-output problem. It does not say that every orbit is difficult, or prove that polynomial-time algorithms cannot exist.
+
+A trajectory gives one evolution. An algorithmic predictor takes an arbitrarily specified description, meets a uniform error requirement and returns a readable answer. Treating a physical instance as that predictor requires charging the resources needed to prepare, stabilize and measure it. A bound on elapsed physical time supplies none of these costs by itself. In our simpler setting a modular idempotent exists at every requested precision, yet the smallest compatible height can increase with that precision. This is an analogy about resource accounting. The height bound is not a physical simulation theorem.
+
+\subsection*{The connection to arithmetic tensor geometry}
+The preprint \cite{atg} prices communication for reproducing a shared index with simultaneous error constraints. Here the common resource is the ability to identify and act on the same sector under several arithmetic realizations. The cost can occur in the calibration, in a large integral representative, or in a denominator. These are different tasks with different units. The sharp exchange we prove is between the denominator and the retained rank for one class of instruments. An equivalence converting all these currencies is an open question.
+
+\newpage
+\section{Review and further experiments}
+\textbf{Provenance.} Congruence graphs, idempotent decompositions, local comparison, binary trades, experiment comparison and tensor-product amplification have substantial prior literatures. Product-code bounds also reason by slicing \cite{code}. We request review of the combination of compatible local equivalence with the height formula, the exact budget profile for correlated masks, and the use of shared marks to test calibration. We do not claim priority for the individual examples or estimates.
+
+\textbf{Verification.} The companion \texttt{local\_worlds.py} checks integral multiplication tables, local basis changes through fourth powers of five small primes, parity views and finite height witnesses. It enumerates every nonempty mask in two copies of the star using the inverse tensor basis. The Lean file \texttt{ATG.LocalWorlds} verifies the parity toggle, a matched deterministic controller iterated through time, star idempotent and height lemmas, the cut calculation and the numerical induction given the two slice alternatives. The isomorphisms and the lattice argument producing the alternatives remain written proofs.
+
+\textbf{Next tests.} Without an external mark, which couplings between instruments create a common reference? When a connected graph has no singleton of minimum price, can a correlated mask outperform every product mask? What replaces the profile for noncommutative orders, or for noisy preparations with constrained memory? A physical application needs a reason that a common integral structure is accessible and that module projections are the available instruments.
+
+\begin{thebibliography}{14}\small
+\bibitem{xxii} Arithmetic Tensor Geometry. \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/9c5126f4a390fc1991d82b45835c80b7b8471c45/notes/visibility/paper-xxii-beyond.pdf}{The geometry beyond an orbit}, XXII, draft 2.
+\bibitem{spline} S. Gilbert, S. Polster and J. Tymoczko. \href{https://arxiv.org/abs/1306.0801}{Generalized splines on arbitrary graphs}.
+\bibitem{lenstra} H. W. Lenstra Jr. and A. Silverberg. \href{https://arxiv.org/abs/1509.02612}{Roots of unity in orders}.
+\bibitem{black} D. Blackwell. \href{https://doi.org/10.1214/aoms/1177729032}{Equivalent comparisons of experiments}.
+\bibitem{wit} H. S. Witsenhausen. \href{https://doi.org/10.1109/TIT.1976.1055607}{The zero-error side information problem and chromatic numbers}.
+\bibitem{gst} E. Nielsen et al. \href{https://arxiv.org/abs/2009.07301}{Gate set tomography}.
+\bibitem{trades} E. Ghorbani, S. Kamali, G. B. Khosrovshahi and D. S. Krotov. \href{https://arxiv.org/abs/1810.02296}{On the volumes and affine types of trades}.
+\bibitem{tqft} B. Durhuus and T. Jonsson. \href{https://arxiv.org/abs/hep-th/9308043}{Classification and construction of unitary topological field theories in two dimensions}.
+\bibitem{sch} A. Schrijver. \href{https://arxiv.org/abs/1501.04945}{On traces of tensor representations of diagrams}.
+\bibitem{three} I. Doron-Arad and E. Mossel. \href{https://arxiv.org/abs/2612.22767}{The three-body problem is computationally hard}. Preprint.
+\bibitem{atg} OpenAI. \href{https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026}{Arithmetic tensor geometry}. December 11, 2026 edition.
+\bibitem{code} E. Ben-Sasson and M. Sudan. \href{https://arxiv.org/abs/cs/0408066}{Robust locally testable codes and products of codes}.
+\end{thebibliography}
+\end{document}

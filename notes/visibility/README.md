@@ -1,5 +1,11 @@
 # Generation, evolution and observation
 
+## Paper XXIII · Can internal observers tell two worlds apart?
+
+[Review draft](paper-xxiii-local.pdf) · [Source](paper-xxiii-local.tex) · [Lean](../../lean/ATG/LocalWorlds.lean) · [Checks](local_worlds.py)
+
+Two integral multiplication laws agree over the reals and compatibly at every finite modulus. A common reference distinguishes them. Theorems 5 and 6 compute the height of a modular witness and the denominator price of retaining a sector in arbitrary tensor powers. Review the experimental assumptions on pp. 3–5 and the slicing argument on pp. 8–10. Run `python local_worlds.py` for the two-copy enumeration and small local examples.
+
 ## Paper XXII · The geometry beyond an orbit
 
 [Review draft](paper-xxii-beyond.pdf) · [Source](paper-xxii-beyond.tex) · [Lean](../../lean/ATG/Transverse.lean) · [Checks](transverse.py)
