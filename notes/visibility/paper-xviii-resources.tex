@@ -1,0 +1,196 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{myheadings}
+\emergencystretch=2em
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newcommand{\Q}{\mathbb Q}
+\begin{document}
+\markright{\small ARITHMETIC TENSOR GEOMETRY\quad / \quad XVIII\qquad The cost of an invariant}
+{\small PAPER XVIII / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+
+\vspace{4mm}
+{\LARGE\bfseries The cost of an arithmetic invariant\par}
+\medskip
+{\large Prime support, seed height and the information needed to predict an orbit\par}
+\smallskip
+{\small AI-assisted research draft prepared with OpenAI Codex. Independent verification and priority review pending.}
+
+\textbf{Abstract.} One regular integral quadratic map has the same finite pulse language on odd rational ratios as on signed powers of three. To cover all words of length $m\ge3$, the least possible maximum primitive height rises from $2^{m-2}+1$ to $3^{2^{m-3}}$. Yet the worst-case cost of forecasting from $k$ dyadic digits is unchanged. We prove a general counting bound separating realization from observation, and compute the least total comparison degree for a finite family of algebraic targets in the feedback model of Paper XVII.
+
+\section{The question needs a quantifier}
+Can geometry, the coefficient field, information in the seed and answers during evolution substitute for one another? Consider a family of experiments with a finite set $W$ of required outputs. An output may be a pulse word, a bin of a real invariant, or the identity of a target in a finite list. We distinguish three requirements.
+\begin{enumerate}
+\item \textbf{Realization.} For each output some admissible rule and seed must generate it. Their choice may depend on the output.
+\item \textbf{Prediction.} An observer must recover the output for every allowed input, given specified side information and further answers.
+\item \textbf{Persistence.} A single forward orbit must continue to meet an arithmetic restriction. Restarting with a fresh seed is forbidden.
+\end{enumerate}
+The first two apply to the same family but can have very different costs. In Section 3 we can realize every finite experiment using a single allowed prime in the initial ratio. In Section 5 we explain why maintaining such a restriction along an irrational orbit is impossible under the hypotheses of Paper XVII.
+
+\textbf{Units.} For a reduced fraction $r=y/x$, write $H(r)=\max(|x|,|y|)$. This is multiplicative height. Its logarithm measures the scale of the explicit integer coordinates. A compressed description such as an exponent uses a different budget. Answer counts below permit arbitrary binary predicates and charge no local computation.
+
+\newpage
+\section{Two separate bounds for the same family}
+Suppose there are $T$ possible rules, at most $N$ seeds per rule and no other input to deterministic evolution. Let the observer receive a label $z$ in a finite set $Z$ and at most $b$ additional yes-or-no answers. Let $W_z$ be the distinct outputs possible at that label.
+\begin{theorem}
+For complete realization and exact prediction,
+\[
+ |W|\le\min\{TN,\ |Z|2^b\},\qquad
+ b_{\min}=\left\lceil\log_2\max_z |W_z|\right\rceil.
+\]
+\end{theorem}
+\begin{proof}
+Choose a realizing input for each output. These inputs are distinct. At a fixed label a binary decision tree of depth $b$ has at most $2^b$ leaves. Conversely, index the possible outputs separately at each known label and query the bits of that index.
+\end{proof}
+The exact formula assumes that the questioner can condition on the label and that the answering party can evaluate the requested predicates of the full input. If answers influence the dynamics, count the possible control transcripts on the realization side as well.
+
+\textbf{Arithmetic form.} Use projective seeds in $r$ coordinates over a fixed number field $K$. In a fixed chart the $r-1$ nonzero ratios are $S$-units of absolute multiplicative Weil height at most $H$, where $S$ contains the infinite places and $s=|S|-1$. Then
+\[
+ N\le C_{K,S,r}(1+\log H)^{s(r-1)} .
+\]
+Indeed Dirichlet's $S$-unit theorem embeds the group modulo its finite torsion as a rank-$s$ lattice in the logarithmic hyperplane. The product formula bounds all coordinates in magnitude by a field-dependent multiple of $\log H$. Counting lattice points in a box gives the estimate independently for each ratio. For rational seeds and $s$ allowed finite primes, each ratio has at most $2(1+2\lfloor\log_2 H\rfloor)^s$ choices by bounding the signed exponents.
+
+If the observer sees a projective point modulo the $k$th uniformizer power at a place of residue size $q$, $k\ge1$, and one of $C$ modes, counting primitive vectors modulo units gives
+\[
+ |W|\le\min\left\{T C_{K,S,r}(1+\log H)^{s(r-1)},
+ C 2^b q^{(r-1)(k-1)}\frac{q^r-1}{q-1}\right\}.
+\]
+Only the labels actually used can help. All field constants are for fixed $K,S,r$. Changing fields without charging their description is a change of model. When $T$ is fixed, $s(r-1)>0$ and $|W|\ge\lambda^m$ for $\lambda>1$, this forces $\log H\gg_{K,S,r,T}\lambda^{m/(s(r-1))}$.
+
+\newpage
+\section{What does one prime cost?}
+Use the regular quadratic from Papers XI and XVII,
+\[
+ F(x,y)=(2y(x+2y),x(y-x)).
+\]
+Start at a primitive pair with $x,y$ odd. A pulse is the common dyadic valuation removed after one step from a dyadically primitive input. Denote by $W_m$ the set of length-$m$ pulse words over all such starts. For a collection $A$ of odd rational ratios define $H_A(m)$ as the least height bound covering $W_m$ by ratios from $A$, with value infinity if impossible.
+
+\textbf{Return geometry.} In the larger chart $x$ odd, $r=y/x\in\mathbb Z_2$. At $r=1+2t$ the first return emits $1$ and sends $r$ to $t/((1+2t)(3+4t))$. At $r=2t$ it emits $02$ and sends $r$ to $a(1-4a)/(1+2a)$, with $a=t(1+4t)/(2t-1)$. These formulas follow by substitution. Each function of $t$ or $a$ is an isometry onto $\mathbb Z_2$ by subtraction and bijectivity on every finite quotient. Hence prescribing $j$ returns is equivalent to specifying one class modulo $2^j$. Every finite class contains integers. In particular the pulse prefix of length $m$ depends only on $r\bmod 2^m$. The short return fixes $-1$. Thus the word consisting of $m-1$ ones followed by a zero occurs exactly when
+\[
+ v_2(r+1)=m-1. \tag{1}
+\]
+
+\begin{theorem}
+For $m\ge3$, put $B=2^{m-2}$. Over all odd rational ratios,
+\[
+ H_{\rm all}(m)=B+1.
+\]
+For ratios $\pm g^j$ with $j\in\mathbb Z$ and a fixed odd integer $g>1$,
+\[
+ H_g(m)=
+ \begin{cases}
+ g^{B/2}& g\equiv3,5\pmod8,\\
+ \infty&g\equiv1,7\pmod8 .
+ \end{cases}
+\]
+Thus three minimizes the height among single odd prime alphabets.
+\end{theorem}
+\begin{proof}[Proof for unrestricted ratios]
+By (1), $|x+y|\ge2B$ for a realizing pair. Since $B$ is even and both entries are odd, height at most $B$ is impossible. For the upper bound represent any odd residue modulo $4B$ up to sign by $0<u<2B$. If $u\le B+1$, use $u/1$. Otherwise write $u=2B-\delta$ and take the smallest odd positive $x$ with $\delta x\ge B$. Then $x\le B+1$ and $\delta x<B+2\delta<3B$. Put $y=2B-\delta x$. Since $x$ is odd, $y\equiv ux\bmod 4B$ and $|y|\le B$. Reduction preserves the residue and can only lower height.
+\end{proof}
+
+\newpage
+\begin{proof}[Proof for a single generator]
+For $g\equiv1,7\bmod8$ only the residues $\pm1$ occur modulo eight. The prefix $110$ requires residue three by (1) at $m=3$. Otherwise choose $u=\pm g$ congruent to five modulo eight. For every nonzero signed exponent $j$,
+\[
+ v_2(u^j-1)=2+v_2(j).
+\]
+An odd power preserves the initial valuation, each squaring adds one because the other factor is two modulo four, and inversion changes no valuation. The powers of $u$ therefore cover the $B$ classes congruent to one modulo four. Adding signs covers all odd classes. Center exponents modulo $B$ to get $|j|\le B/2$. For (1) the ratio must be $-u^j$, where $j\ne0$ and $v_2(j)=m-3$. Thus $|j|\ge B/2$, proving sharpness.
+\end{proof}
+
+\section{Same forecasts, different prices}
+Write $F_0=0,F_1=1$ for Fibonacci numbers in this section. In the larger chart, prefix counts obey $W(0)=1,W(1)=2$ and $W(j)=W(j-1)+W(j-2)$ by the initial return $1$ or $02$. Odd ratios start with $1$, so $|W_m|=F_{m+1}$.
+
+\begin{theorem}
+For any set of odd ratios covering $W_m$, including a set with one minimum-height representative per word, the minimum extra answers given $k\ge1$ dyadic digits of the ratio are
+\[
+ b(m,k)=\left\lceil\log_2 F_{\max(m-k,0)+2}\right\rceil.
+\]
+\end{theorem}
+\begin{proof}
+The first $k$ returns are fixed, accounting for at least $k$ pulses. For $k<m$, every continuation after $k$ ones must occur by coverage. All these words force the same first $k$ returns, so they share the same label. This attains the largest possible fiber. Apply Section 2. When $k\ge m$ no answer is required.
+\end{proof}
+
+\begin{center}
+\begin{tabular}{r|r|r|r|r}
+$m$ & words & $H_{\rm all}$ & $H_3$ & extra bits at $k=4$\\ \hline
+4 & 5 & 5 & $3^2$ & 0\\
+8 & 34 & 65 & $3^{32}$ & 3\\
+12 & 233 & 1025 & $3^{512}$ & 6\\
+16 & 1597 & 16385 & $3^{8192}$ & 9
+\end{tabular}
+\end{center}
+
+The one-prime height is forced by a single difficult word. Counting words alone yields a weaker exponential base for the logarithmic height. The exact result depends on how a fixed direction meets nearby residue classes. An exponent of magnitude $2^{m-3}$ takes only $O(m)$ binary digits to describe. Its expanded power takes exponentially many digits.
+
+\newpage
+\section{One orbit versus a family of restarts}
+For the same quadratic, no single irrational-rate integer orbit can keep its reduced projective coordinates supported on a fixed finite set of primes on a positive upper Banach density of steps. Here positive upper Banach density means that arbitrarily long intervals exist with a fixed positive fraction of such steps.
+
+Indeed, outside the primes two and three a primitive pair stays primitive locally: an odd prime dividing both outputs would divide both $y-x$ and $x+2y$, hence three, unless it divided both inputs. Enlarge the fixed set by these primes and those of the starting gcd. At each smooth projective time the original nonzero coordinate attaining the minimum valuation is now supported on that enlarged set. The prime support theorem of \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xvii-emergence.pdf#page=9}{Paper XVII, Section 10} excludes positive upper Banach density. This uses the stated manuscript result, whose inputs include Bell, Chen and Hossain on multiplicative groups.
+
+There is also a forecast consequence for \emph{one} putative algebraic irrational rate. By Paper XVII, Section 11, the number of distinct length-$m$ pulse words along that orbit divided by $m$ tends to infinity. If a simulator must reproduce every such word by a fresh admissible seed, both capacities in Section 2 divided by $m$ must tend to infinity. This is conditional. It does not classify the specific irrational orbit of $(1,2)$.
+
+\section{Which comparisons can be shared?}
+Consider a different experiment, the feedback pair of Paper XVII. Start at valuations $(a,b)=(0,1)$ and write $(a,b)\mapsto(2a+i,2b)$ by choosing $(p^i x^2,y^2)$ for $i=0,1$. The limit is the binary word's value. A finite controller uses signs of a finite list of polynomials in $(a,b)$ over a fixed real number field $K$. Allow fixed congruences and an initial finite mode chosen per target. Charge the sum of total degrees of distinct nonconstant polynomial tests in the shared list. This excludes the cost of storing the finite controller, root-isolating prefixes and coefficients.
+
+\begin{theorem}
+For a finite menu $A$ of real algebraic irrationals in $(0,1)$, let $\mathcal F$ be the distinct monic minimal polynomials over $K$ of its members. Then the least total test degree is
+\[
+ D_{\rm total}=\sum_{f\in\mathcal F}\deg f .
+\]
+The least maximum degree is $\max_{f\in\mathcal F}\deg f$ for a nonempty menu. At least $|A|$ distinct initial labels are needed when the label alone selects the target, and that many suffice.
+\end{theorem}
+
+\newpage
+\begin{proof}
+At any irrational limiting slope $\alpha$, some test has leading homogeneous part $H$ vanishing at $(\alpha,1)$. Otherwise division by the corresponding powers of $b$ shows that every sign stabilizes. The finite controller and residues would then repeat, forcing a rational limit. Thus the product of the nonzero univariate leading forms $H(X,1)$ is divisible by each member of $\mathcal F$, hence by their product. This proves the sum bound. Each irreducible factor divides at least one leading form, giving the maximum bound.
+
+For sufficiency share one test per $f$ of degree $s$,
+\[
+ (2b)^s f\left((2a+1)/(2b)\right).
+\]
+The initial mode selects a finite dyadic prefix isolating the intended simple root and remembers which sign corresponds to its left side. Use the shared test for binary subdivision thereafter. Distinct targets require distinct initial labels by determinism. The construction uses one entry label per target and allows additional internal states.
+\end{proof}
+
+For $(2-\sqrt2)/4$ and $(2+\sqrt2)/4$ the rational polynomial $8X^2-8X+1$ serves both. Extending to $\Q(\sqrt2)$ lowers the maximum degree from two to one, while the least total stays two. In contrast the pair $\sqrt2-1,\sqrt3-1$ costs four over $\Q$ and two over $\Q(\sqrt2,\sqrt3)$. For a single target, $[\Q(\alpha):\Q]\le[K:\Q]\,[K(\alpha):K]$ by the tower law.
+
+\section{Scope, antecedents and open tests}
+The counting argument is elementary. Compare \href{https://doi.org/10.3390/e26040338}{Charpenay, Le Treust and Roumy} on zero-error computation with side information and \href{https://arxiv.org/abs/2103.11131}{Kawan, Hafstein and Giesl} on observation rates for dynamical systems. Their observation protocols differ. For the arithmetic count see \href{https://math.okstate.edu/people/fili/dirichlet-aa.pdf}{Fili and Miner on the $S$-unit lattice} and \href{https://researchers.mq.edu.au/en/publications/counting-algebraic-units-with-bounded-height/}{Everest and Loxton on bounded-height units}. For persistence see \href{https://arxiv.org/abs/2005.04281}{Bell, Chen and Hossain}. No priority claim is made.
+
+A universal scalar price would require an explicit encoding, computation model and permitted conversions. Section 8 gives a stronger height bound and distinguishes three objectives.
+
+\textbf{Checks.} \texttt{resources.py} exhausts odd residues through horizon twelve and unrestricted height boxes through ten. \texttt{ATG.MemoryResources} verifies the two counts as finite inequalities, two height estimates and a squaring identity. The main theorems remain manuscript proofs.
+\newpage
+\section{Several primes and a stronger lower bound}
+Let $S$ consist of $s\ge1$ odd primes, and let $G$ be the signed rational group they generate. For $j\ge1$ let $A_j$ be the least height of a member with $v_2(r+1)=j$. Write $D_m=\max_{1\le j<m} A_j$, $H_m=H_G(m)$ and let $U_m$ be the least height sufficient to cover every odd residue modulo $2^m$. Use infinity for missing targets.
+
+\begin{theorem}
+For $m\ge3$,
+\[
+ D_m\le H_m\le U_m\le\prod_{j=1}^{m-1} A_j\le D_m^{m-1},
+ \qquad
+ \log_3 H_m\ge\frac{2^{(m-2)/s}-1}{2(m-1)}.
+\]
+\end{theorem}
+\begin{proof}
+Every prefix of $j$ ones followed by zero extends to a required word. Conversely all odd residues suffice. For finite $A_j$ take a minimizer $r_j$ and negate it to get $u_j$ with $v_2(u_j-1)=j$. Products of subsets of the $u_j$ give distinct classes modulo $2^m$. For two subsets, their earliest differing index $j$ separates the products modulo $2^{j+1}$. These $2^{m-1}$ products exhaust the odd classes. Height is submultiplicative. Finally the number of group elements through height $D_m^{m-1}$ is at most $2(1+2(m-1)\log_3 D_m)^s$ by counting signed exponents. Rearrangement gives the bound.
+\end{proof}
+
+The geometry upgrades the exponential base in the logarithmic height estimate from $\varphi^{1/s}$ by word counting to $2^{1/s}$ up to a polynomial factor. For finite prices, $\log_2\log_2 H_m$ and $\log_2\log_2 D_m$ differ by at most $\log_2(m-1)$.
+
+\begin{center}
+\begin{tabular}{c|r|r|r|r}
+$S$ & $m$ & $D_m$ & $H_m$ & $U_m$\\ \hline
+$3,5$ & 8 &729&729&729\\
+$3,5$ & 9 &15625&15625&19683\\
+$3,73$ & 8 &6561&17739&143883
+\end{tabular}
+\end{center}
+
+The last row refutes equality of all three costs. The script first finds a finite residue cover, then exhausts signed exponent pairs whose individual prime powers fit that height bound. This includes every possible improvement. For $3,5$ the first two costs agree through $m=16$ in the test. Is their agreement persistent? Is the lower exponential base attained for any fixed pair? These questions concern the arithmetic of the chosen generators, beyond their count.
+\end{document}

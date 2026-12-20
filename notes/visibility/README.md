@@ -1,5 +1,11 @@
 # Generation, evolution and observation
 
+## Paper XVIII · The cost of an arithmetic invariant
+
+[Draft 1](paper-xviii-resources.pdf) · [Source](paper-xviii-resources.tex) · [Lean lemmas](../../lean/ATG/MemoryResources.lean) · [Checks](resources.py)
+
+Run `python -B resources.py` for the exact seed height, residue and answer checks. Two-prime coverage is exhaustive within a proved finite height bound at each tested horizon.
+
 ## Paper XVII · The Geometry of Arithmetic Memory and the Emergence of Invariants
 
 [Draft 2](paper-xvii-emergence.pdf) · [Source](paper-xvii-emergence.tex) · [Lean lemmas](../../lean/ATG/Emergence.lean) · [Checks](emergence.py) · [Regular map](regular_memory.py)

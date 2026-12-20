@@ -1,3 +1,4 @@
+import ATG.MemoryResources
 import ATG.Emergence
 import ATG.Coupling
 import ATG.MemoryLearning
