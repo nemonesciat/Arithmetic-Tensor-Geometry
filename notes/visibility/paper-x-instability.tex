@@ -14,7 +14,7 @@
 \newtheorem{prop}[theorem]{Proposition}
 \begin{document}
 \markright{\small ARITHMETIC TENSOR GEOMETRY\quad / \quad X\qquad Stability and visibility}
-{\small PAPER X / REVIEW DRAFT 2 \hfill ARITHMETIC TENSOR GEOMETRY}
+{\small PAPER X / REVIEW DRAFT 3 \hfill ARITHMETIC TENSOR GEOMETRY}
 
 \vspace{4mm}
 {\LARGE\bfseries Open and exceptional regions of arithmetic growth\par}
@@ -23,7 +23,7 @@
 Selected identities checked in Lean. No priority claim.}
 
 \textbf{Abstract.}
-We vary the initial linear forms of a single integral quadratic rule. After each square in a cyclic group ring we discard the same coordinates. On a two-parameter dyadic family the normalized minimum coefficient valuation is a continuous real function. On one line it is a fixed Liouville number. Off the line it is locally constant with dyadic rational values. We compute these values, the first distinguishing depth and the least precision of a capped valuation observer. The essential step is a noncancellation calculation through every change of the minimizing class. We then give a quadratic rule with an open set of numerical Liouville starts, and a binary quadratic rule whose numerical rates fill an interval while all rank-two linear seeds give rational rates.
+We vary the initial linear forms of a single integral quadratic rule. After each square in a cyclic group ring we discard the same coordinates. On a two-parameter dyadic family the normalized minimum coefficient valuation is a continuous real function. On one line it is a fixed Liouville number. Off the line it is locally constant with dyadic rational values. We compute these values, the first distinguishing depth and the least precision of a capped valuation observer. The essential step is a noncancellation calculation through every change of the minimizing class. We then give a quadratic rule with an open set of numerical Liouville starts, and a binary quadratic rule whose numerical rates fill an interval while all rank-two linear seeds give rational rates. One tensor attains the same Liouville value both locally constantly and by binary coding. A regular ternary quadratic also admits a binary return scheme.
 
 \section{The experiment}
 Use the additive group $G=\Z/4447\Z$. Set $a=3634$ and retain the labels
@@ -324,6 +324,109 @@ $P$, quadratic & rank-two forms & empty\\
 \textbf{Next tests.} Can an integral ternary quadratic morphism have an open Liouville region of numerical starts over $\mathbb Q_2$? The degree restriction in Theorem~\ref{open} prevents equal orders inside a row. At degree two those ties return. For the cyclic mask the unresolved question is whether any open ball of unrestricted initial forms has transcendental growth. For the interval example the unanswered arithmetic question is which itineraries admit rational starting points.
 
 \textbf{Reproducibility.} The file \texttt{regions.py} checks integer iterations, the quadratic lift, branch cylinders and finite-precision coefficient readings. The module \texttt{ATG.OpenGrowth} verifies separation of row orders, gap updates, phase growth bounds, the quadratic factorization and binary difference identities. The topology, measure, coding, limits and Diophantine arguments are written proofs.
+
+\newpage
+\section{What is intrinsic about the source of a rate?}
+Fix the allowed starts $S$, their topology and the real observable $L$. We ask what can be learned from the assignment $x\mapsto L(x)$ near a start. A finite certificate of the \emph{value} is stronger than a certificate of its arithmetic type. Neither records the historical process by which a particular input was chosen.
+
+\begin{theorem}\label{origin}
+For a continuous real rate on a compact metric space exactly one of the following occurs at a given start $x$.
+\begin{enumerate}
+\item Some neighbourhood has constant rate.
+\item Every neighbourhood has infinitely many rates and some neighbourhood has only countably many.
+\item Inside every neighbourhood there is a continuous assignment of starts to infinite binary strings with distinct rates for distinct strings.
+\end{enumerate}
+The division is invariant under homeomorphic changes of input and invertible affine changes of rate. In the second case locally constant points are dense in some neighbourhood of $x$.
+\end{theorem}
+\begin{proof}
+A finite local image reduces to a singleton by continuity. On an open set with countable image each nonempty open subset is covered by countably many relatively closed level sets. Baire's theorem gives a level set with relative interior there.
+
+Suppose every neighbourhood has uncountable image. Inside it choose a compact subset with uncountable image, using a countable compact exhaustion of an open neighbourhood. In its image all but countably many values have every neighbourhood meeting the image uncountably, by a countable base. Take two disjoint closed intervals about two such values. In each inverse image retain a compact subset of small diameter with uncountable image, using a finite cover by small closed balls. Repeat inside these two sets with diameters tending to zero. Nested intersections give the required continuous assignment. Rates separate at the first split, and the inverse on the compact image is continuous. The converse follows from uncountability. The assertions are unchanged by the indicated recodings.
+\end{proof}
+
+This is the classical Cantor construction applied to a continuous observable, with a lift to inputs. The third case measures local capacity to encode. It does not assert that every selected input requires infinite advice. The first case at a transcendental value guarantees that a finite input prefix suffices on a space with a congruence basis. With an integral rule and unrestricted dyadic inputs the ball then contains an ordinary integer witness.
+
+\newpage
+\section{Same tensor, same value, different local behaviour}
+For degree $d$ the rate is unchanged under a linear conjugacy $TFT^{-1}$ at the corresponding start $Tx$. Indeed $c(Tz)-c(z)$ is bounded on nonzero states by applying $T$ and its inverse, and division by $d^n$ eliminates that bound. Transport the admissible set too. Unimodular transformations preserve each congruence radius. General invertible linear changes over the local field distort input precision by at most a fixed additive constant.
+
+\begin{prop}
+One integral quadratic tensor has two starts with the same Liouville rate, one locally constant and the other admitting an interval of rates in every neighbourhood.
+\end{prop}
+\begin{proof}
+Use $W$ of Section 10. Take $q=(1,2,2,0,\ldots,0)$ in the nine-coordinate block, and write $\ell=R_Q(q)$. Put $\alpha=1+\ell$. By homogeneity doubling a dyadic starting vector adds one to the normalized rate. At $(2q,4(1,1))$ the first rate is locally $\alpha$ and the second is at least two throughout a neighbourhood. Here constancy at $2q$ follows by scaling the open ball at $q$.
+
+Now take $(8q,(z,1))$, choosing a survivor coding $\alpha$ by Theorem~\ref{code}. The first block has rate at least three locally. Every neighbourhood of $z$ contains a survivor cylinder giving an interval around or adjacent to the requested value. The second block controls the minimum on that cylinder. This proves the assertion.
+\end{proof}
+
+In particular no test of the tensor and the real number alone can recover the local mechanism. The starting point matters. So does the input promise. Restricting a map to a fibre can destroy all local variation.
+
+\textbf{Counting visible outputs.} On the mask plane the number of distinct integers $\lfloor 2^n L\rfloor$ is exactly $q_n+1$. Each of the $q_n$ ones permits one further distinct truncation in the first $n$ places, beginning with the empty truncation. Longer prefixes have the same first $n$ places as the baseline. The latter expansion is nonterminating and has infinitely many zeros. In a neighbourhood $t\in 2^h\Z_2$ of the exceptional line the count becomes $1+\max(0,q_n-h)$. In contrast a constant ball gives one output and a surviving binary cylinder of length $k$ gives $2^{n-k}+1$ for $n\ge k$, endpoints included. Sensitivity alone does not imply the ability to carry an arbitrary sequence.
+
+\newpage
+\section{Beyond the parameter plane}
+The countable local image above is relative to the plane. For the original mask one can also obtain an ambient statement. Use the full space of linear seeds with the variables of Section 1 and coefficientwise congruence.
+
+\begin{prop}
+Every off-line seed of Theorem~\ref{main}, with $v_2(t)=m$, has the same entire content transcript throughout its ambient congruence class modulo $2^{m+1}$. Every on-line seed therefore has open rational regions arbitrarily close to it. No open Liouville region in the full space can intersect that line.
+\end{prop}
+\begin{proof}
+Compare the divided iterates of the off-line seed and an arbitrary nearby seed. Through $N_m$ the difference has valuation at least $M_n+m+1-q_n$ by the same product induction as in Section 4. This is strictly above $M_n$. At $N_m$ the normalized reductions are identical. For the reference seed the next normalized reduction and every subsequent one under $J$ are nonzero by the surviving highest-degree term argument. Equality of reductions propagates under the same integral map. Restoring the common factor gives the result. The radius is sharp since modulo $2^m$ one can erase $t$.
+\end{proof}
+
+\textbf{An arithmetic restriction on the binary code.} Among rational numbers in $\Z_2$ surviving forever under $P$, exactly
+\[
+ -5,\quad -4,\quad -1,\quad 0,\quad 1,\quad 4
+\]
+have rational rate. Thus any further rational survivor would give an irrational rate. The assertion concerns surviving points only.
+
+\begin{proof}
+A rational rate means an eventually periodic binary expansion, including both possible expansions at dyadic endpoints. Uniqueness of the point for each address makes this equivalent to preperiodicity. Write a rational input as $a/b$ in lowest terms, $b>0$ odd, with height $H=\max(|a|,b)$. The common divisor of the outputs divides 12. Indeed $a(a-b)$ is coprime to $b$, and
+\[
+ a(a-b)-(a+2b)(a-3b)=6b^2.
+\]
+The larger absolute output is at least $H^2/2$. If $b=H$ use the second output. Otherwise use the first when $|a-b|\ge H/2$, and the second when $a>0$ and $b>H/2$. Hence the next reduced height is at least $H^2/24$. Above 24 it grows strictly forever.
+
+\newpage
+Enumerate $1\le b\le24$ odd and $-24\le a\le24$ coprime to $b$. For each of the 477 candidates iterate the primitive signed pair with positive denominator until exiting this finite box, acquiring an even or zero denominator, or repeating. The enumeration in \texttt{origins.py} retains precisely the six starts displayed. Independently, Lean checks that only these six candidates stay in the box with odd denominator through three steps. Directly $-4$ maps to the fixed point $-5$, while $4$ maps to $1$, as does $-1$, and $1$ maps to the fixed point zero.
+\end{proof}
+
+\section{A regular ternary quadratic reads binary choices}
+At two consider $G_i=x_i(2x_i+x_{i-1})$, the three-coordinate divided square on constant classes. The same product test as in Section 7 proves regularity in characteristic zero. We now take numerical starts.
+
+\begin{theorem}
+On a compact set in the chart $(1,4u,2v)$ with $u,v$ odd dyadic units, the rates of $G$ are twice the binary fractions formed by concatenating the blocks $1$ and $10$ in arbitrary order. Every neighbourhood of a coded point contains points with rational and Liouville rates.
+\end{theorem}
+\begin{proof}
+Write $D=u(1+8u)$. One step gives
+\[
+ (2(1+v),4D,8v(v+u)).
+\]
+Choose $j=1$ or $2$ and odd $a,c$ by requiring
+\[
+ 1+v=2^j aD,\qquad v(v+u)=2cD.
+\]
+Given $a,c$, these equations uniquely determine odd $u,v$. Modulo two the solution is $(1,1)$, and the Jacobian of the left sides minus the right sides there is the exchange matrix modulo two. Lifting from precision $n$ to $n+1$ amounts to solving that invertible linear system for the next bits. Moreover congruent targets modulo $2^n$ give identical equations modulo $2^{n+1}$, hence congruent solutions to this extra digit.
+
+For $j=2$ divide by $4D$ and rotate to $(1,4c,2a)$. This gives the immediate return, with correction 2. For $j=1$ division gives $(a,1,4c)$. A second step gives
+\[
+ (2a(a+2c),2+a,4c(8c+1)).
+\]
+It has correction zero. Rotate and divide by the middle unit to return to the chart with
+\[
+ u'=\frac{c(8c+1)}{2+a},\qquad v'=\frac{a(a+2c)}{2+a}.
+\]
+For given odd $u',v'$ the cross-multiplied equations have the unique odd residue pair $(a,c)=(1,1)$ and invertible Jacobian modulo two (rows $(1,1),(1,0)$). The same lifting preserves at least the supplied precision.
+
+\newpage
+Thus both inverse returns are strict contractions on the compact unit square. The images are disjoint by the order of $1+v$. Cyclic rotations commute with $G$ and unit rescalings preserve all corrections. Nested images give a unique start for each word, varying continuously. The correction blocks are $(2)$ and $(2,0)$. Dividing the rate by two gives precisely the stated binary expansion. Its possible values are in $[2/3,1]$. The two first-block maps $z\mapsto(1+z)/2$ and $z\mapsto1/2+z/4$ have images separated by at least $1/12$ on this interval. Thus the output decodes all choices.
+
+Any finite prefix can be continued by immediate returns forever, giving a rational rate. It can instead have delayed returns so sparse that successive zero positions have ratios tending to infinity. The truncation argument of Section 3 gives a Liouville rate. The starts agree to arbitrarily high precision as the prefix grows.
+\end{proof}
+
+\textbf{Scope.} The coded compact set has empty interior in the chart. Indeed both inverse branches contract by at least one binary digit in two coordinates. At depth $n$ at most $2^n$ balls of relative measure $4^{-n}$ cover it. Neither this set nor its ambient points of accumulation can support a neighbourhood consisting entirely of transcendental rates. This leaves open the existence of such neighbourhoods elsewhere for $G$ or other regular ternary quadratics. The binary rational-height test likewise leaves open whether an ordinary integer start can yield an algebraic irrational rate.
+
+\textbf{Proof and verification.} The three-way distinction uses the standard perfect-set argument (compare Kechris, \emph{Classical Descriptive Set Theory}, Chapter 6) and Baire category. Its application here separates the source of variation from the value of the number. The file \texttt{origins.py} enumerates the rational height box, tests the two ternary inverse returns on every odd target pair through eight bits and checks 100 mask counts. The Lean module \texttt{ATG.Origins} verifies neighbourhood image invariance under homeomorphisms, separation of the two return intervals, the polynomial return identities, the divisibility identity and the finite box test. The existence of lifted branches, the trichotomy and the number-theoretic conclusions are written arguments.
 
 \newpage
 \section{Comparison with earlier work and checks}
