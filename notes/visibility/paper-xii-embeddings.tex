@@ -1,0 +1,184 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{myheadings}
+\emergencystretch=2em
+\raggedbottom
+\newcommand{\N}{\mathbb N}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\begin{document}
+\markright{\small ARITHMETIC TENSOR GEOMETRY\quad / \quad XII\qquad Embeddings and iteration}
+{\small PAPER XII / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+
+\vspace{4mm}
+{\LARGE\bfseries Comparing tensor powers under embeddings\\that preserve iteration\par}
+\medskip
+{\small AI-assisted draft prepared with OpenAI Codex. Independent verification and priority review pending. Selected identities checked in Lean.}
+
+\textbf{Abstract.} We order finite-dimensional commutative algebras by injective product-preserving maps and compare tensor powers with subexponential direct-sum overhead. Flattening ranks of binary tree products supply monotone semiring homomorphisms. One distinguishes operations that differ only by an invertible change of output. Yet even all nonnegative real characters together fail to characterize conversion. For permutation evolution algebras the exact asymptotic criterion consists of a dimension inequality and a period divisibility. The period obstruction disappears with a suitable fixed catalyst. A separate cross-ratio argument gives infinitely many incomparable binary rules with identical full arithmetic spectra. These distinctions specify the role of the allowed transformations in a proposed analogue of the asymptotic spectrum.
+
+\section{What the output is used for}
+Let $V$ be a finite-dimensional space over a fixed characteristic-zero field $k$. A symmetric bilinear map $m:V\times V\to V$ gives the quadratic rule $F(x)=m(x,x)$. The slotwise tensor problem permits independent changes of inputs and output. A dynamical simulation by a single linear injection $J$ instead requires
+\[
+ JF(x)=G(Jx),\qquad
+ Jm(x,y)=m'(Jx,Jy).
+\]
+These two equations are equivalent by polarization. They imply $JF^{\circ n}=G^{\circ n}J$ for every $n$. The same map transports every internal edge of every product tree. We allow nonassociative products, assume no unit in an individual algebra and impose no unit condition on an embedding.
+
+An invertible output change alone can alter the arithmetic growth of the next iterate. Paper XI \cite{feedback} gives linear, Fibonacci, Tribonacci and maximal counts within one dyadic output orbit. Here we ask which comparisons remain valid after closing the output back into the input.
+
+\newpage
+\section{A spectral question}
+On isomorphism classes write $\A\le\B$ for such an embedding. Direct sum has componentwise multiplication. The tensor product has
+\[
+ (a\otimes b)(a'\otimes b')=aa'\otimes bb'.
+\]
+Both operations respect embeddings. Together they form a commutative semiring with zero the zero space and one the ground field with ordinary multiplication. The numeral $r$ is the algebra of $r$ independent scalar coordinates.
+
+Write $\A\lesssim\B$ if for every sufficiently large $n$ there are positive integers  $r_n$ with $\log r_n=o(n)$ and
+\[
+ \A^{\otimes n}\le (\B^{\otimes n})^{\oplus r_n}.
+\]
+Equivalently one chooses such a sequence of overheads for the tail of the powers. Composing embeddings multiplies their overheads. This is a specific choice of simulation cost. In particular no auxiliary tensor factor is granted for free.
+
+A real spectral point here is an order-preserving unital semiring homomorphism $f$ to the nonnegative reals. It obeys
+\[
+ \A\lesssim\B\quad\Longrightarrow\quad f(\A)\le f(\B)
+\]
+by taking $n$th roots, since $f(r)=r$. Dimension is one example. The question is whether the converse holds if all points satisfy this inequality.
+
+This formulation follows the comparison problem of Strassen \cite{strassen,vrana}. The usual hypotheses are substantial. A nonassociative algebra cannot embed in any number of associative scalar coordinates. More strongly, the two-cycle of Section 4 has no such embedding even though it contains a copy of the scalar algebra. Thus the scalar domination assumption in the usual setting fails. The counterexample below concerns this new order and overhead, and does not contradict Strassen's theorem or a generalization with different assumptions.
+
+\section{Ranks that see the feedback}
+Choose any rooted binary tree with $s$ distinct input leaves. Compose copies of the product, preserving parentheses, to get $T_\A:V^{\otimes s}\to V$. Regard it as a tensor with $s+1$ legs. For a fixed nonempty proper subset of these legs let $f_T$ be the rank of the flattening across that cut.
+
+\newpage
+\begin{prop}
+Every such $f_T$ is a real spectral point. More generally, evaluating an ordinary restriction-monotone tensor spectral point of the appropriate order on $T_\A$ gives a spectral point here.
+\end{prop}
+\begin{proof}
+Induction through the tree gives $JT_\A=T_\B J^{\otimes s}$. Applying a linear left inverse of $J$ on the output expresses $T_\A$ as a slotwise restriction of $T_\B$. In a direct sum a mixed assignment of leaves vanishes when the two summands first meet, giving the tensor direct sum. In a tensor product the leaves can be regrouped by factor, giving the tensor product. The scalar algebra evaluates to the unit tensor. These facts prove the claim.
+\end{proof}
+
+\textbf{A separating calculation.} In dimension two take a basis $e_1,e_2$ with $e_1e_2=0$ and $e_i^2=w_i$. Compare
+\[
+ (w_1,w_2)=(e_1,e_2)
+ \quad\text{and}\quad
+ (w_1,w_2)=(e_1+e_2,e_1+2e_2).
+\]
+The output substitution has determinant one. All standard single-use slotwise spectral values agree. Use the tree $(ab)(cd)$ with $(a,c)$ on the row side and $(b,d,\text{output})$ on the column side. Row $(i,j)$ has its only possible nonzero block at $(b,d)=(i,j)$, with output $w_iw_j$. Distinct rows have disjoint supports. In the first algebra exactly two rows survive. In the second all four survive, since the coordinatewise products of the coefficient vectors are nonzero and the $w_i$ are independent. Thus the two tree ranks are 2 and 4. Simulating the second by copies of the first at power $n$ would require at least $2^n$ copies by this one character.
+
+The argument uses independent leaves, which are legitimate because preservation of the diagonal quadratic rule by a linear map implies preservation of every polarized product. No identity between the flattening rank and the number of arithmetic output bins is assumed.
+
+\section{Cycles and the failure of real completeness}
+For a finite permutation $(X,\sigma)$ let $E_X$ have basis $(e_i)_{i\in X}$ with
+\[
+ e_i e_j=0\ (i\ne j),\qquad e_i^2=e_{\sigma i}.
+\]
+These are evolution algebras \cite{evolution}. Sums correspond to disjoint unions and tensor products to Cartesian products with simultaneous action.
+
+\newpage
+Write $C_d$ for a single cycle of length $d$. The element $\sum_i e_i$ is a nonzero idempotent in any nonempty example. Also
+\[
+ 1\le C_d,\qquad C_d\otimes C_d\cong C_d^{\oplus d}.
+\]
+The second relation follows by partitioning pairs by their phase difference. Every real spectral point therefore satisfies $f(C_d)\ge1$ and $f(C_d)^2=d f(C_d)$, which force $f(C_d)=d$. Additivity gives dimension on this entire family, even for points defined on all algebras.
+
+But $C_2$ cannot embed into two fixed coordinates, or any number of fixed coordinates. Nor can any positive power of $C_2$ embed into any number of copies of a power of two fixed coordinates. The target is associative and the source contains a two-cycle with $(e_1e_1)e_2=e_1$ while $e_1(e_1e_2)=0$. Thus the real tests fail even when both dimensions and all scalar tests agree.
+
+\section{An exact replacement on permutation systems}
+For $X$ nonempty write $p_X$ for the order of $\sigma$, the least common multiple of its cycle lengths. The invariant $p_X$ does not count cycles. For example a two-cycle together with a three-cycle has period six even in the absence of a six-cycle.
+
+\begin{theorem}\label{period}
+For nonempty finite permutation systems
+\[
+ \boxed{\ E_X\lesssim E_Y
+ \quad\Longleftrightarrow\quad
+ |X|\le |Y|\quad\hbox{and}\quad p_X\mid p_Y.\ }
+\]
+When possible, a constant number of copies suffices at all sufficiently large powers.
+\end{theorem}
+\begin{proof}
+First, an embedding $E_X\to E_Y$ exists precisely when some invariant subset of $Y$ admits a surjective equivariant map onto $X$. For necessity write $v_i=J e_i$. From $v_iv_j=0$ and the permutation of the target coordinates after multiplication, distinct columns have disjoint supports. Every column is nonempty. Since $v_i^2=v_{\sigma i}$ the target permutation transports each support to the next. Label each coordinate in their union by its unique column. Conversely send $e_i$ to the sum of target basis vectors over its fibre. The fibres are disjoint and permute correctly, proving the claim.
+
+\newpage
+Hence $p_X\mid p_Y$ for an embedding, by transferring the identity after $p_Y$ steps through the surjection. The period remains exactly the same under positive powers and positive repetition by direct sums. Dimension supplies the size inequality after taking $n$th roots.
+
+Conversely put $p=p_Y$. For each cycle in $Y$ the proportion of tuples in $Y^n$ missing that cycle is $(1-|C|/|Y|)^n$. Summing these finitely many bounds shows that eventually at least half the tuples meet every cycle. Every such tuple has orbit length $p$. Thus $2p$ copies of $Y^n$ have at least $|Y|^n$ disjoint full-length orbits. Assign one to each orbit of $X^n$, possible since there are at most $|X|^n$. Each source length divides $p_X$ and therefore $p$. Map the assigned target cycle onto the source cycle by reduction of the cyclic index. The embedding criterion finishes the proof.
+\end{proof}
+
+\textbf{Two different kinds of value.} The period test is itself a monotone semiring homomorphism with a different codomain. Adjoin an empty symbol $\bot$ to the positive integers ordered by divisibility. On positive elements both addition and multiplication are least common multiple. The empty symbol is additive identity and multiplicatively absorbing, and 1 is the multiplicative unit. This is an idempotent semiring under addition. Map the empty system to $\bot$. The period of a nonempty disjoint union and of a nonempty Cartesian product is the least common multiple in both cases. Theorem~\ref{period} proves completeness of the dimension and period tests together on this family. No extension of the period homomorphism to arbitrary algebras is asserted.
+
+\textbf{A change in the cost model.} Permit a fixed nonempty cycle factor on both sides of the power comparison, returned intact in the sense of an embedding
+\[
+ E_X^{\otimes n}\otimes C_q
+ \ \le\ (E_Y^{\otimes n}\otimes C_q)^{\oplus r_n}.
+\]
+Choose $q=\mathrm{lcm}(p_X,p_Y)$. Every orbit on each side before repetition has length exactly $q$. If $|X|\le |Y|$ then matching cycles gives an embedding with $r_n=1$ for every $n$. Necessity of the dimension inequality remains. Thus a fixed catalyst changes the comparison here. The precise allowance of auxiliary systems is part of the mathematical question.
+
+\newpage
+\section{Separating the three binary rules at every power}
+Return to the quadratic pair $P=(X(X-Y),2Y(X+2Y))$ over $\mathbb Q_2$. Put $S=(P_2,-P_1)$ and $M=(P_1-P_2,P_1)$ with outputs numbered from one. Use the algebra obtained by polarization. Over $K=\mathbb Q_2(\sqrt6)$ let $z_\pm=-2\pm\sqrt6$ and $e_\pm=(z_\pm,1)$. The mixed product is zero since $z_+z_-=-2$ and $z_++z_-=-4$. The squares are independent since the two distinct image ratios are $f(z_\pm)=z_\pm-1/2$, where $f(z)=z(z-1)/(2(z+2))$. These properties persist for any invertible output change.
+
+In a basis of pairwise zero mixed products, write $B$ for the structure matrix with columns the squares. Suppose it is invertible with every entry nonzero. Then the algebra is simple. A nonzero ideal contains a square by multiplying any nonzero element by a suitable basis vector and rescaling. That square has full support, so the ideal contains every square. This proof applies without change to tensor powers since their matrices are Kronecker powers of $B$.
+
+Isomorphisms between such algebras are monomial in their indicated bases. Indeed, the images of distinct basis vectors multiply to zero, so invertibility of the target structure matrix forces disjoint supports. There are as many nonempty columns as rows. This is the elementary basis rigidity of perfect evolution algebras \cite{evolution}. Consequently isomorphisms preserve the collection of cross ratios
+\[
+ \frac{B_{ij}B_{kl}}{B_{il}B_{kj}},
+\]
+allowing all row and column pairs. For the binary rules here the ratios are rational. Let $D$ be the maximum of their ordinary real absolute values, including 1. Then $D(B\otimes B')=D(B)D(B')$ because each ratio factors and its indices can be chosen independently. We only use $D$ as an isomorphism invariant in this argument.
+
+\begin{theorem}
+For distinct choices from $P,S,M$, no positive power of one embeds in any finite direct sum of copies of the same power of the other. Infinitely many rules in a single integral output orbit are likewise pairwise incomparable even with identical full fractional arithmetic spectra.
+\end{theorem}
+
+\newpage
+\begin{proof}
+For output change $g$ with rows $(a,b),(c,d)$ set $w=g(f(z_+))$ in fractional linear notation. Up to a common scalar the new column in the split basis is $(w-z_-,z_+-w)$. The other comes from the conjugate image. Thus for the examples below the nontrivial cross ratio, up to inversion, is
+\[
+ R=\frac{N(w-z_-)}{N(w-z_+)},\qquad
+ N(u+v\sqrt6)=u^2-6v^2 .
+\]
+Here the norm is that of the split field extension. Clear the common denominator $c(-5+2\sqrt6)+2d$ in the two differences. The numerators have norms
+\[
+ (-5a+2b+2(-5c+2d)-12sc)^2-6(2a+4c-s(-5c+2d))^2,\qquad s=-1,1 .
+\]
+The resulting pairs and maxima are
+\[
+\begin{array}{c|c|c}
+ &\text{norm pair}&D\\ \hline
+ P&(-95,1)&95\\
+ S&(-6,90)&15\\
+ M&(19,115)&115/19
+\end{array}
+\]
+In particular the entries are nonzero. The maxima raised to any common positive power are distinct. Extend a purported embedding to $K$. Some component projection must be a nonzero homomorphism, hence injective by simplicity of the source and an isomorphism by equal dimension. The maxima rule this out.
+
+For the infinite family replace $P_1$ by $P_1+kP_2$ with integer $k\ge6$, leaving $P_2$ fixed. The ratio is $1-96/(2k-1)^2$, strictly between zero and one and strictly increasing. The same argument applies. The image of infinity is infinity, so Section 10 of Paper XI gives the full circle in every case.
+\end{proof}
+
+Thus a full arithmetic spectrum can coexist with strong obstructions to exact feedback simulation. The obstruction through simplicity uses equal dimensions at each power and parallel copies. It need not survive a different cost model permitting extra tensor factors.
+
+\newpage
+\section{Relation to arithmetic observation}
+Over $\mathbb Q_p$ the permutation rules on primitive starts keep at least one coordinate a unit at every depth. Every normalized minimum rate is zero. Thus even adding the entire arithmetic rate set to every real character cannot repair the two-cycle obstruction. One must retain information about the permitted feedback.
+
+In the other direction an embedding $J$ intertwining equal-degree regular maps forces inclusion of fractional rate spectra. Write $c$ for the minimum coordinate valuation. Applying $J$ and a linear left inverse bounds $|c(Jx)-c(x)|$ independently of nonzero $x$. This disappears on division by the degree to the power of the depth. Making $Jx$ primitive changes its rate by an integer. Direct sums give unions of fractional spectra. Tensor products add rates on pure starts but may admit other starts. Consequently these arithmetic sets are useful monotones for individual embeddings, with no claim that they are real semiring characters for the power comparison.
+
+\textbf{Scope and next problem.} The general construction supplies necessary tests, an obstruction to completeness of real tests and a complete answer on one family. The next question is to find a domain wider than permutation systems on which real and idempotent tests together detect conversion. In particular the tree tests have not been proved complete in the presence of catalysts. Section 6 separates the binary feedback rules of Paper XI by an isomorphism obstruction. Whether a real character separates them remains open.
+
+\textbf{Checks.} The Lean module \texttt{ATG.FeedbackSpectrum} checks transport through a four-leaf tree, iteration and period transfer for equivariant surjections, the scalar equation on cycles, disjoint coordinate products an overhead inequality, three norm pairs and factorization of cross ratios. The companion \texttt{orbit.py} tests all pairs of single cycles of lengths through twenty. The structural and asymptotic theorems are written proofs. No claim of priority for the semiring method or for the evolution-algebra framework is intended.
+
+\begin{thebibliography}{9}\small
+\bibitem{strassen} V. Strassen, \emph{The asymptotic spectrum of tensors}, J. Reine Angew. Math. 384 (1988), 102--152.
+\bibitem{vrana} P. Vrana, \href{https://arxiv.org/abs/2003.14176}{A generalization of Strassen's spectral theorem}.
+\bibitem{evolution} Y. Cabrera Casado, D. Mart\'in Barquero, C. Mart\'in Gonz\'alez and A. Tocino, \href{https://arxiv.org/abs/2111.06114}{Tensor product of evolution algebras}.
+\bibitem{feedback} Arithmetic Tensor Geometry, \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xi-feedback.pdf}{Paper XI, One tensor orbit, four arithmetic growth laws}, review draft 2.
+\end{thebibliography}
+\end{document}

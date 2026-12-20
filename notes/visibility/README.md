@@ -1,6 +1,14 @@
 # Generation, evolution and observation
 
-## Paper XI · One tensor orbit, three arithmetic spectra
+## Paper XII · Comparing tensor powers under embeddings that preserve iteration
+
+[Review draft](paper-xii-embeddings.pdf) · [Source](paper-xii-embeddings.tex) · [Lean lemmas](../../lean/ATG/FeedbackSpectrum.lean)
+
+Run `python -B orbit.py` to check 400 cycle products, all 48 determinant-one residue classes modulo four for Paper XI, branch counts and a dyadic norm obstruction. The written arguments give the comparison criterion and the binary cross-ratio proof.
+
+## Paper XI · One tensor orbit, four arithmetic growth laws
+
+Draft 2 adds the full output orbit, distributions and general product inputs. The new checks are shared with XII.
 
 [Review draft](paper-xi-feedback.pdf) · [Source](paper-xi-feedback.tex) · [Lean identities](../../lean/ATG/Feedback.lean)
 

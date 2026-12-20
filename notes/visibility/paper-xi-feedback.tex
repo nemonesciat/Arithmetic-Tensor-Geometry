@@ -14,15 +14,15 @@
 \newtheorem{prop}[theorem]{Proposition}
 \begin{document}
 \markright{\small ARITHMETIC TENSOR GEOMETRY\quad / \quad XI\qquad Tensor orbits and arithmetic feedback}
-{\small PAPER XI / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+{\small PAPER XI / REVIEW DRAFT 2 \hfill ARITHMETIC TENSOR GEOMETRY}
 
 \vspace{4mm}
-{\LARGE\bfseries One tensor orbit, three arithmetic spectra\par}
+{\LARGE\bfseries One tensor orbit, four arithmetic growth laws\par}
 \medskip
 {\small AI-assisted research draft prepared with OpenAI Codex. Independent verification and priority review pending. Selected identities checked in Lean.}
 
 \textbf{Abstract.}
-We feed the output of an integral homogeneous map back into its inputs and count the distinguishable fractional rates of dyadic divisibility. Three binary quadratics in a single output $\mathrm{SL}_2(\Z)$ orbit give linear, Fibonacci and maximal exponential counts. In the middle example almost every rate, with respect to the input distribution, is transcendental. In the maximal example the transcendental inputs have measure zero. Thus neither the counts nor their exponential order are determined by tensor rank, capacity or the usual asymptotic spectrum. On pure inputs a tensor product adds rates. Two copies of the middle example fill the circle. We also give four counting laws for regular quartics on five coordinates, and a family with identical spectra and varying prevalence.
+We feed the output of an integral homogeneous map back into its inputs and count the distinguishable fractional rates of dyadic divisibility. The full dyadic output orbit of a binary quadratic gives linear, Fibonacci, Tribonacci and maximal exponential counts. The class is determined modulo four. In the Fibonacci example almost every rate, with respect to the input distribution, is transcendental. In the maximal example the transcendental inputs have measure zero. Thus neither the counts nor their exponential order are determined by tensor rank, capacity or the usual asymptotic spectrum. On pure inputs a tensor product adds rates. Two copies of the Fibonacci example fill the circle, while every finite convolution power of its sampled law remains singular. We also give four counting laws for regular quartics on five coordinates, and a family with identical spectra and varying prevalence.
 
 \section{The experiment}
 For $x\in\Q_2^r$ put $c(x)=\min_i v_2(x_i)$ with $v_2(2)=1$. A primitive start has $c(x)=0$. Let $F$ be an integral homogeneous map of degree $d\ge2$ with no common nonzero zero over the algebraic closure. Define
@@ -205,6 +205,90 @@ One can even preserve the tensor orbit and the exact spectrum together. In three
  \mu_{H_r}=1-\frac{2^{-(3m-\sum r_i)}}7 .
 \]
 For $r=(t,t,t)$ and $(0,0,3t)$ the coordinate changes have equal determinant. The relative conjugacy lies in $\mathrm{SL}_3(\Q)$, but changes the sampling lattice. The prevalences are $6/7$ and $1-2^{-6t}/7$.
+
+\newpage
+\section{The full integral output orbit}
+Write $g=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$ in $\mathrm{GL}_2(\Z_2)$ and iterate $gP$. Put $W=g(I)$, the residue direction of $(a,c)$ modulo two, and $D$ the ball inside $W$ represented by the same column modulo four. If $W=O$ let $V=gP(D)$ in projective coordinates. Write $\tau$ for the positive root of $\tau^3=\tau^2+\tau+1$.
+
+\begin{theorem}
+The complete list is as follows. The last column counts determinant-one classes modulo four. The entropy column gives the limiting Shannon entropy per binary digit of the fractional output under primitive Haar sampling.
+\begin{center}
+\begin{tabular}{lcccc}
+\hline
+Condition & $N(n)$ & $\mu$ & entropy & classes\\
+\hline
+$W=I$ & $2^n$ & 0 & 0 & 16\\
+$D=J$ & $\Theta(n)$ & 0 & 0 & 8\\
+$D=E$ & $\Theta(\varphi^n)$ & 1 & $2/3$ & 8\\
+$W=O,\ V=I$ & $\Theta(n)$ & 0 & 0 & 8\\
+$W=O,\ V=E\cup J$ & $\Theta(\tau^n)$ & 1 & $3/4$ & 8\\
+\hline
+\end{tabular}
+\end{center}
+\end{theorem}
+
+\begin{proof}
+Use the projective distance between primitive representatives given by the absolute value of their determinant. Every $g$ acts isometrically. The two branches $O,E$ map by $gP$ onto the complement of $W$, expanding distances by two and four respectively, by Section 3. Each of $I,J$ maps bijectively onto $D$. On $I$ the old reciprocal output is $2r(1+2r)/(1-r)$, contracting by a factor two. On $J$ write $z=2+4t$. The reciprocal output is $4(1+t)/((1+2t)(1+4t))$, preserving distances in $z$. The unit factors give bijections by simple lifting. In particular $D$ when inside $O$ maps to exactly one of the two remaining directions. Test at $z=a/c$ modulo four. The image lies in $I$ exactly when $(z-1)/2+d$ is even, since $f(z)\equiv(z-1)/2\bmod2$. This proves the finite decision rule. Counting primitive first columns and their four determinant-one completions gives the last column.
+
+\newpage
+If $W=I$, Section 3 applies verbatim at the level of branch images, with $J$ entering the invariant $I$. If $D=J$, both $I,J$ go to $J$. An initial $E$ is possible only once and $O$ can repeat until an exit to $I$. The corrections are then all ones except for a possible initial two and a single zero. Arbitrarily long finite $O$ runs followed by $I$ occur by inverse lifting. This gives linear counts and rational values. When $W=O$ and $V=I$, the argument of Section 4 applies with $D$ in place of its distinguished odd subball.
+
+When $D=E$, take the return section $O\cup I$. From $O$ return directly. From $I$ pass through $E$ and then return. Both branches map onto the section with expansion two and corrections as in Section 5. All other points enter within two steps.
+
+For the last row take the section $E\cup J$ of even ratios. The first returns are
+\[
+\begin{array}{c|c|c|c}
+\text{path before return}&\text{corrections}&\text{expansion}&
+  \text{map on the remaining rate }s\\ \hline
+ E & 2&4&1+s/2\\
+ E,I,D&2,0,1&4&9/8+s/8\\
+ J,D&1,1&2&3/4+s/4
+\end{array}
+\]
+Here the first two rows split $E$ according to whether its next direction is even or $I$. Each branch is onto the section. Other starts enter within three steps. The three images of $[1,2]$ are $[3/2,2]$, $[5/4,11/8]$ and $[1,5/4]$. Their interiors are disjoint. All infinite addresses occur by contracting inverse branches. The compact image of the address space lies in this invariant interval and contains its endpoints by constant addresses.
+
+For precision $2^{-n}$ stop when the total return length first reaches or exceeds $n$. The resulting hulls have disjoint interiors and lengths between $2^{-n-2}$ and $2^{-n}$. Each therefore meets only a bounded number of bins and conversely. Their count obeys $b_n=b_{n-1}+b_{n-2}+b_{n-3}$ with $b_j=1$ for $j\le0$, hence is $\Theta(\tau^n)$ by induction with constant multiples of $\tau^n$. The finitely many entrance paths and reduction modulo one affect only constants.
+
+\newpage
+\textbf{Distribution of the bins.} In the two positive-prevalence cases each return branch is a similarity onto its section. The return symbols are independent with probabilities given by the inverse expansion factors. Conditional primitive Haar measure induces uniform measure in each residue chart, and any initial entrance path maps its input ball uniformly onto the section. For the Tribonacci case an initial $O$ splits according to its next direction. For the Fibonacci case $J$ passes through $E$. Consequently the whole distribution is a finite mixture of scaled and translated copies of the return distribution. Each bin in the stopped construction has probability tending uniformly to zero, since it meets boundedly many words with probabilities at most $2^{-n/3}$. This proves absence of atoms and hence prevalence one.
+
+Let $H_n$ be the base-two Shannon entropy of the bin index. In either case the stopped address and bin index determine each other up to boundedly many possibilities, including boundary effects. Thus their entropies differ by $O(1)$. For symbol probabilities $p_i$ and lengths $l_i$, the stopped entropy equals the expected sum of $-\log_2 p_i$ through stopping. At each step the decision to read that symbol depends only on earlier symbols. By summing expectations the stopped entropy equals the expected number of symbols times $H(p)$. Likewise the expected total length equals that number times $\sum p_i l_i$ and is $n+O(1)$. Thus
+\[
+ H_n=n\frac{H(p)}{\sum p_i l_i}+O(1).
+\]
+The Fibonacci probabilities are $(1/2,1/2)$ at lengths $(1,2)$, the Tribonacci probabilities $(1/4,1/4,1/2)$ at lengths $(1,3,2)$. A finite mixture changes the weighted conditional entropy by at most the entropy of its label. Fixed affine copies, including the bounded wrap modulo one, change entropy by $O(1)$ by bounded overlaps. This proves the stated coefficients. In the other cases the law is supported on countably many atoms. Keep finitely many of mass at least $1-\epsilon$ in total. The entropy is at most a constant depending on this list plus $\epsilon n$, giving zero limiting entropy per digit.
+\end{proof}
+
+In particular the output-set exponent, the entropy per digit of a sampled output and the prevalence of transcendence answer three different questions, even in this single orbit.
+
+\newpage
+\section{Pure products, general inputs and typical rates}
+\begin{prop}
+For any two rules from the integral output orbit, the product of their polarized tensors is regular. The rank of a nonzero dyadic two-by-two input matrix stays constant under iteration. For $S\otimes S$ every fractional bin meets the rates of rank-two inputs.
+\end{prop}
+\begin{proof}
+The two rank-one directions of the slice pencil in Section 6 are exchanged over $K=\Q_2(\sqrt6)$ by its involution. They give two independent conjugate linear forms in the input, after absorbing scalar factors into the output. Thus each rule in split coordinates is an invertible output combination of two squares. On the tensor product this becomes entrywise squaring of the input matrix in the two split bases followed by invertible row and column changes. This proves regularity over the algebraic closure. For an input defined over $\Q_2$ the split matrix has shape
+\[
+ \begin{pmatrix}a&b\\\bar b&\bar a\end{pmatrix}.
+\]
+Its determinant after entrywise squaring is $(N(a)-N(b))(N(a)+N(b))$ with $N$ the field norm. The second factor cannot vanish for a nonzero pair. Otherwise clearing a common power of two would give $u^2+v^2=6(s^2+t^2)$ with some coordinate odd. The square residues $0,1,4,9$ modulo 16 exclude this directly. This proves the rank assertion. For integral iterates one may clear a fixed scalar denominator in the polarized product. A power of two shifts a quadratic rate by an integer. Rank-two dyadic matrices are dense among primitive matrices. Continuity and the full pure spectrum of Section 7 now give the bin statement. Density alone does not prove that every exact value has a rank-two realization.
+\end{proof}
+
+\begin{prop}
+For every finite positive number of independent primitive Haar inputs to $S$, the fractional rate of their pure tensor product has a singular distribution relative to Lebesgue measure. Yet these distributions converge weakly to Lebesgue measure as the number of copies tends to infinity.
+\end{prop}
+\begin{proof}
+On the section of Section 5 the rate digits form the Markov chain starting at 1, with transitions $1\to1,0$ equally likely and $0\to1$ certain. Its stationary version has probabilities $(1/3,2/3)$ in order $0,1$. Denote its binary-fraction law on the circle by $\nu$. The section law is the stationary law conditioned on first digit 1. The full law after two doublings is absolutely continuous with respect to $\nu$, since entrance takes at most two steps and doubling just shifts digits.
+
+\newpage
+The stationary chain is mixing by its strictly positive two-step transition matrix. A finite independent product is again mixing and addition modulo one commutes with doubling. Thus each convolution power of $\nu$ is ergodic for doubling. It differs from Lebesgue measure: $\nu$ is nonuniform and has some nonzero Fourier coefficient at a nonzero frequency, which remains nonzero when raised to a finite power. By mutual singularity of distinct ergodic invariant probabilities each such power is singular. Equivalently, time averages of that Fourier character distinguish their typical points.
+
+Absolute continuity passes to the products and then their sums. Pulling the resulting null support back through two doublings preserves Lebesgue nullity. This proves the assertion for the actual sampling law. That law is atomless. Each of its Fourier coefficients at nonzero frequency therefore has modulus strictly below one, since equality requires support on finitely many points. Their powers tend to zero. Approximation by trigonometric polynomials gives weak convergence.
+\end{proof}
+
+Two copies already meet every bin on pure starts, and the sampled law has full support there since primitive Haar measure has full support and the rate is continuous. At every fixed finite number of copies the distribution remains singular. The weak limit and arbitrarily fine resolution are different limiting operations.
+
+\textbf{Verification and scope.} The file \texttt{orbit.py} checks all 48 determinant-one classes modulo four, testing both nontrivial return schemes through nine target bits and the norm obstruction modulo 16. The Lean module \texttt{ATG.FeedbackSpectrum} checks the interval inclusions, selected identities and the finite norm obstruction. The full orbit classification, entropy computation and distributional arguments are written proofs. The separate Paper XII studies embeddings that preserve the product under iteration.
 
 \newpage
 \section{Prior work, checks and limits}
