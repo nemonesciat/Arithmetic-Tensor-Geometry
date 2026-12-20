@@ -26,6 +26,7 @@
 | XVIII · The cost of an arithmetic invariant | How do prime support, seed height and forecast costs interact? | [PDF](../visibility/paper-xviii-resources.pdf) · [Source](../visibility/paper-xviii-resources.tex) · [Checks](../visibility/resources.py) · [Exchange](../visibility/exchange.py) · [Rank](../visibility/rank_cover.py) |
 | XIX · What does a change of basis cost? | Which cost splits can be achieved by moving coordinates? | [PDF](../visibility/paper-xix-frames.pdf) · [Source](../visibility/paper-xix-frames.tex) · [Checks](../visibility/frame_cost.py) |
 | XX · The geometry of observation | When can two fixed rotations generate isotropic views? | [PDF](../visibility/paper-xx-observation.pdf) · [Source](../visibility/paper-xx-observation.tex) · [Checks](../visibility/observation.py) |
+| XXI · Which invariants can we compute? | Can we decide whether a single measurement is dispensable? | [PDF](../visibility/paper-xxi-accessible.pdf) · [Source](../visibility/paper-xxi-accessible.tex) · [Checks](../visibility/accessible.py) |
 
 [Reproduction and Lean scope for Papers VIII and IX](../group-tensors/)
 

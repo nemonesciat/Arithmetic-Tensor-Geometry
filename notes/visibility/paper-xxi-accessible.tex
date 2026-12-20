@@ -1,0 +1,267 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{myheadings}
+\emergencystretch=2em
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\EZ}{\mathrm{EZ}}
+\newcommand{\At}{\mathrm{At}}
+\newcommand{\Psp}{\mathrm{PSPACE}}
+\begin{document}
+\markright{\small ARITHMETIC TENSOR GEOMETRY\quad / \quad XXI\qquad Accessible invariants}
+{\small PAPER XXI / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+
+\vspace{4mm}
+{\LARGE\bfseries Which invariants can we compute?\par}
+\medskip
+{\large Precision, observation and the complexity of quadratic tensor evolution\par}
+\smallskip
+{\small AI-assisted draft prepared with OpenAI Codex. Proofs and priority await independent review.}
+
+\textbf{Abstract.} Consider iteration of the diagonal of a symmetric bilinear map over a prime power ring. We compare a coordinate at a specified time with the invariant that it eventually stays zero. Over powers of two the first problem is polynomial time. The second is polynomial time at fixed precision and coNP-complete at variable precision. For each odd prime both problems are PSPACE-complete already at precision one. We construct an output whose eventual vanishing is a divisibility test at one precision and PSPACE-complete one digit later. On specified input slices even deciding whether an extra linear measurement is necessary is PSPACE-complete. We give tractable cases by descent to low-dimensional factors and by lifting functions locally on residue classes.
+
+\section{An observation is part of the problem}
+Take a fixed prime $p$, $R_k=\Z/p^k\Z$ and $F(x)=T(x,x)$ on $R_k^d$, with $T$ symmetric in its two inputs. All coefficients are explicit, including the full precision of residues. Equivalently charge $k$ in unary. Dimension varies unless fixed explicitly. A binary integer $N\ge0$ specifies time. We study the decisions
+\[
+ \At:\ (F^N x)_i=0,\qquad
+ \EZ:\ \exists n\ \forall t\ge n,\ (F^t x)_i=0.
+\]
+The second is an orbit invariant since deleting any finite prefix preserves it. An exactly conserved, efficiently evaluable expression would already be available at time zero. Here the cost lies in identifying the eventual behavior from the seed.
+
+\begin{center}\small
+\begin{tabular}{lll}
+\hline
+Regime & Specified time & Eventually zero\\\hline
+Fixed $p,d$, variable $k$ & P & P\\
+$p=2$, fixed $k$, variable $d$ & P & P\\
+$p=2$, variable $k,d$ & P & coNP-complete\\
+Odd fixed $p$, variable $d$, any fixed $k\ge1$ & PSPACE-complete & PSPACE-complete\\\hline
+\end{tabular}
+\end{center}
+Completeness uses polynomial-time many-one reductions. No separation of complexity classes is assumed. Symmetry matters since the coefficient of a mixed monomial is twice a tensor entry. Arbitrary quadratic polynomials in characteristic two need not satisfy this restriction.
+
+\newpage
+\section{When does a small observation suffice?}
+Suppose $L$ is a supplied linear map and $LF=GL$ for a supplied update $G$. Then $LF^t=G^tL$ by induction. An output factoring linearly through $L$ can be studied on that smaller state. For a surjection over a field of odd characteristic and $K=\ker L$, such a quadratic factor exists exactly when
+\[
+                 T(K,V)\subseteq K .
+\]
+Indeed compare $F(x+v)$ with $F(x)$ for $v\in K$, first at $x=0$, then subtract and divide by two. Conversely the formula descends. Over any ring the exact test is $LF(v)=0$ and $2LT(x,v)=0$ for every $x,v$ as above. One cannot cancel two in general.
+
+Over an odd field the largest admissible kernel inside the kernel of a linear readout $\ell$ is computed by starting at $K_0=\ker\ell$ and repeating
+\[
+ K_{j+1}=\{v\in K_j:T(v,e_i)\in K_j\text{ for all basis vectors }e_i\}.
+\]
+Each strict step decreases dimension. Any admissible kernel survives by induction. Linear algebra thus finds the smallest closed linear state for predicting the readout. This is closely related to constrained lumping \cite{clue}. The minimum for a single tail predicate can be much smaller.
+
+\textbf{A finite linear representation.} Suppose a list of $M$ functions evaluated on the state evolves by a known linear matrix $A$ over $R_k$, and the requested coordinate is a linear combination of them. Independence is unnecessary. Matrix powering answers $\At$. To decide $\EZ$, let $v$ be the initial list and $W$ the span of its orbit. The descending chain $A^jW$ stabilizes by $kM$ since each strict step loses a factor of at least $p$ in cardinality. On the stable image $A$ is bijective. Hence the list is periodic from $kM$ onwards. The output vanishes eventually exactly when it vanishes at the $M$ consecutive times beginning at $kM$. Indeed Cayley--Hamilton propagates these zeros. This algorithm is polynomial in $M,k$ and the description length. It uses the invariant function-space approach of \cite{koop,finite}.
+
+\begin{theorem}
+At fixed $p$ and fixed dimension, both problems are in P even at variable precision. The same holds for linear readouts through supplied fixed-dimensional quadratic factors.
+\end{theorem}
+\begin{proof}
+Use one block for each residue vector $a$ modulo $p$, with canonical integer representatives. The functions are the indicator of $x\equiv a\bmod p$ times $(x-a)^\alpha$ for $|\alpha|<k$. On this block $F(x)$ belongs to the block $b=F(a)\bmod p$. Substitute $F(a+z)-b$ in target monomials and discard degrees at least $k$, which vanish since $z\in pR_k^d$. This constructs the linear update by polynomial arithmetic with $M=p^d\binom{d+k-1}{d}$ entries in the list. Coordinates are recovered by $a+z$ (at $k=1$ just $a$). The bound is polynomial for fixed $p,d$.
+\end{proof}
+
+\newpage
+\section{Dyadic memory and prediction}
+\begin{theorem}
+For every explicit $k$ the full state at binary time $N$ modulo $2^k$ is computable in polynomial time in the input length. For fixed $k$, eventual zero is also in P.
+\end{theorem}
+\begin{proof}
+Modulo two the diagonal squares reduce to bits and the cross terms disappear, giving a matrix $A$ on the parity vector. For $j\ge1$,
+\[
+ F(x+2^ju)-F(x)=2^{j+1}T(x,u)+2^{2j}F(u).
+\]
+Every step gains one bit of agreement. If $N<k-1$ iterate directly. Otherwise compute $A^{N-k+1}(x\bmod2)$ by powering, lift to bits and run just $k-1$ exact steps modulo $2^k$. The unknown higher bits at the intermediate time can no longer matter.
+
+For the tail problem write $b_t=A^t(x\bmod2)$, lifted to bits. The output at $t+k-1$ equals the coordinate of $F^{k-1}(b_t)$ modulo $2^k$. On bit inputs represent polynomials by squarefree monomials $b_S=\prod_{i\in S}b_i$. Each nonempty monomial in this composition has coefficient divisible by $2^{|S|-1}$. This holds initially and survives squaring because a diagonal product keeps its support, while distinct terms come with a factor two. Likewise the mixed terms of $F$ carry a two. For two supports the exponent is at least $1+(|S|-1)+(|U|-1)\ge |S\cup U|-1$. No constant term is needed.
+
+Consequently the functions
+\[
+             2^{|S|-1}b_S,\qquad 1\le |S|\le k
+\]
+suffice. They also evolve linearly under the parity matrix. Each parity of bits indexed by $J$ has integer expansion
+\[
+ \big(1-\prod_{i\in J}(1-2b_i)\big)/2
+ =\sum_{\varnothing\ne U\subseteq J}(-2)^{|U|-1} b_U .
+\]
+In a weighted product of $s$ parities the exponent is at least $s-1+\sum_i(|U_i|-1)\ge|\bigcup_i U_i|-1$. All terms of support exceeding $k$ vanish. Expand over the integers before reducing. For fixed $k$ the list and computation are polynomial, since each product uses at most $k$ factors and only terms of degree at most $k$ per factor can contribute. Section 2 now applies with the harmless time shift.
+\end{proof}
+
+The prediction bound is uniform in $k$. The tail algorithm has a dimension growing with $k$. The next result explains why this distinction matters. In particular the ring modulo four retains the efficient algorithms despite having nonzero mixed terms.
+
+\newpage
+\section{A hard invariant of an efficiently predictable system}
+\begin{theorem}
+For variable explicit precision and dimension at $p=2$, $\EZ$ is coNP-complete.
+\end{theorem}
+\begin{proof}
+There are $B=2^{kd}$ possible states. A witness against eventual zero is a nonzero output at some $B\le t<2B$. This interval lies on the eventual cycle and covers it. The witness uses $O(kd)$ bits and Theorem 2 checks it in polynomial time.
+
+Reduce from unsatisfiability of a 3-CNF. Use one ring of registers per variable, of length the corresponding prime in increasing order. Initially one register in each ring is one and the rest zero. Move each bit to its successor by squaring. Read one fixed register per ring. The Chinese remainder theorem ensures that every assignment recurs infinitely often, since one may choose the time residue for a one or any other residue for a zero independently. The first $n$ primes have polynomial total size. This is the classical prime-cycle device of unary automata \cite{unary}.
+
+Compute the formula on this stream by a balanced AND and NOT circuit, implementing OR by De Morgan. Balance path lengths with copies. Depth $L=O(\log(m+2))$ for $m$ clauses and polynomial size suffice. Make each gate a register updated simultaneously from the preceding layer. Include a scale register in every layer. Layer zero has scale one maintained by squaring. Given inputs $x=s a$ and $y=s b$ with bits $a,b$, implement
+\[
+\begin{array}{c|c}
+\text{operation}&\text{polynomial}\\\hline
+\text{next scale}&2s^2\\
+\text{AND}&2xy\\
+\text{NOT}&2s^2-2sx\\
+\text{copy}&2sx
+\end{array}
+\]
+Each output is the correct bit times the new scale. Every mixed coefficient is even, so these are diagonals of symmetric integral bilinear maps. After the pipeline fills, layer $j$ carries a common scale $s_j=2^{2^j-1}$ and the corresponding delayed data. Set $k=2^L$, polynomial in the formula size. The final scale is exactly $2^{k-1}$ and remains nonzero modulo $2^k$. Hence the output is eventually zero exactly when the formula is unsatisfiable.
+\end{proof}
+
+\textbf{A one-digit boundary.} With the same integer rules reduced modulo $2^{k-1}$ the final register is always zero after filling, even on satisfiable instances ($L\ge1$). The hard decision concerns a single extra digit and infinitely recurring answers. At either precision, an individual time remains efficiently predictable. This construction is a pipeline driven by cyclic inputs. It needs no universal dyadic simulator.
+
+\newpage
+\section{Odd primes and one more digit}
+\begin{theorem}
+At each fixed odd prime, $\At$ and $\EZ$ are PSPACE-complete for variable dimension at any fixed positive precision. For any prescribed $r\ge1$ there is a family with a designated coordinate $y$ on which $\EZ$ modulo $p^r$ is simply $p\mid y_0$, while modulo $p^{r+1}$ it is PSPACE-complete.
+\end{theorem}
+\begin{proof}
+For either task store a state and binary counter, using the cycle bound $p^{kd}$ for eventual zero. This takes polynomial space even at variable explicit precision.
+
+Use a polynomial-space deterministic decider for a PSPACE-complete language with absorbing halts. A configuration has $s$ bits, with one acceptance bit. A polynomial-size Boolean circuit computes a successor, by updating each tape cell from the head, state and transition table. On a legal input it settles within $2^s$ steps since the machine halts. This is the iterated circuit simulation used in network complexity \cite{goles,perrot}.
+
+Introduce $h'=h^2$ with $h_0=1$. Copy, AND and NOT are $hx,xy,h^2-hx$. Constants are zero or $h^2$. Mixed coefficients can be divided by two in $R_k$ to obtain symmetric entries. Use a layered circuit of depth $L$ with copies and feed its output into layer zero by a copy step. At times separated by $L+1$ steps the configuration bank advances one transition. Initialize each internal layer to its partial evaluation on the initial configuration. Then the bank equals the first successor at times $1,\ldots,L+1$, the second at the next $L+1$ times, and so on by induction. This initialization eliminates spurious interleaved computations. Thus the acceptance register $a$ settles to a bit $A$ by time $(L+1)2^s+1$. Zero decides rejection, a PSPACE-complete language by closure under complement.
+
+For the precision claim append persistent parameters $u,v\in R_k^m,b\in R_k$ by multiplying each by $h$. Add
+\[
+             y'=y^2+p^r(u\cdot v+ba).
+\]
+At coarse precision repeated squaring kills exactly the multiples of $p$. At fine precision, take $y_0=0$. Then $y$ always belongs to $p^rR_{r+1}$, so its square vanishes. On the initialized simulation with $h=1$, eventually
+\[
+               y=p^r(u\cdot v+bA)\pmod {p^{r+1}} .
+\]
+Taking $u=v=0,b=1$ proves hardness. Use the same integral representatives of the tensor entries at both precisions, reducing the finer system to the coarser one.
+\end{proof}
+
+The family grows in dimension. Fixed time prediction in the Newtonian problem \cite{three} uses a different continuous model. No simulation of gravity by the tensor above is asserted.
+
+\newpage
+\section{When does one more measurement matter?}
+Let a seed vary on a specified affine slice $x=x_*+Jz$ over $R_k$, with $z\in R_k^q$. Let $f(z)$ be the truth value of $\EZ$ on that seed. Its \emph{linear observation cost} is the least $w$ such that some fixed $R_k$-linear map $R_k^q\to R_k^w$ determines $f$ exactly. The decoder is unrestricted, and the slice is known. No adaptive questions, random errors or arbitrary nonlinear probes are allowed. This definition differs from measuring a complete trajectory. Compare the randomized field sketches of \cite{sketch}.
+
+\begin{theorem}
+For any fixed odd prime and $r\ge1$, at precision $r+1$ deciding whether the linear observation cost is at most a supplied bound is PSPACE-complete. Even a slice on which the cost is promised to be $2m$ or $2m+1$ suffices, for any fixed $m\ge1$.
+\end{theorem}
+\begin{proof}
+Enumerate candidate matrices and pairs of inputs with equal measurements. Check $\EZ$ on both using polynomial space. The matrix dimensions can be bounded by $q$ since the identity always suffices. There is a decoder precisely when no pair on any common fiber disagrees.
+
+In Theorem 4 fix the machine, input configuration, internal layers, $h=1$ and $y_0=0$. Vary just $(u,v,b)$. The predicate becomes
+\[
+             [\,\bar u\cdot\bar v+A\bar b=0\,]
+\]
+over $\F_p$, with bars denoting reduction. Its translation periods over the field are exactly the shifts $(0,0,c)$ with $Ac=0$. Indeed a period $(a,d,c)$ applied to $(0,0,0)$ gives $a\cdot d+Ac=0$. Apply it next to $(u,0,0)$ and $(0,v,0)$ for every $u,v$. Subtraction gives $u\cdot d=a\cdot v=0$ for all choices, as required.
+
+If $A=1$, any measurement with fewer than $2m+1$ rows has a kernel vector nonzero modulo $p$. To see this, reduce the rectangular matrix by invertible row and column operations over $R_k$. Pivot on an entry of least valuation, which divides every other entry. Clearing its row and column and repeating leaves a free column. Undoing the column change gives a primitive kernel vector. Its reduction would be a nonzero translation period, impossible. If $A=0$, restrict the same argument to $b=0$ to force $2m$ rows. The matching upper bounds simply read every necessary parameter.
+
+Thus cost at most $2m$ decides rejection. At precision $r$ the same slice has cost zero. Even the test whether discarding $b$ is safe is PSPACE-complete on these instances.
+\end{proof}
+
+Width measures information about the varying parameters. The difficulty of choosing a measurement can reside in the fixed part of the slice. One must charge that part as input to the decision problem. The result gives no lower bound on the running time of an unrestricted decoder with advice.
+
+\newpage
+\subsection*{A general formula for exact linear observation cost}
+The preceding reduction has an intrinsic formulation that also applies to non-dynamical predicates. Write $V=R_k^q$ and let $f:V\to S$ be any function into a set. Define its periods
+\[
+ H_f=\{v\in V:\ f(x+v)=f(x)\ \text{for all } x\in V\}.
+\]
+This additive subgroup is automatically an $R_k$-submodule since scalars are residue classes of integers. Let $\overline H_f$ denote its image in $V/pV$. This image can be much smaller than the abstract quotient $H_f/pH_f$.
+
+\textbf{Proposition.} With nonadaptive exact linear measurements and an unrestricted decoder,
+\[
+ \boxed{\qquad w(f)=q-\dim_{\F_p}\overline H_f .\qquad}
+\]
+Equivalently this is the number of nonzero cyclic factors in a minimal decomposition of $V/H_f$. It is unchanged by invertible affine coordinates on the parameter space.
+
+\begin{proof}
+A matrix $M$ suffices exactly when $\ker M\subseteq H_f$. If it has $w$ rows, the elimination argument of Theorem 5 supplies at least $q-w$ freely variable kernel columns whose reductions remain independent. Hence $q-w\le \dim\overline H_f$.
+
+Conversely, lift a basis of $\overline H_f$ to periods in $H_f$. Extend their reductions to a basis modulo $p$ and lift the remaining vectors arbitrarily. The full matrix has unit determinant, so these vectors form a basis over $R_k$. Measure just the coordinates outside the lifted periods. The kernel lies inside $H_f$, proving sufficiency. The cyclic-factor description follows by diagonalizing a generator matrix of $H_f$ as in Theorem 5. Translations leave the periods unchanged and invertible linear changes transport them.
+\end{proof}
+
+\textbf{Example.} On $\Z/p^2\Z$ the predicate $[p\mid x]$ has $p$ translation periods, all reducing to zero. It still needs one measurement. Counting periods without their position in the ambient module would miss this distinction. In Theorem 5, the coarse predicate is constant on the slice. The fine predicate has either a one-dimensional or zero-dimensional reduced period space.
+
+This formula is elementary module theory. It identifies what must be found without giving a fast algorithm to find it. A table of all values permits a search for periods. A short dynamical description may hide exponentially many values. Theorem 5 prices the decision when the input is such a description.
+\newpage
+\section{Memory across scales}
+The last construction also permits a precise experiment with self-similar inputs. Work over $\Z_p$ for odd $p$ using $1/2$ for the mixed entries. The Boolean simulation then works exactly at all precisions with compatible coefficients. On the initialized slice the eventual forcing $g=u\cdot v+bA$ is constant. After stabilization the sensor evolves by
+\[
+                y\longmapsto y^2+p^r g .
+\]
+It maps $p\Z_p$ into itself. For $x,y$ in that ball the difference of the images is $(x-y)(x+y)$, gaining at least one digit of agreement. Successive differences therefore tend to zero geometrically. Completeness gives a unique fixed point $Y(g)$ there, reached in the limit from any start in the ball.
+
+\begin{theorem}
+For distinct $g,g'$ in $\Z_p$,
+\[
+ v_p(Y(g)-Y(g'))=r+v_p(g-g').
+\]
+Consequently the limiting sensor stores the forcing exactly with a delay of $r$ digits. For $y_0\in p\Z_p$ eventual zero at precision $k$ holds precisely when $r+v_p(g)\ge k$, with infinite valuation at zero.
+\end{theorem}
+\begin{proof}
+Subtract the fixed point equations to obtain
+\[
+ (Y(g)-Y(g'))(1-Y(g)-Y(g'))=p^r(g-g').
+\]
+The second factor is a unit. Take $g'=0$ for the final assertion and use convergence modulo every $p^k$.
+\end{proof}
+
+\textbf{A fractal family.} Set $u=v=0$ and let $b$ range through the $p$-adic numbers with digits in $\{0,1\}$. For $A=0$ every limit coincides. For $A=1$ the limit set has exactly $2^{\max(0,k-r)}$ residues modulo $p^k$, hence box dimension $\log 2/\log p$ by the residue-ball definition. This is a dichotomy in a family of initial conditions. The fractal digits are supplied by the seed. A single trajectory in this experiment converges to one point.
+
+\textbf{A complexity consequence.} On the promised family generated from decider inputs, choosing between these two dimensions is PSPACE-hard, by the same bit $A$. For this encoding one may compute $A$ in polynomial space by following the machine. This does not classify dimension computation for general attractors. In particular, the source of the computational cost is the transient simulation. The limiting map on the sensor alone is contracting in both cases. For a different setting where questions about fractals require explicit computational models, see \cite{fractal}.
+
+\newpage
+\section{What the geometry decides}
+Three different objects have appeared. The quotient in Section 2 concerns all times and all seeds. The translation periods in Section 6 describe the indistinguishable directions for a single invariant on a prepared input family. The similarity in Section 7 measures the survival of differences between limiting outputs. Each has a different cost.
+
+\textbf{A useful sufficient condition.} At a fixed prime a supplied closed factor of bounded dimension gives polynomial algorithms at every explicit precision. In the field case the kernel iteration can find such a factor. Over prime powers a closed quotient need not be free, so invoking Theorem 1 requires explicit coordinates and a suitable polynomial update. Establishing a small linear quotient is sufficient. Necessity fails even over fields. For example $F_i=x_{i+1}^2$ for $i<d$ and $F_d=0$ has identically true $\EZ$ for coordinate one. Yet a closed linear state over an odd field predicting its entire time series must distinguish every direction. A kernel inside $x_1=0$ stable under $T(v,e_j)$ must have $v_2=0$, then $v_3=0$, and so on.
+
+\textbf{A closed easy invariant inside a hard system.} In Theorem 4 take $h=1$, $a$ the eventual machine output. On the same system $[p\mid y]$ is invariant at every step and computable immediately, since $y'\equiv y^2\bmod p$. The finer predicate $\EZ$ on $y$ is also invariant. One cannot infer the cost of the second from the first or from contraction of the final scalar dynamics.
+
+\textbf{Scope and open problems.}
+\begin{enumerate}
+\item Does a comparable precision boundary persist with bounded interaction degree in both input and output wiring, without unused coordinates? Can it persist under a geometric regularity condition excluding artificial halting states?
+\item What replaces the local polynomial basis when the prime grows in binary? The factor $p^d$ in Theorem 1 charges the full residue space. Fixed integral tensors with unrestricted integer output or real-time dynamics require separate models.
+\item Can one efficiently recognize accessible tail predicates beyond small closed quotients? Theorem 5 rules out a general polynomial algorithm for exact linear cost unless P equals PSPACE.
+\item Can a fixed tensor generate a self-similar family from finite seeds and retain the complexity boundary without a prescribed Cantor input family?
+\item How does the dyadic tail bound change if precision grows slowly with dimension? The weighted list has size $\sum_{j=1}^{\min(k,d)}\binom dj$, leaving a gap between constant and general precision.
+\end{enumerate}
+These are questions about explicit encodings. Analytic sensitivity, branching of a family and worst-case running time need not agree.
+
+\newpage
+\section*{Priority and verification}
+Section 2 uses established reduction and linear representation ideas. The residue-class basis and the dyadic weighted basis give explicit sizes in the present model. The odd-prime simulation uses familiar circuit methods. For the broader reachability literature see \cite{barrett}. The Chinese remainder construction has a precedent in unary automata. Priority questions concern the specific dyadic time versus tail classification, the exact cost of deleting one measurement and the joint sensor and precision construction. A targeted search did not establish novelty. An equivalent result on finite rings or sequential networks could change that assessment.
+
+The script \texttt{accessible.py} checks finite instances, including negative controls. The Lean module \texttt{ATG.Accessible} proves shift invariance, factor iteration, the scalar gain calculation, gate identities, divisibility at the sensor, fixed point subtraction and a translation calculation. The algorithms, reductions and dimension result are written proofs awaiting independent verification.
+
+\begin{thebibliography}{10}\small
+\bibitem{barrett} C. L. Barrett, H. B. Hunt III, M. V. Marathe, S. S. Ravi, D. J. Rosenkrantz and R. E. Stearns. \href{https://doi.org/10.1016/j.jcss.2006.03.006}{Complexity of reachability problems for finite discrete dynamical systems}. JCSS (2006).
+\bibitem{clue} A. Ovchinnikov, I. P\'erez Verona, G. Pogudin and M. Tribastone.
+\href{https://doi.org/10.1093/bioinformatics/btab223}{CLUE: Exact maximal reduction of kinetic models by constrained lumping of differential equations}. Bioinformatics (2021). Continuous-time background.
+\bibitem{koop} S. L. Brunton, B. W. Brunton, J. L. Proctor and J. N. Kutz.
+\href{https://arxiv.org/abs/1510.03007}{Koopman invariant subspaces and finite linear representations of nonlinear dynamical systems for control}.
+\bibitem{finite} R. Anantharaman and V. Sule.
+\href{https://arxiv.org/abs/2404.02336}{Observability of Nonlinear Dynamical Systems over Finite Fields}. See also \href{https://arxiv.org/abs/2010.10752}{their earlier finite-state work}.
+\bibitem{unary} G. Gramlich. \href{https://ggramlich.github.io/Publications/unaryMFCS03.pdf}{Probabilistic and Nondeterministic Unary Automata}, pp. 5--6, following Stockmeyer and Meyer.
+\bibitem{goles} E. Goles, P. Montealegre, V. Salo and I. T\"orm\"a.
+\href{https://arxiv.org/abs/1501.03992}{PSPACE-Completeness of Majority Automata Networks}. See the iterated circuit reduction.
+\bibitem{perrot} K. Perrot, S. Sen\'e and L. Tapin.
+\href{https://arxiv.org/abs/2503.04591}{Foundations of block-parallel automata networks}, Section 4.1.
+\bibitem{three} I. Doron-Arad and E. Mossel.
+\href{https://arxiv.org/abs/2612.22767}{The Three-Body Problem is Computationally Hard}, preprint. Motivation only.
+\bibitem{sketch} S. Kannan, E. Mossel and G. Yaroslavtsev.
+\href{https://arxiv.org/abs/1611.01879}{Linear Sketching over $\F_2$}. Different error and field model.
+\bibitem{fractal} I. Binder, M. Braverman and M. Yampolsky.
+\href{https://arxiv.org/abs/math/0502354}{On computational complexity of Siegel Julia sets}. Context only.
+\end{thebibliography}
+\end{document}

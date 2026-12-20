@@ -1,5 +1,7 @@
 # Lean proofs for Arithmetic Tensor Geometry
 
+[Accessible invariants](ATG/Accessible.lean) verifies ten supporting statements for XXI, covering shift invariance, factors, agreement propagation, gate algebra, sensor identities and translations. Complexity classifications remain written proofs.
+
 [Rotation views](ATG/RotationViews.lean) checks the scalar Pythagorean split, diagonal recovery step, period implication, finite orthogonal sums, budget identity, period cost and supporting scalar inequalities in XX. The classification and approximation theorem remain on paper.
 
 [Frame costs](ATG/FrameCost.lean) checks the adjugate bound, convergent pairing, balanced slack, cancellation, Jacobian and critical image algebra in XIX. General theorems remain on paper.

@@ -1,5 +1,11 @@
 # Generation, evolution and observation
 
+## Paper XXI · Which invariants can we compute?
+
+[Review draft](paper-xxi-accessible.pdf) · [Source](paper-xxi-accessible.tex) · [Lean](../../lean/ATG/Accessible.lean) · [Wiki](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Paper-XXI-Accessible-invariants) · [One claim to review](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Can-one-measurement-be-discarded)
+
+For symmetric quadratic tensors over prime power rings, compare binary-time prediction with the invariant that a coordinate eventually stays zero. Sections 6–7 give the exact linear measurement cost and a contracting sensor. Run `python accessible.py` with Python 3.10 or newer to check small dyadic, circuit and sensor examples. The reductions and priority are under review.
+
 ## Paper XX · The geometry of observation
 
 [Review draft](paper-xx-observation.pdf) · [Source](paper-xx-observation.tex) · [Wiki](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Paper-XX-The-geometry-of-observation)
