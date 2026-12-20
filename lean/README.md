@@ -1,5 +1,7 @@
 # Lean proofs for Arithmetic Tensor Geometry
 
+[Internal records](ATG/InternalRecord.lean) proves the circuit induction for all ring lengths at least two, exact decoder, memory-label and subset criteria, and algebraic identities for the weak response and Fisher loss in XXII draft 2.
+
 [Transverse observation](ATG/Transverse.lean) checks internal iteration, the rational zero-divisor example, local identities, the fourth-power obstruction and order arithmetic for XXII. The global geometry and complexity reductions remain written proofs.
 
 [Orbit geometry](ATG/OrbitGeometry.lean) verifies the exact two-wire regularity boundary, symmetry identity, forward agreement and elementary clock parity in XXI. The reduction and general rank formula are written proofs.

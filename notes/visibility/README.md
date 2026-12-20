@@ -4,7 +4,7 @@
 
 [Review draft](paper-xxii-beyond.pdf) · [Source](paper-xxii-beyond.tex) · [Lean](../../lean/ATG/Transverse.lean) · [Checks](transverse.py)
 
-Can an internal observer decide whether the ambient algebra is a field? Two rational quadratic laws give identical internal histories and different answers. Draft 1 studies the exceptional resultant, optimal transverse directions via Alexander–Hirschowitz, delayed formal response modulo five and a separate homogeneous simulation. Review Theorems 2 and 4 first. Run `python transverse.py` for finite checks. The general proofs are in the manuscript.
+Can an internal observer decide whether the ambient algebra is a field? Two rational quadratic laws give identical internal histories and different answers. Draft 2 adds a [ring that records its own law](../../lean/ATG/InternalRecord.lean), an exact weak-probe test, information loss under measurement, repeated interventions and a whole-state computational reading. Review Theorems 2, 4 and 8 first. Run `python transverse.py` and [`python internal_record.py`](internal_record.py) for finite checks. Theorem 6 has a Lean induction. The general geometric and complexity results remain written proofs.
 
 ## Paper XXI · Which invariants can we compute?
 

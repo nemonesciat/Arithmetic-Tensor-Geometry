@@ -14,7 +14,7 @@
 \newcommand{\Res}{\mathrm{Res}}
 \begin{document}
 \markright{\small ARITHMETIC TENSOR GEOMETRY\quad / \quad XXII\qquad Beyond the orbit}
-{\small PAPER XXII / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+{\small PAPER XXII / REVIEW DRAFT 2 \hfill ARITHMETIC TENSOR GEOMETRY}
 
 \vspace{4mm}
 {\LARGE\bfseries The geometry beyond an orbit\par}
@@ -23,7 +23,7 @@
 \smallskip
 {\small AI-assisted research draft prepared with OpenAI Codex. Proofs and priority await independent review.}
 
-\textbf{Abstract.} We distinguish knowledge of a quadratic evolution on an invariant space, experiments along normal lines, and a single observed series after iteration. For symmetric extensions in a split space we describe the exceptional locus of nonregular maps by an irreducible resultant in characteristic zero. Cubic interpolation gives the exact number of normal directions for one-step reconstruction in a specified model. In characteristic five a bounded-range interaction with a reversible computation first distinguishes two extensions at order $2^n$ in one boundary response. Every lower coefficient agrees for all time. A full second jet would distinguish different quadratic laws immediately. We also give a separate translation-invariant realization of hard prediction by a fixed one-dimensional local rule.
+\textbf{Abstract.} We distinguish knowledge of a quadratic evolution on an invariant space, experiments along normal lines, and a single observed series after iteration. For symmetric extensions in a split space we describe the exceptional locus of nonregular maps by an irreducible resultant in characteristic zero. Cubic interpolation gives the exact number of normal directions for one-step reconstruction in a specified model. In characteristic five a bounded-range interaction with a reversible computation first distinguishes two extensions at order $2^n$ in one boundary response. Every lower coefficient agrees for all time. A full second jet would distinguish different quadratic laws immediately. We also give a separate translation-invariant realization of hard prediction by a fixed one-dimensional local rule. A second ring writes its unknown coefficients into memory. With fixed coefficients it gives an exact high-order response and Gaussian testing cost. We extend the computational example to a whole-state quadratic reading.
 
 \section{Three meanings of knowing a law}
 Let $F$ be a homogeneous quadratic map and let $U$ be an invariant linear space. Suppose an observer can prepare any state in $U$, watch every subsequent state and act again inside $U$. This grants much more than a single trajectory. Which properties of $F$ does it settle?
@@ -254,13 +254,170 @@ Three distinctions are useful.
 
 A conservative interpretation is to attach a claim to the equivalence class of laws compatible with the interventions. If the claim is constant there, it is determined. Otherwise the mathematics suggests an experimental question: which additional action separates the alternatives? This is a relative limit on inference. It provides no evidence about hidden dimensions in nature.
 
-\textbf{Open problems.} Determine the exceptional locus in small characteristic, including multiplicities. Replace generic lines by a minimum-height rational design. Find the sharp delay under arbitrary interventions confined to one port, or an intrinsic high-order test requiring no marked port. Can one fix the local rule across all lengths and retain the exact exponential threshold? Can one remove the preprogrammed computation and obtain the boundary from a natural family of physical interactions?
+\textbf{Open problems.} Determine the exceptional locus in small characteristic, including multiplicities. Replace generic lines by a minimum-height rational design. Extend the repeated-kick result below to stronger control models. Can one retain computational hardness with no marked input and one fixed homogeneous rule? Can one remove the preprogrammed computation and obtain the boundary from a natural family of physical interactions?
 
 \textbf{Priority.} The fiber count continues Paper XXI. The internal indistinguishability argument is standard input-output reasoning \cite{sontag,network,local}. Theorem 3 invokes a known interpolation theorem and Theorem 5 uses a known complexity theorem. The specific restricted resultant of Theorem 2 and the all-time order bound with a regular symmetric computational endpoint of Theorem 4 are the main requests for independent checks. We do not assert priority.
 
 \newpage
+\section{A quadratic law that records its own coefficients}
+Fix a class of laws $L$, a common seed and a designated memory with final state $R(\ell)$ under law $\ell$. Say that a property $P$ has an internal record if a common decoder on the reachable records returns $P(\ell)$. This holds exactly when equal records imply equal values of $P$, by defining the decoder on each image point. For reconstruction of the law itself $R$ must be injective. Hence a memory with $B$ binary cells can record at most $2^B$ alternatives at one specified time. This charges neither the known architecture nor the time reference. It does not bound the capacity of a continuous noiseless cell.
+
+Here is an autonomous example over the rationals. Index a ring of $n\ge2$ sites cyclically from zero. The unknowns are the bits $b_i$ in the law itself. Use two coordinates per site:
+\[
+ z_i'=z_{i-1}^2+2z_i(z_{i+1}+b_i r_i),\qquad
+ r_i'=r_i^2+b_i z_i^2.                                      \tag{1}
+\]
+Start from $z=e_0$, $r=0$, independently of $b$.
+
+\begin{theorem}
+The $2^n$ laws (1) are regular fully symmetric integral quadratics. For $0\le t\le n$,
+\[
+ z(t)=e_{t\bmod n},\qquad r_i(t)=
+ \begin{cases}b_i&i<t,\\0&i\ge t.\end{cases}
+\]
+At the first return the memory is a complete description of the unknown law. It uses the minimum number of binary record cells for this class.
+\end{theorem}
+\begin{proof}
+The map is the gradient of $\sum_i(z_i^2 z_{i+1}+b_i r_i z_i^2+r_i^3/3)$. The mixed coefficients are even, so polarization gives an integral symmetric tensor. Modulo two every first output is $z_{i-1}^2$. Their common vanishing forces all $z_i=0$ and then all $r_i=0$, even over the algebraic closure. The resultant is odd, proving regularity in characteristic zero.
+
+At the occupied site both its next neighbor and its as yet unwritten register are zero. All feedback products vanish. The pulse advances and deposits the bit in the register. Earlier entries are fixed by squaring. Induction and the counting bound prove the claim.
+\end{proof}
+
+The decoder is the identity on the registers. A law-dependent initial program is unnecessary. The unknown coefficients appear in the writing interaction and its symmetric reverse. No separate observer must estimate a field from passive orbit data. The choice of ports, binary alphabet, origin, read time and equation template are shared. The record need not persist after this time. This example answers a restricted existence question, distinct from universal prediction, inference about arbitrary completions or explaining why the template exists \cite{laing,wolpert,trajectory}.
+
+\newpage
+\section{A hierarchy of what can be known}
+Grant a reader access to the final registers indexed by $S$. Its record is $b|_S$. A reader at $T$ can simulate every answer at $S$ exactly when $S\subseteq T$: project in one direction, and in the other change a single bit of $S\setminus T$. Thus the entire Boolean lattice of perspectives occurs in one quadratic family. Each record leaves $2^{n-|S|}$ possible laws. Adjoining another register strictly refines this partition. Equal cardinality does not imply comparable access.
+
+For a general deterministic record, the real-valued questions answerable exactly form the algebra of functions constant on its fibers. Refining a record includes the smaller algebra into the larger. For example the parity of two independent fair bits belongs to the joint algebra although neither separate record contains any evidence for its value. The joint algebra here is generated by the individual ones since products of indicator functions isolate the intersections. This describes which questions are available, beyond counting them.
+
+\subsection*{Stochastic experiments}
+Use a finite channel $K(y|\ell)$ for a record subject to noise. For a fixed parameter set, take experiments as objects and stochastic postprocessings $B$ with $K'=BK$ as arrows. Composition is matrix multiplication. Independent parallel readings conditional on the law have columns $K_1(\cdot|\ell)\otimes K_2(\cdot|\ell)$. This is the finite setting of Blackwell comparison and categorical probability \cite{black,fritz}. When settings themselves affect future states, include the settings and history in the experiment. Uncontrolled reuse of a single measurement need not produce independent copies.
+
+A zero-error question must be constant along every chain of laws with overlapping output supports. Necessity follows at each shared outcome. Conversely assign each reachable outcome the common value of the laws that can produce it. With any positive binary crossover probability below one half this criterion loses every nonconstant zero-error question, although repeated independent readings can estimate each visible bit arbitrarily well.
+
+For uniform independent law bits, reading $S$ through independent crossover noise $\eta$ gives, in bits,
+\[
+ I(b;Y)=|S|(1-h_2(\eta)),\qquad
+ H(b|Y)=(n-|S|)+|S|h_2(\eta).
+\]
+Indeed the observed string is uniform and the conditional entropy given $b$ is the sum of the noise entropies \cite{shannon}. The first term of the residual uncertainty is the cost of the chosen perspective. The second comes from the instrument. For a chain $\ell\to Y\to Z$ the general accounting identity is $I(\ell;Y)=I(\ell;Z)+I(\ell;Y|Z)$. It follows from expanding the joint information in the two orders. It concerns a distribution on laws and a specified channel. It is not a conservation law for physical energy.
+
+\newpage
+\section{One homogeneous rule and the price of a weak probe}
+Now fix every $b_i=1$. The local rule is identical for every ring size. Vary a hidden initial condition instead of the law: $r_{n-1}(0)=\theta$, other registers zero, $z(0)=\epsilon e_0$. Read only $z_0$.
+
+\begin{theorem}
+For $n\ge3$ and $D=2^n$, the return at time $n$ is $\epsilon^D$. At time $n+1$ it is
+\[
+                  z_0(n+1)=2\epsilon^{2D}+4\theta^D\epsilon^D.
+\]
+All readings of $z_0$ at all times agree below degree $D$ for all $\theta$. Thus the first distinguishing degree for $0$ versus $1$ is exactly $D$ in characteristic zero.
+\end{theorem}
+\begin{proof}
+Until time $n-1$ inclusive the only moving entry is $z_t(t)=\epsilon^{2^t}$. Each newly reached site before the last has an empty register. The last register has squared at every step before arrival. At time $n$ the only possibly nonzero moving entries are $z_0=\epsilon^D$ and $z_{n-1}=2(\theta\epsilon)^{D/2}$. Also $r_0=\epsilon^D$. Since $z_1=0$, substitution gives the formula. For all times the order at site $i$ is at least $2^i$ by induction on (1). At site zero after the first update the returning square has order at least $D$, and the other term is divisible by $z_0$. This maintains the stronger bound $D$ at zero from time one onward.
+\end{proof}
+
+The parameter here is a remote preparation. This result does not attach a hard computer to a homogeneous rule. It also shows an exact ambiguity: $\theta$ and $-\theta$ give identical full states after the first update since initially $z_{n-1}=0$.
+
+\subsection*{Exact testing cost}
+Suppose a reset gives an independent Gaussian reading of $z_0(n+1)$ with known standard deviation $\sigma>0$. For equal prior probabilities on $\theta=0,1$ the optimal error after $N$ resets is
+\[
+ \Phi(-2\sqrt N |\epsilon|^D/\sigma).
+\]
+The two normal sample means have common deviation $\sigma/\sqrt N$ and separation $4|\epsilon|^D$. The likelihood ratio crosses one at their midpoint. Thus for a target error $0<\alpha<1/2$ and a nonzero probe the minimum is
+\[
+ \left\lceil \frac{\sigma^2[\Phi^{-1}(1-\alpha)]^2}{4|\epsilon|^{2D}}\right\rceil.
+\]
+Here $\Phi$ is the standard normal distribution function. The cost grows doubly exponentially in distance for a fixed probe magnitude strictly between zero and one. It applies to this reading and noise model only.
+
+\newpage
+\section{Which information tensor should an observer use?}
+For a smooth parameter $\theta$ and a positive finite experiment $p_y(\theta)$, the Fisher form \cite{ay} and its behavior under a parameter-independent channel are
+\[
+ G_Y=\sum_y\frac{dp_y\otimes dp_y}{p_y},\qquad
+ G_Y-G_Z=\mathbb E[\mathrm{Cov}(s_Y|Z)]\succeq0,
+ \qquad s_y=d\log p_y .
+\]
+Indeed differentiating $p_z=\sum_y B(z|y)p_y$ shows that the new score is the conditional mean of the old one. Expand the square after subtracting that mean. For two merged outcomes with masses $p,q$ and directional changes $a,b$ the lost quadratic form along that direction is
+\[
+ \frac{a^2}p+\frac{b^2}q-\frac{(a+b)^2}{p+q}
+                  =\frac{(qa-pb)^2}{pq(p+q)}.
+\]
+This is a local measure. A vanishing loss of Fisher information does not in general certify statistical sufficiency \cite{pollard}.
+
+For the Gaussian reading in Theorem 7, the mean $\mu$ gives
+\[
+ G=\sigma^{-2}d\mu\otimes d\mu
+   =16 D^2 \epsilon^{2D}\theta^{2D-2}\sigma^{-2}\,d\theta\otimes d\theta .
+\]
+For related singular models see \cite{sing}. At $\theta=0$ the Fisher form vanishes. Distinct small positive alternatives are still detectable. In fact the relative entropy from the reading at $h$ to that at zero is $8\epsilon^{2D}h^{2D}/\sigma^2$ in natural units by integrating the log likelihood ratio. At fixed nonzero probe, the local separation scale is $N^{-1/(2D)}$.
+
+\subsection*{Retaining the first nonzero response}
+For a vector of means on parameter space in a smooth chart suppose all changes of orders $1,\ldots,k-1$ vanish at the base point. Then $J_k=d^k\mu/k!$ there is a symmetric covariant $k$-tensor with values in the output space. Under a change of coordinates only the first differential of the chart change survives in its transformation rule, since the terms involving lower derivatives of $\mu$ vanish. For fixed positive Gaussian covariance $\Sigma$, form
+\[
+ \mathcal G_k=J_k^*\Sigma^{-1}J_k
+      \quad\hbox{on }\mathrm{Sym}^k(T_\theta).
+\]
+On $v^{\otimes k}$ its quadratic value is twice the coefficient of $t^{2k}$ in relative entropy along $\theta+tv$. In (1) at zero, $k=D$ and this value on the unit direction is $16\epsilon^{2D}/\sigma^2$. It cannot recover the lost sign. Retain both the exact experimental equivalence and the local forms. Higher derivatives without the vanishing assumption require additional choices, and this construction does not assert a new universal statistical metric.
+
+\section{Interventions and a whole-state reading}
+Return to the computer of Theorem 4 over $\F_5$, with $D=2^n$. Two changes to the experiment are possible independently.
+
+\begin{theorem}
+The bound below degree $D$ survives repeated additive kicks of positive order to $z_1$, even when chosen adaptively from the past $x$ readings truncated below $D$. In the original single-kick experiment one can also replace the selected output by the quadratic form of the whole state. If $E_\pm$ denote those two scalar readings, their difference vanishes below degree $D$ for every time, and
+\[
+ [\epsilon^D](E_+(\tau+1)-E_-(\tau+1))=8A\quad\mathrm{in}\ \F_5.
+\]
+The nonzero test at this specified time on the prepared family remains PSPACE-complete for each fixed $n$.
+\end{theorem}
+\begin{proof}
+At each decision, identical transcripts give identical kicks, using common random coins if needed. Adding the same positive-order term keeps the order at site one at least one and leaves its difference unchanged. The induction of Theorem 4 therefore applies after each decision. A single kick is among these protocols, giving sharpness when $A=1$. Dividing by the perturbation variable before truncation, or introducing constant kicks, is outside the model.
+
+In the original experiment write the computer in split coordinates $X,Y$ with metric $2H$. After the isometry of Paper XXI the total sum of coordinate squares is
+\[
+           E=x^2+\sum_i z_i^2+4X\cdot Y .
+\]
+Each path square differs in order at least $D$ by the two bounds of Theorem 4. Both computers have $Y=0$ modulo $\epsilon^D$: the only injected term is a multiple of $z_n^2$, and the rest of the auxiliary update is linear in $Y$. This proves the all-time bound.
+
+At time $\tau$ the constant forward word occupies bank zero alone. In the update to $\tau+1$, the coefficient of degree $D$ of $Y$ is supported in bank zero. Indeed $DQ(X^{(0)})^T$ sends auxiliary entries only to that active input bank, and the extra term enters the same bank. The constant forward word moves to bank one, distinct by padding. Thus the pairing contributes zero in degree $D$. The lower path sites and $x$ still have zero boundary differences at this time. The terminal square contributes $(1+2A)^2-(1-2A)^2=8A$. The reduction and truncated simulation are those of Theorem 4.
+\end{proof}
+
+This removes the output wire. The quadratic form is invariant under isometries, not arbitrary changes of basis with the form held fixed. The kick and the seed are still specified. Over a finite field this is a quadratic form, not a positive physical energy.
+
+\newpage
+\section{What must an instrument retain?}
+Consider a finite classical state $s$, an immediate observation $Y$ with channel $K(y|s)$ and a private memory $m(s)$ chosen without seeing the realized noise. Require the pair $(m(s),Y)$ to determine $s$ on every possible outcome. This asks how costly it is to keep all future questions about the original state answerable.
+
+Join distinct states whenever their possible output sets overlap. The minimum number of private memory symbols is the chromatic number of this graph, the one-shot side-information principle of Witsenhausen \cite{wit}. Indeed adjacent vertices need different memory labels, and a proper coloring leaves at most one candidate for any observed color and outcome. If only a property is to be preserved, retain just those edges whose endpoints have different property values. The same proof applies. This is a coding cost for an unrestricted encoder with state access. A physical implementation may require further resources.
+
+\subsection*{An exact discontinuity}
+Let the state be the $n$ recorded bits in Theorem 6 and allow observations at $S$. Without noise the graph is a disjoint union of cliques of size $2^{n-|S|}$. Storing the remaining bits attains the minimum. With independent crossover noise $0<\eta<1/2$ every output is possible under every input, so the graph is complete. Even arbitrarily small positive noise forces $n$ private bits for exact preservation with a fixed-length binary memory. This also holds after any finite number of such readings.
+
+In contrast, for the uniform prior the average uncertainty from Section 9 tends continuously to $n-|S|$ as the noise vanishes. The difference is the quantifier over outcomes. A single possible confusion suffices to require distinct memory labels. An entropy average discounts rare events.
+
+\subsection*{Equal readings, unequal futures}
+An instrument reports the first bit of a pair $(a,b)$. One implementation retains $b$, another resets it to zero. They have the same immediate channel, hence the same information about every label in that reading. Given the reading and subsequent memory, only the first implementation can in general answer the parity question. One retained bit is necessary and sufficient here. The example separates the order of present observations from the order of future experiments. For an ideal reversible implementation, any missing distinctions must remain somewhere in the complete output, possibly in inaccessible degrees of freedom.
+
+\newpage
+\section{From internal experiments to physics}
+An observer can be part of the dynamics. Its available operations determine the experiments it can actually perform. In a finite classical model an instrument can be represented by entries $K(y,s'|s,a)$, giving an outcome and a new state conditional on the old state and a chosen action. Sum over intermediate states to compose consecutive instruments. Feedback selects the next action from earlier outcomes. This model explicitly permits disturbance. In quantum theory the corresponding instrument assigns a completely positive trace-nonincreasing map to each outcome, with trace-preserving sum \cite{hardy,ozawa}. A classical transcript does not specify a unique underlying instrument.
+
+\subsection*{Three physically different ways to lose a distinction}
+\textbf{Access.} The two states $(|00\rangle\pm|11\rangle)/\sqrt2$ have identical reduced density matrices $I/2$ on either side. Every measurement confined to one side gives the same outcome law. The product observable $X\otimes X$, with $X$ the bit flip, has eigenvalues $+1$ and $-1$ respectively. Two local readings in the $X$ basis suffice if their outcomes can be compared. The missing information resides in correlations. This is different from requiring a joint entangling measurement. It illustrates restricted access without resolving the quantum measurement problem.
+
+\textbf{Units.} For positive physical quantities with dimension matrix $B$, a change of units translates logarithmic coordinates by $B^T u$ up to convention. Monomials with exponent vector in $\ker B$ are invariant. Conversely equal values for a basis of these monomials imply a difference in $(\ker B)^\perp=\mathrm{im}\,B^T$. This is the linear algebra behind dimensional analysis \cite{buck}. Unit equivalence alone determines no law relating those dimensionless groups. A missing sensor can identify still more states with one another.
+
+\textbf{Erasure.} Under an invertible evolution of a complete classical state, its mutual information with a fixed external label is unchanged. If a record is then discarded, conditional mutual information measures the loss to the remaining observer. A thermal cost for resetting a physical memory requires assumptions on the device, reservoir and initial correlations \cite{reeb}. Neither a Fisher deficit nor a missing bit in a projection by itself specifies heat dissipation.
+
+\subsection*{What remains to be tested}
+Can the record certify its own wiring when that wiring is also unknown? Can one recover a law up to isomorphism without externally named sites or a supplied stopping time? Can a single fixed spatial rule give the hard whole-state coefficient of Theorem 8 without a selected perturbation? Which higher response forms are simultaneously attainable under a physical instrument budget? These questions distinguish a description contained in a state from a device that can use and validate that description.
+
+\newpage
 \section*{Verification and references}
 The companion \texttt{transverse.py} checks interpolation ranks, a small resultant, the path response with a local bypass and prescribed pulses, and the necessity of distinguishing polynomial coefficients from field values. The Lean module \texttt{ATG.Transverse} checks internal iteration, local polynomial identities, the rational zero-divisor contrast, the fourth-power obstruction and order arithmetic. The full geometric arguments, interpolation application, gate compiler, series induction and reductions are written proofs. In particular finite checks with prescribed pulses do not simulate a general quantified formula.
+
+\texttt{ATG.InternalRecord} proves the full circuit induction over the rationals, the decoder criterion, the ordering of binary views, the memory-label criterion and two algebraic identities. The script \texttt{internal\_record.py} tests all record masks for two through eight sites and polynomial returns over a large prime field. It also checks short bypass rings with and without repeated kicks, without logic gates. Theorems 7 and 8 remain written proofs. The statistical identities and operational frameworks are standard. We seek prior comparisons for the specific ring, its exact tests and the whole-state computational response.
 
 \begin{thebibliography}{12}\small
 \bibitem{xxi} Arithmetic Tensor Geometry. \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/6bd4aef15fd87032f8ba9844d8da1355799af0ba/notes/visibility/paper-xxi-accessible.pdf}{Which invariants can we compute?} Paper XXI, draft 3, Sections 9--10. Companion construction, not independent validation.
@@ -273,5 +430,20 @@ The companion \texttt{transverse.py} checks interpolation ranks, a small resulta
 \bibitem{sontag} E. D. Sontag. \href{https://arxiv.org/abs/2609.36423}{Discrete-time polynomial systems with inputs and outputs: structure, reachability, observability, and minimal realizations}.
 \bibitem{network} R. Vizuete and J. M. Hendrickx. \href{https://arxiv.org/abs/2405.07636}{Nonlinear Network Identifiability with Full Excitations}.
 \bibitem{local} M. Vanelli and J. M. Hendrickx. \href{https://arxiv.org/abs/2412.08472}{Local Identifiability of Networks with Nonlinear Node Dynamics}.
+\newpage
+\bibitem{laing} R. Laing. \href{https://www.sciencedirect.com/science/article/pii/0022519377902946}{Automaton models of reproduction by self-inspection}.
+\bibitem{wolpert} D. H. Wolpert. \href{https://arxiv.org/abs/0708.1362}{Physical limits of inference}.
+\bibitem{trajectory} S. Stanhope, J. E. Rubin and D. Swigon. \href{https://doi.org/10.1137/130937913}{Identifiability of linear and linear-in-parameters dynamical systems from a single trajectory}.
+\bibitem{black} D. Blackwell. \href{https://doi.org/10.1214/aoms/1177729032}{Equivalent comparisons of experiments}.
+\bibitem{fritz} T. Fritz, T. Gonda, P. Perrone and E. F. Rischel. \href{https://arxiv.org/abs/2010.07416}{Representable Markov categories and comparison of statistical experiments in categorical probability}.
+\bibitem{shannon} C. E. Shannon. \href{https://people.math.harvard.edu/~ctm/home/text/others/shannon/entropy/entropy.pdf}{A mathematical theory of communication}.
+\bibitem{pollard} D. Pollard. \href{https://arxiv.org/abs/1107.3797}{A note on insufficiency and the preservation of Fisher information}.
+\bibitem{ay} N. Ay, J. Jost, H. V. Lê and L. Schwachhöfer. \href{https://arxiv.org/abs/1207.6736}{Information geometry and sufficient statistics}.
+\bibitem{sing} M. Hallin and C. Ley. \href{https://arxiv.org/abs/1209.4177}{Skew-symmetric distributions and Fisher information: the double sin of the skew-normal}.
+\bibitem{hardy} L. Hardy. \href{https://arxiv.org/abs/1005.5164}{A formalism-local framework for general probabilistic theories including quantum theory}.
+\bibitem{ozawa} M. Ozawa. \href{https://arxiv.org/abs/quant-ph/0005054}{Operations, disturbance, and simultaneous measurability}.
+\bibitem{buck} E. Buckingham. \href{https://doi.org/10.1103/PhysRev.4.345}{On physically similar systems}.
+\bibitem{wit} H. S. Witsenhausen. \href{https://doi.org/10.1109/TIT.1976.1055607}{The zero-error side information problem and chromatic numbers}.
+\bibitem{reeb} D. Reeb and M. M. Wolf. \href{https://arxiv.org/abs/1306.4352}{An improved Landauer principle with finite-size corrections}.
 \end{thebibliography}
 \end{document}
