@@ -1,3 +1,4 @@
+import ATG.Adaptive
 import ATG.MemoryPapers
 import ATG.Memory
 import ATG.Essential

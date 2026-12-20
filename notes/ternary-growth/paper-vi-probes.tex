@@ -13,7 +13,7 @@
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \begin{document}
-{\small PAPER VI / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+{\small PAPER VI / REVIEW DRAFT 2 \hfill ARITHMETIC TENSOR GEOMETRY}
 
 \vspace{5mm}
 {\LARGE\bfseries Sharp dyadic probes for binary biquadratic forms\par}
@@ -29,7 +29,11 @@ three. The latter lower bound uses a pair of forms separated on just one
 projective residue cell. We count $19\,683$ profiles at cap two. A rank
 calculation gives $2\,886\,742$ at cap three, checked separately by
 enumerating all $8^9$ coefficient arrays. Thus 36 fixed questions can
-yield a record requiring only 22 bits.
+yield a record requiring only 22 bits. For adaptive queries we prove a
+sharp worst-case bound of $8H-7$ for every cap $H\ge2$. A common
+subgroup adversary and a family with four arrays per profile give the
+lower bound. At cap three the minimum drops from 36 to 17. Fixed lists
+require at least $36\cdot 2^{H-3}$ calls at every cap $H\ge3$.
 
 \section{Which information is being reconstructed?}
 Write $m(x,t)=(x^2,t^2,xt)^{\top}$ and
@@ -179,6 +183,216 @@ Thus $\sum n_r=19\,683$ and $\sum 2^r n_r=2\,886\,742$.
 Taking ceilings of binary logarithms gives the storage bounds.
 \end{proof}
 
+\section{Adaptive queries at every precision}
+
+A deterministic strategy can choose each input pair from earlier answers.
+Its cost is the maximum number of calls before the whole profile is
+determined. Computation between calls is free. Write $D(H)$ for the
+minimum such cost. Only queries of the original form are available.
+
+\begin{theorem}\label{adaptive}
+For binary biquadratic forms,
+\[
+ D(1)=9,\qquad D(H)=9+8(H-2)=8H-7\quad(H\ge2).
+\]
+In particular 17 adaptive questions suffice at cap three and 16 cannot
+suffice. The number 17 measures calls, not bits in the resulting record.
+\end{theorem}
+
+\subsection*{A rule for counting questions}
+Work in the nine independent sample coordinates $V$ from Section 1 over
+$R=\Z/2^H\Z$. Every query is a linear functional $l$ of these coordinates.
+An answer $j<H$ means $l(V)\equiv 2^j\bmod 2^{j+1}$, while $H$ means
+$l(V)=0$ in $R$. Thus a nonempty set of solutions in a translate of a
+subgroup is again a translate of a subgroup.
+
+\begin{lemma}\label{half}
+On a finite translate $a+K$ a query is constant in cost, or its largest
+answer class has exactly half the points. In the latter case one can
+choose that half by a rule depending only on $K$ and $l$.
+\end{lemma}
+\begin{proof}
+Write $l(K)=2^dR$ with $0\le d\le H$. The image is a coset of this
+ideal, with equal fibre sizes. If $l(a)$ lies outside the ideal then all
+values have the same valuation below $d$. If $d=H$ the image is a
+singleton. Otherwise, when $l(a)$ lies in the ideal, the image is the
+whole ideal. Exactly half its elements have cost $d$ and the rest have
+higher cost. Answering $d$ imposes a congruence whose homogeneous part
+is $l(w)\equiv0\bmod 2^{d+1}$ on $K$.
+\end{proof}
+
+\subsection*{Upper bound}
+Ask for the nine sample costs. At cap one these give nine independent
+bits by interpolation, proving both bounds there. At larger caps remove
+the common content $t$ given by their minimum. If $t=H$ stop. Otherwise
+divide all sample values by $2^t$ and work at cap $h=H-t$. The sample
+costs at this cap are already known. Answers for the divided form are
+obtained by subtracting $t$ from the original answers. If $h=1$ stop.
+
+Normalize one odd sample to one by common odd scaling, which preserves
+the profile. Suppose there are $k$ odd samples. Each of the other $k-1$
+has $2^{h-1}$ choices. Each even sample has at most $2^{h-2}$ choices,
+since its cost fixes its residue modulo four. These constraints define
+one translate. Moreover the high bit of every nonpivot odd sample is
+invisible. Indeed at a primitive pair the evaluation row modulo two
+selects just one sample. If it selects an odd one, the answer stays odd.
+Otherwise the coefficients on all odd samples are even. Nonprimitive
+inputs follow by extracting content.
+
+While two profiles remain, ask any separating question, available on
+the finite grid of Theorem~\ref{main}. Lemma~\ref{half} at cap $h$
+at least halves the number of candidates each time, and every nonempty
+leaf still contains all $2^{k-1}$ invisible variations. Thus the maximum
+number of further calls is
+\[
+ (k-1)(h-1)+(9-k)(h-2)-(k-1)=8(h-2).
+\]
+A single pass through the grid suffices, skipping questions already
+forced. Once forced, an answer stays forced.
+
+\subsection*{A family with very small fibres}
+Index the parity samples $(1,0),(0,1),(1,1)$ by $0,1,2$.
+Mark three odd positions in the array, with the other six even. Use
+all permutations of rows and columns and transposes of
+\[
+ \begin{pmatrix} A&B&0\\0&0&C\\0&0&0\end{pmatrix}.
+\]
+Here $A,B,C$ denote odd entries and a zero only specifies even parity.
+Fix any one marked position to the exact value one. Each such family
+is a translate of cardinality $2^{8(H-1)}$.
+
+\begin{lemma}\label{fibres}
+For $H\ge2$, each profile represented in this family occurs exactly
+four times within it.
+\end{lemma}
+\begin{proof}
+At a primitive parity point choose the local coordinate by keeping a
+unit coordinate equal to one and varying the other. The vector $d$ of
+cardinal polynomials has derivative $(1,1,1)$ modulo two in this
+coordinate at each of the three points, by direct differentiation.
+Thus at an even cell the two partial derivatives of the form modulo two
+are the parities of the column and row sums. This description respects
+all the permutations and the transpose above.
+
+Each of the six even cells has at least one odd derivative. In fact the
+row sums modulo two are $(0,1,0)$ and the column sums are $(1,1,1)$.
+Consequently each cell has two roots modulo four in local coordinates
+above its parity point. Adding twice a binary direction changes the value
+modulo four by twice the derivative in that direction. The two roots
+therefore differ by twice the unique nonzero tangent direction modulo
+four. Each lifts to a root modulo $2^H$. At level $j\ge2$ add $2^j$
+in an odd derivative direction if necessary to clear the next bit.
+This preserves the earlier residues and the odd derivative.
+
+For one form in the family choose one such lifted root in each even
+cell and a second root from the other branch in cells $(0,2)$ and
+$(1,0)$. Every form with the same profile must vanish there too. Form
+the eight evaluation rows in sample coordinates and delete the fixed
+pivot column. In the two remaining odd columns all entries are even.
+Divide those columns by two over the integers. We claim that the
+resulting square matrix has odd determinant.
+
+Indeed the first six rows on the even columns reduce to the identity.
+Subtract from each extra row its partner in the same parity cell.
+The even columns of these differences vanish modulo two. On the divided
+odd columns the differences are the tangent derivatives of the cardinal
+products modulo two, since the two roots differ by twice that direction
+modulo four. Before deleting the pivot, the two rows on $(A,B,C)$ are
+\[
+ (1,1,0),\qquad (1,0,1).
+\]
+At $(0,2)$ the tangent moves along the row, meeting $A,B$. At $(1,0)$
+it moves in both slots, meeting $A,C$. Removing any one column leaves
+an invertible binary pair. This proves the claim.
+
+Apply the divided matrix to the difference of two sample arrays, with
+the two nonpivot odd differences doubled. The product vanishes modulo
+$2^H$. Invertibility forces equality of the six even entries and equality
+modulo $2^{H-1}$ of both remaining odd entries. Their two top bits are
+independently invisible by the upper-bound argument, giving exactly four
+arrays.
+\end{proof}
+
+\subsection*{Lower bound}
+Nonprimitive queries may be replaced by primitive ones at the same or
+lower cost by adding the known valuation of the extracted factors and
+capping. A zero input needs no call. We can therefore assume primitive
+queries throughout.
+
+Answer zero (odd) on the first two distinct parity cells visited, including
+any repetitions there. A correct strategy must eventually visit a second
+cell since sample parities are independent. Any two distinct cells admit
+at least two different completions to the displayed pattern. For two
+in a row put the third in the unused column in either other row.
+Transpose for a column. For two in distinct rows and columns add a
+mark in the unused column in either occupied row.
+
+Keep two such families, fixing the first visited sample to one in both.
+The two initial answers leave both families intact.
+The families have distinct profiles across them because their parity
+patterns differ. They are translates of the \emph{same} subgroup, even
+though their odd positions differ. This is why we kept the two invisible
+bits in the array count.
+
+Whenever the next cost varies in both surviving translates, choose the
+minimum possible cost $d$ from Lemma~\ref{half}. It is the same in both,
+halves each, and leaves a common translation subgroup by the last
+sentence of the lemma. The strategy cannot finish while both families
+survive. Thus some question must be constant on at least one family
+at its current size. Choose that answer and keep that family alone.
+This spends a third question without shrinking the chosen family.
+Thereafter always keep at least half by the lemma.
+
+The final leaf has at most four arrays from the chosen family by
+Lemma~\ref{fibres}. Starting at $2^{8(H-1)}$ requires at least
+$8(H-1)-2$ shrinking calls along this history in addition to the three
+free of shrinkage. Their sum is $8H-7$, proving Theorem~\ref{adaptive}.
+
+\subsection*{Example and limits}
+For $H=3$ the companion strategy uses all 17 calls on sample values
+\[
+ \begin{pmatrix}1&3&2\\2&2&1\\6&2&6\end{pmatrix}.
+\]
+It asks nine sample questions and then eight questions with answer two.
+On an all-odd sample array it stops after nine. The adversary proof,
+rather than this example for one strategy, supplies the universal lower
+bound. Neither bound prices the computation needed to find the next
+question. A grid scan can be exponential in precision even though the
+number of calls is linear. An efficient search for separating inputs is
+the next algorithmic question.
+
+\section{An exponential separation}
+\begin{theorem}
+If $F(H)$ denotes the minimum size of a fixed separating list, then
+\[
+ 36\cdot2^{H-3}\le F(H)\le 9\cdot4^{H-2}\qquad(H\ge3).
+\]
+\end{theorem}
+\begin{proof}
+Reuse the isolating $Q$ of Section 2 and compare it with
+$Q+2^{H-2}x^2yz$. For even $x$ or both $y,z$ even the perturbation
+vanishes modulo $2^H$. For odd $x,z$ both outputs are odd. Thus separation
+requires $x,y$ odd and $z=2\bmod4$. Here the perturbation has valuation
+$H-1$, so the costs differ precisely if $2^{H-1}$ divides $Q$.
+This forces $t=0\bmod4$ as before.
+
+In this cell put $u=t/x$, $v=z/y$ modulo $L=2^{H-1}$. The condition is
+\[
+ f_v(u)=u(1+v)+(1+u+u^2)v^2=0\bmod L .
+\]
+For each $v=2\bmod4$ there is exactly one such $u$ modulo $L$.
+Indeed $f_v(u)-f_v(w)$ equals $(u-w)$ times the odd factor
+$1+v+(1+u+w)v^2$, so $f_v$ is a permutation. Its root is zero
+modulo four.
+
+Precompose both forms by $t\mapsto t+4jx$ for $0\le j<L/4$.
+For a fixed $v$ the separating sets pick out different slopes $u$,
+one per shift. The $L/4$ sets are nonempty, pairwise disjoint and
+remain inside the original cell. Transport the entire collection to
+each of the 36 cells by the unimodular maps of Section 2. A fixed
+list must meet every set. The upper bound is Theorem~\ref{main}.
+\end{proof}
+
 \section{Reproduction and scope}
 From \texttt{companions/visual-proofs} in the accompanying repository,
 run \texttt{python memory.py} for binary elimination and
@@ -202,11 +416,17 @@ histogram arithmetic in \texttt{ATG.Memory} and
 \texttt{ATG.MemoryPapers}. The reductions, transport argument and
 histogram generation remain outside Lean.
 
-At cap three a decision tree has depth at least 11 by counting four-way
-answers. The isolated pairs need not follow the same path, so the fixed
-lower bound of 36 leaves an adaptive question open. A second question is
-whether a single residue cell can still be isolated at higher precision
-with bidegree held fixed.
+Run \texttt{python adaptive.py} to exercise the subgroup strategy at
+caps two through six. It checks the computed representative against the
+original profile on the full grid and replays the longest example at each
+cap. The companion \texttt{ATG.Adaptive} checks selected arithmetic
+steps of the coset argument, quadratic root lift, tangent test and
+depth calculation. The script \texttt{replay-adaptive.mjs} uses the
+Tensor Space evaluator to verify the 17 calls and count all 65,536
+normalized arrays for the displayed mask with pivot $A$. It finds
+16,384 profiles with four representatives each.
+The adaptive decision-tree theorem is a written proof. The minimum
+fixed grid size above cap three remains open here.
 
 \begin{thebibliography}{9}
 \bibitem{jp} K. Johnson and D. Patterson,

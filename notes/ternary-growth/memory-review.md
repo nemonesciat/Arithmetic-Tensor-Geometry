@@ -1,6 +1,6 @@
 # Papers V and VI · Review notes
 
-These are AI-assisted first drafts for scrutiny. A targeted literature search found the following overlaps. It cannot establish priority. Equivalent statements under other terminology, especially over finite chain rings, remain possible.
+These are AI-assisted review drafts for scrutiny. A targeted literature search found the following overlaps. It cannot establish priority. Equivalent statements under other terminology, especially over finite chain rings, remain possible.
 
 ## [V · Pure tensor probes and the cost of a reference](paper-v-memory.pdf)
 
@@ -22,6 +22,23 @@ Add-Type -Path ./DirectProfiles.cs
 ```
 
 All three gave 2,886,742. Python computes ranks and JavaScript enumerates perturbations. C# evaluates all 134,217,728 arrays directly. All use the same 36-point grid. Check the sufficiency proof separately, especially the lift of an odd multiple of a representative and the treatment of even inputs. The lower bound applies to fixed queries.
+
+## Paper VI draft 2 · Adaptive observation
+
+The new claim is an exact deterministic worst-case query count for unrestricted integer binary biquadratic coefficients. A targeted search for adaptive valuation queries and polynomial interpolation did not identify a matching theorem. Priority remains unverified. Please check the four-element fibres, the preserved common subgroup and the third constant query separately. Fixed-list isolation at each higher precision is a separate lower bound.
+
+From the visual proofs directory run
+
+```text
+python adaptive.py
+node replay-adaptive.mjs PATH_TO_TENSOR_SPACE
+```
+
+[adaptive.py](../../companions/visual-proofs/adaptive.py) represents the candidate set by a base vector and subgroup generators. A least-valuation generator solves each new congruence. Subtract its multiples from the remaining generators and retain its period multiple to generate the new kernel. The script checks full grids through cap six for the listed examples and the shifted sets through cap nine. Use `--export` to regenerate [the fixture](../../companions/visual-proofs/adaptive-17.json).
+
+[replay-adaptive.mjs](../../companions/visual-proofs/replay-adaptive.mjs) uses Node 24 with [Tensor Space](https://github.com/nemonesciat/Tensor-Space/tree/2f4a4eb). It replayed the 17 questions and enumerated all 65,536 arrays with one specified parity pattern and pivot, obtaining 16,384 profiles of multiplicity four. This checks a finite instance. Neither program searches all decision trees.
+
+[Adaptive.lean](../../lean/ATG/Adaptive.lean) checks the constant-cost divisibility tests, toggle, quadratic root choice, tangent parity and final arithmetic. The determinant, cardinalities and adversarial decision-tree argument are written proofs.
 
 ## Lean scope
 
