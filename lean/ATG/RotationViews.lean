@@ -33,4 +33,37 @@ theorem traceCubic (x : ℝ) (h : x^3 - 3*x = -1) :
 #print axioms periods
 #print axioms cayley
 #print axioms traceCubic
+/-- A fixed trace is divided between the weakest direction and excess. -/
+theorem budget {ι : Type*} [Fintype ι] (e : ι → ℝ) (c l : ℝ)
+    (h : ∑ i, e i = (Fintype.card ι : ℝ)*c) :
+    ∑ i, (e i - l) = (Fintype.card ι : ℝ)*(c-l) := by
+  rw [Finset.sum_sub_distrib, h]
+  simp [mul_sub]
+
+/-- Flatten the three Frobenius-orthogonal components. -/
+theorem defect {ι : Type*} [Fintype ι] (x y z : ι → ℝ)
+    (a : ∑ i, x i * y i = 0) (b : ∑ i, x i * z i = 0)
+    (c : ∑ i, y i * z i = 0) :
+    ∑ i, (x i + y i + z i)^2 = (∑ i, (x i)^2) + (∑ i, (y i)^2) + ∑ i, (z i)^2 := by
+  have h (i : ι) : (x i + y i + z i)^2 = (x i)^2 + (y i)^2 + (z i)^2 +
+      2*(x i*y i + x i*z i + y i*z i) := by ring
+  simp_rw [h]
+  rw [Finset.sum_add_distrib, ← Finset.mul_sum]
+  simp only [Finset.sum_add_distrib, a, b, c]
+  ring
+
+theorem periodCost (d r s N : ℕ) (hr : d ≤ r) (hs : d ≤ s)
+    (hne : r ≠ s) (h : r*s ≤ N) : d*(d+1) ≤ N := by
+  rcases lt_or_gt_of_ne hne with hlt | hgt
+  · exact le_trans (Nat.mul_le_mul hr (by omega : d+1 ≤ s)) h
+  · rw [Nat.mul_comm d]
+    exact le_trans (Nat.mul_le_mul (by omega : d+1 ≤ r) hs) h
+
+theorem pairRemainder (x y : ℝ) (hx : x ≤ 0.495) (hy : y ≤ 0.495) :
+    0 < 1 - (x+y) := by linarith
+
+#print axioms budget
+#print axioms defect
+#print axioms periodCost
+#print axioms pairRemainder
 end ATG.RotationViews

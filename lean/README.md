@@ -1,6 +1,6 @@
 # Lean proofs for Arithmetic Tensor Geometry
 
-[Rotation views](ATG/RotationViews.lean) checks the scalar Pythagorean split, diagonal recovery step, period implication and polynomial identities in XX. The classification and approximation theorem remain on paper.
+[Rotation views](ATG/RotationViews.lean) checks the scalar Pythagorean split, diagonal recovery step, period implication, finite orthogonal sums, budget identity, period cost and supporting scalar inequalities in XX. The classification and approximation theorem remain on paper.
 
 [Frame costs](ATG/FrameCost.lean) checks the adjugate bound, convergent pairing, balanced slack, cancellation, Jacobian and critical image algebra in XIX. General theorems remain on paper.
 

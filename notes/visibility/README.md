@@ -4,7 +4,9 @@
 
 [Review draft](paper-xx-observation.pdf) · [Source](paper-xx-observation.tex) · [Wiki](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Paper-XX-The-geometry-of-observation)
 
-Five projected probes reconstruct a general three-by-three matrix. Isotropic sampling needs nine. Two fixed rational rotations generate isotropic schedules exactly at positive multiples of twelve. Run `python observation.py` for exact designs, frequency checks and calibrated bounds. The priority claim is under review.
+[One short lemma for independent review](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Review-a-claim-from-Paper-XX) · [Conservation of sensitivity](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Conservation-of-observational-sensitivity)
+
+Draft 2 adds a sensitivity decomposition, an explicit five-view exclusion and a coprime period constraint in odd dimensions. Five projected probes reconstruct a general three-by-three matrix. Isotropic sampling needs nine. Two fixed rational rotations generate isotropic schedules exactly at positive multiples of twelve. Run `python observation.py` for exact designs, frequency checks and calibrated bounds. The priority claim is under review.
 
 ## Paper XIX · What does a change of basis cost?
 

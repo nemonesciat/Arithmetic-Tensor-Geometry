@@ -13,7 +13,7 @@
 \newcommand{\tr}{\mathrm{tr}}
 \begin{document}
 \markright{\small ARITHMETIC TENSOR GEOMETRY\quad / \quad XX\qquad The geometry of observation}
-{\small PAPER XX / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+{\small PAPER XX / REVIEW DRAFT 2 \hfill ARITHMETIC TENSOR GEOMETRY}
 
 \vspace{4mm}
 {\LARGE\bfseries The geometry of observation\par}
@@ -39,7 +39,7 @@ Isotropy, two fixed real rotations & 9\\
 Isotropy, two fixed rational rotations & 12\\ \hline
 \end{tabular}
 \end{center}
-The first two rows explain the measurement model. The last two concern how the schedule is produced. The central result is Theorem 4. Its proof reduces a constraint on projected images to nine distinct frequencies. The final section quantifies what is lost if exact equality is relaxed.
+The first two rows explain the measurement model. The last two concern how the schedule is produced. The central result is Theorem 4. Its proof reduces a constraint on projected images to nine distinct frequencies. Sections 7--9 separate three sources of unequal sensitivity, bound the five-view gap and extend the arithmetic obstruction to odd dimensions.
 
 \newpage
 \section{Which differences are invisible?}
@@ -171,18 +171,124 @@ For any $\delta>0$ Roth's theorem \cite{roth} gives a lower bound $c_\delta H^{-
 At fixed length nine the rational supremum of the minimum eigenvalue is therefore two and it is unattained. The exponent concerns squared sensitivity and gives no effective uniform constant.
 
 \newpage
+\newpage
+\section{What is conserved in observation?}
+Fix the Euclidean metrics, unit probes, unit normals and equal weights. Put $D=mn$, $c=N(m-1)/D$. A reparametrization that rescales the instrument for free would change the question. Write $X_i=P_{p_i}-I_n/n$, $Y_i=P_{f_i}-I_m/m$ and
+\[
+ X=\sum_i X_i,\qquad Y=\sum_i Y_i,\qquad C=\sum_i X_i\otimes Y_i .
+\]
+All matrix norms below are Frobenius norms unless specified.
+
+\begin{theorem}
+If $\mu_j$ are the eigenvalues of $G$ and $\lambda$ their minimum, then
+\[
+ D\lambda+\sum_j(\mu_j-\lambda)=N(m-1),
+\]
+\[
+ \boxed{\quad\sum_j(\mu_j-c)^2=
+ \frac{(m-1)^2}{m}\|X\|^2+\frac1n\|Y\|^2+\|C\|^2.\quad}
+\]
+For $N\le D$ this second quantity is at least $N(1-N/D)$. For $m>2$ equality in this lower bound requires and suffices that $X=0$ and the missing product vectors be pairwise orthogonal.
+\end{theorem}
+\begin{proof}
+The first identity is the trace. For the second expand
+\[
+ G-cI=\tfrac{m-1}{m}X\otimes I_m-I_n\otimes Y/n-C .
+\]
+Each pair is orthogonal because a traceless factor meets an identity. For the lower bound, expanding $B$ in the same way gives
+\[
+ \|G-cI\|^2=\|B-(N/D)I\|^2+(m-2)\|X\|^2 .
+\]
+Now $\tr B^2$ equals $N$ plus the sum of squared inner products over ordered distinct pairs of missing vectors. Subtract $N^2/D$ to finish.
+\end{proof}
+
+The first identity allocates a fixed total sensitivity. The second separates the cost of unequal coverage into input, normal and pairing terms. Once the marginal lists are fixed, only the pairing term can change. At balanced marginals it vanishes exactly at isotropy. For instance use each coordinate three times on each side in dimension three. All nine pairings once give $G=2I$. Matching each coordinate to itself three times gives three zero eigenvalues and six threes. Both traces are 18. All 18 units of squared deviation in the second experiment come from pairing.
+
+This is an application of frame potential \cite{potential} and orthogonal tensor expansion (compare \cite{bloch}). It measures sensitivity. A bit budget would additionally require quantization or a probabilistic model. A fixed adaptive transcript has the same identities for its chosen list.
+
+\newpage
+\section{An explicit exclusion at five views}
+The compactness argument in Section 4 gives no numerical separation. We give a conservative one. All terminating decimals here are exact.
+
+\begin{theorem}
+For five views in dimension three,
+\[
+ 1/2\le \lambda_5^* < 2/3-1/8000.
+\]
+\end{theorem}
+\begin{proof}
+The lower bound is the planar construction in Section 4. Suppose $G\ge l I$ with $l=2/3-1/8000$. As in Theorem 2 write $T=S-lI$, $t=5/3-l$, and $H=F^T(T^{-1}\otimes I)F\le I_5$. Put $x_j=s_j-5/3$. Expanding $1/(t+x_j)$ to first order with exact remainder and using $\sum x_j=0$ gives
+\[
+ 5\ge\tr H=5/t+\frac{l}{t^2}\sum_j\frac{x_j^2}{t+x_j}.
+\]
+Thus $\tr(I-H)<.000625$ and $x_j^2\le (5t(t-1)/l)(t+x_j)$. The coefficient is below $.00094$. Since $.032^2>.00094(t+.032)$ and $u^2/(t+u)$ increases for $u>0$, every $|x_j|<.032$. In operator norm,
+\[
+ \|T^{-1}-I\|_{\rm op}<.034,\qquad
+ \|S^{-1}-.6I\|_{\rm op}<.012
+\]
+by taking reciprocals at the endpoints.
+
+Join $i,j$ by an edge if $|f_i^Tf_j|\ge1/3$. On an edge $|p_i^Tp_j|<.104$, since $|H_{ij}|<.000625$ and dividing by the normal inner product before replacing $T^{-1}$ by $I$ costs at most $3(.000625)+.034<.036$. Complete the rows of $S^{-1/2}[p_i]$ to an orthogonal matrix. The remaining two rows have columns $w_i$ with
+\[
+ \sum_i w_iw_i^T=I_2,\quad .388<\|w_i\|^2<.412,\quad
+ |w_i^Tw_j|<.6(.104)+.012<.075\quad\text{on edges}.
+\]
+A triangle would have a strictly diagonally dominant three-by-three Gram matrix in dimension two. On each edge the two-column Gram matrix has largest eigenvalue below $.487$ by row sums. Two disjoint edges would therefore contribute less than $.974 I_2$ in total, leaving a positive definite matrix for the single remaining column. This is impossible.
+
+As in Section 4, deleting at most one vertex removes all edges. The four remaining normals have absolute pairwise inner products below $1/3$, forcing their Gram matrix to be strictly diagonally dominant in dimension three. This last contradiction proves the bound.
+\end{proof}
+
+\newpage
+\section{Coprime periods in odd dimensions}
+Let $n,m$ be odd and at least three. Allow real unit seeds and fixed rational orthogonal matrices of sizes $n,m$. Negate either matrix if needed to give determinant one. Denote the resulting orders by $r,s$.
+
+\begin{theorem}
+An isotropic consecutive schedule of length $N$ forces coprime divisors $a,b$ of $N$ with $a\ge n$, $b\ge m$ and $ab\mid N$. Thus $N=nm$ is possible exactly when $\gcd(n,m)=1$. In square odd dimension $d$ one needs at least $d(d+1)$ views. This is sharp for $d=5$ and every $d=2^k-1\ge3$.
+\end{theorem}
+\begin{proof}
+Each marginal orbit is tight, so spans. A cyclic orthogonal operator on that span has simple complex spectrum, since the seed projects to just one line per eigenspace. Each spectrum contains 1 by odd dimension and determinant one. Orthogonality of each other frequency row to the constant row forces its eigenvalue to be an $N$th root of unity. Each seed coefficient has modulus the inverse square root of its dimension. As in Theorem 4, all products of eigenvalues must be distinct, and this suffices with these seed moduli.
+
+Write $A,B'$ for the two spectra. Their quotient sets $A/A,B'/B'$ intersect only at 1. Rationality includes the entire primitive orbit of each eigenvalue by cyclotomic irreducibility. If an odd prime $p$ divides $r$, some eigenvalue has order $h$ divisible by $p$. Among the primitive $h$th roots two have quotient $e^{2\pi i/p}$: choose exponents $u,u+h/p$ both coprime to $h$ by avoiding at most two residues at $p$ and zero at the other primes. The same argument for $s$ excludes any common odd prime.
+
+If $4\mid r$, a primitive root of order divisible by four occurs together with its negative. Thus $-1\in A/A$. Similarly for $s$. Consequently $\gcd(r,s)\le2$. If coprime take $a=r,b=s$. Otherwise one spectrum lacks an antipodal pair, say $A$. Then $r$ is twice an odd number and squaring is injective on $A$, so $n\le r/2$. Take $a=r/2,b=s$. These are coprime and their product is the joint period, dividing $N$.
+
+At $N=nm$ the capacities must equal the dimensions. Conversely coprime coordinate cycles visit every coordinate pair. In square dimension coprime capacities are distinct, hence their product is at least $d(d+1)$.
+\textit{Constructions completing sharpness follow on the next page.}\end{proof}
+
+\newpage
+\subsection*{Sharp examples and a test for readers}
+Use the coordinate cycle of length $d$ in the first factor. In the second we seek a rational orthogonal matrix with $d$ distinct eigenvalues among the $(d+1)$st roots. A real unit seed with equal spectral moduli exists by choosing conjugate coefficients in conjugate eigenvectors. Coprimality makes every product distinct. The spectral criterion above then proves isotropy at $d(d+1)$.
+
+For $d=2^k-1$ take the direct sum of signed cycles of lengths $1,2,4,\ldots,2^{k-1}$, each with one negative wrap. A block of size $j$ has characteristic polynomial $z^j+1$. Their product is $(z^{2^k}-1)/(z-1)$. Negating the whole matrix if necessary preserves distinctness and the even period. A seed with first entry $\sqrt{j/d}$ in each block and zeros elsewhere has the required moduli by the Fourier basis of each signed cycle.
+
+For $d=5$ cycle the first three coordinates. On the plane spanned by $u=(1,1,1,0,0)/\sqrt3$ and $e_4$ apply a further rotation through $\pi/3$, fixing its orthogonal complement. This commutes with the cycle. Its entries are rational since $uu^T$ and $(\sin(\pi/3))u$ are rational. The eigenvalues of the composition are $1,e^{\pm 2\pi i/3},e^{\pm\pi i/3}$. Thus thirty views suffice.
+
+\textbf{A check independent of rotations.} Take two finite sets of roots of unity, each containing 1 and closed under all Galois conjugations. Suppose multiplication is injective on their Cartesian product. Must their cardinalities fit inside coprime factors of their joint period? The proof of Theorem 8 uses only these hypotheses after the first paragraph. This is the precise statement for which we most want a prior reference. It concerns partial products, including those that do not fill the ambient group. Compare cyclic tiling methods in \cite{tilings}.
+
+\textbf{Boundary of the result.} The capacities are necessary. Specifying larger integers alone does not construct rational matrices of the required dimensions. Even dimensions may lack the constant frequency. For unequal odd sizes the first open design question is whether the smallest coprime product above the two dimension thresholds can always be realized. The proof permits real seeds, including in the sharp examples.
+
+\textbf{Relation to conservation.} A fixed budget determines total sensitivity, while the arithmetic of the generators constrains the pairing term. For balanced marginal orbits a repeated product frequency makes this explicit. If $h_\omega$ is the multiplicity of product frequency $\omega$ among the $D$ pairs, then
+\[
+ \|C\|^2=(N/D)^2\sum_\omega h_\omega(h_\omega-1).
+\]
+Indeed $C=B-(N/D)I$ in this case. Each pair of distinct spectral rows contributes zero for different frequencies and squared inner product $(N/D)^2$ for equal ones. Thus the entire deviation is counted by ordered frequency collisions.
+
+\newpage
 \section*{Prior work and the scope of the claim}
 The sum of squared projected lengths and the role of isotropy belong to fusion frame theory \cite{fusion}. The operator here has special factors. The measured plane lies over a single input line. Taking the complementary line inside that fiber converts isotropy to a rank-one product frame condition. The counting, trace and adversarial arguments are included to make the comparison reproducible.
 
 Dynamical sampling studies measurements generated through iterates of an operator \cite{dynamic}. In this experiment the missing lines evolve under $U\otimes V$. Their Fourier description is a special case of cyclic harmonic frame theory \cite{harmonic}. In particular the consecutive nine frequencies are a familiar Fourier construction. Rational tight frames and cyclotomic fields already occur together in \cite{rational}. A rational Gram matrix alone does not require the generating operator to split into two rational spatial rotations. At length nine the missing vectors have identity Gram matrix over every field supporting the construction.
 
-The candidate contribution is the joint restriction in Theorem 4 and the quantitative specialization in Theorem 5. We found no matching classification under the combined assumptions of projected matrix observations, equal consecutive sampling and independently rational three-dimensional rotation factors. The argument is short enough that equivalent results may appear under other terminology. We request a priority check in particular for cyclic product frames and rational orthogonal representations. The approximation exponent uses Roth directly.
+We propose Theorems 4, 5, 7 and 8 for review. Theorem 6 specializes standard orthogonality. We found no matching classification under the combined assumptions of projected matrix observations, equal consecutive sampling and independently rational three-dimensional rotation factors. The argument is short enough that equivalent results may appear under other terminology. We request a priority check in particular for cyclic product frames and rational orthogonal representations. The approximation exponent uses Roth directly.
 
-\textbf{Limits and next tests.} Determine the optimum at five views in $[1/2,2/3)$. Does allowing both rational axes to vary improve the approximation exponent under a common matrix-entry height? In larger dimensions, the character sets of the two rotations must have unique pairwise sums for a tight product orbit with simple spectrum. Which such decompositions admit orthogonal realizations over a specified field? Finally, a Jacobi residual occupies a constrained family. Its difference set must be computed before transferring the five-view lower bound.
+\textbf{Limits and next tests.} Determine the optimum at five views in $[1/2,2/3-1/8000)$. Does allowing both rational axes to vary improve the approximation exponent under a common matrix-entry height? In larger dimensions, the character sets of the two rotations must have unique pairwise sums for a tight product orbit with simple spectrum. Which such decompositions admit orthogonal realizations over a specified field? Finally, a Jacobi residual occupies a constrained family. Its difference set must be computed before transferring the five-view lower bound.
 
-\textbf{Verification.} The companion \texttt{observation.py} checks exact examples and finite frequency counts. \texttt{ATG.RotationViews} checks selected scalar identities and the period implication. Neither verifies the full theorems.
+\textbf{Verification.} The companion \texttt{observation.py} checks exact examples and finite frequency counts. \texttt{ATG.RotationViews} checks the period implication, finite orthogonal sums and supporting algebra. Neither verifies the full theorems.
 
-\begin{thebibliography}{6}\small
+\begin{thebibliography}{9}\small
+\bibitem{potential} J. Benedetto and M. Fickus. \href{https://doi.org/10.1023/A:1021323312367}{Finite Normalized Tight Frames}.
+\bibitem{bloch} P. Appel, M. Huber and C. Kl\"ockl. \href{https://arxiv.org/abs/1710.02473}{Monogamy of correlations and entropy inequalities in the Bloch picture}.
+\bibitem{tilings} I. \L aba and I. Londner. \href{https://arxiv.org/abs/2106.14042}{Combinatorial and harmonic-analytic methods for integer tilings}.
 \bibitem{fusion} G. Kutyniok, A. Pezeshki, R. Calderbank and T. Liu. \href{https://arxiv.org/abs/0709.2340}{Robust dimension reduction, fusion frames, and Grassmannian packings}.
 \bibitem{adaptive} D. Krieg, E. Novak and M. Ullrich. \href{https://arxiv.org/abs/2406.07108}{On the power of adaption and randomization}.
 \bibitem{dynamic} A. Aldroubi, C. Cabrelli, U. Molter and S. Tang. \href{https://arxiv.org/abs/1409.8333}{Dynamical sampling}.
