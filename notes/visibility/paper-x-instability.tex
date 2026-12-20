@@ -14,16 +14,16 @@
 \newtheorem{prop}[theorem]{Proposition}
 \begin{document}
 \markright{\small ARITHMETIC TENSOR GEOMETRY\quad / \quad X\qquad Stability and visibility}
-{\small PAPER X / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+{\small PAPER X / REVIEW DRAFT 2 \hfill ARITHMETIC TENSOR GEOMETRY}
 
 \vspace{4mm}
-{\LARGE\bfseries Arithmetic instability under a fixed cyclic mask\par}
+{\LARGE\bfseries Open and exceptional regions of arithmetic growth\par}
 \medskip
 {\small AI-assisted draft prepared with OpenAI Codex. Independent review pending.
 Selected identities checked in Lean. No priority claim.}
 
 \textbf{Abstract.}
-We vary the initial linear forms of a single integral quadratic rule. After each square in a cyclic group ring we discard the same coordinates. On a two-parameter dyadic family the normalized minimum coefficient valuation is a continuous real function. On one line it is a fixed Liouville number. Off the line it is locally constant with dyadic rational values. We compute these values, the first distinguishing depth and the least precision of a capped valuation observer. The essential step is a noncancellation calculation through every change of the minimizing class.
+We vary the initial linear forms of a single integral quadratic rule. After each square in a cyclic group ring we discard the same coordinates. On a two-parameter dyadic family the normalized minimum coefficient valuation is a continuous real function. On one line it is a fixed Liouville number. Off the line it is locally constant with dyadic rational values. We compute these values, the first distinguishing depth and the least precision of a capped valuation observer. The essential step is a noncancellation calculation through every change of the minimizing class. We then give a quadratic rule with an open set of numerical Liouville starts, and a binary quadratic rule whose numerical rates fill an interval while all rank-two linear seeds give rational rates.
 
 \section{The experiment}
 Use the additive group $G=\Z/4447\Z$. Set $a=3634$ and retain the labels
@@ -181,8 +181,153 @@ At $N$ the active class therefore has normalized residue $x(1+r\zeta^j)$ with $r
 \end{proof}
 
 \newpage
+\section{Open sets of transcendental growth}
+The line in Theorem~\ref{main} is a statement in a parameter plane. Even there tangency alone does not decide preservation. The arcs $(s,0)$ and $(s,s^r)$ agree through order $r-1$ for every chosen $r\ge2$, yet the latter has rational rate for every nonzero $s$. We now change the rule and allow the entire input to vary.
+
+Fix any prime $p$, degree $d=k+1\ge3$ and $r\ge1$. Work with numerical triples in $\Z_p^3$ or triples of linear forms in $r$ variables with arbitrary coefficients in $\Z_p$. Write $v$ for the valuation or minimum coefficient valuation respectively. It is multiplicative in additive notation by reduction of primitive products modulo $p$. Define
+\[
+ H_i(x)=x_i(p x_i^k+x_{i-1}^k),\qquad
+ R_d(x)=\lim_n d^{-n}\min_i v((H^{\circ n}x)_i).
+\]
+Indices are cyclic. The rule is regular in characteristic zero. A zero coordinate at a common zero forces its successor to vanish. With all coordinates nonzero the product of the three equations would give $(-p)^3=1$. Put $v(0)=+\infty$ and exclude the all-zero tuple from the finite classification. Numerical triples give the same readings as one-variable linear forms.
+
+\begin{theorem}\label{open}
+The rate is Liouville precisely when all three rows are nonzero and their valuations are not all equal. Every other finite rate is rational. The Liouville locus is open in the entire input space. Its normalized Haar measure, with $q=p^{-r}$, is
+\[
+ 1-\frac{(1-q)^3}{1-q^3}.
+\]
+Its boundary in the ambient space consists of the triples with a zero row.
+\end{theorem}
+
+\begin{proof}
+On full support write $v_i=v(x_i)$. The two orders $1+kv_i$ and $kv_{i-1}$ differ modulo $k$, so no choice of units can cause a cancellation. This gives
+\[
+ v_i'=v_i+\min(1+kv_i,kv_{i-1}).
+\]
+Flat triples stay flat and have rate their initial minimum. Otherwise rotate the gaps above the minimum $M$ to $(0,h,c)$ with $c\ge1$. If $h>0$ then
+\[
+ M'=dM+1,\qquad (0,h,c)\longmapsto
+ (0,h-1,c+\min(kc,kh-1)).
+\]
+At $h=0$ we have $M'=dM$ and the rotated gaps are $(0,c,1)$. The digit is again one at a unique minimum and zero at a tie. A tie of minima here never entails a tie of the two terms in one row.
+
+\newpage
+From $(0,B,1)$ every one of the $B$ countdown steps increases the last gap by at least one. In the first $\lfloor B/2\rfloor$ steps the increase at index $j$ starting at zero is at least $j+1$, since $c\ge1+j$ and $h=B-j$. Thus the next parameter is at least $B+1$ and grows at least quadratically in $B$. The successive tie positions have unbounded ratios tending to infinity as in Section 3. Hence
+\[
+ R_d(x)=M_0+\frac1{d-1}-\sum_{j\ {\rm a\ tie}}d^{-j-1}
+\]
+is irrational by its nonperiodic base-$d$ digits and Liouville by truncation. The fixed denominator factor $d-1$ does not affect the approximation orders.
+
+Zeros persist. A single surviving coordinate has update $v'=dv+1$. For two surviving coordinates name the one with missing predecessor $a$ and the following one $b$, using their valuations. Then $a'=da+1$. If $b\ge a$ then $b'-a'=b-a-1$. Once $b<a$, $b'=db+1$ and it stays smaller. This proves eventual rationality.
+
+Nonzero row valuations are locally constant. Arbitrarily small nonzero replacements of missing rows can be chosen with distinct sufficiently large orders. This proves the boundary assertion, including the origin. A row has order $j$ with probability $(1-q)q^j$. Zero rows are null. Summing the cubes of these probabilities gives the formula.
+\end{proof}
+
+\textbf{A sharp radius.} At a Liouville input let $D$ be the largest row valuation. The entire congruence class modulo $p^{D+1}$ has the same transcript. Modulo $p^D$ a row of order $D$ can be erased, giving rational growth. Thus $D+1$ digits per coefficient are necessary and sufficient for a uniform congruence certificate at this input. This is a statement about input digits, distinct from capped orbit readings.
+
+For $p=2$ and numerical triples the probability is $6/7$. Both the rational and transcendental sets contain open balls. Both are therefore Zariski dense over $\mathbb Q_p$, since a polynomial vanishing on a product of infinite subsets vanishes identically. Neither type can be selected by a finite Boolean combination of polynomial equalities alone, since a dense constructible set in affine space contains a nonempty Zariski open subset.
+
+\newpage
+\section{An integral quadratic rule with open Liouville regions}
+Take $d=4$ in Theorem~\ref{open}. Write $U(x)=(a,b)$ with $a_i=x_i^2$, $b_i=x_ix_{i-1}$, and set
+\[
+ V_i(a,b)=p a_i^2+b_i a_{i-1},\qquad
+ Q(x,y)=(V(y),U(x)).
+\]
+Here $y=(a,b)$ is an independent six-coordinate input. This is a single homogeneous quadratic rule on nine coordinates. It is the diagonal evaluation of an integral bilinear tensor by assigning each displayed product to ordered slots. The identity $VU=H$ yields the following full rate formula, with $R_4(0)=+\infty$.
+\begin{prop}
+For every input, numerical or polynomial as above,
+\[
+ R_Q(x,y)=\min\{R_4(x),\tfrac12 R_4(V(y))\}.
+\]
+Both rational and Liouville rates occur on open subsets of the full input space for the same fixed $Q$. Every finite rate belongs to one of these two types.
+\end{prop}
+\begin{proof}
+Write $c$ for minimum valuation. At depth $2n$ for $n\ge1$ the two blocks are $H^n(x)$ and $U(H^{n-1}(V(y)))$, using powers for composition. At depth $2n+1$ they are $H^n(V(y))$ and $U(H^n(x))$. Use $c(U(z))=2c(z)$ from the square coordinates and divide by the appropriate power of two. Both subsequences give the stated minimum. Nonzero rational scaling preserves the Liouville property.
+
+If $c(y)\ge1$, then $c(V(y))\ge2$, so the second rate in the minimum is at least one. For $v(x)=(0,1,1)$ the first rate is Liouville and at most $1/3$. For $(0,0,0)$ it is zero. These are open conditions on all nine inputs. In particular at two the integer point $(1,2,2,0,\ldots,0)$ and its entire residue class modulo four give the same Liouville rate.
+\end{proof}
+
+This construction alternates two quadratic stages. The map has nontrivial zeros, for example $x=a=0$. It does not settle the regular ternary quadratic case for numerical starts, or the interior question for the specific cyclic mask of Section 1. For that mask a line in one slice cannot exclude a ball elsewhere.
+
+\newpage
+\section{A thin set carrying an interval of rates}
+A second fixed integral quadratic map illustrates a different source of transcendence. Over $\Z_2$ put
+\[
+ P(X,Y)=(X(X-Y),2Y(X+2Y)),\qquad
+ f(z)=\frac{z(z-1)}{2(z+2)} .
+\]
+Use the numerical input $(z,1)$. At each step remove the common power of two. Its exponent $e$ contributes $e/2^{n+1}$ at step $n$, starting at zero. This follows by unwinding the minimum recurrence. On the following two balls the second coordinate becomes a unit after removal.
+\[
+\begin{array}{c|cc}
+ &D_1=1+2\Z_2&D_2=4\Z_2\\ \hline
+ e&1&2\\
+ \text{next ratio}& f(z)& f(z)
+\end{array}
+\]
+For $z\equiv2\bmod4$ the first coordinate has order one and the second at least three. The new pair has unit first coordinate and even second coordinate, which gives correction zero forever. This includes the pole via homogeneous coordinates.
+
+\begin{theorem}\label{code}
+The survivor set $C$ of ratios remaining in $D_1\cup D_2$ forever is a Cantor set of measure zero. Its rates fill $[1,2]$. In every nonempty relatively open part of $C$ the rates include rationals, algebraic irrationals and transcendentals. Outside $C$ the rates on the integral chart are rational.
+\end{theorem}
+\begin{proof}
+Each branch maps bijectively onto $\Z_2$. For a prescribed $w$ solve
+\[
+ z(z-1)-2w(z+2)=0 .
+\]
+Both residues are simple roots modulo two, so each lifts uniquely by Hensel's lemma. The even lift is divisible by four by reduction modulo four. For distinct points on the same branch,
+\[
+ f(x)-f(y)=\frac{(x-y)(xy+2(x+y)-2)}{2(x+2)(y+2)} .
+\]
+The factor after $x-y$ in the numerator has order zero on $D_1$ and one on $D_2$. Consequently $v(f(x)-f(y))=v(x-y)-e$ on $D_e$.
+
+\newpage
+Each inverse branch therefore takes a ball to a ball with radius multiplied by $2^{-e}$. A word $e_0,\ldots,e_{n-1}$ cuts out one ball modulo $2^{\sum e_j}$. Nested balls give a homeomorphism from the full two-symbol shift onto $C$. The depth-$n$ balls have total measure $(3/4)^n$. On $C$ the rate is
+\[
+ 1+\sum_{j\ge0}(e_j-1)2^{-j-1}.
+\]
+Each cylinder maps onto a closed real interval of length $2^{-n}$. This gives the three dense types and proves the theorem.
+\end{proof}
+
+\textbf{Finite precision erases this interval.} Replace a survivor $z$ by the linear pair $(zY+2^h X,Y)$ for independent variables. Use coefficient content. For $h=0$ the rate is zero. Otherwise read the longest prefix whose total cost $\sum e_j$ is at most $h$. Keep its corrections, append a single correction one if there is one unused digit, and then append zeros forever.
+
+Indeed, in the Gauss valued field of rational functions the ratio starts at $z+2^h X/Y$. While the remaining precision $r$ covers the next cost $e$, both ratios are in the same branch. The difference identity removes exactly $e$ digits and multiplies the leading error by a nonzero residue constant. For $D_2$ this uses $r\ge2$, so both denominators after division by two have the same unit residue. When precision reaches zero the reduced ratio is nonconstant, making the first coordinate a unit at the next step and the second even. If $r=1$ before $D_2$, the ratio has order one, with second output of order at least two and first of order one. This proves the rule.
+
+In fact every rank-two pair of integral linear forms has rational rate for $P$. Remove common content, adding that integer to the rate. If the second row is nonprimitive the first is a unit in the Gauss norm and stays so. Otherwise a unimodular variable change puts the pair in the displayed form by reducing the primitive second row and then the independent remainder. Such substitutions preserve content in both directions. For a center outside $C$ the same proof works until exit. At exit, if $r\ge2$ the ratio is two modulo four, and if $r=1$ its leading residue after division by two is nonconstant and nonzero. Both give one final correction one. Thus only a rank-one seed can carry an irrational rate here. The interval encodes infinite input information. It gives no algebraic irrational example from a specified ordinary integer point.
+
+\newpage
+\section{One tensor and three kinds of rate}
+\textbf{Size of the exceptional set.} In the binary example the Hausdorff dimension of $C$ in the dyadic metric is
+\[
+ s=\log_2\!\left(\frac{1+\sqrt5}{2}\right).
+\]
+Indeed $2^{-s}+4^{-s}=1$, so the depth-$n$ cylinders have total $s$-power of diameters one and maximum diameter at most $2^{-n}$. Conversely give independent symbols probabilities $2^{-s},4^{-s}$. A ball of radius $2^{-h}$ meeting $C$ lies in the cylinder along a point of intersection with longest prefix cost at most $h$. That cost is at least $h-1$. Thus the ball has mass at most $2^s 2^{-hs}$. Covering by balls gives the matching lower bound, since in this metric any set lies in a ball of its diameter. Each real value has at most two surviving codes. Removing the countably many points with algebraic rate removes zero mass. The transcendental subset therefore has the same dimension.
+
+At two set $W=Q\oplus P$ on eleven numerical coordinates. Its rate is the minimum of the two component rates by iteration. Holding the $P$ input divisible by two lets both open regions exhibited for $Q$ persist. Holding the $Q$ input divisible by eight instead lets the whole interval for $P$ persist. In particular a single fixed tensor has open rational and Liouville regions as well as algebraic irrational values. The construction uses independent blocks. For the algebraic irrational values it also uses unrestricted dyadic starts. Neither coupling nor finite integer description of the starting point is implied.
+
+\begin{center}
+\begin{tabular}{lll}
+\hline
+Rule & Input & Geometry of transcendence\\
+\hline
+Cyclic mask $F$ & specified plane & one line\\
+$H$, degree at least three & full row space & open, exact radius\\
+$Q$, quadratic & nine coordinates & contains an open ball\\
+$P$, quadratic & numerical unit chart & dense within a null Cantor set\\
+$P$, quadratic & rank-two forms & empty\\
+\hline
+\end{tabular}
+\end{center}
+
+\textbf{Why the distinction matters.} In the open example, two digits of each dyadic input suffice at the indicated integer point to force the entire infinite itinerary. In the binary example no finite prefix of a surviving point can certify an irrational rate, even if continued survival is promised. One asks whether the dynamics creates a sparse sequence from finite data or reads a sequence supplied in the starting point.
+
+\textbf{Next tests.} Can an integral ternary quadratic morphism have an open Liouville region of numerical starts over $\mathbb Q_2$? The degree restriction in Theorem~\ref{open} prevents equal orders inside a row. At degree two those ties return. For the cyclic mask the unresolved question is whether any open ball of unrestricted initial forms has transcendental growth. For the interval example the unanswered arithmetic question is which itineraries admit rational starting points.
+
+\textbf{Reproducibility.} The file \texttt{regions.py} checks integer iterations, the quadratic lift, branch cylinders and finite-precision coefficient readings. The module \texttt{ATG.OpenGrowth} verifies separation of row orders, gap updates, phase growth bounds, the quadratic factorization and binary difference identities. The topology, measure, coding, limits and Diophantine arguments are written proofs.
+
+\newpage
 \section{Comparison with earlier work and checks}
-\textbf{Prior work.} DeMarco and Ghioca \cite{dg} study local canonical heights over function fields via valuation itineraries. Their Theorems 1.2 and 1.3 give irrational values and even an interval of values for a fixed example as the point varies. Thus variation of arithmetic type for one rule is an established phenomenon in related dynamics. DeMarco and Mavraki \cite{dm} study specialization of heights under a dynamical stability hypothesis. Nguyen \cite{ng} studies arithmetic values of polynomial canonical heights. The quantities, fields and normalization matter. Our observable is the coefficient minimum of a tuple over a dyadic polynomial ring. We do not assume that the masked system is a morphism on projective space. A single occupied label already has square zero under the mask.
+\textbf{Prior work.} DeMarco and Ghioca \cite{dg} study local canonical heights over function fields via valuation itineraries. Their Theorems 1.2 and 1.3 give irrational values and even an interval of values for a fixed example as the point varies. Thus variation of arithmetic type for one rule is an established phenomenon in related dynamics. The interval in Theorem~\ref{code} is an explicit dyadic comparison with that work. The countdown extends the diagonal analysis of Paper II, Section 19, using separated orders for arbitrary inputs. DeMarco and Mavraki \cite{dm} study specialization of heights under a dynamical stability hypothesis. Nguyen \cite{ng} studies arithmetic values of polynomial canonical heights. The quantities, fields and normalization matter. Our observable is the coefficient minimum of a tuple over a dyadic polynomial ring. We do not assume that the masked system is a morphism on projective space. A single occupied label already has square zero under the mask.
 
 Huang's character formula \cite{huang} gives a related deletion rule for Norton products. Paper VIII supplies the cyclic example. The additional claims here concern the transfer of a transverse mode across repeated ties, the full formula on the parameter plane and the sharp depth and precision of a specified observer. We make no priority claim.
 
@@ -192,7 +337,7 @@ Huang's character formula \cite{huang} gives a related deletion rule for Norton 
 \]
 It starts with $h=79$, dividing the computed $J$ state by a common factor of two when necessary and lowering the available precision by one. It searches deterministic specializations for a witness to each predicted prefix. A witness can certify an upper bound on content. Specialization alone cannot certify a lower bound. The period-three parameter is zero in this test. The \texttt{switch.tsr} file illustrates the transfer matrix with integer parameters and checks the first delayed valuation example.
 
-\textbf{Proof boundaries.} The Lean module \texttt{ATG.Instability} checks the two-step polynomial identity, its nonvanishing under explicit hypotheses, the stopped recurrence and the cap comparison. Earlier modules check the representative mask counts and offsets. The orbit reductions, independence, Fourier specialization, valuation induction and limit arguments here are written proofs. Open questions include a three-variable example over the original dyadic integers and a classification of transverse directions.
+\textbf{Proof boundaries.} The Lean module \texttt{ATG.Instability} checks the two-step polynomial identity, its nonvanishing under explicit hypotheses, the stopped recurrence and the cap comparison. Earlier modules check the representative mask counts and offsets. The orbit reductions, independence, Fourier specialization, valuation induction and limit arguments here are written proofs. Open questions include three-variable instability for this mask over the original dyadic integers and a classification of transverse directions.
 
 \begin{thebibliography}{9}\small
 \bibitem{dg} L. DeMarco and D. Ghioca, \href{https://arxiv.org/abs/1602.05614}{Rationality of dynamical canonical height}, Theorems 1.2--1.3 and Section 6.

@@ -1,6 +1,8 @@
 # Generation, evolution and observation
 
-## Paper X · Arithmetic instability under a fixed cyclic mask
+## Paper X · Open and exceptional regions of arithmetic growth
+
+Draft 2 adds open numerical regions, a quadratic realization and a dyadic Cantor set of rates. Run `python -B regions.py` to check 3,087 signed integer orbits, 729 auxiliary starts and 640 polynomial ball readings. See [additional Lean proofs](../../lean/ATG/OpenGrowth.lean). The replay below covers the original cyclic mask in sections 1–6.
 
 [Review draft](paper-x-instability.pdf) · [Source](paper-x-instability.tex) · [Lean lemmas](../../lean/ATG/Instability.lean) · [Interactive replay](instability.html)
 

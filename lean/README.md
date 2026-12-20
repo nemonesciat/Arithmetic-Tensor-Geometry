@@ -1,6 +1,6 @@
 # Lean proofs for Arithmetic Tensor Geometry
 
-[Paper X](ATG/Instability.lean) checks the transfer identity through a tie, conditional nonvanishing, the stopped recurrence and a cap comparison. The full arithmetic classification remains a written proof.
+[Paper X](ATG/Instability.lean) checks the transfer identity through a tie, conditional nonvanishing, the stopped recurrence and a cap comparison. [OpenGrowth](ATG/OpenGrowth.lean) checks order separation, gap dynamics, growth estimates, quadratic factorization and branch identities. The full arithmetic classification remains a written proof.
 
 ## Generation, evolution and observation
 

@@ -2,7 +2,7 @@
 
 *A First Course in Arithmetic Tensor Geometry*
 
-**[Research papers I–X](notes/ternary-growth/#standalone-manuscripts-for-review)** · [Illustrated guide](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Illustrated-guide-to-the-six-papers) · [VIII · Projection and deletion](notes/group-tensors/paper-viii-projection.pdf) · [IX · How many inputs reveal a group law?](notes/group-tensors/paper-ix-words.pdf) · [X · Arithmetic instability](notes/visibility/paper-x-instability.pdf)
+**[Research papers I–X](notes/ternary-growth/#standalone-manuscripts-for-review)** · [Illustrated guide](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Illustrated-guide-to-the-six-papers) · [VIII · Projection and deletion](notes/group-tensors/paper-viii-projection.pdf) · [IX · How many inputs reveal a group law?](notes/group-tensors/paper-ix-words.pdf) · [X · Open and exceptional regions of arithmetic growth](notes/visibility/paper-x-instability.pdf)
 
 The papers are research drafts for review. The collection includes PDFs, source files, computational checks and links to the Lean proofs.
 
