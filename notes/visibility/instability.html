@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When does the orbit change? · Arithmetic Tensor Geometry</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5f0;color:#162d3b;font:16px/1.5 system-ui,sans-serif}main{max-width:1040px;margin:auto;padding:36px 22px}h1,h2,p{margin:0 0 12px}h1,h2,.num{font-family:Georgia,serif;font-weight:400}h1{font-size:clamp(30px,5vw,49px);line-height:1.1}h2{font-size:25px}small,.sub{color:#47616c}.over{letter-spacing:.14em;font-size:12px;font-weight:bold;color:#136660;margin-bottom:14px}.panel{background:white;border:1px solid #d8dfdc;border-radius:12px;margin:20px 0;padding:22px}label{display:block;font-size:14px;font-weight:600}input,select,button{font:inherit;color:inherit;accent-color:#08675f;max-width:100%}button,select{padding:7px 12px;background:white;border:1px solid #a4b6b7;border-radius:6px;cursor:pointer}button:hover,button[aria-pressed=true]{background:#12384a;color:white}input[type=range]{width:100%;margin:12px 0}.controls,.results{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}.results{padding:18px 0;border-block:1px solid #cbd7d4;margin:18px 0}.num{font-size:26px;color:#00685c;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(34px,1fr));gap:4px;margin:15px 0}.cell{position:relative;background:#deeeea;border-radius:5px;text-align:center;padding:6px 0;color:#0d514b;font-size:13px}.pause{background:#f9e0c6;color:#77380c}.cell b{display:block;font-size:17px}.start{outline:2px solid #243c54;outline-offset:-2px}.gap{color:#923710;background:#fff0e0}.scroll{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px;white-space:nowrap;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:8px 12px;border-bottom:1px solid #dce4df}th:first-child,td:first-child{text-align:left}#verdict{font-weight:600;margin-top:16px}.buttons{display:flex;gap:6px;flex-wrap:wrap}details{margin:16px 0}summary{cursor:pointer;font-weight:600}a{color:#136660}@media(max-width:680px){main{padding:24px 14px}.controls,.results{grid-template-columns:1fr;gap:10px}.panel{padding:15px}.num{font-size:22px}}
+</style></head>
+<body><main>
+<div class="over">ARITHMETIC TENSOR GEOMETRY &nbsp; / &nbsp; PAPER X</div>
+<h1>When does a hidden change become visible?</h1>
+<p>Square in the cyclic group ring of order 4,447. Keep the same 171 coordinates each time. Change only the starting forms, then watch the first difference in their coefficient valuations.</p>
+<div class="panel"><div class="controls">
+<label>Baseline weight b = <output id="bv"></output><input id="b" type="range" min="4" max="12" value="4"></label>
+<label>Perturbation 2<sup>m</sup> · m = <output id="mv"></output><input id="m" type="range" min="0" max="32" value="4"></label>
+<label>Direction<br><select id="dir"><option value="19">Period 19 · transverse</option><option value="3">Period 3 · preserving</option></select></label>
+</div><small>Hold b fixed to compare increasingly small dyadic perturbations. Each residue class of the selected period gets its own variable.</small>
+<div class="results" aria-live="polite"><div><small>Baseline rate · Liouville</small><div id="base" class="num"></div></div><div><small id="rateTitle"></small><div id="rate" class="num"></div></div><div><small>First exact difference</small><div id="first" class="num"></div></div></div>
+<h2>The steps that use a digit</h2>
+<p class="sub">Each tile shows the starting depth above the number of digits used so far. Green steps use one digit. Amber ties pause the count. An outline marks the step that first changes the next reading.</p>
+<div id="steps" class="strip"></div>
+<p id="explain"></p></div>
+<div class="panel"><h2>What the observer can see</h2>
+<div class="buttons"><button id="low">One below threshold</button><button id="exact">At threshold</button><button id="all">Uncapped</button></div>
+<p id="verdict" aria-live="polite"></p>
+<div class="scroll"><table><thead><tr><th>Depth</th><th>Baseline</th><th>Perturbed</th><th>Seen baseline</th><th>Seen perturbed</th></tr></thead><tbody id="rows"></tbody></table></div>
+<small>Showing the neighborhood of the first possible separation. Values are exact counts of powers of two dividing every coefficient.</small>
+</div>
+<details><summary>What is being computed?</summary>
+<p>The baseline is (X, 2ᵇY, 2Z). Entry j in its first class acquires the term 2ᵐU indexed by j modulo the selected period. The inputs are polynomial forms, not sampled integers. This replay evaluates the proved recurrence in the review draft. It is not an independent proof.</p>
+<p>Start at v = (0,b,1) and replace each entry by itself plus the lesser of one more than itself and its cyclic predecessor. A unique minimum gives digit 1 and a tie gives 0. The baseline rate is 1 plus this binary fraction. For period 19 take just the prefix through the first m ones. For period 3 retain every digit. The displayed baseline uses a 64-digit binary truncation rounded to twelve decimal places.</p>
+</details><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-x-instability.pdf">Read the mathematical argument</a>
+</main>
+<script>
+function historyFor(b,m,fine){
+ let v=[0n,BigInt(b),1n],q=0,M=0n,P=0n,first=null,N=null,frac='',rows=[]
+ for(let n=0;n<=64;n++){
+  let lo=v.reduce((x,y)=>x<y?x:y),bit=v.filter(x=>x===lo).length===1?1:0
+  if(lo!==M)throw Error('minimum mismatch')
+  if(N===null&&q===m){N=n;frac=(M+(1n<<BigInt(n)))+' / '+(1n<<BigInt(n))}
+  let f=(1n<<BigInt(n))-1n
+  rows.push({n,q,bit,a:f+M,z:f+P})
+  if(first===null&&P!==M)first=n
+  if(n===64)break
+  M=2n*M+BigInt(bit)
+  P=2n*P+BigInt(!fine||q<m?bit:0)
+  q+=bit
+  v=v.map((x,i)=>x+(x+1n<v[(i+2)%3]?x+1n:v[(i+2)%3]))
+ }
+ return {rows,N,first,frac,approx:(1+Number(M)/2**64).toFixed(12)}
+}
+const el=id=>document.getElementById(id)
+let mode='exact'
+function draw(){
+ let b=+el('b').value,m=+el('m').value,fine=el('dir').value==='19'
+ let {rows,N,first,frac,approx}=historyFor(b,m,fine)
+ let h=first===null?null:rows[first].a,d=first??N+1
+ let cap=mode==='all'||!fine?null:h-(mode==='low'?1n:0n)
+ const seen=x=>cap!==null&&x>cap?cap:x
+ const put=(k,v)=>el(k).textContent=v
+ put('bv',b);put('mv',m);put('base','≈ '+approx);put('rateTitle',fine?'Perturbed rate · rational':'Perturbed rate · Liouville')
+ put('rate',fine?frac:'Unchanged');put('first',fine?'Depth '+d:'Never')
+ el('steps').innerHTML=rows.slice(0,Math.max(12,d+2)).map(r=>'<div class="cell '+(r.bit?'':'pause ')+(r.n+1===first?'start':'')+'">'+r.n+'<b>'+r.q+'</b></div>').join('')
+ put('explain',fine?'The perturbation reaches the leading term at depth '+N+'. '+(first===N+2?'A tie delays the first gap by one extra step.':'The next step exposes the gap.'):'The two self products remain identical under this split. Both histories agree at every depth.')
+ for(let key of ['all','low','exact']){el(key).disabled=!fine;el(key).setAttribute('aria-pressed',fine&&key===mode?'true':'false')}
+ put('verdict',!fine?'No cap distinguishes these inputs.':(cap===null?'Uncapped':('Cap '+cap))+' · '+(mode==='low'?'The readings agree forever.':'The difference is visible at depth '+d+'.'))
+ el('rows').innerHTML=rows.slice(Math.max(0,d-4),d+3).map(r=>'<tr class="'+(r.n===first?'gap':'')+'"><td>'+[r.n,r.a,r.z,seen(r.a),seen(r.z)].join('</td><td>')+'</td></tr>').join('')
+}
+for(let key of ['all','low','exact'])el(key).onclick=()=>{mode=key;draw()}
+for(let key of ['b','m','dir'])el(key).oninput=draw
+draw()
+</script></body></html>

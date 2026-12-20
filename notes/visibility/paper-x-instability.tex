@@ -1,0 +1,205 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{myheadings}
+\emergencystretch=2em
+\raggedbottom
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\begin{document}
+\markright{\small ARITHMETIC TENSOR GEOMETRY\quad / \quad X\qquad Stability and visibility}
+{\small PAPER X / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+
+\vspace{4mm}
+{\LARGE\bfseries Arithmetic instability under a fixed cyclic mask\par}
+\medskip
+{\small AI-assisted draft prepared with OpenAI Codex. Independent review pending.
+Selected identities checked in Lean. No priority claim.}
+
+\textbf{Abstract.}
+We vary the initial linear forms of a single integral quadratic rule. After each square in a cyclic group ring we discard the same coordinates. On a two-parameter dyadic family the normalized minimum coefficient valuation is a continuous real function. On one line it is a fixed Liouville number. Off the line it is locally constant with dyadic rational values. We compute these values, the first distinguishing depth and the least precision of a capped valuation observer. The essential step is a noncancellation calculation through every change of the minimizing class.
+
+\section{The experiment}
+Use the additive group $G=\Z/4447\Z$. Set $a=3634$ and retain the labels
+\[
+ s_{ij}=a^{i+3j}\bmod 4447,\qquad i=0,1,2,\quad j\in\Z/57\Z .
+\]
+Let $F$ be group-ring squaring followed by deletion outside these labels. Put $c(f)$ equal to the least dyadic valuation of any polynomial coefficient in any coordinate, with $c(0)=+\infty$. The coefficient ring is $\Z_2$. Fix $b\ge4$ once and for all. With independent variables $X,Y,Z,V_0,V_1,V_2,U_0,\ldots,U_{18}$, set
+\[
+ A_{0j}=X+uV_{j\bmod 3}+tU_{j\bmod19},\quad
+ A_{1j}=2^bY,\quad A_{2j}=2Z,\qquad u,t\in\Z_2 .
+\]
+Write $a_n(u,t)=c(F^{\circ n}(A))$ and $L(u,t)=\lim_n2^{-n}a_n(u,t)$.
+All inputs lie in the same space of linear forms. The rank of the input parametrization can change when a parameter vanishes. Section 6 gives a fixed-rank variant over an unramified extension. The fixed objects are the rule, mask, variables, baseline weights and, if desired, $u$. We vary the starting forms. This is not a result about a random numerical orbit or perturbations required to preserve rank.
+
+\textbf{A binary sequence.} Start with $v=(0,b,1)$ and update simultaneously,
+\[
+ v'_i=v_i+\min(1+v_i,v_{i-1})\qquad(i\bmod 3).
+\]
+At depth $n$ let $M_n=\min_i v_i$ and let $e_n$ be one for a unique minimum and zero for a tie. Put $q_n=\sum_{j<n} e_j$. For $m\ge0$ set $N_m=\min\{n:q_n=m\}$ and $d_m=N_{m+1}$.
+
+\newpage
+\begin{theorem}\label{main}
+For every $u$, $L(u,0)=1+\sum_{j\ge0} e_j2^{-j-1}$ is Liouville. If $t\ne0$ and $m=v_2(t)$, then with $N=N_m$,
+\[
+ a_n(u,t)=2^n-1+
+ \begin{cases}M_n&n\le N,\\2^{n-N}M_N&n\ge N,\end{cases}
+ \qquad L(u,t)=1+2^{-N}M_N .
+\]
+The baseline has $a_n(u,0)=2^n-1+M_n$. The first discrepancy is one unit at depth $d_m$, and the least cap $h$ allowing any distinction through $\min(h,a_n)$ is $a_{d_m}(u,0)$.
+\end{theorem}
+
+\section{The convolution and the baseline}
+Here are finite data for checking the mask from Paper VIII \cite{eight}. The residues of $a^{171},a^{57},a^9$ are $1,115,1436$, so the order is 171. For output $1=s_{00}$ the unordered pairs of retained labels, given by their indices, are
+\[
+ ((0,28),(0,52)),\quad ((0,34),(0,43)),\quad ((0,45),(2,51)).
+\]
+One can verify completeness by testing $1-x$ for the 171 values of $x$. Multiplication by $s_{ij}$ permutes the labels and takes this list to the list for that output. There are no equal pairs. Thus $F=2J$ with $J$ integral and $F^{\circ n}=2^{2^n-1}J^{\circ n}$. The part of $J$ using only its own class is
+\[
+ K(x)_j=x_{j+28}x_{j+52}+x_{j+34}x_{j+43}.
+\]
+Its remaining term is a product of one shifted entry of the same class with one shifted entry of the previous class. The shifts are fixed within each row class, since adding the class indices involves only a fixed carry.
+
+For class-constant inputs $J_i(x)=x_i(2x_i+x_{i-1})$. At each step divide each polynomial by its predicted content and reduce modulo two. The next three reductions are obtained by substitution into rows of the form $X_i^2$, $X_i X_{i-1}$ or their sum. Any choice of leading monomials under a fixed monomial order gives a nonsingular integer exponent matrix. Its determinant is the diagonal product if a square occurs and two otherwise. Distinct monomials in the outputs have distinct leading exponents. This proves algebraic independence by induction and the exact recurrence for $v$ even at ties. The argument works over the algebraic closure of the residue field.
+
+With $t=0$ the period-three condition persists by shift symmetry. All four offsets in $K$ coincide modulo three. Thus its two summands are identical and the same recurrence gives lower bounds for class contents. Setting $V=0$ gives the reverse bounds, proving the baseline formula for every $u$.
+
+\newpage
+\section{Reading the baseline}
+After rotating and subtracting the minimum, the gaps start at $(0,b,1)$. For $(0,h,c)$ with $h,c\ge1$ the new minimum is $2M+1$ and the gaps are
+\[
+ (0,h-1,c+\min(c,h-1)).
+\]
+At $(0,0,C)$ the new minimum is $2M$ and the rotated gaps are $(0,C,1)$. In particular $M_{n+1}=2M_n+e_n$. There are infinitely many ordinary steps and infinitely many isolated ties.
+
+For a phase starting at $(0,B,1)$ with $B\ge4$, the first two steps bring the third gap to four. Every remaining step except the last adds at least one. Thus $C\ge B+1$. For the first $h=\lfloor B/2\rfloor$ steps, at step $j$ starting from zero both the third gap and $B-j-1$ are at least $j+1$. Hence $C\ge1+h(h+1)/2$. Consecutive phase lengths have ratio tending to infinity. The same holds for the successive tie positions plus one, since the sum of earlier phase lengths is eventually bounded by twice the last one plus a constant.
+
+It follows that $L(u,0)=2-\sum_{e_j=0}2^{-j-1}$ is Liouville. Truncate at a tie position $j$. The denominator is at most $2^{j+1}$ and the positive tail is bounded by $2^{-j'}$ for the next tie $j'$. This gives arbitrarily high approximation orders. The nonperiodic binary expansion also proves irrationality. This is the sparse-digit argument of Paper I \cite{one} in the normalization of $J$.
+
+\section{How an error crosses a tie}
+Put $N=N_m$. Compare the perturbed $J$ state to the baseline at the same $u$. Through depth $N$ their difference is divisible by $2^{M_n+m-q_n}$. Indeed a difference of quadratic products has one difference factor and another divisible by $2^{M_n}$, and $2M_n+m-q_n=M_{n+1}+m-q_{n+1}$. Setting $U=0$ proves equality of the two contents through depth $N$. At later depths the perturbed $J$-content is at least $2^{n-N}M_N$ by homogeneity.
+
+It remains to prove sharpness. Specialize $V=0$. Let $B_n$ be the class-constant baseline divided by $2^{M_n}$ and let $D_n$ be the difference divided by $2^{M_n+m-q_n}$. For $n<N$, expansion gives
+\[
+ D_{n+1}=dJ_{B_n}(D_n)+2^{m-q_n}J(D_n).
+\]
+The second term vanishes modulo two, even on the last step into $N$. All subsequent calculations in this section are over $\overline{\F}_2[X,Y,Z,T]$. Write bars implicitly for reductions.
+
+\newpage
+Choose a primitive nineteenth root $\zeta$ and substitute $U_j=T\zeta^j$ after reduction. A shift by $s$ acts on this mode by $\zeta^s$. Thus $D_n$ on each class has the form $d_iT\zeta^j$. The multiplier of the derivative of $K$ at the constant one is
+\[
+ \lambda=\zeta^{28}+\zeta^{52}+\zeta^{34}+\zeta^{43}\ne0.
+\]
+Indeed after division by $\zeta^{28}$ the polynomial is $1+t^6+t^{15}+t^5$ evaluated at $\zeta$. The degree of $\zeta$ is 18 since two has order 18 modulo 19 ($2^9=-1$ and $2^6=7$ modulo 19).
+
+Write the baseline residues as $x_i$. The derivative sends the three mode coefficients to
+\[
+ d'_i=\lambda x_i d_i+\alpha_i x_{i-1}d_i+\beta_i x_i d_{i-1},
+\]
+where $\alpha_i,\beta_i$ are nonzero powers of $\zeta$ from the two shifts. Rotate class names when necessary, retaining their internal coordinates.
+
+\begin{lemma}
+At depth $N$ the mode has a single nonzero coefficient. Its class is the unique minimum or the first minimum in the cyclic pair $(0,0,C)$ of gaps.
+\end{lemma}
+\begin{proof}
+Initially the coefficient triple is $(1,0,0)$. At a unique minimum, baseline $(x,0,0)$ sends $(d,0,0)$ to $(\lambda xd,0,0)$. The same class remains minimal, possibly joined by its successor.
+
+At a tie the baseline residues are $(x,y,0)$. The mode becomes $(\lambda xd,\beta_1 yd,0)$. The next normalized baseline is $(0,xy,0)$ because the tie step does not divide by an extra two. Applying the derivative once more gives
+\[
+ (0,\lambda\beta_1 xyd(x+y),0).
+\]
+The two shift factors in this expression agree because both use the previous-class slot of the same output row. The initial-form independence above ensures $x,y,x+y$ are nonzero. The mode therefore transfers to the new minimum. We can always group a tie with the following step when the tie occurs strictly before $N$, since $q$ does not advance at the tie and $N$ is its first hitting time. This proves the lemma, including $N=0$.
+\end{proof}
+
+At depth $N$, the normalized perturbed state reduces to $B_N+D_N$. Its leading coefficient in $T$ lives on just one class. Under successive squares that coefficient evolves by $K$ alone, since the mixed terms require two classes. For any $z$ of order 19,
+\[
+ K(cz^j)_j=c^2 z^{2j}z^{77}(1+z^3).
+\]
+The multiplier survives and $z^2$ still has order 19. Hence degree $2^k$ in $T$ survives for all $k$ further steps. This proves the required upper bound on content.
+
+\newpage
+\section{What can be detected?}
+Restoring the scalar factor of $F$ proves the content and rate formulas. The baseline recurrence first adds a unit beyond the stopped recurrence on the transition into $d_m$. At that depth the raw valuations differ by one. Both are nondecreasing, so any lower integer cap makes their records identical forever. This completes Theorem~\ref{main}.
+
+\begin{center}
+\begin{tabular}{rrrrr}
+\hline
+$m$ & $N_m$ & first difference & least cap & $L(u,2^m)$\\
+\hline
+0&0&1&2&$1$\\
+3&3&4&30&$15/8$\\
+4&4&6&124&$31/16$\\
+5&6&7&250&$125/64$\\
+9&10&12&8060&$2015/1024$\\
+16&18&20&2063868&$257983/131072$\\
+\hline
+\end{tabular}
+\end{center}
+\centerline{\small Fixed $b=4$. Ties at depths 4, 10, 18 and 33 delay detection.}
+
+\begin{prop}
+On $\Z_2^2$ with its maximum metric, $L$ is 1-Lipschitz. The Liouville locus is exactly $t=0$. Its complement is open, dense and of full normalized Haar measure.
+\end{prop}
+\begin{proof}
+The truncated sum omits a positive tail between $2^{-d_m}$ and $2^{1-d_m}$, at most $2^{-m}$. Equal valuations of nonzero transverse amplitudes give equal rates. For unequal valuations use the smaller valuation and the nested truncations. The distance of the transverse parameters is then exactly two to the negative smaller valuation. The line $t=0$ has measure at most $2^{-k}$ for every $k$, and has empty interior.
+\end{proof}
+
+In particular, an observer promised this family cannot certify transcendence at $t=0$ by finitely many exact content queries, even adaptively. Follow its finite baseline transcript and choose $m$ larger than every queried depth. This says nothing about an oracle given the exact symbolic parameter. The Haar assertion concerns this parameter plane alone. A period-nineteen perturbation here uses a full set of independent variables. A particular numerical pattern may behave differently.
+
+\textbf{Sharp bound for a wider perturbation class.}
+Replace $tU$ by any vector of integral linear forms in fresh variables divisible by $2^m$, on any retained coordinates. The divisibility induction and specialization to zero still work, so the rate lies between $1+2^{-N_m}M_{N_m}$ and the baseline. Existence follows from the bounded nondecreasing normalized contents. Both endpoints are attained. Thus the first discrepancy found above is the earliest possible under this promise.
+
+\newpage
+\section{Keeping exactly three input variables}
+We can remove the rank change at the cost of extending the coefficient ring. Let $\mathcal O$ be the integers of the unramified extension of $\mathbb Q_2$ of degree 18. Its residue field contains $\zeta$. Choose the order-nineteen lift $\eta$ of $\zeta$. Use $v(2)=1$.
+
+\begin{theorem}
+Fix $b\ge4$. In the original three variables take $A_{1j}=2^bY$, $A_{2j}=2Z$ and
+\[
+ A_{0j}=(1+u h_{j\bmod3}+t\eta^j)X,\qquad u,t\in2\mathcal O ,
+\]
+where $h_0,h_1,h_2\in\mathcal O$ are arbitrary fixed coefficients. The formulas of Theorem~\ref{main} hold, with the same baseline. The three columns remain independent and their individual contents are constant.
+\end{theorem}
+\begin{proof}
+At $t=0$ the normalized residues in each class agree with the original three-variable residues at every step. Indeed the period-three repetitions give exactly twice one square in the self term. After dividing by the predicted class contents the same leading terms survive as for $u=0$, since initially $u$ reduces to zero. Their independence precludes cancellation.
+
+Take $t\ne0$ and $m=v(t)\ge1$. Repeat the difference induction. Through depth $N$ this gives the same lower bounds without specializing any variable. Before $N$ the normalized errors vanish modulo two. The derivative computation holds with initial coefficient $d=\overline{t/2^m}X$ instead of the formal variable $T$. We track its ratio to the active baseline residue $x$ in the fraction field.
+
+After the first step the new coefficient is $\lambda Xd$ and the baseline residue is $X(X+Z)$. Thus the ratio is a nonzero constant times $X/(X+Z)$. Every ordinary step thereafter with previous gap greater than one replaces $(x,d)$ by $(x^2,\lambda xd)$ and preserves this assertion. The only remaining steps come in pairs. At a tie the active classes have residues $x,y$ with previous gap $C>1$. After the tie the old class has gap one and individual leading residue $x^2$, while the new minimum has residue $xy$. After the following step the new minimum has residue
+\[
+ xy(xy+x^2)=x^2y(x+y).
+\]
+Dividing the two-step coefficient in the lemma by this expression again gives a nonzero constant times $d/x$. These cases exhaust the steps because the gap starting at one grows to two after the first ordinary step of each phase.
+
+At $N$ the active class therefore has normalized residue $x(1+r\zeta^j)$ with $r$ a nonzero constant times $X/(X+Z)$. Its predecessor is zero in the reduction and stays zero, even if the successor is tied. The active class evolves by $K$ alone. Factoring out $x$ by homogeneity, the leading power of $r$ survives as in the previous proof. Since $r$ is transcendental over the residue field, this proves nonvanishing at every later depth. All initial first-class multipliers are units and the three columns have disjoint supports.
+\end{proof}
+
+\newpage
+\section{Comparison with earlier work and checks}
+\textbf{Prior work.} DeMarco and Ghioca \cite{dg} study local canonical heights over function fields via valuation itineraries. Their Theorems 1.2 and 1.3 give irrational values and even an interval of values for a fixed example as the point varies. Thus variation of arithmetic type for one rule is an established phenomenon in related dynamics. DeMarco and Mavraki \cite{dm} study specialization of heights under a dynamical stability hypothesis. Nguyen \cite{ng} studies arithmetic values of polynomial canonical heights. The quantities, fields and normalization matter. Our observable is the coefficient minimum of a tuple over a dyadic polynomial ring. We do not assume that the masked system is a morphism on projective space. A single occupied label already has square zero under the mask.
+
+Huang's character formula \cite{huang} gives a related deletion rule for Norton products. Paper VIII supplies the cyclic example. The additional claims here concern the transfer of a transverse mode across repeated ties, the full formula on the parameter plane and the sharp depth and precision of a specified observer. We make no priority claim.
+
+\textbf{Finite checks.} The accompanying \texttt{switch.py} forms the unordered convolution lists from label sums, independently of the three offsets in the proof. It tests the baseline and twenty perturbations through depth 76 at $b=4$ over
+\[
+ (\Z/2^h\Z)[s]/(s^4+s+1).
+\]
+It starts with $h=79$, dividing the computed $J$ state by a common factor of two when necessary and lowering the available precision by one. It searches deterministic specializations for a witness to each predicted prefix. A witness can certify an upper bound on content. Specialization alone cannot certify a lower bound. The period-three parameter is zero in this test. The \texttt{switch.tsr} file illustrates the transfer matrix with integer parameters and checks the first delayed valuation example.
+
+\textbf{Proof boundaries.} The Lean module \texttt{ATG.Instability} checks the two-step polynomial identity, its nonvanishing under explicit hypotheses, the stopped recurrence and the cap comparison. Earlier modules check the representative mask counts and offsets. The orbit reductions, independence, Fourier specialization, valuation induction and limit arguments here are written proofs. Open questions include a three-variable example over the original dyadic integers and a classification of transverse directions.
+
+\begin{thebibliography}{9}\small
+\bibitem{dg} L. DeMarco and D. Ghioca, \href{https://arxiv.org/abs/1602.05614}{Rationality of dynamical canonical height}, Theorems 1.2--1.3 and Section 6.
+\bibitem{dm} L. DeMarco and N. M. Mavraki, \href{https://arxiv.org/abs/2107.05982}{Variation of canonical height for Fatou points on the projective line}.
+\bibitem{ng} K. D. Nguyen, \href{https://arxiv.org/abs/2112.14937}{Transcendence of polynomial canonical heights}.
+\bibitem{huang} J. Huang, \href{https://arxiv.org/abs/2101.05711}{Norton algebras of the Hamming graphs via linear characters}, Theorem 2.3.
+\bibitem{one} Arithmetic Tensor Geometry, \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/ternary-growth/paper-i-growth.pdf}{Paper I, Transcendental coefficient growth in ternary quadratic iteration}, draft.
+\bibitem{eight} Arithmetic Tensor Geometry, \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/group-tensors/paper-viii-projection.pdf}{Paper VIII, Realizing multilinear operations by projection and transcendental growth by deletion}, draft.
+\end{thebibliography}
+\end{document}

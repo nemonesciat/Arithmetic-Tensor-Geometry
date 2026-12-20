@@ -1,0 +1,36 @@
+# Paper X: two-step transfer at a tie, over the integers.
+# Parameters x=1, y=2, multiplier=3, own shift=7, previous shift=5.
+# In the proof these parameters live in a polynomial ring over a finite field.
+space V = 3
+import arithmetic.valuation(V)
+tie : V -> V = matrix(3,0,5, 10,13,0, 0,0,14)
+after : V -> V = matrix(0,0,0, 10,6,0, 0,0,14)
+input : V = vector(1,0,0)
+both = apply(tie,input)
+carry = apply(after,both)
+a : V = vector(3,10,0)
+b : V = vector(0,90,0)
+assert both = a
+assert carry = b
+# The scalar clock when b=4, m=4: F contributes 2 at a tie, 4 otherwise.
+two = scalar(2)
+four = scalar(4)
+d1 = scalar(4)
+d2sq = mul(d1,d1)
+d2 = mul(four,d2sq)
+d3sq = mul(d2,d2)
+d3 = mul(four,d3sq)
+d4sq = mul(d3,d3)
+d4 = mul(four,d4sq)
+d5sq = mul(d4,d4)
+d5 = mul(two,d5sq)
+tiedsq = mul(d5,d5)
+tied = mul(four,tiedsq)
+brokensq = mul(d5,d5)
+broken = mul(two,brokensq)
+u = valuation(tied,two)
+v = valuation(broken,two)
+baseline = scalar(124)
+perturbed = scalar(123)
+assert u = baseline
+assert v = perturbed

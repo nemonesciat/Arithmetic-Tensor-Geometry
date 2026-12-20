@@ -15,6 +15,7 @@
 | VII · Singular quartics and the cost of learning | Can equal-order singularities have different optimal query costs? | [PDF](paper-vii-singular.pdf) · [Source](paper-vii-singular.tex) |
 | VIII · Realizing multilinear operations by projection and transcendental growth by deletion | Can deletion alone produce a Liouville limit? | [PDF](../group-tensors/paper-viii-projection.pdf) · [Source](../group-tensors/paper-viii-projection.tex) |
 | IX · How many inputs reveal a group law? | How does losing shared labels affect reconstruction? | [PDF](../group-tensors/paper-ix-words.pdf) · [Source](../group-tensors/paper-ix-words.tex) |
+| X · Arithmetic instability under a fixed cyclic mask | Which perturbations preserve Liouville growth, and when can a change be detected? | [PDF](../visibility/paper-x-instability.pdf) · [Source](../visibility/paper-x-instability.tex) · [Replay and checks](../visibility/) |
 
 [Reproduction and Lean scope for Papers VIII and IX](../group-tensors/)
 

@@ -1,5 +1,21 @@
 # Generation, evolution and observation
 
+## Paper X · Arithmetic instability under a fixed cyclic mask
+
+[Review draft](paper-x-instability.pdf) · [Source](paper-x-instability.tex) · [Lean lemmas](../../lean/ATG/Instability.lean) · [Interactive replay](instability.html)
+
+Download instability.html and open it locally. Fix b at 4, choose exponent 4 and compare periods 3 and 19. Change the cap from 123 to 124 to reveal the first discrepancy at depth 6. The replay uses the proved recurrence. For an independent finite check run the following in this directory with Python 3.10+ and Node 24 with TensorScript 0.7.
+
+```sh
+python -B switch.py
+python -B three.py
+node --experimental-strip-types /path/to/TensorScript/src/cli.mjs run switch.tsr
+```
+
+The Python scripts compute specialized convolution witnesses through depth 76, including three inputs over the degree-18 extension. TensorScript checks a derivative calculation and scalar valuation example. For Tensor Space, show the three classes side by side, highlight ties, then display the actual and capped readings on separate rows. The scripts and replay are demonstrations. The proof of the infinite statement is in the draft.
+
+## Earlier programme checks
+
 [Volume III programme](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Generation-evolution-and-observation) · [TensorScript workshop](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Experiments-for-TensorScript)
 
 Run `python checks.py` with Python 3.10 or later. It tests a signed nonassociative algebra on a 13-vertex graph, all retained rows of the cyclic mask, the two multipliers at each nontrivial nineteenth root and 39 integer specializations. The specializations use the third variable zero to avoid incidental cancellation. They illustrate the polynomial statement. They do not establish it.

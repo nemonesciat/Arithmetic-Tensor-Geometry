@@ -1,5 +1,7 @@
 # Lean proofs for Arithmetic Tensor Geometry
 
+[Paper X](ATG/Instability.lean) checks the transfer identity through a tie, conditional nonvanishing, the stopped recurrence and a cap comparison. The full arithmetic classification remains a written proof.
+
 ## Generation, evolution and observation
 
 [VisibilityProgramme](ATG/VisibilityProgramme.lean) checks ordered path composition and its converse, cyclic offsets, polynomial identities and the cap comparison. See [the experiment notes](../notes/visibility/) for written proof boundaries and TensorScript examples.
