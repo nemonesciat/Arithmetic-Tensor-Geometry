@@ -4,6 +4,8 @@
 
 [Review draft](paper-xxiv-commuting.pdf) · [Source](paper-xxiv-commuting.tex) · [Selected Lean proofs](../../lean/ATG/DiagramCost.lean) · [Checks](diagram_cost.py)
 
+Draft 2 adds [Lean lemmas](../../lean/ATG/Consistency.lean) and [finite checks](consistency.py). Review composition on p. 8, the linear price and Jordan length on pp. 9–10, error and partial calibration on pp. 11–12, and strong blocking sets on p. 13.
+
 Two readers can predict with one bit yet require an arbitrarily large shared register. Check the cyclic lower bound on p. 3, independent ticks on p. 5 and calibration on p. 7.
 
 ## Paper XXIII · Can internal observers tell two worlds apart?

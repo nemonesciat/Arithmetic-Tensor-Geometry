@@ -1,5 +1,7 @@
 # Lean proofs for Arithmetic Tensor Geometry
 
+[Consistency](ATG/Consistency.lean) proves seven steps for Paper XXIV draft 2, including transport, composition, scalar compatibility and quotient updates. Counting, error averaging and projective geometry remain written proofs.
+
 [Diagram cost](ATG/DiagramCost.lean) checks conditional packing, correlation thresholds, iteration, the prime-clock lower bound and pentagon arithmetic for XXIII–XXIV. The full lattice and capacity arguments remain written proofs.
 
 [Joint selection](ATG/JointSelection.lean) checks algebraic and boundary steps for XXIII draft 2, the strict cost gap, a variance recurrence, the sign calculation and transport of operations. The tensor-lattice interpretation and asymptotic argument remain written proofs.
