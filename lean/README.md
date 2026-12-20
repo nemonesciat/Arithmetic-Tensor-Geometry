@@ -1,5 +1,7 @@
 # Lean proofs for Arithmetic Tensor Geometry
 
+[Joint selection](ATG/JointSelection.lean) checks algebraic and boundary steps for XXIII draft 2, the strict cost gap, a variance recurrence, the sign calculation and transport of operations. The tensor-lattice interpretation and asymptotic argument remain written proofs.
+
 [Local worlds](ATG/LocalWorlds.lean) checks the parity toggle, matched deterministic evolution, star idempotents, height and cut lemmas, and the rank bound conditional on the slice alternatives of XXIII. The isomorphisms and tensor lattice argument remain written proofs.
 
 [Internal records](ATG/InternalRecord.lean) proves the circuit induction for all ring lengths at least two, exact decoder, memory-label and subset criteria, and algebraic identities for the weak response and Fisher loss in XXII draft 2.

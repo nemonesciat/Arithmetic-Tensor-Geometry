@@ -1,3 +1,4 @@
+import ATG.JointSelection
 import ATG.LocalWorlds
 import ATG.InternalRecord
 import ATG.Transverse

@@ -15,7 +15,7 @@
 \newcommand{\pow}[1]{^{\otimes #1}}
 \begin{document}
 \markright{\small ARITHMETIC TENSOR GEOMETRY\quad / \quad XXIII\qquad One law across scales}
-{\small PAPER XXIII / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+{\small PAPER XXIII / REVIEW DRAFT 2 \hfill ARITHMETIC TENSOR GEOMETRY}
 
 \vspace{4mm}
 {\LARGE\bfseries Can internal observers tell two worlds apart?\par}
@@ -24,7 +24,7 @@
 \smallskip
 {\small AI-assisted research draft prepared with OpenAI Codex. Proofs and priority await independent review.}
 
-\textbf{Abstract.} Two rank-four integral multiplication tensors agree up to isomorphism over the reals and compatibly at every finite modulus. No observer assembled from the specified local experiments can distinguish them, even with feedback or tensor powers. One order nevertheless has a one-dimensional integral direct factor and the other has none. We compute three prices for testing the discrepancy: a common calibration across primes, the height of a lift of a modular projector, and a denominator budget for isolating part of a tensor power. In the second order the minimum nonzero rank at budget $2^j$ on $r$ copies is $4^{r-j}$ for $0\le j\le r$, even for joint masks. The first order allows rank one for free. We relate this to the design of internal instruments and state precisely which experiments the equivalence excludes.
+\textbf{Abstract.} Two rank-four integral multiplication tensors agree up to isomorphism over the reals and compatibly at every finite modulus. No observer assembled from the specified local experiments can distinguish them, even with feedback or tensor powers. One order nevertheless has a one-dimensional integral direct factor and the other has none. We compute three prices for testing the discrepancy: a common calibration across primes, the height of a lift of a modular projector, and a denominator budget for isolating part of a tensor power. In the second order the minimum nonzero rank at budget $2^j$ on $r$ copies is $4^{r-j}$ for $0\le j\le r$, even for joint masks. The first order allows rank one for free. We give an asymptotic two-resource comparison. In another graph a joint mask shifts the one-copy Euclidean threshold. Isotropic fluctuations give the squared price an independent variance interpretation.
 
 \section{What is an observer allowed to build?}
 A scientist can construct a better clock out of the matter under investigation. It would be unsatisfactory to compare two laws by fixing one poor clock. Instead close the experimental rules under construction of new instruments. The question then becomes whether an isomorphism of the available operations carries each newly constructed experiment to its counterpart.
@@ -285,12 +285,195 @@ A trajectory gives one evolution. An algorithmic predictor takes an arbitrarily 
 The preprint \cite{atg} prices communication for reproducing a shared index with simultaneous error constraints. Here the common resource is the ability to identify and act on the same sector under several arithmetic realizations. The cost can occur in the calibration, in a large integral representative, or in a denominator. These are different tasks with different units. The sharp exchange we prove is between the denominator and the retained rank for one class of instruments. An equivalence converting all these currencies is an open question.
 
 \newpage
+\section{When is the Euclidean exponent critical?}
+Two questions about $q=2$ need separate answers. Which norm records the energy of independent fluctuations? At which exponent does it pay to concentrate on fewer coordinates? The first has a geometric answer. The second also depends on arithmetic.
+
+Let $L$ come from a connected graph on $N\ge2$ sites with smallest edge prime $p$. On $r$ copies let $S$ be a nonempty mask, $s=|S|$, and let $d$ be its least clearing denominator. Use base-two logarithms. Put
+\[
+ a=\log_2 d,\qquad b=\log_2(N^r/s).
+\]
+The full mask has $(a,b)=(0,0)$. For every proper mask $a>0$ by Theorem 6. Relative to the full mask, the log cost of $d s^{1/q}$ is $a-b/q$. Concentration helps precisely when $b>qa$. Define
+\[
+ q_r=\max_{S\text{ proper, nonempty}}\frac{b}{a},
+ \qquad q_*=\sup_{r\ge1}q_r .
+\]
+These are thresholds for beating the full mask, not a claim that the same mask wins for every smaller exponent. For $q=q_*$ the full mask is optimal at every finite depth, but a proper mask need not attain equality.
+
+\begin{theorem}
+For every such connected graph, $q_*\le\log_p N$. If a singleton has price $p$, equality holds already at one copy and
+\[
+       \min_S d s^{1/q}=\min\{p^r,N^{r/q}\}.
+\]
+In this class the Euclidean transition occurs exactly when $N=p^2$.
+\end{theorem}
+\begin{proof}
+Theorem 6 bounds $b$ by $\log_2 N$ times $\log_p d$. With a cheapest singleton, each integer step $0\le j\le r$ has a mask of rank $N^{r-j}$ and denominator $p^j$. The logarithm of the proposed cost on those steps is affine in $j$, and the rank bound rules out cheaper intermediate choices.
+\end{proof}
+
+For a star with a leaf priced at two, the transition is below two on three sites, exactly two on four and above two on eight. In general the cost of isolating one coordinate balances a square root of the available dimension only in the matched case. The parallelogram law characterizes inner-product norms \cite{jvn}. It cannot force a congruence graph to have a prescribed number of vertices.
+
+\newpage
+\section{A complete price curve for two resources}
+Here we determine which data suffice for the asymptotic comparison of denominator and selectivity. For each block of $r$ copies use the points $(a/r,b/r)$ just defined. Allow an increased budget or a reduced promised selectivity, and take the closure of the union over block lengths in the nonnegative quadrant. Call the resulting region $\mathcal C_L$. Write $F_L(x)$ for its highest ordinate at budget $x$. For $\lambda\ge0$ define
+\[
+ H_r(\lambda)=\max_S(b-\lambda a),\qquad
+ H_L(\lambda)=\lim_{r\to\infty}H_r(\lambda)/r.
+\]
+This scalar price penalizes a bit of denominator by $\lambda$ bits of selection.
+
+\begin{theorem}
+The limit exists and equals $\sup_r H_r(\lambda)/r$. The region $\mathcal C_L$ is convex and determined by these prices:
+\[
+ F_L(x)=\inf_{\lambda\ge0}\{ H_L(\lambda)+\lambda x\},
+ \qquad q_*=\inf\{\lambda\ge0:H_L(\lambda)=0\}.
+\]
+Thus the prices determine all comparisons by inclusion of these closed two-resource regions.
+\end{theorem}
+\begin{proof}
+Product masks multiply ranks and their least denominators multiply. For the latter fact, express each indicator in an integral basis as a primitive integer vector divided by its least denominator. The numerator is primitive since a common divisor, coprime to the denominator by minimality, would divide every split entry after clearing, including the denominator itself. The tensor of primitive integer vectors is primitive by reduction at each prime.
+
+Hence $H_r$ is superadditive in block length and lies between zero and $r\log_2 N$. Repeating any fixed block and padding the remainder with full masks proves the limit assertion. Concatenating two blocks with copy proportions tending to any desired fraction proves convexity after closure. The boundary is concave, nondecreasing and bounded. At a positive budget it admits a supporting line of nonnegative slope. Its intercept is $H_L$ at that slope by the definition of the closure. At zero, Theorem 7 supplies the line of slope $\log_p N$ through the origin. This proves the first formula. The full mask gives zero and a positive excess at any finite block repeats at positive rate, proving the second.
+\end{proof}
+
+In particular, for $1\le q<\infty$ the optimum cost $C_q(r)=\min_S d|S|^{1/q}$ obeys
+\[
+ \lim_{r\to\infty} C_q(r)^{1/r}=2^{(\log_2 N-H_L(q))/q}.
+\]
+Indeed $q\log_2 C_q(r)=r\log_2 N-H_r(q)$ before taking the limit.
+
+This is convex resource accounting in the spirit of \cite{fritz}. Strassen-type spectra use monotone semiring homomorphisms \cite{cvz,zuiddam}. Here completeness is for one projected rate region. We have neither a classification of tensor convertibility nor a proof of additivity between different orders.
+
+\newpage
+\section{A joint selection beats every product strategy}
+A one-copy curve need not predict the asymptotic one. On $N\ge3$ sites name two $a,b$ and let $C$ be the remaining nonempty set. Impose a 2-edge on $a,b$, a 5-clique on $\{a\}\cup C$, and a 7-clique on $\{b\}\cup C$. A clique requires all its entries congruent at that prime. Write $L_N$ for this order. Every proper nonempty cut crosses at least two labels: test a triple $a,b,c$ that is not constant. Thus its price is divisible by 10, 14 or 35. The singleton $a$ costs 10.
+
+\begin{theorem}
+At two copies the minimum nonzero rank for numerical budget $D$ is
+\[
+ R_{L_N}(2,D)=
+ \begin{cases}
+ N^2 & 1\le D<10,\\
+ N & 10\le D<70,\\
+ 2 & 70\le D<100,\\
+ 1 & D\ge100 .
+ \end{cases}
+\]
+The rank-two step is impossible for a product of two masks below budget 100.
+\end{theorem}
+\begin{proof}
+Let $u=10 e_a$ and $v=5 e_a+7 e_b$. Both belong to $L_N$. The tensor
+\[
+ u\otimes v+v\otimes u-u\otimes u
+       =70(e_a\otimes e_b+e_b\otimes e_a)
+\]
+clears the off-diagonal pair. Its rows require factors 10 and 14, hence the least denominator is 70. A singleton pair costs at least 100 by multiplicativity. The remaining upper bounds use full and singleton factors.
+
+Any nonconstant mask has a nonconstant row or column and costs at least 10. Suppose a nonempty mask has fewer than $N$ entries and clearing cost $d<70$. There are both occupied and empty rows, and every occupied row is proper. Across a $p$-edge joining an occupied row to an empty row the slice argument of Theorem 6 gives $p\mid d$ and the occupied row is cleared by $d/p$. Thus $d$ is divisible by $10p,14p$ or $35p$.
+
+No such boundary can have label 7. All rows except possibly $a$ therefore have the same occupancy status. Row $a$ must have the opposite status. There are now boundaries at both 5 and 2. The first forces $d=50$ below 70, while the second requires divisibility by 20, 28 or 70. This contradiction proves the lower bound.
+\end{proof}
+
+\newpage
+\subsection*{A transition shifted by joint measurements}
+Set $N=100$. One copy has $q_1=2$: the cheapest singleton and the full mask both cost 10 in Euclidean norm. On two copies their products all cost 100. The unrestricted optimum is instead $70\sqrt{2}$. The reduction in squared cost is exact:
+\[
+                 \frac{70^2\cdot 2}{100^2}=\frac{49}{50}.
+\]
+On $2m$ copies, repeating the pair achieves at most $(49/50)^m$ times the best squared cost of separate one-copy choices. This is a ratio of costs, not an assertion of independence of the selected words. A longer joint design might improve it further.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\hline
+Two-copy strategy & Price & Rank & Squared cost\\ \hline
+Full mask & 1 & 10000 & 10000\\
+One singleton, one full & 10 & 100 & 10000\\
+Off-diagonal pair & 70 & 2 & 9800\\
+Two singletons & 100 & 1 & 10000\\ \hline
+\end{tabular}
+\end{center}
+
+Consequently
+\[
+ q_*\ \ge\ q_2=\frac{\log(5000)}{\log(70)}
+       \simeq 2.00475526>2,\qquad
+ H_{L_{100}}(2)\ge\tfrac12\log_2(50/49)>0.
+\]
+The equality for $q_2$ follows by comparing the four steps of Theorem 9. Using only independent copies of one-copy masks would give zero for the last price. The two-copy witness lies strictly above their entire convexified tradeoff.
+
+\subsection*{Why the saving occurs}
+Individually $e_a\otimes e_b$ and $e_b\otimes e_a$ cost 140. After summation the two congruence constraints at two share a single factor of two. The displayed tensor identity certifies this integrality in the tensor product of the orders. It does not follow just by inspecting denominators of entries in split coordinates, which are already zero or one.
+
+This example has no singleton of price two. It resolves the existence question left by Theorem 6, while the exact value of $q_*$ for this family remains open. In particular the lower bound from repeating pairs is not an upper bound on other blocks.
+
+\newpage
+\section{When squared price measures noise}
+Bach \cite{bach} studies how constant-step stochastic gradient descent forgets initial data and retains noise. His quadratic is an objective; the associated gradient step is affine. Our quadratic maps iterate directly. A precise link comes from applying a cleared reading to the error of his simplest model.
+
+For the objective $h\|x-x_*\|_2^2/2$, $h>0$, use deterministic initial error, step $0<\gamma<2/h$ and independent centered gradient noise vectors with covariance $\sigma^2 I$. Writing $a=1-\gamma h$, the error satisfies
+\[
+ E_{t+1}=a E_t-\gamma\xi_{t+1},\quad
+ \mathbb E E_t=a^t E_0,\quad
+ \mathrm{Cov}(E_t)=v_t I,\quad
+ v_t=\gamma^2\sigma^2\frac{1-a^{2t}}{1-a^2}.
+\]
+The variance recurrence $v_{t+1}=a^2v_t+\gamma^2\sigma^2$ gives the formula. For the unnormalized scalar reading $Y=d\sum_{i\in S}E_{t,i}$,
+\[
+                     \mathrm{Var}(Y)=v_t d^2|S|.
+\]
+The same expression gives the expected squared centered Euclidean error of the cleared vector projection. Thus the two-copy ratio $49/50$ compares noise power in this specified device. Dividing the reading by $d$ removes the factor $d^2$. Changing the mask also changes the target. No universal improvement in estimation accuracy or signal-to-noise ratio follows.
+
+\subsection*{An exact converse}
+For any finite-variance random vector, suppose scalar readings have variance $v d^2 |S|$ for every nonempty mask, each with any prescribed positive clearing price. Dividing by $d^2$, singletons give diagonal entries $v$ and pairs give zero off-diagonal covariance. Thus equal variances and uncorrelated coordinates are necessary and sufficient. Independence is stronger than required. If $v>0$ and at least two sites exist, matching these standard deviations to a common multiple of $d|S|^{1/q}$ forces $q=2$ by comparing a singleton and a pair.
+
+For general covariance $C_t$ the variance is $d^2 e_S^\top C_t e_S$. Correlation can raise or lower this value. For curvature matrix $H$ the covariance update is $C_{t+1}=(I-\gamma H)C_t(I-\gamma H)^\top+\gamma^2\Sigma$ under additive independent noise. This suggests pricing masks in a time-dependent quadratic form. The random error is modeled over the real split coordinates. Integrality is imposed on the apparatus, not on the noise.
+
+\newpage
+\section{When does a shared reference emerge?}
+In a finite model let a group $G$ act on hidden configurations $X$ by relabelings. Suppose the original complete report is the orbit $Gx$. Add a calibrated relation $R$ and assume access to the complete isomorphism type of the pair $(x,R)$. With $R$ fixed, equality of enlarged reports is precisely membership in one orbit under the stabilizer $G_R$: a relabeling of the pair must preserve $R$, and any such relabeling transports the pair. A target question becomes identifiable exactly when constant on these smaller orbits. With less than a complete report, invariance is only a necessary condition.
+
+For two laboratories with local sets of $n$ labels, independent permutations act transitively on pairs of labels. A bijection $f$ linking the two sets reduces the freedom to pairs $(g,fgf^{-1})$. Agreement $y=f(x)$ becomes observable even while no absolute label is singled out. An internally constructed deterministic relation from fully symmetric inputs under equivariant operations is itself fixed by the original group. Indeed $R=gR$ follows by applying equivariance to the fixed input. No such procedure can select a bijection for $n>1$. Random independent labels can break symmetry in a run without certifying alignment to a preexisting external pairing. A physical interaction coupling the apparatuses changes the available structure.
+
+\subsection*{A quantum comparison with an exact success probability}
+For a standard reference-frame setting \cite{frames}, write $|s_\phi\rangle=(|0\rangle+s e^{i\phi}|1\rangle)/\sqrt2$ with $s=\pm1$. With uniformly unknown phase a single qubit averages to $I/2$. Any number of copies with the same unknown sign and common uniform phase still hides the sign by the change of variable $\phi\mapsto\phi+\pi$.
+
+Now use a reference $|+_\phi\rangle$ and a signal $|s_\phi\rangle$ with the same phase. Averaging the pair over $\phi$ leaves the zero- and two-excitation sectors with probability $1/4$ each, independent of $s$. The remaining half is supported on the orthogonal alternatives
+\[
+                        (s|01\rangle+|10\rangle)/\sqrt2.
+\]
+Measure which sector occurs, distinguish the two alternatives in the middle sector and guess elsewhere. Optimal equal-prior success is $3/4$: outside the middle sector the density operators coincide. Independent uniform phases instead give $I/4$ and success $1/2$. All operations used in the comparison can preserve total excitation number. The common phase relation is a resource supplied by preparation. This is a physical example of relational access, not an implementation of the congruence orders.
+
+\newpage
+\section{Transporting an operation between representations}
+Suppose $h:X\to Y$ retains only a chosen description of an object, and $T:X\to X$ is an operation. Can one implement an operation $U$ on descriptions alone so that
+\[
+                 \begin{array}{ccc}
+                  X &\xrightarrow{\ T\ }& X\\
+                  {\scriptstyle h}\downarrow &&\downarrow{\scriptstyle h}\\
+                  Y &\xrightarrow{\ U\ }& Y
+                 \end{array}
+                  \qquad hT=Uh ?
+\]
+Such a $U$ on the image exists precisely when $h(x)=h(x')$ implies $h(Tx)=h(Tx')$. Define $U(hx)=h(Tx)$; the condition is exactly well-definedness. These operations preserve the equivalence relation given by the fibers of $h$, and descent preserves identities and composition. Thus the compatible endomorphisms act on the quotient. For a whole category of operations, compatible representation maps across all objects satisfying the corresponding squares give a natural transformation between the two interpretations. One informal analogy alone does not specify those functors.
+
+\subsection*{A quantitative obstruction}
+For a finite $X$ and a scalar description $h:X\to\R$, the best possible worst-case error with unrestricted real-valued output is
+\[
+ \inf_U\max_x|h(Tx)-U(hx)|
+ =\tfrac12\max_{h(x)=h(x')} |h(Tx)-h(Tx')|.
+\]
+Each fiber forces half its range by the triangle inequality. Its midpoint attains the bound. A discrete output alphabet may prevent choosing that midpoint. With a distribution and squared loss the optimal rule is the conditional mean, with residual expected conditional variance.
+
+For example, take a pair of intensities $(a,b)$, retain the mean and let $T$ double contrast around that mean without clipping. The induced operation on means is the identity. If $T$ instead squares intensities, $(0,1)$ and $(1/2,1/2)$ have equal means but output means $1/2$ and $1/4$. The two examples alone force error $1/8$. Retaining the second moment recovers the new mean in one step. Updating the second moment itself requires additional analysis.
+
+Compositional semantics \cite{meaning,translate} and neural style transfer \cite{style} motivate the question. A description of brushwork, a numerical representation of an image and a person's reported response to it require different maps. Whether a visual operation induces a reliable psychological transformation requires data, a specified population and a test of the residual variation. A stylistic label alone cannot diagnose a person.
+
+\newpage
 \section{Review and further experiments}
 \textbf{Provenance.} Congruence graphs, idempotent decompositions, local comparison, binary trades, experiment comparison and tensor-product amplification have substantial prior literatures. Product-code bounds also reason by slicing \cite{code}. We request review of the combination of compatible local equivalence with the height formula, the exact budget profile for correlated masks, and the use of shared marks to test calibration. We do not claim priority for the individual examples or estimates.
 
 \textbf{Verification.} The companion \texttt{local\_worlds.py} checks integral multiplication tables, local basis changes through fourth powers of five small primes, parity views and finite height witnesses. It enumerates every nonempty mask in two copies of the star using the inverse tensor basis. The Lean file \texttt{ATG.LocalWorlds} verifies the parity toggle, a matched deterministic controller iterated through time, star idempotent and height lemmas, the cut calculation and the numerical induction given the two slice alternatives. The isomorphisms and the lattice argument producing the alternatives remain written proofs.
 
-\textbf{Next tests.} Without an external mark, which couplings between instruments create a common reference? When a connected graph has no singleton of minimum price, can a correlated mask outperform every product mask? What replaces the profile for noncommutative orders, or for noisy preparations with constrained memory? A physical application needs a reason that a common integral structure is accessible and that module projections are the available instruments.
+\textbf{Next tests.} Compute the regularized price for $L_{100}$. Can blocks longer than two further improve Theorem 9? Characterize the profiles under correlated noise. \texttt{ATG.JointSelection} checks the cut and boundary implications, the mask identity, the strict numerical gap, a covariance recurrence and descent. \texttt{joint\_selection.py} checks small masks and the large witness. General arguments remain written proofs.
 
 \begin{thebibliography}{14}\small
 \bibitem{xxii} Arithmetic Tensor Geometry. \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/9c5126f4a390fc1991d82b45835c80b7b8471c45/notes/visibility/paper-xxii-beyond.pdf}{The geometry beyond an orbit}, XXII, draft 2.
@@ -305,5 +488,15 @@ The preprint \cite{atg} prices communication for reproducing a shared index with
 \bibitem{three} I. Doron-Arad and E. Mossel. \href{https://arxiv.org/abs/2612.22767}{The three-body problem is computationally hard}. Preprint.
 \bibitem{atg} OpenAI. \href{https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026}{Arithmetic tensor geometry}. December 11, 2026 edition.
 \bibitem{code} E. Ben-Sasson and M. Sudan. \href{https://arxiv.org/abs/cs/0408066}{Robust locally testable codes and products of codes}.
+\newpage
+\bibitem{jvn} P. Jordan and J. von Neumann. \href{https://doi.org/10.2307/1968653}{On inner products in linear, metric spaces}.
+\bibitem{fritz} T. Fritz. \href{https://arxiv.org/abs/1504.03661}{Resource convertibility and ordered commutative monoids}.
+\bibitem{cvz} M. Christandl, P. Vrana and J. Zuiddam. \href{https://arxiv.org/abs/1709.07851}{Universal points in the asymptotic spectrum of tensors}.
+\bibitem{zuiddam} J. Zuiddam. \href{https://arxiv.org/abs/1807.00169}{The asymptotic spectrum of graphs and the Shannon capacity}.
+\bibitem{bach} F. Bach. \href{https://francisbach.com/asymptotic-analyses-of-sgd/}{Asymptotic analyses of stochastic gradient descent}. Machine Learning Research Blog.
+\bibitem{frames} S. D. Bartlett, T. Rudolph and R. W. Spekkens. \href{https://arxiv.org/abs/quant-ph/0610030}{Reference frames, superselection rules, and quantum information}.
+\bibitem{meaning} B. Coecke, M. Sadrzadeh and S. Clark. \href{https://arxiv.org/abs/1003.4394}{Mathematical foundations for a compositional distributional model of meaning}.
+\bibitem{translate} T.-D. Bradley, M. Lewis, J. Master and B. Theilman. \href{https://arxiv.org/abs/1811.11041}{Translating and evolving: towards a model of language change in DisCoCat}.
+\bibitem{style} L. A. Gatys, A. S. Ecker and M. Bethge. \href{https://arxiv.org/abs/1508.06576}{A neural algorithm of artistic style}.
 \end{thebibliography}
 \end{document}

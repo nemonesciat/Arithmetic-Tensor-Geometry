@@ -4,6 +4,10 @@
 
 [Review draft](paper-xxiii-local.pdf) · [Source](paper-xxiii-local.tex) · [Lean](../../lean/ATG/LocalWorlds.lean) · [Checks](local_worlds.py)
 
+[Draft 2 Lean](../../lean/ATG/JointSelection.lean) · [Joint selection checks](joint_selection.py)
+
+Draft 2 adds a two-resource asymptotic comparison, a strict advantage from joint selection at two copies, and an interpretation using the covariance of stochastic gradient descent. Review Theorems 7–9 on pp. 12–15. Run `python joint_selection.py` for exhaustive small cases and the 100-site witness.
+
 Two integral multiplication laws agree over the reals and compatibly at every finite modulus. A common reference distinguishes them. Theorems 5 and 6 compute the height of a modular witness and the denominator price of retaining a sector in arbitrary tensor powers. Review the experimental assumptions on pp. 3–5 and the slicing argument on pp. 8–10. Run `python local_worlds.py` for the two-copy enumeration and small local examples.
 
 ## Paper XXII · The geometry beyond an orbit
