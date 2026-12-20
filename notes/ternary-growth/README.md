@@ -34,6 +34,7 @@
 | XXVI · Can a system discover its own consistency cost? | What can internal readings certify about hidden multiplication? | [PDF](../visibility/paper-xxvi-internal-cost.pdf) · [Source](../visibility/paper-xxvi-internal-cost.tex) · [Checks](../visibility/internal_cost.py) |
 | XXVII · What geometry must every observer simulate? | How many translated parity readings recover one valuation? | [PDF](../visibility/paper-xxvii-observation.pdf) · [Source](../visibility/paper-xxvii-observation.tex) · [Checks](../visibility/observation_core.py) |
 | XXVIII · Can an observer recover the geometry of its world? | Which partitions survive when state and probe addresses are hidden? | [PDF](../visibility/paper-xxviii-geometry.pdf) · [Source](../visibility/paper-xxviii-geometry.tex) · [Checks](../visibility/observation_distance.py) |
+| XXIX · Can an observer learn the dimension of its world? | How much memory does reliable inference require with reversible updates? | [PDF](../visibility/paper-xxix-dimension.pdf) · [Source](../visibility/paper-xxix-dimension.tex) · [Checks](../visibility/internal_dimension.py) |
 
 [Reproduction and Lean scope for Papers VIII and IX](../group-tensors/)
 

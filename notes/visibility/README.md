@@ -1,5 +1,11 @@
 # Generation, evolution and observation
 
+## Paper XXIX · Can an observer learn the dimension of its world?
+
+[Review draft](paper-xxix-dimension.pdf) · [Source](paper-xxix-dimension.tex) · [Lean](../../lean/ATG/InternalDimension.lean) · [Checks](internal_dimension.py)
+
+Page 2 classifies dimensions compatible with a family of motions. Pages 3–6 give a sharp error threshold and exact state counts for deterministic and reversible observers. Please check the distinction between clean and received evidence and the common continuations on page 6.
+
 ## Paper XXVIII · Can an observer recover the geometry of its world?
 
 [Review draft](paper-xxviii-geometry.pdf) · [Source](paper-xxviii-geometry.tex) · [Lean](../../lean/ATG/ObservationDistance.lean) · [Checks](observation_distance.py)

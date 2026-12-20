@@ -1,0 +1,187 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{myheadings}
+\markright{\small ARITHMETIC TENSOR GEOMETRY\quad / \quad XXIX\qquad Internal dimension}
+\raggedbottom
+\emergencystretch=2em
+\newtheorem{theorem}{Theorem}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Om}{\Omega_P}
+\begin{document}
+{\small PAPER XXIX / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+
+\vspace{4mm}
+{\LARGE\bfseries Can an observer learn the dimension of its world?\par}
+\medskip
+{\large Arithmetic scale, unreliable evidence and the memory cost of reversibility\par}
+
+\section*{1. One motion on sixty-four states}
+Imagine an observer who can name sixty-four states, follow a map on them and count its distinct outputs. The map pushes two low binary digits of zeros into a six-digit register, dropping the highest two digits. Its image has sixteen states. A second account groups the six digits into three pairs, reading each pair as one bit in each of two coordinates. The same map now advances both coordinates by one place. All transitions agree.
+
+Add another map pushing in three zero digits. The two image losses, measured in bits, are two and three. No common coordinate width greater than one divides both. Within the model below this resolves the dimension even though neither motion advances by just one bit.
+
+\textbf{Four questions.} Which dimensions are observationally equivalent? How many false reports can the answer withstand? How many memory states must a learner possess? What changes if every update of that memory must be invertible?
+
+Our main result concerns the last two questions. Write $\Om(m)$ for the number of weakly order-preserving maps of a finite prerequisite poset $P$ into a chain of $m$ values. For a precise evidence promise, the optimal deterministic one-pass learner tolerating $f$ false reports needs exactly $\Om(f+2)$ states. For clean evidence a learner with reversible updates through $N$ steps needs exactly $\Om(N+1)$ states. Thus a fault budget and a reversible time horizon have the same state price when $N=f+1$. The tasks and promises differ. Page 6 proves a stronger joint result: at a fixed horizon exceeding the fault budget, reversibility already pays for all the memory needed to tolerate the faults.
+
+\textbf{Limits of the model.} An internal observer receives data available within the system. It has no privileged coordinates. We specify its prior knowledge of the family of worlds. The streaming results start after the observations have been reduced to reports. They do not count the work or storage to survey a whole world. Reversibility is imposed on the learner's register for each fixed input symbol. We assume no external tape of forgotten history.
+\newpage
+\section*{2. How much dimension is visible?}
+Fix a known prime $p$ and state count $p^H$, $H\ge1$. A candidate world is
+\[
+ X_{d,h}=(\Z/p^h\Z)^d,\qquad dh=H.
+\]
+By dimension we mean $d$, the number of coordinates per shared precision step. At level $j$ there are $p^{dj}$ congruence classes. For the full infinite continuation with common-prefix distance $p^{-j}$ the covering exponent is $d$, since $p^{dj}$ balls of radius $p^{-j}$ are necessary and sufficient. A finite set itself has box dimension zero. Without a length calibration a change from $p^{-j}$ to $p^{-\alpha j}$ changes the limiting exponent to $d/\alpha$.
+
+The observer sees complete named-state maps promised to be simultaneous multiplications by unknown powers $p^{s_i}$, $0\le s_i\le h$, in one common coordinate system. It may also see some congruence partitions, with their level numbers withheld. There is no addition table or list of fundamental coordinate directions.
+
+\begin{theorem}[Exact ambiguity]
+Record $m_i=H-\log_p|\mathrm{im}(T_i)|$ for each map, and $\log_p$ of the number of classes for each partition. Call all these integers $m_i$. For data from the model, the possible dimensions are exactly the positive divisors of
+\[
+                           G=\gcd(H,m_1,\ldots,m_n).
+\]
+Even the complete transition tables, repeated compositions and the supplied partitions cannot distinguish these alternatives.
+\end{theorem}
+\begin{proof}
+Each loss is $ds_i$ and each partition count exponent is $dj$. Flatten the low digits in successive layers of $d$ digits, using one common ordering of the coordinates. A transition inserts $m_i$ zeros at the low end and truncates to $H$ digits. Each supplied partition specifies equality of the first $m_i$ digits. For any divisor $e$ of $G$, regroup the very same string into layers of $e$ digits. This single bijection realizes every operation and partition at dimension $e$. Necessity follows from divisibility.
+\end{proof}
+
+If the observer is promised that the underlying step counts, level numbers and $h$ have gcd one, $G=d$. Without this promise $G$ is the largest compatible dimension. If $G=1$, even that promise is unnecessary. A labeled one-step motion also determines $d$ immediately. This illustrates exactly which external calibration the gcd argument replaces.
+\newpage
+\section*{3. When does contamination erase dimension?}
+We treat more general evidence to isolate the role of geometry. Let $P$ be a finite partially ordered set. A feature $y$ requires every $x\le y$. An ideal here means a downward closed subset, including the empty set. The unknown truth is an ideal $D$. Each report is an ideal $I$. Clean reports contain $D$ and may allow extra features.
+
+For dimension write $H=\prod_{\ell}\ell^{a_\ell}$. Use one chain of length $a_\ell$ for each prime $\ell$, with no relations between chains. The divisors of $H$ correspond to ideals by including the first $v_\ell(d)$ features of each chain. A report $m$ yields the ideal of $\gcd(H,m)$. Every ideal can be reported, since each divisor can be a loss. A feature absent from the truth must occasionally be ruled out if we are to learn anything.
+
+\begin{theorem}[Sharp worst-case threshold]
+Assume $P$ is nonempty. Suppose every absent feature is omitted by at least $w\ge1$ clean reports before corruption. After at most $e$ erasures and $f$ arbitrary replacements, uniform exact recovery for all such streams is possible precisely when
+\[
+                             w>e+2f.
+\]
+\end{theorem}
+\begin{proof}
+Each true feature is absent at most $f$ times in the received stream. Each false one is absent at least $w-e-f$ times. Apply the threshold $f$.
+
+Conversely choose truths $\varnothing$ and $P$. Use respectively $w$ empty reports and $w$ full reports. Erase the same $\min(e,w)$ positions. If the remaining length is at most $2f$, choose a common word of empty and full reports with at most $f$ copies of either. It is within the allowed budget of both sources. Extra full reports common to both may be appended.
+\end{proof}
+
+For dimension the empty and full ideals are $1$ and $H$. This is a worst-case statement for the whole family. Particular schedules may carry other information. If every level $1,\ldots,h$ is reported once, then the missing next power on a chain for $\ell\mid h$ is witnessed $h-\lfloor h/\ell\rfloor$ times, by counting level numbers indivisible by $\ell$. A schedule revealing $h$ by its length would of course disclose $d$ separately. We assume no such side information.
+\newpage
+\section*{4. The exact price of an internal record}
+From here on use a promise on the \emph{received} word $W$. At most $f$ whole reports fail to contain $D$. Every feature outside $D$ is omitted at least $f+1$ times. This includes the successful regime of Theorem 2. It can also include other inputs. The following minimum is for this received-word promise, without a guaranteed clean schedule.
+
+A deterministic machine reads one report at a time. The final state alone gives the answer whenever the word is promised. A transition is defined on every state and report. Outside the promise the output is unrestricted. The machine cannot reread earlier inputs.
+
+\begin{theorem}[Optimal memory]
+The minimum number of states for arbitrary lengths is $\Om(f+2)$.
+\end{theorem}
+\begin{proof}
+For each $x\in P$ store its number of omissions capped at $f+1$. The resulting function $c:P\to\{0,\ldots,f+1\}$ is weakly increasing, since absence of a prerequisite forces absence of a dependent feature. Increment the omitted entries, stopping at the cap. Return $\{x:c(x)\le f\}$. The two promise clauses give correctness.
+
+For the converse take \emph{any} weakly increasing $c$ with this range. Form a prefix of $f+1$ reports, the nested ideals
+\[
+    I_f(c), I_{f-1}(c),\ldots,I_0(c),\qquad I_j(c)=\{x:c(x)\le j\}.
+\]
+Feature $x$ is omitted exactly $c(x)$ times. For $0\le k\le f$ append $f-k$ empty reports. The resulting word is promised for truth $I_k(c)$: only the $k$ lower-index prefix reports and the appended empties can fail to contain it. Every outsider is omitted at least $k+1+f-k=f+1$ times.
+
+Distinct profiles differ at a cut $k$. Append the same $f-k$ empties to their prefixes. Both completed words are promised and have different required outputs. Equal prefix states would give equal final states. Thus all $\Om(f+2)$ prefixes need distinct states.
+\end{proof}
+
+This is a continuation argument under a promise. The nested prefixes make the number of bad \emph{reports} small simultaneously for all true features. Separate per-feature bounds alone would not establish that property. The prefixes have equal length, so an external step counter alone cannot defeat this lower bound.
+\newpage
+\section*{5. The cost of keeping updates reversible}
+Now assume clean reports, with correct output their intersection. Every word is valid for that truth. Fix a horizon $N\ge1$. For every report $I$ the state update must be a permutation of the register. The report itself is available when undoing its update. Correctness is required at every stopping time through $N$, with the empty intersection understood as $P$.
+
+\begin{theorem}[Reversible memory]
+The exact minimum is $\Om(N+1)$ states. In particular no fixed finite reversible register suffices for unbounded clean histories if $P$ is nonempty.
+\end{theorem}
+\begin{proof}
+Consider descending words $I_1\supseteq\cdots\supseteq I_N$. Their final answer is the last report. If two such words give the same state, their last reports agree. Cancel that common permutation. Inductively all preceding reports agree. Descending words correspond bijectively to increasing omission counts in $\{0,\ldots,N\}$, since every feature is omitted on a final segment of the word. Thus there are $\Om(N+1)$ distinguishable words.
+
+For the matching construction keep the uncapped omission counts in that same space. On profiles with maximum at most $N-1$, the update for a fixed report adds its omission indicator. It preserves order, lands in the state space and is injective by cancellation of addition. Extend this partial injection to a permutation by any bijection between the unused domain and range. Before every required step the actual register is in the prescribed domain. Output the zero entries.
+\end{proof}
+
+The lower bound still works if answers are required only at step $N$ and updates can vary with time. Equal states at an earlier common time would remain equal after padding both prefixes with full reports. That padding leaves their intersections unchanged.
+
+\textbf{The correspondence.} The clean reversible horizon $N=f+1$ and the unrestricted-update fault budget $f$ cost exactly the same number of states. The hard histories are the same chains of reports. Reversibility distinguishes them by peeling off the last report. Fault tolerance distinguishes them by adding a common continuation.
+
+For a single feature, clean irreversible learning needs two states, while reversible learning needs $N+1$. With $r$ independent features the costs become $2^r$ and $(N+1)^r$. The latter grows even when the final answer is a fixed number of bits.
+\newpage
+\section*{6. Does a reversible observer pay twice?}
+The clean lower bound used descending histories. With faults the final report need no longer be the answer, so we cannot simply cancel it. A different ordering exposes the newest report after a common continuation at every prefix length.
+
+\begin{theorem}[Joint reversible and faulty regime]
+For the received-word promise of Section 4, the minimum reversible state count through horizon $N$ is
+\[
+ \begin{cases}
+  1 & N\le f,\\
+  \Om(N+1) & N>f.
+ \end{cases}
+\]
+The same holds for correctness required only at length $N$.
+\end{theorem}
+\begin{proof}
+For $N\le f$ no feature can be excluded on a promised input. Otherwise use the same reversible omission register as in Theorem 4, reading entries at most $f$.
+
+For the lower bound let $c:P\to\{0,\ldots,N\}$ be any increasing profile in the weak sense. Put $I_j=\{x:c(x)\le j\}$. Present the $N$ reports in this order, with an empty first segment when $f=0$:
+\[
+       I_0,\ldots,I_{f-1},\qquad I_{N-1},I_{N-2},\ldots,I_f .
+\]
+The omission counts are exactly $c$. Take any nonempty prefix of length $k$ and call its last report $D$. Append $\max(0,f+1-k)$ empty reports and fill the remaining places to length $N$ with full reports. This continuation is independent of $c$.
+
+If $k\le f$, all preceding reports are contained in $D$. Every outsider is omitted at least $k+(f+1-k)=f+1$ times. At most $(k-1)+(f+1-k)=f$ reports fail to contain $D$. If $k>f$, the initial $f$ reports are contained in $D$ and all later prefix reports contain $D$. Each outsider is omitted by the first $f$ and the current report. Again the promise holds with truth $D$.
+
+Two histories reaching the same final state must therefore have identical last reports. Cancel the corresponding update. At each earlier step, equality of prefix states implies equality of their last reports by the common continuation just proved. Cancel again. The words coincide, hence so do the profiles.
+\end{proof}
+
+The result relies on a received-word guarantee. A stronger prior on which clean schedules can be corrupted may remove some of the separating continuations.
+\newpage
+\section*{7. A resource bound for learning dimension}
+For a chain of length $a$, a weakly increasing sequence into $m$ values is a multiset of size $a$, giving $\binom{a+m-1}{a}$ possibilities. Multiply across the chains of $H$. Theorem 3 therefore gives
+\[
+             M_f(H)=\prod_{\ell\mid H}\binom{a_\ell+f+1}{a_\ell}.
+\]
+Here and below products indexed by $\ell$ run over primes. For Theorems 4 and 5 when $N>f$, replace $f+1$ by $N$. At $f=0$ this is the divisor count of $H$. The empty product gives one state when $H=1$.
+\begin{center}
+\begin{tabular}{r|rrr|r}
+ &\multicolumn{3}{c|}{Unrestricted updates}& Reversible, clean\\
+ $H$ & $f=0$ & $f=1$ & $f=2$ & $N=10$\\ \hline
+ 6 &4&9&16&121\\
+ 12&6&18&40&726\\
+ 30&8&27&64&1331
+\end{tabular}
+\end{center}
+These are states, not bits. For $H=12$ and one fault the register needs five binary digits, although its six possible final answers fit in three. For $H=6$ a reversible learner with only 64 states can handle seven clean reports and cannot handle eight. This comparison grants all 64 states to the learner, without charging for the rest of the world.
+
+\textbf{A physical qualification.} If an internal register has $B$ distinguishable states and must process every allowed history, the corresponding minimum must fit in $B$. The reversible result assumes a closed register conditional on each report. An environment that stores discarded information, supplies a reset, or restricts possible histories changes the accounting. Global reversibility alone does not imply local reversibility. A world need not support every abstract history used in the lower bound.
+
+\textbf{Finite evidence and an infinite world.} A fixed finite prefix of a regular tree can be continued with any constant branching $p^r$ thereafter. Its covering exponent then tends to $r$. No bounded observation of the prefix determines that exponent without a restriction on continuations. Thus the positive theorems identify dimension in a specified homogeneous family. They cannot determine an unrestricted ambient dimension from finite data.
+\newpage
+\section*{8. Literature, evidence and next tests}
+Ultrametric tree boundaries and their dimensions have a developed theory [1]. Statistical dimension estimation for manifolds requires its own sample and regularity assumptions [2]. Here the inputs are exact integer exponents before symbol corruption. Unknown multiples and outliers also arise in periodic pulse estimation [3]. The common divisor calculation and the twice-errors-plus-erasures principle are classical. The simultaneous regrouping in Theorem 1 explains why having every transition need not improve the gcd answer.
+
+Our count $\Om$ is Stanley's order polynomial [4]. Sorting in distributive lattices [5] provides a related description of nested order statistics. Automata on promises [6] and state lower bounds for reversible automata [7] give relevant comparison problems. We seek review particularly of the matching state minima under the two specified regimes. No priority claim is made. The results do not count circuit gates, transition-table size, probabilities of error or thermodynamic work.
+
+\textbf{Formal and finite checks.} The Lean module \texttt{ATG.InternalDimension} proves the online update and readout, validity of the common suffixes, injection into any correct learner, recovery of the cuts of a descending history, and cancellation for histories whose last reports can be exposed by common padding. The construction of that padding is written and tested separately. The arithmetic model, finite enumeration formulas, reversible completion and channel threshold remain written arguments. The companion script \texttt{internal\_dimension.py} checks small digit regroupings, error balls, reachable profiles, common continuations, descending-word counts, joint padding and injectivity on the reversible update domain.
+
+\textbf{Next test.} Constrain reports to one trajectory of a fixed tensor. Which of the separating histories are realizable together? How does the price change if the learner can export a bounded number of bits to its environment before each reversible update?
+
+{\small
+[1] J. Pearson and J. Bellissard, \href{https://arxiv.org/abs/0802.1336}{Noncommutative Riemannian Geometry and Diffusion on Ultrametric Cantor Sets}.
+
+[2] J. Kim, A. Rinaldo and L. Wasserman, \href{https://arxiv.org/abs/1605.01011}{Minimax Rates for Estimating the Dimension of a Manifold}.
+
+[3] B. M. Sadler and S. D. Casey, \href{https://drum.lib.umd.edu/items/747fbfbc-226c-4b7e-a41c-7b54aa2d6792}{On Periodic Pulse Interval Analysis with Outliers and Missing Observations}.
+
+[4] R. P. Stanley, \href{https://math.mit.edu/~rstan/pubs/pubfiles/66.pdf}{Two poset polytopes}.
+
+[5] J. Gerlach, \href{https://arxiv.org/abs/1303.5560}{Sorting in Lattices}.
+
+[6] V. Geffert and A. Yakary{\i}lmaz, \href{https://arxiv.org/abs/1405.6671}{Classical automata on promise problems}.
+
+[7] P.-C. H\'eam, \href{https://www.cambridge.org/core/journals/rairo-theoretical-informatics-and-applications/article/abs/lower-bound-for-reversible-automata/34637FD22EF554D37319D784913438E9}{A Lower Bound for Reversible Automata}.}
+\end{document}
