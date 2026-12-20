@@ -14,14 +14,14 @@
 \newtheorem{prop}[theorem]{Proposition}
 \begin{document}
 \markright{\small ARITHMETIC TENSOR GEOMETRY\quad / \quad XII\qquad Embeddings and iteration}
-{\small PAPER XII / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+{\small PAPER XII / REVIEW DRAFT 2 \hfill ARITHMETIC TENSOR GEOMETRY}
 
 \vspace{4mm}
 {\LARGE\bfseries Comparing tensor powers under embeddings\\that preserve iteration\par}
 \medskip
 {\small AI-assisted draft prepared with OpenAI Codex. Independent verification and priority review pending. Selected identities checked in Lean.}
 
-\textbf{Abstract.} We order finite-dimensional commutative algebras by injective product-preserving maps and compare tensor powers with subexponential direct-sum overhead. Flattening ranks of binary tree products supply monotone semiring homomorphisms. One distinguishes operations that differ only by an invertible change of output. Yet even all nonnegative real characters together fail to characterize conversion. For permutation evolution algebras the exact asymptotic criterion consists of a dimension inequality and a period divisibility. The period obstruction disappears with a suitable fixed catalyst. A separate cross-ratio argument gives infinitely many incomparable binary rules with identical full arithmetic spectra. These distinctions specify the role of the allowed transformations in a proposed analogue of the asymptotic spectrum.
+\textbf{Abstract.} We order finite-dimensional commutative algebras by injective product-preserving maps and compare tensor powers with subexponential direct-sum overhead. Flattening ranks of binary tree products supply monotone semiring homomorphisms. One distinguishes operations that differ only by an invertible change of output. Yet even all nonnegative real characters together fail to characterize conversion. For permutation evolution algebras the exact asymptotic criterion consists of a dimension inequality and a period divisibility. We extend completeness to systems split by a Galois extension with an additional discarded subspace, compute the minimum fixed catalyst dimension in this class and prove resistance to these catalysts for three binary rules. A separate cross-ratio argument gives infinitely many incomparable binary rules with identical full arithmetic spectra. These distinctions specify the role of the allowed transformations in a proposed analogue of the asymptotic spectrum.
 
 \section{What the output is used for}
 Let $V$ be a finite-dimensional space over a fixed characteristic-zero field $k$. A symmetric bilinear map $m:V\times V\to V$ gives the quadratic rule $F(x)=m(x,x)$. The slotwise tensor problem permits independent changes of inputs and output. A dynamical simulation by a single linear injection $J$ instead requires
@@ -171,11 +171,113 @@ Over $\mathbb Q_p$ the permutation rules on primitive starts keep at least one c
 
 In the other direction an embedding $J$ intertwining equal-degree regular maps forces inclusion of fractional rate spectra. Write $c$ for the minimum coordinate valuation. Applying $J$ and a linear left inverse bounds $|c(Jx)-c(x)|$ independently of nonzero $x$. This disappears on division by the degree to the power of the depth. Making $Jx$ primitive changes its rate by an integer. Direct sums give unions of fractional spectra. Tensor products add rates on pure starts but may admit other starts. Consequently these arithmetic sets are useful monotones for individual embeddings, with no claim that they are real semiring characters for the power comparison.
 
-\textbf{Scope and next problem.} The general construction supplies necessary tests, an obstruction to completeness of real tests and a complete answer on one family. The next question is to find a domain wider than permutation systems on which real and idempotent tests together detect conversion. In particular the tree tests have not been proved complete in the presence of catalysts. Section 6 separates the binary feedback rules of Paper XI by an isomorphism obstruction. Whether a real character separates them remains open.
+\section{Feedback as a choice of identification}
+Separate an open symmetric tensor $T:\mathrm{Sym}^2 V\to W$ from its return map $R:W\to V$. Write
+\[
+ F_{T,R}(x)=R T(x,x),\qquad x_{j+1}=F_{T,R}(x_j).
+\]
+Changing coordinates by $U$ on $V$ and $D$ on $W$ sends the pair to
+$(DT(U^{-1},U^{-1}),URD^{-1})$. The closed rule is conjugated by $U$. Changing only the output tensor with $R$ fixed can instead change the dynamics. The pair only enters the state trajectory through $RT$, so the two factors cannot generally be recovered separately.
 
-\textbf{Checks.} The Lean module \texttt{ATG.FeedbackSpectrum} checks transport through a four-leaf tree, iteration and period transfer for equivariant surjections, the scalar equation on cycles, disjoint coordinate products an overhead inequality, three norm pairs and factorization of cross ratios. The companion \texttt{orbit.py} tests all pairs of single cycles of lengths through twenty. The structural and asymptotic theorems are written proofs. No claim of priority for the semiring method or for the evolution-algebra framework is intended.
+Use $F^{\circ n}$ for time, $F^{\otimes n}$ for parallel factors via the polarized product, and $F^{\oplus n}$ for independent copies. Depth $n$ doubles the homogeneous degree at each step when the iterate is nonzero. Its coefficient tensor is obtained by substituting two copies of the previous coefficient tensor into $RT$ and symmetrizing the leaves. Its arity grows to $2^n$. This is a recursive geometry even when $T$ is constant.
+
+For a regular quadratic over $\mathbb Q_p$, let $h(x)=\lim_n 2^{-n}c(F^{\circ n}(x))$ on nonzero states. This limit exists since $c(F(x))-2c(x)$ is bounded by continuity and compactness on primitive vectors and invariant under scalar rescaling. Telescoping yields a convergent geometric bound. Shifting the limit gives
+\[
+ h(F(x))=2h(x),\qquad h(\lambda x)=h(x)+v_p(\lambda)\quad(\lambda\ne0).
+\]
+Thus the fractional height on projective space intertwines feedback with doubling modulo one. This is a precise self-similarity of an observation. It does not construct fractional iterates of the original tensor.
+
+If the interaction itself changes, specify a second rule
+\[
+ (x_{j+1},T_{j+1})=(R T_j(x_j,x_j),\,\Phi(T_j,x_j)).
+\]
+This is ordinary iteration on a larger space. The fixed-algebra theorems require a fixed product and do not automatically apply to this enlarged system.
+
+A continuous interpolation would require $F_0=\mathrm{id}$, $F_1=F$ and $F_{s+t}=F_s\circ F_t$. For $x>0$, $F_t(x)=x^{2^t}$ works for squaring, with velocity $(\log 2)x\log x$. But a nonzero quadratic has no homogeneous polynomial half-step of positive integral degree $d$, since $d^2=2$ would follow. Even an unrestricted polynomial half-step on the line fails by degree. No flow of invertible maps on the entire nonzero vector space can realize an even quadratic at time one, since opposite vectors coincide after one step.
+
+\newpage
+\section{A complete test with field symmetry and loss}
+Fix a finite Galois extension $L/k$ with group $\Gamma$ and a positive integer $m$. Put $H=\Gamma\times C_m$. A finite nonempty $H$-set $X$ has commuting field permutations and a time permutation $\sigma$ from the cyclic generator. Over $L$ use the rule of Section 4. Take its fixed algebra $A_X$ under the semilinear action $\gamma(ae_i)=\gamma(a)e_{\gamma i}$ of $\Gamma$. The action respects products. By Galois descent \cite{descent} extension to $L$ restores the original rule. Explicitly, for each $\Gamma$-orbit the coordinates are conjugates of an element in the fixed field of a point stabilizer. The separable embeddings of this field split its scalar extension into the coordinates of that orbit. Hence $\dim_k A_X=|X|$. Sums and products follow disjoint union and Cartesian product, as can be checked after extension.
+
+Include a zero-product space $Z_z$ of dimension $z\ge0$ and write $A=A_X\oplus Z_z$. Every product involving this space vanishes. It models a direction discarded after one use. If $z>0$ this algebra cannot be a permutation system even over the splitting field. Record
+\[
+ a_A=|X|,\quad d_A=|X|+z,\quad b_A={\bf1}_{z>0},
+ \qquad K_X=\{h\in H: hx=x\text{ for all }x\in X\}.
+\]
+\begin{theorem}
+For $B=A_Y\oplus Z_w$ in the same class,
+\[
+ A\lesssim B\ \Longleftrightarrow\
+ a_A\le a_B,\quad d_A\le d_B,\quad b_A\le b_B,\quad K_Y\subseteq K_X.
+\]
+Constant parallel overhead suffices. The two dimensions exhaust the restrictions of real spectral points on this family.
+\end{theorem}
+\begin{proof}
+Over $L$, the span of products is exactly the active summand and the square-zero vectors are exactly the discarded summand. Embeddings therefore respect both subspaces. On the active part the support proof of Section 5 gives a surjection from an invariant subset of $Y$ onto $X$. Descent makes the supports $\Gamma$-equivariant, so the map is $H$-equivariant. Conversely fibre sums descend because the labelling is equivariant. This also proves that relabelling under isomorphism preserves the joint kernel.
+
+At power $n$ the active set is $X^n$, its kernel is unchanged and the discarded dimension is $d_A^n-a_A^n$. The tests follow by taking roots of the two dimension inequalities, transferring trivial actions along the surjection and observing that a positive discarded space needs a positive one.
+
+Conversely at least half the tuples of $Y^n$ eventually contain every letter, by the union bound $|Y|(1-1/|Y|)^n$ for missing some letter. Each such tuple has stabilizer exactly $K_Y$. Its orbit maps onto any requested orbit in $X^n$ by $hy\mapsto hx$ since $K_Y$ fixes $x$. There are at least $|Y|^n/(2|H|)$ such orbits and at most $|X|^n$ requests. Thus $2|H|$ copies suffice. When $z>0$, $w>0$ gives $d_B^n-a_B^n\ge d_B^n/2$ eventually. Two copies suffice for the discarded coordinates and the same copies serve both tasks.
+
+For the real tests use the regular $H$-set $H$. Its algebra contains the scalar algebra by the sum of the basis vectors. Since $H\times X$ is $|X|$ regular orbits, cancellation of the positive real value of $A_H$ forces $f(A_X)=|X|$. The one-dimensional zero product is tensor idempotent, so its value is zero or one. Both possibilities occur by taking dimension of the product span or total dimension.
+\end{proof}
+
+The two remaining tests take values in idempotent semirings. On this positive-active class both operations on kernels are intersection ordered by reverse inclusion, and both operations on flags are maximum. Adjoin a separate bottom for the zero algebra, additive identity and multiplicatively absorbing. Thus the four tests give a complete spectrum for this restricted semiring. For instance two fixed coordinates plus one discarded direction cannot embed asymptotically in three fixed coordinates despite passing both real tests and the kernel test.
+
+\textbf{Reconstruction.} In a quadratic extension let field conjugation interchange two coordinates. Compare time acting by that same swap with time acting by a swap on two split coordinates. Both have period two. The former has a diagonal kernel inside $C_2\times C_2$, the latter the field factor. Neither contains the other. Even marginal tests can miss correlations. For $C_3\times C_3$ acting by translation $i\mapsto i+u\pm v$ on three letters the restrictions to either factor have trivial kernel in both examples, yet the joint kernels differ. Testing triviality of each combined action reconstructs the active asymptotic class together with its size. This recovers less than isomorphism, as a four-cycle and two fixed points have the same size and period as a four-cycle and a two-cycle.
+
+\section{The price of a fixed catalyst}
+Use the comparison of Section 5 with one nonempty active catalyst $C=A_D\oplus Z_u$ held fixed outside the powers. Measure cost by $\dim C$. The embedding need not act as the identity on a distinguished copy of $C$.
+
+\begin{theorem}
+Both dimension inequalities remain necessary. Subject to them a fixed catalyst works exactly when
+\[
+ (b_A\le b_B\ \mathrm{or}\ u>0),\qquad
+ I\subseteq K_X\quad\mathrm{for\ every\ minimal\ }I\in\{K_Y\cap H_c:c\in D\},
+\]
+where $H_c$ is the stabilizer of $c$. Consequently the minimum cost in this class is
+\[
+ \boxed{\min_{J\le H,\ K_Y\cap J\subseteq K_X}[H:J]
+       +{\bf1}_{b_A>b_B}.}
+\]
+\end{theorem}
+\begin{proof}
+The active and total dimensions at depth $n$ are $a_A^n|D|$ and $d_A^n(|D|+u)$, with analogous expressions for $B$. Taking roots proves necessity. Discarded coordinates remain present exactly when the original flag or the catalyst flag is positive. If present on the target side they occupy a fraction bounded below by a positive constant independent of $n$, so constant overhead handles this part.
+
+Fix $c$ giving a minimal intersection under inclusion. Request a tuple of $X^n$ containing every letter paired with $c$. A preimage with catalyst coordinate $e$ has stabilizer containing $K_Y\cap H_e$ and contained in $K_X\cap H_c$. Minimality implies $K_Y\cap H_e=K_Y\cap H_c$, proving necessity.
+
+Conversely for any request $(x,c)$ choose $e$ giving a minimal intersection inside $K_Y\cap H_c$. Every full-letter target tuple paired with $e$ has stabilizer $K_Y\cap H_e$, contained in $K_X\cap H_c$, hence fixes the request. The same orbit map as before works. Reserve $2|H||D|$ copies for each possible $e$ to supply at most $|X|^n|D|$ requests. Finally any working catalyst contains an orbit giving a minimal intersection. Conversely one orbit $H/J$ suffices for an admissible $J$ since both kernels are normal. One extra discarded coordinate suffices exactly when the flag demands it.
+\end{proof}
+
+For permutation systems of periods $p,t$ a single cycle of length $q$ works precisely when $p\mid\mathrm{lcm}(t,q)$, assuming the sizes permit comparison. Take a common cyclic group with order a multiple of all periods. The minimum over all permutation catalysts is therefore
+\[
+ q_{\min}=\prod_{\ell\ {\rm prime},\ v_\ell(p)>v_\ell(t)}\ell^{v_\ell(p)}.
+\]
+The orbit argument proves that mixing cycles cannot lower this cost. For a twelve-cycle against two six-cycles the least cost is four. A catalyst with a two-cycle and a three-cycle cannot supply that missing power of two. Allowing a purely zero-product catalyst would erase the entire product and reduce the question to dimension. We exclude this degeneracy.
+
+\section{What the tests still miss}
+\textbf{A catalyst-resistant comparison.} For the three binary rules of Section 6 the obstruction persists with any fixed catalyst from Section 9. Extend scalars to a common splitting field. The active part of the catalysed power is a sum over cycles of the catalyst. For a cycle of length $s$ the resulting algebra is simple: multiplication by a basis vector extracts a square, that square has full support in the next layer, and successive products extract all squares around the cycle. These span by invertibility. A source component of largest cycle length must project nontrivially to a target component, hence injectively by simplicity. Dimension forces a largest target cycle and an isomorphism. The disjoint-support argument still applies. Take the maximum absolute cross ratio using only rectangles with four nonzero entries. Such rectangles lie in one layer block and the maximum remains $D(B)^n$ for the original binary matrix $B$. The maxima disagree. This proof also works for a fixed catalyst with invertible evolution matrix and strongly connected support graph: each step lifts every available graph edge to all binary coordinates, and a positive return path reaches all coordinates over the starting vertex. For the one-vertex case invertibility supplies a loop.
+
+\textbf{Finite rank observations.} No finite list of tree flattening ranks reconstructs the infinite shear family of Section 6, even together with the full fractional spectrum. For each cut the matrix entries are polynomials in the shear parameter. A maximal nonzero minor over the rational function field stays nonzero except at finitely many parameters, and all larger minors vanish identically. Hence the entire list is constant on a cofinite set of integer shears. Over a field with two distinct transcendental parameters over the rationals, all these tree ranks agree simultaneously at the two parameters. Choose positive real transcendental parameters above six and work over the reals for the cross-ratio argument. The strict formula of Section 6 still separates the rules there, without any assertion about dyadic rates at real parameters.
+
+\textbf{A labelled measurement.} With $P$ known and $g$ unknown in the projective output group, three labelled projective answers at starts whose $P$-images are distinct determine $g$. A projective automorphism fixing three points is the identity. Two answers leave a conjugate of the diagonal group, so three are sharp for unrestricted projective changes over an infinite field. For the shear alone the answer at $(0,1)$ is $[k:1]$. This recovers the parameter with one exact answer. Such an observation has a different cost from a finite-precision bin and says nothing about recovery from unlabelled rates alone.
+
+\newpage
+\section{What information should a simulation preserve?}
+Consider a quadratic extension $L/k$. On its two-dimensional underlying space, the ordinary rule $x\mapsto x^2$ has the same geometric time permutation as coordinatewise squaring on $k^2$. After extending scalars the two algebras are isomorphic. Over $k$ the first has a nontrivial field action on the two axes while the second has none. Thus the field rule cannot be simulated by the split one, even asymptotically. The reverse comparison succeeds. A single copy of $L$ as catalyst restores both directions by Section 10, and the cost two is minimal. Here the extra information is entirely in the field of definition.
+
+Now replace the split rule by two fixed coordinates with one additional discarded direction. The field rule still fails the kernel test against this larger target. In the reverse direction the discarded coordinate and total dimension both obstruct simulation. Even a catalyst from Section 10 cannot fix the total dimension inequality. This example separates a symmetry obstruction that can be removed from a dimension obstruction that survives.
+
+\textbf{A changing product.} For a concrete extension of Section 8 take $W=V$, identity return and $L_j=T_j(x_j,-)$. Set $x_{j+1}=L_jx_j$ and $T_{j+1}=L_jT_j$. In one dimension, writing $T_j(u,v)=a_j uv$, the new pair is $(a_j x_j^2,a_j^2 x_j)$. On positive data the ratio $a_j/x_j$ stays fixed and the product $a_jx_j$ is cubed.
+
+In any finite dimension put $M_j(s,q)=s x_j+T_j(q)$ on $k\oplus\mathrm{Sym}^2 V$. Then $M_{j+1}=L_j M_j$. Consequently the kernels increase and there are at most $\dim V$ strict increases, by rank-nullity. In particular $T_j(u,v)=x_j$ persists for fixed $u,v$. The kernel stays unchanged exactly when $L_j$ is injective on the image of $M_j$. Two maps with the same kernel differ by an invertible postcomposition, by extending the isomorphism of their images to the ambient space. Thus the kernel classifies the pair under output changes with the domain held fixed. It need not classify conjugacy or predict the next loss. This bound counts strict changes and gives no bound on their times.
+
+\textbf{Scope and next problem.} Completeness beyond the split and discarded components of Section 9 remains open. Whether a real character separates the three binary rules of Section 6 remains open.
+
+\textbf{Checks.} The Lean module \texttt{ATG.FeedbackSpectrum} checks transport through a four-leaf tree, iteration and period transfer for equivariant surjections, the scalar equation on cycles, the scalar update, fibre preservation, height scaling conditional on the one-step law, joint kernels, stabilizer transport, an lcm equivalence, the half-degree obstruction, disjoint coordinate products, an overhead inequality, three norm pairs and factorization of cross ratios. The script \texttt{catalysts.py} checks orbit coverage on two finite groups and ten thousand cycle costs. The companion \texttt{orbit.py} tests all pairs of single cycles of lengths through twenty. The structural and asymptotic theorems are written proofs. No claim of priority for the semiring method or for the evolution-algebra framework is intended.
 
 \begin{thebibliography}{9}\small
+\bibitem{descent} The Stacks Project, \href{https://stacks.math.columbia.edu/tag/04JI}{Tag 04JI, Schemes \'etale over a point}.
 \bibitem{strassen} V. Strassen, \emph{The asymptotic spectrum of tensors}, J. Reine Angew. Math. 384 (1988), 102--152.
 \bibitem{vrana} P. Vrana, \href{https://arxiv.org/abs/2003.14176}{A generalization of Strassen's spectral theorem}.
 \bibitem{evolution} Y. Cabrera Casado, D. Mart\'in Barquero, C. Mart\'in Gonz\'alez and A. Tocino, \href{https://arxiv.org/abs/2111.06114}{Tensor product of evolution algebras}.

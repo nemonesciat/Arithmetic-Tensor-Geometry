@@ -4,6 +4,8 @@
 
 [Review draft](paper-xii-embeddings.pdf) · [Source](paper-xii-embeddings.tex) · [Lean lemmas](../../lean/ATG/FeedbackSpectrum.lean)
 
+Draft 2 covers feedback notation, field actions, discarded directions, catalyst costs and an evolving product. Run `python -B catalysts.py` for finite stabilizer and period checks.
+
 Run `python -B orbit.py` to check 400 cycle products, all 48 determinant-one residue classes modulo four for Paper XI, branch counts and a dyadic norm obstruction. The written arguments give the comparison criterion and the binary cross-ratio proof.
 
 ## Paper XI · One tensor orbit, four arithmetic growth laws

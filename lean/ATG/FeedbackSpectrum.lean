@@ -97,4 +97,80 @@ theorem ratioProduct (a b c d e f g h : ℝ) :
 #print axioms triIntervals
 #print axioms normSixteen
 #print axioms determinant
+
+/-- Stabilizer of a simultaneous observation. -/
+def fixes {H X : Type} (a : H → X → X) (h : H) : Prop := ∀ x, a h x = x
+
+theorem jointKernel {H X Y : Type} [Nonempty X] [Nonempty Y]
+    (a : H → X → X) (b : H → Y → Y) (h : H) :
+    fixes (fun g (p : X × Y) => (a g p.1, b g p.2)) h ↔
+      fixes a h ∧ fixes b h := by
+  obtain ⟨x⟩ := ‹Nonempty X›
+  obtain ⟨y⟩ := ‹Nonempty Y›
+  constructor
+  · intro k
+    exact ⟨fun t => congrArg Prod.fst (k (t,y)), fun t => congrArg Prod.snd (k (x,t))⟩
+  · rintro ⟨u,v⟩ ⟨r,s⟩
+    exact Prod.ext (u r) (v s)
+
+theorem testTransfer {H X Y : Type} (a : H → X → X) (b : H → Y → Y)
+    (j : Y → X) (sur : Function.Surjective j)
+    (eqv : ∀ g y, j (b g y) = a g (j y)) (h : H) (k : fixes b h) :
+    fixes a h := by
+  intro x
+  obtain ⟨y,rfl⟩ := sur x
+  rw [← eqv, k]
+
+/-- One orbit can map to a requested point exactly under stabilizer inclusion.
+    The conclusion encodes well-definedness on representatives. -/
+theorem orbitLabels {H X Y : Type} [Group H] [MulAction H X] [MulAction H Y]
+    (x : X) (y : Y) :
+    (∀ g : H, g • y = y → g • x = x) ↔
+    (∀ g h : H, g • y = h • y → g • x = h • x) := by
+  constructor
+  · intro sub g h eq
+    have t := sub (h⁻¹*g) (by rw [mul_smul, eq, inv_smul_smul])
+    rw [mul_smul] at t
+    exact (inv_smul_eq_iff.mp t)
+  · intro q g hg
+    simpa using q g 1 (by simpa using hg)
+
+theorem cyclicCost (p t q : ℕ) :
+    p ∣ Nat.lcm t q ↔ Nat.lcm p t ∣ Nat.lcm t q := by
+  constructor
+  · exact fun h => Nat.lcm_dvd h (Nat.dvd_lcm_left _ _)
+  · exact fun h => dvd_trans (Nat.dvd_lcm_left _ _) h
+
+theorem noHalfDegree (d : ℕ) : d*d ≠ 2 := by
+  by_cases h : d ≤ 1
+  · interval_cases d <;> decide
+  · have := Nat.mul_le_mul (show 2 ≤ d by omega) (show 2 ≤ d by omega)
+    omega
+
+theorem heightScale {X : Type} (f : X → X) (h : X → ℝ)
+    (step : ∀ x, h (f x) = 2 * h x) (n : ℕ) (x : X) :
+    h (f^[n] x) = 2^n * h x := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [Function.iterate_succ_apply', step, ih, pow_succ]
+    ring
+
+/-- Exact preservation of a fixed labelled fibre under a shared injection. -/
+theorem feedbackFibre {X : Type} (T : X → X → X) (x u v : X)
+    (inj : Function.Injective (T x)) :
+    T x (T u v) = T x x ↔ T u v = x := inj.eq_iff
+
+theorem scalarUpdate (a x : ℝ) :
+    (a^2*x)*x = (a*x^2)*a ∧ (a^2*x)*(a*x^2) = (a*x)^3 := by
+  constructor <;> ring
+
+#print axioms feedbackFibre
+#print axioms scalarUpdate
+#print axioms heightScale
+#print axioms jointKernel
+#print axioms testTransfer
+#print axioms orbitLabels
+#print axioms cyclicCost
+#print axioms noHalfDegree
 end ATG.FeedbackSpectrum
