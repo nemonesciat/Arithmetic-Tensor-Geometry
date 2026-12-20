@@ -13,6 +13,10 @@
 | V · Pure tensor probes and the cost of a reference | Which scales become visible when we add known references? | [PDF](paper-v-memory.pdf) · [Source](paper-v-memory.tex) |
 | VI · Sharp dyadic probes for binary biquadratic forms | How many evaluations determine a capped valuation profile? | [PDF](paper-vi-probes.pdf) · [Source](paper-vi-probes.tex) |
 | VII · Singular quartics and the cost of learning | Can equal-order singularities have different optimal query costs? | [PDF](paper-vii-singular.pdf) · [Source](paper-vii-singular.tex) |
+| VIII · Realizing multilinear operations by projection and transcendental growth by deletion | Can deletion alone produce a Liouville limit? | [PDF](../group-tensors/paper-viii-projection.pdf) · [Source](../group-tensors/paper-viii-projection.tex) |
+| IX · How many inputs reveal a group law? | How does losing shared labels affect reconstruction? | [PDF](../group-tensors/paper-ix-words.pdf) · [Source](../group-tensors/paper-ix-words.tex) |
+
+[Reproduction and Lean scope for Papers VIII and IX](../group-tensors/)
 
 **Paper VII** compares two learning problems with the same hidden translations and different branching. [Lean](../../lean/ATG/Singular.lean) proves the adaptive branching rule. Run [singular.py](singular.py) with Python 3 for the finite checks. The quartic reduction and fixed-list argument are written proofs for review.
 

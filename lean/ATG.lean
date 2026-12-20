@@ -1,3 +1,6 @@
+import ATG.Realization
+import ATG.WordProfiles
+import ATG.Deletion
 import ATG.Projected
 import ATG.GroupSurvey
 import ATG.Singular

@@ -1,5 +1,13 @@
 # Finite groups as tensors
 
+## Review manuscripts
+
+**VIII · Realizing multilinear operations by projection and transcendental growth by deletion** · [PDF](paper-viii-projection.pdf) · [Source](paper-viii-projection.tex). Run `python deletion.py --search` to verify the 171-coordinate mask and repeat the restricted prime search. The arithmetic example uses tied, scaled inputs. Independent variables on the same mask give limit one. [Deletion](../../lean/ATG/Deletion.lean) verifies the representative counts and recurrence. [Realization](../../lean/ATG/Realization.lean) checks binary tags and identities for the two-step host.
+
+**IX · How many inputs reveal a group law?** · [PDF](paper-ix-words.pdf) · [Source](paper-ix-words.tex). [WordProfiles](../../lean/ATG/WordProfiles.lean) checks evaluation under a local product-preserving bijection and counting under tuple reindexing. The exterior-square and symplectic arguments are written proofs.
+
+Compile with `tectonic paper-viii-projection.tex` and `tectonic paper-ix-words.tex`. Both are independent review drafts. No claim of priority.
+
 ## Projected multiplication and reconstruction
 
 [Projected multiplication](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Projected-group-multiplication-and-transcendence) gives a zero-one idempotent on the cyclic group of order 33. With a specified starting lattice, projected squaring realizes the Liouville limit of Paper I plus one. The same note gives a larger free-input realization. [Observation arity](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Reconstructing-algebra-from-questions) constructs nonisomorphic groups agreeing on all two-variable word identity questions.

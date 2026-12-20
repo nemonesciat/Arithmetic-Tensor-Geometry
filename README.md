@@ -2,7 +2,7 @@
 
 *A First Course in Arithmetic Tensor Geometry*
 
-**[Research papers I–VII](notes/ternary-growth/#standalone-manuscripts-for-review)** · [Illustrated guide](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Illustrated-guide-to-the-six-papers) · [Latest PDF · Singular quartics and the cost of learning](notes/ternary-growth/paper-vii-singular.pdf)
+**[Research papers I–IX](notes/ternary-growth/#standalone-manuscripts-for-review)** · [Illustrated guide](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Illustrated-guide-to-the-six-papers) · [VIII · Projection and deletion](notes/group-tensors/paper-viii-projection.pdf) · [IX · How many inputs reveal a group law?](notes/group-tensors/paper-ix-words.pdf)
 
 The papers are research drafts for review. The collection includes PDFs, source files, computational checks and links to the Lean proofs.
 

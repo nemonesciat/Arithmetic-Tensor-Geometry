@@ -1,0 +1,129 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{myheadings}
+\emergencystretch=2em
+\raggedbottom
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\begin{document}
+\markright{\small ARITHMETIC TENSOR GEOMETRY\quad / \quad VIII\qquad Finite groups}
+{\small PAPER VIII / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+
+\vspace{4mm}
+{\LARGE\bfseries Realizing multilinear operations by projection and transcendental growth by deletion\par}
+\medskip
+{\small AI-assisted draft prepared with OpenAI Codex. Independent review pending.
+No priority claim. Selected steps checked in Lean.}
+
+\textbf{Abstract.} Every integral multilinear operation on a finite free module is obtained by multiplying in a finite group ring and projecting back to a fixed copy of the module. In a separate construction we use only deletion in a cyclic group of order 4447. A mask retaining 171 coordinates has normalized dyadic coefficient growth one with free inputs and a Liouville limit on a three-variable family. The transcendence input is Theorem 1 of Paper I. We give a finite convolution certificate and isolate the role of the initial lattice.
+
+\section{An exact realization theorem}
+An integral $d$-ary algebra here means a free module $A=\Z^r$ with a specified multilinear map $T:A^d\to A$, without prescribed identities. A realization consists of a finite group $G$, a linear encoding $E:A\to\Z[G]$ and a linear readout $R$ with $RE=1_A$ and
+\[
+ R((Ex_1)\cdots(Ex_d))=T(x_1,\ldots,x_d).
+\]
+Then $P=ER$ is idempotent. Applying $P$ after each complete gate realizes every expression tree by induction. Projecting between factors of a single gate is a different operation.
+
+\begin{theorem}
+For $r\ge1,d\ge2$ one group of order $dr^d$ and one coordinate encoding work for all $T$ of that size. Any such universal fixed encoding requires $|G|\ge r^d+r$. With a larger group, $P$ can have entries in $\{-1,0,1\}$, or in $\{0,1\}$ for nonnegative structure constants.
+\end{theorem}
+\begin{proof}
+Take the semidirect product $(C_r)^d\rtimes C_d$ with generator acting by the shift $\sigma$ sending slot $j$ to $j+1$ cyclically. Index the basis by residues $i$ modulo $r$. Encode its $i$th element by the group label $g_i=((i,0,\ldots,0),1)$. The product law $(u,a)(v,b)=(u+\sigma^a v,a+b)$ gives
+\[
+ g_{i_1}\cdots g_{i_d}=((i_1,\ldots,i_d),0).
+\]
+These labels are distinct and avoid the input labels. Read each product as the prescribed value on its basis tuple, each input as its basis vector and all remaining labels as zero. Multilinearity finishes the construction.
+
+For the lower bound, any linear relation over $\mathbb Q$ among encoded basis vectors and the $r^d$ products maps under the zero operation's readout to a relation among the original basis vectors. Their coefficients vanish. Choosing an operation supported on a single tuple then kills its coefficient in the relation. This proves independence.
+
+\newpage
+\textbf{Bounded entries.}
+Let $h\ge1$ bound the absolute values of all structure constants. Enlarge the group by a direct factor $(C_{d+1})^h$. Encode a basis element by the sum over its tag at the $h$ standard unit vectors of this factor. At an input tag read just the first such position. On a product tag, the auxiliary position $d e_j$ occurs exactly once for each $j$, since no coordinate can wrap and every factor must choose $e_j$. For each output row select as many of these positions as the absolute coefficient requires, with its sign. Ignore the others. This gives $RE=1_A$. The output supports of the encoding are disjoint, so $ER$ has the claimed entry bound.
+\end{proof}
+
+\textbf{What this realizes.}
+The operation is stored in the readout. A quotient by an ideal would preserve associativity of binary multiplication. A linear retraction need not do so. For $u*v=P(uv)$ on the image, the associator is exactly
+\[
+ (u*v)*w-u*(v*w)=P\big(u(1-P)(vw)-((1-P)(uv))w\big).
+\]
+Thus the discarded part controls the failure of associativity. The construction uses distinct group products, a design principle also present in group-theoretic matrix multiplication \cite{cu}. Here the output is fed back into the same encoded space.
+
+\textbf{A natural comparison.}
+For binary operations the rank lower bound is attained among nonunital associative hosts. Use $A\oplus(A\otimes A)$ with $(x,s)(y,t)=(0,x\otimes y)$. Triple products vanish. Project by $(x,s)\mapsto(x+T(s),0)$ using the linear extension of $T$. Every homomorphism $f$ lifts to $f\oplus(f\otimes f)$ commuting with these projections. Thus this realization is functorial and independent of basis.
+
+\section{A sharp three-tag problem}
+For a ternary quadratic map in the sense of three variables, use cyclic indices $i=0,1,2$, a prime $p$, and $s=(1,3,B)$ for $B\ge30$. Put
+\[
+ Q_i(X)=X_i(p^{s_i}X_i+p^{s_{i-1}-1}X_{i-1}).
+\]
+\begin{prop}
+The smallest abelian group realizing $2Q$ by projected squaring on three distinct basis tags fixed by the projection has order eleven.
+\end{prop}
+\begin{proof}
+The six unordered sums must be distinct. The three doubles must read as $2p^{s_i}e_i$ and the three cross sums as $p^{s_{i-1}-1}e_i$, since each cross term occurs twice. These six vectors differ, including within each row for the stated $s$. No sum can be an input tag. The only possible unit cross coefficient would require $a_i+a_{i-1}=a_i$, forcing a zero tag, whose double could not have the prescribed image.
+
+For the tag set $S$, the six ordered differences of distinct tags are distinct by uniqueness of unordered sums. They avoid zero and $S\cup(-S)$ by sum avoidance. Order at most ten therefore forces $S=-S$. An inverse pair would then coexist with a self-inverse tag, giving two sums equal to zero. If all three are self-inverse their doubles coincide. Conversely $1,3,8$ modulo eleven have doubles $2,6,5$ and cyclic cross sums $9,4,0$. Use the stated readouts and kill unused tags.
+\end{proof}
+
+\newpage
+\section{Pure coordinate deletion}
+For a nonzero polynomial vector $f$ over $\Z$ let $c(f)$ be the least dyadic valuation among all coefficients in all coordinates, with $c(0)=+\infty$. Paper I \cite{one} proves that $2^{-n}c(Q^{\circ n})$ for $p=2$ tends to a Liouville number $L_B$. We transfer this precise statement about polynomial coefficients, with no claim about arbitrary integer specializations.
+
+In the additive group $C_{4447}$ put $a=3634$ and
+\[
+ H=\langle a^3\rangle,\qquad S_i=a^iH\ (0\le i<3),\qquad S=\bigcup_i S_i,
+\]
+where the indicated orbits use multiplication of units modulo 4447. Write $P_S$ for coordinate deletion outside $S$, $F(u)=P_S(u^2)$ and $E$ for replication of variable $i$ on $S_i$, zero elsewhere. The encoding is used only at initialization.
+
+\begin{lemma}
+The sets $S_i$ have size 57 and are disjoint. For every output $z\in S_k$, the number of ordered representations $z=x+y$ with $x\in S_i,y\in S_j$ is four when $i=j=k$, one when $\{i,j\}=\{k,k-1\}$, and zero otherwise.
+\end{lemma}
+\begin{proof}
+Modulo 4447 the powers of $a$ at exponents 171, 57 and 9 are $1,115,1436$. Since $171=3^2\cdot19$, the order is 171. Multiplying by $z^{-1}$ shifts the indices by $-k$, reducing the calculation to output one. Here is the entire certificate, with rows indexed by the first input and columns by the second:
+\[
+ \left(\#\{x\in S_i:1-x\in S_j\}\right)_{ij}=
+ \begin{pmatrix}4&0&1\\0&0&0\\1&0&0\end{pmatrix}.
+\]
+For reproducibility, form the three lists by starting at $1,a,a^2$ and multiplying by $a^3$ modulo 4447 another 56 times. For each list entry $x$ test $(4448-x)\bmod4447$ in each list. The first row has witnesses $102,1394,3054,4346$ in column zero and $1403$ in column two. The six upper triangular counts are kernel-checked in \texttt{ATG.Deletion}. These are elementary cyclotomic counts \cite{cyclo}.
+\end{proof}
+
+\begin{theorem}
+For $D=\mathrm{diag}(1,4,2^{B-1})$,
+\[
+ \lim_n 2^{-n}c(F^{\circ n}(EDX))=1+L_B.
+\]
+For independent variables at all 171 retained coordinates the same limit is one.
+\end{theorem}
+
+\newpage
+\begin{proof}
+The lemma gives $F(Eu)=ET(u)$ with $T_i(u)=4u_i^2+2u_i u_{i-1}$. Direct substitution gives $T(DX)=2DQ(X)$ at $p=2$. Homogeneity and induction give
+\[
+ F^{\circ n}(EDX)=2^{2^n-1}EDQ^{\circ n}(X).
+\]
+Replication preserves content and the diagonal changes it by between zero and $B-1$. Divide by $2^n$ and use Paper I. Adding one preserves the Liouville property by translating rational approximants.
+
+For independent inputs, the four self representations at each output pair off under swapping. Indeed an odd cyclic group admits at most one fixed pair, and the count is even. The remaining two mixed representations also pair off. Thus $F=2J$ on the retained space with $J$ integral. Each row of $J$ takes value three at the all-ones input. Iterating $J$ therefore preserves that input modulo two, giving content zero at every depth. The scalar factor after $n$ steps is again $2^{2^n-1}$.
+\end{proof}
+
+\section{Boundaries and reproducibility}
+For an arbitrary mask in an abelian group, free inputs modulo two follow the doubling paths until they leave the mask. A retained cycle forces zero normalized growth. Without a cycle every path exits within $|S|$ steps, and the resulting content is at least one, giving a normalized lower bound $2^{-|S|}$ thereafter. This dichotomy does not decide whether a free-input mask can have transcendental growth.
+
+The script \texttt{deletion.py} verifies every output directly. Its optional search finds 4447 first among prime moduli with these three cyclic cosets and these exact counts. Indeed the order-$3h$ subgroup is unique, with two possible orientations. Smaller $h<4$ cannot supply four hits. Even $h$ puts $-1$ in $H$, so $x+y=1$ with $x\in H,y\in S_2$ would give the forbidden $1+(-x)=y$. No minimum over general masks is asserted.
+
+The Lean files \texttt{Deletion} and \texttt{Projected} check the finite counts, polynomial identity and scalar iteration steps. The symmetry reduction, full realization and valuation argument are written proofs. Related projected products include the orthogonal Norton products of \cite{huang}. Our mask acts in the group basis after convolution.
+
+\begin{thebibliography}{9}\small
+\bibitem{one} Arithmetic Tensor Geometry, \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/ternary-growth/paper-i-growth.pdf}{Paper I, Transcendental coefficient growth in ternary quadratic iteration}, review draft, Theorem 1.
+\bibitem{cu} H. Cohn and C. Umans, \href{https://arxiv.org/abs/math/0307321}{A group-theoretic approach to fast matrix multiplication}.
+\bibitem{cyclo} K. Betsumiya, M. Hirasaka, T. Komatsu and A. Munemasa, \href{https://arxiv.org/abs/1109.6539}{Upper bounds on cyclotomic numbers}.
+\bibitem{huang} J. Huang, \href{https://arxiv.org/abs/2101.05711}{Norton Algebras of the Hamming Graphs via Linear Characters}.
+\end{thebibliography}
+\end{document}

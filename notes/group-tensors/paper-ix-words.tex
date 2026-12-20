@@ -1,0 +1,120 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{myheadings}
+\emergencystretch=2em
+\raggedbottom
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\begin{document}
+\markright{\small ARITHMETIC TENSOR GEOMETRY\quad / \quad IX\qquad Finite groups}
+{\small PAPER IX / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+
+\vspace{4mm}
+{\LARGE\bfseries How many inputs reveal a group law?\par}
+\medskip
+{\small AI-assisted draft prepared with OpenAI Codex. Independent review pending.
+No priority claim. Selected steps checked in Lean.}
+
+\textbf{Abstract.} We compare two ways of observing identity tests on a finite group. With labels shared across questions, three variables suffice and two can fail. If only the histogram of complete word types is retained, there is no uniform arity bound. For every odd prime and every even $m\ge4$ we give two groups whose histograms agree below $m$ and separate at $m$ by a single product of commutators. The construction uses two one-dimensional kernels in an exterior square. We compute exactly the difference in witness counts.
+
+\section{Two data models}
+A group multiplication tensor in its distinguished basis has coefficients $T^z_{xy}=[xy=z]$. We ask how much of that tensor is determined by scalar tests. A word in $k$ formal letters may use products, inverses and the identity, with no other constants. At an ordered tuple $t\in G^k$ its answer is one bit. Write
+\[
+ \tau_G(t)=\{w:w(t)=1\}.
+\]
+Equality of complete types means that matching corresponding generators induces an isomorphism between the generated subgroups. Indeed the two evaluation maps from the free group have the same kernel. This is the marked subgroup information used in the initial coloring of group Weisfeiler--Leman version II \cite{bs}. We do not perform color refinement.
+
+\textbf{Shared labels.} A single bijection of the groups must preserve the types on every tuple, simultaneously. Under this convention $xyz^{-1}$ already reads the entire multiplication graph. An answer-preserving bijection at arity three therefore preserves products. At arity one the answer consists of element orders, since a word is a power. The additive group $\F_p^3$ and the upper unitriangular group of degree three agree there for odd $p$, since $(I+N)^p=I$ for $N^3=0$. A commutator distinguishes them.
+
+\textbf{Anonymous tuples.} At arity $k$ retain the multiset of $\tau_G(t)$, counting each ordered tuple once. This is stronger than counting the identity answers to each word separately. It forgets how labels coincide across different tuples. The literature on word distributions includes \cite{ch}. We use only the identity fiber for the separating word.
+
+\begin{theorem}
+For every odd prime $p$ and even $m\ge4$ there are nonisomorphic groups of class two and exponent $p$, both of order $p^{n+\binom n2-1}$ for $n=m+2$, with identical shared-label types through arity two. Their anonymous types agree in every arity below $m$ and differ at $m$.
+\end{theorem}
+
+\newpage
+\section{Two alternating relations}
+Work over $\F_p$ and let $V$ have basis $e_1,\ldots,e_n$. Put
+\[
+ \omega_j=\sum_{i=1}^{j/2}e_{2i-1}\wedge e_{2i},
+ \qquad K_j=\langle\omega_j\rangle,\qquad j=m,n .
+\]
+Identify both quotients of $\bigwedge^2 V$ by these lines with a common space $W$ of dimension $\binom n2-1$. Call the quotient maps $q_j$. On the same labels $V\times W$ define
+\[
+ (v,a)*_j(w,b)=(v+w,a+b+2^{-1}q_j(v\wedge w)).
+\]
+Expanding the product of three labels gives the same three pairwise wedge contributions in either bracketing. Hence the product is associative. The identity is zero, inverse is negation, and powers are scalar multiples. With $[x,y]=xyx^{-1}y^{-1}$ the commutator is $(0,q_j(v\wedge w))$.
+
+The rank of a bivector means the rank of its contraction map $V^*\to V$. Every nonzero element of $K_j$ has rank $j$ by the displayed block form. A nonzero decomposable bivector has rank two. Thus independent $v,w$ never commute in either law, while dependent ones always do. This makes the center precisely $0\times W$. The commutators span it since decomposable bivectors span the exterior square. The use of decomposable elements to track commuting pairs is related to commutativity-preserving extensions \cite{jm}.
+
+An isomorphism would induce linear isomorphisms $A$ on the central quotient and $B$ on the center, with $Bq_m=q_n(\bigwedge^2 A)$. An invertible change of coordinates preserves contraction rank. It cannot carry $K_m$ to $K_n$.
+
+\begin{lemma}
+The identity bijection preserves every two-variable identity answer.
+\end{lemma}
+\begin{proof}
+In class two, exchange adjacent letters using $xy=[x,y]yx$ and centrality of commutators. Each word becomes $x^r y^s[x,y]^t$ with exponents depending only on the word, taken modulo $p$. For independent projected vectors $v,w$, the quotient forces $r=s=0$ for an identity answer. Then the commutator has order $p$, so $t=0$ is necessary and sufficient. For dependent vectors the wedge term vanishes throughout the span and the operation is ordinary vector addition in both groups.
+\end{proof}
+
+At $m=4$ this already gives groups of order $p^{20}$. The three-variable ceiling for shared labels is therefore sharp. A comparison restricted to $xy=yx$ alone would miss part of this assertion.
+
+\newpage
+\section{Forgetting the links between tuples}
+\begin{lemma}
+For $k<m$, the ordered $k$-tuples can be matched bijectively with equal complete types.
+\end{lemma}
+\begin{proof}
+Fix the ordered list of projected vectors $v_1,\ldots,v_k$ and let $U$ be their span. Every element of $\bigwedge^2 U$ has contraction rank at most $\dim U<m$. Both quotient maps are injective on this exterior square. Therefore $q_m(b)\mapsto q_n(b)$ for $b\in\bigwedge^2 U$ defines a linear isomorphism of their images. Extend it to an automorphism $B_U$ of $W$ by completing bases.
+
+Within $U\times W$, the map $(u,a)\mapsto(u,B_Ua)$ intertwines the two products by construction. It is bijective and hence preserves all word identity tests. Applying it to each position gives a bijection between the two fibers of tuples over the fixed vector list. The fibers are disjoint and exhaustive, proving the claim.
+\end{proof}
+
+The map $B_U$ may depend on $U$. This is the exact point where the retained information matters. A common bijection working on all triples would contradict nonisomorphism.
+
+\begin{prop}
+At arity $m$ the word
+\[
+ w_m=\prod_{i=1}^{m/2}[x_{2i-1},x_{2i}]
+\]
+has more identity answers for $G_m$ than for $G_n$. The excess is
+\[
+ |W|^m(p-1)|\mathrm{Sp}_m(\F_p)|,
+\]
+where the symplectic group acts on $m$ coordinates.
+\end{prop}
+\begin{proof}
+Write $b=\sum_i v_{2i-1}\wedge v_{2i}$. The answer is positive exactly when $b\in K_j$. Its rank is at most $m$, so only zero contributes for $G_n$. For $G_m$ all zero witnesses remain and each nonzero multiple of $\omega_m$ contributes. For such a multiple the contraction image is exactly the first $m$-dimensional coordinate subspace. Since that image lies in the span of the $m$ columns $v_i$, they form a basis of this very subspace.
+
+For each scalar $\lambda\ne0$ one solution is obtained by multiplying the odd basis columns by $\lambda$. All other solutions form a coset of the stabilizer of the standard nondegenerate bivector, the symplectic group. Each central coordinate is arbitrary. This proves the count and completes the theorem.
+\end{proof}
+
+\newpage
+\section{What can be inferred from a complete histogram?}
+The lack of a uniform arity bound leaves a finite ceiling for each group. Suppose $G$ is generated by $d\ge1$ elements. Equality of the anonymous $d$-tuple histograms for $G$ and $H$ implies $|G|^d=|H|^d$. A generating tuple for $G$ must then match a tuple generating a subgroup of $H$ isomorphic to $G$. Equal orders force this subgroup to be $H$. In our examples $d=n$ works since the $n$ basis lifts generate the quotient and their commutators generate the center. The quotient dimension also requires at least $n$ generators.
+
+\textbf{A numerical instance.}
+For $p=3$ and $m=4$ the common center has dimension fourteen and each group has $3^{20}$ elements. Anonymous triple histograms coincide, although no global matching of labels preserves all triple answers. At arity four, the excess for $[x_1,x_2][x_3,x_4]$ is
+\[
+ 3^{56}\cdot 2\cdot 51840.
+\]
+Indeed a symplectic basis in dimension four has $3^4-1$ choices for its first vector and $3^3$ choices for a partner of pairing one. The orthogonal complement then gives $(3^2-1)3$ choices for the remaining pair. This computation avoids enumerating the group.
+
+\textbf{Arithmetic readings.}
+For any of these groups the identity-versus-nonidentity bit also determines the order of the word value, because all nonidentity elements have order $p$. In the integral group ring the same bit can be read from whether $1-e_{w(t)}$ vanishes. Thus even retaining all word orders instead of identity bits does not improve the bounds in this family.
+
+\textbf{Scope.}
+These are arity results. They do not bound the number of questions needed for a fixed tuple, the cost of evaluating a word, or the effect of retaining a product label between queries. A product-valued binary oracle already supplies the whole table. The Lean module \texttt{ATG.WordProfiles} checks the local evaluation induction and the histogram transport under a tuple bijection. The exterior-square construction and witness count are written proofs. We have not established priority for the hierarchy or optimal group sizes. The first size problem is to reduce $p^{20}$ while preserving the paired conclusions for $m=4$.
+
+\begin{thebibliography}{9}\small
+\bibitem{bs} J. Brachter and P. Schweitzer, \href{https://arxiv.org/abs/2003.13745}{On the Weisfeiler--Leman Dimension of Finite Groups}.
+\bibitem{ch} W. Cocke and M.-C. Ho, \href{https://arxiv.org/abs/1807.07111}{The Probability Distribution of Word Maps on Finite Groups}.
+\bibitem{jm} U. Jezernik and P. Moravec, \href{https://arxiv.org/abs/1510.01536}{Commutativity preserving extensions of groups}.
+\end{thebibliography}
+\end{document}

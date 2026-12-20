@@ -2,6 +2,8 @@
 
 ## Finite groups as tensors
 
+For Papers VIII and IX, [Deletion](ATG/Deletion.lean) checks the six representative counts and orbit period residues, [Realization](ATG/Realization.lean) checks the two-step host identities and binary tag product, and [WordProfiles](ATG/WordProfiles.lean) proves the local evaluation and histogram transport lemmas. See [the manuscripts](../notes/group-tensors/) for the remaining written arguments.
+
 [Projected](ATG/Projected.lean) verifies the retraction and sparse cyclic square, then transfers the projected dynamics to the ternary map at every depth over a commutative ring. The coefficient-limit argument is written on the wiki.
 
 [GroupSurvey](ATG/GroupSurvey.lean) covers multiplicative maps on labels, left translation, power counts under direct products and the commutator test. The [research guide](../notes/group-tensors/) distinguishes these lemmas from the written asymptotic arguments.
