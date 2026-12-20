@@ -30,6 +30,7 @@
 | XXII · The geometry beyond an orbit | Which properties escape every internal experiment, and how late can a perturbation reveal them? | [PDF](../visibility/paper-xxii-beyond.pdf) · [Source](../visibility/paper-xxii-beyond.tex) · [Checks](../visibility/transverse.py) · [Recording ring](../visibility/internal_record.py) |
 | XXIII · Can internal observers tell two worlds apart? | Which distinctions require a common arithmetic reference, and what do they cost? | [PDF](../visibility/paper-xxiii-local.pdf) · [Source](../visibility/paper-xxiii-local.tex) · [Checks](../visibility/local_worlds.py) · [Joint masks](../visibility/joint_selection.py) · [Depth checks](../visibility/diagram_cost.py) |
 | XXIV · The cost of making a diagram commute | How much common memory can two readers independently maintain? | [PDF](../visibility/paper-xxiv-commuting.pdf) · [Source](../visibility/paper-xxiv-commuting.tex) · [Checks](../visibility/diagram_cost.py) |
+| XXV · Can consistency costs recover multiplication? | Which internal and matrix experiments determine the marked law? | [PDF](../visibility/paper-xxv-reconstruction.pdf) · [Source](../visibility/paper-xxv-reconstruction.tex) · [Checks](../visibility/reconstruction.py) |
 
 [Reproduction and Lean scope for Papers VIII and IX](../group-tensors/)
 

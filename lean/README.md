@@ -1,5 +1,7 @@
 # Lean proofs for Arithmetic Tensor Geometry
 
+[Reconstruction](ATG/Reconstruction.lean) checks six lemmas for XXV including the full column projection criterion over finite fields and scalar residual elimination. The dimension counts and adaptive bound are written proofs.
+
 [Consistency](ATG/Consistency.lean) proves seven steps for Paper XXIV draft 2, including transport, composition, scalar compatibility and quotient updates. Counting, error averaging and projective geometry remain written proofs.
 
 [Diagram cost](ATG/DiagramCost.lean) checks conditional packing, correlation thresholds, iteration, the prime-clock lower bound and pentagon arithmetic for XXIII–XXIV. The full lattice and capacity arguments remain written proofs.

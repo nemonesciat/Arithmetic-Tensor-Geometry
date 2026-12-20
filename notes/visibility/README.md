@@ -1,5 +1,11 @@
 # Generation, evolution and observation
 
+## Paper XXV · Can consistency costs recover multiplication?
+
+[Review draft](paper-xxv-reconstruction.pdf) · [Source](paper-xxv-reconstruction.tex) · [Lean](../../lean/ATG/Reconstruction.lean) · [Checks](reconstruction.py)
+
+All ordinary multiplier families can miss an isomorphism distinction. Coupled matrix costs recover a marked unital associative law. Review the shift test on p. 3, the internal construction on p. 4 and the marked query lower bound on p. 5.
+
 ## Paper XXIV · The cost of making a diagram commute
 
 [Review draft](paper-xxiv-commuting.pdf) · [Source](paper-xxiv-commuting.tex) · [Selected Lean proofs](../../lean/ATG/DiagramCost.lean) · [Checks](diagram_cost.py)

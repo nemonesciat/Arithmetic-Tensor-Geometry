@@ -1,0 +1,181 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{myheadings}
+\emergencystretch=2em
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\begin{document}
+\markright{\small ARITHMETIC TENSOR GEOMETRY\quad / \quad XXV\qquad Reconstruction}
+{\small PAPER XXV / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+
+\vspace{4mm}
+{\LARGE\bfseries Can consistency costs recover multiplication?\par}
+\medskip
+{\large What two coupled copies reveal about a hidden tensor\par}
+\smallskip
+{\small AI-assisted research draft prepared with OpenAI Codex. Independent review and a priority check are requested.}
+
+\textbf{Abstract.} Let $A$ be a unital associative algebra of dimension $n$ over a finite field, with known marked vector space and unit. For each set of left multipliers observe the smallest common register that all scalar linear readers can update. Nonisomorphic four-dimensional commutative algebras can agree on every such cost, even after all finite scalar extensions. In contrast, individual costs on $M_2(A)$ recover the entire marked multiplication table. A calibrated two by two test eliminates the unknown scalar in a minimum-rank measurement by a finite pigeonhole argument. We give a second reconstruction using only internal compositions and linear combinations. Finally a family of marked algebras requires exponentially many adaptive queries at fixed matrix size. We separate recovery of coordinates from recovery up to isomorphism.
+
+\section{What can the observer ask?}
+Fix $k=\F_q$. An observer knows addition, scalar multiplication and the distinguished vector $1\ne0$. They can name any vector. They cannot read $ab$ directly. They receive the exact minimum cost for a specified experiment. Computing or learning that minimum from trajectories is a separate problem.
+
+For actions $S$ on a vector space $V$ each reader sees one linear functional of the state and a shared label. Every reader must calculate its own next reading and the same next label for any announced action, starting at any state. The price in field symbols is the base-$q$ logarithm of the least label count. For all scalar linear readers, Paper XXIV \cite{xxiv} gives
+\[
+ C_V(S)=\dim V-\max_{(\lambda_T)}\dim\bigcap_{T\in S}\ker(T-\lambda_T I).
+\]
+In brief, differences within a label cell are eigenvectors when nonzero, because every linear reader killing a difference must kill its image. Comparing differences forces a common eigenvalue per action within each cell. Cosets of a largest common scalar subspace attain the bound. In particular $C_V(T)=\min_{\lambda\in k}\mathrm{rank}(T-\lambda I)$.
+
+\newpage
+\section{Indistinguishable even with every subfamily}
+Write $L_a x=ax$ and $P_A(S)=C_A(\{L_a:a\in S\})$. Consultations are indexed by the input labels, so equality of profiles is stronger than equality of histograms.
+
+Let $U$ be two-dimensional, $B$ a nondegenerate symmetric form, and
+\[
+ A_B=k1\oplus U\oplus kz,\qquad uv=B(u,v)z,\qquad z(U+kz)=0.
+\]
+Extend by bilinearity, symmetry and the unit. Triple products in $J=U+kz$ vanish, proving associativity. The ideal $J$ consists of the nonunits since its elements are nilpotent and a nonzero scalar plus a nilpotent is invertible.
+
+\begin{theorem}
+For every $S$, if all elements are scalar then $P_{A_B}(S)=0$. Otherwise, writing $r$ for the dimension spanned by their $U$ components,
+\[
+                            P_{A_B}(S)=1+r.
+\]
+Over $\F_3$, the forms with matrices $\mathrm{diag}(1,1)$ and $\mathrm{diag}(1,-1)$ yield nonisomorphic algebras with identical profiles over every finite extension.
+\end{theorem}
+\begin{proof}
+Subtract the scalar part of each multiplier. The remaining actions are nilpotent, so all common eigenvectors lie in their common kernel. Any nonzero radical multiplier forces the scalar coordinate of a kernel vector to vanish, by comparing the $U$ component first and then the $z$ component. The $U$ coordinate must be orthogonal to the indicated span and the $z$ coordinate is free. The kernel dimension is $3-r$. The argument survives scalar extension.
+
+For the first form, a radical element squares to zero exactly on $kz$ because $-1$ is not a square in $\F_3$. For the second, $(1,1)\in U$ has square zero. The square-zero locus therefore has different cardinality, an isomorphism obstruction.
+\end{proof}
+
+The same integer tables reduce to such a pair at every odd prime congruent to three modulo four. Over fields of odd characteristic containing a square root of $-1$, rescaling the second coordinate identifies the forms. Over the reals the square-zero distinction persists, over the complex numbers it disappears. Outside finite fields we refer only to algebra and ranks, not the finite alphabet argument.
+
+\newpage
+\section{Two coupled copies suffice}
+For $X\in M_m(A)$ let $P_m(X)$ be the single-action cost of left multiplication by $X$ on the algebra $M_m(A)$. The columns evolve independently under the same block operator $T_X$ on $A^m$, so
+\[
+ P_m(X)=m C_{A^m}(T_X).
+\]
+Here the reader family contains all linear functionals on the entire space. The observer can assemble a matrix from named entries without inspecting products. This is an extra experimental capability. A pair of independent repetitions of the same multiplier would only double the column cost.
+
+\begin{theorem}
+For arbitrary $a,b,c\in A$ define
+\[
+ X_t=\begin{pmatrix}a&c+ta\\1&b+t1\end{pmatrix}.
+ \qquad
+ \boxed{\quad c=ab\quad\Longleftrightarrow\quad
+              P_2(X_t)=2n\ \forall t\in k.\quad}
+\]
+Thus the marked singleton profile at matrix size two determines the entire multiplication. Size one fails in general even with all subfamilies.
+\end{theorem}
+\begin{proof}
+A column $(x,y)$ in the $\lambda$ eigenspace satisfies
+\[
+ x=(\lambda1-b-t1)y,\qquad
+ [c-ab-\lambda(\lambda1-b-t1-a)]y=0.
+\]
+The order of the factors matters. Projection to $y$ is injective, so every eigenspace has dimension at most $n$. Equality holds precisely when the bracket is zero: test $y=1$ for necessity and use associativity for sufficiency. Hence $P_2(X_t)\ge2n$, with equality exactly when some $\lambda$ satisfies
+\[
+                     c-ab=\lambda(\lambda1-b-a-t1).
+\]
+If $c=ab$, take $\lambda=0$ for every $t$. Otherwise all witnesses are nonzero. The same witness for two shifts would imply $\lambda(t-u)1=0$, hence $t=u$. There are only $q-1$ possible nonzero witnesses for $q$ shifts.
+\end{proof}
+
+Testing all $q^n$ candidates for each basis product costs at most $n^2 q^{n+1}$ queries. When $a+b$ is nonscalar two distinct shifts suffice: reduction modulo $k1$ forces the two witnesses equal. For the example on p.~2 take $a=b$ the second coordinate vector and $c=z$. At $t=0$ the first law costs eight. In the second, the bracket at zero is $2z$ of multiplication rank one, while all nonzero eigenvalue candidates give unit brackets. The largest eigenspace has dimension three, so the price is $2(8-3)=10$.
+
+\newpage
+\section{What can be recovered without a second copy?}
+Suppose the observer can wire left multipliers in series and add or subtract parallel outputs, receiving only the cost of the resulting action. This is a different experiment from asking for a shared register for a list of actions. In particular, $C(T)=0$ tests whether $T$ is scalar. It does not report which scalar.
+
+\begin{theorem}
+For $n\ge2$, fix any $d\notin k1$. Put $R=L_a L_b-L_c$. Then
+\[
+                 c=ab\quad\Longleftrightarrow\quad
+                   C(R)=C(RL_d)=0.
+\]
+For $n\ge3$ the costs of linear combinations of words of length at most two already determine the marked multiplication. In general dimension two requires length three in this model.
+\end{theorem}
+\begin{proof}
+Associativity gives $R=L_{ab-c}$. If its cost vanishes, evaluation at one gives $ab-c=t1$. Now $RL_d=tL_d$ can be scalar only for $t=0$. The converse follows immediately. In dimension one the unit fixes the law.
+
+For the shorter reconstruction choose a known complement $U$ to $k1$. For $u,v\in U$, the tests $C(L_uL_v-L_w)=0$ over $w\in U$ give the unique component $B(u,v)$ of $uv$ in $U$. Write $uv=B(u,v)+s(u,v)1$. Project associativity onto $U$ to get
+\[
+ s(u,v)w-s(v,w)u=B(u,B(v,w))-B(B(u,v),w).
+\]
+For $u\ne0$ choose $w$ independent of $u$. Reading the coefficient of $w$ determines $s(u,v)$, and $u=0$ is immediate.
+
+For sharpness use $k=\F_5$ and two marked fields with $x^2=2$ or $x^2=3$ in the named basis $(1,x)$. For any word of length at most two in arbitrary named multipliers, its $x$ component is independent of this choice. The same holds for linear combinations. In a quadratic field every nonscalar multiplier has no ground-field eigenvector, so every family costs zero if all members are scalar and two otherwise. Thus no such tests distinguish these different tables.
+\end{proof}
+
+The two fields are isomorphic. The obstruction concerns coordinates. For the nonisomorphic pair on p.~2, even testing $C(L_u L_v)=0$ for radical inputs detects orthogonality. This illustrates the difference between recording a list and executing its products.
+
+\newpage
+\section{The price of discovering a marked law}
+Theorem 2 proves identifiability. How much work is hidden in the search over $c$? Consider a deterministic adaptive algorithm asking one $P_m(X)$ at a time, with arbitrary named entries. Allow matrix sizes at most $m$. Computation between queries is free.
+
+\begin{theorem}
+For dimension $n=h+2$ with $h>m^2$, some marked commutative algebras require at least
+\[
+                    \left\lceil\frac{q^h-2}{q^{m^2}-1}\right\rceil
+\]
+queries in the worst case to recover their exact multiplication table.
+\end{theorem}
+\begin{proof}
+Use $A_w=k1\oplus ke\oplus W$, $\dim W=h$, with $e^2=w\in W\setminus\{0\}$ and $W(ke+W)=0$. All these algebras are associative. The task is to recover the named vector $w$.
+
+For a query let $H\le W$ be the span of the $W$ components of its entries. Any two vectors $w,w'$ outside $H$ are related by a linear automorphism of $W$ fixing $H$ pointwise, by completing bases. Extend by fixing $1,e$. This gives an isomorphism $A_w\to A_{w'}$ fixing the query entries. Applied entrywise it conjugates the two queried multiplication operators, so the answers coincide.
+
+Answer along the common outside branch. At each stage discard all remaining candidates in $H$. This discards at most $q^{m^2}-1$ nonzero candidates. After $t$ queries at least $q^h-1-t(q^{m^2}-1)$ remain consistent with the transcript whenever this number is positive. If at least two survive, returning an exact table cannot be correct for both.
+\end{proof}
+
+At fixed $q$ and fixed $m\ge2$ this and Theorem 2 give exponential worst-case query growth with matching leading exponent in $n$. The result does not concern the difficulty of recognizing an isomorphism class: every $A_w$ above is isomorphic. Nor does it apply to an unbounded list of matrices charged as one query, direct product readout or arbitrary external linear measurements of $w$.
+
+\textbf{Where the information sits.} A single query may have many possible answers across general algebras. On this family it cannot tell apart any two candidate directions outside a small named subspace. The bound uses symmetry of the experiment rather than a count of answer symbols.
+
+\newpage
+\section{Arbitrary tensors, independent probes and arithmetic}
+\textbf{A controlled encoding.} Given a bilinear tensor $T:U\times V\to W$, build the unital algebra
+\[
+ A_T=k1\oplus U\oplus V\oplus W
+\]
+with radical multiplication $u v=T(u,v)$ in that order and all other radical block products zero. Products of three radical elements vanish. This gives associativity and keeps the three spaces marked. For $u,v,w$ in their respective summands,
+\[
+ C(L_u L_v-L_w)=0 \quad\Longleftrightarrow\quad T(u,v)=w,
+\]
+since $W$ meets $k1$ trivially. Theorem 2 also recovers the table through matrix costs. Higher-order arrays can be grouped into three marked spaces using tensor products and duals. This construction needs access to the enlarged system. It says nothing about a naked array with no designated actions or measurement interface.
+
+\textbf{Why independent repetition misses the example.} For action families $S$ on $V$ and $T$ on $W$ let $d_S,d_T$ denote largest common scalar dimensions. On $V\otimes W$ permit $S\otimes I$ and $I\otimes T$ separately. For fixed scalar choices the common subspace is $E_S\otimes E_T$: expanding in a basis of the other factor first gives $E_S\otimes W$ and $V\otimes E_T$, then intersect using adapted bases. Thus
+\[
+              C=\dim V\dim W-d_S d_T .
+\]
+The largest dimensions multiply because one can choose the two scalar lists independently. Independent repetition therefore preserves the ambiguity of Theorem 1 under the corresponding probes. The off-diagonal wiring in Theorem 2 changes which experiments exist.
+
+\textbf{Returning to integer coefficients.} For a unital associative integer table on a free module with marked integral basis and unit, reduction modulo any prime gives the matrix test over the residue field (the unit cannot reduce to zero in positive rank). All prime profiles in this enhanced model recover the integral table by divisibility. If each structure constant has absolute value at most $H$, distinct primes of product greater than $2H$ suffice by the Chinese remainder theorem. Without a height bound, a fixed finite list cannot work uniformly: take $x^2=0$ or $x^2$ equal to the product of the primes in the list times the unit in a rank-two table. These claims use compatible markings across primes.
+
+\newpage
+\section{Precedents and review questions}
+\textbf{Rank probes.} Derksen, Klep, Makam and Vol\v ci\v c \cite{dkmv} prove separation of simultaneous similarity orbits by ranks of linear matrix pencils. This is the closest antecedent we found. Our input is a unital regular representation with named elements and known unit. We have only the minimum rank over scalar shifts of a pencil evaluation. The special block pattern gives a size-two test uniform in the dimension. Classical linearization already places nonlinear expressions in larger linear matrices \cite{higman}. The proposed step to check is removal of the unknown scalar by the family of shifts on p.~3.
+
+\textbf{Information in products.} Jordan type records sizes of blocks of multiplication operators \cite{jordan}. Zero-action determined modules ask when zero pairs determine bilinear maps up to linear factorization \cite{zero}. Weighted automata use scalar outputs of words to recover or compare realizations \cite{words}. Our tests of internal words see scalarity through a minimum cost, with neither the scalar value nor the product supplied. None of these comparisons establishes priority.
+
+\textbf{Review priorities.} Check the quantifiers over matrices versus subfamilies, the order of multiplication in Theorem 2 and the restriction to marked recovery in Theorem 4. Does a comparable fixed-size result hold for a nonassociative algebra without adjoining an encoding? How many queries suffice for recovery up to isomorphism alone? Can direct experimental protocols certify the promised minima?
+
+\textbf{Verification boundary.} The Lean file \texttt{ATG/Reconstruction.lean} verifies the column uniqueness, full projection test, shift elimination and scalar residual argument. The identification of these tests with cost via dimension counting, the counterexamples and the adaptive bound remain written proofs. The companion \texttt{reconstruction.py} checks ranks independently on small examples, including a noncommutative upper triangular algebra.
+
+\begin{thebibliography}{9}\small
+\bibitem{xxiv} ATG, \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxiv-commuting.pdf}{The cost of making a diagram commute}, draft 2, Theorem 8.
+\bibitem{dkmv} H. Derksen, I. Klep, V. Makam and J. Vol\v ci\v c, \href{https://arxiv.org/abs/2109.09418}{Ranks of linear matrix pencils separate simultaneous similarity orbits}.
+\bibitem{higman} V. Arvind and P. S. Joglekar, \href{https://arxiv.org/abs/2202.09883}{On efficient noncommutative polynomial factorization via Higman linearization}.
+\bibitem{jordan} A. Iarrobino, P. Macias Marques and C. McDaniel, \href{https://arxiv.org/abs/1802.07383}{Artinian algebras and Jordan type}.
+\bibitem{zero} W. Hu and Z. Xiao, \href{https://arxiv.org/abs/1707.09290}{Zero action determined modules for associative algebras}.
+\bibitem{words} S. Kiefer, \href{https://arxiv.org/abs/2009.01217}{Notes on equivalence and minimization of weighted automata}.
+\end{thebibliography}
+\end{document}
