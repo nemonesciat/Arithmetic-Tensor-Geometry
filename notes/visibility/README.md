@@ -1,5 +1,11 @@
 # Generation, evolution and observation
 
+## Paper XXVII · What geometry must every observer simulate?
+
+[Review draft](paper-xxvii-observation.pdf) · [Source](paper-xxvii-observation.tex) · [Lean](../../lean/ATG/ObservationCore.lean) · [Checks](observation_core.py)
+
+A one-bit parity table determines an entire congruence tree. Compare the adaptive search on p. 4 with the fixed-list lower bound on pp. 5–6. The Lean module covers the profile quotient and local probe rules.
+
 ## Paper XXVI · Can a system discover its own consistency cost?
 
 [Review draft](paper-xxvi-internal-cost.pdf) · [Source](paper-xxvi-internal-cost.tex) · [Lean](../../lean/ATG/InternalCost.lean) · [Checks](internal_cost.py)

@@ -1,0 +1,146 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{myheadings}
+\markright{\small ARITHMETIC TENSOR GEOMETRY\quad / \quad XXVII\qquad Observation geometry}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\D}{D_h}
+\begin{document}
+{\small PAPER XXVII / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+
+\vspace{4mm}
+{\LARGE\bfseries What geometry must every observer simulate?\par}
+\medskip
+{\large Recovering a valuation from translated parity tests\par}
+
+\section*{1. A minimum with a price}
+Let $p$ be prime and $h\ge1$. On $X=\Z/p^h\Z$ consider two instruments:
+\[
+ \D(x,y)=\max\{0\le j\le h:x\equiv y\pmod {p^j}\},
+ \qquad B(x,y)=\D(x,y)\bmod 2.
+\]
+The observer chooses $y$. The same unknown $x$ persists. How many readings of $B$ recover one reading of $\D$? Each new reading can depend on earlier answers in the adaptive model. A fixed list must be chosen before any answers arrive.
+
+\begin{center}
+\begin{tabular}{lcc}
+\hline
+Exact worst-case cost & adaptive & fixed list\\
+\hline
+Odd prime & $\lceil\log_2(h+1)\rceil$ & $h$\\
+Prime two, $h\ge3$ & $\lceil\log_2(h+1)\rceil$ & $h-1$\\
+Prime two, $h=1,2$ & $h$ & $h$\\
+\hline
+\end{tabular}
+\end{center}
+
+At height 31, five successive yes-or-no answers buy the same depth reading as thirty fixed binary-prime tests. The target is one valuation, not the whole residue. The cost of identifying the residue is a different problem.
+
+\textbf{What is intrinsic?} For a specified family of questions there is a least exact deterministic record, up to relabeling. In this example its table also determines the entire congruence tree. Yet even when two instruments induce the same partition into individual states, the price of simulating one with the other can grow without bound. The record is intrinsic relative to the experiments. The price additionally depends on access and interaction.
+
+\textbf{Scope and priority.} The quotient on page 2 is elementary and classical in substance. The tree argument specializes symbolic ultrametric reconstruction. We offer the exact translated-parity costs, especially the fixed-list lower bound, for comparison with prior work. We make no priority claim. All algorithms are deterministic and exact, with arbitrary computation between probes.
+\newpage
+\section*{2. What every realization must carry}
+Let $F:X\times Q\to A$ give all allowed answers. Its profile space is
+\[
+ R=\{F(x,-):x\in X\}\subseteq A^Q,\qquad \pi(x)=F(x,-).
+\]
+An exact record is an encoding $e:X\to S$ with decoders $g_q$ satisfying $g_q(e(x))=F(x,q)$. Discard unused states. The record is fixed before the question is chosen.
+
+\begin{theorem}[Profile quotient]
+Every such record has a unique surjection $u:S\to R$ with $ue=\pi$. If a transformation $t$ admits a pullback of questions $t^*$ with $F(tx,q)=F(x,t^*q)$, it induces $r\mapsto r\circ t^*$ on $R$. Every update lifting $t$ on the record commutes with this projection.
+\end{theorem}
+\begin{proof}
+Set $u(s)(q)=g_q(s)$. Reachability places this row in $R$ and forces its value. Every row occurs. For $s=e(x)$ and a lift $T$, the row of $Ts=e(tx)$ at $q$ is the row of $s$ at $t^*q$.
+\end{proof}
+
+For one scalar and no transformations, the answer itself is a least record. For translates of $f$ on an abelian group, rows agree exactly on cosets of the period subgroup $\{a:f(z+a)=f(z)\ \forall z\}$. Thus choosing the experiments matters even for the same $f$. Translation by $a$ pulls a probe $y$ back to $y-a$.
+
+\textbf{Costed version.} On a common input set order answer partitions by refinement. For an instrument $I$, let $\mathcal P_I(d)$ be all partitions coarser than some depth-$d$ transcript partition. This is precisely the set of tasks solvable within $d$ up to output relabeling: label every leaf by its unique target cell. A simulator for every primitive question of $J$ within $k$ probes of $I$ yields
+\[
+                 \mathcal P_J(d)\subseteq\mathcal P_I(kd)
+\]
+by substitution at each node. Conversely the inclusion for $d=1$ suffices. This compares worst-case adaptive costs with fresh access to a persistent state. It does not require a simulator to store the whole profile at once.
+
+A scalar count of classes misses which distinctions can occur together. Even the unlabeled partition of $X$ into complete profiles forgets which questions were primitive. The remainder gives an arithmetic separation with all rows distinct.
+\newpage
+\section*{3. Recovering the congruence tree}
+Write residues in low-digit-first order. Nodes at depth $k$ are congruence classes modulo $p^k$. Distinct leaves have edge color $B(x,y)$, the parity of the depth at which their paths diverge.
+
+\begin{theorem}[Tree recovery]
+The parity rows are distinct. Given the complete table with points indexing both axes, its off-diagonal colors determine the rooted congruence tree up to isomorphism. Consequently the exact profile quotient carries the depth geometry even if a particular realizing record contains redundant states.
+\end{theorem}
+\begin{proof}
+At a node of depth $k<h$, connect distinct leaves whose color differs from $k\bmod2$. No edge crosses children. Inside a child, different grandchildren are completely connected to each other since they split at $k+1$. Thus each child is connected, singletons included. Recurse from the root.
+
+For distinct $x,x'$ let $k=\D(x,x')$. If $k=h-1$, the probe $x$ separates them. Otherwise choose $y=x+p^{k+1}$. The depths are $k+1$ and $k$. This proves distinctness independently of tree reconstruction.
+\end{proof}
+
+\textbf{What an observer knows.} The connected-component argument assumes corresponding row and column labels. It reconstructs balls and inclusions, with no canonical choice of digit names or origin. A general tree automorphism preserves the table and need not respect addition. For example modulo eight exchange just 0 and 4. This preserves all common-prefix lengths and moves the additive identity. The theorem gives a quotient of any exact record, not an isometric embedding into its hardware.
+
+\textbf{The threshold rule.} Translate the requested center to zero. Let $d=\D(x,0)$, and let $k=\D(y,0)$. Whenever $d\ne k$,
+\[
+                  \D(x,y)=\min(d,k).
+\]
+Indeed the lower of the two depths is the first digit at which exactly one residue differs from zero. When $d=k$ there may be extra agreement. That collision is the central issue in the lower bounds.
+
+If $d\bmod2$ is known, choose $k$ of opposite parity and $y=p^k$. The answer equals $d\bmod2$ exactly when $d<k$. If $k$ has the same parity, only the candidate $d=k$ can give a different color. These two facts account for all possible probes, including arbitrary units multiplying $p^k$.
+\newpage
+\section*{4. Adaptive simulation and restricted rounds}
+\begin{theorem}[Adaptive cost]
+The exact worst-case adaptive cost is $\lceil\log_2(h+1)\rceil$. If the requested depth parity is supplied free, put $n=\lceil(h+1)/2\rceil$. With $r\ge1$ rounds of respective batch limits $b_1,\ldots,b_r$, recovery for both parities is possible precisely when
+\[
+                         \prod_{i=1}^r(1+b_i)\ge n.
+\]
+\end{theorem}
+\begin{proof}
+There are $h+1$ possible depths, giving the binary lower bound. Probe zero first. At most $n$ ordered candidates remain, spaced by two. Between any consecutive pair lies a safe threshold of opposite parity. Bisect until one remains. The cost is $1+\lceil\log_2 n\rceil=\lceil\log_2(h+1)\rceil$.
+
+For the round lower bound restrict to one representative per depth of the larger parity class, taking $p^d$ for $d<h$ and zero for $h$. On any surviving subset a batch with $a$ opposite-parity probes cuts the ordered set into at most $a+1$ intervals. Each remaining probe is constant except possibly on one representative. Isolating all exceptional representatives adds at most $b_i-a$ answer patterns. Thus each node branches at most $1+b_i$ ways, even for probes that depend on previous batches. Conversely split into at most $1+b_i$ consecutive groups each small enough for the remaining product, using safe thresholds. This works for all residues.
+\end{proof}
+
+\textbf{Without a free parity bit.} The same product is necessary. For a sufficient strategy put the center and the two possible first batches into the first round, then use the applicable continuation. In particular for fixed $r$ the minimum total worst-case budget is of order $h^{1/r}$ as $h$ grows. For the lower bound follow a largest surviving class at each round, retaining at least a fraction $1/(1+b_i)$ and apply arithmetic--geometric mean along that path. For the upper bound take equal batches $\lceil n^{1/r}\rceil-1$ before the first-round adjustment.
+
+\textbf{Example.} For $h=7$ a first answer of odd parity leaves $1,3,5,7$. Test at depth four. If the answer is even, test at six to separate five from seven. A depth-seven answer means equality to the requested center. No special equality symbol is needed.
+\newpage
+\section*{5. Why a fixed list costs almost the entire height}
+\begin{theorem}[Fixed cost]
+The minimum fixed list has length $h$ except when $p=2$ and $h\ge3$, when it has length $h-1$.
+\end{theorem}
+\begin{proof}
+Probe zero and $p^k$ for $1\le k\le h-1$. The known parity and intervening thresholds suffice. For $p=2$, $h\ge3$, use zero and $2^{h-1}$, plus $2^k$ for $1\le k\le h-3$. The first two answers agree for $d\le h-2$ and otherwise disagree, identifying which of the last two depths occurred. Remaining thresholds resolve the lower range.
+
+\textit{Counting device.} Consider candidate depths $0,\ldots,L$, $L\ge1$, with probes grouped by level $k$. A baseline answer is $\min(d,k)\bmod2$. Suppose each candidate can realize the entire baseline vector except possibly at depths in $E$. Let $s$ be the number of occupied levels strictly between zero and $L$. Among baseline candidates of each parity, only occupied levels of opposite parity strictly inside the range can cut the ordered list. Each such level cuts only one parity class. Hence the number of distinct vectors on one representative per depth is at most $2+s+|E|$. Success requires $s+|E|\ge L-1$.
+
+For $d\le h-2$ only probes at level $d$ can disturb the baseline. With just one such probe $y$ choose $x=y+p^{d+2}$ modulo $p^h$; then $\D(x,y)=d+2$. With none take any representative. Thus an exception here costs at least two probes at its level, leaving one extra to pay for it beyond any contribution to $s$.
+
+\textit{Terminal levels.} If some nonzero digit at level $h-1$ is unprobed among residues divisible by $p^{h-1}$, that representative realizes baseline at $h-1$. A center probe is necessary to separate it from zero. Use $L=h$ with no exception at $h$ or $h-1$. All $s+|E|$ charges come from noncenter probes, so the total is at least $h$.
+
+Otherwise all $p-1$ terminal nonzero residues are probed. If zero is also probed, apply the count on $0,\ldots,h-2$ for $h\ge3$. The last two levels are constant within each parity and cannot pay any charge. At least $h-3+p$ probes are needed. For $h=1,2$ the adaptive lower bound already suffices.
+\newpage
+\textit{Completion of the fixed-list proof.} In the remaining case all $p-1$ terminal nonzero residues are probed and zero is absent. Use actual depths $0,\ldots,h-2,h$, assigning the last one the artificial index $h-1$. Its responses are precisely the baseline for this index since all probe levels are at most $h-1$. For $h\ge2$ the counting device with $L=h-1$ charges at least $h-2$ probes strictly below the terminal level. Adding $p-1$ proves the bound. Height one follows from the binary lower bound. \end{proof}
+
+\section*{6. Arithmetic consequences and review questions}
+For $N=\prod_i p_i^{h_i}$ suppose one parallel probe returns the vector of capped valuation parities of $x-y$. The target is $\gcd(x,N)$. Both exact costs are the respective maxima of the local costs. Independent local guesses combine by the Chinese remainder theorem, padding shorter lists. Conversely fix all other coordinates to known constants and simulate their answers for free. This corollary requires a vector of answers. A single parity of a sum gives a different experiment.
+
+The parity table is an order-two tensor. Simultaneous relabeling of its axes preserves the tree and transports the probe strategies. Unrestricted linear changes of basis need not preserve the permitted coordinate readings. This is why we attach a question family to a tensor before speaking of its minimum geometry.
+
+\textbf{Review questions.} Is the fixed-list formula known for colored ultrametric queries? What is the exact tradeoff without a free first bit for intermediate round counts? For which other colorings of depths can all thresholds be implemented at logarithmic cost?
+
+\textbf{Prior work.} The profile argument is the elementary reachable, observable quotient familiar from minimization [1]. Comparison by output processing has a broader statistical theory [2]. Symbolic ultrametrics and cotrees already encode alternating tree labels [3]. Ordered search in rounds is classical [4]. Here the issue is which comparisons a translated parity probe can implement, including collisions and the exceptional binary saving.
+
+{\small
+[1] T. Colcombet and D. Petri\c{s}an, \href{https://lmcs.episciences.org/6213}{Automata Minimization: a Functorial Approach}.
+
+[2] D. Blackwell, \href{https://doi.org/10.1214/aoms/1177729032}{Equivalent Comparisons of Experiments}.
+
+[3] M. Hellmuth and N. Wieseke, \href{https://arxiv.org/abs/1501.03931}{On Symbolic Ultrametrics, Cotree Representations, and Cograph Edge Decompositions and Partitions}.
+
+[4] S. Br\^anzei, D. Paparas and N. Recker, \href{https://arxiv.org/abs/2012.00738}{Searching, Sorting, and Cake Cutting in Rounds}.
+
+\textbf{Evidence.} \texttt{ATG.ObservationCore} checks the quotient and the threshold, collision and separation implications assuming the unequal-depth rule. The tree, counts and arithmetic applications are written proofs. \texttt{observation\_core.py} checks small instances.}
+\end{document}
