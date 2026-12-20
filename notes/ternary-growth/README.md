@@ -58,3 +58,11 @@ Please [open an issue](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry
 - [When adding two transcendentals erases their growth](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/When-adding-two-transcendentals-erases-their-growth)
 
 [Contraction.lean](../../lean/ATG/Contraction.lean) checks the wiring, divisibility criterion and selected recurrence identities. Run python ports.py here to check finite matrix powers, residue states and small polynomial mixing examples. The complete stability, state classification and drift proofs are written proposals for review.
+
+## Crossed contraction
+
+- [Four transcendental factors and a rational contraction](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Four-transcendental-factors-and-a-rational-contraction)
+- [A finite certificate for crossed contraction](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/A-finite-certificate-for-crossed-contraction)
+- [The cost of remembering a wiring](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/The-cost-of-remembering-a-wiring)
+
+[Crossed.lean](../../lean/ATG/Crossed.lean) checks the finite grid and degree certificate, affine solutions and the short histogram test. Run python crossed.py here for independent small polynomial expansions and longer degree checks. The link from these inequalities to the polynomial dynamics and the product argument remain written proofs for review.
