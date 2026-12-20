@@ -31,6 +31,7 @@
 | XXIII · Can internal observers tell two worlds apart? | Which distinctions require a common arithmetic reference, and what do they cost? | [PDF](../visibility/paper-xxiii-local.pdf) · [Source](../visibility/paper-xxiii-local.tex) · [Checks](../visibility/local_worlds.py) · [Joint masks](../visibility/joint_selection.py) · [Depth checks](../visibility/diagram_cost.py) |
 | XXIV · The cost of making a diagram commute | How much common memory can two readers independently maintain? | [PDF](../visibility/paper-xxiv-commuting.pdf) · [Source](../visibility/paper-xxiv-commuting.tex) · [Checks](../visibility/diagram_cost.py) |
 | XXV · Can consistency costs recover multiplication? | Which internal and matrix experiments determine the marked law? | [PDF](../visibility/paper-xxv-reconstruction.pdf) · [Source](../visibility/paper-xxv-reconstruction.tex) · [Checks](../visibility/reconstruction.py) |
+| XXVI · Can a system discover its own consistency cost? | What can internal readings certify about hidden multiplication? | [PDF](../visibility/paper-xxvi-internal-cost.pdf) · [Source](../visibility/paper-xxvi-internal-cost.tex) · [Checks](../visibility/internal_cost.py) |
 
 [Reproduction and Lean scope for Papers VIII and IX](../group-tensors/)
 

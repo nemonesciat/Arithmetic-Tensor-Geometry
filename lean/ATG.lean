@@ -1,6 +1,7 @@
 import ATG.DiagramCost
 import ATG.Consistency
 import ATG.Reconstruction
+import ATG.InternalCost
 import ATG.JointSelection
 import ATG.LocalWorlds
 import ATG.InternalRecord

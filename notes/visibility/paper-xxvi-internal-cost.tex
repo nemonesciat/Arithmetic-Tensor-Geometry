@@ -1,0 +1,184 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{myheadings}
+\emergencystretch=2em
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\begin{document}
+\markright{\small ARITHMETIC TENSOR GEOMETRY\quad / \quad XXVI\qquad Internal experiments}
+{\small PAPER XXVI / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+
+\vspace{4mm}
+{\LARGE\bfseries Can a system discover its own consistency cost?\par}
+\medskip
+{\large Hidden multiplication, internal experiments and sharp depth\par}
+\smallskip
+{\small AI-assisted research draft prepared with OpenAI Codex. Proofs and priority await independent review.}
+
+\textbf{Abstract.} We remove the oracle for minimum shared memory from Paper XXV. A finite-dimensional system supplies seeds, a bilinear product and a scalar reading. An observer sees only readings of parenthesized products. The classical minimal realization of these readings has the least consistency cost among all explanations. With a known dimension bound $n$, experiments through height $2n-1$ determine this cost. We give a commutative pair attaining the classical equivalence bound for cost alone and calculate the exact minimum number of leaves. Without observability, a single complete record can admit all ambient costs from one to $n-1$ in the same dimension. In a calibrated model we count the scalar experiments needed to certify cost and to identify arbitrary bilinear laws up to isomorphism.
+
+\section{What counts as an internal experiment?}
+A world over a known finite field $k=\F_q$ consists of a finite-dimensional space $V$, a bilinear product $T$, a finite list of named seeds and one linear reading $h:V\to k$. A leaf prepares a seed. An ordered binary node multiplies the two prepared values. The output of a tree $t$ is $f(t)=h(v_t)$. Identical preparations can be repeated. No coordinates, intermediate states, multiplication constants, equality tests on hidden states or optimal prices are given. Local computation is unrestricted. We use exact readings.
+
+For $x\in V$ take $L_xy=T(x,y)$ and $R_xy=T(y,x)$. Our target $C(V)$ is the minimum shared memory in field symbols for these actions and all separate linear readers as defined in Paper XXIV \cite{xxiv}. The learner has only $h$. It is inferring what a larger class of readers would need. For an action family $S$ this cost is
+\[
+ C_V(S)=\dim V-\max_{c\in k^S}\dim\bigcap_{A\in S}\ker(A-c_A I).
+\]
+Thus the target can be computed once the law is known in any basis. Taking multipliers from a basis suffices by bilinearity. This is distinct from measuring the size of the learner's own workspace.
+
+\newpage
+\section{The least cost forced by everything that can be done}
+A context $p$ is a tree with one leaf replaced by a hole, which occurs once. It gives a linear map from the inserted state to the final reading. Include the hole alone. Let $U$ be the span of prepared states. This is a subalgebra. Let $N\subseteq U$ be the intersection of the kernels of all context readings.
+
+\begin{theorem}
+The complete experimental record determines $B=U/N$ with its seeds, reading and multiplication up to isomorphism. For every world producing the record,
+\[
+                C(B)\le C(V).
+\]
+Equality is achieved by $B$ itself. In particular if the seeds generate $V$ and contexts separate states, the observer can recover the full law up to isomorphism and its exact cost.
+\end{theorem}
+\begin{proof}
+Multiplying a hole on either side by a prepared tree makes another context inside any outer context. By linearity $N$ is a two-sided ideal of $U$. Associate to each tree its column $(f(p[t]))_p$. The column span is $U/N$ by the evaluation map. Grafting defines multiplication of columns by bilinear extension, well-defined by the ideal property. The seed columns and the hole reading are distinguished. This is the usual Hankel construction for multiplicity tree automata \cite{marusic,kiefer}.
+
+For the cost comparison let $E$ be a largest subspace of $V$ on which every left and right multiplication acts by a scalar. The image of $E\cap U$ in $U/N$ is such a subspace for the quotient. Indeed all quotient multipliers lift to $U$. Its codimension in $U/N$ is at most
+\[
+             \dim U-\dim(E\cap U)\le \dim V-\dim E.
+\]
+This gives the inequality. The quotient reproduces every reading and is itself an allowed explanation, including the zero space for the zero record.
+\end{proof}
+
+\textbf{Which geometry can the observer assert?} The dimension of the smallest explanation is the rank of the context matrix. Its cost is a different invariant. It can be strictly smaller than this rank. Isomorphism here preserves products, seeds and reading. No preferred basis of the hidden space is recovered.
+
+\newpage
+\section{A stopping rule with a size bound}
+Suppose a bound $n\ge1$ on the dimension is available. Tree height counts edges on a longest path. Leaves have height zero.
+
+\begin{theorem}
+The readings through height $2n-1$ suffice to determine the minimal law and its cost. This is an application of Seidl's equivalence bound as stated in \cite[Proposition 11]{marusic}.
+\end{theorem}
+\begin{proof}
+For two proposed explanations of dimensions at most $n$, take the span $W_j$ of paired evaluations of the same trees of height at most $j$ in their direct sum. The next space adjoins all products of two vectors in $W_j$ by bilinearity. Equality at one step means stabilization. If all paired seeds vanish we are done. Otherwise the dimension starts at least one and never exceeds $2n$, so $W_{2n-1}$ is already stable. The difference of the two readings is linear on the direct sum. If it vanishes on these trees it vanishes everywhere reachable.
+
+Enumerate tables, seed lists and linear readings of dimension at most $n$ over the known field, retaining a matching candidate of least dimension. The true system guarantees existence. A candidate failing generation or separation would have a strictly smaller quotient realization by Theorem 1. Thus the candidate is isomorphic to the canonical model. Compute the cost using the formula on p.~1.
+\end{proof}
+
+This is a finite algorithm and can be enormous. It receives only outputs, without equivalence queries. Even adaptive experiments cannot split two worlds on which every permitted query agrees. In particular the argument does not give a small bound on total work.
+
+\textbf{No size bound.} No universally terminating exact learner on finite-dimensional worlds of unbounded size can certify even the minimum cost of the record. Run it on a single seed with the all-zero response. Its finite transcript has bounded height. Choose a longer chain $e_i^2=e_{i+1}$ ending in zero with distinct basis vectors multiplying to zero. Start at $e_0$ and read only the last coordinate. The first nonzero output comes later than every query. As shown on the next page this world is minimal with positive cost, while the zero record has cost zero.
+
+This obstruction uses the absence of a stopping certificate. The infinite record still specifies a unique minimal model. If a dimension bound is known and the recovered dimension attains it, the transcript itself rules out any additional hidden directions within the promise.
+
+\newpage
+\section{Sharpness for cost alone}
+\begin{theorem}
+Over every finite field and for $n\ge2$, two generated, context-separated commutative products in dimension $n$ have costs $n-1$ and $n$ but first differ at height $2n-1$. The fewest leaves of any distinguishing tree is $3\cdot2^{n-1}-1$.
+\end{theorem}
+\begin{proof}
+Take one seed $e_0$, one reading $e_{n-1}^*$ and the two products
+\[
+ e_i e_j=0\ (i\ne j),\qquad e_i^2=e_{i+1}\ (i<n-1),\qquad
+ e_{n-1}^2=\begin{cases}0&\text{chain},\\ e_0&\text{cycle}.\end{cases}
+\]
+Repeated squaring prepares every basis vector. For $i<n-1$ multiply the hole successively by $e_i,\ldots,e_{n-2}$ to read its $i$th coordinate. The last coordinate is already observed. All basis multiplications square to the zero operator, so any common scalar subspace lies in their common kernel. It is the last line for the chain and zero for the cycle.
+
+A nonzero cyclic evaluation uses equal basis indices at each node. Call any square of $e_{n-1}$ returning to $e_0$ a wrap. Without a wrap, the chain agrees. With a wrap, the chain gives zero. A successful evaluation at index $i$ requires height at least $i$ and at least $2^i$ leaves. If it contains a wrap, the bounds strengthen to
+\[
+                      n+i,\qquad 2^n+2^i-1.
+\]
+Indeed a wrap at the root uses two children of index $n-1$. Otherwise a wrapped child at index $i-1$ needs $2^n+2^{i-1}-1$ leaves and its sibling needs $2^{i-1}$. This proves both bounds by induction. Attain them by squaring to the first wrap, then multiplying by the ordinary trees for indices $0$ through $i-1$. Set $i=n-1$.
+\end{proof}
+
+\begin{center}
+\begin{tabular}{c|rrrrr}
+Dimension &2&3&4&5&10\\ \hline
+First height &3&5&7&9&19\\
+Minimum leaves &5&11&23&47&1535
+\end{tabular}
+\end{center}
+With reusable states, the witness uses $2n-1$ multiplication gates. An unrolled tree pays separately for each copy. The depth statement survives reuse. The distinction between trees and directed acyclic graphs is standard \cite{marusic}.
+
+\newpage
+\section{One complete history, many ambient prices}
+\begin{theorem}
+Fix $n\ge2$. One record with $n$ named seeds spanning the entire space occurs in commutative associative unital algebras of dimension $n$ at every integer cost $1,\ldots,n-1$. This is the full range for a unit plus a nonzero nilpotent ideal of codimension one in this class.
+\end{theorem}
+\begin{proof}
+For a desired cost $c$ take the truncated polynomial algebra $k[x]/(x^{c+1})$ and adjoin $n-c-1$ independent directions killed by the entire radical, including one another. The unit acts as identity. Name the unit first, followed by $x,\ldots,x^c$ and the extra directions, always using the same $n$ labels. Read only the constant coefficient. This is a homomorphism. Every tree output is one exactly when every leaf is the unit label, and zero otherwise.
+
+Radical multipliers are nilpotent. A common scalar subspace must be killed by all of them. Their common kernel is spanned by $x^c$ and the extra directions, of dimension $n-c$. All other multipliers act on it by their constant coefficients. Thus the cost is $c$.
+
+In general the last nonzero power of a nilpotent radical is killed by the radical, giving cost at most $n-1$. A nonzero radical element takes the unit to a nonscalar, giving cost at least one.
+\end{proof}
+
+The minimal law of this record is $k$ with its usual multiplication, of cost zero. Even the promise of dimension exactly $n$ and access to a spanning set cannot recover the ambient cost here. Knowing that some algebra exists and being able to name its states are different from having enough readings to distinguish them.
+
+\subsection*{A distance between experimental worlds}
+For fixed seed names and field let $d(F,G)=2^{-j}$ where $j$ is the least height at which an output differs. Put $d=0$ for equal records. Agreement through height $j$ is transitive, giving the ultrametric inequality by comparison of common prefixes. This is a pseudometric on worlds and a metric on experimental equivalence classes. For minimal worlds of dimension at most $n$ the least positive distance is exactly $2^{-(2n-1)}$ for $n\ge2$, even requiring different costs. Theorem 4 puts distinct nonminimal worlds at distance zero. The scale uses one unit per layer of composition. Other resource conventions give other distances.
+
+\newpage
+\section{A calibrated experiment that measures cost directly}
+Change the interface. Coordinates and dimension are known. For an unknown linear operation $A$, choose an input $x$ and a linear functional $\ell$ subject to $\ell(x)=0$. Observe only $\ell(Ax)$. The instrument reads zero before the action, so every scalar action is invisible. This is a restricted vector-matrix-vector query \cite{vmv}.
+
+\begin{theorem}
+For $s$ independently unknown linear actions in dimension $n\ge1$, the exact deterministic worst-case number of individual queries for their joint consistency cost is $s(n^2-1)$.
+\end{theorem}
+\begin{proof}
+For each matrix use the $n(n-1)$ off-diagonal entries by preparing $e_j$ and reading $e_i^*$ for $i\ne j$. For $i>1$ prepare $e_i+e_1$ and read $e_i^*-e_1^*$, obtaining
+\[
+                    A_{ii}+A_{i1}-A_{1i}-A_{11}.
+\]
+The known off-diagonal entries give all diagonal differences. This determines the matrix modulo scalars. Shifting each action by its own scalar preserves every common scalar subspace, hence the joint cost.
+
+Follow the all-zero answer path. Each query imposes one homogeneous linear constraint on the $sn^2$ unknown entries. The $s$-dimensional subspace of scalar lists always survives. With fewer than $s(n^2-1)$ answers a nonscalar list survives as well. Its cost is positive, while the zero list costs zero. This also handles adaptive choices.
+\end{proof}
+
+\textbf{What is being measured?} Cost can be calculated without a minimum-cost oracle. No sequence of these experiments can determine a scalar shift, even if infinitely many repetitions are allowed. The operational ambiguity matches precisely the one that disappears from the formula for the price. This claim concerns indistinguishability under the entire calibrated interface. Two distinguishable matrices may still have the same numerical cost.
+
+For a single $3$ by $3$ binary operation, eight readings suffice and are sometimes necessary. The companion program groups all 512 such matrices by the prescribed readings. It finds 256 groups, each of constant cost. This interface supplies much more control than the single seed and fixed reading in Theorem 3.
+
+\newpage
+\section{Recovering a general tensor up to isomorphism}
+Return to a bilinear law $T$ on $V$, without associativity or a unit. In dimension $n\ge2$ allow either a left experiment $\ell(T(a,x))$ or a right experiment $\ell(T(x,a))$, always with $\ell(x)=0$. The multiplier $a$ is arbitrary and known. Each experiment returns one field element.
+
+\begin{theorem}
+Left experiments alone determine the law exactly modulo $T(a,x)\mapsto T(a,x)+f(a)x$ for linear $f$. With both orientations, exactly $n^3$ individual readings suffice in the deterministic worst case for each of the following tasks: recovering the table, identifying its isomorphism class, and finding the joint consistency cost of all left and right multiplications.
+\end{theorem}
+\begin{proof}
+Apply the preceding reconstruction to the $n$ left multiplications by basis elements. This uses $n^3-n$ readings. The unresolved shifts extend linearly in $a$. They are invisible to every left experiment, proving the first assertion. In particular the zero law and a nonzero law $f(a)x$ cannot be distinguished from that side, though they are nonisomorphic.
+
+For each $i$ choose $j\ne i$. In a right experiment prepare $e_i$, multiply on the right by $e_j$, and read coordinate $j$. The unknown shift in $T(e_i,e_j)$ contributes exactly $f(e_i)$. This supplies the last $n$ entries.
+
+For the lower bound, joint cost zero implies all left and right actions are scalar. Thus $T(x,y)=f(x)y=g(y)x$. For every nonzero $x$ choose $y$ independent of it, forcing $f(x)=0$. Only the zero law costs zero. It is also alone in its isomorphism class. On the all-zero transcript fewer than $n^3$ linear queries leave a nonzero product consistent with every answer. The lower bound follows for all three tasks.
+\end{proof}
+
+This answers a restricted version of the isomorphism question in Paper XXV \cite{xxv}. In this interface, forgetting coordinates does not improve the worst case. The obstruction uses the zero product. It does not address a promise of a regular, simple or unital law. The exponential bound in XXV concerned a different oracle and a family of isomorphic marked laws. Here the probes are scalar linear measurements of individual actions, not optimized prices of matrix experiments.
+
+\newpage
+\section{What would count as self-discovery?}
+The positive answer has three ingredients. Operations can prepare enough states. Further operations can make their differences visible. A stopping rule certifies that the experiment is complete within a stated class. None of these conditions supplies the multiplication constants. Each is a substantive assumption about the world.
+
+For an observer lacking a dimension bound, there is another possible resource. Suppose the field is known and preparations can be stored and compared for exact equality of hidden states, with addition and scalar multiplication available. Starting from the seeds, close the finite set under these operations and multiplication until no new state appears. Choose a basis by enumerating finite spans and read the multiplication table by equality. This halts without a supplied dimension bound, recovering the generated algebra. It cannot certify that nothing exists outside it. Equality of current readings cannot replace equality of states, as p.~5 shows.
+
+\textbf{Relation to existing work.} Context matrices, realization and finite-height equivalence come from multiplicity tree automata \cite{marusic,kiefer}. The linear word case is surveyed in \cite{words}. The calibrated experiment restricts the query model of \cite{vmv}. Gate set tomography \cite{gst} studies a physical setting where self-consistent estimation leaves coordinate ambiguities. Our deterministic finite-field instruments are a mathematical comparison only. No statement about quantum dynamics, physical feasibility or observers in our universe follows from the proofs.
+
+\textbf{Priorities for review.} Check the cost comparison under subquotients, sharpness for the cost statistic, the full hidden range and the two orientations. We claim no priority for the classical height bound or Hankel realization. The exact examples and probe costs deserve comparison with prior identification and query bounds. A central next problem is robust stopping with noisy readings and no direct equality test.
+
+\textbf{Verification.} \texttt{ATG/InternalCost.lean} checks the successful tree recurrence bounds and attaining constructions, scalar blindness, a diagonal identity and the two-sided scalar implication. The link to general tree evaluations and dimension arguments remain written proofs. \texttt{internal\_cost.py} checks small cases independently.
+
+\begin{thebibliography}{9}\small
+\bibitem{marusic} I. Maru\v si\'c and J. Worrell, \href{https://jmlr.csail.mit.edu/papers/volume16/marusic15a/marusic15a.pdf}{Complexity of equivalence and learning for multiplicity tree automata}, JMLR 16 (2015), especially Proposition 11 attributing the bound to Seidl (1990).
+\bibitem{kiefer} S. Kiefer, I. Maru\v si\'c and J. Worrell, \href{https://arxiv.org/abs/1410.5352}{Minimisation of multiplicity tree automata}.
+\bibitem{words} S. Kiefer, \href{https://arxiv.org/abs/2009.01217}{Notes on equivalence and minimization of weighted automata}.
+\bibitem{vmv} C. Rashtchian, D. P. Woodruff and H. Zhu, \href{https://arxiv.org/abs/2006.14015}{Vector-matrix-vector queries for solving linear algebra, statistics, and graph problems}.
+\bibitem{gst} E. Nielsen et al., \href{https://arxiv.org/abs/2009.07301}{Gate set tomography}.
+\bibitem{xxiv} ATG, \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxiv-commuting.pdf}{Paper XXIV}, draft 2, Theorem 8.
+\bibitem{xxv} ATG, \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxv-reconstruction.pdf}{Paper XXV}, draft 1.
+\end{thebibliography}
+\end{document}

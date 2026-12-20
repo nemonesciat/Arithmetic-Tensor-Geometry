@@ -1,5 +1,11 @@
 # Generation, evolution and observation
 
+## Paper XXVI · Can a system discover its own consistency cost?
+
+[Review draft](paper-xxvi-internal-cost.pdf) · [Source](paper-xxvi-internal-cost.tex) · [Lean](../../lean/ATG/InternalCost.lean) · [Checks](internal_cost.py)
+
+A single scalar reading determines the least cost forced by all experiments given a dimension bound. Check the sharp height and leaf bounds on p. 4, the invisible range on p. 5 and calibrated scalar probes on pp. 6–7.
+
 ## Paper XXV · Can consistency costs recover multiplication?
 
 [Review draft](paper-xxv-reconstruction.pdf) · [Source](paper-xxv-reconstruction.tex) · [Lean](../../lean/ATG/Reconstruction.lean) · [Checks](reconstruction.py)

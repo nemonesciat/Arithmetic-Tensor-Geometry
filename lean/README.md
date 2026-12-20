@@ -1,5 +1,7 @@
 # Lean proofs for Arithmetic Tensor Geometry
 
+[InternalCost](ATG/InternalCost.lean) checks seven results for XXVI, including sharp bounds on the successful tree recurrence and scalar probe identities. The reduction to the recurrence, quotient argument and query counts remain written proofs.
+
 [Reconstruction](ATG/Reconstruction.lean) checks six lemmas for XXV including the full column projection criterion over finite fields and scalar residual elimination. The dimension counts and adaptive bound are written proofs.
 
 [Consistency](ATG/Consistency.lean) proves seven steps for Paper XXIV draft 2, including transport, composition, scalar compatibility and quotient updates. Counting, error averaging and projective geometry remain written proofs.
