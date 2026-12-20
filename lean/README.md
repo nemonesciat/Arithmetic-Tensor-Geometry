@@ -1,5 +1,9 @@
 # Lean proofs for Arithmetic Tensor Geometry
 
+## Finite groups as tensors
+
+[GroupSurvey](ATG/GroupSurvey.lean) covers multiplicative maps on labels, left translation, power counts under direct products and the commutator test. The [research guide](../notes/group-tensors/) distinguishes these lemmas from the written asymptotic arguments.
+
 ## Singular learning, Paper VII
 
 [Singular](ATG/Singular.lean) defines adaptive identification, proves the optimal cost of a leading comparison with any nonempty suffix experiment of known depth, and checks depths six and ten for the two example trees. The polynomial and fixed-query arguments remain outside Lean.

@@ -6,6 +6,8 @@
 
 The papers are research drafts for review. The collection includes PDFs, source files, computational checks and links to the Lean proofs.
 
+**[Finite groups as tensors](notes/group-tensors/)** explores what group multiplication remembers under changes of basis, reduction modulo a prime and limited observations.
+
 A square has a hinge at each corner. Push it sideways. Its four sides keep their lengths, but what happens to the diagonals and the area? If we could measure only one diagonal, how much of the drawing could we recover?
 
 That question follows us from right triangles to tensors, prime numbers and the zeta function. At each step we ask which changes are allowed, which measurements survive them and what those measurements leave hidden.
