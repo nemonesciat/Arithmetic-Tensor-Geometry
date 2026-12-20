@@ -1,0 +1,176 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{myheadings}
+\emergencystretch=2em
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\begin{document}
+\markright{\small ARITHMETIC TENSOR GEOMETRY\quad / \quad XV\qquad Memory and learning}
+{\small PAPER XV / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+
+\vspace{4mm}
+{\LARGE\bfseries Memory and learning in fractal tensor dynamics\par}
+\medskip
+{\large A classification of parameter directions and a catalogue of examples\par}
+\smallskip
+{\small AI-assisted research draft prepared with OpenAI Codex. Independent verification and priority review pending.}
+
+\textbf{Abstract.} A memory can preserve arbitrarily long histories and still admit a well-conditioned training task. We give a criterion for a more precise obstruction. On a compact mixing system with one expanding direction, transverse contraction and a dense curve tangent to the expanding direction, a repeated parameter produces bounded first-order state responses if it acts entirely in the stable directions. Otherwise every fixed smooth scalar readout nonconstant on the invariant set has exponential sensitivity on sets of uniformly positive probability. We apply this to a normalized degree-nine integer tensor, compare training protocols and catalogue which features of the examples survive changes of description.
+
+\section{What is being classified?}
+A homogeneous map $P(x)=T(x,\ldots,x)$ can be iterated on vectors, or on oriented rays wherever $P$ is nonzero. An adaptive bilinear product can instead be adjoined to the state as in Paper XIII \cite{xiii}. These choices determine different dynamical systems. Here fractal tensor dynamics refers to experiments whose specified invariant sets have structure on arbitrarily small scales, such as Cantor fibers. Fractal dimension belongs to the set with its metric.
+
+For a learning experiment specify a map $F$, compact invariant set $K$, recurrent parameter family $F_\beta$ with $F_0=F$, sampling law $\mu$ and measurement $H$. Specify the target and loss when discussing optimization. A state can store a symbol which a linear readout cannot retrieve exactly. A well-conditioned readout fit can coexist with an ill-conditioned recurrent fit. We distinguish storage at fixed precision, best attainable prediction by a given model class and local loss curvature.
+
+\newpage
+\section{Which perturbations amplify?}
+Let $F$ be $C^1$ near $K$ and preserve a full-support mixing probability $\mu$ on $K$. Suppose there is a continuous bounded frame with bounded inverse writing tangent vectors as $(s,e)$, $s$ real, in which the derivative acts by
+\[
+ (s,e)\longmapsto(a_xs+B_x e,\ D_x e),\quad
+ |a_x|\ge\lambda>1,\quad \|D_x\|\le\rho<1 .
+\]
+Assume a dense locally Lipschitz parametrized curve in $K$ has nonzero velocity tangent to the first line almost everywhere. For a jointly $C^1$ family let $b(x)=\partial_\beta F_\beta(x)|_0$ be a vector at $Fx$. Hold the initial state fixed when changing the scalar parameter.
+
+Write $x_j=F^jx$, $A_n=\prod_{j=0}^{n-1}a_{x_j}$, $D^{[j]}=D_{x_{j-1}}\cdots D_x$ with empty products identities. Form the continuous covector
+\[
+ \ell_x(s,e)=s+\sum_{j\ge0}\frac{B_{x_j}D^{[j]}e}{A_{j+1}} .
+\]
+The tail is uniformly geometric. Shifting the series gives $\ell_{Fx}DF_x=a_x\ell_x$. In coordinates $(r,e)=(\ell_x(s,e),e)$ transport is diagonal in blocks. A vector decays precisely when $r=0$. The term $B$ matters: a change first written to memory can later become an expanding perturbation.
+
+\begin{theorem}
+Set $\omega(x)=\ell_{Fx}b(x)$. If $\omega$ vanishes throughout $K$, the state responses to the tied parameter are bounded uniformly in time and initial state. Otherwise for each fixed $C^1$ scalar readout $H$ nonconstant on $K$, there exist $c,\delta>0$ such that for all sufficiently large $n$, writing $g_n(x)=\partial_\beta H(F_\beta^n x)|_0$,
+\[
+ \mu\{x:|g_n(x)|\ge c\lambda^n\}\ge\delta .
+\]
+A readout constant on $K$ has bounded response even when $\omega$ is nonzero.
+\end{theorem}
+
+\begin{proof}
+In the new coordinates the forced response from zero satisfies
+\[
+ r_n=A_n\sum_{j=0}^{n-1}\frac{\omega(x_j)}{A_{j+1}},
+ \qquad \|e_n\|\le \frac{\sup\|b_e\|}{1-\rho}.
+\]
+The latter uses the transverse component of the forcing. The former gives bounded response when $\omega=0$.
+
+\newpage
+In general put $C(x)=\sum_{j\ge0}\omega(x_j)/A_{j+1}$. This converges uniformly and satisfies
+\[
+ a_x C(x)=\omega(x)+C(Fx),\qquad
+ r_n=A_n C(x)-C(F^n x).
+\]
+Hence if $\omega$ is nonzero somewhere then $|C|$ is bounded below by a positive constant on some nonempty open subset $V$ of $K$. This handles possible sign cancellations between repeated uses of the same parameter.
+
+Write $h(x)$ for the derivative of $H$ on the first basis vector. A nonconstant $H$ has $|h|$ bounded away from zero on some relatively open $U$: otherwise absolute continuity along the dense curve forces constancy. If $H$ is constant on $K$, then $h=0$ along the curve almost everywhere by the nonzero velocity hypothesis and hence everywhere on $K$ by continuity and density.
+
+The response $g_n$ equals $h(x_n)r_n$ plus a bounded transverse term. On $V\cap F^{-n}U$ its magnitude is at least a positive multiple of $\lambda^n$ minus a constant. Mixing makes the probability converge to $\mu(V)\mu(U)>0$.
+\end{proof}
+
+\textbf{Training consequence.} Fit $H(F_\beta^n x)+b_0$ to the noiseless label $H(F^n x)$ with half squared error, using $b_0$ for an independent scalar offset. At the planted solution the population Hessian is the Gram matrix of $g_n$ and the constant one. Its condition number is at least $\delta c^2\lambda^{2n}$ for large $n$ by the two diagonal entries, counting singularity as infinite. In the bounded case the Hessian norm stays bounded, but identifiability still needs a separate check.
+
+\textbf{What this means for prediction.} Under an independent Gaussian observation error of variance $\sigma^2$ and known inputs, the Fisher information for $\beta$ alone is $\int g_n^2\,d\mu/\sigma^2$ at zero. Indeed the score is the residual times $g_n/\sigma^2$. The very same derivative can give strong local statistical information and poor conditioning for an unscaled joint update. Large sensitivity alone cannot diagnose failure to learn. The theorem supplies no lower bound on optimization time under preconditioning or on global generalization error.
+
+\newpage
+\section{A tensor meeting the hypotheses}
+Use the normalized map of Paper XIV, Section 6 \cite{xiv}, with angle $\theta$ and two real memory coordinates. Its homogeneous degree-nine lift is given in Paper XIII, Section 11. In ordinary derivative blocks write
+\[
+ DF=\begin{pmatrix}A&B\\ C&D\end{pmatrix},
+ \quad A\ge2.87,\quad \|B\|\le0.09,\quad
+ \|C\|=1,\quad\|D\|\le0.21.
+\]
+Paper XIV constructs a continuous invariant slope $p$ with $\|p\|\le1/2$ and a dense Lipschitz curve with unit angular velocity in its direction. In the frame $(s,sp+e)$ the blocks of Section 2 become
+\[
+ a=A+Bp\ge2.8,\qquad B_x=B,\qquad D_x=D-p(Fx)B,
+ \quad \|D_x\|\le0.255 .
+\]
+For a mixing probability give the present comparison angle uniform distribution and take equiprobable inverse choices in the tripling solenoid. Equivalently read bi-infinite independent ternary digits as successive shifted ternary expansions. Finite digit events become independent at large separation, giving mixing by approximation. Every open cylinder has positive probability. The conjugacy transports this probability to the physical attractor.
+
+The bound
+\[
+ |\ell_x(s,e)-s|\le\frac{0.09}{2.8-0.255}\|e\|
+\]
+shows that a unit angular bias, represented at the destination by $(1,-p(Fx))$, has projected forcing greater than $0.98$. Theorem 1 applies. It also gives a test for other continuous perturbations. Membership in the stable plane is an exact first-order cancellation condition.
+
+Compare the simpler one-way model
+\[
+ u'=u^3,\qquad w'=u+w/4+\beta,\quad |u|=1.
+\]
+A real memory bias is stable. With $H=\mathrm{Re}(w)$ the derivative from a fixed initial state is $(1-4^{-n})/(1-1/4)$. The scalar Hessian for planted squared-error training lies between $1$ and $16/9$ for every positive horizon. The Cantor memory persists: translating $w$ by $4\beta/3$ conjugates the maps. For an angular bias on the same unperturbed system, the theorem instead gives exponential sensitivity. The dense curve is obtained by taking pasts $\exp(it/3^j)$ in the memory series of Paper XIII. Its derivative is the invariant slope by termwise differentiation, with angular component one. In this slope frame $a=3,B=0,D=I/4$.
+
+\newpage
+\section{When more retention helps both tasks}
+\textbf{An exact comparison on the one-way solenoid.} Keep $H=\mathrm{Re}(w)$ and replace the memory bias by a repeated angular bias, $\theta'=3\theta+\beta$. With uniform initial angle the mean square derivative at zero is
+\[
+ \frac18\sum_{j=0}^{n-1}16^{-(n-1-j)}(3^j-1)^2 .
+\]
+Indeed the derivative is a sum of sines of frequencies $3^j$, with coefficients $-4^{-(n-1-j)}(3^j-1)/2$. Distinct frequencies are orthogonal. The last term alone grows exponentially while the memory bias of Section 3 costs at most $16/9$. The nominal state, readout and sampling law can all be kept fixed.
+
+Take independent equiprobable signs $b_j$ and a scalar state
+\[
+ X=(1-r)\sum_{j\ge0}r^j b_j,\qquad 0<r<1/2,
+\]
+where $b_0$ is the newest input. This is a centered coding of the binary experiment in Paper XIV. Two length-$k$ prefixes have minimum separation over all completions
+\[
+ G_k=2(1-2r)r^{k-1}.
+\]
+Subtract the maximum tail difference from the contribution at the first mismatch. Equality occurs for a mismatch at the last symbol and opposed extreme tails. The Hausdorff dimension is $\log 2/\log(1/r)$ by separation and the cylinder argument. For $k\ge2$, $G_k$ increases until $r=(k-1)/(2k)$, then decreases to zero. The limiting dimension alone can mislead at finite precision.
+
+Fit a linear readout of $X$ to predict $b_j$. Its explained fraction of variance under population least squares is
+\[
+ C_j=\frac{\mathrm{Cov}(X,b_j)^2}{\mathrm{Var}(X)}
+     =(1-r^2)r^{2j},\qquad \sum_{j\ge0}C_j=1.
+\]
+Indeed the covariance is $(1-r)r^j$ and the variance is $(1-r)/(1+r)$. This is the scalar instance of the established capacity principle of Dambre et al. \cite{dambre}. For $j\ge1$ differentiation gives a positive factor times $j-(j+1)r^2>0$. In contrast $C_0$ decreases strictly. Thus increasing $r$ up to the finite-depth optimum simultaneously improves the gap and the best linear prediction of each older symbol. Past that optimum the gap shrinks while those scores continue to improve.
+
+\begin{center}
+\begin{tabular}{c|ccc}
+$r$ & $G_2$ & newest $C_0$ & preceding $C_1$\\ \hline
+$1/8$ & $3/16$ & $63/64$ & $63/4096$\\
+$1/4$ & $1/4$ & $15/16$ & $15/256$\\
+$3/8$ & $3/16$ & $55/64$ & $495/4096$
+\end{tabular}
+\end{center}
+The first and third rows have identical worst-case two-bit separation but different prediction scores. Exact storage of infinitely many symbols at infinite precision is compatible with a total linear score of one.
+
+\newpage
+\section{A catalogue organized by experiments}
+For each family record the update, space and scale convention, observation, arithmetic lattice if present, parameter action and cost. The entries below are overlapping properties. A given system can occupy several rows.
+
+\begin{center}\small
+\begin{tabular}{p{.23\linewidth}p{.32\linewidth}p{.35\linewidth}}
+Family & Behavior that persists & What a changed experiment reveals\\ \hline
+Shared triangular product, XIII \S2 & Rational kernel can stay fixed & The integer image index can have a transcendental rate.\\[5pt]
+Complex cubing, XIII \S5 & Tripling on the unit circle & The same circle repels in radius. A gain can make an attracting circle.\\[5pt]
+Angular lattice, XIII \S8 & Same orbit of real angles & A change of measured line switches local growth to zero.\\[5pt]
+Binary memory, XIV \S9 & Separated prefixes below the overlap threshold & Optimal gap depends on depth. Linear prediction depends on the requested lag.\\[5pt]
+One-way solenoid, XIII \S6 & Cantor fibers at fixed angle & Memory and phase biases have different training curvature.\\[5pt]
+Ninth degree, XIV \S6 & Mixing with fractal fibers & A stable parameter direction and an expanding one differ even at a common nominal rule.\\[5pt]
+Critical inverse, XIV \S10 & Recovery at the critical gain remains unique & Its sharp inverse exponent is $1/3$.\\
+\end{tabular}
+\end{center}
+
+\textbf{Maps between experiments.} For the dynamical and observational part take objects $(K,F,H)$ with a common output space. An arrow $J$ into $(K',F',H')$ is continuous and satisfies $JF=F'J$ and $H'J=H$. Identity and composition give a category. The entire observed time series then agrees under $J$. For example projection from the one-way solenoid onto its circle is such an arrow for the angle measurement. It forgets distinct pasts, so it cannot also preserve an observation separating those pasts. Requiring $J$ to respect every nearby parameter value is a stronger condition. The identity at the nominal rule alone says nothing about learning.
+
+\newpage
+\section{Which distinctions survive a change of coordinates?}
+A homeomorphic conjugacy preserves topological mixing. A bi-Lipschitz conjugacy additionally preserves Hausdorff dimensions and changes separation distances by bounded factors for corresponding labeled sets. For example binary memories at two different retention factors below one half are conjugate as driven systems on the history sets by matching infinite addresses. The two codings are continuous bijections from a compact symbolic space. Their different dimensions rule out a bi-Lipschitz conjugacy between the memory sets.
+
+A fixed differentiable conjugacy of the entire parameter family transports state sensitivities by its derivative. If the inverse derivative is also bounded on the invariant sets, boundedness and exponential growth are preserved. Matched scalar observations give identical derivatives by the chain rule. For a parameter-dependent conjugacy the initial point also requires attention. Translating a memory can absorb a bias if the initial memory moves as well. In arithmetic experiments one must additionally specify a lift from rays and an integral structure. Multiplying a homogeneous map by a prime preserves its positive rays while changing its iterated content.
+
+\textbf{Scope and prior work.} The capacity sum belongs to the literature on information processing in reservoirs \cite{dambre}. Zucchet and Orvieto \cite{zo} study parameter sensitivity from long memory and how parametrization changes it. Stable and unstable directions and variation of constants are standard tools. The comparison pursued here asks for a criterion uniform over nonconstant fixed smooth terminal readouts, with a worked integral tensor and its physical history fibers. We make no claim that the catalogue exhausts dynamical types or that the criterion first appears here.
+
+\textbf{Open tests.} Which time-varying measurements can retain a fixed separation margin while reducing expected curvature? Can one learn a useful stable parameter direction using finite observations? With several expanding directions, what replaces the scalar cancellation test when a readout sees only some of them?
+
+\textbf{Checks.} The Lean module \texttt{ATG.MemoryLearning} verifies selected scalar bounds, residual algebra, finite capacity sums and the two-bit gap identity. The general theorem and application are written arguments. The script \texttt{learning.py} checks finite instances.
+
+\begin{thebibliography}{9}\small
+\bibitem{dambre} J. Dambre, D. Verstraeten, B. Schrauwen and S. Massar, \href{https://doi.org/10.1038/srep00514}{Information Processing Capacity of Dynamical Systems}, Scientific Reports 2 (2012), 514.
+\bibitem{zo} N. Zucchet and A. Orvieto, \href{https://papers.neurips.cc/paper_files/paper/2024/hash/fbb07254ef01868967dc891ea3fa6c13-Abstract-Conference.html}{Recurrent neural networks: vanishing and exploding gradients are not the end of the story}, NeurIPS 2024.
+\bibitem{xiii} Arithmetic Tensor Geometry, \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xiii-changing.pdf}{Paper XIII}, draft 4.
+\bibitem{xiv} Arithmetic Tensor Geometry, \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xiv-memory.pdf}{Paper XIV}, draft 3.
+\end{thebibliography}
+\end{document}

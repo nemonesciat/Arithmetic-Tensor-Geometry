@@ -12,14 +12,14 @@
 \newcommand{\Z}{\mathbb Z}
 \begin{document}
 \markright{\small ARITHMETIC TENSOR GEOMETRY\quad / \quad XIV\qquad Memory and angle}
-{\small PAPER XIV / REVIEW DRAFT 2 \hfill ARITHMETIC TENSOR GEOMETRY}
+{\small PAPER XIV / REVIEW DRAFT 3 \hfill ARITHMETIC TENSOR GEOMETRY}
 
 \vspace{4mm}
 {\LARGE\bfseries A solenoid with two-way feedback\\from an integral homogeneous map\par}
 \medskip
 {\small AI-assisted research draft prepared with OpenAI Codex. Independent verification and priority review pending.}
 
-\textbf{Abstract.} In a model of Paper XIII a contracting memory records the past of a tripling angle. We allow memory to change the angle in turn. An explicit Lipschitz condition gives conjugacy to the tripling solenoid and Cantor fibers over the physical angle. A degree-seven homogeneous polynomial map in four real coordinates with integer coefficients realizes the construction modulo positive scaling. A degree-nine variant links local arithmetic, finite precision and exponential gradient conditioning. A binary comparison gives a sharp memory threshold. The invariant set is a classical type of attractor. Our objective is a checkable realization with explicit feedback and observation costs.
+\textbf{Abstract.} In a model of Paper XIII a contracting memory records the past of a tripling angle. We allow memory to change the angle in turn. An explicit Lipschitz condition gives conjugacy to the tripling solenoid and Cantor fibers over the physical angle. A degree-seven homogeneous polynomial map in four real coordinates with integer coefficients realizes the construction modulo positive scaling. A degree-nine variant links local arithmetic, finite precision and exponential gradient conditioning. A binary comparison gives a sharp memory threshold. Every fixed nonconstant smooth readout of this variant has exponential shared-bias sensitivity on a positive-probability set for full-support invariant sampling. Our objective is a checkable realization with explicit feedback and observation costs.
 
 \section{The two directions of influence}
 Use radians, the usual distance on $\C$, and shortest arc distance on the unit circle. Put $D=\{(u,w):|u|=1,\ |w|\le3/2\}$. For a continuous real phase adjustment $\delta$ on $D$, consider
@@ -200,12 +200,84 @@ For $6/13<\kappa<6/7$ take a small $t>0$ and set $y=3t/(5\kappa\sin t)$ real. It
 The same derivative provides a warning about conditioning. At $u=1,w=3/2$ its value at fixed output memory is $3-13\kappa/2$. As the threshold is approached from below the reciprocal sensitivity diverges. For interior points approaching this boundary one obtains the same unbounded supremum. At the threshold uniqueness can still hold despite loss of a uniform differential inverse bound. This gain family differs from the arctangent feedback in Section 6.
 
 \newpage
+\section{Critical recovery has exponent one third}
+Section 10 shows that the first failure of uniform differential conditioning precedes collisions. At $\kappa=6/13$ the inverse on the image is globally H\"older of exponent $1/3$, and no larger exponent works. Use the maximum of angle and memory distances.
+
+For two outputs at distance $e\le1/10$, let the incoming angles differ by $t\ge0$ on the shorter arc. Their chord is at most $3/5+e$, so $t\le2\arcsin(0.35)<0.72$. First hold the outgoing memory $y$ fixed. Since $5\kappa|y|\le3$, integration of the derivative in Section 10 gives a difference at least
+\[
+ 3(t-2\sin(t/2))\ge c t^3
+\]
+for an absolute $c>0$, by Taylor expansion and continuity. The upper bound $6t$ can be sharpened here to $3t+6\sin(t/2)$, though $6t$ suffices. Changing $y$ to the other memory costs at most $5\kappa e$ in unwrapped output angle. Since $6t+5\kappa e<2\pi-e$, a measured angle distance $\le e$ cannot hide a full turn. Hence $ct^3\le(1+5\kappa)e$. The input memory difference is at most $5(e+t)$. For larger $e$ compactness supplies a constant.
+
+For sharpness choose inputs with angles $\pm h$ and common outgoing memory
+\[
+ y(h)=\cos h+\sqrt{9/100-\sin^2 h}.
+\]
+Their incoming memory moduli equal $3/2$. Since $y(h)=13/10+O(h^2)$, the two outgoing angles differ by $2|3h-5\kappa y(h)\sin h|=O(h^3)$. The incoming angular separation is $2h$. Thus an exponent larger than $1/3$ is impossible. Worst-case recovery to input scale $2^{-k}$ requires output resolution of order $2^{-3k}$ up to fixed factors, on this full trapping region. There is no assertion of sharpness restricted to the attractor.
+
+\newpage
+\section{A readout cannot cancel expansion everywhere}
+Return to the degree-nine normalized map $F$ of Section 6, with attractor $K$. Let $F_\beta$ add the same angular bias at each step. Let $H$ be a fixed real $C^1$ function on a neighborhood of $K$.
+
+\begin{theorem}
+If $H$ is nonconstant on $K$, there exist a nonempty relatively open set $U\subset K$ and $c>0$ such that for all sufficiently large $n$ and all $x\in K$ ending in $U$,
+\[
+ \left|\left.\partial_\beta H(F_\beta^n x)\right|_{\beta=0}\right|
+ \ge c\,2.8^n .
+\]
+In particular this holds on a set of probability bounded below independently of depth for any fixed full-support invariant probability on $K$.
+\end{theorem}
+
+\begin{proof}
+In angular and Cartesian memory coordinates write $DF$ in blocks $A,B,C,D$ of sizes $1,2$ along each axis, with $A$ scalar. Here $A\ge2.87$, $\|B\|\le0.09$, $\|C\|=1$, $\|D\|\le0.21$. For a column $p$ of norm at most $1/2$ the transported slope
+\[
+ q=(C+Dp)/(A+Bp)
+\]
+has norm below $1/2$. Its Lipschitz constant in $p$ is at most $(0.21+0.5\cdot0.09)/2.8<0.1$, by subtracting the two quotient equations. Since $F$ is a homeomorphism on $K$, iteration from the past gives a continuous slope $p(x)$, with $q=p(Fx)$. Equivalently this is a uniform contraction on continuous slope fields.
+
+For a tangent variation $(s,m)$ along the orbit write $e=m-p(x)s$. Direct substitution shows that for homogeneous transport $e'=(D-qB)e$. For the shared bias the recurrence instead is
+\[
+ e'=(D-qB)e-q,\qquad \|e_n\|\le1
+\]
+from zero initial variation since $0.21+0.045+0.5<1$. In particular if $DH(1,p)$ is nonzero anywhere on $K$, the conclusion follows on a small open set there from Section 8 and the bounded error $\|D_wH\|_\infty$.
+
+\newpage
+It remains to rule out a nonconstant readout annihilating that direction everywhere. We give the density argument to make clear why the hypothesis concerns the whole attractor. For $t\in\mathbb R$ take the ordinary tripling past $v_{-j}=\exp(it/3^j)$, $j\ge0$, and apply the fixed-boundary correction of Section 6 with $h_0=0$. Write $\gamma(t)$ for the resulting present state. This parametrization has first component $\exp(it)$.
+
+The curve is dense in $K$. In fact for any fixed present angle $t_0$ and prescribed $k$ raw inverse choices, one of $t_0+2\pi l$, $0\le l<3^k$, realizes those choices. The common-prefix bound of Section 7 tends to zero. The same curve is Lipschitz, simultaneously in all its past coordinates. Indeed the uncorrected angles are uniformly Lipschitz in $t$, the bounded memory operator has constant $1/0.79$, and the fixed-point correction has contraction factor strictly below one. Subtracting the two fixed-point equations bounds the difference by the parameter difference times a uniform constant divided by one minus that factor.
+
+Each coordinate of the past curve is consequently differentiable almost everywhere on the line. Intersect these countably many full-measure sets. At any such parameter the past derivatives are uniformly bounded and related by homogeneous transport. Sending the starting time to minus infinity in $\|e'\|\le0.255\|e\|$ gives $\gamma'(t)=(1,p(\gamma(t)))$ almost everywhere in angular coordinates. Thus if $DH(1,p)$ vanishes on $K$, the locally Lipschitz function $H\circ\gamma$ has zero derivative almost everywhere. Absolute continuity on compact intervals and density imply constancy on $K$.
+
+Finally invariance gives probability $\mu(U)>0$ for the event $F^n x\in U$. Such measures exist, for example by transporting ordinary uniform angle and equiprobable successive inverse choices under the solenoid conjugacy.
+\end{proof}
+
+\textbf{An observable cost.} If two different first-root classes at one fixed physical angle are separated in readout value by a margin $\Delta$ for every pair in the two classes, choose adjacent lifts on the curve (interchange the order if necessary). Integrating over their interval of length $2\pi$ gives $\sup_K|DH(1,p)|\ge\Delta/(2\pi)$. Thus even a robust first-label distinction forces a worst-case sensitivity lower bound $\Delta(2.8^n-1)/(3.6\pi)-\|D_wH\|_\infty$.
+
+\newpage
+\section{What the training objective changes}
+Take a full-support invariant probability $\mu$ and noiseless terminal labels $H(F^n x)$ for the fixed nonconstant readout. Fit a bias $\beta$ shared by every update together with a final additive offset $b$ using population loss
+\[
+ \mathcal L_n(\beta,b)=\frac12\int_K
+ (H(F_\beta^n x)+b-H(F^n x))^2\,d\mu(x).
+\]
+At the planted solution the residual is zero. With $g_n(x)$ the derivative in Section 12, the Hessian there is
+\[
+ \begin{pmatrix}\int g_n^2\,d\mu & \int g_n\,d\mu\\
+                 \int g_n\,d\mu & 1\end{pmatrix}.
+\]
+For fixed $n$ this follows by differentiating the residual once and using uniform continuity of its first derivatives on a compact neighborhood. No second derivative of $H$ is needed at a zero residual. The first diagonal entry is at least $c^2\mu(U)2.8^{2n}$ for all sufficiently large $n$. Rayleigh quotients give at least this condition number, with singular Hessians counted as infinite. Thus a necessary condition for strict linear stability of ordinary gradient descent in these coordinates is a step size below $2/(c^2\mu(U)2.8^{2n})$. This concerns a single common step size. It is not a time lower bound for all learning algorithms.
+
+In contrast, freezing the recurrent rule and fitting a scalar multiplier on the terminal feature $H(F^n x)$ gives curvature $\int H^2\,d\mu>0$ independent of the horizon. The same memory is present in both experiments. Conditioning depends on which parameters must be learned, how they are scaled and what is measured. A readout constant on the attractor, a depth-dependent rescaling, and a parameter perturbing only a contracting direction are outside the first theorem.
+
+Paper XV compares this calculation with explicit memory scores for other tensor families. The dense curve is the step connecting worst-case expansion to every fixed informative smooth readout. In systems where expanding leaves do not travel densely, a readout of a separate stable factor can avoid this conclusion.
+
+\newpage
 \textbf{Further questions.} Determine the optimal observation cost for the physical fibers, the smallest degree permitting two-way coupling and the fate of the attractor under larger feedback. Can a bilinear interaction with the shared update of Paper XIII supply its own contracting memory? This construction leaves that question open.
 
-\textbf{Verification.} The script \texttt{memory\_rate.py} checks the two local schedules and finite-difference sensitivities. The companion script \texttt{phase\_memory.py} checks the polynomial identity on sampled integer lifts and the code bounds numerically. Lean checks norm identities, cone bounds and a contraction constant in \texttt{ATG.ChangingTensor}. The conjugacy, fiber and decoding arguments are written proofs. Priority has not been established.
+\textbf{Verification.} The script \texttt{memory\_rate.py} checks the two local schedules and finite-difference sensitivities. The companion script \texttt{phase\_memory.py} checks the polynomial identity on sampled integer lifts and the code bounds numerically. Lean checks norm identities, cone bounds and a contraction constant in \texttt{ATG.ChangingTensor}. The module \texttt{ATG.MemoryLearning} checks scalar residual and sensitivity bounds. The conjugacy, fiber and decoding arguments are written proofs. Priority has not been established.
 
 \begin{thebibliography}{9}\small
-\bibitem{xiii} Arithmetic Tensor Geometry, \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xiii-changing.pdf}{Paper XIII}, review draft 3.
+\bibitem{xiii} Arithmetic Tensor Geometry, \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xiii-changing.pdf}{Paper XIII}, review draft 4.
 \bibitem{smale} V. Kruglov, S. Kuznetsov and A. Pikovsky, \href{https://arxiv.org/abs/1401.0454}{Attractor of Smale-Williams type in autonomous distributed system}.
 \bibitem{fractals} P. Gel{\ss} and C. Sch\"utte, \href{https://arxiv.org/abs/1812.00814}{Tensor-generated fractals}.
 \bibitem{echo} N. M. Mayer and O. Obst, \href{https://arxiv.org/abs/2205.09348}{Analyzing Echo-state Networks Using Fractal Dimension}.

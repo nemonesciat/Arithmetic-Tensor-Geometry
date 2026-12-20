@@ -20,6 +20,7 @@
 | XII · Comparing tensor powers under embeddings that preserve iteration | Which symmetries obstruct feedback simulation and what is the least catalyst cost? | [PDF](../visibility/paper-xii-embeddings.pdf) · [Source](../visibility/paper-xii-embeddings.tex) · [Checks](../visibility/catalysts.py) |
 | XIII · Transcendental lattice growth with a fixed kernel in a changing tensor | What can grow after the kernel stabilizes? | [PDF](../visibility/paper-xiii-changing.pdf) · [Source](../visibility/paper-xiii-changing.tex) · [Checks](../visibility/changing.py) · [Demo](../visibility/changing.html) · [Memory](../visibility/memory_rate.py) |
 | XIV · A solenoid with two-way feedback from an integral homogeneous map | Can memory steer the angle and still distinguish its pasts? | [PDF](../visibility/paper-xiv-memory.pdf) · [Source](../visibility/paper-xiv-memory.tex) · [Checks](../visibility/phase_memory.py) · [Gradients](../visibility/memory_rate.py) |
+| XV · Memory and learning in fractal tensor dynamics | Which changes of a recurrent parameter must amplify? | [PDF](../visibility/paper-xv-behavior.pdf) · [Source](../visibility/paper-xv-behavior.tex) · [Checks](../visibility/learning.py) |
 
 [Reproduction and Lean scope for Papers VIII and IX](../group-tensors/)
 

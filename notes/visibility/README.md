@@ -1,14 +1,20 @@
 # Generation, evolution and observation
 
+## Paper XV · Memory and learning in fractal tensor dynamics
+
+[Draft 1](paper-xv-behavior.pdf) · [Source](paper-xv-behavior.tex) · [Lean lemmas](../../lean/ATG/MemoryLearning.lean) · [Checks](learning.py)
+
+Run `python -B learning.py` for the new results in XIII–XV. These include two smooth histories, critical recovery, sensitivity of a terminal readout, a classification of parameter directions and a comparison of memory scores.
+
 ## Paper XIV · A solenoid with two-way feedback from an integral homogeneous map
 
-[Draft 2](paper-xiv-memory.pdf) · [Source](paper-xiv-memory.tex) · [Checks](phase_memory.py)
+[Draft 3](paper-xiv-memory.pdf) · [Source](paper-xiv-memory.tex) · [Checks](phase_memory.py)
 
 Run `python -B memory_rate.py` for the degree-nine polynomial, local schedules, gradients and collisions in [the new checks](memory_rate.py). Run `python -B phase_memory.py` for the earlier results of both papers. The script checks the angular arithmetic of XIII, numerical agreement of polynomial and normalized maps, and finite memory histories. The existing HTML demonstration illustrates the earlier one-way model only.
 
 ## Paper XIII · Transcendental lattice growth with a fixed kernel in a changing tensor
 
-[Review draft](paper-xiii-changing.pdf) · [Source](paper-xiii-changing.tex) · [Lean lemmas](../../lean/ATG/ChangingTensor.lean) · [Offline demonstration](changing.html)
+[Draft 4](paper-xiii-changing.pdf) · [Source](paper-xiii-changing.tex) · [Lean lemmas](../../lean/ATG/ChangingTensor.lean) · [Offline demonstration](changing.html)
 
 Draft 3 adds memory-dependent content growth at eleven in Sections 11–13. Draft 2 adds a second integral tensor with a mixing angle, seven-adic contraction and transcendental lattice growth in Sections 8–10. Run `python -B changing.py` for direct integer checks of the product and minors, followed by finite valuation sums. The demonstration covers the controlled examples in Sections 5–7.
 

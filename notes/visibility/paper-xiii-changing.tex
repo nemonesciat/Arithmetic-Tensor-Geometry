@@ -12,7 +12,7 @@
 \newcommand{\Q}{\mathbb Q}
 \begin{document}
 \markright{\small ARITHMETIC TENSOR GEOMETRY\quad / \quad XIII\qquad Changing interactions}
-{\small PAPER XIII / REVIEW DRAFT 3 \hfill ARITHMETIC TENSOR GEOMETRY}
+{\small PAPER XIII / REVIEW DRAFT 4 \hfill ARITHMETIC TENSOR GEOMETRY}
 
 \vspace{4mm}
 {\LARGE\bfseries Transcendental lattice growth with a fixed kernel\\in a changing tensor\par}
@@ -319,12 +319,56 @@ Summing the scale recurrence gives $2\sum_{m\ge1}9^{-m}v(V_m)$. The schedule cou
 \textbf{Interpretation.} This is a growth law for the specified polynomial lift. Its two starts are rational states in the real basin, without any assertion that they lie on the invariant solenoid or have dense orbits. Divisibility is created near the local base locus. A fractal real attractor alone does not force transcendence. In fact deleting the phase correction and the small nonlinear memory correction in the normalized recurrence retains the valuation schedule for these starts. Paper XIV gives a separate comparison using actual infinite pasts.
 
 \newpage
+\section{Two actual pasts in one smooth fiber}
+Section 11 compares rational starts in a basin. Here we keep the angle fixed and put both starts on a smooth solenoid attractor, at the price of allowing a smooth rather than polynomial rule and a separate arithmetic observation. The construction makes the entire future angular itinerary identical.
+
+Choose a smooth even map $\tau:S^1\to S^1$ satisfying $\tau(u)=u$ on the closed first quadrant. Here even means $\tau(-u)=\tau(u)$. For example choose a smooth real cut-off supported on an open arc of length less than $\pi$ containing that quadrant and equal to one there. Multiply it by the local angle and extend by zero. Add the resulting function at $u$ and $-u$ and exponentiate $i$ times this sum. Put
+\[
+ f(u)=u\tau(u)-u/5,\qquad
+ \psi(u,w)=\mathrm{Im}(w)|w-u|^2.
+\]
+On $|u|=1, |w|\le 8/5$ take
+\[
+ (u',w')=(u^2 e^{i\epsilon\psi(u,w)},\,f(u)+w/5).
+\]
+The memory is genuinely used by the angle away from the special histories. The new memory has modulus at most $6/5+8/25<8/5$.
+
+\begin{theorem}
+For all sufficiently small positive $\epsilon$, the attracting set is a doubling solenoid, with Cantor fibers over the physical angle. Two points $(1,1)$ and $(1,-1)$ belong to its same fiber. With $d_0=1$ use the common observation
+\[
+ d_{n+1}=|9+w_n|^2 d_n^9 .
+\]
+The limits of $9^{-n}v_{11}(d_n)$ on these points are respectively zero and the transcendental number in Section 11.
+\end{theorem}
+
+\begin{proof}
+At $\epsilon=0$ coincident images of different angles would require opposite inputs. But $f$ is odd and $2|f|\ge8/5$ exceeds the possible memory displacement $16/25$. Equal angles force equal memories. For small $\epsilon$ injectivity persists: a sequence of collisions as $\epsilon\to0$ would have coincident limiting inputs by compactness. Then the memory equation gives $|\Delta w|\le5L|\Delta t|$ for an angular Lipschitz bound $L$ on $f$, and the phase equation gives $2|\Delta t|\le\epsilon B(1+5L)|\Delta t|$ without wrapping, with $B$ a Lipschitz bound for $\psi$. This is impossible.
+
+\newpage
+For any two-sided history of angles the bounded memory is given by the uniformly convergent sum $\sum_{j\ge1}5^{1-j}f(u_{n-j})$. It depends on the angles with supremum Lipschitz bound $5L/4$. In the proof of Paper XIV, Section 2, use ordinary doubling pasts $v_n$, $u_n=v_ne^{ih_n}$, and correction
+\[
+ h_n\longmapsto (h_{n+1}-\epsilon\psi(u_n,w_n))/2 .
+\]
+Its supremum contraction bound is $(1+\epsilon B(1+5L/4))/2<1$ for small gain. As there, the unique fixed point and the bounded inverse correction obtained by summing future phase errors with weights $2^{-j-1}$ give a conjugacy. With $h_0=0$ on the negative half-line the same contraction parametrizes each physical fiber by binary pasts. For clarity, the inverse there uses the finite backward recursion from $h_0=0$. It is continuous at every coordinate. Compactness gives a homeomorphism. Strict trapping and nested compactness give attraction.
+
+The first point has a constant history. For the second, set $u_{-j}=w_{-j}=\exp(2\pi i/2^j)$ for $j\ge1$. For $j\ge2$ the angle lies in the first quadrant, the phase correction vanishes and the next memory is $u_{-j}^2$. At $j=1$ the input is $(-1,-1)$, giving $(1,-1)$. Both future angles stay one, because the memories remain real. They are respectively $1$ and $1-2\cdot5^{-n}$.
+
+The first multiplier is $100$, an eleven-adic unit. The second is
+\[
+ (10-2\cdot5^{-n})^2=4(5^{n+1}-1)^2/5^{2n}.
+\]
+Since five has order five modulo eleven and $v_{11}(5^5-1)=1$, the two rates follow by Section 13's geometric sum and approximation argument.
+\end{proof}
+
+The readout is evaluated arithmetically only on these rational forward memories. No valuation on arbitrary real points is used. The two histories require neither an arbitrary preloaded real parameter nor different external future inputs. The phase correction vanishes on them, so this comparison does not prove that feedback is necessary. Realizing both exact pasts in the same fiber of the degree-nine integral model remains open.
+
+\newpage
 \textbf{Open directions.} Does the unmodified shared update support an attracting solenoid after quotienting its overall scale? Section 4 explains why the scale matters. A companion draft (Paper XIV) studies a controlled model with memory acting on the next angle. Can a two-dimensional integral product have a transcendental maximal-minor rate under this update? The dimension-three proof uses an affine recurrence and a separate direction to accumulate divisibility.
 
-\textbf{Verification boundary.} The Lean module \texttt{ATG.ChangingTensor} checks the triangular update, affine formula identities, exact first zero and delay, a normalization identity and the radial factorization. It also checks the complex block update, the norm and selected arithmetic identities from Sections 8 and 9. The companion \texttt{changing.py} independently iterates the integer product and state for short depths, checks the predicted local index and tests longer finite valuation sums. The additional module lemmas cover the return residues, a norm identity, and cone inequalities. The script \texttt{memory\_rate.py} checks the polynomial lift and local schedule. The asymptotic, topological and transcendence arguments are written proofs.
+\textbf{Verification boundary.} The Lean module \texttt{ATG.ChangingTensor} checks the triangular update, affine formula identities, exact first zero and delay, a normalization identity and the radial factorization. It also checks the complex block update, the norm and selected arithmetic identities from Sections 8 and 9. The companion \texttt{changing.py} independently iterates the integer product and state for short depths, checks the predicted local index and tests longer finite valuation sums. The additional module lemmas cover the return residues, a norm identity, and cone inequalities. The script \texttt{memory\_rate.py} checks the polynomial lift and local schedule. The smooth-fiber arithmetic identities are checked in \texttt{ATG.MemoryLearning}. The asymptotic, topological and transcendence arguments are written proofs.
 
 \begin{thebibliography}{9}\small
-\bibitem{fourteen} Arithmetic Tensor Geometry, \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xiv-memory.pdf}{Paper XIV}, draft 2, Sections 6--9.
+\bibitem{fourteen} Arithmetic Tensor Geometry, \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xiv-memory.pdf}{Paper XIV}, draft 3, Sections 6--9.
 \bibitem{sanna} C. Sanna, \href{https://www.mathstat.dal.ca/FQ/Papers1/54-2/Sanna02242016.pdf}{The $p$-adic valuation of Lucas sequences}, Fibonacci Quarterly 54 (2016), 118--124.
 \bibitem{matrixdiv} G. Cornelissen and J. Reynolds, \href{https://arxiv.org/abs/1107.2203}{Matrix divisibility sequences}.
 \bibitem{twelve} Arithmetic Tensor Geometry, \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xii-embeddings.pdf}{Paper XII, Comparing tensor powers under embeddings that preserve iteration}, draft 2, Section 12.
