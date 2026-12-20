@@ -1,5 +1,11 @@
 # Generation, evolution and observation
 
+## Paper XVI · When removable couplings leave arithmetic memory
+
+[Draft 1](paper-xvi-coupling.pdf) · [Source](paper-xvi-coupling.tex) · [Lean lemmas](../../lean/ATG/Coupling.lean) · [Checks](coupling.py)
+
+Run `python -B coupling.py` for first returns, switching maxima and the sparse construction of histories. The general proofs are in the manuscript.
+
 ## Paper XV · Memory and learning in fractal tensor dynamics
 
 [Draft 1](paper-xv-behavior.pdf) · [Source](paper-xv-behavior.tex) · [Lean lemmas](../../lean/ATG/MemoryLearning.lean) · [Checks](learning.py)

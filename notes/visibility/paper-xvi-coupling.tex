@@ -1,0 +1,155 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{myheadings}
+\emergencystretch=2em
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newcommand{\Z}{\mathbb Z}
+\begin{document}
+\markright{\small ARITHMETIC TENSOR GEOMETRY\quad / \quad XVI\qquad Arithmetic memory}
+{\small PAPER XVI / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+
+\vspace{4mm}
+{\LARGE\bfseries When removable couplings leave arithmetic memory\par}
+\medskip
+{\large Return multiplicities, switching and a Cantor set of histories\par}
+\smallskip
+{\small AI-assisted research draft prepared with OpenAI Codex. Independent verification and priority review pending.}
+
+\textbf{Abstract.} Two integer matrices, each integrally conjugate to the same diagonal matrix, generate blocks with arbitrarily many distinct states over a returning base point. We compute the largest such multiplicity at every block length for a class of triangular polynomial maps at odd primes. Its vanishing in logarithmic units characterizes splitting by a congruence-preserving shear. For the two matrices, every prescribed sequence of admissible logarithmic multiplicities at lengths $3^r$, $r\ge2$, occurs on a set of full Hausdorff dimension in the real Cantor attractor. The proof reserves only $O(r)$ binary choices at each scale.
+
+\section{One mark in a long block}
+Consider the order-two integer tensors acting by
+\[
+ F_0(x,y)=(4x,y),\qquad F_1(x,y)=(4x,y+3x).
+\]
+The coordinate $y-x$ is conserved by $F_1$. Either rule in isolation therefore splits over the integers. Apply $F_1$ once and then $F_0$ another $N-1$ times. The resulting block is
+\[
+ B_N(x,y)=(4^N x,y+3x).
+\]
+Over the rationals $y-3x/(4^N-1)$ is conserved. At $N=3^r$, the denominator after cancellation has 3-adic valuation $r$. Modulo $3^{r+1}$ the base is stationary. At $x=1$ repeated applications of the block visit exactly $3^r$ values of $y$. At $N=9$ they are $0,3,\ldots,24$ starting from zero, while the diagonal block fixes every point. Even an arbitrary relabelling of these finite states cannot identify the two systems.
+
+We call this \emph{return memory} because the current base alone leaves several phases of the orbit unresolved. It depends on the integral lattice and the observation. There is no inference about transcendence of a growth rate, nor about a positive rate of information production per letter. In this example each individual block has a bounded number of phases across all precisions.
+
+\textbf{An unmarked measurement for the linear case.} For a linear block $(cx,y+bx)$ with $v_p(c-1)=k\ge1$, its reduction modulo $p^k$ has maximum cycle length $p^{(k-v_p(b))_+}$. This survives arbitrary relabelling. It also equals the operator Schmidt rank of the complex permutation matrix across the two registers. Indeed, writing $E_x$ for the coordinate projector and $S$ for cyclic shift, the matrix is
+\[
+ \sum_{x\bmod p^k} E_x\otimes S^{bx}.
+\]
+Group equal shifts. The resulting projectors have disjoint supports, and distinct shifts are independent by application to the vector at zero. Flattening therefore gives exactly the number of distinct shifts, which is the additive order of $b$. This is an exact rank calculation for a specified register partition. It gives no lower bound here for approximate protocols.
+
+\textbf{Reading order.} Section 2 determines what one rule remembers. Section 3 characterizes splitting. Section 4 computes the effect of composition and shows how little a long real observation constrains the arithmetic phases. The closing notes separate this question from existing work and record the proof checks.
+
+\newpage
+\section{The obstruction for a single rule}
+Fix an odd prime $p$, write $v=v_p$ with $v(0)=+\infty$, and take an integer $a>1$ with $s=v(a-1)\ge1$. For $P\in X\Z_p[X]$ put
+\[
+ F_P(x,y)=(ax,y+P(x)),\qquad
+ D_s(P)=\max_{0\ne x\in\Z_p}(s+v(x)-v(P(x)))_+ .
+\]
+Here $u_+=\max(0,u)$. To compute $D_s$, evaluate the polynomial $P(X)/X$ on the residues modulo $p^s$, including zero. Every residue has a nonzero lift and valuations above $s$ can be clipped. Thus $0\le D_s\le s$.
+
+At precision $p^k$, start at $(x,y)$ and count distinct second coordinates on visits to the initial first coordinate, including time zero. Denote this number by $M_k(x)$. The initial $y$ merely translates the set.
+\begin{theorem}
+For $x\ne0$, $t=v(x)$ and $b=v(P(x))$,
+\[
+ \log_p M_k(x)=(\min(k,s+t)-b)_+ .
+\]
+At zero the count is one. In particular the maximum over all points and precisions is $p^{D_s(P)}$.
+\end{theorem}
+\begin{proof}
+For positive $n$ we have $v(a^n-1)=s+v(n)$. Indeed raising a principal unit to a power prime to $p$ preserves the valuation of its difference from one, and raising to $p$ increases it by one by binomial expansion. Consequently the base first returns after $n=p^{(k-s-t)_+}$ steps.
+
+For any positive $n$, write $S_n(x)=\sum_{j=0}^{n-1}P(a^jx)$. Then
+\[
+ S_n(x)-nP(x)\in p^{s+t+v(n)}\Z_p. \tag{1}
+\]
+For a monomial of degree $d\ge1$, put $h=a^d-1$. The average of its multipliers is
+\[
+ \frac1n\sum_{j=0}^{n-1}(1+h)^j
+ =1+\sum_{\ell=1}^{n-1}\frac{h^\ell}{\ell+1}\binom{n-1}{\ell}.
+\]
+Each correction has valuation at least $s$, since $v(\ell+1)\le\ell-1$ for odd $p$. Multiply by $nx^d$ and sum with integral coefficients.
+
+At the first return, (1) gives $S_n(x)\equiv nP(x)\pmod{p^k}$. Each subsequent return makes the same translation modulo $p^k$. Its additive order is $p^{(k-v(n)-b)_+}$, as required.
+\end{proof}
+
+\textbf{Tensor interpretation.} For degree at most $d\ge1$, homogenize the two outputs to degree $d$ with an extra coordinate $z$, and append $z^d$. Each monomial can be assigned to an ordered tensor entry without division. All claims concern the chart $z=1$.
+
+\newpage
+\section{Which coordinates remove the coupling?}
+A compatible map respects every congruence modulo $p^k$. A compatible change of coordinates has a compatible inverse.
+\begin{theorem}
+The following are equivalent.
+\begin{enumerate}
+\item $D_s(P)=0$.
+\item A compatible shear $(x,y)\mapsto(x,y-g(x))$ conjugates $F_P$ to $F_0$.
+\item At each precision $F_P$ and $F_0$ are conjugate by some permutation of the finite plane.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+If $b<s+t$, take $k=s+t$. Every fixed point of $F_P$ is fixed by $F_0$, but $(x,0)$ is fixed only by the latter. This strict deficit rules out any permutation conjugacy. A compatible shear induces permutations at every level.
+
+Suppose $D_s(P)=0$. Set $g(0)=0$. Partition the nonzero points into balls $x_0+p^{s+t}\Z_p$ with $v(x_0)=t$, choosing one representative per ball. The forward orbit of $x_0$ is dense in its ball, since its period modulo $p^{s+t+j}$ equals the number $p^j$ of residues there. Set $g(a^n x_0)=S_n(x_0)$ with $S_0=0$. For $m>n$, (1) at $a^nx_0$ gives
+\[
+ v(g(a^mx_0)-g(a^nx_0))\ge s+t+v(m-n)=v(a^mx_0-a^nx_0).
+\]
+Extend by continuity. Values lie in $p^{s+t}\Z_p$ on that ball, so the inequality also holds across balls and at zero. The identity $g(ax)-g(x)=P(x)$ extends from each dense orbit and gives the shear.
+\end{proof}
+
+Thus $D_s$ is also the least $e\ge0$ for which replacing $P$ by $p^eP$ allows compatible splitting. The zero test is intrinsic even without the base label. The numerical multiplicity uses the specified base.
+
+For $P=\sum c_jX^j$, the polynomial solution over $\mathbb Q_p$, unique up to a constant, is $g=\sum c_jX^j/(a^j-1)$. For integer data it is rational and gives a real polynomial conjugacy. Integral coefficients require $v(c_j)\ge s+v(j)$ termwise. For $P=p^sX^{p^r}$ the compatible obstruction vanishes although the polynomial coefficient has valuation $-r$.
+
+\textbf{A single coupled rule.} At $a=4,p=3,P=X$ the same rational shear exists, but reduction modulo three already has a nontrivial orbit. This answers the single-rule question independently of switching.
+
+\newpage
+\section{Switching and real histories}
+For a finite nonempty alphabet $P_i$ use the same $a$. A word in chronological order has multiplier $a^N$ and polynomial $P_w(x)=\sum_{j=0}^{N-1}P_{i_j}(a^jx)$. Define
+\[
+ D=\max_iD_s(P_i),\qquad J=\max_{i,l}\left(s-\min_{x\ne0}v((P_i(x)-P_l(x))/x)\right).
+\]
+Here $x\in\Z_p$ and $J=-\infty$ for identical rules. Keep negative values of $J$.
+\begin{theorem}
+For every $N\ge1$,
+\[
+ \max_{|w|=N} D_{s+v(N)}(P_w)=\max\{D,v(N)+J\}.
+\]
+\end{theorem}
+\begin{proof}
+Equation (1) shows that each constant word retains its original clipped defect at each $x$. Compare an arbitrary word with a constant word. Each changed summand has valuation at least $s+v(x)-J$, proving the upper bound by the ultrametric inequality. For the lower bound take constant words, then two words differing only in the first letter at a pair and point attaining finite $J$. Their difference has valuation $s+v(x)-J$, so at least one value has valuation no larger.
+\end{proof}
+Hence boundedness over all lengths is equivalent to equality of the rules. Distinct rules cannot share a single conjugacy to the same diagonal map. For $P_0=0,P_1=p^{s+q}X$, $q\ge0$, the maximum is $(v(N)-q)_+$. A small perturbation delays the first visible effect until length $p^{q+1}$. Lengths prime to $p$ still have zero defect.
+
+\textbf{Back to the two matrices.} The real slope $z=y/x$ evolves by $z\mapsto(z+3i)/4$ for $i=0,1$. Write an infinite history with the most recent letter first, $b_1,b_2,\ldots$. Its slope is $z=\sum_{m\ge1}3b_m4^{-m}$ in the Cantor set $K$. Replay its latest $N=3^r$ letters from oldest to newest and measure the block defect. It equals
+\[
+ d_r=(r-v_3(A_r))_+,\qquad A_r=\sum_{j=0}^{N-1} b_{N-j}4^j .
+\]
+Indeed the added term is $3A_rx$. The real endpoint from zero is $3A_r/4^N$. This convention compares nested past windows at one observation time.
+
+\begin{theorem}
+For every sequence of integers $0\le e_r\le r$, $r\ge2$, the set of $z\in K$ with $d_r=e_r$ for every $r\ge2$ has Hausdorff dimension $1/2$. At any one such scale, fixing the most recent third of the letters permits all $r+1$ answers.
+\end{theorem}
+
+\newpage
+\begin{proof}
+Put $h=3^{r-1}$. Modulo $3^r$ the order of 4 is $h$ by the valuation calculation. Thus each run of $h$ powers contains precisely the residues $1\bmod 3$. Fix the recent $h$ letters. The remaining two runs can supply any correction modulo $3^r$. Choose the number of summands in $\{1,2,3\}$ congruent to the target modulo three. Take all but one from distinct positions in the first run and the required last residue from the second. Set unused letters to zero. Aim for total zero if $e_r=0$ and $3^{r-e_r}$ otherwise. This can be repeated without disturbing earlier windows.
+
+For the dimension assertion we leave almost all older letters free. For $r\ge4$ put $m=\lceil\log_2 h\rceil$. In one run reserve disjoint pairs of residues
+\[
+ (u_j,u_j+3\cdot2^j)\pmod {3^r},\qquad 0\le j<m,
+\]
+and two single positions. This is possible greedily since each used residue excludes at most two starts per step, and $h>4m$ for $r\ge4$ (initially $27>20$, and $m$ increases by at most two). Fill all unreserved positions arbitrarily. Select one member of each pair. With the first members provisionally selected, use zero, one or two singles to fix the total modulo three. Switching pair members can now add $3q$ for every $0\le q<h$ by binary expansion. This solves the congruence with $2m+2$ reserved positions independent of the free digits.
+
+Use independent fair bits at all free positions and deterministic corrections. Through digit $n$ at most $O((\log n)^2)$ positions are reserved, including any partial window. Thus any length-$n$ cylinder has mass at most $2^{-n+O((\log n)^2)}$, even when earlier corrections depend on later free bits. A ball of radius $4^{-n}$ meets boundedly many such separated cylinders. For each $\alpha<1/2$ this bounds its mass by a constant times the radius to the power $\alpha$. Summing over covers gives dimension at least $\alpha$. The $2^n$ intervals of length $4^{-n}$ covering $K$ give the reverse bound.
+\end{proof}
+
+\textbf{Scope and prior work.} Full dimension does not imply positive probability. Exact real addresses determine every digit. At finite precision, endpoints within $4^{-h}$ can have opposite extreme defects. The prescribed profile is encoded by choosing the past. Whether an autonomous rule can generate comparable variation remains open here.
+
+Compare \href{https://www.math.ru.nl/~maubach/Papers/ConjugacyClasses_v15.pdf}{Maubach on triangular conjugacy}, \href{https://doi.org/10.1016/j.crma.2005.11.017}{Fan, Li, Yao and Zhou on affine $p$-adic dynamics}, and \href{https://arxiv.org/abs/1506.00149}{C\'egielski, Grigorieff and Guessarian on congruence preservation}. The questions for priority review are the exact switching maximum and the simultaneous profile prescription. No priority is claimed.
+
+\textbf{Checks.} \texttt{coupling.py} tests returns, word maxima and residue coverage. \texttt{ATG.Coupling} checks integer telescoping, a fixed-point obstruction, a single mark, period cancellation and a divisibility alternative. The general theorems above are manuscript proofs.
+\end{document}

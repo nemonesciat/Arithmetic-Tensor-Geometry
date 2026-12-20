@@ -1,5 +1,7 @@
 # Lean proofs for Arithmetic Tensor Geometry
 
+[Arithmetic memory](ATG/Coupling.lean) checks integer telescoping, the obstruction at a fixed base point, the one-mark composition, period cancellation and the pair bound for XVI. The general p-adic and Hausdorff-dimension proofs remain on paper.
+
 [Memory and learning](ATG/MemoryLearning.lean) checks scalar graph transport estimates, the transverse error identity, readout and capacity bounds, a gap optimum and history identities in XIII–XV. The general sensitivity theorem is a written proof.
 
 [Paper XIII](ATG/ChangingTensor.lean) checks the shared triangular update, affine recurrence, delayed first zero, scalar factor through the drop, normalization step and radial identity. Draft 2 adds phase transport, the norm, an eighth power and scalar identities for Paper XIV. The joint update of XIII and XIV adds local residue checks, scaling, two cone estimates, iteration of a bias inequality and critical gain arithmetic. The lattice, transcendence and solenoid theorems remain written proofs.

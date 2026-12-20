@@ -1,3 +1,4 @@
+import ATG.Coupling
 import ATG.MemoryLearning
 import ATG.ChangingTensor
 import ATG.FeedbackSpectrum
