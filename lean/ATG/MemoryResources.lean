@@ -43,4 +43,32 @@ theorem squareLift (x u : ℤ) (k : ℕ) (l : x-1 = 2^k*u)
 #print axioms heightBarrier
 #print axioms oddBox
 #print axioms squareLift
+/-- If one batch has at most w answers, t batches label at most w^t outputs. -/
+theorem batchBound {A : Type} [Fintype A] (w t : ℕ)
+    (label : A → Fin t → Fin w) (inj : Function.Injective label) :
+    Fintype.card A ≤ w^t := by
+  simpa using Fintype.card_le_of_injective label inj
+
+theorem detScale (a b c d u v x y : ℤ) :
+    (a*x+b*y)*(c*u+d*v) - (a*u+b*v)*(c*x+d*y) =
+    (a*d-b*c)*(x*v-u*y) := by ring
+
+theorem detBox (x y u v M N : ℝ) (hx : |x| ≤ M) (hy : |y| ≤ M)
+    (hu : |u| ≤ N) (hv : |v| ≤ N) :
+    |x*v-u*y| ≤ 2*M*N := by
+  calc
+    _ ≤ |x*v| + |u*y| := abs_sub _ _
+    _ = |x| * |v| + |y| * |u| := by rw [abs_mul, abs_mul, mul_comm |u|]
+    _ ≤ M*N + M*N := add_le_add
+      (mul_le_mul hx hv (abs_nonneg _) ((abs_nonneg _).trans hx))
+      (mul_le_mul hy hu (abs_nonneg _) ((abs_nonneg _).trans hy))
+    _ = _ := by ring
+
+theorem adjacentShort (a b I : ℝ) (ha : 0 ≤ a) (hab : b ≤ 2*a)
+    (h : I ≤ a*b) : I ≤ 2*a^2 := by nlinarith
+
+#print axioms batchBound
+#print axioms detScale
+#print axioms detBox
+#print axioms adjacentShort
 end ATG.MemoryResources

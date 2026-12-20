@@ -11,7 +11,7 @@
 \newcommand{\Q}{\mathbb Q}
 \begin{document}
 \markright{\small ARITHMETIC TENSOR GEOMETRY\quad / \quad XVIII\qquad The cost of an invariant}
-{\small PAPER XVIII / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+{\small PAPER XVIII / REVIEW DRAFT 2 \hfill ARITHMETIC TENSOR GEOMETRY}
 
 \vspace{4mm}
 {\LARGE\bfseries The cost of an arithmetic invariant\par}
@@ -20,7 +20,7 @@
 \smallskip
 {\small AI-assisted research draft prepared with OpenAI Codex. Independent verification and priority review pending.}
 
-\textbf{Abstract.} One regular integral quadratic map has the same finite pulse language on odd rational ratios as on signed powers of three. To cover all words of length $m\ge3$, the least possible maximum primitive height rises from $2^{m-2}+1$ to $3^{2^{m-3}}$. Yet the worst-case cost of forecasting from $k$ dyadic digits is unchanged. We prove a general counting bound separating realization from observation, and compute the least total comparison degree for a finite family of algebraic targets in the feedback model of Paper XVII.
+\textbf{Abstract.} One regular integral quadratic map has the same finite pulse language on odd rational ratios as on signed powers of three. To cover all words of length $m\ge3$, the least possible maximum primitive height rises from $2^{m-2}+1$ to $3^{2^{m-3}}$. Yet the worst-case cost of forecasting from $k$ dyadic digits is unchanged. We prove a general counting bound separating realization from observation, and give a resource region invariant under rational projective changes. Two-prime height exponents reduce to a lattice problem.
 
 \section{The question needs a quantifier}
 Can geometry, the coefficient field, information in the seed and answers during evolution substitute for one another? Consider a family of experiments with a finite set $W$ of required outputs. An output may be a pulse word, a bin of a real invariant, or the identity of a target in a finite list. We distinguish three requirements.
@@ -192,5 +192,169 @@ $3,73$ & 8 &6561&17739&143883
 \end{tabular}
 \end{center}
 
-The last row refutes equality of all three costs. The script first finds a finite residue cover, then exhausts signed exponent pairs whose individual prime powers fit that height bound. This includes every possible improvement. For $3,5$ the first two costs agree through $m=16$ in the test. Is their agreement persistent? Is the lower exponential base attained for any fixed pair? These questions concern the arithmetic of the chosen generators, beyond their count.
+The last row refutes equality of all three costs. The script first finds a finite residue cover, then exhausts signed exponent pairs whose individual prime powers fit that height bound. This includes every possible improvement. For $3,5$ the first two costs agree through $m=16$ in the test. Is their agreement persistent? Section 10 settles the lower exponential base along subsequences. These questions concern the arithmetic of the chosen generators, beyond their count.
+\newpage
+\section{When questions must be polynomial}
+Return to Section 3. Fix any collection of odd ratios covering all $m$-pulse words. Supply the first $1\le k\le m$ dyadic digits of the ratio for free. A paid question tests $v_2(P(x,y))\ge j$ on the original primitive pair, for a homogeneous integral polynomial of degree at most $D\ge1$. Ask in $t\ge1$ batches, with later batches depending on earlier replies. Count total questions on the worst path, with no charge for the threshold or coefficients. Write $n=m-k$ and $Q$ for the optimal cost.
+\begin{theorem}
+For every such covering collection,
+\[
+ \frac{t}{D}\big(F_{n+2}^{1/t}-1\big)
+ \ \le Q\le\
+ t\big(F_{\lceil n/t\rceil+2}-1\big).
+\]
+For one batch of linear tests the exact cost is $F_{n+2}-1$.
+\end{theorem}
+\begin{proof}
+Since $x$ is odd, work with $P(1,r)$. A nonconstant polynomial test cuts out a union of at most $D$ dyadic balls. Factor over a finite extension with the extended absolute value. For any accepted point $z$ choose a nearest root $\rho$. Every point in the closed ball about $\rho$ of radius $|z-\rho|$ has distance to each root at most the corresponding distance from $z$, by the ultrametric inequality. For each root these balls are nested and have a largest member if used (compactness, allowing ties). Intersect with the original chart. Constants are trivial.
+
+A family of $a$ balls gives at most $a+1$ answer patterns, since two balls are nested or disjoint. Thus $q$ simultaneous questions produce at most $1+Dq$ replies. In the largest initial fiber, Section 4 requires $F_{n+2}$ leaves. The number of leaves is at most $(1+DQ/t)^t$: at each node bound by its branching times its largest child leaf count, then apply the arithmetic-geometric mean inequality along that path, padding with empty batches.
+
+For the upper bound start after the known complete returns. Split the remaining horizon into at most $t$ chunks of size at most $\lceil n/t\rceil$. Every attainable pulse prefix specifies a ball in the initial ratio, since a final zero already determines the long return. At a cut after zero, the next pulse is forced to be two. Thus each chunk has at most $F_{\lceil n/t\rceil+2}$ possible extensions. Test all but one by linear congruences $2^j\mid y-ax$ in parallel.
+\end{proof}
+
+The predicted object is the same as in Section 4. There, arbitrary predicates cost only logarithmically many bits in the number of possibilities. Here even very large fixed degrees cannot change the exponential cost in a fixed number of batches.
+
+\newpage
+\section{Two primes and approximation lattices}
+Assume $S$ consists of two distinct odd primes with one congruent to three or five modulo eight. Otherwise both give only $\pm1$ modulo eight. Choose signs so that $u\equiv5\bmod8$ and $v\equiv1\bmod4$. Define
+\[
+ \Lambda_m=\{(a,b)\in\mathbb Z^2:u^av^b\equiv1\bmod 2^m\},
+ \quad I_m=2^{m-2},\quad
+ \lambda_m=\min_{0\ne w\in\Lambda_m}\|w\|_2 .
+\]
+The index is $I_m$ by Section 3. Define the approximation exponent
+\[
+ \omega=\limsup_{\|(a,b)\|\to\infty}
+ \frac{v_2(u^a v^b-1)}{\log_2\|(a,b)\|_2}.
+\]
+\begin{theorem}
+With $H_m$ as in Section 8, $1/\infty=0$, and $h_m=m^{-1}\log_2(1+\log H_m)$,
+\[
+ h_m=1-\frac{\log_2\lambda_m}{m}+O\left(\frac{\log m}{m}\right),
+ \qquad \liminf h_m=\tfrac12,\qquad \limsup h_m=1-1/\omega .
+\]
+\end{theorem}
+\begin{proof}
+The logarithmic height of $\pm u^av^b$ is comparable to $\|(a,b)\|_2$ with constants depending on the primes, by unique factorization. Signs account for reduction modulo four. Hence $\log U_m$ is comparable to the largest minimum norm of an integer coset representative modulo $\Lambda_m$.
+
+Put $I=I_m$, $\lambda=\lambda_m$ and take a shortest vector $w$. Pigeonholing an integer square of side $\lceil\sqrt I\rceil$ gives $\lambda\ll\sqrt I$. The vector is primitive in the lattice, so extends to a lattice basis $w,z$. Subtract a multiple of $w$ to make the parallel component of $z$ at most $\lambda/2$ in magnitude. The perpendicular component has length $I/\lambda$. Rounding basis coordinates gives representatives of norm $O(I/\lambda)$.
+
+Conversely $\det(w,x)\bmod I$ is constant on each coset. Its image on integer vectors consists of multiples of $\gcd(w_1,w_2,I)$ modulo $I$. This divisor is at most $\lambda$, hence for large $m$ some value has distance at least $I/3$ from $I\mathbb Z$. Every representative of that coset has norm at least $I/(3\lambda)$. Thus $\log U_m\asymp I/\lambda$. Section 8 gives $\log U_m/(m-1)\le\log H_m\le\log U_m$, proving the first formula.
+
+\newpage
+No fixed nonzero vector lies in every lattice since the primes are independent. Therefore $\lambda_m\to\infty$. The directions of chosen shortest vectors must change infinitely often. Otherwise along one fixed primitive integer direction $w_0$ the least admissible multiple eventually grows like $2^m$, since raising a unit congruent to one modulo four to the $j$th power increases the valuation of its difference from one by $v_2(j)$. This contradicts the square bound.
+
+At a direction change, adjacent shortest vectors span a sublattice of $\Lambda_m$. Hence
+\[
+ I_m\le\lambda_m\lambda_{m+1}\le2\lambda_m^2
+\]
+since doubling carries $\Lambda_m$ into $\Lambda_{m+1}$. This proves $\limsup (\log_2\lambda_m)/m=1/2$. Finally $\omega=\limsup m/\log_2\lambda_m$. One inequality follows by using shortest vectors. For the other, assign any vector its actual valuation $m$, so its length is at least $\lambda_m$ when $m\ge3$. Bounded valuations make no contribution in the limit. Taking reciprocals finishes the proof.
+\end{proof}
+
+In particular $\omega\ge2$. The assertion that the height exponent tends to $1/2$ at all horizons is equivalent to $\omega=2$. We have not proved that equality for the specific primes three and five. The computation uses exact integer lattice reduction. Direction changes in a finite range cannot establish a limiting exponent.
+
+\section{A resource region for an experiment}
+Fix the required words, the allowed seed family, the supplied precision and the paid observation protocol. An experiment may choose a new finite covering set for each $m$. Write $H$ for its maximum seed height and $Q$ for the worst number of paid questions. Use three coordinates
+\[
+ h=\frac{\log_2(1+\log H)}{m},\qquad
+ \kappa=k/m,\qquad \tau=\frac{\log_2(1+Q)}m .
+\]
+The double logarithm compares polynomial, exponential and doubly exponential height growth at the scale of Section 8. It assigns zero limiting cost to ordinary exponential heights. Retain height itself when those distinctions matter.
+
+For $0\le\kappa\le1$ take $k=\max(1,\lfloor\kappa m\rfloor)$. A budget pair $(h_*,\tau_*)$ is feasible if the displayed costs have upper limits at most these bounds. Use fixed $D,t$. Sections 3, 9 and 10 give the following sharp simultaneous region.
+\[
+ h_*\ge\gamma,\qquad \tau_*\ge (1-\kappa)\log_2(\varphi)/t,
+ \qquad \varphi=(1+\sqrt5)/2 .
+\]
+Indeed the query bounds hold for every cover, in particular a minimum-height cover.
+
+\newpage
+Here $\gamma=0$ for all odd rational ratios, $\gamma=1$ for signed powers of three and $\gamma=1-1/\omega$ for the admissible two-prime family. If success is required on an unbounded subsequence of horizons instead, the two-prime threshold becomes $1/2$. The observation boundary does not change. For unrestricted binary predicates $\tau_*=0$ suffices, as Section 4 shows.
+
+\textbf{What is intrinsic?} A behavior here includes a specified set of admissible preparations, output words and tests. Two presentations have the same limiting region if each can simulate the other preserving outputs, with $o(m)$ overhead in each unnormalized logarithmic budget and the supplied digits, respecting the batch limit. This follows by composing each feasible protocol with the simulation in either direction. At the precision endpoints a bounded number of missing digits can be queried in the first batch by trying all continuations in parallel.
+
+\begin{theorem}
+Transport the seeds and output function by any fixed rational projective change of coordinates on the line. Measure precision by the primitive projective residue and allow the same polynomial test model in the new coordinates. The limiting region is unchanged.
+\end{theorem}
+\begin{proof}
+Clear denominators in the invertible matrix $A$. Primitive heights in the two coordinates differ by bounded factors by applying $A$ and its adjugate. For a primitive dyadic vector $x$, let $e(x)$ be the common valuation in $Ax$. Then $0\le e(x)\le v_2(\det A)$ by the adjugate identity. For primitive $x,y$ the precision of their projective agreement is $v_2(\det(x,y))$. Under the change this gains $v_2(\det A)-e(x)-e(y)$, a bounded amount.
+
+A degree-$s$ test on the primitive image pulls back to a test on $P(Ax)$ with threshold shifted by $s e(x)$. Ask all finitely many threshold variants in parallel and determine $e(x)$ by a bounded list of linear divisibility tests. If the initial residue is short by a bounded number of digits, identify the finer label by a bounded number of projective ball tests in the first batch, asking every corresponding first-batch list simultaneously. Each ball test is divisibility of a determinant against a fixed primitive center. Thus the number of batches is preserved and questions increase at most by a fixed factor plus a constant. Apply the same argument in reverse.
+\end{proof}
+
+This comparison transports the output function. Changing the integral lift may change the raw pulses. Reimposing a prime restriction on newly named coordinates can change the experiment. The region is an invariant of a specified task under these conversions. A real number by itself carries no such universal price.
+
+\textbf{Checks and context.} \texttt{exchange.py} checks prefix balls through 12 and three approximation lattices through 256. The new Lean lemmas treat finite batch labels and determinants. Compare \href{https://arxiv.org/abs/1504.03661}{Fritz on resource conversion} and \href{https://arxiv.org/abs/2012.00738}{Br\^anzei, Paparas and Recker on search in rounds}. For the lattice background see \href{https://www.sciencedirect.com/science/article/pii/0022314X86900594}{de Weger on approximation lattices}.
+\newpage
+\section{Persistence across a finite choice of coordinates}
+Even a unimodular change can destroy finite prime support. Iterate $(x^2,y^2)$ from $(1,3)$ and replace the coordinates by $(x,x+y)$. The second coordinate becomes $1+3^{2^n}$. For $n\ge1$ each such integer is two modulo eight. Two different terms have gcd two since a number congruent to minus one becomes one after squaring. Their odd parts therefore supply infinitely many distinct primes. The original orbit used only three.
+
+There is nevertheless an obstruction which no choice from a fixed finite list can remove. A projective direction is supported on $S$ if the nonzero entries of its coprime integer representative have all prime factors in $S$.
+
+\begin{theorem}
+Let an integral regular homogeneous map of degree $d\ge2$ have an irrational normalized orbit content rate at a prime $p$ from a nonzero integer seed. Fix finitely many invertible rational matrices and a finite set of primes $S$. The times when \emph{some} matrix from the list puts the projective direction on support $S$ have upper Banach density zero.
+\end{theorem}
+\begin{proof}
+For one matrix $A$ clear denominators. Take a positive integer $c$ making $G=cAF A^{-1}$ integral, using composition of maps. It is regular. From $AX_0$ its orbit is
+\[
+ Y_n=c^{(d^n-1)/(d-1)}A X_n .
+\]
+The minimum coordinate valuation changes by a bounded amount under the fixed linear map $A$ by the adjugate identity. The new limit is $L+v_p(c)/(d-1)$, still irrational.
+
+Only a fixed finite set of primes can divide the gcds of the $Y_n$. Indeed include primes of the starting gcd and the nonzero homogeneous resultant of $G$. At every other prime the reduction takes nonzero vectors to nonzero vectors. Adjoin this finite set to $S$. Whenever the projective direction has the specified support, a nonzero minimizing coordinate of $Y_n$ uses only the enlarged set. Apply the prime support theorem of Paper XVII, Section 10. A finite union of sets of upper Banach density zero still has upper Banach density zero.
+\end{proof}
+
+Selection from the list may depend on the whole orbit. No uniform conclusion for an unbounded list follows: a rational change tailored to a single nonzero vector can always send it to the first coordinate axis. The proof depends on Paper XVII's manuscript theorem. The two-prime exponent, restricted query bounds and coordinate invariance results of Sections 9--11 are independent of that input.
+\newpage
+\section{Reading the exchange rate}
+At any feasible height, charge $\alpha>0$ per unit of initially supplied precision fraction and $\beta>0$ per unit of the exponential query rate. From Section 11 the minimum weighted price is
+\[
+ \min_{0\le\kappa\le1}\left(\alpha\kappa+
+ \frac{\beta\log_2\varphi}{t}(1-\kappa)\right)
+ =\min\{\alpha,\beta\log_2(\varphi)/t\}.
+\]
+If precision is cheaper, supply the whole ratio prefix. If it is dearer, supply a vanishing fraction. At equality every point on the segment is optimal. This is an asymptotic statement about rates. The cost of individual finite questions need not be linear.
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(335,163)
+\put(50,28){\vector(1,0){255}}
+\put(50,28){\vector(0,1){128}}
+\put(43,23){\makebox(0,0)[r]{0}}
+\put(290,18){\makebox(0,0){1}}
+\put(50,148){\line(-1,0){3}}
+\put(50,88){\line(-1,0){3}}
+\put(50,68){\line(-1,0){3}}
+\put(43,148){\makebox(0,0)[r]{$1$}}
+\put(43,88){\makebox(0,0)[r]{$1/2$}}
+\put(43,68){\makebox(0,0)[r]{$1/3$}}
+\put(50,148){\line(2,-1){240}}
+\put(50,88){\line(4,-1){240}}
+\put(50,68){\line(6,-1){240}}
+\put(118,123){\makebox(0,0)[l]{\small one batch}}
+\put(100,84){\makebox(0,0)[l]{\small two batches}}
+\put(76,51){\makebox(0,0)[l]{\small three batches}}
+\put(304,16){\makebox(0,0){$\kappa$}}
+\put(170,3){\makebox(0,0){\small Supplied fraction of the horizon}}
+\end{picture}
+
+{\small Vertical coordinate $\tau/\log_2\varphi$. For each batch limit the feasible region lies on or above its line. The height constraint is independent of this slice.}
+\end{center}
+
+\textbf{Example at forty pulses.} Give the observer ten dyadic digits and allow linear tests. The largest remaining fiber has $F_{32}=2{,}178{,}309$ possible forecasts. An arbitrary binary code needs 22 bits. For polynomially restricted observation the following bounds follow from Section 9 and the binary information bound.
+
+\begin{center}
+\begin{tabular}{r|rr}
+Batches & Minimum questions, lower bound & Constructive upper bound\\ \hline
+1 & 2,178,308 & 2,178,308\\
+2 & 2,950 & 3,192\\
+3 & 386 & 429\\
+5 & 88 & 100\\
+10 & 34 & 40\\
+30 & 22 & 30
+\end{tabular}
+\end{center}
+
+Changing the seed alphabet from arbitrary odd rational ratios to signed powers of three leaves these bounds intact. It changes the asymptotic height threshold from zero to one. Thus one price can change while the other stays fixed.
 \end{document}

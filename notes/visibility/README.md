@@ -2,9 +2,9 @@
 
 ## Paper XVIII · The cost of an arithmetic invariant
 
-[Draft 1](paper-xviii-resources.pdf) · [Source](paper-xviii-resources.tex) · [Lean lemmas](../../lean/ATG/MemoryResources.lean) · [Checks](resources.py)
+[Draft 2](paper-xviii-resources.pdf) · [Source](paper-xviii-resources.tex) · [Lean lemmas](../../lean/ATG/MemoryResources.lean) · [Checks](resources.py) · [Exchange](exchange.py)
 
-Run `python -B resources.py` for the exact seed height, residue and answer checks. Two-prime coverage is exhaustive within a proved finite height bound at each tested horizon.
+Run `python -B resources.py` for the exact seed height, residue and answer checks. Two-prime coverage is exhaustive within a proved finite height bound at each tested horizon. Run `python -B exchange.py` to check prefix balls and two-prime approximation lattices.
 
 ## Paper XVII · The Geometry of Arithmetic Memory and the Emergence of Invariants
 

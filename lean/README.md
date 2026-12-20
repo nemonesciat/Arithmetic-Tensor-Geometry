@@ -1,6 +1,6 @@
 # Lean proofs for Arithmetic Tensor Geometry
 
-[Memory resources](ATG/MemoryResources.lean) checks two finite capacity bounds, estimates for the rational height barrier and a dyadic squaring identity in XVIII. General height and comparison theorems remain manuscript proofs.
+[Memory resources](ATG/MemoryResources.lean) checks two finite capacity bounds, estimates for the rational height barrier and a dyadic squaring identity in XVIII. Draft 2 adds the batch bound, determinant and shortest-vector estimates. The general theorems remain manuscript proofs.
 
 [Emergence](ATG/Emergence.lean) checks word composition, subdivision, the square-root comparison, valuation separation and sign stability in XVII. Draft 2 adds finite prediction, precision, periodicity, regularity and height lemmas. General classifications and density bounds remain manuscript proofs.
 
