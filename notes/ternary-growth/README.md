@@ -66,3 +66,11 @@ Please [open an issue](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry
 - [The cost of remembering a wiring](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/The-cost-of-remembering-a-wiring)
 
 [Crossed.lean](../../lean/ATG/Crossed.lean) checks the finite grid and degree certificate, affine solutions and the short histogram test. Run python crossed.py here for independent small polynomial expansions and longer degree checks. The link from these inequalities to the polynomial dynamics and the product argument remain written proofs for review.
+
+## Essential coordinates and observation memory
+
+- [When every coordinate is essential](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/When-every-coordinate-is-essential)
+- [What a restricted observation remembers](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/What-a-restricted-observation-remembers)
+- [Deleting a coordinate in the cyclic family](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Deleting-a-coordinate-in-the-cyclic-family)
+
+[Essential.lean](../../lean/ATG/Essential.lean) verifies the cost clock, conditional loss propagation, binary concatenation and pair arithmetic. Run python essential.py here to test actual grid coefficients, proper masks, switching and periodic lifts. The connection to polynomial iterates and the full limit theorems remain written proofs for review.
