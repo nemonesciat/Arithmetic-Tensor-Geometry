@@ -11,7 +11,7 @@
 \newcommand{\Q}{\mathbb Q}
 \begin{document}
 \markright{\small ARITHMETIC TENSOR GEOMETRY\quad / \quad XVII\qquad Memory and invariants}
-{\small PAPER XVII / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+{\small PAPER XVII / REVIEW DRAFT 2 \hfill ARITHMETIC TENSOR GEOMETRY}
 
 \vspace{4mm}
 {\LARGE\bfseries The Geometry of Arithmetic Memory and the Emergence of Invariants\par}
@@ -20,7 +20,7 @@
 \smallskip
 {\small AI-assisted research draft prepared with OpenAI Codex. Independent verification and priority review pending.}
 
-\textbf{Abstract.} Hold two integral quadratic tensors and one integer seed fixed. A finite controller chooses a tensor by polynomial sign tests on the current valuations. For a real number field $K$ and comparison degree at most $D\ge1$, the attainable normalized content rates are precisely the numbers in $[0,1]$ of degree at most $D$ over $K$. The lower bound comes from the geometry of a limiting direction. The upper bound uses root isolation and binary subdivision. A finite factorial computation permits $e-2$ with the same tensors. For a single homogeneous map we prove a separate rationality obstruction away from ties between monomials.
+\textbf{Abstract.} Hold two integral quadratic tensors and one integer seed fixed. A finite controller chooses a tensor by polynomial sign tests on the current valuations. For a real number field $K$ and comparison degree at most $D\ge1$, the attainable normalized content rates are precisely the numbers in $[0,1]$ of degree at most $D$ over $K$. The lower bound comes from the geometry of a limiting direction. The upper bound uses root isolation and binary subdivision. A finite factorial computation permits $e-2$ with the same tensors. For one regular binary quadratic, exactly six rational directions have rational rates. We bound prime support and prediction costs for single maps.
 
 \section{Which information survives?}
 Let $T$ act on a state space and let $O$ be an observation. Identify $x,y$ if
@@ -31,7 +31,7 @@ The quotient records exactly the possible future observation sequences. Its shif
 
 Refining observations gives surjections between these quotients. Compatible threads in their inverse limit need not all be realized by actual states. For example, for the clock $t\mapsto t+1$ on positive integers, observe $\min(k,v_p(t))$. The quotient is the residues modulo $p^k$ by waiting for one phase to hit zero. The inverse limit is $\mathbb Z_p$, while the actual phases are countable and dense in it.
 
-\textbf{Thesis.} To determine which invariants can emerge, specify the information retained by the dynamics, which distinctions an observer can make and how its answers affect subsequent transformations. Sections 2--4 fix the tensors and vary only this last mechanism. Section 5 compares memory costs. Section 6 removes the controller.
+\textbf{Thesis.} To determine which invariants can emerge, specify the information retained by the dynamics, which distinctions an observer can make and how its answers affect subsequent transformations. Sections 2--4 fix the tensors and vary only this last mechanism. Section 5 compares memory costs. Sections 6 and 8--12 remove the controller.
 
 \textbf{Scope.} All rates here concern a specified orbit. Exact sign tests on unbounded integers are computational resources. The two quadratic maps are fixed, while their selection rule depends on the desired number. The classification is for this family.
 
@@ -154,4 +154,112 @@ Thus an irrational component under these hypotheses forces a tie in at least one
 \textbf{Verification.} \texttt{emergence.py} checks prefixes for four targets and integer gcds at the first twelve steps. \texttt{ATG.Emergence} checks five supporting lemmas on composition, subdivision, the square-root test, the valuation gap and sign stability. The classification and the single-map obstruction are manuscript proofs. No full formalization is claimed.
 
 \textbf{Related papers.} Paper X specifies a real rate by supplying an infinite dyadic input. Paper XVI generates its valuation clock from a small integer seed. This paper specifies a real algebraic target by a finite comparison. Keeping these three sources of information separate is essential to the research question.
+\newpage
+\section{A regular quadratic with six exceptional directions}
+For an integral homogeneous map $F$ of degree $d\ge2$ with no common projective zero in characteristic zero, take a nonzero integer seed $X_0$. Write $X_n=F^n(X_0)$, $c_n=\min_i v_p(X_{n,i})$, with $v_p(0)=+\infty$, and $e_n=c_{n+1}-dc_n$. On the compact set of primitive $p$-adic vectors the minimum output valuation is locally constant and bounded, say by $B$, by regularity. Thus
+\[
+ L=\lim c_n/d^n=c_0+\sum_{n\ge0}e_nd^{-n-1}.
+\]
+Projective rescaling over the rationals changes $L$ by the valuation of the scalar.
+
+\begin{theorem}
+At two, for the Paper XI map $F(x,y)=(2y(x+2y),x(y-x))$, an integer seed has rational rate precisely when its projective orbit is preperiodic. The primitive representatives with first nonzero entry positive are
+\[
+ (0,1),\ (1,-1),\ (1,0),\ (1,1),\ (2,-1),\ (4,1).
+\]
+The finite enumeration below is computer assisted. Irrationality for $(1,2)$ needs no enumeration.
+\end{theorem}
+\begin{proof}
+The second component vanishes only at $x=0$ or $x=y$, and the first is nonzero there off the origin. A primitive pair with even $x$ enters the odd-$x$ chart in at most two steps. If $4\mid x$ the pulse is two and the next first coordinate is odd after normalization. If $v_2(x)=1$ the pulse is one and the new first coordinate is divisible by four.
+
+On the odd chart put $r=y/x$. For $r=1+2t$ the return pulse is 1 and the new ratio is $t/((1+2t)(3+4t))$. For $r=2t$ the pulses are $0,2$ and the return is $a(1-4a)/(1+2a)$ with $a=t(1+4t)/(2t-1)$. Each displayed function of $t$ or $a$ alone is an isometry on $\mathbb Z_2$ by subtraction (the difference quotient has odd numerator and denominator). Thus equal first $k$ return symbols force initial ratios congruent modulo $2^k$.
+
+The pulse blocks contribute the same as binary words $1$ and $10$. A rational rate has eventually periodic binary digits, including either expansion at an endpoint. The parse is unique because every one begins a word. Hence the return symbols eventually repeat and injectivity gives a repeated projective state. Conversely preperiodicity makes the pulses eventually periodic.
+\end{proof}
+
+\newpage
+\textbf{Finite part of the proof.} For a coprime pair of height $M=\max(|x|,|y|)$, the output gcd divides 12. The chart calculation bounds the dyadic part by four. An odd common prime cannot divide $x$ or $y$, so must divide $x+2y$ and $y-x$, whose combination is $3y$. Hence the odd part divides three.
+
+The maximum output magnitude is at least $M^2/8$. If $|x|<M/2$, the first output suffices. Otherwise the second suffices when $|y-x|\ge M/4$. In the remaining case the inputs have the same sign and $|y|>M/4$, so use the first again. The next primitive height is at least $M^2/96$. Heights above 96 therefore escape. The primitive orbit begins
+\[
+ (1,2)\longrightarrow(20,1)\longrightarrow(11,-95)
+ \longrightarrow(17005,-583).
+\]
+To reproduce the classification, start with $(0,1)$ and the coprime pairs $1\le x\le96$, $|y|\le96$. Repeatedly retain just the pairs whose primitive successors, with sign normalized, are still in the set. The counts in \texttt{regular\_memory.py} are
+\[
+ 11224\longrightarrow172\longrightarrow18\longrightarrow8
+ \longrightarrow6\longrightarrow6.
+\]
+A finite forward invariant set consists of preperiodic points, and escape excludes all discarded pairs.
+
+\section{Can the controller be hidden in extra coordinates?}
+Suppose an algebraic self-map of an affine variety carries two regular readouts $x,y$ that never vanish along an orbit. Suppose its next readouts, up to a common scalar, always equal one of the two outputs from Section 2. Then the chosen bit is eventually periodic. Indeed each branch condition
+\[
+ x' y^2-p^i x^2 y'=0
+\]
+is closed. The orbit closure is covered by these two sets. Each irreducible component lies in one of them and cannot lie in both since its open part away from the other components meets the orbit. The continuous image of each component lies in some component. Choose one such successor per component. Starting in any component containing the seed, the resulting finite path carries the actual orbit and forces its unique branch labels. This proves periodicity after a transient.
+
+The argument also applies to any finite collection of closed, unambiguous branch conditions on an orbit. It excludes exact algebraic simulation of the irrational word even with finitely many hidden coordinates. A decision made only after taking valuations escapes this proof. Section 8 shows how a polynomial map can implement such decisions through normalization.
+
+\newpage
+\section{The cost in primes}
+The following consequence of results on multiplicative groups applies to every irrational rate above, including transcendental ones. Upper Banach density means the limsup, as interval length grows, of the largest fraction of occupied indices in an interval of that length.
+
+\textbf{Recurrence lemma.} Suppose a rational sequence $s_n$ satisfies a constant-coefficient linear recurrence over $\Q$ of order $r$ on a tail. If $s_n\to L$ along a set of positive upper Banach density, then $L\in\Q$.
+
+\begin{proof}
+By the finite form of \href{https://arxiv.org/abs/math/0405251}{Szemer\'edi's theorem}, there are arbitrarily late progressions of length $r+1$ in the set with a common fixed step $h$. Indeed partition arbitrarily long dense intervals into fixed sufficiently large blocks, taking a smaller positive density. Arbitrarily late dense blocks exist, and there are finitely many steps. Pass to one starting residue modulo $h$.
+
+The sequence on that residue class satisfies a rational recurrence of order at most $r$ by the $h$th power of the companion matrix. Factor its annihilator as $(E-1)^k Q(E)$ for forward shift $E$, with $Q(1)\ne0$. Applying $Q(E)$ gives a rational polynomial sequence on the tail by finite differences, zero if $k=0$. At the selected starts its values approach $Q(1)L$. A polynomial with a finite limit on an unbounded subsequence is constant, giving the claim.
+\end{proof}
+
+\begin{theorem}
+If $L$ is irrational, then for every fixed finite set of primes $S$ the times when even one coordinate attaining $c_n$ has all prime factors in $S$ have upper Banach density zero.
+\end{theorem}
+\begin{proof}
+Otherwise fix a witnessing coordinate on a positive-density subset. Apply \href{https://arxiv.org/pdf/2005.04281#page=2}{Bell, Chen and Hossain, Theorem 1.1} to the affine orbit and that coordinate over $\overline{\Q}$, with the group generated by $-1$ and $S$. Membership times are a finite union of progressions up to a set of upper Banach density zero. One progression retains positive-density witnesses. The affine map is dominant since its projective morphism is finite and surjective (the pullback of the hyperplane bundle is ample), and scalar multiples lift over the algebraic closure.
+
+Start on this progression, using the corresponding iterate. All coordinate values of the selected readout now belong to the group. By \href{https://arxiv.org/pdf/2005.04281#page=4}{their Corollary 1.3}, on a further finite progression partition their valuations satisfy integer linear recurrences on tails. Keep a class with positive-density witnesses. Division by $d^n$ preserves rational linear recurrence on that class by geometric scaling. Along the witnesses this sequence equals $c_n/d^n$. Apply the lemma.
+\end{proof}
+
+\newpage
+\section{The cost in distinguishable states}
+Let $R(m)$ be the least second start $j$ of two identical length-$m$ pulse blocks, with starts $0\le i<j$. Such a repeat exists since pulses are bounded.
+\begin{theorem}
+For a regular integral map as in Section 8, if $L$ is algebraic irrational then $R(m)/m\to\infty$.
+\end{theorem}
+\begin{proof}
+Otherwise infinitely many $m$ admit $j\le Cm$. The word beginning at $i$ has period $h=j-i$ through length $m+h$. If $h\ge m/2$, use period $h$ itself. If $h<m/2$, use the smallest multiple of $h$ at least $m/2$, which is at most $m/2+h$. In either case the new period $t$ lies between $m/2$ and $\max(C,1)m$ and at least $m/2$ further symbols agree. The preperiod length divided by $t$ is bounded. Taking increasing periods yields Condition $(*)_w$ for a fixed $w>1$, for instance $1+1/(4\max(C,1))$. Eventual periodicity would give rationality. By \href{https://arxiv.org/pdf/math/0511674#page=7}{Adamczewski and Bugeaud, Theorem 5}, the bounded integer pulse series in integer base $d$ is rational or transcendental. Adding $c_0$ preserves this alternative.
+\end{proof}
+
+Suppose a deterministic predictor for every starting time uses $C_m$ modes, a primitive projective state in $r$ coordinates modulo uniformizer power $k_m\ge1$ over a local field of residue size $q$, and at most $b_m$ further bits of answers. Require that these data determine the next $m$ pulses, with no free time index. Counting primitive vectors modulo units gives
+\[
+ C_m\,2^{b_m}\,q^{(r-1)(k_m-1)}\frac{q^r-1}{q-1}
+ \ \ge\ R(m).
+\]
+The first $R(m)$ words are distinct. Thus for algebraic irrational growth, total capacity in bits must exceed $\log_2 m$ by a term tending to infinity. A field extension increases available labels only to the extent that the encoding actually uses them.
+
+For the original $p$-adic state $k=Bm+1$ suffices. Congruence up to a unit at precision greater than $B$ forces equal pulses, and removing their common power costs at most $B$ digits per step. The lower bound may be far from this upper bound. For $(1,2)$ the first 8192 pulses have first repeat starts $4,10,85,150,475,694,694$ at horizons $4,8,12,16,20,24,32$ respectively. There is no repeat of length 64 in this sample. These data do not classify its irrational rate.
+
+\textbf{Status.} The prime and forecast bounds constrain different resources. Neither proves a universal conservation law. The additional Lean checks cover finite labels, precision loss, periodic observations, regularity and escape identities. The general arguments above remain manuscript proofs.
+\newpage
+\section{An exact exchange between precision and answers}
+For the specific map of Section 8, predict the next $m$ raw pulses for \emph{every} integer pair with odd first coordinate. The predictor receives $r=y/x\bmod 2^k$, with $k=0$ meaning no information, and may request additional yes-or-no answers about the input. Questions may be arbitrary predicates and may depend on the given residue. We count answers in the worst case, without charging computation. Let $F_0=0,F_1=1$ denote Fibonacci numbers in this section.
+
+\begin{theorem}
+The minimum number of additional bits is exactly
+\[
+ \boxed{ b(m,k)=\left\lceil\log_2 F_{\max(m-k,0)+2}\right\rceil. }
+\]
+In particular $m$ dyadic digits are necessary and sufficient without extra answers, whereas the unrestricted binary cost with no supplied digits is $m\log_2((1+\sqrt5)/2)+O(1)$.
+\end{theorem}
+\begin{proof}
+The odd chart returns with words $1$ and $02$. Each inverse branch maps $\mathbb Z_2$ onto one parity ball by a similarity of ratio $1/2$. Indeed the isometries in Section 8 induce injections on each finite residue ring, hence bijections. Thus every length-$k$ return itinerary fills exactly one ball modulo $2^k$, and every finite continuation is realized by an ordinary integer ratio in the corresponding smaller ball. This last point is needed because the prediction domain uses integer seeds.
+
+Let $W(j)$ count distinct length-$j$ pulse prefixes starting at a return. We have $W(0)=1$, $W(1)=2$ and $W(j)=W(j-1)+W(j-2)$ for $j\ge2$ by the distinct first pulses. Thus $W(j)=F_{j+2}$. A given residue fixes $k$ complete returns of total length $\ell$ between $k$ and $2k$. The remaining possibilities number $W(\max(m-\ell,0))$. The worst case is attained by $k$ short returns. A binary tree must separate those possibilities. Conversely, index the possible continuations within each residue and query the bits of the index.
+\end{proof}
+
+For $m=16$ the costs at $k=0,4,8,12,16$ are $12,9,6,3,0$ bits respectively. This is a sharp observation trade-off for all starts. The orbit of one fixed seed may explore fewer branches. Even a precise forecast budget does not determine whether that seed has an algebraic irrational rate.
+
+\textbf{Review targets.} Check the chart coding and finite escape computation independently, the density quantifiers in Section 10 and the use of overlapping repeats in Section 11. The computational script also exhausts finite residue balls for small horizons. These tests do not certify asymptotic arithmetic type.
 \end{document}

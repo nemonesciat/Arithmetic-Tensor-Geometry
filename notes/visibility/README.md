@@ -2,9 +2,9 @@
 
 ## Paper XVII · The Geometry of Arithmetic Memory and the Emergence of Invariants
 
-[Draft 1](paper-xvii-emergence.pdf) · [Source](paper-xvii-emergence.tex) · [Lean lemmas](../../lean/ATG/Emergence.lean) · [Checks](emergence.py)
+[Draft 2](paper-xvii-emergence.pdf) · [Source](paper-xvii-emergence.tex) · [Lean lemmas](../../lean/ATG/Emergence.lean) · [Checks](emergence.py) · [Regular map](regular_memory.py)
 
-Run `python -B emergence.py` for exact prefix checks of two quadratic irrationals, a cubic and Euler's number after integer shifts.
+Run `python -B emergence.py` for exact prefix checks of two quadratic irrationals, a cubic and Euler's number after integer shifts. Run `python -B regular_memory.py` for the six rational directions, exact forecast costs and finite pulse repeats.
 
 ## Paper XVI · When removable couplings leave arithmetic memory
 

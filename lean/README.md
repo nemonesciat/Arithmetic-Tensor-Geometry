@@ -1,6 +1,6 @@
 # Lean proofs for Arithmetic Tensor Geometry
 
-[Emergence](ATG/Emergence.lean) checks word composition, subdivision, the square-root comparison, valuation separation and sign stability in XVII. The classification remains a manuscript proof.
+[Emergence](ATG/Emergence.lean) checks word composition, subdivision, the square-root comparison, valuation separation and sign stability in XVII. Draft 2 adds finite prediction, precision, periodicity, regularity and height lemmas. General classifications and density bounds remain manuscript proofs.
 
 [Arithmetic memory](ATG/Coupling.lean) checks integer telescoping, the obstruction at a fixed base point, the one-mark composition, period cancellation and the pair bound, two autonomous orbit formulas and phase separation for XVI. The general p-adic and Hausdorff-dimension proofs remain on paper.
 

@@ -22,7 +22,7 @@
 | XIV · A solenoid with two-way feedback from an integral homogeneous map | Can memory steer the angle and still distinguish its pasts? | [PDF](../visibility/paper-xiv-memory.pdf) · [Source](../visibility/paper-xiv-memory.tex) · [Checks](../visibility/phase_memory.py) · [Gradients](../visibility/memory_rate.py) |
 | XV · Memory and learning in fractal tensor dynamics | Which changes of a recurrent parameter must amplify? | [PDF](../visibility/paper-xv-behavior.pdf) · [Source](../visibility/paper-xv-behavior.tex) · [Checks](../visibility/learning.py) |
 | XVI · When removable couplings leave arithmetic memory | Can individually split rules remember their order? | [PDF](../visibility/paper-xvi-coupling.pdf) · [Source](../visibility/paper-xvi-coupling.tex) · [Checks](../visibility/coupling.py) · [Clock](../visibility/autonomous.py) |
-| XVII · The Geometry of Arithmetic Memory and the Emergence of Invariants | Which rates can polynomial comparisons produce? | [PDF](../visibility/paper-xvii-emergence.pdf) · [Source](../visibility/paper-xvii-emergence.tex) · [Checks](../visibility/emergence.py) |
+| XVII · The Geometry of Arithmetic Memory and the Emergence of Invariants | Which rates can polynomial comparisons produce? | [PDF](../visibility/paper-xvii-emergence.pdf) · [Source](../visibility/paper-xvii-emergence.tex) · [Checks](../visibility/emergence.py) · [Regular map](../visibility/regular_memory.py) |
 
 [Reproduction and Lean scope for Papers VIII and IX](../group-tensors/)
 
