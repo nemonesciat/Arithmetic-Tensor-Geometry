@@ -1,5 +1,11 @@
 # Generation, evolution and observation
 
+## Paper XX · The geometry of observation
+
+[Review draft](paper-xx-observation.pdf) · [Source](paper-xx-observation.tex) · [Wiki](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Paper-XX-The-geometry-of-observation)
+
+Five projected probes reconstruct a general three-by-three matrix. Isotropic sampling needs nine. Two fixed rational rotations generate isotropic schedules exactly at positive multiples of twelve. Run `python observation.py` for exact designs, frequency checks and calibrated bounds. The priority claim is under review.
+
 ## Paper XIX · What does a change of basis cost?
 
 [Draft 1](paper-xix-frames.pdf) · [Source](paper-xix-frames.tex) · [Lean lemmas](../../lean/ATG/FrameCost.lean) · [Checks](frame_cost.py)
