@@ -1,5 +1,6 @@
 \documentclass[11pt]{article}
 \usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage{graphicx}
 \usepackage{amsmath,amssymb,amsthm,hyperref}
 \hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue,pdftitle={Sharp dyadic probes for binary biquadratic forms}}
 \setlength{\parindent}{0pt}
@@ -13,7 +14,7 @@
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \begin{document}
-{\small PAPER VI / REVIEW DRAFT 3 \hfill ARITHMETIC TENSOR GEOMETRY}
+{\small PAPER VI / REVIEW DRAFT 4 \hfill ARITHMETIC TENSOR GEOMETRY}
 
 \vspace{5mm}
 {\LARGE\bfseries Sharp dyadic probes for binary biquadratic forms\par}
@@ -354,12 +355,22 @@ Lemma~\ref{fibres}. Starting at $2^{8(H-1)}$ requires at least
 $8(H-1)-2$ shrinking calls along this history in addition to the three
 free of shrinkage. Their sum is $8H-7$, proving Theorem~\ref{adaptive}.
 
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.98\linewidth]{figures/learning.pdf}
+\caption{Fix the first sample to one. The other eight in row order each contribute one bit ($1,3$ for odd, $2,6$ for even, ignoring invisible top bits). The first four bits index columns and the last four index rows, least significant first.}
+\label{fig:learning}
+\end{figure}
+
 \subsection*{Example and limits}
 For $H=3$ the companion strategy uses all 17 calls on sample values
 \[
  \begin{pmatrix}1&3&2\\2&2&1\\6&2&6\end{pmatrix}.
 \]
 It asks nine sample questions and then eight questions with answer two.
+In Figure~\ref{fig:learning} the first nine answers already determine
+24 of 36 readings. The \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/ternary-growth/figures/learning.html}{offline replay}
+shows which further readings are forced at each step.
 On an all-odd sample array it stops after nine. The adversary proof,
 rather than this example for one strategy, supplies the universal lower
 bound. Neither bound prices the computation needed to find the next
@@ -462,6 +473,13 @@ to any other parent by swaps and shears, as in Section 2. These
 maps biject children. Thus any two omitted children in one parent
 leave a witness pair indistinguishable, proving $F(4)\ge36\cdot3$.
 \end{proof}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.98\linewidth]{figures/corners.pdf}
+\caption{The diagonal witness in the parent $t=z=2\bmod 4$ with $x=y=1$. The diagonal residues differ but their capped valuations agree. Omitting both off-diagonal probes hides the change.}
+\label{fig:corners}
+\end{figure}
 
 \section{When geometry gives an exact learning cost}
 
@@ -630,7 +648,7 @@ four arrays per profile in all 108 normalized families at cap three.
 It did not check the fibre lemma at higher caps or the new results
 of draft 3. No human review is recorded.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{9}\small
 \bibitem{lettl} G. Lettl and Z.-W. Sun,
 \href{https://arxiv.org/abs/math/0411144}{On covers of abelian groups by cosets}.
 \bibitem{jp} K. Johnson and D. Patterson,

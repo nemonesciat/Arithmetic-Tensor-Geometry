@@ -1,5 +1,6 @@
 \documentclass[11pt]{article}
 \usepackage[a4paper,margin=26mm,headheight=15pt]{geometry}
+\usepackage{graphicx}
 \usepackage{amsmath,amssymb,amsthm,hyperref}
 \hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue,pdftitle={Moving prices in arithmetic tensor powers}}
 \newtheorem{theorem}{Theorem}
@@ -16,7 +17,7 @@
 \emergencystretch=2em
 \raggedbottom
 \begin{document}
-{\small 19 DECEMBER 2026 / PAPER III / REVIEW DRAFT 2 \hfill ARITHMETIC TENSOR GEOMETRY}
+{\small 19 DECEMBER 2026 / PAPER III / REVIEW DRAFT 3 \hfill ARITHMETIC TENSOR GEOMETRY}
 \vspace{6mm}
 
 {\huge\bfseries Moving prices in arithmetic\\[3pt] tensor powers\par}\medskip
@@ -151,6 +152,13 @@ Take $1/3\le\mu\le1/2$. Repeat the first-high-slot partition of Section 1 at thr
  3e^{-t\mu}+e^{-t(3-6\mu)}.
 \]
 Choosing $\mu=(3-(\log 2)/t)/7$ for $t\ge T$ minimizes this expression, giving $(7/2)e^{-3t/7}2^{1/7}$. It is strictly below one above $T$.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.94\linewidth]{figures/cover.pdf}
+\caption{Trace of the ordered cover on $x_1+x_2+x_3=1$ at $\mu=0.44$. In the central triangle each coordinate exceeds $1-2\mu$ because the other two are below $\mu$. Ties go to the first qualifying slot. This example illustrates the partition before optimizing $\mu$.}
+\label{fig:cover}
+\end{figure}
 
 \subsection*{Converse for the continuous model}
 

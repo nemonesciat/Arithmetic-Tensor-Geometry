@@ -1,5 +1,6 @@
 \documentclass[11pt]{article}
 \usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage{graphicx}
 \usepackage{amsmath,amssymb,amsthm,hyperref}
 \hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue,pdftitle={Pure tensor probes and the cost of a reference}}
 \setlength{\parindent}{0pt}
@@ -13,7 +14,7 @@
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \begin{document}
-{\small PAPER V / REVIEW DRAFT 2 \hfill ARITHMETIC TENSOR GEOMETRY}
+{\small PAPER V / REVIEW DRAFT 3 \hfill ARITHMETIC TENSOR GEOMETRY}
 
 \vspace{5mm}
 {\LARGE\bfseries Pure tensor probes and the cost of a reference\par}
@@ -155,6 +156,13 @@ S_s&1096&1096&2176&4096\\
 \]
 The first equality comes from $U(1)=1$ at two. The final two alphabets
 differ even though their bit budgets agree.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.98\linewidth]{figures/reference.pdf}
+\caption{A single primitive direction modulo eight. Multiples of two as references distinguish the two unit classes modulo four. For example, double the first entry and subtract two. The result vanishes modulo eight for $u=1,5$ and is four for $u=3,7$.}
+\label{fig:reference}
+\end{figure}
 
 One growth experiment realizes the sensor. For an integral evaluation $a$,
 the $n$-fold iterate of $z\mapsto az^2$ has coefficient $a^{2^n-1}$ by

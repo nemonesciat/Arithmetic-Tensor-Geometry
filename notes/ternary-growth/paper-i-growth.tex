@@ -1,5 +1,6 @@
 \documentclass[11pt]{article}
 \usepackage[a4paper,margin=26mm,headheight=15pt]{geometry}
+\usepackage{graphicx}
 \usepackage{amsmath,amssymb,amsthm,hyperref}
 \hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue,pdftitle={Transcendental coefficient growth in ternary quadratic iteration}}
 \newtheorem{theorem}{Theorem}
@@ -17,7 +18,7 @@
 \raggedbottom
 \begin{document}
 \setlength{\parskip}{3pt}\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
-{\small 19 DECEMBER 2026 / PAPER I / REVIEW DRAFT 2 \hfill DRAFT FOR INDEPENDENT REVIEW}
+{\small 19 DECEMBER 2026 / PAPER I / REVIEW DRAFT 3 \hfill DRAFT FOR INDEPENDENT REVIEW}
 
 \vspace{6mm}
 {\huge\bfseries Transcendental coefficient growth\\[3pt] in ternary quadratic iteration\par}
@@ -64,6 +65,13 @@ Call $B$ the \emph{start} of the limit $L_B$. If the forward $C$-orbits of two s
 \end{theorem}
 
 For example $L_{30}=0.874999999941792\ldots$, with binary digits of its complement at positions $3,34,367,52883,\ldots$ Since $C(30)=332$, the numbers $L_{30}$ and $L_{332}$ are dependent. The three values $L_{30},L_{31},L_{32}$ are algebraically independent. Section 4 gives a single integer map realizing different limits at different primes. The geometric question is treated separately in \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/ternary-growth/paper-ii-geometry.pdf}{Paper II}.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.98\linewidth]{figures/digits.pdf}
+\caption{Positions of the ones in $1-L_B$. Removing the first term of $1-L_{30}$ leaves $2^{-31}(1-L_{332})$. The vertical arrows shift every remaining position by the same amount, giving the affine dependence.}
+\label{fig:digits}
+\end{figure}
 
 \section{From polynomial coefficients to binary digits}
 If a common zero has one zero coordinate, the next vanishes as well. If all coordinates are nonzero, multiplying the three linear equations after division by $X_i$ gives $p^3=-1$, impossible. This proves regularity.
@@ -227,7 +235,7 @@ Dalpizol \cite{D} reports an equivalence between linear and algebraic independen
 
 \textbf{Use of AI.} OpenAI Codex drafted all sections, developed mathematical arguments, wrote the Lean code and assisted with literature searches and citations. Claude reviewed an earlier draft and suggested clarifications. This working draft awaits independent human review of the mathematics, formal statements and references.
 
-\newpage\begin{thebibliography}{99}\small
+\begin{thebibliography}{99}\small
 \bibitem{Bu} Y. Bugeaud, \emph{Approximation by Algebraic Numbers}, Cambridge Tracts in Mathematics 160, Cambridge University Press, 2004.
 \bibitem{C} P. L. Cijsouw, \href{https://www.numdam.org/article/CM_1974__28_2_163_0.pdf}{\emph{Transcendence measures of exponentials and logarithms of algebraic numbers}}, Compositio Mathematica 28 (1974), 163--178, pp.~164--165.
 \bibitem{DG} L. DeMarco and D. Ghioca, \emph{Rationality of dynamical canonical height}, \href{https://arxiv.org/abs/1602.05614}{arXiv:1602.05614}, especially Theorem 1.2 and Section 6.

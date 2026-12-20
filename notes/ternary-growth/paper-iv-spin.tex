@@ -1,5 +1,6 @@
 \documentclass[11pt]{article}
 \usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage{graphicx}
 \usepackage{amsmath,amssymb,amsthm,hyperref}
 \usepackage{color}
 \hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,pdftitle={Transcendental arithmetic growth in integer spin systems}}
@@ -14,7 +15,7 @@
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\Q}{\mathbb Q}
 \begin{document}
-{\small PAPER IV / REVIEW DRAFT 6 \hfill ARITHMETIC TENSOR GEOMETRY}
+{\small PAPER IV / REVIEW DRAFT 7 \hfill ARITHMETIC TENSOR GEOMETRY}
 
 \vspace{6mm}
 {\huge\bfseries Transcendental arithmetic growth\\[3pt] in integer spin systems\par}
@@ -640,6 +641,13 @@ The successful bit inserts a fixed multiple of $s$ at every marked root because 
 For any rational $\rho$ between zero and one use a fixed binary expansion of $\rho$ (all ones for 1). Follow its digits from the root for $n-2$ steps when $n\ge2$. At each step a sibling to the left is marked, a sibling to the right is untouched. Leave the final continuing block untouched. Thus $B_n=n-1$ and $0\le\rho-\rho_n\le 2^{2-n}$. The digits are eventually periodic, so only a finite control and a test for the last two levels are needed. The geometry alone sets the rational multiplier. Supplying an arbitrary infinite digit string would also allow an externally specified real multiplier.
 
 In particular the fixed alternating digits of $2/3$ give $\lambda/3$ with one bit. For $k$ marked blocks the histogram version has at most $1+\binom{2k+15}{15}$ answers. Direct verification reads $2\rho_n N-2k$ spins in the worst case for either rule. This is the number of strict descendants of the marked roots. A sublinear worst-case decision tree cannot attain a strict loss of rate by Section 13. Thus for fixed positive $\rho$ the order of query cost is sharp, even though the optimal constant is unknown. Zero output bits always give the full rate.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.95\linewidth]{figures/siblings.pdf}
+\caption{Two questions on the same four leaves. A subtree swap takes $0010$ to $1000$. The left event changes and the symmetric event survives. These are individual outcomes. The weights below sum over all successful configurations.}
+\label{fig:siblings}
+\end{figure}
 
 \textbf{A separate cost of forgetting orientation.} Consider a tree of height two on spins 0 and 1. Ask whether the two leaves on the left are both 0. With $W_{i;jk}=[i=j](2-j)$ the successful weight is 24. Reversing the rule gives 20: the marked child vector is $(2,0)$ and the ordinary child vector $(4,2)$ in both cases. Add 8 to every entry to obtain positive weights. The sums remain distinct modulo 8. In fact they become 22120 and 22068. If instead the bit asks whether \emph{either} sibling pair is all zero, every subtree swap preserves the event and Theorem G gives universal order insensitivity. Both questions forget every internal spin. Reading the same fixed leaf patterns at the bottom left of larger trees costs bounded queries and preserves the full rate in the models here. Exact sensitivity at a given height and limiting rate are distinct tests.
 

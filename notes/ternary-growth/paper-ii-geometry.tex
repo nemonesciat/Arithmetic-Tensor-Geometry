@@ -1,5 +1,6 @@
 \documentclass[11pt]{article}
 \usepackage[a4paper,margin=26mm,headheight=15pt]{geometry}
+\usepackage{graphicx}
 \usepackage{amsmath,amssymb,amsthm,hyperref}
 \hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue,pdftitle={Critical geometry and finite tests for arithmetic growth}}
 \newtheorem{theorem}{Theorem}
@@ -16,7 +17,7 @@
 \emergencystretch=2em
 \raggedbottom
 \begin{document}
-{\small 19 DECEMBER 2026 / PAPER II / REVIEW DRAFT 2 \hfill ARITHMETIC TENSOR GEOMETRY}
+{\small 19 DECEMBER 2026 / PAPER II / REVIEW DRAFT 3 \hfill ARITHMETIC TENSOR GEOMETRY}
 \vspace{6mm}
 
 {\huge\bfseries Critical geometry and finite tests\\[3pt] for arithmetic growth\par}\medskip
@@ -365,6 +366,10 @@ Indeed the first component before division is $g^2-(g+pA_0)^2-pg(g+pC_0)$. In od
 
 \newpage
 \section{A period of four with a moving residue}
+\begingroup
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
+\setlength{\intextsep}{6pt}
 
 \textbf{Proposition 9.} The undecided depth-seven example in Claude's review of Section 11 has limit $8/15$ at 3. This also holds for a deformation from a triangle to a transverse line and conic. In fact, for every integer $d$ take
 \[
@@ -375,6 +380,13 @@ and
  Q=(27A+9B,\ 27A-3B+C,\ -3A+27B+27C).
 \]
 The output matrix has determinant $-9504$. The triple is regular by inspection before mixing. Its critical divisor is given by $X(4YZ-dX^2)=0$. The reviewed example has $d=0$.
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.82\linewidth]{figures/critical.pdf}
+\caption{The divisor $X(4YZ-dX^2)=0$ in a real affine chart. At $d=0$ the two horizontal lines also meet outside the chart. At $d=1$ the residual conic is a circle in these coordinates. The calculation below gives the same limit $8/15$ at 3 for both maps.}
+\label{fig:critical}
+\end{figure}
 
 \subsection*{Divide before reducing}
 
@@ -396,6 +408,7 @@ Restrict the initial reduction to $(1,h,0)$ with $h$ indeterminate. Then $\bar a
 Every iterate is nonconstant. In particular every four-step return is defined at the generic point of the line, including its intermediate divisions. This certifies primitivity of each normalized polynomial iterate since even its restriction has nonzero reduction. The increments repeat $0,1,1,2$ forever. Their discounted sum is $(4+2+2)/(16-1)=8/15$.
 
 The residue moves by a degree-three map while the valuation pattern repeats. For other candidates one can look for a single surviving subvariety of the normalized return, without enumerating the full residue orbit.
+\endgroup
 
 \newpage
 \section{A fixed point with zero differential}
