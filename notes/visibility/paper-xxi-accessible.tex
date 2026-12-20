@@ -15,7 +15,7 @@
 \newcommand{\Psp}{\mathrm{PSPACE}}
 \begin{document}
 \markright{\small ARITHMETIC TENSOR GEOMETRY\quad / \quad XXI\qquad Accessible invariants}
-{\small PAPER XXI / REVIEW DRAFT 2 \hfill ARITHMETIC TENSOR GEOMETRY}
+{\small PAPER XXI / REVIEW DRAFT 3 \hfill ARITHMETIC TENSOR GEOMETRY}
 
 \vspace{4mm}
 {\LARGE\bfseries Which invariants can we compute?\par}
@@ -24,7 +24,7 @@
 \smallskip
 {\small AI-assisted draft prepared with OpenAI Codex. Proofs and priority await independent review.}
 
-\textbf{Abstract.} Consider iteration of the diagonal of a symmetric bilinear map over a prime power ring. We compare a coordinate at a specified time with the invariant that it eventually stays zero. Over powers of two the first problem is polynomial time. The second is polynomial time at fixed precision and coNP-complete at variable precision. For each odd prime both problems are PSPACE-complete already at precision one. We construct an output whose eventual vanishing is a divisibility test at one precision and PSPACE-complete one digit later. On specified input slices even deciding whether an extra linear measurement is necessary is PSPACE-complete. A reversible Boolean code realizes this boundary inside fully symmetric regular tensors with bounded incidence.
+\textbf{Abstract.} Consider iteration of the diagonal of a symmetric bilinear map over a prime power ring. We compare a coordinate at a specified time with the invariant that it eventually stays zero. Over powers of two the first problem is polynomial time. The second is polynomial time at fixed precision and coNP-complete at variable precision. For each odd prime both problems are PSPACE-complete already at precision one. We construct an output whose eventual vanishing is a divisibility test at one precision and PSPACE-complete one digit later. On specified input slices even deciding whether an extra linear measurement is necessary is PSPACE-complete. In regular fully symmetric families even projective period parity is PSPACE-complete. Equal encoded trajectories can have different ambient differential ranks.
 
 \section{An observation is part of the problem}
 Take a fixed prime $p$, $R_k=\Z/p^k\Z$ and $F(x)=T(x,x)$ on $R_k^d$, with $T$ symmetric in its two inputs. All coefficients are explicit, including the full precision of residues. Equivalently charge $k$ in unary. Dimension varies unless fixed explicitly. A binary integer $N\ge0$ specifies time. We study the decisions
@@ -353,14 +353,119 @@ Setting $b=0,e=1$ decides rejection. Membership in PSPACE follows by cycle count
 \textbf{Limits.} This construction varies dimension. The integral lift has good reduction at the specified prime and the code is guaranteed over the two finite rings. No integral periodic orbit or globally bijective quadratic map is claimed. Regularity excludes projective base points and does not mean invertibility of the Jacobian everywhere. Bounded incidence does not impose spatial locality. A stronger question is whether the threshold survives a canonical observation chosen independently of the computation.
 
 \newpage
+\section{What can the orbit reveal without a selected wire?}
+Over a fixed odd prime field take a nonzero periodic seed. Let $\pi$ be its least projective period. Consider also
+\[
+ \mathcal R=\{\operatorname{rank} DF_x:x\text{ on the orbit}\},
+ \qquad \Delta=\{r-\min\mathcal R:r\in\mathcal R\}.
+\]
+Ranks are ordinary integers. Since $DF_x=2T(x,\cdot)$ the rank is that of a contraction. Scaling $x$ by any nonzero scalar preserves it. The projective differential has rank one less, since $DF_x x=2F(x)\ne0$ supplies the radial line removed in the quotient. Thus $\Delta$ agrees with its projective version. These questions are unchanged by invertible linear conjugation or changing the starting phase.
+
+\begin{theorem}
+For every odd prime there are two polynomial-time uniform families of fully symmetric regular integral tensors with bounded incidence as in Theorem 7, used modulo that prime. At each size they agree on the entire encoded subspace. On common prepared Boolean words of weight $W$ their rank sets are
+\[
+\begin{aligned}
+ \mathcal R_0 &=(2W-2)+\{0,2,4\},\\
+ \mathcal R_1 &=(2W-2)+\big(\{0,2,4\}\cup E_5\cup E_6\big).
+\end{aligned}
+\]
+Here $E_5$ contains just 5 if a supplied Boolean formula is satisfiable and is empty otherwise. Independently, $E_6$ contains just 6 if a supplied quantified Boolean formula is true and is empty otherwise. The common projective period is even exactly in the latter case. The formulas specify the seed. No measurement matrix is input.
+\end{theorem}
+\begin{center}\small
+\begin{tabular}{ll}
+\hline
+Question on the second family & Complexity on prepared instances\\\hline
+What is the minimum rank? & Polynomial time\\
+Does an odd affine rank occur? & NP-complete\\
+Is every affine rank even? & coNP-complete\\
+Is the rank spread at least six? & PSPACE-complete\\
+Is the projective period even? & PSPACE-complete\\\hline
+\end{tabular}
+\end{center}
+The decision languages take the pair of formulas as input, equivalently a legal preparation with both inputs retained in designated registers. No NP upper bound is asserted for arbitrary seeds. The reductions concern growing dimension. No strict separation of classes is assumed.
+
+\newpage
+\subsection*{An odd clock and a reversible change of period}
+Use Section 9 with a decider for quantified Boolean truth. Let $A$ be its answer. Choose the configuration bound $s$ large enough that $2^s$ also covers the assignments of the independent satisfiability instance. Pad both input fields to fixed sizes. Change the schedule to
+\[
+     P_s,\quad\text{toggle a persistent bit by the answer},\quad P_s^{-1}.
+\]
+The inverse computation leaves the toggle alone. The clock length is $C=2\cdot3^s+1$. One traversal restores all work, and on the prepared configurations the return map adds $A$ modulo two to the persistent bit. Use complementary rails for the toggle. This changes no weight. The counter returns only at multiples of $C$, so the exact tick period is $C$ for $A=0$ and $2C$ for $A=1$.
+
+Compile the reversible tick into $L$ layers with an extra bypass if necessary to make $L$ odd. Only one bank is active. It contains a constant one, hence is never empty. A return to that bank requires a multiple of $L$. Distinct nonzero Boolean words cannot be proportional over a field, and the linear encoding preserves this fact. Consequently
+\[
+                       \pi=LC(1+A).
+\]
+This part needs no rank tests. It proves hardness even for a question about the abstract permutation orbit. Cycle length has a history in cellular automata \cite{period}. Our construction uses the odd length to read a decision from parity.
+
+\textbf{Two temporary values during a tick.} Before advancing the counter, reversibly compute the ordinary formula on the low assignment bits of the current clock, in a clean register. It attains one on some tick exactly for satisfiable instances because the clock visits every assignment. Evaluate the formula data by a uniform Boolean evaluation circuit. Separately compute the conjunction of the middle-toggle counter test and the answer bit of the simulated output register. This pulse attains one exactly on acceptance. Copy the pulse onto a second clean bit with a controlled NOT on complementary rails. All three values are uncomputed before the actual tick action and do not change the clock argument.
+
+\textbf{Local layout.} Use adjacent transpositions to bring each triple together on a row of wires and restore wire order afterwards. These transpositions are layers of permuted bypasses. Use only one Fredkin gate per ordinary gate layer. Insert identity layers for the tests below. All overhead is polynomial. Banks form the cyclic direction of a two-dimensional strip, with one wire per column. Both strip dimensions may grow.
+
+\newpage
+\subsection*{Which extensions leave every trajectory unchanged?}
+In the split coordinates of Section 9 let $U$ be the forward subspace, $V$ the auxiliary subspace, both of dimension $n$, and retain the hyperbolic pairing $H$. Keep the forward quadratic rule fixed on $U$. For two symmetric completions the difference of their trilinear forms vanishes on $U,U,U\oplus V$ by polarization and nondegeneracy of $H$. Conversely that condition suffices. Even agreement on all Boolean words in $U$ suffices, by evaluating on basis vectors and their pairwise sums.
+
+Thus the unrestricted symmetric completions, before imposing regularity or sparsity, form an affine space. Their free entries have types $UVV$ and $VVV$, of total dimension
+\[
+                  n\binom{n+1}{2}+\binom{n+2}{3}.
+\]
+Here the types denote symmetric multilinear arrays, also in characteristic three. The $VVV$ entries change neither values nor first derivatives on $U$. Only the $UVV$ entries can change the first derivative there. At a forward point the derivative has the form
+\[
+  \begin{pmatrix} M&R\\0&M^T\end{pmatrix},
+     \qquad M=DQ_x,\quad R=R^T .
+\]
+Its rank is $2\operatorname{rank} M$ plus the rank of the induced form $R$ restricted to $\ker M^T$. Project the image onto the bottom block. The image with zero bottom component is $\mathrm{im}\,M+R(\ker M^T)$ in the top block. Quotienting by $\mathrm{im}\,M$ gives the stated restriction. In particular an invertible $M$ leaves no rank freedom at that point.
+
+\textbf{A local deformation.} Pair two adjacent bypasses with forward inputs $x,z$ and auxiliary output variables $u,v$. Replace their four expressions in forward, then backward order by
+\[
+ (x^2+u^2,\quad z^2+v^2+2d x v,\quad
+          2xu+d v^2,\quad 2zv).
+\]
+The additional paired trilinear form is $d$ times the sum of $x_i v_j v_k$ over the three choices of $i$ among three arguments. It is symmetric and leaves the forward restriction fixed. At $(x,0,0,0)$ the ordinary rank of this block is zero for $x=0$, and for $x=1$ is two if $d=0$ and three otherwise. Its first derivative acquires exactly the extra entry $2dx$ from $v$ into the second forward output.
+
+\newpage
+\subsection*{The exact regularity boundary and the rank calculation}
+The paired bypass is regular precisely when $1+4d^6\ne0$. At a common zero with $v=0$ the ordinary bypass argument applies. Otherwise $z=0$, $v=-2dx$ and $u=-2d^3x$, with $x\ne0$. The first equation forces $1+4d^6=0$. Conversely these substitutions with $x=1$ give a nonzero common zero at every exceptional parameter. This calculation works over any field of characteristic different from two. Choose $d=1$ except at $p=5$, where $d=2$ works. Both the undeformed and deformed choices are regular over the algebraic closure. The block partition, metric change and lifting argument of Section 9 apply unchanged.
+
+Now compute ranks at $Y=0$ before any deformation. A single bypass contributes twice its bit. The Fredkin forward derivative is
+\[
+ M=\begin{pmatrix}2c&0&0\\ b-a&2a-c&c\\a-b&c&2b-c\end{pmatrix}.
+\]
+The following entries are its rank minus the weight of its triple. For $c=0$ inspect the last two rows. For $c=1$ the lower minor is $(2a-1)(2b-1)-1$.
+\begin{center}
+\begin{tabular}{c|rrrr}
+  &00&01&10&11\\\hline
+$c=0$ &0&1&1&0\\
+$c=1$ &1&1&1&$-1$
+\end{tabular}
+\end{center}
+The completed rank contribution doubles these excesses. At most one controlled swap acts on the active word per ordinary layer. Inactive blocks have zero derivative by homogeneity. The whole rank is therefore $2W$ plus $-2$, zero or two. Guarantee all three by a bypass layer and two calibration gates acting trivially on reserved triples $111$ and $100$. Their input and output bits agree. This proves the first rank set.
+
+For the second completion, use two separate layers of straight bypasses. In each make two deformed pairs with inputs $(1,0)$ from reserved wires. In the first layer add one deformed pair with the assignment test and a zero. In the second add two pairs with the two copies of the acceptance pulse and zeros. All pairs within a layer are disjoint. Use ordinary bypasses elsewhere. Routing layers align the pairs. Relative to the minimum $2W-2$, the resulting differences are four or five at the first test and four or six at the second. All prepared words follow precisely the same trajectories in both completions. This proves the rank formulas.
+
+\newpage
+\subsection*{Complexity, conservation and locality}
+The truth conditions reduce satisfiability, unsatisfiability and quantified truth to the respective questions. Conversely the retained input formulas give the matching upper bounds for this preparation. In general on periodic nonzero seeds over a fixed finite field, one can enumerate a cycle and accumulate extrema and parities with a counter, a current vector and polynomial-space linear algebra. For projective period test proportionality to the initial vector at each step. This gives PSPACE membership without a formula decoder for the period and spread questions. The conserved weight of the prepared Boolean word gives the minimum $2W-2$ directly. These arguments finish Theorem 8. \hfill$\square$
+
+\textbf{How local is this construction?} No output mixing is needed in Theorem 8. Use the two-wire metric blocks of Section 9 on adjacent columns in each even-width bank. A logical gate spans at most three consecutive columns in two consecutive banks. Conversion to and from physical coordinates can enlarge column distance by at most one at either end. Therefore a physical output reads only within cyclic bank distance one and column distance four. The same holds in reverse incidence. There are two physical scalars per site. This gives bounded spatial range, with a spatially varying rule. It does not establish one translation-invariant rule on a line. Compare the cellular constructions of \cite{eppstein}.
+
+\textbf{What is intrinsic?} Period parity belongs to the orbit even as an abstract cycle. Differential ranks depend on the surrounding map, but use no selected output, functional or measurement matrix. One may compute the spread without knowing $W$. The construction deliberately writes signals into transverse derivatives. It does not claim that generic tensors do this. In particular, the two completions demonstrate that even knowing every trajectory in the code cannot determine the rank spectrum in the ambient space. No linear conjugacy matching such a marked orbit can alter its rank set.
+
+\textbf{Next questions.} Can one forbid the auxiliary bypasses used to register the answers, for instance by requiring an indecomposable, translation-invariant local rule? Can a hard rank boundary survive if one restricts intrinsic observations to derivatives within a smooth invariant subvariety? A question about classification is to determine the regular part of the entire affine family above. The equation $1+4d^6=0$ describes one slice only.
+
+\textbf{Checks.} The module \texttt{ATG.OrbitGeometry} verifies the two-wire regularity boundary and local identities. The script \texttt{orbit\_geometry.py} checks local ranks, the exceptional parameter and small clock and rank examples. The full compiler, asymptotic complexity statements and general extension classification remain written arguments for review.
+
+\newpage
 \section*{Priority and verification}
 Section 2 uses established reduction and linear representation ideas. The residue-class basis and the dyadic weighted basis give explicit sizes in the present model. The odd-prime simulation uses familiar circuit methods. For the broader reachability literature see \cite{barrett}. The Chinese remainder construction has a precedent in unary automata. Priority questions concern the specific dyadic time versus tail classification, the exact cost of deleting one measurement and the joint sensor and precision construction. A targeted search did not establish novelty. An equivalent result on finite rings or sequential networks could change that assessment.
 
-Reversible simulation itself is established. We seek priority review for the six-variable regular completion and the simultaneous restrictions in Theorem 7. The module \texttt{ATG.ReversibleGate} proves the local regularity calculation over every field with two nonzero, the bit gate and metric identities. \texttt{reversible\_gate.py} checks finite instances. The full compiler and reduction remain on paper.
+Reversible simulation itself is established. Priority review is needed for the regular completion in Theorem 7 and the simultaneous rank and period assertions of Theorem 8. The module \texttt{ATG.ReversibleGate} proves the local regularity calculation over every field with two nonzero, the bit gate and metric identities. \texttt{reversible\_gate.py} checks finite instances. The full compiler and reduction remain on paper.
 
 The script \texttt{accessible.py} checks finite instances, including negative controls. The Lean module \texttt{ATG.Accessible} proves shift invariance, factor iteration, the scalar gain calculation, gate identities, divisibility at the sensor, fixed point subtraction and a translation calculation. The algorithms, reductions and dimension result are written proofs awaiting independent verification.
 
-\begin{thebibliography}{15}\small\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\begin{thebibliography}{16}\small\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{period} E. Goles, P.-E. Meunier, I. Rapaport and G. Theyssier. \href{https://arxiv.org/abs/0912.1777}{Communication Complexity and Intrinsic Universality in Cellular Automata}.
 \bibitem{abo} H. Abo, A. Seigal and B. Sturmfels. \href{https://arxiv.org/abs/1505.05729}{Eigenconfigurations of Tensors}.
 \bibitem{bennett} C. H. Bennett. \href{https://doi.org/10.1137/0218053}{Time/Space Trade-Offs for Reversible Computation}. SIAM J. Comput. (1989).
 \bibitem{gates} S. Aaronson, D. Grier and L. Schaeffer. \href{https://arxiv.org/abs/1504.05155}{The Classification of Reversible Bit Operations}.
