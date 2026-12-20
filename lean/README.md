@@ -2,6 +2,8 @@
 
 ## Observation memory, Papers V and VI
 
+[Learning](ATG/Learning.lean) checks path counts, digit lifting arithmetic and local congruences for Paper VI draft 3. See [scope](../notes/ternary-growth/memory-review.md).
+
 [Adaptive](ATG/Adaptive.lean) checks the arithmetic of translate tests, quadratic root lifting, tangent directions and matching depth formulas for Paper VI draft 2.
 
 [Memory](ATG/Memory.lean) checks normalized reconstruction, reference arithmetic, interpolation and lifting. [MemoryPapers](ATG/MemoryPapers.lean) proves one-sided bilinear proportionality at a unit pivot, a cap-three lift lemma, a finite separating table and conditional histogram arithmetic. Run `lake build ATG` here. [Review and computation details](../notes/ternary-growth/memory-review.md).

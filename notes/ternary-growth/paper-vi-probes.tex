@@ -13,7 +13,7 @@
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \begin{document}
-{\small PAPER VI / REVIEW DRAFT 2 \hfill ARITHMETIC TENSOR GEOMETRY}
+{\small PAPER VI / REVIEW DRAFT 3 \hfill ARITHMETIC TENSOR GEOMETRY}
 
 \vspace{5mm}
 {\LARGE\bfseries Sharp dyadic probes for binary biquadratic forms\par}
@@ -34,6 +34,9 @@ sharp worst-case bound of $8H-7$ for every cap $H\ge2$. A common
 subgroup adversary and a family with four arrays per profile give the
 lower bound. At cap three the minimum drops from 36 to 17. Fixed lists
 require at least $36\cdot 2^{H-3}$ calls at every cap $H\ge3$.
+We obtain the exact fixed minimum 108 at cap four. Over any prime,
+smooth zeros with independent evaluation rows give a sharp cost
+for learning coefficient directions in a known residue class.
 
 \section{Which information is being reconstructed?}
 Write $m(x,t)=(x^2,t^2,xt)^{\top}$ and
@@ -57,7 +60,9 @@ one common set of measurements.
 
 \begin{theorem}\label{main}
 For $H\ge2$ there exists a separating set of size at most $9\cdot4^{H-2}$.
-Equality for the minimum holds at $H=2,3$.
+Equality for the minimum holds at $H=2,3$. Every fixed separating
+set at cap three must meet each of the 36 primitive projective cells
+modulo four.
 \end{theorem}
 
 \subsection*{The upper bound}
@@ -160,7 +165,8 @@ sample vectors modulo eight lifting this table have entries
  \qquad u_i\in\Z .
 \]
 They are independent choices by integral interpolation. Each row of $M$
-has exactly one odd entry by reduction to $E_2^2$. Retain only rows $j$
+has exactly one odd entry since modulo two each cardinal polynomial
+is one at its own point and zero at the other two. Retain only rows $j$
 where $(Mv)_j$ is divisible by four. On every discarded row the cap-two
 cost is fixed and less than two, hence also fixes the cap-three cost.
 On a retained row the unique odd entry lies at an even sample, so
@@ -393,6 +399,192 @@ each of the 36 cells by the unimodular maps of Section 2. A fixed
 list must meet every set. The upper bound is Theorem~\ref{main}.
 \end{proof}
 
+\section{Three children out of four}
+
+\begin{theorem}
+At cap four the exact fixed minimum is $108$. More generally, for
+$H\ge4$,
+\[
+ 36\cdot2^{H-3}\le F(H)\le 27\cdot4^{H-3}.
+\]
+\end{theorem}
+\begin{proof}
+Use the projective charts of Section 1. Above each parent modulo
+$2^{H-2}$ keep any three of its four children modulo $2^{H-1}$.
+Two forms agreeing on this list agree everywhere at cap $H-1$ by
+Theorem~\ref{main} (the chosen lifts are representatives at that
+precision). In particular $Q'-Q=2R$ with $R$ integral by interpolation.
+
+Put $m=2^{H-2}$. In one parent the children are offsets $m e$ in two
+local coordinates, $e\in\F_2^2$. A child is active if $2m\mid Q$,
+equivalently $2m\mid Q'$. At inactive children the costs already agree.
+At active ones agreement is precisely $4m\mid 2R$. The active condition
+is empty if $m\nmid Q$ at the parent. Otherwise it is an affine binary
+equation in $e$, by Taylor expansion modulo $2m$.
+
+If all four are active, the four values of $2R$ have zero alternating
+sum modulo $4m$ since the mixed difference is divisible by $2m^2$.
+Three agreements force the fourth. If exactly two are active, the
+gradient of $Q$ modulo two is nonzero. The two children differ along
+its binary tangent $w$. We show that $D_wR$ is even throughout this
+parity class. Start at an active child $P$. Both $P$ and $P+2w$ are
+roots of $Q$ modulo four. Agreement at cap three, available since
+$H\ge4$, implies that $2R$ vanishes modulo eight at both points.
+Subtracting gives $4D_wR(P)=0\bmod8$. Thus the two active values
+of $2R$ agree modulo $4m$ by Taylor expansion, since the displacement
+is $m$ times a vector reducing to $w$. At least one active child
+was queried. This proves sufficiency on the whole grid and hence
+on all inputs.
+
+For necessity at cap four we isolate every pair among the four
+children of a parent. The shifted witness of the preceding section
+at $H=4$ isolates an axis-parallel pair. Indeed $v=2,6\bmod8$
+gives the same root $u=4\bmod8$ since $v^2=4$ and $u$ is divisible
+by four. Swapping slots gives the other axis. For a diagonal use
+\[
+ B=x^2yz+t^2z^2+xty^2-2xtyz,\qquad B'=B+2xtyz.
+\]
+On primitive inputs $B$ is even only at parity cells $00,10,01$
+in the indexing of Section 4, by direct substitution. In each of
+these cells two coordinates are even. Separation requires both
+to be two modulo four, since otherwise the perturbation vanishes
+modulo sixteen. In cells $10,01$ the value is two modulo four
+after odd normalization. In cell $00$ write $x=y=1$ by normalization,
+$t=2+4i,z=2+4j$. Then $B=4+4(i+j)\bmod8$ and the perturbation is
+eight modulo sixteen. Exactly the two children with $i+j$ odd
+separate. For a nonprimitive input the perturbation vanishes modulo
+sixteen unless the extracted common factors have total valuation
+one and all four residual coordinates are odd. In that case $B$
+has valuation two and the perturbation valuation three.
+
+Shears by four interchange the two lifts in either slot. Transport
+to any other parent by swaps and shears, as in Section 2. These
+maps biject children. Thus any two omitted children in one parent
+leave a witness pair indistinguishable, proving $F(4)\ge36\cdot3$.
+\end{proof}
+
+\section{When geometry gives an exact learning cost}
+
+\begin{theorem}[Equal fibres at two]
+Let the possible coefficient arrays form a translate of a finite subgroup
+over $\Z/2^H\Z$. Allow any fixed collection of linear evaluations followed
+by capped valuation. If each full answer profile is shared by exactly
+$B$ arrays out of $N$, its optimal adaptive depth is $\log_2(N/B)$.
+The same conclusion holds for a property if two arrays agree on the
+property exactly when they have the same profile.
+\end{theorem}
+\begin{proof}
+Every history leaves a translate containing whole profile classes.
+While at least two classes remain, an informative question exists.
+By Lemma~\ref{half} it at least halves the population, and an adversary
+can retain exactly half. A leaf has precisely $B$ arrays. Each class
+itself is a translate by intersection of the answer congruences, so
+the ratio is a power of two.
+\end{proof}
+
+For a known hard pattern with a normalized pivot, Lemma~\ref{fibres}
+therefore gives depth $8(H-1)-2$. At cap three it costs 14 calls
+instead of 17. The three calls saved are exactly the excess paid by
+the unrestricted strategy. One can omit the three known odd samples
+in the root algorithm below.
+
+Consider a promised family of integral polynomial readouts
+\[
+ Q_{a,b}(X)=Q_0(X)+p\sum_{i=1}^r a_i U_i(X)
+                       +p\sum_{j=1}^s b_j V_j(X)
+\]
+at prime $p$ and cap $H\ge2$. The parameters range independently
+modulo $p^{H-1}$. The property to learn is $a$. The nuisance parameters
+$b$ are unknown. A question returns one capped valuation at an allowed
+integral input. All stated costs are worst-case deterministic depths.
+
+\begin{lemma}[Cost of independent parameters]\label{cover}
+Any successful strategy needs at least $(p-1)r(H-1)$ calls.
+\end{lemma}
+\begin{proof}
+Fix $b$ and work on the additive group
+$G=(\Z/p^{H-1}\Z)^r$. Always answer with the lowest cost $d$ among
+the remaining candidates. If $d<H$, the eliminated candidates are
+exactly the remaining points in the set $Q_{a,b}(X)=0\bmod p^{d+1}$.
+On the original group this is empty or one coset by affinity. If
+$d=H$ nothing is removed. On termination only one point remains.
+The recorded cosets cover every other point and miss the survivor.
+Add its singleton as an irredundant member of the cover. The coset
+cover theorem of Lettl and Sun \cite{lettl} with multiplicity one
+requires at least $1+(p-1)\log_p |G|$ members. Removing the singleton
+gives the bound. The argument does not assume uniform posterior sets
+at odd primes.
+\end{proof}
+
+\begin{theorem}[Smooth probes]\label{smooth}
+Suppose there are $r$ allowed integral polynomial paths $X_k(T)$,
+all integer parameters allowed, with the following properties.
+\begin{enumerate}
+\item $Q_0(X_k(0))=0\bmod p$ and the derivative of $Q_0(X_k(T))$
+at zero is a unit modulo $p$.
+\item Each $V_j$ vanishes identically on these paths.
+\item The matrix $(U_i(X_k(0)))_{k,i}$ is invertible modulo $p$.
+\end{enumerate}
+Then the exact cost of the property is $(p-1)r(H-1)$.
+With no nuisance and all inputs allowed this is also the cost of
+learning the entire profile.
+\end{theorem}
+\begin{proof}
+Start each path at $T=0$ modulo $p$. Given a root $T$ modulo $p^n$,
+test $T+jp^n$ for $j=0,\ldots,p-2$ until the reading exceeds $n$.
+Taylor expansion modulo $p^{n+1}$ gives a nonconstant affine function
+of $j$ for the next digit after division by $p^n$. Exactly one choice
+lifts, so if all tests fail take $j=p-1$ without a call. Iterating gives
+$r$ roots at cap $H$. At these roots solve the linear system for $a$
+after dividing by $p$. Its matrix reduces to the same invertible
+matrix as at the starting points. Lemma~\ref{cover} proves optimality.
+A full profile supplies every answer used in this recovery.
+\end{proof}
+
+The criterion asks for directions visible on smooth zeros and for paths
+which suppress nuisance terms. Dimension alone cannot do this job.
+For example let the only probes of $Q(u,v)=au+bv$ over $\F_2$ be the
+two axes. Learning $a$ costs one question. Learning $a+b$ costs two,
+although both properties have one bit. Allowing $(1,1)$ drops the
+second cost to one.
+
+\subsection*{Eight directions at every odd prime}
+Take $Q_0=tz(ty+xz)$ and fix the coefficient of $t^2yz$ to one.
+Allow the eight other monomial coefficients to vary in their prescribed
+residue classes modulo $p$. For every odd prime use the following
+starting points and vary the indicated coordinate additively.
+\[
+\begin{array}{c|c|c}
+(x,t,y,z)&j&\text{coordinate}\\\hline
+(1,0,j,1)&0,1,2&t\\
+(j,1,1,0)&0,1&z\\
+(j,1,-j,1)&0,1,2&y
+\end{array}
+\]
+All eight derivatives are one. A variation vanishing at the first
+three points is divisible by $t$ by quadratic interpolation. At $z=0$
+the remaining factor is linear in the first slot times $y^2$, so the
+next two points force divisibility by $z$ as well. After removing $tz$
+the residual bilinear has no $ty$ term by the fixed coefficient.
+On the last three points its values come from a polynomial in $j$
+with coefficients given, up to sign, by the $xy,xz,tz$ terms.
+They vanish by interpolation. This proves full rank. The exact
+promised cost is therefore $8(p-1)(H-1)$, also a lower bound for
+unrestricted profile learning. We do not have a matching unrestricted
+odd-prime upper bound.
+
+\subsection*{Finding questions without a grid scan}
+For fixed prime and paths the smooth procedure takes linearly many
+modular evaluations in $H$ and one fixed-size solve, with polynomial bit
+complexity. The dyadic hard patterns of Section 4 admit a related shortcut.
+After the nine samples the two root branches modulo four in each even
+cell are known, since the even sample residue modulo four and the
+derivative parity suffice. Select the eight branches in the fibre proof.
+Lift each root one digit at a time along an odd partial derivative.
+One call per root per level suffices by the binary version of the path
+argument. The divided matrix of Section 4 now recovers the profile.
+Thus on these patterns the $8H-7$ budget is achieved with no grid scan.
+This does not resolve efficient selection for every singular pattern.
 \section{Reproduction and scope}
 From \texttt{companions/visual-proofs} in the accompanying repository,
 run \texttt{python memory.py} for binary elimination and
@@ -426,9 +618,18 @@ Tensor Space evaluator to verify the 17 calls and count all 65,536
 normalized arrays for the displayed mask with pivot $A$. It finds
 16,384 profiles with four representatives each.
 The adaptive decision-tree theorem is a written proof. The minimum
-fixed grid size above cap three remains open here.
+fixed grid size above cap four remains open here.
+
+Run \texttt{python learning.py} for the six child pairs and for
+recovery at primes 3, 5, 7 and 11. The module \texttt{ATG.Learning}
+checks selected congruences in the three-child and smooth proofs.
+The geometric arguments and application of the cover theorem are
+written proofs. The \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/issues/35}{Claude review}
+concerns draft 1 only. No human review is recorded.
 
 \begin{thebibliography}{9}
+\bibitem{lettl} G. Lettl and Z.-W. Sun,
+\href{https://arxiv.org/abs/math/0411144}{On covers of abelian groups by cosets}.
 \bibitem{jp} K. Johnson and D. Patterson,
 \href{https://math.colgate.edu/~integers/l21/l21.pdf}{Projective $P$-orderings and homogeneous integer-valued polynomials},
 Integers 11 (2011), A21.

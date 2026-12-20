@@ -2,6 +2,12 @@
 
 These are AI-assisted review drafts for scrutiny. A targeted literature search found the following overlaps. It cannot establish priority. Equivalent statements under other terminology, especially over finite chain rings, remain possible.
 
+## Review of draft 1 and new work
+
+[Claude’s issue 35](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/issues/35) reported no error in the first drafts and independently reproduced the cap-three count. It predates the adaptive proof. Paper V draft 2 cites [Cohen, Mesnager and Patey, Proposition 5](https://biblio.telecom-paristech.fr/cgi-bin/download.cgi?id=14369#page=5), credits the field result in the abstract, spells out degree zero and reports rounded logarithms. The chain-ring priority question remains open. Paper VI draft 3 clarifies the mandatory cells and cardinal rows, answers the cap-four question and applies the [Lettl–Sun cover theorem](https://arxiv.org/abs/math/0411144) to learning.
+
+Run `python learning.py` in [visual-proofs](../../companions/visual-proofs). [The script](../../companions/visual-proofs/learning.py) checks all six pairs in a parent and nonprimitive inputs for both base witnesses. It recovers the normalized dyadic example at caps 2, 3, 4, 16 and 100 with 9, 17, 25, 121 and 793 calls. The odd-prime tests at cap six force 80, 160, 240 and 400 calls for 3, 5, 7 and 11 on one promised family. [Learning.lean](../../lean/ATG/Learning.lean) checks counts along halving paths, digit and tangent congruences and a slope identity. The global proofs are written arguments awaiting review.
+
 ## [V · Pure tensor probes and the cost of a reference](paper-v-memory.pdf)
 
 - **Established at height one.** In the language of minimal codes, zero-set containment reverses support containment. [Bartoli, Bonini and Güneş, Proposition 1.2](https://vbn.aau.dk/ws/portalfiles/portal/737284816/Inductive_minimal_codes.pdf#page=3) record the product result over fields. Iterating it on the one-slot evaluation codes suffices.

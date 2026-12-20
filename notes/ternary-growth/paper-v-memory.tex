@@ -13,7 +13,7 @@
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \begin{document}
-{\small PAPER V / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+{\small PAPER V / REVIEW DRAFT 2 \hfill ARITHMETIC TENSOR GEOMETRY}
 
 \vspace{5mm}
 {\LARGE\bfseries Pure tensor probes and the cost of a reference\par}
@@ -23,7 +23,9 @@ No priority claim. Selected lemmas checked in Lean.}
 
 \textbf{Abstract.}
 A sensor for a multilinear form accepts one vector in each slot and reports
-whether the result vanishes modulo $p^h$. We prove that containment of the
+whether the result vanishes modulo $p^h$. The finite-field case follows
+from known minimal-code product results. Over prime-power rings we prove
+that containment of the
 zero sets forces scalar proportionality, even for nonprimitive coefficient
 arrays. We use this to compute the minimum number of states for predicting
 all future readings under homogeneous operations interspersed with additions
@@ -43,7 +45,8 @@ tests divisibility by $p^j$ using only zero tests.
 The evaluation word lists the values on all tuples. Its support is the
 complement of $Z(A)$. Over a field the support assertion below follows from
 the minimality of Kronecker products of minimal linear codes
-\cite[Prop.~1.2]{product}. Indeed the one-slot codes are minimal by the
+\cite[Prop.~5]{original}, also recorded in \cite[Prop.~1.2]{product}.
+Indeed the one-slot codes are minimal by the
 hyperplane kernel test and the evaluation matrix is their Kronecker
 product. Zero columns and repeated projective representatives do not affect
 support inclusion. Over Galois rings a general criterion tests whether
@@ -92,7 +95,8 @@ array. For two zero arrays take the unit one.
 \section{The reference ideal}
 A state is a coefficient array of a specified shape. Each step acts on the
 current array by either an integral polynomial map with all components
-homogeneous of one degree, or addition of a known array in $p^sR_h$,
+homogeneous of the same degree $d$ (including $d=0$ for a known
+constant map), or addition of a known array in $p^sR_h$,
 $0\le s\le h$. Shapes and degrees can change. Scalar contraction and
 multiplication by a known scalar are allowed. The observer may query at
 any time, including before the first step. A record must give every answer
@@ -145,6 +149,7 @@ $p^{Nh}$ arrays. For $N=4$, $p=2$, $h=3$ the intermediate prices are
 \begin{array}{c|rrrr}
 s&3&2&1&0\\\hline
 S_s&1096&1096&2176&4096\\
+\log_2 S_s\ \text{(rounded)}&10.10&10.10&11.09&12.00\\
 \text{bits}&11&11&12&12
 \end{array}
 \]
@@ -168,6 +173,8 @@ literature check is whether an existing product theorem over finite chain
 rings already subsumes Theorem~\ref{support}.
 
 \begin{thebibliography}{9}
+\bibitem{original} G. Cohen, S. Mesnager and A. Patey,
+\href{https://biblio.telecom-paristech.fr/cgi-bin/download.cgi?id=14369}{On minimal and quasi-minimal linear codes}, IMACC 2013.
 \bibitem{product} D. Bartoli, M. Bonini and B. G\"une\c{s},
 \href{https://doi.org/10.1007/s12095-021-00474-2}{An inductive construction of minimal codes},
 Cryptography and Communications.
