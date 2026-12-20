@@ -1,5 +1,11 @@
 # Generation, evolution and observation
 
+## Paper XIII · Transcendental lattice growth with a fixed kernel in a changing tensor
+
+[Review draft](paper-xiii-changing.pdf) · [Source](paper-xiii-changing.tex) · [Lean lemmas](../../lean/ATG/ChangingTensor.lean) · [Offline demonstration](changing.html)
+
+Run `python -B changing.py` for direct integer checks of the product and minors, followed by finite valuation sums. The demonstration covers the controlled examples in Sections 5–7.
+
 ## Paper XII · Comparing tensor powers under embeddings that preserve iteration
 
 [Review draft](paper-xii-embeddings.pdf) · [Source](paper-xii-embeddings.tex) · [Lean lemmas](../../lean/ATG/FeedbackSpectrum.lean)

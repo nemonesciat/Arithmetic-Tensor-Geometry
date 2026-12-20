@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Changing interactions · Paper XIII</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:4vw;max-width:1160px;background:#f7f6f0;color:#122c40;font:16px/1.5 system-ui}
+header{border-bottom:1px solid #a9b9bb;padding-bottom:12px}small{letter-spacing:.13em;font-weight:600;color:#156964}
+h1,h2{font:normal 2.6rem/1.08 Georgia;margin:14px 0}h2{font-size:1.65rem}p{max-width:78ch}main{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:22px 0}section{background:white;border:1px solid #d4dedc;padding:20px;border-radius:9px;min-width:0}canvas{display:block;width:100%;background:#f5f8f9;margin:14px 0}label{display:block;margin-top:9px}input{display:block;width:100%;accent-color:#08766f}output{font-variant-numeric:tabular-nums;float:right;font-weight:bold}button{background:white;color:#155b60;border:1px solid #8aa;cursor:pointer;padding:6px 10px;border-radius:5px;margin:6px 4px 0 0}button:hover{background:#e9f6f2}strong{color:#096963}.note{font-size:.9rem}#points{background:#0e263d}@media(max-width:760px){main{grid-template-columns:1fr}h1{font-size:2rem}}
+</style>
+<header><small>ARITHMETIC TENSOR GEOMETRY &nbsp; / &nbsp; XIII</small>
+<h1>What survives an update?</h1>
+<p>Two controlled extensions of a changing product. Trace the radius on the left. On the right, hold the present angle fixed and reconstruct the space of possible pasts.</p></header>
+<main><section><small>01 &nbsp; / &nbsp; SATURATION</small><h2>Where two circles meet</h2>
+<label>Gain μ <output id="g"></output><input id="gain" type="range" min="1.4" max="3.5" step=".01" value="2.5"></label>
+<label>Initial radius <output id="r"></output><input id="radius" type="range" min=".05" max="2.1" step=".01" value="1.1"></label>
+<button id="low">Below threshold</button><button id="fold">At the fold</button><button id="high">Two circles</button>
+<canvas id="plot" width="920" height="740" aria-label="Radial graph and steps, with diagonal and fixed points"></canvas>
+<strong id="result"></strong>
+<p class="note">The teal curve gives the next radius μr³/(1+r⁴). The orange path takes 16 steps between this curve and the diagonal. Each positive intersection represents a circle. On that circle, the angle triples at every step.</p></section>
+<section><small>02 &nbsp; / &nbsp; MEMORY</small><h2>One present, many pasts</h2>
+<label>Present angle in turns <output id="ang"></output><input id="angle" type="range" min="0" max="1" step=".001" value=".125"></label>
+<label>Depth of past <output id="n"></output><input id="depth" type="range" min="1" max="9" value="6"></label>
+<button id="less">Forget one step</button><button id="more">Add one step</button>
+<canvas id="points" width="920" height="740" aria-label="Complex memory values colored by most recent inverse branch"></canvas>
+<strong id="count"></strong>
+<p class="note">At fixed gain 2.5 and radius √2, each angle has three predecessors. Color records the first choice. Points are partial memory sums in the complex plane. Rings bound the possible tails. Distinct pasts eventually become indistinguishable at screen resolution.</p></section></main>
+<p class="note">Paper XIII, sections 5–7. These examples add a gain and then a memory channel. The unmodified rule is homogeneous and cannot have a nonzero compact invariant set attracting a full neighborhood uniformly.</p>
+<script>
+const el=id=>document.getElementById(id), colors=['#76dfc9','#ffb775','#b8a6ff'];
+function radial(){
+ const m=+el('gain').value,r=+el('radius').value,f=x=>m*x**3/(1+x**4);
+ el('g').textContent=m.toFixed(2);el('r').textContent=r.toFixed(2);
+ const ctx=el('plot').getContext('2d'),X=x=>142+285*x,Y=y=>660-285*y;
+ ctx.clearRect(0,0,920,740);ctx.font='24px system-ui';ctx.fillStyle='#354d60';
+ function line(a,b,c,d,color,width=2){ctx.beginPath();ctx.moveTo(X(a),Y(b));ctx.lineTo(X(c),Y(d));ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke()}
+ for(let i=0;i<=2;i+=.5){line(i,0,i,2.2,'#dee6e8');line(0,i,2.2,i,'#dee6e8');ctx.fillText(i,X(i)-10,697);ctx.fillText(i,83,Y(i)+8)}
+ ctx.fillText('next r',40,28);ctx.fillText('r',805,670);line(0,0,2.2,2.2,'#687a8d',3);
+ for(let i=0;i<440;i++)line(i/200,f(i/200),(i+1)/200,f((i+1)/200),'#00716f',5);
+ let x=r,y=0;for(let j=0;j<16;j++){let z=f(x);line(x,y,x,z,'#cd591f',3);line(x,z,z,z,'#cd591f',3);x=z;y=z}
+ let roots=m<2?[]:m===2?[1]:[-1,1].map(s=>Math.sqrt((m+s*Math.sqrt(m*m-4))/2));
+ for(let a of roots){ctx.beginPath();ctx.arc(X(a),Y(a),8,0,Math.PI*2);ctx.fillStyle='#152740';ctx.fill()}
+ el('result').textContent=(roots.length?'Fixed radii above zero · '+roots.map(a=>a.toFixed(4)).join(' and '):'Every radius tends to zero')+' · r₁₆ = '+x.toFixed(4)
+}
+function memory(){
+ const t=+el('angle').value,n=+el('depth').value,c=el('points').getContext('2d');
+ el('ang').textContent=t.toFixed(3);el('n').textContent=n;c.clearRect(0,0,920,740);
+ c.fillStyle='#345069';c.fillRect(0,370,920,1);c.fillRect(460,0,1,740);
+ function visit(a,x,y,i,k){
+ if(i===n){c.beginPath();c.arc(460+255*x,370-255*y,Math.max(1.4,7-i),0,2*Math.PI);c.fillStyle=colors[k];c.fill();
+ if(i<=4){c.beginPath();c.arc(460+255*x,370-255*y,340/4**i,0,2*Math.PI);c.strokeStyle=colors[k];c.stroke()}return}
+ for(let j=0;j<3;j++){let b=(a+j)/3;visit(b,x+Math.cos(2*Math.PI*b)/4**i,y+Math.sin(2*Math.PI*b)/4**i,i+1,i?k:j)}
+ }
+ visit(t,0,0,0,0);el('count').textContent=3**n+' histories · tail radius ≤ (4/3) × 4⁻'+['','¹','²','³','⁴','⁵','⁶','⁷','⁸','⁹'][n]
+}
+for(let id of ['gain','radius'])el(id).oninput=radial;
+for(let id of ['angle','depth'])el(id).oninput=memory;
+for(let [id,m] of [['low',1.8],['fold',2],['high',2.5]])el(id).onclick=()=>{el('gain').value=m;radial()};
+for(let [id,s] of [['less',-1],['more',1]])el(id).onclick=()=>{el('depth').value=+el('depth').value+s;memory()};
+radial();memory();
+</script></html>

@@ -1,0 +1,180 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{myheadings}
+\emergencystretch=2em
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\begin{document}
+\markright{\small ARITHMETIC TENSOR GEOMETRY\quad / \quad XIII\qquad Changing interactions}
+{\small PAPER XIII / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+
+\vspace{4mm}
+{\LARGE\bfseries Transcendental lattice growth with a fixed kernel\\in a changing tensor\par}
+\medskip
+{\small AI-assisted research draft prepared with OpenAI Codex. Independent verification and priority review pending. Selected identities checked in Lean.}
+
+\textbf{Abstract.} Let a symmetric bilinear interaction and a vector both be updated by left multiplication by that vector in the current product. For one integral product in dimension three the first rank loss can occur at any prescribed positive step by changing the integral vector alone. For the vector $(2,1,0)$ the combined linear kernel is constant over the rationals, while the normalized valuation of the maximal determinantal divisor is transcendental at every prime at least five. We derive a series and apply Roth's theorem. We also distinguish this autonomous rule from two controlled variants exhibiting a fold of invariant circles and an attracting inverse limit of angle tripling.
+
+\section{A shared update}
+For a finite-dimensional vector space $V$ and a symmetric bilinear map $T_n$ to $V$, use the convention of Paper XII \cite{twelve}:
+\[
+ L_n=T_n(x_n,-),\qquad x_{n+1}=L_n x_n,\qquad T_{n+1}=L_n\circ T_n .
+\]
+Only the output of the interaction is updated. This rule is equivariant under simultaneous changes of basis for state, inputs and output. The combined map
+\[
+ M_n:k\oplus\mathrm{Sym}^2 V\longrightarrow V,\qquad
+ (s,q)\longmapsto s x_n+T_n(q)
+\]
+satisfies $M_{n+1}=L_n M_n$. Hence the kernels increase, with at most $\dim V$ strict increases. This bound does not locate the first change.
+
+Work over $\Z$ with the ordinary symmetric square, using one column per unordered pair, with no factor of two. For a full row rank integer matrix $M$ write $\Delta(M)$ for the positive gcd of its maximal minors. This is the index of its column lattice by Smith normal form. It is unchanged under unimodular coordinate changes. Left multiplication by a square matrix $L$ multiplies every maximal minor by $\det L$. Thus a kernel can be stationary over $\Q$ while the index grows.
+
+\newpage
+\section{One tensor, two experiments}
+Use the following initial product throughout Sections 2--4:
+\[
+ B(u,v)=(u_1v_1,\ u_1v_1+u_1v_2+u_2v_1,\ u_2v_3+u_3v_2).
+\]
+The three outputs $B(e_1,e_1), B(e_1,e_2), B(e_2,e_3)$ form an integral basis.
+
+\begin{theorem}
+For $T_0=B$ the following hold.
+\begin{enumerate}
+\item For each $N\ge0$, the start $(3^N+1,1-3^N,0)$ has rank three through time $N$ and rank two from time $N+1$ onwards.
+\item For the single start $(2,1,0)$ all $M_n$ have the same rational kernel and rank three. For every prime $p\ge5$ put $r=\mathrm{ord}_p(3)$ and $a=v_p(3^r-1)$. Then
+\[
+ \boxed{\lim_{n\to\infty}2^{-n}v_p(\Delta(M_n))
+ =\frac{a}{2^r-1}+\sum_{j\ge1}\frac{1}{2^{r p^j}-1}.}
+\]
+Each of these real limits is transcendental.
+\end{enumerate}
+\end{theorem}
+
+\textbf{Reduction.} First use $x_0=(1,b,0)$. Define $P(s,d)(u,v,w)=(u,su+v,dw)$. At every step
+\[
+ x_n=P_n x_0,\qquad T_n=P_n B,\qquad P_n=P(s_n,d_n).
+\]
+Indeed $P_0=I$ and direct multiplication of $P_n B(P_n x_0,P_n -)$ gives
+\[
+ s_{n+1}=3s_n+1+b,\qquad d_{n+1}=(s_n+b)d_n^2 .
+\]
+Writing $y_n=s_n+b$ gives
+\[
+ y_{n+1}=3y_n+1-b,\qquad y_n=\frac{(1+b)3^n+b-1}{2}.
+\]
+Thus an affine recurrence controls the successive squaring of a determinant.
+
+\newpage
+\section{Delayed loss and local growth}
+Rescaling just the initial vector by $c\ne0$ rescales $(x_n,T_n)$ by $(\alpha_n,\beta_n)$ where
+\[
+ (\alpha_0,\beta_0)=(c,1),\qquad
+ (\alpha_{n+1},\beta_{n+1})=(\alpha_n^2\beta_n,\alpha_n\beta_n^2).
+\]
+In particular $\alpha_n/\beta_n=c$ and the rescaled combined map equals $\beta_n P_n$ times its own initial combined map. Ranks are preserved by this comparison. Whenever $c$ is a $p$-adic unit so are both factors.
+
+Take $b=(1-3^N)/(1+3^N)$ and $c=1+3^N$. The formula reduces to
+\[
+ y_n=(3^n-3^N)/(1+3^N).
+\]
+Precisely $y_N$ vanishes, so $d_n$ first vanishes at $N+1$ and stays zero. The first two rows of $P_n$ are always independent. This proves the first assertion. The input bit length grows with the delay.
+
+Now take $b=1/2$ and $c=2$. Then $y_n=(3^{n+1}-1)/4$ never vanishes. All $\beta_n P_n$ are invertible over $\Q$, giving exactly the same kernel at every time. Since the initial minors include a unit and the determinant of $\beta_n P_n$ is $\beta_n^3d_n$, for $p\ge5$ we get
+\[
+ D_n=v_p(\Delta(M_n))=v_p(d_n),\quad
+ D_{n+1}=2D_n+v_p(3^{n+1}-1),\quad D_0=0.
+\]
+Iterating gives $2^{-n}D_n=\sum_{m=1}^n 2^{-m}v_p(3^m-1)$. The scale two comes from the recurrence for the last coordinate, even though the joint state update has total degree three.
+
+The valuation vanishes unless $r\mid m$. For $m=rh$ it equals $a+v_p(h)$. Indeed raising a unit congruent to one modulo $p$ to a prime-to-$p$ exponent preserves the valuation of its difference from one by the geometric sum. Raising it to $p$ increases that valuation by one by the binomial expansion for odd $p$. Sum the contributions $a$ over multiples of $r$ and one over each set of multiples of $rp^j$, $j\ge1$. Nonnegativity permits regrouping, and the geometric sums give the convergent series claimed.
+
+\newpage
+\section{Transcendence and scale}
+Truncate after index $J\ge1$ and set $Q_J=2^{rp^J}-1$. All earlier denominators divide this one, so the partial sum is $A_J/Q_J$ with integer numerator. For the limit $\xi$,
+\[
+ 0<\xi-A_J/Q_J<4\,2^{-rp^{J+1}}<4Q_J^{-p}.
+\]
+Indeed each reciprocal is at most twice the corresponding negative power of two and the exponents at least double. If $\xi$ were rational of denominator $b$, the positive error would be at least $1/(bQ_J)$. Thus $\xi$ is irrational. The reduced fractions are distinct and have unbounded denominators $q_J\le Q_J$. Eventually the errors are below $q_J^{-3}$. Roth's theorem \cite{roth} excludes an algebraic irrational. This proves the theorem.
+
+At five the series starts
+\[
+ \frac1{15}+\frac1{2^{20}-1}+\frac1{2^{100}-1}+\cdots.
+\]
+At seven it starts with $1/63$ and the next term is $1/(2^{42}-1)$. These small corrections have a visible geometric origin. Over $\Z_p$ the two leading coordinates form a unimodular block and the last direction contracts by the factor $d_n$ up to a unit. The local quotient of the ambient lattice by the image is cyclic of order $p^{D_n}$. Its order is eventually unbounded even though the rational state of the kernel never changes.
+
+\textbf{What the observation costs.} The normalized scalar factors are units at all primes under consideration. In particular the least entry valuation of the combined matrix remains zero there. A measurement of common content alone misses the entire effect. Over the reals the normalized $y_n$ grows like $3^n$ and $|d_n|$ diverges since $d_1=1/2$, $d_2=1/2$ and $d_3=13/8$, with subsequent factors greater than one. The same last direction contracts locally at every prime under consideration.
+
+\textbf{Why an ordinary attractor is obstructed.} Over the reals let $G$ act on the entire pair by the original rule. Then $G(\lambda X)=\lambda^3G(X)$. No compact set $K$ with $G(K)=K$ and a nonzero point can attract a neighborhood uniformly. Indeed, fix $y\ne0$ in $K$ and a constant $\lambda>1$ sufficiently close to one that $\lambda K$ lies inside the neighborhood. For every $n$ choose $X_n\in K$ with $G^{\circ n}(X_n)=y$. Then $G^{\circ n}(\lambda X_n)=\lambda^{3^n}y$ escapes every bounded set as $n$ grows. This even rules out attraction uniform on compact subsets of the neighborhood. It leaves open attraction after removing scale.
+
+This result concerns individual local valuations of a changing matrix. It gives neither algebraic independence across primes nor a finite global height at this normalization. The rule differs from the fixed polynomial iteration and coefficient minima in Paper XI. The series and Roth argument use classical tools. The proposed contribution is their realization by this particular shared update.
+
+\newpage
+\section{Three other regimes}
+Which conclusions depend on the precise update? The following examples separate an unregulated interaction, a scalar gain and a memory channel. The last two are deliberately constructed variants. Coevolution of couplings and states is a broad existing subject \cite{adaptive}.
+
+\textbf{An invariant family of the original rule.} Use the complex plane as a two-dimensional real space and $T_a(u,v)=a uv$. Direct substitution gives
+\[
+ x'=a x^2,\quad a'=a^2x,\quad (ax)'=(ax)^3,\quad a'/x'=a/x
+\]
+for nonzero data. If either entry vanishes both vanish after one step. Otherwise both moduli shrink to zero for $|ax|<1$ and diverge for $|ax|>1$. On $a=x=z$ the map is $z\mapsto z^3$. The unit circle carries angle tripling. Periodic points are dense since the roots of unity of orders dividing $3^n-1$ become dense. Every open arc eventually covers the whole circle. This chaotic invariant circle repels radially, so calling it an attractor would be incorrect.
+
+\textbf{Saturating feedback.} Multiply the shared update on this diagonal by $\mu/(1+|z|^4)$, $\mu>0$. The real two-dimensional system remains autonomous. For nonzero $z$ its radius and angle in turns obey
+\[
+ r'=f_\mu(r)=\frac{\mu r^3}{1+r^4},\qquad \theta'=3\theta\pmod1 .
+\]
+Zero attracts locally for every gain. For $\mu<2$, $f_\mu(r)/r\le\mu/2$ so all radii approach zero. At $\mu=2$ there is a double positive fixed radius one. Above two the two invariant circles satisfy
+\[
+ r_\pm^2=(\mu\pm\sqrt{\mu^2-4})/2,\qquad
+ f_\mu'(r_\pm)=\frac{3-r_\pm^4}{1+r_\pm^4}.
+\]
+The lower one repels and the upper one attracts radially. At the collision $f_\mu(r)-r=r((\mu-2)r^2-(r^2-1)^2)/(1+r^4)$, showing the nondegenerate fold. Thus a locally attracting circle supporting chaotic angle dynamics coexists with a locally attracting origin. These statements concern the diagonal family. They assert no stability to arbitrary bilinear perturbations.
+
+\newpage
+\section{An attracting set which retains histories}
+A circle forgets which of three angles preceded a point. Add a contracting tensor coefficient that records the past. On $V=\mathbb C^2$ over the reals take
+\[
+ x=(z,0),\qquad T_{z,w}((u,v),(s,t))=(zus,wvt).
+\]
+At gain $5/2$ define the next pair by the same parametrization with
+\[
+ z'=\frac{(5/2)z^3}{1+|z|^4},\qquad
+ w'=\frac14 w+\frac{z}{\sqrt2}.
+\]
+Here $z'$ is the first output on the state with the gain applied. The second coefficient responds to the first and is readable by probing the second input direction. It does not influence the first channel. This is an explicit extension, not a claim that the original update generates the memory term.
+
+\begin{theorem}
+Within this parametrized family there is a compact attracting set conjugate to the shift on the inverse limit of circle tripling. Each present angle on the attractor has a Cantor set of memory values.
+\end{theorem}
+\begin{proof}
+The attracting radius is $\sqrt2$ with derivative $-1/5$. Choose a small closed interval about it mapped strictly inside itself with radial derivative of modulus below one and $r/\sqrt2<9/8$. Its annulus times $|w|\le3/2$ maps strictly inside itself. The intersection of its nested forward images attracts this neighborhood by compactness. Every point of the intersection admits a full past in it by compactness, and all radii of such a past equal $\sqrt2$ by uniform contraction.
+
+Write $u_j=z_j/\sqrt2$ along this past. Then $u_{j+1}=u_j^3$ and
+\[
+ w_0=\sum_{j\ge1}4^{1-j}u_{-j}.
+\]
+Conversely every past on the circle defines a bounded orbit this way. For a given $u_0$ the three possible first terms are separated by $\sqrt3$ and the remaining tails have modulus at most $1/3$. Thus the first term is recoverable. Subtract and multiply by four to recover each subsequent term. Uniform convergence gives a continuous bijection from the compact inverse limit to the attractor, hence a homeomorphism intertwining time. For fixed present angle the independent choices of successive roots give the product of countably many three-point sets, a Cantor set.
+\end{proof}
+
+\newpage
+\section{Distinguishing the mechanisms}
+The inverse limit is a classical solenoid construction. For comparison Kruglov, Kuznetsov and Pikovsky \cite{solenoid} study a different system producing expanding angular dynamics. Here the construction is explicit and its symbolic expansion is exact. A finite segment of any admissible history is approximated by periodic histories by choosing a nearby periodic angle at its earliest time. Basic open sets constrain only finitely many consecutive angles. Their earliest-angle arcs eventually cover the circle, proving topological mixing of the shift. Thus the attracting set has both chaotic dynamics and fractal transverse structure. No numerical trajectory is required for this assertion.
+
+The distinction between storage and feedback matters. On the attracting set one exact value of the memory together with the present angle determines the past. The first $k$ terms leave uncertainty at most $(4/3)4^{-k}$ in the coefficient. Two histories first differing at step $j$ have distance at least $(\sqrt3-2/3)4^{1-j}$ at the same present angle. Finite observation precision therefore places a logarithmic bound on recoverable depth in the worst case.
+
+\textbf{Open directions.} Does the unmodified shared update support an attracting solenoid after quotienting its overall scale? Section 4 explains why the scale matters. Can a memory direction that influences the next state retain the same explicit decoding bounds? Can a two-dimensional integral product have a transcendental maximal-minor rate under this update? The dimension-three proof uses an affine recurrence and a separate direction to accumulate divisibility.
+
+\textbf{Verification boundary.} The Lean module \texttt{ATG.ChangingTensor} checks the triangular update, affine formula identities, exact first zero and delay, a normalization identity and the radial factorization. The companion \texttt{changing.py} independently iterates the integer product and state for short depths, checks the predicted local index and tests longer finite valuation sums. The asymptotic, topological and transcendence arguments are written proofs.
+
+\begin{thebibliography}{9}\small
+\bibitem{twelve} Arithmetic Tensor Geometry, \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xii-embeddings.pdf}{Paper XII, Comparing tensor powers under embeddings that preserve iteration}, draft 2, Section 12.
+\bibitem{roth} K. F. Roth, \href{https://doi.org/10.1112/S0025579300000644}{Rational approximations to algebraic numbers}, Mathematika 2 (1955), 1--20.
+\bibitem{adaptive} R. Berner, T. Gross, C. Kuehn, J. Kurths and S. Yanchuk, \href{https://arxiv.org/abs/2304.05652}{Adaptive Dynamical Networks}.
+\bibitem{solenoid} V. P. Kruglov, S. P. Kuznetsov and A. Pikovsky, \href{https://arxiv.org/abs/1401.0454}{Attractor of Smale-Williams type in autonomous distributed system}.
+\end{thebibliography}
+\end{document}
