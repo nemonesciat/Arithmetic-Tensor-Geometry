@@ -28,7 +28,8 @@
 | XX · The geometry of observation | When can two fixed rotations generate isotropic views? | [PDF](../visibility/paper-xx-observation.pdf) · [Source](../visibility/paper-xx-observation.tex) · [Checks](../visibility/observation.py) |
 | XXI · Which invariants can we compute? | Can we decide whether a single measurement is dispensable? | [PDF](../visibility/paper-xxi-accessible.pdf) · [Source](../visibility/paper-xxi-accessible.tex) · [Checks](../visibility/accessible.py) |
 | XXII · The geometry beyond an orbit | Which properties escape every internal experiment, and how late can a perturbation reveal them? | [PDF](../visibility/paper-xxii-beyond.pdf) · [Source](../visibility/paper-xxii-beyond.tex) · [Checks](../visibility/transverse.py) · [Recording ring](../visibility/internal_record.py) |
-| XXIII · Can internal observers tell two worlds apart? | Which distinctions require a common arithmetic reference, and what do they cost? | [PDF](../visibility/paper-xxiii-local.pdf) · [Source](../visibility/paper-xxiii-local.tex) · [Checks](../visibility/local_worlds.py) · [Joint masks](../visibility/joint_selection.py) |
+| XXIII · Can internal observers tell two worlds apart? | Which distinctions require a common arithmetic reference, and what do they cost? | [PDF](../visibility/paper-xxiii-local.pdf) · [Source](../visibility/paper-xxiii-local.tex) · [Checks](../visibility/local_worlds.py) · [Joint masks](../visibility/joint_selection.py) · [Depth checks](../visibility/diagram_cost.py) |
+| XXIV · The cost of making a diagram commute | How much common memory can two readers independently maintain? | [PDF](../visibility/paper-xxiv-commuting.pdf) · [Source](../visibility/paper-xxiv-commuting.tex) · [Checks](../visibility/diagram_cost.py) |
 
 [Reproduction and Lean scope for Papers VIII and IX](../group-tensors/)
 

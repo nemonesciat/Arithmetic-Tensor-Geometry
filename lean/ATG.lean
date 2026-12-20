@@ -1,3 +1,4 @@
+import ATG.DiagramCost
 import ATG.JointSelection
 import ATG.LocalWorlds
 import ATG.InternalRecord

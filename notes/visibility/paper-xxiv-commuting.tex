@@ -1,0 +1,209 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{myheadings}
+\emergencystretch=2em
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\R}{\mathbb R}
+\begin{document}
+\markright{\small ARITHMETIC TENSOR GEOMETRY\quad / \quad XXIV\qquad Shared memory}
+{\small PAPER XXIV / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+
+\vspace{4mm}
+{\LARGE\bfseries The cost of making a diagram commute\par}
+\medskip
+{\large When can different observers maintain the same record?\par}
+\smallskip
+{\small AI-assisted research draft prepared with OpenAI Codex. Proofs and priority await independent review.}
+
+\textbf{Abstract.} Two sensors see the same finite dynamics. A common label, initialized from the state, must be maintainable from either sensor together with the current label. A single bit can suffice for either reader to predict its entire future and still fail this requirement by an unbounded factor. For a clock of length $3n$ we obtain the exact minimum alphabet size, twice the least prime factor of $n$. Permitting one erroneous update on the cycle brings the cost back to one bit. With independent ticks on parallel clocks the optimum is determined by an independent subgroup in a graph power. For prime alphabets this embeds linear Shannon capacity of Cayley graphs. In the pentagon case two clocks require 20 labels instead of 100. We realize the clock on the coordinate orbit of a regular, fully symmetric integer quadratic tensor.
+
+\section{A square that must work again tomorrow}
+Suppose that $h_i:X\to Y_i$ is one of several descriptions of a state and $T$ is an operation. For a common memory $m:X\to M$ let $r_i=(h_i,m)$. We require, for each observer, a map $U_i$ satisfying
+\[
+ \begin{array}{ccc}
+ X&\xrightarrow{\ T\ }&X\\
+ {\scriptstyle r_i}\downarrow&&\downarrow{\scriptstyle r_i}\\
+ Y_i\times M&\xrightarrow{\ U_i\ }&Y_i\times M.
+ \end{array}
+ \qquad U_i r_i=r_i T.
+\]
+The experimenter may initialize $m$ using $x$. Subsequently each reader must compute its own next observation and the same next label using only its current pair. No additional private history, external clock or fresh inspection of $x$ is supplied. The action is known. The diagrams are required only on reachable records, starting from every allowed $x$.
+
+This prices an extra register, not a model description, the complexity of initialization or the communication cost of sending a continuously refreshed message. If each reader can use a different register, or discard the label after predicting its own trajectory, the price may change dramatically.
+
+\newpage
+\section{Four costs for a translation}
+Let $X$ be finite and nonempty. Allow a family $T_a$ of deterministic operations, with words $w$ acting by successive application. The empty word acts as the identity.
+
+\textbf{Error without repair.} For one scalar description and one operation, the smallest worst-case error of an unrestricted real-valued prediction is half the largest range of $h(Tx)$ within one fiber of $h$ \cite{xxiii}. Each fiber forces the half-range and its midpoint attains it. This approximation can leave a different error after further operations.
+
+\textbf{Extra information for one use.} For exact one-step predictions for all readers, join states $x,y$ if for some reader $i$ they agree now and disagree after some $T_a$. An auxiliary message is adequate exactly when it colors this graph properly. Necessity follows at each edge. Sufficiency follows by defining predictions separately on equal sensor and label pairs. This is the zero-error side-information argument \cite{wit,ravi}.
+
+\textbf{Extra information for all predictions.} Replace the one-step test by disagreement after any word. Call the resulting graph $G_{\rm pred}$. Its chromatic number is the minimum size of one initial message from which each reader can answer its own queries about any future word. This is a lookup requirement. It does not require the message to be regenerated.
+
+\begin{theorem}
+The common update cost $D$ is the least number of cells of a partition $\pi$ of $X$ such that for each $i$ the relation
+\[
+                 \ker h_i\ \cap\ \pi
+\]
+is preserved by every generator. Here a partition also denotes its equivalence relation. In particular $D\ge\chi(G_{\rm pred})$. For one reader equality always holds.
+\end{theorem}
+\begin{proof}
+Label the cells by $m$. Equal records must have equal successors. Conversely this condition defines each $U_{i,a}$ on the image. Iteration proves the lower bound. For one reader, identify states agreeing after every word. This equivalence is preserved under every operation by prefixing the word. Within each present observation fiber give its distinct future classes distinct labels, reusing names across fibers. This achieves the maximum number of future classes in a fiber, also the chromatic number since each fiber is a complete multipartite graph and different fibers are disconnected.
+\end{proof}
+
+The criterion is an application of classical substitution properties and automaton minimization \cite{hart,auto}. For several readers the same label partition must work in every intersection. This simultaneous requirement drives the examples below.
+
+\newpage
+\section{Two cameras on one clock}
+Write the $3n$ states of a cycle as $3t+i$, with $t\in\Z/n\Z$, $i=0,1,2$, $n\ge2$. A tick adds one. The coarse camera reports whether $i=2$. The fine camera reports the full state except that it gives the same name to states 2 and 5. It refines the coarse camera. All phases are visited, with the $t$ coordinate incremented on passing from phase two to zero.
+
+\begin{center}
+\begin{tabular}{c|ccccccccc}
+State & 0&1&2&3&4&5&6&7&8\\ \hline
+Coarse &0&0&1&0&0&1&0&0&1\\
+Fine &0&1&2&3&4&2&6&7&8\\
+Prediction bit &0&1&1&0&1&0&0&1&0\\
+Maintained label &0&3&0&1&4&1&2&5&2
+\end{tabular}
+
+\small Figure 1. The nine-state clock. The prediction bit distinguishes phases zero and one and also the fine camera's collision. States 1 and 4 have equal coarse records with that bit, yet they would have to write different bits on the next tick.
+\end{center}
+
+\begin{theorem}
+One common bit suffices and is necessary for all future predictions. Each reader alone can maintain a bit. For a shared maintained record the exact alphabet size is
+\[
+              D(n)=2\min\{d>1:d\mid n\}.
+\]
+\end{theorem}
+\begin{proof}
+Use one for phase one and for state 2, zero otherwise. This gives the coarse reader the phase and the fine reader the state. A collision of their present observations with distinct futures requires at least two labels. Each can maintain a private bit by Theorem 1.
+
+Now let $m$ satisfy both squares. Equality of coarse records persists under forward shifts, hence under all cyclic translations, since an inverse tick is a positive power. States of different phase cannot have equal coarse records: their output sequences differ. For each phase the relation of equal labels on $t$ is therefore the same translation-invariant equivalence, with equivalence classes the cosets of a subgroup $K\le\Z/n\Z$. Indeed translating equivalent pairs to zero shows that the zero class determines the relation and is closed under differences.
+
+Since the fine reader must separate 2 and 5, $1\notin K$. The index of $K$ is at least the least divisor $d>1$ of $n$. Phases zero and one need disjoint sets of labels because their present coarse symbols agree and their next symbols differ. This forces $2d$ labels. Conversely use $(\mathbf 1_{i=1},t\bmod d)$. The coarse record determines the phase and the residue, and the fine record with this label determines the original state. Both update exactly.
+\end{proof}
+
+\newpage
+\section{Error, arithmetic and a quadratic realization}
+\begin{theorem}
+For alphabet sizes $2\le M<D(n)$ the minimum, over common labels and deterministic update maps, of the maximum single-step error probability over the two readers is $1/(3n)$ under uniform input states. This scores the output pair against the true next record, starting each trial with the correct current label.
+\end{theorem}
+\begin{proof}
+At least one reader must err somewhere by Theorem 2. Use the prediction bit above. The fine reader is exact. The coarse reader recovers the phase and predicts the next bit by the usual phase rule, writing one only on entry to phase one. This misses just the entry to state 2, where the correct bit is also one. Extra alphabet symbols need not be used.
+\end{proof}
+
+For a prime $n$ the exact alphabet is $2n$, while the error of this two-label rule tends to zero. For an even $n$ the exact alphabet is four regardless of length. Thus closeness on sampled one-step transitions gives no uniform upper bound on exact memory. These statements charge label values. In fixed-width binary storage use $\lceil\log_2 D(n)\rceil$ bits. They do not describe error accumulation in a free-running rollout.
+
+\subsection*{A regular symmetric integer tensor}
+Let $l=3n$, use cyclic indices, and put
+\[
+              F_j(z)=z_{j-1}^2+2z_j z_{j+1}.
+\]
+This is the gradient of $\sum_j z_j^2 z_{j+1}$. Polarizing gives a fully symmetric integral tensor. Modulo two, all outputs are coordinate squares in a permuted order. Thus the resultant is nonzero modulo two, giving regularity in characteristic zero. Moreover $F(e_j)=e_{j+1}$. Any integer-valued camera on this coordinate orbit is a linear functional there, with its list of readings as coefficients.
+
+Theorems 2 and 3 therefore apply to linear observations on an orbit of a fixed local interaction, with ring length varying. The observer can start at any of the coordinate states. We impose no diagram on arbitrary superpositions. Extending the observation requirement to the entire ambient vector space would be a different problem. Compare the register-equipped variant in Paper XXII \cite{xxii}.
+
+\subsection*{What must be calibrated?}
+The fine camera's ambiguous pair fixes a difference, not an absolute origin. Translating the ambiguous pair within its phase does not change the subgroup criterion. If the pair is not known when the rule is built, a common rule required to cover every nonzero difference within that phase must use $K=0$. The coarse reader then needs $2n$ labels even for highly composite $n$. The fine decoder may know which camera it is decoding. This separates a universal register from a known individual calibration.
+
+\newpage
+\section{Sharing a register across independent clocks}
+Take $r$ copies. Each action ticks one specified coordinate. Each of the two readers sees its entire tuple of readings. The label is shared between readers and can couple all coordinates. Synchronous ticks alone would give a different action group.
+
+\begin{theorem}
+Write $H=(\Z/n\Z)^r$, $B=\{0,1,-1\}^r$ in $H$. The cost of a common message for all predictions is $2^r$. The maintained cost is
+\[
+ D_r=\frac{2^r n^r}{\max\{|K|:K\le H,\ K\cap B=\{0\}\}}.
+\]
+\end{theorem}
+\begin{proof}
+Product prediction bits suffice. The coarse reader with all readings zero must distinguish all $2^r$ phase choices since each coordinate can be tested.
+
+Equality of coarse augmented records is invariant under the full translation group $(\Z/3n\Z)^r$. The independent ticks generate it. Its classes are cosets of a subgroup of periods of the coarse tuple, hence of the form $3K$ with $K\le H$. The fine trajectory separates every two distinct states: tick a differing coordinate until one of the two states there has a singleton reading. Every nonzero vector of $B$ occurs as a difference of $t$ coordinates at identical fine readings by using the ambiguous pair in either order and equal entries elsewhere. Such a difference in $K$ would give equal labels and hence equal fine records with different futures. Thus $K$ satisfies the avoidance condition.
+
+The all-zero coarse fiber contains $2^r n^r$ states, in classes of size $|K|$, each needing a distinct label there. Conversely store
+\[
+             ((\mathbf 1_{i_j=1})_{j=1}^r,\ t+K).
+\]
+The coarse record determines the phases and the coset, so carries can be added to the coset. The fine record refines it and determines the whole state by avoidance. This attains the lower bound.
+\end{proof}
+
+Each action has a regular symmetric quadratic realization on a direct sum. Use the ring map on the active block and coordinate squaring elsewhere, restricting to one coordinate vector in each block. This gives a family of allowed operations. The single-clock construction needs only one operation.
+
+\textbf{Why a subgroup?} If the design only had to assign different names to conflicting states, arbitrary independent sets might be useful. Here any coincidence today must survive every translation. This forces a group law on the coincidences even though the designer can choose a completely nonlinear register.
+
+\newpage
+\section{A reduction from linear Shannon capacity}
+Let $p$ be an odd prime, $S=-S$ a nonempty subset of $\F_p^\times$, and $G$ the Cayley graph with edges at differences in $S$. In the strong power two distinct tuples are adjacent when each difference belongs to $S\cup\{0\}$. Write $\alpha_{\rm lin}(G^{\boxtimes r})$ for the largest size of an independent linear subspace. Its asymptotic root is the linear Shannon capacity studied by Guruswami and Riazanov \cite{linear}.
+
+\begin{theorem}
+For each such graph there is a cyclic system with two nested cameras satisfying
+\[
+ D_r=\frac{(2p)^r}{\alpha_{\rm lin}(G^{\boxtimes r})},
+ \qquad \lim_{r\to\infty}D_r^{1/r}=\frac{2p}{\Theta_{\rm lin}(G)}.
+\]
+The common prediction cost remains $2^r$.
+\end{theorem}
+\begin{proof}
+Choose representatives $d_j$ of the pairs $\{\pm d\}$ in $S$, indexed by $0\le j<k$. Use the clock $3kt+3j+i$ modulo $3kp$, with coarse reading $(j,\mathbf 1_{i=2})$. The fine reading identifies only $(0,j,2)$ with $(d_j,j,2)$ for each tag $j$. A prediction bit marks phase one and the first member of each ambiguous pair. Coarse futures distinguish the tagged phases and fine futures separate states as before.
+
+The periods of the coarse sequence are the multiples of $3k$ because the symbol $(0,1)$ occurs once per tagged cycle. Equal augmented coarse records thus have differences in $3kK$ for a subgroup $K\le\F_p^r$. Varying tags independently realizes every possible fine collision difference in $(S\cup\{0\})^r$ except zero, and no others. The largest coarse fiber has $(2p)^r$ states. The same coset register works, with a carry at the end of the last tag. Subgroups are linear over the prime field. This proves the formula. Products of admissible subspaces are admissible, so superadditivity of log size gives the limit.
+\end{proof}
+
+Thus the excess over the prediction cost, measured in bits per copy in the limit, is $\log_2 p-\log_2\Theta_{\rm lin}(G)$. This is a reduction to an established coding invariant. It supplies neither a formula for general graph capacity nor a claim that nonlinear and linear capacity agree.
+
+\newpage
+\section{The pentagon and the price of calibration}
+Take $n=5$ and the original cameras. The collision graph on the five $t$ values is the pentagon. Lov\'asz proved that its ordinary Shannon capacity is $\sqrt5$ \cite{lovasz}. In particular an independent set in the $r$th strong power has size at most $5^{r/2}$, since products repeat any better code. A subspace has size a power of five. The line $(x,2x)$ avoids the forbidden square except at zero. Pairing coordinates and fixing an unmatched coordinate to zero attains $5^{\lfloor r/2\rfloor}$. Thus
+\[
+          D_r=2^r5^{\lceil r/2\rceil},\qquad
+          \lim D_r^{1/r}=2\sqrt5.
+\]
+For two clocks store two phase bits and $t_2-2t_1$ modulo five. The coarse reader adds the second carry and subtracts twice the first. A difference of two ambiguous choices in the first position would force a difference of magnitude two in the second, which the fine reader cannot confuse.
+
+\begin{center}
+\begin{tabular}{l|rrrr}
+Number of clocks &1&2&3&4\\ \hline
+Predict all futures &2&4&8&16\\
+Maintain jointly &10&20&200&400\\
+Maintain separately &10&100&1000&10000
+\end{tabular}
+
+\small Table 1. Numbers of label values. Each full clock has 15 states.
+\end{center}
+
+\begin{theorem}
+For the prime clock replace the fine ambiguity by two phase-two positions separated by $d\ne0$ in $\F_p$. Fix the register before calibration and allow the fine decoder to know the calibration. A common unknown $d$ across copies leaves the optimal cost unchanged. Arbitrary independent nonzero $d_j$ force $(2p)^r$ labels.
+\end{theorem}
+\begin{proof}
+A common scalar takes the forbidden cube to its scalar multiple, preserving avoidance by every linear subspace. For independent scalars the union of those cubes is the entire space: choose each nonzero coordinate itself as the corresponding scalar. Only the zero subspace survives. The full phase-bit and $t$ register works uniformly.
+\end{proof}
+If calibration precedes register design, independent rescaling instead transports an optimal code. The loss above is entirely due to the order of design and calibration. It models an instrument constraint without assuming a physical theory of measurement.
+
+\newpage
+\section{What merits review}
+Automaton partitions \cite{hart,auto} give the stability test. Graph coloring with side information \cite{wit,ravi} gives the static comparison. Linear capacity and the pentagon code belong to coding theory \cite{linear,lovasz}. Our proposed contribution is the simultaneous update problem with an unrestricted shared label, its sharp cyclic separation including the one-error result, and the realization of linear capacity by two nested observations. We have not established priority. Comparisons with machine decomposition and multi-receiver coding under repeated updates would be particularly valuable.
+
+\textbf{One next question.} Suppose the $r$ instruments fall into known groups with one unknown scale per group. The same proof gives avoidance of the union of all groupwise rescaled cubes. Independent codes within groups give an upper bound on register size. Can coding across groups improve it? This asks exactly how much shared calibration the saving consumes.
+
+\textbf{Verification boundary.} The companion \texttt{diagram\_cost.py} checks small clocks and concrete registers. The Lean file \texttt{ATG/DiagramCost.lean} checks selected implications including a prime-clock lower bound and a finite pentagon calculation. Neither verifies the full graph reduction. The paired optimum in Paper XXIII uses divisibility and support, independent of this coding argument.
+
+\begin{thebibliography}{9}\small
+\bibitem{hart} J. Hartmanis, \href{https://doi.org/10.1016/S0019-9958(62)90193-6}{Loop-free structure of sequential machines}, Information and Control 5 (1962).
+\bibitem{auto} J. Berstel, L. Boasson, O. Carton and I. Fagnot, \href{https://arxiv.org/abs/1010.5318}{Minimization of automata}.
+\bibitem{wit} H. S. Witsenhausen, \href{https://doi.org/10.1109/TIT.1976.1055607}{The zero-error side information problem and chromatic numbers}, IEEE Trans. Inform. Theory (1976).
+\bibitem{ravi} J. Ravi and B. K. Dey, \href{https://arxiv.org/abs/1610.00867}{Broadcast function computation with complementary side information}.
+\bibitem{linear} V. Guruswami and A. Riazanov, \href{https://arxiv.org/abs/2009.05685}{Linear Shannon capacity of Cayley graphs}.
+\bibitem{lovasz} L. Lov\'asz, \href{https://doi.org/10.1109/TIT.1979.1055985}{On the Shannon capacity of a graph}, IEEE Trans. Inform. Theory (1979).
+\bibitem{xxii} ATG, \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxii-beyond.pdf}{Paper XXII}, review draft.
+\bibitem{xxiii} ATG, \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxiii-local.pdf}{Paper XXIII}, review draft 3.
+\end{thebibliography}
+\end{document}

@@ -1,5 +1,7 @@
 # Lean proofs for Arithmetic Tensor Geometry
 
+[Diagram cost](ATG/DiagramCost.lean) checks conditional packing, correlation thresholds, iteration, the prime-clock lower bound and pentagon arithmetic for XXIII–XXIV. The full lattice and capacity arguments remain written proofs.
+
 [Joint selection](ATG/JointSelection.lean) checks algebraic and boundary steps for XXIII draft 2, the strict cost gap, a variance recurrence, the sign calculation and transport of operations. The tensor-lattice interpretation and asymptotic argument remain written proofs.
 
 [Local worlds](ATG/LocalWorlds.lean) checks the parity toggle, matched deterministic evolution, star idempotents, height and cut lemmas, and the rank bound conditional on the slice alternatives of XXIII. The isomorphisms and tensor lattice argument remain written proofs.

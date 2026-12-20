@@ -1,10 +1,18 @@
 # Generation, evolution and observation
 
+## Paper XXIV · The cost of making a diagram commute
+
+[Review draft](paper-xxiv-commuting.pdf) · [Source](paper-xxiv-commuting.tex) · [Selected Lean proofs](../../lean/ATG/DiagramCost.lean) · [Checks](diagram_cost.py)
+
+Two readers can predict with one bit yet require an arbitrarily large shared register. Check the cyclic lower bound on p. 3, independent ticks on p. 5 and calibration on p. 7.
+
 ## Paper XXIII · Can internal observers tell two worlds apart?
 
 [Review draft](paper-xxiii-local.pdf) · [Source](paper-xxiii-local.tex) · [Lean](../../lean/ATG/LocalWorlds.lean) · [Checks](local_worlds.py)
 
 [Draft 2 Lean](../../lean/ATG/JointSelection.lean) · [Joint selection checks](joint_selection.py)
+
+Draft 3 proves the all-depth scalar price for the 100-site example and the equal-correlation noise threshold. Review Theorems 10–11 on pp. 19–21. Run [diagram_cost.py](diagram_cost.py) for binary masks and clocks.
 
 Draft 2 adds a two-resource asymptotic comparison, a strict advantage from joint selection at two copies, and an interpretation using the covariance of stochastic gradient descent. Review Theorems 7–9 on pp. 12–15. Run `python joint_selection.py` for exhaustive small cases and the 100-site witness.
 

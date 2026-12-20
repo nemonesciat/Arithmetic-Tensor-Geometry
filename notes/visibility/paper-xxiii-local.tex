@@ -15,7 +15,7 @@
 \newcommand{\pow}[1]{^{\otimes #1}}
 \begin{document}
 \markright{\small ARITHMETIC TENSOR GEOMETRY\quad / \quad XXIII\qquad One law across scales}
-{\small PAPER XXIII / REVIEW DRAFT 2 \hfill ARITHMETIC TENSOR GEOMETRY}
+{\small PAPER XXIII / REVIEW DRAFT 3 \hfill ARITHMETIC TENSOR GEOMETRY}
 
 \vspace{4mm}
 {\LARGE\bfseries Can internal observers tell two worlds apart?\par}
@@ -24,7 +24,7 @@
 \smallskip
 {\small AI-assisted research draft prepared with OpenAI Codex. Proofs and priority await independent review.}
 
-\textbf{Abstract.} Two rank-four integral multiplication tensors agree up to isomorphism over the reals and compatibly at every finite modulus. No observer assembled from the specified local experiments can distinguish them, even with feedback or tensor powers. One order nevertheless has a one-dimensional integral direct factor and the other has none. We compute three prices for testing the discrepancy: a common calibration across primes, the height of a lift of a modular projector, and a denominator budget for isolating part of a tensor power. In the second order the minimum nonzero rank at budget $2^j$ on $r$ copies is $4^{r-j}$ for $0\le j\le r$, even for joint masks. The first order allows rank one for free. We give an asymptotic two-resource comparison. In another graph a joint mask shifts the one-copy Euclidean threshold. Isotropic fluctuations give the squared price an independent variance interpretation.
+\textbf{Abstract.} Two rank-four integral multiplication tensors agree up to isomorphism over the reals and compatibly at every finite modulus. No observer assembled from the specified local experiments can distinguish them, even with feedback or tensor powers. One order nevertheless has a one-dimensional integral direct factor and the other has none. We compute three prices for testing the discrepancy: a common calibration across primes, the height of a lift of a modular projector, and a denominator budget for isolating part of a tensor power. In the second order the minimum nonzero rank at budget $2^j$ on $r$ copies is $4^{r-j}$ for $0\le j\le r$, even for joint masks. The first order allows rank one for free. We give an asymptotic two-resource comparison. For a second graph, singles and pairs give all scalar prices at every depth. We compute when shared noise removes the gain. Isotropic fluctuations give the squared price an independent variance interpretation.
 
 \section{What is an observer allowed to build?}
 A scientist can construct a better clock out of the matter under investigation. It would be unsatisfactory to compare two laws by fixing one poor clock. Instead close the experimental rules under construction of new instruments. The question then becomes whether an isomorphism of the available operations carries each newly constructed experiment to its counterpart.
@@ -379,7 +379,7 @@ Set $N=100$. One copy has $q_1=2$: the cheapest singleton and the full mask both
 \[
                  \frac{70^2\cdot 2}{100^2}=\frac{49}{50}.
 \]
-On $2m$ copies, repeating the pair achieves at most $(49/50)^m$ times the best squared cost of separate one-copy choices. This is a ratio of costs, not an assertion of independence of the selected words. A longer joint design might improve it further.
+On $2m$ copies, repeating the pair achieves at most $(49/50)^m$ times the best squared cost of separate one-copy choices. This is a ratio of costs, not an assertion of independence of the selected words. Theorem 10 below proves optimality.
 
 \begin{center}
 \begin{tabular}{lrrr}
@@ -394,16 +394,16 @@ Two singletons & 100 & 1 & 10000\\ \hline
 
 Consequently
 \[
- q_*\ \ge\ q_2=\frac{\log(5000)}{\log(70)}
+ q_*\ =\ q_2=\frac{\log(5000)}{\log(70)}
        \simeq 2.00475526>2,\qquad
  H_{L_{100}}(2)\ge\tfrac12\log_2(50/49)>0.
 \]
-The equality for $q_2$ follows by comparing the four steps of Theorem 9. Using only independent copies of one-copy masks would give zero for the last price. The two-copy witness lies strictly above their entire convexified tradeoff.
+The equality with $q_*$ uses Theorem 10. The formula for $q_2$ follows by comparing the four steps of Theorem 9. Using only independent copies of one-copy masks would give zero for the last price. The two-copy witness lies strictly above their entire convexified tradeoff.
 
 \subsection*{Why the saving occurs}
 Individually $e_a\otimes e_b$ and $e_b\otimes e_a$ cost 140. After summation the two congruence constraints at two share a single factor of two. The displayed tensor identity certifies this integrality in the tensor product of the orders. It does not follow just by inspecting denominators of entries in split coordinates, which are already zero or one.
 
-This example has no singleton of price two. It resolves the existence question left by Theorem 6, while the exact value of $q_*$ for this family remains open. In particular the lower bound from repeating pairs is not an upper bound on other blocks.
+This example has no singleton of price two. It resolves the existence question left by Theorem 6. Pages 19–21 derive the all-length bound and the effect of correlated noise.
 
 \newpage
 \section{When squared price measures noise}
@@ -468,12 +468,93 @@ For example, take a pair of intensities $(a,b)$, retain the mean and let $T$ dou
 Compositional semantics \cite{meaning,translate} and neural style transfer \cite{style} motivate the question. A description of brushwork, a numerical representation of an image and a person's reported response to it require different maps. Whether a visual operation induces a reliable psychological transformation requires data, a specified population and a test of the residual variation. A stylistic label alone cannot diagnose a person.
 
 \newpage
+\section{The optimal block length for the 100-site example}
+We settle the question left by the two-copy witness. Here $L=L_{100}$, with $98$ background sites in $C$. For $\lambda\ge0$ put
+\[
+ M_r(\lambda)=\min_{S\ne\varnothing} d^\lambda |S|,\qquad
+ A=\min(100,10^\lambda),\quad B=2\cdot70^\lambda .
+\]
+Use $M_0=1$. The prices refer to one common denominator in the integral tensor product.
+
+\begin{theorem}
+For every $r\ge1$,
+\[
+ M_r(\lambda)=\min_{0\le j\le\lfloor r/2\rfloor} B^j A^{r-2j}.
+\]
+Thus single sites and off-diagonal pairs suffice for every scalar price, even allowing arbitrary correlated masks.
+\end{theorem}
+
+\textbf{Reduction to two letters.} Products realize the right side. For the reverse use induction, slicing in any coordinate with a nonempty background slice. Each slice belongs to the previous tensor lattice after multiplication by $d$. Recall from Theorem 6 that a nonempty slice adjacent to an empty one at prime $p$ has clearing factor $d/p$.
+
+If every slice is occupied, a smallest one gives cost at least $100 M_{r-1}$. If some but not all background slices are occupied, an occupied one borders an empty one at both 5 and 7. Its clearing denominator divides both $d/5$ and $d/7$, hence divides $d/35$. This gives at least $35^\lambda M_{r-1}$. Otherwise all 98 background slices are occupied and a special site is absent. Each background slice then receives a saving of at least a factor five. Summing gives at least $98\cdot5^\lambda M_{r-1}$.
+
+Each multiplier is at least $A$: for the last use $2^\lambda\le4$ when $\lambda\le2$, and $98\cdot5^2>100$ otherwise. Appending a single site to an optimal shorter construction is allowed on the right side. It remains to consider a mask supported entirely on $\{a,b\}^r$.
+
+\textbf{Three arithmetic constraints.} Write $t,u,v$ for the valuations of $d$ at $2,5,7$. For any selected word with $i$ letters $a$, applying the divided differences against a fixed background letter at every position gives $5^i7^{r-i}\mid d$. All terms using the background vanish. Consequently $u+v\ge r$.
+
+\newpage
+\subsection*{Why higher correlations cannot improve the price}
+Regard the mask as a Boolean function $f$ on the binary cube. An alternating sum on a $k$-face, multiplied by $d$, is divisible by $2^k$, using the tensor product of $k$ divided differences at two and evaluations elsewhere. Thus every such sum for $k>t$ is even. The coefficients of the multilinear polynomial representing $f$ over $\mathbb F_2$ are the face sums based at the origin. Its degree is at most $t$. This holds with either letter taken as zero.
+
+Some selected word has at most $t$ occurrences of $a$: take the support of a minimal nonzero monomial with $a$ coded as one. Interchanging letters gives the analogous statement for $b$. Thus $t+v\ge r$ and $t+u\ge r$. Moreover
+\[
+                         |S|\ge 2^{\max(0,r-t)} .
+\]
+This is the binary Reed--Muller distance bound \cite{rm}. For a direct proof choose a highest-degree monomial of degree $k$. For every assignment to the remaining variables its coefficient stays one, so each of the $2^{r-k}$ disjoint faces contains a selected word.
+
+Set $j=\min(\max(0,r-t),\lfloor r/2\rfloor)$. We claim
+\[
+        |S|\ge2^j,\qquad d\ge 70^j10^{r-2j}.
+\]
+Only the second inequality needs proof. If $t\ge r/2$, then $t\ge r-j$, $v\ge j$ and $u+v\ge r$, so
+\[
+ d\ge 2^{r-j}5^{r-j}7^j=70^j10^{r-2j}.
+\]
+If $t<r/2$, both $u,v\ge r-t$ and $j=\lfloor r/2\rfloor$. The ratio of $2^t35^{r-t}$ to the desired lower bound is
+$(35/2)^{r-t-j}/5^{r-2j}\ge1$.
+This proves binary dominance by $j$ pairs and $r-2j$ singletons, completing Theorem 10. \hfill$\square$
+
+\textbf{Exact spectrum for these two resources.} Since $H_r=r\log_2 100-\log_2 M_r$,
+\[
+ H_L(\lambda)=\max\{0,\log_2 100-\lambda\log_2 10,
+                 (\log_2 5000-\lambda\log_2 70)/2\}.
+\]
+In particular $q_*=\log(5000)/\log(70)$ and $H_L(2)=\tfrac12\log_2(50/49)$. At even lengths the squared price ratio to separate choices is exactly $(49/50)^{r/2}$. This determines all scalar prices and the closed rate region. It does not classify the optimizer at every finite hard budget.
+
+\newpage
+\section{How much shared noise cancels the gain?}
+Use a real error vector of dimension $100^r$ with common marginal variance one and common pairwise correlation $0\le\rho\le1$. A cleared scalar sum has variance
+\[
+                  V=d^2[(1-\rho)s+\rho s^2],\qquad s=|S|.
+\]
+For example a shared centered fluctuation of variance $\rho$ plus independent private errors of variance $1-\rho$, independent of the shared fluctuation, realizes this covariance. In the isotropic-curvature recurrence on p.~16, replacing the noise identity by this correlation matrix preserves its shape up to a common variance multiplier.
+
+\begin{theorem}
+The minimum variance of a nonempty cleared sum is
+\[
+ 100^r\min_{0\le j\le\lfloor r/2\rfloor}
+       (49/50)^j(1-\rho+\rho\,2^j).
+\]
+Adding the next pair when available strictly improves this value for that design exactly when $\rho<1/(1+48\cdot 2^j)$.
+\end{theorem}
+\begin{proof}
+Every mask is dominated simultaneously in $d^2s$ and $d^2s^2$ by a product of pairs and singletons. On the binary cube this follows from the two inequalities of Theorem 10. In the background reduction choose the smallest occupied slice among all sites in the full case, an occupied background slice in the mixed case, or the smallest background slice in the remaining case. The factors in $(d,s)$ from slice to original are at least $(1,100),(35,1),(5,98)$ respectively. In each case both squared objectives increase by at least 100. Appending the singleton of price ten to the shorter design multiplies both by exactly 100. Induction proves simultaneous dominance. Substitution gives the formula. Comparing consecutive terms yields the threshold.
+\end{proof}
+
+The first threshold is $1/49$. At fixed positive correlation the optimal number of pairs stays bounded as $r$ grows. The exponential advantage in variance disappears, even when a constant advantage remains. More generally, if $\rho_r=2^{-\beta r}$, $\beta\ge0$, the comparison of consecutive terms gives an optimal $j=\min(\beta r,r/2)+O(1)$. The factor $1-\rho_r+\rho_r2^j$ stays bounded above and below by positive constants for such a choice. Therefore
+\[
+             \lim_{r\to\infty}(\min V)^{1/r}
+             =100(49/50)^{\min(\beta,1/2)} .
+\]
+The conclusions concern unnormalized noise power, not prediction error for a common target. For changing curvature or anisotropic noise the covariance need not have this form.
+
+\newpage
 \section{Review and further experiments}
 \textbf{Provenance.} Congruence graphs, idempotent decompositions, local comparison, binary trades, experiment comparison and tensor-product amplification have substantial prior literatures. Product-code bounds also reason by slicing \cite{code}. We request review of the combination of compatible local equivalence with the height formula, the exact budget profile for correlated masks, and the use of shared marks to test calibration. We do not claim priority for the individual examples or estimates.
 
 \textbf{Verification.} The companion \texttt{local\_worlds.py} checks integral multiplication tables, local basis changes through fourth powers of five small primes, parity views and finite height witnesses. It enumerates every nonempty mask in two copies of the star using the inverse tensor basis. The Lean file \texttt{ATG.LocalWorlds} verifies the parity toggle, a matched deterministic controller iterated through time, star idempotent and height lemmas, the cut calculation and the numerical induction given the two slice alternatives. The isomorphisms and the lattice argument producing the alternatives remain written proofs.
 
-\textbf{Next tests.} Compute the regularized price for $L_{100}$. Can blocks longer than two further improve Theorem 9? Characterize the profiles under correlated noise. \texttt{ATG.JointSelection} checks the cut and boundary implications, the mask identity, the strict numerical gap, a covariance recurrence and descent. \texttt{joint\_selection.py} checks small masks and the large witness. General arguments remain written proofs.
+\textbf{Next tests.} Test more general prime cliques. \texttt{ATG.DiagramCost} checks the numerical packing and noise threshold. \texttt{diagram\_cost.py} checks binary masks through four copies. \texttt{ATG.JointSelection} checks the cut and boundary implications, the mask identity, the strict numerical gap, a covariance recurrence and descent. \texttt{joint\_selection.py} checks small masks and the large witness. General arguments remain written proofs.
 
 \begin{thebibliography}{14}\small
 \bibitem{xxii} Arithmetic Tensor Geometry. \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/9c5126f4a390fc1991d82b45835c80b7b8471c45/notes/visibility/paper-xxii-beyond.pdf}{The geometry beyond an orbit}, XXII, draft 2.
@@ -498,5 +579,6 @@ Compositional semantics \cite{meaning,translate} and neural style transfer \cite
 \bibitem{meaning} B. Coecke, M. Sadrzadeh and S. Clark. \href{https://arxiv.org/abs/1003.4394}{Mathematical foundations for a compositional distributional model of meaning}.
 \bibitem{translate} T.-D. Bradley, M. Lewis, J. Master and B. Theilman. \href{https://arxiv.org/abs/1811.11041}{Translating and evolving: towards a model of language change in DisCoCat}.
 \bibitem{style} L. A. Gatys, A. S. Ecker and M. Bethge. \href{https://arxiv.org/abs/1508.06576}{A neural algorithm of artistic style}.
+\bibitem{rm} E. Abbe, A. Shpilka and M. Ye. \href{https://arxiv.org/abs/2002.03317}{Reed--Muller codes: theory and algorithms}.
 \end{thebibliography}
 \end{document}
