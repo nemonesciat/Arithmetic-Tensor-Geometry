@@ -14,7 +14,7 @@
 \newtheorem{prop}[theorem]{Proposition}
 \begin{document}
 \markright{\small ARITHMETIC TENSOR GEOMETRY\quad / \quad X\qquad Stability and visibility}
-{\small PAPER X / REVIEW DRAFT 4 \hfill ARITHMETIC TENSOR GEOMETRY}
+{\small PAPER X / REVIEW DRAFT 5 \hfill ARITHMETIC TENSOR GEOMETRY}
 
 \vspace{4mm}
 {\LARGE\bfseries Open and exceptional regions of arithmetic growth\par}
@@ -456,13 +456,13 @@ A conjugacy changes the iterated valuation by a bounded amount before normalizat
 In the convention $N(0)=1$, equality of two consecutive counts forces a unique continuation for every prefix of the shorter length. Shifting repeatedly shows that the finite list of prefixes determines the entire list of sequences, all eventually periodic. This is the elementary word-complexity argument. Otherwise counts strictly increase. A proper compact subset of the circle misses an entire grid interval at some depth, giving a strict bound below one by the infimum formula. Grid counts and covering numbers at the same scale differ by a bounded factor, and intermediate scales are squeezed by successive grid scales. This proves the dimension assertion.
 \end{proof}
 
-Keeping the integer part multiplies counts by at most a constant because $L$ is bounded. Thus the exponent agrees with that of the original bounded real spectrum. The word growth and dimension viewpoint belongs to classical symbolic dynamics, compare Simpson \cite{simpson}. The arithmetic issue here is which spectra arise from a fixed integral rule. For the primitive rate spectrum the result applies also to compact forward-invariant subsets of starts, with conjugacies transporting the subset by primitive normalization.
+Keeping the integer part multiplies counts by at most a constant because $L$ is bounded. Thus the exponent agrees with that of the original bounded real spectrum. The word growth and dimension viewpoint belongs to classical symbolic dynamics, compare Simpson \cite{simpson}. The arithmetic issue here is which spectra arise from a fixed integral rule. The companion Paper XI compares these counts within a single tensor orbit and gives a binary quadratic of intermediate exponent. For the primitive rate spectrum the result applies also to compact forward-invariant subsets of starts, with conjugacies transporting the subset by primitive normalization.
 
 \textbf{What changes with the admissible starts?} The mask slice of Section 12 lacks a forward-invariance hypothesis. Its count $1+q_n$ can fall below $n+1$. Conversely, restricting the binary survivor inputs to addresses with at most $r$ symbols of cost two gives exactly
 \[
  \sum_{i=0}^{\min(r,n)}\binom ni
 \]
-fractional prefixes. These addresses are closed under the shift and eventually have cost one forever. Thus every integer polynomial order occurs by restricting one rule. In contrast, on the two-return set of Section 14 the words for the half-rate start with one and have no adjacent zeros. The number of length-$n$ prefixes is $F_{n+1}$ with $F_1=F_2=1$, by separating the final symbol. All extend with infinitely many zeros, so every such bin is attained. The all-ones endpoint adds at most one real bin. The exponent for this restricted set is $\log_2((1+\sqrt5)/2)$.
+fractional prefixes. These addresses are closed under the shift and eventually have cost one forever. Thus every integer polynomial order occurs by restricting one rule. In contrast, on the two-return set of Section 14 the words for the half-rate start with one and have no adjacent zeros. The number of length-$n$ prefixes is $F_{n+1}$ with $F_1=F_2=1$, by separating the final symbol. All extend with infinitely many zeros, so every such bin is attained. Each closed prefix interval meets at most two half-open bins, including possible endpoint effects. The exponent for this restricted set is $\log_2((1+\sqrt5)/2)$.
 
 \textbf{Precision and effort.} If the range is known and questions about its bin may be arbitrary yes/no partitions, exactly $\lceil\log_2 N(n)\rceil$ answers suffice in the worst case by balanced splitting and the binary tree bound. Neither a restricted oracle nor the effort of evaluating such questions is covered. Prefix counts measure output variety, not computation time or the complexity of a single orbit.
 
@@ -601,7 +601,34 @@ Assign consecutive dyadic intervals from zero of lengths $2^{-\ell_h}$ where $\e
 For the quartic at a thousand digits this gives 15 to 19 divisibility questions versus 1,000 digit queries. A divisibility question can inspect deep input precision. The bounds compare answer counts only.
 
 \newpage
+\section{Charging for precision}
+Keep the task and the individual divisibility tests of Section 20. A test at threshold $t$ asks whether $v_i\ge t$. Under reuse, pay the largest threshold reached in each row, summed over rows. Under fresh payment, pay $t$ each time. Lower thresholds can be inferred freely from a successful deeper test. The fresh model charges any actual query, even if earlier results on the same row are known. Write $\log$ for base two in this section.
+
+\begin{theorem}
+For fixed $d\ge3$ the minimax price with reuse lies between $n$ and $n+2$. With fresh payment it is
+\[
+ n\log n-n\log\log n+O_d(n).
+\]
+\end{theorem}
+\begin{proof}
+Use three unit tests and the rotation in Section 20. With reuse identify the clipped $h$ by ascending thresholds through $\min(n,h+1)$. For the other gap, once $c\ge n-1-h$ a second zero is impossible since $C_h(c)\ge c$. Thus the total price is at most
+\[
+ 1+\min(n,h+1)+\max(1,n-1-h)\le n+2 .
+\]
+The lower bound follows from $(1,2^{n-1},0)$ and $(1,2^n,0)$, with $p$ in place of 2 at another prime. Only a threshold $n$ on the second row separates them.
+
+For fresh payment restrict to $(1,p^j,0)$ for $n-k\le j<n$ with $k=\lfloor n/\log n\rfloor$. All $k$ answers differ and each separating question costs at least $n-k$. Some path costs at least $(n-k)\log k$, giving the stated lower estimate.
+
+To identify one order clipped at $n$, partition $0,\ldots,n$ downwards from $n$ into consecutive blocks of size $b=\lceil2n/\log n\rceil$, shortening the last one as needed. Find the block by testing its lower endpoint, then use balanced comparisons within it. For block $j$ starting at zero, the cost is at most
+\[
+ (j+1)n+(n-jb)\ell,\qquad \ell=\lceil\log b\rceil.
+\]
+Since $b\ell\ge n$ for large $n$, this is at most $n(1+\ell)$. If a second zero is possible, the first-half bound of Section 16 implies $h=O(\sqrt n)$. First test whether $h$ is at most $\lceil4\sqrt n\rceil$. On the small side use balanced search for $h$ at cost $O(\sqrt n\log n)$ and the block strategy for $c$. On the large side use the block strategy for $h$ alone. The first-half bound excludes a second zero there. This proves the upper estimate.
+\end{proof}
+
+\newpage
 \section{Comparison with earlier work and checks}
+\setlength{\parskip}{3pt}
 \textbf{Prior work.} DeMarco and Ghioca \cite{dg} study local canonical heights over function fields via valuation itineraries. Their Theorems 1.2 and 1.3 give irrational values and even an interval of values for a fixed example as the point varies. Thus variation of arithmetic type for one rule is an established phenomenon in related dynamics. The interval in Theorem~\ref{code} is an explicit dyadic comparison with that work. The countdown extends the diagonal analysis of Paper II, Section 19, using separated orders for arbitrary inputs. DeMarco and Mavraki \cite{dm} study specialization of heights under a dynamical stability hypothesis. Nguyen \cite{ng} studies arithmetic values of polynomial canonical heights. The quantities, fields and normalization matter. Our observable is the coefficient minimum of a tuple over a dyadic polynomial ring. We do not assume that the masked system is a morphism on projective space. A single occupied label already has square zero under the mask.
 
 Huang's character formula \cite{huang} gives a related deletion rule for Norton products. Paper VIII supplies the cyclic example. The additional claims here concern the transfer of a transverse mode across repeated ties, the full formula on the parameter plane and the sharp depth and precision of a specified observer. We make no priority claim.
@@ -614,7 +641,9 @@ It starts with $h=79$, dividing the computed $J$ state by a common factor of two
 
 \textbf{Proof boundaries.} The Lean module \texttt{ATG.Instability} checks the two-step polynomial identity, its nonvanishing under explicit hypotheses, the stopped recurrence and the cap comparison. Earlier modules check the representative mask counts and offsets. The orbit reductions, independence, Fourier specialization, valuation induction and limit arguments here are written proofs. Open questions include three-variable instability for this mask over the original dyadic integers and a classification of transverse directions.
 
-\begin{thebibliography}{9}\small
+\textbf{Companion draft.} \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xi-feedback.pdf}{Paper XI} restates the countdown and intermediate quartic examples with proofs for independent review, and adds output changes, products and prevalence comparisons.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{1pt}
 \bibitem{simpson} S. G. Simpson, \href{https://arxiv.org/abs/1702.04394}{Symbolic dynamics: entropy = dimension = complexity}.
 \bibitem{dg} L. DeMarco and D. Ghioca, \href{https://arxiv.org/abs/1602.05614}{Rationality of dynamical canonical height}, Theorems 1.2--1.3 and Section 6.
 \bibitem{dm} L. DeMarco and N. M. Mavraki, \href{https://arxiv.org/abs/2107.05982}{Variation of canonical height for Fatou points on the projective line}.

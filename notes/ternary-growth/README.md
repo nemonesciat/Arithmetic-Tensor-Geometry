@@ -16,6 +16,7 @@
 | VIII · Realizing multilinear operations by projection and transcendental growth by deletion | Can deletion alone produce a Liouville limit? | [PDF](../group-tensors/paper-viii-projection.pdf) · [Source](../group-tensors/paper-viii-projection.tex) |
 | IX · How many inputs reveal a group law? | How does losing shared labels affect reconstruction? | [PDF](../group-tensors/paper-ix-words.pdf) · [Source](../group-tensors/paper-ix-words.tex) |
 | X · Open and exceptional regions of arithmetic growth | How many rates can we distinguish, and when do finite input digits force transcendence? | [PDF](../visibility/paper-x-instability.pdf) · [Source](../visibility/paper-x-instability.tex) · [Replay and checks](../visibility/) |
+| XI · One tensor orbit, three arithmetic spectra | How does feeding outputs back change diversity at fixed rank and capacity? | [PDF](../visibility/paper-xi-feedback.pdf) · [Source](../visibility/paper-xi-feedback.tex) · [Checks](../visibility/feedback.py) |
 
 [Reproduction and Lean scope for Papers VIII and IX](../group-tensors/)
 

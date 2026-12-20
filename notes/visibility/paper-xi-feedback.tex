@@ -1,0 +1,228 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{myheadings}
+\emergencystretch=2em
+\raggedbottom
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\K}{\mathcal K}
+\newtheorem{theorem}{Theorem}
+\newtheorem{prop}[theorem]{Proposition}
+\begin{document}
+\markright{\small ARITHMETIC TENSOR GEOMETRY\quad / \quad XI\qquad Tensor orbits and arithmetic feedback}
+{\small PAPER XI / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+
+\vspace{4mm}
+{\LARGE\bfseries One tensor orbit, three arithmetic spectra\par}
+\medskip
+{\small AI-assisted research draft prepared with OpenAI Codex. Independent verification and priority review pending. Selected identities checked in Lean.}
+
+\textbf{Abstract.}
+We feed the output of an integral homogeneous map back into its inputs and count the distinguishable fractional rates of dyadic divisibility. Three binary quadratics in a single output $\mathrm{SL}_2(\Z)$ orbit give linear, Fibonacci and maximal exponential counts. In the middle example almost every rate, with respect to the input distribution, is transcendental. In the maximal example the transcendental inputs have measure zero. Thus neither the counts nor their exponential order are determined by tensor rank, capacity or the usual asymptotic spectrum. On pure inputs a tensor product adds rates. Two copies of the middle example fill the circle. We also give four counting laws for regular quartics on five coordinates, and a family with identical spectra and varying prevalence.
+
+\section{The experiment}
+For $x\in\Q_2^r$ put $c(x)=\min_i v_2(x_i)$ with $v_2(2)=1$. A primitive start has $c(x)=0$. Let $F$ be an integral homogeneous map of degree $d\ge2$ with no common nonzero zero over the algebraic closure. Define
+\[
+ L_F(x)=\lim_{j\to\infty}d^{-j}c(F^{\circ j}(x)),\quad
+ \K_F=\{L_F(x)\bmod1:c(x)=0\}.
+\]
+Let $N_F(n)$ count the half-open intervals of length $d^{-n}$ in the standard grid on $[0,1)$ meeting $\K_F$. Use $\rho_F=\lim_n\log N_F(n)/(n\log d)$. Prevalence $\mu_F$ is the probability that $L_F(x)$ is transcendental under normalized Haar measure on $\Z_2^r$ conditioned on primitivity.
+
+These definitions separate three resources. The tensor determines a multilinear operation. The identification of the output space with the input space determines iteration. The lattice determines which numerical starts are sampled. The last two choices are consequential.
+
+\newpage
+\section{Statement and elementary reductions}
+Write $A=X(X-Y)$ and $B=2Y(X+2Y)$. The golden ratio is $\varphi=(1+\sqrt5)/2$.
+\begin{theorem}\label{main}
+The following table holds on the full primitive domain.
+\begin{center}
+\begin{tabular}{lccc}
+\hline
+Map & $N(n)$ & $\rho$ & $\mu$\\
+\hline
+$M=(A-B,A)$ & $\Theta(n)$ & $0$ & $0$\\
+$S=(B,-A)$ & $\Theta(\varphi^n)$ & $\log_2\varphi$ & $1$\\
+$P=(A,B)$ & $2^n$ & $1$ & $0$\\
+\hline
+\end{tabular}
+\end{center}
+Their polarized tensors agree pairwise in ordinary rank, border rank and asymptotic rank over a common characteristic-zero field, equal capacity under the independent special linear groups and equal values at every point of the standard asymptotic spectrum of tensors. Moreover $c(Mx)=c(Sx)=c(Px)$ pointwise.
+\end{theorem}
+The last assertion follows already from integral invertibility. Regularity follows from the distinct root sets of $A$ and $B$ on the projective line. Sections 3--5 prove the table and Section 6 treats the tensor assertions.
+
+For any regular map in Section 1, set $e(x)=c(Fx)$ on primitive inputs and $T(x)=2^{-e(x)}Fx$. The function $e$ is locally constant and bounded on this compact set. Homogeneity gives
+\[
+ L_F(x)=\sum_{j\ge0}d^{-j-1}e(T^j x),\qquad L_F(Tx)=dL_F(x)-e(x).
+\]
+The series converges uniformly. The fractional spectrum is compact on the circle and closed under multiplication by $d$. Distinguish the corrections $e$ from digits since carries are possible.
+
+Splitting a fractional prefix gives $N(n+m)\le N(n)N(m)$, so the exponent exists by subadditivity. With $N(0)=1$, equality at consecutive lengths gives unique continuation of every shorter prefix. Shifting shows there are only finitely many itineraries and they are eventually periodic. An infinite spectrum thus has $N(n)\ge n+1$. An interval of positive length forces the full circle by repeated multiplication. Changing a bounded real set by a fixed nonzero affine scaling affects grid counts by bounded factors, as does reduction modulo one.
+
+\newpage
+\section{The original order of outputs}
+Use projective coordinates $z=X/Y$ when $Y$ is a unit and $r=Y/X$ otherwise. Unit scaling preserves every correction. The following partition and first corrections apply to all three maps.
+\begin{center}
+\begin{tabular}{clc}
+\hline
+Region & Condition & $e$\\
+\hline
+$O$ & $z$ odd & 1\\
+$E$ & $z\in4\Z_2$ & 2\\
+$J$ & $z\in2+4\Z_2$ & 1\\
+$I$ & $r\in2\Z_2$ & 0\\
+\hline
+\end{tabular}
+\end{center}
+This follows by direct substitution. The ratio for $P$ is $f(z)=z(z-1)/(2(z+2))$. On $O$ and $E$ it maps bijectively onto $\Z_2$. Indeed, for any prescribed $w$ the equation $z(z-1)-2w(z+2)=0$ has a simple root in each residue class modulo two and the even lift is divisible by four. On each of these two branches,
+\[
+ f(x)-f(y)=\frac{(x-y)(xy+2(x+y)-2)}{2(x+2)(y+2)}.
+\]
+Thus the inverse branches multiply distances by $1/2$ and $1/4$ respectively. In particular they send balls onto balls of those relative sizes.
+
+Every infinite word on $\{1,2\}$ is realized. The rate is one plus the binary fraction with digits $e_j-1$, giving $[1,2]$. The total measure of the depth-$n$ surviving balls is $(3/4)^n$ in the integral chart. This chart has Haar-distributed ratio when conditioned on $Y$ being a unit, by multiplication by a unit. The region $J$ leads to $I$ and $I$ persists, which follows also at the pole from homogeneous coordinates. Thus almost every start gives a rational rate. This proves the last row of Theorem~\ref{main}.
+
+\section{A change giving only rational rates}
+For $M$ the new ratio is $1-1/f(z)$. Both $I$ and $J$ lead to $z\equiv1\bmod4$. Indeed $B/A$ has order at least two there. This latter residue leads to $I$, since $A/B$ is even. Thus these visits trap the corrections in a periodic tail.
+
+\newpage
+From either $O$ or $E$ the next point belongs to $E,J$ or $I$, depending on whether $f$ is odd or even and, when odd, its class modulo four. Consequently every itinerary consists of at most one initial $O$, a possibly empty run of $E$ and a tail from a finite list, or stays in $E$ thereafter. This gives rationality and $O(n)$ bins. More explicitly the first $n$ corrections have $O(n)$ possibilities, and the remaining contribution lies in $[0,2^{1-n}]$.
+
+Arbitrarily long finite runs of $E$ followed by infinity are possible. Work backwards using the even inverse of $f$, prescribing $f=0$ at the last step and $f=1/(1-z_{\rm target})$ at earlier steps. The rate at infinity is $1/3$ from alternating corrections $0,1$. After prepending $j$ copies of correction 2 the rate is $2-(5/3)2^{-j}$. These give infinitely many fractional values. The lower bound of Section 2 proves the first row.
+
+\section{A rotation giving Fibonacci growth}
+For $S$ work on the chart $X$ a unit, so $r=Y/X$ ranges over $\Z_2$. The two first returns are as follows.
+\begin{itemize}
+\item At $r=1+2t$ the correction is 1 and the new ratio is
+\[
+ \frac{t}{(1+2t)(3+4t)}.
+\]
+\item At $r=2t$ the correction is 0 and the next $z$ is $4a$ with
+\[
+ a=\frac{t(1+4t)}{2t-1}.
+\]
+The next correction is 2, and the resulting $r$ is $a(1-4a)/(1+2a)$.
+\end{itemize}
+Each displayed function of its own argument is an isometry of $\Z_2$ onto itself. Each has odd denominator and reduces to the identity, with formal derivative one modulo two. Unique lifting proves bijectivity at every precision, equivalently one may subtract the fractions and factor the argument difference times a unit. Thus both inverse returns halve distances. The return symbols on this chart have the fair Bernoulli distribution.
+
+\newpage
+The two corrections $0,2$ contribute exactly the same as digits $1,0$ followed by the unchanged tail. Consequently the rate image $C$ on this chart consists precisely of binary fractions built from the words $1$ and $10$. Equivalently
+\[
+ C=(1+C)/2\ \cup\ (1/2+C/4),\qquad C\subset[2/3,1].
+\]
+On this hull the two images are separated by a gap of length $1/12$. Hence the rate determines the return address and the address determines the chart coordinate. The number of length-$n$ binary prefixes beginning with 1 and having no adjacent zeros is $F_{n+1}$, where $F_1=F_2=1$. This follows by splitting on the last symbol. Each such prefix has a continuation with infinitely many zeros and ones. Each prefix maps into a closed grid interval meeting at most two half-open bins, which handles terminating ambiguities.
+
+The remaining charts $E$ and $J$ reach the unit-$X$ chart after respectively one and two steps. From $E$ the new $r=-f(z)$ is integral. From $J$ the new $z=-1/f(z)$ is divisible by four, including the pole. The full rate set is therefore contained in
+\[
+ C\ \cup\ (1+C/2)\ \cup\ (1+C/4).
+\]
+This gives the middle count. Every fibre on the unit-$X$ chart is a single ratio, and the additional charts contribute at most finitely many ratios per value by finite degree. The countably many algebraic values have null preimage, proving the middle prevalence assertion.
+
+\section{The static tensor and the feedback operation}
+Use the symmetric bilinear polarization of each quadratic over characteristic zero. The output matrices
+\[
+ \begin{pmatrix}1&-1\\1&0\end{pmatrix},\qquad
+ \begin{pmatrix}0&1\\-1&0\end{pmatrix}
+\]
+send $P$ to $M,S$. Both have determinant one. The tensors are equivalent by a change in a single leg. All ranks invariant under invertible slot changes therefore agree across the examples. They restrict to one another, so all restriction-monotone spectral points agree \cite{cvz}. The independent special-linear orbits are identical, hence so are their infima of squared Euclidean norm, the convention for capacity here \cite{scale}.
+
+\newpage
+For example the pencil of twice the two symmetric slices of $P$ has determinant
+\[
+ \det\begin{pmatrix}2s&-s+2t\\-s+2t&8t\end{pmatrix}
+ =-s^2+20st-4t^2.
+\]
+Its distinct real roots give two independent rank-one symmetric slices spanning the pencil, so the real tensor rank is two. Over $\Q$ and $\Q_2$ the discriminant $384$ is nonsquare, so the pencil contains no rank-one direction over either field. A rank-two expression would span the slice space by two rank-one matrices. The three squares of the two coordinates and their sum span binary quadratics, giving rank three over these fields. The field must be held fixed in comparisons.
+
+\textbf{Positive comparison.} If an injective linear $J$ intertwines maps of equal degree by $GJ=JF$, then $\K_F\subseteq\K_G$. Indeed $J$ and any linear left inverse bound the change of $c$ on the embedded space. After iteration this bounded error disappears, and making the start primitive changes its rate by an integer. Thus $N_F(n)\le N_G(n)$ at every precision. A general tensor restriction need not respect this equation.
+
+For a direct sum of equal-degree maps the rate at a pair is the minimum of the two rates, with $L(0)=+\infty$. Both summands occur on their axes. The fractional spectrum is the union and the exponent the maximum. This also shows why the exponent itself is not a Strassen spectral point, which would be additive under direct sum.
+
+\section{Two copies fill the circle}
+For the tensor product of the polarized rules restrict starts to primitive pure tensors $x\otimes y$. Their iterates remain pure and $c(u\otimes v)=c(u)+c(v)$. Consequently
+\[
+ \K_{F\otimes G}^{\rm pure}=\K_F+\K_G\pmod1,\qquad
+ N_{F\otimes G}^{\rm pure}(n)\le2 N_F(n)N_G(n).
+\]
+Two half-open input bins sum into at most two bins. In particular two copies of $M$ have at most quadratic output counts. No regularity on arbitrary entangled inputs is needed for the pure statement.
+
+\newpage
+\begin{prop}
+Two copies of $S$ on pure inputs have maximal output counts $2^n$.
+\end{prop}
+\begin{proof}
+In fact $C+C=[4/3,2]$. The two first-level pieces have hull lengths one quarter and one half of the parent length, separated by a gap one quarter as long as the parent. This remains true in every cylinder. Start with two copies of the hull. At each step split the longer interval. If its length is $l$ and the other length $m$ satisfies $l/4\le m\le l$, the sums with the two children cover the parent sum. The new lengths are again within a factor four. For any prescribed target in the sum one may therefore descend forever retaining it. Both lengths tend to zero, since the sum of lengths decreases by at least a quarter at each step. The two limit points lie in $C$. Finally the fractional sumset is forward invariant under doubling, so the interval gives the whole circle.
+\end{proof}
+
+\section{Four laws at fixed format}
+Here are self-contained realizations of the separation studied in Paper X \cite{ten}. All starts are primitive, all rules are regular over characteristic zero and all four maps are quartics on five coordinates at two. Exponents are computed in base four.
+\begin{center}
+\begin{tabular}{lcc}
+\hline
+Rule before padding & $N(n)$ & $\mu$\\
+\hline
+Coordinate fourth powers & $1$ & $0$\\
+Ternary countdown $H$ & $\sim (2/3)\sqrt{2/3}\,n^{3/2}$ & $6/31$\\
+Binary modified rule $D$ & $3\cdot2^{n-1}$ & $0$\\
+Two steps $P^{\circ2}$ & $4^n$ & $0$\\
+\hline
+\end{tabular}
+\end{center}
+Pad with independent fourth powers to dimension five. A primitive padding coordinate forces zero. Otherwise a primitive core with rate below one is unchanged. For $P^{\circ2}$ the original binary rates persist on the subfamily with padding divisible by four, enough to give the full circle. Taking every second iterate leaves the real rate unchanged. Its transcendental inputs remain null by Section 3 and countable scaling of the core.
+
+\newpage
+\textbf{Intermediate row.} Put $D=(A(X^2+XY+Y^2),2Y^3(X+2Y))$. The first expression is nonzero at both projective zeros of the second. The extra factor is odd on every primitive pair. The correction table of Section 3 still holds, and on $O,E$ the target equation
+\[
+ z(z-1)(z^2+z+1)=2w(z+2)
+\]
+again has one simple root in each residue with the even lift divisible by four. Each inverse scales distances by the same factor as before. In subtracting the equations at two solutions the divided difference on the left after moving the right side over is odd within each parity class. Hence the survivor measure remains zero. Now the corrections are actual base-four digits. All $2^n$ words on $1,2$ occur. An exit contributes a final one then zeros. Including the all-zero word gives $1+\sum_{j=1}^{n-1}2^{j-1}=2^{n-1}$ more words.
+
+\textbf{Polynomial row.} Put $H_i=x_i(2x_i^3+x_{i-1}^3)$ cyclically. At a common zero one zero forces the others and full support would give $(-2)^3=1$. On nonzero coordinates,
+\[
+ v_i'=v_i+\min(1+3v_i,3v_{i-1}).
+\]
+The two orders differ modulo three. Flat orders give rate zero on primitive starts. Otherwise rotate the gaps above the minimum to $(0,h,c)$, $c\ge1$. While $h>0$ the minimum becomes $4m+1$, the gap $h$ drops by one and $c$ increases by $\min(3c,3h-1)$. At $h=0$ the minimum becomes $4m$ and the rotated gaps are $(0,c,1)$. With a missing row there is at most one tie. For two surviving coordinates put the one with missing predecessor first. Its order updates by $4a+1$, the following gap decreases by one until negative and thereafter the smaller order follows the self update. A single remaining row always follows that update.
+
+For full nonflat support the base-four digits are ones with zeros at ties. From $(0,b,1)$ every countdown step adds at least one to the last gap and the first $\lfloor b/2\rfloor$ increments at indices $j$ are at least $j+1$. Phase lengths strictly increase with at least quadratic growth eventually. Successive tie positions therefore have ratios tending to infinity. Truncating the series of missing digits gives arbitrarily high rational approximation orders and the digits are nonperiodic. Thus every such rate is Liouville.
+
+\newpage
+Let $C_h(c)$ be the final third gap before the first rotation. It is strictly increasing in $c$. The first two zeros at positions $h$ and $h+1+C_h(c)$ determine all digits. For $n\ge2$ this yields
+\[
+ N(n)=n+2+\#\{(h,c):h\ge0,\ c\ge1,\ h+1+C_h(c)<n\}.
+\]
+The initial term counts the flat word, all ones and one zero anywhere. The first-half bound gives $h=O(\sqrt n)$ for counted pairs. Those with $c<h$ contribute $O(n)$. Otherwise $C_h(c)=c+3h(h+1)/2-h$. The remaining count differs from $\sum_{h\ge0}(n-3h^2/2)_+$ by $O(n)$. Comparing to the integral gives the displayed asymptotic in the table.
+
+The two padding coordinates must be even, the triple primitive and its orders unequal. With independent Haar coordinates this has probability $(1/4)(7/8-1/8)$ before conditioning on primitivity of the five-tuple. Division by $31/32$ gives $6/31$.
+
+\section{What prevalence can change}
+The table gives equal prevalence with different counts. In the other direction replace the padding of $P^{\circ2}$ by $H$. The fractional spectrum remains the full circle on the binary axis. A primitive nonflat ternary block and a binary block divisible by two give a Liouville minimum on a set of positive measure. Thus even the exact spectrum does not determine prevalence. This is logical non-determination in both directions, with no probabilistic independence assertion.
+
+One can even preserve the tensor orbit and the exact spectrum together. In three coordinates let $H_r=D_r^{-1} H D_r$ with $D_r=\mathrm{diag}(2^{r_i})$ and $r_i\ge0$. These lifts are integral by the factor $x_i$ in each row. They have identical fractional spectra by the intertwining argument in both directions. Put $m=\max r_i$. Except on null coordinate planes the only rational case is $v_i+r_i=m$ for all $i$, by primitivity. Consequently
+\[
+ \mu_{H_r}=1-\frac{2^{-(3m-\sum r_i)}}7 .
+\]
+For $r=(t,t,t)$ and $(0,0,3t)$ the coordinate changes have equal determinant. The relative conjugacy lies in $\mathrm{SL}_3(\Q)$, but changes the sampling lattice. The prevalences are $6/7$ and $1-2^{-6t}/7$.
+
+\newpage
+\section{Prior work, checks and limits}
+DeMarco and Ghioca \cite{dg} obtain irrational local heights and an interval of values for a fixed example over a function field. This is a close antecedent for reading a height through valuation itineraries. Fan, Liao, Wang and Zhou \cite{fan} study symbolic representations of $p$-adic repellers. The return maps here are computed explicitly, including the different numbers of actual iterates per symbol.
+
+Symbolic word growth and dimension have an extensive literature \cite{simpson}. Polynomial exponents between one and two already occur for subshifts, as discussed by Artigue, Carrasco-Olivera and Monteverde \cite{poly}. Our $3/2$ calculation concerns a specific integral recurrence, its leading constant and the unrestricted primitive input space. The distinction from restriction-monotone tensor invariants uses the definitions in \cite{cvz,scale}. The claims submitted for scrutiny concern the simultaneous arithmetic examples, the changes within one output orbit and the pure-product calculation. We make no priority claim.
+
+\textbf{Checks.} Run \texttt{python -B feedback.py} and \texttt{python -B output\_growth.py} in the source directory. The former checks both return permutations through 15 target bits and the transition table for $M$. The latter checks prefix counts and finite orbits. The Lean file \texttt{ATG.Feedback} verifies the inverse output changes, pencil determinant identity, polynomial return and difference identities, digit carry and interval inequalities for the sum. The global arguments about spectra, measure, limits and tensor equivalence are written proofs.
+
+\textbf{Questions.} Which exponents occur in the single $\mathrm{SL}_2(\Z_2)$ output orbit of $P$? Which rates persist on allowing non-pure starts of tensor products wherever the iterates remain nonzero? How does the distribution of output bins change under integral measurement restrictions?
+
+\begin{thebibliography}{9}\small
+\bibitem{dg} L. DeMarco and D. Ghioca, \href{https://arxiv.org/abs/1602.05614}{Rationality of dynamical canonical height}, Theorems 1.2--1.3 and Section 6.
+\bibitem{fan} A. Fan, L. Liao, Y. F. Wang and D. Zhou, \href{https://numdam.org/articles/10.1016/j.crma.2006.12.007/}{p-adic repellers in $\Q_p$ are subshifts of finite type}.
+\bibitem{simpson} S. G. Simpson, \href{https://arxiv.org/abs/1702.04394}{Symbolic dynamics: entropy = dimension = complexity}.
+\bibitem{poly} A. Artigue, D. Carrasco-Olivera and I. Monteverde, \href{https://arxiv.org/abs/1801.08774}{Polynomial entropy and expansivity}, introduction.
+\bibitem{cvz} M. Christandl, P. Vrana and J. Zuiddam, \href{https://arxiv.org/abs/1709.07851}{Universal points in the asymptotic spectrum of tensors}.
+\bibitem{scale} P. B\"urgisser et al., \href{https://arxiv.org/abs/1711.08039}{Alternating minimization, scaling algorithms, and the null-cone problem from invariant theory}.
+\bibitem{ten} Arithmetic Tensor Geometry, \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-x-instability.pdf}{Paper X, Open and exceptional regions of arithmetic growth}, Sections 15--20. The counting examples overlap explicitly with this companion draft.
+\end{thebibliography}
+\end{document}

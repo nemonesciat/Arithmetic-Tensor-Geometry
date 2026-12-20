@@ -1,6 +1,14 @@
 # Generation, evolution and observation
 
+## Paper XI · One tensor orbit, three arithmetic spectra
+
+[Review draft](paper-xi-feedback.pdf) · [Source](paper-xi-feedback.tex) · [Lean identities](../../lean/ATG/Feedback.lean)
+
+Run `python -B feedback.py` and `python -B output_growth.py` here with Python 3.10+. The first checks two return maps through 15 bits and the periodic-tail transition table, plus selected query budgets from Paper X. Sections 8–9 restate the counting examples from X and compare input measures.
+
 ## Paper X · Open and exceptional regions of arithmetic growth
+
+Draft 5 adds precision pricing in Section 21 and makes the binary endpoint bound explicit.
 
 Draft 4 adds [output counts](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Counting-distinguishable-arithmetic-outputs), four dyadic transitions and bidirectional coupling. Run `python -B output_growth.py` and `python -B survivors.py` in this directory. The latter searches reduced fractions through height 2048. [Selected Lean proofs](../../lean/ATG/OutputGrowth.lean) cover identities and bounds.
 
