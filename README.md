@@ -2,7 +2,7 @@
 
 *A First Course in Arithmetic Tensor Geometry*
 
-**[Research papers I–XIII](notes/ternary-growth/#standalone-manuscripts-for-review)** · [Illustrated guide](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Illustrated-guide-to-the-six-papers) · [VIII · Projection and deletion](notes/group-tensors/paper-viii-projection.pdf) · [IX · How many inputs reveal a group law?](notes/group-tensors/paper-ix-words.pdf) · [X · Open and exceptional regions of arithmetic growth](notes/visibility/paper-x-instability.pdf) · [XI · One tensor orbit, four arithmetic growth laws](notes/visibility/paper-xi-feedback.pdf) · [XII · Embeddings and iteration](notes/visibility/paper-xii-embeddings.pdf) · [XIII · Changing interactions](notes/visibility/paper-xiii-changing.pdf)
+**[Research papers I–XIV](notes/ternary-growth/#standalone-manuscripts-for-review)** · [Illustrated guide](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Illustrated-guide-to-the-six-papers) · [VIII · Projection and deletion](notes/group-tensors/paper-viii-projection.pdf) · [IX · How many inputs reveal a group law?](notes/group-tensors/paper-ix-words.pdf) · [X · Open and exceptional regions of arithmetic growth](notes/visibility/paper-x-instability.pdf) · [XI · One tensor orbit, four arithmetic growth laws](notes/visibility/paper-xi-feedback.pdf) · [XII · Embeddings and iteration](notes/visibility/paper-xii-embeddings.pdf) · [XIII · Changing interactions](notes/visibility/paper-xiii-changing.pdf) · [XIV · Memory and angle](notes/visibility/paper-xiv-memory.pdf)
 
 The papers are research drafts for review. The collection includes PDFs, source files, computational checks and links to the Lean proofs.
 

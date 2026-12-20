@@ -12,14 +12,14 @@
 \newcommand{\Q}{\mathbb Q}
 \begin{document}
 \markright{\small ARITHMETIC TENSOR GEOMETRY\quad / \quad XIII\qquad Changing interactions}
-{\small PAPER XIII / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+{\small PAPER XIII / REVIEW DRAFT 2 \hfill ARITHMETIC TENSOR GEOMETRY}
 
 \vspace{4mm}
 {\LARGE\bfseries Transcendental lattice growth with a fixed kernel\\in a changing tensor\par}
 \medskip
 {\small AI-assisted research draft prepared with OpenAI Codex. Independent verification and priority review pending. Selected identities checked in Lean.}
 
-\textbf{Abstract.} Let a symmetric bilinear interaction and a vector both be updated by left multiplication by that vector in the current product. For one integral product in dimension three the first rank loss can occur at any prescribed positive step by changing the integral vector alone. For the vector $(2,1,0)$ the combined linear kernel is constant over the rationals, while the normalized valuation of the maximal determinantal divisor is transcendental at every prime at least five. We derive a series and apply Roth's theorem. We also distinguish this autonomous rule from two controlled variants exhibiting a fold of invariant circles and an attracting inverse limit of angle tripling.
+\textbf{Abstract.} Let a symmetric bilinear interaction and a vector both be updated by left multiplication by that vector in the current product. For one integral product in dimension three the first rank loss can occur at any prescribed positive step by changing the integral vector alone. For the vector $(2,1,0)$ the combined linear kernel is constant over the rationals, while the normalized valuation of the maximal determinantal divisor is transcendental at every prime at least five. We derive a series and apply Roth's theorem. A second integer tensor realizes chaotic angular dynamics modulo scale, contraction in one direction at seven and transcendental lattice growth in one orbit. We also distinguish this autonomous rule from two controlled variants exhibiting a fold of invariant circles and an attracting inverse limit of angle tripling.
 
 \section{A shared update}
 For a finite-dimensional vector space $V$ and a symmetric bilinear map $T_n$ to $V$, use the convention of Paper XII \cite{twelve}:
@@ -167,11 +167,77 @@ The inverse limit is a classical solenoid construction. For comparison Kruglov, 
 
 The distinction between storage and feedback matters. On the attracting set one exact value of the memory together with the present angle determines the past. The first $k$ terms leave uncertainty at most $(4/3)4^{-k}$ in the coefficient. Two histories first differing at step $j$ have distance at least $(\sqrt3-2/3)4^{1-j}$ at the same present angle. Finite observation precision therefore places a logarithmic bound on recoverable depth in the worst case.
 
-\textbf{Open directions.} Does the unmodified shared update support an attracting solenoid after quotienting its overall scale? Section 4 explains why the scale matters. Can a memory direction that influences the next state retain the same explicit decoding bounds? Can a two-dimensional integral product have a transcendental maximal-minor rate under this update? The dimension-three proof uses an affine recurrence and a separate direction to accumulate divisibility.
+\newpage
+\section{One angle driving a local lattice}
+Here is a second integral example of the unmodified rule of Section 1. Identify the first two coordinates with a Gaussian number and the third with a scalar. Write $\alpha=2+i$, $\ell(u)=\mathrm{Im}(\bar\alpha u)$ and define
+\[
+ C((u,s),(v,t))=(uv,\ell(u)t+\ell(v)s),\qquad
+ P(z,d)(u,s)=(zu,ds).
+\]
+The state is $(z,0)$ and the tensor is $P(z,d)C$. Use $z_0=\alpha^3=2+11i$, $d_0=1$. Explicitly the initial tensor has the three symmetric output slices
+\[
+ \begin{pmatrix}2&-11&0\\-11&-2&0\\0&0&0\end{pmatrix},
+ \quad\begin{pmatrix}11&2&0\\2&-11&0\\0&0&0\end{pmatrix},
+ \quad\begin{pmatrix}0&0&-1\\0&0&2\\-1&2&0\end{pmatrix}.
+\]
+\begin{theorem}
+Within this invariant family the real dynamics modulo positive scale has a locally attracting circle carrying the mixing map of angle tripling. The indicated integral orbit approaches this circle and has nonperiodic angular itinerary in the sense of never repeating an angle. Its third output contracts to zero over $\Q_7$. The combined matrix has constant rational kernel and
+\[
+ \lim_{n\to\infty}2^{-n}v_7(\Delta(M_n))
+ =\frac13+\sum_{j\ge0}\frac1{2^{6\cdot7^j}-1}.
+\]
+The limit is transcendental.
+\end{theorem}
 
-\textbf{Verification boundary.} The Lean module \texttt{ATG.ChangingTensor} checks the triangular update, affine formula identities, exact first zero and delay, a normalization identity and the radial factorization. The companion \texttt{changing.py} independently iterates the integer product and state for short depths, checks the predicted local index and tests longer finite valuation sums. The asymptotic, topological and transcendence arguments are written proofs.
+\textbf{Real dynamics.} Left multiplication acts by $(v,t)\mapsto(z^2v,d\ell(z)t)$. Thus the actual tensor update closes exactly:
+\[
+ z'=z^3,\quad d'=\ell(z)d^2,\qquad
+ u'=u^3,\quad h'=\ell(u)h^2,\quad
+ u=z/|z|,\quad h=d/|z|.
+\]
+Since $|\ell(u)|\le\sqrt5$, the tube $\sqrt5|h|<1$ tends to the circle $h=0$ by repeated squaring of the bound. Initially $\sqrt5|h|=1/5$. Section 5 gives mixing on the circle. Repetition of a direction would make $\alpha/\bar\alpha=(3+4i)/5$ a root of unity, impossible since it is not a Gaussian integer. The angular derivative grows as $3^n$. Density or equidistribution of this particular orbit is not claimed.
+
+\newpage
+\section{Reading the angular orbit at seven}
+The columns of $C$ span the integer lattice, since complex multiplication includes the two unit basis outputs and $\ell(1)=-1$. Hence $\Delta(M_n)=|z_n|^2|d_n|$ whenever $d_n\ne0$. The norm factor is a power of five. For $m=n+1$,
+\[
+ \ell(z_n)=5\,\mathrm{Im}(\alpha^{3^m-1}).
+\]
+No factor vanishes by the root-of-unity argument. Thus all $P_n$ are invertible and the rational kernel is fixed.
+
+Write $U_k=\mathrm{Im}(\alpha^k)$, a Lucas sequence with $U_0=0,U_1=1$ and $U_{k+2}=4U_{k+1}-5U_k$. The following valuation step is standard Lucas theory \cite{sanna}. Modulo seven the Gaussian ring reduces to a field. The order of $\alpha/\bar\alpha$ there is eight, since $\alpha^4=-7+24i$ is purely imaginary modulo seven and $\alpha^8=-527-336i$. Hence $7\mid U_k$ exactly for $8\mid k$. The difference $\alpha^8-\bar\alpha^8$ has valuation one. Applying the same binomial argument as in Section 3 to the ratio of these units gives $v_7(U_{8t})=1+v_7(t)$.
+
+Now $8\mid 3^m-1$ exactly for even $m$, whereas the order of three modulo seven is six and $v_7(3^6-1)=1$. Consequently
+\[
+ v_7(\ell(z_{m-1}))=
+ {\bf1}_{2\mid m}+\sum_{j\ge0}{\bf1}_{6\cdot7^j\mid m}.
+\]
+The two schedules overlap. Their contributions add. The recurrence for $d$ doubles the previous valuation before adding this quantity. Summing with weights $2^{-m}$ proves the formula. Denominators through index $J$ divide $2^{6\cdot7^J}-1$ and the tail is smaller than four times its inverse seventh power. Section 4 proves transcendence. The third direction contracts while the first block stays invertible over $\Z_7$.
+
+\textbf{A control experiment.} Replace $\ell$ everywhere by $\mathrm{Im}$. The angular orbit is unchanged but $8$ never divides $3^m$, so the local rate is zero. It is the line from which the angle is measured that selects the arithmetic. This is one-way coupling. For full contraction one can multiply both initial state and tensor by seven. The pair then gains a common factor $7^{3^n}$, leaving the real direction and the rate of the primitive matrix at seven unchanged. The raw maximal-minor valuation then includes $3\cdot3^n$ and needs a different normalization.
+
+\newpage
+\section{A binary obstruction for linear families}
+Is the third coordinate needed? Here is a restricted lower bound. Suppose a two-dimensional state is $z\in\mathbb C$ in real coordinates, $T_z$ depends real-linearly on $z$ with integral coefficients, and the shared update sends $(z,T_z)$ to $(z^3,T_{z^3})$ identically. Assume the combined matrix $M(z)$ has rank two at every nonzero real $z$. Then
+\[
+ \Delta(M(z))=c|z|^2\qquad(0\ne z\in\Z[i])
+\]
+for a fixed positive integer $c$.
+
+Indeed, $M(z^3)=L_zM(z)$ forces equality of the two row spaces by full rank. The row space varies continuously on the unit circle and is constant there because tripling has a dense orbit (or use the dense set of preimages of one). Homogeneity extends this to all nonzero $z$. All two-rowed minors therefore have constant ratios as Pl\"ucker coordinates. Choose a nonzero one $q$. It is a homogeneous quadratic with no real projective zero, and $q(z^3)=\det(L_z)q(z)$ as a polynomial identity.
+
+In independent complexified variables $Z=x+iy,W=x-iy$ the projective zeros of $q$ are forward invariant under $[Z:W]\mapsto[Z^3:W^3]$. Any finite nonzero ratio with a finite forward orbit has modulus one. Every ratio of modulus one represents a real direction, which was excluded. Thus only zero and infinity are possible. Reality interchanges them, giving $q$ proportional to $ZW=x^2+y^2$. Each proportionality constant is an integer by evaluation at $(1,0)$, proving the assertion by taking the gcd. Hence the dyadically normalized valuation is zero or diverges, never finite positive. This does not cover nonlinear families, rank defects or other binary angular maps.
+
+\textbf{Scope of the comparison.} The two-dimensional argument is about a changing interaction slaved linearly to the current state. The third coordinate of Section 8 stores its own history. In particular two lifts with the same current angle may have different transverse factors. Matrix divisibility sequences from Jacobians \cite{matrixdiv} provide a related setting for determinant observations. Here the clock is a sparsely sampled Lucas sequence and the determinant accumulates its valuations with geometric weights. No claim of priority for Lucas lifting, the circle map or the transcendence criterion is intended.
+
+\newpage
+\textbf{Open directions.} Does the unmodified shared update support an attracting solenoid after quotienting its overall scale? Section 4 explains why the scale matters. A companion draft (Paper XIV) studies a controlled model with memory acting on the next angle. Can a two-dimensional integral product have a transcendental maximal-minor rate under this update? The dimension-three proof uses an affine recurrence and a separate direction to accumulate divisibility.
+
+\textbf{Verification boundary.} The Lean module \texttt{ATG.ChangingTensor} checks the triangular update, affine formula identities, exact first zero and delay, a normalization identity and the radial factorization. It also checks the complex block update, the norm and selected arithmetic identities from Sections 8 and 9. The companion \texttt{changing.py} independently iterates the integer product and state for short depths, checks the predicted local index and tests longer finite valuation sums. The asymptotic, topological and transcendence arguments are written proofs.
 
 \begin{thebibliography}{9}\small
+\bibitem{sanna} C. Sanna, \href{https://www.mathstat.dal.ca/FQ/Papers1/54-2/Sanna02242016.pdf}{The $p$-adic valuation of Lucas sequences}, Fibonacci Quarterly 54 (2016), 118--124.
+\bibitem{matrixdiv} G. Cornelissen and J. Reynolds, \href{https://arxiv.org/abs/1107.2203}{Matrix divisibility sequences}.
 \bibitem{twelve} Arithmetic Tensor Geometry, \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xii-embeddings.pdf}{Paper XII, Comparing tensor powers under embeddings that preserve iteration}, draft 2, Section 12.
 \bibitem{roth} K. F. Roth, \href{https://doi.org/10.1112/S0025579300000644}{Rational approximations to algebraic numbers}, Mathematika 2 (1955), 1--20.
 \bibitem{adaptive} R. Berner, T. Gross, C. Kuehn, J. Kurths and S. Yanchuk, \href{https://arxiv.org/abs/2304.05652}{Adaptive Dynamical Networks}.

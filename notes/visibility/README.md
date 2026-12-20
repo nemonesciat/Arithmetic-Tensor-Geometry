@@ -1,10 +1,16 @@
 # Generation, evolution and observation
 
+## Paper XIV · A solenoid with two-way feedback from an integral homogeneous map
+
+[Draft 1](paper-xiv-memory.pdf) · [Source](paper-xiv-memory.tex) · [Checks](phase_memory.py)
+
+Run `python -B phase_memory.py` for both papers. The script checks the angular arithmetic of XIII, numerical agreement of polynomial and normalized maps, and finite memory histories. The existing HTML demonstration illustrates the earlier one-way model only.
+
 ## Paper XIII · Transcendental lattice growth with a fixed kernel in a changing tensor
 
 [Review draft](paper-xiii-changing.pdf) · [Source](paper-xiii-changing.tex) · [Lean lemmas](../../lean/ATG/ChangingTensor.lean) · [Offline demonstration](changing.html)
 
-Run `python -B changing.py` for direct integer checks of the product and minors, followed by finite valuation sums. The demonstration covers the controlled examples in Sections 5–7.
+Draft 2 adds a second integral tensor with a mixing angle, seven-adic contraction and transcendental lattice growth in Sections 8–10. Run `python -B changing.py` for direct integer checks of the product and minors, followed by finite valuation sums. The demonstration covers the controlled examples in Sections 5–7.
 
 ## Paper XII · Comparing tensor powers under embeddings that preserve iteration
 

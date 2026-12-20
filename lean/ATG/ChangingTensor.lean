@@ -77,4 +77,42 @@ theorem radial (r μ : ℝ) :
 #print axioms halved
 #print axioms weights
 #print axioms radial
+
+/- The Gaussian phase drives the vertical coefficient. -/
+def phaseB (x y : V) : V :=
+  (x.1*y.1-x.2.1*y.2.1, x.1*y.2.1+x.2.1*y.1,
+    (2*x.2.1-x.1)*y.2.2+(2*y.2.1-y.1)*x.2.2)
+
+def block (a b d : ℚ) (v : V) : V :=
+  (a*v.1-b*v.2.1, b*v.1+a*v.2.1, d*v.2.2)
+
+theorem phaseStep (a b d : ℚ) (v : V) :
+    block a b d (phaseB (a,b,0) (block a b d v)) =
+      block (a^3-3*a*b^2) (3*a^2*b-b^3) ((2*b-a)*d^2) v := by
+  ext <;> simp [block, phaseB] <;> ring
+
+theorem phaseNorm (a b : ℚ) :
+    (a^3-3*a*b^2)^2+(3*a^2*b-b^3)^2 = (a^2+b^2)^3 := by ring
+
+theorem clockRead (a b : ℚ) : 2*(a+2*b)-(2*a-b) = 5*b := by ring
+
+theorem phaseBound (a b : ℝ) :
+    5*(a^2+b^2)-(2*b-a)^2 = (2*a+b)^2 := by ring
+
+theorem eighthPower :
+    ((-7:ℤ)^2-24^2, 2*(-7:ℤ)*24) = (-527,-336) ∧
+    (336:ℕ)%7 = 0 ∧ (336:ℕ)%49 ≠ 0 := by decide
+
+theorem feedbackNorm (a b : ℝ) :
+    (a^2-b^2)^2+(2*a*b)^2 = (a^2+b^2)^2 := by ring
+
+theorem shadowConstant : ((2:ℚ)/16)*(4/3+4/3)/2 < 1 := by norm_num
+
+#print axioms phaseStep
+#print axioms phaseNorm
+#print axioms clockRead
+#print axioms phaseBound
+#print axioms eighthPower
+#print axioms feedbackNorm
+#print axioms shadowConstant
 end ATG.ChangingTensor

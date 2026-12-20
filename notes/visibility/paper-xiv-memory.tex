@@ -1,0 +1,116 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{myheadings}
+\emergencystretch=2em
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\begin{document}
+\markright{\small ARITHMETIC TENSOR GEOMETRY\quad / \quad XIV\qquad Memory and angle}
+{\small PAPER XIV / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+
+\vspace{4mm}
+{\LARGE\bfseries A solenoid with two-way feedback\\from an integral homogeneous map\par}
+\medskip
+{\small AI-assisted research draft prepared with OpenAI Codex. Independent verification and priority review pending.}
+
+\textbf{Abstract.} In a model of Paper XIII a contracting memory records the past of a tripling angle. We allow memory to change the angle in turn. An explicit Lipschitz condition gives conjugacy to the tripling solenoid and Cantor fibers over the physical angle. A degree-seven homogeneous polynomial map in four real coordinates with integer coefficients realizes the construction modulo positive scaling. The proof gives quantitative bounds on the recovery of finite histories. The invariant set is a classical type of attractor. Our objective is a checkable realization with explicit feedback and observation costs.
+
+\section{The two directions of influence}
+Use radians, the usual distance on $\C$, and shortest arc distance on the unit circle. Put $D=\{(u,w):|u|=1,\ |w|\le3/2\}$. For a continuous real phase adjustment $\delta$ on $D$, consider
+\[
+ F(u,w)=\left(u^3 e^{i\delta(u,w)},\, u+w/4\right).
+\]
+The first coordinate writes to memory. Varying $w$ at fixed $u$ can change the next angle. This removes the one-way assumption of Paper XIII \cite{xiii}. The system has no external input and uses no training procedure.
+
+\begin{theorem}
+Suppose
+\[
+ |\delta(u,w)-\delta(v,b)|\le A|u-v|+B|w-b|,
+ \qquad A,B\ge0,\quad A+4B<3,\quad A+4B/3<2.
+\]
+Then $F$ maps $D$ injectively into its interior relative to the cylinder. Its attracting set $K=\bigcap_{n\ge0}F^n(D)$ is conjugate to the inverse limit of circle tripling with its shift. At every specified present angle the possible memory values on $K$ form a Cantor set.
+\end{theorem}
+
+\newpage
+\section{A unique past and an expanding model}
+The memory modulus after one step is at most $11/8$. Nested compactness gives uniform attraction of $D$ to $K$, and compactness gives full histories there. For two points with the same image, $w-b=-4(u-v)$, so $|u-v|\le3/4$. The signed angle difference $t$ in $[-\pi,\pi]$ thus has $|t|\le2\arcsin(3/8)<1$. Equality of the outgoing angles requires
+\[
+ 3t+\delta(u,w)-\delta(v,b)\in2\pi\Z.
+\]
+The absolute value is at most $(3+A+4B)|t|<6$, and at least $(3-A-4B)|t|$. Hence $t=0$ and the points coincide. In particular each point in $K$ determines a unique two-sided trajectory.
+
+Represent the tripling solenoid by sequences $(v_n)_{n\in\Z}$ of unit complex numbers with $v_{n+1}=v_n^3$, in the product topology. To such a sequence attach a bounded real sequence $h$, and put
+\[
+ u_n=v_ne^{ih_n},\quad w_n=\sum_{j\ge1}4^{1-j}u_{n-j},
+ \qquad (\mathcal T h)_n=\frac{h_{n+1}-\delta(u_n,w_n)}3.
+\]
+The memory series is bounded by $4/3$. In supremum norm on bounded real sequences the Lipschitz constant of $\mathcal T$ is at most $(1+A+4B/3)/3<1$. The unique fixed point gives a full trajectory of $F$. The construction commutes with the shift.
+
+Conversely take a full trajectory in $K$. Its bounded memory forces the displayed series by backward substitution. The only bounded solution of $h_{n+1}=3h_n+\delta(u_n,w_n)$ is
+\[
+ h_n=-\sum_{j\ge0}3^{-j-1}\delta(u_{n+j},w_{n+j}).
+\]
+Thus $v_n=u_ne^{-ih_n}$ gives a tripling history. These constructions are inverse by uniqueness. Continuity of the latter map follows from uniform tails and continuity of all iterates on $K$, including the inverse by compactness and injectivity. A continuous bijection from compact $K$ to the Hausdorff history space is a homeomorphism. Tripling takes any open arc onto the circle after sufficiently many steps. Cylinder neighborhoods in the history space reduce to conditions on their earliest angle, so the shift is mixing. Periodic histories are dense by approximating that angle by periodic points.
+
+\newpage
+\section{Observing the physical angle}
+The conjugacy can change the angle coordinate. To identify the fibers in the actual observation, fix $u_0$ and take all pasts $(v_n)_{n\le0}$ for ordinary tripling with $v_0=u_0$. Repeat the contraction on indices $n<0$ with boundary $h_0=0$. The same bound holds. In the reverse direction the finite recursion $h_n=(h_{n+1}-\delta(u_n,w_n))/3$ from $h_0=0$ gives a bounded sequence, continuous at each index in the actual past. This gives a homeomorphism of the physical fiber with the space of ordinary tripling pasts at a fixed point. The latter is a product of three choices at each step, hence a Cantor set. This finishes the theorem.
+
+\textbf{Quantitative recovery.} Write $H=\|\delta\|_\infty$. For the fixed-boundary construction $|h_n|\le H/2$. Label a raw tripling past recursively by its three root choices using a fixed ordering at each parent. If two pasts first differ at depth $j$, their raw angles there differ by $2\pi/3$. When $H<2\pi/3$ their physical angles there differ by at least $2\pi/3-H$.
+
+Here is an explicit decoding scale for $A=3/16$, $B=1/8$, $H\le3/16$. Equip the cylinder with distance the maximum of arc distance and memory distance. Suppose the output distance is $e<1/10$. For predecessor angle difference $t$ the memory equation gives $|u-v|\le e+3/4$, so $|t|<1$ and $|w-b|\le4(e+|t|)$. The unwrapped outgoing angle difference is bounded by $(3+A+4B)|t|+4Be<4$, excluding wrapping to within $e$ of a nonzero multiple of $2\pi$. Thus
+\[
+ |t|\le\frac{1+4B}{3-A-4B}e<e,\qquad |w-b|\le8e.
+\]
+Consequently at the same present angle, memory distance below $8^{-k}/10$ forces agreement of the first $k$ raw labels. This gives a sufficient precision for distinguishing cylinders. For a worst-case lower bound there are $3^k$ labels at that angle, so at least $\lceil k\log_2 3\rceil$ bits of memory observation are necessary to identify every one. The exponent in the sufficient bound is not asserted optimal.
+
+\newpage
+\section{An integral tensor realization}
+Use two complex coordinates $z,y$ viewed as four real ones. Work on $z\ne0$ modulo positive real scaling, with $u=z/|z|$, $w=y/|z|$. Put
+\[
+ S=|z|^2,\quad R=\mathrm{Re}(y\bar z),\quad
+ Q=16S+iR,\quad E=256S^2+R^2.
+\]
+The map
+\[
+ \boxed{\quad z'=4z^3Q^2,\qquad y'=(y+4z)SE \quad}
+\]
+has homogeneous integral coordinate polynomials of degree seven. On dividing both outputs by $|z'|=4|z|^3E$ its induced map is precisely $F$ with
+\[
+ \delta(u,w)=2\arctan\big(\mathrm{Re}(w\bar u)/16\big).
+\]
+Indeed $Q^2/E$ has this argument and unit modulus. Since the derivative of arctangent has modulus at most one, the bounds are $A=3/16$, $B=1/8$, $H\le3/16$. At $u=1$ changing the real part of $w$ changes the angle. The tensor can be represented by a seven-linear map by assigning each monomial to one ordering of the slots. Symmetrizing and multiplying by $7!$ gives an integral symmetric interaction inducing exactly the same map on positive rays.
+
+This is a fixed higher-order tensor acting repeatedly on a state that includes memory. It is distinct from the specific changing bilinear product of Paper XIII. The fractal is an invariant set of the induced dynamics. A finite array of coefficients by itself carries no such assertion. We use oriented rays throughout, without identifying antipodes.
+
+\textbf{One parameter.} Replacing $16$ by a positive integer $b$ in $Q$ and $256$ by $b^2$ in $E$ gives $A=3/b$, $B=2/b$. The theorem applies already for $b\ge4$. These are sufficient bounds. They do not locate a bifurcation below four. The singular set $z=0$ lies outside the chosen chart, and no claim is made about global attraction in the full vector space.
+
+\newpage
+\section{Related work and open tests}
+The classical solenoid mechanism uses angular expansion with transverse contraction. Kruglov, Kuznetsov and Pikovsky \cite{smale} develop an expanding phase mechanism in a distributed system. Our proof is a direct construction of the conjugacy for the stated bounds. It is not a new topological type of attractor. Gelss and Schuette \cite{fractals} generate geometric fractals with Kronecker products and tensor decompositions. Here the input is a finite homogeneous map, and the object of study is its repeated action.
+
+There is also a connection with recurrent computation. Mayer and Obst \cite{echo} study fractal representations of input histories in echo-state networks. Irie and coauthors \cite{fast} study weights that update themselves during execution. In our model the stored coefficient changes future angles even without an objective function. Backpropagation \cite{backprop} would be a separate calculation. For example, for a trainable parameter $a$, state $s_{j+1}=F_a(s_j)$ and differentiable terminal loss $L(s_n)$, define the covectors
+\[
+ \lambda_n=DL(s_n),\qquad \lambda_j=\lambda_{j+1}D_sF_a(s_j).
+\]
+For a fixed initial state the loss derivative is $\sum_{j=0}^{n-1}\lambda_{j+1}\partial_a F_a(s_j)$. These equations differentiate a trajectory. They are different from reconstructing earlier states using the memory coefficient.
+
+\textbf{Further questions.} Determine the optimal observation cost for the physical fibers, the smallest degree permitting two-way coupling and the fate of the attractor under larger feedback. Can a bilinear interaction with the shared update of Paper XIII supply its own contracting memory? This construction leaves that question open.
+
+\textbf{Verification.} The companion script checks the polynomial identity on sampled integer lifts and the code bounds numerically. Lean checks a norm identity and a contraction constant in \texttt{ATG.ChangingTensor}. The conjugacy, fiber and decoding arguments are written proofs. Priority has not been established.
+
+\begin{thebibliography}{9}\small
+\bibitem{xiii} Arithmetic Tensor Geometry, \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xiii-changing.pdf}{Paper XIII}, review draft 2.
+\bibitem{smale} V. Kruglov, S. Kuznetsov and A. Pikovsky, \href{https://arxiv.org/abs/1401.0454}{Attractor of Smale-Williams type in autonomous distributed system}.
+\bibitem{fractals} P. Gel{\ss} and C. Sch\"utte, \href{https://arxiv.org/abs/1812.00814}{Tensor-generated fractals}.
+\bibitem{echo} N. M. Mayer and O. Obst, \href{https://arxiv.org/abs/2205.09348}{Analyzing Echo-state Networks Using Fractal Dimension}.
+\bibitem{fast} K. Irie et al., \href{https://arxiv.org/abs/2202.05780}{A Modern Self-Referential Weight Matrix That Learns to Modify Itself}.
+\bibitem{backprop} D. Rumelhart, G. Hinton and R. Williams, \href{https://doi.org/10.1038/323533a0}{Learning representations by back-propagating errors}, Nature 323 (1986).
+\end{thebibliography}
+\end{document}
