@@ -1,5 +1,11 @@
 # Generation, evolution and observation
 
+## Paper XVII · The Geometry of Arithmetic Memory and the Emergence of Invariants
+
+[Draft 1](paper-xvii-emergence.pdf) · [Source](paper-xvii-emergence.tex) · [Lean lemmas](../../lean/ATG/Emergence.lean) · [Checks](emergence.py)
+
+Run `python -B emergence.py` for exact prefix checks of two quadratic irrationals, a cubic and Euler's number after integer shifts.
+
 ## Paper XVI · When removable couplings leave arithmetic memory
 
 [Draft 2](paper-xvi-coupling.pdf) · [Source](paper-xvi-coupling.tex) · [Lean lemmas](../../lean/ATG/Coupling.lean) · [Checks](coupling.py) · [Autonomous checks](autonomous.py)

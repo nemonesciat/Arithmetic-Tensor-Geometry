@@ -1,3 +1,4 @@
+import ATG.Emergence
 import ATG.Coupling
 import ATG.MemoryLearning
 import ATG.ChangingTensor

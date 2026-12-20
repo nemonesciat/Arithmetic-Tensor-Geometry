@@ -1,0 +1,157 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{myheadings}
+\emergencystretch=2em
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newcommand{\Q}{\mathbb Q}
+\begin{document}
+\markright{\small ARITHMETIC TENSOR GEOMETRY\quad / \quad XVII\qquad Memory and invariants}
+{\small PAPER XVII / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+
+\vspace{4mm}
+{\LARGE\bfseries The Geometry of Arithmetic Memory and the Emergence of Invariants\par}
+\medskip
+{\large Which numbers can a feedback rule produce?\par}
+\smallskip
+{\small AI-assisted research draft prepared with OpenAI Codex. Independent verification and priority review pending.}
+
+\textbf{Abstract.} Hold two integral quadratic tensors and one integer seed fixed. A finite controller chooses a tensor by polynomial sign tests on the current valuations. For a real number field $K$ and comparison degree at most $D\ge1$, the attainable normalized content rates are precisely the numbers in $[0,1]$ of degree at most $D$ over $K$. The lower bound comes from the geometry of a limiting direction. The upper bound uses root isolation and binary subdivision. A finite factorial computation permits $e-2$ with the same tensors. For a single homogeneous map we prove a separate rationality obstruction away from ties between monomials.
+
+\section{Which information survives?}
+Let $T$ act on a state space and let $O$ be an observation. Identify $x,y$ if
+\[
+ O(T^n x)=O(T^n y)\quad\text{for every }n\ge0.
+\]
+The quotient records exactly the possible future observation sequences. Its shift is well defined. Any deterministic predictor with no outside clock must distinguish different futures, and storing the quotient class suffices. For controlled systems require agreement after every finite input word. When feedback is fixed, include the controller state in the system.
+
+Refining observations gives surjections between these quotients. Compatible threads in their inverse limit need not all be realized by actual states. For example, for the clock $t\mapsto t+1$ on positive integers, observe $\min(k,v_p(t))$. The quotient is the residues modulo $p^k$ by waiting for one phase to hit zero. The inverse limit is $\mathbb Z_p$, while the actual phases are countable and dense in it.
+
+\textbf{Thesis.} To determine which invariants can emerge, specify the information retained by the dynamics, which distinctions an observer can make and how its answers affect subsequent transformations. Sections 2--4 fix the tensors and vary only this last mechanism. Section 5 compares memory costs. Section 6 removes the controller.
+
+\textbf{Scope.} All rates here concern a specified orbit. Exact sign tests on unbounded integers are computational resources. The two quadratic maps are fixed, while their selection rule depends on the desired number. The classification is for this family.
+
+\newpage
+\section{Two quadratic maps and the geometry of a decision}
+Fix any prime $p$. Start from $(1,p)$ and at each step choose
+\[
+ T_i(x,y)=(p^i x^2,y^2),\qquad i\in\{0,1\}.
+\]
+Both are regular homogeneous maps over characteristic zero. Write $(a,b)=(v_p(x),v_p(y))$. The update is $(2a+i,2b)$. Thus $b_n=2^n$, $0\le a_n<b_n$, and the normalized exponent of $p$ in the gcd is
+\[
+ r_n=\frac{a_n}{b_n}=\sum_{j=0}^{n-1}i_j2^{-j-1},\qquad
+ r_n\le L=\lim r_n\le r_n+2^{-n}.
+\]
+The observable returns to the choice of transformation through $a_n$. One bit is written per step. From any state a word $w$ of length $m$ acts by
+\[
+ (a,b)\longmapsto(2^ma+[w]_2,2^mb).
+\]
+Consequently concatenation obeys $[uv]_2=2^{|v|}[u]_2+[v]_2$. A branch commits the limit to one of two adjacent half intervals. The maps individually give zero and one. Any eventually periodic word gives a rational number by geometric summation.
+
+\textbf{Admissible controllers.} Fix a subfield $K\subset\mathbb R$ that is a number field, with its real embedding fixed. A deterministic controller has finitely many states and a fixed finite list of polynomial tests $P(a,b)$ with coefficients in $K$ and total degrees at most $D$. Signs, including equality, and the present state determine the bit and next state. Fixed congruence tests on $a,b$ are also allowed. No external time, changing coefficients or other memory registers are supplied.
+
+\begin{theorem}
+For $D\ge1$ the attainable limits in this model are exactly
+\[
+ \boxed{\ \{\alpha\in[0,1]:[K(\alpha):K]\le D\}\ }.
+\]
+For any one controller all its irrational limits over choices of initial finite state lie among the roots of the leading homogeneous parts $H_P(X,1)$ of its nonzero tests.
+\end{theorem}
+\begin{proof}[Proof of necessity]
+Discard identically zero tests. For a test of degree $s$ with top homogeneous part $H$, divide the value by $b_n^s$. It converges to $H(L,1)$, since $a_n/b_n\to L$ and $b_n\to\infty$. If every such limit is nonzero, all signs stabilize. Residues modulo the fixed moduli update deterministically with each bit. Together with the controller they form a finite state machine after stabilization. Its output is eventually periodic. Thus an irrational $L$ must satisfy $H(L,1)=0$ for some test. This is a nonzero univariate polynomial of degree at most $D$.
+\end{proof}
+
+\newpage
+\section{Realization, fields and composition}
+\begin{proof}[Proof of sufficiency]
+Rational numbers in $[0,1]$ have eventually periodic binary addresses, using all ones for one. For an irrational target $\alpha$, choose its minimal polynomial $f$ over $K$ of degree $s\le D$. The root is simple. Choose a closed dyadic interval containing $\alpha$ in its interior with no other root and orient the sign so $f$ is negative immediately to the left. A finite prefix selects this interval. It can be found by isolating the specified real root and refining rational bounds. At every subsequent step choose one if
+\[
+ G(a,b)=(2b)^s f\left(\frac{2a+1}{2b}\right)\le0.
+\]
+This is a polynomial of total degree at most $s$. Inside the interval this comparison means exactly that the midpoint is at most $\alpha$. The selected half interval contains $\alpha$ and its width tends to zero. Thus $L=\alpha$. The prefix and isolated root specify finite data.
+\end{proof}
+
+\textbf{Example.} For $\alpha=\sqrt2-1$ choose one precisely when
+\[
+ (2a+2b+1)^2\le 8b^2.
+\]
+Starting at $(0,1)$ in valuation coordinates, the successive numerators are $0,1,3,6,13,26,53,106$ after steps one through eight. The state always satisfies $a\le b\alpha<a+1$. The resulting normalized content tends to $\sqrt2-1$. Over $\Q$ a quadratic test is necessary. Over $\Q(\sqrt2)$ the linear comparison $2a+1\le2b(\sqrt2-1)$ suffices. The latter assumes access to the specified real algebraic constant. The former uses only integer arithmetic.
+
+\textbf{Field extensions.} For any finite extension $K/\Q$ inside the reals the cost is the relative degree for an irrational target. A finite extension of the local field with its valuation normalized by $v(p)=1$ has value group $\frac1e\mathbb Z$ for ramification index $e$. Extending the valuation does not assign an irrational valuation to an individual nonzero algebraic element. The comparison field and the valued state field play different roles.
+
+\textbf{Composition.} A finite decision tree of bounded-length blocks using these rules can be expanded into single steps with finite control. Pulling a later polynomial test back through a fixed prefix is affine substitution on $(a,b)$ and cannot increase total degree. Thus grouping steps, adding finite control or adding fixed congruence information cannot evade the degree bound. Unbounded auxiliary registers or other tensor pairs require separate analysis.
+
+\textbf{Arbitrary positive targets.} Multiplying the initial pair by $p^m$ shifts the limit by $m$ for the same word. To keep the same decisions, recover the previous variables from $(A,B)=(a+mb,(m+1)b)$ by linear substitution. This realizes $\sqrt2$ itself with $m=1$.
+
+\newpage
+\section{A factorial comparison for Euler’s number}
+The same two tensors produce $e-2$ if the comparator can perform a finite calculation of growing length. At the current state $b=2^n$ put $q=2b$, $M=2(n+1)$, and set
+\[
+ H_M=\sum_{j=0}^{M}\frac{M!}{j!}.
+\]
+Choose bit one when
+\[
+ (2a+1+2q)M!\le qH_M.
+\]
+The current $b$ gives $n$ by its bit length. The test uses integers only, with $H_0=1$ and $H_j=jH_{j-1}+1$. Since $M!$ has at least $n+1$ factors of two counted with multiplicity, $q\mid M!$. Moreover
+\[
+ 0<e-\frac{H_M}{M!}<\frac1{M!}
+\]
+by bounding the scaled tail by $\sum_{j\ge1}(M+1)^{-j}=1/M$. The candidate $2+(2a+1)/q$ lies on the $1/M!$ grid. The displayed test therefore compares it exactly with $e$, including equality with the partial sum. Binary subdivision gives $L=e-2$. The shift of Section 3 gives $e$.
+
+By \href{https://people.math.osu.edu/leibman.1/analysis/transcendental_e.pdf}{Hermite's theorem} this output is impossible for every controller of Section 2 over a number field. The factorial test uses a number of arithmetic updates growing linearly in $n$ and integers of growing bit length. It supplies an algorithm for a chosen constant. It does not show that a single quadratic polynomial map generates $e$ on its own.
+
+\section{Two measures of predictive memory}
+For an infinite binary output let $P(m)$ count distinct consecutive blocks of length $m$ over all starting times. This counts futures distinguished at horizon $m$. It differs from clipping the amplitude of a valuation at precision $k$. With the symbolic distance $2^{-j}$ at first disagreement $j$ (starting at zero), length-$m$ cylinders give the scale-$2^{-m}$ cover of the shift orbit closure. Count cylinders rather than assuming positive fractal dimension.
+
+For an algebraic irrational limit, the digits are its unique binary expansion. By \href{https://arxiv.org/pdf/math/0511674#page=3}{Adamczewski and Bugeaud, Theorem 1},
+\[
+ P(m)/m\longrightarrow\infty.
+\]
+Thus even a quadratic comparison in Section 3 generates superlinear finite-horizon diversity. The theorem does not imply exponential growth or normality. For an eventually periodic word $P(m)$ is bounded. With strictly bounded deterministic memory and no external input, eventual periodicity is forced.
+
+\newpage
+\textbf{Contrast with the clock of Paper XVI.} For the clock pulses $v_p(n+1)$ the infinite alphabet makes the unrestricted horizon count infinite even at horizon one. Fixing the precision $k$ gives exactly $p^k$ different infinite futures, reached at horizon $p^k$ or earlier. Discounting the clipped pulses gives
+\[
+ L_k=\sum_{j=1}^k(2^{p^j}-1)^{-1},\qquad
+ 0<L_\infty-L_k\le 2^{2-p^{k+1}}.
+\]
+Indeed each extra level counts multiples of its period. For the tail use $(2^m-1)^{-1}\le 2^{1-m}$ and sum over all integers from $p^{k+1}$. Paper XVI proves the limit transcendental. Finite predictive quotients alone do not decide arithmetic type.
+
+\section{A test for a single tensor}
+Let a fixed homogeneous polynomial map of degree $d\ge2$ over the integers act on a point with all coordinates nonzero throughout its orbit. Write $w_n$ for the vector of coordinate valuations. Combine equal monomials first.
+\begin{theorem}
+Suppose $w_n/d^n$ converges to a finite vector $\lambda$. If each output has a unique monomial minimizing the inner product of its exponent vector with $\lambda$, then every coordinate of $\lambda$ is rational.
+\end{theorem}
+\begin{proof}
+Eventually the same monomial wins strictly in valuation in each row. Fixed coefficient valuations disappear upon division by $d^n$. The ultrametric inequality then gives exactly $w_{n+1}=Aw_n+c$ for an integer exponent matrix $A$ with row sums $d$ and an integer vector $c$. Put $P=A/d$ and take a starting time $N$ in this regime. The generating series of $u_j=w_{N+j}/d^{N+j}$ satisfies
+\[
+ (I-zP)\sum_{j\ge0}u_jz^j=u_0+\frac{zc}{d^{N+1}(1-z/d)} .
+\]
+It is rational over $\Q$. Multiplying the series by $1-z$ and letting real $z$ increase to one gives $\lambda$ by convergence (split off any finite prefix and bound the remaining error). A finite limit at one of a rational function over $\Q$ is rational by cancellation.
+\end{proof}
+
+Thus an irrational component under these hypotheses forces a tie in at least one row at the limiting scale. A tie does not guarantee irrationality. In Paper XVI the first two limiting valuations coincide, and the two terms in $y(y+x)$ tie at that scale. For the controlled pair of Section 2 each branch has one monomial per row. There the comparison boundary supplies the missing decision.
+
+\newpage
+\section{Five investigations, one testable programme}
+\textbf{Memory geometry.} Construct future-equivalence quotients and their completions. Determine when a compatible thread is realized by an integral orbit and when it requires a completed state space. A countable dense orbit can have an uncountable completion.
+
+\textbf{Emergence of arithmetic type.} Locate the limiting directions where a comparison can change sign or where monomials tie. Section 2 gives a necessary and sufficient degree criterion in one model. Section 6 gives a necessary condition for a single polynomial map. The latter still permits ties at every step.
+
+\textbf{Composition.} Decide how much prediction is possible from a word of interactions. The dyadic prefix law is exact for this pair. Paper XVI uses arithmetic progressions for another pair and admits transcendence from periodic words. An alphabet, a schedule and an observation must all be specified.
+
+\textbf{Dimension and learning.} Compare the number of futures distinguished by precision, horizon and allowable questions. Paper XVI gives full-dimensional sets of histories for every prescribed defect profile, each of probability zero. The horizon lower bound here asks a different question. Neither result identifies Hausdorff dimension with storage cost.
+
+\textbf{Reflexive dynamics.} The chosen operation modifies $a$, which enters the next choice. Can a regular homogeneous tensor with no external comparison realize an algebraic irrational normalized rate from integer data? A second target is a mechanism where the number is not specified in advance by a root-isolating algorithm. Both questions remain open here.
+
+\textbf{Sources and attribution.} Predictive equivalence has established precedents, including \href{https://arxiv.org/abs/cond-mat/9907176}{Shalizi and Crutchfield on causal states} for stochastic processes. We use deterministic future equality. Binary subdivision, isolation of simple real roots and factorial approximations are classical. Compare \href{https://arxiv.org/abs/1704.05130}{Laurent and Nogueira} on arithmetic restrictions for contracted rotations, a different model. The complexity lower bound and transcendence of $e$ are invoked results. Priority for the particular feedback classification has not been established.
+
+\textbf{Verification.} \texttt{emergence.py} checks prefixes for four targets and integer gcds at the first twelve steps. \texttt{ATG.Emergence} checks five supporting lemmas on composition, subdivision, the square-root test, the valuation gap and sign stability. The classification and the single-map obstruction are manuscript proofs. No full formalization is claimed.
+
+\textbf{Related papers.} Paper X specifies a real rate by supplying an infinite dyadic input. Paper XVI generates its valuation clock from a small integer seed. This paper specifies a real algebraic target by a finite comparison. Keeping these three sources of information separate is essential to the research question.
+\end{document}
