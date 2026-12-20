@@ -14,7 +14,7 @@
 \newtheorem{prop}[theorem]{Proposition}
 \begin{document}
 \markright{\small ARITHMETIC TENSOR GEOMETRY\quad / \quad X\qquad Stability and visibility}
-{\small PAPER X / REVIEW DRAFT 3 \hfill ARITHMETIC TENSOR GEOMETRY}
+{\small PAPER X / REVIEW DRAFT 4 \hfill ARITHMETIC TENSOR GEOMETRY}
 
 \vspace{4mm}
 {\LARGE\bfseries Open and exceptional regions of arithmetic growth\par}
@@ -23,7 +23,7 @@
 Selected identities checked in Lean. No priority claim.}
 
 \textbf{Abstract.}
-We vary the initial linear forms of a single integral quadratic rule. After each square in a cyclic group ring we discard the same coordinates. On a two-parameter dyadic family the normalized minimum coefficient valuation is a continuous real function. On one line it is a fixed Liouville number. Off the line it is locally constant with dyadic rational values. We compute these values, the first distinguishing depth and the least precision of a capped valuation observer. The essential step is a noncancellation calculation through every change of the minimizing class. We then give a quadratic rule with an open set of numerical Liouville starts, and a binary quadratic rule whose numerical rates fill an interval while all rank-two linear seeds give rational rates. One tensor attains the same Liouville value both locally constantly and by binary coding. A regular ternary quadratic also admits a binary return scheme.
+We vary the initial linear forms of a single integral quadratic rule. After each square in a cyclic group ring we discard the same coordinates. On a two-parameter dyadic family the normalized minimum coefficient valuation is a continuous real function. On one line it is a fixed Liouville number. Off the line it is locally constant with dyadic rational values. We compute these values, the first distinguishing depth and the least precision of a capped valuation observer. The essential step is a noncancellation calculation through every change of the minimizing class. We then give a quadratic rule with an open set of numerical Liouville starts, and a binary quadratic rule whose numerical rates fill an interval while all rank-two linear seeds give rational rates. One tensor attains the same Liouville value both locally constantly and by binary coding. We count outputs at precision $d^{-n}$, obtaining order $n^{3/2}$ for a ternary family and all $2^n$ fractional bins for a regular ternary quadratic. Regular quartics in dimension five exhibit four growth laws at two. A coupled example has no proper linear quotient.
 
 \section{The experiment}
 Use the additive group $G=\Z/4447\Z$. Set $a=3634$ and retain the labels
@@ -429,6 +429,178 @@ Any finite prefix can be continued by immediate returns forever, giving a ration
 \textbf{Proof and verification.} The three-way distinction uses the standard perfect-set argument (compare Kechris, \emph{Classical Descriptive Set Theory}, Chapter 6) and Baire category. Its application here separates the source of variation from the value of the number. The file \texttt{origins.py} enumerates the rational height box, tests the two ternary inverse returns on every odd target pair through eight bits and checks 100 mask counts. The Lean module \texttt{ATG.Origins} verifies neighbourhood image invariance under homeomorphisms, separation of the two return intervals, the polynomial return identities, the divisibility identity and the finite box test. The existence of lifted branches, the trichotomy and the number-theoretic conclusions are written arguments.
 
 \newpage
+\section{Counting distinguishable rates}
+Fix a regular homogeneous map $F$ of degree $d\ge2$ over $\Z_p$. Regular means no common nonzero zero over the algebraic closure. Use all primitive numerical starts, those with minimum valuation $c(x)=0$. Grouping rates into bins of length $d^{-n}$ measures precision, independently of how many iterations it takes to certify a bin. Since scaling a start by $p$ adds one to its rate, first take the rate modulo one. Define
+\[
+ K_F=\{L(x)\bmod1:c(x)=0\}\subset\mathbb R/\mathbb Z,\quad
+ N(n)=\#\{\lfloor d^n t\rfloor:t\in K_F,\ 0\le t<1\}.
+\]
+Use the terminating expansion at ambiguous endpoints. Write $T(x)=p^{-c(Fx)}Fx$. On the compact primitive set, $e(x)=c(Fx)$ is bounded and locally constant. Hence
+\[
+ L(x)=\sum_{j\ge0}d^{-j-1}e(T^jx),\qquad L(Tx)=dL(x)-e(x).
+\]
+Uniform convergence gives continuity and compactness of the output set. Multiplication by $d$ modulo one maps $K_F$ into itself. The digits used for counting are those of the rate, which may differ from the corrections because of carries.
+
+\begin{theorem}\label{count}
+The counts are invariant under invertible linear conjugacy over $\mathbb Q_p$ between integral lifts and satisfy
+\[
+ N(n+m)\le N(n)N(m),\qquad
+ \rho=\lim_n\frac{\log N(n)}{n\log d}=\inf_{n\ge1}\frac{\log N(n)}{n\log d}.
+\]
+Either the spectrum is finite and rational or $N(n)\ge n+1$ for every $n$. The exponent is one exactly when the spectrum modulo one is the full circle. It is also the box dimension of this spectrum.
+\end{theorem}
+\begin{proof}
+A conjugacy changes the iterated valuation by a bounded amount before normalization, and making the transformed start primitive adds an integer to its rate. Apply the inverse for equality. Splitting a word after $n$ digits gives the inequality since the suffix occurs at a transformed start. Subadditivity of $\log N$ gives the limit.
+
+\newpage
+In the convention $N(0)=1$, equality of two consecutive counts forces a unique continuation for every prefix of the shorter length. Shifting repeatedly shows that the finite list of prefixes determines the entire list of sequences, all eventually periodic. This is the elementary word-complexity argument. Otherwise counts strictly increase. A proper compact subset of the circle misses an entire grid interval at some depth, giving a strict bound below one by the infimum formula. Grid counts and covering numbers at the same scale differ by a bounded factor, and intermediate scales are squeezed by successive grid scales. This proves the dimension assertion.
+\end{proof}
+
+Keeping the integer part multiplies counts by at most a constant because $L$ is bounded. Thus the exponent agrees with that of the original bounded real spectrum. The word growth and dimension viewpoint belongs to classical symbolic dynamics, compare Simpson \cite{simpson}. The arithmetic issue here is which spectra arise from a fixed integral rule. For the primitive rate spectrum the result applies also to compact forward-invariant subsets of starts, with conjugacies transporting the subset by primitive normalization.
+
+\textbf{What changes with the admissible starts?} The mask slice of Section 12 lacks a forward-invariance hypothesis. Its count $1+q_n$ can fall below $n+1$. Conversely, restricting the binary survivor inputs to addresses with at most $r$ symbols of cost two gives exactly
+\[
+ \sum_{i=0}^{\min(r,n)}\binom ni
+\]
+fractional prefixes. These addresses are closed under the shift and eventually have cost one forever. Thus every integer polynomial order occurs by restricting one rule. In contrast, on the two-return set of Section 14 the words for the half-rate start with one and have no adjacent zeros. The number of length-$n$ prefixes is $F_{n+1}$ with $F_1=F_2=1$, by separating the final symbol. All extend with infinitely many zeros, so every such bin is attained. The all-ones endpoint adds at most one real bin. The exponent for this restricted set is $\log_2((1+\sqrt5)/2)$.
+
+\textbf{Precision and effort.} If the range is known and questions about its bin may be arbitrary yes/no partitions, exactly $\lceil\log_2 N(n)\rceil$ answers suffice in the worst case by balanced splitting and the binary tree bound. Neither a restricted oracle nor the effort of evaluating such questions is covered. Prefix counts measure output variety, not computation time or the complexity of a single orbit.
+
+\newpage
+\section{A nonintegral polynomial order on all primitive starts}
+\begin{theorem}
+For $H$ of Section 7 with $k=d-1\ge2$ and every prime,
+\[
+ N(n)=\frac23\sqrt{\frac2k}\,n^{3/2}+O_k(n).
+\]
+\end{theorem}
+\begin{proof}
+The only digits are zero and one, with no endpoint ambiguity since $d\ge3$. Write $C_h(c)$ for the last gap at the end of the $h$ countdown steps from $(0,h,c)$, before rotating. Its updates $c\mapsto c+\min(kc,kj-1)$ for $j=h,\ldots,1$ are strictly increasing in $c$. The first two zeros have positions $h$ and $h+1+C_h(c)$ starting at zero. After that the gaps are determined. Every $h\ge0,c\ge1$ occurs by taking powers of $p$.
+
+For $n\ge2$ the flat word, the all-ones word and each possible single zero give $n+2$ words. Missing rows give no others by Section 7. A single zero in any desired position also comes from taking $c$ sufficiently large. Two visible zeros recover $h$ and $c$ uniquely. Consequently
+\[
+ N(n)=n+2+\#\{(h,c): h\ge0,\ c\ge1,\ h+1+C_h(c)<n\}.
+\]
+The first-half estimate of Section 7 gives $h=O_k(\sqrt n)$ for all counted pairs. Hence inputs with $c<h$ contribute only $O_k(n)$. For $c\ge\max(1,h)$ every increase is $kj-1$, giving
+\[
+ C_h(c)=c+k h(h+1)/2-h .
+\]
+The remaining count is exactly $\sum_{h\ge0}(n-1-\max(1,h)-kh(h+1)/2)_+$, where $s_+=\max(s,0)$. Replacing the summands by $(n-kh^2/2)_+$ costs $O_k(n)$ in total. Comparing the decreasing sum with its integral costs at most $n$. Integration gives the claimed constant.
+\end{proof}
+For $d=3$ the count at 1,000 digits is 22,051. Despite a positive-measure Liouville region, the spectrum is countable, with zero box dimension. The polynomial correction distinguishes it from a finite spectrum.
+
+\newpage
+\section{Full output growth for the regular ternary quadratic}
+The restriction to two particular returns in Section 14 obscures the size of the entire spectrum. Use two charts
+\[
+ A_h(u,v)=(1,2^h u,2v),\qquad h\in\{2,4\},\qquad u,v\in\Z_2^\times .
+\]
+Cyclic rotations and common unit factors are immaterial.
+
+\begin{theorem}
+For $G$ of Section 14, every sequence of charts is realized with step corrections 2 in chart 2 and 3 in chart 4. The real spectrum contains $[2,3]$. Hence $N(n)=2^n$ on all primitive starts.
+\end{theorem}
+\begin{proof}
+Specify the next chart $A_r(a,b)$, $r=2$ or $4$. From chart 2 solve the equations
+\[
+ 1+v=4bD,\qquad v(v+u)=2^{r-1}aD,\qquad D=u(1+8u).
+\]
+The outputs are $4D(2b,1,2^ra)$. The unique odd residue pair lifts by the exchange Jacobian of Section 14.
+
+From chart 4 the outputs are $(2(1+v),16u(1+32u),8E)$ with $E=v(v+4u)$. Solve
+\[
+ 1+v=2^{r+2}aE,\qquad u(1+32u)=bE.
+\]
+Again the Jacobian modulo two is the exchange matrix at the odd pair, since $E$ reduces to $v^2$. The outputs are $8E(2^ra,2b,1)$. This proves all four transitions. Finite paths lift backwards from arbitrary terminal units. Compactness gives every infinite path, since each normalized transition condition is closed. The rate is two plus the binary fraction indicating occurrences of chart 4.
+\end{proof}
+
+For clarity, two successive inverse steps gain at least one digit. Both preserve precision by unique lifting. For chart 2 the right sides gain a digit. For chart 4 target agreement modulo $2^m$ forces $v$ agreement modulo $2^{m+1}$, and if the target second unit $b$ already agrees to that extra digit then $u$ does too, by the second equation with $4u$ in $E$. Thus after two inverse steps both coordinates gain a digit. Long prefixes force close starts, so rational continuations occur arbitrarily near every coded start. An open all-transcendental region elsewhere is still undecided.
+
+\newpage
+\section{Coupling the two mechanisms}
+We can remove the independent direct summands of Section 12. Let $H$ be the ternary quartic at two, $B=P^{\circ2}$ the binary quartic and $K=2^{10}$. On five coordinates set
+\[
+ A_i=H_i(x)+Kx_i^3(z_0+z_1),\qquad
+ A_{3+j}=B_j(z)+Kz_j^3(x_0+x_1+x_2).
+\]
+Both blocks affect the other. The coordinate subspaces remain invariant, a weaker property than being independent factors.
+
+\begin{theorem}
+This regular quartic has no nonzero proper linear quotient compatible with iteration. It realizes one Liouville value both locally constantly and with an interval of values in every neighbourhood of another start. A homogeneous quadratic rule in twenty coordinates has the same contrast and its polarized algebra is simple over $\mathbb Q_2$.
+\end{theorem}
+\begin{proof}
+First check regularity over the algebraic closure, normalizing the least valuation to zero. For primitive $x$ the minimum valuation of $H(x)$ is at most six. Otherwise starting at a unit, cancellation forces the successive preceding orders $1/3,2/3,1$, contradicting return to the unit. For primitive $z$ the minimum for $P$ is at most two. If the first output has order above two then the second input is a unit and the first input is within valuation above two of zero or of the second input. The second output then has order two or one respectively. Thus $B$ has minimum at most six on primitive pairs by homogeneity. In a primitive block the added terms of order at least ten cannot cancel the whole output.
+
+A linear quotient would have kernel invariant under every derivative $DA(w)$ by differentiating along the kernel. This implies invariance under each coefficient matrix since the field is infinite. The monomials $x_i^2 z_j$ and $z_j^2 x_i$ select nonzero multiples of the individual diagonal matrix units. Thus any such kernel is a coordinate subspace. The derivative entries between each pair of opposite blocks are nonzero polynomials in both directions. So a nonzero invariant coordinate subspace contains all coordinates.
+
+\newpage
+\textbf{An open region.} Start at $x=2(1,2,2)$ and $z$ divisible by $2^{11}$, allowing all changes preserving these three $x$ orders. Write $m=\min v(x_i)$, $s=\sum_i(v(x_i)-m)$ and $w=\min v(z_j)$. Use a lower bound $w\ge m+g$ with $g\ge s$ initially ten. Then the mixed term in row $i$ has valuation at least $10+3v(x_i)+w>1+4v(x_i)$. Thus the original quartic orders persist for this step, $m'\le4m+1$, and $w'\ge4m+\min(4g,3g+10)=4m+3g+10$ for $g\ge10$. Take $g'=3g+9$.
+
+For three gaps with at least one zero the sum of the minima of cyclic neighbour pairs is at most half the gap sum. Hence $s'\le(5/2)s+3$ by the valuation rule. This is at most $g'$, which remains above ten. Induction proves the assertion at every depth. The rate is $\alpha=1+R_4(1,2,2)$ as in Section 12. At $x=0$ the second block alone evolves by $B$. Passing to even iterates leaves the binary rate unchanged, so the same $\alpha$ occurs with an interval in every neighbourhood.
+
+\textbf{A simple quadratic realization.} On $X=\mathbb Q_2^5$ and the space $Y$ of symmetric five by five matrices put $U(w)=ww^t$. Choose integral quadratic forms $V$ on $Y$ with $VU=A$ by pairing factors in each monomial. In the first output we may add
+\[
+ \lambda\big((\mathrm{tr}\,y)^2-\mathrm{tr}(y^2)\big).
+\]
+This vanishes on $U$ and its polar form is nondegenerate, since $\mathrm{tr}(y)I-y=0$ implies $y=0$. Hence at least one integer $\lambda$ between 0 and 15 makes the first component nondegenerate by the degree-15 determinant. Fix any such choice.
+
+\newpage
+Set $J_*(w,y)=(V(y),U(w))$. Its commutative product is given by polarization in characteristic zero. Any nonzero ideal contains a nonzero pure $Y$ element, by multiplying a vector with nonzero $X$ part by that part if necessary. Nondegeneracy gives a nonzero pure $X$ element by multiplying in $Y$. The intersection with $X$ is invariant under every $DA(w)=DV(U(w))DU(w)$ because each derivative is twice multiplication between the corresponding blocks. Thus the ideal contains $X$ and hence $Y$ since the squares $U(w)$ span it. This proves simplicity.
+
+As in Section 8 the new rate is the minimum of $R_A(w)$ and $R_A(V(y))/2$. Taking $y$ divisible by four puts the second term at least two, including the infinite case. This preserves the open constant example. Taking $y=0$ preserves the coding example. The quadratic realization can have nontrivial zeros, and simplicity rules out linear algebra quotients, not nonlinear factors or invariant subspaces.
+\end{proof}
+
+\textbf{Checks and remaining questions.} The script \texttt{output\_growth.py} checks the counting formula against direct prefixes through 20 places for three degrees, the four ternary transitions through six target bits and 25 coupled starts. The module \texttt{ATG.OutputGrowth} checks the prefix splitting identity for a digit recurrence, the large-gap formula, chart equations and selected valuation inequalities. It also checks the quartic residue factor and exit-count recurrence. The limiting count, lifts, stability and simplicity arguments are written proofs.
+
+The separate search \texttt{survivors.py} excludes all 3,401,271 additional reduced rational candidates $a/b$ of height at most 2048 with positive odd denominator from indefinite survival for $P$. Starting with 258 bits, it computes homogeneous outputs modulo the current precision and removes one or two bits on each surviving step. The longest additional survivor $39/1277$ completes 51 steps. This bounded computation leaves larger heights open.
+
+The full ternary spectrum has maximal growth while the open Liouville example of Section 16 has zero exponential growth. The next section gives intermediate exponents. The regular ternary case outside the coding set remains open.
+
+\newpage
+\section{Intermediate growth without restricting starts}
+One can change the degree while retaining exactly two surviving branches. At two, for every $d\ge4$, put
+\[
+ D_d(X,Y)=X^{d-2}+XY^{d-3}+Y^{d-2},\qquad
+ P_d(X,Y)=\big(X(X-Y)D_d(X,Y),\,2Y^{d-1}(X+2Y)\big).
+\]
+\begin{theorem}
+These binary maps are regular. On all primitive dyadic inputs,
+\[
+ N(n)=3\cdot2^{n-1}\quad(n\ge1),\qquad \rho=\log_d2 .
+\]
+\end{theorem}
+\begin{proof}
+At $Y=0$ the first output is $X^d$, and at $X=-2Y$ the extra factor is $(({-2})^{d-2}-1)Y^{d-2}$. Thus there is no common projective zero. The multiplier is odd on all three primitive residue directions. The correction rules of Section 9 persist. For any prescribed next integral ratio $w$ the equation
+\[
+ z(z-1)D_d(z,1)-2w(z+2)=0
+\]
+has one simple root in each residue class, and the even root is a multiple of four. Both branches are onto. Thus all words on $\{1,2\}$ occur, followed if desired by the exit ratio two modulo four, giving one final digit 1 and then zeros. Primitive inputs with even second coordinate give only zeros. These exhaust the possibilities.
+
+All corrections are genuine base-$d$ digits with no ambiguous tails. The $2^n$ nonzero words are distinct. Words with zeros consist of the all-zero word and a prefix ending in 1 at some position $j$ from 1 to $n-1$, followed by zeros. These add $1+\sum_{j=1}^{n-1}2^{j-1}=2^{n-1}$.
+\end{proof}
+
+In degree four the four behaviours can even be compared on the same five-dimensional space. Use the componentwise fourth powers for a singleton. Extend the ternary $H$ or the binary $P_4$ by independent fourth powers on the remaining coordinates. On primitive inputs the added block contributes zero if primitive and at least one otherwise. Since the original primitive rates lie below one and already include zero, these extensions preserve the spectra. The coupled quartic $A$ of Section 18 has full spectrum modulo one from its invariant binary plane. Thus equal degree, dimension and prime allow bounded, polynomial, intermediate exponential and maximal output counts.
+
+\newpage
+\section{From spectrum size to the cost of learning}
+For $H$ of Section 16 and $n\ge2$, identify the bin of an unknown primitive input at precision $d^{-n}$. Put $b=\lceil\log_2 N(n)\rceil$. Each answer costs one bit, with local computation unpriced.
+
+\begin{theorem}
+Adaptive queries of individual rate digits require exactly $n$ answers in the worst case, even with access beyond the prefix. Adaptive tests of divisibility of individual input coordinates by powers $p^t$ require between $b$ and $b+4$ answers. Exponents $t\le n$ suffice.
+\end{theorem}
+\begin{proof}
+A single unit with two zero rows gives the all-ones expansion. With two nonzero coordinates of orders $0,j$ in cyclic order and the preceding coordinate zero, the expansion has just one zero, at position $j$ starting from zero. The first row follows $a'=da+1$ and the following gap drops by one until equality. At equality the mixed term wins in the second row. It then remains strictly smaller and follows the self update. Thus on the all-ones path any unqueried prefix position leaves a different answer possible. Reading the prefix attains the bound.
+
+The lower bound $b$ follows by counting leaves. Ask three unit tests. If flat, return zeros. Otherwise rotate to gaps $(0,h,c)$ with $c>0$, allowing infinity for missing rows. For this task clipping both gaps at $n$ preserves the word, including the missing-row cases above.
+
+Group the nonflat words by clipped $h$. Group $n$ has weight one. For $h<n$ the weight $w_h$ is one for the single-zero outcome plus the number of positive $c$ with $h+1+C_h(c)<n$. These $c$ form an initial segment. The weights are nonincreasing because $C_{h+1}(c)$ applies one extra increase before the $h$ remaining steps. Their sum is $S=N(n)-1$.
+
+Assign consecutive dyadic intervals from zero of lengths $2^{-\ell_h}$ where $\ell_h=\lceil\log_2(S/w_h)\rceil$. They fit since each length is at most $w_h/S$, and every left endpoint is aligned since lengths decrease weakly. Their binary addresses form an ordered prefix code. Each genuine branch separates consecutive groups, so one threshold on $h$ suffices. Within the group a balanced search on $c$ uses at most $\lceil\log_2 w_h\rceil$ more tests. The two ceilings sum to at most $\lceil\log_2 S\rceil+1$. Adding the three unit tests proves the claim.
+\end{proof}
+
+For the quartic at a thousand digits this gives 15 to 19 divisibility questions versus 1,000 digit queries. A divisibility question can inspect deep input precision. The bounds compare answer counts only.
+
+\newpage
 \section{Comparison with earlier work and checks}
 \textbf{Prior work.} DeMarco and Ghioca \cite{dg} study local canonical heights over function fields via valuation itineraries. Their Theorems 1.2 and 1.3 give irrational values and even an interval of values for a fixed example as the point varies. Thus variation of arithmetic type for one rule is an established phenomenon in related dynamics. The interval in Theorem~\ref{code} is an explicit dyadic comparison with that work. The countdown extends the diagonal analysis of Paper II, Section 19, using separated orders for arbitrary inputs. DeMarco and Mavraki \cite{dm} study specialization of heights under a dynamical stability hypothesis. Nguyen \cite{ng} studies arithmetic values of polynomial canonical heights. The quantities, fields and normalization matter. Our observable is the coefficient minimum of a tuple over a dyadic polynomial ring. We do not assume that the masked system is a morphism on projective space. A single occupied label already has square zero under the mask.
 
@@ -443,6 +615,7 @@ It starts with $h=79$, dividing the computed $J$ state by a common factor of two
 \textbf{Proof boundaries.} The Lean module \texttt{ATG.Instability} checks the two-step polynomial identity, its nonvanishing under explicit hypotheses, the stopped recurrence and the cap comparison. Earlier modules check the representative mask counts and offsets. The orbit reductions, independence, Fourier specialization, valuation induction and limit arguments here are written proofs. Open questions include three-variable instability for this mask over the original dyadic integers and a classification of transverse directions.
 
 \begin{thebibliography}{9}\small
+\bibitem{simpson} S. G. Simpson, \href{https://arxiv.org/abs/1702.04394}{Symbolic dynamics: entropy = dimension = complexity}.
 \bibitem{dg} L. DeMarco and D. Ghioca, \href{https://arxiv.org/abs/1602.05614}{Rationality of dynamical canonical height}, Theorems 1.2--1.3 and Section 6.
 \bibitem{dm} L. DeMarco and N. M. Mavraki, \href{https://arxiv.org/abs/2107.05982}{Variation of canonical height for Fatou points on the projective line}.
 \bibitem{ng} K. D. Nguyen, \href{https://arxiv.org/abs/2112.14937}{Transcendence of polynomial canonical heights}.

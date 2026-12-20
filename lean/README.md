@@ -1,6 +1,6 @@
 # Lean proofs for Arithmetic Tensor Geometry
 
-[Paper X](ATG/Instability.lean) checks the transfer identity through a tie, conditional nonvanishing, the stopped recurrence and a cap comparison. [OpenGrowth](ATG/OpenGrowth.lean) checks order separation, gap dynamics, growth estimates, quadratic factorization and branch identities. [Origins](ATG/Origins.lean) checks recoding, return polynomials, interval separation, the divisor identity and the six remaining candidates by kernel reduction. The full arithmetic classification remains a written proof.
+[Paper X](ATG/Instability.lean) checks the transfer identity through a tie, conditional nonvanishing, the stopped recurrence and a cap comparison. [OpenGrowth](ATG/OpenGrowth.lean) checks order separation, gap dynamics, growth estimates, quadratic factorization and branch identities. [Origins](ATG/Origins.lean) checks recoding, return polynomials, interval separation, the divisor identity and the six remaining candidates by kernel reduction. [OutputGrowth](ATG/OutputGrowth.lean) checks prefix splitting, the large-gap formula, ternary transitions, the intermediate count recurrence and valuation bounds. The full arithmetic classification remains a written proof.
 
 ## Generation, evolution and observation
 

@@ -2,6 +2,8 @@
 
 ## Paper X · Open and exceptional regions of arithmetic growth
 
+Draft 4 adds [output counts](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Counting-distinguishable-arithmetic-outputs), four dyadic transitions and bidirectional coupling. Run `python -B output_growth.py` and `python -B survivors.py` in this directory. The latter searches reduced fractions through height 2048. [Selected Lean proofs](../../lean/ATG/OutputGrowth.lean) cover identities and bounds.
+
 Draft 3 studies the sources of a rate in sections 11–14. Run `python -B origins.py` for the rational height box, inverse return counts and mask prefixes. See [Lean checks](../../lean/ATG/Origins.lean). The same value for the same tensor can be locally constant at one start and vary over an interval near another.
 
 Draft 2 adds open numerical regions, a quadratic realization and a dyadic Cantor set of rates. Run `python -B regions.py` to check 3,087 signed integer orbits, 729 auxiliary starts and 640 polynomial ball readings. See [additional Lean proofs](../../lean/ATG/OpenGrowth.lean). The replay below covers the original cyclic mask in sections 1–6.
