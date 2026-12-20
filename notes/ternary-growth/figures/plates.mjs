@@ -23,6 +23,29 @@ function save(name,title,desc){
  put(name+'.svg',svg(p,title,desc))
  put(name+'.pdf',pdf(p))
 }
+// VII. Compare the congruence trees at p=3, H=4.
+start(282)
+for(const [k,fan] of [[0,[3,3,3]],[1,[3,9]]]){
+ const x=12+360*k,c=k?rust:teal
+ const pos=(i,n)=>x+336*(i+.5)/n
+ label(x+168,22,k?'Two digits together':'One digit at a time',19,c)
+ let n=1
+ const step=144/fan.length
+ for(const [j,b] of fan.entries()){
+   const y=48+j*step
+   for(let i=0;i<n*b;i++){
+     line(pos(Math.floor(i/b),n),y,pos(i,n*b),y+step,c,1.1)
+   }
+   for(let i=0;i<n;i++)rect(pos(i,n)-4,y-4,8,8,c)
+   n*=b
+ }
+ assert.equal(n,27)
+ for(let i=0;i<n;i++)rect(pos(i,n)-4,188,8,8,c)
+ label(x+168,227,fan.map(b=>b-1).join(' + ')+' = '+fan.reduce((a,b)=>a+b-1,0)+' calls',19)
+}
+line(360,8,360,238,'C6D3DE')
+label(360,265,'Each tree has 27 leaves. A split into b children costs b - 1 questions in the worst case.',17,gray,'roman')
+save('branches','The same 27 profiles in number, different query costs','Three ternary levels require six questions. A ternary level followed by a nine-way split requires ten.')
 // I. Align start orbits by their shared tail.
 start(243)
 const next=B=>{let r=0;while(2**r+r+1<B)r++;return 2**r+(B-r)*(B-r-1)/2}

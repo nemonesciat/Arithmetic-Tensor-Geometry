@@ -1,5 +1,10 @@
 # Lean proofs for Arithmetic Tensor Geometry
 
+## Singular learning, Paper VII
+
+[Singular](ATG/Singular.lean) defines adaptive identification, proves the optimal cost of a leading comparison with any nonempty suffix experiment of known depth, and checks depths six and ten for the two example trees. The polynomial and fixed-query arguments remain outside Lean.
+
+
 ## Observation memory, Papers V and VI
 
 [Learning](ATG/Learning.lean) checks path counts, digit lifting arithmetic and local congruences for Paper VI draft 3. See [scope](../notes/ternary-growth/memory-review.md).

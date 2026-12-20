@@ -1,0 +1,259 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage{graphicx,amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue,pdftitle={Singular quartics and the cost of learning}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{myheadings}
+\markright{\small ARITHMETIC TENSOR GEOMETRY\quad / \quad VII\qquad Observation memory}
+\emergencystretch=2em
+\raggedbottom
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\begin{document}
+{\small PAPER VII / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+
+\vspace{5mm}
+{\LARGE\bfseries Singular quartics and the cost of learning\par}
+\medskip
+{\small AI-assisted draft prepared with OpenAI Codex. Independent review pending.
+No priority claim. Selected lemmas checked in Lean.}
+
+\textbf{Abstract.}
+We study the number of capped valuation queries needed to recover the
+evaluation profile of a translated integral form. Two quartics of order
+two, with the same tangent cone, the same reduction modulo $p$ and
+the same number of profiles, have different optimal costs at every
+prime. At cap $4k$ their deterministic adaptive depths are $3k(p-1)$
+and $k(p^2+p-2)$. The difference comes from two digits being tested
+in a single comparison. We give an exact formula when the congruence
+neighbourhoods are subgroups, and a dyadic example in which cancellation
+splits a comparison back into two tests.
+
+\section{The experiment}
+Fix a prime $p$, a cap $H\ge1$ and a known polynomial $f$ with integer
+coefficients. A secret integral translation $a$ determines the profile
+\[
+ x\longmapsto c_H(f(x-a)),\qquad
+ c_H(w)=\min(H,v_p(w)),\quad c_H(0)=H .
+\]
+One call chooses one integral point and returns its reading. The goal
+is to predict every reading exactly. We charge the deterministic worst
+case. An adaptive strategy may use previous answers. A fixed strategy
+commits to its entire list in advance. We ignore computation between calls.
+In Section 3 even arbitrary integral probes of the homogenized quartic
+give the same costs. A homogeneous integer quartic is a diagonal readout
+of an integral order-four tensor by assigning each monomial to one
+ordered tuple of slots. The experiment ties those slots together.
+
+The order of a singularity here means the least nonzero total degree
+in the Taylor expansion at the marked centre in characteristic zero.
+The tangent cone is given by that homogeneous part. Both data are local.
+Our measurements also see how the integral neighbourhoods divide at
+successive powers of $p$.
+
+\textbf{A control.} For $f(x)=x^m$, a reading counts matching base-$p$
+digits from the least significant end, multiplied by $m$ and capped.
+Only $\lceil H/m\rceil$ digits matter. The depth is
+$(p-1)\lceil H/m\rceil$ by the next section. Increasing the order at
+fixed cap can make the profile cheaper by hiding digits. To isolate an
+extra cost we will hold the distinguishable translations fixed.
+
+\section{The congruence tree}
+Assume $f(0)=0$ and work on $G=(\Z/p^H\Z)^d$.
+Suppose each $K_j=\{x:f(x)=0\bmod p^j\}$ is an additive subgroup,
+$0\le j\le H$. Delete repetitions from the descending chain, leaving
+$G=L_0\supsetneq L_1\supsetneq\cdots\supsetneq L_t=K_H$.
+Set $b_i=[L_{i-1}:L_i]$ and $N=\prod_i b_i$.
+
+\begin{theorem}\label{tree}
+There are $N$ profiles. The adaptive depth $D$ and minimum fixed
+list size $F$ are
+\[
+ D=\sum_{i=1}^t(b_i-1),\qquad F=N-N/b_t\quad(t>0).
+\]
+For $t=0$ both costs vanish.
+\end{theorem}
+\begin{proof}
+A probe at $x$ reads at least $j$ exactly when the centre belongs
+to $x+K_j$. Centres in the same terminal coset agree everywhere.
+Probing one centre separates it from every different terminal coset.
+Choose arbitrary labels on the children of each coset. A query
+specifies a leaf, and its answer is equivalent to the length of the
+common initial segment of the two label sequences. Repetitions in
+the original chain simply relabel the answers.
+
+To find a child among $b$ possibilities, test a leaf in each of at
+most $b-1$ children. A match settles the choice, and after all misses
+the last child is forced. Repeat inside it. Conversely, while two or
+more children are possible, an adversary can reject the queried child
+and keep all others in full. After at least $b-1$ calls an entire child
+remains. Calls outside it are then constant. Induction gives the sum.
+
+For a fixed list, two unqueried leaves under one last parent agree
+on every listed call. One must therefore query all but at most one
+per parent. This suffices since any queried leaf recognizes itself
+and each parent has a probe distinguishing it from other parents.
+\end{proof}
+
+\textbf{Relation to metric dimension.}
+Giving distinct leaves distance $p^{-\ell}$ for common prefix length
+$\ell$ produces an ultrametric. Fixed lists are resolving sets in
+this space. Oliynyk and Ponomarchuk \cite{ultra} characterize metric
+dimension for finite ultrametric spaces. The fixed formula here is
+the elementary regular-tree case. For the adaptive localization
+problem compare sequential metric dimension in graphs
+\cite{seq}. We use the tree calculation to compare polynomial
+families. We make no claim of priority for the search game.
+
+\section{Two singularities with the same leading term}
+
+Take a unit $u$, nonsquare modulo $p$ for odd $p$, and $u=3$ at two.
+Use the following two polynomials, each translated by an arbitrary
+centre $(a,b)$ before probing.
+\[
+ S(x,y)=x^2-pu y^4,\qquad
+ J(x,y)=
+ \begin{cases}
+ x^2-p^2u y^4 & p\text{ odd},\\
+ x^2+2xy^2+4y^4 & p=2.
+ \end{cases}
+\]
+Both have order two at the origin, tangent cone $x^2=0$ and reduction
+$x^2$ modulo $p$. Over an algebraic closure of characteristic zero
+even their local plane curves are equivalent by a polynomial change
+of coordinates. Complete the square in the mixed case and rescale
+one coordinate to obtain $x^2-y^4$. The transformation need not
+preserve the integral measurement problem.
+
+\begin{theorem}\label{quartic}
+For $H=4k$, $k\ge1$, either profile determines exactly the centre
+modulo $(p^{2k},p^k)$ in the two coordinates. Writing $N=p^{3k}$,
+the optimal costs are
+\[
+\begin{array}{c|cc}
+ &D&F\\\hline
+ S&3k(p-1)&N-N/p\\
+ J&k(p^2+p-2)&N-N/p^2
+\end{array}
+\]
+These costs persist for all integral homogeneous probes.
+\end{theorem}
+\begin{proof}
+Put $A=v_p(x)$ and $B=v_p(y)$, allowing infinity. Then
+\[
+ v_p(S)=\min(2A,1+4B),\qquad v_p(J)=\min(2A,2+4B).
+\]
+For $S$ the finite orders cannot tie. For odd $p$ a tie for $J$
+cannot cancel because $u$ is nonsquare. At two write $J=X^2+XY+Y^2$
+with $X=x$, $Y=2y^2$. Removing their common power of two leaves
+a binary pair nonzero modulo two, on which this quadratic is odd.
+The zero pair is immediate.
+
+For either offset $s=1,2$ the neighbourhood at level $j$ is thus
+\[
+ p^{\lceil j/2\rceil}\Z \ \times\
+ p^{\max(0,\lceil(j-s)/4\rceil)}\Z
+ \quad\text{modulo }p^H.
+\]
+As $j$ increases from $4i$ to $4i+4$, the first coordinate gains
+digits at steps one and three. The second gains one digit at step
+two for $S$ or step three for $J$. Hence the nontrivial indices in
+one block are $(p,p,p)$ and $(p,p^2)$ respectively. Apply
+Theorem~\ref{tree}.
+
+For homogeneous inputs $(X,Y,Z)$ replace $x$ in the displayed
+polynomials by $(X-aZ)Z$ and replace $y$ by $Y-bZ$. The resulting
+forms have degree four. At $Z=0$ the answer is independent of the
+centre. If $v_p(Z)=t<\infty$ and both other entries are divisible
+by $p^t$, divide the triple by $p^t$ and then by the remaining unit
+in the third coordinate. This gives an affine query plus $4t$ in
+valuation, capped at $H$. Unit denominators are handled by integral
+representatives modulo $p^H$. Otherwise any entry of valuation
+below $t$ keeps that valuation after translation. Its corresponding
+term has order below $4t$ because $s<4$. Every entry of valuation
+at least $t$ contributes order at least $4t$. The minimum is then
+independent of the centre. Affine queries are available at $Z=1$.
+\end{proof}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=.98\linewidth]{figures/branches.pdf}
+\caption{At $p=3$, $H=4$, both experiments identify $a$ modulo nine
+and $b$ modulo three. Edges represent strict refinements, omitting
+unchanged levels. On the right the last comparison tests a pair of
+digits at once. A miss alone cannot tell which digit was wrong.}
+\end{figure}
+
+\textbf{The extra cost.}
+Merging two successive splits of sizes $b,c$ into one of size $bc$
+raises adaptive depth by
+\[
+ (bc-1)-(b-1)-(c-1)=(b-1)(c-1).
+\]
+Here that adds $k(p-1)^2$ calls despite identical profile counts.
+At three and cap four the costs are six versus ten adaptive calls,
+or eighteen versus twenty-four fixed calls. This is an additional
+cost relative to $S$ with the same learnable parameters. It is not
+a universal surcharge for singular points.
+
+\section{Cancellation can separate the two bits}
+
+At two compare the mixed form $J$ with $T=x^2-12y^4$. The two
+pure monomials have exactly the same coefficient valuations in
+both forms. In $T$ they can tie and cancel.
+
+\begin{lemma}
+For $T$ at cap $4k$ the terminal subgroup is unchanged, but the
+adaptive depth is $3k$ and the fixed cost is $2^{3k-1}$.
+\end{lemma}
+\begin{proof}
+At level $4i$ put $x=2^{2i}X$, $y=2^iY$ and divide by $2^{4i}$.
+To gain the first bit $X$ must be even. This gives the second bit
+automatically. Write $X=2U$. After dividing by four we obtain
+$U^2-3Y^4$. To gain the third bit one needs $U=Y\bmod2$.
+To gain the fourth both must be even, since for odd $U,Y$ this
+expression is two modulo four. All requirements are additive
+subgroup conditions. At the end the same calculation restarts
+with $i+1$. Thus the nontrivial indices are $2,2,2$ in each block.
+Theorem~\ref{tree} applies to the affine experiment.
+\end{proof}
+
+\section{Checks and boundaries}
+In \texttt{ATG.Singular}, Lean models a strategy as either a stop on
+at most one candidate or a query with a strategy for each possible
+answer. The theorem \texttt{branch} gives both bounds for adding a
+first digit to an arbitrary suffix experiment of known optimal depth.
+The theorems \texttt{separate} and \texttt{together} check the two
+depths in the figure. The reduction to a tree, fixed-list argument
+and polynomial valuations are written proofs.
+
+Run \texttt{python singular.py} in the source directory. At three
+and cap four and at two and caps four and eight, it constructs
+the valuation tables and minimizes worst-case depth over informative
+queries by recursion on candidate subsets. It checks the fixed
+bounds using pairs indistinguishable away from their endpoints.
+At five and cap four it checks the tables and fixed lists without
+the adaptive minimization. The finite tests use the affine centres
+specified by the terminal subgroup.
+
+\textbf{What remains.} Paper VI varies coefficients affinely.
+Here the unknown translation enters nonlinearly and this paper
+assumes the family is known. The subgroup hypothesis can fail even
+for $xy$, since the union of its two coordinate axes modulo $p$ is
+not closed under addition. What replaces the index formula when
+multiple branches meet? A second problem is to characterize which
+integral changes of variables preserve the complete family of
+translated observations, including the permitted probes.
+
+\begin{thebibliography}{9}
+\bibitem{ultra} B. Oliynyk and B. Ponomarchuk,
+\href{https://serdica.math.bas.bg/index.php/serdica/article/view/197}{Metric dimension of ultrametric spaces},
+Serdica Math. J. 46 (2020), 195--206.
+\bibitem{seq} G. \'Odor and P. Thiran,
+\href{https://arxiv.org/abs/1910.10116}{Sequential metric dimension for random graphs},
+arXiv:1910.10116.
+\end{thebibliography}
+\end{document}

@@ -2,6 +2,10 @@
 
 *A First Course in Arithmetic Tensor Geometry*
 
+**[Research papers I–VII](notes/ternary-growth/#standalone-manuscripts-for-review)** · [Illustrated guide](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Illustrated-guide-to-the-six-papers) · [Latest PDF · Singular quartics and the cost of learning](notes/ternary-growth/paper-vii-singular.pdf)
+
+The papers are research drafts for review. The collection includes PDFs, source files, computational checks and links to the Lean proofs.
+
 A square has a hinge at each corner. Push it sideways. Its four sides keep their lengths, but what happens to the diagonals and the area? If we could measure only one diagonal, how much of the drawing could we recover?
 
 That question follows us from right triangles to tensors, prime numbers and the zeta function. At each step we ask which changes are allowed, which measurements survive them and what those measurements leave hidden.

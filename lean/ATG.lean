@@ -1,3 +1,4 @@
+import ATG.Singular
 import ATG.Learning
 import ATG.Adaptive
 import ATG.MemoryPapers

@@ -1,8 +1,8 @@
-# Figures for Papers I–VI
+# Figures for Papers I–VII
 
 [Open the illustrated guide](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Illustrated-guide-to-the-six-papers). To use [the interactive replay](learning.html), download the HTML file and open the local copy. It contains its own data and does not contact any service.
 
-The seven PDF figures are the vector originals included by the papers. Corresponding SVGs are used on the wiki. Run Tectonic in the parent directory to typeset a manuscript with its figures.
+The eight PDF figures are the vector originals included by the papers. Corresponding SVGs are used on the wiki. Run Tectonic in the parent directory to typeset a manuscript with its figures.
 
 | Paper | Illustration | What to check |
 |---|---|---|
@@ -13,6 +13,7 @@ The seven PDF figures are the vector originals included by the papers. Correspon
 | V | [Unit classes](reference.svg) | The order 1, 5, 3, 7 puts each congruence class modulo four together. |
 | VI | [Shrinking candidate set](learning.svg) | One square represents one profile among 256 after the first nine calls. This is one path through a strategy. |
 | VI | [Four child probes](corners.svg) | Evaluate the two witness forms at x = y = 1. The diagonal costs agree even though residues change. |
+| VII | [Congruence trees](branches.svg) | At three and cap four, count the children below one node at each level. Both trees have 27 leaves. |
 
 ## Reproduce
 
