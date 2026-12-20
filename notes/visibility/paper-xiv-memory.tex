@@ -12,14 +12,14 @@
 \newcommand{\Z}{\mathbb Z}
 \begin{document}
 \markright{\small ARITHMETIC TENSOR GEOMETRY\quad / \quad XIV\qquad Memory and angle}
-{\small PAPER XIV / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+{\small PAPER XIV / REVIEW DRAFT 2 \hfill ARITHMETIC TENSOR GEOMETRY}
 
 \vspace{4mm}
 {\LARGE\bfseries A solenoid with two-way feedback\\from an integral homogeneous map\par}
 \medskip
 {\small AI-assisted research draft prepared with OpenAI Codex. Independent verification and priority review pending.}
 
-\textbf{Abstract.} In a model of Paper XIII a contracting memory records the past of a tripling angle. We allow memory to change the angle in turn. An explicit Lipschitz condition gives conjugacy to the tripling solenoid and Cantor fibers over the physical angle. A degree-seven homogeneous polynomial map in four real coordinates with integer coefficients realizes the construction modulo positive scaling. The proof gives quantitative bounds on the recovery of finite histories. The invariant set is a classical type of attractor. Our objective is a checkable realization with explicit feedback and observation costs.
+\textbf{Abstract.} In a model of Paper XIII a contracting memory records the past of a tripling angle. We allow memory to change the angle in turn. An explicit Lipschitz condition gives conjugacy to the tripling solenoid and Cantor fibers over the physical angle. A degree-seven homogeneous polynomial map in four real coordinates with integer coefficients realizes the construction modulo positive scaling. A degree-nine variant links local arithmetic, finite precision and exponential gradient conditioning. A binary comparison gives a sharp memory threshold. The invariant set is a classical type of attractor. Our objective is a checkable realization with explicit feedback and observation costs.
 
 \section{The two directions of influence}
 Use radians, the usual distance on $\C$, and shortest arc distance on the unit circle. Put $D=\{(u,w):|u|=1,\ |w|\le3/2\}$. For a continuous real phase adjustment $\delta$ on $D$, consider
@@ -101,12 +101,111 @@ There is also a connection with recurrent computation. Mayer and Obst \cite{echo
 \]
 For a fixed initial state the loss derivative is $\sum_{j=0}^{n-1}\lambda_{j+1}\partial_a F_a(s_j)$. These equations differentiate a trajectory. They are different from reconstructing earlier states using the memory coefficient.
 
+\newpage
+\section{A memory with an arithmetic readout}
+Paper XIII \cite{xiii}, Sections 11--13, gives an integral polynomial lift of the following rule on oriented rays:
+\[
+ F(u,w)=\left(u^3 e^{i\delta(u,w)},\,u+g(w)\right),\qquad
+ \delta=2\arctan\frac{11\,\mathrm{Re}(w\bar u)}{256},
+\]
+\[
+ g(w)=w/5+\frac{121}{2^{18}}\frac{(\mathrm{Re}\,w)^5}{|w|^2},\qquad g(0)=0.
+\]
+The normalized extension at zero is convenient for estimates. The polynomial itself has a base point there. We prove attraction on the closed region $1/2\le |w|\le3/2$ and use the larger disk $D$ for the extended rule.
+
+The phase has $A\le0.13$, $B\le0.09$ and $H\le0.13$ in the notation of Sections 1--3. The derivative of the quotient in $g$ has norm at most $7|w|^2$ away from zero and extends by zero. Hence the perturbation of $w/5$ has Lipschitz constant below $0.01$ on $D$, giving
+\[
+ 0.19|w-b|\le|g(w)-g(b)|\le0.21|w-b|.
+\]
+Thus the image has $0.685\le |w'|\le1.315$. If two outputs coincide then $|u-v|\le0.63$ and $|w-b|\le|u-v|/0.19$. The proof of injectivity in Section 2 applies with $4$ replaced by $1/0.19$, since $A+B/0.19<3$.
+
+For any prescribed two-sided angle sequence there is exactly one bounded memory history in $D$: the operation $w_n\mapsto u_{n-1}+g(w_{n-1})$ on sequences is a contraction, and the resulting history depends Lipschitz continuously on angles with constant $1/(1-0.21)$ in the supremum metric. Iterating from zero gives uniform convergence, hence continuity in each coordinate for the product topology. Thus the correction in Section 2 is a contraction with constant at most $(1+A+B/0.79)/3<1$. The same reasoning on the negative half-line gives the fixed-angle result of Section 3. This proves the solenoid and Cantor fiber conclusions for the arithmetic model. The map is conjugate on the attractor to a mixing shift regardless of which rational initial condition we use to measure local growth.
+
+\newpage
+\section{Finite precision and dimension}
+At a fixed present angle, let two histories have the same first $k$ raw root labels of Section 3. At each of those times their corrected angles differ by at most $H$, since each correction is bounded by $H/2$. Write $t,w$ for the nonnegative arc and memory distances at a step and $a,b$ for the distances after it. There is no angular wrapping on a common branch since $3H+AH+3B<\pi$. Consequently
+\[
+ a\ge2.87t-0.09w,\qquad
+ 0.19w-t\le b\le0.21w+t.
+\]
+If $a\le b/20$, substitution gives $t\le w/20$, and
+\[
+ 0.14w\le b\le0.26w.
+\]
+Starting at the present with $a=0$ propagates this condition backwards through all the common branches. Hence a length-$k$ cylinder has diameter at most $3(0.26)^k$.
+
+At the first distinct label, the incoming angles are separated by at least $2\pi/3-H$. Their outgoing memories therefore differ by at least $2\sin(\pi/3-H/2)-3(0.21)>1$. For a first difference at depth $j$, the present memories are thus separated by at least $(0.14)^{j-1}$. This estimate concerns the actual memory at a fixed present angle, not a distance after conjugacy.
+
+Let $K_u$ be the memory fiber. Covering by all cylinders gives the upper dimension bound below. For the lower bound assign equal mass to each branch. A ball with diameter below $(0.14)^{k-1}$ intersects at most one length-$k$ cylinder and has mass at most $3^{-k}$. Comparing successive scales and summing over any ball cover proves
+\[
+ \frac{\log 3}{\log(1/0.14)}\le\dim_H K_u
+ \le\frac{\log 3}{\log(1/0.26)} .
+\]
+There are $3^k$ possible labels, so arbitrary binary questions require exactly $\lceil k\log_2 3\rceil$ answers in the worst case if every subset is permitted. A geometric measurement with uncertainty diameter below $(0.14)^{k-1}$ suffices. Exact geometric resolution thresholds for this coupled model remain open.
+
+\newpage
+\section{What can gradients learn from the geometry?}
+Write $t,w$ now for the absolute angular and Euclidean memory components of a tangent vector. Its image has component norms $a,b$ satisfying the same inequalities as in Section 7 by differentiation. They give two complementary estimates.
+
+\begin{theorem}
+For every length-$n$ trajectory segment in the trapping region, the derivative of the normalized state map has largest singular value at least $2.8^n$ and its two smaller singular values are at most $0.26^n$ in the product Euclidean metric. Its condition number is at least $(2.8/0.26)^n$.
+\end{theorem}
+\begin{proof}
+The forward cone $w\le t/2$ satisfies $a\ge2.825t$ and $b\le1.105t\le a/2$. Start with the pure angular unit vector. In the other direction the condition $a\le b/20$ implies $t\le w/20$ and $b\le0.26w$. Each derivative is invertible: a kernel vector obeys this second cone condition and $0=b\ge0.14w$, forcing it to vanish. Pull back the two-dimensional plane of zero final angular component through the entire derivative. Every vector in the resulting plane contracts in Euclidean norm by at least the stated factor in the sense that its final norm is at most $0.26^n$ times its initial norm, since the final component is purely memory. Apply the singular-value minimax characterization.
+\end{proof}
+
+\textbf{A parameter used at every step.} Add a scalar bias $\beta$ to the outgoing phase at every step, holding the initial state fixed. At zero bias write $s_j$ for the signed angle derivative on a local lift, $m_j$ for the norm of the memory derivative. Initially both vanish. Whenever $s_j\ge0$ and $m_j\le s_j/2$,
+\[
+ s_{j+1}\ge1+2.87s_j-0.09m_j\ge1+2.8s_j,\qquad
+ m_{j+1}\le1.105s_j\le s_{j+1}/2.
+\]
+Thus $s_n\ge(2.8^n-1)/1.8$. This is a shared-parameter sensitivity, stronger than an example of an expanding initial perturbation. For a loss depending only on the final angle the derivative also contains the loss slope, which can vanish. No assertion about convergence of an optimizer follows. The transpose transport in backpropagation has the same singular values as the forward derivative.
+
+\newpage
+\section{An exact boundary for a simpler memory}
+To distinguish an initial point in a basin from a point with a genuine infinite past, use the two-sided binary shift with symbols $b_j\in\{0,1\}$. Let the present observation consist of the future symbols $b_j$ for $j\ge0$ and a scalar memory
+\[
+ x_n=(1-\lambda)\sum_{j\ge1}\lambda^{j-1} b_{n-j},
+ \qquad x_{n+1}=\lambda x_n+(1-\lambda)b_n,\quad 0<\lambda<1.
+\]
+For $\lambda<1/2$ the two first-level images of $[0,1]$ have gap $1-2\lambda$. A first difference at depth $j$ gives minimum separation exactly $(1-2\lambda)\lambda^{j-1}$, attained by opposite extreme tails. Thus the sharp uncertainty diameter for guaranteed recovery of $k$ bits is strictly below $(1-2\lambda)\lambda^{k-1}$. The cylinder argument of Section 7 gives dimension $d=\log 2/\log(1/\lambda)$ exactly. The leading binary precision cost per past bit is $1/d$. It equals the negative base-two logarithm of the one-step memory derivative. This identity uses uniform scaling and separation.
+
+At $\lambda=1/2$ two extreme tails meet. Above it the first images overlap in an interval and their union covers $[0,1]$. Every point of that interval has a coding beginning in either branch by successive inverse choices. Thus unique recovery for every past fails exactly at and above $1/2$. This boundary belongs to the binary example and does not locate a transition in the smooth solenoid.
+
+\textbf{Two infinite pasts.} Take $\lambda=1/5$ and fix the entire future to zero. All-zero and all-one pasts give $x_n=0$ and $x_n=5^{-n}$ respectively. Couple the same local readout to both by
+\[
+ d_0=1,\qquad d_{n+1}=(5-x_n)^2d_n^9 .
+\]
+The first rate $\lim9^{-n}v_{11}(d_n)$ is zero. In the second, $v_{11}(5-x_n)=v_{11}(5^{n+1}-1)$ counts the divisors $5\cdot11^j$ of $n+1$, since $5^5-1=3124$ has valuation one. This gives exactly the transcendental series in Paper XIII. On this common future an integral homogeneous lift on $(s,y,d)$ is
+\[
+ (5s^{11},\;ys^{10},\;5(5s-y)^2d^9).
+\]
+Dividing by the first coordinate gives the two recurrences for $x=y/s$ and $d/s$. The lift's specific role is to realize this fixed-future experiment. The nonlinear readout does not act on the symbols.
+
+\newpage
+\section{First failure of one-step recovery in a smooth family}
+The symbolic threshold above concerns complete histories. Here is a separate sharp onset of one-step collisions on a trapping region. Keep $D$ of Section 1 and use
+\[
+ y=u+w/5,\qquad u'=u^3\exp(i\kappa\,\mathrm{Im}(w\bar u)),\quad \kappa\ge0.
+\]
+At fixed outgoing memory $y$, a candidate incoming angle $t$ has $u=e^{it}$, $w=5(y-u)$ and unwrapped outgoing angle
+\[
+ P_y(t)=3t+5\kappa\,\mathrm{Im}(y e^{-it}),\qquad
+ P_y'(t)=3-5\kappa\,\mathrm{Re}(y e^{-it}).
+\]
+Since $|y|\le13/10$, for $\kappa\le6/13$ the derivative lies between zero and six. The function is strictly increasing, including at equality where zeros of the derivative are isolated. Two candidates satisfy $|u-v|\le3/5$, so their shorter arc has length at most $2\arcsin(3/10)<1$. They cannot wrap by a full turn. Thus every input is recoverable through the critical value.
+
+For $6/13<\kappa<6/7$ take a small $t>0$ and set $y=3t/(5\kappa\sin t)$ real. Its limit as $t$ decreases to zero lies strictly between $7/10$ and $13/10$. Both $e^{it}$ and $e^{-it}$ give admissible distinct inputs by continuity, and both outgoing angles are zero. Hence $6/13$ is the infimum of gains with a collision. This does not place the colliding inputs on the invariant attractor or classify all larger gains.
+
+The same derivative provides a warning about conditioning. At $u=1,w=3/2$ its value at fixed output memory is $3-13\kappa/2$. As the threshold is approached from below the reciprocal sensitivity diverges. For interior points approaching this boundary one obtains the same unbounded supremum. At the threshold uniqueness can still hold despite loss of a uniform differential inverse bound. This gain family differs from the arctangent feedback in Section 6.
+
+\newpage
 \textbf{Further questions.} Determine the optimal observation cost for the physical fibers, the smallest degree permitting two-way coupling and the fate of the attractor under larger feedback. Can a bilinear interaction with the shared update of Paper XIII supply its own contracting memory? This construction leaves that question open.
 
-\textbf{Verification.} The companion script checks the polynomial identity on sampled integer lifts and the code bounds numerically. Lean checks a norm identity and a contraction constant in \texttt{ATG.ChangingTensor}. The conjugacy, fiber and decoding arguments are written proofs. Priority has not been established.
+\textbf{Verification.} The script \texttt{memory\_rate.py} checks the two local schedules and finite-difference sensitivities. The companion script \texttt{phase\_memory.py} checks the polynomial identity on sampled integer lifts and the code bounds numerically. Lean checks norm identities, cone bounds and a contraction constant in \texttt{ATG.ChangingTensor}. The conjugacy, fiber and decoding arguments are written proofs. Priority has not been established.
 
 \begin{thebibliography}{9}\small
-\bibitem{xiii} Arithmetic Tensor Geometry, \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xiii-changing.pdf}{Paper XIII}, review draft 2.
+\bibitem{xiii} Arithmetic Tensor Geometry, \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xiii-changing.pdf}{Paper XIII}, review draft 3.
 \bibitem{smale} V. Kruglov, S. Kuznetsov and A. Pikovsky, \href{https://arxiv.org/abs/1401.0454}{Attractor of Smale-Williams type in autonomous distributed system}.
 \bibitem{fractals} P. Gel{\ss} and C. Sch\"utte, \href{https://arxiv.org/abs/1812.00814}{Tensor-generated fractals}.
 \bibitem{echo} N. M. Mayer and O. Obst, \href{https://arxiv.org/abs/2205.09348}{Analyzing Echo-state Networks Using Fractal Dimension}.

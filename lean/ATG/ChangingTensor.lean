@@ -115,4 +115,71 @@ theorem shadowConstant : ((2:ℚ)/16)*(4/3+4/3)/2 < 1 := by norm_num
 #print axioms eighthPower
 #print axioms feedbackNorm
 #print axioms shadowConstant
+
+/- Memory return and sensitivity estimates in Papers XIII and XIV. -/
+def clock11 (n : ℕ) : ℕ :=
+  match n with
+  | 0 => 0
+  | m+1 => (1 + 9*clock11 m) % 11
+
+theorem clockResidues : (List.range 6).map clock11 = [0,1,10,3,6,0] := by decide
+
+theorem returnTest :
+    (3^5 : ℕ)%11 = 1 ∧ (9^5 : ℕ)%11 = 1 ∧
+    (3^4 + 3^3*9 + 3^2*9^2 + 3*9^3 + 9^4 : ℕ)%11 = 0 ∧
+    781 % 11 = 0 ∧ 781 % 121 ≠ 0 := by decide
+
+theorem liftRadial (s r w : ℚ) :
+    let a := 256*s
+    let b := 11*r
+    (5*w)^2*s^3*((a^2-b^2)^2+(2*a*b)^2) =
+      s*(5*s*w*(a^2+b^2))^2 := by
+  dsimp
+  ring
+
+theorem noNormZero :
+    (List.range 11).all (fun a => (List.range 11).all (fun b =>
+      (a == 0 && b == 0) || (a*a+b*b)%11 != 0)) = true := by
+  decide +kernel
+
+theorem angularCone (t w a b : ℝ) (ht : 0 ≤ t) (hw : w ≤ t/2)
+    (ha : 3*t - 13/100*t - 9/100*w ≤ a) (hb : b ≤ t + 21/100*w) :
+    14/5*t ≤ a ∧ b ≤ a/2 := by
+  constructor <;> linarith
+
+theorem stableCone (t w a b : ℝ) (hw : 0 ≤ w)
+    (ha : 3*t - 13/100*t - 9/100*w ≤ a)
+    (hb : b ≤ t + 21/100*w) (hs : a ≤ b/20) :
+    t ≤ w/20 ∧ b ≤ 26/100*w := by
+  constructor <;> linarith
+
+theorem liftSum : (∑ i ∈ Finset.range 11, i) = 55 := by decide
+
+/-- Iterating the inhomogeneous one-step sensitivity lower bound. -/
+theorem biasGrowth (s : ℕ → ℝ) (zero : s 0 = 0)
+    (next : ∀ k, 1 + 14/5*s k ≤ s (k+1)) (n : ℕ) :
+    ((14/5 : ℝ)^n - 1)/(9/5) ≤ s n := by
+  induction n with
+  | zero => simp [zero]
+  | succ n ih =>
+    rw [pow_succ]
+    linarith [next n]
+
+theorem criticalGain (k : ℝ) : 0 ≤ 3 - 13*k/2 ↔ k ≤ 6/13 := by
+  constructor <;> intro h <;> linarith
+
+theorem pulseWeight (d k : ℚ) (n : ℕ) :
+    (9*d+2*k)/9^(n+1) = d/9^n+2*k/9^(n+1) := by
+  rw [pow_succ]
+  field_simp <;> ring
+
+#print axioms pulseWeight
+#print axioms biasGrowth
+#print axioms criticalGain
+#print axioms angularCone
+#print axioms stableCone
+#print axioms liftRadial
+#print axioms clockResidues
+#print axioms returnTest
+#print axioms noNormZero
 end ATG.ChangingTensor

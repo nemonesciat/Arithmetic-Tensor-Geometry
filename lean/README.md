@@ -1,6 +1,6 @@
 # Lean proofs for Arithmetic Tensor Geometry
 
-[Paper XIII](ATG/ChangingTensor.lean) checks the shared triangular update, affine recurrence, delayed first zero, scalar factor through the drop, normalization step and radial identity. Draft 2 adds phase transport, the norm, an eighth power and scalar identities for Paper XIV. The lattice, transcendence and solenoid theorems remain written proofs.
+[Paper XIII](ATG/ChangingTensor.lean) checks the shared triangular update, affine recurrence, delayed first zero, scalar factor through the drop, normalization step and radial identity. Draft 2 adds phase transport, the norm, an eighth power and scalar identities for Paper XIV. The joint update of XIII and XIV adds local residue checks, scaling, two cone estimates, iteration of a bias inequality and critical gain arithmetic. The lattice, transcendence and solenoid theorems remain written proofs.
 
 [Papers XI and XII](ATG/FeedbackSpectrum.lean) check tree transport, period transfer, the scalar cycle obstruction, three return intervals, the dyadic norm obstruction and cross-ratio identities. Draft 2 adds joint kernels, equivariant orbit labels, cyclic divisibility, the homogeneous half-degree obstruction, conditional height scaling and two changing-product identities. The complete comparison and distribution theorems remain written arguments.
 

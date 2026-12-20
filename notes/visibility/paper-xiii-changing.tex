@@ -12,14 +12,14 @@
 \newcommand{\Q}{\mathbb Q}
 \begin{document}
 \markright{\small ARITHMETIC TENSOR GEOMETRY\quad / \quad XIII\qquad Changing interactions}
-{\small PAPER XIII / REVIEW DRAFT 2 \hfill ARITHMETIC TENSOR GEOMETRY}
+{\small PAPER XIII / REVIEW DRAFT 3 \hfill ARITHMETIC TENSOR GEOMETRY}
 
 \vspace{4mm}
 {\LARGE\bfseries Transcendental lattice growth with a fixed kernel\\in a changing tensor\par}
 \medskip
 {\small AI-assisted research draft prepared with OpenAI Codex. Independent verification and priority review pending. Selected identities checked in Lean.}
 
-\textbf{Abstract.} Let a symmetric bilinear interaction and a vector both be updated by left multiplication by that vector in the current product. For one integral product in dimension three the first rank loss can occur at any prescribed positive step by changing the integral vector alone. For the vector $(2,1,0)$ the combined linear kernel is constant over the rationals, while the normalized valuation of the maximal determinantal divisor is transcendental at every prime at least five. We derive a series and apply Roth's theorem. A second integer tensor realizes chaotic angular dynamics modulo scale, contraction in one direction at seven and transcendental lattice growth in one orbit. We also distinguish this autonomous rule from two controlled variants exhibiting a fold of invariant circles and an attracting inverse limit of angle tripling.
+\textbf{Abstract.} Let a symmetric bilinear interaction and a vector both be updated by left multiplication by that vector in the current product. For one integral product in dimension three the first rank loss can occur at any prescribed positive step by changing the integral vector alone. For the vector $(2,1,0)$ the combined linear kernel is constant over the rationals, while the normalized valuation of the maximal determinantal divisor is transcendental at every prime at least five. We derive a series and apply Roth's theorem. A second integer tensor realizes chaotic angular dynamics modulo scale, contraction in one direction at seven and transcendental lattice growth in one orbit. A degree-nine integral lift of a two-way solenoid has a transcendental common-content rate or rate zero according to its initial memory.
 
 \section{A shared update}
 For a finite-dimensional vector space $V$ and a symmetric bilinear map $T_n$ to $V$, use the convention of Paper XII \cite{twelve}:
@@ -231,11 +231,100 @@ In independent complexified variables $Z=x+iy,W=x-iy$ the projective zeros of $q
 \textbf{Scope of the comparison.} The two-dimensional argument is about a changing interaction slaved linearly to the current state. The third coordinate of Section 8 stores its own history. In particular two lifts with the same current angle may have different transverse factors. Matrix divisibility sequences from Jacobians \cite{matrixdiv} provide a related setting for determinant observations. Here the clock is a sparsely sampled Lucas sequence and the determinant accumulates its valuations with geometric weights. No claim of priority for Lucas lifting, the circle map or the transcendence criterion is intended.
 
 \newpage
+\section{When the memory controls the arithmetic}
+The following construction uses a fixed higher-order interaction with a memory coordinate, distinct from the changing bilinear rule above. Write $z,y$ as two complex coordinates with real and imaginary parts over the integers. Set
+\[
+ S=|z|^2,\quad W=|y|^2,\quad a=\mathrm{Re}(y),\quad
+ R=\mathrm{Re}(y\bar z),\quad Q=256S+11iR,\quad E=Q\bar Q .
+\]
+The notation for conjugation and squared modulus here denotes polynomial operations, including over local fields. Put $C=2^{18}$ and define the degree-nine integral map
+\[
+ \boxed{Z=5CWz^3 Q^2,\qquad
+ Y=E\big[CS(5z+y)W+605a^5\big].}
+\]
+Each monomial can be assigned to an ordered list of nine input slots, so this is one integral tensor evaluated on a repeated vector. Symmetrization after multiplying by $9!$ has the same local rate at eleven.
+
+\begin{theorem}
+The four coordinate polynomials have no common nonconstant factor. On positive rays the map has a mixing solenoid attractor with two-way memory as proved in the companion Paper XIV \cite{fourteen}. Start at $(z,y)=(1,1)$ or $(1,i)$. Both have the same angle and memory magnitude and lie in its basin. For the least eleven-adic valuation $c_n$ of the four unscaled integer coordinates after $n$ applications,
+\[
+ \lim_{n\to\infty}9^{-n}c_n=
+ \begin{cases}
+ 2\displaystyle\sum_{j\ge0}(9^{5\cdot11^j}-1)^{-1}&(1,1),\\
+ 0&(1,i).
+ \end{cases}
+\]
+The positive value is transcendental.
+\end{theorem}
+
+Over the complex polynomial ring take $z,\bar z,y,\bar y$ independent. The gcd of $Z,\bar Z$ is $W$ up to constants. Indeed $Q,\bar Q$ are coprime since $S,R$ are, and neither $z$ nor $\bar z$ divides either quadratic. Neither $y$ nor $\bar y$ divides $Y$, as is seen by setting each to zero separately. This excludes an artificial common multiplier. The map does have a base locus, including $y=0$.
+
+\newpage
+\section{One formula over two fields}
+On the real side divide by the positive radius of $z$. On the local side use a scalar $t$ with $S=t^2$, initially $t=1$. Put $u=z/t$, $w=y/t$. Then $u\bar u=1$. With $r=\mathrm{Re}(w\bar u)$ the normalized dynamics is
+\[
+ u'=u^3\frac{256+11ir}{256-11ir},\qquad
+ w'=u+w/5+\eta f(w),\quad
+ \eta=121/C,\quad f(w)=\frac{(\mathrm{Re}\,w)^5}{w\bar w}.
+\]
+Set $f(0)=0$ for this auxiliary recurrence only. Direct substitution gives the new scale
+\[
+ t'=5C t^9(w\bar w)(256^2+121r^2).
+\]
+For the real starts the memory remains in $|w|\le3/2$ and after one step stays away from zero, by $|f(w)|\le |w|^3$. Paper XIV proves the topological assertion including the restriction to a neighborhood disjoint from the base locus.
+
+Work locally in $\Z_{11}[i]$ with valuation the minimum of the two component valuations. Since $-1$ is a nonsquare modulo eleven, $v(w\bar w)=2v(w)$ and $v$ is multiplicative. The phase remains a unit, denominators in its update are units, and $f$ preserves integrality. Thus whenever the memories are nonzero,
+\[
+ c_n=v(t_n),\qquad c_{n+1}=9c_n+2v(w_n).
+\]
+In particular the least coordinate valuation is driven by the stored memory itself. A change of memory direction can also change the future phase.
+
+For both starts $u$ remains one modulo eleven. Imaginary memory then updates by multiplication by $1/5$ modulo eleven. For the second start this coordinate never vanishes modulo eleven, proving the zero rate. For the first start extend the normalized orbit one step backwards to $(1,0)$. This is a calculation in the auxiliary recurrence, never an evaluation of the polynomial at a base point. Denote the resulting orbit by $(U_m,V_m)$ with $V_0=0$, so $w_n=V_{n+1}$. We prove
+\[
+ v(V_m)=
+ \begin{cases}
+ 0&5\nmid m,\\
+ 1+v_{11}(m/5)&5\mid m
+ \end{cases}
+ \qquad(m\ge1).
+\]
+
+\newpage
+\section{Lifting a return of the memory}
+Modulo eleven, $V$ follows $v\mapsto1+9v$ on the real coordinate. Starting from zero this gives $0,1,10,3,6,0$. Moreover $\mathrm{Re}(U_m)\equiv1\bmod121$ since $U_m\bar U_m=1$ and $U_m\equiv1\bmod11$. Hence
+\[
+ \mathrm{Re}(V_5)\equiv 1+1/5+1/25+1/125+1/625
+ =781/625\pmod{121}.
+\]
+This has valuation one. The factor eleven in the phase and its square in $\eta$ keep the relevant first-order arithmetic visible.
+
+For precision we give the lifting argument. Use the two coordinates of $U$ and the two of $V$ in the ambient unit polydisk, without imposing the norm constraint for differentiation. The normalized map admits a linear Taylor approximation with integral derivative and remainder of norm at most $\|h\|^2$ in the local maximum norm. For the rational phase this follows by expanding a unit denominator. For $f$ at $w\ne0$ with $\|h\|<\|w\|$, scale by a power of eleven to a unit, apply the same argument and use homogeneity of degree three. The derivative is bounded by $\|w\|^2$. For $\|h\|\ge\|w\|$ the three terms of the remainder are bounded by $\|h\|^3$ on the unit disk. The derivative at zero is zero. These estimates persist under composition by the chain rule and the unit Lipschitz bound.
+
+Along the residue cycle the derivative modulo eleven is the block matrix
+\[
+ \begin{pmatrix}3I&0\\ I&9I\end{pmatrix}.
+\]
+Its fifth power is the identity, since three and nine are distinct fifth roots of unity modulo eleven. Let $G$ be the five-step map and $P=(1,0)$. Its derivative at $P$ is identity modulo eleven, as is that of every iterate there. For $H=G^{11^j}$ write $b=H(P)-P$, $D=DH(P)$, and suppose $b$ has valuation $s\ge1$, attained on the real memory coordinate. For $p=11$ and fixed $k$, first-order expansion gives $H^k(P)-P\equiv kb\bmod p^{s+1}$. For the lifting step we need one additional digit when $k=p$.
+
+\newpage
+If $s\ge2$, quadratic errors vanish modulo $p^{s+2}$. If $s=1$, write the remainder modulo $p^3$ as a homogeneous quadratic $B(h)$ for $h\in p\Z_p^4$. This is valid for every iterate: the phase denominator is a unit, and the nonlinear memory correction has a factor $p^2$ multiplying a Lipschitz function, so contributes only a constant on a residue ball modulo $p^3$. Composition preserves the quadratic expansion. The potentially troublesome term therefore cancels upon summation:
+\[
+ H^p(P)-P\equiv
+ \sum_{l=0}^{p-1}D^l b+\sum_{l=0}^{p-1}l^2 B(b)
+ \equiv pb\pmod {p^{s+2}},
+\]
+where the second sum is omitted for $s\ge2$. Indeed the displacement after $l$ steps equals $lb$ modulo $p^{s+1}$, $D\equiv I\bmod p$, and both $\sum l$ and $\sum l^2$ are divisible by eleven. Expanding $D^l$ around $I$ gives the last congruence. Starting at $s=1$ the real memory coordinate continues to attain the minimum. Using the first-order formula for the remaining prime-to-eleven factor proves the valuation schedule.
+
+Summing the scale recurrence gives $2\sum_{m\ge1}9^{-m}v(V_m)$. The schedule counts multiples of $5\cdot11^j$, giving the series in Section 11. Denominators through index $J$ divide $9^{5\cdot11^J}-1$ and the positive tail is bounded by eight times its inverse eleventh power. The rational exclusion and Roth argument of Section 4 apply.
+
+\textbf{Interpretation.} This is a growth law for the specified polynomial lift. Its two starts are rational states in the real basin, without any assertion that they lie on the invariant solenoid or have dense orbits. Divisibility is created near the local base locus. A fractal real attractor alone does not force transcendence. In fact deleting the phase correction and the small nonlinear memory correction in the normalized recurrence retains the valuation schedule for these starts. Paper XIV gives a separate comparison using actual infinite pasts.
+
+\newpage
 \textbf{Open directions.} Does the unmodified shared update support an attracting solenoid after quotienting its overall scale? Section 4 explains why the scale matters. A companion draft (Paper XIV) studies a controlled model with memory acting on the next angle. Can a two-dimensional integral product have a transcendental maximal-minor rate under this update? The dimension-three proof uses an affine recurrence and a separate direction to accumulate divisibility.
 
-\textbf{Verification boundary.} The Lean module \texttt{ATG.ChangingTensor} checks the triangular update, affine formula identities, exact first zero and delay, a normalization identity and the radial factorization. It also checks the complex block update, the norm and selected arithmetic identities from Sections 8 and 9. The companion \texttt{changing.py} independently iterates the integer product and state for short depths, checks the predicted local index and tests longer finite valuation sums. The asymptotic, topological and transcendence arguments are written proofs.
+\textbf{Verification boundary.} The Lean module \texttt{ATG.ChangingTensor} checks the triangular update, affine formula identities, exact first zero and delay, a normalization identity and the radial factorization. It also checks the complex block update, the norm and selected arithmetic identities from Sections 8 and 9. The companion \texttt{changing.py} independently iterates the integer product and state for short depths, checks the predicted local index and tests longer finite valuation sums. The additional module lemmas cover the return residues, a norm identity, and cone inequalities. The script \texttt{memory\_rate.py} checks the polynomial lift and local schedule. The asymptotic, topological and transcendence arguments are written proofs.
 
 \begin{thebibliography}{9}\small
+\bibitem{fourteen} Arithmetic Tensor Geometry, \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xiv-memory.pdf}{Paper XIV}, draft 2, Sections 6--9.
 \bibitem{sanna} C. Sanna, \href{https://www.mathstat.dal.ca/FQ/Papers1/54-2/Sanna02242016.pdf}{The $p$-adic valuation of Lucas sequences}, Fibonacci Quarterly 54 (2016), 118--124.
 \bibitem{matrixdiv} G. Cornelissen and J. Reynolds, \href{https://arxiv.org/abs/1107.2203}{Matrix divisibility sequences}.
 \bibitem{twelve} Arithmetic Tensor Geometry, \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xii-embeddings.pdf}{Paper XII, Comparing tensor powers under embeddings that preserve iteration}, draft 2, Section 12.

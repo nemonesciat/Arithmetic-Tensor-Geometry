@@ -18,8 +18,8 @@
 | X · Open and exceptional regions of arithmetic growth | How many rates can we distinguish, and when do finite input digits force transcendence? | [PDF](../visibility/paper-x-instability.pdf) · [Source](../visibility/paper-x-instability.tex) · [Replay and checks](../visibility/) |
 | XI · One tensor orbit, four arithmetic growth laws | How does feeding outputs back change diversity at fixed rank and capacity? | [PDF](../visibility/paper-xi-feedback.pdf) · [Source](../visibility/paper-xi-feedback.tex) · [Checks](../visibility/feedback.py) |
 | XII · Comparing tensor powers under embeddings that preserve iteration | Which symmetries obstruct feedback simulation and what is the least catalyst cost? | [PDF](../visibility/paper-xii-embeddings.pdf) · [Source](../visibility/paper-xii-embeddings.tex) · [Checks](../visibility/catalysts.py) |
-| XIII · Transcendental lattice growth with a fixed kernel in a changing tensor | What can grow after the kernel stabilizes? | [PDF](../visibility/paper-xiii-changing.pdf) · [Source](../visibility/paper-xiii-changing.tex) · [Checks](../visibility/changing.py) · [Demo](../visibility/changing.html) |
-| XIV · A solenoid with two-way feedback from an integral homogeneous map | Can memory steer the angle and still distinguish its pasts? | [PDF](../visibility/paper-xiv-memory.pdf) · [Source](../visibility/paper-xiv-memory.tex) · [Checks](../visibility/phase_memory.py) |
+| XIII · Transcendental lattice growth with a fixed kernel in a changing tensor | What can grow after the kernel stabilizes? | [PDF](../visibility/paper-xiii-changing.pdf) · [Source](../visibility/paper-xiii-changing.tex) · [Checks](../visibility/changing.py) · [Demo](../visibility/changing.html) · [Memory](../visibility/memory_rate.py) |
+| XIV · A solenoid with two-way feedback from an integral homogeneous map | Can memory steer the angle and still distinguish its pasts? | [PDF](../visibility/paper-xiv-memory.pdf) · [Source](../visibility/paper-xiv-memory.tex) · [Checks](../visibility/phase_memory.py) · [Gradients](../visibility/memory_rate.py) |
 
 [Reproduction and Lean scope for Papers VIII and IX](../group-tensors/)
 
