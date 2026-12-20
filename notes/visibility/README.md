@@ -2,9 +2,9 @@
 
 ## Paper XVI · When removable couplings leave arithmetic memory
 
-[Draft 1](paper-xvi-coupling.pdf) · [Source](paper-xvi-coupling.tex) · [Lean lemmas](../../lean/ATG/Coupling.lean) · [Checks](coupling.py)
+[Draft 2](paper-xvi-coupling.pdf) · [Source](paper-xvi-coupling.tex) · [Lean lemmas](../../lean/ATG/Coupling.lean) · [Checks](coupling.py) · [Autonomous checks](autonomous.py)
 
-Run `python -B coupling.py` for first returns, switching maxima and the sparse construction of histories. The general proofs are in the manuscript.
+Run `python -B coupling.py` for first returns, switching maxima and the sparse construction of histories. Run `python -B autonomous.py` for orbit gcds, periodic schedules and conditional distributions. The general proofs are in the manuscript.
 
 ## Paper XV · Memory and learning in fractal tensor dynamics
 

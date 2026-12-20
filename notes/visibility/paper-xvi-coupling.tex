@@ -11,16 +11,16 @@
 \newcommand{\Z}{\mathbb Z}
 \begin{document}
 \markright{\small ARITHMETIC TENSOR GEOMETRY\quad / \quad XVI\qquad Arithmetic memory}
-{\small PAPER XVI / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+{\small PAPER XVI / REVIEW DRAFT 2 \hfill ARITHMETIC TENSOR GEOMETRY}
 
 \vspace{4mm}
 {\LARGE\bfseries When removable couplings leave arithmetic memory\par}
 \medskip
-{\large Return multiplicities, switching and a Cantor set of histories\par}
+{\large Switching, autonomous clocks and transcendental growth\par}
 \smallskip
 {\small AI-assisted research draft prepared with OpenAI Codex. Independent verification and priority review pending.}
 
-\textbf{Abstract.} Two integer matrices, each integrally conjugate to the same diagonal matrix, generate blocks with arbitrarily many distinct states over a returning base point. We compute the largest such multiplicity at every block length for a class of triangular polynomial maps at odd primes. Its vanishing in logarithmic units characterizes splitting by a congruence-preserving shear. For the two matrices, every prescribed sequence of admissible logarithmic multiplicities at lengths $3^r$, $r\ge2$, occurs on a set of full Hausdorff dimension in the real Cantor attractor. The proof reserves only $O(r)$ binary choices at each scale.
+\textbf{Abstract.} Two integer matrices, each integrally conjugate to the same diagonal matrix, generate blocks with arbitrarily many distinct states over a returning base point. We compute the largest such multiplicity at every block length for a class of triangular polynomial maps at odd primes. Its vanishing in logarithmic units characterizes splitting by a congruence-preserving shear. For the two matrices, every prescribed sequence of admissible logarithmic multiplicities at lengths $3^r$, $r\ge2$, occurs on a set of full Hausdorff dimension in the real Cantor attractor. Every such profile nevertheless has probability zero under fair digits. A fixed quadratic tensor generates its own phase and a transcendental orbit rate at every prime. For two quadratic rules we classify all periodic schedules from a fixed seed.
 
 \section{One mark in a long block}
 Consider the order-two integer tensors acting by
@@ -41,7 +41,7 @@ We call this \emph{return memory} because the current base alone leaves several 
 \]
 Group equal shifts. The resulting projectors have disjoint supports, and distinct shifts are independent by application to the vector at zero. Flattening therefore gives exactly the number of distinct shifts, which is the additive order of $b$. This is an exact rank calculation for a specified register partition. It gives no lower bound here for approximate protocols.
 
-\textbf{Reading order.} Section 2 determines what one rule remembers. Section 3 characterizes splitting. Section 4 computes the effect of composition and shows how little a long real observation constrains the arithmetic phases. The closing notes separate this question from existing work and record the proof checks.
+\textbf{Guide.} Sections 2--4 treat returns and switching, 5--7 autonomous growth, and 8 typical histories.
 
 \newpage
 \section{The obstruction for a single rule}
@@ -147,9 +147,115 @@ and two single positions. This is possible greedily since each used residue excl
 Use independent fair bits at all free positions and deterministic corrections. Through digit $n$ at most $O((\log n)^2)$ positions are reserved, including any partial window. Thus any length-$n$ cylinder has mass at most $2^{-n+O((\log n)^2)}$, even when earlier corrections depend on later free bits. A ball of radius $4^{-n}$ meets boundedly many such separated cylinders. For each $\alpha<1/2$ this bounds its mass by a constant times the radius to the power $\alpha$. Summing over covers gives dimension at least $\alpha$. The $2^n$ intervals of length $4^{-n}$ covering $K$ give the reverse bound.
 \end{proof}
 
-\textbf{Scope and prior work.} Full dimension does not imply positive probability. Exact real addresses determine every digit. At finite precision, endpoints within $4^{-h}$ can have opposite extreme defects. The prescribed profile is encoded by choosing the past. Whether an autonomous rule can generate comparable variation remains open here.
+\textbf{Scope and prior work.} Full dimension does not imply positive probability. Exact real addresses determine every digit. At finite precision, endpoints within $4^{-h}$ can have opposite extreme defects. The prescribed profile is encoded by choosing the past. Section 5 gives a separate autonomous mechanism. Prescribing arbitrary profiles by a finite rule is a different question.
 
 Compare \href{https://www.math.ru.nl/~maubach/Papers/ConjugacyClasses_v15.pdf}{Maubach on triangular conjugacy}, \href{https://doi.org/10.1016/j.crma.2005.11.017}{Fan, Li, Yao and Zhou on affine $p$-adic dynamics}, and \href{https://arxiv.org/abs/1506.00149}{C\'egielski, Grigorieff and Guessarian on congruence preservation}. The questions for priority review are the exact switching maximum and the simultaneous profile prescription. No priority is claimed.
 
 \textbf{Checks.} \texttt{coupling.py} tests returns, word maxima and residue coverage. \texttt{ATG.Coupling} checks integer telescoping, a fixed-point obstruction, a single mark, period cancellation and a divisibility alternative. The general theorems above are manuscript proofs.
+\newpage
+\section{A fixed quadratic tensor that reads its own clock}
+Use any prime $p$, including two. For a nonzero integral triple let $c$ be the minimum of its coordinate valuations, with $v(0)=+\infty$. For a quadratic orbit put $c_n=c(X_n)$ and call $c_{n+1}-2c_n$ its pulse. We measure the growth of a single integer orbit. The minimum across coefficients of the iterated map is a different experiment.
+
+\begin{theorem}
+The fixed homogeneous quadratic map
+\[
+ F(x,y,z)=(xy,y(y+x),z^2),\qquad X_0=(1,1,p)
+\]
+has coprime coordinate polynomials and a Zariski dense projective orbit. Its pulse at time $n$ is $v_p(n+1)$, and
+\[
+ \lim_{n\to\infty}2^{-n}c_n
+ =\sum_{j\ge1}\frac{1}{2^{p^j}-1}
+\]
+is transcendental. Predicting all future pulses clipped at $k$ on this orbit needs exactly $p^k$ states in a deterministic time-homogeneous machine with no external clock.
+\end{theorem}
+\begin{proof}
+Use $t=y/x$ and $u=z/x$. At positive integer times and at the start, $x,y$ are nonzero. The update is
+\[
+ x'=x^2t,\qquad t'=t+1,\qquad u'=u^2/t .
+\]
+Thus $t_n=n+1$, $z_n=p^{2^n}$. Put $a_n=v_p(x_n)$. We have
+\[
+ 2^{-n}a_n=\sum_{j=0}^{n-1}2^{-j-1}v_p(j+1)
+ \le\sum_{j\ge0}2^{-j-1}\log_2(j+1)<1.
+\]
+Indeed $\log_2(j+1)\le j$ with strict inequality at two, and the weighted sum of $j$ is one. Hence $c_n=a_n$, even the ordinary gcd is $p^{a_n}$, and $v_p(u_n)$ grows at least as a positive constant times $2^n$. Summing the indicators of $p^j\mid n+1$ gives the formula. Section 7 proves transcendence for all primes.
+
+At each precision $p^k$, the visible $u$ eventually stays at zero modulo $p^k$, while $t$ visits every residue in turn. Distinct residues give distinct future clipped pulse sequences since a delay making one zero modulo $p^k$ cannot do so for the other. Storing this residue suffices. This is return memory on the observed tail. Division by $t$ need not define an update on the entire residue plane.
+
+Finally the three polynomials have gcd one. If a nonzero polynomial in $t,u$ over the rationals vanished on the orbit, remove the lowest power of $u$ and clear denominators. Its nonzero constant coefficient in $u$ evaluated at $n+1$ would be divisible by $p^{v_p(u_n)}$ for all large $n$, impossible by polynomial size. Relations over a larger field descend by linear algebra on the finite monomial support.
+\end{proof}
+
+\newpage
+\section{Emergence under composition}
+The tensor is the diagonal of the bilinear map $(X,Y)\mapsto(xY_2,y(Y_1+Y_2),zY_3)$. It has a base point $[1:0:0]$. The clock is a factor of the projective dynamics. Its phase changes the scale of the first two coordinates relative to the third. Cancelling a common multiplier from the triple cannot remove this effect. The coefficient growth of $F$ itself is zero because of the unit monomial in the last coordinate.
+
+Separate reading from advancing by the two coprime quadratic rules
+\[
+ R=(xy,y^2,z^2),\qquad U=(x^2,x(x+y),z^2).
+\]
+At $(1,1,p)$ each alone has zero content growth. In the chart, $R$ reads $t$ into $x'=x^2t$ while keeping $t$ fixed. The update $U$ advances $t$ by one with $x'=x^2$. The last coordinate always squares. The same strict bound as in Section 5 holds because $1\le t_n\le n+1$. A pulse is therefore $v_p(t)$ at a read and zero at an advance. For example the fixed quartic $U\circ R$ has normalized rate $2\sum_{j\ge1}(4^{p^j}-1)^{-1}$.
+
+\begin{theorem}
+Repeat any nonempty word of length $L$ in chronological order from $(1,1,p)$. Let $b$ count advances. If $b=0$ the rate is zero. Otherwise put $g=p^{v_p(b)}$. At each read slot $i$, numbered from zero, let $c_i$ be one plus the number of earlier advances in the word. The rate is transcendental exactly when some read satisfies $g\mid c_i$. Otherwise it is rational.
+\end{theorem}
+\begin{proof}
+Reading in the $n$th block samples $bn+c_i$, starting with block zero. Hence the limit, equally normalized per letter or by degree $2^L$ at block boundaries, is
+\[
+ \sum_{i:\,R}2^{-i-1}\sum_{n\ge0}v_p(bn+c_i)(2^{-L})^n.
+\]
+If $g\nmid c_i$ the valuation is constantly $v_p(c_i)$. Otherwise extract $v_p(b)$ and reduce to $v_p(Bn+C)$ with $B=b/g$ prime to $p$, $C=c_i/g$ and $1\le C\le B+1$. For $C=B+1$ shift the sequence for $C=1$ forward by one. Its initial term vanishes. Section 7 shows that the remaining nonconstant terms, with positive rational weights, cannot sum to an algebraic number.
+\end{proof}
+
+At $p=2$, $RUU$ reads only odd integers and has rate zero. Its rotation $URU$ reads $2n+2$ and has transcendental rate. The seed stays fixed across rotations. Transporting the seed along the word would change this comparison.
+
+\newpage
+\section{Why the valuation series are transcendental}
+Fix $B\ge1$ prime to $p$. For $1\le C\le B$ set
+\[
+ f_C(z)=\sum_{n\ge0}v_p(Bn+C)z^n .
+\]
+\begin{theorem}
+At each algebraic $\alpha$ with $0<|\alpha|<1$, the values $1,f_1(\alpha),\ldots,f_B(\alpha)$ are linearly independent over the algebraic numbers.
+\end{theorem}
+\begin{proof}
+For each $C$ let $0\le r_C<p$ solve $Br_C+C\equiv0\bmod p$, and write $D_C=(Br_C+C)/p$. This lies between one and $B$. Multiplication by $p$ modulo $B$ is invertible, so $C\mapsto D_C$ permutes the indices. Splitting the series by residue gives
+\[
+ f_C(z)=z^{r_C}\left(\frac1{1-z^p}+f_{D_C}(z^p)\right).
+\]
+Adjoin the constant one. This is a rational Mahler system with a monomial permutation block. Its matrix and inverse have no poles in the punctured unit disk, including every iterated argument. The series converge there by logarithmic coefficient growth.
+
+Suppose there were a relation over $\overline{\mathbb Q}(z)$. Clear denominators. For all sufficiently large $n$ the coefficient identity would be a constant linear combination of
+\[
+ v_p(Bn+C-Bj),\qquad j\ge0,
+\]
+with finitely many distinct offsets $C-Bj$. Pick one nonzero coefficient. For arbitrarily large $m$ choose $n$ large making its argument divisible by $p^m$, using invertibility of $B$. Every other valuation is eventually the fixed valuation of the nonzero offset difference. This contradicts the identity. The remaining polynomial multiplying one must vanish too.
+
+Apply \href{https://arxiv.org/pdf/1508.07158#page=4}{Adamczewski and Faverjon, Corollary 1.5}, on specialization of linear independence at regular algebraic points. All coefficients are rational and all regularity conditions were checked above.
+\end{proof}
+
+For Section 5 use $\tfrac12 f_1(1/2)$ with $B=1$. In Section 6 shifting the $C=1$ series multiplies its value by $2^L$. Collect equal indices. A surviving read contributes a positive coefficient, so cancellation is impossible. This argument uses linear independence over algebraic numbers, without assuming algebraic independence.
+
+\textbf{Boundary of the result.} The seed selects the prime through the third coordinate. The rule itself is independent of the prime. The clock is generated from one, with no infinite address supplied. The normalized pulse series is a classical type of valuation generating function. The construction claims no new transcendence method.
+
+\newpage
+\section{Typical memory in the real Cantor experiment}
+Return to Section 4 and choose the digits independently with equal probabilities. The single-rule clock in Section 5 and this random past are different experiments. Write $H_r=r-d_r=\min(r,v_3(A_r))$ for the loss from maximum memory.
+
+\begin{theorem}
+Conditionally on the most recent $h=3^{r-1}$ digits, the law of $A_r$ modulo $3^r$ is a mixture of the uniform law with weight $1-4^{-h}$ and one point mass with weight $4^{-h}$. Almost surely $d_r/r\to1$. For each fixed $j\ge0$, the limiting frequency of $H_r=j$ is $2/3^{j+1}$. Every single prescribed infinite profile from Section 4 has probability zero.
+\end{theorem}
+\begin{proof}
+Put $m=3h$ and $\omega=\exp(2\pi i/m)$. Each of the two free runs uses every weight $1+3j$ for $0\le j<h$. For a nonzero frequency $l$ modulo $m$ write $d=\gcd(l,h)$. The Fourier coefficient of one run is
+\[
+ 2^{-h}\prod_{j=0}^{h-1}(1+\omega^{l(1+3j)})
+ =2^{-h}(1+\omega^{lh/d})^d .
+\]
+Indeed $\omega^{3l}$ has odd order $h/d$. The root $\xi=\omega^{lh/d}$ is a primitive cube root since $3\nmid l/d$. Squaring for the two independent runs and using $(1+\xi)^2=\xi$ gives $4^{-h}\omega^{lh}$. Fourier inversion gives the claimed mixture, with exceptional point $h$ translated by the contribution of the known digits.
+
+For clarity one can generate the residue process successively. The known contribution is $4^{2h}A_{r-1}$ modulo $3^r$, which needs one more digit of precision than the previous residue. Keep the entire known word. At each stage use fresh independent uniform residues and independent exceptional coins of probabilities $4^{-h}$. After drawing the sum, sample the new letters from their conditional law given that sum. This preserves the joint law. Almost surely only finitely many exceptional coins occur by summability.
+
+For the independent uniform draws, losses at least $j\le r$ have probability $3^{-j}$. Summability at $j=\lceil\epsilon r\rceil$ gives the ratio limit. For $r>j$ the indicators of exact loss $j$ are independent with common mean $2/3^{j+1}$, so the strong law gives the frequency. Any fixed profile has probability zero because each prescribed loss has probability at most $2/3$ on independent draws and only finitely many discrepancies occur.
+\end{proof}
+
+\textbf{Checks and scope.} \texttt{autonomous.py} checks exact gcds, periodic slots and six residue distributions. Lean checks the integer orbit identities for $F$ and $U\circ R$ and modular phase separation. The general theorems, including specialization and the probability law, remain manuscript proofs. Priority review is pending.
 \end{document}

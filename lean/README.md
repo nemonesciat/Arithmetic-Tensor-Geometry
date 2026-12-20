@@ -1,6 +1,6 @@
 # Lean proofs for Arithmetic Tensor Geometry
 
-[Arithmetic memory](ATG/Coupling.lean) checks integer telescoping, the obstruction at a fixed base point, the one-mark composition, period cancellation and the pair bound for XVI. The general p-adic and Hausdorff-dimension proofs remain on paper.
+[Arithmetic memory](ATG/Coupling.lean) checks integer telescoping, the obstruction at a fixed base point, the one-mark composition, period cancellation and the pair bound, two autonomous orbit formulas and phase separation for XVI. The general p-adic and Hausdorff-dimension proofs remain on paper.
 
 [Memory and learning](ATG/MemoryLearning.lean) checks scalar graph transport estimates, the transverse error identity, readout and capacity bounds, a gap optimum and history identities in XIII–XV. The general sensitivity theorem is a written proof.
 
