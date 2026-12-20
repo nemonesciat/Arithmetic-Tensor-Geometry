@@ -1,5 +1,7 @@
 # Lean proofs for Arithmetic Tensor Geometry
 
+[Transverse observation](ATG/Transverse.lean) checks internal iteration, the rational zero-divisor example, local identities, the fourth-power obstruction and order arithmetic for XXII. The global geometry and complexity reductions remain written proofs.
+
 [Orbit geometry](ATG/OrbitGeometry.lean) verifies the exact two-wire regularity boundary, symmetry identity, forward agreement and elementary clock parity in XXI. The reduction and general rank formula are written proofs.
 
 [Reversible gate](ATG/ReversibleGate.lean) proves the six-variable regularity lemma of XXI over every field with two nonzero, plus controlled swap and metric identities. The circuit reduction is a written proof.

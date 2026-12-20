@@ -1,5 +1,11 @@
 # Generation, evolution and observation
 
+## Paper XXII · The geometry beyond an orbit
+
+[Review draft](paper-xxii-beyond.pdf) · [Source](paper-xxii-beyond.tex) · [Lean](../../lean/ATG/Transverse.lean) · [Checks](transverse.py)
+
+Can an internal observer decide whether the ambient algebra is a field? Two rational quadratic laws give identical internal histories and different answers. Draft 1 studies the exceptional resultant, optimal transverse directions via Alexander–Hirschowitz, delayed formal response modulo five and a separate homogeneous simulation. Review Theorems 2 and 4 first. Run `python transverse.py` for finite checks. The general proofs are in the manuscript.
+
 ## Paper XXI · Which invariants can we compute?
 
 [Review draft](paper-xxi-accessible.pdf) · [Source](paper-xxi-accessible.tex) · [Lean](../../lean/ATG/Accessible.lean) · [Wiki](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Paper-XXI-Accessible-invariants) · [One claim to review](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Can-one-measurement-be-discarded)

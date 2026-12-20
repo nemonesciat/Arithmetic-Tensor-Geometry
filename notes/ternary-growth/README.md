@@ -27,6 +27,7 @@
 | XIX · What does a change of basis cost? | Which cost splits can be achieved by moving coordinates? | [PDF](../visibility/paper-xix-frames.pdf) · [Source](../visibility/paper-xix-frames.tex) · [Checks](../visibility/frame_cost.py) |
 | XX · The geometry of observation | When can two fixed rotations generate isotropic views? | [PDF](../visibility/paper-xx-observation.pdf) · [Source](../visibility/paper-xx-observation.tex) · [Checks](../visibility/observation.py) |
 | XXI · Which invariants can we compute? | Can we decide whether a single measurement is dispensable? | [PDF](../visibility/paper-xxi-accessible.pdf) · [Source](../visibility/paper-xxi-accessible.tex) · [Checks](../visibility/accessible.py) |
+| XXII · The geometry beyond an orbit | Which properties escape every internal experiment, and how late can a perturbation reveal them? | [PDF](../visibility/paper-xxii-beyond.pdf) · [Source](../visibility/paper-xxii-beyond.tex) · [Checks](../visibility/transverse.py) |
 
 [Reproduction and Lean scope for Papers VIII and IX](../group-tensors/)
 

@@ -1,0 +1,277 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{myheadings}
+\emergencystretch=2em
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Res}{\mathrm{Res}}
+\begin{document}
+\markright{\small ARITHMETIC TENSOR GEOMETRY\quad / \quad XXII\qquad Beyond the orbit}
+{\small PAPER XXII / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+
+\vspace{4mm}
+{\LARGE\bfseries The geometry beyond an orbit\par}
+\medskip
+{\large What can observers confined to an invariant space determine?\par}
+\smallskip
+{\small AI-assisted research draft prepared with OpenAI Codex. Proofs and priority await independent review.}
+
+\textbf{Abstract.} We distinguish knowledge of a quadratic evolution on an invariant space, experiments along normal lines, and a single observed series after iteration. For symmetric extensions in a split space we describe the exceptional locus of nonregular maps by an irreducible resultant in characteristic zero. Cubic interpolation gives the exact number of normal directions for one-step reconstruction in a specified model. In characteristic five a bounded-range interaction with a reversible computation first distinguishes two extensions at order $2^n$ in one boundary response. Every lower coefficient agrees for all time. A full second jet would distinguish different quadratic laws immediately. We also give a separate translation-invariant realization of hard prediction by a fixed one-dimensional local rule.
+
+\section{Three meanings of knowing a law}
+Let $F$ be a homogeneous quadratic map and let $U$ be an invariant linear space. Suppose an observer can prepare any state in $U$, watch every subsequent state and act again inside $U$. This grants much more than a single trajectory. Which properties of $F$ does it settle?
+
+\begin{center}\small
+\begin{tabular}{ll}
+\hline
+Information available & What it determines\\\hline
+Every internal experiment & The restricted map\\
+All one-step ambient coefficients through degree two & The entire map\\
+Selected normal lines, full forward output & An interpolation problem\\
+One initial kick, one output over time & Potentially very high order contact\\\hline
+\end{tabular}
+\end{center}
+
+We use formal polynomials. Order $j$ means the coefficient of $\epsilon^j$ after substituting a perturbed state, equivalently a Hasse directional coefficient \cite{hasse}. A jet through degree $j$ retains all coefficients up to that degree. Over a finite field, ordinary derivatives lose information at the characteristic and evaluating a series at every field element need not recover it. The high-order tests use formal perturbations, not ordinary finite-field samples.
+
+\newpage
+\section{What internal evidence fixes}
+Write the ambient space as $U\oplus V$ with $U,V$ of dimension $m\ge1$, paired by
+\[
+ H((x,y),(x',y'))=x\cdot y'+y\cdot x'.
+\]
+Here $V$ is a chosen transverse complement. It is not the orthogonal complement of $U$, which is $U$ itself. Work in characteristic different from two. A symmetric law has the form $F(z)=T(z,z)$ where $H(T(z_1,z_2),z_3)$ is symmetric in all three slots. An extension of $Q$ has $F(x,0)=(Q(x),0)$. Regular means that no nonzero vector over the algebraic closure maps to zero.
+
+\begin{theorem}
+Two such rules give identical internal transcripts for all adaptive internal experiments if and only if their restrictions agree. The extensions of any given $Q$ form an affine space of dimension
+\[
+             M=m\binom{m+1}{2}+\binom{m+2}{3}.
+\]
+When restricted to a class of admissible laws, an ambient property is identifiable from all internal data exactly when it is constant on each nonempty fiber of restriction.
+\end{theorem}
+\begin{proof}
+One-step tests give necessity. Conversely couple the observers with the same initial state, interventions and, if needed, random tape. Equal histories induce equal choices, and the next states agree by restriction. Induction gives identical transcripts. A property taking two values on one fiber cannot be inferred. If it is constant, assign the common value to the restricted map. This is a set-theoretic assertion without an algorithmic guarantee.
+
+Write $Q(x)=B(x,x)$. One reference extension is $(Q(x),DQ_x^Ty)$. By polarization the difference tensor of any two extensions vanishes on triples containing two forward arguments. Conversely this condition suffices. The free symmetric arrays are $A$ of type $UVV$ and $C$ of type $VVV$, giving the stated count as in Paper XXI \cite{xxi}. In paired coordinates the general map is
+\[
+ F_{A,C}(x,y)=
+ \left(Q(x)+2A(x,y,\cdot)+C(y,y,\cdot),\
+ DQ_x^Ty+A(\cdot,y,y)\right).
+\]
+The dots are filled in $V$ or $U$ respectively and identified with the opposite space by the pairing.
+\end{proof}
+
+The rule includes an observer implemented by an internal subsystem if the observer, memory and controls are included in the common restricted dynamics. A sensor with a hidden external channel changes the hypothesis. All claims about indistinguishability below specify the channel.
+
+\newpage
+\section{The regular part of a fiber}
+Assume now an algebraically closed field of characteristic zero. If $Q$ has a nontrivial zero no extension is regular. Suppose $Q$ is regular. Let $R_Q$ be the ordinary homogeneous resultant of the $2m$ quadratic components of $F_{A,C}$ \cite{res,edet}.
+
+\begin{theorem}
+The nonregular locus in the affine space of Theorem 1 is an irreducible hypersurface. Its resultant $R_Q$ is reduced and irreducible up to a nonzero constant, with
+\[
+        R_Q(tA,t^2 C)=t^{m2^{2m-1}}R_Q(A,C).
+\]
+A general point of this hypersurface has exactly one projective common zero, and that zero is simple.
+\end{theorem}
+\begin{proof}
+Consider pairs of parameters and a projective common zero $[x:y]$. We must have $y\ne0$. At each such point the $2m$ conditions are independent affine equations in the parameters. The $A$ entries prescribe the second component arbitrarily and the $C$ entries then prescribe the first. In a basis beginning with $y$ these are free entries. Thus incidence is an irreducible affine bundle locally over the indicated projective open set, of dimension $M-1$. Its image is closed because incidence was closed over the entire projective space and projection is proper. The image is nonempty and proper. It is the resultant zero set, hence is an irreducible hypersurface.
+
+For generic $y$ the linear map $x\mapsto DQ_x^Ty$ is invertible. Otherwise take a nonzero rational-function kernel vector $x(y)$ over the field of independent $y_i$. Euler's identity gives $y\cdot Q(x(y))=0$. Differentiate in $y_i$. The term differentiating $x$ vanishes by the kernel equation, so every $Q_i(x(y))=0$, impossible by regularity. Hence for a generic incidence point, any second root with proportional transverse part would have to agree after rescaling, by the second component equation.
+
+For two independent transverse parts the $4m$ affine constraints are independent. Use these parts as the first two basis vectors in $V$. Prescribe both sets of second components by $A$, then use the disjoint entries $C_{11j},C_{22j}$ for the first components. The double incidence therefore has dimension at most $M-2$ (it is empty for $m=1$). This proves generic uniqueness.
+\end{proof}
+\emph{The simplicity and multiplicity arguments continue on the next page.}
+
+\newpage
+\subsection*{Simplicity and the weight of the resultant}
+\begin{proof}[Completion of the proof]
+Full projective differential rank at a root is open on incidence. Choose $x=0$ and $y$ with the invertibility just proved. Set $A=0$, choose $C(y,y,\cdot)=0$ and prescribe $C(y,\cdot,\cdot)$ nondegenerate on $V/\langle y\rangle$. The derivative in the $x$ directions maps onto the second component. The derivative in transverse directions modulo $y$ has rank $m-1$ in the first component. This gives rank $2m-1$, proving generic simplicity.
+
+For clarity, the classical resultant in unrestricted coefficient space is the reduced equation of the common-root hypersurface. At a unique simple projective root, solve $2m-1$ equations in an affine root chart by the implicit function theorem. The last equation defines the germ of the hypersurface, with nonzero differential by varying its value at the root. No other branch occurs by properness and uniqueness. This argument can be made over the complex numbers and transferred by extending the finitely generated coefficient field, or by formal implicit functions. On our parameter space the evaluation variation is still surjective, so this local equation still has nonzero differential. Thus the specialized resultant vanishes simply at a generic bad parameter.
+
+Finally $F_{tA,t^2C}(x,y)$ equals $F_{A,C}(x,ty)$ with the second output block divided by $t$. The substitution contributes $t^{m2^{2m}}$ and the output scaling $t^{-m2^{2m-1}}$ by the usual resultant transformation laws \cite{res}. This gives the weight first for $t\ne0$ and then identically.
+\end{proof}
+
+\textbf{Smallest case.} For $Q(x)=x^2$ the equations are $x^2+2axy+cy^2$ and $2xy+ay^2$. A projective common zero requires $y\ne0$ and $x=-ay/2$. Hence the excluded curve is $4c=3a^2$. The weighted degree is two as predicted.
+
+\textbf{Even the algebra type can be hidden.} Over the rationals set $a=0$ and $c=\pm1$. Both laws are regular and restrict to squaring on the first axis. Polarizing gives multiplication in $\mathbb Q[s]/(s^2-c)$ in the basis $1,s$. For $c=1$ the nonzero elements $1+s$ and $1-s$ multiply to zero. For $c=-1$ every nonzero $x+ys$ has inverse $(x-ys)/(x^2+y^2)$. Thus even knowing that the multiplication is associative, commutative and unital cannot settle whether it is a field. The two laws become isomorphic as algebras after adjoining a square root of $-1$. This obstruction depends on the ground field.
+
+This describes which completions are regular in the specified coordinates. It does not classify their orbits under changes of basis, or the arithmetic points of bounded height. In particular the regular parameters form a dense open subset of the same dimension $M$. Even the promise of regularity leaves infinitely many possibilities for an observer inside $U$.
+
+\newpage
+\section{The price of leaving the subspace}
+Suppose $Q$ is known. For each transverse direction $v$ we may prepare $(x,tv)$ at arbitrary $x$ and read the forward part of one update as a polynomial in $t$. Charge the number of distinct directions, with all base points and both coefficients on that line included. This is a stronger oracle than a single scalar sample. The two new vector coefficients are
+\[
+             2A(x,v,\cdot),\qquad C(v,v,\cdot).
+\]
+
+\begin{theorem}
+Over an algebraically closed field of characteristic zero, with $Q$ regular, the minimum number of directions for exact identification even among regular completions is
+\[
+ s_m=\left\lceil\frac{(m+1)(m+2)}6\right\rceil
+       +\begin{cases}1&m=5,\\0&m\ne5.\end{cases}
+\]
+Generic choices suffice. Deterministic adaptive choice does not improve the count.
+\end{theorem}
+\begin{proof}
+View $C$ as the cubic $c(y)=C(y,y,y)$. A change invisible in the second coefficient has gradient zero at all tested directions. By Euler's identity this is precisely a cubic with a double point at each corresponding projective point. Each direction supplies at most $m$ constraints on $\binom{m+2}{3}$ entries. By the Alexander--Hirschowitz theorem \cite[Thm.~1.1]{ah}, general points reach the predicted rank at the threshold except for seven points in projective four-space, where eight suffice and seven fail. Failure for a general seven implies failure for every seven, because attaining full rank is open. For $m=1$ the assertion is immediate. The indicated counts are at least $m$, so general directions span $V$ and also determine $A$ by linearity.
+
+For the lower bound run a shorter adaptive strategy on any regular completion. There is a nonzero cubic change invisible on the resulting list. Perturb $C$ along that line. All but finitely many scalar choices preserve regularity because the resultant is nonzero at the starting point. Induction preserves the transcript, including the adaptively chosen directions. Thus two regular laws remain indistinguishable.
+\end{proof}
+
+\begin{center}
+\begin{tabular}{c|rrrrrrrr}
+Transverse dimension &1&2&3&4&5&6&7&8\\\hline
+Directions required &1&2&4&5&8&10&12&15
+\end{tabular}
+\end{center}
+This is an application of classical cubic interpolation. One can use a basis of $U$ for the varied base points, together with zero. No generic-point assertion over small finite fields is intended.
+
+\newpage
+\section{How high can the first difference occur?}
+For a single full one-step measurement there is a strict limit:
+\[
+ F(x+\epsilon v)=F(x)+2\epsilon T(x,v)+\epsilon^2 F(v).
+\]
+All second-order coefficients at even one point recover $F$ by polarization. More generally a $t$-step polynomial iterate has degree at most $2^t$. Its observable along a line can have arbitrarily high order as $t$ grows. Mere powering illustrates this. We ask for a stronger effect: two regular symmetric laws with the same internal evolution, a fixed input and output port, agreement at every time through a prescribed order, and a computational decision in the first possible difference.
+
+\begin{theorem}
+Over $\F_5$, for each $n\ge2$ there is a polynomial-time uniform construction of two regular fully symmetric integral quadratic tensors used modulo five, agreeing on an invariant subspace. One scalar input kick and one scalar output give formal responses $X_\pm(t,\epsilon)$ with
+\[
+  X_+(t,\epsilon)-X_-(t,\epsilon)=0\pmod{\epsilon^{2^n}}
+                 \quad\forall\,t.
+\]
+On the prepared instances described below a specified binary time $T$ satisfies
+\[
+ [\epsilon^{2^n}](X_+(T,\epsilon)-X_-(T,\epsilon))=2^{n+1}A
+                      \quad\mathrm{in}\ \F_5,
+\]
+where $A$ is the answer to a quantified Boolean formula. Deciding nonzero at this order is PSPACE-complete on the prepared family for each fixed $n$. Incidence is bounded independently of $n$ and formula size.
+\end{theorem}
+
+\textbf{Interpretation.} The laws agree when the external inputs are zero. The observer now acquires one perturbation direction and retains only the scalar port for reading. The decision is a comparison between two completions, relative to that channel. The computer itself lies in the internal state. This is a bound on how its coupling can be detected at the port. It gives no secrecy against an observer able to inspect the computer, to perturb at the far end, or to read arbitrary ambient outputs. The rank and period problems of Paper XXI require different observations.
+
+\textbf{Encoding.} Fix $n$ for the decision class. For uniform construction $n$ is supplied in unary. The two rules have the same prepared seed. Even if one knows the construction and can recover the formula, distinguishing the specified coefficients decides its truth. No polynomial-space claim for dense jets of exponentially growing order as an unrestricted input problem is needed.
+
+\newpage
+\subsection*{Construction of a path with a computational endpoint}
+Use Paper XXI, Section 9, without the final output mixing. In split coordinates its metric is $2H$. Its local variables are partitioned into independent equation blocks after separating forward inputs from auxiliary output variables. Reserve a straight bypass on the sampling bank with input bit $q$ and auxiliary output variable $u$. Its two equations are $q^2+u^2,2qu$. At zero external input the monitored bit is zero until a known time $\tau$ when it equals $A$.
+
+For completeness, take the reversible schedule computing the $2^s$-step configuration of a polynomial-space decider by $3^s$ recursive leaf operations, toggling a clean flag by the final acceptance bit, undoing that toggle, then reversing the leaves \cite{bennett,xxi}. The leaves are addressable in polynomial time. A polynomial-size reversible tick circuit updates the counter and the selected operation. Compile a tick into $L$ controlled-swap or bypass layers on cyclic banks as in \cite[Section 9]{xxi}. Only one bank holds the circulating Boolean word. Use a straight bypass for the flag as the first layer of each tick. The input bank flag is then zero before $\tau=L(3^s+1)$ and equals $A$ at $\tau$. Intermediate gate wires never pass through that input bank except at tick boundaries. Pad with identity layers so $\tau\ge n$. Its binary length is polynomial. Take the other banks and all auxiliary variables initially zero. Only these unperturbed facts about the computer will be used.
+
+Adjoin ordinary coordinates $x,z_1,\ldots,z_n$ with dot product, and use $d=1$ or $-1$. At each step put
+\[
+\begin{aligned}
+ x'&=x^2+\tfrac12 z_1^2,\\
+ z_1'&=xz_1+2z_1z_2,\\
+ z_i'&=z_{i-1}^2+2z_i z_{i+1} &&(2\le i<n),\\
+ z_n'&=z_{n-1}^2+2d q z_n .
+\end{aligned}
+\]
+Replace the backward bypass expression $2qu$ by $2qu+(d/2)z_n^2$. This coefficient compensates for the factor two in the metric. Each edge has the symmetric pattern $(b v^2,2bwv)$ at $(w,v)$, or its reversal. In particular the coefficient paired against the $q$ direction is $d z_n^2$. Thus the joint form is fully symmetric. Use the local change of metric in \cite{xxi} on the computer alone, retaining the path coordinates. Lift the symmetric entries modulo five to centered integers. With $z=0$ the two restrictions agree, including $x'=x^2$. The experiment starts at $x=1,z_1=\epsilon,z_2=\cdots=z_n=0$ and reads $x$ only.
+
+\newpage
+\subsection*{No base point over the algebraic closure}
+It suffices to check the path together with its one modified bypass. All other zero equations still form the independent regular blocks of Paper XXI. Suppose these expressions vanish in $\overline{\F}_5$. If $z_n=0$, the path equations imply successively that all preceding $z_i$ and $x$ vanish. The two original bypass equations then force $q=u=0$.
+
+Suppose $z_n\ne0$. Normalize the bypass variables by $Q_*=q/z_n$ and $U_*=u/z_n$. They satisfy
+\[
+       Q_*^2+U_*^2=0,\qquad 4Q_*U_*=-d .
+\]
+Hence $Q_*\ne0$ and $Q_*^4=-1$ since $16=1$ in this field. The last path equation forces $z_{n-1}\ne0$. Working backwards, if some earlier $z_j=0$, then $z_{j+1}\ne0$ at the last such zero and the equation for $z_{j+1}$ would force $z_{j+2}=0$. Thus every $z_i$ is nonzero.
+
+Put $\rho_i=z_i/z_{i-1}$ for $2\le i\le n$. The first two equations give $x^2=2z_1^2$ and $x=-2z_2$, so $\rho_2^2=1/2$ belongs to $\F_5^\times$. The remaining equations imply
+\[
+ \rho_{i+1}=-1/(2\rho_i^2)\quad(2\le i<n),\qquad
+ Q_*=-1/(2d\rho_n^2).
+\]
+Therefore $Q_*\in\F_5^\times$, contradicting $Q_*^4=-1$. This proof also covers $n=2$ without assuming that $\rho_2$ itself belongs to the ground field. Good reduction implies that the chosen integral lift is regular in characteristic zero by the resultant.
+
+\textbf{Why this check matters.} Removing base points rules out examples where the entire hidden direction disappears because a nonzero state maps to zero. The computation on the unperturbed Boolean code with $x=1$ remains a permutation. We make no reversibility assertion for the perturbed states. In particular, knowledge of all unperturbed reversible histories need not identify even a coupling between two adjacent sites.
+
+\newpage
+\subsection*{Order of the outward and returning signals}
+Write $w_i=2^{i-1}$ and $D=2w_n$. Order means $\epsilon$-adic order, with zero of infinite order. For either sign, $x$ has constant term one, and $\mathrm{ord}\,z_i\ge w_i$ by induction. For $i<n$ the coefficient at degree $w_i$ is one from time $i-1$ on: the first path site keeps its leading term and each next site squares it. The terminal coefficient $h_t=[\epsilon^{w_n}]z_n(t)$ consequently obeys
+\[
+       h_{t+1}=1+2d q_t^{(0)}h_t\qquad(t\ge n-2),
+\]
+where $q_t^{(0)}$ is the unperturbed flag. Before its first possible pulse $h_\tau=1$ for both signs. At $\tau+1$ their difference is $4A$.
+
+Write $\delta f=f_+-f_-$. The following stronger bounds persist at every time:
+\[
+        \mathrm{ord}\,\delta z_i\ge D-w_i,\qquad
+        \mathrm{ord}\,\delta x\ge D .
+\]
+Initially the differences vanish. The terminal bound is automatic. An incoming square difference at $i$ has order at least $w_{i-1}+D-w_{i-1}=D$. The product difference from the next site has order at least $w_i+D-w_{i+1}=D-w_i$. At $i=1$ the term $xz_1$ preserves the bound, and the port receives a square difference of order at least $D$. No assumptions on higher coefficients of the computer are needed.
+
+At these boundary orders put $b_i=[\epsilon^{D-w_i}]\delta z_i$ and $b_0=[\epsilon^D]\delta x$. For $t\ge\tau$,
+\[
+ b_i'=2b_{i+1}\ (2\le i<n),\quad
+ b_1'=b_1+2b_2,\qquad b_0'=2b_0+b_1 .
+\]
+All were zero through $\tau$ since the terminal leading coefficients agreed and lower sites receive no other source at their boundary orders. Thus at $T=\tau+n+1$ the first possible port difference is $4\cdot2^{n-1}A$. This proves the formula, including when $A=0$.
+
+Quantified truth reduces to this test. For fixed $n$, simulate modulo $\epsilon^{D+1}$ using a binary counter and polynomial space. This proves Theorem 4. For growing $n$ the promised family still has a polynomial-space shortcut by its formula description. Direct dense jet simulation has exponential dependence on $n$.
+
+\newpage
+\section{Locality and a homogeneous rule}
+The path attaches at one location. We can remove the spatial dependence for a different task, predicting the whole state at a specified binary time.
+
+\begin{theorem}
+For each fixed odd prime there is a fixed translation-invariant finite-range quadratic rule on one-dimensional rings with a constant number of scalar channels per site, fully symmetric and regular on each ring, whose whole-state prediction is complete for polynomial-output polynomial-space functions under the reductions of \cite{ep}. Its restriction to an explicit code implements a reversible evolution.
+\end{theorem}
+\begin{proof}
+Use the fixed one-dimensional reversible cellular automaton of Eppstein \cite[Thm.~5.7]{ep}, with periodic boundary conditions. Both its update and inverse are fixed local rules. Encode each alphabet symbol in a fixed bit block. For a configuration $a$ on legal blocks write $f(a)$ for its successor. Implement
+\[
+ (a,0)\longmapsto(a,f(a))\longmapsto(f(a),a)
+ \longmapsto(f(a),a\mathbin{\mathrm{xor}}f^{-1}(f(a)))=(f(a),0).
+\]
+For each local evaluation, copy the finitely many required neighboring bits onto separate clean tracks by controlled XOR, one offset and component at a time. Each offset pairs distinct source and destination tracks by a translation, so the gates are disjoint even on a ring. Apply the same finite circuit at every site, toggle the destination, then uncompute the workspace and copies. Extend the local truth tables arbitrarily on invalid blocks. The controlled operations remain permutations there, though only the legal simulation is needed.
+
+Compile with complementary rails and the controlled swaps of Paper XXI. Use a fixed number of phase banks \emph{within} every site, initially just one bank active. Pair the metric coordinates within each site, adding bypasses for even width. Each layer is a translated disjoint gate list with bounded offsets. The regular block argument of Paper XXI survives such wiring since the forward inputs and auxiliary outputs partition into blocks. Changes of coordinates and coefficient lifts are identical at each site. Thus the tensor is fully symmetric and regular, also after the integral lift. A constant number of iterations per simulated step suffices. The output decodes locally. Polynomial-space membership follows by direct iteration with a binary counter.
+\end{proof}
+
+Theorem 5 is a transfer of an existing automaton result. It does not combine translation invariance with the delayed single-port theorem. Whether both can hold for one fixed homogeneous rule is a sharper question.
+
+\newpage
+\section{An observer within the system}
+A complete record of internal history can leave the surrounding law undetermined. The obstacle is structural when the alternative laws give the same response to \emph{every} permitted intervention. A longer history or a more powerful inference procedure then has no extra information to exploit. An observer could infer more from a justified prior constraint on the ambient law. That information would come from the constraint.
+
+Three distinctions are useful.
+\begin{enumerate}
+\item \textbf{Restriction and existence.} An invariant subspace and its law can be shared by many extensions. The regularity promise excludes a hypersurface in our characteristic-zero model. It leaves a positive-dimensional set of alternatives.
+\item \textbf{Identification and cost.} Theorem 3 charges directions and grants many experiments on each. Theorem 4 grants one direction and reads only one channel. A higher coefficient in this restricted channel is compatible with the low degree of the entire law. Precision, spatial access and time are distinct resources.
+\item \textbf{Description and cause.} The response construction supplies a hard computation inside the system. It does not prove that the internal observer lacks the answer to the formula. It proves that the sign of the external coupling has no effect on any internal history and that a specified response difference can encode that answer.
+\end{enumerate}
+
+A conservative interpretation is to attach a claim to the equivalence class of laws compatible with the interventions. If the claim is constant there, it is determined. Otherwise the mathematics suggests an experimental question: which additional action separates the alternatives? This is a relative limit on inference. It provides no evidence about hidden dimensions in nature.
+
+\textbf{Open problems.} Determine the exceptional locus in small characteristic, including multiplicities. Replace generic lines by a minimum-height rational design. Find the sharp delay under arbitrary interventions confined to one port, or an intrinsic high-order test requiring no marked port. Can one fix the local rule across all lengths and retain the exact exponential threshold? Can one remove the preprogrammed computation and obtain the boundary from a natural family of physical interactions?
+
+\textbf{Priority.} The fiber count continues Paper XXI. The internal indistinguishability argument is standard input-output reasoning \cite{sontag,network,local}. Theorem 3 invokes a known interpolation theorem and Theorem 5 uses a known complexity theorem. The specific restricted resultant of Theorem 2 and the all-time order bound with a regular symmetric computational endpoint of Theorem 4 are the main requests for independent checks. We do not assert priority.
+
+\newpage
+\section*{Verification and references}
+The companion \texttt{transverse.py} checks interpolation ranks, a small resultant, the path response with a local bypass and prescribed pulses, and the necessity of distinguishing polynomial coefficients from field values. The Lean module \texttt{ATG.Transverse} checks internal iteration, local polynomial identities, the rational zero-divisor contrast, the fourth-power obstruction and order arithmetic. The full geometric arguments, interpolation application, gate compiler, series induction and reductions are written proofs. In particular finite checks with prescribed pulses do not simulate a general quantified formula.
+
+\begin{thebibliography}{12}\small
+\bibitem{xxi} Arithmetic Tensor Geometry. \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/6bd4aef15fd87032f8ba9844d8da1355799af0ba/notes/visibility/paper-xxi-accessible.pdf}{Which invariants can we compute?} Paper XXI, draft 3, Sections 9--10. Companion construction, not independent validation.
+\bibitem{res} G. Staglianò. \href{https://msp.org/jsag/2018/8-1/jsag-v8-n1-p03-s.pdf}{A package for computations with classical resultants}, Proposition 1.5, following Jouanolou.
+\bibitem{edet} S. Hu, Z.-H. Huang, C. Ling and L. Qi. \href{https://arxiv.org/abs/1109.0348}{E-Determinants of Tensors}.
+\bibitem{ah} M. C. Brambilla and G. Ottaviani. \href{https://arxiv.org/abs/math/0701409}{On the Alexander--Hirschowitz theorem}, Theorem 1.1, including the cubic exception.
+\bibitem{hasse} Z. Dvir, S. Kopparty, S. Saraf and M. Sudan. \href{https://arxiv.org/abs/0901.2529}{Extensions to the Method of Multiplicities, with applications to Kakeya Sets and Mergers}. Hasse derivative conventions.
+\bibitem{bennett} C. H. Bennett. \href{https://doi.org/10.1137/0218053}{Time/Space Trade-Offs for Reversible Computation}. SIAM J. Comput. (1989).
+\bibitem{ep} D. Eppstein. \href{https://arxiv.org/abs/2112.11607}{The Complexity of Iterated Reversible Computation}, Theorem 5.7.
+\bibitem{sontag} E. D. Sontag. \href{https://arxiv.org/abs/2609.36423}{Discrete-time polynomial systems with inputs and outputs: structure, reachability, observability, and minimal realizations}.
+\bibitem{network} R. Vizuete and J. M. Hendrickx. \href{https://arxiv.org/abs/2405.07636}{Nonlinear Network Identifiability with Full Excitations}.
+\bibitem{local} M. Vanelli and J. M. Hendrickx. \href{https://arxiv.org/abs/2412.08472}{Local Identifiability of Networks with Nonlinear Node Dynamics}.
+\end{thebibliography}
+\end{document}
