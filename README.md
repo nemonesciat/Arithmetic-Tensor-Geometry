@@ -2,17 +2,59 @@
 
 *A First Course in Arithmetic Tensor Geometry*
 
-**[Research papers I–XXVI](notes/ternary-growth/#standalone-manuscripts-for-review)** · [Illustrated guide](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Illustrated-guide-to-the-six-papers) · [VIII · Projection and deletion](notes/group-tensors/paper-viii-projection.pdf) · [IX · How many inputs reveal a group law?](notes/group-tensors/paper-ix-words.pdf) · [X · Open and exceptional regions of arithmetic growth](notes/visibility/paper-x-instability.pdf) · [XI · One tensor orbit, four arithmetic growth laws](notes/visibility/paper-xi-feedback.pdf) · [XII · Embeddings and iteration](notes/visibility/paper-xii-embeddings.pdf) · [XIII · Changing interactions](notes/visibility/paper-xiii-changing.pdf) · [XIV · Memory and angle](notes/visibility/paper-xiv-memory.pdf) · [XV · Memory and learning](notes/visibility/paper-xv-behavior.pdf) · [XVI · Arithmetic memory](notes/visibility/paper-xvi-coupling.pdf) · [XVII · Geometry of memory](notes/visibility/paper-xvii-emergence.pdf) · [XVIII · Cost of an invariant](notes/visibility/paper-xviii-resources.pdf) · [XIX · Changing basis](notes/visibility/paper-xix-frames.pdf) · [XX · Geometry of observation](notes/visibility/paper-xx-observation.pdf) · [XXI · Accessible invariants](notes/visibility/paper-xxi-accessible.pdf) · [XXII · Beyond the orbit](notes/visibility/paper-xxii-beyond.pdf) · [XXIII · Internal observers](notes/visibility/paper-xxiii-local.pdf) · [XXIV · The cost of making a diagram commute](notes/visibility/paper-xxiv-commuting.pdf) · [XXV · Recovering multiplication](notes/visibility/paper-xxv-reconstruction.pdf) · [XXVI · Discovering consistency costs](notes/visibility/paper-xxvi-internal-cost.pdf)
-
-The papers are research drafts for review. The collection includes PDFs, source files, computational checks and links to the Lean proofs.
-
-**[Volume III research programme](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Generation-evolution-and-observation)** asks what a rule can generate, how it evolves and what an observer can recover. [Run the examples](notes/visibility/).
-
-**[Finite groups as tensors](notes/group-tensors/)** explores what group multiplication remembers under changes of basis, reduction modulo a prime and limited observations.
+**[Read the book](#read-the-book)** · [Research library](#research-library) · [Review and contribute](#research-and-review)
 
 A square has a hinge at each corner. Push it sideways. Its four sides keep their lengths, but what happens to the diagonals and the area? If we could measure only one diagonal, how much of the drawing could we recover?
 
 That question follows us from right triangles to tensors, prime numbers and the zeta function. At each step we ask which changes are allowed, which measurements survive them and what those measurements leave hidden.
+
+## Research library
+
+| Resource | What you'll find |
+|---|---|
+| [Paper library](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Paper-library) | Browse 26 research drafts by topic, with a guide and PDF for each paper. |
+| [Theorem catalogue](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Theorem-catalogue) | Find a result by question and jump to its exact statement in the manuscript. |
+| [Lean proof index](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Lean-proof-index) | Find the Lean modules associated with each paper and inspect individual declarations. |
+
+The papers are drafts for review. Some Lean proofs cover individual steps of a larger argument. See the [proof sources](lean/ATG/) and [build instructions](lean/README.md) to check the formal statements.
+
+[Manuscripts and source files](notes/ternary-growth/#standalone-manuscripts-for-review) · [Illustrated guide](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Illustrated-guide-to-the-six-papers)
+
+<details>
+<summary>Direct PDF downloads by paper number (I–XXVI)</summary>
+
+- [I · Transcendental coefficient growth in ternary quadratic iteration](notes/ternary-growth/paper-i-growth.pdf)
+- [II · Critical geometry and finite tests for arithmetic growth](notes/ternary-growth/paper-ii-geometry.pdf)
+- [III · Moving prices in arithmetic tensor powers](notes/ternary-growth/paper-iii-prices.pdf)
+- [IV · Transcendental arithmetic growth in integer spin systems](notes/ternary-growth/paper-iv-spin.pdf)
+- [V · Pure tensor probes and the cost of a reference](notes/ternary-growth/paper-v-memory.pdf)
+- [VI · Sharp dyadic probes for binary biquadratic forms](notes/ternary-growth/paper-vi-probes.pdf)
+- [VII · Singular quartics and the cost of learning](notes/ternary-growth/paper-vii-singular.pdf)
+- [VIII · Realizing multilinear operations by projection and transcendental growth by deletion](notes/group-tensors/paper-viii-projection.pdf)
+- [IX · How many inputs reveal a group law?](notes/group-tensors/paper-ix-words.pdf)
+- [X · Open and exceptional regions of arithmetic growth](notes/visibility/paper-x-instability.pdf)
+- [XI · One tensor orbit, four arithmetic growth laws](notes/visibility/paper-xi-feedback.pdf)
+- [XII · Comparing tensor powers under embeddings that preserve iteration](notes/visibility/paper-xii-embeddings.pdf)
+- [XIII · Transcendental lattice growth with a fixed kernel in a changing tensor](notes/visibility/paper-xiii-changing.pdf)
+- [XIV · A solenoid with two-way feedback from an integral homogeneous map](notes/visibility/paper-xiv-memory.pdf)
+- [XV · Memory and learning in fractal tensor dynamics](notes/visibility/paper-xv-behavior.pdf)
+- [XVI · When removable couplings leave arithmetic memory](notes/visibility/paper-xvi-coupling.pdf)
+- [XVII · The Geometry of Arithmetic Memory and the Emergence of Invariants](notes/visibility/paper-xvii-emergence.pdf)
+- [XVIII · The cost of an arithmetic invariant](notes/visibility/paper-xviii-resources.pdf)
+- [XIX · What does a change of basis cost?](notes/visibility/paper-xix-frames.pdf)
+- [XX · The geometry of observation](notes/visibility/paper-xx-observation.pdf)
+- [XXI · Which invariants can we compute?](notes/visibility/paper-xxi-accessible.pdf)
+- [XXII · The geometry beyond an orbit](notes/visibility/paper-xxii-beyond.pdf)
+- [XXIII · Can internal observers tell two worlds apart?](notes/visibility/paper-xxiii-local.pdf)
+- [XXIV · The cost of making a diagram commute](notes/visibility/paper-xxiv-commuting.pdf)
+- [XXV · Can consistency costs recover multiplication?](notes/visibility/paper-xxv-reconstruction.pdf)
+- [XXVI · Can a system discover its own consistency cost?](notes/visibility/paper-xxvi-internal-cost.pdf)
+
+</details>
+
+**[Volume III research programme](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Generation-evolution-and-observation)** asks what a rule can generate, how it evolves and what an observer can recover. [Run the examples](notes/visibility/).
+
+**[Finite groups as tensors](notes/group-tensors/)** explores what group multiplication remembers under changes of basis, reduction modulo a prime and limited observations.
 
 ## Read the book
 
