@@ -2,6 +2,8 @@
 
 ## Finite groups as tensors
 
+[Projected](ATG/Projected.lean) verifies the retraction and sparse cyclic square, then transfers the projected dynamics to the ternary map at every depth over a commutative ring. The coefficient-limit argument is written on the wiki.
+
 [GroupSurvey](ATG/GroupSurvey.lean) covers multiplicative maps on labels, left translation, power counts under direct products and the commutator test. The [research guide](../notes/group-tensors/) distinguishes these lemmas from the written asymptotic arguments.
 
 ## Singular learning, Paper VII

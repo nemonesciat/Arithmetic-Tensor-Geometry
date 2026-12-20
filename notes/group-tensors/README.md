@@ -1,5 +1,11 @@
 # Finite groups as tensors
 
+## Projected multiplication and reconstruction
+
+[Projected multiplication](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Projected-group-multiplication-and-transcendence) gives a zero-one idempotent on the cyclic group of order 33. With a specified starting lattice, projected squaring realizes the Liouville limit of Paper I plus one. The same note gives a larger free-input realization. [Observation arity](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Reconstructing-algebra-from-questions) constructs nonisomorphic groups agreeing on all two-variable word identity questions.
+
+Run `python observations.py` for the 33 basis columns, 343 signed triples, the order-27 subrank bounds and the Mathieu commutator counts. [Projected.lean](../../lean/ATG/Projected.lean) checks the explicit sparse convolution formula against the recurrence and proves the iteration identity. The identification of the sparse formula with full convolution, the general realization and the valuation argument are written proofs.
+
 [Research guide](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Finite-groups-as-tensors) · [Workshop](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Tensor-Space-workshop-on-finite-groups) · [Printable figure](table.pdf)
 
 ![Two multiplication tables with different squares](table.svg)
