@@ -1,5 +1,6 @@
 import Lean
 import ATG.Bias
+import ATG.Memory
 
 /-! Run in the ATG lean directory with the pinned toolchain.
 Change the declaration at the end to inspect another theorem in the imported environment. -/
@@ -55,5 +56,9 @@ def describe (n : Name) : MetaM Json := do
 end TensorView
 
 run_meta do
-  let data ← TensorView.describe ``ATG.gen_tensor
-  IO.println data.compress
+  let names := if (← IO.getEnv "ATG_VIEW") == some "memory" then
+    [``ATG.Memory.recover_entry, ``ATG.Memory.squared, ``ATG.Essential.all_eight]
+    else [``ATG.gen_tensor]
+  for name in names do
+    let data ← TensorView.describe name
+    IO.println data.compress

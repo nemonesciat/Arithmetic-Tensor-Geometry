@@ -58,13 +58,26 @@ Open **Proofs → Lean reader**. Select an expression node to see its type. Sele
 The [sample](gen_tensor.json) was exported from the ATG library with Lean 4.24.0. The [source at the checked revision](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/204855c6637b5172c313a0e624e06e9331a8f424/lean/ATG/Bias.lean#L56) fixes the conventions. In the repository's lean directory, with the pinned dependencies available, run
 
 ```sh
-lake build ATG.Bias
+lake build ATG.Bias ATG.Memory
 lake env lean ../companions/visual-proofs/Export.lean > gen_tensor.json
 ```
 
-Only use output from a successful run containing a single JSON object. Load it with **Open .lean or JSON**. To change the theorem, edit the import and the declaration on the last two lines of a local copy of [Export.lean](Export.lean). Use trusted Lean projects. Source files opened directly in the app are read as text.
+Only use output from a successful run containing a single JSON object. Load it with **Open .lean or JSON**. With ATG_VIEW unset the default export is ATG.gen_tensor. Set the environment variable ATG_VIEW to memory for three JSON lines from [Export.lean](Export.lean), one declaration per line. Save each line separately. Use trusted Lean projects. Source files opened directly in the app are read as text.
 
 The export contains the elaborated conclusion, parameters, explicit application children to bounded depth, reported axioms and up to 32 directly referenced theorems in the same root namespace. The diagram omits implicit arguments. A reference list does not determine tactic order. A JSON file alone cannot certify its own origin. The source outline and the numerical table are reading aids. Only Lean checks the formal proof.
+
+## 3. Arithmetic memory and the price of observation
+
+- [The minimum memory of a tensor](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/The-minimum-memory-of-a-tensor)
+- [The price of a reference](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/The-price-of-a-reference)
+- [Nine probes for a biquadratic form](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Nine-probes-for-a-biquadratic-form)
+- [Visual proofs of arithmetic memory](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Visual-proofs-of-arithmetic-memory)
+
+In the local development build choose **Proofs → Arithmetic memory**. Start with the squared bilinear form and raise the cap from two to three. Compare [recover_entry](recover_entry.json), [squared](squared.json) and [all_eight](all_eight.json) with the proofs in [Memory](../../lean/ATG/Memory.lean) and [Essential](../../lean/ATG/Essential.lean).
+
+In a build with proof timelines choose **Workbench → Open** and load [the wiring replay](aligned-crossed.proof.json). Both branches verify (AC + BD) − (AD + BC) = (A − B)(C − D) by ordered cancellation. They do not prove a formula for the growth of a difference.
+
+Run python memory.py and node count-memory.mjs in this directory to compare the cap-three state counts. The Python check uses ranks over the two-element field. The Node check enumerates the possible lifts of each lower table directly. Both rely on the mathematical reduction to nine active bits at most.
 
 ## Editorial programme
 

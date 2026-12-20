@@ -1,3 +1,4 @@
+import ATG.Memory
 import ATG.Essential
 import ATG.Crossed
 import ATG.Contraction
