@@ -1,5 +1,11 @@
 # Generation, evolution and observation
 
+## Paper XXVIII · Can an observer recover the geometry of its world?
+
+[Review draft](paper-xxviii-geometry.pdf) · [Source](paper-xxviii-geometry.tex) · [Lean](../../lean/ATG/ObservationDistance.lean) · [Checks](observation_distance.py)
+
+Compare two instruments with known addresses on pp. 2–3, then hide the correspondence between states and probes. Pages 4–6 classify recoverable congruence partitions and count how many address disclosures restore the rest. The four-point obstruction on p. 1 is checked in Lean.
+
 ## Paper XXVII · What geometry must every observer simulate?
 
 [Review draft](paper-xxvii-observation.pdf) · [Source](paper-xxvii-observation.tex) · [Lean](../../lean/ATG/ObservationCore.lean) · [Checks](observation_core.py)

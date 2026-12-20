@@ -3,6 +3,7 @@ import ATG.Consistency
 import ATG.Reconstruction
 import ATG.InternalCost
 import ATG.ObservationCore
+import ATG.ObservationDistance
 import ATG.JointSelection
 import ATG.LocalWorlds
 import ATG.InternalRecord

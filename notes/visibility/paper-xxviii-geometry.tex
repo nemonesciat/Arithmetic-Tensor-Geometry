@@ -1,0 +1,162 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{myheadings}
+\markright{\small ARITHMETIC TENSOR GEOMETRY\quad / \quad XXVIII\qquad Hidden geometry}
+\raggedbottom
+\emergencystretch=2em
+\newtheorem{theorem}{Theorem}
+\newcommand{\D}{D}
+\newcommand{\B}{\mathcal B}
+\newcommand{\up}{\operatorname{up}}
+\begin{document}
+{\small PAPER XXVIII / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+
+\vspace{4mm}
+{\LARGE\bfseries Can an observer recover the geometry of its world?\par}
+\medskip
+{\large Simulation distance, hidden congruence classes and the cost of landmarks\par}
+
+\section*{1. Four points and three possible worlds}
+Give an observer this complete table. Rows name states. Columns name experiments. Each state has its own distinct answer pattern.
+\[
+\begin{array}{c|cccc}
+ &u&v&w&z\\ \hline
+ A&1&0&0&0\\
+ B&0&1&0&0\\
+ C&0&0&1&0\\
+ D&0&0&0&1
+\end{array}
+\]
+There are four residues modulo four. A test returns one exactly when its center and the state agree modulo two but differ modulo four. Which two states have the same low digit?
+
+Any pairing works. Once states have been assigned addresses, assign each column the address of the sibling of the state where it reads one. This gives exactly the displayed table. Even with all experiments available, the observer cannot distinguish the three pairings. If instead the column of each state's own address is supplied, its unique positive entry identifies the sibling. The missing datum is the correspondence between objects and probes.
+
+\textbf{Results.} We study a complete regular hierarchy, the residues modulo $p^h$. With known addresses, the cost of simulating one interval-valued precision scale from another is a power of $p$. Its logarithm gives a directed distance and its symmetrization is a metric. With anonymous addresses, we classify which congruence partitions survive arbitrary colorings of depth, including a binary exception. We compute the minimum number of address disclosures that restore the entire hierarchy, both as a certificate and in worst-case discovery.
+
+The distinction is operational. In the first problem an observer already knows where to probe. In the second it has all the answers but must infer where the probes are. The results concern exact finite experiments. They require no probabilistic hypothesis and make no inference about physical cosmology.
+\newpage
+\section*{2. A distance between instruments}
+Let $X=\mathbb Z/p^h\mathbb Z$, $p$ prime, $h\ge1$. Put
+\[
+ D(x,y)=\max\{j\le h:x=y\bmod p^j\}.
+\]
+A depth-$j$ ball is a congruence class modulo $p^j$. Let $\B_j$ be their partition. A scale $S\subseteq\{0,\ldots,h\}$ contains $0,h$. Its instrument at $y$ returns $S[D(x,y)]$, where $S[d]=\max(S\cap[0,d])$. Write $\up_S(t)=\min(S\cap[t,h])$.
+
+Fix an unknown persistent $x$. Given a target center $z$, simulate one $T$ reading at $z$ by querying $S$ at chosen centers. Addresses, the arithmetic and computation are free. Cost counts the worst-case number of probes. Split the depth axis into successive gaps $(a,b)$ between points of $S$. A gap is active if it contains a point of $T$ strictly inside. For each active gap let $t$ be its first such point and put $m_{ab}=p^{b-t}$.
+
+\begin{theorem}[Exact conversion costs]
+The adaptive cost and the fixed-list cost, respectively, are
+\[
+ C(S,T)=p^{\delta(S,T)},\qquad
+ F(S,T)=1+\sum_{\rm active}(m_{ab}-1),\qquad
+ \delta(S,T)=\max_{t\in T}(\up_S(t)-t).
+\]
+\end{theorem}
+\begin{proof}
+First query $z$. Equality or an inactive interval settles the answer. If $a\le D(x,z)<b$ in an active gap, the depth-$t$ ball of $z$ comprises $m_{ab}$ depth-$b$ cells. Its central cell has already been tested. Probe one representative of every other cell there. A response at least $b$ detects a hit. In a hit cell the distance to $z$ is constant and known. If all miss, $a\le D(x,z)<t$ and the target is $T[a]$. This gives the maximum adaptive cost and the fixed upper bound by taking the union of lists. The first interior cut maximizes $b-t$ in its gap.
+
+For the lower bound restrict $x$ to the depth-$a$ ball of $z$. In this ball each query inside has default reply $a$ except possibly on one depth-$b$ cell. Outside probes are constant. The target distinguishes membership in the depth-$t$ ball: compare its answer with $t$. There are $m_{ab}$ cells inside and $(p^{t-a}-1)m_{ab}$ outside. After fewer than $m_{ab}$ probes on the default branch, both sides still have an untouched cell. At least one probe is necessary even in the absence of active gaps since the target detects equality.\renewcommand{\qedsymbol}{}
+\end{proof}
+\newpage
+\textit{Fixed-list lower bound for Theorem 1.} Each active gap requires probes in at least $m_{ab}$ different cells in its depth-$a$ ball, by the same default argument. At most one of those cells is central. Charge $m_{ab}-1$ probes to the disjoint shells $a\le D(y,z)<b$. At the deepest active gap charge all $m_{ab}$ within its depth-$a$ ball, disjoint from earlier shells. This proves the additional one in the formula. \hfill$\square$
+
+\begin{theorem}[Scale metric]
+$\delta(S,U)\le\delta(S,T)+\delta(T,U)$. The directed cost exponent vanishes precisely when $T\subseteq S$. Thus
+\[
+ d(S,T)=\max\{\delta(S,T),\delta(T,S)\}
+\]
+is a metric on scales. It is the base-$p$ logarithm of the worse of the two adaptive conversion costs.
+\end{theorem}
+\begin{proof}
+Round $i\in U$ up to $\up_T(i)$, then up to the next $S$ point. This reaches at least $\up_S(i)$ with the indicated bound. Zero means every target point is fixed under rounding. Symmetry and separation follow immediately.
+\end{proof}
+The metric need not obey the ultrametric inequality. At height four use the nested scales
+\[
+ \{0,3,4\},\qquad\{0,2,3,4\},\qquad\{0,1,2,3,4\}.
+\]
+Their successive distances are one and one, and the endpoint distance is two.
+
+\textbf{Example.} For binary height six and $S=\{0,3,6\}$, full depth costs four adaptive probes or seven fixed probes. Each missing interval has its own four-cell search. A single probe at the requested center selects which search is needed.
+
+\textbf{Why restrict the theorem?} A repeated color on separate intervals can provide threshold comparisons across scales. The alternating parity instrument of Paper XXVII is an example. It is outside Theorem 1. We now allow every coloring and change the observation model explicitly.
+\newpage
+\section*{3. What can be recovered without coordinates?}
+The observer has the complete table $M_{ij}=c(D(x_i,y_j))$, with two unknown, independent bijections of row and column names onto $X$. The prime, height and coloring $c:\{0,\ldots,h\}\to A$ are fixed. Recovery means determining each requested partition \emph{of the named rows} for every compatible assignment. The abstract shape of the tree was already given. Levels zero and $h$ are automatic.
+
+Let $w_j=(p-1)p^{h-j-1}$ for $j<h$ and $w_h=1$. These count points at depth exactly $j$ from a fixed point. For $k<h$ define
+\[
+ L_k=\sum_{j>k}w_j\,{\bf1}_{c(j)\ne c(k)},\qquad L_h=0.
+\]
+Rows at depth $k$ from one another differ in precisely $2L_k$ columns. Only the two depth-$(k+1)$ children containing the points can contribute. In each, the other row reads $c(k)$ throughout.
+
+\begin{theorem}[Visible levels and full ambiguity]
+For $0<t<h$, the row partition $\B_t$ is determined precisely when $L_{t-1}>L_t$. Equivalently $c(t-1)\ne c(t)$ and the following exception is absent:
+\[
+           p=2,\qquad c(j)=c(t-1)\quad\hbox{for all }j>t.
+\]
+Let $V$ consist of the determined levels including $0,h$. The row permutations admitting a compensating column permutation are exactly those preserving every $\B_t$ for $t\in V$.
+\end{theorem}
+\begin{proof}
+If the adjacent colors agree, the sums agree. If they differ, put $N=p^{h-t-1}$. Then $L_{t-1}\ge(p-1)N$ from shell $t$, and $L_t\le N$ from its tail. Equality between the two requires $p=2$ and all tail colors equal to $c(t-1)$, which also suffices. The sequence is nonincreasing. At a strict drop two rows agree modulo $p^t$ exactly when their Hamming distance is at most $2L_t$. Every table symmetry therefore preserves these partitions.
+
+For the converse first suppose there is no exceptional drop failure. The color is constant between successive visible levels, on each half-open interval $[a,b)$. A permutation preserving the visible partitions then preserves the color of every pair, including equality. Apply it on both axes.\renewcommand{\qedsymbol}{}
+\end{proof}
+\newpage
+\textit{Exceptional case of Theorem 3.} Write $A=c(t-1)$ and $B=c(t)\ne A$. The tail from $t+1$ onward has constant color $A$, so there is at most one such exceptional index. Level $t+1$ is visible, possibly as the endpoint $h$. Let $a$ be the last visible level below $t$. Inside each depth-$a$ ball the table is color $A$ except for color $B$ between each depth-$(t+1)$ cell and its binary sibling. This follows because all levels $a,\ldots,t-1$ have the same color.
+
+Let $J$ exchange siblings on the set of these cells. A row permutation preserving visible levels induces a cell permutation $\sigma$. Use $J\sigma J$ on the column cells, lifting arbitrarily within them. This preserves the sibling relation across the two axes. Both actions induce the same permutation on depth-$a$ balls and above, so all other colors agree as well. This proves the symmetry claim.
+
+Finally, for any skipped level $a<t'<b$ between consecutive visible levels, interchange two depth-$b$ cells in distinct depth-$t'$ balls of one depth-$a$ parent. Choose an isomorphism of their descendant trees. The swap preserves all visible partitions and changes $\B_{t'}$ since each such ball contains at least two cells. A compensating column permutation exists by the preceding argument. No decoder can recover that partition. \hfill$\square$
+
+\textbf{Two consequences.} The positive test needs only within-column equality, so it still works with independent renaming of colors in every column if the distance cut is read from the known model. The negative witnesses already preserve the original colors. If the two axes are aligned, exchanging cells at a flat color remains invisible, but the exceptional independent column action need no longer be admissible. For the four-point table on page 1, alignment restores the missing split.
+
+For alternating parity with binary digits and height at least two, the only hidden interior level is $h-1$. For odd primes every interior level is visible. For interval scales the visible set is exactly $S$ for every prime. This includes even the equality-only scale $\{0,h\}$: all rows are distinct, yet no intermediate partition is determined.
+\newpage
+\section*{4. The exact price of landmarks}
+A landmark reveals one named row's true address. The goal is the entire nested family of partitions, without assigning digit names within it. A certificate is a set of such disclosures that forces the answer among all compatible assignments. Its choice carries no additional coded message. An online observer chooses each row using the table and earlier disclosures, with worst-case cost over assignments.
+
+\begin{theorem}[Certificate versus discovery]
+If $V$ contains every level, both costs are zero. Otherwise take the deepest consecutive pair $a,b$ in $V$ with $b>a+1$. The minimum certificate size $K$ and optimal worst-case online cost $W$ are
+\[
+             K=p^b-p^{a+1},\qquad W=p^b-p^a.
+\]
+\end{theorem}
+\begin{proof}
+A depth-$a$ parent contains $n=p^{b-a}$ visible depth-$b$ cells. One landmark in a cell names its address prefix through depth $b$. With the assignment known to the certificate designer, leave precisely the $p$ cells of one depth-$(b-1)$ group unmarked per parent. All these remaining slots have the same prefix through $b-1$, so every skipped partition there is forced. Conversely if unmarked cells occur in two such groups, a swap changes $\B_{b-1}$, preserves every landmark and is realizable by Theorem 3. Thus at least $n-p$ cells must be marked per parent.
+
+An online observer can instead mark $n-1$ distinct cells per parent, leaving a unique slot. Both constructions touch every depth-$a$ parent, so every coarser partition is determined by their disclosed prefixes. All finer levels from $b$ onward were already visible.
+
+For the online lower bound grant the observer all parent addresses. Within each parent reserve two slots in distinct depth-$(b-1)$ groups. Assign newly queried cells to other slots until only two remain, then use the reserved slots. On the first visit fix any compatible internal assignment for the entire cell. Later visits cannot affect the remaining choices. Arbitrary cell permutations are possible independently in each parent by Theorem 3. At any earlier stop, a parent with at least two unvisited cells has two possible completions differing at level $b-1$. This forces $n-1$ visits in every parent, even under interleaving. Multiply both counts by $p^a$.
+\end{proof}
+
+Thus for the binary example $S=\{0,3,6\}$ the certificate costs 48 landmarks and online discovery costs 56. The observer begins with all $64^2$ entries. The additional resource is address information.
+\newpage
+\section*{5. A relation between the two prices}
+For any consecutive scale gap $a,b$ of length at least two, let $C_{ab}$ be the adaptive price of restoring just that gap, keeping all other scale points. Theorem 1 gives $C_{ab}=p^{b-a-1}$. For the deepest missing gap Theorem 4 yields
+\[
+ \boxed{\quad\frac K{p^b}=1-\frac1{C_{ab}},\qquad
+           \frac W{p^b}=1-\frac1{p C_{ab}}.\quad}
+\]
+The denominators count visible cells at level $b$, not all leaves in general. The hardest simulation gap is the widest, whereas the landmark problem is governed by the deepest missing gap. At binary height seven, $S=\{0,4,5,7\}$ has adaptive full-depth cost eight from the first gap. Its last gap costs only two locally but forces 64 certificate landmarks and 96 online disclosures.
+
+\textbf{Interpretation.} All claims concern one specified experiment family. Identifiability is a property of compatible worlds, while conversion cost assumes registered addresses. No amount of repetition can resolve two identical complete tables. Conversely, a single registration convention can turn an impossible task into a search problem. These statements concern a finite observation model, not the existence of a privileged physical coordinate system.
+
+\textbf{Prior work and scope.} Symbolic ultrametrics already recover discriminating rooted trees from aligned pair data [1]. Separate row and column actions occur in two-fold graph automorphisms [2]. Our Hamming statistic is the finite categorical counterpart of neighborhood distance [3]. Determining sets fix an automorphism pointwise [4]; here residual symmetries may remain if they preserve the partitions. Conversion orders and costs have a general resource-theoretic setting [5]. We propose the specific formulas, ambiguity classification and landmark comparison for review. We have not established priority.
+
+{\small
+[1] S. B\"ocker and A. W. M. Dress, \href{https://www.sciencedirect.com/science/article/pii/S0001870898917431}{Recovering Symbolically Dated, Rooted Trees from Symbolic Ultrametrics}.
+
+[2] J. Lauri, R. Mizzi and R. Scapellato, \href{https://arxiv.org/abs/1401.6552}{Unstable Graphs: A Fresh Outlook via TF-Automorphisms}.
+
+[3] L. Lov\'asz and B. Szegedy, \href{https://arxiv.org/abs/1002.4377}{Regularity partitions and the topology of graphons}.
+
+[4] D. L. Boutin, \href{https://www.combinatorics.org/ojs/index.php/eljc/article/view/v13i1r78}{Identifying Graph Automorphisms Using Determining Sets}.
+
+[5] T. Fritz, \href{https://arxiv.org/abs/1504.03661}{Resource convertibility and ordered commutative monoids}.
+
+\textbf{Evidence.} \texttt{ATG.ObservationDistance} checks the order lemmas, scalar bounds and four-point obstruction. \texttt{observation\_distance.py} exhausts small cases. General counting, symmetry and strategy arguments remain written proofs. See also Paper XXVII on parity with aligned addresses.}
+\end{document}

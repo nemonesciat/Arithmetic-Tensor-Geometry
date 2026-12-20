@@ -12,7 +12,7 @@ That question follows us from right triangles to tensors, prime numbers and the 
 
 | Resource | What you'll find |
 |---|---|
-| [Paper library](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Paper-library) | Browse 27 research drafts by topic, with a guide and PDF for each paper. |
+| [Paper library](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Paper-library) | Browse 28 research drafts by topic, with a guide and PDF for each paper. |
 | [Theorem catalogue](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Theorem-catalogue) | Find a result by question and jump to its exact statement in the manuscript. |
 | [Lean proof index](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Lean-proof-index) | Find the Lean modules associated with each paper and inspect individual declarations. |
 
@@ -21,7 +21,7 @@ The papers are drafts for review. Some Lean proofs cover individual steps of a l
 [Manuscripts and source files](notes/ternary-growth/#standalone-manuscripts-for-review) · [Illustrated guide](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Illustrated-guide-to-the-six-papers)
 
 <details>
-<summary>Direct PDF downloads by paper number (I–XXVII)</summary>
+<summary>Direct PDF downloads by paper number (I–XXVIII)</summary>
 
 - [I · Transcendental coefficient growth in ternary quadratic iteration](notes/ternary-growth/paper-i-growth.pdf)
 - [II · Critical geometry and finite tests for arithmetic growth](notes/ternary-growth/paper-ii-geometry.pdf)
@@ -50,6 +50,7 @@ The papers are drafts for review. Some Lean proofs cover individual steps of a l
 - [XXV · Can consistency costs recover multiplication?](notes/visibility/paper-xxv-reconstruction.pdf)
 - [XXVI · Can a system discover its own consistency cost?](notes/visibility/paper-xxvi-internal-cost.pdf)
 - [XXVII · What geometry must every observer simulate?](notes/visibility/paper-xxvii-observation.pdf)
+- [XXVIII · Can an observer recover the geometry of its world?](notes/visibility/paper-xxviii-geometry.pdf)
 
 </details>
 
