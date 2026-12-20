@@ -1,3 +1,4 @@
+import ATG.MemoryPapers
 import ATG.Memory
 import ATG.Essential
 import ATG.Crossed

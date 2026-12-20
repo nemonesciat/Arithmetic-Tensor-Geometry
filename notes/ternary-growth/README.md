@@ -8,6 +8,10 @@
 | II · Critical geometry and finite tests for arithmetic growth | When do bounded polynomial congruences determine the remaining growth? | [PDF](paper-ii-geometry.pdf) · [Source](paper-ii-geometry.tex) |
 | III · Moving prices in arithmetic tensor powers | How far does the character decomposition stay optimal? | [PDF](paper-iii-prices.pdf) · [Source](paper-iii-prices.tex) |
 | IV · Transcendental arithmetic growth in integer spin systems | Which partial sums preserve a Liouville rate? | [PDF](paper-iv-spin.pdf) · [Source](paper-iv-spin.tex) |
+| V · Pure tensor probes and the cost of a reference | Which scales become visible when we add known references? | [PDF](paper-v-memory.pdf) · [Source](paper-v-memory.tex) |
+| VI · Sharp dyadic probes for binary biquadratic forms | How many evaluations determine a capped valuation profile? | [PDF](paper-vi-probes.pdf) · [Source](paper-vi-probes.tex) |
+
+Papers V and VI are first review drafts. The finite-field product argument in V is established. The ring extension and reference classification need a priority check. VI gives sharp fixed probe counts and three computations of the cap-three profile count. See the [review notes](memory-review.md) for related work, reproducibility and Lean scope.
 
 Start at the [review index](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Three-papers-for-review). Paper I incorporates proofreading from [PR 32](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/pull/32). Paper II gives a finite-record criterion for each fixed map. The singular-case conjecture remains open. Paper III extends the sharp continuous covering result to five rectangles. The unrestricted price transition is open. Papers I–III incorporate the [standalone review](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/issues/33). Paper IV gives a positive binary tensor and the attainable region for subtree observations. Reproduce it with [positive.py](../arithmetic-renormalization/positive.py). All four are working drafts awaiting independent human review.
 

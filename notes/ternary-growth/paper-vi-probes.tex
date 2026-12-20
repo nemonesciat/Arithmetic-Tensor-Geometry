@@ -1,0 +1,219 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue,pdftitle={Sharp dyadic probes for binary biquadratic forms}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{myheadings}
+\markright{\small ARITHMETIC TENSOR GEOMETRY\quad / \quad VI\qquad Observation memory}
+\emergencystretch=2em
+\raggedbottom
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\begin{document}
+{\small PAPER VI / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+
+\vspace{5mm}
+{\LARGE\bfseries Sharp dyadic probes for binary biquadratic forms\par}
+\medskip
+{\small AI-assisted draft prepared with OpenAI Codex. Independent review pending.
+No priority claim. Selected lemmas checked in Lean.}
+
+\textbf{Abstract.}
+For a form of bidegree $(2,2)$ on two pairs of integer variables, how many
+fixed evaluations determine the entire function of capped $2$-adic
+valuations? We prove that the minimum is nine at cap two and 36 at cap
+three. The latter lower bound uses a pair of forms separated on just one
+projective residue cell. We count $19\,683$ profiles at cap two. A rank
+calculation gives $2\,886\,742$ at cap three, checked separately by
+enumerating all $8^9$ coefficient arrays. Thus 36 fixed questions can
+yield a record requiring only 22 bits.
+
+\section{Which information is being reconstructed?}
+Write $m(x,t)=(x^2,t^2,xt)^{\top}$ and
+\[
+ Q(X,Y)=m(X)^{\top} C m(Y), \qquad C\in M_3(\Z).
+\]
+There is no evenness restriction on the mixed coefficients. A profile is
+the function on $\Z^2\times\Z^2$ given by
+$c_H(Q(X,Y))$, where $c_H(a)=\min(H,v_2(a))$ and $c_H(0)=H$.
+A fixed separating set is chosen before any answers are seen. Agreement
+there must imply agreement everywhere, including at inputs with even
+content. We allow only evaluations of the given form. Arbitrary
+interventions on its coefficients would define a different problem.
+
+Projective $P$-orderings provide a framework for homogeneous
+integer-valued polynomial interpolation \cite{jp}. Valuation trees describe
+the valuation of individual two-variable quadratics \cite{trees}. Here
+the data are truncated valuations and the unknown is an entire equivalence
+class of four-variable forms. Our question compares all such forms using
+one common set of measurements.
+
+\begin{theorem}\label{main}
+For $H\ge2$ there exists a separating set of size at most $9\cdot4^{H-2}$.
+Equality for the minimum holds at $H=2,3$.
+\end{theorem}
+
+\subsection*{The upper bound}
+Write $L=2^{H-1}$. In each slot take
+\[
+ E_L=\{(1,j):0\le j<L\}\ \cup\ \{(2j,1):0\le j<L/2\}.
+\]
+A primitive vector (one odd entry) is an odd multiple of a unique such
+representative modulo $L$, by inversion of an odd coordinate. Odd scaling
+preserves every reading. The product grid contains
+$E_2^2$ with $E_2=\{(1,0),(1,1),(0,1)\}$.
+
+In the order $(1,0),(0,1),(1,1)$ the cardinal polynomials are
+\[
+ d(X)=(x^2-xt,t^2-xt,xt)^{\top}.
+\]
+Indeed a quadratic $ax^2+bt^2+cxt$ has values $a,b,a+b+c$.
+Hence for the matrix $V$ of nine actual values we have
+$Q(X,Y)=d(X)^{\top}Vd(Y)$. This identity holds integrally.
+Equal readings on the product grid imply equal parities on the nine
+points, hence $Q'-Q=2R$ with integral coefficients.
+
+Lift any odd multiples of representatives by multiples of $L$.
+Each evaluation changes by a multiple of $L$ and the two increments agree
+modulo $2L$, by applying the lift to $2R$. Equal costs below $H-1$
+remain unchanged. At costs $H-1$ and $H$ the reading determines the
+residue modulo $2L$ exactly, so equality persists. Finally factoring
+$2^a,2^b$ out of nonzero input vectors adds $2a+2b$ to each valuation
+before capping. A zero vector gives cost $H$. This proves the upper
+bound. Individual readings can change on lifting. The conclusion
+concerns agreement of two profiles.
+
+\section{Two sharp lower bounds}
+At cap two every assignment of the nine costs occurs. Choose actual
+values $1,2,0$ for costs $0,1,2$ respectively and interpolate with $d$.
+Thus there are exactly $3^9$ profiles and fewer than nine ternary
+questions cannot separate them, even adaptively.
+
+At cap three compare $x^2y^2$ with $(x^2+2xt)y^2$. On $E_2^2$ their
+costs agree. At $X=(2,1)$ and $Y=(1,0)$ their values are four and eight.
+To show that \emph{every} cell of $E_4^2$ is necessary requires a more
+localized example.
+
+\begin{lemma}
+The forms
+\[
+ Q=xt(y^2+yz)+(x^2+xt+t^2)z^2,\qquad Q'=Q+2x^2yz
+\]
+have different cap-three readings exactly for $x,y$ odd,
+$t\equiv0\pmod4$, $z\equiv2\pmod4$.
+\end{lemma}
+\begin{proof}
+For $x$ even or both $y,z$ even the perturbation vanishes modulo eight.
+If $x,z$ are odd then $y(y+z)$ is even and $x^2+xt+t^2$ is odd,
+so both outputs are odd. For $x,y$ odd and $z$ even, only $z=2\bmod4$
+can matter. Then the perturbation is four modulo eight, which separates
+exactly when $4\mid Q$. Modulo four we have $Q=xty(y+z)$ with the
+factor multiplying $t$ odd.
+\end{proof}
+
+The lemma isolates one pair of projective classes modulo four and gives no
+separation at nonprimitive pairs. In either slot swap coordinates if
+needed to put an odd entry first. A shear adding an integral multiple of
+the first coordinate to the second sends its slope to any prescribed
+slope modulo four. These unimodular maps permute the classes and preserve
+primitivity. Precomposing the two forms separately in each slot therefore
+isolates any desired cell. A fixed test list missing that cell fails on
+the transported pair. This completes Theorem~\ref{main}.
+
+\section{Counting the possible records}
+At cap two the same reasoning gives a geometric formula for arbitrary
+positive slot dimensions $m,n$. Let $P$ range over all bidegree $(2,2)$
+forms over $\F_2$. Let $r(P)$ be the rank of the monomial evaluation
+matrix restricted to pairs of nonzero binary vectors where $P$ vanishes.
+The profile count is
+\[
+                         \sum_P 2^{r(P)} .
+\]
+Indeed, evaluations on basis vectors and sums of two distinct basis
+vectors recover each quadratic coefficient modulo two. Apply this in
+both slots. For fixed parity $P$, add twice an arbitrary form to a
+chosen lift. Only zeros of $P$ can see this change, and on them the
+second bit changes by the evaluation matrix. Every image vector occurs.
+The lift argument of Section 1 applies verbatim to primitive pairs of
+these dimensions. In binary dimensions the nine evaluation rows form
+a basis and every subset is independent, recovering $3^9$.
+
+\begin{theorem}[Computer-assisted count]
+At cap three there are $2\,886\,742$ binary biquadratic profiles.
+The minimum fixed-length record has 22 bits, compared with 15 at cap two.
+\end{theorem}
+\begin{proof}
+Let $M$ have 36 rows indexed by $E_4^2$, each the nine products
+$d_i(X)d_j(Y)$ in a fixed order. For each cap-two table take the baseline
+vector $v$ of nine values in $\{1,2,0\}$ as above. All possible actual
+sample vectors modulo eight lifting this table have entries
+\[
+ v_i+\delta_i u_i,\qquad
+ \delta_i=\begin{cases}2&v_i=1,\\4&v_i\ne1,\end{cases}
+ \qquad u_i\in\Z .
+\]
+They are independent choices by integral interpolation. Each row of $M$
+has exactly one odd entry by reduction to $E_2^2$. Retain only rows $j$
+where $(Mv)_j$ is divisible by four. On every discarded row the cap-two
+cost is fixed and less than two, hence also fixes the cap-three cost.
+On a retained row the unique odd entry lies at an even sample, so
+$M_{ji}\delta_i/4$ is integral for all $i$. Put
+\[
+ D_{ji}=(M_{ji}\delta_i/4)\bmod 2\quad\text{on retained rows}.
+\]
+The last bits of those rows vary by precisely the image of $D$ over
+$\F_2$. Each such bit distinguishes the residues zero and four.
+Distinct lower tables are disjoint because the nine points are among
+the 36. The following histogram gives the number $n_r$ of lower tables
+of rank $r$.
+\[
+\begin{array}{c|rrrrrrrrrr}
+r&0&1&2&3&4&5&6&7&8&9\\\hline
+n_r&50&18&90&327&1134&1908&4290&3969&7896&1
+\end{array}
+\]
+Thus $\sum n_r=19\,683$ and $\sum 2^r n_r=2\,886\,742$.
+Taking ceilings of binary logarithms gives the storage bounds.
+\end{proof}
+
+\section{Reproduction and scope}
+From \texttt{companions/visual-proofs} in the accompanying repository,
+run \texttt{python memory.py} for binary elimination and
+\texttt{node count-memory.mjs} for enumeration of the $2^9$ perturbations
+per table. Both use the reduction above. For a check independent of that
+reduction, run in a fresh PowerShell 7 session
+\begin{verbatim}
+Add-Type -Path ./DirectProfiles.cs
+[DirectProfiles]::Count()
+\end{verbatim}
+This splits the nine ordinary monomials into groups of four and five,
+tabulates their partial values and visits all $8^4\cdot8^5$ sums.
+Each profile is stored as two 36-bit integers by packing 18 two-bit
+readings per integer. Exact pair equality handles hash collisions.
+The resulting set has $2\,886\,742$ elements. This check still uses
+the mathematical sufficiency of the 36 probes.
+
+Lean checks one-slot interpolation, two lift lemmas at caps two and
+three, the isolating pair on all $4^4$ representatives, and the weighted
+histogram arithmetic in \texttt{ATG.Memory} and
+\texttt{ATG.MemoryPapers}. The reductions, transport argument and
+histogram generation remain outside Lean.
+
+At cap three a decision tree has depth at least 11 by counting four-way
+answers. The isolated pairs need not follow the same path, so the fixed
+lower bound of 36 leaves an adaptive question open. A second question is
+whether a single residue cell can still be isolated at higher precision
+with bidegree held fixed.
+
+\begin{thebibliography}{9}
+\bibitem{jp} K. Johnson and D. Patterson,
+\href{https://math.colgate.edu/~integers/l21/l21.pdf}{Projective $P$-orderings and homogeneous integer-valued polynomials},
+Integers 11 (2011), A21.
+\bibitem{trees} Shubham,
+\href{https://doi.org/10.7546/nntdm.2023.29.4.737-751}{The 2-adic valuation of the general degree-2 polynomial in 2 variables},
+Notes on Number Theory and Discrete Mathematics 29 (2023), 737--751.
+\end{thebibliography}
+\end{document}

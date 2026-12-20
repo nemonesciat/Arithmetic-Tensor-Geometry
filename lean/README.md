@@ -1,5 +1,9 @@
 # Lean proofs for Arithmetic Tensor Geometry
 
+## Observation memory, Papers V and VI
+
+[Memory](ATG/Memory.lean) checks normalized reconstruction, reference arithmetic, interpolation and lifting. [MemoryPapers](ATG/MemoryPapers.lean) proves one-sided bilinear proportionality at a unit pivot, a cap-three lift lemma, a finite separating table and conditional histogram arithmetic. Run `lake build ATG` here. [Review and computation details](../notes/ternary-growth/memory-review.md).
+
 ## Ternary quadratic iteration
 
 The [three manuscripts](../notes/ternary-growth/README.md) refer to a shared build. For Paper II, [MovingPrice](ATG/MovingPrice.lean) checks the tail separation inequality and the repeated-value calculation. [SingularCubic](ATG/SingularCubic.lean) checks the coordinate-change and scalar identities. For Paper III, `five_boxes` verifies the sixteen exact arithmetic comparisons after the geometric reduction. These are partial formalizations. Paper I lists the formalized growth and independence results in Section 5.

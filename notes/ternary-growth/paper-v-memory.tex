@@ -1,0 +1,178 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue,pdftitle={Pure tensor probes and the cost of a reference}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{myheadings}
+\markright{\small ARITHMETIC TENSOR GEOMETRY\quad / \quad V\qquad Observation memory}
+\emergencystretch=2em
+\raggedbottom
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\begin{document}
+{\small PAPER V / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+
+\vspace{5mm}
+{\LARGE\bfseries Pure tensor probes and the cost of a reference\par}
+\medskip
+{\small AI-assisted draft prepared with OpenAI Codex. Independent review pending.
+No priority claim. Selected lemmas checked in Lean.}
+
+\textbf{Abstract.}
+A sensor for a multilinear form accepts one vector in each slot and reports
+whether the result vanishes modulo $p^h$. We prove that containment of the
+zero sets forces scalar proportionality, even for nonprimitive coefficient
+arrays. We use this to compute the minimum number of states for predicting
+all future readings under homogeneous operations interspersed with additions
+from a fixed ideal. For a matrix modulo eight, permission to add multiples
+of four can be free, while permission to add multiples of two nearly doubles
+the memory alphabet.
+
+\section{The observation problem}
+Fix $R_h=\Z/p^h\Z$ for a prime $p$ and $h\ge1$. Let $A$ be a multilinear
+form on $k\ge1$ finite free modules of positive ranks, with $N$ coefficient
+positions in chosen bases. Write $Z(A)$ for the set of input tuples yielding
+zero. A pure probe chooses the vectors independently. All vectors are
+allowed, including multiples of $p$. A capped reading returns
+$\min(h,v_p(A(x)))$, with zero assigned $h$. Scaling one slot by $p^{h-j}$
+tests divisibility by $p^j$ using only zero tests.
+
+The evaluation word lists the values on all tuples. Its support is the
+complement of $Z(A)$. Over a field the support assertion below follows from
+the minimality of Kronecker products of minimal linear codes
+\cite[Prop.~1.2]{product}. Indeed the one-slot codes are minimal by the
+hyperplane kernel test and the evaluation matrix is their Kronecker
+product. Zero columns and repeated projective representatives do not affect
+support inclusion. Over Galois rings a general criterion tests whether
+columns annihilated by a word's coefficient vector span its orthogonal
+module \cite[Prop.~14]{ring}. We give a direct argument for the structured
+columns here. The main application is an exact count with a variable ideal
+of permitted references.
+
+\begin{theorem}\label{support}
+Over $R_h$, $Z(A)\subseteq Z(B)$ if and only if $B=cA$ for some $c\in R_h$.
+Equality of zero sets holds exactly for unit multiples.
+\end{theorem}
+
+\begin{proof}
+The scalar implication is immediate. In the other direction $A=0$ forces
+$B=0$ by basis tests. Otherwise let $t<h$ be the least coefficient
+valuation of $A$. On each basis tuple multiply the first input by
+$p^{h-t}$. The result for $A$ vanishes, so every coefficient of $B$ is
+divisible by $p^t$. Dividing both arrays by $p^t$ preserves the
+inclusion over $R_{h-t}$, since every tuple there lifts. Any scalar obtained
+in the smaller ring lifts to one in the original equality.
+
+For one or two slots, normalize $A$ alone to have a chosen pivot equal to
+one. In one slot let $A(e)=1$. Testing $x-A(x)e$ yields $B(x)=B(e)A(x)$.
+For two slots suppose $A(e,f)=1$. Put $D=B-B(e,f)A$. Then $D$ vanishes
+where $A$ does and $D(e,f)=0$. The tests
+\[
+ (x-A(x,f)e,f),\qquad(e,y-A(e,y)f)
+\]
+give $D(x,f)=D(e,y)=0$. Now $u=x+(1-A(x,f))e$ has $A(u,f)=1$.
+Testing $(u,y-A(u,y)f)$ gives $D(u,y)=0$, whence $D(x,y)=0$.
+Undo the normalization. This pivot argument works in any commutative ring.
+
+For $k>2$ work at the original precision. Fix $x$ in the first slot.
+Induction gives $B_x=c_x A_x$ as arrays in the other slots, even when
+$A_x=0$. Consequently pairing these arrays with \emph{any} coefficient
+vector $w$ preserves the zero implication. For the two flattened bilinear
+forms on $(x,w)$ we now have precisely the hypothesis just proved.
+A single scalar works for the full arrays. No observer needs to query $w$.
+
+Finally equality of zero sets forces equal content by the scaled basis
+tests. A nonunit multiplier would increase the content of a nonzero
+array. For two zero arrays take the unit one.
+\end{proof}
+
+\section{The reference ideal}
+A state is a coefficient array of a specified shape. Each step acts on the
+current array by either an integral polynomial map with all components
+homogeneous of one degree, or addition of a known array in $p^sR_h$,
+$0\le s\le h$. Shapes and degrees can change. Scalar contraction and
+multiplication by a known scalar are allowed. The observer may query at
+any time, including before the first step. A record must give every answer
+and admit an update under each step. Hidden copies of earlier arrays are
+excluded. An adaptive choice of the next step from past answers is harmless
+because equivalent states produce the same history.
+
+\begin{theorem}\label{price}
+A nonzero array of content $t$ and effective precision $r=h-t$ is
+interchangeable exactly with its multiples by units satisfying
+\[
+ u\equiv1\pmod {p^{\min(r,h-s)}}.
+\]
+Zero forms one class. Put $U(0)=1$ and $U(j)=(p-1)p^{j-1}$ for $j>0$.
+The minimum record alphabet for all arrays of this shape has size
+\[
+ S_s=1+\frac{p^N-1}{p-1}
+ \sum_{r=1}^h p^{(N-1)(r-1)} U(\min(r,h-s)).
+\]
+\end{theorem}
+
+\begin{proof}
+Theorem~\ref{support} gives $B=uA$. Select an entry $a$ of valuation $t$
+and multiply the scalar output by $p^{m-t}$ for $m=\max(s,t)$.
+Add the same known reference $-p^{m-t}a$ in both experiments.
+This choice is allowed when distinguishing a specified pair.
+The second result must vanish like the first, so $p^{h-m}\mid u-1$.
+
+Conversely if $r\le h-s$ the arrays coincide. Otherwise $u$ is one
+modulo $p^{h-s}$. Each homogeneous step replaces the multiplier by a power,
+which retains this congruence. Every allowed reference $z$ satisfies
+$(u-1)z=0$, so the multiplier survives an addition as well.
+This proves sufficiency for every finite history and permits updating by
+applying a step to any representative.
+
+At precision $r$ there are $p^{rN}-p^{(r-1)N}$ primitive arrays.
+Units act freely by the unit pivot. Divide by $U(r)$ for the number of
+directions. Each direction splits into $U(\min(r,h-s))$ classes since
+reduction of units is surjective at positive smaller precision. Summing
+and including zero gives the formula. Distinct classes have separating
+experiments, proving minimality.
+\end{proof}
+
+\section{What the count measures}
+A fixed-length binary record requires $\lceil\log_2 S_s\rceil$ bits, with
+no computational cost constraint. At $s=h$ one remembers a content and a
+projective point at its effective precision. At $s=0$ one remembers all
+$p^{Nh}$ arrays. For $N=4$, $p=2$, $h=3$ the intermediate prices are
+\[
+\begin{array}{c|rrrr}
+s&3&2&1&0\\\hline
+S_s&1096&1096&2176&4096\\
+\text{bits}&11&11&12&12
+\end{array}
+\]
+The first equality comes from $U(1)=1$ at two. The final two alphabets
+differ even though their bit budgets agree.
+
+One growth experiment realizes the sensor. For an integral evaluation $a$,
+the $n$-fold iterate of $z\mapsto az^2$ has coefficient $a^{2^n-1}$ by
+induction. Dividing its valuation by $2^n$ and passing to the limit gives
+$v_p(a)$, with infinity at zero. Capping gives the reading used here.
+The theorem makes no prediction about unrestricted infinite-time
+observables. Identifying repeated slots also changes the problem, as
+Paper VI demonstrates.
+
+\textbf{Verification and review.}
+In the accompanying Lean project, \texttt{ATG.Memory.proportional}
+checks the normalized two-slot implication, and \texttt{pivot\_test}
+and \texttt{reference} check the reference arithmetic. The content
+reduction, induction and orbit count are written proofs. A useful
+literature check is whether an existing product theorem over finite chain
+rings already subsumes Theorem~\ref{support}.
+
+\begin{thebibliography}{9}
+\bibitem{product} D. Bartoli, M. Bonini and B. G\"une\c{s},
+\href{https://doi.org/10.1007/s12095-021-00474-2}{An inductive construction of minimal codes},
+Cryptography and Communications.
+\bibitem{ring} B. Chatterjee, S. Mesnager, R. K. Mishra, M. Maji and K. Hansda,
+Function-based minimal linear codes over Galois rings
+$\mathrm{GR}(p^n,\ell)$, \href{https://arxiv.org/abs/2603.26614}{arXiv:2603.26614}.
+\end{thebibliography}
+\end{document}
