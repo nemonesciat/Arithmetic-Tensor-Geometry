@@ -1,0 +1,198 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{myheadings}
+\emergencystretch=2em
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\dist}{\mathrm{dist}}
+\begin{document}
+\markright{\small ARITHMETIC TENSOR GEOMETRY\quad / \quad XIX\qquad The cost of a change of basis}
+{\small PAPER XIX / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+
+\vspace{4mm}
+{\LARGE\bfseries What does a change of basis cost?\par}
+\medskip
+{\large A spectrum of attainable splits between an integer state and its frame\par}
+\smallskip
+{\small AI-assisted research draft prepared with OpenAI Codex. Independent verification and priority review pending.}
+
+\textbf{Abstract.} For a primitive integer pair, charge separately the maximum entry of a unimodular change of coordinates and the height of the resulting vector. Continued-fraction denominators describe the feasible budgets to within one bit in each coordinate. Every compact subset of $[0,1]$ containing both endpoints arises as a limiting set of efficient splits. Its distance function detects budget inclusion. Additive prices cannot do so, even if all additive monotones are allowed. We give a higher-dimensional formulation by successive minima and an application to a moving frame along the irrational orbit of Paper XVII.
+
+\section{Which cost can disappear?}
+A primitive column $v\in\Z^r$ represents a rational direction. Write $H=\|v\|_\infty$. For $A\in\mathrm{GL}_r(\Z)$ measure
+\[
+ M=\max_{i,j}|A_{ij}|,\qquad R=\|Av\|_\infty.
+\]
+Charge $\log_2 M$ for the frame and $\log_2 R$ for the residual state. These are maximum entry sizes in bits up to rounding. They do not measure shortest program length, total storage or time to find a basis. The frame is part of the record, so the original state is recoverable. Forgetting it changes the task.
+
+By the adjugate formula
+\[
+ H\le r! M^{r-1}R.
+\]
+In two dimensions the sum of the two bit costs is at least $\log_2 H-1$. The identity attains $\log_2 H$. However, a bound on the sum does not say how evenly one can divide the work.
+
+\textbf{Example.} For $v=(H,1)^T$ the best residual at integer frame budget $B\ge1$ is $\max(1,H-B)$. Some row has nonzero first coefficient, giving the lower bound. Subtract $\min(B,H)$ times the second coordinate from the first for equality. To reduce the state to height $\sqrt H$ requires frame height at least $H-\sqrt H$. For consecutive Fibonacci numbers both heights can be $O(\sqrt H)$. The next section explains the difference.
+
+\newpage
+\section{A complete finite description up to one bit}
+Signs and a swap put the pair in the form $(H,y)^T$, $0<y<H$, $\gcd(H,y)=1$, for $H>1$. Let $p_i/q_i$ be the ordinary finite continued-fraction convergents of $y/H$, beginning at $0/1$ and ending with denominator $H$. Use the expansion with last partial quotient at least two.
+\begin{theorem}
+For every convergent denominator $q_i$ one can attain
+\[
+ M\le q_i,\qquad R\le H/q_i .
+\]
+Conversely, for every unimodular frame with costs $(M,R)$ some denominator satisfies
+\[
+ q_i\le 2M,\qquad H/q_i\le2R .
+\]
+\end{theorem}
+\begin{proof}
+Use the two rows $(-p_i,q_i)$ and $(-p_{i-1},q_{i-1})$, with the identity for $i=0$. Consecutive convergents have cross determinant $\pm1$ and $|q_i y-p_i H|\le H/q_{i+1}$ before the final convergent, where the error is zero. These identities follow from the recurrence for numerator and denominator: adjoining a partial quotient multiplies the two-column matrix by a determinant-minus-one matrix, and substituting the remaining complete quotient $z$ gives error $H/(q_i z+q_{i-1})$ at index $i$. The stated upper bounds follow.
+
+For the converse choose the last $q_i\le2M$. If it is $H$ we are done. Otherwise $q_{i+1}>2M$. One of the two rows $(a,b)$ has $a q_i+b p_i\ne0$ by independence. Thus
+\[
+ H\le |(a q_i+b p_i)H|
+ \le q_i|aH+by|+|b||q_i y-p_i H|
+ \le q_i R+MH/q_{i+1}.
+\]
+The final term is less than $H/2$. This proves the claim.
+\end{proof}
+
+Put $K(v)=\{\log q_i/\log H\}$. Normalizing both bit budgets by $\log_2 H$, the feasible upper set consists, up to error $1/\log_2 H$ in each budget, of the northeast quadrants based at
+\[
+ (t,1-t),\quad t\in K(v).
+\]
+The comparison works in both directions. Every proposed corner is feasible, and every feasible budget dominates a corner after adding the error. In particular large gaps between successive logarithmic denominators exclude entire ranges of cost splits. Consecutive Fibonacci numbers have denominator ratios bounded by two and no limiting gaps.
+
+\newpage
+\section{Arbitrary closed sets of efficient splits}
+Take a sequence of primitive pairs with heights tending to infinity. A limiting profile $K$ is a Hausdorff limit of their $K(v)$, passing to a subsequence if necessary. Hausdorff convergence means that every point of either set lies within a vanishing distance of the other set. When the limit exists, the achievable limiting upper budgets, allowing errors tending to zero, form exactly
+\[
+ \mathcal U(K)=\{(a,b):\text{some }t\in K\text{ satisfies }t\le a,\ 1-t\le b\}.
+\]
+This follows from Theorem 1 and compactness. A sequence with several subsequential limits need not have a single limiting profile. Budgets required at all sufficiently large indices with vanishing slack must lie in the intersection of the corresponding upper sets.
+\begin{theorem}
+Every closed subset $K\subset[0,1]$ containing $0$ and $1$ occurs as a limiting profile.
+\end{theorem}
+\begin{proof}
+Choose finer and finer finite nets $0=t_0<t_1<\cdots<t_k=1$ in $K$. For each fixed net let $N$ be large and choose the rational continued fraction
+\[
+ [0;a_1,\ldots,a_k],\qquad a_j=\lfloor 2^{N(t_j-t_{j-1})}\rfloor.
+\]
+Take $N$ large enough that all partial quotients are at least two. The recurrence gives $a_j q_{j-1}\le q_j\le(a_j+1)q_{j-1}$, hence $|\log_2 q_j-Nt_j|\le j$. Taking $N$ so $k/N$ tends to zero proves convergence after division by $\log_2 q_k$. Use the final denominator and numerator as the input pair.
+\end{proof}
+
+\textbf{Reading the diagram.} Each marked horizontal position is an efficient fraction of the original bit size that can be assigned to the frame. The state carries the complementary fraction. The third row shows two stages of deletion for the middle-thirds Cantor set.
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(365,93)
+\put(0,73){\small $(H,1)$}
+\put(0,48){\small Fibonacci pairs}
+\put(0,23){\small Cantor construction}
+\put(138,76){\circle*{5}}\put(354,76){\circle*{5}}
+\linethickness{2pt}
+\put(138,51){\line(1,0){216}}
+\put(138,26){\line(1,0){24}}\put(186,26){\line(1,0){24}}
+\put(282,26){\line(1,0){24}}\put(330,26){\line(1,0){24}}
+\put(138,10){\makebox(0,0){0}}\put(246,10){\makebox(0,0){$1/2$}}
+\put(354,10){\makebox(0,0){1}}
+\end{picture}
+\end{center}
+The construction chooses a family of rational inputs. It does not assert that an autonomous orbit can generate each prescribed profile.
+
+\newpage
+\section{Which measurements separate the profiles?}
+Use budget inclusion as the comparison: $K$ can meet every budget that $L$ meets precisely when $\mathcal U(K)\supseteq\mathcal U(L)$, equivalently $K\supseteq L$. This is a preorder of attainable costs. No algorithm converting a particular state of one family into another is assumed.
+
+For a target fraction $s\in[0,1]$ define the extra balanced allowance
+\[
+ \Delta_K(s)=\inf\{\epsilon\ge0:(s+\epsilon,1-s+\epsilon)\in\mathcal U(K)\}.
+\]
+\begin{theorem}
+$\Delta_K(s)=\dist(s,K)$. These tests at rational $s$ are complete for budget inclusion. Every nonnegative linear price gives the same optimum on all the profiles.
+\end{theorem}
+\begin{proof}
+A corner $t$ requires slack $\max(t-s,s-t)=|s-t|$. Distances are continuous and their zero sets recover the closed sets. In particular $\Delta_K\le\Delta_L$ on a dense subset is equivalent to $K\supseteq L$. A linear cost with nonnegative weights $\alpha,\beta$ has minimum $\min(\alpha,\beta)$ since the two endpoints are always present and no point lies below the line of total cost one.
+\end{proof}
+At $s=1/2$ the extra allowances for the three rows of the figure are $1/2,0,1/6$. The countable family records the gaps lost by a single optimization. The largest difference between two distance functions is their Hausdorff distance, by the triangle inequality and evaluation on the two sets.
+
+\textbf{Composition.} For independent records with separate bases, add the two frame costs and add the two residual costs. Equivalently use pure tensor products with product frames, since maximum entry heights multiply. Use a common external bit scale before adding. A profile of total size $h$ is a closed subset of $[0,h]$ containing both endpoints. For sizes $h,g$ the product profile is the Minkowski sum $K+L$ of size $h+g$. Indeed the independent choices add their corners, and limits commute with this sum by the triangle inequality. This rule excludes arbitrary mixing of the tensor factors.
+
+For the two unit profiles $E=\{0,1\}$ and $I=[0,1]$,
+\[
+ E+I=[0,2]=I+I,\qquad E\ne I .
+\]
+Thus every real-valued additive monotone agrees on these two distinct profiles. The obstruction extends to any positive size $h$ by using $[0,h]$ as a common summand. The distance tests are nonlinear and are not asserted to be semiring characters.
+
+\newpage
+\section{When pooling erases the difference}
+Every $n$-fold independent sum divided by $n$ lies in $[0,h]$ and contains $jh/n$ for $0\le j\le n$. Its Hausdorff distance to the full interval is at most $h/(2n)$. Thus in this model regularization reduces the profile to its total size. The additive size alone is complete for the resulting comparison of limiting upper sets. For a finite number of independent records gaps may remain. For the middle-thirds Cantor set $C$, even $C+C=[0,2]$: adding digits from $\{0,2\}$ produces twice any ternary digit. This example separates the geometry of one record from the geometry of two pooled records.
+
+\section{More coordinates and invariance}
+For a primitive integer column $v$ and budgets $M,R\ge1$, consider the symmetric convex body
+\[
+ B_v(M,R)=\{z\in\mathbb R^r:\|z\|_\infty\le M,\ |\langle z,v\rangle|\le R\}.
+\]
+Every feasible frame gives $r$ independent integer points in this body. Conversely, their existence gives a frame with both budgets enlarged by a factor at most $r$.
+\begin{proof}
+Choose independent points $w_1,\ldots,w_r$. In the successive real spans take the lattices obtained by intersection with $\Z^r$. The quotient of each by the preceding lattice is free of rank one, since the preceding lattice is saturated. Choose a generator lift $z_i$ whose coefficient on $w_i$ lies in $(0,1]$; the image of $w_i$ is a positive integer multiple after a choice of sign. Subtract integer multiples of the earlier $w_j$ until their coefficients have absolute value at most $1/2$. These lifts form an integer basis by induction. The triangle inequality in both constraints bounds each by $1+(i-1)/2\le r$ times the budget.
+\end{proof}
+
+Consequently the last successive minimum of this body determines feasibility up to a fixed factor. The adjugate exponent of Section 1 is sharp: for $v=(1,N,\ldots,N^{r-1})^T$ subtract $N$ times each preceding original coordinate from the next. The resulting unit triangular frame has $M=N,R=1$.
+
+\textbf{Representation theorem.} Fix an invertible rational matrix and transport every direction, reducing to primitive form. The bit budgets of feasible frames change by at most dimension- and matrix-dependent constants in each direction. Indeed clear denominators to obtain an integer matrix $P$, and put $v'=Pv/g$ with $g$ the gcd. From a frame $A$ take the independent rows of $A\,\mathrm{adj}(P)$. Their entry bound is $O_P(M)$ and their outputs on $v'$ are bounded by $|\det P|R/g$. The basis argument gives a unimodular frame. Apply the inverse transformation for the reverse bound. Heights are comparable, so normalized profiles are unchanged.
+
+\newpage
+\section{An orbit where a moving frame has a price}
+Consider the regular quadratic map of Paper XVII,
+\[
+ (x,y)\mapsto(2y(x+2y),x(y-x)),\qquad (x_0,y_0)=(1,2).
+\]
+Use coprime primitive representatives of its forward directions and write their heights as $H_n$. Section 8 of Paper XVII gives $H_3=17005$ and $H_{n+1}\ge H_n^2/96$. The displayed map also gives $H_{n+1}\le6H_n^2$. Iteration yields $\log H_n=\Theta(2^n)$. Hence any moving frame keeping the residual primitive height bounded has $\log M_n=\Omega(2^n)$. The final convergent attains $R_n=1$ with $M_n\le H_n$. More generally, if $R_n\le H_n^\beta$ with $0\le\beta<1$, then
+\[
+ \log_2 M_n\ge (1-\beta)\log_2 H_n-1 .
+\]
+This conclusion uses escape and holds independently of the unresolved arithmetic type of the irrational rate. A short program can still describe the frame by its time index and an algorithm. We have priced the entries required for a reversible change of basis.
+
+\textbf{Implications for the programme.} Fixed coordinate changes preserve the profile. Moving coordinates can make the displayed state trivial at a quantifiable cost. Pooling records can actually remove an intermediate-budget obstruction. Forgetting the frame eliminates a reconstruction requirement. Keeping these operations distinct is necessary for any conservation claim.
+
+\textbf{Related work.} Continued fractions and basis reduction are classical. Compare \href{https://arxiv.org/abs/1004.1326}{Laurent and Nogueira on lattice orbits} for irrational initial slopes and \href{https://annals.math.princeton.edu/2015/182-2/p09}{Roy on parametric geometry of numbers} for approximation by successive minima. See \href{https://arxiv.org/abs/1504.03661}{Fritz on resource convertibility} and \href{https://arxiv.org/abs/1704.05486}{Fradelizi et al. on convexification by Minkowski sums}. Distance functions of closed sets and convexification are established tools. The review question concerns this particular budget problem and its realization by integer directions. No priority is claimed.
+
+\textbf{Checks.} \texttt{frame\_cost.py} exhausts primitive positive slopes through height 32 and unimodular frames through entry size 32 up to row signs and order. \texttt{ATG.FrameCost} verifies nine supporting algebraic lemmas. The geometric theorems are manuscript proofs.
+
+\textbf{Open.} Which closed sets occur along a single regular orbit? How does permitting arbitrary integral mixing across tensor factors change the composition law? Is there a complete family of tests for a computational reduction preorder, where translating a protocol must itself be effective and charged?
+\newpage
+\section{Where the cost appears in the transformed tensor}
+There is a second way to account for a moving frame. Instead of storing its matrix, write out the update itself in the moving coordinates. Let $F$ be an integral homogeneous regular map of degree $d\ge2$ in $r\ge2$ coordinates. Use primitive representatives $v_n$ of a rational orbit, with $F(v_n)=g_n v_{n+1}$ for a signed integer $g_n$. Let $A_n$ be arbitrary unimodular matrices, $w_n=A_nv_n$, and define
+\[
+ B_n=A_{n+1}\circ F\circ A_n^{-1},\qquad
+ J(x)=\det DF(x).
+\]
+Charge the largest absolute polynomial coefficient $C_n$ of $B_n$. Fix the integral lift throughout.
+\begin{theorem}
+Suppose $\|w_n\|_\infty$ is bounded. If no real projective point has its first $\ell$ successive positions (including itself) all on $J=0$, then in every block of $\ell$ steps some index $j$ satisfies
+\[
+ C_j\ \ge\ c\, H_j^{\,r(d-1)/(r-1)}
+\]
+for a positive constant independent of the block. For the orbit of Section 7 we may take $\ell=2$, giving exponent two.
+\end{theorem}
+\begin{proof}
+The chain rule gives $|\det DB_n(w_n)|=|J(v_n)|$. Regularity bounds $|g_n|$ uniformly: homogeneous ideal identities over the rationals express a power of each coordinate in the ideal of the outputs. Clearing denominators gives a fixed nonzero integer divisible by each primitive output gcd. By Euler's identity
+\[
+ DB_n(w_n)w_n=d g_n w_{n+1}.
+\]
+Replace a column indexed by a nonzero coordinate of $w_n$ by this vector. Absolute determinant cannot decrease, the replaced column is bounded and all other columns are $O(C_n)$. Thus $|J(v_n)|\ll C_n^{r-1}$.
+
+The continuous function $|J(x)|/\|x\|_\infty^{r(d-1)}$ on real projective space has a strictly positive minimum after taking the maximum over the first $\ell$ positions, by compactness and the hypothesis. Combining the estimates proves the bound.
+
+In the example $J=4(x^2+4xy-2y^2)$. The critical directions have $x\ne0$ and slope $s=y/x$ satisfying $1+4s-2s^2=0$. Their images are represented by $(10s+2,s-1)$. The same quadratic form without the factor four evaluates there to $288s+63$, nonzero at either root. Hence two consecutive critical positions are impossible.
+\end{proof}
+This measures the expanded polynomial acting on the full space. A program predicting only a constant displayed state need not implement that polynomial. The distinction is essential to the price.
+\end{document}

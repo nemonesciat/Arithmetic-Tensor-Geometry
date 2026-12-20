@@ -11,7 +11,7 @@
 \newcommand{\Q}{\mathbb Q}
 \begin{document}
 \markright{\small ARITHMETIC TENSOR GEOMETRY\quad / \quad XVIII\qquad The cost of an invariant}
-{\small PAPER XVIII / REVIEW DRAFT 2 \hfill ARITHMETIC TENSOR GEOMETRY}
+{\small PAPER XVIII / REVIEW DRAFT 3 \hfill ARITHMETIC TENSOR GEOMETRY}
 
 \vspace{4mm}
 {\LARGE\bfseries The cost of an arithmetic invariant\par}
@@ -357,4 +357,34 @@ Batches & Minimum questions, lower bound & Constructive upper bound\\ \hline
 \end{center}
 
 Changing the seed alphabet from arbitrary odd rational ratios to signed powers of three leaves these bounds intact. It changes the asymptotic height threshold from zero to one. Thus one price can change while the other stays fixed.
+\newpage
+\section{Any finite number of seed primes}
+For $s$ distinct odd primes, at least one compatible as in Section 10, choose signed generators $u_i\equiv1\bmod4$. Replace the two-dimensional lattice by
+\[
+ \Lambda_m=\{a\in\mathbb Z^s:\prod_i u_i^{a_i}=1\bmod 2^m\}.
+\]
+It has index $2^{m-2}$. Write $\lambda_s(m)$ for the smallest Euclidean radius containing $s$ independent lattice vectors.
+\begin{theorem}
+For fixed generators the logarithm of the residue covering height $U_m$ is comparable to $\lambda_s(m)$. For the word height of Section 8,
+\[
+ h_m=\frac{\log_2\lambda_s(m)}m+O\left(\frac{\log m}{m}\right).
+\]
+For $s\ge2$ this gives $1/s\le\liminf h_m\le1/2$.
+\end{theorem}
+\begin{proof}
+As in Section 10 logarithmic height is comparable to the norm of the exponent vector. Thus the relevant scale is the largest distance from an integer point to the lattice. Rounding coordinates in any independent family of $s$ vectors of length at most $\lambda_s$ gives an upper bound $s\lambda_s/2$. The vectors strictly shorter than $\lambda_s$ span a proper subspace. Take a perpendicular vector of length $\lambda_s/2$. Its distance to every lattice point is at least $\lambda_s/2$, by orthogonality for shorter vectors and the reverse triangle inequality otherwise. Rounding to an integer point loses at most $\sqrt s/2$. The determinant bound $\lambda_s^s\ge 2^{m-2}$ ensures this loss is negligible. Apply Section 8. The upper bound on the lower limit follows by keeping a compatible pair of primes.
+\end{proof}
+
+\textbf{Exact computation.} In the group of residues one modulo four, multiply by a signed generator at cost its absolute value, multiplying costs along a path. Compute the minimum positive product $d(a)$ for each residue $a$ by a priority queue. The exact price of a class up to sign is $\min_{a/b=r}\max(d(a),d(b))$. Indeed every reduced ratio supplies two such paths, and every pair supplies a ratio whose reduction cannot raise the height. The sign is free.
+
+\begin{center}
+\begin{tabular}{c|rrr}
+Horizon & $3,5$ & $3,5,7$ & $3,5,7,11$\\ \hline
+8 &729&125&121\\
+9 &15625&175&135\\
+10 &244140625&5625&539\\
+11 &244140625&5625&1029
+\end{tabular}
+\end{center}
+These are word heights from \texttt{rank\_cover.py}. The last successive minimum concerns the number of independent seed generators. The tensor itself still has two coordinates. For a separate dimension theorem see Paper XIX.
 \end{document}

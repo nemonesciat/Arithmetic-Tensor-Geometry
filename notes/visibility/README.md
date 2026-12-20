@@ -1,10 +1,16 @@
 # Generation, evolution and observation
 
+## Paper XIX · What does a change of basis cost?
+
+[Draft 1](paper-xix-frames.pdf) · [Source](paper-xix-frames.tex) · [Lean lemmas](../../lean/ATG/FrameCost.lean) · [Checks](frame_cost.py)
+
+Run `python -B frame_cost.py` to exhaust primitive slopes and budgets through height 32.
+
 ## Paper XVIII · The cost of an arithmetic invariant
 
-[Draft 2](paper-xviii-resources.pdf) · [Source](paper-xviii-resources.tex) · [Lean lemmas](../../lean/ATG/MemoryResources.lean) · [Checks](resources.py) · [Exchange](exchange.py)
+[Draft 3](paper-xviii-resources.pdf) · [Source](paper-xviii-resources.tex) · [Lean lemmas](../../lean/ATG/MemoryResources.lean) · [Checks](resources.py) · [Exchange](exchange.py) · [Several primes](rank_cover.py)
 
-Run `python -B resources.py` for the exact seed height, residue and answer checks. Two-prime coverage is exhaustive within a proved finite height bound at each tested horizon. Run `python -B exchange.py` to check prefix balls and two-prime approximation lattices.
+Run `python -B resources.py` for the exact seed height, residue and answer checks. Two-prime coverage is exhaustive within a proved finite height bound at each tested horizon. Run `python -B exchange.py` to check prefix balls and two-prime approximation lattices. Run `python -B rank_cover.py` for exact finite coverage with up to four odd primes.
 
 ## Paper XVII · The Geometry of Arithmetic Memory and the Emergence of Invariants
 

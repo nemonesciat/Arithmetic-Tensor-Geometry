@@ -23,7 +23,8 @@
 | XV · Memory and learning in fractal tensor dynamics | Which changes of a recurrent parameter must amplify? | [PDF](../visibility/paper-xv-behavior.pdf) · [Source](../visibility/paper-xv-behavior.tex) · [Checks](../visibility/learning.py) |
 | XVI · When removable couplings leave arithmetic memory | Can individually split rules remember their order? | [PDF](../visibility/paper-xvi-coupling.pdf) · [Source](../visibility/paper-xvi-coupling.tex) · [Checks](../visibility/coupling.py) · [Clock](../visibility/autonomous.py) |
 | XVII · The Geometry of Arithmetic Memory and the Emergence of Invariants | Which rates can polynomial comparisons produce? | [PDF](../visibility/paper-xvii-emergence.pdf) · [Source](../visibility/paper-xvii-emergence.tex) · [Checks](../visibility/emergence.py) · [Regular map](../visibility/regular_memory.py) |
-| XVIII · The cost of an arithmetic invariant | How do prime support, seed height and forecast costs interact? | [PDF](../visibility/paper-xviii-resources.pdf) · [Source](../visibility/paper-xviii-resources.tex) · [Checks](../visibility/resources.py) · [Exchange](../visibility/exchange.py) |
+| XVIII · The cost of an arithmetic invariant | How do prime support, seed height and forecast costs interact? | [PDF](../visibility/paper-xviii-resources.pdf) · [Source](../visibility/paper-xviii-resources.tex) · [Checks](../visibility/resources.py) · [Exchange](../visibility/exchange.py) · [Rank](../visibility/rank_cover.py) |
+| XIX · What does a change of basis cost? | Which cost splits can be achieved by moving coordinates? | [PDF](../visibility/paper-xix-frames.pdf) · [Source](../visibility/paper-xix-frames.tex) · [Checks](../visibility/frame_cost.py) |
 
 [Reproduction and Lean scope for Papers VIII and IX](../group-tensors/)
 
