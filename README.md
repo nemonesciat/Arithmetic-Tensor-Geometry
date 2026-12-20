@@ -52,6 +52,8 @@ The papers are drafts for review. Some Lean proofs cover individual steps of a l
 
 </details>
 
+**[Volume III outline · The Geometry of Mathematical Information](volume-iii/README.md)** follows three questions through generation, evolution and observation.
+
 **[Volume III research programme](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Generation-evolution-and-observation)** asks what a rule can generate, how it evolves and what an observer can recover. [Run the examples](notes/visibility/).
 
 **[Finite groups as tensors](notes/group-tensors/)** explores what group multiplication remembers under changes of basis, reduction modulo a prime and limited observations.

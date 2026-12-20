@@ -1,0 +1,46 @@
+# Volume III — The Geometry of Mathematical Information
+
+*What Survives Transformation? · Working outline · 12 parts, roughly 96 chapters*
+
+**Can the inhabitants of a mathematical world discover its laws using only the experiments their world permits?**
+
+## Opening puzzle · Two universes
+
+Start with copies of $a$. The only instrument reads the coefficient of $c$. In both worlds, multiplication is bilinear, distinct basis elements multiply to zero, and $a^2=b$, $b^2=c$. In one world $c^2=0$. In the other $c^2=a$.
+
+Squaring $c$ gives the same reading in both worlds. What should you do next? Ask readers to draw the shortest experiment that tells the worlds apart, then try again with permission to reuse intermediate results.
+
+## Book One · Generation
+
+*What can a short rule produce?*
+
+1. **The economy of transformation.** Follow two diagonal matrices from Volume II. Separate the exponential rate, the constant and the arithmetic correction.
+2. **Tensors as generative objects.** Build groups and algebras from multiplication tables. Explore what projection preserves.
+3. **Arithmetic emergence.** Follow an integer quadratic map to a Liouville limit and investigate the role of its critical geometry.
+4. **The origin of complexity.** Vary the rule, the coefficient field and the initial state to separate generated information from encoded information.
+
+## Book Two · Evolution
+
+*What survives when the output becomes the next input?*
+
+5. **Tensor dynamics.** Compare orbits, feedback and simulations that respect iteration.
+6. **Changing tensors and fractal memory.** Let the state change the rule. Study attractors, sensitivity and the recovery of past states.
+7. **The arithmetic of memory.** Ask how finite records can approximate an irrational or transcendental invariant.
+8. **Renormalization and changes of scale.** Give readers a tree of interacting spins and one bit of output. How little can they inspect while preserving a chosen divisibility rate?
+
+## Book Three · Observation
+
+*What can an observer learn and certify?*
+
+9. **The geometry of measurement.** Return to Pythagoras through projections, invisible directions and the nine-versus-twelve views experiment.
+10. **The geometry of learning.** Compare fixed and adaptive questions, then distinguish prediction from efficient computation.
+11. **The price of consistency.** Measure the memory needed to keep different descriptions compatible. Recover multiplication from coupled experiments.
+12. **Internal observers.** Return to the two universes. Prove the depth and leaf counts, then ask when even unlimited experiments leave hidden structure.
+
+## How the chapters work
+
+Begin with a question and a hand calculation. Draw the geometry, prove the result, show where it fails, and finish with a workshop. Use Tensor Space for visual experiments and TensorScript for replayable calculations. Distinguish established results, research drafts, exact Lean statements and open questions.
+
+**First writing task.** Draft Chapter 1, *Two universes*, as a pencil-and-paper investigation. Save the general proof for Part 12, drawing on [Paper XXVI](../notes/visibility/paper-xxvi-internal-cost.pdf).
+
+[Paper library](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Paper-library) · [Theorem catalogue](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Theorem-catalogue) · [Lean proof index](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Lean-proof-index)
