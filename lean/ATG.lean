@@ -1,3 +1,4 @@
+import ATG.ReversibleGate
 import ATG.Accessible
 import ATG.RotationViews
 import ATG.FrameCost

@@ -15,7 +15,7 @@
 \newcommand{\Psp}{\mathrm{PSPACE}}
 \begin{document}
 \markright{\small ARITHMETIC TENSOR GEOMETRY\quad / \quad XXI\qquad Accessible invariants}
-{\small PAPER XXI / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+{\small PAPER XXI / REVIEW DRAFT 2 \hfill ARITHMETIC TENSOR GEOMETRY}
 
 \vspace{4mm}
 {\LARGE\bfseries Which invariants can we compute?\par}
@@ -24,7 +24,7 @@
 \smallskip
 {\small AI-assisted draft prepared with OpenAI Codex. Proofs and priority await independent review.}
 
-\textbf{Abstract.} Consider iteration of the diagonal of a symmetric bilinear map over a prime power ring. We compare a coordinate at a specified time with the invariant that it eventually stays zero. Over powers of two the first problem is polynomial time. The second is polynomial time at fixed precision and coNP-complete at variable precision. For each odd prime both problems are PSPACE-complete already at precision one. We construct an output whose eventual vanishing is a divisibility test at one precision and PSPACE-complete one digit later. On specified input slices even deciding whether an extra linear measurement is necessary is PSPACE-complete. We give tractable cases by descent to low-dimensional factors and by lifting functions locally on residue classes.
+\textbf{Abstract.} Consider iteration of the diagonal of a symmetric bilinear map over a prime power ring. We compare a coordinate at a specified time with the invariant that it eventually stays zero. Over powers of two the first problem is polynomial time. The second is polynomial time at fixed precision and coNP-complete at variable precision. For each odd prime both problems are PSPACE-complete already at precision one. We construct an output whose eventual vanishing is a divisibility test at one precision and PSPACE-complete one digit later. On specified input slices even deciding whether an extra linear measurement is necessary is PSPACE-complete. A reversible Boolean code realizes this boundary inside fully symmetric regular tensors with bounded incidence.
 
 \section{An observation is part of the problem}
 Take a fixed prime $p$, $R_k=\Z/p^k\Z$ and $F(x)=T(x,x)$ on $R_k^d$, with $T$ symmetric in its two inputs. All coefficients are explicit, including the full precision of residues. Equivalently charge $k$ in unary. Dimension varies unless fixed explicitly. A binary integer $N\ge0$ specifies time. We study the decisions
@@ -230,7 +230,7 @@ Three different objects have appeared. The quotient in Section 2 concerns all ti
 
 \textbf{Scope and open problems.}
 \begin{enumerate}
-\item Does a comparable precision boundary persist with bounded interaction degree in both input and output wiring, without unused coordinates? Can it persist under a geometric regularity condition excluding artificial halting states?
+\item Section 9 proves a boundary on a reversible code under regularity and bounded incidence. Can it hold for a canonical observation on a spatially local system?
 \item What replaces the local polynomial basis when the prime grows in binary? The factor $p^d$ in Theorem 1 charges the full residue space. Fixed integral tensors with unrestricted integer output or real-time dynamics require separate models.
 \item Can one efficiently recognize accessible tail predicates beyond small closed quotients? Theorem 5 rules out a general polynomial algorithm for exact linear cost unless P equals PSPACE.
 \item Can a fixed tensor generate a self-similar family from finite seeds and retain the complexity boundary without a prescribed Cantor input family?
@@ -239,12 +239,133 @@ Three different objects have appeared. The quotient in Section 2 concerns all ti
 These are questions about explicit encodings. Analytic sensitivity, branching of a family and worst-case running time need not agree.
 
 \newpage
+\section{Reversible computation on a regular symmetric tensor}
+There is an immediate obstruction to literal reversibility. A homogeneous quadratic map identifies $x$ and $-x$. In odd characteristic it cannot permute the entire nonzero vector space. Over powers of two of exponent at least two it kills every vector divisible by $2^{\lceil k/2\rceil}$. Over $\F_2$ the symmetric bilinear diagonal is linear. We therefore ask for an explicit invariant code on which the dynamics is a permutation.
+
+\begin{theorem}
+Fix any odd prime $p$. There is a polynomial-time uniform family of integral fully symmetric three-index tensors, of growing dimension, with all the following properties.
+\begin{enumerate}
+\item The homogeneous quadratic maps are regular over both $\overline{\F}_p$ and $\overline{\mathbb Q}$, meaning that the only common zero of their components is the origin.
+\item Each output depends on at most 48 coordinates. Each input affects at most 48 outputs. The entries can be chosen in the centered representatives modulo $p^2$.
+\item Over $\Z/p^2\Z$ there is an explicit injective linear encoding of Boolean wires (a linear map restricted to bits). On the code the update is a permutation preserving the number of ones in the decoded word. The same holds on reduction modulo $p$.
+\item For the same physical coordinate and the same prepared inputs, eventual vanishing modulo $p$ is a single bit test. Modulo $p^2$ it is PSPACE-complete. The input length fixes the wiring. Only the prepared word varies. Even the need for one additional observation on a one-bit seed family is PSPACE-complete.
+\end{enumerate}
+\end{theorem}
+Here uniformity uses a fixed PSPACE-complete language and its fixed machine, with one construction per input length. In the measurement assertion the known part of the seed is input to the decision as in Theorem 5. We prove the claims in stages.
+
+\subsection*{The controlled swap}
+For three wires use the local map
+\[
+ Q(c,a,b)=(c^2,\ a^2+c(b-a),\ b^2+c(a-b)).
+\]
+On bits it keeps $c$ and swaps $a,b$ exactly when $c=1$. This Fredkin gate is an involution. It preserves weight. Wires bypassing a gate use $Q(a)=a^2$. A layer of disjoint gates followed by a permutation of wires thus gives an elementary reversible rule on bits. The directed wiring alone does not give symmetry across all three indices. The next two steps impose that symmetry and retain regularity.
+
+\newpage
+\subsection*{A six-variable regular gate}
+Write $x=(c,a,b)$ for a gate's inputs and $y=(u,v,w)$ for auxiliary variables at its output wires. On these six variables form the list
+\[
+\begin{aligned}
+ U&=c^2-2u^2,& V&=a^2+c(b-a)+v^2,& W&=b^2+c(a-b)+w^2,\\
+ C&=2cu+(b-a)(v-w),&
+ A&=(2a-c)v+cw,& B&=(2b-c)w+cv .
+\end{aligned}
+\]
+The first triple goes to the forward outputs. The second, $DQ(x)^Ty$, goes to the auxiliary inputs. For a bypass the pair is $a^2+v^2,2av$. Both lists have only the origin as a zero over any field of characteristic different from two.
+
+\begin{proof}
+The bypass follows from $av=0$. For the triple, if $c=0$, then $u=0$ and the bypass argument applies separately to $a,v$ and $b,w$. Otherwise scale to $c=1$. Now $2u^2=1$. Set $t=1-2a$ and $s=1-2b$. The last two equations give $w=tv$ and $v=sw$. If $v=0$ then $w=0$, contradicting $C=0$ since $2u\ne0$. Thus $ts=1$. The other two forward equations give
+\[
+ 4v^2+t^2+1-2s=0,\qquad
+ 4t^2v^2+s^2+1-2t=0.
+\]
+Eliminating $v^2$ and multiplying by $t^2$ gives
+\[
+                 (1-t^2)(1+t^2)^2=0 .
+\]
+If $t^2=1$, then $t=s$ and $a=b$, contradicting $C=0$. Otherwise $t^2=-1$, so $s=-t$, $b-a=t$ and $2v^2=-t$. Consequently
+\[
+ 4u^2=t^2(1-t)^2v^2=2tv^2=1 ,
+\]
+where the first equality uses $C=0$. This contradicts $2u^2=1$.
+\end{proof}
+
+The coefficient $-2$ matters in this argument. The forward Boolean behavior cannot detect a change in it, because the auxiliary variables on the code vanish. The geometry outside the code can detect it. For example, replacing $-2$ by $1$ in characteristic five admits the last case above over the algebraic closure. The companion script also computes degree-seven span ranks for both choices.
+
+\newpage
+\subsection*{From directed wires to full symmetry}
+Place the layers of a circuit in separate banks of wires. Each bank advances to the next by one layer, with the final bank feeding back to the first. Every forward wire is the input of exactly one gate or bypass and the output of exactly one. Give each wire an auxiliary partner. Write $X$ for all forward coordinates and $Y$ for their partners. In the list above each $X$ occurs as a forward input and each $Y$ as an auxiliary variable at an output of exactly one local block. The variables partition into disjoint blocks and the equations are permuted among their destinations. Hence the local zero test proves global regularity.
+
+Let $Q$ denote the full forward map, including the wiring. The enlarged map is
+\[
+ D(X,Y)=(Q(X)+\Lambda Y^{[2]},\ DQ(X)^TY),
+\]
+where the bracket means coordinate squares and $\Lambda$ is diagonal with the indicated local coefficients. The subspace $Y=0$ is invariant. For the hyperbolic form
+\[
+ H((X,Y),(X',Y'))=X\cdot Y'+Y\cdot X'
+\]
+the polarization of $D$, paired with a third argument by $H$, is fully symmetric. Indeed, writing $Q(X)=B(X,X)$ with $B$ symmetric bilinear, the result is the sum of the three terms $Y_i\cdot B(X_j,X_k)$ with each argument once in the $Y$ position, plus the coordinatewise weighted triple product of the three $Y$'s. This proof only divides by two.
+
+Work over $R=\Z/p^2\Z$. Pad to an even number of wires. There is a two-by-two matrix $J$ with $J^TJ=-I$. Choose $a^2+b^2=-1$ modulo $p$ by intersecting the squares with minus one minus the squares, two sets of size $(p+1)/2$. At least one entry is nonzero, so correcting it by a multiple of $p$ lifts the identity modulo $p^2$. Use rows $(a,-b),(b,a)$ and repeat this block to get $J$ on all wires. The invertible change
+\[
+       L(X,Y)=(X+Y,\ J(X-Y))
+\]
+pulls the ordinary dot product back to $2H$. Thus $LDL^{-1}$ has a fully symmetric tensor in ordinary coordinates. Compare symmetric tensor gradients in \cite{abo}.
+
+The extra two-coordinate change on the next page is orthogonal. In total each physical output combines at most two logical outputs, each using at most six logical variables. Each such variable uses at most four physical inputs under the inverse change. This proves the bound 48. Symmetry gives the reverse bound. Lift the symmetric tensor entrywise to centered integers. Regularity modulo $p$ implies regularity in characteristic zero by the homogeneous resultant. Over characteristic zero the lifted map is the gradient of the smooth projective cubic given by one third of its contraction with the state.
+
+\newpage
+\subsection*{A reversible clock without halting orbits}
+We give details because an irreversible absorbing halt inside a circuit does not establish the reversible claim. We use Bennett's reversible simulation \cite{bennett}, conservative gate universality \cite{gates}, and iterated reversible computation \cite{eppstein,demaine}.
+
+Let $f$ be the Boolean configuration successor of a fixed polynomial-space decider, padded to $s$ bits and with absorbing halts. Only the simulated function $f$ uses absorbing halts. A reversible circuit can toggle a target register by $f(x)$ using XOR, computing gates into clean bits, copying out and undoing the gates. Call this operation $P_0(x,z)$. Define $P_{j+1}$ by the three calls
+\[
+       P_j(x,m),\qquad P_j(m,z),\qquad P_j(x,m)^{-1}
+\]
+with a clean intermediate register $m$ at this level and reused lower scratch space. By induction this toggles $z$ by $f^{2^{j+1}}(x)$ and cleans the scratch. The circuit $P_s$ has $3^s$ leaf operations and polynomial space. A leaf is addressed in polynomial time by descending the ternary recursion and tracking the register names and direction.
+
+One polynomial-size permutation circuit performs a single clock tick. The counter cycles through the leaves of $P_s$, a toggle of a clean flag by the answer bit of $z$, the inverse toggle and the leaves of $P_s^{-1}$. Increment modulo the schedule length, fixing unused counter words. This is a permutation since each counter value selects a reversible action. Both the tick and its inverse have polynomial-size Boolean circuits by the leaf algorithm. To implement the tick reversibly, compute the image into a clean register, swap registers, and erase the old word by computing the inverse into it by XOR. All work is clean between ticks. At the end of one period the original seed returns. The flag at tick boundaries is ever one exactly on acceptance.
+
+Encode bits on complementary pairs of wires. A NOT exchanges the rails. A controlled NOT uses the true control rail to swap the target rails. For a doubly controlled NOT, conditionally swap the second true control rail into a clean zero using the first control, use the temporary conjunction, then undo that swap. These gates implement reversible Boolean circuits by the same compute and uncompute method. Supply fixed swaps by wiring. Thus the tick has a polynomial number of disjoint-gate layers, constructed uniformly without listing the exponentially long schedule.
+
+Initialize only the first bank with the tick input. All other banks are zero. Since empty banks remain empty under each layer, one word circulates and the flag is inspected only at the boundary bank. Every layer permutes even the unrestricted Boolean words. The entire bank update is therefore a permutation of the code. Its cycles have no transient prefix.
+
+\newpage
+\subsection*{The same coordinate at two precisions}
+Insert a sampling layer at the tick boundary. A free bit $e$ controls a swap of the true flag rail into a zero wire $a$. Undo it immediately after the sample. A second free bit $b$ controls a swap of $a$ with a fresh zero before sampling, also undone afterwards. Thus in the sampling bank $a=(1-b)e$ times the current flag. Both controls are copied by their gates. The sample bank is between the swaps and their inverses. Empty banks contribute zeros.
+
+On the two first-half physical coordinates of $L$ for $b,a$, apply the matrix
+\[
+        R=\begin{pmatrix}1&p\\-p&1\end{pmatrix}
+          \pmod {p^2}.
+\]
+It is orthogonal since $R^TR=(1+p^2)I$. Conjugate the entire physical map and transform the code by the same matrix. The first measured coordinate is now $b+pa$ at visits, and zero otherwise. Because all prepared orbits are periodic, eventual vanishing equals vanishing at every time. Writing $A$ for the decider answer gives
+\[
+\begin{array}{c|l}
+ \text{precision}&\text{eventual zero}\\\hline
+ p     & b=0\\
+ p^2   & b=0\ \text{and}\ eA=0 .
+\end{array}
+\]
+Setting $b=0,e=1$ decides rejection. Membership in PSPACE follows by cycle counting. With $b=0$ and just $e$ varying over two seeds, zero measurements suffice exactly on rejection, and one measurement of $e$ always suffices. This is a Boolean promise on the varying seed, distinct from the full ring slice of Theorem 5. This completes Theorem 7. \hfill$\square$
+
+\textbf{What is intrinsic?} The easy coarse versus hard fine comparison uses a chosen observation direction deliberately mixed at weight $p$. An observer given the unmixed flag can ask the hard question already at precision one. Even at the same fine precision, the pulled-back control bit gives an easy linear observation on the same orbits. The computational power is in the reversible orbit. The precision threshold belongs to the pair consisting of the orbit and its readout. Pulling the observation back with a coordinate change preserves the answers.
+
+\textbf{Limits.} This construction varies dimension. The integral lift has good reduction at the specified prime and the code is guaranteed over the two finite rings. No integral periodic orbit or globally bijective quadratic map is claimed. Regularity excludes projective base points and does not mean invertibility of the Jacobian everywhere. Bounded incidence does not impose spatial locality. A stronger question is whether the threshold survives a canonical observation chosen independently of the computation.
+
+\newpage
 \section*{Priority and verification}
 Section 2 uses established reduction and linear representation ideas. The residue-class basis and the dyadic weighted basis give explicit sizes in the present model. The odd-prime simulation uses familiar circuit methods. For the broader reachability literature see \cite{barrett}. The Chinese remainder construction has a precedent in unary automata. Priority questions concern the specific dyadic time versus tail classification, the exact cost of deleting one measurement and the joint sensor and precision construction. A targeted search did not establish novelty. An equivalent result on finite rings or sequential networks could change that assessment.
 
+Reversible simulation itself is established. We seek priority review for the six-variable regular completion and the simultaneous restrictions in Theorem 7. The module \texttt{ATG.ReversibleGate} proves the local regularity calculation over every field with two nonzero, the bit gate and metric identities. \texttt{reversible\_gate.py} checks finite instances. The full compiler and reduction remain on paper.
+
 The script \texttt{accessible.py} checks finite instances, including negative controls. The Lean module \texttt{ATG.Accessible} proves shift invariance, factor iteration, the scalar gain calculation, gate identities, divisibility at the sensor, fixed point subtraction and a translation calculation. The algorithms, reductions and dimension result are written proofs awaiting independent verification.
 
-\begin{thebibliography}{10}\small
+\begin{thebibliography}{15}\small\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{abo} H. Abo, A. Seigal and B. Sturmfels. \href{https://arxiv.org/abs/1505.05729}{Eigenconfigurations of Tensors}.
+\bibitem{bennett} C. H. Bennett. \href{https://doi.org/10.1137/0218053}{Time/Space Trade-Offs for Reversible Computation}. SIAM J. Comput. (1989).
+\bibitem{gates} S. Aaronson, D. Grier and L. Schaeffer. \href{https://arxiv.org/abs/1504.05155}{The Classification of Reversible Bit Operations}.
+\bibitem{eppstein} D. Eppstein. \href{https://arxiv.org/abs/2112.11607}{The Complexity of Iterated Reversible Computation}.
+\bibitem{demaine} E. D. Demaine, R. A. Hearn, D. Hendrickson and J. Lynch. \href{https://arxiv.org/abs/2207.07229}{PSPACE-Completeness of Reversible Deterministic Systems}.
 \bibitem{barrett} C. L. Barrett, H. B. Hunt III, M. V. Marathe, S. S. Ravi, D. J. Rosenkrantz and R. E. Stearns. \href{https://doi.org/10.1016/j.jcss.2006.03.006}{Complexity of reachability problems for finite discrete dynamical systems}. JCSS (2006).
 \bibitem{clue} A. Ovchinnikov, I. P\'erez Verona, G. Pogudin and M. Tribastone.
 \href{https://doi.org/10.1093/bioinformatics/btab223}{CLUE: Exact maximal reduction of kinetic models by constrained lumping of differential equations}. Bioinformatics (2021). Continuous-time background.

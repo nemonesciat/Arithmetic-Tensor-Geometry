@@ -1,5 +1,7 @@
 # Lean proofs for Arithmetic Tensor Geometry
 
+[Reversible gate](ATG/ReversibleGate.lean) proves the six-variable regularity lemma of XXI over every field with two nonzero, plus controlled swap and metric identities. The circuit reduction is a written proof.
+
 [Accessible invariants](ATG/Accessible.lean) verifies ten supporting statements for XXI, covering shift invariance, factors, agreement propagation, gate algebra, sensor identities and translations. Complexity classifications remain written proofs.
 
 [Rotation views](ATG/RotationViews.lean) checks the scalar Pythagorean split, diagonal recovery step, period implication, finite orthogonal sums, budget identity, period cost and supporting scalar inequalities in XX. The classification and approximation theorem remain on paper.
