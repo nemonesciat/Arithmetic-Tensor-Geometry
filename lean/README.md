@@ -1,5 +1,9 @@
 # Lean proofs for Arithmetic Tensor Geometry
 
+## Generation, evolution and observation
+
+[VisibilityProgramme](ATG/VisibilityProgramme.lean) checks ordered path composition and its converse, cyclic offsets, polynomial identities and the cap comparison. See [the experiment notes](../notes/visibility/) for written proof boundaries and TensorScript examples.
+
 ## Finite groups as tensors
 
 For Papers VIII and IX, [Deletion](ATG/Deletion.lean) checks the six representative counts and orbit period residues, [Realization](ATG/Realization.lean) checks the two-step host identities and binary tag product, and [WordProfiles](ATG/WordProfiles.lean) proves the local evaluation and histogram transport lemmas. See [the manuscripts](../notes/group-tensors/) for the remaining written arguments.

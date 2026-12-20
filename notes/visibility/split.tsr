@@ -1,0 +1,20 @@
+# Four slots are the offsets 28,52,34,43 in the first retained class.
+# K(v) = v1*v2 + v3*v4. F counts both orders and gives 2*K.
+space One = 1
+space Slots = 4
+coarse : One -> Slots = matrix(1,1,1,1)
+one : One = vector(1)
+v = apply(coarse,one)
+u : Slots = vector(1,1,0,0)
+# A bilinear form with nonzero entries at (1,2) and (3,4).
+A : Slots -> Slots = matrix(0,1,0,0, 0,0,0,0, 0,0,0,1, 0,0,0,0)
+mv = apply(A,v)
+mu = apply(A,u)
+av = asRow(mv)
+au = asRow(mu)
+tied = pair(av,v)
+split = pair(au,u)
+two = scalar(2)
+unit = scalar(1)
+assert tied = two
+assert split = unit

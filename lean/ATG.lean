@@ -1,3 +1,4 @@
+import ATG.VisibilityProgramme
 import ATG.Realization
 import ATG.WordProfiles
 import ATG.Deletion

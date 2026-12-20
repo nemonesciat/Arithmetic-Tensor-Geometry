@@ -1,0 +1,24 @@
+# A four-vertex ordered path with shortcuts 13 and 14, but no 24.
+# The only surviving length-two products are 12*23=13 and 13*34=14.
+space Edges = 5
+# Order: 12, 23, 34, 13, 14. Matrices represent left multiplication.
+L12 : Edges -> Edges = matrix(0,0,0,0,0, 0,0,0,0,0, 0,0,0,0,0, 0,1,0,0,0, 0,0,0,0,0)
+L23 : Edges -> Edges = matrix(0,0,0,0,0, 0,0,0,0,0, 0,0,0,0,0, 0,0,0,0,0, 0,0,0,0,0)
+L13 : Edges -> Edges = matrix(0,0,0,0,0, 0,0,0,0,0, 0,0,0,0,0, 0,0,0,0,0, 0,0,1,0,0)
+e23 : Edges = vector(0,1,0,0,0)
+e34 : Edges = vector(0,0,1,0,0)
+e13 : Edges = vector(0,0,0,1,0)
+e14 : Edges = vector(0,0,0,0,1)
+zero : Edges = vector(0,0,0,0,0)
+first = apply(L12,e23)
+assert first = e13
+left = apply(L13,e34)
+inner = apply(L23,e34)
+right = apply(L12,inner)
+assert left = e14
+assert right = zero
+see : Edges* = covector(0,0,0,0,1)
+gap = sub(left,right)
+answer = pair(see,gap)
+one = scalar(1)
+assert answer = one
