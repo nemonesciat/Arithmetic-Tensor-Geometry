@@ -227,7 +227,7 @@ def page(path,title,body,desc='',extra='',graph=None):
     graph['@context']='https://schema.org'
     graph['@type']=graph.pop('type')
     schema=json.dumps(graph,ensure_ascii=False).replace('<',r'\u003c')
-    if path=='questions/':
+    if path in ('questions/','explore/'):
         extra+=f'<script defer src="{BASE}rank.js"></script>'
     if path=='':
         for name,token in json.loads(read(HERE/'verification.json')).items():
@@ -274,6 +274,11 @@ def wikirow(key):
     return row(tag,wikiitem(key),wikiurl(key))
 topicslist=set(p['topic'] for p in papers)
 resources=[
+    dict(name='Search across projects',url=url('explore/'),detail='Find research questions, wiki articles, Tensor Space experiments and TensorScript examples in one search.'),
+    dict(name='Tensor Space experiments',url='https://nemonesciat.github.io/Tensor-Space/explore/',detail='Search the guided lessons, compare predictions and open an experiment at its starting state.'),
+    dict(name='TensorScript reference',url='https://nemonesciat.github.io/TensorScript/',detail='Search operators, examples, proof commands and mathematical guides.'),
+    dict(name='TensorScript data',url='https://nemonesciat.github.io/TensorScript/data/manifest.json',detail='Download source and command records for AI agents.'),
+    dict(name='Tensor Space data',url='https://nemonesciat.github.io/Tensor-Space/data/manifest.json',detail='Download lesson questions, explanations and experiment links.'),
     dict(name='Research wiki',url=GH+'/wiki',detail='Follow definitions, working examples, open questions and the review history.'),
     dict(name='Tensor Space',url='https://nemonesciat.github.io/Tensor-Space/studio-094.html#studio',detail='Explore one map on a sphere, a longitude chart and a component grid. Move a probe and compare the views.'),
     dict(name='Tensor Space source and workshops',url='https://github.com/nemonesciat/Tensor-Space',detail='Study tensor gluing, shared disk geometry and interactive derivations.'),
@@ -438,7 +443,20 @@ data('wiki',wikilist)
 page('wiki/','Wiki',heading('Library / 04','Research wiki',f'{len(wiki)} public reading copies. Older articles reflect the stage of the work when they were written.')+
      actions(('Research by topic',wikiurl('Research-by-topic')),('Open problems',wikiurl('Open-problems-in-the-Volume-III-research')),('Volume III',wikiurl('Volume-III-research')))+
      fields('Filter wiki titles')+''.join(wikirow(k) for k in wiki))
-datasets={'questions':'96 questions with statement sources, Lean links and semantic neighbours',
+tools=json.loads(read(HERE/'tool-index.json'))
+assert len({t['url'] for t in tools})==len(tools) and all(len(t['vector'])==384 for t in tools)
+data('tool-embeddings',tools)
+directory=[{k:v for k,v in t.items() if k not in ('vector','model','revision')} for t in tools]
+directory.extend(dict(title=q['question'],summary=q['summary'],collection='ATG questions',group=q['topic'],url=q['url'],source=q['source']) for q in questions)
+directory.extend(dict(title=a['title'],summary=a['description'],collection='Research wiki',group='Wiki',url=a['url'],source=a['original']) for a in wikilist)
+data('directory',directory)
+rows=''.join(row(t['collection'],t['title'],t['url'],t['summary'],' '.join(t[k] for k in ('title','summary','group','collection')),dict(collection=t['collection'])) for t in directory)
+page('explore/','Search across projects',heading('Library / Explore','Search across projects',f'{len(directory)} entries across research questions, the ATG wiki, Tensor Space experiments and TensorScript documentation. Search by keyword or choose a collection.')+
+     actions(('Try Ricci curvature',url('explore/?q=ricci')),('Browse resources',url('resources/')),('Directory · JSON',url('data/directory.json')))+
+     fields('Try curvature, tensor gluing or memory',[facet('collection',{t['collection'] for t in directory})])+'<div id="question-list">'+rows+'</div>')
+datasets={'directory':'Research wiki, mathematical questions, TensorScript and Tensor Space in one index',
+          'tool-embeddings':'MiniLM vectors of TensorScript and Tensor Space entry titles and summaries',
+          'questions':'96 questions with statement sources, Lean links and semantic neighbours',
           'benchmark':'32 separate retrieval probes with keyword and semantic ranks',
           'embeddings':'384-dimensional MiniLM question vectors keyed by question ID',
           'resources':'Tensor Space, TensorScript and wiki resources','credits':'Contributions by paper, with statement sources and linked Lean steps','papers':'Paper metadata, abstracts, keywords, checksums and result IDs','theorems':'All statement records with TeX excerpts, scope notes and stable URLs','lean':'Lean declaration locations, signature excerpts and reverse links','proof-dependencies':'Manually mapped supporting steps, not a complete proof graph','definitions':'Entries extracted from the Volume III glossary','open-problems':'Historical Volume III problem list, with status as recorded at the time','wiki':'Public wiki page titles, URLs and descriptions','reviews':'Sources for corrections, review requests and verification scope'}
@@ -478,7 +496,7 @@ def diagram():
                 elements.append(f'<circle cx="{x}" cy="{y}" r="5.4" fill="#c64c2a" stroke="#faf8f1" stroke-width="1.4"/>')
     return '<svg viewBox="0 0 420 370" aria-label="Integer lattice slice where the three coordinates sum to six" role="img">'+''.join(elements)+'</svg>'
 home='<div class="hero"><div>'+eyebrow('An independent mathematics library')+'<h1>What survives<br>transformation?</h1><p class="lead">Explore the cost of transforming tensors, the arithmetic of iteration and the limits of observation.</p>'+actions(('Browse results',url('results/')),('Read the papers',url('papers/')))+'</div><figure>'+diagram()+'<figcaption>01 &nbsp; / &nbsp; Lattice section &nbsp; i + j + k = 6</figcaption></figure></div>'
-home+=actions(('Search 96 questions',url('questions/')),('Tensor Space, TensorScript and wiki',url('resources/')),('Discovery benchmark',url('benchmark/')))
+home+=actions(('Search 96 questions',url('questions/')),('Search across projects',url('explore/')),('Tensor Space, TensorScript and wiki',url('resources/')),('Discovery benchmark',url('benchmark/')))
 home+=section('Our mission',para(mission)+actions(('Research credits',wikiurl('Research-credits')),('Credits · JSON',url('data/credits.json'))))
 home+='<div class="totals">'+''.join(f'<a href="{url(k+"/")}"><b>{n}</b>{s}</a>' for n,s,k in [(32,'Papers','papers'),(219,'Result entries','results'),(729,'Lean declarations','lean'),(len(wiki),'Wiki articles','wiki')])+'</div>'
 home+='<form class="quick" action="'+BASE+'questions/"><input type="search" name="q" aria-label="Search questions" placeholder="Can quadratic tensors exhibit transcendental growth?"><button>Search questions</button></form>'

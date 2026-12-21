@@ -4,7 +4,7 @@
 
 **[Read the book](#read-the-book)** · [Research library](#research-library) · [Review and contribute](#research-and-review)
 
-[Mathematical questions](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/) · [Discovery benchmark](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/benchmark/) · [Tensor Space](https://nemonesciat.github.io/Tensor-Space/studio-094.html#studio) · [TensorScript](https://github.com/nemonesciat/TensorScript) · [Research wiki](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki)
+[Mathematical questions](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/) · [Discovery benchmark](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/benchmark/) · [Search across projects](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/explore/) · [Tensor Space](https://nemonesciat.github.io/Tensor-Space/explore/) · [TensorScript](https://nemonesciat.github.io/TensorScript/) · [Research wiki](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki)
 
 > Arithmetic Tensor Geometry is an independently curated, openly accessible mathematical research library developed through human-directed artificial intelligence. Its purpose is to discover, preserve and communicate mathematical knowledge in forms that both humans and machines can understand, verify and extend.
 

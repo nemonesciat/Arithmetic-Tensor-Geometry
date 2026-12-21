@@ -63,3 +63,14 @@ For outside discovery, export queries with `python tools/discovery/external.py`.
 Use a URL-prefix property for `https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/`. Save only public HTML verification token values in `verification.json` under `google-site-verification` or `msvalidate.01`, rebuild and keep the tags after verification. Never store account credentials. Submit the [project sitemap](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/sitemap.xml) in the verified property. A project path cannot set the host's robots policy. If the user site is configured later, add the sitemap directive to its root robots file while preserving any existing rules. Verify Tensor Space separately. The GitHub repository and wiki pages on github.com are outside this prefix.
 
 Link independent discussions or reviews only after checking their provenance. Cite a specific result with its pinned source. A bibliographic link from this project to another work is not evidence of a citation in the other direction.
+
+## Cross-project discovery
+
+The [combined directory](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/explore/) uses the question index ranker on tools, wiki articles and research questions. The [TensorScript reference](https://nemonesciat.github.io/TensorScript/) and [Tensor Space guides](https://nemonesciat.github.io/Tensor-Space/explore/) publish their own data/catalogue.json. The tool rows are snapshots. After a release, save the two public catalogues and run the following commands with the MiniLM setup above, then rebuild and validate the site.
+
+~~~sh
+python tools/discovery/semantic.py --tools tensorscript.json tensor-space.json
+python tools/discovery/semantic.py --find "How do I contract the curvature tensor?"
+~~~
+
+The second command ranks tool titles and summaries locally. A similarity score suggests a reading path. It does not certify a calculation.

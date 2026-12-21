@@ -5,9 +5,21 @@
   "site": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/",
   "repository": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry",
   "content_commit": "099c007ad9d40265b72a952f8501db1ae2e3481f",
-  "wiki_commit": "97932e27a5e79946cb99e7d08be65c12ec2cb544",
+  "wiki_commit": "9ddb5d8ba1aadcd177e050c95bea941f82f774a2",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "datasets": {
+    "directory": {
+      "description": "Research wiki, mathematical questions, TensorScript and Tensor Space in one index",
+      "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/directory.json",
+      "count": 862,
+      "sha256": "2ae0966ed0c7c65150a61d0bdd4d897dfad1ff12089e07a293319f8ca06d5b8b"
+    },
+    "tool-embeddings": {
+      "description": "MiniLM vectors of TensorScript and Tensor Space entry titles and summaries",
+      "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/tool-embeddings.json",
+      "count": 360,
+      "sha256": "a604a155853a15e3b276654df62ec1e248a3196bcc70d23c0018746879b7f522"
+    },
     "questions": {
       "description": "96 questions with statement sources, Lean links and semantic neighbours",
       "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/questions.json",
@@ -29,8 +41,8 @@
     "resources": {
       "description": "Tensor Space, TensorScript and wiki resources",
       "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/resources.json",
-      "count": 5,
-      "sha256": "0b3673bc0c99f7a783cd1b22e9399038fa03653d89c194dd0c08f00d82f3841a"
+      "count": 10,
+      "sha256": "d3780d3b61444a26de7d991cd471b07a7cc83819dd5787d7ccda886c7b2a9d5c"
     },
     "credits": {
       "description": "Contributions by paper, with statement sources and linked Lean steps",

@@ -39,6 +39,26 @@ def encode(text):
 def read(name):
     return json.loads((HERE/name).read_text('utf8'))
 
+if sys.argv[1:2] == ['--tools']:
+    if len(sys.argv)==4:
+        records=[]
+        for name,folder,filename in zip(['TensorScript','Tensor Space'],['TensorScript','Tensor-Space'],sys.argv[2:]):
+            for row in json.loads(Path(filename).read_text('utf8')):
+                assert row['url'].startswith('https://nemonesciat.github.io/'+folder+'/')
+                doc={k:row[k] for k in ('title','summary','url','group','source')}
+                text=doc['title']+' '+doc['summary']
+                records.append(dict(**doc,collection=name,model=MODEL,revision=REV,vector=encode(text).astype(float).round(6).tolist()))
+        (HERE/'tool-index.json').write_text(json.dumps(records,ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf8',newline='\n')
+        print(len(records),'tool records')
+    else:
+        raise SystemExit('Pass TensorScript and Tensor Space catalogue files in that order')
+    sys.exit()
+if sys.argv[1:2] == ['--find']:
+    records=read('tool-index.json')
+    scores=np.array([r['vector'] for r in records]) @ encode(' '.join(sys.argv[2:]))
+    for i in np.argsort(-scores)[:6]:
+        print(records[i]['title'],records[i]['url'])
+    sys.exit()
 qs = read('questions.json')
 if sys.argv[1:] == ['--build']:
     payload = [dict(question=q['question'],vector=encode(q['question']).round(6).astype(float).round(6).tolist()) for q in qs]
