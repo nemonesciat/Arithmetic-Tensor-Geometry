@@ -433,7 +433,7 @@
     "statement_tex": "[Effective frames and their least height]\nAn orthogonal frame is effective exactly when it is not a signed permutation. For block size $k$, the minimum height of an effective frame over $R_b$ is\n\\[\n\\begin{array}{c|l}\n k& H_{\\min}\\\\\\hline\n 1&\\infty\\\\\n 2&\\min\\{p:p\\mid b,\\ p\\text{ prime},\\ p\\equiv1\\pmod4\\}\\\\\n 3&\\min\\{p:p\\mid b,\\ p\\text{ odd prime}\\}\\\\\n k\\ge4&\\min\\{p:p\\mid b,\\ p\\text{ prime}\\}.\n\\end{array}\n\\]\nAn empty minimum is infinity. Every finite minimum divides $b$. A rank-one linear part suffices.",
     "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxvi-radix.tex",
     "pdf": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxvi-radix.pdf",
-    "source_sha256_lf": "700d284793d2d34edf08f0bca2a10829c13dd133505227c3df05d0ec94c606d0",
+    "source_sha256_lf": "7774526633f74253a5661e3d55eb13822daba6944eff0028a176ac21d3f0c27a",
     "related_lean": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/MeshRadix.lean",
     "scope": "Lean checks dyadic three-coordinate divisibility. General heights and the dynamical criterion are written proofs.",
     "description": "An exact orthogonal change of coordinates can alter the cycles of some strictly contracting rounded map precisely when it mixes axes. Terminating binary coefficients require at least four axes, ternary three and decimal two.",
@@ -450,12 +450,102 @@
     "statement_tex": "[A local switch for reliable threshold computation]\nFix any mixed frame as above. Any synchronous threshold law with uniformly bounded locality, at most $h\\ge1$ signed unit pins per output, and bounded biases in $\\Z+1/2$ admits a bounded-width realization using copies of this block. On bit codes it refreshes after up to $f$ binary coordinate flips per bundle per tick for any fixed $f\\ge0$. Applying the frame to each block instead makes every bounded integer configuration reach zero in finite time in the absence of faults. Both behaviors have a strict uniform arithmetic margin on coded inputs. The exact linear part squares to zero. All nominal arithmetic on coded inputs uses fixed radix-$b$ precision independent of tape length and time.",
     "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxvi-radix.tex",
     "pdf": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxvi-radix.pdf",
-    "source_sha256_lf": "700d284793d2d34edf08f0bca2a10829c13dd133505227c3df05d0ec94c606d0",
+    "source_sha256_lf": "7774526633f74253a5661e3d55eb13822daba6944eff0028a176ac21d3f0c27a",
     "related_lean": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/MeshRadix.lean",
     "scope": "Lean checks the scalar repair inequality. The network realization and fault analysis are written proofs.",
     "description": "Apply one mixing frame independently to each local block. In one orientation threshold updates repeatedly repair bounded stored-bit faults. In the other, every bounded integer configuration reaches zero without faults.",
     "context": [
       "Use a fixed integer grid and round after every affine update. Frame entries must have terminating expansions in base b. Frame height is the least common denominator of the entries. The number of axes in a local block is independent of the dimension of the grid of sites."
+    ]
+  },
+  {
+    "id": "XXXVI-3",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvi-3/",
+    "paper": "XXXVI",
+    "title": "Radix, orthogonal frames and the loss of arithmetic memory",
+    "heading": "How a spatial cut limits arithmetic exchange",
+    "statement_tex": "[Arithmetic capacity of a spatial cut]\nThe largest switchable alphabet of the specified signed pulse relay is\n$q=1+2s_{b,a}(k,\\tau)$. For $M$ distinguishable cases recovered on one side of a cut, with at most $B$ payload-dependent bits supplied there initially, deterministic exchange in $T$ ticks obeys\n\\[\n \\log_2 M\\le B+\\sum_{t=1}^T\\sum_{e\\ {\\rm entering}} \\log_2 q_{e,t}.\n\\]\nHere the displayed alphabet sizes are worst-case bounds at every history. On the side-$2l$ grid in spatial dimension $d$, send one of $m\\ge2$ symbols from each left-half site to the site $l$ steps to its right along the first axis. With no side information, one homogeneous relay per directed edge and $q>1$,\n\\[\n \\max\\{l,\\lceil l\\log_q m\\rceil\\}\\le T_{\\min}\\le l\\lceil\\log_q m\\rceil.\n\\]\nBoth bounds agree for $m\\le q$ and for powers of $q$. For $q=1$ the task is impossible.",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxvi-radix.tex",
+    "pdf": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxvi-radix.pdf",
+    "source_sha256_lf": "7774526633f74253a5661e3d55eb13822daba6944eff0028a176ac21d3f0c27a",
+    "related_lean": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/Exchange.lean",
+    "scope": "Lean checks counting given an injective transcript. The network reduction is a written proof.",
+    "description": "The number of possible outputs cannot exceed the number of incoming transcripts times the initial side information choices. On a grid, distance and the alphabet of each link jointly bound delivery time.",
+    "context": [
+      "A grid has 2ℓ sites along each of d axes. Each left-half site sends an independent one-of-m message ℓ hops right. Every directed edge carries one of q labels per tick. Local storage and deterministic computation are free. Messages start only at their sources.",
+      "A link sends silence or one signed unit coordinate in k axes. It multiplies by g, adds at most η error per coordinate and rounds to the nearest integer. Require ½ + η < g < 1. All chosen pulses must survive in the original orientation and vanish after one fixed orthogonal change of output frame. Only the frame has the a-digit limit. This extra requirement excludes ordinary unrestricted wires.",
+      "With base b, count columns whose entries all have magnitude below (½ − η)/g in an orthogonal matrix of denominator dividing bᵃ. The maximum count s gives q = 1 + 2s. B bits of side information allow at most 2ᴮ choices. M counts cases the receiver must distinguish."
+    ]
+  },
+  {
+    "id": "XXXVI-4",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvi-4/",
+    "paper": "XXXVI",
+    "title": "Radix, orthogonal frames and the loss of arithmetic memory",
+    "heading": "Five axes, two precisions and a tick saved",
+    "statement_tex": "[Five local axes]\nWith $b=2$, $k=5$, $g=9/16$ and $\\eta=1/32$, the largest switchable alphabet is one at zero fractional frame digits, nine at one digit and eleven at every precision from two digits on. On every side-eight mesh of positive spatial dimension the half-grid task for ten symbols takes exactly five ticks at one digit and four at two.",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxvi-radix.tex",
+    "pdf": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxvi-radix.pdf",
+    "source_sha256_lf": "7774526633f74253a5661e3d55eb13822daba6944eff0028a176ac21d3f0c27a",
+    "related_lean": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/Exchange.lean",
+    "scope": "Lean checks the scaled norm, odd overlap and pulse bounds. Optimality and routing are written proofs.",
+    "description": "On an eight-site line or side-eight grid, five-axis links carry nine labels with one binary fractional place and eleven with two. Delivering one decimal digit per left-half site then takes five ticks or four respectively.",
+    "context": [
+      "A grid has 2ℓ sites along each of d axes. Each left-half site sends an independent one-of-m message ℓ hops right. Every directed edge carries one of q labels per tick. Local storage and deterministic computation are free. Messages start only at their sources.",
+      "A link sends silence or one signed unit coordinate in k axes. It multiplies by g, adds at most η error per coordinate and rounds to the nearest integer. Require ½ + η < g < 1. All chosen pulses must survive in the original orientation and vanish after one fixed orthogonal change of output frame. Only the frame has the a-digit limit. This extra requirement excludes ordinary unrestricted wires.",
+      "Here g = 9/16 and η = 1/32. Four of five axes can be suppressed at one bit. Two overlapping reflections, composed before rounding, suppress all five at two bits. Both signs and silence count."
+    ]
+  },
+  {
+    "id": "XXXVI-5",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvi-5/",
+    "paper": "XXXVI",
+    "title": "Radix, orthogonal frames and the loss of arithmetic memory",
+    "heading": "Exactly when one extra tick suffices on a path",
+    "statement_tex": "[One extra tick on a path]\nOn a path of length $2l$ in sites, use arbitrary deterministic local recoding, with one $q$-symbol transmission per directed edge per tick and no initial side information about other messages. The half-path transfer of $m$-ary source symbols is possible by tick $l+1$ exactly when the recurrence\n\\[\n r_0=1,\\qquad a_i=\\lfloor q/r_{i-1}\\rfloor,\\qquad\n r_i=\\lceil m/a_i\\rceil,\\qquad 1\\le i\\le l\n\\]\nhas all $a_i>0$ and $r_l\\le q$. Here $a_i$ is a digit alphabet, unrelated to the frame precision $a$.",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxvi-radix.tex",
+    "pdf": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxvi-radix.pdf",
+    "source_sha256_lf": "7774526633f74253a5661e3d55eb13822daba6944eff0028a176ac21d3f0c27a",
+    "related_lean": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/Exchange.lean",
+    "scope": "Lean checks digit splitting, a counting inequality and numerical examples. The general converse and protocol are written proofs.",
+    "description": "On a line, a sequence of integer divisions decides whether one tick beyond travel time suffices. Nine labels per edge can carry four decimal messages in five ticks, yet five messages cannot arrive in six ticks even though enough complete transcripts exist.",
+    "context": [
+      "A grid has 2ℓ sites along each of d axes. Each left-half site sends an independent one-of-m message ℓ hops right. Every directed edge carries one of q labels per tick. Local storage and deterministic computation are free. Messages start only at their sources.",
+      "Take d = 1, m ≥ 2 and q ≥ 1. Number the sources from the middle outward. Start with r₀ = 1. At step i divide q by the previous residual count, rounding down to get aᵢ. Zero means failure. Divide m by aᵢ, rounding up to obtain rᵢ. Delivery in ℓ + 1 ticks is possible exactly if the final residual fits in q labels. This accounts for early decoding deadlines even with feedback."
+    ]
+  },
+  {
+    "id": "XXXVI-6",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvi-6/",
+    "paper": "XXXVI",
+    "title": "Radix, orthogonal frames and the loss of arithmetic memory",
+    "heading": "When finite radix frames approximate every orientation",
+    "statement_tex": "[Density for strict pulse tests]\nIn width $k\\ge2$ the group $O_k(R_b)$ is dense in the real orthogonal group in each of the following cases:\n\\begin{enumerate}\n\\item $k=2$ and a prime $1\\bmod4$ divides $b$,\n\\item $k\\ge3$ and $b$ has an odd prime factor,\n\\item $k\\ge5$.\n\\end{enumerate}\nIn all remaining cases it is finite. For any fixed strict cutoff $\\tau$, in the dense cases the best real passing-column count is attained at some finite precision in base $b$. This gives no uniform bound on the required precision as the cutoff varies.",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxvi-radix.tex",
+    "pdf": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxvi-radix.pdf",
+    "source_sha256_lf": "7774526633f74253a5661e3d55eb13822daba6944eff0028a176ac21d3f0c27a",
+    "related_lean": null,
+    "scope": "Written proof. No formal coverage claimed here.",
+    "description": "At five or more axes every integer radix allows arbitrarily close approximation of real orthogonal frames. Three or four axes require an odd prime factor of the radix. Two require a prime factor congruent to one modulo four.",
+    "context": [
+      "The frame entries must terminate in base b ≥ 2, with no fixed length limit. Oₖ denotes the orthogonal group on k coordinates. In the remaining cases only finitely many frames occur. Density preserves any finite set of strict entry bounds at some finite precision. It need not preserve exact equalities."
+    ]
+  },
+  {
+    "id": "XXXVI-7",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvi-7/",
+    "paper": "XXXVI",
+    "title": "Radix, orthogonal frames and the loss of arithmetic memory",
+    "heading": "Which costs disappear when two circuits have the same response?",
+    "statement_tex": "[Boundary behavior and resource loss]\nTake a fixed time horizon unrolled into finite deterministic circuits. Objects are ordered lists of finite ports. Morphisms are typed acyclic circuits with specified rounding sites, routing and local gates, up to renaming internal wires and the usual symmetric monoidal wiring laws. Output functions act on the products of the port alphabets. The assignment to deterministic zero-one transition matrices is symmetric monoidal. It is not faithful if distinct implementations of the same response are retained. Quotienting parallel circuits by equality of their boundary functions gives a symmetric monoidal equivalence with the category of realized matrices on the same interfaces. Implementation cost need not descend to this quotient.",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxvi-radix.tex",
+    "pdf": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxvi-radix.pdf",
+    "source_sha256_lf": "7774526633f74253a5661e3d55eb13822daba6944eff0028a176ac21d3f0c27a",
+    "related_lean": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/Exchange.lean",
+    "scope": "Lean checks the rounding counterexample. The categorical argument is a written proof.",
+    "description": "Two circuits can implement exactly the same function at different communication costs. Their boundary matrices capture composition and parallel execution, but forget how many links carried the data.",
+    "context": [
+      "Unroll a deterministic network for a finite time and include every rounding gate. Each column represents an input and has one 1 at its output row. Sequential composition multiplies matrices and parallel placement takes their tensor product. Identifying circuits with equal functions gives an equivalence with the realized matrices on the same labelled ports. A direct copy and a detour illustrate the lost cost."
     ]
   }
 ]

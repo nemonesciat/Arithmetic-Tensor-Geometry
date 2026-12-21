@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XXXVI · Theorem 4 · Five axes, two precisions and a tick saved · ATG</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvi-4/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "XXXVI \u00b7 Theorem 4 \u00b7 Five axes, two precisions and a tick saved", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvi-4/"}</script>
+<style>body{margin:auto;padding:4vw;max-width:850px;background:#faf9f4;color:#172f43;font:17px/1.55 system-ui}h1,h2{font:normal 2.5rem/1.12 Georgia}h2{font-size:1.55rem;margin-top:2em}a{color:#00665e;text-underline-offset:3px}li{margin:10px 0}input,pre{box-sizing:border-box;padding:1rem;width:100%;background:white;border:1px solid #bccdc9;font-size:1rem}pre{white-space:pre-wrap;overflow-wrap:anywhere}small{letter-spacing:.06em}</style><meta name="description" content="On an eight-site line or side-eight grid, five-axis links carry nine labels with one binary fractional place and eleven with two. Delivering one decimal digit per left-half site then takes five ticks or four respectively."></head>
+<body><nav><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/">ATG</a> / <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/">Applied theorems</a> / <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/applied.json">JSON</a></nav>
+<main><h1>XXXVI · Theorem 4 · Five axes, two precisions and a tick saved</h1><small>XXXVI · Theorem 4</small><p>Radix, orthogonal frames and the loss of arithmetic memory · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxvi-radix.pdf">Proof and assumptions</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxvi-radix.tex">Source</a></p>
+<!-- guide --><section style="max-width:72ch;margin:1.25rem 0 2rem"><h2>What this says</h2><p style="font-size:1.13rem;line-height:1.55">On an eight-site line or side-eight grid, five-axis links carry nine labels with one binary fractional place and eleven with two. Delivering one decimal digit per left-half site then takes five ticks or four respectively.</p><h2>Setting and notation</h2><p>A grid has 2ℓ sites along each of d axes. Each left-half site sends an independent one-of-m message ℓ hops right. Every directed edge carries one of q labels per tick. Local storage and deterministic computation are free. Messages start only at their sources.</p><p>A link sends silence or one signed unit coordinate in k axes. It multiplies by g, adds at most η error per coordinate and rounds to the nearest integer. Require ½ + η &lt; g &lt; 1. All chosen pulses must survive in the original orientation and vanish after one fixed orthogonal change of output frame. Only the frame has the a-digit limit. This extra requirement excludes ordinary unrestricted wires.</p><p>Here g = 9/16 and η = 1/32. Four of five axes can be suppressed at one bit. Two overlapping reflections, composed before rounding, suppress all five at two bits. Both signs and silence count.</p></section><!-- /guide --><h2>Statement in the manuscript’s TeX notation</h2><pre>[Five local axes]
+With $b=2$, $k=5$, $g=9/16$ and $\eta=1/32$, the largest switchable alphabet is one at zero fractional frame digits, nine at one digit and eleven at every precision from two digits on. On every side-eight mesh of positive spatial dimension the half-grid task for ten symbols takes exactly five ticks at one digit and four at two.</pre>
+<p>Definitions and standing assumptions are in the linked manuscript.</p><h2>Proof coverage</h2><p>Lean checks the scaled norm, odd overlap and pulse bounds. Optimality and routing are written proofs.</p><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/Exchange.lean">ATG.Exchange</a><p><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/experiments/04-realizations/exchange.py">Exact experiment</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Arithmetic-links-and-spatial-cuts">Research guide</a> · <a href="https://github.com/nemonesciat/TensorScript/blob/main/examples/realization.thm">TensorScript frame calculation</a></p><section style="background:#edf2ec;padding:1.2rem;border-left:4px solid #00665e">
+<h2 style="margin:0 0 1rem">Watch four messages cross one edge</h2>
+<p>Eight sites form a line. Each of the first four sends one decimal digit four steps right. Enter the four digits in order from the middle outward.</p>
+<label for="digits">Four messages, nearest first</label>
+<input id="digits" maxlength="4" inputmode="numeric" value="7394" autocomplete="off">
+<div aria-live="polite" id="trace"></div>
+<p>Each box shows the label crossing the middle edge in one tick. With nine labels, split the digits by division by 9, 4, 3 and 2 respectively. Send each remainder together with the previous quotient. The last quotient travels alone.</p>
+<p>Try 9999. The fifth tick resolves the last digit. Adding a fifth sender would leave ten possible final quotients for nine labels, so the same one-tick allowance fails even with arbitrary local recoding.</p>
+</section>
+<script>
+(()=>{
+const digits=document.getElementById('digits'), trace=document.getElementById('trace')
+function render(){
+ trace.replaceChildren()
+ if(!/^[0-9]{4}$/.test(digits.value)){trace.textContent='Enter exactly four decimal digits.';return}
+ const x=Array.from(digits.value,Number), a=[9,4,3,2,1]
+ const y=x.map((v,i)=>v%a[i]+a[i]*(i?Math.floor(x[i-1]/a[i-1]):0))
+ y.push(Math.floor(x[3]/2))
+ const decoded=x.map((_,i)=>y[i]%a[i]+a[i]*Math.floor(y[i+1]/a[i+1]))
+ for(const [name,slots] of [['One fractional bit · 9 labels · 5 ticks',y],['Two fractional bits · 11 labels · 4 ticks',x]]){
+ const p=document.createElement('p');p.textContent=name;trace.append(p)
+ slots.forEach((n,i)=>{const b=document.createElement('span');b.style.cssText='display:inline-block;background:#095448;color:white;padding:.45rem .8rem;margin:0 .25rem .25rem 0';b.textContent=n;b.title='Tick '+(i+1);trace.append(b)})}
+ const p=document.createElement('p');p.textContent='Decoded from the five labels → '+decoded.join(' ');trace.append(p)
+}
+digits.oninput=render;render()
+})()
+</script>
+</main><hr>Independent review drafts · Mathematics and selected formalizations by OpenAI Codex · Research direction and curation by Ben Krueger</body></html>

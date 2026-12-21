@@ -2,7 +2,7 @@
 
 [Applied theorem supplement · XXXIII–XXXVI](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/) · [Frame programs](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/How-many-bits-are-in-a-frame)
 
-[XXXVI · Radix, orthogonal frames and the loss of arithmetic memory](notes/visibility/paper-xxxvi-radix.pdf) · [Interactive radix calculation](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvi-1/)
+[XXXVI · Radix, orthogonal frames and the loss of arithmetic memory](notes/visibility/paper-xxxvi-radix.pdf) · [Interactive radix calculation](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvi-1/) · [Try the five-tick exchange](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvi-5/)
 
 [XXXV · The arithmetic dynamics of representation](notes/visibility/paper-xxxv-realizations.pdf) · [Finite dynamics experiments](experiments/04-realizations/)
 

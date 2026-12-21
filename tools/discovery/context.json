@@ -283,7 +283,12 @@
     "XXXV-20": "Moving arbitrary one-bit messages to prescribed destinations on a d-dimensional grid of N sites takes order N^(1/d) nearest-neighbor rounds in the worst case, given a routing schedule prepared independently of the messages.",
     "XXXV-21": "For a threshold gate with at most h signed inputs, storing each bit in 2hf+1 pairs suffices to repair up to f binary coordinate flips per group at each tick, even alongside bounded rounding errors.",
     "XXXVI-1": "An exact orthogonal change of coordinates can alter the cycles of some strictly contracting rounded map precisely when it mixes axes. Terminating binary coefficients require at least four axes, ternary three and decimal two.",
-    "XXXVI-2": "Apply one mixing frame independently to each local block. In one orientation threshold updates repeatedly repair bounded stored-bit faults. In the other, every bounded integer configuration reaches zero without faults."
+    "XXXVI-2": "Apply one mixing frame independently to each local block. In one orientation threshold updates repeatedly repair bounded stored-bit faults. In the other, every bounded integer configuration reaches zero without faults.",
+    "XXXVI-3": "The number of possible outputs cannot exceed the number of incoming transcripts times the initial side information choices. On a grid, distance and the alphabet of each link jointly bound delivery time.",
+    "XXXVI-4": "On an eight-site line or side-eight grid, five-axis links carry nine labels with one binary fractional place and eleven with two. Delivering one decimal digit per left-half site then takes five ticks or four respectively.",
+    "XXXVI-5": "On a line, a sequence of integer divisions decides whether one tick beyond travel time suffices. Nine labels per edge can carry four decimal messages in five ticks, yet five messages cannot arrive in six ticks even though enough complete transcripts exist.",
+    "XXXVI-6": "At five or more axes every integer radix allows arbitrarily close approximation of real orthogonal frames. Three or four axes require an odd prime factor of the radix. Two require a prime factor congruent to one modulo four.",
+    "XXXVI-7": "Two circuits can implement exactly the same function at different communication costs. Their boundary matrices capture composition and parallel execution, but forget how many links carried the data."
   },
   "specific": {
     "xvii-theorem-5": [
@@ -314,6 +319,26 @@
     "xx-theorem-4": [
       "A view of an m-by-n matrix A selects a unit input p and a unit direction f to hide. It reports the component of Ap perpendicular to f. An isotropic collection measures every unit matrix perturbation with equal total squared sensitivity.",
       "For a three-by-three matrix, generate the input directions by repeatedly applying one rotation and the hidden directions by another. Both start from fixed unit vectors. Equal sensitivity means the total observed squared norm is the same for every matrix of unit Frobenius norm. Nine views can achieve this over the reals. The first possible rational rotation schedule has twelve views."
+    ],
+    "XXXVI-3": [
+      "A grid has 2ℓ sites along each of d axes. Each left-half site sends an independent one-of-m message ℓ hops right. Every directed edge carries one of q labels per tick. Local storage and deterministic computation are free. Messages start only at their sources.",
+      "A link sends silence or one signed unit coordinate in k axes. It multiplies by g, adds at most η error per coordinate and rounds to the nearest integer. Require ½ + η < g < 1. All chosen pulses must survive in the original orientation and vanish after one fixed orthogonal change of output frame. Only the frame has the a-digit limit. This extra requirement excludes ordinary unrestricted wires.",
+      "With base b, count columns whose entries all have magnitude below (½ − η)/g in an orthogonal matrix of denominator dividing bᵃ. The maximum count s gives q = 1 + 2s. B bits of side information allow at most 2ᴮ choices. M counts cases the receiver must distinguish."
+    ],
+    "XXXVI-4": [
+      "A grid has 2ℓ sites along each of d axes. Each left-half site sends an independent one-of-m message ℓ hops right. Every directed edge carries one of q labels per tick. Local storage and deterministic computation are free. Messages start only at their sources.",
+      "A link sends silence or one signed unit coordinate in k axes. It multiplies by g, adds at most η error per coordinate and rounds to the nearest integer. Require ½ + η < g < 1. All chosen pulses must survive in the original orientation and vanish after one fixed orthogonal change of output frame. Only the frame has the a-digit limit. This extra requirement excludes ordinary unrestricted wires.",
+      "Here g = 9/16 and η = 1/32. Four of five axes can be suppressed at one bit. Two overlapping reflections, composed before rounding, suppress all five at two bits. Both signs and silence count."
+    ],
+    "XXXVI-5": [
+      "A grid has 2ℓ sites along each of d axes. Each left-half site sends an independent one-of-m message ℓ hops right. Every directed edge carries one of q labels per tick. Local storage and deterministic computation are free. Messages start only at their sources.",
+      "Take d = 1, m ≥ 2 and q ≥ 1. Number the sources from the middle outward. Start with r₀ = 1. At step i divide q by the previous residual count, rounding down to get aᵢ. Zero means failure. Divide m by aᵢ, rounding up to obtain rᵢ. Delivery in ℓ + 1 ticks is possible exactly if the final residual fits in q labels. This accounts for early decoding deadlines even with feedback."
+    ],
+    "XXXVI-6": [
+      "The frame entries must terminate in base b ≥ 2, with no fixed length limit. Oₖ denotes the orthogonal group on k coordinates. In the remaining cases only finitely many frames occur. Density preserves any finite set of strict entry bounds at some finite precision. It need not preserve exact equalities."
+    ],
+    "XXXVI-7": [
+      "Unroll a deterministic network for a finite time and include every rounding gate. Each column represents an input and has one 1 at its output row. Sequential composition multiplies matrices and parallel placement takes their tensor product. Identifying circuits with equal functions gives an equivalence with the realized matrices on the same labelled ports. A direct copy and a detour illustrate the lost cost."
     ]
   }
 }

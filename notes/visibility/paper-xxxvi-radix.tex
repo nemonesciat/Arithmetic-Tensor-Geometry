@@ -8,11 +8,12 @@
 \setlength\parskip{5pt}
 \emergencystretch=2em
 \begin{document}
-{\small PAPER XXXVI / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+{\small PAPER XXXVI / REVIEW DRAFT 2 \hfill ARITHMETIC TENSOR GEOMETRY}
 \section*{Radix, orthogonal frames and the loss of arithmetic memory}
 \textbf{OpenAI Codex} developed the argument, experiments, exposition and selected Lean lemmas. \href{https://orcid.org/0009-0006-4942-2716}{\textbf{Ben Krueger}} directed the inquiry, proposed the number-theoretic connection and curated the research. Priority and independent review pending.
 \begin{abstract}
 For fixed radix $b$, we determine the least local orthogonal block size and the least common frame denominator permitting a change in the periodic graph of a rounded affine contraction with square-zero linear part. The threshold is exactly the first occurrence of an orthogonal matrix over $\Z[1/b]$ outside the signed permutations. A single mixed column suffices. Repeating the block locally switches between robust threshold dynamics and global erasure, even on a line. The arithmetic classification uses classical sums of squares. The proposed contribution is the exact dynamical interpretation under fixed rounding, origin and coefficient ring.
+In a separate relay model we ask how many signed pulses can be transmitted in one frame and suppressed in another. At width five, allowing a second binary fractional place increases the alphabet from nine to eleven and reduces the time to exchange ten-valued messages on a side-eight mesh from five ticks to four. We characterize when one extra tick suffices on a path and exhibit a failure of aggregate counting to predict feasibility.
 \end{abstract}
 
 \section{The experiment}
@@ -83,16 +84,133 @@ Their sum is below $1/2-1/(4H)$. The preceding descent applies simultaneously on
 
 For a concrete universal law, use one-hot symbols with an optional machine head on a line. Detect each matching triple of neighboring symbols with a sum threshold of $5/2$. Feed those detectors to an OR per output symbol with threshold $1/2$. Updating both banks simultaneously yields the machine's next symbol configuration after two ticks on legal encodings. A fixed universal machine has a fixed alphabet. One may add an independent identity bit to witness two fixed choices on stationary blank configurations. The spare tape is unbounded. The switch changes the intrinsic periodic graph already on finite rings with two stationary codes. For the finite-ring witness choose a blank symbol fixed on a uniform blank neighborhood, initialize its detectors consistently and retain the identity bit. All periodic states must avoid ties if invoking the precise criterion of Theorem 1. Here this also follows since a bounded periodic state has magnitude at most one by the row estimates, and every read on integer states is integral while $r\theta_i$ is a nonintegral half-integer. The gain bound keeps the other coordinates away from thresholds.
 
+\section{What part of a link is arithmetic?}
+
+A bit can travel along an ordinary wire without any mixing. To give the arithmetic an operational role, impose an extra requirement. A link must transmit a signal in its usual orientation and suppress it completely in a second orientation, using the same gain and grid. The second frame is selected once for the whole alphabet. Neither the frame choice nor the timing carries payload. This is a model of an instrument with a calibration control. The following results do not bound unrestricted digital wires.
+
+In this section the exact relay is $(x,y)\mapsto(0,gx)$ on two $k$-coordinate banks. It is square-zero and a Euclidean contraction. Here we relax the earlier row-sum restriction of $1/2$, since a homogeneous relay must cross a threshold. Conjugation by $\operatorname{diag}(I,U)$ replaces $gx$ by $gUx$. Use silence $0$ and signed single-coordinate pulses $\pm e_j$. Allow maximum pre-rounding error $\eta\ge0$ and require strict margins at both settings. Fix $1/2+\eta<g<1$, with $g\in R_b$. Only the entries of $U$ are limited to $a$ fractional radix-$b$ places. Put
+\[
+ \tau=(1/2-\eta)/g,\qquad
+ s_{b,a}(k,\tau)=\max_{U\in O(k),\, b^aU\ {\rm integral}}
+      \#\{j:\|Ue_j\|_\infty<\tau\}.
+\]
+A directed edge carries one use per tick. Stored pulse labels are discrete, local encoding and decoding are free and control is reliable. Link errors may occur at every tick. They are distinct from the stored-bit damage of Theorem 2.
+
+\begin{theorem}[Arithmetic capacity of a spatial cut]
+The largest switchable alphabet of the specified signed pulse relay is
+$q=1+2s_{b,a}(k,\tau)$. For $M$ distinguishable cases recovered on one side of a cut, with at most $B$ payload-dependent bits supplied there initially, deterministic exchange in $T$ ticks obeys
+\[
+ \log_2 M\le B+\sum_{t=1}^T\sum_{e\ {\rm entering}} \log_2 q_{e,t}.
+\]
+Here the displayed alphabet sizes are worst-case bounds at every history. On the side-$2l$ grid in spatial dimension $d$, send one of $m\ge2$ symbols from each left-half site to the site $l$ steps to its right along the first axis. With no side information, one homogeneous relay per directed edge and $q>1$,
+\[
+ \max\{l,\lceil l\log_q m\rceil\}\le T_{\min}\le l\lceil\log_q m\rceil.
+\]
+Both bounds agree for $m\le q$ and for powers of $q$. For $q=1$ the task is impossible.
+\end{theorem}
+\begin{proof}
+The active frame transmits every pulse. The suppressed frame returns zero under the specified error budget exactly for columns satisfying the strict test. Each such column gives both signs. This proves the alphabet formula. For the upper bound on distinctions take the zero-error execution, meaning zero perturbation. Given fixed initial receiving data, equal incoming histories force equal receiving behavior, including any feedback. Count the possible incoming strings and advice. The mesh cut has $(2l)^{d-1}$ entering links and $M=m^{l(2l)^{d-1}}$. No message can arrive faster than graph distance $l$. For achievability, move one base-$q$ digit of every source in parallel for $l$ ticks by unit shifts, saving each delivered digit, then repeat.
+\end{proof}
+
+Thus $l=N^{1/d}/2$ for $N$ sites. Spatial dimension determines how distance and section size scale with volume. Locality sets the speed of one hop. Arithmetic limits the alphabet for the imposed two-setting task. Neither dimension alone determines the time. The counting argument is classical and admits interactive feedback. Compare deterministic network models \cite{adt}, communication lower bounds for cellular automata \cite{gmrt}, and the mesh analysis of Paper XXXV. The rank of a tensor contraction is a different operational quantity \cite{cui}.
+
+\section{A one-digit change at fixed width}
+
+\begin{theorem}[Five local axes]
+With $b=2$, $k=5$, $g=9/16$ and $\eta=1/32$, the largest switchable alphabet is one at zero fractional frame digits, nine at one digit and eleven at every precision from two digits on. On every side-eight mesh of positive spatial dimension the half-grid task for ten symbols takes exactly five ticks at one digit and four at two.
+\end{theorem}
+\begin{proof}
+The cutoff is $5/6$. At height one all columns are signed axes. At one fractional digit the columns of $2U$ have squared length four, so each has one entry of magnitude two or four entries of magnitude one. The latter columns pass the suppression test. If all five passed, two columns with different missing positions would overlap in exactly three signs and could not be orthogonal. A common missing position would give a zero row. Four passing columns are attained by $I-\mathbf1\mathbf1^T/2$ on four axes with the fifth fixed. This is the elementary weight-four obstruction from the setting of weighing matrices \cite{weigh}.
+
+Apply that reflection first on axes 1 through 4 and then on 2 through 5, without rounding in between. The product is
+\[
+ U=\frac14\begin{pmatrix}
+ 2&-2&-2&-2&0\\
+ 1&3&-1&-1&-2\\
+ 1&-1&3&-1&-2\\
+ 1&-1&-1&3&-2\\
+ 3&1&1&1&2
+ \end{pmatrix}.
+\]
+Every column passes since its largest absolute entry is at most $3/4$. In particular $27/64+2/64<1/2$ and $36/64-2/64>1/2$. The cut rules out four ticks with nine symbols. Eleven permit four by shifting. Five ticks suffice with nine by the next construction on each line.
+\end{proof}
+
+\section{Why aggregate capacity can be insufficient}
+
+\begin{theorem}[One extra tick on a path]
+On a path of length $2l$ in sites, use arbitrary deterministic local recoding, with one $q$-symbol transmission per directed edge per tick and no initial side information about other messages. The half-path transfer of $m$-ary source symbols is possible by tick $l+1$ exactly when the recurrence
+\[
+ r_0=1,\qquad a_i=\lfloor q/r_{i-1}\rfloor,\qquad
+ r_i=\lceil m/a_i\rceil,\qquad 1\le i\le l
+\]
+has all $a_i>0$ and $r_l\le q$. Here $a_i$ is a digit alphabet, unrelated to the frame precision $a$.
+\end{theorem}
+\begin{proof}
+Number sources from the cut outward, so source $i$ is at site $l+1-i$ and its target at $2l+1-i$. Write $y_t$ for the forward symbol crossing the middle at tick $t$. By locality $y_t$ depends only on the first $\min(t,l)$ source symbols, even with feedback. By tick $l+1$ the target of source $i$ can use only $y_1,\ldots,y_{i+1}$, since it is $l-i$ edges beyond the cut. All right-side initial data are fixed. Thus this prefix must determine message $i$.
+
+Inductively fix a prefix through tick $i-1$ leaving at least $r_{i-1}$ possibilities for the preceding message (a single dummy possibility initially). For each such possibility, retain one consistent source history. All $m$ choices of the next message remain available. The sets of possible next crossing symbols for different preceding messages must be disjoint, by their decoding deadline. Some retained history therefore has at most $a_i$ symbols available, and one such symbol leaves at least $r_i$ choices of message $i$. The final crossing symbol must resolve every remaining possibility. This proves necessity without assuming a digit protocol.
+
+Conversely split $x_i\in\{0,\ldots,m-1\}$ into its remainder modulo $a_i$ and quotient. Start the remainder at tick one and the quotient at tick two. Both advance one edge per tick, stopping at their own destination. On any edge the only possible overlap is the remainder of source $i$ with the quotient of source $i-1$. Their joint alphabet has size at most $a_i r_{i-1}\le q$. Encode the pair by a mixed-radix index and separate it at the next node. Single parts fit as well, including the final quotient by hypothesis. Positions and ticks identify the parts without transmitted headers. This finishes by tick $l+1$.
+\end{proof}
+
+For $m=10,q=9,l=4$ the remainder alphabets are $9,4,3,2$ and the quotient alphabets are $2,3,4,5$. The five crossing slots use at most $9,8,9,8,5$ labels. At $l=5$ the next remainder alphabet is one and the quotient needs ten labels. Six ticks fail although $10^5<9^6$. The obstruction is causal. The cut has enough words in aggregate, but some distinctions must be recoverable earlier. This is related to streaming source coding with delay \cite{chang}. Our proof concerns deterministic zero-error finite words with separate source and destination sites. The impossibility for five messages is asserted on a path, without lateral links.
+
+\section{When extra fractional digits cease to matter}
+
+\begin{theorem}[Density for strict pulse tests]
+In width $k\ge2$ the group $O_k(R_b)$ is dense in the real orthogonal group in each of the following cases:
+\begin{enumerate}
+\item $k=2$ and a prime $1\bmod4$ divides $b$,
+\item $k\ge3$ and $b$ has an odd prime factor,
+\item $k\ge5$.
+\end{enumerate}
+In all remaining cases it is finite. For any fixed strict cutoff $\tau$, in the dense cases the best real passing-column count is attained at some finite precision in base $b$. This gives no uniform bound on the required precision as the cutoff varies.
+\end{theorem}
+\begin{proof}
+Any infinite subgroup of $O(k)$ containing the signed permutations is dense. Indeed compactness supplies nonidentity elements $V_j\to I$ by taking differences in the group. Pass to a subsequence of $(V_j-I)/t_j$ converging to $X$ of norm one, where $t_j=\|V_j-I\|$. Orthogonality gives $X^T=-X$. Taking powers $\lfloor s/t_j\rfloor$ yields $\exp(sX)$ in the closure for $s\ge0$ by the matrix exponential limit, and inversion supplies negative $s$. The available generators are closed under real linear combinations by the exponential product formula, and under conjugation by signed permutations. Average diagonal-sign conjugates of $X$ weighted by the product of signs at a nonzero entry $i,j$. Only that skew coordinate pair survives. Permutation conjugation now gives every plane rotation. These generate $SO(k)$ by elimination, and a reflection supplies the other component.
+
+For infinitude, a finite-order rational matrix has integral trace since its eigenvalues are roots of unity. The product of reflections with unit normals $v,w$ has trace $k-4+4(v^Tw)^2$. Use the integer reflection normals of Theorem 1 and a coordinate axis. For squared length $p$ or $2p$ with $p$ odd take a coordinate not divisible by $p$. The trace is nonintegral. In the binary-power case at width five or above use two four-axis all-ones normals sharing three axes. The last trace term is $9/4$. In the remaining cases Theorem 1 leaves only signed permutations, except at dyadic width four. There a primitive unit column of denominator $2^j$ with $j\ge2$ would have four odd numerators by reduction modulo four, impossible modulo eight. Only finitely many columns remain.
+
+Finally any finite collection of strict passing inequalities persists in a neighborhood of a realizing frame. Density gives a terminating frame there. The maximum count is integer valued on a nonempty set and has only finitely many possible values.
+\end{proof}
+
+The all-column question is the flat orthogonal matrix problem \cite{flat} with a strict tolerance. Unit length gives $\max_i |U_{ij}|\ge1/\sqrt{k}$. Simultaneous equality requires a scaled Hadamard matrix. Density cannot turn an equality constraint into an open condition. Our group argument is elementary and related to established universality tests for compact gate groups \cite{sawicki}. We claim no priority for density in isolation.
+
+\section{Which equivalence is justified?}
+
+\begin{theorem}[Boundary behavior and resource loss]
+Take a fixed time horizon unrolled into finite deterministic circuits. Objects are ordered lists of finite ports. Morphisms are typed acyclic circuits with specified rounding sites, routing and local gates, up to renaming internal wires and the usual symmetric monoidal wiring laws. Output functions act on the products of the port alphabets. The assignment to deterministic zero-one transition matrices is symmetric monoidal. It is not faithful if distinct implementations of the same response are retained. Quotienting parallel circuits by equality of their boundary functions gives a symmetric monoidal equivalence with the category of realized matrices on the same interfaces. Implementation cost need not descend to this quotient.
+\end{theorem}
+\begin{proof}
+Assign $M_f(y,x)=1$ when $f(x)=y$, zero otherwise. Each column has exactly one one. Joining interfaces contracts the common index, so $M_{g\circ f}=M_g M_f$. Parallel placement is the Kronecker product in product order. Identities and permutations agree. The resulting matrix determines the function. Boundary equality is thus a congruence, and after quotienting the functor is full onto the realized matrices, faithful and identity on labelled interfaces. If all deterministic gates are allowed and ports are identified with their finite products, this recovers finite sets and functions up to isomorphism.
+
+An ideal identity wire and a two-hop detour through exact bit copies have the same boundary matrix but different link use. For a clocked comparison pad the direct implementation by local storage to the same deadline. Further detours make this cost arbitrarily different over varying horizons. A minimum cost can be defined by optimizing over implementations once a resource model is fixed. It is not the cost of each representative.
+\end{proof}
+
+There are two earlier pitfalls. First, exact orthogonal coordinate changes form a groupoid, whereas deterministic communication includes irreversible erasure. Those categories cannot be equivalent, since equivalences reflect isomorphisms. Second, rounding a composite at the end is not a functor on exact updates. On input one, two multiplications by $5/8$ with rounding after each give one, while rounding the product $25/64$ gives zero. This is why the rounding sites belong to the morphism. A spatial adjacency tensor supplies connectivity. The local transition tensor supplies a law. Their contraction describes a computation only after the schedule, initial data and readout are fixed. Compare compositional network semantics \cite{bf,rs,fritz}. The equivalence above is a standard image construction, not a claim that arithmetic and spatial geometry are interchangeable.
+
+\textbf{Verification.} The exact script \texttt{exchange.py} counts 42,240 five-axis one-digit frames including column signs, checks the active and suppressed pulse inequalities at error-box corners for the exhibited frames, and runs all 10,000 four-message inputs through the scheduled path. Lean \texttt{ATG.Exchange} checks conditional cut counting, the five-axis norm, odd overlap, scaled interval arithmetic, digit splitting and the numerical recurrence. TensorScript checks two rows of the frame product. The full coding converse, density argument and categorical assertions are written proofs.
+
 \section{Precedents, scope and replication}
 Fermat and Legendre supply the arithmetic input \cite{fan}. Rational coincidence isometries of lattices have a substantial literature \cite{baake}. Li, Ross and Selinger give generators and relations for dyadic orthogonal groups \cite{li}. The parity obstruction and availability of the four-coordinate dyadic matrix are classical. Baier and coauthors study rounded reachability \cite{baier}. Reliable one-dimensional computation predates this work \cite{gacs}. We propose the exact equivalence of mixing and a robust rounded dynamical switch under the specified restrictions, together with its threshold-law extension. We have not established priority for this combination.
 
-The companion \texttt{radix.py} checks exact rational witnesses and row inequalities for bases 2 through 100 at widths two, three and four where the formula predicts existence. It does not search all frames or prove nonexistence. Lean \texttt{ATG.MeshRadix} checks dyadic three-entry descent and the scalar repair inequality. TensorScript checks the four-axis numerator and balanced read. The remaining statements have written proofs. The natural next problem is to optimize the margin when the bias and gain must fit the same digit budget as the frame.
+The companion \texttt{radix.py} checks exact rational witnesses and row inequalities for bases 2 through 100 at widths two, three and four where the formula predicts existence. It does not search all frames or prove nonexistence. Lean \texttt{ATG.MeshRadix} checks dyadic three-entry descent and the scalar repair inequality. TensorScript checks the four-axis numerator and balanced read. The remaining statements have written proofs. We propose the paired precision and latency example and the exact path criterion for further review. We have not established their novelty. One open problem is to extend the path converse to meshes where adjacent rows can pool symbols. Another problem is to optimize the margin when the bias and gain must fit the same digit budget as the frame.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \bibitem{fan} S. Fan. \href{https://math.dartmouth.edu/~stevefan/papers/On%20Geometric%20Proofs%20of%20Theorems%20on%20Sums%20of%20Squares.pdf}{On geometric proofs of theorems on sums of squares}.
 \bibitem{baake} M. Baake. \href{https://arxiv.org/abs/math/0605222}{Solution of the coincidence problem in dimensions $d\le4$}.
 \bibitem{li} S. M. Li, N. J. Ross and P. Selinger. \href{https://arxiv.org/abs/2106.01175}{Generators and relations for the group $O_n(\mathbb Z[1/2])$}.
 \bibitem{baier} C. Baier et al. \href{https://arxiv.org/abs/2009.13353}{Reachability in dynamical systems with rounding}.
 \bibitem{gacs} P. G\'acs. \href{https://www.cs.bu.edu/faculty/gacs/papers/GacsReliableCA86.pdf}{Reliable computation with cellular automata}. JCSS 32 (1986), 15--78.
+\bibitem{adt} A. S. Avestimehr, S. N. Diggavi and D. N. C. Tse. \href{https://arxiv.org/abs/0906.5394}{Wireless network information flow: a deterministic approach}.
+\bibitem{gmrt} E. Goles, P.-E. Meunier, I. Rapaport and G. Theyssier. \href{https://arxiv.org/abs/0912.1777}{Communication complexity and intrinsic universality in cellular automata}.
+\bibitem{cui} S. X. Cui, M. Freedman, O. Sattath, R. Stong and G. Minton. \href{https://arxiv.org/abs/1508.04644}{Quantum max-flow/min-cut}.
+\bibitem{weigh} M. Harada and A. Munemasa. \href{https://arxiv.org/abs/1011.5382}{On the classification of weighing matrices and self-orthogonal codes}.
+\bibitem{chang} C. Chang. \href{https://www2.eecs.berkeley.edu/Pubs/TechRpts/2007/EECS-2007-164.html}{Streaming source coding with delay}.
+\bibitem{flat} P. Jaming and M. Matolcsi. \href{https://arxiv.org/abs/1505.03668}{On the existence of flat orthogonal matrices}.
+\bibitem{sawicki} A. Sawicki and K. Karnas. \href{https://arxiv.org/abs/1609.05780}{Universality of single qudit gates}.
+\bibitem{bf} J. C. Baez and B. Fong. \href{https://arxiv.org/abs/1504.05625}{A compositional framework for passive linear networks}.
+\bibitem{rs} D. Rupel and D. I. Spivak. \href{https://arxiv.org/abs/1307.6894}{The operad of temporal wiring diagrams}.
+\bibitem{fritz} T. Fritz. \href{https://arxiv.org/abs/0902.2554}{A presentation of the category of stochastic matrices}.
 \end{thebibliography}
 \end{document}

@@ -1,8 +1,14 @@
 # Volume III research in book order
 
+## Distinctions with deadlines
+
+[Try the five-tick exchange](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvi-5/) · [Exact tests](../../experiments/04-realizations/exchange.py) · [Selected Lean lemmas](../../lean/ATG/Exchange.lean)
+
+Teach the half-grid cut first. Then put four decimal digits through nine labels in five ticks. A fifth digit defeats six ticks despite spare aggregate capacity. XXXVI, Theorems 3–7, separate travel distance, usable frame columns and causal decoding. Treat the boundary tensor as a record of behavior. Retain rounding sites and link counts when comparing implementations. Next test whether transverse pooling in higher dimensions changes the one-extra-tick criterion.
+
 ## Spatial dimension and arithmetic width
 
-[XXXV revision 6](paper-xxxv-realizations.pdf) · [XXXVI draft 1](paper-xxxvi-radix.pdf) · [Mesh and radix checks](../../experiments/04-realizations/) · [Proof scope](../../lean/ATG/MeshRadix.lean)
+[XXXV revision 6](paper-xxxv-realizations.pdf) · [XXXVI draft 2](paper-xxxvi-radix.pdf) · [Mesh and radix checks](../../experiments/04-realizations/) · [Proof scope](../../lean/ATG/MeshRadix.lean)
 
 A line can support universal computation under bounded local damage. On a d-dimensional mesh, prescribed permutations have worst-case latency of order N^(1/d) when an offline schedule is available. Requiring time O(N^α) therefore selects a least dimension of ceil(1/α) for 0 < α ≤ 1. This application of product routing and bisection arguments does not explain physical space.
 

@@ -1,5 +1,7 @@
 # Lean proofs for Arithmetic Tensor Geometry
 
+[ATG.Exchange](ATG/Exchange.lean) · Run `lake build ATG.Exchange` for conditional cut counting, five-axis norm and margin checks, the rounding counterexample and digit lemmas. The general deadline criterion, density and boundary semantics in XXXVI are written proofs.
+
 [ATG.MeshRadix](ATG/MeshRadix.lean) · Run `lake build ATG.MeshRadix` for the signed repair bound, cut counting from injective transcripts and three-coordinate dyadic divisibility. General routing and the dynamical frame criterion are written proofs.
 
 [ATG.WireFrame](ATG/WireFrame.lean) · Paper XXXV revision 5. Run `lake build ATG.WireFrame`. The module checks the scaled eight-coordinate reflection, NAND, signed threshold stability and two conditional counting inequalities. The compiler, region bound and complexity classification remain written proofs.

@@ -1,0 +1,27 @@
+<section style="background:#edf2ec;padding:1.2rem;border-left:4px solid #00665e">
+<h2 style="margin:0 0 1rem">Watch four messages cross one edge</h2>
+<p>Eight sites form a line. Each of the first four sends one decimal digit four steps right. Enter the four digits in order from the middle outward.</p>
+<label for="digits">Four messages, nearest first</label>
+<input id="digits" maxlength="4" inputmode="numeric" value="7394" autocomplete="off">
+<div aria-live="polite" id="trace"></div>
+<p>Each box shows the label crossing the middle edge in one tick. With nine labels, split the digits by division by 9, 4, 3 and 2 respectively. Send each remainder together with the previous quotient. The last quotient travels alone.</p>
+<p>Try 9999. The fifth tick resolves the last digit. Adding a fifth sender would leave ten possible final quotients for nine labels, so the same one-tick allowance fails even with arbitrary local recoding.</p>
+</section>
+<script>
+(()=>{
+const digits=document.getElementById('digits'), trace=document.getElementById('trace')
+function render(){
+ trace.replaceChildren()
+ if(!/^[0-9]{4}$/.test(digits.value)){trace.textContent='Enter exactly four decimal digits.';return}
+ const x=Array.from(digits.value,Number), a=[9,4,3,2,1]
+ const y=x.map((v,i)=>v%a[i]+a[i]*(i?Math.floor(x[i-1]/a[i-1]):0))
+ y.push(Math.floor(x[3]/2))
+ const decoded=x.map((_,i)=>y[i]%a[i]+a[i]*Math.floor(y[i+1]/a[i+1]))
+ for(const [name,slots] of [['One fractional bit · 9 labels · 5 ticks',y],['Two fractional bits · 11 labels · 4 ticks',x]]){
+ const p=document.createElement('p');p.textContent=name;trace.append(p)
+ slots.forEach((n,i)=>{const b=document.createElement('span');b.style.cssText='display:inline-block;background:#095448;color:white;padding:.45rem .8rem;margin:0 .25rem .25rem 0';b.textContent=n;b.title='Tick '+(i+1);trace.append(b)})}
+ const p=document.createElement('p');p.textContent='Decoded from the five labels → '+decoded.join(' ');trace.append(p)
+}
+digits.oninput=render;render()
+})()
+</script>
