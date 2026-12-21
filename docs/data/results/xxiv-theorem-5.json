@@ -29,5 +29,9 @@
     "Commuting diagrams",
     "distributed memory",
     "graph colouring"
+  ],
+  "description": "A cyclic observation system with two nested sensors can encode a graph problem. The asymptotic cost of a common record is controlled by the graph’s linear Shannon capacity.",
+  "context": [
+    "Each reader has a private view of the state. A common label helps the readers answer questions. Maintaining it also requires updating the label consistently after a transformation. Cost counts labels unless expressed in field symbols."
   ]
 }

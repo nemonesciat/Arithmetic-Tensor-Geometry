@@ -1,0 +1,21 @@
+<h2>Try a radix</h2>
+<p>How many local coordinates must a frame mix to change which states recur? Choose an integer base from 2 through 100. Height is the smallest common denominator of an effective frame at that width.</p>
+<label for="radix">Radix</label><input id="radix" type="number" value="10" step="1" min="2" max="100">
+<output id="result" aria-live="polite"></output>
+<p>This measures frame coefficients alone. Bias and gain can require more digits. Spatial dimensions are counted separately.</p>
+<script>
+function heights(b){
+  const primes=[]
+  for(let i=2;i<=b;i++)if(b%i===0&&primes.every(p=>i%p!==0))primes.push(i)
+  return [primes.find(p=>p%4===1),primes.find(p=>p!==2),primes[0]]
+}
+const field=document.querySelector('#radix'),result=document.querySelector('#result')
+function showHeights(){
+  const b=field.valueAsNumber
+  if(!Number.isInteger(b)||b<2||b>100){result.textContent='Choose an integer from 2 through 100.';return}
+  const h=heights(b)
+  result.textContent='Minimum width '+(2+h.findIndex(Boolean))+' · '+h.map((v,i)=>(i+2)+' axes, '+(v?'height '+v:'impossible')).join(' · ')
+}
+field.oninput=showHeights
+showHeights()
+</script>

@@ -29,5 +29,9 @@
     "Changing tensors",
     "lattice growth",
     "recurrent dynamics"
+  ],
+  "description": "Weak positive feedback turns angle doubling into an attracting solenoid. Each physical angle has a Cantor set of possible stored histories above it.",
+  "context": [
+    "The state and its bilinear update rule evolve together. Evaluating the current rule with one input fixed at the current state gives a linear operator. Apply that operator to the state and to the output of the rule itself."
   ]
 }

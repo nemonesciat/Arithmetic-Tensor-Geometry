@@ -38,5 +38,9 @@
     "Changing tensors",
     "lattice growth",
     "recurrent dynamics"
+  ],
+  "description": "A shared update can keep rank three for any prescribed initial duration before dropping permanently to two. The starting state controls when rank is lost.",
+  "context": [
+    "The state and its bilinear update rule evolve together. Evaluating the current rule with one input fixed at the current state gives a linear operator. Apply that operator to the state and to the output of the rule itself."
   ]
 }

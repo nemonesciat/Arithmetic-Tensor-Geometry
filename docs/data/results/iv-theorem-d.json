@@ -29,5 +29,9 @@
     "Spin systems",
     "partition functions",
     "coarse graining"
+  ],
+  "description": "For a particular positive ordered interaction on a binary tree, a set of observed vertices preserves the full rate exactly when its size divided by the leaf count tends to zero.",
+  "context": [
+    "A spin is a label at a vertex. Multiply local integer weights over a full tree and sum over spin assignments to obtain a partition count. At height n divide the exponent of p in that count by the number of leaves. When an observation splits the sum, compare the least divisibility across its answers."
   ]
 }

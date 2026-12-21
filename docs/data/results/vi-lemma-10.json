@@ -33,5 +33,9 @@
     "Biquadratic forms",
     "adaptive queries",
     "2-adic valuation"
+  ],
+  "description": "In the independent-parameter construction, learning r prime-adic parameters through cap H needs at least (p−1)r(H−1) queries because alternative digits must be excluded.",
+  "context": [
+    "Each probe evaluates a form quadratic in each of two pairs of variables. It reports the exponent of 2 in the answer, truncated at H, with zero reported as H. The profile is the list of all allowed answers. Fixed tests are chosen together, while adaptive tests may use previous answers."
   ]
 }

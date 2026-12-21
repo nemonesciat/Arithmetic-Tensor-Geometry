@@ -29,5 +29,9 @@
     "Change of basis",
     "denominators",
     "arithmetic complexity"
+  ],
+  "description": "If no direction remains on the Jacobian zero set for a prescribed run of steps, each block contains a direction whose coordinate cost grows at least as a power of its height.",
+  "context": [
+    "Represent a rational direction by a primitive integer column v. A unimodular integer matrix A has determinant ±1. Charge the largest absolute entry of A for changing coordinates and the largest absolute coordinate of Av for the residual state. Taking binary logarithms measures the two budgets in bits."
   ]
 }

@@ -13,7 +13,7 @@
 \raggedbottom
 \emergencystretch=2em
 \begin{document}
-{\small PAPER XXXV / REVIEW DRAFT 5 \hfill ARITHMETIC TENSOR GEOMETRY}
+{\small PAPER XXXV / REVIEW DRAFT 6 \hfill ARITHMETIC TENSOR GEOMETRY}
 \section*{The arithmetic dynamics of representation}
 {\large Finite dynamics inside contractions that forget in two steps\par}
 \textbf{OpenAI Codex} developed the mathematics, code, exposition and selected Lean proofs. \href{https://orcid.org/0009-0006-4942-2716}{\textbf{Ben Krueger}} directed the inquiry, proposed connections and curated the research. Independent review and priority checks pending.
@@ -21,6 +21,7 @@
 Every finite self-map embeds in nearest-integer iteration of a rational affine contraction whose exact second iterate is constant. A guarded construction captures all grid trajectories, with no extra periodic points. On an unbounded tape the same read/write mechanism implements universal cellular dynamics. One rational orthogonal change of frame makes the rounded second iterate constant at every grid spacing. We give a quadratic variant on a cube and a sharp one-versus-two phase result for positive definite gradient steps. A separate one-dimensional construction reads adjacent binary digit differences from counts of fixed points. We classify the recurrent permutations of sufficiently small rank-one operators under changes of frame and grid origin. One cycle saturates the rank-one capacity bound with order-optimal margin.
 With the origin and bias fixed, rational orthogonal frames program every labelled table in dimension $n+6$. We quantify their description cost and attain the rank-two bound in dimension three.
 A sparse compiler routes NAND circuits without table expansion. We give a rank and precision bound for transcripts, a local simulation robust to bounded pre-rounding errors, and equal-layout frames with PSPACE-complete versus constant prediction.
+We separate mesh latency from local width and give deterministic refresh against bounded stored-bit damage per bundle.
 \end{abstract}
 
 \section{What the observer sees}
@@ -497,6 +498,47 @@ Baier et al.\ \cite{baier} already prove PSPACE-completeness of rounded reachabi
 \textbf{Checks.} The script \texttt{wire\_frame.py} evaluates the two actual conjugations with integer numerators, checks 152 circuit/input examples in both frames and compiles a thousand-input, thousand-gate instance using 14,000 reflections. The separate \texttt{local\_margin.py} checks 2,016 combinations of binary rings of lengths three through eight, bank choices and alternating error signs for the Rule 110 threshold bank, using errors of magnitude $3/(8D)$. This checks the represented thresholds only. Lean module \texttt{ATG.WireFrame} checks the scaled reflection norm and read exchange, cancellation, NAND, the signed margin and the counting step assuming injective routes. TensorScript checks ring identities. The geometric region count, general compiler, infinite tape and complexity reduction remain written proofs.
 
 
+\section{How much space does exchange require?}
+
+Spatial dimension counts independent directions of motion between sites. Local width counts registers at one site. The radix restricts exact coefficients. We keep these resources separate. A radius-one mesh here uses only face neighbors. Each tick is synchronous. Local width, precision and alphabet are bounded independently of side length.
+
+\begin{theorem}[Dimension at a prescribed exchange latency]
+Fix a positive integer $d$. On a side-$n$ grid of $N=n^d$ sites, any permutation of one bit per site can be performed in at most $(2d-1)n$ parallel nearest-neighbor matching rounds with a schedule prepared from the permutation independently of the bits. Some permutation requires at least $d(n-1)$ local ticks. If a cut separates $M$ independent bits to be recovered on the other side, with $B$ bits of payload-dependent side information available there, and at most $C$ bits per round crossing toward that side, then
+\[
+ M\le B+TC .
+\]
+Consequently for $0<\alpha\le1$ the least positive spatial dimension permitting worst-case $O(N^\alpha)$ permutation latency in this model is $\lceil1/\alpha\rceil$. No fixed dimension achieves polylogarithmic latency. These latency conclusions assume no payload-dependent shortcuts.
+\end{theorem}
+\begin{proof}
+We give the standard product routing argument \cite{acg}. On a path, odd-even transposition sorting by destination takes at most $n$ parallel stages. For the induction group vertices by all but their first coordinate. Each packet is an edge between source and destination groups in an $n$-regular bipartite multigraph. Counting incident edges verifies Hall's condition. Remove a perfect matching repeatedly to color the edges with $n$ colors. First sort each group along its path to its assigned colors. Within each color slice the desired destinations in the remaining coordinates now form a permutation. Route recursively and simultaneously, then sort each destination group into final order. The recurrence adds $2n$ rounds per extra dimension. The comparisons concern known packet labels, so the resulting swaps are independent of payload.
+
+A corner bit cannot affect the opposite corner before $d(n-1)$ rounds, by induction on distance. For the cut, fix the initial receiving side and all other data. Equal advice and equal incoming transcripts force equal receiving histories by determinism, even with interactive feedback. Hence $2^M\le2^B(2^C)^T$. For a central cut and even $n$, exchanging the halves has $M=N/2$, and a capacity of $c$ bits per directed edge gives $C=cn^{d-1}$. If each incoming edge instead has at most $K$ responses as in Theorem 17 conditional on the receiving history, use $C=n^{d-1}\log_2 K$ by the same branching argument. The exponent claims follow from the matching upper and distance lower bounds.
+\end{proof}
+
+This is a specialization of classical routing and cut arguments, including the approach to layout complexity of Thompson \cite{thompson}. A local switch chooses a neighbor or itself and copies a bit with a single half-integer threshold. Each scheduled round is therefore implementable by the represented gates of Theorem 18. The schedule is an external sequence of local choices. Its preparation and distribution are excluded from the latency. A literal listing uses $O_d(Nn)$ bits. This is not an autonomous constant-memory routing algorithm.
+
+\textbf{Circuit compilation.} A bounded-degree synchronous NAND layer from Theorem 16 can be placed on the mesh using a constant number of registers at each site. Give each use a separate outgoing register, permute to distinct input pins, then evaluate locally in a second bank. More explicitly, color the bipartite graph of source and target nodes after adding dummy edges to make it regular of degree five. Route its five matchings separately, holding the source bank fixed and saving the delivered bits. Isolated padding sites complete a box of side $\lceil s^{1/d}\rceil$. Each logical layer takes $O_d(s^{1/d})$ local steps, hence the compiler gives $O_d(s^{1+1/d})$ total steps. This upper bound is for that compiler. It does not assert optimal circuit evaluation time.
+
+\section{Repair of actual stored bits}
+
+\begin{theorem}[Local refresh against a per-bundle adversary]
+Take any fixed synchronous threshold network of bounded locality with at most $h\ge1$ signed unit input pins per gate and half-integral nonintegral biases. It may be the universal line of Theorem 18 or a scheduled sequence with a common bound on biases. For any fixed integer $f\ge0$ put $k=2hf+1$. A rounded local affine implementation repairs up to $f$ individual stored binary coordinate flips in each logical bundle before every tick. Each bundle holds $k$ pairs. The exact linear parts multiply to zero even between different scheduled ticks. The implementation simultaneously tolerates a fixed positive pre-rounding error and uses bounded precision independent of time and mesh size.
+\end{theorem}
+\begin{proof}
+Store a bit $x$ in $k$ copies of $(x,0)$. Sum the first-minus-second reads. After at most $f$ flips in this bundle the sum is $kx+e$ with $|e|\le f$. Count repeated pins with multiplicity. For a threshold $\theta+\sum_j w_j x_j>0$, $w_j=\pm1$, write
+\[
+ S=k\theta+\sum_j w_j(kx_j+e_j).
+\]
+The uncorrupted magnitude is at least $k/2$ and total damage is at most $hf$. Hence the sign is correct and $|S|\ge1/2$. Choose a power of two $D>32(k\max|\theta|+hk+1)$. Write $(1/2+S/D,S/D)$ in every output pair. Even a damaged binary pair reads between $-1$ and $1$, so $|S/D|<1/32$. Errors strictly below $1/(2D)$ per output coordinate before rounding leave every pair correct. The first entries give majority decoding even just after a fault because $k>2f$. The linear write duplicates a common increment and the next difference cancels it. The absolute row sum is at most $2hk/D$. Fixed-size integer numerators over $2D$ suffice, including the intermediate sums. Induct on ticks.
+\end{proof}
+
+This proves compatibility of reliable computation and the routing exponent under these local budgets. For fixed $d$ one may run an autonomous universal line along one axis and scheduled exchange on a disjoint register bank. With constant resources per site a zero-dimensional singleton cannot hold an unbounded tape, so one spatial dimension suffices and is minimal for this universality model. A fixed-size line is still finite. For square-root permutation latency the minimum is two, and for cube-root latency it is three. The comparison concerns communication latency on growing grids, not a derivation of physical dimension.
+
+Redundant computation has classical antecedents in von Neumann \cite{vn}. G\'acs already studied reliable one-dimensional computation under probabilistic faults \cite{g86,gacs}. Our deterministic hypothesis allows simultaneous errors in every bundle but forbids excess concentration in any one. Independent random failures can violate it. No claim of tolerance to arbitrary site destruction, faulty scheduling or unbounded noise follows. The construction concerns the square-zero affine realization of refresh. Its redundancy need not be optimal.
+
+\textbf{Checks and further question.} The exact script \texttt{mesh.py} routes 524 permutations and checks 968 combinations of NAND inputs, stored damage and arithmetic error signs. The Lean module \texttt{ATG.MeshRadix} proves the signed repair bound and transcript counting from injectivity. The scheduling proof is written. The companion Paper XXXVI asks a different minimum question, how many coordinates one local frame must mix at a specified radix.
+
+
 \section{Precedents, evidence and unresolved questions}
 Simulation by threshold networks has a long history \cite{alon}. Symmetry constrains parallel threshold dynamics \cite{goles}. Rounding creates its own reachability problems \cite{baier}, and discretized rotations can have infinitely many periodic orbits \cite{ak}. Here the exact system is globally attracted to a point in two steps in the affine case. We seek review of the joint restrictions of strict contraction, square-zero linear part, single-step simulation and uniform erasure by a rational orthogonal change of frame. We claim no priority for automaton simulation, roundoff cycles, Gray coding or the number-theoretic complexity bound.
 
@@ -533,5 +575,9 @@ Can a single cycle saturate the image-rank bound in rank two for all dimensions 
 \bibitem{noise} W. Maass and P. Orponen. \href{https://papers.nips.cc/paper_files/paper/1996/hash/33ceb07bf4eeb3da587e268d663aba1a-Abstract.html}{On the effect of analog noise in discrete-time analog computations}. NIPS 9 (1996).
 \bibitem{gacs} P. G\'acs. \href{https://arxiv.org/abs/math/0003117}{Reliable cellular automata with self-organization}. arXiv math/0003117.
 \bibitem{majority} E. Goles, P. Montealegre, V. Salo and I. T\"orm\"a. \href{https://arxiv.org/abs/1501.03992}{PSPACE-completeness of majority automata networks}. arXiv 1501.03992.
+\bibitem{acg} N. Alon, F. R. K. Chung and R. L. Graham. \href{https://doi.org/10.1137/S0895480192236628}{Routing permutations on graphs via matchings}. SIAM Journal on Discrete Mathematics 7 (1994), 513--530.
+\bibitem{thompson} C. D. Thompson. \href{https://doi.org/10.1145/800135.804401}{Area-time complexity for VLSI}. STOC (1979).
+\bibitem{vn} J. von Neumann. \href{https://doi.org/10.1515/9781400882618-003}{Probabilistic logics and the synthesis of reliable organisms from unreliable components}. Automata Studies (1956).
+\bibitem{g86} P. G\'acs. \href{https://www.cs.bu.edu/faculty/gacs/papers/GacsReliableCA86.pdf}{Reliable computation with cellular automata}. JCSS 32 (1986), 15--78.
 \end{thebibliography}
 \end{document}

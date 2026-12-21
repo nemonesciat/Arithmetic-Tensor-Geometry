@@ -1,5 +1,13 @@
 # Volume III research in book order
 
+## Spatial dimension and arithmetic width
+
+[XXXV revision 6](paper-xxxv-realizations.pdf) · [XXXVI draft 1](paper-xxxvi-radix.pdf) · [Mesh and radix checks](../../experiments/04-realizations/) · [Proof scope](../../lean/ATG/MeshRadix.lean)
+
+A line can support universal computation under bounded local damage. On a d-dimensional mesh, prescribed permutations have worst-case latency of order N^(1/d) when an offline schedule is available. Requiring time O(N^α) therefore selects a least dimension of ceil(1/α) for 0 < α ≤ 1. This application of product routing and bisection arguments does not explain physical space.
+
+The independent local minimum comes from the prime factors of the radix. A frame can change the periodic graph of some qualifying affine contraction exactly when it mixes axes. Binary requires four local coordinates, ternary three and decimal two. The frame denominator and block size can be exchanged. Charge the bias and gain next, then ask for the largest guaranteed margin at a common digit budget. The other open costs are distributing local switch schedules, minimizing redundancy and correcting entire-site faults.
+
 ## Revision 5 · Programming through orientation
 
 [Paper XXXV](paper-xxxv-realizations.pdf) · [Worked wire](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Circuits-in-a-frame) · [Exact compiler](../../experiments/04-realizations/wire_frame.py) · [Lean](../../lean/ATG/WireFrame.lean)
@@ -8,7 +16,7 @@ Theorems 16–19 distinguish four resources. A NAND list compiles directly using
 
 The next test is spatial locality. Charge geometric wire distance, routing depth, precision and storage together. Can a nearest-neighbor compiler preserve the same matched budgets without long addresses? Distinguish threshold robustness from correction of actual stored-bit faults. Compare Valiant, Baier and coauthors, Goles and coauthors, Maass and Orponen, and Gács before making priority claims.
 
-[Applied theorem supplement · XXXIII–XXXV](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/)
+[Applied theorem supplement · XXXIII–XXXVI](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/)
 
 ## Earlier baseline · The representation as a computational resource
 

@@ -29,5 +29,9 @@
     "Quartic singularities",
     "decision trees",
     "query complexity"
+  ],
+  "description": "A binary example retains the same final subgroup of indistinguishable centers as the comparison models, yet uses only 3k adaptive tests at cap 4k while fixed tests cost 2^(3k)−1.",
+  "context": [
+    "A hidden center shifts a polynomial. A query gives the prime exponent of an evaluation capped at a prescribed height. The goal is to identify its answer profile. Adaptive depth counts the worst number of sequential tests. Fixed cost counts preselected tests."
   ]
 }

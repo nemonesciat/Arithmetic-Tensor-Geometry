@@ -43,6 +43,10 @@
       "Liouville numbers",
       "p-adic valuations",
       "algebraic independence"
+    ],
+    "description": "Iterate a three-variable integer quadratic and divide the least prime exponent in its coefficients at step n by 2ⁿ. The constructed limits are Liouville numbers. Intersecting integer countdown orbits give rational affine relations, while pairwise disjoint orbits give algebraic independence.",
+    "context": [
+      "Choose a prime p. At step n, expand the iterated quadratic, collect equal monomials and find the largest power of p dividing every coefficient. Divide its exponent by 2ⁿ. A Liouville limit admits rational approximations more accurate than any fixed inverse power of the denominator."
     ]
   },
   {
@@ -85,6 +89,10 @@
       "Liouville numbers",
       "p-adic valuations",
       "algebraic independence"
+    ],
+    "description": "To track divisibility without expanding the three polynomials, shift their minimum coefficient exponents by fixed offsets. Each new value adds the smaller of its current value and its cyclic predecessor minus one.",
+    "context": [
+      "Choose a prime p. At step n, expand the iterated quadratic, collect equal monomials and find the largest power of p dividing every coefficient. Divide its exponent by 2ⁿ. A Liouville limit admits rational approximations more accurate than any fixed inverse power of the denominator."
     ]
   },
   {
@@ -127,6 +135,10 @@
       "Liouville numbers",
       "p-adic valuations",
       "algebraic independence"
+    ],
+    "description": "The integer countdown sends a starting size B to a new size asymptotic to B²/2. Starting at 30 it expands relative gaps between distinct starts by at least a factor of 3/2.",
+    "context": [
+      "Choose a prime p. At step n, expand the iterated quadratic, collect equal monomials and find the largest power of p dividing every coefficient. Divide its exponent by 2ⁿ. A Liouville limit admits rational approximations more accurate than any fixed inverse power of the denominator."
     ]
   },
   {
@@ -164,6 +176,10 @@
       "Liouville numbers",
       "p-adic valuations",
       "algebraic independence"
+    ],
+    "description": "One three-variable integer quadratic can realize any finite assignment of the constructed Liouville rates to primes. Its normalized coefficient divisibility vanishes at every other prime.",
+    "context": [
+      "Choose a prime p. At step n, expand the iterated quadratic, collect equal monomials and find the largest power of p dividing every coefficient. Divide its exponent by 2ⁿ. A Liouville limit admits rational approximations more accurate than any fixed inverse power of the denominator."
     ]
   },
   {
@@ -201,6 +217,10 @@
       "Liouville numbers",
       "p-adic valuations",
       "algebraic independence"
+    ],
+    "description": "A number uniformly separated from zeros of bounded-degree integer polynomials by inverse powers of coefficient height can be adjoined without destroying independence of the disjoint-orbit limits.",
+    "context": [
+      "Choose a prime p. At step n, expand the iterated quadratic, collect equal monomials and find the largest power of p dividing every coefficient. Divide its exponent by 2ⁿ. A Liouville limit admits rational approximations more accurate than any fixed inverse power of the denominator."
     ]
   },
   {
@@ -238,6 +258,10 @@
       "Liouville numbers",
       "p-adic valuations",
       "algebraic independence"
+    ],
+    "description": "The independence of the disjoint-orbit growth rates survives adjoining an exponential of a nonzero algebraic number or one logarithm of an algebraic number other than zero or one.",
+    "context": [
+      "Choose a prime p. At step n, expand the iterated quadratic, collect equal monomials and find the largest power of p dividing every coefficient. Divide its exponent by 2ⁿ. A Liouville limit admits rational approximations more accurate than any fixed inverse power of the denominator."
     ]
   },
   {
@@ -284,6 +308,10 @@
       "Critical cubic",
       "rationality",
       "polynomial congruences"
+    ],
+    "description": "For a regular polynomial iteration at one prime, rational normalized coefficient growth is equivalent to finitely many possible remaining growth values and to a bounded polynomial observation criterion.",
+    "context": [
+      "A ternary quadratic is a triple of homogeneous degree-two polynomials. Regularity means they have no common nonzero zero over the algebraic closure in characteristic zero. Measure growth by the smallest p-adic exponent among all coefficients after n steps, divided by 2ⁿ. The critical cubic is the zero set of the Jacobian determinant."
     ]
   },
   {
@@ -326,6 +354,10 @@
       "Critical cubic",
       "rationality",
       "polynomial congruences"
+    ],
+    "description": "When the Jacobian determinant of a regular ternary quadratic splits into lines over an algebraically closed field of characteristic zero, separate input and output changes reduce the map to one of two forms.",
+    "context": [
+      "A ternary quadratic is a triple of homogeneous degree-two polynomials. Regularity means they have no common nonzero zero over the algebraic closure in characteristic zero. Measure growth by the smallest p-adic exponent among all coefficients after n steps, divided by 2ⁿ. The critical cubic is the zero set of the Jacobian determinant."
     ]
   },
   {
@@ -368,6 +400,10 @@
       "Critical cubic",
       "rationality",
       "polynomial congruences"
+    ],
+    "description": "For a regular three-variable quadratic in characteristic zero, its Jacobian cubic over the algebraic closure is smooth, a triangle, or a smooth conic crossed transversely by a line.",
+    "context": [
+      "A ternary quadratic is a triple of homogeneous degree-two polynomials. Regularity means they have no common nonzero zero over the algebraic closure in characteristic zero. Measure growth by the smallest p-adic exponent among all coefficients after n steps, divided by 2ⁿ. The critical cubic is the zero set of the Jacobian determinant."
     ]
   },
   {
@@ -405,6 +441,10 @@
       "Critical cubic",
       "rationality",
       "polynomial congruences"
+    ],
+    "description": "For an r-variable homogeneous iteration, r identical initial blocks of excess coefficient divisibility force perpetual repetition. A finite geometric-sum test then determines a rational rate.",
+    "context": [
+      "A ternary quadratic is a triple of homogeneous degree-two polynomials. Regularity means they have no common nonzero zero over the algebraic closure in characteristic zero. Measure growth by the smallest p-adic exponent among all coefficients after n steps, divided by 2ⁿ. The critical cubic is the zero set of the Jacobian determinant."
     ]
   },
   {
@@ -442,6 +482,10 @@
       "Critical cubic",
       "rationality",
       "polynomial congruences"
+    ],
+    "description": "Irrational coefficient growth restricts what can survive reduction modulo the prime. In particular a normalized ternary quadratic must have linearly dependent output rows after reduction.",
+    "context": [
+      "A ternary quadratic is a triple of homogeneous degree-two polynomials. Regularity means they have no common nonzero zero over the algebraic closure in characteristic zero. Measure growth by the smallest p-adic exponent among all coefficients after n steps, divided by 2ⁿ. The critical cubic is the zero set of the Jacobian determinant."
     ]
   },
   {
@@ -479,6 +523,10 @@
       "Critical cubic",
       "rationality",
       "polynomial congruences"
+    ],
+    "description": "To certify rational growth, keep track of each common scalar removed from an iterate and test for a return of the normalized system. A fixed invertible output change affects divisibility by only a bounded amount.",
+    "context": [
+      "A ternary quadratic is a triple of homogeneous degree-two polynomials. Regularity means they have no common nonzero zero over the algebraic closure in characteristic zero. Measure growth by the smallest p-adic exponent among all coefficients after n steps, divided by 2ⁿ. The critical cubic is the zero set of the Jacobian determinant."
     ]
   },
   {
@@ -516,6 +564,10 @@
       "Critical cubic",
       "rationality",
       "polynomial congruences"
+    ],
+    "description": "All 68 previously unresolved sample maps admit finite certificates of rational growth. Cycles of enclosing lattices handle 67 cases. The last needs an additional algebraic relation.",
+    "context": [
+      "A ternary quadratic is a triple of homogeneous degree-two polynomials. Regularity means they have no common nonzero zero over the algebraic closure in characteristic zero. Measure growth by the smallest p-adic exponent among all coefficients after n steps, divided by 2ⁿ. The critical cubic is the zero set of the Jacobian determinant."
     ]
   },
   {
@@ -553,6 +605,10 @@
       "Critical cubic",
       "rationality",
       "polynomial congruences"
+    ],
+    "description": "For the triangular critical cubic, normalized growth is rational if each output eventually has the valuation of its cheapest term, including ties without extra cancellation.",
+    "context": [
+      "A ternary quadratic is a triple of homogeneous degree-two polynomials. Regularity means they have no common nonzero zero over the algebraic closure in characteristic zero. Measure growth by the smallest p-adic exponent among all coefficients after n steps, divided by 2ⁿ. The critical cubic is the zero set of the Jacobian determinant."
     ]
   },
   {
@@ -590,6 +646,10 @@
       "Critical cubic",
       "rationality",
       "polynomial congruences"
+    ],
+    "description": "For both singular shapes of the Jacobian cubic, an eventual match between actual output valuations and the specified row minima suffices for rationality.",
+    "context": [
+      "A ternary quadratic is a triple of homogeneous degree-two polynomials. Regularity means they have no common nonzero zero over the algebraic closure in characteristic zero. Measure growth by the smallest p-adic exponent among all coefficients after n steps, divided by 2ⁿ. The critical cubic is the zero set of the Jacobian determinant."
     ]
   },
   {
@@ -627,6 +687,10 @@
       "Critical cubic",
       "rationality",
       "polynomial congruences"
+    ],
+    "description": "A ternary quadratic that resisted a seven-step test has normalized coefficient growth 8/15 at the prime 3. The same rate persists in a deformation that changes the critical cubic’s shape.",
+    "context": [
+      "A ternary quadratic is a triple of homogeneous degree-two polynomials. Regularity means they have no common nonzero zero over the algebraic closure in characteristic zero. Measure growth by the smallest p-adic exponent among all coefficients after n steps, divided by 2ⁿ. The critical cubic is the zero set of the Jacobian determinant."
     ]
   },
   {
@@ -664,6 +728,10 @@
       "Critical cubic",
       "rationality",
       "polynomial congruences"
+    ],
+    "description": "The proposed rationality test requires a line whose full inverse image is itself. At 2 it also requires the restricted binary map to have no rational critical point over the working field.",
+    "context": [
+      "A ternary quadratic is a triple of homogeneous degree-two polynomials. Regularity means they have no common nonzero zero over the algebraic closure in characteristic zero. Measure growth by the smallest p-adic exponent among all coefficients after n steps, divided by 2ⁿ. The critical cubic is the zero set of the Jacobian determinant."
     ]
   },
   {
@@ -701,6 +769,10 @@
       "Critical cubic",
       "rationality",
       "polynomial congruences"
+    ],
+    "description": "For the specified countdown family, one finite test distinguishes rational coefficient growth from Liouville growth. No algebraic irrational limit occurs in that family.",
+    "context": [
+      "A ternary quadratic is a triple of homogeneous degree-two polynomials. Regularity means they have no common nonzero zero over the algebraic closure in characteristic zero. Measure growth by the smallest p-adic exponent among all coefficients after n steps, divided by 2ⁿ. The critical cubic is the zero set of the Jacobian determinant."
     ]
   },
   {
@@ -738,6 +810,10 @@
       "Tensor powers",
       "weighted covers",
       "Walsh analysis"
+    ],
+    "description": "For the tensor extracting the linear coefficient of a triple product modulo x²−p², the normalized cost of exact rank-one decomposition stays at one at every depth up to an explicit price threshold.",
+    "context": [
+      "For an odd prime p, multiply three inputs subject to x² = p² and retain the coefficient of x. Decompose n tensor copies into rational rank-one terms. Each term with minimum prime exponent e costs exp(−te/n). Fₙ is the least total cost divided by 2ⁿ and Gₙ is Fₙ multiplied by exp(−t)."
     ]
   },
   {
@@ -775,6 +851,10 @@
       "Tensor powers",
       "weighted covers",
       "Walsh analysis"
+    ],
+    "description": "When the price varies with tensor depth and converges inside the specified interval, the normalized cost of the triple-product tensor tends to one, even without eventual constancy of the price.",
+    "context": [
+      "For an odd prime p, multiply three inputs subject to x² = p² and retain the coefficient of x. Decompose n tensor copies into rational rank-one terms. Each term with minimum prime exponent e costs exp(−te/n). Fₙ is the least total cost divided by 2ⁿ and Gₙ is Fₙ multiplied by exp(−t)."
     ]
   },
   {
@@ -817,6 +897,10 @@
       "Tensor powers",
       "weighted covers",
       "Walsh analysis"
+    ],
+    "description": "Above the continuous rectangle-cover threshold, tensor powers admit a uniform strict saving over the reference price. Allowing five rectangles instead of four cannot lower this threshold.",
+    "context": [
+      "For an odd prime p, multiply three inputs subject to x² = p² and retain the coefficient of x. Decompose n tensor copies into rational rank-one terms. Each term with minimum prime exponent e costs exp(−te/n). Fₙ is the least total cost divided by 2ⁿ and Gₙ is Fₙ multiplied by exp(−t)."
     ]
   },
   {
@@ -854,6 +938,10 @@
       "Tensor powers",
       "weighted covers",
       "Walsh analysis"
+    ],
+    "description": "In a continuous covering model charging coordinate rectangles by degree, optimizing over at most four rectangles gives an explicit first price at which strict savings become possible.",
+    "context": [
+      "For an odd prime p, multiply three inputs subject to x² = p² and retain the coefficient of x. Decompose n tensor copies into rational rank-one terms. Each term with minimum prime exponent e costs exp(−te/n). Fₙ is the least total cost divided by 2ⁿ and Gₙ is Fₙ multiplied by exp(−t)."
     ]
   },
   {
@@ -896,6 +984,10 @@
       "Tensor powers",
       "weighted covers",
       "Walsh analysis"
+    ],
+    "description": "Adding one rectangle to a four-rectangle continuous cover leaves the critical price unchanged. Monotonicity reduces the lower bound to checking the threshold itself.",
+    "context": [
+      "For an odd prime p, multiply three inputs subject to x² = p² and retain the coefficient of x. Decompose n tensor copies into rational rank-one terms. Each term with minimum prime exponent e costs exp(−te/n). Fₙ is the least total cost divided by 2ⁿ and Gₙ is Fₙ multiplied by exp(−t)."
     ]
   },
   {
@@ -933,6 +1025,10 @@
       "Tensor powers",
       "weighted covers",
       "Walsh analysis"
+    ],
+    "description": "This proposed bound controls the smallest limiting decomposition cost when prices vary with depth. It compares an increasing exponential term with a decreasing one and takes the smaller.",
+    "context": [
+      "For an odd prime p, multiply three inputs subject to x² = p² and retain the coefficient of x. Decompose n tensor copies into rational rank-one terms. Each term with minimum prime exponent e costs exp(−te/n). Fₙ is the least total cost divided by 2ⁿ and Gₙ is Fₙ multiplied by exp(−t)."
     ]
   },
   {
@@ -970,6 +1066,10 @@
       "Tensor powers",
       "weighted covers",
       "Walsh analysis"
+    ],
+    "description": "Low-order Walsh character sums detect an active factor of the tensor decomposition when their minimum prime exponent beats the comparison level. This permits recovery from a restricted frequency band.",
+    "context": [
+      "For an odd prime p, multiply three inputs subject to x² = p² and retain the coefficient of x. Decompose n tensor copies into rational rank-one terms. Each term with minimum prime exponent e costs exp(−te/n). Fₙ is the least total cost divided by 2ⁿ and Gₙ is Fₙ multiplied by exp(−t)."
     ]
   },
   {
@@ -1003,6 +1103,10 @@
       "Spin systems",
       "partition functions",
       "coarse graining"
+    ],
+    "description": "For every prime, strictly positive integer interaction weights on a tree can make normalized divisibility of partition counts Liouville. No local configuration needs to be forbidden. The examples use eight children and three spins, or two children and sixteen spins.",
+    "context": [
+      "A spin is a label at a vertex. Multiply local integer weights over a full tree and sum over spin assignments to obtain a partition count. At height n divide the exponent of p in that count by the number of leaves. When an observation splits the sum, compare the least divisibility across its answers."
     ]
   },
   {
@@ -1036,6 +1140,10 @@
       "Spin systems",
       "partition functions",
       "coarse graining"
+    ],
+    "description": "Cut a binary tree into complete descendant subtrees and retain their roots and the spins above them. The full divisibility rate survives exactly when the number of blocks grows slower than the leaf count.",
+    "context": [
+      "A spin is a label at a vertex. Multiply local integer weights over a full tree and sum over spin assignments to obtain a partition count. At height n divide the exponent of p in that count by the number of leaves. When an observation splits the sum, compare the least divisibility across its answers."
     ]
   },
   {
@@ -1074,6 +1182,10 @@
       "Spin systems",
       "partition functions",
       "coarse graining"
+    ],
+    "description": "A discounted sum of clock pulses has exceptionally accurate rational approximations at sparse return times. This makes its value Liouville and therefore transcendental.",
+    "context": [
+      "A spin is a label at a vertex. Multiply local integer weights over a full tree and sum over spin assignments to obtain a partition count. At height n divide the exponent of p in that count by the number of leaves. When an observation splits the sum, compare the least divisibility across its answers."
     ]
   },
   {
@@ -1107,6 +1219,10 @@
       "Spin systems",
       "partition functions",
       "coarse graining"
+    ],
+    "description": "For subtree cuts, the possible limiting pairs of observation density and divisibility rate form the convex hull of the single-height choices and the zero-density limit.",
+    "context": [
+      "A spin is a label at a vertex. Multiply local integer weights over a full tree and sum over spin assignments to obtain a partition count. At height n divide the exponent of p in that count by the number of leaves. When an observation splits the sum, compare the least divisibility across its answers."
     ]
   },
   {
@@ -1140,6 +1256,10 @@
       "Spin systems",
       "partition functions",
       "coarse graining"
+    ],
+    "description": "If the least root-conditioned count and the total count have the same normalized prime exponent, revealing a vanishing fraction of the leaf count in spins preserves that rate.",
+    "context": [
+      "A spin is a label at a vertex. Multiply local integer weights over a full tree and sum over spin assignments to obtain a partition count. At height n divide the exponent of p in that count by the number of leaves. When an observation splits the sum, compare the least divisibility across its answers."
     ]
   },
   {
@@ -1173,6 +1293,10 @@
       "Spin systems",
       "partition functions",
       "coarse graining"
+    ],
+    "description": "For a particular positive ordered interaction on a binary tree, a set of observed vertices preserves the full rate exactly when its size divided by the leaf count tends to zero.",
+    "context": [
+      "A spin is a label at a vertex. Multiply local integer weights over a full tree and sum over spin assignments to obtain a partition count. At height n divide the exponent of p in that count by the number of leaves. When an observation splits the sum, compare the least divisibility across its answers."
     ]
   },
   {
@@ -1206,6 +1330,10 @@
       "Spin systems",
       "partition functions",
       "coarse graining"
+    ],
+    "description": "Two observations can retain equally many spins at every height yet give different arithmetic limits. In the example one retains half the original rate and the other gives the rational value 59/4.",
+    "context": [
+      "A spin is a label at a vertex. Multiply local integer weights over a full tree and sum over spin assignments to obtain a partition count. At height n divide the exponent of p in that count by the number of leaves. When an observation splits the sum, compare the least divisibility across its answers."
     ]
   },
   {
@@ -1239,6 +1367,10 @@
       "Spin systems",
       "partition functions",
       "coarse graining"
+    ],
+    "description": "In the primitive part of a normalized spin-count iteration, a positive irrational rate requires the derivative of the projective return to become zero under iteration modulo the prime.",
+    "context": [
+      "A spin is a label at a vertex. Multiply local integer weights over a full tree and sum over spin assignments to obtain a partition count. At height n divide the exponent of p in that count by the number of leaves. When an observation splits the sum, compare the least divisibility across its answers."
     ]
   },
   {
@@ -1277,6 +1409,10 @@
       "Spin systems",
       "partition functions",
       "coarse graining"
+    ],
+    "description": "A complicated answer may still preserve the full rate when its indicator decomposes into prime-integral combinations of tests, each fixing a vanishing fraction of the leaf count in spins.",
+    "context": [
+      "A spin is a label at a vertex. Multiply local integer weights over a full tree and sum over spin assignments to obtain a partition count. At height n divide the exponent of p in that count by the number of leaves. When an observation splits the sum, compare the least divisibility across its answers."
     ]
   },
   {
@@ -1310,6 +1446,10 @@
       "Spin systems",
       "partition functions",
       "coarse graining"
+    ],
+    "description": "For observations built by a fixed finite instruction scheme, an effective period separates the possible limiting rates by height class. A single limit exists exactly when the offsets agree.",
+    "context": [
+      "A spin is a label at a vertex. Multiply local integer weights over a full tree and sum over spin assignments to obtain a partition count. At height n divide the exponent of p in that count by the number of leaves. When an observation splits the sum, compare the least divisibility across its answers."
     ]
   },
   {
@@ -1348,6 +1488,10 @@
       "Spin systems",
       "partition functions",
       "coarse graining"
+    ],
+    "description": "At one tree height, compare configurations with different left-right orderings of mixed child pairs. A binomial counting condition tests whether an answer is insensitive to that ordering.",
+    "context": [
+      "A spin is a label at a vertex. Multiply local integer weights over a full tree and sum over spin assignments to obtain a partition count. At height n divide the exponent of p in that count by the number of leaves. When an observation splits the sum, compare the least divisibility across its answers."
     ]
   },
   {
@@ -1381,6 +1525,10 @@
       "Spin systems",
       "partition functions",
       "coarse graining"
+    ],
+    "description": "For rational interaction weights and the specified finite question rules, an algorithm can decide whether two answer weights agree exactly at every tree height.",
+    "context": [
+      "A spin is a label at a vertex. Multiply local integer weights over a full tree and sum over spin assignments to obtain a partition count. At height n divide the exponent of p in that count by the number of leaves. When an observation splits the sum, compare the least divisibility across its answers."
     ]
   },
   {
@@ -1414,6 +1562,10 @@
       "Spin systems",
       "partition functions",
       "coarse graining"
+    ],
+    "description": "Pooling configurations into two answers can retain a controlled fraction of the original divisibility rate. In the ordered construction the lost fraction is set by the observation density.",
+    "context": [
+      "A spin is a label at a vertex. Multiply local integer weights over a full tree and sum over spin assignments to obtain a partition count. At height n divide the exponent of p in that count by the number of leaves. When an observation splits the sum, compare the least divisibility across its answers."
     ]
   },
   {
@@ -1447,6 +1599,10 @@
       "Spin systems",
       "partition functions",
       "coarse graining"
+    ],
+    "description": "In the ordered spin experiment, fixed and adaptive observations cost the same when left and right children can be distinguished. Preserving one third of the original rate costs about 0.416 readings per leaf.",
+    "context": [
+      "A spin is a label at a vertex. Multiply local integer weights over a full tree and sum over spin assignments to obtain a partition count. At height n divide the exponent of p in that count by the number of leaves. When an observation splits the sum, compare the least divisibility across its answers."
     ]
   },
   {
@@ -1480,6 +1636,10 @@
       "Spin systems",
       "partition functions",
       "coarse graining"
+    ],
+    "description": "With positive weights that are units at the chosen prime, rational costs for fixing spins produce eventually repeating normalized lattices and a rational optimized price.",
+    "context": [
+      "A spin is a label at a vertex. Multiply local integer weights over a full tree and sum over spin assignments to obtain a partition count. At height n divide the exponent of p in that count by the number of leaves. When an observation splits the sum, compare the least divisibility across its answers."
     ]
   },
   {
@@ -1513,6 +1673,10 @@
       "Spin systems",
       "partition functions",
       "coarse graining"
+    ],
+    "description": "Corners of a restricted cost curve recover a sparse arithmetic clock and give exceptionally close rational approximations. This argument applies to that curve alone.",
+    "context": [
+      "A spin is a label at a vertex. Multiply local integer weights over a full tree and sum over spin assignments to obtain a partition count. At height n divide the exponent of p in that count by the number of leaves. When an observation splits the sum, compare the least divisibility across its answers."
     ]
   },
   {
@@ -1551,6 +1715,10 @@
       "Pure tensors",
       "observability",
       "reference cost"
+    ],
+    "description": "Over integers modulo a prime power, every pure input annihilating one tensor also annihilates another precisely when the second is a scalar multiple. Equal zero sets correspond to unit multiples.",
+    "context": [
+      "The arrays have entries modulo pʰ. A pure probe chooses one vector per input slot and contracts the array to a scalar. A zero set lists the probes whose answers vanish. A unit is a residue invertible modulo pʰ."
     ]
   },
   {
@@ -1589,6 +1757,10 @@
       "Pure tensors",
       "observability",
       "reference cost"
+    ],
+    "description": "Known reference values restrict which unit rescalings of a modular tensor remain invisible. Counting those equivalence classes gives the minimum alphabet for an exact record.",
+    "context": [
+      "The arrays have entries modulo pʰ. A pure probe chooses one vector per input slot and contracts the array to a scalar. A zero set lists the probes whose answers vanish. A unit is a residue invertible modulo pʰ."
     ]
   },
   {
@@ -1631,6 +1803,10 @@
       "Biquadratic forms",
       "adaptive queries",
       "2-adic valuation"
+    ],
+    "description": "To learn a two-pair quadratic form from powers of two dividing its evaluations, fixed test lists need 9 probes at cap two and 36 at cap three. Higher caps admit an explicit upper bound.",
+    "context": [
+      "Each probe evaluates a form quadratic in each of two pairs of variables. It reports the exponent of 2 in the answer, truncated at H, with zero reported as H. The profile is the list of all allowed answers. Fixed tests are chosen together, while adaptive tests may use previous answers."
     ]
   },
   {
@@ -1673,6 +1849,10 @@
       "Biquadratic forms",
       "adaptive queries",
       "2-adic valuation"
+    ],
+    "description": "Two explicit biquadratic forms differ in their capped divisibility readings only on specified congruence classes of inputs. A fixed separating list must visit those classes.",
+    "context": [
+      "Each probe evaluates a form quadratic in each of two pairs of variables. It reports the exponent of 2 in the answer, truncated at H, with zero reported as H. The profile is the list of all allowed answers. Fixed tests are chosen together, while adaptive tests may use previous answers."
     ]
   },
   {
@@ -1715,6 +1895,10 @@
       "Biquadratic forms",
       "adaptive queries",
       "2-adic valuation"
+    ],
+    "description": "At cap three the distinct divisibility profiles of binary biquadratic forms number 2,886,742. An arbitrary fixed-length identifier therefore needs 22 bits.",
+    "context": [
+      "Each probe evaluates a form quadratic in each of two pairs of variables. It reports the exponent of 2 in the answer, truncated at H, with zero reported as H. The profile is the list of all allowed answers. Fixed tests are chosen together, while adaptive tests may use previous answers."
     ]
   },
   {
@@ -1757,6 +1941,10 @@
       "Biquadratic forms",
       "adaptive queries",
       "2-adic valuation"
+    ],
+    "description": "If each test may depend on earlier answers, learning a binary biquadratic divisibility profile at cap H costs exactly 8H−7 tests for H at least two. At cap three this is 17 instead of 36 fixed tests.",
+    "context": [
+      "Each probe evaluates a form quadratic in each of two pairs of variables. It reports the exponent of 2 in the answer, truncated at H, with zero reported as H. The profile is the list of all allowed answers. Fixed tests are chosen together, while adaptive tests may use previous answers."
     ]
   },
   {
@@ -1799,6 +1987,10 @@
       "Biquadratic forms",
       "adaptive queries",
       "2-adic valuation"
+    ],
+    "description": "On a translate of a finite subgroup, a nonconstant capped binary valuation query leaves exactly half the candidates in its largest answer class.",
+    "context": [
+      "Each probe evaluates a form quadratic in each of two pairs of variables. It reports the exponent of 2 in the answer, truncated at H, with zero reported as H. The profile is the list of all allowed answers. Fixed tests are chosen together, while adaptive tests may use previous answers."
     ]
   },
   {
@@ -1836,6 +2028,10 @@
       "Biquadratic forms",
       "adaptive queries",
       "2-adic valuation"
+    ],
+    "description": "Within the constructed family used for a query lower bound, each observable profile at cap two or higher corresponds to exactly four coefficient arrays.",
+    "context": [
+      "Each probe evaluates a form quadratic in each of two pairs of variables. It reports the exponent of 2 in the answer, truncated at H, with zero reported as H. The profile is the list of all allowed answers. Fixed tests are chosen together, while adaptive tests may use previous answers."
     ]
   },
   {
@@ -1873,6 +2069,10 @@
       "Biquadratic forms",
       "adaptive queries",
       "2-adic valuation"
+    ],
+    "description": "For binary biquadratic forms the number of probes chosen before seeing any answers grows at least exponentially with the cap, even though adaptive depth grows linearly.",
+    "context": [
+      "Each probe evaluates a form quadratic in each of two pairs of variables. It reports the exponent of 2 in the answer, truncated at H, with zero reported as H. The profile is the list of all allowed answers. Fixed tests are chosen together, while adaptive tests may use previous answers."
     ]
   },
   {
@@ -1910,6 +2110,10 @@
       "Biquadratic forms",
       "adaptive queries",
       "2-adic valuation"
+    ],
+    "description": "The exact number of preselected probes needed for all cap-four binary biquadratic profiles is 108. The construction also improves the upper bound at higher precision.",
+    "context": [
+      "Each probe evaluates a form quadratic in each of two pairs of variables. It reports the exponent of 2 in the answer, truncated at H, with zero reported as H. The profile is the list of all allowed answers. Fixed tests are chosen together, while adaptive tests may use previous answers."
     ]
   },
   {
@@ -1947,6 +2151,10 @@
       "Biquadratic forms",
       "adaptive queries",
       "2-adic valuation"
+    ],
+    "description": "When every profile of a translated binary coefficient group has equally many representatives, adaptive linear valuation tests attain the base-two logarithm of the number of profiles.",
+    "context": [
+      "Each probe evaluates a form quadratic in each of two pairs of variables. It reports the exponent of 2 in the answer, truncated at H, with zero reported as H. The profile is the list of all allowed answers. Fixed tests are chosen together, while adaptive tests may use previous answers."
     ]
   },
   {
@@ -1984,6 +2192,10 @@
       "Biquadratic forms",
       "adaptive queries",
       "2-adic valuation"
+    ],
+    "description": "In the independent-parameter construction, learning r prime-adic parameters through cap H needs at least (p−1)r(H−1) queries because alternative digits must be excluded.",
+    "context": [
+      "Each probe evaluates a form quadratic in each of two pairs of variables. It reports the exponent of 2 in the answer, truncated at H, with zero reported as H. The profile is the list of all allowed answers. Fixed tests are chosen together, while adaptive tests may use previous answers."
     ]
   },
   {
@@ -2021,6 +2233,10 @@
       "Biquadratic forms",
       "adaptive queries",
       "2-adic valuation"
+    ],
+    "description": "When allowed polynomial probe paths isolate parameters with an invertible derivative modulo p, the lower bound of (p−1)r(H−1) tests is attained.",
+    "context": [
+      "Each probe evaluates a form quadratic in each of two pairs of variables. It reports the exponent of 2 in the answer, truncated at H, with zero reported as H. The profile is the list of all allowed answers. Fixed tests are chosen together, while adaptive tests may use previous answers."
     ]
   },
   {
@@ -2059,6 +2275,10 @@
       "Quartic singularities",
       "decision trees",
       "query complexity"
+    ],
+    "description": "For profiles organized by a uniform tree of successive distinctions, adaptive cost adds the number of alternatives minus one at each level. Fixed cost depends on the final branching and number of leaves.",
+    "context": [
+      "A hidden center shifts a polynomial. A query gives the prime exponent of an evaluation capped at a prescribed height. The goal is to identify its answer profile. Adaptive depth counts the worst number of sequential tests. Fixed cost counts preselected tests."
     ]
   },
   {
@@ -2092,6 +2312,10 @@
       "Quartic singularities",
       "decision trees",
       "query complexity"
+    ],
+    "description": "Two singular quartics reveal exactly the same center modulo the same powers of a prime. Their intermediate branching differs, so both adaptive and fixed observation costs can differ.",
+    "context": [
+      "A hidden center shifts a polynomial. A query gives the prime exponent of an evaluation capped at a prescribed height. The goal is to identify its answer profile. Adaptive depth counts the worst number of sequential tests. Fixed cost counts preselected tests."
     ]
   },
   {
@@ -2125,6 +2349,10 @@
       "Quartic singularities",
       "decision trees",
       "query complexity"
+    ],
+    "description": "A binary example retains the same final subgroup of indistinguishable centers as the comparison models, yet uses only 3k adaptive tests at cap 4k while fixed tests cost 2^(3k)−1.",
+    "context": [
+      "A hidden center shifts a polynomial. A query gives the prime exponent of an evaluation capped at a prescribed height. The goal is to identify its answer profile. Adaptive depth counts the worst number of sequential tests. Fixed cost counts preselected tests."
     ]
   },
   {
@@ -2163,6 +2391,10 @@
       "Group algebras",
       "multilinear maps",
       "projection"
+    ],
+    "description": "One finite group and one assignment of coordinate labels can host all multilinear operations of a given size by varying the output projection. Counting required labels bounds the group size.",
+    "context": [
+      "A group algebra represents a vector by coefficients attached to group elements. Multiply using the group law and project to retained coordinates. Iterating the projected product can behave differently from unrestricted multiplication."
     ]
   },
   {
@@ -2196,6 +2428,10 @@
       "Group algebras",
       "multilinear maps",
       "projection"
+    ],
+    "description": "To realize the specified doubled three-coordinate quadratic by squaring in an abelian group algebra and projecting back onto three retained labels requires at least eleven group elements. Eleven suffice.",
+    "context": [
+      "A group algebra represents a vector by coefficients attached to group elements. Multiply using the group law and project to retained coordinates. Iterating the projected product can behave differently from unrestricted multiplication."
     ]
   },
   {
@@ -2234,6 +2470,10 @@
       "Group algebras",
       "multilinear maps",
       "projection"
+    ],
+    "description": "Three disjoint sets of 57 group labels have controlled numbers of ordered sums landing on each output. Those counts implement coefficients of the projected product.",
+    "context": [
+      "A group algebra represents a vector by coefficients attached to group elements. Multiply using the group law and project to retained coordinates. Iterating the projected product can behave differently from unrestricted multiplication."
     ]
   },
   {
@@ -2272,6 +2512,10 @@
       "Group algebras",
       "multilinear maps",
       "projection"
+    ],
+    "description": "Projecting a group-algebra square onto 171 retained coordinates can produce transcendental normalized divisibility for a structured input. Independent starting coordinates instead give rate one.",
+    "context": [
+      "A group algebra represents a vector by coefficients attached to group elements. Multiply using the group law and project to retained coordinates. Iterating the projected product can behave differently from unrestricted multiplication."
     ]
   },
   {
@@ -2305,6 +2549,10 @@
       "Finite groups",
       "reconstruction",
       "arity"
+    ],
+    "description": "For any even threshold m at least four and odd prime p, two nonisomorphic groups of exponent p agree on all lower-arity word tests but separate at m variables.",
+    "context": [
+      "A word test substitutes group elements for its variables and asks whether the resulting product equals the identity. Arity counts variables. A complete tuple type records every such answer on that tuple."
     ]
   },
   {
@@ -2343,6 +2591,10 @@
       "Finite groups",
       "reconstruction",
       "arity"
+    ],
+    "description": "The constructed groups allow a matching of element labels that preserves whether each two-variable word evaluates to the identity.",
+    "context": [
+      "A word test substitutes group elements for its variables and asks whether the resulting product equals the identity. Arity counts variables. A complete tuple type records every such answer on that tuple."
     ]
   },
   {
@@ -2381,6 +2633,10 @@
       "Finite groups",
       "reconstruction",
       "arity"
+    ],
+    "description": "For every tuple length below the selected threshold, tuples of the two groups can be paired bijectively so that every word has the same identity answer.",
+    "context": [
+      "A word test substitutes group elements for its variables and asks whether the resulting product equals the identity. Arity counts variables. A complete tuple type records every such answer on that tuple."
     ]
   },
   {
@@ -2414,6 +2670,10 @@
       "Finite groups",
       "reconstruction",
       "arity"
+    ],
+    "description": "At the threshold arity, a product of commutators of consecutive variable pairs gives different identity counts in the two groups, providing a separating experiment.",
+    "context": [
+      "A word test substitutes group elements for its variables and asks whether the resulting product equals the identity. Arity counts variables. A complete tuple type records every such answer on that tuple."
     ]
   },
   {
@@ -2452,6 +2712,10 @@
       "Arithmetic dynamics",
       "perturbations",
       "initial conditions"
+    ],
+    "description": "A family of dyadic starting data has Liouville growth along one parameter line. Every nonzero displacement in the transverse coordinate instead produces a rational limit.",
+    "context": [
+      "Measure the smallest prime exponent of the coordinates after n updates of a degree-d rule, normalized by dⁿ. An open prime-adic region fixes finitely many low digits. A Liouville value has exceptionally accurate rational approximations of unbounded order."
     ]
   },
   {
@@ -2490,6 +2754,10 @@
       "Arithmetic dynamics",
       "perturbations",
       "initial conditions"
+    ],
+    "description": "At the first decisive depth of a dyadic perturbation, exactly one coefficient survives in the selected mode. Its cyclic position identifies which minimal valuation controls the transition.",
+    "context": [
+      "Measure the smallest prime exponent of the coordinates after n updates of a degree-d rule, normalized by dⁿ. An open prime-adic region fixes finitely many low digits. A Liouville value has exceptionally accurate rational approximations of unbounded order."
     ]
   },
   {
@@ -2523,6 +2791,10 @@
       "Arithmetic dynamics",
       "perturbations",
       "initial conditions"
+    ],
+    "description": "The normalized rate changes by at most the dyadic distance between two inputs. Its Liouville values occur precisely on a line of measure zero despite that continuity.",
+    "context": [
+      "Measure the smallest prime exponent of the coordinates after n updates of a degree-d rule, normalized by dⁿ. An open prime-adic region fixes finitely many low digits. A Liouville value has exceptionally accurate rational approximations of unbounded order."
     ]
   },
   {
@@ -2556,6 +2828,10 @@
       "Arithmetic dynamics",
       "perturbations",
       "initial conditions"
+    ],
+    "description": "Over an extension of the dyadic field the perturbation construction works with just three variables. The column contents stay constant while the collective limiting rate changes.",
+    "context": [
+      "Measure the smallest prime exponent of the coordinates after n updates of a degree-d rule, normalized by dⁿ. An open prime-adic region fixes finitely many low digits. A Liouville value has exceptionally accurate rational approximations of unbounded order."
     ]
   },
   {
@@ -2589,6 +2865,10 @@
       "Arithmetic dynamics",
       "perturbations",
       "initial conditions"
+    ],
+    "description": "A three-row input produces a Liouville rate precisely when every row is nonzero and the row valuations are not all equal. These inequalities can persist on open regions.",
+    "context": [
+      "Measure the smallest prime exponent of the coordinates after n updates of a degree-d rule, normalized by dⁿ. An open prime-adic region fixes finitely many low digits. A Liouville value has exceptionally accurate rational approximations of unbounded order."
     ]
   },
   {
@@ -2622,6 +2902,10 @@
       "Arithmetic dynamics",
       "perturbations",
       "initial conditions"
+    ],
+    "description": "For one quadratic map the smaller of two component rates controls the output. Varying the starting point gives open regions of rational growth and other open regions of Liouville growth.",
+    "context": [
+      "Measure the smallest prime exponent of the coordinates after n updates of a degree-d rule, normalized by dⁿ. An open prime-adic region fixes finitely many low digits. A Liouville value has exceptionally accurate rational approximations of unbounded order."
     ]
   },
   {
@@ -2655,6 +2939,10 @@
       "Arithmetic dynamics",
       "perturbations",
       "initial conditions"
+    ],
+    "description": "Ratios that never leave two specified regions form a Cantor set of measure zero. Their arithmetic growth rates nevertheless cover the full interval from one to two.",
+    "context": [
+      "Measure the smallest prime exponent of the coordinates after n updates of a degree-d rule, normalized by dⁿ. An open prime-adic region fixes finitely many low digits. A Liouville value has exceptionally accurate rational approximations of unbounded order."
     ]
   },
   {
@@ -2688,6 +2976,10 @@
       "Arithmetic dynamics",
       "perturbations",
       "initial conditions"
+    ],
+    "description": "At a starting point a continuous rate is either constant on some neighborhood or distinguishable from nearby values at arbitrarily fine scales. This separates local stability from persistent variation.",
+    "context": [
+      "Measure the smallest prime exponent of the coordinates after n updates of a degree-d rule, normalized by dⁿ. An open prime-adic region fixes finitely many low digits. A Liouville value has exceptionally accurate rational approximations of unbounded order."
     ]
   },
   {
@@ -2721,6 +3013,10 @@
       "Arithmetic dynamics",
       "perturbations",
       "initial conditions"
+    ],
+    "description": "Two seeds of one integer quadratic have the same Liouville value. Near one seed that value is fixed, while near the other every neighborhood yields an interval of rates.",
+    "context": [
+      "Measure the smallest prime exponent of the coordinates after n updates of a degree-d rule, normalized by dⁿ. An open prime-adic region fixes finitely many low digits. A Liouville value has exceptionally accurate rational approximations of unbounded order."
     ]
   },
   {
@@ -2754,6 +3050,10 @@
       "Arithmetic dynamics",
       "perturbations",
       "initial conditions"
+    ],
+    "description": "For a nonzero transverse perturbation divisible by exactly 2ᵐ, fixing the input modulo 2^(m+1) fixes the entire sequence of common divisibility exponents, not just its initial segment.",
+    "context": [
+      "Measure the smallest prime exponent of the coordinates after n updates of a degree-d rule, normalized by dⁿ. An open prime-adic region fixes finitely many low digits. A Liouville value has exceptionally accurate rational approximations of unbounded order."
     ]
   },
   {
@@ -2787,6 +3087,10 @@
       "Arithmetic dynamics",
       "perturbations",
       "initial conditions"
+    ],
+    "description": "On a compact set of odd dyadic parameters, successive visits to regions encode binary blocks. Concatenating these blocks determines the limiting rate and its local variation.",
+    "context": [
+      "Measure the smallest prime exponent of the coordinates after n updates of a degree-d rule, normalized by dⁿ. An open prime-adic region fixes finitely many low digits. A Liouville value has exceptionally accurate rational approximations of unbounded order."
     ]
   },
   {
@@ -2820,6 +3124,10 @@
       "Arithmetic dynamics",
       "perturbations",
       "initial conditions"
+    ],
+    "description": "Count distinct intervals of length d⁻ⁿ that contain a fractional growth rate for a map of degree d as the input varies. This count survives the specified invertible linear coordinate changes and grows submultiplicatively under concatenation.",
+    "context": [
+      "Measure the smallest prime exponent of the coordinates after n updates of a degree-d rule, normalized by dⁿ. An open prime-adic region fixes finitely many low digits. A Liouville value has exceptionally accurate rational approximations of unbounded order."
     ]
   },
   {
@@ -2858,6 +3166,10 @@
       "Arithmetic dynamics",
       "perturbations",
       "initial conditions"
+    ],
+    "description": "A family of degree-d maps with d at least three realizes an intermediate growth law. The number of distinguishable outputs grows like n to the power 3/2 at every prime.",
+    "context": [
+      "Measure the smallest prime exponent of the coordinates after n updates of a degree-d rule, normalized by dⁿ. An open prime-adic region fixes finitely many low digits. A Liouville value has exceptionally accurate rational approximations of unbounded order."
     ]
   },
   {
@@ -2891,6 +3203,10 @@
       "Arithmetic dynamics",
       "perturbations",
       "initial conditions"
+    ],
+    "description": "A two-region iteration admits every sequence of region choices. The corresponding corrections of two or three yield a continuum of rates covering the interval from two to three.",
+    "context": [
+      "Measure the smallest prime exponent of the coordinates after n updates of a degree-d rule, normalized by dⁿ. An open prime-adic region fixes finitely many low digits. A Liouville value has exceptionally accurate rational approximations of unbounded order."
     ]
   },
   {
@@ -2924,6 +3240,10 @@
       "Arithmetic dynamics",
       "perturbations",
       "initial conditions"
+    ],
+    "description": "A regular degree-four map exhibits two distinct local behaviors at the same Liouville rate, even though no proper nonzero linear quotient respects its iteration.",
+    "context": [
+      "Measure the smallest prime exponent of the coordinates after n updates of a degree-d rule, normalized by dⁿ. An open prime-adic region fixes finitely many low digits. A Liouville value has exceptionally accurate rational approximations of unbounded order."
     ]
   },
   {
@@ -2957,6 +3277,10 @@
       "Arithmetic dynamics",
       "perturbations",
       "initial conditions"
+    ],
+    "description": "On primitive dyadic inputs a family of regular two-variable maps realizes exactly three times 2^(n−1) distinguishable length-n outputs.",
+    "context": [
+      "Measure the smallest prime exponent of the coordinates after n updates of a degree-d rule, normalized by dⁿ. An open prime-adic region fixes finitely many low digits. A Liouville value has exceptionally accurate rational approximations of unbounded order."
     ]
   },
   {
@@ -2990,6 +3314,10 @@
       "Arithmetic dynamics",
       "perturbations",
       "initial conditions"
+    ],
+    "description": "Recovering a prefix of n rate digits by asking for individual digits takes n answers in the worst case. Permission to query later digits gives no shortcut.",
+    "context": [
+      "Measure the smallest prime exponent of the coordinates after n updates of a degree-d rule, normalized by dⁿ. An open prime-adic region fixes finitely many low digits. A Liouville value has exceptionally accurate rational approximations of unbounded order."
     ]
   },
   {
@@ -3023,6 +3351,10 @@
       "Arithmetic dynamics",
       "perturbations",
       "initial conditions"
+    ],
+    "description": "For a fixed degree at least three, reusing earlier readings keeps the worst-case cost between n and n+2. Paying afresh for each reading raises the leading order to n log n.",
+    "context": [
+      "Measure the smallest prime exponent of the coordinates after n updates of a degree-d rule, normalized by dⁿ. An open prime-adic region fixes finitely many low digits. A Liouville value has exceptionally accurate rational approximations of unbounded order."
     ]
   },
   {
@@ -3056,6 +3388,10 @@
       "Output diversity",
       "tensor rank",
       "asymptotic spectra"
+    ],
+    "description": "Changing how a tensor feeds outputs into the next step permits different growth laws for distinguishable outputs within one static tensor orbit. Standard rank and capacity data fail to distinguish them.",
+    "context": [
+      "For an integral homogeneous map of degree d, start with a vector having at least one odd coordinate. Normalize the least coordinate exponent of 2 at step j by dʲ. Diversity counts the intervals of width d⁻ⁿ meeting the fractional limits. Prevalence measures how often a random primitive input gives a transcendental limit."
     ]
   },
   {
@@ -3089,6 +3425,10 @@
       "Output diversity",
       "tensor rank",
       "asymptotic spectra"
+    ],
+    "description": "Taking two independent copies of the chosen feedback rule on product inputs realizes all 2ⁿ binary output prefixes of length n.",
+    "context": [
+      "For an integral homogeneous map of degree d, start with a vector having at least one odd coordinate. Normalize the least coordinate exponent of 2 at step j by dʲ. Diversity counts the intervals of width d⁻ⁿ meeting the fractional limits. Prevalence measures how often a random primitive input gives a transcendental limit."
     ]
   },
   {
@@ -3122,6 +3462,10 @@
       "Output diversity",
       "tensor rank",
       "asymptotic spectra"
+    ],
+    "description": "Sorting determinant-one output changes by their residues modulo four classifies the possible feedback behaviors and their limiting information per step.",
+    "context": [
+      "For an integral homogeneous map of degree d, start with a vector having at least one odd coordinate. Normalize the least coordinate exponent of 2 at step j by dʲ. Diversity counts the intervals of width d⁻ⁿ meeting the fractional limits. Prevalence measures how often a random primitive input gives a transcendental limit."
     ]
   },
   {
@@ -3155,6 +3499,10 @@
       "Output diversity",
       "tensor rank",
       "asymptotic spectra"
+    ],
+    "description": "Polarize two rules from the integer output orbit and form their tensor product. The resulting map is regular, and matrix rank distinguishes classes of dyadic starting data.",
+    "context": [
+      "For an integral homogeneous map of degree d, start with a vector having at least one odd coordinate. Normalize the least coordinate exponent of 2 at step j by dʲ. Diversity counts the intervals of width d⁻ⁿ meeting the fractional limits. Prevalence measures how often a random primitive input gives a transcendental limit."
     ]
   },
   {
@@ -3188,6 +3536,10 @@
       "Output diversity",
       "tensor rank",
       "asymptotic spectra"
+    ],
+    "description": "For independent uniformly distributed primitive dyadic inputs, the fractional part of the rate of any fixed positive number of product copies has a singular distribution.",
+    "context": [
+      "For an integral homogeneous map of degree d, start with a vector having at least one odd coordinate. Normalize the least coordinate exponent of 2 at step j by dʲ. Diversity counts the intervals of width d⁻ⁿ meeting the fractional limits. Prevalence measures how often a random primitive input gives a transcendental limit."
     ]
   },
   {
@@ -3221,6 +3573,10 @@
       "Simulation",
       "tensor restriction",
       "catalytic embeddings"
+    ],
+    "description": "A monotone numerical measure of ordinary tensors gives a dynamical spectral value when evaluated on the compatible tensor construction. These values supply necessary comparisons for simulation.",
+    "context": [
+      "The output of a system becomes its next input. An embedding must respect this update. The asymptotic comparison allows parallel copies and controls their growth as the number of tensor factors increases."
     ]
   },
   {
@@ -3259,6 +3615,10 @@
       "Simulation",
       "tensor restriction",
       "catalytic embeddings"
+    ],
+    "description": "One finite permutation system asymptotically embeds in another exactly when its state count is no larger and its permutation order divides the other order.",
+    "context": [
+      "The output of a system becomes its next input. An embedding must respect this update. The asymptotic comparison allows parallel copies and controls their growth as the number of tensor factors increases."
     ]
   },
   {
@@ -3292,6 +3652,10 @@
       "Simulation",
       "tensor restriction",
       "catalytic embeddings"
+    ],
+    "description": "Three binary feedback rules remain mutually separated under iteration-compatible embeddings. Even arbitrarily many parallel copies of a matching power cannot remove the obstruction.",
+    "context": [
+      "The output of a system becomes its next input. An embedding must respect this update. The asymptotic comparison allows parallel copies and controls their growth as the number of tensor factors increases."
     ]
   },
   {
@@ -3325,6 +3689,10 @@
       "Simulation",
       "tensor restriction",
       "catalytic embeddings"
+    ],
+    "description": "For systems with field symmetries and information loss, numerical dimension and loss comparisons must be accompanied by reverse inclusion of the relevant symmetry kernels.",
+    "context": [
+      "The output of a system becomes its next input. An embedding must respect this update. The asymptotic comparison allows parallel copies and controls their growth as the number of tensor factors increases."
     ]
   },
   {
@@ -3358,6 +3726,10 @@
       "Simulation",
       "tensor restriction",
       "catalytic embeddings"
+    ],
+    "description": "A fixed auxiliary system can enable transformations blocked by information loss or field symmetry. Two dimension inequalities remain necessary even when the auxiliary system is returned.",
+    "context": [
+      "The output of a system becomes its next input. An embedding must respect this update. The asymptotic comparison allows parallel copies and controls their growth as the number of tensor factors increases."
     ]
   },
   {
@@ -3400,6 +3772,10 @@
       "Changing tensors",
       "lattice growth",
       "recurrent dynamics"
+    ],
+    "description": "A shared update can keep rank three for any prescribed initial duration before dropping permanently to two. The starting state controls when rank is lost.",
+    "context": [
+      "The state and its bilinear update rule evolve together. Evaluating the current rule with one input fixed at the current state gives a linear operator. Apply that operator to the state and to the output of the rule itself."
     ]
   },
   {
@@ -3433,6 +3809,10 @@
       "Changing tensors",
       "lattice growth",
       "recurrent dynamics"
+    ],
+    "description": "A compact attractor stores the possible pasts of angle tripling. Different backward histories can share the same present angle and correspond to distinct points of the attractor.",
+    "context": [
+      "The state and its bilinear update rule evolve together. Evaluating the current rule with one input fixed at the current state gives a linear operator. Apply that operator to the state and to the output of the rule itself."
     ]
   },
   {
@@ -3466,6 +3846,10 @@
       "Changing tensors",
       "lattice growth",
       "recurrent dynamics"
+    ],
+    "description": "After positive rescalings are identified, a family of coupled states approaches an invariant circle. Motion along the circle triples the angle and mixes initial positions.",
+    "context": [
+      "The state and its bilinear update rule evolve together. Evaluating the current rule with one input fixed at the current state gives a linear operator. Apply that operator to the state and to the output of the rule itself."
     ]
   },
   {
@@ -3499,6 +3883,10 @@
       "Changing tensors",
       "lattice growth",
       "recurrent dynamics"
+    ],
+    "description": "A four-coordinate update with no common polynomial factor still has a mixing attractor that retains past choices. Cancelling a shared factor cannot explain this behavior.",
+    "context": [
+      "The state and its bilinear update rule evolve together. Evaluating the current rule with one input fixed at the current state gives a linear operator. Apply that operator to the state and to the output of the rule itself."
     ]
   },
   {
@@ -3532,6 +3920,10 @@
       "Changing tensors",
       "lattice growth",
       "recurrent dynamics"
+    ],
+    "description": "Weak positive feedback turns angle doubling into an attracting solenoid. Each physical angle has a Cantor set of possible stored histories above it.",
+    "context": [
+      "The state and its bilinear update rule evolve together. Evaluating the current rule with one input fixed at the current state gives a linear operator. Apply that operator to the state and to the output of the rule itself."
     ]
   },
   {
@@ -3570,6 +3962,10 @@
       "Solenoids",
       "dynamical systems",
       "feedback"
+    ],
+    "description": "Explicit bounds on how the perturbation changes with the angular and memory coordinates keep the update injective inside a trapping region, allowing recovery of the solenoid.",
+    "context": [
+      "A solenoid retains histories of an expanding angle map in contracting transverse coordinates. The trapping region is a set mapped inside itself. An observable is a scalar reading of the state."
     ]
   },
   {
@@ -3603,6 +3999,10 @@
       "Solenoids",
       "dynamical systems",
       "feedback"
+    ],
+    "description": "On trajectories that remain in the trapping region, the strongest infinitesimal expansion grows at least as fast as 2.8 to the power of elapsed time.",
+    "context": [
+      "A solenoid retains histories of an expanding angle map in contracting transverse coordinates. The trapping region is a set mapped inside itself. An observable is a scalar reading of the state."
     ]
   },
   {
@@ -3636,6 +4036,10 @@
       "Solenoids",
       "dynamical systems",
       "feedback"
+    ],
+    "description": "A nonconstant observation on the attractor detects amplified changes on a relatively open set of endpoints. The response estimate is uniform for sufficiently long trajectories there.",
+    "context": [
+      "A solenoid retains histories of an expanding angle map in contracting transverse coordinates. The trapping region is a set mapped inside itself. An observable is a scalar reading of the state."
     ]
   },
   {
@@ -3674,6 +4078,10 @@
       "Fractal memory",
       "sensitivity",
       "learning"
+    ],
+    "description": "When the same parameter acts at every update, its component along the expanding direction decides whether state responses can remain uniformly bounded.",
+    "context": [
+      "A tied parameter changes the update at every time step. State response measures the derivative of the resulting trajectory with respect to that one shared parameter. Its unstable component lies in a direction amplified by iteration."
     ]
   },
   {
@@ -3707,6 +4115,10 @@
       "Integral conjugacy",
       "switching systems",
       "memory"
+    ],
+    "description": "For a coupled prime-adic update, the valuation of the input and of its coupling term determines how many memory states can be distinguished at a given precision.",
+    "context": [
+      "A coupling feeds one coordinate into another. A change of variables can remove it only if the correction respects the permitted arithmetic precision. Memory counts distinguishable outputs of the hidden histories."
     ]
   },
   {
@@ -3745,6 +4157,10 @@
       "Integral conjugacy",
       "switching systems",
       "memory"
+    ],
+    "description": "An arithmetic obstruction measures whether a change subtracting a function of the first coordinate from the second can remove the coupling consistently at every precision.",
+    "context": [
+      "A coupling feeds one coordinate into another. A change of variables can remove it only if the correction respects the permitted arithmetic precision. Memory counts distinguishable outputs of the hidden histories."
     ]
   },
   {
@@ -3778,6 +4194,10 @@
       "Integral conjugacy",
       "switching systems",
       "memory"
+    ],
+    "description": "For a sequence of switching rules, the largest obstruction to removing the accumulated coupling depends on both the rule family and the prime divisibility of the sequence length.",
+    "context": [
+      "A coupling feeds one coordinate into another. A change of variables can remove it only if the correction respects the permitted arithmetic precision. Memory counts distinguishable outputs of the hidden histories."
     ]
   },
   {
@@ -3811,6 +4231,10 @@
       "Integral conjugacy",
       "switching systems",
       "memory"
+    ],
+    "description": "Prescribing an admissible memory digit at every scale still leaves a set of starting points of Hausdorff dimension one half in the Cantor construction.",
+    "context": [
+      "A coupling feeds one coordinate into another. A change of variables can remove it only if the correction respects the permitted arithmetic precision. Memory counts distinguishable outputs of the hidden histories."
     ]
   },
   {
@@ -3849,6 +4273,10 @@
       "Integral conjugacy",
       "switching systems",
       "memory"
+    ],
+    "description": "Starting from (1,1,p), the quadratic update (xy, y(y+x), z²) advances its own arithmetic clock. Its coordinates have no common polynomial factor and the projective orbit is Zariski dense.",
+    "context": [
+      "A coupling feeds one coordinate into another. A change of variables can remove it only if the correction respects the permitted arithmetic precision. Memory counts distinguishable outputs of the hidden histories."
     ]
   },
   {
@@ -3887,6 +4315,10 @@
       "Integral conjugacy",
       "switching systems",
       "memory"
+    ],
+    "description": "Repeat a fixed schedule of advances and reads. With at least one advance, transcendence occurs exactly when a read position meets a divisibility test set by the number of advances.",
+    "context": [
+      "A coupling feeds one coordinate into another. A change of variables can remove it only if the correction respects the permitted arithmetic precision. Memory counts distinguishable outputs of the hidden histories."
     ]
   },
   {
@@ -3920,6 +4352,10 @@
       "Integral conjugacy",
       "switching systems",
       "memory"
+    ],
+    "description": "At an algebraic point strictly inside the unit disk other than zero, the constructed clock series and the constant one have no nontrivial linear relation with algebraic coefficients.",
+    "context": [
+      "A coupling feeds one coordinate into another. A change of variables can remove it only if the correction respects the permitted arithmetic precision. Memory counts distinguishable outputs of the hidden histories."
     ]
   },
   {
@@ -3953,6 +4389,10 @@
       "Integral conjugacy",
       "switching systems",
       "memory"
+    ],
+    "description": "Conditioning on recent ternary digits leaves a memory residue with a distribution made of a uniform part and one exceptional point mass. Its weight decays exponentially with the conditioning length.",
+    "context": [
+      "A coupling feeds one coordinate into another. A change of variables can remove it only if the correction respects the permitted arithmetic precision. Memory counts distinguishable outputs of the hidden histories."
     ]
   },
   {
@@ -3986,6 +4426,10 @@
       "Predictive memory",
       "arithmetic growth",
       "emergence"
+    ],
+    "description": "A controller choosing between two quadratic updates by polynomial sign tests of degree at most D realizes exactly the numbers in [0,1] of algebraic degree at most D over its coefficient field.",
+    "context": [
+      "From the seed (1,p), choose at each step between (x²,y²) and (p x²,y²). The controller has finite internal memory and tests signs of polynomials in the two prime exponents. K is the ordered real field of test coefficients. Degree here is measured over K."
     ]
   },
   {
@@ -4019,6 +4463,10 @@
       "Predictive memory",
       "arithmetic growth",
       "emergence"
+    ],
+    "description": "Divide the vector of coordinate prime exponents after n updates by dⁿ, where d is the polynomial degree. If this vector converges and exactly one monomial in each output minimizes the limiting weight, every limiting coordinate is rational.",
+    "context": [
+      "Prime divisibility is measured additively. For a nonzero integer, vₚ is the exponent of p in its factorization, and vₚ(0) is infinite. A pulse records extra common divisibility beyond the scaling predicted by the degree of the update."
     ]
   },
   {
@@ -4052,6 +4500,11 @@
       "Predictive memory",
       "arithmetic growth",
       "emergence"
+    ],
+    "description": "For the map (2y(x+2y), x(y−x)) at the prime 2, normalized common divisibility has rational limit exactly when the projective orbit eventually repeats.",
+    "context": [
+      "Choose a prime p and a nonzero integer vector X₀. Iterate a homogeneous polynomial map F of degree d ≥ 2 with integer coefficients. Regularity means its coordinates have no common nonzero zero over the algebraic closure in characteristic zero.",
+      "Let cₙ be the exponent of the largest power of p dividing every coordinate of Fⁿ(X₀). The growth rate L is the limit of cₙ/dⁿ. Each pulse eₙ = cₙ₊₁ − d cₙ measures the extra exponent gained in one step."
     ]
   },
   {
@@ -4085,6 +4538,11 @@
       "Predictive memory",
       "arithmetic growth",
       "emergence"
+    ],
+    "description": "If a rational sequence eventually obeys a fixed rational linear recurrence and converges along a set of indices occupying a positive fraction of arbitrarily long intervals, that limit must be rational.",
+    "context": [
+      "A rational linear recurrence expresses each new term as a fixed rational combination of a bounded number of earlier terms. Positive upper Banach density means the index set fills a positive fraction of arbitrarily long intervals.",
+      "The conclusion concerns convergence on those selected indices. The sequence need not converge along its full tail."
     ]
   },
   {
@@ -4118,6 +4576,11 @@
       "Predictive memory",
       "arithmetic growth",
       "emergence"
+    ],
+    "description": "If normalized common divisibility has irrational limit, times when a least-divisible coordinate uses only primes from a fixed finite set have vanishing upper density even across translated long intervals.",
+    "context": [
+      "Choose a prime p and a nonzero integer vector X₀. Iterate a homogeneous polynomial map F of degree d ≥ 2 with integer coefficients. Regularity means its coordinates have no common nonzero zero over the algebraic closure in characteristic zero.",
+      "Let cₙ be the exponent of the largest power of p dividing every coordinate of Fⁿ(X₀). The growth rate L is the limit of cₙ/dⁿ. Each pulse eₙ = cₙ₊₁ − d cₙ measures the extra exponent gained in one step."
     ]
   },
   {
@@ -4151,6 +4614,13 @@
       "Predictive memory",
       "arithmetic growth",
       "emergence"
+    ],
+    "description": "Suppose normalized prime divisibility along an integer orbit tends to an algebraic irrational. Then the first repeated block of m consecutive divisibility increments starts later than any fixed multiple of m for all sufficiently large m.",
+    "context": [
+      "Choose a prime p and a nonzero integer vector X₀. Iterate a homogeneous polynomial map F of degree d ≥ 2 with integer coefficients. Regularity means its coordinates have no common nonzero zero over the algebraic closure in characteristic zero.",
+      "Let cₙ be the exponent of the largest power of p dividing every coordinate of Fⁿ(X₀). The growth rate L is the limit of cₙ/dⁿ. Each pulse eₙ = cₙ₊₁ − d cₙ measures the extra exponent gained in one step.",
+      "Number the pulses from zero. R(m) is the first position where a run of m pulses matches an earlier run of the same length. Overlaps count. For example, in 1, 0, 1, 0 the block 1, 0 repeats at position 2, so R(2) = 2.",
+      "The conclusion R(m)/m → ∞ means that for every fixed C, the first repeated block starts after Cm once m is sufficiently large. A deterministic predictor with no external clock needs at least R(m) states to predict the next m pulses from every starting position. This is a necessary condition. It does not show that an algebraic irrational rate occurs."
     ]
   },
   {
@@ -4189,6 +4659,11 @@
       "Predictive memory",
       "arithmetic growth",
       "emergence"
+    ],
+    "description": "Predict the next m divisibility increments for (x,y) ↦ (2y(x+2y), x(y−x)) with x odd. Given y/x modulo 2ᵏ, the extra yes-or-no answers needed in the worst case equal the rounded-up binary logarithm of Fibonacci number max(m−k,0)+2.",
+    "context": [
+      "Let cₙ be the common exponent of 2 in the two coordinates after n steps. Predict the sequence of m values cₙ₊₁ − 2cₙ. Questions may be arbitrary binary predicates. Only the number of answers is charged. The Fibonacci sequence begins with 0, 1.",
+      "For 16 pulses, knowing 0, 4, 8, 12 or 16 low digits costs respectively 12, 9, 6, 3 or 0 further answers. The bound covers all allowed seeds, not just a single trajectory."
     ]
   },
   {
@@ -4227,6 +4702,10 @@
       "Resource tradeoffs",
       "prime support",
       "height"
+    ],
+    "description": "Producing every required output word and predicting it are separate constraints. The largest set of words left possible by one observation determines the minimum number of extra prediction bits.",
+    "context": [
+      "A realization must produce every required output word. A prediction must identify the word from supplied information and any extra answers. The height of a reduced rational is the larger absolute size of its numerator and denominator."
     ]
   },
   {
@@ -4265,6 +4744,10 @@
       "Resource tradeoffs",
       "prime support",
       "height"
+    ],
+    "description": "To cover every required length-m word with ratios of odd integers, the smallest worst-case numerator or denominator height is 2^(m−2)+1 for m at least three.",
+    "context": [
+      "A realization must produce every required output word. A prediction must identify the word from supplied information and any extra answers. The height of a reduced rational is the larger absolute size of its numerator and denominator."
     ]
   },
   {
@@ -4298,6 +4781,10 @@
       "Resource tradeoffs",
       "prime support",
       "height"
+    ],
+    "description": "Knowing k initial dyadic digits of a ratio leaves a Fibonacci-sized worst-case ambiguity among length-m words. Its binary logarithm rounded upward counts the extra yes-or-no answers.",
+    "context": [
+      "A realization must produce every required output word. A prediction must identify the word from supplied information and any extra answers. The height of a reduced rational is the larger absolute size of its numerator and denominator."
     ]
   },
   {
@@ -4331,6 +4818,10 @@
       "Resource tradeoffs",
       "prime support",
       "height"
+    ],
+    "description": "Several algebraic irrational targets can share polynomial tests when they have the same minimal polynomial. The largest minimal degree sets the necessary maximum test degree.",
+    "context": [
+      "A realization must produce every required output word. A prediction must identify the word from supplied information and any extra answers. The height of a reduced rational is the larger absolute size of its numerator and denominator."
     ]
   },
   {
@@ -4364,6 +4855,10 @@
       "Resource tradeoffs",
       "prime support",
       "height"
+    ],
+    "description": "Restricting odd ratios to a fixed finite generator set can force very large representative heights. Residue coverage bounds how costly it is to realize every output word.",
+    "context": [
+      "A realization must produce every required output word. A prediction must identify the word from supplied information and any extra answers. The height of a reduced rational is the larger absolute size of its numerator and denominator."
     ]
   },
   {
@@ -4402,6 +4897,10 @@
       "Resource tradeoffs",
       "prime support",
       "height"
+    ],
+    "description": "When observations must be requested in batches, the unresolved word count limits how much each batch can accomplish. Fibonacci counts give upper and lower bounds on the total queries.",
+    "context": [
+      "A realization must produce every required output word. A prediction must identify the word from supplied information and any extra answers. The height of a reduced rational is the larger absolute size of its numerator and denominator."
     ]
   },
   {
@@ -4435,6 +4934,10 @@
       "Resource tradeoffs",
       "prime support",
       "height"
+    ],
+    "description": "With restricted generators the normalized double logarithm of the height needed to cover all words can oscillate. Exceptional approximation scales prevent a single growth exponent.",
+    "context": [
+      "A realization must produce every required output word. A prediction must identify the word from supplied information and any extra answers. The height of a reduced rational is the larger absolute size of its numerator and denominator."
     ]
   },
   {
@@ -4468,6 +4971,10 @@
       "Resource tradeoffs",
       "prime support",
       "height"
+    ],
+    "description": "A fixed rational projective coordinate change transports both seeds and observations. Measuring precision with primitive projective representatives controls the resulting distortion.",
+    "context": [
+      "A realization must produce every required output word. A prediction must identify the word from supplied information and any extra answers. The height of a reduced rational is the larger absolute size of its numerator and denominator."
     ]
   },
   {
@@ -4501,6 +5008,10 @@
       "Resource tradeoffs",
       "prime support",
       "height"
+    ],
+    "description": "For irrational normalized divisibility growth, even a finite menu of rational coordinate changes can put the orbit on a fixed finite prime support only at uniformly sparse times.",
+    "context": [
+      "A realization must produce every required output word. A prediction must identify the word from supplied information and any extra answers. The height of a reduced rational is the larger absolute size of its numerator and denominator."
     ]
   },
   {
@@ -4534,6 +5045,10 @@
       "Resource tradeoffs",
       "prime support",
       "height"
+    ],
+    "description": "For a fixed set of generators the logarithm of the height needed to cover residue classes is comparable to a successive minimum of the associated lattice.",
+    "context": [
+      "A realization must produce every required output word. A prediction must identify the word from supplied information and any extra answers. The height of a reduced rational is the larger absolute size of its numerator and denominator."
     ]
   },
   {
@@ -4572,6 +5087,10 @@
       "Change of basis",
       "denominators",
       "arithmetic complexity"
+    ],
+    "description": "For a primitive integer direction of height H, a continued-fraction denominator q gives a unimodular frame of size at most q leaving residual size at most H/q.",
+    "context": [
+      "Represent a rational direction by a primitive integer column v. A unimodular integer matrix A has determinant ±1. Charge the largest absolute entry of A for changing coordinates and the largest absolute coordinate of Av for the residual state. Taking binary logarithms measures the two budgets in bits."
     ]
   },
   {
@@ -4605,6 +5124,10 @@
       "Change of basis",
       "denominators",
       "arithmetic complexity"
+    ],
+    "description": "Every closed subset of the unit interval containing both endpoints can occur as a limiting set of feasible splits between coordinate-change cost and residual size.",
+    "context": [
+      "Represent a rational direction by a primitive integer column v. A unimodular integer matrix A has determinant ±1. Charge the largest absolute entry of A for changing coordinates and the largest absolute coordinate of Av for the residual state. Taking binary logarithms measures the two budgets in bits."
     ]
   },
   {
@@ -4638,6 +5161,10 @@
       "Change of basis",
       "denominators",
       "arithmetic complexity"
+    ],
+    "description": "Testing distance to feasible budget splits at rational points detects inclusion of closed cost profiles. Optimizing only nonnegative linear prices can miss these distinctions.",
+    "context": [
+      "Represent a rational direction by a primitive integer column v. A unimodular integer matrix A has determinant ±1. Charge the largest absolute entry of A for changing coordinates and the largest absolute coordinate of Av for the residual state. Taking binary logarithms measures the two budgets in bits."
     ]
   },
   {
@@ -4671,6 +5198,10 @@
       "Change of basis",
       "denominators",
       "arithmetic complexity"
+    ],
+    "description": "An invertible rational change of coordinates followed by primitive reduction shifts the frame and residual bit budgets by controlled amounts, preserving their limiting comparison.",
+    "context": [
+      "Represent a rational direction by a primitive integer column v. A unimodular integer matrix A has determinant ±1. Charge the largest absolute entry of A for changing coordinates and the largest absolute coordinate of Av for the residual state. Taking binary logarithms measures the two budgets in bits."
     ]
   },
   {
@@ -4704,6 +5235,10 @@
       "Change of basis",
       "denominators",
       "arithmetic complexity"
+    ],
+    "description": "If no direction remains on the Jacobian zero set for a prescribed run of steps, each block contains a direction whose coordinate cost grows at least as a power of its height.",
+    "context": [
+      "Represent a rational direction by a primitive integer column v. A unimodular integer matrix A has determinant ±1. Charge the largest absolute entry of A for changing coordinates and the largest absolute coordinate of Av for the residual state. Taking binary logarithms measures the two budgets in bits."
     ]
   },
   {
@@ -4737,6 +5272,10 @@
       "Projection geometry",
       "tensor recovery",
       "rotations"
+    ],
+    "description": "An unknown linear map takes n input coordinates to m outputs. Each view chooses an input and discards one output direction. Exact recovery takes n plus the ceiling of n/(m−1) views, even with rational directions.",
+    "context": [
+      "A view of an m-by-n matrix A selects a unit input p and a unit direction f to hide. It reports the component of Ap perpendicular to f. An isotropic collection measures every unit matrix perturbation with equal total squared sensitivity."
     ]
   },
   {
@@ -4770,6 +5309,10 @@
       "Projection geometry",
       "tensor recovery",
       "rotations"
+    ],
+    "description": "The weakest recovered direction bounds how stable a collection of projected measurements can be. Equality requires both uniformly spread inputs and mutual orthogonality of the missing product directions.",
+    "context": [
+      "A view of an m-by-n matrix A selects a unit input p and a unit direction f to hide. It reports the component of Ap perpendicular to f. An isotropic collection measures every unit matrix perturbation with equal total squared sensitivity."
     ]
   },
   {
@@ -4803,6 +5346,10 @@
       "Projection geometry",
       "tensor recovery",
       "rotations"
+    ],
+    "description": "Choosing each projection after seeing earlier measurements cannot reduce the worst-case number of views required to reconstruct an unrestricted linear map exactly.",
+    "context": [
+      "A view of an m-by-n matrix A selects a unit input p and a unit direction f to hide. It reports the component of Ap perpendicular to f. An isotropic collection measures every unit matrix perturbation with equal total squared sensitivity."
     ]
   },
   {
@@ -4841,6 +5388,11 @@
       "Projection geometry",
       "tensor recovery",
       "rotations"
+    ],
+    "description": "For the prescribed three-dimensional rotating measurement schedule, equal sensitivity in every direction is possible at every real length from nine onward. Rational rotations require a positive multiple of twelve views.",
+    "context": [
+      "A view of an m-by-n matrix A selects a unit input p and a unit direction f to hide. It reports the component of Ap perpendicular to f. An isotropic collection measures every unit matrix perturbation with equal total squared sensitivity.",
+      "For a three-by-three matrix, generate the input directions by repeatedly applying one rotation and the hidden directions by another. Both start from fixed unit vectors. Equal sensitivity means the total observed squared norm is the same for every matrix of unit Frobenius norm. Nine views can achieve this over the reals. The first possible rational rotation schedule has twelve views."
     ]
   },
   {
@@ -4879,6 +5431,10 @@
       "Projection geometry",
       "tensor recovery",
       "rotations"
+    ],
+    "description": "Within a calibrated family of rational rotations, bounding numerator and denominator size limits how close the observations can come to perfect balance. The best deficit decays with inverse-square exponent.",
+    "context": [
+      "A view of an m-by-n matrix A selects a unit input p and a unit direction f to hide. It reports the component of Ap perpendicular to f. An isotropic collection measures every unit matrix perturbation with equal total squared sensitivity."
     ]
   },
   {
@@ -4917,6 +5473,10 @@
       "Projection geometry",
       "tensor recovery",
       "rotations"
+    ],
+    "description": "Each projected measurement contributes m−1 units of total squared sensitivity. Any extra sensitivity assigned to stronger directions comes out of the budget available for the weakest one.",
+    "context": [
+      "A view of an m-by-n matrix A selects a unit input p and a unit direction f to hide. It reports the component of Ap perpendicular to f. An isotropic collection measures every unit matrix perturbation with equal total squared sensitivity."
     ]
   },
   {
@@ -4950,6 +5510,10 @@
       "Projection geometry",
       "tensor recovery",
       "rotations"
+    ],
+    "description": "For a three-dimensional map measured with five partial views, even the best design falls a strictly positive distance short of the ideal uniform sensitivity bound.",
+    "context": [
+      "A view of an m-by-n matrix A selects a unit input p and a unit direction f to hide. It reports the component of Ap perpendicular to f. An isotropic collection measures every unit matrix perturbation with equal total squared sensitivity."
     ]
   },
   {
@@ -4988,6 +5552,10 @@
       "Projection geometry",
       "tensor recovery",
       "rotations"
+    ],
+    "description": "For consecutive rotating views to be isotropic, the schedule length must accommodate two sufficiently large coprime periods. At the product of the two dimensions this requires those dimensions to be coprime.",
+    "context": [
+      "A view of an m-by-n matrix A selects a unit input p and a unit direction f to hide. It reports the component of Ap perpendicular to f. An isotropic collection measures every unit matrix perturbation with equal total squared sensitivity."
     ]
   },
   {
@@ -5021,6 +5589,10 @@
       "Computational complexity",
       "tensor iteration",
       "PSPACE"
+    ],
+    "description": "For quadratic iteration modulo a prime power, fixing the prime and state dimension permits efficient tests for a coordinate vanishing at a specified time or remaining zero eventually, even as precision increases.",
+    "context": [
+      "The update is F(x) = T(x,x) for a symmetric bilinear operation on residues modulo pᵏ. Time is supplied in binary and precision is explicit. A specified-time query tests one coordinate for zero. An eventual query asks whether it remains zero after some finite time."
     ]
   },
   {
@@ -5054,6 +5626,10 @@
       "Computational complexity",
       "tensor iteration",
       "PSPACE"
+    ],
+    "description": "Modulo a power of two, every coordinate of a quadratic update defined by a symmetric bilinear tensor can be predicted efficiently at a binary-encoded time, with the precision supplied explicitly.",
+    "context": [
+      "The update is F(x) = T(x,x) for a symmetric bilinear operation on residues modulo pᵏ. Time is supplied in binary and precision is explicit. A specified-time query tests one coordinate for zero. An eventual query asks whether it remains zero after some finite time."
     ]
   },
   {
@@ -5087,6 +5663,10 @@
       "Computational complexity",
       "tensor iteration",
       "PSPACE"
+    ],
+    "description": "When dimension and explicitly supplied binary precision both vary, deciding whether a coordinate eventually stays zero under symmetric quadratic iteration is coNP-complete.",
+    "context": [
+      "The update is F(x) = T(x,x) for a symmetric bilinear operation on residues modulo pᵏ. Time is supplied in binary and precision is explicit. A specified-time query tests one coordinate for zero. An eventual query asks whether it remains zero after some finite time."
     ]
   },
   {
@@ -5120,6 +5700,10 @@
       "Computational complexity",
       "tensor iteration",
       "PSPACE"
+    ],
+    "description": "At any fixed odd prime and positive precision, testing whether a coordinate vanishes at a binary-encoded time or stays zero eventually is PSPACE-complete as the number of variables grows.",
+    "context": [
+      "The update is F(x) = T(x,x) for a symmetric bilinear operation on residues modulo pᵏ. Time is supplied in binary and precision is explicit. A specified-time query tests one coordinate for zero. An eventual query asks whether it remains zero after some finite time."
     ]
   },
   {
@@ -5153,6 +5737,10 @@
       "Computational complexity",
       "tensor iteration",
       "PSPACE"
+    ],
+    "description": "For a fixed odd prime, deciding whether the exact linear measurements needed to recover one further digit fit a supplied budget can be PSPACE-complete.",
+    "context": [
+      "The update is F(x) = T(x,x) for a symmetric bilinear operation on residues modulo pᵏ. Time is supplied in binary and precision is explicit. A specified-time query tests one coordinate for zero. An eventual query asks whether it remains zero after some finite time."
     ]
   },
   {
@@ -5191,6 +5779,10 @@
       "Computational complexity",
       "tensor iteration",
       "PSPACE"
+    ],
+    "description": "Identify parameter shifts that leave an observable unchanged, and quotient out those shifts. The minimum number of preselected exact linear readings is the number of nonzero cyclic factors in a minimal decomposition of that quotient.",
+    "context": [
+      "The update is F(x) = T(x,x) for a symmetric bilinear operation on residues modulo pᵏ. Time is supplied in binary and precision is explicit. A specified-time query tests one coordinate for zero. An eventual query asks whether it remains zero after some finite time."
     ]
   },
   {
@@ -5224,6 +5816,10 @@
       "Computational complexity",
       "tensor iteration",
       "PSPACE"
+    ],
+    "description": "A limiting prime-adic sensor shifts every difference in valuation by the same number of digits. It therefore retains the entire forcing value with a fixed precision delay.",
+    "context": [
+      "The update is F(x) = T(x,x) for a symmetric bilinear operation on residues modulo pᵏ. Time is supplied in binary and precision is explicit. A specified-time query tests one coordinate for zero. An eventual query asks whether it remains zero after some finite time."
     ]
   },
   {
@@ -5262,6 +5858,10 @@
       "Computational complexity",
       "tensor iteration",
       "PSPACE"
+    ],
+    "description": "At odd primes a family of regular integer tensors symmetric in all three indices can implement reversible computation on encoded states, even with bounded interactions.",
+    "context": [
+      "The update is F(x) = T(x,x) for a symmetric bilinear operation on residues modulo pᵏ. Time is supplied in binary and precision is explicit. A specified-time query tests one coordinate for zero. An eventual query asks whether it remains zero after some finite time."
     ]
   },
   {
@@ -5295,6 +5895,10 @@
       "Computational complexity",
       "tensor iteration",
       "PSPACE"
+    ],
+    "description": "Two regular symmetric tensor families can agree on the simulated dynamics while exhibiting different rank sets. The encoded evolution alone cannot determine those ambient ranks.",
+    "context": [
+      "The update is F(x) = T(x,x) for a symmetric bilinear operation on residues modulo pᵏ. Time is supplied in binary and precision is explicit. A specified-time query tests one coordinate for zero. An eventual query asks whether it remains zero after some finite time."
     ]
   },
   {
@@ -5333,6 +5937,10 @@
       "Higher derivatives",
       "perturbation",
       "identifiability"
+    ],
+    "description": "For experiments restricted to a common invariant subspace, agreement of the two rules on that subspace is necessary and sufficient for identical adaptive observation histories.",
+    "context": [
+      "An internal experiment may prepare, evolve and reset states only within an invariant linear subspace. An external perturbation can leave that subspace. Its order is the degree of the perturbation parameter in the measured response."
     ]
   },
   {
@@ -5366,6 +5974,10 @@
       "Higher derivatives",
       "perturbation",
       "identifiability"
+    ],
+    "description": "Keep a quadratic law fixed on a subspace and vary its extension. The extensions with a nonzero common zero form one irreducible hypersurface in the space of completions.",
+    "context": [
+      "An internal experiment may prepare, evolve and reset states only within an invariant linear subspace. An external perturbation can leave that subspace. Its order is the degree of the perturbation parameter in the measured response."
     ]
   },
   {
@@ -5399,6 +6011,10 @@
       "Higher derivatives",
       "perturbation",
       "identifiability"
+    ],
+    "description": "To identify a regular symmetric extension one must probe enough independent directions outside the visible subspace. Generic choices attain the bound, with an extra direction in dimension five.",
+    "context": [
+      "An internal experiment may prepare, evolve and reset states only within an invariant linear subspace. An external perturbation can leave that subspace. Its order is the degree of the perturbation parameter in the measured response."
     ]
   },
   {
@@ -5432,6 +6048,10 @@
       "Higher derivatives",
       "perturbation",
       "identifiability"
+    ],
+    "description": "Over the field of five elements, regular symmetric quadratics can agree internally while a higher-order perturbation coefficient distinguishes them. Deciding whether that coefficient is nonzero is PSPACE-complete.",
+    "context": [
+      "An internal experiment may prepare, evolve and reset states only within an invariant linear subspace. An external perturbation can leave that subspace. Its order is the degree of the perturbation parameter in the measured response."
     ]
   },
   {
@@ -5465,6 +6085,10 @@
       "Higher derivatives",
       "perturbation",
       "identifiability"
+    ],
+    "description": "A single finite-range quadratic update repeated along a ring can simulate reversible dynamics on coded inputs. The size and starting data of the ring carry the variable instance.",
+    "context": [
+      "An internal experiment may prepare, evolve and reset states only within an invariant linear subspace. An external perturbation can leave that subspace. Its order is the degree of the perturbation parameter in the measured response."
     ]
   },
   {
@@ -5503,6 +6127,10 @@
       "Higher derivatives",
       "perturbation",
       "identifiability"
+    ],
+    "description": "A symmetric quadratic system can reveal its own binary parameters in sequence. A moving marker visits the sites and writes each previously hidden bit into a record.",
+    "context": [
+      "An internal experiment may prepare, evolve and reset states only within an invariant linear subspace. An external perturbation can leave that subspace. Its order is the degree of the perturbation parameter in the measured response."
     ]
   },
   {
@@ -5536,6 +6164,10 @@
       "Higher derivatives",
       "perturbation",
       "identifiability"
+    ],
+    "description": "A perturbation propagated around a ring first returns at degree 2ⁿ for a ring of length n. All lower-order response tests miss that returning signal.",
+    "context": [
+      "An internal experiment may prepare, evolve and reset states only within an invariant linear subspace. An external perturbation can leave that subspace. Its order is the degree of the perturbation parameter in the measured response."
     ]
   },
   {
@@ -5569,6 +6201,10 @@
       "Higher derivatives",
       "perturbation",
       "identifiability"
+    ],
+    "description": "Even repeated small injections chosen from earlier truncated readings cannot reveal the hidden law below the specified exponential response order.",
+    "context": [
+      "An internal experiment may prepare, evolve and reset states only within an invariant linear subspace. An external perturbation can leave that subspace. Its order is the degree of the perturbation parameter in the measured response."
     ]
   },
   {
@@ -5607,6 +6243,10 @@
       "Observational equivalence",
       "shared references",
       "noise"
+    ],
+    "description": "Two distinct integral algebra structures give the same public observation histories to observers using the allowed local operations, even with finitely many parallel tensor copies.",
+    "context": [
+      "An internal observer can construct instruments from the permitted local operations and compare public readings. A calibration identifies the same component across observations. When rational selections are allowed, the denominator budget bounds the cost of clearing their fractions."
     ]
   },
   {
@@ -5645,6 +6285,10 @@
       "Observational equivalence",
       "shared references",
       "noise"
+    ],
+    "description": "A finite measuring device outputs a message and retains a memory state. Whether future questions remain answerable depends on which original states their combined record merges.",
+    "context": [
+      "An internal observer can construct instruments from the permitted local operations and compare public readings. A calibration identifies the same component across observations. When rational selections are allowed, the denominator budget bounds the cost of clearing their fractions."
     ]
   },
   {
@@ -5678,6 +6322,10 @@
       "Observational equivalence",
       "shared references",
       "noise"
+    ],
+    "description": "One trusted identification of a component shared across local systems suffices to distinguish the example pair. Without that calibration the two structures agree observationally.",
+    "context": [
+      "An internal observer can construct instruments from the permitted local operations and compare public readings. A calibration identifies the same component across observations. When rational selections are allowed, the denominator budget bounds the cost of clearing their fractions."
     ]
   },
   {
@@ -5711,6 +6359,10 @@
       "Observational equivalence",
       "shared references",
       "noise"
+    ],
+    "description": "Calibration at every proper subset of the selected primes can give identical results for two structures even though calibrating the entire set separates them.",
+    "context": [
+      "An internal observer can construct instruments from the permitted local operations and compare public readings. A calibration identifies the same component across observations. When rational selections are allowed, the denominator budget bounds the cost of clearing their fractions."
     ]
   },
   {
@@ -5749,6 +6401,10 @@
       "Observational equivalence",
       "shared references",
       "noise"
+    ],
+    "description": "For every odd prime power m greater than four, two locally indistinguishable orders require respective modular representative heights one and m−1 in the specified separation test.",
+    "context": [
+      "An internal observer can construct instruments from the permitted local operations and compare public readings. A calibration identifies the same component across observations. When rational selections are allowed, the denominator budget bounds the cost of clearing their fractions."
     ]
   },
   {
@@ -5787,6 +6443,10 @@
       "Observational equivalence",
       "shared references",
       "noise"
+    ],
+    "description": "In a star-shaped system of prime-labelled constraints, each doubling of the allowed denominator can cut the required rank by a factor of four until rank one is reached.",
+    "context": [
+      "An internal observer can construct instruments from the permitted local operations and compare public readings. A calibration identifies the same component across observations. When rational selections are allowed, the denominator budget bounds the cost of clearing their fractions."
     ]
   },
   {
@@ -5825,6 +6485,10 @@
       "Observational equivalence",
       "shared references",
       "noise"
+    ],
+    "description": "For a connected graph on N vertices, a prime-labelled separation experiment has a critical exponent bounded by the base-p logarithm of N. A cheapest singleton can make the bound exact.",
+    "context": [
+      "An internal observer can construct instruments from the permitted local operations and compare public readings. A calibration identifies the same component across observations. When rational selections are allowed, the denominator budget bounds the cost of clearing their fractions."
     ]
   },
   {
@@ -5858,6 +6522,10 @@
       "Observational equivalence",
       "shared references",
       "noise"
+    ],
+    "description": "Over many copies, scalar prices for rank and denominator determine supporting lines of the closed convex region of achievable costs. The normalized price has a limit.",
+    "context": [
+      "An internal observer can construct instruments from the permitted local operations and compare public readings. A calibration identifies the same component across observations. When rational selections are allowed, the denominator budget bounds the cost of clearing their fractions."
     ]
   },
   {
@@ -5900,6 +6568,10 @@
       "Observational equivalence",
       "shared references",
       "noise"
+    ],
+    "description": "In a two-copy selection problem the least nonzero rank drops in stages as the denominator budget increases. At 70 an off-diagonal pair becomes affordable before a singleton does.",
+    "context": [
+      "An internal observer can construct instruments from the permitted local operations and compare public readings. A calibration identifies the same component across observations. When rational selections are allowed, the denominator budget bounds the cost of clearing their fractions."
     ]
   },
   {
@@ -5938,6 +6610,10 @@
       "Observational equivalence",
       "shared references",
       "noise"
+    ],
+    "description": "For the specified selection model, products of single-site choices and off-diagonal pairs attain the best weighted price at every depth. Larger correlated blocks cannot improve it.",
+    "context": [
+      "An internal observer can construct instruments from the permitted local operations and compare public readings. A calibration identifies the same component across observations. When rational selections are allowed, the denominator budget bounds the cost of clearing their fractions."
     ]
   },
   {
@@ -5980,6 +6656,10 @@
       "Observational equivalence",
       "shared references",
       "noise"
+    ],
+    "description": "When selected observations have equal pairwise noise correlation, the benefit of adding another off-diagonal pair can be decided by comparing its variance saving against the correlation penalty.",
+    "context": [
+      "An internal observer can construct instruments from the permitted local operations and compare public readings. A calibration identifies the same component across observations. When rational selections are allowed, the denominator budget bounds the cost of clearing their fractions."
     ]
   },
   {
@@ -6018,6 +6698,10 @@
       "Commuting diagrams",
       "distributed memory",
       "graph colouring"
+    ],
+    "description": "Readers sharing an evolving record must agree on a partition that remains valid after updates. Merely distinguishing states with conflicting future predictions can require fewer labels.",
+    "context": [
+      "Each reader has a private view of the state. A common label helps the readers answer questions. Maintaining it also requires updating the label consistently after a transformation. Cost counts labels unless expressed in field symbols."
     ]
   },
   {
@@ -6056,6 +6740,10 @@
       "Commuting diagrams",
       "distributed memory",
       "graph colouring"
+    ],
+    "description": "In a cyclic example one shared bit predicts every future reading, but keeping that record consistent through updates needs twice the smallest prime factor of the cycle length in labels.",
+    "context": [
+      "Each reader has a private view of the state. A common label helps the readers answer questions. Maintaining it also requires updating the label consistently after a transformation. Cost counts labels unless expressed in field symbols."
     ]
   },
   {
@@ -6089,6 +6777,10 @@
       "Commuting diagrams",
       "distributed memory",
       "graph colouring"
+    ],
+    "description": "With too few labels for exact maintenance on a cycle, the best common record makes one update error per cycle under the specified uniform error criterion.",
+    "context": [
+      "Each reader has a private view of the state. A common label helps the readers answer questions. Maintaining it also requires updating the label consistently after a transformation. Cost counts labels unless expressed in field symbols."
     ]
   },
   {
@@ -6122,6 +6814,10 @@
       "Commuting diagrams",
       "distributed memory",
       "graph colouring"
+    ],
+    "description": "For several independent cyclic clocks, prediction needs one bit per clock. Maintaining a common record instead depends on the largest subgroup avoiding specified forbidden differences.",
+    "context": [
+      "Each reader has a private view of the state. A common label helps the readers answer questions. Maintaining it also requires updating the label consistently after a transformation. Cost counts labels unless expressed in field symbols."
     ]
   },
   {
@@ -6155,6 +6851,10 @@
       "Commuting diagrams",
       "distributed memory",
       "graph colouring"
+    ],
+    "description": "A cyclic observation system with two nested sensors can encode a graph problem. The asymptotic cost of a common record is controlled by the graph’s linear Shannon capacity.",
+    "context": [
+      "Each reader has a private view of the state. A common label helps the readers answer questions. Maintaining it also requires updating the label consistently after a transformation. Cost counts labels unless expressed in field symbols."
     ]
   },
   {
@@ -6188,6 +6888,10 @@
       "Commuting diagrams",
       "distributed memory",
       "graph colouring"
+    ],
+    "description": "When a prime-length clock has two potentially confused positions, reusing the same calibration across copies and choosing fresh calibrations impose different constraints on a shared register.",
+    "context": [
+      "Each reader has a private view of the state. A common label helps the readers answer questions. Maintaining it also requires updating the label consistently after a transformation. Cost counts labels unless expressed in field symbols."
     ]
   },
   {
@@ -6221,6 +6925,10 @@
       "Commuting diagrams",
       "distributed memory",
       "graph colouring"
+    ],
+    "description": "Each of two self-inverse transformations can be tracked with at most two labels. Tracking their composition with the same binary sensor may require all but one of the state count in labels.",
+    "context": [
+      "Each reader has a private view of the state. A common label helps the readers answer questions. Maintaining it also requires updating the label consistently after a transformation. Cost counts labels unless expressed in field symbols."
     ]
   },
   {
@@ -6263,6 +6971,10 @@
       "Commuting diagrams",
       "distributed memory",
       "graph colouring"
+    ],
+    "description": "For the full linear sensor model over a finite field, a common subspace on which the transformations act as scalars determines the identical costs of prediction and record maintenance.",
+    "context": [
+      "Each reader has a private view of the state. A common label helps the readers answer questions. Maintaining it also requires updating the label consistently after a transformation. Cost counts labels unless expressed in field symbols."
     ]
   },
   {
@@ -6305,6 +7017,10 @@
       "Commuting diagrams",
       "distributed memory",
       "graph colouring"
+    ],
+    "description": "For a full family of linear readers, storing enough for each transformation separately bounds the cost of tracking their joint action or their composition.",
+    "context": [
+      "Each reader has a private view of the state. A common label helps the readers answer questions. Maintaining it also requires updating the label consistently after a transformation. Cost counts labels unless expressed in field symbols."
     ]
   },
   {
@@ -6343,6 +7059,10 @@
       "Commuting diagrams",
       "distributed memory",
       "graph colouring"
+    ],
+    "description": "When the shared alphabet falls below the exact linear observation cost, disjoint pairs of states that require different updates give a quantitative lower bound on the average error.",
+    "context": [
+      "Each reader has a private view of the state. A common label helps the readers answer questions. Maintaining it also requires updating the label consistently after a transformation. Cost counts labels unless expressed in field symbols."
     ]
   },
   {
@@ -6376,6 +7096,10 @@
       "Commuting diagrams",
       "distributed memory",
       "graph colouring"
+    ],
+    "description": "Partial calibration groups clocks by the scales they share. The group sizes bound the dimension of a subgroup that can remain indistinguishable without causing conflicting observations.",
+    "context": [
+      "Each reader has a private view of the state. A common label helps the readers answer questions. Maintaining it also requires updating the label consistently after a transformation. Cost counts labels unless expressed in field symbols."
     ]
   },
   {
@@ -6409,6 +7133,10 @@
       "Commuting diagrams",
       "distributed memory",
       "graph colouring"
+    ],
+    "description": "A set of linear sensors can certify the same one-step cost as the full sensor family when its projective directions meet a strong blocking condition that detects every failure of parallelism.",
+    "context": [
+      "Each reader has a private view of the state. A common label helps the readers answer questions. Maintaining it also requires updating the label consistently after a transformation. Cost counts labels unless expressed in field symbols."
     ]
   },
   {
@@ -6442,6 +7170,10 @@
       "Algebra reconstruction",
       "consistency cost",
       "inverse problems"
+    ],
+    "description": "Ordinary consistency prices may depend only on the dimension spanned by selected components. Distinct nonisomorphic algebra multiplications can therefore give identical prices for every ordinary test.",
+    "context": [
+      "An observer over a finite field knows addition, scalar multiplication and the unit but cannot directly read a product. Instead the observer can request the minimum consistency cost of a chosen experiment."
     ]
   },
   {
@@ -6484,6 +7216,10 @@
       "Algebra reconstruction",
       "consistency cost",
       "inverse problems"
+    ],
+    "description": "Allowing tests with two-by-two matrices over an algebra lets an observer decide whether a proposed product c equals ab by varying one scalar and checking the resulting costs.",
+    "context": [
+      "An observer over a finite field knows addition, scalar multiplication and the unit but cannot directly read a product. Instead the observer can request the minimum consistency cost of a chosen experiment."
     ]
   },
   {
@@ -6522,6 +7258,10 @@
       "Algebra reconstruction",
       "consistency cost",
       "inverse problems"
+    ],
+    "description": "To test whether c equals ab using internal multiplication operators, compare the residual between successive multiplication and multiplication by c, then test it after an additional nonscalar action.",
+    "context": [
+      "An observer over a finite field knows addition, scalar multiplication and the unit but cannot directly read a product. Instead the observer can request the minimum consistency cost of a chosen experiment."
     ]
   },
   {
@@ -6555,6 +7295,10 @@
       "Algebra reconstruction",
       "consistency cost",
       "inverse problems"
+    ],
+    "description": "For some finite commutative algebras with named coordinates, restricting the size of matrix experiments forces exponentially many consistency-price queries to recover the hidden law.",
+    "context": [
+      "An observer over a finite field knows addition, scalar multiplication and the unit but cannot directly read a product. Instead the observer can request the minimum consistency cost of a chosen experiment."
     ]
   },
   {
@@ -6588,6 +7332,10 @@
       "Internal observers",
       "observable quotient",
       "query complexity"
+    ],
+    "description": "Identify generated states whenever no permitted experiment can separate them. The resulting observable algebra is determined up to isomorphism and attains the smallest consistency cost compatible with the record.",
+    "context": [
+      "A finite-dimensional space has a bilinear product, named starting vectors and one linear reading. Experiments combine vectors in a binary tree and read the result. States are equivalent when every permitted continuation produces the same reading."
     ]
   },
   {
@@ -6621,6 +7369,10 @@
       "Internal observers",
       "observable quotient",
       "query complexity"
+    ],
+    "description": "When hidden dimension is bounded by n, observations of product trees up to height 2n−1 determine the minimal observable multiplication law and its cost.",
+    "context": [
+      "A finite-dimensional space has a bilinear product, named starting vectors and one linear reading. Experiments combine vectors in a binary tree and read the result. States are equivalent when every permitted continuation produces the same reading."
     ]
   },
   {
@@ -6663,6 +7415,10 @@
       "Internal observers",
       "observable quotient",
       "query complexity"
+    ],
+    "description": "Two n-dimensional commutative products can first disagree at tree height 2n−1. A distinguishing expression may require exponentially many leaves even when its height is linear.",
+    "context": [
+      "A finite-dimensional space has a bilinear product, named starting vectors and one linear reading. Experiments combine vectors in a binary tree and read the result. States are equivalent when every permitted continuation produces the same reading."
     ]
   },
   {
@@ -6696,6 +7452,10 @@
       "Internal observers",
       "observable quotient",
       "query complexity"
+    ],
+    "description": "Even when named starting elements span the entire n-dimensional space, one observation record can be compatible with every integer consistency cost from one through n−1.",
+    "context": [
+      "A finite-dimensional space has a bilinear product, named starting vectors and one linear reading. Experiments combine vectors in a binary tree and read the result. States are equivalent when every permitted continuation produces the same reading."
     ]
   },
   {
@@ -6738,6 +7498,10 @@
       "Internal observers",
       "observable quotient",
       "query complexity"
+    ],
+    "description": "For s independent unknown linear actions on an n-dimensional space, determining their joint consistency cost takes exactly s(n²−1) individual queries in the deterministic worst case.",
+    "context": [
+      "A finite-dimensional space has a bilinear product, named starting vectors and one linear reading. Experiments combine vectors in a binary tree and read the result. States are equivalent when every permitted continuation produces the same reading."
     ]
   },
   {
@@ -6776,6 +7540,10 @@
       "Internal observers",
       "observable quotient",
       "query complexity"
+    ],
+    "description": "Left-sided measurements leave an undetectable scalar correction to multiplication. Measuring from both sides takes exactly n³ readings for the specified identification task, even when only isomorphism matters.",
+    "context": [
+      "A finite-dimensional space has a bilinear product, named starting vectors and one linear reading. Experiments combine vectors in a binary tree and read the result. States are equivalent when every permitted continuation produces the same reading."
     ]
   },
   {
@@ -6818,6 +7586,10 @@
       "Observation geometry",
       "minimal realization",
       "parity queries"
+    ],
+    "description": "Every reachable record answering all permitted questions maps uniquely onto the list of answers each state would give. Any two states with different lists must remain distinct.",
+    "context": [
+      "For residues modulo pʰ, matching depth is the number of consecutive equal base-p digits starting with the least significant digit. A parity probe reports only whether this depth is even or odd. All probes concern the same unknown residue."
     ]
   },
   {
@@ -6851,6 +7623,10 @@
       "Observation geometry",
       "minimal realization",
       "parity queries"
+    ],
+    "description": "Compare residues modulo a prime power by reporting only whether their number of matching low digits is even or odd. The full pairwise table determines the nested congruence tree up to relabelling.",
+    "context": [
+      "For residues modulo pʰ, matching depth is the number of consecutive equal base-p digits starting with the least significant digit. A parity probe reports only whether this depth is even or odd. All probes concern the same unknown residue."
     ]
   },
   {
@@ -6893,6 +7669,10 @@
       "Observation geometry",
       "minimal realization",
       "parity queries"
+    ],
+    "description": "To learn how many of h low base-p digits match a reference using adaptive parity-only comparisons takes the ceiling of log₂(h+1) tests. Giving away the parity also yields an exact batch criterion.",
+    "context": [
+      "For residues modulo pʰ, matching depth is the number of consecutive equal base-p digits starting with the least significant digit. A parity probe reports only whether this depth is even or odd. All probes concern the same unknown residue."
     ]
   },
   {
@@ -6926,6 +7706,10 @@
       "Observation geometry",
       "minimal realization",
       "parity queries"
+    ],
+    "description": "If all parity comparisons must be chosen in advance, recovering the matching depth needs h tests, except in base two at heights at least three where h−1 suffice.",
+    "context": [
+      "For residues modulo pʰ, matching depth is the number of consecutive equal base-p digits starting with the least significant digit. A parity probe reports only whether this depth is even or odd. All probes concern the same unknown residue."
     ]
   },
   {
@@ -6964,6 +7748,10 @@
       "Metric reconstruction",
       "hidden labels",
       "landmarks"
+    ],
+    "description": "To simulate a missing congruence scale, the largest gap to an available finer level controls adaptive cost. Preselecting all probes instead requires covering the active gaps together.",
+    "context": [
+      "The observer sees which answers different tests give but may lack names for the tested positions. A level groups states with the same initial low digits. A landmark is a position whose address is supplied to anchor reconstruction."
     ]
   },
   {
@@ -7002,6 +7790,10 @@
       "Metric reconstruction",
       "hidden labels",
       "landmarks"
+    ],
+    "description": "Measure the gap between two menus of observable digit scales by the harder direction of simulation. Taking the larger directed exponent gives a genuine distance between menus.",
+    "context": [
+      "The observer sees which answers different tests give but may lack names for the tested positions. A level groups states with the same initial low digits. A landmark is a position whose address is supplied to anchor reconstruction."
     ]
   },
   {
@@ -7044,6 +7836,10 @@
       "Metric reconstruction",
       "hidden labels",
       "landmarks"
+    ],
+    "description": "When probe labels are removed, changes in Hamming distance between answer rows reveal which levels of the prime-adic partition tree can still be reconstructed.",
+    "context": [
+      "The observer sees which answers different tests give but may lack names for the tested positions. A level groups states with the same initial low digits. A landmark is a position whose address is supplied to anchor reconstruction."
     ]
   },
   {
@@ -7082,6 +7878,10 @@
       "Metric reconstruction",
       "hidden labels",
       "landmarks"
+    ],
+    "description": "The deepest missing interval of a hierarchy determines how many labelled landmarks certify it and how many an observer must request without knowing their positions in advance.",
+    "context": [
+      "The observer sees which answers different tests give but may lack names for the tested positions. A level groups states with the same initial low digits. A landmark is a position whose address is supplied to anchor reconstruction."
     ]
   },
   {
@@ -7115,6 +7915,10 @@
       "Dimension inference",
       "reversibility",
       "finite memory"
+    ],
+    "description": "On a finite prime-power state space, the total digit count and logarithmic image losses of the observed maps constrain possible dimensions. Exactly the positive divisors of their common greatest divisor remain.",
+    "context": [
+      "The same finite state set may be described by several groupings of prime-power digits into coordinates. A report may eliminate candidates. A reversible update must allow the preceding memory state to be recovered given the report."
     ]
   },
   {
@@ -7148,6 +7952,10 @@
       "Dimension inference",
       "reversibility",
       "finite memory"
+    ],
+    "description": "If every absent feature has at least w report positions witnessing its absence, exact recovery against e erasures and f arbitrary replacements requires and suffices that w exceed e+2f.",
+    "context": [
+      "The same finite state set may be described by several groupings of prime-power digits into coordinates. A report may eliminate candidates. A reversible update must allow the preceding memory state to be recovered given the report."
     ]
   },
   {
@@ -7194,6 +8002,10 @@
       "Dimension inference",
       "reversibility",
       "finite memory"
+    ],
+    "description": "When evidence has prerequisites, the legal feature sets are downward closed. Counting the allowed levels of evidence on that order gives the smallest memory for arbitrarily long reports.",
+    "context": [
+      "The same finite state set may be described by several groupings of prime-power digits into coordinates. A report may eliminate candidates. A reversible update must allow the preceding memory state to be recovered given the report."
     ]
   },
   {
@@ -7232,6 +8044,10 @@
       "Dimension inference",
       "reversibility",
       "finite memory"
+    ],
+    "description": "If each update must be reversible, a bounded time horizon imposes a growing state requirement for recording evidence. No fixed finite reversible register works for all clean histories with nonempty features.",
+    "context": [
+      "The same finite state set may be described by several groupings of prime-power digits into coordinates. A report may eliminate candidates. A reversible update must allow the preceding memory state to be recovered given the report."
     ]
   },
   {
@@ -7270,6 +8086,10 @@
       "Dimension inference",
       "reversibility",
       "finite memory"
+    ],
+    "description": "Under the stated guarantee on received reports, the minimum reversible register remains as large as in the clean case while the replacement budget is below the time horizon.",
+    "context": [
+      "The same finite state set may be described by several groupings of prime-power digits into coordinates. A report may eliminate candidates. A reversible update must allow the preceding memory state to be recovered given the report."
     ]
   },
   {
@@ -7303,6 +8123,10 @@
       "Dimension",
       "information exchange",
       "entropy"
+    ],
+    "description": "For a finite graph instrument, collision dimension cannot exceed Shannon dimension or the dimension from counting paths. Reaching the counting maximum forces the unique maximal-entropy path law.",
+    "context": [
+      "A graph instrument consumes one of B equally likely fresh inputs at each step and displays a labelled edge. Compare the growth of possible paths, Shannon entropy and collision entropy at the same spatial scale. Saturation means attaining the maximal path entropy."
     ]
   },
   {
@@ -7349,6 +8173,10 @@
       "Dimension",
       "information exchange",
       "entropy"
+    ],
+    "description": "A finite device fed B equally likely symbols per tick attains maximal graph entropy exactly when the graph growth rate raised to its period is an integer dividing B raised to that period.",
+    "context": [
+      "A graph instrument consumes one of B equally likely fresh inputs at each step and displays a labelled edge. Compare the growth of possible paths, Shannon entropy and collision entropy at the same spatial scale. Saturation means attaining the maximal path entropy."
     ]
   },
   {
@@ -7387,6 +8215,10 @@
       "Dimension",
       "information exchange",
       "entropy"
+    ],
+    "description": "When the uniform input alphabet is larger than the graph growth rate, finite devices can approach the maximal collision dimension arbitrarily closely even when arithmetic forbids exact equality.",
+    "context": [
+      "A graph instrument consumes one of B equally likely fresh inputs at each step and displays a labelled edge. Compare the growth of possible paths, Shannon entropy and collision entropy at the same spatial scale. Saturation means attaining the maximal path entropy."
     ]
   },
   {
@@ -7425,6 +8257,10 @@
       "Dimension",
       "information exchange",
       "entropy"
+    ],
+    "description": "For saturated graph instruments measured at three different primes, a common dimension must be a multiple of the reciprocal of the periods’ greatest common divisor. Input divisibility bounds its size.",
+    "context": [
+      "A graph instrument consumes one of B equally likely fresh inputs at each step and displays a labelled edge. Compare the growth of possible paths, Shannon entropy and collision entropy at the same spatial scale. Saturation means attaining the maximal path entropy."
     ]
   },
   {
@@ -7458,6 +8294,10 @@
       "Dimension",
       "information exchange",
       "entropy"
+    ],
+    "description": "A quadratic clock can make counting, Shannon and collision dimensions agree at every finite depth yet oscillate between distinct limiting slopes. Finite agreement alone cannot establish convergence.",
+    "context": [
+      "A graph instrument consumes one of B equally likely fresh inputs at each step and displays a labelled edge. Compare the growth of possible paths, Shannon entropy and collision entropy at the same spatial scale. Saturation means attaining the maximal path entropy."
     ]
   },
   {
@@ -7491,6 +8331,10 @@
       "Return words",
       "Markov processes",
       "arithmetic coding"
+    ],
+    "description": "For a rooted graph with distinctly named edges, probabilities of return words up to twice a known vertex bound recover the graph and the field generated by its edge probabilities.",
+    "context": [
+      "A finite directed graph has a distinguished root and uniquely named edges. A word is a sequence of edge names. Its probability is the product along the corresponding path. A return word ends at the root, and a cylinder is the set of paths starting with a given word."
     ]
   },
   {
@@ -7524,6 +8368,10 @@
       "Return words",
       "Markov processes",
       "arithmetic coding"
+    ],
+    "description": "Give paths sharing an initial word a distance scale equal to that word’s probability. Ratios of nested scales then reveal transition probabilities and support an ordered interval representation.",
+    "context": [
+      "A finite directed graph has a distinguished root and uniquely named edges. A word is a sequence of edge names. Its probability is the product along the corresponding path. A return word ends at the root, and a cylinder is the set of paths starting with a given word."
     ]
   },
   {
@@ -7570,6 +8418,10 @@
       "Return words",
       "Markov processes",
       "arithmetic coding"
+    ],
+    "description": "A device using B uniform input symbols per tick can implement the specified graph law exactly when each simple cycle’s probability times B raised to its length is integral.",
+    "context": [
+      "A finite directed graph has a distinguished root and uniquely named edges. A word is a sequence of edge names. Its probability is the product along the corresponding path. A return word ends at the root, and a cylinder is the set of paths starting with a given word."
     ]
   },
   {
@@ -7612,6 +8464,10 @@
       "Return words",
       "Markov processes",
       "arithmetic coding"
+    ],
+    "description": "For independent synchronous copies of a rational graph law, prime-by-prime denominator requirements determine the smallest uniform input alphabet even when copies may share memory.",
+    "context": [
+      "A finite directed graph has a distinguished root and uniquely named edges. A word is a sequence of edge names. Its probability is the product along the corresponding path. A return word ends at the root, and a cylinder is the set of paths starting with a given word."
     ]
   },
   {
@@ -7645,6 +8501,10 @@
       "Return words",
       "Markov processes",
       "arithmetic coding"
+    ],
+    "description": "Graph path growth, the fastest shrinkage of prefix probabilities and the cost of exact uniform-input generation give three ordered rates. The equality conditions identify different sources of loss.",
+    "context": [
+      "A finite directed graph has a distinguished root and uniquely named edges. A word is a sequence of edge names. Its probability is the product along the corresponding path. A return word ends at the root, and a cylinder is the set of paths starting with a given word."
     ]
   },
   {
@@ -7683,6 +8543,10 @@
       "Return words",
       "Markov processes",
       "arithmetic coding"
+    ],
+    "description": "If a rational loop fails the exact cycle divisibility test, a device with bounded memory must make a detectable probability error within a bounded number of repetitions.",
+    "context": [
+      "A finite directed graph has a distinguished root and uniquely named edges. A word is a sequence of edge names. Its probability is the product along the corresponding path. A return word ends at the root, and a cylinder is the set of paths starting with a given word."
     ]
   },
   {
@@ -7729,6 +8593,10 @@
       "Hankel rank",
       "one-dependent processes",
       "field extensions"
+    ],
+    "description": "An observer who can restart independently and compare probabilities exactly can build an ordered field from signed ratios of finite tests. It consists precisely of the numbers generated by visible probabilities.",
+    "context": [
+      "An observer compares probabilities of finite output words using independent restarts. Prediction rank measures the dimension needed to express probabilities of future words after different pasts. The visible field is generated by the observable probabilities under ordinary field operations."
     ]
   },
   {
@@ -7762,6 +8630,10 @@
       "Hankel rank",
       "one-dependent processes",
       "field extensions"
+    ],
+    "description": "For a process of finite prediction rank r, probabilities of words through length 2r−1 generate the entire observable field. A known rank bound permits reconstruction of a finite linear predictor.",
+    "context": [
+      "An observer compares probabilities of finite output words using independent restarts. Prediction rank measures the dimension needed to express probabilities of future words after different pasts. The visible field is generated by the observable probabilities under ordinary field operations."
     ]
   },
   {
@@ -7800,6 +8672,10 @@
       "Hankel rank",
       "one-dependent processes",
       "field extensions"
+    ],
+    "description": "Even stationary binary processes whose separated blocks are independent can reveal one new real generator at each observation length through 2r−1, where r is prediction rank.",
+    "context": [
+      "An observer compares probabilities of finite output words using independent restarts. Prediction rank measures the dimension needed to express probabilities of future words after different pasts. The visible field is generated by the observable probabilities under ordinary field operations."
     ]
   },
   {
@@ -7838,6 +8714,10 @@
       "Hankel rank",
       "one-dependent processes",
       "field extensions"
+    ],
+    "description": "Changing the last diagonal parameter of a finite predictor can leave every shorter observation and every proper marginal unchanged. At the first distinguishing length a parity test captures the full probability difference.",
+    "context": [
+      "An observer compares probabilities of finite output words using independent restarts. Prediction rank measures the dimension needed to express probabilities of future words after different pasts. The visible field is generated by the observable probabilities under ordinary field operations."
     ]
   },
   {
@@ -7871,6 +8751,10 @@
       "Hankel rank",
       "one-dependent processes",
       "field extensions"
+    ],
+    "description": "Several minimal positive hidden-state descriptions can produce the same observed process. Their coefficient fields can contain extra real generators invisible in the observations, even with a fixed uniform starting distribution.",
+    "context": [
+      "An observer compares probabilities of finite output words using independent restarts. Prediction rank measures the dimension needed to express probabilities of future words after different pasts. The visible field is generated by the observable probabilities under ordinary field operations."
     ]
   }
 ]

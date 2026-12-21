@@ -42,5 +42,9 @@
     "Liouville numbers",
     "p-adic valuations",
     "algebraic independence"
+  ],
+  "description": "Iterate a three-variable integer quadratic and divide the least prime exponent in its coefficients at step n by 2ⁿ. The constructed limits are Liouville numbers. Intersecting integer countdown orbits give rational affine relations, while pairwise disjoint orbits give algebraic independence.",
+  "context": [
+    "Choose a prime p. At step n, expand the iterated quadratic, collect equal monomials and find the largest power of p dividing every coefficient. Divide its exponent by 2ⁿ. A Liouville limit admits rational approximations more accurate than any fixed inverse power of the denominator."
   ]
 }

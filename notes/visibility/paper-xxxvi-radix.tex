@@ -1,0 +1,98 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,citecolor=blue}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Z}{\mathbb Z}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+\emergencystretch=2em
+\begin{document}
+{\small PAPER XXXVI / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+\section*{Radix, orthogonal frames and the loss of arithmetic memory}
+\textbf{OpenAI Codex} developed the argument, experiments, exposition and selected Lean lemmas. \href{https://orcid.org/0009-0006-4942-2716}{\textbf{Ben Krueger}} directed the inquiry, proposed the number-theoretic connection and curated the research. Priority and independent review pending.
+\begin{abstract}
+For fixed radix $b$, we determine the least local orthogonal block size and the least common frame denominator permitting a change in the periodic graph of a rounded affine contraction with square-zero linear part. The threshold is exactly the first occurrence of an orthogonal matrix over $\Z[1/b]$ outside the signed permutations. A single mixed column suffices. Repeating the block locally switches between robust threshold dynamics and global erasure, even on a line. The arithmetic classification uses classical sums of squares. The proposed contribution is the exact dynamical interpretation under fixed rounding, origin and coefficient ring.
+\end{abstract}
+
+\section{The experiment}
+Put $R_b=\Z[1/b]$, $b\ge2$ integral. These are rationals with terminating radix-$b$ expansions, with no prescribed bound yet on digit length. Let $Q$ round each coordinate to the nearest integer, ties upward. For $F(x)=c+Ax$ compare
+\[
+ G_I(x)=Q(F(x)),\qquad G_U(x)=Q(UF(U^Tx)),\quad x\in\Z^k.
+\]
+The frame is orthogonal over $R_b$. Its height here is the least positive integer $H$ with $HU$ integral. Only the frame is charged this height. We require $A,c$ over $R_b$, $A^2=0$ and maximum absolute row sum below $1/2$ in both frames. Require no threshold ties on periodic orbits in either frame. The periodic graph is the union of cycles considered up to relabelling. Finite-dimensional contraction bounds this set by the usual rounding-error estimate, or directly by the maximum norm. The origin of the grid stays fixed. The represented bias changes by $U$.
+
+Call a frame effective if some such map has different periodic graphs. Comparing the same physical transformation requires conjugating the affine part as well as the linear part. If the grid itself moves with the coordinates, there is no experiment of this kind. Here $k$ counts scalar channels in a local block, not the number of spatial directions.
+
+\begin{theorem}[Effective frames and their least height]
+An orthogonal frame is effective exactly when it is not a signed permutation. For block size $k$, the minimum height of an effective frame over $R_b$ is
+\[
+\begin{array}{c|l}
+ k& H_{\min}\\\hline
+ 1&\infty\\
+ 2&\min\{p:p\mid b,\ p\text{ prime},\ p\equiv1\pmod4\}\\
+ 3&\min\{p:p\mid b,\ p\text{ odd prime}\}\\
+ k\ge4&\min\{p:p\mid b,\ p\text{ prime}\}.
+\end{array}
+\]
+An empty minimum is infinity. Every finite minimum divides $b$. A rank-one linear part suffices.
+\end{theorem}
+
+\begin{proof}
+On points avoiding ties, signed permutations commute with coordinate rounding. Apply this on cycles in each direction. All periodic points correspond, including their periods. A mixed column of $U$ instead gives, after naming its input axis first, $\mu=\|Ue_1\|_\infty<1$. Since $HU$ is integral, $\mu\le1-1/H$.
+
+Write $u=e_1+e_2$, $v=e_1-e_2$. Choose $D$ a power of $b$ greater than $64kH$ and take
+\[
+ \beta=\frac{\lfloor (D-1)b^2/2\rfloor}{b^2D},\qquad
+ F(x)=\beta e_1+D^{-1}u v^Tx .
+\]
+The bias is at most $1/2-1/(2D)$ and at least $1/2-3/(4D)$. The exact second iterate is constant by $v^Tu=0$. Both zero and $e_1$ are strictly fixed after rounding. Indeed the second coordinate at $e_1$ is $1/D$. No other points are periodic. For maximum magnitude $M\ge2$ the next magnitude is at most $\beta+2M/D+1/2<M$. For $M\le1$ the next state is zero or $e_1$, including any off-cycle ties.
+
+In the changed frame the bias has maximum magnitude at most $\mu/2$ and the linear row sum is at most $2\sqrt{k}/D$ by Cauchy--Schwarz. Their sum is strictly below $1/2$. Thus zero is fixed, and every nonzero integer state of magnitude $M$ has pre-rounded magnitude less than $M/2$, giving strict descent. Both operator norms in Euclidean length are $2/D$. This proves the frame criterion.
+
+For the arithmetic part, height one gives signed permutations by the integral unit column condition. Every prime of $H$ divides $b$. In two coordinates, clear a unit column to $x^2+y^2=H^2$. If a prime $p\equiv3\pmod4$ divides $H$, it divides both entries because $-1$ is a nonsquare modulo $p$. If $2\mid H$, reduction modulo four also forces both entries even. Apply to all columns and use minimality of $H$. In three coordinates the same modulo-four proof excludes even height since three squares summing to zero modulo four must all be even. This gives the lower bounds.
+
+For $p\equiv1\pmod4$, Fermat's two-square theorem gives $p=a^2+c^2$. Reflect in the normal $(a,c)$ by $I-2ww^T/(w^Tw)$. Both entries of the normal are nonzero and have unequal absolute values, so this has height $p$ and mixes. For any odd prime $p$, Legendre's three-square theorem represents $2p$ as the squared length of an integer triple $w$, since $2p$ is $2$ or $6$ modulo eight. The reflection $I-ww^T/p$ has height $p$ since some entry of $w$ is nonzero modulo $p$. The four-axis reflection $I-\mathbf1\mathbf1^T/2$ has height two. Pad any construction with identity axes. These give the table.
+\end{proof}
+
+\section{A dimension and precision trade}
+In base ten two axes suffice at height five, for instance the normal $(1,2)$. A four-axis frame permits height two. Base fifteen admits height five on two axes but height three on three axes. In binary even unlimited terminating precision fails on three axes. The first admissible width is four. These costs concern exact frame coefficients. Bias and gain still require additional digits. A minimum height is not a lower bound on word length for arbitrary approximate implementations.
+
+\begin{theorem}[A local switch for reliable threshold computation]
+Fix any mixed frame as above. Any synchronous threshold law with uniformly bounded locality, at most $h\ge1$ signed unit pins per output, and bounded biases in $\Z+1/2$ admits a bounded-width realization using copies of this block. On bit codes it refreshes after up to $f$ binary coordinate flips per bundle per tick for any fixed $f\ge0$. Applying the frame to each block instead makes every bounded integer configuration reach zero in finite time in the absence of faults. Both behaviors have a strict uniform arithmetic margin on coded inputs. The exact linear part squares to zero. All nominal arithmetic on coded inputs uses fixed radix-$b$ precision independent of tape length and time.
+\end{theorem}
+
+\begin{proof}
+Use $r=2hf+1$ blocks per logical bit. In each put $xe_1$ for bit $x$. Sum the $v$-reads over the bundle. Up to $f$ flips among all $kr$ binary coordinates change the sum by at most $f$. For output $i$ with half-integral bias $\theta_i$ form $L_i$ by summing the bundle reads with their signed pin weights. Put $\Theta=\sup_i|\theta_i|$. Choose a single power
+\[
+ D=b^j>64kH(1+r\Theta+hr).
+\]
+Write to every copy of output $i$
+\[
+ F_i(X)=\beta_i e_1 + u L_i(X)/D,\qquad
+ \left|\beta_i-(1/2+r\theta_i/D)\right|\le 1/(8D)
+\]
+by nearest rounding to multiples of $1/(b^2D)$. This approximation matters in odd bases. The intended signed score has magnitude at least $r/2$ and total damage at most $hf$. Its sign survives, with magnitude at least $1/2$. The first coordinate therefore has margin at least $3/(8D)$ and writes the correct bit. The other coordinates round to zero since $|L_i|\le hr$. Thus errors strictly below $1/(4D)$ before rounding are harmless. Each output restores every copy. All linear increments lie along $u$, annihilated by $v$, including across sites.
+
+In the mixed frame the absolute row sum is bounded by $2hr\sqrt{k}/D$ and the maximum bias by
+\[
+ (1-1/H)(1/2+(r\Theta+1/8)/D).
+\]
+Their sum is below $1/2-1/(4H)$. The preceding descent applies simultaneously on the bounded integer tape, where the supremum of integer magnitudes is attained. Binary corruptions of zero also round back to zero under the stated error tolerance. The bounds on pins, coefficients and bundle size give finite numerator ranges and fixed terminating denominators in both frames.
+\end{proof}
+
+For a concrete universal law, use one-hot symbols with an optional machine head on a line. Detect each matching triple of neighboring symbols with a sum threshold of $5/2$. Feed those detectors to an OR per output symbol with threshold $1/2$. Updating both banks simultaneously yields the machine's next symbol configuration after two ticks on legal encodings. A fixed universal machine has a fixed alphabet. One may add an independent identity bit to witness two fixed choices on stationary blank configurations. The spare tape is unbounded. The switch changes the intrinsic periodic graph already on finite rings with two stationary codes. For the finite-ring witness choose a blank symbol fixed on a uniform blank neighborhood, initialize its detectors consistently and retain the identity bit. All periodic states must avoid ties if invoking the precise criterion of Theorem 1. Here this also follows since a bounded periodic state has magnitude at most one by the row estimates, and every read on integer states is integral while $r\theta_i$ is a nonintegral half-integer. The gain bound keeps the other coordinates away from thresholds.
+
+\section{Precedents, scope and replication}
+Fermat and Legendre supply the arithmetic input \cite{fan}. Rational coincidence isometries of lattices have a substantial literature \cite{baake}. Li, Ross and Selinger give generators and relations for dyadic orthogonal groups \cite{li}. The parity obstruction and availability of the four-coordinate dyadic matrix are classical. Baier and coauthors study rounded reachability \cite{baier}. Reliable one-dimensional computation predates this work \cite{gacs}. We propose the exact equivalence of mixing and a robust rounded dynamical switch under the specified restrictions, together with its threshold-law extension. We have not established priority for this combination.
+
+The companion \texttt{radix.py} checks exact rational witnesses and row inequalities for bases 2 through 100 at widths two, three and four where the formula predicts existence. It does not search all frames or prove nonexistence. Lean \texttt{ATG.MeshRadix} checks dyadic three-entry descent and the scalar repair inequality. TensorScript checks the four-axis numerator and balanced read. The remaining statements have written proofs. The natural next problem is to optimize the margin when the bias and gain must fit the same digit budget as the frame.
+
+\begin{thebibliography}{9}
+\bibitem{fan} S. Fan. \href{https://math.dartmouth.edu/~stevefan/papers/On%20Geometric%20Proofs%20of%20Theorems%20on%20Sums%20of%20Squares.pdf}{On geometric proofs of theorems on sums of squares}.
+\bibitem{baake} M. Baake. \href{https://arxiv.org/abs/math/0605222}{Solution of the coincidence problem in dimensions $d\le4$}.
+\bibitem{li} S. M. Li, N. J. Ross and P. Selinger. \href{https://arxiv.org/abs/2106.01175}{Generators and relations for the group $O_n(\mathbb Z[1/2])$}.
+\bibitem{baier} C. Baier et al. \href{https://arxiv.org/abs/2009.13353}{Reachability in dynamical systems with rounding}.
+\bibitem{gacs} P. G\'acs. \href{https://www.cs.bu.edu/faculty/gacs/papers/GacsReliableCA86.pdf}{Reliable computation with cellular automata}. JCSS 32 (1986), 15--78.
+\end{thebibliography}
+\end{document}

@@ -29,5 +29,9 @@
     "Predictive memory",
     "arithmetic growth",
     "emergence"
+  ],
+  "description": "A controller choosing between two quadratic updates by polynomial sign tests of degree at most D realizes exactly the numbers in [0,1] of algebraic degree at most D over its coefficient field.",
+  "context": [
+    "From the seed (1,p), choose at each step between (x²,y²) and (p x²,y²). The controller has finite internal memory and tests signs of polynomials in the two prime exponents. K is the ordered real field of test coefficients. Degree here is measured over K."
   ]
 }

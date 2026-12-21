@@ -38,5 +38,9 @@
     "Observation geometry",
     "minimal realization",
     "parity queries"
+  ],
+  "description": "To learn how many of h low base-p digits match a reference using adaptive parity-only comparisons takes the ceiling of log₂(h+1) tests. Giving away the parity also yields an exact batch criterion.",
+  "context": [
+    "For residues modulo pʰ, matching depth is the number of consecutive equal base-p digits starting with the least significant digit. A parity probe reports only whether this depth is even or odd. All probes concern the same unknown residue."
   ]
 }

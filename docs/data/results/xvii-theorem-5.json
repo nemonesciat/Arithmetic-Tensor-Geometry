@@ -29,5 +29,12 @@
     "Predictive memory",
     "arithmetic growth",
     "emergence"
+  ],
+  "description": "Suppose normalized prime divisibility along an integer orbit tends to an algebraic irrational. Then the first repeated block of m consecutive divisibility increments starts later than any fixed multiple of m for all sufficiently large m.",
+  "context": [
+    "Choose a prime p and a nonzero integer vector X₀. Iterate a homogeneous polynomial map F of degree d ≥ 2 with integer coefficients. Regularity means its coordinates have no common nonzero zero over the algebraic closure in characteristic zero.",
+    "Let cₙ be the exponent of the largest power of p dividing every coordinate of Fⁿ(X₀). The growth rate L is the limit of cₙ/dⁿ. Each pulse eₙ = cₙ₊₁ − d cₙ measures the extra exponent gained in one step.",
+    "Number the pulses from zero. R(m) is the first position where a run of m pulses matches an earlier run of the same length. Overlaps count. For example, in 1, 0, 1, 0 the block 1, 0 repeats at position 2, so R(2) = 2.",
+    "The conclusion R(m)/m → ∞ means that for every fixed C, the first repeated block starts after Cm once m is sufficiently large. A deterministic predictor with no external clock needs at least R(m) states to predict the next m pulses from every starting position. This is a necessary condition. It does not show that an algebraic irrational rate occurs."
   ]
 }

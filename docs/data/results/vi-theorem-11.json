@@ -33,5 +33,9 @@
     "Biquadratic forms",
     "adaptive queries",
     "2-adic valuation"
+  ],
+  "description": "When allowed polynomial probe paths isolate parameters with an invertible derivative modulo p, the lower bound of (p−1)r(H−1) tests is attained.",
+  "context": [
+    "Each probe evaluates a form quadratic in each of two pairs of variables. It reports the exponent of 2 in the answer, truncated at H, with zero reported as H. The profile is the list of all allowed answers. Fixed tests are chosen together, while adaptive tests may use previous answers."
   ]
 }

@@ -29,5 +29,9 @@
     "Spin systems",
     "partition functions",
     "coarse graining"
+  ],
+  "description": "For rational interaction weights and the specified finite question rules, an algorithm can decide whether two answer weights agree exactly at every tree height.",
+  "context": [
+    "A spin is a label at a vertex. Multiply local integer weights over a full tree and sum over spin assignments to obtain a partition count. At height n divide the exponent of p in that count by the number of leaves. When an observation splits the sum, compare the least divisibility across its answers."
   ]
 }

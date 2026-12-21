@@ -38,5 +38,9 @@
     "Biquadratic forms",
     "adaptive queries",
     "2-adic valuation"
+  ],
+  "description": "To learn a two-pair quadratic form from powers of two dividing its evaluations, fixed test lists need 9 probes at cap two and 36 at cap three. Higher caps admit an explicit upper bound.",
+  "context": [
+    "Each probe evaluates a form quadratic in each of two pairs of variables. It reports the exponent of 2 in the answer, truncated at H, with zero reported as H. The profile is the list of all allowed answers. Fixed tests are chosen together, while adaptive tests may use previous answers."
   ]
 }

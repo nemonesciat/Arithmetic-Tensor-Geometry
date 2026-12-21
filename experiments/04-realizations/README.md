@@ -1,5 +1,7 @@
 # Can rounding retain what a contraction forgets?
 
+Run `python mesh.py` for offline nearest-neighbor permutations and NAND repair, including stored-bit damage and arithmetic error. Run `python radix.py` for rational frame witnesses in bases 2 through 100. Keep assertions enabled. The script checks existence witnesses and strict descent bounds where predicted. The impossibility arguments are in [Paper XXXVI](../../notes/visibility/paper-xxxvi-radix.pdf).
+
 Run `python wire_frame.py` for the sparse orientation compiler. It tests 152 circuit/input cases in both frames using exact integer numerators, then compiles a 1,000-input, 1,000-gate example without enumerating inputs. To use `compile_frame(m, gates)`, number the inputs from zero, then append pairs of earlier vertex indices in gate order. It returns slot pairs for reflections and the last gate’s node index. Each node occupies 48 coordinates.
 
 Run `python local_margin.py` for the represented Rule 110 thresholds on rings of sizes three through eight. It tests 2,016 combinations including the dummy bank and alternating errors strictly below the margin. This tests neither stored-bit faults nor the general PSPACE reduction.

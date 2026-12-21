@@ -29,5 +29,9 @@
     "Commuting diagrams",
     "distributed memory",
     "graph colouring"
+  ],
+  "description": "For several independent cyclic clocks, prediction needs one bit per clock. Maintaining a common record instead depends on the largest subgroup avoiding specified forbidden differences.",
+  "context": [
+    "Each reader has a private view of the state. A common label helps the readers answer questions. Maintaining it also requires updating the label consistently after a transformation. Cost counts labels unless expressed in field symbols."
   ]
 }

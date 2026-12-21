@@ -29,5 +29,9 @@
     "Change of basis",
     "denominators",
     "arithmetic complexity"
+  ],
+  "description": "Testing distance to feasible budget splits at rational points detects inclusion of closed cost profiles. Optimizing only nonnegative linear prices can miss these distinctions.",
+  "context": [
+    "Represent a rational direction by a primitive integer column v. A unimodular integer matrix A has determinant ±1. Charge the largest absolute entry of A for changing coordinates and the largest absolute coordinate of Av for the residual state. Taking binary logarithms measures the two budgets in bits."
   ]
 }

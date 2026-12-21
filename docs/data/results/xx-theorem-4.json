@@ -34,5 +34,10 @@
     "Projection geometry",
     "tensor recovery",
     "rotations"
+  ],
+  "description": "For the prescribed three-dimensional rotating measurement schedule, equal sensitivity in every direction is possible at every real length from nine onward. Rational rotations require a positive multiple of twelve views.",
+  "context": [
+    "A view of an m-by-n matrix A selects a unit input p and a unit direction f to hide. It reports the component of Ap perpendicular to f. An isotropic collection measures every unit matrix perturbation with equal total squared sensitivity.",
+    "For a three-by-three matrix, generate the input directions by repeatedly applying one rotation and the hidden directions by another. Both start from fixed unit vectors. Equal sensitivity means the total observed squared norm is the same for every matrix of unit Frobenius norm. Nine views can achieve this over the reals. The first possible rational rotation schedule has twelve views."
   ]
 }

@@ -34,5 +34,10 @@
     "Predictive memory",
     "arithmetic growth",
     "emergence"
+  ],
+  "description": "Predict the next m divisibility increments for (x,y) ↦ (2y(x+2y), x(y−x)) with x odd. Given y/x modulo 2ᵏ, the extra yes-or-no answers needed in the worst case equal the rounded-up binary logarithm of Fibonacci number max(m−k,0)+2.",
+  "context": [
+    "Let cₙ be the common exponent of 2 in the two coordinates after n steps. Predict the sequence of m values cₙ₊₁ − 2cₙ. Questions may be arbitrary binary predicates. Only the number of answers is charged. The Fibonacci sequence begins with 0, 1.",
+    "For 16 pulses, knowing 0, 4, 8, 12 or 16 low digits costs respectively 12, 9, 6, 3 or 0 further answers. The bound covers all allowed seeds, not just a single trajectory."
   ]
 }

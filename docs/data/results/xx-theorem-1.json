@@ -29,5 +29,9 @@
     "Projection geometry",
     "tensor recovery",
     "rotations"
+  ],
+  "description": "An unknown linear map takes n input coordinates to m outputs. Each view chooses an input and discards one output direction. Exact recovery takes n plus the ceiling of n/(m−1) views, even with rational directions.",
+  "context": [
+    "A view of an m-by-n matrix A selects a unit input p and a unit direction f to hide. It reports the component of Ap perpendicular to f. An isotropic collection measures every unit matrix perturbation with equal total squared sensitivity."
   ]
 }

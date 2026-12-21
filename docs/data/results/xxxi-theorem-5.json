@@ -29,5 +29,9 @@
     "Return words",
     "Markov processes",
     "arithmetic coding"
+  ],
+  "description": "Graph path growth, the fastest shrinkage of prefix probabilities and the cost of exact uniform-input generation give three ordered rates. The equality conditions identify different sources of loss.",
+  "context": [
+    "A finite directed graph has a distinguished root and uniquely named edges. A word is a sequence of edge names. Its probability is the product along the corresponding path. A return word ends at the root, and a cylinder is the set of paths starting with a given word."
   ]
 }

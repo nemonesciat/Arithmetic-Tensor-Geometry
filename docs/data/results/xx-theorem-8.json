@@ -34,5 +34,9 @@
     "Projection geometry",
     "tensor recovery",
     "rotations"
+  ],
+  "description": "For consecutive rotating views to be isotropic, the schedule length must accommodate two sufficiently large coprime periods. At the product of the two dimensions this requires those dimensions to be coprime.",
+  "context": [
+    "A view of an m-by-n matrix A selects a unit input p and a unit direction f to hide. It reports the component of Ap perpendicular to f. An isotropic collection measures every unit matrix perturbation with equal total squared sensitivity."
   ]
 }

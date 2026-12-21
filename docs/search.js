@@ -7,7 +7,7 @@
   const normalize = s => s.toLowerCase().normalize('NFKD')
     .replace(/[\u0300-\u036f]/g, '').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
   const rows = [...document.querySelectorAll('.row')].map(el => ({
-    el, text: normalize([...el.querySelectorAll('.tag,strong,small')].map(x=>x.textContent).join(' ')+' '+el.dataset.search+' '+el.pathname)
+    el, text: normalize([...el.querySelectorAll('.tag,strong,small,.reading-note')].map(x=>x.textContent).join(' ')+' '+el.dataset.search+' '+el.pathname)
   }));
   const list=document.querySelector('#question-list');
   const rank=list ? questionRank(rows.map(r=>r.el.dataset.search)) : null;

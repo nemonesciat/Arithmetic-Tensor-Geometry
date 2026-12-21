@@ -34,5 +34,9 @@
     "Commuting diagrams",
     "distributed memory",
     "graph colouring"
+  ],
+  "description": "Readers sharing an evolving record must agree on a partition that remains valid after updates. Merely distinguishing states with conflicting future predictions can require fewer labels.",
+  "context": [
+    "Each reader has a private view of the state. A common label helps the readers answer questions. Maintaining it also requires updating the label consistently after a transformation. Cost counts labels unless expressed in field symbols."
   ]
 }

@@ -29,5 +29,9 @@
     "Observation geometry",
     "minimal realization",
     "parity queries"
+  ],
+  "description": "Compare residues modulo a prime power by reporting only whether their number of matching low digits is even or odd. The full pairwise table determines the nested congruence tree up to relabelling.",
+  "context": [
+    "For residues modulo pʰ, matching depth is the number of consecutive equal base-p digits starting with the least significant digit. A parity probe reports only whether this depth is even or odd. All probes concern the same unknown residue."
   ]
 }

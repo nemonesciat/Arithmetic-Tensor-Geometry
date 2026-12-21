@@ -29,5 +29,9 @@
     "Return words",
     "Markov processes",
     "arithmetic coding"
+  ],
+  "description": "Give paths sharing an initial word a distance scale equal to that word’s probability. Ratios of nested scales then reveal transition probabilities and support an ordered interval representation.",
+  "context": [
+    "A finite directed graph has a distinguished root and uniquely named edges. A word is a sequence of edge names. Its probability is the product along the corresponding path. A return word ends at the root, and a cylinder is the set of paths starting with a given word."
   ]
 }

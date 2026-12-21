@@ -33,5 +33,9 @@
     "Biquadratic forms",
     "adaptive queries",
     "2-adic valuation"
+  ],
+  "description": "For binary biquadratic forms the number of probes chosen before seeing any answers grows at least exponentially with the cap, even though adaptive depth grows linearly.",
+  "context": [
+    "Each probe evaluates a form quadratic in each of two pairs of variables. It reports the exponent of 2 in the answer, truncated at H, with zero reported as H. The profile is the list of all allowed answers. Fixed tests are chosen together, while adaptive tests may use previous answers."
   ]
 }

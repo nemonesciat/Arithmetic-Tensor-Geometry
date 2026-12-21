@@ -1,5 +1,7 @@
 # Research site and archival preparation
 
+Run `python tools/discovery/applied.py` after editing the applied papers or the reading guides in `context.json`. This also runs `contextualize.py` on the frozen library. Each stable result ID needs one standalone description. An entry in `specific` overrides the paper-level setup. The guide is separate from manuscript excerpts and evidence. Run `python tools/discovery/validate.py` after regeneration.
+
 [Public site](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/) · [JSON manifest](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/manifest.json) · [Correction tracker](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/issues)
 
 GitHub Pages serves the static files in `docs/` on main. Publication is a snapshot. No runtime database or JavaScript is needed to read a result. Search filters run in the reader's browser. KaTeX generates MathML at build time. The script reads the public wiki's Markdown articles, excluding the GitHub navigation sidebar. The source wiki remains editable in GitHub. Links on the mirror point back to the original.

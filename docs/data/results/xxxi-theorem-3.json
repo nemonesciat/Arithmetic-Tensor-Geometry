@@ -42,5 +42,9 @@
     "Return words",
     "Markov processes",
     "arithmetic coding"
+  ],
+  "description": "A device using B uniform input symbols per tick can implement the specified graph law exactly when each simple cycle’s probability times B raised to its length is integral.",
+  "context": [
+    "A finite directed graph has a distinguished root and uniquely named edges. A word is a sequence of edge names. Its probability is the product along the corresponding path. A return word ends at the root, and a cylinder is the set of paths starting with a given word."
   ]
 }

@@ -1,7 +1,7 @@
 """Refresh the applied supplement without changing the frozen retrieval benchmark."""
 from pathlib import Path
 from html import escape as e
-import json, re, hashlib
+import json, re, hashlib, runpy
 
 root = Path(__file__).resolve().parents[2]
 out = root/'docs'
@@ -29,7 +29,13 @@ papers = [
   'Compiling a NAND circuit by rational orientation',
   'Capacity of closed and refreshed observations',
   'Universal local computation with a persistent noise margin',
-  'Equal frame budgets and PSPACE-complete versus constant prediction'],{1:'RoundedDynamics',5:'RoundedDynamics',6:'Entire',11:'RankOneOrder',12:'RankOneOrder',13:'RankOneOrder',14:'FrameBudget',15:'FrameBudget',16:'WireFrame',17:'WireFrame',18:'WireFrame'})]
+  'Equal frame budgets and PSPACE-complete versus constant prediction',
+  'Spatial dimension and permutation latency on a mesh',
+  'Refreshing stored bits under a local fault budget'],{1:'RoundedDynamics',5:'RoundedDynamics',6:'Entire',11:'RankOneOrder',12:'RankOneOrder',13:'RankOneOrder',14:'FrameBudget',15:'FrameBudget',16:'WireFrame',17:'WireFrame',18:'WireFrame',20:'MeshRadix',21:'MeshRadix'}),
+ ('XXXVI','radix','Radix, orthogonal frames and the loss of arithmetic memory',
+  ['Which orthogonal frames can change a periodic graph?',
+   'Switching between reliable computation and erasure on a line'],
+  {1:'MeshRadix',2:'MeshRadix'})]
 paths = set()
 def save(path, text):
     path.parent.mkdir(exist_ok=True,parents=True)
@@ -48,7 +54,7 @@ def page(path,title,body):
 <main><h1>{e(title)}</h1>{body}</main><hr>Independent review drafts · Mathematics and selected formalizations by OpenAI Codex · Research direction and curation by Ben Krueger</body></html>
 ''')
 
-index = '''<p>Search 23 statements across Papers XXXIII–XXXV. These drafts extend the original 32-paper benchmark. Each entry includes the source statement and links to the argument in context.</p>
+index = '''<p>Search 27 statements across Papers XXXIII–XXXVI. These drafts extend the original 32-paper benchmark. Each entry includes the source statement and links to the argument in context.</p>
 <label for="query">Filter by paper, title or statement</label><input id="query" type="search" placeholder="Try rank, rounding or XXXIV"><p id="count" aria-live="polite"></p>'''
 for num,slug,title,names,lean in papers:
     stem = 'notes/visibility/paper-'+num.lower()+'-'+slug
@@ -77,6 +83,12 @@ for num,slug,title,names,lean in papers:
                 scope = 'Lean checks counting from injective encodings. The region bound and interface reduction are written proofs.'
             if num=='XXXV' and i==18:
                 scope = 'Lean checks the scalar margin inequality. The tape simulation is a written proof.'
+            if num=='XXXV' and i==20:
+                scope = 'Lean checks transcript counting given injectivity. Mesh routing and dimension bounds are written proofs.'
+            if num=='XXXV' and i==21 or num=='XXXVI' and i==2:
+                scope = 'Lean checks the scalar repair inequality. The network realization and fault analysis are written proofs.'
+            if num=='XXXVI' and i==1:
+                scope = 'Lean checks dyadic three-coordinate divisibility. General heights and the dynamical criterion are written proofs.'
         records.append(dict(id=f'{num}-{i}',url=base+path,paper=num,title=title,heading=name,
           statement_tex=statement.strip(),source=repo+stem+'.tex',pdf=repo+stem+'.pdf',
           source_sha256_lf=hashlib.sha256(source.encode()).hexdigest(),related_lean=link,scope=scope))
@@ -86,8 +98,12 @@ for num,slug,title,names,lean in papers:
 <p>Definitions and standing assumptions are in the linked manuscript.</p><h2>Proof coverage</h2><p>{scope}</p>'''
         if link:
             body += f'<a href="{link}">ATG.{module}</a>'
-        if num=='XXXV' and i>=16:
+        if num=='XXXV' and 16<=i<=19:
             body += f'<h2>Reproduce the examples</h2><p><a href="{repo}experiments/04-realizations/wire_frame.py">NAND compiler</a> · <a href="{repo}experiments/04-realizations/local_margin.py">Rule 110 checks</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Circuits-in-a-frame">Research guide</a></p>'
+        if num=='XXXV' and i>=20 or num=='XXXVI':
+            body += f'<h2>Reproduce the examples</h2><p><a href="{repo}experiments/04-realizations/mesh.py">Routing and fault tests</a> · <a href="{repo}experiments/04-realizations/radix.py">Exact radix witnesses</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Space-faults-and-radix">Research guide</a></p>'
+        if num=='XXXVI' and i==1:
+            body += (root/'tools/discovery/radix.html').read_text('utf8')
         page(path,key+' · '+name,body)
     index += '</ol></section>'
 page('applied/','Arithmetic, learning and finite dynamics',index+'''<script>
@@ -104,9 +120,9 @@ for d in ('','papers','results','data','optimization','explore'):
         paths.add(base+'optimization/')
         if 'rel="canonical"' not in s:
             s=s.replace('<title>',f'<link rel="canonical" href="{base}optimization/"><script type="application/ld+json">{{"@context":"https://schema.org","@type":"WebPage","name":"Learning order"}}</script><title>',1)
-    s=re.sub(r'Applied papers XXXIII–XXXV · \d+ theorem statements', f'Applied papers XXXIII–XXXV · {len(records)} theorem statements',s)
+    s=re.sub(r'Applied papers XXXIII–XXXVI? · \d+ theorem statements', f'Applied papers XXXIII–XXXVI · {len(records)} theorem statements',s)
     if home not in s:
-        s=re.sub(r'<main[^>]*>',lambda m:m[0]+f'<p><a href="{home}">Applied papers XXXIII–XXXV · {len(records)} theorem statements and proof links</a></p>',s,count=1)
+        s=re.sub(r'<main[^>]*>',lambda m:m[0]+f'<p><a href="{home}">Applied papers XXXIII–XXXVI · {len(records)} theorem statements and proof links</a></p>',s,count=1)
     assert home in s
     save(p,s)
 p=out/'sitemap.xml'
@@ -114,5 +130,9 @@ s=p.read_text('utf8')
 save(p,s.replace('</urlset>',''.join(f'<url><loc>{u}</loc></url>\n' for u in sorted(paths) if u not in s)+'</urlset>'))
 p=out/'llms.txt'
 s=p.read_text('utf8')
+s=s.replace('[Papers XXXIII–XXXV]', '[Papers XXXIII–XXXVI]')
+save(p,s)
 if home not in s:
-    save(p,s+f'\n## Applied supplement\n\n- [Papers XXXIII–XXXV]({home})\n- [Theorem statements and proof scope]({data})\n')
+    save(p,s+f'\n## Applied supplement\n\n- [Papers XXXIII–XXXVI]({home})\n- [Theorem statements and proof scope]({data})\n')
+
+runpy.run_path(str(Path(__file__).with_name('contextualize.py')))

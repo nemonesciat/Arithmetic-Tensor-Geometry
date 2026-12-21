@@ -87,3 +87,22 @@ for q,v in zip(questions,vectors):
 assert len(data('benchmark'))==32
 assert {t['expected'] for t in data('benchmark')}==set(credits)
 print('Validated', len(pages),'pages,',len(links),'internal links,',len(data('papers')),'PDF and source pairs,',len(results),'results and',len(decls),'Lean declarations.')
+
+# Both catalogues must expose the guide without changing the statement.
+standalone=set()
+for name,folder in [('theorems','results'),('applied','applied')]:
+    index=(root/folder/'index.html').read_text('utf8')
+    records=data(name)
+    assert index.count('class="reading-note"')==len(records)
+    for item in records:
+        slug=item['id']
+        assert slug not in standalone and item['context'] and item['description']
+        standalone.add(slug)
+        page=(root/item['url'][len(site):]/'index.html').read_text('utf8')
+        assert page.count('<!-- guide -->')==1 and item['description'] in unescape(page)
+        assert item['description'] in unescape(index)
+        assert all(t in unescape(page) for t in item['context'])
+        if folder=='results':
+            assert data('results/'+slug)==item
+assert standalone==set(json.loads(Path(__file__).with_name('context.json').read_text('utf8'))['description'])
+print('Reading guides verified on both indexes and all',len(standalone),'pages.')

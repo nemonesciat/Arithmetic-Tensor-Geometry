@@ -34,5 +34,9 @@
     "Commuting diagrams",
     "distributed memory",
     "graph colouring"
+  ],
+  "description": "In a cyclic example one shared bit predicts every future reading, but keeping that record consistent through updates needs twice the smallest prime factor of the cycle length in labels.",
+  "context": [
+    "Each reader has a private view of the state. A common label helps the readers answer questions. Maintaining it also requires updating the label consistently after a transformation. Cost counts labels unless expressed in field symbols."
   ]
 }

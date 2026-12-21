@@ -38,5 +38,9 @@
     "Biquadratic forms",
     "adaptive queries",
     "2-adic valuation"
+  ],
+  "description": "If each test may depend on earlier answers, learning a binary biquadratic divisibility profile at cap H costs exactly 8H−7 tests for H at least two. At cap three this is 17 instead of 36 fixed tests.",
+  "context": [
+    "Each probe evaluates a form quadratic in each of two pairs of variables. It reports the exponent of 2 in the answer, truncated at H, with zero reported as H. The profile is the list of all allowed answers. Fixed tests are chosen together, while adaptive tests may use previous answers."
   ]
 }

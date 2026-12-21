@@ -29,5 +29,9 @@
     "Quartic singularities",
     "decision trees",
     "query complexity"
+  ],
+  "description": "Two singular quartics reveal exactly the same center modulo the same powers of a prime. Their intermediate branching differs, so both adaptive and fixed observation costs can differ.",
+  "context": [
+    "A hidden center shifts a polynomial. A query gives the prime exponent of an evaluation capped at a prescribed height. The goal is to identify its answer profile. Adaptive depth counts the worst number of sequential tests. Fixed cost counts preselected tests."
   ]
 }

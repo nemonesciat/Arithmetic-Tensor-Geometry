@@ -34,5 +34,9 @@
     "Projection geometry",
     "tensor recovery",
     "rotations"
+  ],
+  "description": "Each projected measurement contributes m−1 units of total squared sensitivity. Any extra sensitivity assigned to stronger directions comes out of the budget available for the weakest one.",
+  "context": [
+    "A view of an m-by-n matrix A selects a unit input p and a unit direction f to hide. It reports the component of Ap perpendicular to f. An isotropic collection measures every unit matrix perturbation with equal total squared sensitivity."
   ]
 }

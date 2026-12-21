@@ -29,5 +29,9 @@
     "Observation geometry",
     "minimal realization",
     "parity queries"
+  ],
+  "description": "If all parity comparisons must be chosen in advance, recovering the matching depth needs h tests, except in base two at heights at least three where h−1 suffice.",
+  "context": [
+    "For residues modulo pʰ, matching depth is the number of consecutive equal base-p digits starting with the least significant digit. A parity probe reports only whether this depth is even or odd. All probes concern the same unknown residue."
   ]
 }

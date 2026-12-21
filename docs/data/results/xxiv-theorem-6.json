@@ -29,5 +29,9 @@
     "Commuting diagrams",
     "distributed memory",
     "graph colouring"
+  ],
+  "description": "When a prime-length clock has two potentially confused positions, reusing the same calibration across copies and choosing fresh calibrations impose different constraints on a shared register.",
+  "context": [
+    "Each reader has a private view of the state. A common label helps the readers answer questions. Maintaining it also requires updating the label consistently after a transformation. Cost counts labels unless expressed in field symbols."
   ]
 }

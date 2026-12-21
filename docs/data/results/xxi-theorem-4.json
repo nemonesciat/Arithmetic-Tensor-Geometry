@@ -29,5 +29,9 @@
     "Computational complexity",
     "tensor iteration",
     "PSPACE"
+  ],
+  "description": "At any fixed odd prime and positive precision, testing whether a coordinate vanishes at a binary-encoded time or stays zero eventually is PSPACE-complete as the number of variables grows.",
+  "context": [
+    "The update is F(x) = T(x,x) for a symmetric bilinear operation on residues modulo pᵏ. Time is supplied in binary and precision is explicit. A specified-time query tests one coordinate for zero. An eventual query asks whether it remains zero after some finite time."
   ]
 }

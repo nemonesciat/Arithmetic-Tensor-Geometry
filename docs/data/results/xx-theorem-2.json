@@ -29,5 +29,9 @@
     "Projection geometry",
     "tensor recovery",
     "rotations"
+  ],
+  "description": "The weakest recovered direction bounds how stable a collection of projected measurements can be. Equality requires both uniformly spread inputs and mutual orthogonality of the missing product directions.",
+  "context": [
+    "A view of an m-by-n matrix A selects a unit input p and a unit direction f to hide. It reports the component of Ap perpendicular to f. An isotropic collection measures every unit matrix perturbation with equal total squared sensitivity."
   ]
 }

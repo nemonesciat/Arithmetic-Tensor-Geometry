@@ -29,5 +29,9 @@
     "Changing tensors",
     "lattice growth",
     "recurrent dynamics"
+  ],
+  "description": "A four-coordinate update with no common polynomial factor still has a mixing attractor that retains past choices. Cancelling a shared factor cannot explain this behavior.",
+  "context": [
+    "The state and its bilinear update rule evolve together. Evaluating the current rule with one input fixed at the current state gives a linear operator. Apply that operator to the state and to the output of the rule itself."
   ]
 }

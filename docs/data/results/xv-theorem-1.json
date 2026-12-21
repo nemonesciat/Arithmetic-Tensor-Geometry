@@ -34,5 +34,9 @@
     "Fractal memory",
     "sensitivity",
     "learning"
+  ],
+  "description": "When the same parameter acts at every update, its component along the expanding direction decides whether state responses can remain uniformly bounded.",
+  "context": [
+    "A tied parameter changes the update at every time step. State response measures the derivative of the resulting trajectory with respect to that one shared parameter. Its unstable component lies in a direction amplified by iteration."
   ]
 }

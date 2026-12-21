@@ -38,5 +38,9 @@
     "Liouville numbers",
     "p-adic valuations",
     "algebraic independence"
+  ],
+  "description": "To track divisibility without expanding the three polynomials, shift their minimum coefficient exponents by fixed offsets. Each new value adds the smaller of its current value and its cyclic predecessor minus one.",
+  "context": [
+    "Choose a prime p. At step n, expand the iterated quadratic, collect equal monomials and find the largest power of p dividing every coefficient. Divide its exponent by 2ⁿ. A Liouville limit admits rational approximations more accurate than any fixed inverse power of the denominator."
   ]
 }
