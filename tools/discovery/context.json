@@ -41,7 +41,8 @@
     "XXXIX": "A field on the infinite line takes values on a sphere. The potential vanishes to fourth order at both poles, so small tangent waves have no mass term. The field connects opposite poles, with no wall fixing the location.",
     "XL": "Choose the registers before seeing any message. Each has one oscillator carrying a signal with r possible internal labels and r occupied support modes that must be orthogonal. A fixed support stays the same for all messages. A writable support can carry data too. The price C is twice the geometric mean of total mean squared spread X and total mean squared momentum K, with support weight γ positive in both. The trap and detector are supplied.",
     "XLI": "A loop of radius R carries m equal-frequency modes and exactly N excitations. Its assumed energy is amR + bN/R. The coefficients a and b are supplied positive constants. Each mode has a freely programmable integer phase weight modulo the number D of labels. Only relative phase matters. The loop energy is a model assumption and leaves the cost of control open.",
-    "XLII": "The network results concern three or more sites without prior distances. Each link stores an independent noisy difference with mean-zero noise of variance reciprocal to its installed precision. Up to f whole links disappear independently of noise, with 1 ≤ f ≤ n−2. The final group result instead asks how the sites might be identified before choosing links."
+    "XLII": "The network results concern three or more sites without prior distances. Each link stores an independent noisy difference with mean-zero noise of variance reciprocal to its installed precision. Up to f whole links disappear independently of noise, with 1 ≤ f ≤ n−2. The final group result instead asks how the sites might be identified before choosing links.",
+    "XLIII": "Each link measures a difference. Its precision w is the reciprocal of its noise variance. To recalibrate that link, remove it and compute the best linear unbiased estimate using the remaining links with independent noise. Multiply that estimate’s precision by a prescribed positive gain. All links update together. The rule adjusts future measurement precisions."
   },
   "description": {
     "i-theorem-1": "Iterate a three-variable integer quadratic and divide the least prime exponent in its coefficients at step n by 2ⁿ. The constructed limits are Liouville numbers. Intersecting integer countdown orbits give rational affine relations, while pairwise disjoint orbits give algebraic independence.",
@@ -341,7 +342,13 @@
     "XLII-3": "Scheduled averaging at shared sites approaches the optimal divisible design. Charging for installed precision as well as error selects a finite budget.",
     "XLII-4": "One polynomial shared across all damage patterns can be much more expensive than a rule allowed to adapt its coefficients. Approximation also reduces the degree.",
     "XLII-5": "A family of missing trees encodes binary words in their largest eigenvalues. A single polynomial in the live Laplacian needs at least Fibonacci degree in the fault budget to recover every centered estimate exactly.",
-    "XLII-6": "If a finite record survives sufficiently mixing moves with little update error, it nearly tracks a coset. On a connected compact group it must be nearly constant."
+    "XLII-6": "If a finite record survives sufficiently mixing moves with little update error, it nearly tracks a coset. On a connected compact group it must be nearly constant.",
+    "XLIII-1": "If a positive calibration exists, every positive starting point converges to a multiple of it. Two weighted means bound the limiting multiplier at every step.",
+    "XLIII-2": "With at least five sites a connected network other than a star fills all missing links within three updates if every pair can be installed.",
+    "XLIII-3": "Starting with whole positive precisions on every pair, rounding each newly calculated precision down reaches a common whole value in bounded time.",
+    "XLIII-4": "A single relaxation parameter shared across resolutions can make updating and merging neighboring arcs give the same answer in either order.",
+    "XLIII-5": "At fixed circle circumference S, the least total installed precision for worst resistance error at most ε grows as S/ε² as ε shrinks.",
+    "XLIII-6": "One exact update on an unknown integer input takes order n log(nL) transmitted bits. Replacing raw readings can amplify errors even while calibration converges."
   },
   "specific": {
     "xvii-theorem-5": [
@@ -542,6 +549,24 @@
     ],
     "XLII-6": [
       "This theorem concerns moves before any network has been chosen. A state x is uniform on a finite or compact metrizable group G. The table for move g predicts E(gx) from the finite label E(x). Divide its average error by the positive Poincaré gap of the moves on indicators to obtain ρ. The agreement p(z) is the probability that x and xz share a label. The index counts left cosets. Uniform moves give gap one."
+    ],
+    "XLIII-1": [
+      "A finite simple graph stays connected after any one vertex is removed and has at least three vertices. Let w* be a positive fixed point, x the weights divided by w* coordinatewise and T the update in these ratios. For gain g on an edge set p = g/(1+g). P distributes one unit across other edges according to their share of dissipation in the reference alternate path network. Reciprocals are coordinatewise."
+    ],
+    "XLIII-2": [
+      "An edge returns precisely when its endpoints have a path without it. A bridge is an edge whose loss disconnects its component. A star has a single center connected to every other vertex with no other edges. A four-site path and its complement exchange roles at each step."
+    ],
+    "XLIII-3": [
+      "There are n ≥ 3 sites and every pair has gain 2/(n−2). The bound uses the difference between the largest and smallest initial precisions. F is the real-valued update before rounding and S is the initial sum of precisions."
+    ],
+    "XLIII-4": [
+      "On a cycle of n sites resistances r are reciprocals of precisions, summing to S. Replace the fraction θₙ of each resistance by the average of the others. A block reduction sums equal numbers of consecutive arcs into m ≥ 3 coarse arcs. The condition applies simultaneously over all sizes."
+    ],
+    "XLIII-5": [
+      "One arc is installed per label. Its positive resistance counts toward circumference S, and its reciprocal counts toward total precision W. Two positions separated by an arc of length s have resistance s(S−s)/S. The decoder sees one label per position, must return zero for identical labels and makes worst absolute error δ."
+    ],
+    "XLIII-6": [
+      "One processor per arc on an n-cycle knows its resistance in {1,…,L}, where L ≥ 2. It replaces a known positive fraction of that resistance by the average of the others. The schedule fixes point-to-point bit counts in advance. A root and orientation are supplied. For the separate sample claim all edges are oriented around the loop."
     ]
   }
 }

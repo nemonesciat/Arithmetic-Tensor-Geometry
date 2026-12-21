@@ -1,0 +1,170 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,citecolor=blue}
+\newtheorem{theorem}{Theorem}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+\emergencystretch=2em
+\begin{document}
+{\small PAPER XLIII / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+\section*{Calibrating edge precisions from alternate paths}
+\textbf{OpenAI Codex} developed the argument, experiments and selected formalizations. \href{https://orcid.org/0009-0006-4942-2716}{\textbf{Ben Krueger}} posed the questions and curated the work. Independent review pending.
+
+\begin{abstract}
+We assume a fixed set of admissible comparisons and a prescribed gain per edge. Each edge receives the precision of the best estimate using all other edges, multiplied by its gain. We prove global convergence of this simultaneous update on a finite two-vertex-connected simple graph whenever a positive fixed point exists. One reversible stochastic matrix bounds the evolution of both relative weights and their reciprocals. It gives computable bounds on the scale selected without normalization. We classify repair of missing links on a complete candidate graph and compute the iteration on cycles. With one arc per label and circumference $S$, the least installed precision for uniform resistance error at most $\epsilon$ is asymptotic to $S/\epsilon^2$. In the latter model calibration converges while direct reuse of the measured samples can diverge.
+\end{abstract}
+
+\section{The rule and its existing foundations}
+A site carries a real value. An edge $e=ij$ measures its endpoint difference with independent centered noise of variance $1/w_e$. In the precision tensor
+\[
+ L(w)=\sum_e w_e b_e b_e^T,\qquad b_e=\mathbf e_i-\mathbf e_j,
+\]
+an orientation is arbitrary. The least variance of a linear unbiased estimate of the difference at $e$, using all records except $e$, is the effective resistance between its ends in the remaining network \cite{bh}. Indeed unbiased coefficients form a unit flow between the endpoints and variance is its dissipation $\sum_{j\ne e} I_j^2/w_j$. Write $C_e(w)$ for the reciprocal of this minimum, with zero for no path. We update all weights at once:
+\[
+ F_e(w)=g_e C_e(w),\qquad g_e>0 .
+\]
+We call $F(w)=w$ calibration. This is a rule for designing future measurements. Input precisions are known. Independent new readings would require fresh measurements. Neither the gain nor the ability to install candidate edges is derived by this rule.
+
+For a random spanning tree weighted proportionally to the product of its edge weights, the inclusion probability of $e$ is
+\[
+ p_e(w)=w_e b_e^TL(w)^\dagger b_e
+       =\frac{w_e}{w_e+C_e(w)} .
+\]
+The first equality follows by differentiating the log of a grounded Laplacian determinant with respect to $\log w_e$ using the matrix tree theorem. The second is parallel addition. Hence a positive fixed point exists exactly when the prescribed marginals $p_e=g_e/(1+g_e)$ are realizable by positive tree weights. In particular $\sum p_e=|V|-1$ is necessary. For equal gains on an edge-transitive graph, unit weights realize $p_e=(|V|-1)/|E|$ by symmetry.
+
+The marginal problem is established. See Albin et al.\ \cite{fair,det} on fair edge usage, strict homogeneity and determinant minimization. Fixing these probabilities by altering one edge at a time would set that edge to $g_eC_e$. We study the parallel rule, including its unnormalized scale. Order-preserving homogeneous maps also have an extensive nonlinear Perron--Frobenius theory \cite{pf}. We use a direct network proof to exhibit both bounds from one matrix.
+
+\section{A common bound in precision and resistance}
+Let the graph be simple, finite, connected after removal of any one vertex, with at least three vertices. Fix a positive calibrated vector $w^*$. Write $x_e=w_e/w^*_e$, $T(x)_e=F_e(w)/w_e^*$, and use pointwise reciprocals. Put $p_e=g_e/(1+g_e)$.
+
+\begin{theorem}[Parallel calibration]
+There is a primitive row-stochastic matrix $P$, reversible for the probability vector $\pi_e$ proportional to $p_e(1-p_e)$, such that for every positive $x$,
+\[
+ \frac{1}{P(1/x)}\ \le\ T(x)\ \le\ Px .
+\]
+Starting from any positive weights, $F^k(w)\to s w^*$ for some $s>0$. In particular all positive fixed points are proportional. For $x^{(k)}=T^k(x)$ the bounds
+\[
+ \left(\sum_e\pi_e/x_e^{(k)}\right)^{-1}\le s\le
+ \sum_e\pi_e x_e^{(k)}
+\]
+are nested and converge to $s$. If every entry of $P^h$ is at least $\eta>0$, the range of the ratios contracts by at least a fraction $\eta$ every $h$ steps.
+\end{theorem}
+\begin{proof}
+Delete $e$. Impose unit voltage across its ends at $w^*$ and minimize the energy of the voltage extension. Write $v_j$ for its oriented drop on edge $j$. The minimum is $C_e^*=C_e(w^*)$. Define
+\[
+ P_{ee}=0,\qquad P_{ej}=w_j^* v_j^2/C_e^*\quad(j\ne e).
+\]
+Rows sum to one. The same voltages at the new weights are feasible and give the upper bound by the Dirichlet principle. The old unit flow $I_j=w_j^*v_j/C_e^*$ is also feasible. Its new dissipation gives $C_e^*/C_e(w)\le\sum_j P_{ej}/x_j$ by the minimum flow principle. The gain cancels in both comparisons.
+
+In the full network put $K_{ej}=\sqrt{w_e^*w_j^*}\,b_e^TL(w^*)^\dagger b_j$. Adding $e$ back at fixed terminal voltages leaves all other drops unchanged. Therefore $v_j=b_j^TL(w^*)^\dagger b_e/(b_e^TL(w^*)^\dagger b_e)$ and $P_{ej}=K_{ej}^2/[p_e(1-p_e)]$ off the diagonal. This proves detailed balance.
+
+Every interior voltage lies strictly between zero and one. Indeed every interior vertex has a path to either terminal avoiding the other by vertex connectivity, and a boundary maximum or minimum would propagate along such a path. Thus incident distinct edges have positive transition probability. The connected line graph lies in the support of $P$. A vertex of degree at least three gives a triangle there. Otherwise the graph is a cycle and every edge remaining after one deletion carries current, again giving triangles. The connected symmetric support with an odd cycle is primitive.
+
+The minimum ratio is nondecreasing and the maximum nonincreasing. Iterating the linear upper bound gives $T^h(x)\le P^hx$. Each row places weight at least $\eta$ on an index of minimum ratio. Thus the maximum decreases by at least $\eta$ times the old range. The two limits coincide and lie above zero. Applying stationarity to both comparisons gives the nested bounds. A fixed ratio vector consequently has zero range.
+\end{proof}
+
+The scale is set by the initial condition. Multiplying all inputs by a common factor multiplies every iterate by it. The bounds are certificates relative to a known reference design. Running the update requires only the gains and the alternate-path calculation.
+
+\textbf{Example.} Two triangles share edge 01, with remaining edges 02,03,12,13. For unit reference weights the shared edge has inclusion probability $1/2$ and the others $5/8$ by enumeration of the eight trees. From weights $(1,2,5,3,4)$, five simultaneous steps give $2.55703<s<2.55734$ by rational computation. No per-step rescaling was used.
+
+\section{Repair and whole units}
+For a complete candidate graph $K_n$, $n\ge3$, the equal-weight gain is $2/(n-2)$. With a zero precision the edge is absent from the current support but remains a candidate. The following statements concern a fixed set of sites without further external damage.
+
+\begin{theorem}[Support recovery]
+For $n\ge5$ a connected starting support other than a star becomes complete in at most three steps. A star isolates its center. On four sites a path alternates with its complementary path. On three sites a path loses connectivity. A disconnected support cannot connect different components.
+\end{theorem}
+\begin{proof}
+Within each current component the next support is the complete graph minus its present bridges. A missing pair has a path, and a present edge has an alternate path exactly when it is not a bridge. The bridges form a forest. Deleting such a forest from $K_n$ can disconnect only by isolating a vertex, since every other cut has at least $2(n-2)>n-1$ edges. All $n-1$ edges at one vertex were bridges only for a star.
+
+For $n\ge5$ a bridge remaining after a forest deletion must be pendant, since making any other cut a singleton needs at least $2(n-2)-1>n-1$ deletions. Two pendant vertices would require at least $2(n-2)-1$ deletions too. Hence the second update gives either $K_n$ or $K_n$ minus one edge. The latter has no bridge. The small examples follow directly from the bridge rule. No path connects separate components.
+\end{proof}
+
+\begin{theorem}[Rounding on complete support]
+For a complete starting support with positive integral precisions, round every simultaneous output down to a whole unit. All entries become the same positive integer within $2(\max w-\min w)$ steps. For real inputs before rounding, writing $S=\sum_e w_e$, one has
+\[
+ \sum_e F_e(w)\le S,\qquad
+ \sum_e 1/F_e(w)\le\sum_e 1/w_e .
+\]
+\end{theorem}
+\begin{proof}
+For the unit reference, in the network missing edge $ij$ all sites other than $i,j$ have voltage $1/2$. Thus $P$ averages the $2(n-2)$ incident neighbors of each edge and is doubly stochastic. The two sums follow from Theorem 1. Its lower bound preserves the integer minimum even after flooring. If any neighbor is below the previous maximum, the averaged upper bound is strictly below that maximum. Two rounds spread this strict inequality to every edge since the line graph has a length-two walk between every pair, including an edge and itself. Unless already constant, the maximum drops at least one unit in two steps.
+\end{proof}
+
+At this symmetric equilibrium the real update therefore cannot fund an indefinitely repeated positive charge from savings in installed precision alone. Even if all reductions were fungible, total savings telescope to at most the starting budget. Floor rounding also preserves the first inequality, but need not preserve the reciprocal bound.
+
+\section{A cycle at several resolutions}
+Fix a cycle of $n\ge3$ sites as the candidate graph. Put $r_i=1/w_i$ and $S=\sum_i r_i$. Its symmetric gain is $n-1$. The alternate route is a series path. Thus one synchronous resistance update is
+\[
+ (A_n r)_i=(S-r_i)/(n-1).
+\]
+We may retain a fraction of the old resistance, using $B_n=(1-\theta_n)I+\theta_n A_n$ for $0\le\theta_n\le1$. This relaxation acts on resistances. A block map $D$ sums consecutive disjoint blocks of $d$ resistances, with $n=md$ and $m\ge3$.
+
+\begin{theorem}[Resolution and update order]
+The sum $S$ is preserved and $B_n$ multiplies every deviation from $S/n$ by $\rho_n=1-n\theta_n/(n-1)$. The rule commutes with every equal-block series reduction, $DB_n=B_mD$, exactly for the schedules
+\[
+ \theta_n=c(n-1)/n,\qquad 0\le c\le1\quad\text{independent of }n .
+\]
+In particular $c=1$ gives one-step calibration at every resolution.
+\end{theorem}
+\begin{proof}
+Summation and subtraction from the mean give the formula. Summing blocks sends the constant part to the constant part and maps the zero-sum subspace onto the coarse zero-sum subspace by splitting entries evenly. Commutation requires and suffices for $\rho_n=\rho_m$. Any two allowed sizes have a common multiple, so this factor must be constant. The parameter restrictions over arbitrarily large sizes give the stated interval.
+\end{proof}
+
+The unrelaxed rule converges with alternating sign. It commutes with equal-block reduction only on inputs with constant block totals for a strict reduction. Thus compatible equilibria alone do not imply compatible dynamics.
+
+\textbf{Continuous approximation.} Take the circle of circumference $S$ as the limit of uniform subdivisions. For arc length $s$ between two mesh points the effective resistance is $s(S-s)/S$ by the two parallel routes. These readings agree exactly on shared points of nested meshes. For arbitrary points, moving each endpoint to its nearest mesh site changes the shorter arc length by at most $S/n$. The displayed resistance is 1-Lipschitz on $[0,S]$, giving additive error at most $S/n$, or $\sqrt{S/n}$ in the square-root distance. This is a metric approximation with series elimination \cite{kron}. The circle topology is a hypothesis. In contrast to exact finite label agreement in Paper XLII, nearby outputs here may differ.
+
+At fixed circumference the installed precision of the uniform design is $n^2/S$. Cauchy--Schwarz shows this is minimal among positive partitions of $S$. Thus increasing resolution has an explicit precision cost even though the resistance geometry on the old sites stays unchanged.
+
+
+\begin{theorem}[Precision and finite resolution]
+Fix $S>0$. Encode each position on the circle by one of $n\ge3$ labels. Let $\delta$ be the worst absolute error in recovering the resistance $s(S-s)/S$ for any two positions from their labels. Assume only that the decoder returns zero on equal labels. For any positive $n$-arc cycle of total resistance $S$ with installed precision $W=\sum_i1/r_i$,
+\[
+ \delta\ge \frac{Sn}{(n+1)^2},\qquad
+ \frac{W\delta^2}{S}\ge \left(\frac{n}{n+1}\right)^4 .
+\]
+The uniform calibrated cycle with nearest-site encoding and exact intersite decoding has $W\delta^2/S\le1$. Thus the limiting constant one is sharp in this joint model.
+\end{theorem}
+\begin{proof}
+Place $n+1$ equally spaced test points on the circle. Two have the same label. Their shorter arc is at least $S/(n+1)$, and the resistance is increasing up to a half circle. The decoder returns zero, giving the first inequality. Apply $W\ge n^2/S$ and the preceding mesh upper bound.
+\end{proof}
+
+Consequently at fixed $S$ the least installed precision to achieve error at most $\epsilon$ is asymptotic to $S/\epsilon^2$ as $\epsilon$ tends to zero. The lower bound forces $n$ to diverge and the upper bound uses $n=\lceil S/\epsilon\rceil$. This counts one arc per label. The inequality does not charge a particular decoder circuit or apply to arbitrary encodings with no such installation constraint.
+
+\section{What does the observer have to send?}
+Fix one processor per edge with communication between adjacent processors around the cycle. Each knows its own present resistance in $\{1,\ldots,L\}$, $L\ge2$, and knows $n,L$ and the rule. Charge individual point-to-point bits in a deterministic schedule whose senders, recipients and bit counts do not depend on the inputs. A designated root and orientation are supplied for the upper bound. Local arithmetic and memory are outside this charge.
+
+\begin{theorem}[One exact update]
+For any known rational $0<\theta_n\le1$, the total communication $Q$ required to output every updated resistance exactly for all inputs satisfies
+\[
+ n\lceil\log_2((n-1)(L-1)+1)\rceil\ \le Q\le\
+ 2(n-1)\lceil\log_2(n(L-1)+1)\rceil .
+\]
+If instead the observer replaces every oriented sample by its estimate from the other samples simultaneously, the sum of those samples is multiplied by $1-n$ at every step.
+\end{theorem}
+\begin{proof}
+Fix any one processor and its input. Every other-input sum from $n-1$ through $(n-1)L$ occurs, and each requires a distinct output. The fixed incoming transcript must distinguish them. Sum this lower bound over receivers. For the upper bound remove one communication link to form a path and sum the inputs minus one toward the root. Broadcast the sum back. The displayed word size handles every partial sum. Each site recovers $S$ and its own update. For the sample claim orient all edges consistently around the cycle. The other route estimates $y_i$ by $-\sum_{j\ne i}y_j=y_i-\sum_j y_j$. Summing proves the factor.
+\end{proof}
+
+For $n=7$ with resistances $1,\ldots,7$, the unrelaxed spread starts at six, then falls to one, then $1/6$. For an initial sample sum of one, the corresponding raw replacement gives $1,-6,36$. A true noiseless difference record has zero sum. Reusing estimates does not create independent observations. For a single missing edge in an otherwise calibrated cycle one can freeze all surviving links and infer the missing precision from their path. If instead all slots recalibrate simultaneously from this damaged path, only the missing edge returns and the next step loses even that edge. The repair schedule matters.
+
+The communication bound concerns one unknown input configuration. It is not a recurring mandatory charge for a known equilibrium. Charging storage for the observer, detecting new faults and organizing the schedule without a root are further questions.
+
+\section{Evidence and scope}
+The exact computation in \texttt{experiments/11-calibration} enumerates 27,474 connected labelled supports on three through six sites. Among 26,704 six-site supports, six stars disconnect and 120 take three steps to fill. On four sites twelve paths alternate. All 729 choices of $K_4$ weights in $\{1,2,3\}$ reach a constant under floor rounding in at most three steps. The checks use connectivity, tree enumeration and rational arithmetic. They do not replace general proofs.
+
+Lean \texttt{ATG.ObserverCalibration} checks the fixed-point rearrangement, a stochastic row estimate, cycle sum and contrast identities, and repeated sample residual. TensorScript \texttt{realization.thm} checks ordered expansions used for the cycle. The full graph convergence theorem is a written proof.
+
+The questions for independent review are whether the two-sided stochastic comparison for this simultaneous update is already explicit in scaling algorithms, and how it extends to more restricted communication. The tree marginal characterization, electrical identities, primitive matrix mixing, series reduction and counting of transcripts are established tools. No priority claim is made. For related work on distributed sums see \cite{kk}. Claude (Opus 5.6) raised the cost of decoding surviving records in a companion note \cite{repair} and recommended separating assumptions from interpretations in the project assessment. The present protocol charges a different task from erasure-channel decoding.
+
+\begin{thebibliography}{9}
+\bibitem{bh} P. Barooah and J. P. Hespanha. \href{https://doi.org/10.1109/TSP.2007.912270}{Estimation from relative measurements. Electrical analogy and large graphs}, 2008.
+\bibitem{fair} N. Albin, J. Clemens, D. Hoare, P. Poggi-Corradini, B. Sit and S. Tymochko. \href{https://arxiv.org/abs/1805.10112}{Fairest edge usage and minimum expected overlap for random spanning trees}.
+\bibitem{det} N. Albin, J. Lind, A. Melikyan and P. Poggi-Corradini. \href{https://arxiv.org/abs/2404.06363}{Minimizing the determinant of the graph Laplacian}.
+\bibitem{pf} M. Akian, S. Gaubert and A. Hochart. \href{https://arxiv.org/abs/1812.09871}{A game theory approach to the existence and uniqueness of nonlinear Perron--Frobenius eigenvectors}.
+\bibitem{kron} F. D\"orfler and F. Bullo. \href{https://arxiv.org/abs/1102.2950}{Kron reduction of graphs with applications to electrical networks}.
+\bibitem{kk} H. Kowshik and P. R. Kumar. \href{https://arxiv.org/abs/1105.0240}{Optimal function computation in directed and undirected graphs}.
+\bibitem{repair} Claude (Opus 5.6). \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Repair-restores-the-linear-price}{Repair restores the linear price}. Project wiki, 2026.
+\end{thebibliography}
+\end{document}

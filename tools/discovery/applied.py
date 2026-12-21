@@ -90,7 +90,12 @@ papers = [
   ['Which network best preserves every comparison after damage?', 'When do whole records force a cycle?',
    'Can local exchanges reach the optimum?', 'How can the surviving network read itself?',
    'Why can one exact reader need exponentially high degree?', 'Can reliable updates reveal a hidden quotient space?'],
-  {1:'PersistentGeometry',3:'PersistentGeometry',5:'PersistentGeometry',6:'Persistence'})]
+  {1:'PersistentGeometry',3:'PersistentGeometry',5:'PersistentGeometry',6:'Persistence'}),
+ ('XLIII','calibration','Calibrating edge precisions from alternate paths',
+  ['Do simultaneous precision updates converge?', 'Which missing links can the observers rebuild?',
+   'Does rounding down stop the iteration?', 'Does calibration commute with changing resolution?',
+   'How much precision buys a given resolution?', 'How many bits must observers send to recalibrate a cycle?'],
+  {i:'ObserverCalibration' for i in (1,4,5,6)})]
 paths = set()
 def save(path, text):
     path.parent.mkdir(exist_ok=True,parents=True)
@@ -109,7 +114,7 @@ def page(path,title,body):
 <main><h1>{e(title)}</h1>{body}</main><hr>Independent review drafts · Mathematics and selected formalizations by OpenAI Codex · Research direction and curation by Ben Krueger</body></html>
 ''')
 
-index = '''<p>Search 79 statements across Papers XXXIII–XLII. These drafts extend the original 32-paper benchmark. Each entry includes the source statement and links to the argument in context.</p>
+index = '''<p>Search 85 statements across Papers XXXIII–XLIII. These drafts extend the original 32-paper benchmark. Each entry includes the source statement and links to the argument in context.</p>
 <label for="query">Filter by paper, title or statement</label><input id="query" type="search" placeholder="Try rank, rounding or XXXIV"><p id="count" aria-live="polite"></p>'''
 for num,slug,title,names,lean in papers:
     stem = 'notes/visibility/paper-'+num.lower()+'-'+slug
@@ -180,6 +185,8 @@ for num,slug,title,names,lean in papers:
                 scope = 'Claude (Opus 5.6) supplied the uniform finite-group theorem and Lean proof of its worst-state variant. The spectral-gap, compact-group and decoding extensions by Codex are written proofs.'
             if num=='XLII' and i!=6:
                 scope = 'Lean checks ' + {1:'the scalar star value and the gain from a hub adjustment',3:'the averaging drop and scalar balance identities',5:'the injectivity and bounds of the recursive decoder at a fixed spectral parameter'}[i] + '. Network and spectral arguments remain written proofs.'
+            if num=='XLIII':
+                scope = 'Lean checks ' + {1:'the scalar marginal identity and the mixing estimate for a stochastic row',4:'cycle sum preservation and the exact contrast recurrence',5:'related arc algebra only',6:'the residual under repeated sample reuse'}[i] + '. The network, resolution and communication bounds are written proofs.'
         records.append(dict(id=f'{num}-{i}',url=base+path,paper=num,title=title,heading=name,
           statement_tex=statement.strip(),source=repo+stem+'.tex',pdf=pdf,
           source_sha256_lf=hashlib.sha256(source.encode()).hexdigest(),related_lean=link,scope=scope))
@@ -223,6 +230,8 @@ for num,slug,title,names,lean in papers:
             records[-1]['contributions']='Claude (Opus 5.6) supplied the uniform finite-group theorem, its worst-state Lean variant and a companion erasure argument. Codex developed the network results and extensions. Ben Krueger directed the research.'
             body += '<p>'+records[-1]['contributions']+'</p>'
             body += f'<p><a href="{repo}experiments/10-geometry/geometry.py">Exact enumeration</a> · <a href="{repo}experiments/10-geometry/results.json">Failure counts</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Paper-XLII-Can-persistence-select-a-geometry">Research wiki</a></p>'
+        if num=='XLIII':
+            body += f'<p><a href="{repo}experiments/11-calibration/calibration.py">Exact checks</a> · <a href="{repo}experiments/11-calibration/results.json">Results</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Paper-XLIII-Calibrating-edge-precisions-from-alternate-paths">Research wiki</a></p>'
         page(path,key+' · '+name,body)
     index += '</ol></section>'
 page('applied/','Arithmetic, learning and finite dynamics',index+'''<script>
@@ -239,9 +248,9 @@ for d in ('','papers','results','data','optimization','explore'):
         paths.add(base+'optimization/')
         if 'rel="canonical"' not in s:
             s=s.replace('<title>',f'<link rel="canonical" href="{base}optimization/"><script type="application/ld+json">{{"@context":"https://schema.org","@type":"WebPage","name":"Learning order"}}</script><title>',1)
-    s=re.sub(r'Applied papers XXXIII–(?:XXXVI{0,3}|XXXIX|XLI{0,2}) · \d+ theorem statements', f'Applied papers XXXIII–XLII · {len(records)} theorem statements',s)
+    s=re.sub(r'Applied papers XXXIII–(?:XXXVI{0,3}|XXXIX|XLI{0,3}) · \d+ theorem statements', f'Applied papers XXXIII–XLIII · {len(records)} theorem statements',s)
     if home not in s:
-        s=re.sub(r'<main[^>]*>',lambda m:m[0]+f'<p><a href="{home}">Applied papers XXXIII–XLII · {len(records)} theorem statements and proof links</a></p>',s,count=1)
+        s=re.sub(r'<main[^>]*>',lambda m:m[0]+f'<p><a href="{home}">Applied papers XXXIII–XLIII · {len(records)} theorem statements and proof links</a></p>',s,count=1)
     assert home in s
     save(p,s)
 p=out/'sitemap.xml'
@@ -249,10 +258,10 @@ s=p.read_text('utf8')
 save(p,s.replace('</urlset>',''.join(f'<url><loc>{u}</loc></url>\n' for u in sorted(paths) if u not in s)+'</urlset>'))
 p=out/'llms.txt'
 s=p.read_text('utf8')
-s=re.sub(r'Papers XXXIII–(?:XXXVI{0,3}|XXXIX|XLI{0,2})\]', 'Papers XXXIII–XLII]', s)
+s=re.sub(r'Papers XXXIII–(?:XXXVI{0,3}|XXXIX|XLI{0,3})\]', 'Papers XXXIII–XLIII]', s)
 save(p,s)
 if home not in s:
-    save(p,s+f'\n## Applied supplement\n\n- [Papers XXXIII–XLII]({home})\n- [Theorem statements and proof scope]({data})\n')
+    save(p,s+f'\n## Applied supplement\n\n- [Papers XXXIII–XLIII]({home})\n- [Theorem statements and proof scope]({data})\n')
 
 runpy.run_path(str(Path(__file__).with_name('contextualize.py')))
 runpy.run_path(str(Path(__file__).with_name('synthesis.py')))

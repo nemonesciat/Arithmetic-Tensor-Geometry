@@ -1361,5 +1361,107 @@
     "context": [
       "This theorem concerns moves before any network has been chosen. A state x is uniform on a finite or compact metrizable group G. The table for move g predicts E(gx) from the finite label E(x). Divide its average error by the positive Poincaré gap of the moves on indicators to obtain ρ. The agreement p(z) is the probability that x and xz share a label. The index counts left cosets. Uniform moves give gap one."
     ]
+  },
+  {
+    "id": "XLIII-1",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xliii-1/",
+    "paper": "XLIII",
+    "title": "Calibrating edge precisions from alternate paths",
+    "heading": "Do simultaneous precision updates converge?",
+    "statement_tex": "[Parallel calibration]\nThere is a primitive row-stochastic matrix $P$, reversible for the probability vector $\\pi_e$ proportional to $p_e(1-p_e)$, such that for every positive $x$,\n\\[\n \\frac{1}{P(1/x)}\\ \\le\\ T(x)\\ \\le\\ Px .\n\\]\nStarting from any positive weights, $F^k(w)\\to s w^*$ for some $s>0$. In particular all positive fixed points are proportional. For $x^{(k)}=T^k(x)$ the bounds\n\\[\n \\left(\\sum_e\\pi_e/x_e^{(k)}\\right)^{-1}\\le s\\le\n \\sum_e\\pi_e x_e^{(k)}\n\\]\nare nested and converge to $s$. If every entry of $P^h$ is at least $\\eta>0$, the range of the ratios contracts by at least a fraction $\\eta$ every $h$ steps.",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xliii-calibration.tex",
+    "pdf": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/manuscripts/xliii.pdf",
+    "source_sha256_lf": "acfdb9fb5b9537022fe33cb7a935937b74e433f0c51d3cacfa3bc7394edd7dc0",
+    "related_lean": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/ObserverCalibration.lean",
+    "scope": "Lean checks the scalar marginal identity and the mixing estimate for a stochastic row. The network, resolution and communication bounds are written proofs.",
+    "description": "If a positive calibration exists, every positive starting point converges to a multiple of it. Two weighted means bound the limiting multiplier at every step.",
+    "context": [
+      "A finite simple graph stays connected after any one vertex is removed and has at least three vertices. Let w* be a positive fixed point, x the weights divided by w* coordinatewise and T the update in these ratios. For gain g on an edge set p = g/(1+g). P distributes one unit across other edges according to their share of dissipation in the reference alternate path network. Reciprocals are coordinatewise."
+    ]
+  },
+  {
+    "id": "XLIII-2",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xliii-2/",
+    "paper": "XLIII",
+    "title": "Calibrating edge precisions from alternate paths",
+    "heading": "Which missing links can the observers rebuild?",
+    "statement_tex": "[Support recovery]\nFor $n\\ge5$ a connected starting support other than a star becomes complete in at most three steps. A star isolates its center. On four sites a path alternates with its complementary path. On three sites a path loses connectivity. A disconnected support cannot connect different components.",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xliii-calibration.tex",
+    "pdf": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/manuscripts/xliii.pdf",
+    "source_sha256_lf": "acfdb9fb5b9537022fe33cb7a935937b74e433f0c51d3cacfa3bc7394edd7dc0",
+    "related_lean": null,
+    "scope": "Written proof. No formal coverage claimed here.",
+    "description": "With at least five sites a connected network other than a star fills all missing links within three updates if every pair can be installed.",
+    "context": [
+      "An edge returns precisely when its endpoints have a path without it. A bridge is an edge whose loss disconnects its component. A star has a single center connected to every other vertex with no other edges. A four-site path and its complement exchange roles at each step."
+    ]
+  },
+  {
+    "id": "XLIII-3",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xliii-3/",
+    "paper": "XLIII",
+    "title": "Calibrating edge precisions from alternate paths",
+    "heading": "Does rounding down stop the iteration?",
+    "statement_tex": "[Rounding on complete support]\nFor a complete starting support with positive integral precisions, round every simultaneous output down to a whole unit. All entries become the same positive integer within $2(\\max w-\\min w)$ steps. For real inputs before rounding, writing $S=\\sum_e w_e$, one has\n\\[\n \\sum_e F_e(w)\\le S,\\qquad\n \\sum_e 1/F_e(w)\\le\\sum_e 1/w_e .\n\\]",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xliii-calibration.tex",
+    "pdf": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/manuscripts/xliii.pdf",
+    "source_sha256_lf": "acfdb9fb5b9537022fe33cb7a935937b74e433f0c51d3cacfa3bc7394edd7dc0",
+    "related_lean": null,
+    "scope": "Written proof. No formal coverage claimed here.",
+    "description": "Starting with whole positive precisions on every pair, rounding each newly calculated precision down reaches a common whole value in bounded time.",
+    "context": [
+      "There are n ≥ 3 sites and every pair has gain 2/(n−2). The bound uses the difference between the largest and smallest initial precisions. F is the real-valued update before rounding and S is the initial sum of precisions."
+    ]
+  },
+  {
+    "id": "XLIII-4",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xliii-4/",
+    "paper": "XLIII",
+    "title": "Calibrating edge precisions from alternate paths",
+    "heading": "Does calibration commute with changing resolution?",
+    "statement_tex": "[Resolution and update order]\nThe sum $S$ is preserved and $B_n$ multiplies every deviation from $S/n$ by $\\rho_n=1-n\\theta_n/(n-1)$. The rule commutes with every equal-block series reduction, $DB_n=B_mD$, exactly for the schedules\n\\[\n \\theta_n=c(n-1)/n,\\qquad 0\\le c\\le1\\quad\\text{independent of }n .\n\\]\nIn particular $c=1$ gives one-step calibration at every resolution.",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xliii-calibration.tex",
+    "pdf": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/manuscripts/xliii.pdf",
+    "source_sha256_lf": "acfdb9fb5b9537022fe33cb7a935937b74e433f0c51d3cacfa3bc7394edd7dc0",
+    "related_lean": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/ObserverCalibration.lean",
+    "scope": "Lean checks cycle sum preservation and the exact contrast recurrence. The network, resolution and communication bounds are written proofs.",
+    "description": "A single relaxation parameter shared across resolutions can make updating and merging neighboring arcs give the same answer in either order.",
+    "context": [
+      "On a cycle of n sites resistances r are reciprocals of precisions, summing to S. Replace the fraction θₙ of each resistance by the average of the others. A block reduction sums equal numbers of consecutive arcs into m ≥ 3 coarse arcs. The condition applies simultaneously over all sizes."
+    ]
+  },
+  {
+    "id": "XLIII-5",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xliii-5/",
+    "paper": "XLIII",
+    "title": "Calibrating edge precisions from alternate paths",
+    "heading": "How much precision buys a given resolution?",
+    "statement_tex": "[Precision and finite resolution]\nFix $S>0$. Encode each position on the circle by one of $n\\ge3$ labels. Let $\\delta$ be the worst absolute error in recovering the resistance $s(S-s)/S$ for any two positions from their labels. Assume only that the decoder returns zero on equal labels. For any positive $n$-arc cycle of total resistance $S$ with installed precision $W=\\sum_i1/r_i$,\n\\[\n \\delta\\ge \\frac{Sn}{(n+1)^2},\\qquad\n \\frac{W\\delta^2}{S}\\ge \\left(\\frac{n}{n+1}\\right)^4 .\n\\]\nThe uniform calibrated cycle with nearest-site encoding and exact intersite decoding has $W\\delta^2/S\\le1$. Thus the limiting constant one is sharp in this joint model.",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xliii-calibration.tex",
+    "pdf": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/manuscripts/xliii.pdf",
+    "source_sha256_lf": "acfdb9fb5b9537022fe33cb7a935937b74e433f0c51d3cacfa3bc7394edd7dc0",
+    "related_lean": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/ObserverCalibration.lean",
+    "scope": "Lean checks related arc algebra only. The network, resolution and communication bounds are written proofs.",
+    "description": "At fixed circle circumference S, the least total installed precision for worst resistance error at most ε grows as S/ε² as ε shrinks.",
+    "context": [
+      "One arc is installed per label. Its positive resistance counts toward circumference S, and its reciprocal counts toward total precision W. Two positions separated by an arc of length s have resistance s(S−s)/S. The decoder sees one label per position, must return zero for identical labels and makes worst absolute error δ."
+    ]
+  },
+  {
+    "id": "XLIII-6",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xliii-6/",
+    "paper": "XLIII",
+    "title": "Calibrating edge precisions from alternate paths",
+    "heading": "How many bits must observers send to recalibrate a cycle?",
+    "statement_tex": "[One exact update]\nFor any known rational $0<\\theta_n\\le1$, the total communication $Q$ required to output every updated resistance exactly for all inputs satisfies\n\\[\n n\\lceil\\log_2((n-1)(L-1)+1)\\rceil\\ \\le Q\\le\\\n 2(n-1)\\lceil\\log_2(n(L-1)+1)\\rceil .\n\\]\nIf instead the observer replaces every oriented sample by its estimate from the other samples simultaneously, the sum of those samples is multiplied by $1-n$ at every step.",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xliii-calibration.tex",
+    "pdf": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/manuscripts/xliii.pdf",
+    "source_sha256_lf": "acfdb9fb5b9537022fe33cb7a935937b74e433f0c51d3cacfa3bc7394edd7dc0",
+    "related_lean": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/ObserverCalibration.lean",
+    "scope": "Lean checks the residual under repeated sample reuse. The network, resolution and communication bounds are written proofs.",
+    "description": "One exact update on an unknown integer input takes order n log(nL) transmitted bits. Replacing raw readings can amplify errors even while calibration converges.",
+    "context": [
+      "One processor per arc on an n-cycle knows its resistance in {1,…,L}, where L ≥ 2. It replaces a known positive fraction of that resistance by the average of the others. The schedule fixes point-to-point bit counts in advance. A root and orientation are supplied. For the separate sample claim all edges are oriented around the loop."
+    ]
   }
 ]

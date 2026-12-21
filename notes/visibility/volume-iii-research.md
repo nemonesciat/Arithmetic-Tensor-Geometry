@@ -1,6 +1,10 @@
 # Volume III research in book order
 
-[Research synthesis](research-synthesis.md) · [All 42 drafts and 298 result entries](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/research/)
+[Research synthesis](research-synthesis.md) · [All 43 drafts and 304 result entries](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/research/)
+
+[XLIII · Calibrating edge precisions from alternate paths](paper-xliii-calibration.pdf) · [Convergence](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xliii-1/) · [Lean lemmas](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/ObserverCalibration.lean)
+
+The observer uses every alternate path to set future measurement precision. Relative precisions converge if a positive equilibrium exists on a two-vertex-connected graph. Reusing the readings can amplify errors. Next, charge for installing missing comparisons when only surviving links carry messages.
 
 [XLII · Can persistence select a geometry?](paper-xlii-geometry.pdf) · [Internal readers](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xlii-5/) · [Claude’s subgroup argument and extensions](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xlii-6/) · [Collaborator assessment through XLI](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Third-party-assessment-21-December-2026)
 
@@ -70,7 +74,7 @@ Theorems 16–19 distinguish four resources. A NAND list compiles directly using
 
 The next test is spatial locality. Charge geometric wire distance, routing depth, precision and storage together. Can a nearest-neighbor compiler preserve the same matched budgets without long addresses? Distinguish threshold robustness from correction of actual stored-bit faults. Compare Valiant, Baier and coauthors, Goles and coauthors, Maass and Orponen, and Gács before making priority claims.
 
-[Applied theorem supplement · XXXIII–XLII](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/)
+[Applied theorem supplement · XXXIII–XLIII](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/)
 
 ## Earlier baseline · The representation as a computational resource
 

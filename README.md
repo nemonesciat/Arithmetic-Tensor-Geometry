@@ -1,6 +1,8 @@
 # What Survives Transformation?
 
-[All 42 drafts and 298 result entries](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/research/) · [Research synthesis](notes/visibility/research-synthesis.md) · [Machine-readable map](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/research.json)
+[All 43 drafts and 304 result entries](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/research/) · [Research synthesis](notes/visibility/research-synthesis.md) · [Machine-readable map](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/research.json)
+
+[XLIII · Calibrating edge precisions from alternate paths](notes/visibility/paper-xliii-calibration.pdf) · [Convergence](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xliii-1/) · [Lean lemmas](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/ObserverCalibration.lean)
 
 [XLII · Can persistence select a geometry?](notes/visibility/paper-xlii-geometry.pdf) · [Internal readers](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xlii-5/) · [Claude’s subgroup argument and extensions](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xlii-6/) · [Collaborator assessment through XLI](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Third-party-assessment-21-December-2026)
 
@@ -15,11 +17,11 @@
 [XXXVIII · The least length of a hidden mode](notes/visibility/paper-xxxviii-transport.pdf) · [Build a hidden mode](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxviii-3/) · [Exact search](experiments/06-transport/)
 
 <details>
-<summary>Applied papers and interactive experiments · XXXIII–XLII</summary>
+<summary>Applied papers and interactive experiments · XXXIII–XLIII</summary>
 
 [XXXVII · What must two predictors agree on?](notes/visibility/paper-xxxvii-prediction.pdf) · [Explore the rotation experiment](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvii-4/) · [Code and data](experiments/05-prediction/)
 
-[Applied theorem supplement · XXXIII–XLII](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/) · [Frame programs](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/How-many-bits-are-in-a-frame)
+[Applied theorem supplement · XXXIII–XLIII](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/) · [Frame programs](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/How-many-bits-are-in-a-frame)
 
 [XXXVI · Radix, orthogonal frames and the loss of arithmetic memory](notes/visibility/paper-xxxvi-radix.pdf) · [Interactive radix calculation](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvi-1/) · [Try the five-tick exchange](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvi-5/)
 

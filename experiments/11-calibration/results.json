@@ -1,0 +1,110 @@
+{
+  "supports": {
+    "3": {
+      "complete_at_0": 1,
+      "disconnected": 3
+    },
+    "4": {
+      "complete_at_0": 1,
+      "complete_at_1": 9,
+      "complete_at_2": 12,
+      "disconnected": 4,
+      "two_cycle": 12
+    },
+    "5": {
+      "complete_at_0": 1,
+      "complete_at_1": 252,
+      "complete_at_2": 410,
+      "complete_at_3": 60,
+      "disconnected": 5
+    },
+    "6": {
+      "complete_at_0": 1,
+      "complete_at_1": 11967,
+      "complete_at_2": 14610,
+      "complete_at_3": 120,
+      "disconnected": 6
+    }
+  },
+  "rounded_k4": {
+    "0": 3,
+    "1": 253,
+    "2": 353,
+    "3": 120
+  },
+  "diamond": [
+    {
+      "step": 0,
+      "lower": 2.1560283687943262,
+      "upper": 2.973684210526316,
+      "spread": 4.0
+    },
+    {
+      "step": 1,
+      "lower": 2.5338950342029842,
+      "upper": 2.6068976383133537,
+      "spread": 1.36548463356974
+    },
+    {
+      "step": 2,
+      "lower": 2.5548930437103152,
+      "upper": 2.56606794154421,
+      "spread": 0.39908561280144994
+    },
+    {
+      "step": 3,
+      "lower": 2.5568424397551874,
+      "upper": 2.559516019692275,
+      "spread": 0.22942391556768083
+    },
+    {
+      "step": 4,
+      "lower": 2.557010646007587,
+      "upper": 2.5578975721734385,
+      "spread": 0.14060777891029133
+    },
+    {
+      "step": 5,
+      "lower": 2.5570304803452353,
+      "upper": 2.557339298742068,
+      "spread": 0.0843808100574282
+    }
+  ],
+  "cycle": [
+    {
+      "step": 0,
+      "spread": "6",
+      "residual": 1
+    },
+    {
+      "step": 1,
+      "spread": "1",
+      "residual": -6
+    },
+    {
+      "step": 2,
+      "spread": "1/6",
+      "residual": 36
+    },
+    {
+      "step": 3,
+      "spread": "1/36",
+      "residual": -216
+    },
+    {
+      "step": 4,
+      "spread": "1/216",
+      "residual": 1296
+    },
+    {
+      "step": 5,
+      "spread": "1/1296",
+      "residual": -7776
+    },
+    {
+      "step": 6,
+      "spread": "1/7776",
+      "residual": 46656
+    }
+  ]
+}
