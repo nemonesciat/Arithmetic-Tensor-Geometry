@@ -40,7 +40,13 @@ papers = [
    'Exactly when one extra tick suffices on a path',
    'When finite radix frames approximate every orientation',
    'Which costs disappear when two circuits have the same response?'],
-  {1:'MeshRadix',2:'MeshRadix',3:'Exchange',4:'Exchange',5:'Exchange',7:'Exchange'})]
+  {1:'MeshRadix',2:'MeshRadix',3:'Exchange',4:'Exchange',5:'Exchange',7:'Exchange'}),
+ ('XXXVII','prediction','What must two predictors agree on? Minimal states and the cost of updating them',
+  ['Which geometry must accurate predictors share?',
+   'Which parity questions fit a record that must update?',
+   'How cyclic shifts erase the advantage of a partial coordinate record',
+   'When readable information forces update errors'],
+  {i:'Predictive' for i in range(1,5)})]
 paths = set()
 def save(path, text):
     path.parent.mkdir(exist_ok=True,parents=True)
@@ -59,7 +65,7 @@ def page(path,title,body):
 <main><h1>{e(title)}</h1>{body}</main><hr>Independent review drafts · Mathematics and selected formalizations by OpenAI Codex · Research direction and curation by Ben Krueger</body></html>
 ''')
 
-index = '''<p>Search 32 statements across Papers XXXIII–XXXVI. These drafts extend the original 32-paper benchmark. Each entry includes the source statement and links to the argument in context.</p>
+index = '''<p>Search 36 statements across Papers XXXIII–XXXVII. These drafts extend the original 32-paper benchmark. Each entry includes the source statement and links to the argument in context.</p>
 <label for="query">Filter by paper, title or statement</label><input id="query" type="search" placeholder="Try rank, rounding or XXXIV"><p id="count" aria-live="polite"></p>'''
 for num,slug,title,names,lean in papers:
     stem = 'notes/visibility/paper-'+num.lower()+'-'+slug
@@ -99,6 +105,11 @@ for num,slug,title,names,lean in papers:
                          4:'Lean checks the scaled norm, odd overlap and pulse bounds. Optimality and routing are written proofs.',
                          5:'Lean checks digit splitting, a counting inequality and numerical examples. The general converse and protocol are written proofs.',
                          7:'Lean checks the rounding counterexample. The categorical argument is a written proof.'}[i]
+            if num=='XXXVII':
+                scope = {1:'Lean checks response separation and a scalar gap lemma. The quotient and profile metric argument are written proofs.',
+                         2:'Lean checks the translation collision equivalence. The subspace optimization is a written proof.',
+                         3:'Lean checks the conditional hidden flip argument. The transitivity and counting steps are written proofs.',
+                         4:'Lean checks the paired mask count and aggregation given local bounds. Orbit averaging and entropy are written proofs.'}[i]
         records.append(dict(id=f'{num}-{i}',url=base+path,paper=num,title=title,heading=name,
           statement_tex=statement.strip(),source=repo+stem+'.tex',pdf=repo+stem+'.pdf',
           source_sha256_lf=hashlib.sha256(source.encode()).hexdigest(),related_lean=link,scope=scope))
@@ -118,6 +129,12 @@ for num,slug,title,names,lean in papers:
             body += f'<p><a href="{repo}experiments/04-realizations/exchange.py">Exact experiment</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Arithmetic-links-and-spatial-cuts">Research guide</a> · <a href="https://github.com/nemonesciat/TensorScript/blob/main/examples/realization.thm">TensorScript frame calculation</a></p>'
             if i in (4,5):
                 body += (root/'tools/discovery/exchange.html').read_text('utf8')
+        if num=='XXXVII':
+            body += f'<h2>Replication</h2><a href="{repo}experiments/05-prediction/predict.py">Python</a> · <a href="{repo}experiments/05-prediction/results.json">Raw results</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Minimum-predictive-geometry">Research guide</a> · <a href="https://github.com/nemonesciat/TensorScript/blob/main/examples/realization.thm">TensorScript</a>'
+            if i==4:
+                trials=json.loads((root/'experiments/05-prediction/results.json').read_text('utf8'))['trials']
+                series={w:row['by_seed'] for w,row in trials.items()}
+                body += (root/'tools/discovery/prediction.html').read_text('utf8').replace('__SWEEP__',json.dumps(series))
         page(path,key+' · '+name,body)
     index += '</ol></section>'
 page('applied/','Arithmetic, learning and finite dynamics',index+'''<script>
@@ -134,9 +151,9 @@ for d in ('','papers','results','data','optimization','explore'):
         paths.add(base+'optimization/')
         if 'rel="canonical"' not in s:
             s=s.replace('<title>',f'<link rel="canonical" href="{base}optimization/"><script type="application/ld+json">{{"@context":"https://schema.org","@type":"WebPage","name":"Learning order"}}</script><title>',1)
-    s=re.sub(r'Applied papers XXXIII–XXXVI? · \d+ theorem statements', f'Applied papers XXXIII–XXXVI · {len(records)} theorem statements',s)
+    s=re.sub(r'Applied papers XXXIII–XXXVI{0,2} · \d+ theorem statements', f'Applied papers XXXIII–XXXVII · {len(records)} theorem statements',s)
     if home not in s:
-        s=re.sub(r'<main[^>]*>',lambda m:m[0]+f'<p><a href="{home}">Applied papers XXXIII–XXXVI · {len(records)} theorem statements and proof links</a></p>',s,count=1)
+        s=re.sub(r'<main[^>]*>',lambda m:m[0]+f'<p><a href="{home}">Applied papers XXXIII–XXXVII · {len(records)} theorem statements and proof links</a></p>',s,count=1)
     assert home in s
     save(p,s)
 p=out/'sitemap.xml'
@@ -144,9 +161,9 @@ s=p.read_text('utf8')
 save(p,s.replace('</urlset>',''.join(f'<url><loc>{u}</loc></url>\n' for u in sorted(paths) if u not in s)+'</urlset>'))
 p=out/'llms.txt'
 s=p.read_text('utf8')
-s=s.replace('[Papers XXXIII–XXXV]', '[Papers XXXIII–XXXVI]')
+s=re.sub(r'Papers XXXIII–XXXVI{0,2}\]', 'Papers XXXIII–XXXVII]', s)
 save(p,s)
 if home not in s:
-    save(p,s+f'\n## Applied supplement\n\n- [Papers XXXIII–XXXVI]({home})\n- [Theorem statements and proof scope]({data})\n')
+    save(p,s+f'\n## Applied supplement\n\n- [Papers XXXIII–XXXVII]({home})\n- [Theorem statements and proof scope]({data})\n')
 
 runpy.run_path(str(Path(__file__).with_name('contextualize.py')))

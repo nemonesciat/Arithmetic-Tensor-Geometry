@@ -547,5 +547,77 @@
     "context": [
       "Unroll a deterministic network for a finite time and include every rounding gate. Each column represents an input and has one 1 at its output row. Sequential composition multiplies matrices and parallel placement takes their tensor product. Identifying circuits with equal functions gives an equivalence with the realized matrices on the same labelled ports. A direct copy and a detour illustrate the lost cost."
     ]
+  },
+  {
+    "id": "XXXVII-1",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvii-1/",
+    "paper": "XXXVII",
+    "title": "What must two predictors agree on? Minimal states and the cost of updating them",
+    "heading": "Which geometry must accurate predictors share?",
+    "statement_tex": "[A shared response space]\nEvery sufficient record maps uniquely onto $P(X)$ by a map taking $E(x)$ to $P(x)$. The actions descend to $P(X)$. Sufficient records with fewest labels are isomorphic as response systems, including their updates. For finitely many tests, if predicted profiles have uniform coordinate error at most $\\delta$, their pairwise sup distances differ from the true distances by at most $2\\delta$. When the smallest positive true distance exceeds $4\\delta$, thresholding predicted distances at $2\\delta$ recovers the exact classes.",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxvii-prediction.tex",
+    "pdf": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxvii-prediction.pdf",
+    "source_sha256_lf": "cec95930c9a8f9eda5e82f042f6dd21c8f3cfb1191559390a28fc96b1523cac1",
+    "related_lean": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/Predictive.lean",
+    "scope": "Lean checks response separation and a scalar gap lemma. The quotient and profile metric argument are written proofs.",
+    "description": "Two smallest exact predictors of the same continuation-closed tests agree up to renaming states. Their latent angles can differ. Even imperfect profiles recover the right classes if every prediction error is less than one quarter of the smallest positive response gap.",
+    "context": [
+      "A profile P(x) lists answers to every permitted test after history x. Include a test preceded by any permitted action as another test. A record is sufficient if it determines the whole profile. Minimum means fewest used labels. For finitely many tests use the largest absolute answer difference as distance. With uniform error δ, group estimated profiles at distance at most 2δ when the true separation exceeds 4δ."
+    ]
+  },
+  {
+    "id": "XXXVII-2",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvii-2/",
+    "paper": "XXXVII",
+    "title": "What must two predictors agree on? Minimal states and the cost of updating them",
+    "heading": "Which parity questions fit a record that must update?",
+    "statement_tex": "[An invariant subspace price for exact updates]\nWith at most $2^k$ labels the optimal probability of a correct parity answer under exact updates is\n\\[\n \\frac{1+\\max_W w(W)}2,\\qquad w(W)=\\sum_{v\\in W}w(v),\n\\]\nwhere $W$ ranges over subspaces of dimension at most $k$ invariant under every $g^T$. The minimum exact bit count for all queries of positive weight equals the dimension of the span of their $G^T$-orbits.",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxvii-prediction.tex",
+    "pdf": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxvii-prediction.pdf",
+    "source_sha256_lf": "cec95930c9a8f9eda5e82f042f6dd21c8f3cfb1191559390a28fc96b1523cac1",
+    "related_lean": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/Predictive.lean",
+    "scope": "Lean checks the translation collision equivalence. The subspace optimization is a written proof.",
+    "description": "A k-bit record that updates exactly under every mask and group action can answer a whole invariant space of parity questions. The best accuracy is halfway between one and the greatest probability mass of such a space of dimension at most k.",
+    "context": [
+      "A state x is a uniform string of n bits. A query mask v asks for the sum modulo two of the selected bits. An action applies an invertible binary linear map g from a fixed group G and flips the bits indicated by a mask a. A record must update from its current label and the action alone.",
+      "The question distribution w is independent of x. A subspace W of query masks is invariant if applying the transpose of any allowed g keeps its masks in W. Store the answers to a basis of W. All other answers in W are sums of these bits. Outside W a uniform input leaves opposite answers equally likely."
+    ]
+  },
+  {
+    "id": "XXXVII-3",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvii-3/",
+    "paper": "XXXVII",
+    "title": "What must two predictors agree on? Minimal states and the cost of updating them",
+    "heading": "How cyclic shifts erase the advantage of a partial coordinate record",
+    "statement_tex": "[An abrupt change for coordinate questions]\nFor uniformly sampled coordinates and translations alone the optimal success under exact updates is $(1+\\min(k,n)/n)/2$. Adding cyclic coordinate shifts changes it to $1/2$ for $k<n$ and one for $k\\ge n$. With all nonzero parities equally likely and translations alone the optimum is $(1+(2^{\\min(k,n)}-1)/(2^n-1))/2$.",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxvii-prediction.tex",
+    "pdf": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxvii-prediction.pdf",
+    "source_sha256_lf": "cec95930c9a8f9eda5e82f042f6dd21c8f3cfb1191559390a28fc96b1523cac1",
+    "related_lean": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/Predictive.lean",
+    "scope": "Lean checks the conditional hidden flip argument. The transitivity and counting steps are written proofs.",
+    "description": "If every bit flip and cyclic shift must update a compressed record exactly, fewer than n bits give only chance accuracy on individual coordinates. One bit can still track the total parity perfectly.",
+    "context": [
+      "A state x is a uniform string of n bits. A query mask v asks for the sum modulo two of the selected bits. An action applies an invertible binary linear map g from a fixed group G and flips the bits indicated by a mask a. A record must update from its current label and the action alone.",
+      "For this result, ask for one uniformly random coordinate. With flips alone, k bits can preserve min(k,n) coordinates and the rest are guessed. Cyclic shifts carry a single coordinate to every other one. The last formula instead averages over every nonempty parity mask with flips alone."
+    ]
+  },
+  {
+    "id": "XXXVII-4",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvii-4/",
+    "paper": "XXXVII",
+    "title": "What must two predictors agree on? Minimal states and the cost of updating them",
+    "heading": "When readable information forces update errors",
+    "statement_tex": "[Prediction bias forces an update cost]\nFor every orbit $O$ one has $\\epsilon\\ge\\beta_O D_O$.\nFor a transitive coordinate permutation group, take $O$ to be the coordinate queries and $|E(X)|\\le 2^k$. Then\n\\[\n k\\ge n(1-h_2(D_O)),\\qquad\n k\\ge n(1-h_2(\\epsilon/\\beta_O))\n \\quad\\text{if }\\beta_O>0,\\ \\epsilon/\\beta_O\\le1/2,\n\\]\nwhere $h_2$ is binary entropy in bits.",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxvii-prediction.tex",
+    "pdf": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxvii-prediction.pdf",
+    "source_sha256_lf": "cec95930c9a8f9eda5e82f042f6dd21c8f3cfb1191559390a28fc96b1523cac1",
+    "related_lean": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/Predictive.lean",
+    "scope": "Lean checks the paired mask count and aggregation given local bounds. Orbit averaging and entropy are written proofs.",
+    "description": "If a record predicts one parity well but loses information about other parities reached by the allowed transformations, its internal updates must sometimes fail. With cyclic shifts, one perfectly readable bit and at most 1% update errors require at least 91.92% of the original bit count.",
+    "context": [
+      "A state x is a uniform string of n bits. A query mask v asks for the sum modulo two of the selected bits. An action applies an invertible binary linear map g from a fixed group G and flips the bits indicated by a mask a. A record must update from its current label and the action alone.",
+      "Sample x, g and a independently and uniformly. ε is the probability of producing the wrong next label. O contains the query masks obtained by applying all transposed group elements to one nonzero mask. D is the mean optimal error over these questions. β is twice the best accuracy minus one. The inequality ε ≥ βD allows arbitrary deterministic encoders and update tables.",
+      "For a group permuting coordinates transitively and O the coordinate questions, h₂ is the binary entropy function and k bounds the number of stored bits. The experiment below compares rounding within each trained model. It does not assume exact updates."
+    ]
   }
 ]

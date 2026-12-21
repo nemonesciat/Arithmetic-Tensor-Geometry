@@ -35,7 +35,8 @@
     "XXXIII": "A sequence of quadratic training steps has a common scalar part and an order-dependent correction. The final displacement is measured from the same starting point for every ordering.",
     "XXXIV": "Compare exact quadratic updates with updates stored on a grid. The frame fixes the grid axes. A residual records the difference between the unrounded and stored values.",
     "XXXV": "A state is updated in a chosen coordinate frame and then rounded to the nearest integer in each coordinate, with ties upward. Exact intermediate operations are assumed unless an error budget is stated. A recurrent state belongs to a cycle.",
-    "XXXVI": "Use a fixed integer grid and round after every affine update. Frame entries must have terminating expansions in base b. Frame height is the least common denominator of the entries. The number of axes in a local block is independent of the dimension of the grid of sites."
+    "XXXVI": "Use a fixed integer grid and round after every affine update. Frame entries must have terminating expansions in base b. Frame height is the least common denominator of the entries. The number of axes in a local block is independent of the dimension of the grid of sites.",
+    "XXXVII": "A predictive record stores enough of the history to answer specified future questions. An exact internal update must compute the next record from the present record and the action alone."
   },
   "description": {
     "i-theorem-1": "Iterate a three-variable integer quadratic and divide the least prime exponent in its coefficients at step n by 2ⁿ. The constructed limits are Liouville numbers. Intersecting integer countdown orbits give rational affine relations, while pairwise disjoint orbits give algebraic independence.",
@@ -288,7 +289,11 @@
     "XXXVI-4": "On an eight-site line or side-eight grid, five-axis links carry nine labels with one binary fractional place and eleven with two. Delivering one decimal digit per left-half site then takes five ticks or four respectively.",
     "XXXVI-5": "On a line, a sequence of integer divisions decides whether one tick beyond travel time suffices. Nine labels per edge can carry four decimal messages in five ticks, yet five messages cannot arrive in six ticks even though enough complete transcripts exist.",
     "XXXVI-6": "At five or more axes every integer radix allows arbitrarily close approximation of real orthogonal frames. Three or four axes require an odd prime factor of the radix. Two require a prime factor congruent to one modulo four.",
-    "XXXVI-7": "Two circuits can implement exactly the same function at different communication costs. Their boundary matrices capture composition and parallel execution, but forget how many links carried the data."
+    "XXXVI-7": "Two circuits can implement exactly the same function at different communication costs. Their boundary matrices capture composition and parallel execution, but forget how many links carried the data.",
+    "XXXVII-1": "Two smallest exact predictors of the same continuation-closed tests agree up to renaming states. Their latent angles can differ. Even imperfect profiles recover the right classes if every prediction error is less than one quarter of the smallest positive response gap.",
+    "XXXVII-2": "A k-bit record that updates exactly under every mask and group action can answer a whole invariant space of parity questions. The best accuracy is halfway between one and the greatest probability mass of such a space of dimension at most k.",
+    "XXXVII-3": "If every bit flip and cyclic shift must update a compressed record exactly, fewer than n bits give only chance accuracy on individual coordinates. One bit can still track the total parity perfectly.",
+    "XXXVII-4": "If a record predicts one parity well but loses information about other parities reached by the allowed transformations, its internal updates must sometimes fail. With cyclic shifts, one perfectly readable bit and at most 1% update errors require at least 91.92% of the original bit count."
   },
   "specific": {
     "xvii-theorem-5": [
@@ -339,6 +344,22 @@
     ],
     "XXXVI-7": [
       "Unroll a deterministic network for a finite time and include every rounding gate. Each column represents an input and has one 1 at its output row. Sequential composition multiplies matrices and parallel placement takes their tensor product. Identifying circuits with equal functions gives an equivalence with the realized matrices on the same labelled ports. A direct copy and a detour illustrate the lost cost."
+    ],
+    "XXXVII-1": [
+      "A profile P(x) lists answers to every permitted test after history x. Include a test preceded by any permitted action as another test. A record is sufficient if it determines the whole profile. Minimum means fewest used labels. For finitely many tests use the largest absolute answer difference as distance. With uniform error δ, group estimated profiles at distance at most 2δ when the true separation exceeds 4δ."
+    ],
+    "XXXVII-2": [
+      "A state x is a uniform string of n bits. A query mask v asks for the sum modulo two of the selected bits. An action applies an invertible binary linear map g from a fixed group G and flips the bits indicated by a mask a. A record must update from its current label and the action alone.",
+      "The question distribution w is independent of x. A subspace W of query masks is invariant if applying the transpose of any allowed g keeps its masks in W. Store the answers to a basis of W. All other answers in W are sums of these bits. Outside W a uniform input leaves opposite answers equally likely."
+    ],
+    "XXXVII-3": [
+      "A state x is a uniform string of n bits. A query mask v asks for the sum modulo two of the selected bits. An action applies an invertible binary linear map g from a fixed group G and flips the bits indicated by a mask a. A record must update from its current label and the action alone.",
+      "For this result, ask for one uniformly random coordinate. With flips alone, k bits can preserve min(k,n) coordinates and the rest are guessed. Cyclic shifts carry a single coordinate to every other one. The last formula instead averages over every nonempty parity mask with flips alone."
+    ],
+    "XXXVII-4": [
+      "A state x is a uniform string of n bits. A query mask v asks for the sum modulo two of the selected bits. An action applies an invertible binary linear map g from a fixed group G and flips the bits indicated by a mask a. A record must update from its current label and the action alone.",
+      "Sample x, g and a independently and uniformly. ε is the probability of producing the wrong next label. O contains the query masks obtained by applying all transposed group elements to one nonzero mask. D is the mean optimal error over these questions. β is twice the best accuracy minus one. The inequality ε ≥ βD allows arbitrary deterministic encoders and update tables.",
+      "For a group permuting coordinates transitively and O the coordinate questions, h₂ is the binary entropy function and k bounds the number of stored bits. The experiment below compares rounding within each trained model. It does not assume exact updates."
     ]
   }
 }

@@ -1,5 +1,7 @@
 # Lean proofs for Arithmetic Tensor Geometry
 
+[ATG.Predictive](ATG/Predictive.lean) · Run `lake build ATG.Predictive` for response separation, translation collisions, a conditional hidden flip and the paired mask count. Group averaging, entropy and network experiments are outside these proofs.
+
 [ATG.Exchange](ATG/Exchange.lean) · Run `lake build ATG.Exchange` for conditional cut counting, five-axis norm and margin checks, the rounding counterexample and digit lemmas. The general deadline criterion, density and boundary semantics in XXXVI are written proofs.
 
 [ATG.MeshRadix](ATG/MeshRadix.lean) · Run `lake build ATG.MeshRadix` for the signed repair bound, cut counting from injective transcripts and three-coordinate dyadic divisibility. General routing and the dynamical frame criterion are written proofs.

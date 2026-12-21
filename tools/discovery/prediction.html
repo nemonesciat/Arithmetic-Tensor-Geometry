@@ -1,0 +1,31 @@
+<section style="padding:1rem;background:#edf2ec;border-left:4px solid #066">
+<h2 style="margin-top:0">What survives one bit per coordinate?</h2>
+<p>Rotate the first two hidden axes and compensate in the readout. All 24 answers stay correct before rounding. The bars show how many answers remain correct after keeping only the sign of each hidden coordinate.</p>
+<label>Hidden width <select id="width"><option>3</option><option>6</option></select></label>
+<label>Training seed <select id="seed"></select></label>
+<p><label for="angle">Rotation <output id="degrees"></output></label>
+<input type="range" min="0" max="85" step="5" value="0" id="angle"></p>
+<div aria-live="polite" id="scores"></div>
+<p>The oracle gets the best possible answer for each stored word and question by looking at the entire cube. The linear readout retains the trained weights corrected for rotation. Update errors count failures to reproduce the next stored word using the best table for each of 24 actions.</p>
+<small>Recorded measurements · 8 states × 3 questions · each width and seed trained separately</small>
+</section>
+<script>
+(()=>{
+const data=__SWEEP__, el=id=>document.getElementById(id)
+for(let i=0;i<20;i++) el('seed').add(new Option(String(i),i))
+function update(){
+ const [angle,k,best,linear,err]=data[el('width').value][el('seed').value][el('angle').value/5]
+ el('degrees').textContent=angle+'°'
+ const block=el('scores')
+ block.replaceChildren()
+ for(const [name,n,color] of [['Oracle',best,'#00665e'],['Linear',linear,'#88411b']]){
+ const desc=document.createElement('div'),bar=document.createElement('div')
+ desc.textContent=name+' · '+n+' / 24';bar.style.cssText='height:.8rem;margin:.35rem 0 1rem;background:'+color+';width:'+n*100/24+'%'
+ block.append(desc,bar)
+ }
+ const p=document.createElement('p');p.textContent=k+' distinct words out of 8 states · '+err+' / 192 update errors';block.append(p)
+}
+for(const id of ['width','seed','angle']) el(id).oninput=update
+update()
+})()
+</script>

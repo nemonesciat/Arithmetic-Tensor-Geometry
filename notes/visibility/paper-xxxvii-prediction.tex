@@ -1,0 +1,145 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,citecolor=blue}
+\newtheorem{theorem}{Theorem}
+\newcommand{\F}{\mathbb F}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+\emergencystretch=2em
+\begin{document}
+{\small PAPER XXXVII / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+\section*{What must two predictors agree on?\\Minimal states and the cost of updating them}
+\textbf{OpenAI Codex} developed the arguments, experiments, exposition and selected formalizations. \href{https://orcid.org/0009-0006-4942-2716}{\textbf{Ben Krueger}} proposed the connection to shared representations, directed the inquiry and curated the research. Priority and independent review pending.
+\begin{abstract}
+A minimum exact response record is canonical relative to the interventions and questions. Its hidden coordinates are not. On a uniform binary cube, we compare snapshot compression with compression supporting translations and a linear group. We bound the probability of a wrong update below by the product of the best prediction bias and the average prediction error on a parity orbit. On three bits a single bit scores $3/4$ statically but cannot beat chance under exact translation and cyclic updates for coordinate questions. We enumerate every partition of this cube and separately train small linear networks to isolate the effect of rounding.
+\end{abstract}
+
+\section{A relative meaning of shared representation}
+Let a finite set $X$ of histories be closed under interventions $T_a$. Let $f_q(x)$ be the answer to test $q$, possibly a probability rather than a bit. Include continuations by requiring $f_q\circ T_a=f_{a q}$ for some test $a q$. Write $P(x)=(f_q(x))_q$. A deterministic record $E$ is sufficient when a decoder reads every test exactly. We count only used labels and initially do not charge for decoding.
+
+\begin{theorem}[A shared response space]
+Every sufficient record maps uniquely onto $P(X)$ by a map taking $E(x)$ to $P(x)$. The actions descend to $P(X)$. Sufficient records with fewest labels are isomorphic as response systems, including their updates. For finitely many tests, if predicted profiles have uniform coordinate error at most $\delta$, their pairwise sup distances differ from the true distances by at most $2\delta$. When the smallest positive true distance exceeds $4\delta$, thresholding predicted distances at $2\delta$ recovers the exact classes.
+\end{theorem}
+\begin{proof}
+Equal records imply equal answers. This gives a surjection specified on every used label. Equal profiles have equal updated profiles by continuation closure. The profile itself attains the lower bound, so at minimum the surjection is bijective and transports the actions. Apply the triangle inequality to the two endpoint errors. Within a true class the estimated distance is at most $2\delta$, while across classes it exceeds $2\delta$ under the gap hypothesis.
+\end{proof}
+
+Thus uniform predictive convergence forces convergence of response distances for fixed tests and metric. Average success can hide rare errors. Even zero error does not fix latent angles. The shear $(u,v)\mapsto(u+tv,v)$ with inverse in the decoder changes the angle between the coordinate vectors for $t\ne0$. Conversely $z,2z$ have the same direction for $z\ne0$ but can encode different answers. A metric, loss or noise law is extra structure.
+
+The quotient is standard in substance. Compare causal states \cite{sc}, controlled processes \cite{bc}, predictive state representations \cite{psr} and our Paper XXVII. The Platonic representation hypothesis \cite{prh} concerns empirical alignment. Predicting target embeddings as in I-JEPA \cite{jepa} does not by itself establish common tests or sufficiency. See also \cite{linear,cka,shi}.
+
+\section{When a compressed description can evolve}
+Let $X=\F_2^n$ be uniform, $n\ge1$. An update must produce $E(gx+a)$ from $E(x)$, $g$ and $a$ alone, for every mask $a\in X$ and $g$ in a subgroup $G$ of invertible linear maps. A query $v$ asks for the parity $v^Tx$ in $\F_2$. Queries are independent of the state with distribution $w$ on vectors. Readouts may be nonlinear. The budget $k$ is a nonnegative integer number of stored bits.
+
+\begin{theorem}[An invariant subspace price for exact updates]
+With at most $2^k$ labels the optimal probability of a correct parity answer under exact updates is
+\[
+ \frac{1+\max_W w(W)}2,\qquad w(W)=\sum_{v\in W}w(v),
+\]
+where $W$ ranges over subspaces of dimension at most $k$ invariant under every $g^T$. The minimum exact bit count for all queries of positive weight equals the dimension of the span of their $G^T$-orbits.
+\end{theorem}
+\begin{proof}
+Let $H=\{x:E(x)=E(0)\}$. Translation by $y$ gives $E(x)=E(y)$ exactly when $x+y\in H$. Hence $H$ is a subspace (add two hidden translations), and $gH=H$ by the update and its inverse. Labels are cosets up to renaming. On a coset every parity in $W=H^\perp$ is constant. For $v$ outside $W$, add an element of $H$ where that parity equals one. This pairs opposite answers in each cell. There are $2^{\dim W}$ cosets and $W$ is transpose invariant. Conversely store the parities of a basis of any such $W$. An updated query has value $(g^Tv)^Tx+v^Ta$, computable from the stored basis. The least invariant subspace containing the requested vectors is their orbit span.
+\end{proof}
+
+This uses classical group actions and parity sketching ideas \cite{km}. It reduces a search over arbitrary deterministic codes to a weighted subspace problem. It does not assert efficient optimization. Randomized codes, nonuniform sources and extra hidden storage are outside this result.
+
+\textbf{An elementary construction.} Let $a,b$ be independent signs. The three answers $a,b,ab$ require just two sign registers with multiplication. More generally $r$ bits answer all $2^r-1$ nonconstant parity signs using products. Exact linear readout needs at least $2^r-1$ real coordinates since the functions are mutually orthogonal under uniform input (pair terms using a differing bit). A basis record uses at most $r-1$ multiplications per nonempty query if its mask is supplied. The state saving requires nonlinear decoding. TensorScript gives the correction
+\[
+ (au)(bv)-(ab)(uv)=a(ub-bu)v
+\]
+for ordered products. Ordinary parity updates use commuting signs.
+
+\begin{theorem}[An abrupt change for coordinate questions]
+For uniformly sampled coordinates and translations alone the optimal success under exact updates is $(1+\min(k,n)/n)/2$. Adding cyclic coordinate shifts changes it to $1/2$ for $k<n$ and one for $k\ge n$. With all nonzero parities equally likely and translations alone the optimum is $(1+(2^{\min(k,n)}-1)/(2^n-1))/2$.
+\end{theorem}
+\begin{proof}
+At most $\dim W$ coordinate vectors fit in $W$, attained by a coordinate span. Under cyclic shifts even one such vector forces the entire basis. For the last claim count the nonzero vectors of $W$.
+\end{proof}
+A one-bit record of total parity updates perfectly under shifts and masks. It predicts that global property exactly while revealing nothing about any one coordinate for $n>1$.
+
+\section{The price of imperfect updates}
+Now allow arbitrary deterministic records. Let $D_v$ be the minimum probability of a wrong answer to parity $v$ given $E(x)$, with a separate optimal decoder for each question. For a transpose orbit $O$ of nonzero queries, set
+\[
+ D_O=|O|^{-1}\sum_{v\in O}D_v,\qquad
+ \beta_O=1-2\min_{v\in O}D_v .
+\]
+For any proposed update tables $U_{g,a}$ define
+\[
+ \epsilon=\Pr[U_{g,a}(E(x))\ne E(gx+a)]
+\]
+under independent uniform $x,g,a$. This counts a wrong record, even when the answer of interest survives. A mask and group element are supplied together in a single step.
+
+\begin{theorem}[Prediction bias forces an update cost]
+For every orbit $O$ one has $\epsilon\ge\beta_O D_O$.
+For a transitive coordinate permutation group, take $O$ to be the coordinate queries and $|E(X)|\le 2^k$. Then
+\[
+ k\ge n(1-h_2(D_O)),\qquad
+ k\ge n(1-h_2(\epsilon/\beta_O))
+ \quad\text{if }\beta_O>0,\ \epsilon/\beta_O\le1/2,
+\]
+where $h_2$ is binary entropy in bits.
+\end{theorem}
+\begin{proof}
+Choose $t$ attaining the best bias and fix $g$. Put $v=g^Tt$. Within each record cell, match as many opposite answers to $v$ as possible in disjoint pairs. The total number of pairs is $2^nD_v$, since guessing the majority in each cell is optimal.
+
+For a pair $x,y$, the two true answers to $t$ after the common transformation are opposite for every mask. As $a$ ranges uniformly, each transformed state separately is uniform. Reading the best $t$ decoder from both true records thus gives an expected total of $2(1-D_t)=1+\beta_O$ correct answers. The simulated records are identical and the same decoder on them is correct exactly once. Each lost success requires a wrong update at that endpoint. Hence the expected number of wrong updates per pair is at least $\beta_O$. Sum over the disjoint pairs, divide by $2^n$ and average over $g$. Each orbit member occurs equally often, proving the first bound.
+
+For coordinate tests the error indicator of the best decoder, together with the record, determines the coordinate. Thus
+\[
+ n-k\le H(X\mid E(X))\le\sum_i H(X_i\mid E(X))
+ \le\sum_i h_2(D_i)\le n h_2(D_O),
+\]
+using $X$ also for the uniform random state. Monotonicity on $[0,1/2]$ proves the last claim.
+\end{proof}
+
+The entropy step is standard binary rate--distortion reasoning \cite{shannon,marzen}. For example, a perfectly readable coordinate and at most one percent wrong updates force at least $0.9192n$ bits (rounded down). The bound is necessary. No general tightness is claimed. The pairing argument uses uniform masks essentially. Low error on a few generators does not imply the same error for uniform group elements.
+
+\section{Two reproducible experiments}
+\textbf{Exhaustive test.} Enumerate restricted growth strings for all 4,140 partitions of the three-bit cube. Score coordinate majorities. For each action and each cell, use the most common destination cell as its best update. Sixteen partitions admit all translations exactly, four also admit cyclic shifts. The orbit inequality holds in every case. The table reports the maximum number of correct answers among 24 equally weighted state-coordinate pairs.
+\[
+\begin{array}{c|rrr}
+\text{bits available}&\text{snapshot}&\text{all masks}&\text{masks and cyclic shifts}\\\hline
+0&12&12&12\\
+1&18&16&12\\
+2&20&20&12\\
+3&24&24&24
+\end{array}
+\]
+With one snapshot bit the majority of the three bits gives 18. Under masks alone one can store an individual bit. Under cyclic shifts a nontrivial collision prevents any coordinate advantage. The stronger requirement concerns exact internal evolution even when readout errors are allowed.
+
+\textbf{Learning pilot.} Use three signs and predict the successive readings of a coordinate under cyclic motion, i.e. the three signs in order. Fit bias-free linear networks $BAx$ of hidden width 3 and 6, 20 independent initial seeds (0--19) per width, 350 shuffled epochs of single-example gradient descent on half squared error with step 0.04 and independent uniform initial entries in $[-0.5,0.5]$. Train on the four even-parity bit strings. Their antipodes form the remaining four. They are a weak holdout since linearity forces the antipodal prediction. This is a control for representation freedom, not a generalization benchmark. Normalize hidden RMS per scalar over the cube to one by a common factor and compensate in $B$.
+
+Apply 18 rotations in the first two hidden axes from zero to 85 degrees in five-degree steps. Replace $(A,B)$ by $(RA,BR^T)$. Outputs agree with the targets to within $2\cdot10^{-15}$ in this run. The hidden Gram matrix is unchanged within each rotation sweep. Across independently fitted seeds mean centered linear kernel alignment was 0.9734 and 0.9525 at the two widths (190 pairs each, zero means by symmetry). Compare \cite{cka}. Then replace each hidden scalar by its sign, keeping weights real. Compare the sign of the compensated linear output with an oracle decoder chosen by majority separately for each quantized word and coordinate over all eight states. The latter measures retained information with free lookup, not held-out accuracy.
+\[
+\begin{array}{c|rr|rr}
+ &\multicolumn{2}{c|}{\text{mean correct out of 24}}&
+ \multicolumn{2}{c}{\text{seeds with varying score out of 20}}\\
+\text{width}&\text{linear}&\text{oracle}&\text{linear}&\text{oracle}\\\hline
+3&22.7944&22.8889&17&19\\
+6&23.5278&23.8167&15&5
+\end{array}
+\]
+Both widths had a largest oracle swing of two answers. The wider model uses twice the sign storage, with the same two axes rotated. This does not isolate a universal width effect. Rotations for quantization are established \cite{spin}. This small pilot measures whether even the best decoder loses distinctions. No pretrained language or vision model was evaluated. The learned networks do not have the exact internal update constraint of the first experiment.
+
+\section{Scope and review}
+We propose the orbit bias bound and its comparison with the invariant-subspace optimum for scrutiny. We have not established priority. The minimum response quotient, group cosets, orthogonality of parity signs and entropy argument are standard ingredients. The experiments do not establish convergence of independently learned representations in general. A next test would measure the same tradeoff under nonuniform interventions and multi-step local updates.
+
+Run \texttt{experiments/05-prediction/predict.py} with Python 3.13, assertions enabled. The archived JSON includes every rotation. Lean \texttt{ATG.Predictive} checks response separation, the translation collision equivalence, a conditional flip obstruction, paired finite mask counting and summation. The full orbit averaging, optimization and entropy arguments are written proofs. TensorScript \texttt{realization.thm} checks the shear inverse and parity residuals with generated Lean proofs.
+
+\begin{thebibliography}{99}
+\bibitem{sc} C. Shalizi and J. Crutchfield. \href{https://arxiv.org/abs/cond-mat/9907176}{Computational mechanics: pattern and prediction, structure and simplicity}.
+\bibitem{bc} N. Barnett and J. Crutchfield. \href{https://arxiv.org/abs/1412.2690}{Computational mechanics of input-output processes}.
+\bibitem{psr} M. Littman, R. Sutton and S. Singh. \href{https://proceedings.neurips.cc/paper_files/paper/2001/hash/1e4d36177d71bbb3558e43af9577d70e-Abstract.html}{Predictive representations of state}.
+\bibitem{prh} M. Huh, B. Cheung, T. Wang and P. Isola. \href{https://arxiv.org/abs/2405.07987}{The Platonic representation hypothesis}.
+\bibitem{jepa} M. Assran et al. \href{https://arxiv.org/abs/2301.08243}{Self-supervised learning from images with a joint-embedding predictive architecture}.
+\bibitem{linear} G. Roeder, L. Metz and D. Kingma. \href{https://arxiv.org/abs/2007.00810}{On linear identifiability of learned representations}.
+\bibitem{cka} S. Kornblith et al. \href{https://proceedings.mlr.press/v97/kornblith19a.html}{Similarity of neural network representations revisited}.
+\bibitem{shi} D. Shi et al. \href{https://arxiv.org/abs/2610.20286}{From Plato to Aristotle: toward a general theory of representation hypotheses}.
+\bibitem{km} S. Kannan, E. Mossel and G. Yaroslavtsev. \href{https://arxiv.org/abs/1611.01879}{Linear sketching over $\mathbb F_2$}.
+\bibitem{shannon} C. Shannon. Coding theorems for a discrete source with a fidelity criterion, 1959.
+\bibitem{marzen} S. Marzen and J. Crutchfield. \href{https://arxiv.org/abs/1412.2859}{Circumventing the curse of dimensionality in prediction}.
+\bibitem{spin} Z. Liu et al. \href{https://arxiv.org/abs/2405.16406}{SpinQuant: LLM quantization with learned rotations}.
+\end{thebibliography}
+\end{document}

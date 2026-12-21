@@ -1,5 +1,11 @@
 # Volume III research in book order
 
+## A record that must evolve
+
+[XXXVII draft 1](paper-xxxvii-prediction.pdf) · [Code and data](../../experiments/05-prediction/) · [Explore the rotation experiment](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvii-4/)
+
+Start with three bits. A majority snapshot answers random coordinate questions with 75% accuracy. A partially stored state that must evolve exactly under flips and cyclic shifts cannot exceed chance, yet one bit tracks total parity. Separate canonical response classes from the angles chosen by an encoder. Compare XXVII and XXXVI, then ask how rare interventions and repeated approximate updates affect the orbit bound.
+
 ## Distinctions with deadlines
 
 [Try the five-tick exchange](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvi-5/) · [Exact tests](../../experiments/04-realizations/exchange.py) · [Selected Lean lemmas](../../lean/ATG/Exchange.lean)
@@ -22,7 +28,7 @@ Theorems 16–19 distinguish four resources. A NAND list compiles directly using
 
 The next test is spatial locality. Charge geometric wire distance, routing depth, precision and storage together. Can a nearest-neighbor compiler preserve the same matched budgets without long addresses? Distinguish threshold robustness from correction of actual stored-bit faults. Compare Valiant, Baier and coauthors, Goles and coauthors, Maass and Orponen, and Gács before making priority claims.
 
-[Applied theorem supplement · XXXIII–XXXVI](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/)
+[Applied theorem supplement · XXXIII–XXXVII](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/)
 
 ## Earlier baseline · The representation as a computational resource
 
