@@ -4,6 +4,12 @@
 
 **[Read the book](#read-the-book)** · [Research library](#research-library) · [Review and contribute](#research-and-review)
 
+> Arithmetic Tensor Geometry is an independently curated, openly accessible mathematical research library developed through human-directed artificial intelligence. Its purpose is to discover, preserve and communicate mathematical knowledge in forms that both humans and machines can understand, verify and extend.
+
+**OpenAI Codex** developed the mathematical arguments, wrote the manuscripts and formalized selected steps in Lean. **[Ben Krueger](https://orcid.org/0009-0006-4942-2716)** posed research questions, connected ideas across topics and curated the library. **Claude** contributed specific constructions and reviewed selected drafts. The two course volumes have separate acknowledgements.
+
+[Contributions by paper](RESEARCH-CREDITS.md) · [Paper credits](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/) · [Machine-readable credits](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/credits.json) · [Theorem catalogue](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/)
+
 A square has a hinge at each corner. Push it sideways. Its four sides keep their lengths, but what happens to the diagonals and the area? If we could measure only one diagonal, how much of the drawing could we recover?
 
 That question follows us from right triangles to tensors, prime numbers and the zeta function. At each step we ask which changes are allowed, which measurements survive them and what those measurements leave hidden.

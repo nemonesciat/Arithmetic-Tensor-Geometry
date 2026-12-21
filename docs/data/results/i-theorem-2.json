@@ -7,12 +7,27 @@
   "summary": "Adjoining a number with the prescribed approximation bounds",
   "excerpt_tex": "\\begin{theorem}\\label{extra}\nLet $\\theta\\in\\mathbb C$ satisfy the following condition. For each fixed degree bound $m\\ge1$ there is a constant $c_m>0$ such that every nonzero $P\\in\\Z[T]$ of degree at most $m$ satisfies\n\\[\n |P(\\theta)|\\ge (2H(P))^{-c_m}.\n\\]\nThen $\\theta$ is transcendental over $F$. In particular, a finite set of limits from disjoint orbits remains algebraically independent over $\\Q(\\theta)$.\n\\end{theorem}",
   "excerpt_type": "statement environment",
-  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/notes/ternary-growth/paper-i-growth.tex#L187-L194",
+  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-i-growth.tex#L187-L194",
   "catalogue_source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-i-growth.tex#L188-L194",
   "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/i-theorem-2/",
   "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/i/",
   "lean": [],
   "evidence_note": "—",
+  "contributions": [
+    {
+      "name": "OpenAI Codex",
+      "role": "Mathematical discovery, proof development, writing and selected Lean formalizations"
+    },
+    {
+      "name": "Ben Krueger",
+      "orcid": "https://orcid.org/0009-0006-4942-2716",
+      "role": "Research direction, conceptual connections and curation"
+    },
+    {
+      "name": "Claude",
+      "role": "reviewed an earlier version and suggested clarifications"
+    }
+  ],
   "status": "Manuscript statement",
   "keywords": [
     "Liouville numbers",

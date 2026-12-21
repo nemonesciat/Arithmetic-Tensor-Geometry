@@ -7,7 +7,7 @@
   "summary": "Reversible computation with regular symmetric tensors",
   "excerpt_tex": "\\begin{theorem}\nFix any odd prime $p$. There is a polynomial-time uniform family of integral fully symmetric three-index tensors, of growing dimension, with all the following properties.\n\\begin{enumerate}\n\\item The homogeneous quadratic maps are regular over both $\\overline{\\F}_p$ and $\\overline{\\mathbb Q}$, meaning that the only common zero of their components is the origin.\n\\item Each output depends on at most 48 coordinates. Each input affects at most 48 outputs. The entries can be chosen in the centered representatives modulo $p^2$.\n\\item Over $\\Z/p^2\\Z$ there is an explicit injective linear encoding of Boolean wires (a linear map restricted to bits). On the code the update is a permutation preserving the number of ones in the decoded word. The same holds on reduction modulo $p$.\n\\item For the same physical coordinate and the same prepared inputs, eventual vanishing modulo $p$ is a single bit test. Modulo $p^2$ it is PSPACE-complete. The input length fixes the wiring. Only the prepared word varies. Even the need for one additional observation on a one-bit seed family is PSPACE-complete.\n\\end{enumerate}\n\\end{theorem}",
   "excerpt_type": "statement environment",
-  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/notes/visibility/paper-xxi-accessible.tex#L244-L253",
+  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxi-accessible.tex#L244-L253",
   "catalogue_source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxi-accessible.tex#L245-L253",
   "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxi-theorem-7/",
   "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxi/",
@@ -18,6 +18,17 @@
     }
   ],
   "evidence_note": "swapOnBits",
+  "contributions": [
+    {
+      "name": "OpenAI Codex",
+      "role": "Mathematical discovery, proof development, writing and selected Lean formalizations"
+    },
+    {
+      "name": "Ben Krueger",
+      "orcid": "https://orcid.org/0009-0006-4942-2716",
+      "role": "Research direction, conceptual connections and curation"
+    }
+  ],
   "status": "Manuscript statement",
   "keywords": [
     "Computational complexity",

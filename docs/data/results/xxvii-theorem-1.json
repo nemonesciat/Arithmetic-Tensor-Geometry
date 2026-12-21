@@ -7,7 +7,7 @@
   "summary": "Every reachable exact record projects uniquely onto its answer profiles.",
   "excerpt_tex": "\\begin{theorem}[Profile quotient]\nEvery such record has a unique surjection $u:S\\to R$ with $ue=\\pi$. If a transformation $t$ admits a pullback of questions $t^*$ with $F(tx,q)=F(x,t^*q)$, it induces $r\\mapsto r\\circ t^*$ on $R$. Every update lifting $t$ on the record commutes with this projection.\n\\end{theorem}",
   "excerpt_type": "statement environment",
-  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/notes/visibility/paper-xxvii-observation.tex#L53-L56",
+  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxvii-observation.tex#L53-L56",
   "catalogue_source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/d1753657d05511df34a82e6de2e4e3f789c4f688/notes/visibility/paper-xxvii-observation.tex#L54",
   "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxvii-theorem-1/",
   "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxvii/",
@@ -22,6 +22,17 @@
     }
   ],
   "evidence_note": "Factorization through transition",
+  "contributions": [
+    {
+      "name": "OpenAI Codex",
+      "role": "Mathematical discovery, proof development, writing and selected Lean formalizations"
+    },
+    {
+      "name": "Ben Krueger",
+      "orcid": "https://orcid.org/0009-0006-4942-2716",
+      "role": "Research direction, conceptual connections and curation"
+    }
+  ],
   "status": "Manuscript statement",
   "keywords": [
     "Observation geometry",

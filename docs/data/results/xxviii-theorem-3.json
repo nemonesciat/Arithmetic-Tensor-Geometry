@@ -7,7 +7,7 @@
   "summary": "Hamming drops classify all visible levels and remaining row symmetries.",
   "excerpt_tex": "\\begin{theorem}[Visible levels and full ambiguity]\nFor $0<t<h$, the row partition $\\B_t$ is determined precisely when $L_{t-1}>L_t$. Equivalently $c(t-1)\\ne c(t)$ and the following exception is absent:\n\\[\n           p=2,\\qquad c(j)=c(t-1)\\quad\\hbox{for all }j>t.\n\\]\nLet $V$ consist of the determined levels including $0,h$. The row permutations admitting a compensating column permutation are exactly those preserving every $\\B_t$ for $t\\in V$.\n\\end{theorem}",
   "excerpt_type": "statement environment",
-  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/notes/visibility/paper-xxviii-geometry.tex#L95-L102",
+  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxviii-geometry.tex#L95-L102",
   "catalogue_source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/151cd9bc29cf834a2ca48d305aff29379e12a891/notes/visibility/paper-xxviii-geometry.tex#L96",
   "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxviii-theorem-3/",
   "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxviii/",
@@ -22,6 +22,17 @@
     }
   ],
   "evidence_note": "Contrast inequality and four-point obstruction",
+  "contributions": [
+    {
+      "name": "OpenAI Codex",
+      "role": "Mathematical discovery, proof development, writing and selected Lean formalizations"
+    },
+    {
+      "name": "Ben Krueger",
+      "orcid": "https://orcid.org/0009-0006-4942-2716",
+      "role": "Research direction, conceptual connections and curation"
+    }
+  ],
   "status": "Manuscript statement",
   "keywords": [
     "Metric reconstruction",

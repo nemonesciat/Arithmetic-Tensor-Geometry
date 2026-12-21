@@ -7,7 +7,7 @@
   "summary": "The worse directed exponent gives a metric.",
   "excerpt_tex": "\\begin{theorem}[Scale metric]\n$\\delta(S,U)\\le\\delta(S,T)+\\delta(T,U)$. The directed cost exponent vanishes precisely when $T\\subseteq S$. Thus\n\\[\n d(S,T)=\\max\\{\\delta(S,T),\\delta(T,S)\\}\n\\]\nis a metric on scales. It is the base-$p$ logarithm of the worse of the two adaptive conversion costs.\n\\end{theorem}",
   "excerpt_type": "statement environment",
-  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/notes/visibility/paper-xxviii-geometry.tex#L66-L73",
+  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxviii-geometry.tex#L66-L73",
   "catalogue_source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/151cd9bc29cf834a2ca48d305aff29379e12a891/notes/visibility/paper-xxviii-geometry.tex#L67",
   "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxviii-theorem-2/",
   "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxviii/",
@@ -18,6 +18,17 @@
     }
   ],
   "evidence_note": "Composition through triangle in bound form",
+  "contributions": [
+    {
+      "name": "OpenAI Codex",
+      "role": "Mathematical discovery, proof development, writing and selected Lean formalizations"
+    },
+    {
+      "name": "Ben Krueger",
+      "orcid": "https://orcid.org/0009-0006-4942-2716",
+      "role": "Research direction, conceptual connections and curation"
+    }
+  ],
   "status": "Manuscript statement",
   "keywords": [
     "Metric reconstruction",

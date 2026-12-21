@@ -7,12 +7,23 @@
   "summary": "A rank bound gives a finite prediction table and a separating suffix.",
   "excerpt_tex": "\\begin{theorem}\nAt finite rank $r$, $K_\\infty=\\bigcup_n K_n=K_{2r-1}$. Given a bound $R\\ge r$, the observer of Theorem 1 can construct a dimension $r$ linear presentation over this field from depth $2R-1$. Distinct conditional futures of positive histories have a separating suffix of length at most $r-1$.\n\\end{theorem}",
   "excerpt_type": "statement environment",
-  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/notes/visibility/paper-xxxii-arithmetic.tex#L72-L75",
+  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxxii-arithmetic.tex#L72-L75",
   "catalogue_source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/1540ca91465a0f5945e948b8d0c2b247cda91557/notes/visibility/paper-xxxii-arithmetic.tex#L73",
   "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxxii-theorem-2/",
   "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxxii/",
   "lean": [],
   "evidence_note": "Written proof",
+  "contributions": [
+    {
+      "name": "OpenAI Codex",
+      "role": "Mathematical discovery, proof development, writing and selected Lean formalizations"
+    },
+    {
+      "name": "Ben Krueger",
+      "orcid": "https://orcid.org/0009-0006-4942-2716",
+      "role": "Research direction, conceptual connections and curation"
+    }
+  ],
   "status": "Manuscript statement",
   "keywords": [
     "Hankel rank",

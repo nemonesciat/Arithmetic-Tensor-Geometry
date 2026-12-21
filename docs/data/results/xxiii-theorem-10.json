@@ -7,7 +7,7 @@
   "summary": "Singles and pairs suffice at every depth",
   "excerpt_tex": "\\begin{theorem}\nFor every $r\\ge1$,\n\\[\n M_r(\\lambda)=\\min_{0\\le j\\le\\lfloor r/2\\rfloor} B^j A^{r-2j}.\n\\]\nThus single sites and off-diagonal pairs suffice for every scalar price, even allowing arbitrary correlated masks.\n\\end{theorem}",
   "excerpt_type": "statement environment",
-  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/notes/visibility/paper-xxiii-local.tex#L478-L485",
+  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxiii-local.tex#L478-L485",
   "catalogue_source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxiii-local.tex#L479-L485",
   "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiii-theorem-10/",
   "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxiii/",
@@ -18,6 +18,17 @@
     }
   ],
   "evidence_note": "packing",
+  "contributions": [
+    {
+      "name": "OpenAI Codex",
+      "role": "Mathematical discovery, proof development, writing and selected Lean formalizations"
+    },
+    {
+      "name": "Ben Krueger",
+      "orcid": "https://orcid.org/0009-0006-4942-2716",
+      "role": "Research direction, conceptual connections and curation"
+    }
+  ],
   "status": "Manuscript statement",
   "keywords": [
     "Observational equivalence",

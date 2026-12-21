@@ -7,12 +7,27 @@
   "summary": "Exponential bounds on fixed lists",
   "excerpt_tex": "\\begin{theorem}\nIf $F(H)$ denotes the minimum size of a fixed separating list, then\n\\[\n 36\\cdot2^{H-3}\\le F(H)\\le 9\\cdot4^{H-2}\\qquad(H\\ge3).\n\\]\n\\end{theorem}",
   "excerpt_type": "statement environment",
-  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/notes/ternary-growth/paper-vi-probes.tex#L381-L387",
+  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-vi-probes.tex#L381-L387",
   "catalogue_source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-vi-probes.tex#L382-L387",
   "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/vi-theorem-7/",
   "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/vi/",
   "lean": [],
   "evidence_note": "—",
+  "contributions": [
+    {
+      "name": "OpenAI Codex",
+      "role": "Mathematical discovery, proof development, writing and selected Lean formalizations"
+    },
+    {
+      "name": "Ben Krueger",
+      "orcid": "https://orcid.org/0009-0006-4942-2716",
+      "role": "Research direction, conceptual connections and curation"
+    },
+    {
+      "name": "Claude",
+      "role": "reviewed draft 1 and parts of draft 2. See the manuscript for scope and exclusions"
+    }
+  ],
   "status": "Manuscript statement",
   "keywords": [
     "Biquadratic forms",

@@ -7,7 +7,7 @@
   "summary": "Disjoint tags and ordered representation counts",
   "excerpt_tex": "\\begin{lemma}\nThe sets $S_i$ have size 57 and are disjoint. For every output $z\\in S_k$, the number of ordered representations $z=x+y$ with $x\\in S_i,y\\in S_j$ is four when $i=j=k$, one when $\\{i,j\\}=\\{k,k-1\\}$, and zero otherwise.\n\\end{lemma}",
   "excerpt_type": "statement environment",
-  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/notes/group-tensors/paper-viii-projection.tex#L84-L87",
+  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/group-tensors/paper-viii-projection.tex#L84-L87",
   "catalogue_source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/group-tensors/paper-viii-projection.tex#L85-L87",
   "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/viii-lemma-3/",
   "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/viii/",
@@ -18,6 +18,17 @@
     }
   ],
   "evidence_note": "counts",
+  "contributions": [
+    {
+      "name": "OpenAI Codex",
+      "role": "Mathematical discovery, proof development, writing and selected Lean formalizations"
+    },
+    {
+      "name": "Ben Krueger",
+      "orcid": "https://orcid.org/0009-0006-4942-2716",
+      "role": "Research direction, conceptual connections and curation"
+    }
+  ],
   "status": "Manuscript statement",
   "keywords": [
     "Group algebras",

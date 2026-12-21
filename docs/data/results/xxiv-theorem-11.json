@@ -7,12 +7,23 @@
   "summary": "Partial calibration and two triples of clocks",
   "excerpt_tex": "\\begin{theorem}\nDiscard singleton groups and let $g_1,\\ldots,g_k$ be the remaining sizes. The largest safe subgroup dimension $b$ satisfies\n\\[\n \\sum_j\\lfloor g_j/2\\rfloor\\le b\\le\\left\\lfloor\\sum_j g_j/2\\right\\rfloor.\n\\]\nBoth bounds coincide when at most one remaining group is odd. For two groups of three, $b=2$ (finite check below). With $r$ total clocks the maintained price is $2^r5^{r-b}$.\n\\end{theorem}",
   "excerpt_type": "statement environment",
-  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/notes/visibility/paper-xxiv-commuting.tex#L291-L298",
+  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxiv-commuting.tex#L291-L298",
   "catalogue_source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxiv-commuting.tex#L292-L298",
   "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiv-theorem-11/",
   "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxiv/",
   "lean": [],
   "evidence_note": "—",
+  "contributions": [
+    {
+      "name": "OpenAI Codex",
+      "role": "Mathematical discovery, proof development, writing and selected Lean formalizations"
+    },
+    {
+      "name": "Ben Krueger",
+      "orcid": "https://orcid.org/0009-0006-4942-2716",
+      "role": "Research direction, conceptual connections and curation"
+    }
+  ],
   "status": "Manuscript statement",
   "keywords": [
     "Commuting diagrams",

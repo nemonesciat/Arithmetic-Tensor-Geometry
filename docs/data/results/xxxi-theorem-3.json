@@ -7,7 +7,7 @@
   "summary": "Simple cycle probabilities characterize finite uniform-input realizability.",
   "excerpt_tex": "\\begin{theorem}[Cycle criterion]\nSuch an instrument exists exactly when\n\\[\n                  B^{|C|}P(C)\\in\\Z\n          \\qquad\\hbox{for every directed simple cycle }C.\n\\]\nIn that case every $p_e$ is rational. Write $v_\\ell$ for the exponent of the prime $\\ell$ in a nonzero rational, allowing negative exponents.\n\\end{theorem}",
   "excerpt_type": "statement environment",
-  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/notes/visibility/paper-xxxi-reconstruction.tex#L84-L92",
+  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxxi-reconstruction.tex#L84-L92",
   "catalogue_source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/9f7198ef33603d44106b0d0815d4ee83d35cb495/notes/visibility/paper-xxxi-reconstruction.tex#L85",
   "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxxi-theorem-3/",
   "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxxi/",
@@ -26,6 +26,17 @@
     }
   ],
   "evidence_note": "Integer potential equivalence, copy identity and monic obstruction",
+  "contributions": [
+    {
+      "name": "OpenAI Codex",
+      "role": "Mathematical discovery, proof development, writing and selected Lean formalizations"
+    },
+    {
+      "name": "Ben Krueger",
+      "orcid": "https://orcid.org/0009-0006-4942-2716",
+      "role": "Research direction, conceptual connections and curation"
+    }
+  ],
   "status": "Manuscript statement",
   "keywords": [
     "Return words",

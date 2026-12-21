@@ -7,12 +7,23 @@
   "summary": "Equal encoded dynamics with different rank sets",
   "excerpt_tex": "\\begin{theorem}\nFor every odd prime there are two polynomial-time uniform families of fully symmetric regular integral tensors with bounded incidence as in Theorem 7, used modulo that prime. At each size they agree on the entire encoded subspace. On common prepared Boolean words of weight $W$ their rank sets are\n\\[\n\\begin{aligned}\n \\mathcal R_0 &=(2W-2)+\\{0,2,4\\},\\\\\n \\mathcal R_1 &=(2W-2)+\\big(\\{0,2,4\\}\\cup E_5\\cup E_6\\big).\n\\end{aligned}\n\\]\nHere $E_5$ contains just 5 if a supplied Boolean formula is satisfiable and is empty otherwise. Independently, $E_6$ contains just 6 if a supplied quantified Boolean formula is true and is empty otherwise. The common projective period is even exactly in the latter case. The formulas specify the seed. No measurement matrix is input.\n\\end{theorem}",
   "excerpt_type": "statement environment",
-  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/notes/visibility/paper-xxi-accessible.tex#L363-L373",
+  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxi-accessible.tex#L363-L373",
   "catalogue_source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxi-accessible.tex#L364-L373",
   "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxi-theorem-8/",
   "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxi/",
   "lean": [],
   "evidence_note": "—",
+  "contributions": [
+    {
+      "name": "OpenAI Codex",
+      "role": "Mathematical discovery, proof development, writing and selected Lean formalizations"
+    },
+    {
+      "name": "Ben Krueger",
+      "orcid": "https://orcid.org/0009-0006-4942-2716",
+      "role": "Research direction, conceptual connections and curation"
+    }
+  ],
   "status": "Manuscript statement",
   "keywords": [
     "Computational complexity",

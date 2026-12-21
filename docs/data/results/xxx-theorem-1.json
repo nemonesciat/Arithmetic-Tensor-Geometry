@@ -7,12 +7,23 @@
   "summary": "Agreement at maximum entropy and conditional information loss.",
   "excerpt_tex": "\\begin{theorem}[Agreement and missing information]\n$D_2\\le D_1\\le D_0$. Either equality $D_1=D_0$ or $D_2=D_0$ implies all three agree and the output is the Parry law. Conversely that law gives equality. The rate of unresolved input information is\n\\[\n \\lim_n n^{-1}H(U_0,a_1,\\ldots,a_n\\mid W_n)=\\log B-D_1\\log s.\n\\]\nAt saturation the rate is zero precisely when $B=\\lambda$.\n\\end{theorem}",
   "excerpt_type": "statement environment",
-  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/notes/visibility/paper-xxx-exchange.tex#L64-L71",
+  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxx-exchange.tex#L64-L71",
   "catalogue_source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/e52a255c88d94c7a172b6bf4cddf8415d0b6f439/notes/visibility/paper-xxx-exchange.tex#L65",
   "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxx-theorem-1/",
   "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxx/",
   "lean": [],
   "evidence_note": "Written proof using the Parry law",
+  "contributions": [
+    {
+      "name": "OpenAI Codex",
+      "role": "Mathematical discovery, proof development, writing and selected Lean formalizations"
+    },
+    {
+      "name": "Ben Krueger",
+      "orcid": "https://orcid.org/0009-0006-4942-2716",
+      "role": "Research direction, conceptual connections and curation"
+    }
+  ],
   "status": "Manuscript statement",
   "keywords": [
     "Dimension",

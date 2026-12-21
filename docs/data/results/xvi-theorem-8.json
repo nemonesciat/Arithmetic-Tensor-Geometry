@@ -7,12 +7,23 @@
   "summary": "Conditional distribution of memory digits",
   "excerpt_tex": "\\begin{theorem}\nConditionally on the most recent $h=3^{r-1}$ digits, the law of $A_r$ modulo $3^r$ is a mixture of the uniform law with weight $1-4^{-h}$ and one point mass with weight $4^{-h}$. Almost surely $d_r/r\\to1$. For each fixed $j\\ge0$, the limiting frequency of $H_r=j$ is $2/3^{j+1}$. Every single prescribed infinite profile from Section 4 has probability zero.\n\\end{theorem}",
   "excerpt_type": "statement environment",
-  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/notes/visibility/paper-xvi-coupling.tex#L243-L246",
+  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xvi-coupling.tex#L243-L246",
   "catalogue_source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xvi-coupling.tex#L244-L246",
   "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xvi-theorem-8/",
   "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xvi/",
   "lean": [],
   "evidence_note": "—",
+  "contributions": [
+    {
+      "name": "OpenAI Codex",
+      "role": "Mathematical discovery, proof development, writing and selected Lean formalizations"
+    },
+    {
+      "name": "Ben Krueger",
+      "orcid": "https://orcid.org/0009-0006-4942-2716",
+      "role": "Research direction, conceptual connections and curation"
+    }
+  ],
   "status": "Manuscript statement",
   "keywords": [
     "Integral conjugacy",

@@ -46,12 +46,26 @@ for k,v in manifest['datasets'].items():
 results={r['id']:r for r in data('theorems')}
 decls={d['id']:d for d in data('lean')}
 assert len(results)==219 and len(decls)==729
-for p in data('papers'):
+papers=data('papers')
+credits={c['id']:c for c in data('credits')}
+assert len(credits)==len(papers)==32
+assert manifest['mission'] in (root/'index.html').read_text('utf8')
+for p in papers:
+    c=credits[p['id']]
+    assert c['contributions']==p['contributions'] and c['source']==p['tex']
+    assert [r['id'] for r in c['results']]==p['results']
+    for r in c['results']:
+        assert all(results[r['id']][k]==v for k,v in r.items())
+        assert results[r['id']]['contributions']==p['contributions']
     folder=root/'papers'/p['id'].lower()
     assert hashlib.sha256((folder/'paper.pdf').read_bytes()).hexdigest()==p['pdf_sha256']
     with zipfile.ZipFile(folder/'source.zip') as z:
         assert not z.testzip()
         tex=z.read('main.tex').decode('utf-8-sig')
+        for role in p['contributions']:
+            assert role['name'] in tex
+            for name in ['index.html','citation.bib']:
+                assert role['name'] in (folder/name).read_text('utf8')
         for img in re.findall(r'\\includegraphics(?:\[[^]]*\])?\{([^}]+)\}',tex):
             assert img in z.namelist()
         for rid in p['results']:

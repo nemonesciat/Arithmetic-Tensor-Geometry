@@ -7,7 +7,7 @@
   "summary": "Exact rank versus denominator in the star example",
   "excerpt_tex": "\\begin{theorem}\nFor $r\\ge1$,\n\\[\n R_A(r,D)=1,\\qquad\n R_B(r,D)=4^{\\max\\{0,r-\\lfloor\\log_2 D\\rfloor\\}} .\n\\]\nMore generally for a connected prime-labeled graph on $N\\ge2$ vertices with smallest edge label $p$, the corresponding lower bound is $N^{\\max\\{0,r-\\lfloor\\log_p D\\rfloor\\}}$. It is sharp if a singleton has price $p$.\n\\end{theorem}",
   "excerpt_type": "statement environment",
-  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/notes/visibility/paper-xxiii-local.tex#L212-L220",
+  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxiii-local.tex#L212-L220",
   "catalogue_source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxiii-local.tex#L213-L220",
   "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiii-theorem-6/",
   "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxiii/",
@@ -18,6 +18,17 @@
     }
   ],
   "evidence_note": "starSingleton",
+  "contributions": [
+    {
+      "name": "OpenAI Codex",
+      "role": "Mathematical discovery, proof development, writing and selected Lean formalizations"
+    },
+    {
+      "name": "Ben Krueger",
+      "orcid": "https://orcid.org/0009-0006-4942-2716",
+      "role": "Research direction, conceptual connections and curation"
+    }
+  ],
   "status": "Manuscript statement",
   "keywords": [
     "Observational equivalence",

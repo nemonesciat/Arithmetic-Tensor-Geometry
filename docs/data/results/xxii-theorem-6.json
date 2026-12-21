@@ -7,7 +7,7 @@
   "summary": "A symmetric quadratic ring recording its law",
   "excerpt_tex": "\\begin{theorem}\nThe $2^n$ laws (1) are regular fully symmetric integral quadratics. For $0\\le t\\le n$,\n\\[\n z(t)=e_{t\\bmod n},\\qquad r_i(t)=\n \\begin{cases}b_i&i<t,\\\\0&i\\ge t.\\end{cases}\n\\]\nAt the first return the memory is a complete description of the unknown law. It uses the minimum number of binary record cells for this class.\n\\end{theorem}",
   "excerpt_type": "statement environment",
-  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/notes/visibility/paper-xxii-beyond.tex#L271-L279",
+  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxii-beyond.tex#L271-L279",
   "catalogue_source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxii-beyond.tex#L272-L279",
   "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxii-theorem-6/",
   "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxii/",
@@ -18,6 +18,17 @@
     }
   ],
   "evidence_note": "circuit",
+  "contributions": [
+    {
+      "name": "OpenAI Codex",
+      "role": "Mathematical discovery, proof development, writing and selected Lean formalizations"
+    },
+    {
+      "name": "Ben Krueger",
+      "orcid": "https://orcid.org/0009-0006-4942-2716",
+      "role": "Research direction, conceptual connections and curation"
+    }
+  ],
   "status": "Manuscript statement",
   "keywords": [
     "Higher derivatives",

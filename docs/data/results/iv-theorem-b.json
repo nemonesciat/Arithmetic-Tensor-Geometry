@@ -7,12 +7,23 @@
   "summary": "Boundary cuts preserving the full rate",
   "excerpt_tex": "\\textbf{Theorem B.} Cut the binary tree into complete descendant subtrees meeting every leaf once. Keep the spins at their roots and above, summing all spins below. Take the minimum valuation among the resulting sector counts and divide by $2^n$. This converges to the rate in Theorem A exactly when the cut has $o(2^n)$ blocks. Section 7 gives a quantitative estimate and a family of intermediate rates.",
   "excerpt_type": "opening passage",
-  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/notes/ternary-growth/paper-iv-spin.tex#L37",
+  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-iv-spin.tex#L37",
   "catalogue_source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-iv-spin.tex#L38",
   "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iv-theorem-b/",
   "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/iv/",
   "lean": [],
   "evidence_note": "—",
+  "contributions": [
+    {
+      "name": "OpenAI Codex",
+      "role": "Mathematical discovery, proof development, writing and selected Lean formalizations"
+    },
+    {
+      "name": "Ben Krueger",
+      "orcid": "https://orcid.org/0009-0006-4942-2716",
+      "role": "Research direction, conceptual connections and curation"
+    }
+  ],
   "status": "Manuscript statement",
   "keywords": [
     "Spin systems",

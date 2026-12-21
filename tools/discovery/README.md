@@ -24,7 +24,7 @@ Commit the source manuscripts, catalogue and Lean changes before rebuilding. The
 - A result has a permanent edition URL, a descriptive summary, the source excerpt and a link to the full manuscript. Opening passages may require surrounding definitions. IDs use paper number and statement label. A small number of unnumbered propositions use catalogue line labels. Preserve them explicitly on revision.
 - The declaration index scans named Lean theorem and lemma declarations. The evidence graph records the links selected by the wiki editors. It is neither a compiler dependency trace nor a certification of a whole proof. A private helper need not be importable.
 - The problem list and glossary are extracts of the earlier Volume III registers. Some problems subsequently received partial answers. Current status should be checked in the paper guides and public issues.
-- Apply the course credit in the root README to the collection. Project attribution in catalogue metadata is a bibliographic convention. Cite the version used and disclose AI assistance when describing the work.
+- Apply the course credit in the root README to the collection. Project attribution in catalogue metadata is a bibliographic convention. Cite the version used and preserve the contributions recorded in each manuscript. The mission and paper-specific credits are in `credits.json` beside the builder. The builder adds the shared roles and joins each paper with its results and Lean links in [the public credits catalogue](../../docs/data/credits.json). Keep the source disclosures, [research credits](../../RESEARCH-CREDITS.md) and wiki guides consistent when revising the papers.
 
 ## Archive candidates
 

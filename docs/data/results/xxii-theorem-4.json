@@ -7,12 +7,23 @@
   "summary": "A computational distinction at high order",
   "excerpt_tex": "\\begin{theorem}\nOver $\\F_5$, for each $n\\ge2$ there is a polynomial-time uniform construction of two regular fully symmetric integral quadratic tensors used modulo five, agreeing on an invariant subspace. One scalar input kick and one scalar output give formal responses $X_\\pm(t,\\epsilon)$ with\n\\[\n  X_+(t,\\epsilon)-X_-(t,\\epsilon)=0\\pmod{\\epsilon^{2^n}}\n                 \\quad\\forall\\,t.\n\\]\nOn the prepared instances described below a specified binary time $T$ satisfies\n\\[\n [\\epsilon^{2^n}](X_+(T,\\epsilon)-X_-(T,\\epsilon))=2^{n+1}A\n                      \\quad\\mathrm{in}\\ \\F_5,\n\\]\nwhere $A$ is the answer to a quantified Boolean formula. Deciding nonzero at this order is PSPACE-complete on the prepared family for each fixed $n$. Incidence is bounded independently of $n$ and formula size.\n\\end{theorem}",
   "excerpt_type": "statement environment",
-  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/notes/visibility/paper-xxii-beyond.tex#L145-L158",
+  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxii-beyond.tex#L145-L158",
   "catalogue_source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxii-beyond.tex#L146-L158",
   "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxii-theorem-4/",
   "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxii/",
   "lean": [],
   "evidence_note": "—",
+  "contributions": [
+    {
+      "name": "OpenAI Codex",
+      "role": "Mathematical discovery, proof development, writing and selected Lean formalizations"
+    },
+    {
+      "name": "Ben Krueger",
+      "orcid": "https://orcid.org/0009-0006-4942-2716",
+      "role": "Research direction, conceptual connections and curation"
+    }
+  ],
   "status": "Manuscript statement",
   "keywords": [
     "Higher derivatives",

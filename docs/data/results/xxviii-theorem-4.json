@@ -7,7 +7,7 @@
   "summary": "Exact certificate and online landmark counts.",
   "excerpt_tex": "\\begin{theorem}[Certificate versus discovery]\nIf $V$ contains every level, both costs are zero. Otherwise take the deepest consecutive pair $a,b$ in $V$ with $b>a+1$. The minimum certificate size $K$ and optimal worst-case online cost $W$ are\n\\[\n             K=p^b-p^{a+1},\\qquad W=p^b-p^a.\n\\]\n\\end{theorem}",
   "excerpt_type": "statement environment",
-  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/notes/visibility/paper-xxviii-geometry.tex#L121-L127",
+  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxviii-geometry.tex#L121-L127",
   "catalogue_source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/151cd9bc29cf834a2ca48d305aff29379e12a891/notes/visibility/paper-xxviii-geometry.tex#L122",
   "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxviii-theorem-4/",
   "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxviii/",
@@ -18,6 +18,17 @@
     }
   ],
   "evidence_note": "Scalar identity only",
+  "contributions": [
+    {
+      "name": "OpenAI Codex",
+      "role": "Mathematical discovery, proof development, writing and selected Lean formalizations"
+    },
+    {
+      "name": "Ben Krueger",
+      "orcid": "https://orcid.org/0009-0006-4942-2716",
+      "role": "Research direction, conceptual connections and curation"
+    }
+  ],
   "status": "Manuscript statement",
   "keywords": [
     "Metric reconstruction",

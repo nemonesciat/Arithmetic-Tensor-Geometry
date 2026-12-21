@@ -7,7 +7,7 @@
   "summary": "Normal forms for a split critical cubic",
   "excerpt_tex": "\\textbf{Proposition 1 (Normal forms).} If the critical cubic splits, independent changes of input and output coordinates reduce the triple to\n\\[\n (X^2,Y^2,Z^2+cXY),\\qquad c=0\\ \\text{or}\\ 1.\n\\]\nConversely both triples have determinant $8XYZ$. In particular a split critical cubic is a triangle with no repetitions.",
   "excerpt_type": "opening passage",
-  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/notes/ternary-growth/paper-ii-geometry.tex#L106-L111",
+  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-ii-geometry.tex#L106-L111",
   "catalogue_source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-ii-geometry.tex#L107",
   "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/ii-proposition-1/",
   "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/ii/",
@@ -18,6 +18,21 @@
     }
   ],
   "evidence_note": "cycle_factor",
+  "contributions": [
+    {
+      "name": "OpenAI Codex",
+      "role": "Mathematical discovery, proof development, writing and selected Lean formalizations"
+    },
+    {
+      "name": "Ben Krueger",
+      "orcid": "https://orcid.org/0009-0006-4942-2716",
+      "role": "Research direction, conceptual connections and curation"
+    },
+    {
+      "name": "Claude",
+      "role": "supplied the original triangle search and reviewed parts of the earlier combined draft"
+    }
+  ],
   "status": "Manuscript statement",
   "keywords": [
     "Critical cubic",

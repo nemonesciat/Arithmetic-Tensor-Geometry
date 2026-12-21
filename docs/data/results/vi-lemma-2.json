@@ -7,7 +7,7 @@
   "summary": "A pair differing only in prescribed cells",
   "excerpt_tex": "\\begin{lemma}\nThe forms\n\\[\n Q=xt(y^2+yz)+(x^2+xt+t^2)z^2,\\qquad Q'=Q+2x^2yz\n\\]\nhave different cap-three readings exactly for $x,y$ odd,\n$t\\equiv0\\pmod4$, $z\\equiv2\\pmod4$.\n\\end{lemma}",
   "excerpt_type": "statement environment",
-  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/notes/ternary-growth/paper-vi-probes.tex#L109-L117",
+  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-vi-probes.tex#L109-L117",
   "catalogue_source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-vi-probes.tex#L110-L117",
   "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/vi-lemma-2/",
   "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/vi/",
@@ -18,6 +18,21 @@
     }
   ],
   "evidence_note": "isolatedTable",
+  "contributions": [
+    {
+      "name": "OpenAI Codex",
+      "role": "Mathematical discovery, proof development, writing and selected Lean formalizations"
+    },
+    {
+      "name": "Ben Krueger",
+      "orcid": "https://orcid.org/0009-0006-4942-2716",
+      "role": "Research direction, conceptual connections and curation"
+    },
+    {
+      "name": "Claude",
+      "role": "reviewed draft 1 and parts of draft 2. See the manuscript for scope and exclusions"
+    }
+  ],
   "status": "Manuscript statement",
   "keywords": [
     "Biquadratic forms",

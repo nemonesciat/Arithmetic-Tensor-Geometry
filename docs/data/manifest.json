@@ -1,29 +1,36 @@
 {
   "version": 1,
+  "mission": "Arithmetic Tensor Geometry is an independently curated, openly accessible mathematical research library developed through human-directed artificial intelligence. Its purpose is to discover, preserve and communicate mathematical knowledge in forms that both humans and machines can understand, verify and extend.",
   "project": "What Survives Transformation?",
   "site": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/",
   "repository": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry",
-  "content_commit": "fa7eee8cae5ec6b8a51da8d2e3d3283370454de9",
-  "wiki_commit": "c68ab4ba59ef3249332c709a73c57ee976f14212",
+  "content_commit": "099c007ad9d40265b72a952f8501db1ae2e3481f",
+  "wiki_commit": "bfddd63bcac090068e65214f44b6f35a439e0a68",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "datasets": {
+    "credits": {
+      "description": "Contributions by paper, with statement sources and linked Lean steps",
+      "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/credits.json",
+      "count": 32,
+      "sha256": "12fc5d359c2bccf9913fb2f51001ab88d22f5fc0ea599c2cdc822ffd79c8baf8"
+    },
     "papers": {
       "description": "Paper metadata, abstracts, keywords, checksums and result IDs",
       "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/papers.json",
       "count": 32,
-      "sha256": "d3909c68ab604f374d2b25183d9345f1e118539470a87bd9487f75936a41dd6b"
+      "sha256": "a9e917c211c8e0f38f3152c44a64111204d2b952661a1f23f2de47430ef7fac0"
     },
     "theorems": {
       "description": "All statement records with TeX excerpts, scope notes and stable URLs",
       "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/theorems.json",
       "count": 219,
-      "sha256": "6ff9156db9f37406e3409ba55bba9dbf86f753cc03fa1cc0a9b7ef2890f89f99"
+      "sha256": "1dccec20cd7114d579154ac8616fd78ef6035994e0325bfb68d45c4704b18958"
     },
     "lean": {
       "description": "Lean declaration locations, signature excerpts and reverse links",
       "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/lean.json",
       "count": 729,
-      "sha256": "48c0d8902b877540f9bd95e2bb3657e6eb73be3fb07e60cdd25ff271dee7b837"
+      "sha256": "dd866c82f178d92620b5ef62ba9f396a7de482716290e35d43aa2f36dbb5797d"
     },
     "proof-dependencies": {
       "description": "Manually mapped supporting steps, not a complete proof graph",
@@ -46,8 +53,8 @@
     "wiki": {
       "description": "Public wiki page titles, URLs and descriptions",
       "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/wiki.json",
-      "count": 404,
-      "sha256": "f3b7ba8833ca1525524d7ed446289268c7a6cc14c1ed9964ecc87b17031250b6"
+      "count": 405,
+      "sha256": "643ccf8201d14d26b206a3bbb47c11bcc64d07ded6c0ad9869a77ba3d4521e9e"
     },
     "reviews": {
       "description": "Sources for corrections, review requests and verification scope",

@@ -7,12 +7,23 @@
   "summary": "Three finite-depth readings agree but oscillate under a quadratic clock and sign gate.",
   "excerpt_tex": "\\begin{theorem}[Oscillating finite-scale readings]\nAt scale two, count, Shannon and collision readings agree at every depth. Each has lower and upper limiting slopes\n\\[\n              1+\\frac1{1+e^\\pi},\\qquad 1+\\frac{e^\\pi}{1+e^\\pi}.\n\\]\n\\end{theorem}",
   "excerpt_type": "statement environment",
-  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/notes/visibility/paper-xxx-exchange.tex#L176-L182",
+  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxx-exchange.tex#L176-L182",
   "catalogue_source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/e52a255c88d94c7a172b6bf4cddf8415d0b6f439/notes/visibility/paper-xxx-exchange.tex#L177",
   "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxx-theorem-5/",
   "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxx/",
   "lean": [],
   "evidence_note": "Written proof",
+  "contributions": [
+    {
+      "name": "OpenAI Codex",
+      "role": "Mathematical discovery, proof development, writing and selected Lean formalizations"
+    },
+    {
+      "name": "Ben Krueger",
+      "orcid": "https://orcid.org/0009-0006-4942-2716",
+      "role": "Research direction, conceptual connections and curation"
+    }
+  ],
   "status": "Manuscript statement",
   "keywords": [
     "Dimension",

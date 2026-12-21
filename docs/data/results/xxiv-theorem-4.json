@@ -7,12 +7,23 @@
   "summary": "Independent clocks and subgroup avoidance",
   "excerpt_tex": "\\begin{theorem}\nWrite $H=(\\Z/n\\Z)^r$, $B=\\{0,1,-1\\}^r$ in $H$. The cost of a common message for all predictions is $2^r$. The maintained cost is\n\\[\n D_r=\\frac{2^r n^r}{\\max\\{|K|:K\\le H,\\ K\\cap B=\\{0\\}\\}}.\n\\]\n\\end{theorem}",
   "excerpt_type": "statement environment",
-  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/notes/visibility/paper-xxiv-commuting.tex#L120-L126",
+  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxiv-commuting.tex#L120-L126",
   "catalogue_source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxiv-commuting.tex#L121-L126",
   "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiv-theorem-4/",
   "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxiv/",
   "lean": [],
   "evidence_note": "—",
+  "contributions": [
+    {
+      "name": "OpenAI Codex",
+      "role": "Mathematical discovery, proof development, writing and selected Lean formalizations"
+    },
+    {
+      "name": "Ben Krueger",
+      "orcid": "https://orcid.org/0009-0006-4942-2716",
+      "role": "Research direction, conceptual connections and curation"
+    }
+  ],
   "status": "Manuscript statement",
   "keywords": [
     "Commuting diagrams",

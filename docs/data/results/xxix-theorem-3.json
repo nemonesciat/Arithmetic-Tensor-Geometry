@@ -7,7 +7,7 @@
   "summary": "Exact memory for evidence with downward closed prerequisites.",
   "excerpt_tex": "\\begin{theorem}[Optimal memory]\nThe minimum number of states for arbitrary lengths is $\\Om(f+2)$.\n\\end{theorem}",
   "excerpt_type": "statement environment",
-  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/notes/visibility/paper-xxix-dimension.tex#L78-L81",
+  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxix-dimension.tex#L78-L81",
   "catalogue_source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/0597389ba099085184d1d41478a504089494522e/notes/visibility/paper-xxix-dimension.tex#L79",
   "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxix-theorem-3/",
   "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxix/",
@@ -26,6 +26,17 @@
     }
   ],
   "evidence_note": "Update and readout, valid suffixes, injection",
+  "contributions": [
+    {
+      "name": "OpenAI Codex",
+      "role": "Mathematical discovery, proof development, writing and selected Lean formalizations"
+    },
+    {
+      "name": "Ben Krueger",
+      "orcid": "https://orcid.org/0009-0006-4942-2716",
+      "role": "Research direction, conceptual connections and curation"
+    }
+  ],
   "status": "Manuscript statement",
   "keywords": [
     "Dimension inference",

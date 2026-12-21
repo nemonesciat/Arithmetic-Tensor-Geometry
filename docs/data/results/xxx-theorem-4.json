@@ -7,7 +7,7 @@
   "summary": "Classification of common dimensions at three prime scales.",
   "excerpt_tex": "\\begin{theorem}[Common dimensions]\nLet three strongly connected finite graph instruments be saturated at distinct prime scales $p_i$, periods $g_i$ and ticket counts $B_i$. If their dimensions coincide at $D$, put $G=\\gcd_i g_i$ and $V=\\min_i v_{p_i}(B_i)$. Exactly the values $D=k/G$ with integer $0\\le k\\le GV$ can occur as the graphs and routings vary with these parameters fixed.\n\\end{theorem}",
   "excerpt_type": "statement environment",
-  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/notes/visibility/paper-xxx-exchange.tex#L150-L153",
+  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxx-exchange.tex#L150-L153",
   "catalogue_source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/e52a255c88d94c7a172b6bf4cddf8415d0b6f439/notes/visibility/paper-xxx-exchange.tex#L151",
   "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxx-theorem-4/",
   "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxx/",
@@ -18,6 +18,17 @@
     }
   ],
   "evidence_note": "Arithmetic after rationality. Six Exponentials is external",
+  "contributions": [
+    {
+      "name": "OpenAI Codex",
+      "role": "Mathematical discovery, proof development, writing and selected Lean formalizations"
+    },
+    {
+      "name": "Ben Krueger",
+      "orcid": "https://orcid.org/0009-0006-4942-2716",
+      "role": "Research direction, conceptual connections and curation"
+    }
+  ],
   "status": "Manuscript statement",
   "keywords": [
     "Dimension",

@@ -1,0 +1,3196 @@
+[
+  {
+    "id": "I",
+    "title": "Transcendental coefficient growth in ternary quadratic iteration",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/i/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-i-growth.tex",
+    "revision": "099c007ad9d40265b72a952f8501db1ae2e3481f",
+    "contributions": [
+      {
+        "name": "OpenAI Codex",
+        "role": "Mathematical discovery, proof development, writing and selected Lean formalizations"
+      },
+      {
+        "name": "Ben Krueger",
+        "orcid": "https://orcid.org/0009-0006-4942-2716",
+        "role": "Research direction, conceptual connections and curation"
+      },
+      {
+        "name": "Claude",
+        "role": "reviewed an earlier version and suggested clarifications"
+      }
+    ],
+    "status": "Research draft for review",
+    "scope": "Credits describe the research process. Check each linked Lean declaration against the manuscript. A link can cover a single step. An empty list means no step was catalogued.",
+    "results": [
+      {
+        "id": "i-theorem-1",
+        "label": "Theorem 1",
+        "summary": "Regular ternary quadratics with Liouville growth and dependence by orbit",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/i-theorem-1/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-i-growth.tex#L53-L65",
+        "lean": [
+          {
+            "id": "TernaryOrbit:prime_growth",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/TernaryOrbit.lean#L156"
+          },
+          {
+            "id": "TernaryMerge:algebraic_independence",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/TernaryMerge.lean#L200"
+          }
+        ],
+        "evidence_note": "prime_growth · algebraic_independence"
+      },
+      {
+        "id": "i-lemma-1",
+        "label": "Lemma 1",
+        "summary": "Recurrence for coordinate valuations",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/i-lemma-1/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-i-growth.tex#L78-L84",
+        "lean": [
+          {
+            "id": "TernaryValuation:valuation_recurrence",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/TernaryValuation.lean#L192"
+          }
+        ],
+        "evidence_note": "valuation_recurrence"
+      },
+      {
+        "id": "i-lemma-2",
+        "label": "Lemma 2",
+        "summary": "Separation of successive countdown scales",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/i-lemma-2/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-i-growth.tex#L117-L124",
+        "lean": [
+          {
+            "id": "TernarySeparation:phase_separation",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/TernarySeparation.lean#L93"
+          }
+        ],
+        "evidence_note": "phase_separation"
+      },
+      {
+        "id": "i-corollary-1",
+        "label": "Corollary 1",
+        "summary": "Prescribing growth at finitely many primes",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/i-corollary-1/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-i-growth.tex#L144-L147",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "i-theorem-2",
+        "label": "Theorem 2",
+        "summary": "Adjoining a number with the prescribed approximation bounds",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/i-theorem-2/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-i-growth.tex#L187-L194",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "i-corollary-2",
+        "label": "Corollary 2",
+        "summary": "Exponential and logarithmic specializations",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/i-corollary-2/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-i-growth.tex#L213-L216",
+        "lean": [],
+        "evidence_note": "—"
+      }
+    ]
+  },
+  {
+    "id": "II",
+    "title": "Critical geometry and finite tests for arithmetic growth",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/ii/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-ii-geometry.tex",
+    "revision": "099c007ad9d40265b72a952f8501db1ae2e3481f",
+    "contributions": [
+      {
+        "name": "OpenAI Codex",
+        "role": "Mathematical discovery, proof development, writing and selected Lean formalizations"
+      },
+      {
+        "name": "Ben Krueger",
+        "orcid": "https://orcid.org/0009-0006-4942-2716",
+        "role": "Research direction, conceptual connections and curation"
+      },
+      {
+        "name": "Claude",
+        "role": "supplied the original triangle search and reviewed parts of the earlier combined draft"
+      }
+    ],
+    "status": "Research draft for review",
+    "scope": "Credits describe the research process. Check each linked Lean declaration against the manuscript. A link can cover a single step. An empty list means no step was catalogued.",
+    "results": [
+      {
+        "id": "ii-theorem-1",
+        "label": "Theorem 1",
+        "summary": "Rationality, finitely many tails and bounded observations",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/ii-theorem-1/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-ii-geometry.tex#L47-L54",
+        "lean": [
+          {
+            "id": "MovingPrice:tail_separation",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/MovingPrice.lean#L102"
+          },
+          {
+            "id": "MovingPrice:repeated_tail",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/MovingPrice.lean#L112"
+          }
+        ],
+        "evidence_note": "tail_separation · repeated_tail"
+      },
+      {
+        "id": "ii-proposition-1",
+        "label": "Proposition 1",
+        "summary": "Normal forms for a split critical cubic",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/ii-proposition-1/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-ii-geometry.tex#L106-L111",
+        "lean": [
+          {
+            "id": "SingularCubic:cycle_factor",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/SingularCubic.lean#L115"
+          }
+        ],
+        "evidence_note": "cycle_factor"
+      },
+      {
+        "id": "ii-proposition-2",
+        "label": "Proposition 2",
+        "summary": "Shapes of the singular critical cubic",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/ii-proposition-2/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-ii-geometry.tex#L137",
+        "lean": [
+          {
+            "id": "SingularCubic:singular_cases",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/SingularCubic.lean#L71"
+          }
+        ],
+        "evidence_note": "singular_cases"
+      },
+      {
+        "id": "ii-proposition-3",
+        "label": "Proposition 3",
+        "summary": "Repeated content and a finite return test",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/ii-proposition-3/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-ii-geometry.tex#L164-L169",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "ii-proposition-4",
+        "label": "Proposition 4",
+        "summary": "A necessary reduction pattern for irrational growth",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/ii-proposition-4/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-ii-geometry.tex#L191-L196",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "ii-proposition-5",
+        "label": "Proposition 5",
+        "summary": "Sufficient test using a normalized return",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/ii-proposition-5/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-ii-geometry.tex#L231",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "ii-proposition-6",
+        "label": "Proposition 6",
+        "summary": "All 68 remaining trials have rationality certificates",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/ii-proposition-6/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-ii-geometry.tex#L256",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "ii-proposition-7",
+        "label": "Proposition 7",
+        "summary": "Rationality without persistent cancellation in the split case",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/ii-proposition-7/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-ii-geometry.tex#L313",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "ii-proposition-8",
+        "label": "Proposition 8",
+        "summary": "Rationality under exact row minima for both singular shapes",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/ii-proposition-8/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-ii-geometry.tex#L344",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "ii-proposition-9",
+        "label": "Proposition 9",
+        "summary": "The depth-seven example has rate 8/15 at three",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/ii-proposition-9/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-ii-geometry.tex#L373-L382",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "ii-proposed-theorem",
+        "label": "Proposed theorem",
+        "summary": "Totally invariant line and prime-dependent hypotheses",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/ii-proposed-theorem/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-ii-geometry.tex#L436",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "ii-proposition-10",
+        "label": "Proposition 10",
+        "summary": "Finite countdown separates rational and Liouville rates",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/ii-proposition-10/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-ii-geometry.tex#L546",
+        "lean": [],
+        "evidence_note": "—"
+      }
+    ]
+  },
+  {
+    "id": "III",
+    "title": "Moving prices in arithmetic tensor powers",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/iii/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-iii-prices.tex",
+    "revision": "099c007ad9d40265b72a952f8501db1ae2e3481f",
+    "contributions": [
+      {
+        "name": "OpenAI Codex",
+        "role": "Mathematical discovery, proof development, writing and selected Lean formalizations"
+      },
+      {
+        "name": "Ben Krueger",
+        "orcid": "https://orcid.org/0009-0006-4942-2716",
+        "role": "Research direction, conceptual connections and curation"
+      },
+      {
+        "name": "Claude",
+        "role": "contributed the fourth rectangle and reviewed earlier estimates"
+      }
+    ],
+    "status": "Research draft for review",
+    "scope": "Credits describe the research process. Check each linked Lean declaration against the manuscript. A link can cover a single step. An empty list means no step was catalogued.",
+    "results": [
+      {
+        "id": "iii-theorem-a",
+        "label": "Theorem A",
+        "summary": "Exact price at every depth below the first threshold",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iii-theorem-a/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-iii-prices.tex#L33",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "iii-theorem-b",
+        "label": "Theorem B",
+        "summary": "Asymptotic equality for moving parameters",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iii-theorem-b/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-iii-prices.tex#L35",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "iii-theorem-c",
+        "label": "Theorem C",
+        "summary": "Uniform saving beyond the cover threshold",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iii-theorem-c/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-iii-prices.tex#L37",
+        "lean": [
+          {
+            "id": "MovingPrice:strict_saving",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/MovingPrice.lean#L18"
+          }
+        ],
+        "evidence_note": "strict_saving"
+      },
+      {
+        "id": "iii-proposition-line-142",
+        "label": "Proposition (line 142)",
+        "summary": "Sharp continuous threshold with four rectangles",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iii-proposition-line-142/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-iii-prices.tex#L141-L146",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "iii-proposition-line-174",
+        "label": "Proposition (line 174)",
+        "summary": "A fifth rectangle cannot improve that threshold",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iii-proposition-line-174/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-iii-prices.tex#L173",
+        "lean": [
+          {
+            "id": "MovingPrice:five_boxes",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/MovingPrice.lean#L95"
+          }
+        ],
+        "evidence_note": "five_boxes"
+      },
+      {
+        "id": "iii-proposed-bound",
+        "label": "Proposed bound",
+        "summary": "Proposed lower bound along moving sequences",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iii-proposed-bound/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-iii-prices.tex#L198-L203",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "iii-recovery-lemma",
+        "label": "Recovery lemma",
+        "summary": "Recovering a factor from low Walsh frequencies",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iii-recovery-lemma/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-iii-prices.tex#L222",
+        "lean": [],
+        "evidence_note": "—"
+      }
+    ]
+  },
+  {
+    "id": "IV",
+    "title": "Transcendental arithmetic growth in integer spin systems",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/iv/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-iv-spin.tex",
+    "revision": "099c007ad9d40265b72a952f8501db1ae2e3481f",
+    "contributions": [
+      {
+        "name": "OpenAI Codex",
+        "role": "Mathematical discovery, proof development, writing and selected Lean formalizations"
+      },
+      {
+        "name": "Ben Krueger",
+        "orcid": "https://orcid.org/0009-0006-4942-2716",
+        "role": "Research direction, conceptual connections and curation"
+      }
+    ],
+    "status": "Research draft for review",
+    "scope": "Credits describe the research process. Check each linked Lean declaration against the manuscript. A link can cover a single step. An empty list means no step was catalogued.",
+    "results": [
+      {
+        "id": "iv-theorem-a",
+        "label": "Theorem A",
+        "summary": "Positive integer spin systems with Liouville growth",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iv-theorem-a/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-iv-spin.tex#L35",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "iv-theorem-b",
+        "label": "Theorem B",
+        "summary": "Boundary cuts preserving the full rate",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iv-theorem-b/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-iv-spin.tex#L37",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "iv-lemma-1",
+        "label": "Lemma 1",
+        "summary": "The discounted clock sum is Liouville",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iv-lemma-1/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-iv-spin.tex#L62",
+        "lean": [
+          {
+            "id": "TernaryGrowth:isLiouville",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/TernaryGrowth.lean#L198"
+          }
+        ],
+        "evidence_note": "isLiouville"
+      },
+      {
+        "id": "iv-theorem-c",
+        "label": "Theorem C",
+        "summary": "Convex hull of attainable budgets and rates",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iv-theorem-c/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-iv-spin.tex#L198-L203",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "iv-proposition-1",
+        "label": "Proposition 1",
+        "summary": "Sparse observations for a general positive binary tensor",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iv-proposition-1/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-iv-spin.tex#L219",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "iv-theorem-d",
+        "label": "Theorem D",
+        "summary": "A sharp density test for arbitrary vertex sets",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iv-theorem-d/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-iv-spin.tex#L233-L239",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "iv-theorem-e",
+        "label": "Theorem E",
+        "summary": "Equal visible counts with different rates",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iv-theorem-e/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-iv-spin.tex#L281",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "iv-proposition-2",
+        "label": "Proposition 2",
+        "summary": "A nilpotence obstruction in the primitive table",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iv-proposition-2/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-iv-spin.tex#L473",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "iv-proposition-3",
+        "label": "Proposition 3",
+        "summary": "Low-complexity answer indicators",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iv-proposition-3/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-iv-spin.tex#L505",
+        "lean": [
+          {
+            "id": "Pooling:certificate",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/Pooling.lean#L22"
+          }
+        ],
+        "evidence_note": "certificate"
+      },
+      {
+        "id": "iv-theorem-f",
+        "label": "Theorem F",
+        "summary": "Periodic subsequences for finite instructions",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iv-theorem-f/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-iv-spin.tex#L518-L523",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "iv-theorem-g",
+        "label": "Theorem G",
+        "summary": "Order sensitivity at a fixed height",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iv-theorem-g/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-iv-spin.tex#L565-L571",
+        "lean": [
+          {
+            "id": "Pooling:histogram",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/Pooling.lean#L6"
+          }
+        ],
+        "evidence_note": "histogram"
+      },
+      {
+        "id": "iv-proposition-4",
+        "label": "Proposition 4",
+        "summary": "Deciding equality of all answer weights",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iv-proposition-4/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-iv-spin.tex#L587",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "iv-theorem-h",
+        "label": "Theorem H",
+        "summary": "One pooled bit with a prescribed rate",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iv-theorem-h/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-iv-spin.tex#L605-L611",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "iv-theorem-i",
+        "label": "Theorem I",
+        "summary": "Computer-assisted prices with and without orientation",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iv-theorem-i/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-iv-spin.tex#L679-L690",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "iv-theorem-j",
+        "label": "Theorem J",
+        "summary": "Eventual periodicity at rational prices",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iv-theorem-j/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-iv-spin.tex#L834",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "iv-theorem-k",
+        "label": "Theorem K",
+        "summary": "Recovery at widely separated corners",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iv-theorem-k/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-iv-spin.tex#L879-L884",
+        "lean": [],
+        "evidence_note": "—"
+      }
+    ]
+  },
+  {
+    "id": "V",
+    "title": "Pure tensor probes and the cost of a reference",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/v/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-v-memory.tex",
+    "revision": "099c007ad9d40265b72a952f8501db1ae2e3481f",
+    "contributions": [
+      {
+        "name": "OpenAI Codex",
+        "role": "Mathematical discovery, proof development, writing and selected Lean formalizations"
+      },
+      {
+        "name": "Ben Krueger",
+        "orcid": "https://orcid.org/0009-0006-4942-2716",
+        "role": "Research direction, conceptual connections and curation"
+      }
+    ],
+    "status": "Research draft for review",
+    "scope": "Credits describe the research process. Check each linked Lean declaration against the manuscript. A link can cover a single step. An empty list means no step was catalogued.",
+    "results": [
+      {
+        "id": "v-theorem-1",
+        "label": "Theorem 1",
+        "summary": "Inclusion and equality of pure-probe zero sets",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/v-theorem-1/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-v-memory.tex#L58-L62",
+        "lean": [
+          {
+            "id": "MemoryPapers:proportional",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/MemoryPapers.lean#L8"
+          }
+        ],
+        "evidence_note": "proportional"
+      },
+      {
+        "id": "v-theorem-2",
+        "label": "Theorem 2",
+        "summary": "Effective precision and the price of a reference",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/v-theorem-2/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-v-memory.tex#L107-L120",
+        "lean": [
+          {
+            "id": "Memory:reference",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/Memory.lean#L49"
+          }
+        ],
+        "evidence_note": "reference"
+      }
+    ]
+  },
+  {
+    "id": "VI",
+    "title": "Sharp dyadic probes for binary biquadratic forms",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/vi/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-vi-probes.tex",
+    "revision": "099c007ad9d40265b72a952f8501db1ae2e3481f",
+    "contributions": [
+      {
+        "name": "OpenAI Codex",
+        "role": "Mathematical discovery, proof development, writing and selected Lean formalizations"
+      },
+      {
+        "name": "Ben Krueger",
+        "orcid": "https://orcid.org/0009-0006-4942-2716",
+        "role": "Research direction, conceptual connections and curation"
+      },
+      {
+        "name": "Claude",
+        "role": "reviewed draft 1 and parts of draft 2. See the manuscript for scope and exclusions"
+      }
+    ],
+    "status": "Research draft for review",
+    "scope": "Credits describe the research process. Check each linked Lean declaration against the manuscript. A link can cover a single step. An empty list means no step was catalogued.",
+    "results": [
+      {
+        "id": "vi-theorem-1",
+        "label": "Theorem 1",
+        "summary": "Fixed separating lists and 36 forced cells at cap three",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/vi-theorem-1/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-vi-probes.tex#L61-L67",
+        "lean": [
+          {
+            "id": "MemoryPapers:liftsThree",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/MemoryPapers.lean#L26"
+          }
+        ],
+        "evidence_note": "liftsThree"
+      },
+      {
+        "id": "vi-lemma-2",
+        "label": "Lemma 2",
+        "summary": "A pair differing only in prescribed cells",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/vi-lemma-2/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-vi-probes.tex#L109-L117",
+        "lean": [
+          {
+            "id": "MemoryPapers:isolatedTable",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/MemoryPapers.lean#L40"
+          }
+        ],
+        "evidence_note": "isolatedTable"
+      },
+      {
+        "id": "vi-theorem-3",
+        "label": "Theorem 3",
+        "summary": "Computer-assisted count of 2,886,742 profiles at cap three",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/vi-theorem-3/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-vi-probes.tex#L153-L157",
+        "lean": [
+          {
+            "id": "MemoryPapers:histogramTotal",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/MemoryPapers.lean#L46"
+          }
+        ],
+        "evidence_note": "histogramTotal"
+      },
+      {
+        "id": "vi-theorem-4",
+        "label": "Theorem 4",
+        "summary": "Adaptive depth is 8H − 7 from cap two",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/vi-theorem-4/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-vi-probes.tex#L199-L207",
+        "lean": [
+          {
+            "id": "Adaptive:matching",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/Adaptive.lean#L30"
+          }
+        ],
+        "evidence_note": "matching"
+      },
+      {
+        "id": "vi-lemma-5",
+        "label": "Lemma 5",
+        "summary": "Largest answer class on an affine translate",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/vi-lemma-5/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-vi-probes.tex#L215-L220",
+        "lean": [
+          {
+            "id": "Adaptive:constant_tests",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/Adaptive.lean#L7"
+          }
+        ],
+        "evidence_note": "constant_tests"
+      },
+      {
+        "id": "vi-lemma-6",
+        "label": "Lemma 6",
+        "summary": "Four representatives per profile in the lower-bound family",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/vi-lemma-6/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-vi-probes.tex#L270-L274",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "vi-theorem-7",
+        "label": "Theorem 7",
+        "summary": "Exponential bounds on fixed lists",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/vi-theorem-7/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-vi-probes.tex#L381-L387",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "vi-theorem-8",
+        "label": "Theorem 8",
+        "summary": "Exactly 108 fixed probes at cap four",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/vi-theorem-8/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-vi-probes.tex#L414-L421",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "vi-theorem-9",
+        "label": "Theorem 9",
+        "summary": "Equal fibres over the binary field",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/vi-theorem-9/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-vi-probes.tex#L485-L493",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "vi-lemma-10",
+        "label": "Lemma 10",
+        "summary": "Covering cost of independent parameters",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/vi-lemma-10/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-vi-probes.tex#L518-L521",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "vi-theorem-11",
+        "label": "Theorem 11",
+        "summary": "Polynomial paths and smooth probes",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/vi-theorem-11/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-vi-probes.tex#L536-L549",
+        "lean": [],
+        "evidence_note": "—"
+      }
+    ]
+  },
+  {
+    "id": "VII",
+    "title": "Singular quartics and the cost of learning",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/vii/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-vii-singular.tex",
+    "revision": "099c007ad9d40265b72a952f8501db1ae2e3481f",
+    "contributions": [
+      {
+        "name": "OpenAI Codex",
+        "role": "Mathematical discovery, proof development, writing and selected Lean formalizations"
+      },
+      {
+        "name": "Ben Krueger",
+        "orcid": "https://orcid.org/0009-0006-4942-2716",
+        "role": "Research direction, conceptual connections and curation"
+      }
+    ],
+    "status": "Research draft for review",
+    "scope": "Credits describe the research process. Check each linked Lean declaration against the manuscript. A link can cover a single step. An empty list means no step was catalogued.",
+    "results": [
+      {
+        "id": "vii-theorem-1",
+        "label": "Theorem 1",
+        "summary": "Optimal branching costs on a profile tree",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/vii-theorem-1/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-vii-singular.tex#L70-L78",
+        "lean": [
+          {
+            "id": "Singular:branch",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/Singular.lean#L141"
+          }
+        ],
+        "evidence_note": "branch"
+      },
+      {
+        "id": "vii-theorem-2",
+        "label": "Theorem 2",
+        "summary": "Singular quartics with equal terminal information and unequal cost",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/vii-theorem-2/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-vii-singular.tex#L130-L143",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "vii-lemma-3",
+        "label": "Lemma 3",
+        "summary": "Comparison at the same terminal subgroup",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/vii-lemma-3/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-vii-singular.tex#L207-L211",
+        "lean": [],
+        "evidence_note": "—"
+      }
+    ]
+  },
+  {
+    "id": "VIII",
+    "title": "Realizing multilinear operations by projection and transcendental growth by deletion",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/viii/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/group-tensors/paper-viii-projection.tex",
+    "revision": "099c007ad9d40265b72a952f8501db1ae2e3481f",
+    "contributions": [
+      {
+        "name": "OpenAI Codex",
+        "role": "Mathematical discovery, proof development, writing and selected Lean formalizations"
+      },
+      {
+        "name": "Ben Krueger",
+        "orcid": "https://orcid.org/0009-0006-4942-2716",
+        "role": "Research direction, conceptual connections and curation"
+      }
+    ],
+    "status": "Research draft for review",
+    "scope": "Credits describe the research process. Check each linked Lean declaration against the manuscript. A link can cover a single step. An empty list means no step was catalogued.",
+    "results": [
+      {
+        "id": "viii-theorem-1",
+        "label": "Theorem 1",
+        "summary": "A uniform group host for multilinear operations",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/viii-theorem-1/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/group-tensors/paper-viii-projection.tex#L33-L36",
+        "lean": [
+          {
+            "id": "Realization:realize",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/Realization.lean#L20"
+          }
+        ],
+        "evidence_note": "realize"
+      },
+      {
+        "id": "viii-proposition-2",
+        "label": "Proposition 2",
+        "summary": "Smallest abelian host for the specified projected square",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/viii-proposition-2/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/group-tensors/paper-viii-projection.tex#L65-L68",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "viii-lemma-3",
+        "label": "Lemma 3",
+        "summary": "Disjoint tags and ordered representation counts",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/viii-lemma-3/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/group-tensors/paper-viii-projection.tex#L84-L87",
+        "lean": [
+          {
+            "id": "Deletion:counts",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/Deletion.lean#L18"
+          }
+        ],
+        "evidence_note": "counts"
+      },
+      {
+        "id": "viii-theorem-4",
+        "label": "Theorem 4",
+        "summary": "A projected square with transcendental growth",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/viii-theorem-4/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/group-tensors/paper-viii-projection.tex#L96-L103",
+        "lean": [
+          {
+            "id": "Deletion:cyclic",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/Deletion.lean#L25"
+          }
+        ],
+        "evidence_note": "cyclic"
+      }
+    ]
+  },
+  {
+    "id": "IX",
+    "title": "How many inputs reveal a group law?",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/ix/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/group-tensors/paper-ix-words.tex",
+    "revision": "099c007ad9d40265b72a952f8501db1ae2e3481f",
+    "contributions": [
+      {
+        "name": "OpenAI Codex",
+        "role": "Mathematical discovery, proof development, writing and selected Lean formalizations"
+      },
+      {
+        "name": "Ben Krueger",
+        "orcid": "https://orcid.org/0009-0006-4942-2716",
+        "role": "Research direction, conceptual connections and curation"
+      }
+    ],
+    "status": "Research draft for review",
+    "scope": "Credits describe the research process. Check each linked Lean declaration against the manuscript. A link can cover a single step. An empty list means no step was catalogued.",
+    "results": [
+      {
+        "id": "ix-theorem-1",
+        "label": "Theorem 1",
+        "summary": "Nonisomorphic groups matching all lower arities",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/ix-theorem-1/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/group-tensors/paper-ix-words.tex#L37-L40",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "ix-lemma-2",
+        "label": "Lemma 2",
+        "summary": "Identity labels preserve two-variable identities",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/ix-lemma-2/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/group-tensors/paper-ix-words.tex#L58-L61",
+        "lean": [
+          {
+            "id": "WordProfiles:local_word",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/WordProfiles.lean#L22"
+          }
+        ],
+        "evidence_note": "local_word"
+      },
+      {
+        "id": "ix-lemma-3",
+        "label": "Lemma 3",
+        "summary": "Matching tuples below the separating arity",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/ix-lemma-3/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/group-tensors/paper-ix-words.tex#L69-L72",
+        "lean": [
+          {
+            "id": "WordProfiles:histogram",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/WordProfiles.lean#L41"
+          }
+        ],
+        "evidence_note": "histogram"
+      },
+      {
+        "id": "ix-proposition-4",
+        "label": "Proposition 4",
+        "summary": "A separating word at arity m",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/ix-proposition-4/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/group-tensors/paper-ix-words.tex#L80-L91",
+        "lean": [],
+        "evidence_note": "—"
+      }
+    ]
+  },
+  {
+    "id": "X",
+    "title": "Open and exceptional regions of arithmetic growth",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/x/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-x-instability.tex",
+    "revision": "099c007ad9d40265b72a952f8501db1ae2e3481f",
+    "contributions": [
+      {
+        "name": "OpenAI Codex",
+        "role": "Mathematical discovery, proof development, writing and selected Lean formalizations"
+      },
+      {
+        "name": "Ben Krueger",
+        "orcid": "https://orcid.org/0009-0006-4942-2716",
+        "role": "Research direction, conceptual connections and curation"
+      }
+    ],
+    "status": "Research draft for review",
+    "scope": "Credits describe the research process. Check each linked Lean declaration against the manuscript. A link can cover a single step. An empty list means no step was catalogued.",
+    "results": [
+      {
+        "id": "x-theorem-1",
+        "label": "Theorem 1",
+        "summary": "Liouville baseline and rational perturbations",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/x-theorem-1/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-x-instability.tex#L47-L56",
+        "lean": [
+          {
+            "id": "Instability:single",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/Instability.lean#L19"
+          }
+        ],
+        "evidence_note": "single"
+      },
+      {
+        "id": "x-lemma-2",
+        "label": "Lemma 2",
+        "summary": "Unique mode at the first minimum",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/x-lemma-2/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-x-instability.tex#L106-L109",
+        "lean": [
+          {
+            "id": "Instability:switch",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/Instability.lean#L23"
+          }
+        ],
+        "evidence_note": "switch"
+      },
+      {
+        "id": "x-proposition-3",
+        "label": "Proposition 3",
+        "summary": "Lipschitz rate and the thin Liouville locus",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/x-proposition-3/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-x-instability.tex#L145-L148",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "x-theorem-4",
+        "label": "Theorem 4",
+        "summary": "Three-variable realization over an extension",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/x-theorem-4/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-x-instability.tex#L161-L168",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "x-theorem-5",
+        "label": "Theorem 5",
+        "summary": "Open Liouville regions and their measure",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/x-theorem-5/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-x-instability.tex#L193-L200",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "x-proposition-6",
+        "label": "Proposition 6",
+        "summary": "Open rational and Liouville regions for one quadratic",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/x-proposition-6/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-x-instability.tex#L237-L244",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "x-theorem-7",
+        "label": "Theorem 7",
+        "summary": "Cantor survivor set and interval of rates",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/x-theorem-7/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-x-instability.tex#L269-L272",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "x-theorem-8",
+        "label": "Theorem 8",
+        "summary": "Local constancy versus persistent distinctions",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/x-theorem-8/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-x-instability.tex#L331-L340",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "x-proposition-9",
+        "label": "Proposition 9",
+        "summary": "Equal Liouville values with different local behaviour",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/x-proposition-9/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-x-instability.tex#L352-L355",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "x-proposition-10",
+        "label": "Proposition 10",
+        "summary": "How long an off-line seed agrees with the baseline",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/x-proposition-10/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-x-instability.tex#L369-L372",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "x-theorem-11",
+        "label": "Theorem 11",
+        "summary": "Concatenated binary blocks and local variation",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/x-theorem-11/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-x-instability.tex#L396-L399",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "x-theorem-12",
+        "label": "Theorem 12",
+        "summary": "Output counts under linear conjugacy",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/x-theorem-12/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-x-instability.tex#L443-L451",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "x-theorem-13",
+        "label": "Theorem 13",
+        "summary": "A count growing as n to the power 3/2",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/x-theorem-13/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-x-instability.tex#L470-L476",
+        "lean": [
+          {
+            "id": "OutputGrowth:highGap",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/OutputGrowth.lean#L17"
+          }
+        ],
+        "evidence_note": "highGap"
+      },
+      {
+        "id": "x-theorem-14",
+        "label": "Theorem 14",
+        "summary": "All chart itineraries and an interval of rates",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/x-theorem-14/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-x-instability.tex#L499-L502",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "x-theorem-15",
+        "label": "Theorem 15",
+        "summary": "Regular quartic without a proper linear quotient",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/x-theorem-15/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-x-instability.tex#L527-L530",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "x-theorem-16",
+        "label": "Theorem 16",
+        "summary": "Exact exponential counts on primitive dyadic inputs",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/x-theorem-16/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-x-instability.tex#L565-L571",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "x-theorem-17",
+        "label": "Theorem 17",
+        "summary": "Exact digit-query cost",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/x-theorem-17/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-x-instability.tex#L587-L590",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "x-theorem-18",
+        "label": "Theorem 18",
+        "summary": "Minimax price with and without reuse",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/x-theorem-18/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-x-instability.tex#L606-L612",
+        "lean": [],
+        "evidence_note": "—"
+      }
+    ]
+  },
+  {
+    "id": "XI",
+    "title": "One tensor orbit, four arithmetic growth laws",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xi/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xi-feedback.tex",
+    "revision": "099c007ad9d40265b72a952f8501db1ae2e3481f",
+    "contributions": [
+      {
+        "name": "OpenAI Codex",
+        "role": "Mathematical discovery, proof development, writing and selected Lean formalizations"
+      },
+      {
+        "name": "Ben Krueger",
+        "orcid": "https://orcid.org/0009-0006-4942-2716",
+        "role": "Research direction, conceptual connections and curation"
+      }
+    ],
+    "status": "Research draft for review",
+    "scope": "Credits describe the research process. Check each linked Lean declaration against the manuscript. A link can cover a single step. An empty list means no step was catalogued.",
+    "results": [
+      {
+        "id": "xi-theorem-1",
+        "label": "Theorem 1",
+        "summary": "Four output growth laws on one orbit",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xi-theorem-1/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xi-feedback.tex#L39-L54",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "xi-proposition-2",
+        "label": "Proposition 2",
+        "summary": "Two pure copies have maximal output count",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xi-proposition-2/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xi-feedback.tex#L152-L155",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "xi-theorem-3",
+        "label": "Theorem 3",
+        "summary": "Classification of determinant-one classes modulo four",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xi-theorem-3/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xi-feedback.tex#L212-L228",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "xi-proposition-4",
+        "label": "Proposition 4",
+        "summary": "Regularity and rank of polarized products",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xi-proposition-4/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xi-feedback.tex#L265-L268",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "xi-proposition-5",
+        "label": "Proposition 5",
+        "summary": "Fractional rate under independent Haar inputs",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xi-proposition-5/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xi-feedback.tex#L276-L279",
+        "lean": [],
+        "evidence_note": "—"
+      }
+    ]
+  },
+  {
+    "id": "XII",
+    "title": "Comparing tensor powers under embeddings that preserve iteration",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xii/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xii-embeddings.tex",
+    "revision": "099c007ad9d40265b72a952f8501db1ae2e3481f",
+    "contributions": [
+      {
+        "name": "OpenAI Codex",
+        "role": "Mathematical discovery, proof development, writing and selected Lean formalizations"
+      },
+      {
+        "name": "Ben Krueger",
+        "orcid": "https://orcid.org/0009-0006-4942-2716",
+        "role": "Research direction, conceptual connections and curation"
+      }
+    ],
+    "status": "Research draft for review",
+    "scope": "Credits describe the research process. Check each linked Lean declaration against the manuscript. A link can cover a single step. An empty list means no step was catalogued.",
+    "results": [
+      {
+        "id": "xii-proposition-1",
+        "label": "Proposition 1",
+        "summary": "Spectral points from tensor restrictions",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xii-proposition-1/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xii-embeddings.tex#L61-L64",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "xii-theorem-2",
+        "label": "Theorem 2",
+        "summary": "Permutation systems classified by period data",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xii-theorem-2/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xii-embeddings.tex#L97-L106",
+        "lean": [
+          {
+            "id": "FeedbackSpectrum:periodTransfer",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/FeedbackSpectrum.lean#L17"
+          }
+        ],
+        "evidence_note": "periodTransfer"
+      },
+      {
+        "id": "xii-theorem-3",
+        "label": "Theorem 3",
+        "summary": "Separation of three binary rules at every power",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xii-theorem-3/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xii-embeddings.tex#L136-L139",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "xii-theorem-4",
+        "label": "Theorem 4",
+        "summary": "Complete comparison with field symmetry and loss",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xii-theorem-4/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xii-embeddings.tex#L206-L214",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "xii-theorem-5",
+        "label": "Theorem 5",
+        "summary": "When a fixed catalyst suffices",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xii-theorem-5/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xii-embeddings.tex#L231-L243",
+        "lean": [],
+        "evidence_note": "—"
+      }
+    ]
+  },
+  {
+    "id": "XIII",
+    "title": "Transcendental lattice growth with a fixed kernel in a changing tensor",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xiii/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xiii-changing.tex",
+    "revision": "099c007ad9d40265b72a952f8501db1ae2e3481f",
+    "contributions": [
+      {
+        "name": "OpenAI Codex",
+        "role": "Mathematical discovery, proof development, writing and selected Lean formalizations"
+      },
+      {
+        "name": "Ben Krueger",
+        "orcid": "https://orcid.org/0009-0006-4942-2716",
+        "role": "Research direction, conceptual connections and curation"
+      }
+    ],
+    "status": "Research draft for review",
+    "scope": "Credits describe the research process. Check each linked Lean declaration against the manuscript. A link can cover a single step. An empty list means no step was catalogued.",
+    "results": [
+      {
+        "id": "xiii-theorem-1",
+        "label": "Theorem 1",
+        "summary": "Delayed loss and arithmetic growth in the shared update",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xiii-theorem-1/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xiii-changing.tex#L45-L57",
+        "lean": [
+          {
+            "id": "ChangingTensor:atDelay",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/ChangingTensor.lean#L30"
+          },
+          {
+            "id": "ChangingTensor:firstZero",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/ChangingTensor.lean#L37"
+          }
+        ],
+        "evidence_note": "atDelay · firstZero"
+      },
+      {
+        "id": "xiii-theorem-2",
+        "label": "Theorem 2",
+        "summary": "An attracting set that retains histories",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xiii-theorem-2/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xiii-changing.tex#L150-L153",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "xiii-theorem-3",
+        "label": "Theorem 3",
+        "summary": "An attracting circle in the invariant family",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xiii-theorem-3/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xiii-changing.tex#L182-L190",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "xiii-theorem-4",
+        "label": "Theorem 4",
+        "summary": "A mixing projective system with no common factor",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xiii-theorem-4/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xiii-changing.tex#L246-L257",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "xiii-theorem-5",
+        "label": "Theorem 5",
+        "summary": "A doubling solenoid for small positive feedback",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xiii-theorem-5/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xiii-changing.tex#L335-L342",
+        "lean": [],
+        "evidence_note": "—"
+      }
+    ]
+  },
+  {
+    "id": "XIV",
+    "title": "A solenoid with two-way feedback from an integral homogeneous map",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xiv/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xiv-memory.tex",
+    "revision": "099c007ad9d40265b72a952f8501db1ae2e3481f",
+    "contributions": [
+      {
+        "name": "OpenAI Codex",
+        "role": "Mathematical discovery, proof development, writing and selected Lean formalizations"
+      },
+      {
+        "name": "Ben Krueger",
+        "orcid": "https://orcid.org/0009-0006-4942-2716",
+        "role": "Research direction, conceptual connections and curation"
+      }
+    ],
+    "status": "Research draft for review",
+    "scope": "Credits describe the research process. Check each linked Lean declaration against the manuscript. A link can cover a single step. An empty list means no step was catalogued.",
+    "results": [
+      {
+        "id": "xiv-theorem-1",
+        "label": "Theorem 1",
+        "summary": "Quantitative trapping and solenoid recovery",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xiv-theorem-1/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xiv-memory.tex#L30-L38",
+        "lean": [
+          {
+            "id": "ChangingTensor:stableCone",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/ChangingTensor.lean#L150"
+          }
+        ],
+        "evidence_note": "stableCone"
+      },
+      {
+        "id": "xiv-theorem-2",
+        "label": "Theorem 2",
+        "summary": "Derivative estimates along trapped trajectories",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xiv-theorem-2/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xiv-memory.tex#L149-L152",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "xiv-theorem-3",
+        "label": "Theorem 3",
+        "summary": "Nonconstant readout and detectable response",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xiv-theorem-3/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xiv-memory.tex#L221-L229",
+        "lean": [],
+        "evidence_note": "—"
+      }
+    ]
+  },
+  {
+    "id": "XV",
+    "title": "Memory and learning in fractal tensor dynamics",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xv/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xv-behavior.tex",
+    "revision": "099c007ad9d40265b72a952f8501db1ae2e3481f",
+    "contributions": [
+      {
+        "name": "OpenAI Codex",
+        "role": "Mathematical discovery, proof development, writing and selected Lean formalizations"
+      },
+      {
+        "name": "Ben Krueger",
+        "orcid": "https://orcid.org/0009-0006-4942-2716",
+        "role": "Research direction, conceptual connections and curation"
+      }
+    ],
+    "status": "Research draft for review",
+    "scope": "Credits describe the research process. Check each linked Lean declaration against the manuscript. A link can cover a single step. An empty list means no step was catalogued.",
+    "results": [
+      {
+        "id": "xv-theorem-1",
+        "label": "Theorem 1",
+        "summary": "When a tied parameter excites the unstable direction",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xv-theorem-1/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xv-behavior.tex#L43-L50",
+        "lean": [
+          {
+            "id": "MemoryLearning:transverse",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/MemoryLearning.lean#L15"
+          }
+        ],
+        "evidence_note": "transverse"
+      }
+    ]
+  },
+  {
+    "id": "XVI",
+    "title": "When removable couplings leave arithmetic memory",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xvi/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xvi-coupling.tex",
+    "revision": "099c007ad9d40265b72a952f8501db1ae2e3481f",
+    "contributions": [
+      {
+        "name": "OpenAI Codex",
+        "role": "Mathematical discovery, proof development, writing and selected Lean formalizations"
+      },
+      {
+        "name": "Ben Krueger",
+        "orcid": "https://orcid.org/0009-0006-4942-2716",
+        "role": "Research direction, conceptual connections and curation"
+      }
+    ],
+    "status": "Research draft for review",
+    "scope": "Credits describe the research process. Check each linked Lean declaration against the manuscript. A link can cover a single step. An empty list means no step was catalogued.",
+    "results": [
+      {
+        "id": "xvi-theorem-1",
+        "label": "Theorem 1",
+        "summary": "Exact memory count at finite precision",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xvi-theorem-1/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xvi-coupling.tex#L55-L62",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "xvi-theorem-2",
+        "label": "Theorem 2",
+        "summary": "When a compatible shear removes the coupling",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xvi-theorem-2/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xvi-coupling.tex#L84-L92",
+        "lean": [
+          {
+            "id": "Coupling:fixedObstruction",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/Coupling.lean#L18"
+          }
+        ],
+        "evidence_note": "fixedObstruction"
+      },
+      {
+        "id": "xvi-theorem-3",
+        "label": "Theorem 3",
+        "summary": "Extremal obstruction under switching",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xvi-theorem-3/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xvi-coupling.tex#L115-L121",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "xvi-theorem-4",
+        "label": "Theorem 4",
+        "summary": "Prescribing memory digits in a Cantor family",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xvi-theorem-4/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xvi-coupling.tex#L132-L135",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "xvi-theorem-5",
+        "label": "Theorem 5",
+        "summary": "A fixed quadratic reads its own clock",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xvi-theorem-5/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xvi-coupling.tex#L158-L170",
+        "lean": [
+          {
+            "id": "Coupling:clockOrbit",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/Coupling.lean#L63"
+          }
+        ],
+        "evidence_note": "clockOrbit"
+      },
+      {
+        "id": "xvi-theorem-6",
+        "label": "Theorem 6",
+        "summary": "Growth under a periodically repeated word",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xvi-theorem-6/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xvi-coupling.tex#L197-L200",
+        "lean": [
+          {
+            "id": "Coupling:mixedOrbit",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/Coupling.lean#L75"
+          }
+        ],
+        "evidence_note": "mixedOrbit"
+      },
+      {
+        "id": "xvi-theorem-7",
+        "label": "Theorem 7",
+        "summary": "Linear independence of the valuation series",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xvi-theorem-7/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xvi-coupling.tex#L216-L219",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "xvi-theorem-8",
+        "label": "Theorem 8",
+        "summary": "Conditional distribution of memory digits",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xvi-theorem-8/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xvi-coupling.tex#L243-L246",
+        "lean": [],
+        "evidence_note": "—"
+      }
+    ]
+  },
+  {
+    "id": "XVII",
+    "title": "The Geometry of Arithmetic Memory and the Emergence of Invariants",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xvii/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xvii-emergence.tex",
+    "revision": "099c007ad9d40265b72a952f8501db1ae2e3481f",
+    "contributions": [
+      {
+        "name": "OpenAI Codex",
+        "role": "Mathematical discovery, proof development, writing and selected Lean formalizations"
+      },
+      {
+        "name": "Ben Krueger",
+        "orcid": "https://orcid.org/0009-0006-4942-2716",
+        "role": "Research direction, conceptual connections and curation"
+      }
+    ],
+    "status": "Research draft for review",
+    "scope": "Credits describe the research process. Check each linked Lean declaration against the manuscript. A link can cover a single step. An empty list means no step was catalogued.",
+    "results": [
+      {
+        "id": "xvii-theorem-1",
+        "label": "Theorem 1",
+        "summary": "Algebraic degree and controller limits",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xvii-theorem-1/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xvii-emergence.tex#L56-L63",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "xvii-theorem-2",
+        "label": "Theorem 2",
+        "summary": "Unique minimizing monomials and rationality",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xvii-theorem-2/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xvii-emergence.tex#L126-L129",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "xvii-theorem-3",
+        "label": "Theorem 3",
+        "summary": "Rationality and preperiodicity for a dyadic map",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xvii-theorem-3/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xvii-emergence.tex#L164-L171",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "xvii-recurrence-lemma",
+        "label": "Recurrence lemma",
+        "summary": "Recurrence on a long interval",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xvii-recurrence-lemma/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xvii-emergence.tex#L207",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "xvii-theorem-4",
+        "label": "Theorem 4",
+        "summary": "Escape from bounded prime support",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xvii-theorem-4/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xvii-emergence.tex#L215-L218",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "xvii-theorem-5",
+        "label": "Theorem 5",
+        "summary": "Superlinear state cost for algebraic irrational growth",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xvii-theorem-5/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xvii-emergence.tex#L227-L230",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "xvii-theorem-6",
+        "label": "Theorem 6",
+        "summary": "Additional bits for an incomplete forecast",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xvii-theorem-6/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xvii-emergence.tex#L248-L255",
+        "lean": [
+          {
+            "id": "Emergence:forecastBudget",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/Emergence.lean#L46"
+          }
+        ],
+        "evidence_note": "forecastBudget"
+      }
+    ]
+  },
+  {
+    "id": "XVIII",
+    "title": "The cost of an arithmetic invariant",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xviii/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xviii-resources.tex",
+    "revision": "099c007ad9d40265b72a952f8501db1ae2e3481f",
+    "contributions": [
+      {
+        "name": "OpenAI Codex",
+        "role": "Mathematical discovery, proof development, writing and selected Lean formalizations"
+      },
+      {
+        "name": "Ben Krueger",
+        "orcid": "https://orcid.org/0009-0006-4942-2716",
+        "role": "Research direction, conceptual connections and curation"
+      }
+    ],
+    "status": "Research draft for review",
+    "scope": "Credits describe the research process. Check each linked Lean declaration against the manuscript. A link can cover a single step. An empty list means no step was catalogued.",
+    "results": [
+      {
+        "id": "xviii-theorem-1",
+        "label": "Theorem 1",
+        "summary": "Separate realization and prediction budgets",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xviii-theorem-1/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xviii-resources.tex#L38-L45",
+        "lean": [
+          {
+            "id": "MemoryResources:bothBudgets",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/MemoryResources.lean#L6"
+          }
+        ],
+        "evidence_note": "bothBudgets"
+      },
+      {
+        "id": "xviii-theorem-2",
+        "label": "Theorem 2",
+        "summary": "Sharp height for odd rational ratios",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xviii-theorem-2/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xviii-resources.tex#L76-L91",
+        "lean": [
+          {
+            "id": "MemoryResources:heightBarrier",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/MemoryResources.lean#L20"
+          }
+        ],
+        "evidence_note": "heightBarrier"
+      },
+      {
+        "id": "xviii-theorem-3",
+        "label": "Theorem 3",
+        "summary": "Additional answers after partial dyadic information",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xviii-theorem-3/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xviii-resources.tex#L107-L113",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "xviii-theorem-4",
+        "label": "Theorem 4",
+        "summary": "Least degree for a finite menu of algebraic targets",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xviii-theorem-4/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xviii-resources.tex#L140-L147",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "xviii-theorem-5",
+        "label": "Theorem 5",
+        "summary": "Bounds for simultaneous prime coverage",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xviii-theorem-5/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xviii-resources.tex#L171-L179",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "xviii-theorem-6",
+        "label": "Theorem 6",
+        "summary": "Tradeoff between batches and questions",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xviii-theorem-6/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xviii-resources.tex#L198-L207",
+        "lean": [
+          {
+            "id": "MemoryResources:batchBound",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/MemoryResources.lean#L47"
+          }
+        ],
+        "evidence_note": "batchBound"
+      },
+      {
+        "id": "xviii-theorem-7",
+        "label": "Theorem 7",
+        "summary": "Normalized height in the resource region",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xviii-theorem-7/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xviii-resources.tex#L230-L237",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "xviii-theorem-8",
+        "label": "Theorem 8",
+        "summary": "Persistence under rational changes of coordinates",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xviii-theorem-8/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xviii-resources.tex#L276-L279",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "xviii-theorem-9",
+        "label": "Theorem 9",
+        "summary": "Irrational content rates across a finite menu of frames",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xviii-theorem-9/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xviii-resources.tex#L294-L297",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "xviii-theorem-10",
+        "label": "Theorem 10",
+        "summary": "Residue covering height for fixed generators",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xviii-theorem-10/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xviii-resources.tex#L366-L373",
+        "lean": [],
+        "evidence_note": "—"
+      }
+    ]
+  },
+  {
+    "id": "XIX",
+    "title": "What does a change of basis cost?",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xix/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xix-frames.tex",
+    "revision": "099c007ad9d40265b72a952f8501db1ae2e3481f",
+    "contributions": [
+      {
+        "name": "OpenAI Codex",
+        "role": "Mathematical discovery, proof development, writing and selected Lean formalizations"
+      },
+      {
+        "name": "Ben Krueger",
+        "orcid": "https://orcid.org/0009-0006-4942-2716",
+        "role": "Research direction, conceptual connections and curation"
+      }
+    ],
+    "status": "Research draft for review",
+    "scope": "Credits describe the research process. Check each linked Lean declaration against the manuscript. A link can cover a single step. An empty list means no step was catalogued.",
+    "results": [
+      {
+        "id": "xix-theorem-1",
+        "label": "Theorem 1",
+        "summary": "Convergent denominators and balanced budgets",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xix-theorem-1/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xix-frames.tex#L44-L54",
+        "lean": [
+          {
+            "id": "FrameCost:pairIdentity",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/FrameCost.lean#L20"
+          }
+        ],
+        "evidence_note": "pairIdentity"
+      },
+      {
+        "id": "xix-theorem-2",
+        "label": "Theorem 2",
+        "summary": "Realization of closed limiting profiles",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xix-theorem-2/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xix-frames.tex#L79-L82",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "xix-theorem-3",
+        "label": "Theorem 3",
+        "summary": "Distance tests for budget inclusion",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xix-theorem-3/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xix-frames.tex#L117-L120",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "xix-representation-theorem",
+        "label": "Representation theorem",
+        "summary": "Rational changes of representation and bit budgets",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xix-representation-theorem/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xix-frames.tex#L149",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "xix-theorem-4",
+        "label": "Theorem 4",
+        "summary": "Escape of successive directions from a bounded region",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xix-theorem-4/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xix-frames.tex#L178-L185",
+        "lean": [],
+        "evidence_note": "—"
+      }
+    ]
+  },
+  {
+    "id": "XX",
+    "title": "The geometry of observation",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xx/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xx-observation.tex",
+    "revision": "099c007ad9d40265b72a952f8501db1ae2e3481f",
+    "contributions": [
+      {
+        "name": "OpenAI Codex",
+        "role": "Mathematical discovery, proof development, writing and selected Lean formalizations"
+      },
+      {
+        "name": "Ben Krueger",
+        "orcid": "https://orcid.org/0009-0006-4942-2716",
+        "role": "Research direction, conceptual connections and curation"
+      }
+    ],
+    "status": "Research draft for review",
+    "scope": "Credits describe the research process. Check each linked Lean declaration against the manuscript. A link can cover a single step. An empty list means no step was catalogued.",
+    "results": [
+      {
+        "id": "xx-theorem-1",
+        "label": "Theorem 1",
+        "summary": "Exact view count for unrestricted recovery",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xx-theorem-1/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xx-observation.tex#L56-L59",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "xx-theorem-2",
+        "label": "Theorem 2",
+        "summary": "Stability bound and its equality conditions",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xx-theorem-2/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xx-observation.tex#L76-L79",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "xx-theorem-3",
+        "label": "Theorem 3",
+        "summary": "Adaptation cannot reduce the unrestricted worst case",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xx-theorem-3/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xx-observation.tex#L94-L97",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "xx-theorem-4",
+        "label": "Theorem 4",
+        "summary": "Real and rational isotropic schedules",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xx-theorem-4/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xx-observation.tex#L105-L112",
+        "lean": [
+          {
+            "id": "RotationViews:periods",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/RotationViews.lean#L14"
+          }
+        ],
+        "evidence_note": "periods"
+      },
+      {
+        "id": "xx-theorem-5",
+        "label": "Theorem 5",
+        "summary": "Approximation at bounded rational height",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xx-theorem-5/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xx-observation.tex#L150-L156",
+        "lean": [
+          {
+            "id": "RotationViews:defect",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/RotationViews.lean#L44"
+          }
+        ],
+        "evidence_note": "defect"
+      },
+      {
+        "id": "xx-theorem-6",
+        "label": "Theorem 6",
+        "summary": "Conservation of the observation budget",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xx-theorem-6/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xx-observation.tex#L181-L192",
+        "lean": [
+          {
+            "id": "RotationViews:budget",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/RotationViews.lean#L37"
+          }
+        ],
+        "evidence_note": "budget"
+      },
+      {
+        "id": "xx-theorem-7",
+        "label": "Theorem 7",
+        "summary": "A strict obstruction at five views",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xx-theorem-7/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xx-observation.tex#L212-L218",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "xx-theorem-8",
+        "label": "Theorem 8",
+        "summary": "Coprime period constraints",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xx-theorem-8/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xx-observation.tex#L244-L247",
+        "lean": [
+          {
+            "id": "RotationViews:periodCost",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/RotationViews.lean#L55"
+          }
+        ],
+        "evidence_note": "periodCost"
+      }
+    ]
+  },
+  {
+    "id": "XXI",
+    "title": "Which invariants can we compute?",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxi/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxi-accessible.tex",
+    "revision": "099c007ad9d40265b72a952f8501db1ae2e3481f",
+    "contributions": [
+      {
+        "name": "OpenAI Codex",
+        "role": "Mathematical discovery, proof development, writing and selected Lean formalizations"
+      },
+      {
+        "name": "Ben Krueger",
+        "orcid": "https://orcid.org/0009-0006-4942-2716",
+        "role": "Research direction, conceptual connections and curation"
+      }
+    ],
+    "status": "Research draft for review",
+    "scope": "Credits describe the research process. Check each linked Lean declaration against the manuscript. A link can cover a single step. An empty list means no step was catalogued.",
+    "results": [
+      {
+        "id": "xxi-theorem-1",
+        "label": "Theorem 1",
+        "summary": "Polynomial time at fixed dimension",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxi-theorem-1/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxi-accessible.tex#L64-L67",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "xxi-theorem-2",
+        "label": "Theorem 2",
+        "summary": "Dyadic state prediction at binary time",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxi-theorem-2/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxi-accessible.tex#L73-L76",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "xxi-theorem-3",
+        "label": "Theorem 3",
+        "summary": "A coNP-complete dyadic decision problem",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxi-theorem-3/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxi-accessible.tex#L101-L104",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "xxi-theorem-4",
+        "label": "Theorem 4",
+        "summary": "PSPACE completeness at odd primes",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxi-theorem-4/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxi-accessible.tex#L126-L129",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "xxi-theorem-5",
+        "label": "Theorem 5",
+        "summary": "Hardness of deciding the cost of one more digit",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxi-theorem-5/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxi-accessible.tex#L153-L156",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "xxi-proposition-line-181",
+        "label": "Proposition (line 181)",
+        "summary": "Exact linear observation cost from translation invariance",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxi-proposition-line-181/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxi-accessible.tex#L180-L185",
+        "lean": [
+          {
+            "id": "Accessible:invariant",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/Accessible.lean#L8"
+          }
+        ],
+        "evidence_note": "invariant"
+      },
+      {
+        "id": "xxi-theorem-6",
+        "label": "Theorem 6",
+        "summary": "The limiting sensor preserves valuation differences",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxi-theorem-6/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxi-accessible.tex#L203-L210",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "xxi-theorem-7",
+        "label": "Theorem 7",
+        "summary": "Reversible computation with regular symmetric tensors",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxi-theorem-7/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxi-accessible.tex#L244-L253",
+        "lean": [
+          {
+            "id": "ReversibleGate:swapOnBits",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/ReversibleGate.lean#L90"
+          }
+        ],
+        "evidence_note": "swapOnBits"
+      },
+      {
+        "id": "xxi-theorem-8",
+        "label": "Theorem 8",
+        "summary": "Equal encoded dynamics with different rank sets",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxi-theorem-8/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxi-accessible.tex#L363-L373",
+        "lean": [],
+        "evidence_note": "—"
+      }
+    ]
+  },
+  {
+    "id": "XXII",
+    "title": "The geometry beyond an orbit",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxii/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxii-beyond.tex",
+    "revision": "099c007ad9d40265b72a952f8501db1ae2e3481f",
+    "contributions": [
+      {
+        "name": "OpenAI Codex",
+        "role": "Mathematical discovery, proof development, writing and selected Lean formalizations"
+      },
+      {
+        "name": "Ben Krueger",
+        "orcid": "https://orcid.org/0009-0006-4942-2716",
+        "role": "Research direction, conceptual connections and curation"
+      }
+    ],
+    "status": "Research draft for review",
+    "scope": "Credits describe the research process. Check each linked Lean declaration against the manuscript. A link can cover a single step. An empty list means no step was catalogued.",
+    "results": [
+      {
+        "id": "xxii-theorem-1",
+        "label": "Theorem 1",
+        "summary": "When internal transcripts agree",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxii-theorem-1/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxii-beyond.tex#L51-L58",
+        "lean": [
+          {
+            "id": "Transverse:inside",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/Transverse.lean#L8"
+          }
+        ],
+        "evidence_note": "inside"
+      },
+      {
+        "id": "xxii-theorem-2",
+        "label": "Theorem 2",
+        "summary": "The nonregular hypersurface in an extension fibre",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxii-theorem-2/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxii-beyond.tex#L76-L83",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "xxii-theorem-3",
+        "label": "Theorem 3",
+        "summary": "Minimum directions needed to leave the subspace",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxii-theorem-3/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxii-beyond.tex#L115-L123",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "xxii-theorem-4",
+        "label": "Theorem 4",
+        "summary": "A computational distinction at high order",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxii-theorem-4/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxii-beyond.tex#L145-L158",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "xxii-theorem-5",
+        "label": "Theorem 5",
+        "summary": "A fixed local translation-invariant rule",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxii-theorem-5/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxii-beyond.tex#L227-L230",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "xxii-theorem-6",
+        "label": "Theorem 6",
+        "summary": "A symmetric quadratic ring recording its law",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxii-theorem-6/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxii-beyond.tex#L271-L279",
+        "lean": [
+          {
+            "id": "InternalRecord:circuit",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/InternalRecord.lean#L10"
+          }
+        ],
+        "evidence_note": "circuit"
+      },
+      {
+        "id": "xxii-theorem-7",
+        "label": "Theorem 7",
+        "summary": "The first returning signal at exponential order",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxii-theorem-7/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxii-beyond.tex#L309-L316",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "xxii-theorem-8",
+        "label": "Theorem 8",
+        "summary": "The obstruction survives repeated additive kicks",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxii-theorem-8/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxii-beyond.tex#L366-L373",
+        "lean": [],
+        "evidence_note": "—"
+      }
+    ]
+  },
+  {
+    "id": "XXIII",
+    "title": "Can internal observers tell two worlds apart?",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxiii/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxiii-local.tex",
+    "revision": "099c007ad9d40265b72a952f8501db1ae2e3481f",
+    "contributions": [
+      {
+        "name": "OpenAI Codex",
+        "role": "Mathematical discovery, proof development, writing and selected Lean formalizations"
+      },
+      {
+        "name": "Ben Krueger",
+        "orcid": "https://orcid.org/0009-0006-4942-2716",
+        "role": "Research direction, conceptual connections and curation"
+      }
+    ],
+    "status": "Research draft for review",
+    "scope": "Credits describe the research process. Check each linked Lean declaration against the manuscript. A link can cover a single step. An empty list means no step was catalogued.",
+    "results": [
+      {
+        "id": "xxiii-theorem-1",
+        "label": "Theorem 1",
+        "summary": "Indistinguishable local transcripts and distinct integral orders",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiii-theorem-1/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxiii-local.tex#L83-L86",
+        "lean": [
+          {
+            "id": "LocalWorlds:parity",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/LocalWorlds.lean#L20"
+          }
+        ],
+        "evidence_note": "parity"
+      },
+      {
+        "id": "xxiii-theorem-2",
+        "label": "Theorem 2",
+        "summary": "Finite instruments and matched evolution",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiii-theorem-2/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxiii-local.tex#L102-L109",
+        "lean": [
+          {
+            "id": "LocalWorlds:transfer",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/LocalWorlds.lean#L71"
+          }
+        ],
+        "evidence_note": "transfer"
+      },
+      {
+        "id": "xxiii-theorem-3",
+        "label": "Theorem 3",
+        "summary": "A common calibrated component separates the pair",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiii-theorem-3/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxiii-local.tex#L130-L133",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "xxiii-theorem-4",
+        "label": "Theorem 4",
+        "summary": "Every proper calibrated view can agree",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiii-theorem-4/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxiii-local.tex#L149-L152",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "xxiii-theorem-5",
+        "label": "Theorem 5",
+        "summary": "A sharp modular height gap",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiii-theorem-5/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxiii-local.tex#L171-L177",
+        "lean": [
+          {
+            "id": "LocalWorlds:starHeight",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/LocalWorlds.lean#L104"
+          }
+        ],
+        "evidence_note": "starHeight"
+      },
+      {
+        "id": "xxiii-theorem-6",
+        "label": "Theorem 6",
+        "summary": "Exact rank versus denominator in the star example",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiii-theorem-6/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxiii-local.tex#L212-L220",
+        "lean": [
+          {
+            "id": "LocalWorlds:starSingleton",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/LocalWorlds.lean#L119"
+          }
+        ],
+        "evidence_note": "starSingleton"
+      },
+      {
+        "id": "xxiii-theorem-7",
+        "label": "Theorem 7",
+        "summary": "Graph bound for the critical exponent",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiii-theorem-7/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxiii-local.tex#L301-L308",
+        "lean": [
+          {
+            "id": "LocalWorlds:cut",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/LocalWorlds.lean#L123"
+          }
+        ],
+        "evidence_note": "cut"
+      },
+      {
+        "id": "xxiii-theorem-8",
+        "label": "Theorem 8",
+        "summary": "Supporting lines for the closed price region",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiii-theorem-8/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxiii-local.tex#L323-L331",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "xxiii-theorem-9",
+        "label": "Theorem 9",
+        "summary": "Optimal two-copy selection at the 70 threshold",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiii-theorem-9/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxiii-local.tex#L349-L362",
+        "lean": [
+          {
+            "id": "JointSelection:maskPrice",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/JointSelection.lean#L66"
+          },
+          {
+            "id": "JointSelection:strict",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/JointSelection.lean#L69"
+          }
+        ],
+        "evidence_note": "maskPrice · strict"
+      },
+      {
+        "id": "xxiii-theorem-10",
+        "label": "Theorem 10",
+        "summary": "Singles and pairs suffice at every depth",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiii-theorem-10/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxiii-local.tex#L478-L485",
+        "lean": [
+          {
+            "id": "DiagramCost:packing",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/DiagramCost.lean#L8"
+          }
+        ],
+        "evidence_note": "packing"
+      },
+      {
+        "id": "xxiii-theorem-11",
+        "label": "Theorem 11",
+        "summary": "Equal-correlation noise and the next pair threshold",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiii-theorem-11/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxiii-local.tex#L531-L539",
+        "lean": [
+          {
+            "id": "DiagramCost:nextPair",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/DiagramCost.lean#L160"
+          },
+          {
+            "id": "DiagramCost:noiseThreshold",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/DiagramCost.lean#L122"
+          }
+        ],
+        "evidence_note": "nextPair · noiseThreshold"
+      }
+    ]
+  },
+  {
+    "id": "XXIV",
+    "title": "The cost of making a diagram commute",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxiv/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxiv-commuting.tex",
+    "revision": "099c007ad9d40265b72a952f8501db1ae2e3481f",
+    "contributions": [
+      {
+        "name": "OpenAI Codex",
+        "role": "Mathematical discovery, proof development, writing and selected Lean formalizations"
+      },
+      {
+        "name": "Ben Krueger",
+        "orcid": "https://orcid.org/0009-0006-4942-2716",
+        "role": "Research direction, conceptual connections and curation"
+      }
+    ],
+    "status": "Research draft for review",
+    "scope": "Credits describe the research process. Check each linked Lean declaration against the manuscript. A link can cover a single step. An empty list means no step was catalogued.",
+    "results": [
+      {
+        "id": "xxiv-theorem-1",
+        "label": "Theorem 1",
+        "summary": "Stable common records and predictive colouring",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiv-theorem-1/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxiv-commuting.tex#L50-L57",
+        "lean": [
+          {
+            "id": "DiagramCost:iterate",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/DiagramCost.lean#L51"
+          }
+        ],
+        "evidence_note": "iterate"
+      },
+      {
+        "id": "xxiv-theorem-2",
+        "label": "Theorem 2",
+        "summary": "A bit predicts but the shared price is twice the least prime factor",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiv-theorem-2/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxiv-commuting.tex#L79-L85",
+        "lean": [
+          {
+            "id": "DiagramCost:primeClock",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/DiagramCost.lean#L135"
+          }
+        ],
+        "evidence_note": "primeClock"
+      },
+      {
+        "id": "xxiv-theorem-3",
+        "label": "Theorem 3",
+        "summary": "One erroneous update per cycle is optimal",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiv-theorem-3/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxiv-commuting.tex#L95-L98",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "xxiv-theorem-4",
+        "label": "Theorem 4",
+        "summary": "Independent clocks and subgroup avoidance",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiv-theorem-4/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxiv-commuting.tex#L120-L126",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "xxiv-theorem-5",
+        "label": "Theorem 5",
+        "summary": "A reduction to linear Shannon capacity",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiv-theorem-5/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxiv-commuting.tex#L146-L154",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "xxiv-theorem-6",
+        "label": "Theorem 6",
+        "summary": "Shared versus independent calibration scales",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiv-theorem-6/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxiv-commuting.tex#L182-L185",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "xxiv-theorem-7",
+        "label": "Theorem 7",
+        "summary": "Two reflections give unbounded composition cost",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiv-theorem-7/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxiv-commuting.tex#L194-L200",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "xxiv-theorem-8",
+        "label": "Theorem 8",
+        "summary": "Common scalar subspaces determine the linear price",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiv-theorem-8/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxiv-commuting.tex#L219-L226",
+        "lean": [
+          {
+            "id": "Consistency:quotientStable",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/Consistency.lean#L24"
+          },
+          {
+            "id": "Consistency:sameScalar",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/Consistency.lean#L37"
+          }
+        ],
+        "evidence_note": "quotientStable · sameScalar"
+      },
+      {
+        "id": "xxiv-theorem-9",
+        "label": "Theorem 9",
+        "summary": "Subadditivity for the full linear reader family",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiv-theorem-9/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxiv-commuting.tex#L248-L255",
+        "lean": [
+          {
+            "id": "Consistency:compose",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/Consistency.lean#L8"
+          },
+          {
+            "id": "Consistency:scalarProduct",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/Consistency.lean#L53"
+          }
+        ],
+        "evidence_note": "compose · scalarProduct"
+      },
+      {
+        "id": "xxiv-theorem-10",
+        "label": "Theorem 10",
+        "summary": "Average error from disjoint conflicting pairs",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiv-theorem-10/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxiv-commuting.tex#L270-L277",
+        "lean": [
+          {
+            "id": "Consistency:errorPair",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/Consistency.lean#L64"
+          }
+        ],
+        "evidence_note": "errorPair"
+      },
+      {
+        "id": "xxiv-theorem-11",
+        "label": "Theorem 11",
+        "summary": "Partial calibration and two triples of clocks",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiv-theorem-11/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxiv-commuting.tex#L291-L298",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "xxiv-theorem-12",
+        "label": "Theorem 12",
+        "summary": "Strong blocking sets certify the full one-step price",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiv-theorem-12/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxiv-commuting.tex#L318-L327",
+        "lean": [],
+        "evidence_note": "—"
+      }
+    ]
+  },
+  {
+    "id": "XXV",
+    "title": "Can consistency costs recover multiplication?",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxv/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxv-reconstruction.tex",
+    "revision": "099c007ad9d40265b72a952f8501db1ae2e3481f",
+    "contributions": [
+      {
+        "name": "OpenAI Codex",
+        "role": "Mathematical discovery, proof development, writing and selected Lean formalizations"
+      },
+      {
+        "name": "Ben Krueger",
+        "orcid": "https://orcid.org/0009-0006-4942-2716",
+        "role": "Research direction, conceptual connections and curation"
+      }
+    ],
+    "status": "Research draft for review",
+    "scope": "Credits describe the research process. Check each linked Lean declaration against the manuscript. A link can cover a single step. An empty list means no step was catalogued.",
+    "results": [
+      {
+        "id": "xxv-theorem-1",
+        "label": "Theorem 1",
+        "summary": "Nonisomorphic algebras with identical ordinary costs",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxv-theorem-1/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxv-reconstruction.tex#L45-L52",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "xxv-theorem-2",
+        "label": "Theorem 2",
+        "summary": "Size-two matrix experiments recover multiplication",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxv-theorem-2/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxv-reconstruction.tex#L68-L78",
+        "lean": [
+          {
+            "id": "Reconstruction:recover",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/Reconstruction.lean#L32"
+          },
+          {
+            "id": "Reconstruction:schur",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/Reconstruction.lean#L19"
+          }
+        ],
+        "evidence_note": "recover · schur"
+      },
+      {
+        "id": "xxv-theorem-3",
+        "label": "Theorem 3",
+        "summary": "Depth two or three for internal product tests",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxv-theorem-3/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxv-reconstruction.tex#L97-L105",
+        "lean": [
+          {
+            "id": "Reconstruction:scalarResidual",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/Reconstruction.lean#L70"
+          }
+        ],
+        "evidence_note": "scalarResidual"
+      },
+      {
+        "id": "xxv-theorem-4",
+        "label": "Theorem 4",
+        "summary": "Exponential query cost for a marked law",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxv-theorem-4/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxv-reconstruction.tex#L123-L130",
+        "lean": [],
+        "evidence_note": "—"
+      }
+    ]
+  },
+  {
+    "id": "XXVI",
+    "title": "Can a system discover its own consistency cost?",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxvi/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxvi-internal-cost.tex",
+    "revision": "099c007ad9d40265b72a952f8501db1ae2e3481f",
+    "contributions": [
+      {
+        "name": "OpenAI Codex",
+        "role": "Mathematical discovery, proof development, writing and selected Lean formalizations"
+      },
+      {
+        "name": "Ben Krueger",
+        "orcid": "https://orcid.org/0009-0006-4942-2716",
+        "role": "Research direction, conceptual connections and curation"
+      }
+    ],
+    "status": "Research draft for review",
+    "scope": "Credits describe the research process. Check each linked Lean declaration against the manuscript. A link can cover a single step. An empty list means no step was catalogued.",
+    "results": [
+      {
+        "id": "xxvi-theorem-1",
+        "label": "Theorem 1",
+        "summary": "The observable quotient realizes the smallest possible cost",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxvi-theorem-1/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxvi-internal-cost.tex#L39-L46",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "xxvi-theorem-2",
+        "label": "Theorem 2",
+        "summary": "Height 2n − 1 suffices under a dimension bound",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxvi-theorem-2/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxvi-internal-cost.tex#L62-L65",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "xxvi-theorem-3",
+        "label": "Theorem 3",
+        "summary": "Sharp depth and leaf count for the chain and cycle",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxvi-theorem-3/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxvi-internal-cost.tex#L79-L82",
+        "lean": [
+          {
+            "id": "InternalCost:bounds",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/InternalCost.lean#L17"
+          },
+          {
+            "id": "InternalCost:sharp",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/InternalCost.lean#L65"
+          }
+        ],
+        "evidence_note": "bounds · sharp"
+      },
+      {
+        "id": "xxvi-theorem-4",
+        "label": "Theorem 4",
+        "summary": "One record accommodates all costs from 1 to n − 1",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxvi-theorem-4/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxvi-internal-cost.tex#L108-L111",
+        "lean": [],
+        "evidence_note": "—"
+      },
+      {
+        "id": "xxvi-theorem-5",
+        "label": "Theorem 5",
+        "summary": "Exact query count for calibrated linear actions",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxvi-theorem-5/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxvi-internal-cost.tex#L128-L131",
+        "lean": [
+          {
+            "id": "InternalCost:blind",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/InternalCost.lean#L75"
+          },
+          {
+            "id": "InternalCost:pivot",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/InternalCost.lean#L78"
+          }
+        ],
+        "evidence_note": "blind · pivot"
+      },
+      {
+        "id": "xxvi-theorem-6",
+        "label": "Theorem 6",
+        "summary": "Two-sided probes require n³ readings even for isomorphism",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxvi-theorem-6/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxvi-internal-cost.tex#L149-L152",
+        "lean": [
+          {
+            "id": "InternalCost:twoSides",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/InternalCost.lean#L81"
+          }
+        ],
+        "evidence_note": "twoSides"
+      }
+    ]
+  },
+  {
+    "id": "XXVII",
+    "title": "What geometry must every observer simulate?",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxvii/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxvii-observation.tex",
+    "revision": "099c007ad9d40265b72a952f8501db1ae2e3481f",
+    "contributions": [
+      {
+        "name": "OpenAI Codex",
+        "role": "Mathematical discovery, proof development, writing and selected Lean formalizations"
+      },
+      {
+        "name": "Ben Krueger",
+        "orcid": "https://orcid.org/0009-0006-4942-2716",
+        "role": "Research direction, conceptual connections and curation"
+      }
+    ],
+    "status": "Research draft for review",
+    "scope": "Credits describe the research process. Check each linked Lean declaration against the manuscript. A link can cover a single step. An empty list means no step was catalogued.",
+    "results": [
+      {
+        "id": "xxvii-theorem-1",
+        "label": "Theorem 1",
+        "summary": "Every reachable exact record projects uniquely onto its answer profiles.",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxvii-theorem-1/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxvii-observation.tex#L53-L56",
+        "lean": [
+          {
+            "id": "ObservationCore:factors",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/d1753657d05511df34a82e6de2e4e3f789c4f688/lean/ATG/ObservationCore.lean#L25"
+          },
+          {
+            "id": "ObservationCore:transition",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/d1753657d05511df34a82e6de2e4e3f789c4f688/lean/ATG/ObservationCore.lean#L39"
+          }
+        ],
+        "evidence_note": "Factorization through transition"
+      },
+      {
+        "id": "xxvii-theorem-2",
+        "label": "Theorem 2",
+        "summary": "The parity table determines the congruence tree.",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxvii-theorem-2/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxvii-observation.tex#L73-L76",
+        "lean": [],
+        "evidence_note": "Written proof"
+      },
+      {
+        "id": "xxvii-theorem-3",
+        "label": "Theorem 3",
+        "summary": "Adaptive cost and exact batch condition given parity.",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxvii-theorem-3/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxvii-observation.tex#L93-L99",
+        "lean": [
+          {
+            "id": "ObservationCore:threshold",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/d1753657d05511df34a82e6de2e4e3f789c4f688/lean/ATG/ObservationCore.lean#L49"
+          },
+          {
+            "id": "ObservationCore:sameParityProbe",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/d1753657d05511df34a82e6de2e4e3f789c4f688/lean/ATG/ObservationCore.lean#L57"
+          }
+        ],
+        "evidence_note": "Threshold rule and collision rule only"
+      },
+      {
+        "id": "xxvii-theorem-4",
+        "label": "Theorem 4",
+        "summary": "Fixed cost is the height, saving one at prime two from height three.",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxvii-theorem-4/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxvii-observation.tex#L110-L113",
+        "lean": [],
+        "evidence_note": "Written proof"
+      }
+    ]
+  },
+  {
+    "id": "XXVIII",
+    "title": "Can an observer recover the geometry of its world?",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxviii/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxviii-geometry.tex",
+    "revision": "099c007ad9d40265b72a952f8501db1ae2e3481f",
+    "contributions": [
+      {
+        "name": "OpenAI Codex",
+        "role": "Mathematical discovery, proof development, writing and selected Lean formalizations"
+      },
+      {
+        "name": "Ben Krueger",
+        "orcid": "https://orcid.org/0009-0006-4942-2716",
+        "role": "Research direction, conceptual connections and curation"
+      }
+    ],
+    "status": "Research draft for review",
+    "scope": "Credits describe the research process. Check each linked Lean declaration against the manuscript. A link can cover a single step. An empty list means no step was catalogued.",
+    "results": [
+      {
+        "id": "xxviii-theorem-1",
+        "label": "Theorem 1",
+        "summary": "Exact adaptive and fixed costs between interval scales.",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxviii-theorem-1/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxviii-geometry.tex#L50-L58",
+        "lean": [
+          {
+            "id": "ObservationDistance:default_branch",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/151cd9bc29cf834a2ca48d305aff29379e12a891/lean/ATG/ObservationDistance.lean#L57"
+          }
+        ],
+        "evidence_note": "Default-branch arithmetic only"
+      },
+      {
+        "id": "xxviii-theorem-2",
+        "label": "Theorem 2",
+        "summary": "The worse directed exponent gives a metric.",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxviii-theorem-2/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxviii-geometry.tex#L66-L73",
+        "lean": [
+          {
+            "id": "ObservationDistance:compose",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/151cd9bc29cf834a2ca48d305aff29379e12a891/lean/ATG/ObservationDistance.lean#L20"
+          }
+        ],
+        "evidence_note": "Composition through triangle in bound form"
+      },
+      {
+        "id": "xxviii-theorem-3",
+        "label": "Theorem 3",
+        "summary": "Hamming drops classify all visible levels and remaining row symmetries.",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxviii-theorem-3/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxviii-geometry.tex#L95-L102",
+        "lean": [
+          {
+            "id": "ObservationDistance:contrast",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/151cd9bc29cf834a2ca48d305aff29379e12a891/lean/ATG/ObservationDistance.lean#L72"
+          },
+          {
+            "id": "ObservationDistance:no_decoder",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/151cd9bc29cf834a2ca48d305aff29379e12a891/lean/ATG/ObservationDistance.lean#L101"
+          }
+        ],
+        "evidence_note": "Contrast inequality and four-point obstruction"
+      },
+      {
+        "id": "xxviii-theorem-4",
+        "label": "Theorem 4",
+        "summary": "Exact certificate and online landmark counts.",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxviii-theorem-4/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxviii-geometry.tex#L121-L127",
+        "lean": [
+          {
+            "id": "ObservationDistance:landmark_identity",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/151cd9bc29cf834a2ca48d305aff29379e12a891/lean/ATG/ObservationDistance.lean#L63"
+          }
+        ],
+        "evidence_note": "Scalar identity only"
+      }
+    ]
+  },
+  {
+    "id": "XXIX",
+    "title": "Can an observer learn the dimension of its world?",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxix/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxix-dimension.tex",
+    "revision": "099c007ad9d40265b72a952f8501db1ae2e3481f",
+    "contributions": [
+      {
+        "name": "OpenAI Codex",
+        "role": "Mathematical discovery, proof development, writing and selected Lean formalizations"
+      },
+      {
+        "name": "Ben Krueger",
+        "orcid": "https://orcid.org/0009-0006-4942-2716",
+        "role": "Research direction, conceptual connections and curation"
+      }
+    ],
+    "status": "Research draft for review",
+    "scope": "Credits describe the research process. Check each linked Lean declaration against the manuscript. A link can cover a single step. An empty list means no step was catalogued.",
+    "results": [
+      {
+        "id": "xxix-theorem-1",
+        "label": "Theorem 1",
+        "summary": "Compatible arithmetic dimensions are the divisors of a common gcd.",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxix-theorem-1/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxix-dimension.tex#L41-L48",
+        "lean": [],
+        "evidence_note": "Written proof"
+      },
+      {
+        "id": "xxix-theorem-2",
+        "label": "Theorem 2",
+        "summary": "Sharp worst-case witness threshold under replacements and erasures.",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxix-theorem-2/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxix-dimension.tex#L59-L65",
+        "lean": [],
+        "evidence_note": "Written proof"
+      },
+      {
+        "id": "xxix-theorem-3",
+        "label": "Theorem 3",
+        "summary": "Exact memory for evidence with downward closed prerequisites.",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxix-theorem-3/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxix-dimension.tex#L78-L81",
+        "lean": [
+          {
+            "id": "InternalDimension:online",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/0597389ba099085184d1d41478a504089494522e/lean/ATG/InternalDimension.lean#L67"
+          },
+          {
+            "id": "InternalDimension:promised_suffix",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/0597389ba099085184d1d41478a504089494522e/lean/ATG/InternalDimension.lean#L139"
+          },
+          {
+            "id": "InternalDimension:minimum_memory",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/0597389ba099085184d1d41478a504089494522e/lean/ATG/InternalDimension.lean#L153"
+          }
+        ],
+        "evidence_note": "Update and readout, valid suffixes, injection"
+      },
+      {
+        "id": "xxix-theorem-4",
+        "label": "Theorem 4",
+        "summary": "Exact clean reversible cost at a finite horizon.",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxix-theorem-4/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxix-dimension.tex#L98-L101",
+        "lean": [
+          {
+            "id": "InternalDimension:reversible_cuts",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/0597389ba099085184d1d41478a504089494522e/lean/ATG/InternalDimension.lean#L202"
+          }
+        ],
+        "evidence_note": "Recovery of history cuts"
+      },
+      {
+        "id": "xxix-theorem-5",
+        "label": "Theorem 5",
+        "summary": "The reversible state minimum persists through all fault budgets below the horizon.",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxix-theorem-5/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxix-dimension.tex#L116-L126",
+        "lean": [
+          {
+            "id": "InternalDimension:reversible_faults",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/0597389ba099085184d1d41478a504089494522e/lean/ATG/InternalDimension.lean#L240"
+          }
+        ],
+        "evidence_note": "Cancellation under common padding. Construction of the padding is a written proof."
+      }
+    ]
+  },
+  {
+    "id": "XXX",
+    "title": "Dimension from within",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxx/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxx-exchange.tex",
+    "revision": "099c007ad9d40265b72a952f8501db1ae2e3481f",
+    "contributions": [
+      {
+        "name": "OpenAI Codex",
+        "role": "Mathematical discovery, proof development, writing and selected Lean formalizations"
+      },
+      {
+        "name": "Ben Krueger",
+        "orcid": "https://orcid.org/0009-0006-4942-2716",
+        "role": "Research direction, conceptual connections and curation"
+      }
+    ],
+    "status": "Research draft for review",
+    "scope": "Credits describe the research process. Check each linked Lean declaration against the manuscript. A link can cover a single step. An empty list means no step was catalogued.",
+    "results": [
+      {
+        "id": "xxx-theorem-1",
+        "label": "Theorem 1",
+        "summary": "Agreement at maximum entropy and conditional information loss.",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxx-theorem-1/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxx-exchange.tex#L64-L71",
+        "lean": [],
+        "evidence_note": "Written proof using the Parry law"
+      },
+      {
+        "id": "xxx-theorem-2",
+        "label": "Theorem 2",
+        "summary": "Exact realization requires and suffices that the period power of the growth rate be an integer dividing the period input budget.",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxx-theorem-2/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxx-exchange.tex#L88-L94",
+        "lean": [
+          {
+            "id": "DimensionExchange:clear_common",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/e52a255c88d94c7a172b6bf4cddf8415d0b6f439/lean/ATG/DimensionExchange.lean#L9"
+          },
+          {
+            "id": "DimensionExchange:period_divides",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/e52a255c88d94c7a172b6bf4cddf8415d0b6f439/lean/ATG/DimensionExchange.lean#L36"
+          },
+          {
+            "id": "DimensionExchange:phase_budget",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/e52a255c88d94c7a172b6bf4cddf8415d0b6f439/lean/ATG/DimensionExchange.lean#L50"
+          }
+        ],
+        "evidence_note": "Integer clearing, period reduction and phase identities"
+      },
+      {
+        "id": "xxx-theorem-3",
+        "label": "Theorem 3",
+        "summary": "Above capacity, finite devices approach saturation.",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxx-theorem-3/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxx-exchange.tex#L122-L125",
+        "lean": [
+          {
+            "id": "DimensionExchange:balanced_counts",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/e52a255c88d94c7a172b6bf4cddf8415d0b6f439/lean/ATG/DimensionExchange.lean#L65"
+          }
+        ],
+        "evidence_note": "Written proof. Collision identity for the example"
+      },
+      {
+        "id": "xxx-theorem-4",
+        "label": "Theorem 4",
+        "summary": "Classification of common dimensions at three prime scales.",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxx-theorem-4/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxx-exchange.tex#L150-L153",
+        "lean": [
+          {
+            "id": "DimensionExchange:rational_constraint",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/e52a255c88d94c7a172b6bf4cddf8415d0b6f439/lean/ATG/DimensionExchange.lean#L78"
+          }
+        ],
+        "evidence_note": "Arithmetic after rationality. Six Exponentials is external"
+      },
+      {
+        "id": "xxx-theorem-5",
+        "label": "Theorem 5",
+        "summary": "Three finite-depth readings agree but oscillate under a quadratic clock and sign gate.",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxx-theorem-5/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxx-exchange.tex#L176-L182",
+        "lean": [],
+        "evidence_note": "Written proof"
+      }
+    ]
+  },
+  {
+    "id": "XXXI",
+    "title": "Can exchange laws determine geometry and arithmetic?",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxxi/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxxi-reconstruction.tex",
+    "revision": "099c007ad9d40265b72a952f8501db1ae2e3481f",
+    "contributions": [
+      {
+        "name": "OpenAI Codex",
+        "role": "Mathematical discovery, proof development, writing and selected Lean formalizations"
+      },
+      {
+        "name": "Ben Krueger",
+        "orcid": "https://orcid.org/0009-0006-4942-2716",
+        "role": "Research direction, conceptual connections and curation"
+      }
+    ],
+    "status": "Research draft for review",
+    "scope": "Credits describe the research process. Check each linked Lean declaration against the manuscript. A link can cover a single step. An empty list means no step was catalogued.",
+    "results": [
+      {
+        "id": "xxxi-theorem-1",
+        "label": "Theorem 1",
+        "summary": "Return words through twice the vertex bound recover the graph and probability field.",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxxi-theorem-1/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxxi-reconstruction.tex#L39-L46",
+        "lean": [],
+        "evidence_note": "Written proof"
+      },
+      {
+        "id": "xxxi-theorem-2",
+        "label": "Theorem 2",
+        "summary": "Cylinder geometry, ordered interval quotient and uniform convergence.",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxxi-theorem-2/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxxi-reconstruction.tex#L68-L71",
+        "lean": [],
+        "evidence_note": "Written proof"
+      },
+      {
+        "id": "xxxi-theorem-3",
+        "label": "Theorem 3",
+        "summary": "Simple cycle probabilities characterize finite uniform-input realizability.",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxxi-theorem-3/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxxi-reconstruction.tex#L84-L92",
+        "lean": [
+          {
+            "id": "ExchangeReconstruction:potential_iff",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/9f7198ef33603d44106b0d0815d4ee83d35cb495/lean/ATG/ExchangeReconstruction.lean#L48"
+          },
+          {
+            "id": "ExchangeReconstruction:copy_equation",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/9f7198ef33603d44106b0d0815d4ee83d35cb495/lean/ATG/ExchangeReconstruction.lean#L80"
+          },
+          {
+            "id": "ExchangeReconstruction:monic_obstruction",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/9f7198ef33603d44106b0d0815d4ee83d35cb495/lean/ATG/ExchangeReconstruction.lean#L70"
+          }
+        ],
+        "evidence_note": "Integer potential equivalence, copy identity and monic obstruction"
+      },
+      {
+        "id": "xxxi-theorem-4",
+        "label": "Theorem 4",
+        "summary": "Least input alphabet for independent synchronous copies.",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxxi-theorem-4/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxxi-reconstruction.tex#L134-L143",
+        "lean": [
+          {
+            "id": "ExchangeReconstruction:block_test",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/9f7198ef33603d44106b0d0815d4ee83d35cb495/lean/ATG/ExchangeReconstruction.lean#L64"
+          },
+          {
+            "id": "ExchangeReconstruction:deficit_bound",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/9f7198ef33603d44106b0d0815d4ee83d35cb495/lean/ATG/ExchangeReconstruction.lean#L85"
+          }
+        ],
+        "evidence_note": "Prime test and deficit arithmetic"
+      },
+      {
+        "id": "xxxi-theorem-5",
+        "label": "Theorem 5",
+        "summary": "Two gaps between graph growth, fastest cylinder contraction and exact exchange cost.",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxxi-theorem-5/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxxi-reconstruction.tex#L158-L165",
+        "lean": [],
+        "evidence_note": "Written proof"
+      },
+      {
+        "id": "xxxi-theorem-6",
+        "label": "Theorem 6",
+        "summary": "Finite discrepancy for a forbidden rational loop.",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxxi-theorem-6/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxxi-reconstruction.tex#L178-L185",
+        "lean": [
+          {
+            "id": "ExchangeReconstruction:monic_obstruction",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/9f7198ef33603d44106b0d0815d4ee83d35cb495/lean/ATG/ExchangeReconstruction.lean#L70"
+          }
+        ],
+        "evidence_note": "Cleared monic obstruction only"
+      }
+    ]
+  },
+  {
+    "id": "XXXII",
+    "title": "Can an observer construct arithmetic from exchange laws?",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxxii/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxxii-arithmetic.tex",
+    "revision": "099c007ad9d40265b72a952f8501db1ae2e3481f",
+    "contributions": [
+      {
+        "name": "OpenAI Codex",
+        "role": "Mathematical discovery, proof development, writing and selected Lean formalizations"
+      },
+      {
+        "name": "Ben Krueger",
+        "orcid": "https://orcid.org/0009-0006-4942-2716",
+        "role": "Research direction, conceptual connections and curation"
+      }
+    ],
+    "status": "Research draft for review",
+    "scope": "Credits describe the research process. Check each linked Lean declaration against the manuscript. A link can cover a single step. An empty list means no step was catalogued.",
+    "results": [
+      {
+        "id": "xxxii-theorem-1",
+        "label": "Theorem 1",
+        "summary": "Signed ratios of finite tests construct exactly the visible ordered field under independent resets and exact comparison.",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxxii-theorem-1/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxxii-arithmetic.tex#L45-L48",
+        "lean": [
+          {
+            "id": "ConstructedArithmetic:read_add",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/1540ca91465a0f5945e948b8d0c2b247cda91557/lean/ATG/ConstructedArithmetic.lean#L56"
+          },
+          {
+            "id": "ConstructedArithmetic:read_mul",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/1540ca91465a0f5945e948b8d0c2b247cda91557/lean/ATG/ConstructedArithmetic.lean#L63"
+          },
+          {
+            "id": "ConstructedArithmetic:difference",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/1540ca91465a0f5945e948b8d0c2b247cda91557/lean/ATG/ConstructedArithmetic.lean#L76"
+          }
+        ],
+        "evidence_note": "Addition, multiplication, comparison identity"
+      },
+      {
+        "id": "xxxii-theorem-2",
+        "label": "Theorem 2",
+        "summary": "A rank bound gives a finite prediction table and a separating suffix.",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxxii-theorem-2/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxxii-arithmetic.tex#L72-L75",
+        "lean": [],
+        "evidence_note": "Written proof"
+      },
+      {
+        "id": "xxxii-theorem-3",
+        "label": "Theorem 3",
+        "summary": "At rank r, every sequence adjoining one real per depth through 2r − 1 occurs with positive one-dependent binary data.",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxxii-theorem-3/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxxii-arithmetic.tex#L91-L99",
+        "lean": [
+          {
+            "id": "ConstructedArithmetic:recover_slot",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/1540ca91465a0f5945e948b8d0c2b247cda91557/lean/ATG/ConstructedArithmetic.lean#L82"
+          }
+        ],
+        "evidence_note": "Affine extraction only"
+      },
+      {
+        "id": "xxxii-theorem-4",
+        "label": "Theorem 4",
+        "summary": "For a last-diagonal change, parity attains total variation at the first distinguishing depth.",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxxii-theorem-4/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxxii-arithmetic.tex#L137-L144",
+        "lean": [
+          {
+            "id": "ConstructedArithmetic:parity_change",
+            "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/1540ca91465a0f5945e948b8d0c2b247cda91557/lean/ATG/ConstructedArithmetic.lean#L87"
+          }
+        ],
+        "evidence_note": "Scalar change only"
+      },
+      {
+        "id": "xxxii-theorem-5",
+        "label": "Theorem 5",
+        "summary": "Minimal positive presentations of the constructed law can hide up to (r − 1)² generators with a fixed uniform initial row, or r(r − 1) with a variable row.",
+        "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxxii-theorem-5/",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxxii-arithmetic.tex#L165-L172",
+        "lean": [],
+        "evidence_note": "Written proof"
+      }
+    ]
+  }
+]

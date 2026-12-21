@@ -81,6 +81,19 @@ for key,body in wiki.items():
 papers=[]
 results=[]
 bib=[]
+credits=json.loads(read(HERE/'credits.json'))
+mission=credits['mission']
+curator=dict(name='Ben Krueger',orcid=credits['orcid'],role='Research direction, conceptual connections and curation')
+codex=dict(name='OpenAI Codex',role='Mathematical discovery, proof development, writing and selected Lean formalizations')
+scope='Credits describe the research process. Check each linked Lean declaration against the manuscript. A link can cover a single step. An empty list means no step was catalogued.'
+def contributions(roman):
+    roles=[codex,curator]
+    if roman in credits['extra']:
+        roles.append(dict(name='Claude',role=credits['extra'][roman].removeprefix('Claude ').rstrip('.')))
+    return roles
+def credit_text(p):
+    return ' '.join(role['name']+' — '+role['role']+'.' for role in p['contributions'])
+
 meta=read(HERE/'metadata.txt').splitlines()
 rows=[x for x in read(ROOT/'notes/ternary-growth/README.md').splitlines() if re.match(r'^\| [IVX]+ ·',x)]
 assert len(rows)==len(meta)==len(topics)==32
@@ -107,13 +120,14 @@ for row,extra in zip(rows,meta):
         inputs.append((img,f.parent/img))
     archive(inputs,folder+'source.zip')
     paper=dict(id=roman,title=title,question=question.strip(),abstract=abstract,keywords=keywords.split(', '),topic=topic,
-               credit=AUTHOR,source_revision_date=date,status='Research draft for review',license=LICENSE,
+               credit=AUTHOR,contributions=contributions(roman),source_revision_date=date,status='Research draft for review',license=LICENSE,
                url=url(folder),pdf=url(folder+'paper.pdf'),tex=filelink(path),source_zip=url(folder+'source.zip'),
                pdf_sha256=sha(pdf),guide=wikiurl(guide.stem),catalogue=wikiurl(key)+'#paper-'+pid,
                checks=[filelink((ROOT/'notes/ternary-growth'/a).resolve().relative_to(ROOT).as_posix()) for a in re.findall(r'\[Checks\]\(([^)]+)',refs)],
                results=[])
+    assert all(role['name'] in tex for role in paper['contributions']), roman
     papers.append(paper)
-    citation=('@misc{ATG'+roman+',\n  author = {{'+AUTHOR+'}},\n  title = {{'+title+'}},\n  year = {'+date[:4]+'},\n  note = {Arithmetic Tensor Geometry, Paper '+roman+', review draft},\n  url = {'+paper['url']+'}\n}\n')
+    citation=('@misc{ATG'+roman+',\n  author = {{'+AUTHOR+'}},\n  title = {{'+title+'}},\n  year = {'+date[:4]+'},\n  note = {Arithmetic Tensor Geometry, Paper '+roman+', review draft. '+credit_text(paper)+'},\n  url = {'+paper['url']+'}\n}\n')
     write(folder+'citation.bib',citation)
     bib.append(citation)
     for l in section.splitlines():
@@ -147,12 +161,18 @@ for row,extra in zip(rows,meta):
                     excerpt_tex='\n'.join(lines[i:end+1]),excerpt_type='statement environment' if env else 'opening passage',
                     source=filelink(path,i)+(f'-L{end+1}' if end>i else ''),catalogue_source=original,
                     url=url('results/'+rid+'/'),paper_url=paper['url'],lean=supports,evidence_note=plain(evidence),
-                    status='Proposal' if label.startswith('Proposed') else 'Manuscript statement',keywords=paper['keywords']))
+                    contributions=paper['contributions'],status='Proposal' if label.startswith('Proposed') else 'Manuscript statement',keywords=paper['keywords']))
 assert len(results)==len({r['id'] for r in results})==219
 assert len(lean)==729
 for p in papers: assert p['results']
 for f,v in [('papers',papers),('theorems',results),('lean',lean)]:
     data(f,v)
+data('credits',[
+    dict(id=p['id'],title=p['title'],url=p['url'],source=p['tex'],revision=rev,
+         contributions=p['contributions'],status=p['status'],scope=scope,
+         results=[{k:r[k] for k in ('id','label','summary','url','source','lean','evidence_note')}
+                  for r in results if r['paper']==p['id']])
+    for p in papers])
 data('proof-dependencies',[dict(result=r['id'],support=x['id'],source=x['source'],relation='catalogued supporting step') for r in results for x in r['lean']])
 write('data/references.bib','\n'.join(bib))
 
@@ -179,7 +199,7 @@ def row(name,title,dest,detail='',search='',facets=None):
     attrs=' '.join(f'data-{k}="{esc(v)}"' for k,v in (facets or {}).items())
     return f'<a class="row" href="{esc(dest)}" data-search="{esc(search)}" {attrs}><span class="tag">{esc(name)}</span><span><strong>{esc(title)}</strong><small>{esc(detail)}</small></span><span class="out" aria-hidden="true">↗</span></a>'
 def prows(ps):
-    return ''.join(row('Paper '+p['id'],p['title'],p['url'],p['question'],' '.join(p['keywords'])+' '+p['abstract'],dict(topic=p['topic'])) for p in ps)
+    return ''.join(row('Paper '+p['id'],p['title'],p['url'],p['question'],' '.join(p['keywords'])+' '+p['abstract']+' '+credit_text(p),dict(topic=p['topic'])) for p in ps)
 def rrows(rs):
     return ''.join(row(r['paper']+' · '+r['label'],r['summary'],r['url'],r['topic']+('  /  Lean steps' if r['lean'] else '  /  '+r['status']),
                        ' '.join(r['keywords'])+' '+r['excerpt_tex']+' '+byid[r['paper']]['title']+' '+' '.join(a['id'] or '' for a in r['lean']),
@@ -256,10 +276,13 @@ for p in papers:
     body=heading('Paper '+p['id']+'   /   '+p['topic'],p['title'],p['question'])
     body+=actions(('Read PDF',p['pdf']),('Source ZIP',p['source_zip']),('TeX',p['tex']),('Cite · BibTeX',p['url']+'citation.bib'),('Reading guide',p['guide']))
     body+='<p class="meta">Research draft · '+AUTHOR+' · Source revision '+p['source_revision_date']+' · '+link(url('review/'),'Credits & review status')+'</p>'
+    body+=section('Contributions', ''.join('<p><strong>'+
+        (link(role['orcid'],role['name']) if 'orcid' in role else esc(role['name']))+
+        '</strong> · '+esc(role['role'])+'.</p>' for role in p['contributions']))
     body+=section('Abstract',para(p['abstract'])+'<p class="keywords">'+esc('  ·  '.join(p['keywords']))+'</p>')
     body+=section('Statements',rrows([r for r in results if r['paper']==p['id']]))
     body+=section('Evidence and source notes',para('Linked Lean declarations can prove individual steps. Read the hypotheses in the manuscript and check the scope of the formal evidence.')+actions(('Evidence map',p['catalogue']),('Reading guide',p['guide']),*[('Checks',s) for s in p['checks']]))
-    page('papers/'+pid+'/',p['title'],body,p['abstract'],cite(p),dict(type='ScholarlyArticle',name=p['title'],headline=p['title'],url=p['url'],abstract=p['abstract'],keywords=p['keywords'],author={'@type':'Organization','name':AUTHOR},dateModified=p['source_revision_date'],creativeWorkStatus='Draft',license=LICENSE,encoding={'@type':'MediaObject','contentUrl':p['pdf'],'encodingFormat':'application/pdf'}))
+    page('papers/'+pid+'/',p['title'],body,p['abstract'],cite(p),dict(type='ScholarlyArticle',name=p['title'],headline=p['title'],url=p['url'],abstract=p['abstract'],keywords=p['keywords'],creditText=credit_text(p),isPartOf={'@type':'CreativeWorkSeries','name':AUTHOR},editor={'@type':'Person','name':curator['name'],'url':curator['orcid']},dateModified=p['source_revision_date'],creativeWorkStatus='Draft',license=LICENSE,encoding={'@type':'MediaObject','contentUrl':p['pdf'],'encodingFormat':'application/pdf'}))
 for r in results:
     p=byid[r['paper']]
     body=eyebrow('Paper '+p['id']+'   /   '+r['label'])+'<h1>'+esc(r['summary'])+'</h1>'+link(p['url'],p['title'],'parent')
@@ -336,10 +359,10 @@ data('wiki',wikilist)
 page('wiki/','Wiki',heading('Library / 04','Research wiki',f'{len(wiki)} public reading copies. Older articles reflect the stage of the work when they were written.')+
      actions(('Research by topic',wikiurl('Research-by-topic')),('Open problems',wikiurl('Open-problems-in-the-Volume-III-research')),('Volume III',wikiurl('Volume-III-research')))+
      fields('Filter wiki titles')+''.join(wikirow(k) for k in wiki))
-datasets={'papers':'Paper metadata, abstracts, keywords, checksums and result IDs','theorems':'All statement records with TeX excerpts, scope notes and stable URLs','lean':'Lean declaration locations, signature excerpts and reverse links','proof-dependencies':'Manually mapped supporting steps, not a complete proof graph','definitions':'Entries extracted from the Volume III glossary','open-problems':'Historical Volume III problem list, with status as recorded at the time','wiki':'Public wiki page titles, URLs and descriptions','reviews':'Sources for corrections, review requests and verification scope'}
+datasets={'credits':'Contributions by paper, with statement sources and linked Lean steps','papers':'Paper metadata, abstracts, keywords, checksums and result IDs','theorems':'All statement records with TeX excerpts, scope notes and stable URLs','lean':'Lean declaration locations, signature excerpts and reverse links','proof-dependencies':'Manually mapped supporting steps, not a complete proof graph','definitions':'Entries extracted from the Volume III glossary','open-problems':'Historical Volume III problem list, with status as recorded at the time','wiki':'Public wiki page titles, URLs and descriptions','reviews':'Sources for corrections, review requests and verification scope'}
 reviews=[dict(name=wikiitem(k),url=wikiurl(k),original=GH+'/wiki/'+k) for k in ['Review-queue','Evidence-and-review','Editions-and-corrections','Verification-register','Verification-status-and-outside-reading']]
 data('reviews',reviews)
-data('manifest',dict(version=1,project=AUTHOR,site=BASE,repository=GH,content_commit=rev,wiki_commit=wrev,license=LICENSE,
+data('manifest',dict(version=1,mission=mission,project=AUTHOR,site=BASE,repository=GH,content_commit=rev,wiki_commit=wrev,license=LICENSE,
     datasets={k:dict(description=v,url=url('data/'+k+'.json'),count=len(json.loads(read(OUT/'data'/(k+'.json')))),sha256=sha(OUT/'data'/(k+'.json'))) for k,v in datasets.items()}))
 page('data/','Open research data',heading('Library / 05','Open data','Download the research catalogue as UTF-8 JSON or cite the papers in BibTeX.')+actions(('JSON manifest',url('data/manifest.json')),('BibTeX',url('data/references.bib')),('Citation file',GH+'/blob/main/CITATION.cff'))+
      ''.join(row('JSON',k+'.json',url('data/'+k+'.json'),v) for k,v in datasets.items())+
@@ -350,7 +373,8 @@ issue=GH+'/issues/new?template=reader-report.md'
 page('review/','Review and corrections',heading('Library / 06','Review and corrections','The 32 papers are research drafts for independent review. Evidence varies by result.')+actions(('Report a correction',issue),('Public issues',GH+'/issues'),('Revision history',GH+'/commits/main/'))+
      section('How to submit a check',para('Include a paper number, result URL, revision, the exact disputed step and a calculation or reference. Distinguish a counterexample from a missing assumption. Use the public issue tracker for reports and the revision history for subsequent fixes.'))+
      ''.join(row('Record',v['name'],v['url']) for v in reviews)+
-     section('Credits and reuse',para('What Survives Transformation? is an independent project directed by nemonesciat. The course and research use AI assistance, including ChatGPT, Codex and Claude. See the source manuscripts for individual disclosures. The project title is used for catalogue attribution. No institutional endorsement is implied.')+
+     section('Credits and reuse',para('What Survives Transformation? is an independent project directed by nemonesciat. Ben Krueger directed and curated the research. OpenAI Codex developed mathematical arguments, drafted the papers and wrote selected Lean formalizations. Claude contributed constructions and reviews on specific drafts. The course volumes carry separate credits. The project title is used for catalogue attribution. No institutional endorsement is implied.')+
+             actions(('Credits by paper',wikiurl('Research-credits')),('Credits · JSON',url('data/credits.json')))+
              link(GH+'#research-and-review','Project credits and licenses')+
              para('Catalogue summaries are editorial descriptions. A finite check covers the stated instances. A Lean proof establishes its formal statement under the recorded hypotheses. Neither alone establishes the rest of a paper.')))
 def diagram():
@@ -372,6 +396,7 @@ def diagram():
                 elements.append(f'<circle cx="{x}" cy="{y}" r="5.4" fill="#c64c2a" stroke="#faf8f1" stroke-width="1.4"/>')
     return '<svg viewBox="0 0 420 370" aria-label="Integer lattice slice where the three coordinates sum to six" role="img">'+''.join(elements)+'</svg>'
 home='<div class="hero"><div>'+eyebrow('An independent mathematics library')+'<h1>What survives<br>transformation?</h1><p class="lead">Explore the cost of transforming tensors, the arithmetic of iteration and the limits of observation.</p>'+actions(('Browse results',url('results/')),('Read the papers',url('papers/')))+'</div><figure>'+diagram()+'<figcaption>01 &nbsp; / &nbsp; Lattice section &nbsp; i + j + k = 6</figcaption></figure></div>'
+home+=section('Our mission',para(mission)+actions(('Research credits',wikiurl('Research-credits')),('Credits · JSON',url('data/credits.json'))))
 home+='<div class="totals">'+''.join(f'<a href="{url(k+"/")}"><b>{n}</b>{s}</a>' for n,s,k in [(32,'Papers','papers'),(219,'Result entries','results'),(729,'Lean declarations','lean'),(len(wiki),'Wiki articles','wiki')])+'</div>'
 home+='<form class="quick" action="'+BASE+'results/"><input type="search" name="q" aria-label="Search results" placeholder="Find a theorem, keyword or Lean declaration"><button>Search results</button></form>'
 home+=section('Start with a question',prows([papers[0],papers[19],papers[-1]]))
@@ -391,4 +416,4 @@ for path,s in files.items():
 print('Formulas retained as TeX:',len(fallback),fallback[:2])
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/1.0">\n'+''.join('<url><loc>'+esc(url(k))+'</loc></url>\n' for k in sorted(files))+'</urlset>\n')
 write('robots.txt','User-agent: *\nAllow: /\nSitemap: '+BASE+'sitemap.xml\n')
-write('llms.txt','# Arithmetic Tensor Geometry\n\n> Independent research drafts. Verify statements against the pinned source. Lean links can cover only part of an argument.\n\n## Research data\n\n'+''.join(f'- [{k}]({BASE}data/{k}.json) — {v}\n' for k,v in datasets.items())+'\n## Papers\n\n'+''.join('- ['+p['title']+']('+p['url']+')\n' for p in papers))
+write('llms.txt','# Arithmetic Tensor Geometry\n\n> '+mission+'\n\n'+scope+'\n\n> Independent research drafts. Verify statements against the pinned source. Lean links can cover only part of an argument.\n\n## Research data\n\n'+''.join(f'- [{k}]({BASE}data/{k}.json) — {v}\n' for k,v in datasets.items())+'\n## Papers\n\n'+''.join('- ['+p['title']+']('+p['url']+')\n' for p in papers))

@@ -7,7 +7,7 @@
   "summary": "Liouville baseline and rational perturbations",
   "excerpt_tex": "\\begin{theorem}\\label{main}\nFor every $u$, $L(u,0)=1+\\sum_{j\\ge0} e_j2^{-j-1}$ is Liouville. If $t\\ne0$ and $m=v_2(t)$, then with $N=N_m$,\n\\[\n a_n(u,t)=2^n-1+\n \\begin{cases}M_n&n\\le N,\\\\2^{n-N}M_N&n\\ge N,\\end{cases}\n \\qquad L(u,t)=1+2^{-N}M_N .\n\\]\nThe baseline has $a_n(u,0)=2^n-1+M_n$. The first discrepancy is one unit at depth $d_m$, and the least cap $h$ allowing any distinction through $\\min(h,a_n)$ is $a_{d_m}(u,0)$.\n\\end{theorem}",
   "excerpt_type": "statement environment",
-  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/notes/visibility/paper-x-instability.tex#L47-L56",
+  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-x-instability.tex#L47-L56",
   "catalogue_source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-x-instability.tex#L48-L56",
   "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/x-theorem-1/",
   "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/x/",
@@ -18,6 +18,17 @@
     }
   ],
   "evidence_note": "single",
+  "contributions": [
+    {
+      "name": "OpenAI Codex",
+      "role": "Mathematical discovery, proof development, writing and selected Lean formalizations"
+    },
+    {
+      "name": "Ben Krueger",
+      "orcid": "https://orcid.org/0009-0006-4942-2716",
+      "role": "Research direction, conceptual connections and curation"
+    }
+  ],
   "status": "Manuscript statement",
   "keywords": [
     "Arithmetic dynamics",

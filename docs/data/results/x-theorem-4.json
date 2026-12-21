@@ -7,12 +7,23 @@
   "summary": "Three-variable realization over an extension",
   "excerpt_tex": "\\begin{theorem}\nFix $b\\ge4$. In the original three variables take $A_{1j}=2^bY$, $A_{2j}=2Z$ and\n\\[\n A_{0j}=(1+u h_{j\\bmod3}+t\\eta^j)X,\\qquad u,t\\in2\\mathcal O ,\n\\]\nwhere $h_0,h_1,h_2\\in\\mathcal O$ are arbitrary fixed coefficients. The formulas of Theorem~\\ref{main} hold, with the same baseline. The three columns remain independent and their individual contents are constant.\n\\end{theorem}",
   "excerpt_type": "statement environment",
-  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/notes/visibility/paper-x-instability.tex#L161-L168",
+  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-x-instability.tex#L161-L168",
   "catalogue_source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-x-instability.tex#L162-L168",
   "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/x-theorem-4/",
   "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/x/",
   "lean": [],
   "evidence_note": "—",
+  "contributions": [
+    {
+      "name": "OpenAI Codex",
+      "role": "Mathematical discovery, proof development, writing and selected Lean formalizations"
+    },
+    {
+      "name": "Ben Krueger",
+      "orcid": "https://orcid.org/0009-0006-4942-2716",
+      "role": "Research direction, conceptual connections and curation"
+    }
+  ],
   "status": "Manuscript statement",
   "keywords": [
     "Arithmetic dynamics",

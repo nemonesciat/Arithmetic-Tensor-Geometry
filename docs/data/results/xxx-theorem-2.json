@@ -7,7 +7,7 @@
   "summary": "Exact realization requires and suffices that the period power of the growth rate be an integer dividing the period input budget.",
   "excerpt_tex": "\\begin{theorem}[Exact exchange criterion]\nA stationary finite instrument with $B$ uniform inputs per tick saturates the given graph if and only if\n\\[\n                    L=\\lambda^g\\in\\mathbb N,\\qquad L\\mid B^g .\n\\]\n\\end{theorem}",
   "excerpt_type": "statement environment",
-  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/notes/visibility/paper-xxx-exchange.tex#L88-L94",
+  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxx-exchange.tex#L88-L94",
   "catalogue_source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/e52a255c88d94c7a172b6bf4cddf8415d0b6f439/notes/visibility/paper-xxx-exchange.tex#L89",
   "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxx-theorem-2/",
   "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxx/",
@@ -26,6 +26,17 @@
     }
   ],
   "evidence_note": "Integer clearing, period reduction and phase identities",
+  "contributions": [
+    {
+      "name": "OpenAI Codex",
+      "role": "Mathematical discovery, proof development, writing and selected Lean formalizations"
+    },
+    {
+      "name": "Ben Krueger",
+      "orcid": "https://orcid.org/0009-0006-4942-2716",
+      "role": "Research direction, conceptual connections and curation"
+    }
+  ],
   "status": "Manuscript statement",
   "keywords": [
     "Dimension",
