@@ -1,0 +1,276 @@
+{
+  "survival": [
+    {
+      "labels": 2,
+      "max_registers": 4
+    },
+    {
+      "labels": 4,
+      "max_registers": 2
+    },
+    {
+      "labels": 16,
+      "max_registers": 2
+    },
+    {
+      "labels": 256,
+      "max_registers": 2
+    }
+  ],
+  "counts": [
+    {
+      "m": 8,
+      "writable": false,
+      "registers": 4,
+      "labels": 70,
+      "bits_per_cost": 0.3830801885590604,
+      "corrected": 0.08961215868968675
+    },
+    {
+      "m": 8,
+      "writable": true,
+      "registers": 4,
+      "labels": 495,
+      "bits_per_cost": 0.5594552946854358,
+      "corrected": -0.10853707726507467
+    },
+    {
+      "m": 16,
+      "writable": false,
+      "registers": 8,
+      "labels": 12870,
+      "bits_per_cost": 0.426616388534627,
+      "corrected": 0.1051673630309089
+    },
+    {
+      "m": 16,
+      "writable": true,
+      "registers": 7,
+      "labels": 817190,
+      "bits_per_cost": 0.6137597507586124,
+      "corrected": -0.05228354556322512
+    },
+    {
+      "m": 32,
+      "writable": false,
+      "registers": 16,
+      "labels": 601080390,
+      "bits_per_cost": 0.4556716048842978,
+      "corrected": 0.11297100771527502
+    },
+    {
+      "m": 32,
+      "writable": true,
+      "registers": 14,
+      "labels": 2818953098830,
+      "bits_per_cost": 0.6462233845857631,
+      "corrected": -0.05072857173306611
+    },
+    {
+      "m": 64,
+      "writable": false,
+      "registers": 32,
+      "labels": 1832624140942590534,
+      "bits_per_cost": 0.47397356747658936,
+      "corrected": 0.11687614653442369
+    },
+    {
+      "m": 64,
+      "writable": true,
+      "registers": 29,
+      "labels": 47625957767127997863647964,
+      "bits_per_cost": 0.666405863109025,
+      "corrected": -0.04367829997182282
+    },
+    {
+      "m": 128,
+      "writable": false,
+      "registers": 64,
+      "labels": 23951146041928082866135587776380551750,
+      "bits_per_cost": 0.4850446648444288,
+      "corrected": 0.11882913250199278
+    },
+    {
+      "m": 128,
+      "writable": true,
+      "registers": 57,
+      "labels": 19057095188680851875430583385743187874013652360667000,
+      "bits_per_cost": 0.678400738925057,
+      "corrected": -0.038359267242875195
+    }
+  ],
+  "first_tie": {
+    "success": 1,
+    "gamma": 0.5968574614631967,
+    "writable": false,
+    "beta": 0.38710927667760303,
+    "ranks": [
+      1,
+      2
+    ]
+  },
+  "numerical": [
+    {
+      "success": 1,
+      "gamma": 1,
+      "writable": false,
+      "beta": 0.34657359027997264,
+      "ranks": [
+        1
+      ]
+    },
+    {
+      "success": 1,
+      "gamma": 1,
+      "writable": true,
+      "beta": 0.4812118250596034,
+      "ranks": [
+        1
+      ]
+    },
+    {
+      "success": 0.9,
+      "gamma": 1,
+      "writable": false,
+      "beta": 0.3651651370124747,
+      "ranks": [
+        1
+      ]
+    },
+    {
+      "success": 0.9,
+      "gamma": 1,
+      "writable": true,
+      "beta": 0.5098578563237115,
+      "ranks": [
+        1
+      ]
+    },
+    {
+      "success": 0.5,
+      "gamma": 1,
+      "writable": false,
+      "beta": 0.48121182505960347,
+      "ranks": [
+        1
+      ]
+    },
+    {
+      "success": 0.5,
+      "gamma": 1,
+      "writable": true,
+      "beta": 0.6931471805599453,
+      "ranks": [
+        1
+      ]
+    },
+    {
+      "success": 1,
+      "gamma": 0.25,
+      "writable": false,
+      "beta": 0.5493061443340549,
+      "ranks": [
+        2
+      ]
+    },
+    {
+      "success": 1,
+      "gamma": 0.25,
+      "writable": true,
+      "beta": 1.0641448114620367,
+      "ranks": [
+        2
+      ]
+    },
+    {
+      "success": 0.9,
+      "gamma": 0.25,
+      "writable": false,
+      "beta": 0.569001149927187,
+      "ranks": [
+        2
+      ]
+    },
+    {
+      "success": 0.9,
+      "gamma": 0.25,
+      "writable": true,
+      "beta": 1.1133318936659722,
+      "ranks": [
+        2
+      ]
+    },
+    {
+      "success": 0.5,
+      "gamma": 0.25,
+      "writable": false,
+      "beta": 0.6931471805599453,
+      "ranks": [
+        2
+      ]
+    },
+    {
+      "success": 0.5,
+      "gamma": 0.25,
+      "writable": true,
+      "beta": 1.424225472781752,
+      "ranks": [
+        2
+      ]
+    },
+    {
+      "success": 1,
+      "gamma": 0.05,
+      "writable": false,
+      "beta": 0.8861253135468848,
+      "ranks": [
+        3
+      ]
+    },
+    {
+      "success": 1,
+      "gamma": 0.05,
+      "writable": true,
+      "beta": 2.7401348025918453,
+      "ranks": [
+        3
+      ]
+    },
+    {
+      "success": 0.9,
+      "gamma": 0.05,
+      "writable": false,
+      "beta": 0.9074759944688063,
+      "ranks": [
+        3
+      ]
+    },
+    {
+      "success": 0.9,
+      "gamma": 0.05,
+      "writable": true,
+      "beta": 2.847108300523433,
+      "ranks": [
+        3
+      ]
+    },
+    {
+      "success": 0.5,
+      "gamma": 0.05,
+      "writable": false,
+      "beta": 1.0534221332632883,
+      "ranks": [
+        3
+      ]
+    },
+    {
+      "success": 0.5,
+      "gamma": 0.05,
+      "writable": true,
+      "beta": 3.4993589641718095,
+      "ranks": [
+        3
+      ]
+    }
+  ]
+}

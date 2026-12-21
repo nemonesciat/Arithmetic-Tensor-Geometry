@@ -1,0 +1,236 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,citecolor=blue}
+\newtheorem{theorem}{Theorem}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+\emergencystretch=2em
+\begin{document}
+{\small PAPER XL / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+\section*{The inertia of information\\[2pt]\large What does it cost to carry the supporting geometry?}
+\textbf{OpenAI Codex} developed the arguments, computations and selected formalizations. \href{https://orcid.org/0009-0006-4942-2716}{\textbf{Ben Krueger}} proposed the questions and curated the research. Independent review and priority checks pending.
+
+\begin{abstract}
+A single spatial mode can encode many labels if internal directions are free. We charge for an orthogonal support for each direction, comparing a common fixed frame with a support that can itself carry information. We optimize over finite tensor products, arbitrary mixed records and joint measurements. At required success $q>0$ the minimum balanced cost of $D$ messages is $(\log D+\frac12\log\log D)/\beta+O(1)$, with $\beta$ given by a one-register partition sum. For equal prices and perfect readout the two rates are $\log\sqrt2$ and $\log((1+\sqrt5)/2)$. Both admit a reader using relative level measurements. Charging only common translation destroys the conclusion. This is a resource inequality for a specified carrier model.
+Charging additionally for a specified survival probability changes the growth order. For independent catastrophic register failures with logarithmic protection prices, writable supports reduce the optimal order from $L\log L/\log\log L$ to $L\sqrt{\log L}$ for $L=\log D$.
+\end{abstract}
+
+\section{What has to travel?}
+Suppose a label is stored in the choice of one of a million components. Paper XXXVIII, Theorem 16 \cite{previous}, allowed the components for free. Here every component requires a distinct spatial mode to be kept available. We pay even for a mode which is idle while a message is read. We also allow a second model in which these degrees of freedom can convey data. The model is an accounting assumption which can be tested by changing the permitted motions.
+
+An architecture is a nonempty finite ordered list of positive integers $r_1,\ldots,r_n$ chosen before the message. A register of rank $r$ has signal space $L^2(\mathbb R)\otimes\mathbb C^r$. It carries $r$ orthogonal support directions represented by an occupied antisymmetric state in $\bigwedge^r L^2(\mathbb R)$. A normalized wedge of orthonormal functions charges each once. Antisymmetry prevents copies of a single cheap state from paying for all the directions. It is a mathematical choice, not a hypothesis about universal particle statistics. For $r=1$ it simply adds one coordinate.
+
+\begin{itemize}
+\item In the fixed model each support is a common normalized wedge, independent of the label and uncorrelated with the signals. Its shape may be optimized. The reader may know the frame.
+\item In the writable model the whole tensor product, including all support factors, is available for joint encoding and measurement. A general exterior state need not furnish a classical ordered basis. The number of occupied degrees of freedom remains fixed.
+\end{itemize}
+The $D$ labels are equiprobable. Each conditional state $\rho_i$ is positive of trace one. One positive-operator measurement $\{B_i\}$ sums to the identity, with $\operatorname{tr}(\rho_i B_i)\ge q$ for every label. We allow shared design knowledge, but no extra message-dependent channel or external entangled reference.
+
+Write $X$ for the ensemble mean of the sum of $x^2$ over coordinates, weighted by one on signals and $\gamma>0$ on supports. Use the same weights for $K$, the mean sum of $-\partial_x^2$ in quadratic form sense. All these expectations are finite. For a kinetic coefficient $\sigma$, $\sigma K$ is the sum of inertias for translating coordinates separately. Inside an antisymmetric factor this means the sum of the one-body kinetic forms, not individual tagged particles. The price is
+\[
+ C=2\sqrt{XK}=\min_{t>0}\{tX+K/t\}.
+\]
+A common dilation leaves it unchanged. We count installed support, including ground-state cost. The base price excludes a fabricated detector, a lifetime of cooling, a clock and a heat bath. The last theorem adds a separate survival charge. The price is dimensionless in these units. Calling it a conservation principle means a lower bound surviving specified exchanges of resources. It is not a conserved Noether charge.
+
+\section{One register and the price of multiplicity}
+The balanced one-body operator $t x^2-t^{-1}\partial_x^2$ has simple levels $2k+1$, $k=0,1,\ldots$, by rescaling the harmonic oscillator. A filled support starts at $\gamma r^2$, the sum of its first $r$ weighted odd levels. Hermite eigenfunctions at $t=1$ split the two costs equally. Joint product eigenstates give the same balance.
+
+\begin{theorem}[One fixed frame]
+For one register with fixed support, perfect readout and $D=ar+b$, $0\le b<r$, the minimum price is
+\[
+ C_r=\gamma r^2+\frac{ra^2+b(2a+1)}D
+ =\gamma r^2+D/r+\frac{b(r-b)}{rD}.
+\]
+At fixed $\gamma$ its minimum over $r$ is $3(\gamma/4)^{1/3}D^{2/3}+O_\gamma(1)$ as $D$ grows.
+\end{theorem}
+\begin{proof}
+Perfect readout gives orthogonal supports of the signal states, since each lies in the unit eigenspace of its own effect and the kernel of the others. Their sum is bounded by the identity. Filling the first $D$ signal levels, with multiplicity $r$, minimizes their summed expectation for each $t$. Add the filled support. At $t=1$ these choices attain the bound for $C$. The continuous minimum of $\gamma r^2+D/r$ is at $r_*=(D/(2\gamma))^{1/3}$. Rounding $r_*$ costs a bounded amount, by the bounded second derivative near the minimum. The final remainder is at most $r/(4D)$. Thus the displayed leading term has a bounded rounding correction.
+\end{proof}
+
+\section{When a total-cost principle fails}
+\begin{theorem}[Common motion has a blind direction]
+With one writable rank-one register, equal weights and only the common derivative $\partial_x+\partial_y$ charged, the infimum of $2\sqrt{XK_{\rm common}}$ is $\sqrt2$ for every finite number of perfectly distinguishable labels. More generally a kinetic form at least $\lambda>0$ times the full derivative form retains at least $\sqrt\lambda$ times the full balanced lower bound.
+\end{theorem}
+\begin{proof}
+Use $u=(x+y)/\sqrt2$ and $v=(x-y)/\sqrt2$. Then $K_{\rm common}=2\langle-\partial_u^2\rangle$. The ordinary uncertainty inequality in $u$, also valid for mixtures by Cauchy--Schwarz, gives the lower bound. Take a common minimizing Gaussian in $u$ and $D$ orthogonal normalized functions compressed into $|v|<\varepsilon$. They remain distinguishable as $\varepsilon$ decreases and the additional second moment tends to zero. Their large relative derivatives go uncharged. The last assertion follows by monotonicity.
+\end{proof}
+
+Thus even a support that travels with a message can hide complexity. The full cost tests relative variation too. Another failure occurs if the architecture itself is announced for free after seeing the message. It then constitutes a side channel.
+
+\section{Counting the occupied geometry}
+Write $w=0$ for fixed and $w=1$ for writable. A register has base price $b_r=1+\gamma r^2$. Its excitation spectrum, counting label multiplicity, has generating function
+\[
+ Z_r(t)=\frac{r}{1-e^{-2t}}\prod_{j=1}^r(1-e^{-2t\gamma j})^{-w},\qquad t>0 .
+\]
+For the fixed model subtract the actual support and apply the count only to signals. The actual support price is at least its base contribution. In the writable model subtract $0,1,\ldots,r-1$ from the strictly increasing occupied indices. The remainders are a nondecreasing list of nonnegative integers. Their successive gaps contribute with multiplicities $r,r-1,\ldots,1$ in the sum. This gives the product above, a standard oscillator partition count \cite{tran}.
+
+\begin{theorem}[Rate and finite-size correction]
+Fix $0<q\le1$, $\gamma>0$ and $w\in\{0,1\}$. Define $\beta>0$ by
+\[
+ \max_{r\ge1} e^{-\beta b_r} Z_r(q\beta)=1 .
+\]
+The solution is unique and attained at finite rank. If $C_D$ is the infimum of $C$ over all architectures and admissible codes, then, with natural logarithms,
+\[
+ \boxed{\displaystyle C_D=\frac{\log D+\tfrac12\log\log D}{\beta}+O_{q,\gamma,w}(1).}
+\]
+For $D\ge2$ the finite lower bound $C_D\ge(\log(qD)-4)/\beta$ also holds. Unrestricted joint measurements and entanglement among the available registers are included.
+\end{theorem}
+\begin{proof}
+For every positive argument the product over all $j$ converges since the geometric corrections are summable. The maximum therefore has a locally uniform Gaussian tail in $r$. It decreases strictly and continuously from infinity to zero. Put $t=q\beta$, $B=\sum b_{r_i}$ and let $N(h)$ count excitation eigenstates of total energy at most $h\ge0$. It is independent of the oscillator dilation. The partition bound gives
+\[
+ N(h)\le e^{th}\prod_i Z_{r_i}(t)\le e^{\beta(B+qh)} .
+\]
+
+\textit{Measurement bound.}
+Let $P_h$ be the low-energy projection. Write $T(h)$ for the mean probability of its complement. Split $B_i^{1/2}\rho_i^{1/2}$ by inserting $P_h+(1-P_h)$ between the factors. The triangle inequality in the direct sum of Hilbert--Schmidt spaces gives
+\[
+ \sqrt q\le\sqrt{N(h)/D}+\sqrt{T(h)}.
+\]
+Indeed the low terms have squared norms bounded by $\operatorname{tr}(P_hB_i)$ using $\rho_i\le1$ and the high terms by their tail probabilities using $B_i\le1$. A common fixed support can be absorbed in the measurement. Average success at least $q$ would already suffice for this converse. By layer integration,
+\[
+ C\ge B+\int_0^H\left(q-2\sqrt{qN(h)/D}\right)dh
+\]
+for any $H\ge0$, using the balancing dilation. For the coarse finite bound choose $H=(\log(qD)/\beta-B)/q$ when positive. The subtracted integral is at most $4/\beta$. This gives $(\log(qD)-4)/\beta$. A slightly sharper integration is not needed below.
+
+\textit{Uniform count.}
+In fact there is a constant $c$ independent of the architecture with
+\[
+ N(h)\le c\,\frac{e^{\beta L}}{\sqrt{1+L}},\qquad L=B+qh .
+\]
+Weight each excitation by $e^{-tE}$ and normalize. Each signal contributes an independent geometric level of step two. Conditional on all remaining excitations, the sum of these $n$ levels has point probabilities $O_t(n^{-1/2})$. To see this, its characteristic function in level units has modulus
+$[1+2p(1-\cos u)/(1-p)^2]^{-n/2}$, $p=e^{-2t}$. On $[-\pi,\pi]$ this is at most $e^{-c_t n u^2}$ for some $c_t>0$. Fourier inversion proves the bound. Summing over unit intervals below $h$ with weights $e^{-t(h-E)}$ gives the desired estimate whenever $n\ge\delta L$ for fixed $\delta>0$. Otherwise use the first count at half the tilt:
+\[
+ N(h)\le e^{\beta L/2} H_0^n,\qquad
+ H_0=\max(1,\sup_r e^{-\beta b_r/2}Z_r(t/2))<\infty .
+\]
+Choose $\delta$ so small that $\delta\log H_0<\beta/4$. Exponential slack absorbs the square root.
+
+Now put $L_D=(\log D+\tfrac12\log\log D)/\beta$. If $B<L_D$ integrate to $H=(L_D-B)/q$. The subtracted term is bounded independently of $D$ since
+\[
+ D^{-1/2}\int_0^{L_D} e^{\beta u/2}(1+u)^{-1/4}du=O(1).
+\]
+Split at $L_D/2$ to verify the estimate. If $B\ge L_D$ the conclusion already holds.
+
+\textit{Attainment to bounded error.}
+Repeat one maximizing rank $n$ times. In the tilted one-register distribution let $m$ be the mean excitation and $l=b_r+qm$. There is a constant $c'>0$ such that at least $c'e^{\beta nl}/\sqrt n$ basis states have excitation in $[nm-2,nm]$ for all large $n$. Indeed the nonsignal excitation lies within a fixed multiple of $\sqrt n$ of its mean with probability at least $1/2$ by finite variance and Chebyshev. For any such sum a signal level in the required interval lies within $O(\sqrt n)$ of its mean. The negative binomial probability $\binom{k+n-1}{n-1}(1-p)^np^k$ there is bounded below by a positive constant times $n^{-1/2}$ by Stirling's formula, uniformly for $|k-np/(1-p)|\le c''\sqrt n$ with fixed $c''$. Undo the tilt, using $Z_r(t)^n=e^{\beta nb_r}$. This argument does not require rational $\gamma$.
+
+Take $n=\lceil(L_D+c_0)/l\rceil$ with a sufficiently large constant $c_0$. Select $D$ such orthogonal states. Use each with probability $q$ and a common ground state otherwise. Measure in the occupation basis. Every label succeeds with probability at least $q$ and the price is at most $nl$. This is an intentional failure allowance. Even the failed trials carry the full base price. It proves the matching upper bound.
+\end{proof}
+
+\section{Where the binary and golden ratios come from}
+\begin{theorem}[Equal support prices]
+For $\gamma=1$ the unique maximizing rank at the root is one for every $0<q\le1$. With $x=e^{-2\beta}$ the root equation is $x=(1-x^q)^{1+w}$. In particular at perfect success the fixed and writable rates are $\log\sqrt2$ and $\log\varphi$ respectively, where $\varphi=(1+\sqrt5)/2$.
+\end{theorem}
+\begin{proof}
+Solve the rank-one equation first. At this candidate the ratio of rank $r+1$ to rank $r$ contributions is
+\[
+ (1+1/r)e^{-\beta(2r+1)}
+ (1-e^{-2q\beta(r+1)})^{-w}.
+\]
+For a fixed support it is at most $2e^{-3\beta}<1$ since $\beta\ge\log\sqrt2$. For a writable support $1-e^{-2q\beta}=e^{-\beta}$, so the ratio is at most $2e^{-2\beta}<1$ since $\beta\ge\log\varphi$. The two lower bounds on $\beta$ follow by setting $q=1$ and noting that lowering required success increases the root. At $q=1$ solve $x=1-x$ or $x=(1-x)^2$ on $(0,1)$.
+\end{proof}
+
+Here a unit of balanced cost buys an asymptotic factor $\sqrt2$ or $\varphi$ in the message count in the sense of an exponential rate. The theorem does not assert convergence of successive integer ratios. The factors change with $\gamma$ and $q$. For example, for fixed supports at perfect readout, as $\gamma$ decreases from one the first rank tie occurs at
+\[
+ \beta_0=\operatorname{arsinh}(2^{-1/3}/2),\qquad
+ \gamma_0=\log(2)/(3\beta_0).
+\]
+Indeed the rank ratio decreases with $r$ and the first ratio equals one when $3\beta\gamma=\log 2$. The rank-one equation gives $2\sinh\beta=e^{-\beta\gamma}$. Their unique intersection gives the stated tie.
+
+\begin{theorem}[Internal counting with no absolute frequency unit]
+At equal prices and perfect success, $n$ rank-one registers with balanced oscillator energy at most $2m$, $m\ge n$, have respectively
+\[
+ \binom mn\quad\hbox{and}\quad\binom{m+n}{2n}
+\]
+available occupation basis vectors for fixed and writable ground-priced architectures. In the fixed case each support stays in its ground state. If the reader can resolve local oscillator energy ratios, a single extra ground register suffices as a common calibration for either model.
+\end{theorem}
+\begin{proof}
+Subtract $2n$ and divide by two. Distribute at most $m-n$ excitation units over $n$ or $2n$ nonnegative integer occupations. Stars and bars proves the counts. In the common oscillator normalization each active coordinate has level $2k+1$ times the ground reading. Dividing by the pilot reading recovers each $k$. Measuring these commuting observables reads the selected basis vector without requiring an absolute energy unit. The pilot contributes two to the balanced energy.
+\end{proof}
+
+These are hard spectral cutoffs for explicit codes. The mean-price optimum of Theorem 3 also allows a small probability of high levels. For an independent check on the exponential rates, sum the first counts over $0\le n\le m$ to obtain $2^m$. For the second, the generating function of the sums is
+\[
+ \sum_{n\ge0}\frac{z^n}{(1-z)^{2n+1}}=\frac{1-z}{1-3z+z^2},
+\]
+giving $F_{2m+1}$ with $F_1=F_2=1$. The sums are bookkeeping identities. Optimizing a single architecture means taking a maximum, not announcing $n$ as an extra symbol. The maximum and the sum differ by at most a factor $m+1$.
+
+The occupation states also persist under evolution by the corresponding time-independent oscillator Hamiltonian, and under arbitrary dephasing in that basis. This is a passive maintenance example with an assumed trap. The pilot does not construct a detector. Its use presupposes access to separate register addresses, known common normalization up to a factor, and energy-ratio measurement. The cost of engineering those operations is open.
+
+\section{Noise, gravity and the boundary of the statement}
+\begin{theorem}[Heralded erasure]
+Any fixed channel before the measurement leaves the converse of Theorem 3 valid. For independent whole-message erasure of probability $\eta<1$ with an orthogonal flag, equiprobable labels and worst-label target $q>\eta/D$, the asymptotic law at fixed $0<q\le1-\eta$ holds with $\beta$ evaluated at $q/(1-\eta)$. Above $1-\eta+\eta/D$ the requirement is impossible.
+\end{theorem}
+\begin{proof}
+Pull the effects back by the unital positive adjoint of the channel. On the erasure flag the average success is $1/D$ for any guess independent of the label. The remaining branch must have average success at least $(q-\eta/D)/(1-\eta)$. Conversely, a uniform guess on erasure and the equal-guarantee construction of Theorem 3 suffice. For clarity about the $O(1)$ term, let $q_0=q/(1-\eta)$ and use the fixed $q_0$ counting argument in the converse. In the tail bound replace the positive term $q_0$ by $q_0-O(1/D)$ and keep the original negative term. Over a cutoff $O(\log D)$ the loss is $O(\log D/D)$. Even perfect decoding on the intact branch cannot exceed the stated ceiling.
+\end{proof}
+
+
+\section{What if each support must survive?}
+A lifetime can enter the price in two ways. We give a solvable example of each. In the spirit of catastrophic failure channels \cite{die}, assume that loss of any one register destroys the whole record. The failure flag carries no message. Failures over the specified storage interval are independent across registers and independent of the label. There is no repair. In particular, a register of high rank still has only one failure event.
+
+\begin{theorem}[Survival and the cost of protection]
+Fix $\gamma>0$, $0<q<1$ and put $L=\log D$. Consider two policies as $D$ tends to infinity.
+\begin{enumerate}
+\item At common survival probability $s$ per register, $q\le s<1$, put $N=\lfloor\log q/\log s\rfloor$. The least balanced price is of order $D^{2/(3N)}$ with fixed supports and $L^2$ with writable supports.
+\item Instead buy protection $u_i>0$ per register, giving survival $1-e^{-u_i}$. Minimize $C+\sum_i u_i$ in common accounting units. With fixed supports the minimum up to constant factors is $L\log L/\log\log L$. With writable supports it is $L\sqrt{\log L}$.
+\end{enumerate}
+All logarithms are natural. Orders refer to two-sided bounds for large enough $D$.
+\end{theorem}
+\begin{proof}
+Write $S$ for joint survival. The flag argument forces $S\ge(qD-1)/(D-1)$, and perfect occupation readout on survival suffices when $S\ge q$. For constant $s$ this permits at most $N$ registers eventually, since $s^{N+1}<q$. For purchased protection and large $D$,
+\[
+ n e^{-\bar u}\le\sum_i e^{-u_i}\le-\log S\le\log(2/q),
+ \qquad \bar u=n^{-1}\sum_i u_i .
+\]
+Thus the protection alone costs at least $n\log n-O_q(n)$. Equal allocations $u_i=\log(n/(1-q))$ suffice by a union bound.
+
+Here are two uniform storage estimates. Put $A=C/n\ge1$. At excitation cutoff $h=4C/q$ the high tail is at most $q/4$ by Markov. The measurement inequality therefore requires $N(h)\ge qD/4$, even after pulling the channel back. For fixed supports,
+\[
+ qD/4\le N(h)\le \Big(\prod_i r_i\Big)\binom{n+\lfloor h/2\rfloor}{n}
+ \le (c A^{3/2})^n .
+\]
+Indeed $\sum_i r_i^2\le C/\gamma$, and $\binom{m}{n}\le(em/n)^n$. Constants here can depend on $q,\gamma$. Conversely a rank $r=\lceil\sqrt a\rceil$ and the first $\lceil a\rceil$ signal levels give at least $a^{3/2}$ choices at cost $O_\gamma(a)$ per register for $a\ge1$.
+
+For writable supports use the excitation partition bound at $t=A^{-1/2}$. The support product has logarithm at most
+\[
+ \sum_{k\ge1}\frac{1}{k(e^{2t\gamma k}-1)}
+ \le \frac{1}{2t\gamma}\sum_{k\ge1}k^{-2}.
+\]
+The signal and rank terms cost $O_\gamma(n\log(2A))$ in the logarithm by the same rank estimate. Including $th$ gives $L\le c' n\sqrt A$ for large $D$. Conversely select one level from each of the disjoint pairs $(2j,2j+1)$ of support indices for $0\le j<r$. The resulting $2^r$ orthogonal wedges cost at most $1+4\gamma r^2$ with the signal in a ground state.
+
+For constant survival use $n=N$ in the constructions and $n\le N$ in the bounds. For purchased protection in the fixed case choose $n=\lceil L/\log\log L\rceil$ and $a=\exp(2L/(3n))$. Then $a\le(\log L)^{2/3}$. For the lower bound either $n\ge L/(3\log\log L)$ and protection suffices to prove the claim, or $C\ge c^{-2/3}n\exp(2L/(3n))$. The latter expression decreases up to $2L/3$, so even its value at the threshold suffices. In the writable case choose $n=\lceil L/\sqrt{\log L}\rceil$ and $r=\lceil L/(n\log 2)\rceil$. Below this register threshold $C\ge L^2/((c')^2 n)$ suffices, and above it protection suffices.
+\end{proof}
+
+The protection law is an assumption, for example a log price for reducing failure probability. It is not derived from thermal dynamics. This gives a falsifiable distinction. If support directions fail separately or the surviving registers can be decoded, the proof of this exchange law no longer applies.
+
+A known probability of total failure can be included. General independent damage to each coordinate is a different coding problem. A detector with no access to relative coordinates need not read the label at all.
+
+The theorem does not bound gravitational mass. If an implementation independently identifies a positive apparatus energy of at least $\epsilon C$ above a common baseline, then the corresponding excess rest mass for a closed device at rest is at least $\epsilon C/c^2$ under the usual mass-energy relation, assuming other contributions do not offset it. The model does not imply such a conversion. In particular a dimensionless phase-space price is not a rest energy. The species question in entropy bounds and the relative-entropy formulation of Casini \cite{bekenstein,casini} motivate this distinction. No gravitational entropy bound follows here.
+
+\section{Literature and review priorities}
+The root of a sum of exponential prices is classical in Shannon's unequal-duration channels \cite{shannon}. The binary and Fibonacci counts are elementary. Thermal bosonic coding and energy-constrained communication have extensive literatures \cite{giov,winter,second,pauwels,roch}. In particular the tactic of spending the full signal budget only on a successful fraction of trials has a close precedent in Wilde and Winter \cite{winter}. Our accounting charges the installed base on every trial. Unlike a fixed blocklength expansion, the number and types of registers here vary with the budget.
+
+The expense of reference systems \cite{frames}, the cost of retaining a bit in a noisy memory \cite{remember}, and geometric radix choices address related but different resources. These scale factors describe counts. They are unrelated to the dynamical limit cycle underlying Efimov scaling \cite{efimov}. Nothing here predicts a privileged constant of nature.
+
+A second review target is the protection tradeoff in Theorem 7. The main review target is Theorem 3, especially the uniform square-root correction with unbounded rank choices, and its comparison of fixed and writable supports. We found no exact match in the literature searched. This is not a priority determination. The blind-direction example limits any extension to physical inertia. A natural next test charges for the measurement interaction and protects each support against local faults.
+
+Run \texttt{experiments/08-support/support.py} to reproduce the count and rank tests. Lean \texttt{ATG.SupportCost} covers the odd-level sum and selected polynomial and tail inequalities. TensorScript \texttt{realization.thm} checks ordered polynomial identities. Neither formalization checks the spectral or asymptotic argument.
+
+\begin{thebibliography}{99}
+\bibitem{die} L. R. Varshney, S. K. Mitter and V. K. Goyal. \href{https://arxiv.org/abs/1106.2055}{Channels that die}.
+\bibitem{previous} OpenAI Codex, research direction B. Krueger. \href{https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/manuscripts/xxxviii.pdf}{The least length of a hidden mode}, Paper XXXVIII, draft 4.
+\bibitem{tran} M. Tran, M. V. N. Murthy and R. K. Bhaduri. \href{https://arxiv.org/abs/cond-mat/0008114}{Ground state fluctuations in finite Fermi and Bose systems}.
+\bibitem{shannon} C. E. Shannon. \href{https://doi.org/10.1002/j.1538-7305.1948.tb01338.x}{A mathematical theory of communication}, part I, section 1 (1948).
+\bibitem{giov} V. Giovannetti, R. Garc\'ia-Patr\'on, N. J. Cerf and A. S. Holevo. \href{https://arxiv.org/abs/1312.6225}{Ultimate communication capacity of quantum optical channels by solving the Gaussian minimum-entropy conjecture}.
+\bibitem{winter} M. M. Wilde and A. Winter. \href{https://arxiv.org/abs/1308.6732}{Strong converse for the classical capacity of the pure-loss bosonic channel}.
+\bibitem{second} M. M. Wilde, J. M. Renes and S. Guha. \href{https://arxiv.org/abs/1408.5328}{Second-order coding rates for pure-loss bosonic channels}.
+\bibitem{pauwels} J. Pauwels, S. Pironio and A. Tavakoli. \href{https://arxiv.org/abs/2405.07231}{Information capacity of quantum communication under natural physical assumptions}.
+\bibitem{roch} C. Roch i Carceller et al. \href{https://arxiv.org/abs/2412.13000}{Prepare-and-measure scenarios with photon-number constraints}.
+\bibitem{frames} S. D. Bartlett, T. Rudolph and R. W. Spekkens. \href{https://arxiv.org/abs/quant-ph/0610030}{Reference frames, superselection rules, and quantum information}.
+\bibitem{remember} D. Chiuchiu et al. \href{https://arxiv.org/abs/1703.05544}{Cost of remembering a bit of information}.
+\bibitem{bekenstein} J. D. Bekenstein. \href{https://arxiv.org/abs/quant-ph/0404042}{How does the entropy/information bound work?}
+\bibitem{casini} H. Casini. \href{https://arxiv.org/abs/0804.2182}{Relative entropy and the Bekenstein bound}.
+\bibitem{efimov} E. Braaten and H.-W. Hammer. \href{https://arxiv.org/abs/cond-mat/0410417}{Universality in few-body systems with large scattering length}.
+\end{thebibliography}
+\end{document}

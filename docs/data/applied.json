@@ -1049,5 +1049,124 @@
     "context": [
       "The target metric is ℓ² du² + G dφ² in a marked polar coordinate u. The potential is F²/2. The known apparatus multiplies it by exp(2a cos u) as a varies around zero. M and I are the rest energy and infinitesimal angular inertia of the resulting meridional transition."
     ]
+  },
+  {
+    "id": "XL-1",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xl-1/",
+    "paper": "XL",
+    "title": "The inertia of information. What does it cost to carry the supporting geometry?",
+    "heading": "How much does a fixed frame cost?",
+    "statement_tex": "[One fixed frame]\nFor one register with fixed support, perfect readout and $D=ar+b$, $0\\le b<r$, the minimum price is\n\\[\n C_r=\\gamma r^2+\\frac{ra^2+b(2a+1)}D\n =\\gamma r^2+D/r+\\frac{b(r-b)}{rD}.\n\\]\nAt fixed $\\gamma$ its minimum over $r$ is $3(\\gamma/4)^{1/3}D^{2/3}+O_\\gamma(1)$ as $D$ grows.",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xl-support.tex",
+    "pdf": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/manuscripts/xl.pdf",
+    "source_sha256_lf": "77f9bb4f3c984b786147d4350af0642c648ea2a2c972c44b30bac70beba7e876",
+    "related_lean": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/SupportCost.lean",
+    "scope": "Lean checks the odd-level sum and filling identity. The spectral and asymptotic arguments remain written proofs.",
+    "description": "In one register with perfect readout, the best fixed frame costs on the order of D to the two-thirds power for D messages.",
+    "context": [
+      "Each of D equally likely messages must be identified without error. Divide D by the number r of internal labels to obtain quotient a and remainder b. Each level holds r labels. The support occupies r distinct oscillator levels costing γr² in total."
+    ]
+  },
+  {
+    "id": "XL-2",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xl-2/",
+    "paper": "XL",
+    "title": "The inertia of information. What does it cost to carry the supporting geometry?",
+    "heading": "What does moving everything together miss?",
+    "statement_tex": "[Common motion has a blind direction]\nWith one writable rank-one register, equal weights and only the common derivative $\\partial_x+\\partial_y$ charged, the infimum of $2\\sqrt{XK_{\\rm common}}$ is $\\sqrt2$ for every finite number of perfectly distinguishable labels. More generally a kinetic form at least $\\lambda>0$ times the full derivative form retains at least $\\sqrt\\lambda$ times the full balanced lower bound.",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xl-support.tex",
+    "pdf": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/manuscripts/xl.pdf",
+    "source_sha256_lf": "77f9bb4f3c984b786147d4350af0642c648ea2a2c972c44b30bac70beba7e876",
+    "related_lean": null,
+    "scope": "Written proof. No formal coverage claimed here.",
+    "description": "Charging only common motion leaves arbitrarily many messages hidden in relative motion at bounded price.",
+    "context": [
+      "For coordinates x and y the common derivative is the sum of their derivatives. Relative oscillations are invisible to it. The comparison constant λ bounds the charged kinetic form below by λ times the sum of all individual derivative costs."
+    ]
+  },
+  {
+    "id": "XL-3",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xl-3/",
+    "paper": "XL",
+    "title": "The inertia of information. What does it cost to carry the supporting geometry?",
+    "heading": "What is the least cost of a readable record?",
+    "statement_tex": "[Rate and finite-size correction]\nFix $0<q\\le1$, $\\gamma>0$ and $w\\in\\{0,1\\}$. Define $\\beta>0$ by\n\\[\n \\max_{r\\ge1} e^{-\\beta b_r} Z_r(q\\beta)=1 .\n\\]\nThe solution is unique and attained at finite rank. If $C_D$ is the infimum of $C$ over all architectures and admissible codes, then, with natural logarithms,\n\\[\n \\boxed{\\displaystyle C_D=\\frac{\\log D+\\tfrac12\\log\\log D}{\\beta}+O_{q,\\gamma,w}(1).}\n\\]\nFor $D\\ge2$ the finite lower bound $C_D\\ge(\\log(qD)-4)/\\beta$ also holds. Unrestricted joint measurements and entanglement among the available registers are included.",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xl-support.tex",
+    "pdf": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/manuscripts/xl.pdf",
+    "source_sha256_lf": "77f9bb4f3c984b786147d4350af0642c648ea2a2c972c44b30bac70beba7e876",
+    "related_lean": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/SupportCost.lean",
+    "scope": "Lean checks scalar tail and cost inequalities. The spectral and asymptotic arguments remain written proofs.",
+    "description": "Optimizing over any number of registers gives logarithmic cost in the number of messages, with a positive half log-log correction inside the numerator.",
+    "context": [
+      "D equally likely messages must each be readable with probability at least q in (0,1]. Set w to zero for fixed supports or one for writable supports. Each rank r pays a base bᵣ = 1 + γr². The excitation sum Zᵣ(t) equals r divided by 1 − exp(−2t), multiplied for writable supports by the reciprocals of 1 − exp(−2tγj) for j from 1 through r. The root β gives natural log messages per unit price in the limit."
+    ]
+  },
+  {
+    "id": "XL-4",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xl-4/",
+    "paper": "XL",
+    "title": "The inertia of information. What does it cost to carry the supporting geometry?",
+    "heading": "Why do binary and golden ratios appear?",
+    "statement_tex": "[Equal support prices]\nFor $\\gamma=1$ the unique maximizing rank at the root is one for every $0<q\\le1$. With $x=e^{-2\\beta}$ the root equation is $x=(1-x^q)^{1+w}$. In particular at perfect success the fixed and writable rates are $\\log\\sqrt2$ and $\\log\\varphi$ respectively, where $\\varphi=(1+\\sqrt5)/2$.",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xl-support.tex",
+    "pdf": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/manuscripts/xl.pdf",
+    "source_sha256_lf": "77f9bb4f3c984b786147d4350af0642c648ea2a2c972c44b30bac70beba7e876",
+    "related_lean": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/SupportCost.lean",
+    "scope": "Lean checks rank comparison and quadratic identities. The spectral and asymptotic arguments remain written proofs.",
+    "description": "At equal prices and perfect readout, the optimal exponential growth factors are √2 with fixed supports and the golden ratio with writable supports.",
+    "context": [
+      "The support weight γ is one. Each message must succeed with probability at least q in (0,1]. β is the limiting natural logarithm of the message count divided by price. Set w to zero for fixed frames or one for writable frames. φ denotes (1 + √5)/2."
+    ]
+  },
+  {
+    "id": "XL-5",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xl-5/",
+    "paper": "XL",
+    "title": "The inertia of information. What does it cost to carry the supporting geometry?",
+    "heading": "How many states can a calibrated internal reader distinguish?",
+    "statement_tex": "[Internal counting with no absolute frequency unit]\nAt equal prices and perfect success, $n$ rank-one registers with balanced oscillator energy at most $2m$, $m\\ge n$, have respectively\n\\[\n \\binom mn\\quad\\hbox{and}\\quad\\binom{m+n}{2n}\n\\]\navailable occupation basis vectors for fixed and writable ground-priced architectures. In the fixed case each support stays in its ground state. If the reader can resolve local oscillator energy ratios, a single extra ground register suffices as a common calibration for either model.",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xl-support.tex",
+    "pdf": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/manuscripts/xl.pdf",
+    "source_sha256_lf": "77f9bb4f3c984b786147d4350af0642c648ea2a2c972c44b30bac70beba7e876",
+    "related_lean": null,
+    "scope": "Written proof. No formal coverage claimed here.",
+    "description": "A shared ground reference lets an ideal reader count occupations without knowing an absolute frequency.",
+    "context": [
+      "With n rank-one registers and equal weights, each oscillator has level energies 1, 3, 5 and so on. The hard cutoff 2m includes the ground price 2n. The reader resolves individual energy ratios. A separate calibration register costs two extra units."
+    ]
+  },
+  {
+    "id": "XL-6",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xl-6/",
+    "paper": "XL",
+    "title": "The inertia of information. What does it cost to carry the supporting geometry?",
+    "heading": "What changes if a whole record can disappear?",
+    "statement_tex": "[Heralded erasure]\nAny fixed channel before the measurement leaves the converse of Theorem 3 valid. For independent whole-message erasure of probability $\\eta<1$ with an orthogonal flag, equiprobable labels and worst-label target $q>\\eta/D$, the asymptotic law at fixed $0<q\\le1-\\eta$ holds with $\\beta$ evaluated at $q/(1-\\eta)$. Above $1-\\eta+\\eta/D$ the requirement is impossible.",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xl-support.tex",
+    "pdf": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/manuscripts/xl.pdf",
+    "source_sha256_lf": "77f9bb4f3c984b786147d4350af0642c648ea2a2c972c44b30bac70beba7e876",
+    "related_lean": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/SupportCost.lean",
+    "scope": "Lean checks the scalar erasure rearrangement. The spectral and asymptotic arguments remain written proofs.",
+    "description": "A flagged loss of the whole record raises the success required on trials that survive.",
+    "context": [
+      "D messages are equally likely. Each needs success at least q. With probability η a common erasure symbol replaces the entire message. Without loss the minimum price is (log D + ½ log log D)/β up to bounded error, where β is the asymptotic natural log message count per price at the required success. The replacement applies at fixed q and η as D grows."
+    ]
+  },
+  {
+    "id": "XL-7",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xl-7/",
+    "paper": "XL",
+    "title": "The inertia of information. What does it cost to carry the supporting geometry?",
+    "heading": "What if every register must survive?",
+    "statement_tex": "[Survival and the cost of protection]\nFix $\\gamma>0$, $0<q<1$ and put $L=\\log D$. Consider two policies as $D$ tends to infinity.\n\\begin{enumerate}\n\\item At common survival probability $s$ per register, $q\\le s<1$, put $N=\\lfloor\\log q/\\log s\\rfloor$. The least balanced price is of order $D^{2/(3N)}$ with fixed supports and $L^2$ with writable supports.\n\\item Instead buy protection $u_i>0$ per register, giving survival $1-e^{-u_i}$. Minimize $C+\\sum_i u_i$ in common accounting units. With fixed supports the minimum up to constant factors is $L\\log L/\\log\\log L$. With writable supports it is $L\\sqrt{\\log L}$.\n\\end{enumerate}\nAll logarithms are natural. Orders refer to two-sided bounds for large enough $D$.",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xl-support.tex",
+    "pdf": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/manuscripts/xl.pdf",
+    "source_sha256_lf": "77f9bb4f3c984b786147d4350af0642c648ea2a2c972c44b30bac70beba7e876",
+    "related_lean": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/SupportCost.lean",
+    "scope": "Lean checks the joint survival threshold only. The spectral and asymptotic arguments remain written proofs.",
+    "description": "When every register must survive, the cost of protecting more registers can favor a smaller number of richer supports. Writable supports change the growth order of the minimum total cost.",
+    "context": [
+      "D equally likely labels must each be readable with probability at least q strictly between zero and one. Loss of any register erases the entire record. Each register fails independently regardless of rank. Either survival s is fixed, or buying u units makes its failure probability exp(−u). L means log D. The order estimates allow constant factors."
+    ]
   }
 ]

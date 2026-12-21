@@ -1,6 +1,12 @@
 # Volume III research in book order
 
-[Research synthesis](research-synthesis.md) · [All 39 drafts and 280 result entries](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/research/)
+[Research synthesis](research-synthesis.md) · [All 40 drafts and 287 result entries](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/research/)
+
+[XL · The inertia of information](paper-xl-support.pdf) · [Cost of protecting a record](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xl-7/) · [Research programme](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Paper-XL-The-inertia-of-information)
+
+## Information and the carrier
+
+A common translation misses an arbitrarily large library stored in relative motion. This failure motivates charging all occupied directions, then asking who maintains them. Paper XL gives matching bounds with priced protection when any register loss destroys the record. Test next whether the advantage of writable supports survives separate faults per occupied direction and partial recovery. Count the cost of the reader as well as the reference. Keep any energy conversion conditional on a specified physical mechanism.
 
 ## Transport as a test of all three books
 
@@ -52,7 +58,7 @@ Theorems 16–19 distinguish four resources. A NAND list compiles directly using
 
 The next test is spatial locality. Charge geometric wire distance, routing depth, precision and storage together. Can a nearest-neighbor compiler preserve the same matched budgets without long addresses? Distinguish threshold robustness from correction of actual stored-bit faults. Compare Valiant, Baier and coauthors, Goles and coauthors, Maass and Orponen, and Gács before making priority claims.
 
-[Applied theorem supplement · XXXIII–XXXIX](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/)
+[Applied theorem supplement · XXXIII–XL](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/)
 
 ## Earlier baseline · The representation as a computational resource
 
