@@ -5,6 +5,7 @@ import ATG.InternalCost
 import ATG.ObservationCore
 import ATG.ObservationDistance
 import ATG.InternalDimension
+import ATG.DimensionExchange
 import ATG.JointSelection
 import ATG.LocalWorlds
 import ATG.InternalRecord

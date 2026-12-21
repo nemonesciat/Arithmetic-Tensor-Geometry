@@ -1,0 +1,233 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{myheadings}
+\markright{\small ARITHMETIC TENSOR GEOMETRY\quad / \quad XXX\qquad Dimension from within}
+\raggedbottom
+\emergencystretch=2em
+\newtheorem{theorem}{Theorem}
+\newcommand{\lam}{\lambda}
+\newcommand{\diag}{\operatorname{diag}}
+\begin{document}
+{\small PAPER XXX / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+
+\vspace{4mm}
+{\LARGE\bfseries Dimension from within\par}
+\medskip
+{\large What can conservation and exchange tell an observer about dimension?\par}
+
+\section*{1. A question about transformations}
+An observer can follow transitions but has no coordinates. At every tick the instrument receives one of $B$ equally likely fresh inputs. A tensor specifies its next internal state and the edge it displays. How fast can distinguishable histories grow? Can the probability they carry spread at the same rate? What if several instruments agree on dimension?
+
+\textbf{An experiment.} A device receiving four equally likely inputs at every tick is asked to produce independent uniform ternary symbols, one per tick. It has more than enough Shannon entropy. Even so, no stationary finite device of this kind can do it exactly. Arbitrarily large finite devices can come arbitrarily close. A different device with only two inputs per tick can sustain uniform choice among four alternatives every second tick. The timing and arithmetic of exchange matter.
+
+\textbf{Main result.} Consider three strongly connected finite edge graphs with periods $g_i$, independently calibrated at three distinct prime refinement factors $p_i$. Suppose each instrument uses its full geometric capacity in the sense of Section 2, and all three measured dimensions agree. Put
+\[
+       G=\gcd(g_1,g_2,g_3),\qquad V=\min_i v_{p_i}(B_i).
+\]
+The possible common values over this class of triples are exactly
+\[
+                   0,\quad 1/G,\quad 2/G,\quad\ldots,\quad V.
+\]
+In particular, coprime periods force integrality. The rationality step uses the classical Six Exponentials Theorem. The arithmetic input constraint comes from an exact realization criterion. The sufficiency statement concerns agreement of numbers. It does not identify the three underlying spaces.
+
+\textbf{Interpretation.} These are dimensions of a space of histories, relative to a specified scale. Probability conservation alone selects no dimension. An additional law relating histories to physical neighborhoods would be needed to infer spatial dimension. Section 8 gives a test of such a law and explains why the theorem does not single out three spatial dimensions.
+\newpage
+\section*{2. Three readings of the same tensor}
+Let $A$ count the edges of a finite strongly connected directed multigraph with at least one edge. Parallel edges are distinguished. Write $\lambda$ for its Perron root and $g$ for the gcd of closed walk lengths. An instrument has a finite set of hidden states over the vertices. Its tensor
+\[
+             T_{u a}^{e v}\in\{0,1\},\qquad
+             \sum_{e,v} T_{u a}^{e v}=1
+\]
+routes state $u$ and input $a\in\{1,\ldots,B\}$ to edge $e$ and state $v$ over its endpoint, with $u$ over its source. Inputs are independent, uniform and independent of the initial state. Use a stationary distribution $\pi$ on hidden states. Remove zero-mass states. These hypotheses include no ambient coordinate count.
+
+Put $M_e(u,v)=B^{-1}\sum_a T_{ua}^{ev}$. For an edge word $w=e_1\cdots e_n$ its probability is $\mu[w]=\pi M_{e_1}\cdots M_{e_n}{\bf1}$. The two-copy contraction
+\[
+ C_n=\sum_w\mu[w]^2=(\pi\otimes\pi)
+       \left(\sum_e M_e\otimes M_e\right)^n({\bf1}\otimes{\bf1})
+\]
+is the probability that independent runs agree through tick $n$. This is the order-two hidden Markov construction of [2]. An observer can estimate $C_n$ by repeated comparisons if independent restarts are available.
+
+Let $s>1$ be an independently specified refinement factor. Two distinct infinite histories sharing exactly $n$ initial edges have distance $s^{-n}$. With natural logarithms define
+\[
+ D_0=\frac{\log\lambda}{\log s},\quad
+ D_1=\lim_n\frac{H(W_n)}{n\log s},\quad
+ D_2=\lim_n\frac{-\log C_n}{n\log s}.
+\]
+Here $W_n$ is the random edge word. $D_0$ uses all legal graph words, including any unused by the instrument. Their number grows within constant factors of $\lambda^n$ by comparison with a positive Perron vector. Thus $D_0$ is the box dimension of the allowed path space. A proper support can give a smaller observable count. Stationarity gives the entropy limit by subadditivity. The collision limit follows from the matrix spectral radius formula, since both boundary vectors are positive and the matrix is nonnegative.
+
+We call equality $D_2=D_0$ saturation. We distinguish this from preserving the entropy of the incoming stream.
+\newpage
+\section*{3. What conservation does and does not imply}
+\begin{theorem}[Agreement and missing information]
+$D_2\le D_1\le D_0$. Either equality $D_1=D_0$ or $D_2=D_0$ implies all three agree and the output is the Parry law. Conversely that law gives equality. The rate of unresolved input information is
+\[
+ \lim_n n^{-1}H(U_0,a_1,\ldots,a_n\mid W_n)=\log B-D_1\log s.
+\]
+At saturation the rate is zero precisely when $B=\lambda$.
+\end{theorem}
+\begin{proof}
+Jensen's inequality gives $-\log C_n\le H(W_n)$, and entropy is bounded by log support size. For $Ar=\lambda r$, $r>0$, put
+\[
+                 q(e:i\to j)=r_j/(\lambda r_i).
+\]
+These probabilities sum to one over outgoing edges. Their expected negative log under any stationary edge process is $\log\lambda$ since the endpoint terms cancel. Conditional on any nonempty finite past, the source of the next edge is known. Subtracting the conditional entropy from this cross entropy gives the mean relative entropy from $q$. Conditional entropies decrease to the entropy rate. If that rate is $\log\lambda$, every such relative entropy vanishes. This forces the Parry transition rule and its unique stationary vertex distribution $\nu$ [1]. Conversely that rule gives
+\[
+               \mu[w:i\to j]=\nu_i r_j/(\lambda^n r_i).
+\]
+The largest word probability is at most a constant times $\lambda^{-n}$, so $C_n$ is bounded above by the same quantity. Finally the output is a deterministic function of the initial state and inputs. The entropy chain rule gives the displayed identity since $H(U_0)$ is bounded.
+\end{proof}
+
+\textbf{Hidden dimensions.} Replace every edge by $k$ copies, choose a copy uniformly and independently, and hide its index. The visible law is unchanged at every length. The full count, entropy and collision dimensions each increase by $\log k/\log s$. This is implemented by adjoining a fresh $k$-way input to the tensor. No experiment on the visible trace alone detects the extra factor. Knowing the total input budget can exclude some extensions.
+
+\textbf{Real weights.} With arbitrary real transition probabilities, $q$ is already a finite realization for every such graph. The restriction below is a consequence of how randomness is supplied.
+\newpage
+\section*{4. Which geometries can a finite instrument saturate?}
+\begin{theorem}[Exact exchange criterion]
+A stationary finite instrument with $B$ uniform inputs per tick saturates the given graph if and only if
+\[
+                    L=\lambda^g\in\mathbb N,\qquad L\mid B^g .
+\]
+\end{theorem}
+\begin{proof}
+\textit{Necessity.} We may work in one closed irreducible hidden class. Indeed, recording the class costs bounded entropy, so the entropy rate is the average of the component rates. At saturation each positive component saturates. Its stationary vector is rational by the finite linear equations and uniqueness. Let $K$ clear its denominators.
+
+For any closed walk of length $m$ at $i$, the conditional probability of that walk given its starting vertex is $\lambda^{-m}$ by Theorem 1. It is rational by the tensor formula. The number $\lambda^m$ is also an algebraic integer since $A$ is integral, hence an integer. A finite set of closed lengths has gcd $g$. A B\'ezout combination shows that $\lambda^g$ is rational, hence also an integer.
+
+Repeat a closed walk of length $m=gj$ exactly $n$ times. Its unconditional probability is $\nu_i/L^{jn}$, whereas the instrument has denominator dividing $KB^{gjn}$. Thus for the positive integer $k=K\nu_i$,
+\[
+                    (L^j)^n\mid k\,((B^g)^j)^n \qquad(n\ge1).
+\]
+Comparing each prime valuation as $n$ grows gives $L\mid B^g$.
+
+\textit{Sufficiency.} Factor $L=c_0\cdots c_{g-1}$ with every $c_t$ a positive divisor of $B$. Distribute each prime exponent among $g$ slots of capacity $v_p(B)$. In the cyclic decomposition of the graph edges go from phase $t$ to $t+1$ modulo $g$. There are positive integers $r_i'$ with
+\[
+                    \sum_j A_{ij}r'_j=c_t r'_i
+                 \qquad(i\text{ in phase }t).
+\]
+Indeed rescale the real Perron vector on successive phases by multipliers satisfying $u_{t+1}/u_t=c_t/\lambda$. Their product closes the cycle. The resulting linear system has rational coefficients, so a rational basis of its kernel and approximation of the real coefficients give a positive rational solution. Clear denominators.
+\renewcommand{\qedsymbol}{}
+\end{proof}
+\newpage
+\textit{Construction completing Theorem 2.} Replace vertex $i$ by $r_i'$ copies. For each original edge $i\to j$ make $B/c_t$ tickets to each copy of $j$. There are $Br_i'$ tickets at $i$. Partition them arbitrarily into $r_i'$ batches of $B$, one for each source copy, and assign the input symbols bijectively within each batch.
+
+Starting uniformly among copies at $i$, the probability of a particular outgoing edge to $j$ is $r_j'/(c_t r_i')=q(e)$. Conditional on that edge the next copy is again uniform. Start with the stationary vertex distribution and these uniform conditional distributions. This gives a stationary tensor with the required law. \hfill$\square$
+
+\textbf{Two phases.} Let $A$ have one edge from vertex zero to one and six edges returning. Then $g=2$, $\lambda=\sqrt6$. With $B=6$ take $(c_0,c_1)=(2,3)$ and $(r'_0,r'_1)=(1,2)$. The first tick stores which copy to use. The next tick selects a return edge. The example shows why integrality at one tick would be too strong. At $B=3$ even though $3>\sqrt6$ the factor two is missing.
+
+\textbf{Two copies of one vertex.} For $A=\left(\begin{smallmatrix}1&2\\1&0\end{smallmatrix}\right)$, take $B=2$ and $r'=(2,1)$. At vertex zero the three edge probabilities are $1/2,1/4,1/4$. A memoryless fair bit cannot produce them. Two copies of vertex zero suffice by the construction. This is related to encoder state splitting [3]. Our specification permits discarded input information and requires the exact output measure.
+
+\begin{theorem}[Approximation above capacity]
+If $B>\lambda$, finite stationary instruments can approach $D_0$ in collision dimension, even when Theorem 2 forbids equality.
+\end{theorem}
+\begin{proof}
+For each start vertex round the Parry probabilities of legal $n$-edge paths to multiples of $B^{-n}$, rounding floors up as necessary to total one. Each error is at most $B^{-n}$. The path probabilities are at least $c\lambda^{-n}$ for $c=\min r/\max r>0$. Thus the rounded law is at most $1+\epsilon_n$ times the original, with $\epsilon_n=c^{-1}(\lambda/B)^n$.
+\renewcommand{\qedsymbol}{}
+\end{proof}
+\newpage
+One block of $n$ input symbols chooses the next output path while the current stored path is emitted. Its endpoint is known from the start of the block. At the boundary store the selected path and clear the input buffer. This finite chain admits a stationary start: use any stationary endpoint distribution of the rounded block transition, choose the first path conditionally, then average the resulting block-start law over $n$ clock phases.
+
+For a word of length $m$, ignore the two partial boundary blocks. The probability of the required consecutive complete blocks is at most
+$C_n'(1+\epsilon_n)^{m/n}\lambda^{-m}$ by telescoping the Parry ratios, with a constant depending on $n$ but independent of $m$ and of the starting phase. This bounds the largest word probability and thus the collision sum. The dimension gap is at most $\log(1+\epsilon_n)/(n\log s)$, which tends to zero. \hfill$\square$
+
+\textbf{Four inputs and three outputs.} Take one vertex with three loops and $s=3$. Theorem 2 excludes equality since $3\nmid4$. For an $n$-block write $T=4^n=mq+r$, $m=3^n$, $0\le r<m$. Give $r$ words $q+1$ tickets and the others $q$. Their collision sum is
+\[
+ C=\frac{r(q+1)^2+(m-r)q^2}{T^2}
+  =\frac1m\left(1+\frac{r(m-r)}{T^2}\right).
+\]
+Here complete output blocks are independent. The collision dimension is $-\log C/(n\log 3)$: at a fixed phase partial blocks contribute bounded factors, and mixing finitely many phases changes squared norms by at most constant factors compared with the largest. The table uses exact integer counts before taking logs.
+\begin{center}
+\begin{tabular}{r|rrrrr}
+Block length & 1&2&4&10&20\\ \hline
+$D_2$ &0.892789&0.975767&0.996951&0.999947&0.999999898
+\end{tabular}
+\end{center}
+The approximation concerns rates. Every finite block length still misses equality. For any fixed bound on the number of hidden states there are only finitely many deterministic routing tables up to names. A stationary mixture has collision rate no larger than that of its best component by positivity. Thus approaching a forbidden equality requires unbounded state counts.
+\newpage
+\section*{5. Three independent calibrations}
+\begin{theorem}[Common dimensions]
+Let three strongly connected finite graph instruments be saturated at distinct prime scales $p_i$, periods $g_i$ and ticket counts $B_i$. If their dimensions coincide at $D$, put $G=\gcd_i g_i$ and $V=\min_i v_{p_i}(B_i)$. Exactly the values $D=k/G$ with integer $0\le k\le GV$ can occur as the graphs and routings vary with these parameters fixed.
+\end{theorem}
+\begin{proof}
+Each $p_i^D=\lambda_i$ is algebraic as an eigenvalue of an integer matrix. The three real logarithms $\log p_i$ are linearly independent over the rationals by unique factorization. If $D$ were irrational, $1,D$ would be independent too. The Six Exponentials Theorem [4, Theorem 2.1] would make one of $p_i,p_i^D$ transcendental, a contradiction. This step uses only graph growth and agreement.
+
+Write $D=a/b$ in lowest terms. By Theorem 2,
+\[
+       L_i^b=p_i^{ag_i},\qquad L_i\mid B_i^{g_i}.
+\]
+The $p_i$ valuation gives $b\mid g_i$ and $a/b\le v_{p_i}(B_i)$. Thus $b\mid G$ and $D\le V$.
+
+Conversely take a directed cycle of length $g_i$ and replace one edge by $p_i^{Dg_i}$ parallel edges. Its period is $g_i$ and the product of edge multiplicities per lap is its Perron root raised to $g_i$. That product divides $B_i^{g_i}$. Apply Theorem 2 to each cycle.
+\end{proof}
+
+For periods $2,4,6$ and budgets $8,27,125$ at scales $2,3,5$, the candidate dimensions are $0,1/2,\ldots,3$. With periods $2,3,5$ the candidates are $0,1,2,3$. Only an independent lower bound above two would pick out three in the latter example. If no input entropy may remain hidden at positive rate, Theorem 1 forces $B_i=\lambda_i$; exact common dimension is then an integer, since $p_i^D$ is integral and $D$ rational.
+
+The theorem requires genuinely different calibrations. Regrouping ticks of one instrument into blocks merely raises its scale to integer powers and cannot supply three independent logarithms. Sufficiency does not construct a single physical space realizing all three metrics.
+\newpage
+\section*{6. A changing dimension from a fixed source}
+Let a clock have integer state $(t,n,x,y)$, seed $(1,1,1,0)$ and quadratic update
+\[
+        (t^2,\ t(n+t),\ nx-ty,\ ny+tx).
+\]
+At tick $n$ a fixed sign test on $x$ selects four equiprobable children if positive and two otherwise. Use a fresh pair of fair bits, ignoring one in the binary case. This is a finite branching rule driven by an unbounded clock. The sign test is an explicit additional operation. It lies outside the stationary finite-state hypotheses.
+
+\begin{theorem}[Oscillating finite-scale readings]
+At scale two, count, Shannon and collision readings agree at every depth. Each has lower and upper limiting slopes
+\[
+              1+\frac1{1+e^\pi},\qquad 1+\frac{e^\pi}{1+e^\pi}.
+\]
+\end{theorem}
+\begin{proof}
+Every length-$m$ history has the same probability and the common reading is one plus the fraction of positive real parts so far. With $z_n=x_n+i y_n$ one has $z_{n+1}=(n+i)z_n$. The unwrapped angle is
+\[
+ \theta_n=\sum_{j<n}\arctan(1/j)=\log n+C+o(1),
+\]
+since $\arctan(1/j)-1/j=O(j^{-3})$ and the harmonic sum minus $\log n$ converges. The increments vanish. Successive sign changes correspond to successive crossings of $\pi/2+k\pi$ with overshoot tending to zero. Whether an exact boundary hit is counted before or after affects the crossing index by at most one. Thus successive change indices have ratio tending to $R=e^\pi$.
+
+At the end of a positive run, summing the lengths of that and earlier positive runs divided by the current time gives the limit $(1-R^{-1})\sum_{j\ge0}R^{-2j}=R/(R+1)$. Indeed, for all sufficiently late crossings the consecutive ratios exceed a fixed number greater than one, providing a summable geometric bound backwards. The initial finite segment vanishes. The next negative run divides the limiting fraction by $R$. Between crossings the running fraction is monotone.
+\end{proof}
+
+Thus agreement at every finite scale need not imply existence of a single asymptotic dimension. The clock comes from the follow-up to Paper XXIX [5]. Here it controls refinement rather than a binary learning task.
+\newpage
+\section*{7. What an experiment could establish}
+For one finite instrument measure three quantities separately. Count accessible histories at a calibrated resolution. Estimate the frequencies of those histories. Compare independent runs for exact matches. The first gives the allowed graph count only with support coverage or a verified transition law. The other two sample a measure. Agreement of slopes at finite precision is consistent with saturation but cannot certify it uniformly by Theorem 3.
+
+\textbf{A spatial bridge.} Suppose $N_n$ legal words label a cover of a bounded spatial region by nonempty cells of diameter at most $C s^{-n}$. Suppose further that every ball of radius $C s^{-n}$ meets at most $K$ cells, with constants independent of $n$. Then for the minimum number $M$ of such balls covering the region,
+\[
+                    N_n/K\le M(C s^{-n})\le N_n.
+\]
+Each cell fits inside a ball centered at one of its points. Each covering ball accounts for at most $K$ cells. Consequently the region has box dimension $D_0$ by monotonicity between successive scales. The overlap hypothesis is essential to this proof. If histories repeatedly label the same region, the recorded dimension can be larger than the spatial one.
+
+\textbf{A physical comparison.} If a conserved isotropic flux crosses shells with area proportional to $r^{d-1}$, its density scales as $r^{1-d}$. Matching that inferred $d$ to a history dimension would require a spatial bridge and the shell law. Diffusion, gravitational leakage and causal order use different assumptions [6--8]. Neither the tensor normalization nor the arithmetic criterion proves these identifications. In particular, a calibrated inverse-square experiment alone cannot validate a uniform finite input alphabet. No measurement of our universe is reported here.
+
+\textbf{What is arithmetic?} The tensor can be contracted over real probabilities. Integrality enters through counting equally probable histories and through the graph spectrum. An integral routing tensor does not require physics to be a modular computer. Even rational probabilities can violate the fixed input budget, as the ternary example illustrates. Sampling with variable waiting times or unrestricted real weights changes the problem.
+
+\textbf{Review questions.} Which parts of the realization criterion already appear in constrained coding? How small can the hidden memory be at exact saturation? How does the cost of near saturation depend on the permitted state count? Can several instruments be realized by compatible refinements of one space rather than by separate models with equal exponents?
+\newpage
+\section*{8. Provenance and checks}
+The maximal entropy characterization is classical [1]. The synchronized tensor expression is a specialization of [2]. State splitting has a long history in constrained coding [3]. The construction here asks for a specified stationary path measure and permits many input histories per output. The arithmetic of several calibrations uses a classical transcendence theorem [4]. The output tensor records an evolving process. Its input and state indices have prescribed roles, so general tensor basis changes need not preserve its meaning.
+
+We offer the exact fixed-rate criterion, its use in the classification of common dimensions and the changing-clock example for comparison with earlier work. We have not established priority. In particular, integer conclusions about powers of $2,3,5$ are classical applications of six exponentials. The period and input constraints are the additional ingredients here.
+
+\textbf{Formal scope.} \texttt{ATG.DimensionExchange} proves the integer clearing argument for repeated walks, the period divisibility implication, phase identities, the block collision identity and the arithmetic constraints after rationality. The analytic and graph arguments, including stationarity, the application of six exponentials, approximation and oscillation, are written proofs. \texttt{dimension\_exchange.py} checks small tensor constructions, two-copy contractions, exponent lists and block counts. It uses exact rational probabilities before numerical logarithms.
+
+{\small
+[1] W. Parry, \href{https://doi.org/10.1090/S0002-9947-1964-0161372-1}{Intrinsic Markov chains}, Trans. Amer. Math. Soc. 112 (1964), 55--66.
+
+[2] J. Breitner and M. Skorski, \href{https://arxiv.org/abs/1709.09699}{Analytic Formulas for Renyi Entropy of Hidden Markov Models}.
+
+[3] B. H. Marcus and R. M. Roth, \href{https://research.ibm.com/publications/bounds-on-the-number-of-states-in-encoder-graphs-for-input-constrained-channels--1}{Bounds on the Number of States in Encoder Graphs for Input-Constrained Channels}.
+
+[4] M. Waldschmidt, \href{https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/DION2005proceedings.pdf}{The Role of Complex Conjugation in Transcendental Number Theory}, Theorem 2.1. See also \href{https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/SixExponentialsIrrationality.pdf}{his discussion of the classical integer-powers example}.
+
+[5] ATG, \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/How-much-of-a-world-can-it-remember}{How much of a world can it remember?} Follow-up to Paper XXIX.
+
+[6] S. Carlip, \href{https://arxiv.org/abs/1904.04379}{Dimension and Dimensional Reduction in Quantum Gravity}.
+
+[7] K. Pardo, M. Fishbach, D. E. Holz and D. N. Spergel, \href{https://arxiv.org/abs/1801.08160}{Limits on the number of spacetime dimensions from GW170817}.
+
+[8] D. D. Reid, \href{https://arxiv.org/abs/gr-qc/0207103}{Manifold dimension of a causal set: Tests in conformally flat spacetimes}.}
+\end{document}

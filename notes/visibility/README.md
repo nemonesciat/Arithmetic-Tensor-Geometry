@@ -1,5 +1,11 @@
 # Generation, evolution and observation
 
+## Paper XXX · Dimension from within
+
+[Review draft](paper-xxx-exchange.pdf) · [Source](paper-xxx-exchange.tex) · [Lean](../../lean/ATG/DimensionExchange.lean) · [Checks](dimension_exchange.py)
+
+A finite routing tensor receives independent uniform inputs. Pages 4–6 separate exact realization of the maximum-entropy path measure from approximation. Page 7 classifies the dimensions shared by three prime scales. Pages 8–9 treat an evolving example and conditions for interpreting path counts spatially.
+
 ## Paper XXIX · Can an observer learn the dimension of its world?
 
 [Review draft](paper-xxix-dimension.pdf) · [Source](paper-xxix-dimension.tex) · [Lean](../../lean/ATG/InternalDimension.lean) · [Checks](internal_dimension.py)
