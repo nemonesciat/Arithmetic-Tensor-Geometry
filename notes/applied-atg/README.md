@@ -39,6 +39,10 @@ Only the line $a=0$ has rank at most one. A two-term decomposition with two inde
 
 This is the classical [rank and border rank example](../../chapters/28-products.md), also discussed in [the entanglement literature](https://arxiv.org/abs/1310.3244). The conclusion concerns the chosen family of tests. Tensor rank itself is discontinuous and separates this pair. Restricting the scalars or bounding local coefficients changes the problem. In particular the divergent coefficients in the displayed construction are exactly what an arithmetic budget might detect.
 
+## Arithmetic homotopy workshop
+
+[Arithmetic homotopy and the cost of a proof](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Arithmetic-homotopy-and-the-cost-of-a-proof) asks when equal tensor maps can be rewritten into one another without losing an observable distinction. Run [path_cost.py](path_cost.py) with Python 3.9 or later and assertions enabled. It enumerates schedules for 36 small cases and prints a shortest seven-swap witness at modulus five. The general proof and the proposed TensorScript interface are on the wiki.
+
 ## Programme on applicability and limits
 
 | Investigation | Deliverable | What would count against the proposed method? |
