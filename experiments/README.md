@@ -1,5 +1,7 @@
 # What Survives Transformation? · Mathematical experiments
 
+[Arithmetic and the order of learning](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/tree/main/experiments/03-optimization) · [Interactive optimization pilot](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/optimization/)
+
 These two investigations accompany Volume II, [draft 0.57b](../volume-ii/README.md). They run offline, independently of the textbook build and interactive companions. No data downloads or third-party packages are needed.
 
 Start with [the illustrated results](Field-guide.pdf) in a browser or read either investigation below. Each folder contains a derivation, a standalone program and its expected CSV. The two experiments count different things. Both happen to involve seven multiplications.

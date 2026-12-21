@@ -1,5 +1,7 @@
 # What Survives Transformation?
 
+[Arithmetic and the order of learning](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/tree/main/experiments/03-optimization) · [Interactive optimization pilot](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/optimization/)
+
 *A First Course in Arithmetic Tensor Geometry*
 
 **[Read the book](#read-the-book)** · [Research library](#research-library) · [Review and contribute](#research-and-review)
