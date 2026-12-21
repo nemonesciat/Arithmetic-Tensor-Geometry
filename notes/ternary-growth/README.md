@@ -4,7 +4,7 @@
 
 ## Standalone manuscripts for review
 
-[Reading path for Papers XXVII–XXXII](../visibility/observation-programme.md)
+[All 32 papers in Volume III reading order](../visibility/volume-iii-research.md) · [Reading path for Papers XXVII–XXXII](../visibility/observation-programme.md)
 
 | Paper | Main question | Files |
 |---|---|---|

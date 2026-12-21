@@ -1,0 +1,64 @@
+# Volume III research in book order
+
+[Working outline](../../volume-iii/README.md) · [All 32 drafts and sources](../ternary-growth/README.md#standalone-manuscripts-for-review) · [Theorem catalogue](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Theorem-catalogue) · [Lean proof index](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Lean-proof-index)
+
+**What can a world discover about the rule that made it?** Follow one quantity through three experiments. First ask what the rule and its starting data supply. Then ask what survives iteration. Finally restrict what an observer can do and ask which distinctions remain accessible.
+
+This is a proposed teaching order. Each draft has one primary home below. The final column gives a question for the reader. Some are exercises, others lead beyond the draft. Check the statement catalogue for hypotheses and proof status.
+
+## Book One · Generation
+
+| Part | Drafts | Experiment |
+|---|---|---|
+| 1 · The economy of transformation | [III](../ternary-growth/paper-iii-prices.pdf) | Change the price on one diagonal direction. Does the cheapest decomposition change before the exponential rate does? |
+| 2 · Tensors as generative objects | [VIII](../group-tensors/paper-viii-projection.pdf) · [IX](../group-tensors/paper-ix-words.pdf) | Project a multiplication table, then erase the shared labels. Which operation can still be reconstructed? |
+| 3 · Arithmetic emergence | [I](../ternary-growth/paper-i-growth.pdf) · [II](../ternary-growth/paper-ii-geometry.pdf) | Track the least coefficient valuation of a quadratic iterate. What does its critical curve let a finite calculation certify? |
+| 4 · The origin of complexity | [X](../visibility/paper-x-instability.pdf) · [XVIII](../visibility/paper-xviii-resources.pdf) · [XIX](../visibility/paper-xix-frames.pdf) | Move a parameter from the rule into the starting lattice. Record what happens to coefficient size, preparation and precision. |
+
+**Editorial test.** Before calling a number generated, inventory the constants in the tensor, seed and readout. Compare Paper I with the closing experiment below. In the latter, an irrational number is deliberately put into a matrix.
+
+## Book Two · Evolution
+
+| Part | Drafts | Experiment |
+|---|---|---|
+| 5 · Tensor dynamics | [XI](../visibility/paper-xi-feedback.pdf) · [XII](../visibility/paper-xii-embeddings.pdf) | Compare maps before and after feeding their outputs back. Does an embedding still simulate the next step? |
+| 6 · Changing tensors and fractal memory | [XIII](../visibility/paper-xiii-changing.pdf) · [XIV](../visibility/paper-xiv-memory.pdf) · [XV](../visibility/paper-xv-behavior.pdf) | Let the state alter the next operation. Which old distinctions remain recoverable as nearby states separate? |
+| 7 · The arithmetic of memory | [XVI](../visibility/paper-xvi-coupling.pdf) · [XVII](../visibility/paper-xvii-emergence.pdf) | Remove a coupling in each step separately. Can one change of coordinates remove it for every step? |
+| 8 · Renormalization and changes of scale | [IV](../ternary-growth/paper-iv-spin.pdf) | Merge the answers of a spin experiment. Which one-bit questions preserve its divisibility rate? |
+
+**Editorial test.** Distinguish the number of iterations, the length of the retained history and the observer's access to that history. In Part 8 a single bit can still require an elaborate measurement. Part 9 asks how much of that cost comes from geometry.
+
+## Book Three · Observation
+
+| Part | Drafts | Experiment |
+|---|---|---|
+| 9 · The geometry of measurement | [V](../ternary-growth/paper-v-memory.pdf) · [XX](../visibility/paper-xx-observation.pdf) | Compare nine and twelve views. Which directions disappear when the reference or the permitted rotations change? |
+| 10 · The geometry of learning | [VI](../ternary-growth/paper-vi-probes.pdf) · [VII](../ternary-growth/paper-vii-singular.pdf) · [XXI](../visibility/paper-xxi-accessible.pdf) | Allow a second question to depend on the first answer. Count questions and the work to compute each answer separately. |
+| 11 · The price of consistency | [XXIV](../visibility/paper-xxiv-commuting.pdf) · [XXV](../visibility/paper-xxv-reconstruction.pdf) | Give two observers a common record. Can both update it, and can its cost reveal the multiplication law? |
+| 12a · Internal experiments | [XXII](../visibility/paper-xxii-beyond.pdf) · [XXIII](../visibility/paper-xxiii-local.pdf) · [XXVI](../visibility/paper-xxvi-internal-cost.pdf) | Return to the two universes. Which perturbations are available from within? What can a scalar reading certify? |
+| 12b · Geometry and dimension | [XXVII](../visibility/paper-xxvii-observation.pdf) · [XXVIII](../visibility/paper-xxviii-geometry.pdf) · [XXIX](../visibility/paper-xxix-dimension.pdf) · [XXX](../visibility/paper-xxx-exchange.pdf) | Identify histories with the same futures. Which dimension survives a change of instrument? |
+| 12c · Exchange and arithmetic | [XXXI](../visibility/paper-xxxi-reconstruction.pdf) · [XXXII](../visibility/paper-xxxii-arithmetic.pdf) | Replace tagged returns with word tests. Which numbers can the observer construct? |
+
+The three rows for Part 12 are stages of one investigation. See the [six-paper reading path](observation-programme.md) for the precise changes to the observer and the associated Lean modules.
+
+## A closing experiment that uses all three books
+
+Use the two devices on pages 1 and 6 of [XXXII](../visibility/paper-xxxii-arithmetic.pdf). In both, a one has probability 1/2 and two consecutive ones have probability 17/64.
+
+1. **Generation.** Place either zero or $\sqrt{2}/32$ in the last diagonal slot of the two-state construction. Identify exactly where the difference enters.
+2. **Evolution.** Sum over an unread site. The resulting transition resets the hidden state, making the two surrounding blocks independent. Compare this with keeping three consecutive sites.
+3. **Observation.** If $p$ is the probability of 111, the code $2048p-288$ represents zero or $\sqrt{2}$. A different question, whether the number of zeros is even, maximizes the probability gap. Ask why constructing a number and distinguishing devices lead to different tests.
+
+The field claim uses independent restarts, Boolean branching and exact comparison. Ordinary samples cannot certify equality uniformly over unknown interior biases. Even exact comparisons do not generally decide whether an arbitrary new parameter enlarges the field in finitely many steps.
+
+## Research to carry forward
+
+| Track | Question to investigate | First check |
+|---|---|---|
+| Generation | Which costs survive moving information between a tensor and its seed? | Hold the allowed coordinate changes and preparation budget fixed before comparing examples. |
+| Evolution | When does removing each coupling separately fail to remove memory over time? | Compare a single simultaneous coordinate change with a sequence that depends on the past. |
+| Observation | What remains accessible at finite precision? | Vary the last diagonal in XXXII and compare the parity gap with the number of independent runs needed to detect it. |
+
+**Writing handoff.** Begin with the two multiplication laws in the outline. Record the allowed inputs, reuse of intermediate products and cost of each multiplication. Keep the solution for Part 12. Use the printing devices as a second example where uninterrupted depth matters even with unlimited independent restarts.
+
+**Review handoff.** For each result headed into the book, record the source statement, the assumptions readers must know, the strongest verified Lean declaration and the step still requiring a written argument. An executable example checks that example. The 32 manuscripts remain review drafts.

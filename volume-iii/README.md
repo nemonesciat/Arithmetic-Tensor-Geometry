@@ -4,6 +4,8 @@
 
 **Can the inhabitants of a mathematical world discover its laws using only the experiments their world permits?**
 
+[Research map for all 12 parts](../notes/visibility/volume-iii-research.md) · [Manuscripts and sources](../notes/ternary-growth/README.md#standalone-manuscripts-for-review)
+
 ## Opening puzzle · Two universes
 
 Start with copies of $a$. The only instrument reads the coefficient of $c$. In both worlds, multiplication is bilinear, distinct basis elements multiply to zero, and $a^2=b$, $b^2=c$. In one world $c^2=0$. In the other $c^2=a$.

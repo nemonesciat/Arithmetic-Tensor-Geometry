@@ -1,6 +1,6 @@
 # Generation, evolution and observation
 
-[Internal observation from XXVII to XXXII](observation-programme.md) · [All manuscripts](../ternary-growth/README.md#standalone-manuscripts-for-review)
+[Volume III research in book order](volume-iii-research.md) · [Internal observation from XXVII to XXXII](observation-programme.md) · [All manuscripts](../ternary-growth/README.md#standalone-manuscripts-for-review)
 
 ## Paper XXXII · Can an observer construct arithmetic from exchange laws?
 
