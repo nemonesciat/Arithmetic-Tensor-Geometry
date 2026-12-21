@@ -1,10 +1,16 @@
 # Volume III research in book order
 
-[Research synthesis](research-synthesis.md) · [All 41 drafts and 292 result entries](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/research/)
+[Research synthesis](research-synthesis.md) · [All 42 drafts and 298 result entries](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/research/)
+
+[XLII · Can persistence select a geometry?](paper-xlii-geometry.pdf) · [Internal readers](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xlii-5/) · [Claude’s subgroup argument and extensions](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xlii-6/) · [Collaborator assessment through XLI](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Third-party-assessment-21-December-2026)
 
 [XLI · Can a persistent record select its own size?](paper-xli-scale.pdf) · [Optimal geometry](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xli-3/) · [Internal reader](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xli-4/)
 
 [XL · The inertia of information](paper-xl-support.pdf) · [Cost of protecting a record](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xl-7/) · [Research programme](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Paper-XL-The-inertia-of-information)
+
+## Distinguishable positions and recoverable comparisons
+
+Claude (Opus 5.6) supplied a finite uniform-move subgroup theorem, its Lean variant under a worst-state hypothesis and a companion argument restoring linear cost under flagged register loss. Paper XLII adds a spectral gap formulation, compact-group limitation and decoder bound. Having obtained positions, one still needs a rule for assigning distances. Relative record errors give one such rule. The cheapest geometry changes from a complete graph to a cycle at the smallest single-loss integer budget. One exact polynomial reader for every damage pattern can require exponential degree. Compare adaptive and approximate readers under a common charge for communication. The signed-loop wiki exercise tests a change of arithmetic on the same graph.
 
 ## Scale selection and internal observation
 
@@ -64,7 +70,7 @@ Theorems 16–19 distinguish four resources. A NAND list compiles directly using
 
 The next test is spatial locality. Charge geometric wire distance, routing depth, precision and storage together. Can a nearest-neighbor compiler preserve the same matched budgets without long addresses? Distinguish threshold robustness from correction of actual stored-bit faults. Compare Valiant, Baier and coauthors, Goles and coauthors, Maass and Orponen, and Gács before making priority claims.
 
-[Applied theorem supplement · XXXIII–XLI](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/)
+[Applied theorem supplement · XXXIII–XLII](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/)
 
 ## Earlier baseline · The representation as a computational resource
 

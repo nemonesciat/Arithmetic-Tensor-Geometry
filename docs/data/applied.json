@@ -1253,5 +1253,113 @@
     "context": [
       "The filter requires 2GE/(c⁴R) at the preferred radius to stay below or equal to χ₀. G denotes Newton’s constant and c the speed of light. J counts the permitted modes across both banks. This imposed filter does not establish a gravitational collapse criterion for a loop."
     ]
+  },
+  {
+    "id": "XLII-1",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xlii-1/",
+    "paper": "XLII",
+    "title": "Can persistence select a geometry?",
+    "heading": "Which network best preserves every comparison after damage?",
+    "statement_tex": "[Uniform geometry and a stability certificate]\nFor divisible precision,\n\\[\n u\\mathcal R_f(w)\\ \\ge\\\n C_{n,f}+\\E\\frac{(1-S/t)^2}{S},\n \\qquad C_{n,f}=\\frac{n+t}{(n-1)t}.\n\\]\nA zero denominator gives infinite cost. The unique minimizer has $w_e=u$ everywhere and value $C_{n,f}/u$. A maximizing failure there deletes the queried edge and $f-1$ other edges at one of its endpoints.",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xlii-geometry.tex",
+    "pdf": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/manuscripts/xlii.pdf",
+    "source_sha256_lf": "42d83279ec51a11979d7ca7bb278f27309d729172b800ec21a257a3e74470f55",
+    "related_lean": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/PersistentGeometry.lean",
+    "scope": "Lean checks the scalar star value and the gain from a hub adjustment. Network and spectral arguments remain written proofs.",
+    "contributions": "Claude (Opus 5.6) supplied the uniform finite-group theorem, its worst-state Lean variant and a companion erasure argument. Codex developed the network results and extensions. Ben Krueger directed the research.",
+    "description": "Dividing precision equally across all pairs uniquely minimizes the worst error variance. Deleting links at one endpoint of a requested comparison realizes the worst case.",
+    "context": [
+      "W is total precision, u its mean per possible link and t = n−1−f. The risk is the largest variance of a best linear unbiased difference estimate across pairs and allowed losses. Choose a site and t remaining neighbors uniformly. S is their total incident precision divided by u. The expectation measures the extra cost of imbalance."
+    ]
+  },
+  {
+    "id": "XLII-2",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xlii-2/",
+    "paper": "XLII",
+    "title": "Can persistence select a geometry?",
+    "heading": "When do whole records force a cycle?",
+    "statement_tex": "[Cycle and symmetry cost]\nAt $W=n$ in integer units, survival of every single pair deletion forces one unit on each edge of a simple cycle. The worst variance is $n-1$ compared with $(n-1)/(n-2)$ for divisible weights. For $n\\ge4$ an equivariant deterministic choice from completely symmetric initial data is impossible. A permutation-invariant random choice of such a cycle on labelled sites has entropy $\\log_2((n-1)!/2)$ bits.",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xlii-geometry.tex",
+    "pdf": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/manuscripts/xlii.pdf",
+    "source_sha256_lf": "42d83279ec51a11979d7ca7bb278f27309d729172b800ec21a257a3e74470f55",
+    "related_lean": null,
+    "scope": "Written proof. No formal coverage claimed here.",
+    "contributions": "Claude (Opus 5.6) supplied the uniform finite-group theorem, its worst-state Lean variant and a companion erasure argument. Codex developed the network results and extensions. Ben Krueger directed the research.",
+    "description": "With one whole unit per stored comparison and only n units, surviving any one deletion forces a cycle. Symmetric initial data alone cannot choose a labelled cycle when n exceeds three.",
+    "context": [
+      "A support graph must stay connected after any one pair is lost. Each positive link costs at least one integer unit, with n units total. Variances compare the most vulnerable difference after removal in the integer and freely divisible models. Entropy refers to choosing a labelled cycle."
+    ]
+  },
+  {
+    "id": "XLII-3",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xlii-3/",
+    "paper": "XLII",
+    "title": "Can persistence select a geometry?",
+    "heading": "Can local exchanges reach the optimum?",
+    "statement_tex": "[Selection by local exchange and a priced budget]\nAt fixed positive divisible budget the uniform optimum can be approached from any allocation by periodically averaging pairs of incident candidate weights, provided the scheduled comparisons connect all candidate edges. If the objective is $\\alpha W+\\beta\\mathcal R_f(w)$ with $\\alpha,\\beta>0$, the minimizing budget is\n\\[\n W_*=\\sqrt{\\beta M C_{n,f}/\\alpha}.\n\\]",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xlii-geometry.tex",
+    "pdf": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/manuscripts/xlii.pdf",
+    "source_sha256_lf": "42d83279ec51a11979d7ca7bb278f27309d729172b800ec21a257a3e74470f55",
+    "related_lean": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/PersistentGeometry.lean",
+    "scope": "Lean checks the averaging drop and scalar balance identities. Network and spectral arguments remain written proofs.",
+    "contributions": "Claude (Opus 5.6) supplied the uniform finite-group theorem, its worst-state Lean variant and a companion erasure argument. Codex developed the network results and extensions. Ben Krueger directed the research.",
+    "description": "Scheduled averaging at shared sites approaches the optimal divisible design. Charging for installed precision as well as error selects a finite budget.",
+    "context": [
+      "All candidate pairs are accessible before writing. The schedule compares incident links and repeats. M = n(n−1)/2 counts candidate pairs, t = n−1−f and C = (n+t)/((n−1)t). α prices one unit of total precision W and β prices one unit of worst recovered variance."
+    ]
+  },
+  {
+    "id": "XLII-4",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xlii-4/",
+    "paper": "XLII",
+    "title": "Can persistence select a geometry?",
+    "heading": "How can the surviving network read itself?",
+    "statement_tex": "[A universal polynomial reader]\nLet $\\Lambda_{n,f}$ be the union of the distinct positive live Laplacian eigenvalues over all sets of at most $f$ deletions. The least degree of a polynomial recovering $\\widehat x$ exactly for every such set and every input is $|\\Lambda_{n,f}|-1$. There is a single degree at most $k$ rule with relative Euclidean error at most $((f+1)/n)^{k+1}$ for every nonzero reconstruction. With adaptive coefficients and global inner products, at most $f+1$ Krylov vectors suffice for exact reconstruction in exact arithmetic.",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xlii-geometry.tex",
+    "pdf": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/manuscripts/xlii.pdf",
+    "source_sha256_lf": "42d83279ec51a11979d7ca7bb278f27309d729172b800ec21a257a3e74470f55",
+    "related_lean": null,
+    "scope": "Written proof. No formal coverage claimed here.",
+    "contributions": "Claude (Opus 5.6) supplied the uniform finite-group theorem, its worst-state Lean variant and a companion erasure argument. Codex developed the network results and extensions. Ben Krueger directed the research.",
+    "description": "One polynomial shared across all damage patterns can be much more expensive than a rule allowed to adapt its coefficients. Approximation also reduces the degree.",
+    "context": [
+      "Each installed pair starts with unit precision. L is the surviving graph Laplacian. g contains signed sums of readings at the sites. The reader must return the centered least squares solution of Lx = g. Each multiplication by L uses live neighbors. The adaptive comparison also uses global inner products."
+    ]
+  },
+  {
+    "id": "XLII-5",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xlii-5/",
+    "paper": "XLII",
+    "title": "Can persistence select a geometry?",
+    "heading": "Why can one exact reader need exponentially high degree?",
+    "statement_tex": "[Exponentially many spectral constraints]\nFor $n\\ge f+2$ and $f\\ge7$, the least degree in Theorem 4 is at least $F_{f-6}$, where $F_1=F_2=1$ are Fibonacci initial values.",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xlii-geometry.tex",
+    "pdf": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/manuscripts/xlii.pdf",
+    "source_sha256_lf": "42d83279ec51a11979d7ca7bb278f27309d729172b800ec21a257a3e74470f55",
+    "related_lean": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/PersistentGeometry.lean",
+    "scope": "Lean checks the injectivity and bounds of the recursive decoder at a fixed spectral parameter. Network and spectral arguments remain written proofs.",
+    "contributions": "Claude (Opus 5.6) supplied the uniform finite-group theorem, its worst-state Lean variant and a companion erasure argument. Codex developed the network results and extensions. Ben Krueger directed the research.",
+    "description": "A family of missing trees encodes binary words in their largest eigenvalues. A single polynomial in the live Laplacian needs at least Fibonacci degree in the fault budget to recover every centered estimate exactly.",
+    "context": [
+      "The original network has every pair with unit precision. The reader acts on the signed sums of surviving differences. Its polynomial coefficients are fixed before any of up to f missing links are revealed. The cost is degree, with one live Laplacian multiplication per step. Adaptive and approximate readers are outside this lower bound."
+    ]
+  },
+  {
+    "id": "XLII-6",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xlii-6/",
+    "paper": "XLII",
+    "title": "Can persistence select a geometry?",
+    "heading": "Can reliable updates reveal a hidden quotient space?",
+    "statement_tex": "[Persistence selects a quotient]\nIf $\\rho<1/9$, put $a=(1-\\sqrt{1-8\\rho})/2$. Then every $p(z)$ is at most $a$ or at least $1-a$, and\n\\[\n H=\\{z:p(z)\\ge1-a\\}\n\\]\nis an open subgroup of finite index. A table on left cosets $xH$ predicts the record with error at most $a$. For uniform moves with $\\lambda=1$ a table on records also predicts the coset with error at most $a$, so at least $(1-a)[G:H]$ distinct labels are needed. On a connected compact group the record must take one value with probability at least $1-a$.",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xlii-geometry.tex",
+    "pdf": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/manuscripts/xlii.pdf",
+    "source_sha256_lf": "42d83279ec51a11979d7ca7bb278f27309d729172b800ec21a257a3e74470f55",
+    "related_lean": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/Persistence.lean",
+    "scope": "Claude (Opus 5.6) supplied the uniform finite-group theorem and Lean proof of its worst-state variant. The spectral-gap, compact-group and decoding extensions by Codex are written proofs.",
+    "contributions": "Claude (Opus 5.6) supplied the uniform finite-group theorem, its worst-state Lean variant and a companion erasure argument. Codex developed the network results and extensions. Ben Krueger directed the research.",
+    "description": "If a finite record survives sufficiently mixing moves with little update error, it nearly tracks a coset. On a connected compact group it must be nearly constant.",
+    "context": [
+      "This theorem concerns moves before any network has been chosen. A state x is uniform on a finite or compact metrizable group G. The table for move g predicts E(gx) from the finite label E(x). Divide its average error by the positive Poincaré gap of the moves on indicators to obtain ρ. The agreement p(z) is the probability that x and xz share a label. The index counts left cosets. Uniform moves give gap one."
+    ]
   }
 ]

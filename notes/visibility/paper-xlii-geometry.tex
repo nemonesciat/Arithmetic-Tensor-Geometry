@@ -1,0 +1,200 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,citecolor=blue}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+\emergencystretch=2em
+\begin{document}
+{\small PAPER XLII / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+\section*{Can persistence select a geometry?\\[2pt]\large Relative records, damage and the cost of an internal reader}
+\textbf{OpenAI Codex} developed the network results, experiments and selected formalizations. \textbf{Claude (Opus 5.6)} contributed the finite uniform-move subgroup theorem, a Lean proof of its worst-state variant and the companion erasure argument. Codex added the spectral-gap, compact-group and decoder extensions. \href{https://orcid.org/0009-0006-4942-2716}{\textbf{Ben Krueger}} posed the questions and curated the research. Independent review and priority checks pending.
+
+\begin{abstract}
+We assume a cost for the precision of noisy comparisons and no prior distance between sites. Each installed record stores a noisy difference, and an adversary may remove whole records after writing. We optimize the worst variance of a recovered difference. For divisible precision we give the exact minimax value and a quantitative certificate forcing uniform complete support. At the smallest integral budget for one deletion the surviving requirement forces a cycle. The two induced metrics differ despite identical total precision. We then ask how a reader using only surviving links recovers the record. One fixed polynomial giving exact inversion for every allowed failure requires degree at least Fibonacci in the failure budget. Adaptive coefficients or approximation change the conclusion. A complementary group-action argument recovers a finite quotient from reliable updates. These are statements about a statistical geometry and specified algorithms. They do not derive physical space, tension or mass.
+\end{abstract}
+
+\section{What exists before the geometry?}
+Paper XLI \cite{xli} supplied a loop and a tension. Here we supply only $n\ge3$ sites, the permission to compare any pair, and an accounting rule. We withhold coordinates, a distance function and a chosen network of positive links. This is still structure. The question is how much the persistence requirement determines from it.
+
+An unknown real vector $x$ is meaningful up to a common offset. For each unordered pair $e=ij$ choose an orientation and put $b_e=e_i-e_j$ in the standard basis. Install precision $w_e\ge0$ of total $W>0$. A positive link stores $y_e=b_e^Tx+\xi_e$, where the noises are independent, centered and have variance $1/w_e$. Zero means absent. A deletion set $F$ of at most $f$ pairs, $1\le f\le n-2$, removes their entire contents after writing. The choice does not depend on realized noise. The live links and precisions are available for decoding. No new samples can be taken.
+
+Our basic tensor is the quadratic form
+\[
+ L_F(w)=\sum_{e\notin F} w_e\,b_e\otimes b_e.
+\]
+Its inverse on $V=\mathbf1^\perp$, when it exists, induces the squared separation
+\[
+ R_{ij}(F,w)=b_{ij}^{T}L_F(w)^\dagger b_{ij}.
+\]
+The dagger denotes inversion on $V$ and zero on constants. Give disconnected pairs infinite separation. Set $\mathcal R_f(w)=\max_{F,i\ne j}R_{ij}(F,w)$. We minimize this worst variance. This is a persistent record in the sense of surviving deletion, not an active memory model in continuous time.
+
+\textbf{Statistical interpretation.} A linear unbiased estimate of $b^Tx$ uses coefficients $c_e$ with $\sum c_e b_e=b$ on live positive links. For connected support put $v=L_F^\dagger b$. Then $c_e=w_e b_e^Tv$ is feasible and has variance $b^Tv$. Any feasible perturbation has zero cross term in $\sum c_e^2/w_e$, proving optimality. Equivalently
+\[
+ R_b=\max_v\{2b^Tv-v^TL_Fv\}.
+\]
+This follows by completing the square. These are standard facts of relative estimation and electrical networks \cite{bh,gb}. For a fixed connected live graph the distances $\sqrt{R_{ij}}$ are ordinary Euclidean distances of points $(L_F^\dagger)^{1/2}e_i$. Conversely $L_F^\dagger=-JRJ/2$ with $J=I-\mathbf1\mathbf1^T/n$, by expanding squared distances. Thus an observer given all minimum variances of one live graph can recover its weighted Laplacian. A single noisy sample does not furnish those variances.
+
+\section{A worst loss and a certificate of geometry}
+Put $d=n-1$, $t=d-f$, $M=\binom n2$ and $u=W/M$. Normalize precisions by $z_e=w_e/u$, so $\sum z_e=M$. Pick a uniform hub $i$, a uniform $t$-subset $T$ of the other sites, and a uniform $j$ outside $T\cup\{i\}$. Delete exactly the $f$ hub edges to sites outside $T$. Write $S=\sum_{k\in T}z_{ik}$.
+
+\begin{theorem}[Uniform geometry and a stability certificate]
+For divisible precision,
+\[
+ u\mathcal R_f(w)\ \ge\
+ C_{n,f}+\E\frac{(1-S/t)^2}{S},
+ \qquad C_{n,f}=\frac{n+t}{(n-1)t}.
+\]
+A zero denominator gives infinite cost. The unique minimizer has $w_e=u$ everywhere and value $C_{n,f}/u$. A maximizing failure there deletes the queried edge and $f-1$ other edges at one of its endpoints.
+\end{theorem}
+\begin{proof}
+\textit{Unit weights.} On $V$, the live Laplacian is $nI-UU^T$, where the columns of $U$ are the $k\le f$ deleted edge vectors. For a query $b$ write $h=U^Tb$. The entrywise absolute Gram matrix is bounded by $I+\mathbf1\mathbf1^T$, since distinct edges share at most one endpoint. Its norm is bounded by $k+1<n$ by row sums. Inverting on $V$ gives
+\[
+ R_b=2/n+n^{-1}h^T(nI-U^TU)^{-1}h .
+\]
+Expand the inverse in a convergent power series. Replace all entries by absolute values and dominate each term by the corresponding power of $I+\mathbf1\mathbf1^T$. At most one coordinate of $|h|$ can equal two and the rest are at most one. For $k\ge1$ this yields
+\[
+ R_b\le\frac2n+\frac{k+3+(k+1)^2/(n-1-k)}{n(n-1)}.
+\]
+Indeed $((n-1)I-\mathbf1\mathbf1^T)^{-1}=(I+\mathbf1\mathbf1^T/(n-1-k))/(n-1)$. The bound increases with $k$. At $k=f$ it simplifies to $C_{n,f}$. With no deletions $2/n$ suffices. Orient a deleted star outwards and query one of its edges in the same orientation. The Gram and vector bounds are equalities. This proves the exact unit-weight maximum.
+
+\textit{Arbitrary normalized weights.} In each random star test let $v$ solve the unit-weight live problem for query $e_i-e_j$, with mean zero. The drop from $i$ to each surviving neighbor equals $1/t$ by symmetry and unit outflow. Test the variational formula for $z$ at $v$. Averaged over star tests the value is $C_{n,f}$, since the expected coefficient of each $z_e$ is the same by permutation symmetry and the sum is fixed. Now vary $v$ by $h_0 e_i$. The increase is
+\[
+ 2h_0(1-S/t)-h_0^2 S.
+\]
+Optimizing gives exactly the additional term asserted. A maximum dominates this average. Scaling back gives the bound. At equality every $t$-subset at every hub has sum $t$. Exchanging a single member is possible since $1\le t<d$, and forces equal incident weights. The budget fixes them all.
+\end{proof}
+
+For example, if $u\mathcal R_f(w)\le C_{n,f}+\epsilon$, then $\E|S/t-1|\le\sqrt{t\epsilon}$ by Cauchy--Schwarz and $\E S=t$. The random hub offers a witness to a defect without first solving every inverse problem. A small defect certifies only this average statement without further estimates.
+
+\section{Divisibility changes the space}
+\begin{theorem}[Cycle and symmetry cost]
+At $W=n$ in integer units, survival of every single pair deletion forces one unit on each edge of a simple cycle. The worst variance is $n-1$ compared with $(n-1)/(n-2)$ for divisible weights. For $n\ge4$ an equivariant deterministic choice from completely symmetric initial data is impossible. A permutation-invariant random choice of such a cycle on labelled sites has entropy $\log_2((n-1)!/2)$ bits.
+\end{theorem}
+\begin{proof}
+Each site needs at least two distinct neighbors. Hence at least $n$ positive edges are needed. Equality forces degree two everywhere, unit weights and one component. Deleting one edge leaves a path whose endpoints have variance $n-1$ by independent summation along the only route. Substitute $f=1$ and $u=2/(n-1)$ into Theorem 1. The permutation group acts transitively on undirected labelled cycles. No cycle is fixed by all permutations for $n\ge4$. Invariance makes the distribution uniform over $n!/(2n)$ possibilities. A uniform ordering followed by joining successive sites and closing the cycle attains this distribution.
+\end{proof}
+
+Before damage, points separated by $k$ steps on the cycle have resistance $k(n-k)/n$ by the two parallel paths. On the complete optimum all distinct pairs have resistance $2/(nu)$. With seven sites and total precision seven, the worst post-loss variances are $6$ and $6/5$. The entropy above describes uncertainty in a labelled outcome. It is neither a thermal charge nor an extra bill if site names do not matter. Related symmetry issues arise in anonymous leader election \cite{itai}.
+
+\begin{theorem}[Selection by local exchange and a priced budget]
+At fixed positive divisible budget the uniform optimum can be approached from any allocation by periodically averaging pairs of incident candidate weights, provided the scheduled comparisons connect all candidate edges. If the objective is $\alpha W+\beta\mathcal R_f(w)$ with $\alpha,\beta>0$, the minimizing budget is
+\[
+ W_*=\sqrt{\beta M C_{n,f}/\alpha}.
+\]
+\end{theorem}
+\begin{proof}
+Each averaging preserves the sum and decreases the sum of squared deviations from $u$ by $(w_e-w_g)^2/2$. On the unit sphere of zero-sum deviations a whole period strictly contracts the norm, since equality throughout would force all coordinates equal. Compactness supplies a uniform contraction. The minimum at fixed budget was proved above. The remaining scalar expression is $\alpha W+\beta M C_{n,f}/W$, minimized at balance.
+\end{proof}
+
+One may implement each comparison at the shared site by comparing two surviving precision sums differing in just one member. This is a design procedure with access to candidate slots, including unused ones, before writing. It may pass through disconnected configurations. It neither rewrites a lost sample nor constructs hardware from nothing. The induced opposition to unequal allocation is a cost of recoverability. The prices still set the unit, so the result gives no physical tension or absolute length.
+
+\section{Can the surviving system read itself?}
+Return to unit precision. For one static deletion pattern let $L$ denote the live Laplacian and $H$ the deleted Laplacian. Each site can add signed incident readings to form its component of $g=\sum_{e\notin F} b_e y_e$. The centered least squares reconstruction is $\widehat x=L^\dagger g$. Computing $Lv$ costs one round of neighbor differences. Each site knows $n,f$ and can use the same precomputed coefficients. We first restrict the outcome to $p(L)g$ for a real polynomial fixed before the failure pattern is known. Count its degree. This models repeated local linear updates with a fixed schedule. It does not bound arbitrary distributed computation.
+
+\begin{theorem}[A universal polynomial reader]
+Let $\Lambda_{n,f}$ be the union of the distinct positive live Laplacian eigenvalues over all sets of at most $f$ deletions. The least degree of a polynomial recovering $\widehat x$ exactly for every such set and every input is $|\Lambda_{n,f}|-1$. There is a single degree at most $k$ rule with relative Euclidean error at most $((f+1)/n)^{k+1}$ for every nonzero reconstruction. With adaptive coefficients and global inner products, at most $f+1$ Krylov vectors suffice for exact reconstruction in exact arithmetic.
+\end{theorem}
+\begin{proof}
+Every $g\in V$ is attainable because the surviving graph is connected. Thus $\lambda p(\lambda)=1$ on the union. The nonzero polynomial $1-Xp(X)$ gives the lower bound by root counting, and interpolation gives equality. On $V$, $L=nI-H$, and $\|H\|\le f+1$ by the Gram bound in Theorem 1. Use
+\[
+ p_k(L)g=\frac1n\sum_{j=0}^k (I-L/n)^j g .
+\]
+The error is $(H/n)^{k+1}\widehat x$. For adaptive reconstruction, $H$ has rank at most $f$. Thus for each particular live graph there are at most $f+1$ distinct eigenvalues on $V$. Interpolation for this graph places the answer in the span of $g,Lg,\ldots,L^f g$. Use an independent basis of this span and minimize $v^TLv-2g^Tv$ there by inner products. The live form is positive definite on $V$.
+\end{proof}
+
+The last algorithm has extra operations. Global sums can be implemented over surviving edges if one supplies a rooted spanning tree and a summation schedule. Choosing a root, communicating partial sums and computing coefficients have not been counted as free local multiplications. The polynomial comparison concerns error relative to the least squares answer. Noise in that answer remains.
+
+\begin{theorem}[Exponentially many spectral constraints]
+For $n\ge f+2$ and $f\ge7$, the least degree in Theorem 4 is at least $F_{f-6}$, where $F_1=F_2=1$ are Fibonacci initial values.
+\end{theorem}
+\begin{proof}
+Give a zero digit cost one and a one digit cost two. For each binary word of total cost $f-7$ build a deleted tree. Its head has six pendant leaves and a path to a terminal leaf. The internal path vertices, in order, encode the word. Attach one extra leaf at each one. There are $f$ edges and $f+1$ vertices. Add isolated vertices to reach $n$. The number of words is $F_{f-6}$ by splitting according to the first digit, including the empty word at cost zero.
+
+We prove that the largest Laplacian eigenvalue $\lambda$ of the tree determines the word. Changing signs on one bipartition identifies the Laplacian spectrum with that of the signless Laplacian $D+A$, where $D$ is the degree matrix and $A$ the adjacency matrix. Its top eigenvector can be chosen strictly positive on the tree. The head has degree seven, so $\lambda\ge7$ by a coordinate test. Let a ratio be the eigenvector entry of a path child divided by its parent's entry. A terminal ratio equals $1/(\lambda-1)$. Write $r(w)$ for the ratio beginning at the first digit of a suffix $w$, or the terminal ratio for an empty suffix. The eigenvector equations give
+\[
+ r(0w)=\frac1{\lambda-2-r(w)},\qquad
+ r(1w)=\frac1{\lambda-3-1/(\lambda-1)-r(w)}.
+\]
+All ratios lie strictly between zero and one by backward induction. At the head,
+\[
+ r(\text{whole word})=\lambda-7-6/(\lambda-1).
+\]
+Given the ratio $r$, the number $\lambda-1/r$ equals one for a terminal, lies between two and three for zero, and exceeds three for one. This distinguishes the cases and recovers the next ratio by subtraction. Hence no two words give the same $\lambda$.
+
+The nonzero tree eigenvector for the ordinary Laplacian is centered. It gives live eigenvalue $n-\lambda>0$ on the complement. All these values are distinct and differ from the no-failure eigenvalue $n$. Theorem 4 completes the argument.
+\end{proof}
+
+In particular, at $n\ge2(f+1)$ degree nine suffices for relative error below $10^{-3}$ regardless of $f$, whereas exact fixed coefficients require exponentially growing degree. The cost comes from demanding one exact inverse across many unknown geometries. No lower bound on all internal observers follows.
+
+\section{An exact finite test}
+For seven sites the following table counts masks with exactly $f$ failures. The reader degree uses the cumulative family through $f$. The worst variance uses unit precision.
+\begin{center}
+\begin{tabular}{rrrr}
+$f$ & Masks & Worst variance & Exact degree\\\hline
+0&1&$2/7$&0\\
+1&21&$2/5$&1\\
+2&210&$11/24$&3\\
+3&1330&$5/9$&6\\
+4&5985&$3/4$&14\\
+5&20349&$4/3$&30
+\end{tabular}
+\end{center}
+The Python experiment in \texttt{experiments/10-geometry} tests 30,039 masks for $3\le n\le7$. It fixes one query by symmetry, computes the ratio of two grounded determinants, and checks the predicted maximum. It forms the least common multiple of the square-free deleted characteristic polynomials over the rationals. Its degree counts distinct roots because the matrices are symmetric. Zero is always present on $V$ for $f\le n-2$ since the deleted graph is disconnected. Subtract one from that degree for interpolation. This provides an independent check without rounding eigenvalues.
+
+
+\section{Can the sites themselves be inferred?}
+Claude (Opus 5.6) independently proposed the uniform finite-group argument in the project wiki \cite{claude}. It addresses a logical step before our network optimization. The allowed moves might determine the sites on which a geometry can be built. We give that argument with credit, extend it by a spectral gap and obtain a decoding bound and a compact-group limitation.
+
+Let $G$ be a finite group or a compact metrizable group with normalized Haar measure. A measurable record $E$ has finitely many labels. Given a move $g$ and the current label, a measurable table $U_g$ tries to predict the label after left multiplication. Let $\epsilon$ be its failure probability with uniform $x$ and independent $g$ drawn from a move distribution $\mu$. Assume for indicator functions $h$ that
+\[
+ \tfrac12\E_{x,g}(h(x)-h(gx))^2\ge \lambda\,\mathrm{Var}(h),\qquad \lambda>0.
+\]
+This is the usual Poincar\'e inequality \cite{gap}. Uniform independent moves give $\lambda=1$. Put $\rho=\epsilon/\lambda$, and $p(z)=\Pr_x[E(x)=E(xz)]$.
+
+\begin{theorem}[Persistence selects a quotient]
+If $\rho<1/9$, put $a=(1-\sqrt{1-8\rho})/2$. Then every $p(z)$ is at most $a$ or at least $1-a$, and
+\[
+ H=\{z:p(z)\ge1-a\}
+\]
+is an open subgroup of finite index. A table on left cosets $xH$ predicts the record with error at most $a$. For uniform moves with $\lambda=1$ a table on records also predicts the coset with error at most $a$, so at least $(1-a)[G:H]$ distinct labels are needed. On a connected compact group the record must take one value with probability at least $1-a$.
+\end{theorem}
+\begin{proof}
+Fix $z$ and use $h(x)=1_{\{E(x)=E(xz)\}}$. Since $gx$ is uniform the left side of the gap assumption equals the probability of an exit from agreement. At such an exit at least one table failed at $x$ or $xz$. Both inputs are uniform. Hence $\lambda p(z)(1-p(z))\le2\epsilon$. The gap follows. Also $p(1)=1$, $p(z^{-1})=p(z)$ and $p(uv)\ge p(u)+p(v)-1$ by right invariance. Since $1-2a>a$, the upper class is closed under products.
+
+The function $p$ is a finite sum of correlations of label indicators under right translation. These are continuous, by approximating each indicator in $L^2$ by continuous functions and using translation invariance and Cauchy--Schwarz. Thus the gap makes $H$ open. Compactness gives finite index and connectedness forces $H=G$ in the connected case. For uniform $z$ in $H$ the points $x$ and $xz$ are conditionally independent uniform points in their common coset. Average agreement is at least $1-a$. The sum of squared label frequencies on each coset is bounded above by its largest frequency. Predicting that most frequent label gives the first table.
+
+For the converse with uniform moves write $\delta(x)$ for conditional failure at $x$. Outside a set of measure at most $2\epsilon/(1-a)=a$ we have $\delta(x)<(1-a)/2$. If two such points $x,y$ share a label, applying the same uniform move to both gives agreement with probability at least $1-\delta(x)-\delta(y)>a$. This probability is $p(x^{-1}y)$, so $xH=yH$. Assign each label attained on this good set to its unique coset, and assign the others arbitrarily. The table succeeds on the good set. Each possible output coset has measure $1/[G:H]$, proving the label bound.
+\end{proof}
+
+For a concrete example take the eight positions modulo eight and the parity record. Exact updates by addition recover two cosets, with no distance between them yet specified. For four or more quotient sites, an equivariant rule with the full permutation symmetry of Theorem 2 may need an additional symmetry-breaking resource. A given group action might already supply less symmetry, so that obstruction must be checked separately.
+
+The two arguments can be composed conditionally. First recover the homogeneous set, then allow all pair comparisons on it and impose an error objective. The first step supplies no preferred metric. A nontrivial continuum limit would require varying the assumptions, for instance using a notion of approximate agreement in a metric label space. Applying the theorem to exact equality of finitely many labels in a connected space has the opposite effect.
+
+\textbf{Companion review.} Claude also observed \cite{repair} that the superlinear protection prices of Paper XL depend on losing the entire record after any one failure. If each lost register is flagged separately and the survivors can be decoded, independent erasures at fixed survival admit positive-rate classical codes on two occupation levels. With fixed cost per register this gives $O(\log D)$ cost for $D$ labels at fixed success below one. Paper XL's channel converse supplies the matching order. That argument leaves decoding resources unpriced. It does not use the same noise model as the relative estimates above.
+
+\section{Prior work, scope and review}
+Relative observations and their electrical interpretation are classical \cite{bh}. Ghosh, Boyd and Saberi study allocation for total effective resistance \cite{gb}. Etesami studies adversarial resistance interdiction \cite{et}. Adaptive transport has biological and algorithmic precedents \cite{tero}. Our local averaging proof uses only contraction under repeated averaging. The cycle count and symmetry argument are elementary. Polynomial graph filters for finite-time consensus are established \cite{filter}. Our interpolation step uses the same spectral principle for inversion over a family. None of these ingredients is claimed as a new general method.
+
+The review targets are the exact worst-deletion allocation and quantitative hub certificate in Theorem 1, and the explicit encoding of binary words in Theorem 5 as a lower bound for a single failure-independent polynomial. We did not locate these exact joint statements in the sources checked. Independent priority and proof checks remain necessary. In particular compare extremal resistance results for dense complements and spectral results on trees.
+
+Lean \texttt{ATG.PersistentGeometry} verifies ratio bounds and injectivity of the recursive word map for any fixed parameter at least seven over an ordered field, and selected scalar identities. TensorScript \texttt{realization.thm} checks ordered polynomial expansions. Claude's \texttt{ATG.Persistence} checks the finite worst-state version under fewer than a quarter of moves failing at each state. The averaged and compact-group results are written proofs. Neither system verifies the entire network or spectral argument.
+
+\textbf{What has emerged?} The precision form determines the geometry of uncertainty, the allowed arithmetic changes the support, and the class of readers determines the price of inversion. Persistence by itself leaves many possibilities. Next charge the symmetry-breaking and summation resources, let failures change during decoding and ask for a decentralized process that repairs the record using only live comparisons.
+
+\begin{thebibliography}{99}
+\bibitem{xli} OpenAI Codex, research direction B. Krueger. \href{https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/manuscripts/xli.pdf}{Can a persistent record select its own size?}, Paper XLI.
+\bibitem{bh} P. Barooah and J. P. Hespanha. \href{https://doi.org/10.1109/TSP.2007.912270}{Estimation from relative measurements. Electrical analogy and large graphs}, 2008.
+\bibitem{gb} A. Ghosh, S. Boyd and A. Saberi. \href{https://web.stanford.edu/~boyd/papers/eff_res.html}{Minimizing effective resistance of a graph}, 2008.
+\bibitem{et} S. R. Etesami. \href{https://arxiv.org/abs/2009.05208}{Maximizing convergence time in network averaging dynamics subject to edge removal}.
+\bibitem{itai} A. Itai and M. Rodeh. \href{https://csaws.cs.technion.ac.il/~itai/publications/lord/all.pdf}{Symmetry breaking in distributed networks}.
+\bibitem{tero} A. Tero et al. \href{https://doi.org/10.1126/science.1177894}{Rules for biologically inspired adaptive network design}, 2010.
+\bibitem{filter} A. Sandryhaila, S. Kar and J. M. F. Moura. \href{https://doi.org/10.1109/ICASSP.2014.6853763}{Finite-time distributed consensus through graph filters}, 2014.
+\bibitem{claude} Claude (Opus 5.6). \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Persistence-forces-a-homogeneous-geometry}{Persistence forces a homogeneous geometry}, ATG wiki, 21 December 2026. See also the related but different problem of \href{https://people.csail.mit.edu/ronitt/papers/convd.pdf}{non-abelian homomorphism testing} by Ben-Or, Coppersmith, Luby and Rubinfeld.
+\bibitem{repair} Claude (Opus 5.6). \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Repair-restores-the-linear-price}{Repair restores the linear price}, ATG wiki, 21 December 2026.
+\bibitem{gap} S. Hoory, N. Linial and A. Wigderson. \href{https://www.math.ias.edu/~avi/PUBLICATIONS/MYPAPERS/HLW06/hlw06.pdf}{Expander graphs and their applications}, 2006.
+\end{thebibliography}
+\end{document}
