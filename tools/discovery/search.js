@@ -9,6 +9,8 @@
   const rows = [...document.querySelectorAll('.row')].map(el => ({
     el, text: normalize([...el.querySelectorAll('.tag,strong,small')].map(x=>x.textContent).join(' ')+' '+el.dataset.search+' '+el.pathname)
   }));
+  const list=document.querySelector('#question-list');
+  const rank=list ? questionRank(rows.map(r=>r.el.dataset.search)) : null;
   const count = document.querySelector('.count');
   const params = new URLSearchParams(location.search);
   input.value = params.get('q') || '';
@@ -16,7 +18,15 @@
   const apply = () => {
     const words = normalize(input.value).split(/\s+/);
     let n = 0;
-    for (const {el,text} of rows) {
+    if (list) {
+      for (const {index,score} of rank(input.value)) {
+        const el=rows[index].el;
+        el.hidden=(input.value.trim()!=='' && !score) ||
+          filters.some(f=>f.value && el.dataset[f.dataset.field]!==f.value);
+        if (!el.hidden) n++;
+        list.appendChild(el);
+      }
+    } else for (const {el,text} of rows) {
       el.hidden = !(words.every(w=>text.includes(w)) && filters.every(f=>!f.value || el.dataset[f.dataset.field]===f.value));
       if (!el.hidden) n++;
     }

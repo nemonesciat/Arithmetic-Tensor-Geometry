@@ -35,3 +35,31 @@ The JSON is a human review sheet, not an upload payload. Creator fields are inte
 ## Corrections
 
 Use the reader-report issue template. Record the paper ID, result ID, source revision and a reproducible calculation. A correction should link the report, the change and its verification. Preserve historical links. Keep mathematical review, computational verification and editorial changes distinct.
+
+## Discovery tests
+
+[Pre-publication web baseline](external-baseline.json) · The 32 unscoped probes produced 272 parsed URLs and no direct project hits on 21 December 2026 UTC. This is a sample from one search service. It does not measure all web indexes.
+
+Start at the [question index](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/) or download [questions.json](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/questions.json). Follow `statement` to the claim and `source` to its assumptions. Preserve the paper number, source revision and evidence scope. Related questions are suggestions from embedding similarity across papers. They imply no mathematical dependency.
+
+The [benchmark](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/benchmark/) uses one manually written paraphrase per paper. No query is a search document. The same editor prepared both sets, so use newly written questions for independent evaluation. Preserve the first edition as a baseline. The target is editorial, and several papers may be relevant. The top-three metric counts papers after deduplication. An unmatched keyword query is a miss. The strongest question score determines each paper's position.
+
+- The website and benchmark use the same BM25 implementation in `rank.js`. It scores question text, title, selected result summary, keywords and abstract. No external service processes site searches.
+- The semantic baseline compares individual questions only, using cosine similarity of normalized 384-dimensional vectors. The site uses the nearest question from a different paper as a suggestion. For arbitrary free-text semantic searches run the Python command below. The two retrieval methods have different inputs.
+- Use Python with NumPy and ONNX Runtime. Download `vocab.txt` and `onnx/model.onnx` from [all-MiniLM-L6-v2 at the pinned revision](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/tree/1110a243fdf4706b3f48f1d95db1a4f5529b4d41) into the same relative paths under `ATG_MODEL`, or use the existing Hugging Face cache. The implementation uses uncased English WordPiece and mean pooling. Use [the model card](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) for background. No model weights are distributed here.
+
+```sh
+python tools/discovery/semantic.py "Can a quadratic map generate a Liouville number?"
+# After editing question or test sources, regenerate vectors and semantic ranks.
+python tools/discovery/semantic.py --build
+python tools/discovery/build.py
+python tools/discovery/validate.py
+```
+
+For outside discovery, export queries with `python tools/discovery/external.py`. Search each without a project hint or site filter. Record engine, date, query and the first ten organic URLs. Keep each engine and date in its own file. Score a JSON object mapping each query to an ordered list of URLs using `python tools/discovery/external.py responses.json`. Omit failed requests and use an empty list for a successful search with zero results. The scorer checks direct links to paper-specific pages, sources, guides or statements. It ignores shared indexes and the benchmark. Check redirects and unfamiliar mirrors manually. Verify exact-title controls separately. Published test wording may contaminate future measurements.
+
+## Search console setup
+
+Use a URL-prefix property for `https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/`. Save only public HTML verification token values in `verification.json` under `google-site-verification` or `msvalidate.01`, rebuild and keep the tags after verification. Never store account credentials. Submit the [project sitemap](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/sitemap.xml) in the verified property. A project path cannot set the host's robots policy. If the user site is configured later, add the sitemap directive to its root robots file while preserving any existing rules. Verify Tensor Space separately. The GitHub repository and wiki pages on github.com are outside this prefix.
+
+Link independent discussions or reviews only after checking their provenance. Cite a specific result with its pinned source. A bibliographic link from this project to another work is not evidence of a citation in the other direction.

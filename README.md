@@ -4,6 +4,8 @@
 
 **[Read the book](#read-the-book)** · [Research library](#research-library) · [Review and contribute](#research-and-review)
 
+[Mathematical questions](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/) · [Discovery benchmark](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/benchmark/) · [Tensor Space](https://nemonesciat.github.io/Tensor-Space/studio-094.html#studio) · [TensorScript](https://github.com/nemonesciat/TensorScript) · [Research wiki](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki)
+
 > Arithmetic Tensor Geometry is an independently curated, openly accessible mathematical research library developed through human-directed artificial intelligence. Its purpose is to discover, preserve and communicate mathematical knowledge in forms that both humans and machines can understand, verify and extend.
 
 **OpenAI Codex** developed the mathematical arguments, wrote the manuscripts and formalized selected steps in Lean. **[Ben Krueger](https://orcid.org/0009-0006-4942-2716)** posed research questions, connected ideas across topics and curated the library. **Claude** contributed specific constructions and reviewed selected drafts. The two course volumes have separate acknowledgements.

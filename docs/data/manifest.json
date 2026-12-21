@@ -5,9 +5,33 @@
   "site": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/",
   "repository": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry",
   "content_commit": "099c007ad9d40265b72a952f8501db1ae2e3481f",
-  "wiki_commit": "bfddd63bcac090068e65214f44b6f35a439e0a68",
+  "wiki_commit": "97932e27a5e79946cb99e7d08be65c12ec2cb544",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "datasets": {
+    "questions": {
+      "description": "96 questions with statement sources, Lean links and semantic neighbours",
+      "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/questions.json",
+      "count": 96,
+      "sha256": "73157d241e09fac1e20bdb1fe9bc6c2f6d6726c2b44a2bbe333ed75ae1329d68"
+    },
+    "benchmark": {
+      "description": "32 separate retrieval probes with keyword and semantic ranks",
+      "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/benchmark.json",
+      "count": 32,
+      "sha256": "99da711aa54e8333e7dd6b14b10df7eb66a88374bd370caf34ebc08f4b8ee7bd"
+    },
+    "embeddings": {
+      "description": "384-dimensional MiniLM question vectors keyed by question ID",
+      "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/embeddings.json",
+      "count": 96,
+      "sha256": "3eb98639bc45cb5b1de87cdf71c18867325466d80b50a31ba5c997f8bbb329b8"
+    },
+    "resources": {
+      "description": "Tensor Space, TensorScript and wiki resources",
+      "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/resources.json",
+      "count": 5,
+      "sha256": "0b3673bc0c99f7a783cd1b22e9399038fa03653d89c194dd0c08f00d82f3841a"
+    },
     "credits": {
       "description": "Contributions by paper, with statement sources and linked Lean steps",
       "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/credits.json",
@@ -53,8 +77,8 @@
     "wiki": {
       "description": "Public wiki page titles, URLs and descriptions",
       "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/wiki.json",
-      "count": 405,
-      "sha256": "643ccf8201d14d26b206a3bbb47c11bcc64d07ded6c0ad9869a77ba3d4521e9e"
+      "count": 406,
+      "sha256": "3e324f4590145ead91bf4309e28e533614ccb19104217576abf350f59453013d"
     },
     "reviews": {
       "description": "Sources for corrections, review requests and verification scope",

@@ -1,0 +1,1624 @@
+[
+  {
+    "paper": "I",
+    "result": "i-theorem-1",
+    "question": "Can a quadratic tensor with integer coefficients generate transcendental growth?",
+    "id": "i-q1",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/i/#q1",
+    "topic": "Arithmetic growth",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/i-theorem-1/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-i-growth.tex#L53-L65",
+    "lean": [
+      {
+        "id": "TernaryOrbit:prime_growth",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/TernaryOrbit.lean#L156"
+      },
+      {
+        "id": "TernaryMerge:algebraic_independence",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/TernaryMerge.lean#L200"
+      }
+    ],
+    "summary": "Regular ternary quadratics with Liouville growth and dependence by orbit",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/i/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xi/#q1"
+  },
+  {
+    "paper": "I",
+    "result": "i-theorem-1",
+    "question": "When are Liouville limits of ternary iterations algebraically independent?",
+    "id": "i-q2",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/i/#q2",
+    "topic": "Arithmetic growth",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/i-theorem-1/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-i-growth.tex#L53-L65",
+    "lean": [
+      {
+        "id": "TernaryOrbit:prime_growth",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/TernaryOrbit.lean#L156"
+      },
+      {
+        "id": "TernaryMerge:algebraic_independence",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/TernaryMerge.lean#L200"
+      }
+    ],
+    "summary": "Regular ternary quadratics with Liouville growth and dependence by orbit",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/i/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/x/#q1"
+  },
+  {
+    "paper": "I",
+    "result": "i-corollary-1",
+    "question": "Can one map prescribe coefficient growth at several primes?",
+    "id": "i-q3",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/i/#q3",
+    "topic": "Arithmetic growth",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/i-corollary-1/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-i-growth.tex#L144-L147",
+    "lean": [],
+    "summary": "Prescribing growth at finitely many primes",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/i/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xviii/#q3"
+  },
+  {
+    "paper": "II",
+    "result": "ii-theorem-1",
+    "question": "When do bounded polynomial congruences force rational growth?",
+    "id": "ii-q1",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/ii/#q1",
+    "topic": "Arithmetic growth",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/ii-theorem-1/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-ii-geometry.tex#L47-L54",
+    "lean": [
+      {
+        "id": "MovingPrice:tail_separation",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/MovingPrice.lean#L102"
+      },
+      {
+        "id": "MovingPrice:repeated_tail",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/MovingPrice.lean#L112"
+      }
+    ],
+    "summary": "Rationality, finitely many tails and bounded observations",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/ii/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/x/#q1"
+  },
+  {
+    "paper": "II",
+    "result": "ii-proposition-2",
+    "question": "Which shapes can a singular critical cubic take?",
+    "id": "ii-q2",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/ii/#q2",
+    "topic": "Arithmetic growth",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/ii-proposition-2/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-ii-geometry.tex#L137",
+    "lean": [
+      {
+        "id": "SingularCubic:singular_cases",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/SingularCubic.lean#L71"
+      }
+    ],
+    "summary": "Shapes of the singular critical cubic",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/ii/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/vii/#q2"
+  },
+  {
+    "paper": "II",
+    "result": "ii-proposition-6",
+    "question": "How were the 68 exceptional rationality cases certified?",
+    "id": "ii-q3",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/ii/#q3",
+    "topic": "Arithmetic growth",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/ii-proposition-6/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-ii-geometry.tex#L256",
+    "lean": [],
+    "summary": "All 68 remaining trials have rationality certificates",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/ii/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xxv/#q3"
+  },
+  {
+    "paper": "III",
+    "result": "iii-theorem-a",
+    "question": "When is the Walsh decomposition of a tensor power cheapest?",
+    "id": "iii-q1",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/iii/#q1",
+    "topic": "Prices and resources",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iii-theorem-a/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-iii-prices.tex#L33",
+    "lean": [],
+    "summary": "Exact price at every depth below the first threshold",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/iii/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xii/#q1"
+  },
+  {
+    "paper": "III",
+    "result": "iii-proposition-line-142",
+    "question": "Where does the price threshold lie for four rectangles?",
+    "id": "iii-q2",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/iii/#q2",
+    "topic": "Prices and resources",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iii-proposition-line-142/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-iii-prices.tex#L141-L146",
+    "lean": [],
+    "summary": "Sharp continuous threshold with four rectangles",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/iii/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/vi/#q2"
+  },
+  {
+    "paper": "III",
+    "result": "iii-proposition-line-174",
+    "question": "Can adding a fifth rectangle improve a weighted cover?",
+    "id": "iii-q3",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/iii/#q3",
+    "topic": "Prices and resources",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iii-proposition-line-174/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-iii-prices.tex#L173",
+    "lean": [
+      {
+        "id": "MovingPrice:five_boxes",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/MovingPrice.lean#L95"
+      }
+    ],
+    "summary": "A fifth rectangle cannot improve that threshold",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/iii/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xix/#q1"
+  },
+  {
+    "paper": "IV",
+    "result": "iv-theorem-a",
+    "question": "Can positive integer spin weights produce transcendental partition function growth?",
+    "id": "iv-q1",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/iv/#q1",
+    "topic": "Observation and learning",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iv-theorem-a/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-iv-spin.tex#L35",
+    "lean": [],
+    "summary": "Positive integer spin systems with Liouville growth",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/iv/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/i/#q1"
+  },
+  {
+    "paper": "IV",
+    "result": "iv-theorem-b",
+    "question": "Which boundary cuts preserve the divisibility rate on a binary tree?",
+    "id": "iv-q2",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/iv/#q2",
+    "topic": "Observation and learning",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iv-theorem-b/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-iv-spin.tex#L37",
+    "lean": [],
+    "summary": "Boundary cuts preserving the full rate",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/iv/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/vii/#q1"
+  },
+  {
+    "paper": "IV",
+    "result": "iv-theorem-e",
+    "question": "Can equally many visible spins carry different amounts of information?",
+    "id": "iv-q3",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/iv/#q3",
+    "topic": "Observation and learning",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iv-theorem-e/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-iv-spin.tex#L281",
+    "lean": [],
+    "summary": "Equal visible counts with different rates",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/iv/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xi/#q2"
+  },
+  {
+    "paper": "V",
+    "result": "v-theorem-1",
+    "question": "Which zero sets can a pure tensor probe distinguish?",
+    "id": "v-q1",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/v/#q1",
+    "topic": "Observation and learning",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/v-theorem-1/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-v-memory.tex#L58-L62",
+    "lean": [
+      {
+        "id": "MemoryPapers:proportional",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/MemoryPapers.lean#L8"
+      }
+    ],
+    "summary": "Inclusion and equality of pure-probe zero sets",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/v/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xii/#q1"
+  },
+  {
+    "paper": "V",
+    "result": "v-theorem-2",
+    "question": "How does a known reference change arithmetic precision?",
+    "id": "v-q2",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/v/#q2",
+    "topic": "Observation and learning",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/v-theorem-2/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-v-memory.tex#L107-L120",
+    "lean": [
+      {
+        "id": "Memory:reference",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/Memory.lean#L49"
+      }
+    ],
+    "summary": "Effective precision and the price of a reference",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/v/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xxxii/#q1"
+  },
+  {
+    "paper": "V",
+    "result": "v-theorem-2",
+    "question": "What does a calibrated comparison cost at finer scales?",
+    "id": "v-q3",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/v/#q3",
+    "topic": "Observation and learning",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/v-theorem-2/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-v-memory.tex#L107-L120",
+    "lean": [
+      {
+        "id": "Memory:reference",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/Memory.lean#L49"
+      }
+    ],
+    "summary": "Effective precision and the price of a reference",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/v/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xxiii/#q2"
+  },
+  {
+    "paper": "VI",
+    "result": "vi-theorem-1",
+    "question": "Which cells are unavoidable in fixed tests of a biquadratic form?",
+    "id": "vi-q1",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/vi/#q1",
+    "topic": "Observation and learning",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/vi-theorem-1/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-vi-probes.tex#L61-L67",
+    "lean": [
+      {
+        "id": "MemoryPapers:liftsThree",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/MemoryPapers.lean#L26"
+      }
+    ],
+    "summary": "Fixed separating lists and 36 forced cells at cap three",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/vi/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/ii/#q2"
+  },
+  {
+    "paper": "VI",
+    "result": "vi-theorem-3",
+    "question": "How many dyadic valuation profiles occur at cap three?",
+    "id": "vi-q2",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/vi/#q2",
+    "topic": "Observation and learning",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/vi-theorem-3/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-vi-probes.tex#L153-L157",
+    "lean": [
+      {
+        "id": "MemoryPapers:histogramTotal",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/MemoryPapers.lean#L46"
+      }
+    ],
+    "summary": "Computer-assisted count of 2,886,742 profiles at cap three",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/vi/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xxx/#q3"
+  },
+  {
+    "paper": "VI",
+    "result": "vi-theorem-4",
+    "question": "How many adaptive questions recover a capped biquadratic profile?",
+    "id": "vi-q3",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/vi/#q3",
+    "topic": "Observation and learning",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/vi-theorem-4/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-vi-probes.tex#L199-L207",
+    "lean": [
+      {
+        "id": "Adaptive:matching",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/Adaptive.lean#L30"
+      }
+    ],
+    "summary": "Adaptive depth is 8H − 7 from cap two",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/vi/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xxviii/#q1"
+  },
+  {
+    "paper": "VII",
+    "result": "vii-theorem-1",
+    "question": "How do branches of a quartic profile tree affect learning cost?",
+    "id": "vii-q1",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/vii/#q1",
+    "topic": "Observation and learning",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/vii-theorem-1/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-vii-singular.tex#L70-L78",
+    "lean": [
+      {
+        "id": "Singular:branch",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/Singular.lean#L141"
+      }
+    ],
+    "summary": "Optimal branching costs on a profile tree",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/vii/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/v/#q3"
+  },
+  {
+    "paper": "VII",
+    "result": "vii-theorem-2",
+    "question": "Can singularities of the same order have different query costs?",
+    "id": "vii-q2",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/vii/#q2",
+    "topic": "Observation and learning",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/vii-theorem-2/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-vii-singular.tex#L130-L143",
+    "lean": [],
+    "summary": "Singular quartics with equal terminal information and unequal cost",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/vii/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/ii/#q2"
+  },
+  {
+    "paper": "VII",
+    "result": "vii-lemma-3",
+    "question": "Does the same terminal subgroup imply the same observation cost?",
+    "id": "vii-q3",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/vii/#q3",
+    "topic": "Observation and learning",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/vii-lemma-3/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/ternary-growth/paper-vii-singular.tex#L207-L211",
+    "lean": [],
+    "summary": "Comparison at the same terminal subgroup",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/vii/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xxvi/#q3"
+  },
+  {
+    "paper": "VIII",
+    "result": "viii-theorem-1",
+    "question": "Can projected group multiplication implement arbitrary multilinear maps?",
+    "id": "viii-q1",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/viii/#q1",
+    "topic": "Groups and simulation",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/viii-theorem-1/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/group-tensors/paper-viii-projection.tex#L33-L36",
+    "lean": [
+      {
+        "id": "Realization:realize",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/Realization.lean#L20"
+      }
+    ],
+    "summary": "A uniform group host for multilinear operations",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/viii/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xvi/#q1"
+  },
+  {
+    "paper": "VIII",
+    "result": "viii-proposition-2",
+    "question": "How small can an abelian host for a projected square be?",
+    "id": "viii-q2",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/viii/#q2",
+    "topic": "Groups and simulation",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/viii-proposition-2/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/group-tensors/paper-viii-projection.tex#L65-L68",
+    "lean": [],
+    "summary": "Smallest abelian host for the specified projected square",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/viii/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xxx/#q2"
+  },
+  {
+    "paper": "VIII",
+    "result": "viii-theorem-4",
+    "question": "Can deleting coordinates after group multiplication produce transcendental growth?",
+    "id": "viii-q3",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/viii/#q3",
+    "topic": "Groups and simulation",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/viii-theorem-4/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/group-tensors/paper-viii-projection.tex#L96-L103",
+    "lean": [
+      {
+        "id": "Deletion:cyclic",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/Deletion.lean#L25"
+      }
+    ],
+    "summary": "A projected square with transcendental growth",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/viii/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/i/#q1"
+  },
+  {
+    "paper": "IX",
+    "result": "ix-theorem-1",
+    "question": "Can nonisomorphic finite groups look identical at low arity?",
+    "id": "ix-q1",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/ix/#q1",
+    "topic": "Groups and simulation",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/ix-theorem-1/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/group-tensors/paper-ix-words.tex#L37-L40",
+    "lean": [],
+    "summary": "Nonisomorphic groups matching all lower arities",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/ix/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xxv/#q1"
+  },
+  {
+    "paper": "IX",
+    "result": "ix-lemma-2",
+    "question": "What two-variable identities survive when identity labels are kept?",
+    "id": "ix-q2",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/ix/#q2",
+    "topic": "Groups and simulation",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/ix-lemma-2/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/group-tensors/paper-ix-words.tex#L58-L61",
+    "lean": [
+      {
+        "id": "WordProfiles:local_word",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/WordProfiles.lean#L22"
+      }
+    ],
+    "summary": "Identity labels preserve two-variable identities",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/ix/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xi/#q2"
+  },
+  {
+    "paper": "IX",
+    "result": "ix-proposition-4",
+    "question": "How many inputs does a separating group word need?",
+    "id": "ix-q3",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/ix/#q3",
+    "topic": "Groups and simulation",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/ix-proposition-4/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/group-tensors/paper-ix-words.tex#L80-L91",
+    "lean": [],
+    "summary": "A separating word at arity m",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/ix/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xxxi/#q3"
+  },
+  {
+    "paper": "X",
+    "result": "x-theorem-1",
+    "question": "Can a rational perturbation change a Liouville growth rate?",
+    "id": "x-q1",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/x/#q1",
+    "topic": "Arithmetic growth",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/x-theorem-1/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-x-instability.tex#L47-L56",
+    "lean": [
+      {
+        "id": "Instability:single",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/Instability.lean#L19"
+      }
+    ],
+    "summary": "Liouville baseline and rational perturbations",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/x/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/ii/#q1"
+  },
+  {
+    "paper": "X",
+    "result": "x-theorem-5",
+    "question": "Can transcendence persist on an open set of initial conditions?",
+    "id": "x-q2",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/x/#q2",
+    "topic": "Arithmetic growth",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/x-theorem-5/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-x-instability.tex#L193-L200",
+    "lean": [],
+    "summary": "Open Liouville regions and their measure",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/x/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/viii/#q3"
+  },
+  {
+    "paper": "X",
+    "result": "x-proposition-6",
+    "question": "Can one quadratic rule have both rational and transcendental regions?",
+    "id": "x-q3",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/x/#q3",
+    "topic": "Arithmetic growth",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/x-proposition-6/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-x-instability.tex#L237-L244",
+    "lean": [],
+    "summary": "Open rational and Liouville regions for one quadratic",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/x/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/i/#q1"
+  },
+  {
+    "paper": "XI",
+    "result": "xi-theorem-1",
+    "question": "How can one tensor orbit exhibit four output growth laws?",
+    "id": "xi-q1",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xi/#q1",
+    "topic": "Arithmetic growth",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xi-theorem-1/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xi-feedback.tex#L39-L54",
+    "lean": [],
+    "summary": "Four output growth laws on one orbit",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xi/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/i/#q1"
+  },
+  {
+    "paper": "XI",
+    "result": "xi-proposition-2",
+    "question": "Can two pure copies maximize the number of distinguishable outputs?",
+    "id": "xi-q2",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xi/#q2",
+    "topic": "Arithmetic growth",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xi-proposition-2/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xi-feedback.tex#L152-L155",
+    "lean": [],
+    "summary": "Two pure copies have maximal output count",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xi/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/iv/#q3"
+  },
+  {
+    "paper": "XI",
+    "result": "xi-proposition-5",
+    "question": "How does sampling independent Haar inputs affect diversity?",
+    "id": "xi-q3",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xi/#q3",
+    "topic": "Arithmetic growth",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xi-proposition-5/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xi-feedback.tex#L276-L279",
+    "lean": [],
+    "summary": "Fractional rate under independent Haar inputs",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xi/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/iv/#q3"
+  },
+  {
+    "paper": "XII",
+    "result": "xii-proposition-1",
+    "question": "Which spectral points survive iteration-preserving tensor restriction?",
+    "id": "xii-q1",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xii/#q1",
+    "topic": "Groups and simulation",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xii-proposition-1/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xii-embeddings.tex#L61-L64",
+    "lean": [],
+    "summary": "Spectral points from tensor restrictions",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xii/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/v/#q1"
+  },
+  {
+    "paper": "XII",
+    "result": "xii-theorem-2",
+    "question": "Do period counts classify permutation dynamics?",
+    "id": "xii-q2",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xii/#q2",
+    "topic": "Groups and simulation",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xii-theorem-2/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xii-embeddings.tex#L97-L106",
+    "lean": [
+      {
+        "id": "FeedbackSpectrum:periodTransfer",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/FeedbackSpectrum.lean#L17"
+      }
+    ],
+    "summary": "Permutation systems classified by period data",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xii/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xxiv/#q2"
+  },
+  {
+    "paper": "XII",
+    "result": "xii-theorem-5",
+    "question": "When does one fixed catalyst suffice for feedback simulation?",
+    "id": "xii-q3",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xii/#q3",
+    "topic": "Groups and simulation",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xii-theorem-5/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xii-embeddings.tex#L231-L243",
+    "lean": [],
+    "summary": "When a fixed catalyst suffices",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xii/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xxi/#q1"
+  },
+  {
+    "paper": "XIII",
+    "result": "xiii-theorem-1",
+    "question": "Can a lattice keep changing after a tensor kernel stabilizes?",
+    "id": "xiii-q1",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xiii/#q1",
+    "topic": "Feedback and memory",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xiii-theorem-1/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xiii-changing.tex#L45-L57",
+    "lean": [
+      {
+        "id": "ChangingTensor:atDelay",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/ChangingTensor.lean#L30"
+      },
+      {
+        "id": "ChangingTensor:firstZero",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/ChangingTensor.lean#L37"
+      }
+    ],
+    "summary": "Delayed loss and arithmetic growth in the shared update",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xiii/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xii/#q1"
+  },
+  {
+    "paper": "XIII",
+    "result": "xiii-theorem-2",
+    "question": "Can an attracting set remember earlier states of a changing tensor?",
+    "id": "xiii-q2",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xiii/#q2",
+    "topic": "Feedback and memory",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xiii-theorem-2/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xiii-changing.tex#L150-L153",
+    "lean": [],
+    "summary": "An attracting set that retains histories",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xiii/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xiv/#q3"
+  },
+  {
+    "paper": "XIII",
+    "result": "xiii-theorem-4",
+    "question": "Can a mixing projective system avoid a common factor?",
+    "id": "xiii-q3",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xiii/#q3",
+    "topic": "Feedback and memory",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xiii-theorem-4/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xiii-changing.tex#L246-L257",
+    "lean": [],
+    "summary": "A mixing projective system with no common factor",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xiii/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xvi/#q2"
+  },
+  {
+    "paper": "XIV",
+    "result": "xiv-theorem-1",
+    "question": "How can a solenoid store past angles in a homogeneous map?",
+    "id": "xiv-q1",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xiv/#q1",
+    "topic": "Feedback and memory",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xiv-theorem-1/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xiv-memory.tex#L30-L38",
+    "lean": [
+      {
+        "id": "ChangingTensor:stableCone",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/ChangingTensor.lean#L150"
+      }
+    ],
+    "summary": "Quantitative trapping and solenoid recovery",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xiv/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xx/#q2"
+  },
+  {
+    "paper": "XIV",
+    "result": "xiv-theorem-2",
+    "question": "How large are derivatives along trapped trajectories?",
+    "id": "xiv-q2",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xiv/#q2",
+    "topic": "Feedback and memory",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xiv-theorem-2/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xiv-memory.tex#L149-L152",
+    "lean": [],
+    "summary": "Derivative estimates along trapped trajectories",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xiv/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xix/#q3"
+  },
+  {
+    "paper": "XIV",
+    "result": "xiv-theorem-3",
+    "question": "Can a stored history steer the next angular motion?",
+    "id": "xiv-q3",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xiv/#q3",
+    "topic": "Feedback and memory",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xiv-theorem-3/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xiv-memory.tex#L221-L229",
+    "lean": [],
+    "summary": "Nonconstant readout and detectable response",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xiv/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xiii/#q2"
+  },
+  {
+    "paper": "XV",
+    "result": "xv-theorem-1",
+    "question": "When does a tied parameter excite an unstable direction?",
+    "id": "xv-q1",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xv/#q1",
+    "topic": "Feedback and memory",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xv-theorem-1/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xv-behavior.tex#L43-L50",
+    "lean": [
+      {
+        "id": "MemoryLearning:transverse",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/MemoryLearning.lean#L15"
+      }
+    ],
+    "summary": "When a tied parameter excites the unstable direction",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xv/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xix/#q3"
+  },
+  {
+    "paper": "XV",
+    "result": "xv-theorem-1",
+    "question": "Can memory and sensitivity to learning coexist in fractal dynamics?",
+    "id": "xv-q2",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xv/#q2",
+    "topic": "Feedback and memory",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xv-theorem-1/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xv-behavior.tex#L43-L50",
+    "lean": [
+      {
+        "id": "MemoryLearning:transverse",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/MemoryLearning.lean#L15"
+      }
+    ],
+    "summary": "When a tied parameter excites the unstable direction",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xv/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xiii/#q2"
+  },
+  {
+    "paper": "XV",
+    "result": "xv-theorem-1",
+    "question": "Which parameter changes avoid amplification along an expanding direction?",
+    "id": "xv-q3",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xv/#q3",
+    "topic": "Feedback and memory",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xv-theorem-1/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xv-behavior.tex#L43-L50",
+    "lean": [
+      {
+        "id": "MemoryLearning:transverse",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/MemoryLearning.lean#L15"
+      }
+    ],
+    "summary": "When a tied parameter excites the unstable direction",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xv/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xxii/#q3"
+  },
+  {
+    "paper": "XVI",
+    "result": "xvi-theorem-1",
+    "question": "Can separately decoupled maps remember the order of switching?",
+    "id": "xvi-q1",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xvi/#q1",
+    "topic": "Feedback and memory",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xvi-theorem-1/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xvi-coupling.tex#L55-L62",
+    "lean": [],
+    "summary": "Exact memory count at finite precision",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xvi/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xi/#q2"
+  },
+  {
+    "paper": "XVI",
+    "result": "xvi-theorem-2",
+    "question": "When can one shear remove two arithmetic couplings?",
+    "id": "xvi-q2",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xvi/#q2",
+    "topic": "Feedback and memory",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xvi-theorem-2/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xvi-coupling.tex#L84-L92",
+    "lean": [
+      {
+        "id": "Coupling:fixedObstruction",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/Coupling.lean#L18"
+      }
+    ],
+    "summary": "When a compatible shear removes the coupling",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xvi/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xiii/#q3"
+  },
+  {
+    "paper": "XVI",
+    "result": "xvi-theorem-5",
+    "question": "Can a fixed quadratic map read its own clock?",
+    "id": "xvi-q3",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xvi/#q3",
+    "topic": "Feedback and memory",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xvi-theorem-5/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xvi-coupling.tex#L158-L170",
+    "lean": [
+      {
+        "id": "Coupling:clockOrbit",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/Coupling.lean#L63"
+      }
+    ],
+    "summary": "A fixed quadratic reads its own clock",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xvi/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/i/#q1"
+  },
+  {
+    "paper": "XVII",
+    "result": "xvii-theorem-1",
+    "question": "Which algebraic degrees can polynomial comparison controllers realize?",
+    "id": "xvii-q1",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xvii/#q1",
+    "topic": "Feedback and memory",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xvii-theorem-1/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xvii-emergence.tex#L56-L63",
+    "lean": [],
+    "summary": "Algebraic degree and controller limits",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xvii/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xxi/#q1"
+  },
+  {
+    "paper": "XVII",
+    "result": "xvii-theorem-5",
+    "question": "How much predictive memory does algebraic irrational growth require?",
+    "id": "xvii-q2",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xvii/#q2",
+    "topic": "Feedback and memory",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xvii-theorem-5/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xvii-emergence.tex#L227-L230",
+    "lean": [],
+    "summary": "Superlinear state cost for algebraic irrational growth",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xvii/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/ii/#q1"
+  },
+  {
+    "paper": "XVII",
+    "result": "xvii-theorem-6",
+    "question": "How many extra bits complete a partial forecast?",
+    "id": "xvii-q3",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xvii/#q3",
+    "topic": "Feedback and memory",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xvii-theorem-6/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xvii-emergence.tex#L248-L255",
+    "lean": [
+      {
+        "id": "Emergence:forecastBudget",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/Emergence.lean#L46"
+      }
+    ],
+    "summary": "Additional bits for an incomplete forecast",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xvii/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xxiv/#q2"
+  },
+  {
+    "paper": "XVIII",
+    "result": "xviii-theorem-1",
+    "question": "Does producing an invariant cost as much as predicting it?",
+    "id": "xviii-q1",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xviii/#q1",
+    "topic": "Prices and resources",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xviii-theorem-1/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xviii-resources.tex#L38-L45",
+    "lean": [
+      {
+        "id": "MemoryResources:bothBudgets",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/MemoryResources.lean#L6"
+      }
+    ],
+    "summary": "Separate realization and prediction budgets",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xviii/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xxvi/#q3"
+  },
+  {
+    "paper": "XVIII",
+    "result": "xviii-theorem-2",
+    "question": "How high must an integer seed be to realize an odd rational ratio?",
+    "id": "xviii-q2",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xviii/#q2",
+    "topic": "Prices and resources",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xviii-theorem-2/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xviii-resources.tex#L76-L91",
+    "lean": [
+      {
+        "id": "MemoryResources:heightBarrier",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/MemoryResources.lean#L20"
+      }
+    ],
+    "summary": "Sharp height for odd rational ratios",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xviii/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xvii/#q2"
+  },
+  {
+    "paper": "XVIII",
+    "result": "xviii-theorem-5",
+    "question": "How many primes can a single resource budget cover?",
+    "id": "xviii-q3",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xviii/#q3",
+    "topic": "Prices and resources",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xviii-theorem-5/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xviii-resources.tex#L171-L179",
+    "lean": [],
+    "summary": "Bounds for simultaneous prime coverage",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xviii/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/vi/#q2"
+  },
+  {
+    "paper": "XIX",
+    "result": "xix-theorem-1",
+    "question": "Can a change of coordinates balance denominator costs?",
+    "id": "xix-q1",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xix/#q1",
+    "topic": "Prices and resources",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xix-theorem-1/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xix-frames.tex#L44-L54",
+    "lean": [
+      {
+        "id": "FrameCost:pairIdentity",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/FrameCost.lean#L20"
+      }
+    ],
+    "summary": "Convergent denominators and balanced budgets",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xix/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xviii/#q1"
+  },
+  {
+    "paper": "XIX",
+    "result": "xix-representation-theorem",
+    "question": "How do rational changes of basis redistribute bit budgets?",
+    "id": "xix-q2",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xix/#q2",
+    "topic": "Prices and resources",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xix-representation-theorem/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xix-frames.tex#L149",
+    "lean": [],
+    "summary": "Rational changes of representation and bit budgets",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xix/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xvii/#q2"
+  },
+  {
+    "paper": "XIX",
+    "result": "xix-theorem-4",
+    "question": "When must successive directions escape a bounded region?",
+    "id": "xix-q3",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xix/#q3",
+    "topic": "Prices and resources",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xix-theorem-4/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xix-frames.tex#L178-L185",
+    "lean": [],
+    "summary": "Escape of successive directions from a bounded region",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xix/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xv/#q1"
+  },
+  {
+    "paper": "XX",
+    "result": "xx-theorem-1",
+    "question": "How many planar views reconstruct a three by three matrix?",
+    "id": "xx-q1",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xx/#q1",
+    "topic": "Prices and resources",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xx-theorem-1/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xx-observation.tex#L56-L59",
+    "lean": [],
+    "summary": "Exact view count for unrestricted recovery",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xx/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xxviii/#q3"
+  },
+  {
+    "paper": "XX",
+    "result": "xx-theorem-4",
+    "question": "Why do isotropic rotation schedules differ over real and rational numbers?",
+    "id": "xx-q2",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xx/#q2",
+    "topic": "Prices and resources",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xx-theorem-4/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xx-observation.tex#L105-L112",
+    "lean": [
+      {
+        "id": "RotationViews:periods",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/RotationViews.lean#L14"
+      }
+    ],
+    "summary": "Real and rational isotropic schedules",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xx/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xiv/#q1"
+  },
+  {
+    "paper": "XX",
+    "result": "xx-theorem-6",
+    "question": "Which measurement budget is conserved across projection experiments?",
+    "id": "xx-q3",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xx/#q3",
+    "topic": "Prices and resources",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xx-theorem-6/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xx-observation.tex#L181-L192",
+    "lean": [
+      {
+        "id": "RotationViews:budget",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/RotationViews.lean#L37"
+      }
+    ],
+    "summary": "Conservation of the observation budget",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xx/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xxiii/#q2"
+  },
+  {
+    "paper": "XXI",
+    "result": "xxi-theorem-1",
+    "question": "When does fixed dimension make prediction polynomial time?",
+    "id": "xxi-q1",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xxi/#q1",
+    "topic": "Computation and internal observers",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxi-theorem-1/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxi-accessible.tex#L64-L67",
+    "lean": [],
+    "summary": "Polynomial time at fixed dimension",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxi/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xxxii/#q2"
+  },
+  {
+    "paper": "XXI",
+    "result": "xxi-theorem-3",
+    "question": "Which dyadic observation decision is coNP-complete?",
+    "id": "xxi-q2",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xxi/#q2",
+    "topic": "Computation and internal observers",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxi-theorem-3/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxi-accessible.tex#L101-L104",
+    "lean": [],
+    "summary": "A coNP-complete dyadic decision problem",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxi/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xxvi/#q1"
+  },
+  {
+    "paper": "XXI",
+    "result": "xxi-theorem-4",
+    "question": "Can an invariant at an odd prime expose PSPACE-complete information?",
+    "id": "xxi-q3",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xxi/#q3",
+    "topic": "Computation and internal observers",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxi-theorem-4/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxi-accessible.tex#L126-L129",
+    "lean": [],
+    "summary": "PSPACE completeness at odd primes",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxi/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xviii/#q1"
+  },
+  {
+    "paper": "XXII",
+    "result": "xxii-theorem-1",
+    "question": "When do all internal experiments give identical transcripts?",
+    "id": "xxii-q1",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xxii/#q1",
+    "topic": "Computation and internal observers",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxii-theorem-1/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxii-beyond.tex#L51-L58",
+    "lean": [
+      {
+        "id": "Transverse:inside",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/Transverse.lean#L8"
+      }
+    ],
+    "summary": "When internal transcripts agree",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxii/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xxvi/#q2"
+  },
+  {
+    "paper": "XXII",
+    "result": "xxii-theorem-4",
+    "question": "Can computational information hide at high differential order?",
+    "id": "xxii-q2",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xxii/#q2",
+    "topic": "Computation and internal observers",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxii-theorem-4/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxii-beyond.tex#L145-L158",
+    "lean": [],
+    "summary": "A computational distinction at high order",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxii/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/iv/#q3"
+  },
+  {
+    "paper": "XXII",
+    "result": "xxii-theorem-7",
+    "question": "Can the first returning perturbation appear at exponential order?",
+    "id": "xxii-q3",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xxii/#q3",
+    "topic": "Computation and internal observers",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxii-theorem-7/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxii-beyond.tex#L309-L316",
+    "lean": [],
+    "summary": "The first returning signal at exponential order",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxii/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/x/#q1"
+  },
+  {
+    "paper": "XXIII",
+    "result": "xxiii-theorem-1",
+    "question": "Can two different integral laws be indistinguishable to every local observer?",
+    "id": "xxiii-q1",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xxiii/#q1",
+    "topic": "Computation and internal observers",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiii-theorem-1/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxiii-local.tex#L83-L86",
+    "lean": [
+      {
+        "id": "LocalWorlds:parity",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/LocalWorlds.lean#L20"
+      }
+    ],
+    "summary": "Indistinguishable local transcripts and distinct integral orders",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxiii/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xxix/#q1"
+  },
+  {
+    "paper": "XXIII",
+    "result": "xxiii-theorem-3",
+    "question": "What can a shared calibration reveal that private measurements miss?",
+    "id": "xxiii-q2",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xxiii/#q2",
+    "topic": "Computation and internal observers",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiii-theorem-3/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxiii-local.tex#L130-L133",
+    "lean": [],
+    "summary": "A common calibrated component separates the pair",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxiii/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/v/#q3"
+  },
+  {
+    "paper": "XXIII",
+    "result": "xxiii-theorem-6",
+    "question": "What is the tradeoff between rank and denominators in a star experiment?",
+    "id": "xxiii-q3",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xxiii/#q3",
+    "topic": "Computation and internal observers",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiii-theorem-6/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxiii-local.tex#L212-L220",
+    "lean": [
+      {
+        "id": "LocalWorlds:starSingleton",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/LocalWorlds.lean#L119"
+      }
+    ],
+    "summary": "Exact rank versus denominator in the star example",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxiii/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xxvi/#q2"
+  },
+  {
+    "paper": "XXIV",
+    "result": "xxiv-theorem-1",
+    "question": "How much memory makes a diagram of observers commute?",
+    "id": "xxiv-q1",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xxiv/#q1",
+    "topic": "Computation and internal observers",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiv-theorem-1/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxiv-commuting.tex#L50-L57",
+    "lean": [
+      {
+        "id": "DiagramCost:iterate",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/DiagramCost.lean#L51"
+      }
+    ],
+    "summary": "Stable common records and predictive colouring",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxiv/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xxix/#q3"
+  },
+  {
+    "paper": "XXIV",
+    "result": "xxiv-theorem-3",
+    "question": "What is the smallest possible number of erroneous updates on a cycle?",
+    "id": "xxiv-q2",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xxiv/#q2",
+    "topic": "Computation and internal observers",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiv-theorem-3/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxiv-commuting.tex#L95-L98",
+    "lean": [],
+    "summary": "One erroneous update per cycle is optimal",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxiv/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xvii/#q3"
+  },
+  {
+    "paper": "XXIV",
+    "result": "xxiv-theorem-7",
+    "question": "Can composing two reflections make consistency arbitrarily expensive?",
+    "id": "xxiv-q3",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xxiv/#q3",
+    "topic": "Computation and internal observers",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiv-theorem-7/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxiv-commuting.tex#L194-L200",
+    "lean": [],
+    "summary": "Two reflections give unbounded composition cost",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxiv/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xi/#q2"
+  },
+  {
+    "paper": "XXV",
+    "result": "xxv-theorem-1",
+    "question": "Can ordinary consistency costs hide nonisomorphic algebras?",
+    "id": "xxv-q1",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xxv/#q1",
+    "topic": "Computation and internal observers",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxv-theorem-1/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxv-reconstruction.tex#L45-L52",
+    "lean": [],
+    "summary": "Nonisomorphic algebras with identical ordinary costs",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxv/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xxvi/#q1"
+  },
+  {
+    "paper": "XXV",
+    "result": "xxv-theorem-2",
+    "question": "Can size-two matrix tests recover multiplication?",
+    "id": "xxv-q2",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xxv/#q2",
+    "topic": "Computation and internal observers",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxv-theorem-2/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxv-reconstruction.tex#L68-L78",
+    "lean": [
+      {
+        "id": "Reconstruction:recover",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/Reconstruction.lean#L32"
+      },
+      {
+        "id": "Reconstruction:schur",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/Reconstruction.lean#L19"
+      }
+    ],
+    "summary": "Size-two matrix experiments recover multiplication",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxv/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/viii/#q3"
+  },
+  {
+    "paper": "XXV",
+    "result": "xxv-theorem-4",
+    "question": "How many queries identify a marked algebra law?",
+    "id": "xxv-q3",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xxv/#q3",
+    "topic": "Computation and internal observers",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxv-theorem-4/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxv-reconstruction.tex#L123-L130",
+    "lean": [],
+    "summary": "Exponential query cost for a marked law",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxv/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/ii/#q3"
+  },
+  {
+    "paper": "XXVI",
+    "result": "xxvi-theorem-1",
+    "question": "Can an internal observer infer minimum consistency cost from scalar readings?",
+    "id": "xxvi-q1",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xxvi/#q1",
+    "topic": "Computation and internal observers",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxvi-theorem-1/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxvi-internal-cost.tex#L39-L46",
+    "lean": [],
+    "summary": "The observable quotient realizes the smallest possible cost",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxvi/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xxxii/#q1"
+  },
+  {
+    "paper": "XXVI",
+    "result": "xxvi-theorem-2",
+    "question": "How deep must distinguishing experiments go under a dimension bound?",
+    "id": "xxvi-q2",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xxvi/#q2",
+    "topic": "Computation and internal observers",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxvi-theorem-2/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxvi-internal-cost.tex#L62-L65",
+    "lean": [],
+    "summary": "Height 2n − 1 suffices under a dimension bound",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxvi/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xxix/#q1"
+  },
+  {
+    "paper": "XXVI",
+    "result": "xxvi-theorem-4",
+    "question": "Can the same observable record fit many hidden costs?",
+    "id": "xxvi-q3",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xxvi/#q3",
+    "topic": "Computation and internal observers",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxvi-theorem-4/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxvi-internal-cost.tex#L108-L111",
+    "lean": [],
+    "summary": "One record accommodates all costs from 1 to n − 1",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxvi/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xviii/#q1"
+  },
+  {
+    "paper": "XXVII",
+    "result": "xxvii-theorem-1",
+    "question": "Must every exact realization simulate a minimum observation geometry?",
+    "id": "xxvii-q1",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xxvii/#q1",
+    "topic": "Computation and internal observers",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxvii-theorem-1/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxvii-observation.tex#L53-L56",
+    "lean": [
+      {
+        "id": "ObservationCore:factors",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/d1753657d05511df34a82e6de2e4e3f789c4f688/lean/ATG/ObservationCore.lean#L25"
+      },
+      {
+        "id": "ObservationCore:transition",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/d1753657d05511df34a82e6de2e4e3f789c4f688/lean/ATG/ObservationCore.lean#L39"
+      }
+    ],
+    "summary": "Every reachable exact record projects uniquely onto its answer profiles.",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxvii/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xxix/#q1"
+  },
+  {
+    "paper": "XXVII",
+    "result": "xxvii-theorem-2",
+    "question": "Can a parity table reconstruct a congruence tree?",
+    "id": "xxvii-q2",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xxvii/#q2",
+    "topic": "Computation and internal observers",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxvii-theorem-2/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxvii-observation.tex#L73-L76",
+    "lean": [],
+    "summary": "The parity table determines the congruence tree.",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxvii/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/iv/#q2"
+  },
+  {
+    "paper": "XXVII",
+    "result": "xxvii-theorem-4",
+    "question": "When do translated parity tests save one question at the prime two?",
+    "id": "xxvii-q3",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xxvii/#q3",
+    "topic": "Computation and internal observers",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxvii-theorem-4/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxvii-observation.tex#L110-L113",
+    "lean": [],
+    "summary": "Fixed cost is the height, saving one at prime two from height three.",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxvii/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/vi/#q3"
+  },
+  {
+    "paper": "XXVIII",
+    "result": "xxviii-theorem-1",
+    "question": "When can adaptive probes outperform fixed landmarks?",
+    "id": "xxviii-q1",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xxviii/#q1",
+    "topic": "Computation and internal observers",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxviii-theorem-1/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxviii-geometry.tex#L50-L58",
+    "lean": [
+      {
+        "id": "ObservationDistance:default_branch",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/151cd9bc29cf834a2ca48d305aff29379e12a891/lean/ATG/ObservationDistance.lean#L57"
+      }
+    ],
+    "summary": "Exact adaptive and fixed costs between interval scales.",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxviii/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/vi/#q3"
+  },
+  {
+    "paper": "XXVIII",
+    "result": "xxviii-theorem-3",
+    "question": "Which hidden partitions can Hamming distances reconstruct?",
+    "id": "xxviii-q2",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xxviii/#q2",
+    "topic": "Computation and internal observers",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxviii-theorem-3/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxviii-geometry.tex#L95-L102",
+    "lean": [
+      {
+        "id": "ObservationDistance:contrast",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/151cd9bc29cf834a2ca48d305aff29379e12a891/lean/ATG/ObservationDistance.lean#L72"
+      },
+      {
+        "id": "ObservationDistance:no_decoder",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/151cd9bc29cf834a2ca48d305aff29379e12a891/lean/ATG/ObservationDistance.lean#L101"
+      }
+    ],
+    "summary": "Hamming drops classify all visible levels and remaining row symmetries.",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxviii/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xxvi/#q2"
+  },
+  {
+    "paper": "XXVIII",
+    "result": "xxviii-theorem-4",
+    "question": "How many landmarks certify the geometry online?",
+    "id": "xxviii-q3",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xxviii/#q3",
+    "topic": "Computation and internal observers",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxviii-theorem-4/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxviii-geometry.tex#L121-L127",
+    "lean": [
+      {
+        "id": "ObservationDistance:landmark_identity",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/151cd9bc29cf834a2ca48d305aff29379e12a891/lean/ATG/ObservationDistance.lean#L63"
+      }
+    ],
+    "summary": "Exact certificate and online landmark counts.",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxviii/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xx/#q1"
+  },
+  {
+    "paper": "XXIX",
+    "result": "xxix-theorem-1",
+    "question": "Can an observer infer possible dimensions from transformations?",
+    "id": "xxix-q1",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xxix/#q1",
+    "topic": "Computation and internal observers",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxix-theorem-1/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxix-dimension.tex#L41-L48",
+    "lean": [],
+    "summary": "Compatible arithmetic dimensions are the divisors of a common gcd.",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxix/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xxvi/#q2"
+  },
+  {
+    "paper": "XXIX",
+    "result": "xxix-theorem-2",
+    "question": "How many dimension witnesses survive erasures and replacement errors?",
+    "id": "xxix-q2",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xxix/#q2",
+    "topic": "Computation and internal observers",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxix-theorem-2/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxix-dimension.tex#L59-L65",
+    "lean": [],
+    "summary": "Sharp worst-case witness threshold under replacements and erasures.",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxix/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xxvi/#q2"
+  },
+  {
+    "paper": "XXIX",
+    "result": "xxix-theorem-4",
+    "question": "How much memory is needed for reversible dimension inference?",
+    "id": "xxix-q3",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xxix/#q3",
+    "topic": "Computation and internal observers",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxix-theorem-4/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxix-dimension.tex#L98-L101",
+    "lean": [
+      {
+        "id": "InternalDimension:reversible_cuts",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/0597389ba099085184d1d41478a504089494522e/lean/ATG/InternalDimension.lean#L202"
+      }
+    ],
+    "summary": "Exact clean reversible cost at a finite horizon.",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxix/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xxiv/#q1"
+  },
+  {
+    "paper": "XXX",
+    "result": "xxx-theorem-1",
+    "question": "When does information exchange reach maximum entropy?",
+    "id": "xxx-q1",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xxx/#q1",
+    "topic": "Computation and internal observers",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxx-theorem-1/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxx-exchange.tex#L64-L71",
+    "lean": [],
+    "summary": "Agreement at maximum entropy and conditional information loss.",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxx/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/iv/#q3"
+  },
+  {
+    "paper": "XXX",
+    "result": "xxx-theorem-3",
+    "question": "Can finite devices approach their geometric capacity?",
+    "id": "xxx-q2",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xxx/#q2",
+    "topic": "Computation and internal observers",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxx-theorem-3/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxx-exchange.tex#L122-L125",
+    "lean": [
+      {
+        "id": "DimensionExchange:balanced_counts",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/e52a255c88d94c7a172b6bf4cddf8415d0b6f439/lean/ATG/DimensionExchange.lean#L65"
+      }
+    ],
+    "summary": "Above capacity, finite devices approach saturation.",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxx/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/viii/#q2"
+  },
+  {
+    "paper": "XXX",
+    "result": "xxx-theorem-4",
+    "question": "Which dimensions are compatible with exchange at three primes?",
+    "id": "xxx-q3",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xxx/#q3",
+    "topic": "Computation and internal observers",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxx-theorem-4/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxx-exchange.tex#L150-L153",
+    "lean": [
+      {
+        "id": "DimensionExchange:rational_constraint",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/e52a255c88d94c7a172b6bf4cddf8415d0b6f439/lean/ATG/DimensionExchange.lean#L78"
+      }
+    ],
+    "summary": "Classification of common dimensions at three prime scales.",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxx/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/vi/#q2"
+  },
+  {
+    "paper": "XXXI",
+    "result": "xxxi-theorem-1",
+    "question": "Can returns to a single marked vertex reconstruct a graph?",
+    "id": "xxxi-q1",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xxxi/#q1",
+    "topic": "Computation and internal observers",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxxi-theorem-1/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxxi-reconstruction.tex#L39-L46",
+    "lean": [],
+    "summary": "Return words through twice the vertex bound recover the graph and probability field.",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxxi/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xxvii/#q2"
+  },
+  {
+    "paper": "XXXI",
+    "result": "xxxi-theorem-3",
+    "question": "Which cycle probabilities permit exact finite uniform simulation?",
+    "id": "xxxi-q2",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xxxi/#q2",
+    "topic": "Computation and internal observers",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxxi-theorem-3/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxxi-reconstruction.tex#L84-L92",
+    "lean": [
+      {
+        "id": "ExchangeReconstruction:potential_iff",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/9f7198ef33603d44106b0d0815d4ee83d35cb495/lean/ATG/ExchangeReconstruction.lean#L48"
+      },
+      {
+        "id": "ExchangeReconstruction:copy_equation",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/9f7198ef33603d44106b0d0815d4ee83d35cb495/lean/ATG/ExchangeReconstruction.lean#L80"
+      },
+      {
+        "id": "ExchangeReconstruction:monic_obstruction",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/9f7198ef33603d44106b0d0815d4ee83d35cb495/lean/ATG/ExchangeReconstruction.lean#L70"
+      }
+    ],
+    "summary": "Simple cycle probabilities characterize finite uniform-input realizability.",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxxi/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xxiv/#q2"
+  },
+  {
+    "paper": "XXXI",
+    "result": "xxxi-theorem-4",
+    "question": "How large must the alphabet of independent input symbols be?",
+    "id": "xxxi-q3",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xxxi/#q3",
+    "topic": "Computation and internal observers",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxxi-theorem-4/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxxi-reconstruction.tex#L134-L143",
+    "lean": [
+      {
+        "id": "ExchangeReconstruction:block_test",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/9f7198ef33603d44106b0d0815d4ee83d35cb495/lean/ATG/ExchangeReconstruction.lean#L64"
+      },
+      {
+        "id": "ExchangeReconstruction:deficit_bound",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/9f7198ef33603d44106b0d0815d4ee83d35cb495/lean/ATG/ExchangeReconstruction.lean#L85"
+      }
+    ],
+    "summary": "Least input alphabet for independent synchronous copies.",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxxi/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/ix/#q3"
+  },
+  {
+    "paper": "XXXII",
+    "result": "xxxii-theorem-1",
+    "question": "Can an internal observer construct arithmetic from finite probability comparisons?",
+    "id": "xxxii-q1",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xxxii/#q1",
+    "topic": "Computation and internal observers",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxxii-theorem-1/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxxii-arithmetic.tex#L45-L48",
+    "lean": [
+      {
+        "id": "ConstructedArithmetic:read_add",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/1540ca91465a0f5945e948b8d0c2b247cda91557/lean/ATG/ConstructedArithmetic.lean#L56"
+      },
+      {
+        "id": "ConstructedArithmetic:read_mul",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/1540ca91465a0f5945e948b8d0c2b247cda91557/lean/ATG/ConstructedArithmetic.lean#L63"
+      },
+      {
+        "id": "ConstructedArithmetic:difference",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/1540ca91465a0f5945e948b8d0c2b247cda91557/lean/ATG/ConstructedArithmetic.lean#L76"
+      }
+    ],
+    "summary": "Signed ratios of finite tests construct exactly the visible ordered field under independent resets and exact comparison.",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxxii/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xxvi/#q1"
+  },
+  {
+    "paper": "XXXII",
+    "result": "xxxii-theorem-2",
+    "question": "How does Hankel rank bound the size of a prediction table?",
+    "id": "xxxii-q2",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xxxii/#q2",
+    "topic": "Computation and internal observers",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxxii-theorem-2/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxxii-arithmetic.tex#L72-L75",
+    "lean": [],
+    "summary": "A rank bound gives a finite prediction table and a separating suffix.",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxxii/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xxi/#q1"
+  },
+  {
+    "paper": "XXXII",
+    "result": "xxxii-theorem-3",
+    "question": "Can longer uninterrupted observations reveal a prescribed tower of fields?",
+    "id": "xxxii-q3",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/xxxii/#q3",
+    "topic": "Computation and internal observers",
+    "statement": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxxii-theorem-3/",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/099c007ad9d40265b72a952f8501db1ae2e3481f/notes/visibility/paper-xxxii-arithmetic.tex#L91-L99",
+    "lean": [
+      {
+        "id": "ConstructedArithmetic:recover_slot",
+        "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/1540ca91465a0f5945e948b8d0c2b247cda91557/lean/ATG/ConstructedArithmetic.lean#L82"
+      }
+    ],
+    "summary": "At rank r, every sequence adjoining one real per depth through 2r − 1 occurs with positive one-dependent binary data.",
+    "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxxii/",
+    "related": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/x/#q2"
+  }
+]

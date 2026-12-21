@@ -44,7 +44,7 @@ for folder,sub in [(ROOT,['notes','lean/ATG']),(WIKI,['.'])]:
         raise ValueError('Commit source changes before indexing '+str(folder))
 (OUT/'data').mkdir(parents=True,exist_ok=True)
 write('.nojekyll','')
-for asset in ['style.css','search.js','mark.svg']:
+for asset in ['style.css','search.js','rank.js','mark.svg']:
     shutil.copyfile(HERE/asset,OUT/asset)
 wiki={p.stem:read(p) for p in sorted(WIKI.glob('*.md')) if not p.stem.startswith('_')}
 wikiurls={s.casefold():url('wiki/'+s+'/') for s in wiki}
@@ -180,7 +180,7 @@ write('data/references.bib','\n'.join(bib))
 def wikiitem(key):
     return key.replace('-',' ').lstrip('_')
 def nav(path):
-    items=[('Papers','papers/'),('Results','results/'),('Lean','lean/'),('Wiki','wiki/'),('Data','data/'),('Review','review/')]
+    items=[('Questions','questions/'),('Papers','papers/'),('Results','results/'),('Lean','lean/'),('Wiki','wiki/'),('Data','data/'),('Review','review/')]
     return ''.join(link(url(p),label,'active' if path.startswith(p) else '') for label,p in items)
 def para(s): return '<p>'+esc(s)+'</p>'
 def eyebrow(s): return '<div class="kicker">'+esc(s)+'</div>'
@@ -227,13 +227,19 @@ def page(path,title,body,desc='',extra='',graph=None):
     graph['@context']='https://schema.org'
     graph['@type']=graph.pop('type')
     schema=json.dumps(graph,ensure_ascii=False).replace('<',r'\u003c')
+    if path=='questions/':
+        extra+=f'<script defer src="{BASE}rank.js"></script>'
+    if path=='':
+        for name,token in json.loads(read(HERE/'verification.json')).items():
+            assert name in ('google-site-verification','msvalidate.01') and re.fullmatch(r'[a-zA-Z0-9_-]+',token)
+            extra+=f'<meta name="{name}" content="{token}">'
     files[path]=f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)} · Arithmetic Tensor Geometry</title><link rel="canonical" href="{url(path)}">
 <meta name="description" content="{esc(desc[:300])}"><meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc[:300])}"><meta property="og:url" content="{url(path)}">
 <link rel="icon" href="{BASE}mark.svg"><link rel="stylesheet" href="{BASE}style.css">
-<script defer src="{BASE}search.js"></script>{extra}<script type="application/ld+json">{schema}</script></head>
+{extra}<script defer src="{BASE}search.js"></script><script type="application/ld+json">{schema}</script></head>
 <body><a href="#main" class="skip">Skip navigation</a>
 <header><a href="{BASE}" class="brand"><img width="34" height="34" alt="" src="{BASE}mark.svg">Arithmetic Tensor Geometry</a><nav>{nav(path)}</nav></header>
 <main id="main">{body}</main>
@@ -267,6 +273,78 @@ def wikirow(key):
     tag='Paper guide' if key.startswith('Paper-') else 'Research wiki'
     return row(tag,wikiitem(key),wikiurl(key))
 topicslist=set(p['topic'] for p in papers)
+resources=[
+    dict(name='Research wiki',url=GH+'/wiki',detail='Follow definitions, working examples, open questions and the review history.'),
+    dict(name='Tensor Space',url='https://nemonesciat.github.io/Tensor-Space/studio-094.html#studio',detail='Explore one map on a sphere, a longitude chart and a component grid. Move a probe and compare the views.'),
+    dict(name='Tensor Space source and workshops',url='https://github.com/nemonesciat/Tensor-Space',detail='Study tensor gluing, shared disk geometry and interactive derivations.'),
+    dict(name='TensorScript',url='https://github.com/nemonesciat/TensorScript',detail='Describe tensor operations, inspect symbolic calculations and explore conditional Lean export.'),
+    dict(name='TensorScript wiki',url='https://github.com/nemonesciat/TensorScript/wiki',detail='Find language notes, proof canvas examples and studio view types.')]
+data('resources',resources)
+def resource_rows():
+    return ''.join(row('Resource',r['name'],r['url'],r['detail']) for r in resources)
+page('resources/','Tensor Space, TensorScript and the research wiki',
+     heading('Research resources','From a picture to a proof','Use the tools alongside the manuscripts. Check every mathematical claim against its hypotheses.')+
+     resource_rows()+section('Try a question',actions(('Projection geometry',url('questions/xx/')),('Consistent diagrams',url('questions/xxiv/')),('Feedback',url('questions/xii/')))))
+questions=json.loads(read(HERE/'questions.json'))
+vectors=json.loads(read(HERE/'vectors.json'))
+tests=json.loads(read(HERE/'benchmark.json'))
+ranks=json.loads(read(HERE/'semantic-ranks.json'))
+assert len(questions)==len(vectors)==96 and len(tests)==len(ranks)==32
+assert [v['question'] for v in vectors]==[q['question'] for q in questions]
+assert {t['expected'] for t in tests}==set(byid)
+assert not {q['question'] for q in questions} & {t['query'] for t in tests}
+statements={r['id']:r for r in results}
+docs=[]
+for i,q in enumerate(questions):
+    p=byid[q['paper']]
+    r=statements[q['result']]
+    assert r['paper']==p['id']
+    q.update(id=p['id'].lower()+'-q'+str(i%3+1),url=url('questions/'+p['id'].lower()+'/#q'+str(i%3+1)),
+             topic=p['topic'],statement=r['url'],source=r['source'],lean=r['lean'],summary=r['summary'],paper_url=p['url'])
+    docs.append(dict(paper=p['id'],text=' '.join([q['question'],p['title'],r['summary'],*p['keywords'],p['abstract']])))
+def similarity(i,j):
+    return sum(x*y for x,y in zip(vectors[i]['vector'],vectors[j]['vector']))
+for i,q in enumerate(questions):
+    neighbors=sorted((j for j,x in enumerate(questions) if x['paper']!=q['paper']),key=lambda j:-similarity(i,j))
+    q['related']=questions[neighbors[0]]['url']
+data('questions',questions)
+data('embeddings',[dict(id=q['id'],model='sentence-transformers/all-MiniLM-L6-v2',revision='1110a243fdf4706b3f48f1d95db1a4f5529b4d41',vector=v['vector']) for q,v in zip(questions,vectors)])
+lex=json.loads(subprocess.check_output(['node',str(HERE/'benchmark.cjs')],input=json.dumps(dict(docs=docs,tests=tests)).encode()))
+for test,sem,order in zip(tests,ranks,lex):
+    assert all(sem[k]==v for k,v in test.items()) and set(sem['semantic'])==set(byid)
+    for method,ranking in [('keyword',order),('semantic',sem['semantic'])]:
+        test[method]=dict(top3=ranking[:3],rank=ranking.index(test['expected'])+1 if test['expected'] in ranking else None)
+data('benchmark',tests)
+report=heading('Discovery benchmark','Can a new question find the paper?',
+    'One separately written query per paper. Each has a single editorial target. Related papers can also be relevant.')+para(
+    'The test queries are excluded from the search documents. This is a small internal test written alongside the index. It measures retrieval in this collection only. It cannot establish visibility on Google, Bing or in an AI system.')
+for key,label in [('keyword','Keyword search'),('semantic','Semantic search')]:
+    positions=[x[key]['rank'] or 99 for x in tests]
+    print(label,positions.count(1),sum(i<=3 for i in positions))
+    report+=section(label,para(f'{positions.count(1)} of 32 first · {sum(i<=3 for i in positions)} of 32 in the first three.'))
+report+=para('The website uses BM25 on questions and paper metadata. The offline MiniLM comparison uses cosine similarity on the question text alone. Each paper keeps its best match. These methods see different amounts of text.')+actions(('Download results',url('data/benchmark.json')),('Reproduce',GH+'/tree/main/tools/discovery'),('Question vectors',url('data/embeddings.json')))
+report+=section('Rank of the target paper',''.join(row('Paper '+t['expected'],t['query'],byid[t['expected']]['url'],
+    'Keyword rank '+str(t['keyword']['rank'] or 'unranked')+' · Semantic rank '+str(t['semantic']['rank'])) for t in tests))
+report+=section('Repeat the search',para('Use fresh paraphrases for external testing. These published probes may themselves appear in search results.')+actions(('Search protocol',GH+'/tree/main/tools/discovery#discovery-tests'),('MiniLM model card','https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2')))
+page('benchmark/','Question retrieval benchmark',report)
+byurl={q['url']:q for q in questions}
+for p in papers:
+    group=[q for q in questions if q['paper']==p['id']]
+    assert len(group)==3
+    body=heading('Questions / Paper '+p['id'],group[0]['question'],p['abstract'])+actions(('Paper '+p['id'],p['url']),('Read PDF',p['pdf']),('Wiki guide',p['guide']),('All questions',url('questions/')))
+    for n,q in enumerate(group,1):
+        r=statements[q['result']]
+        related=byurl[q['related']]
+        body+=f'<section id="q{n}"><h2>'+esc(q['question'] if n>1 else 'Where to start')+'</h2>'
+        body+=row(r['label'],r['summary'],r['url'],r['status']+' · '+str(len(r['lean']))+' linked Lean steps')
+        body+=link(r['source'],'Read the manuscript lines')+' · '+link(related['url'],'Related question · '+related['question'])+'</section>'
+    body+=section('Check the scope',para(scope)+actions(('Evidence map',p['catalogue']),('Explore tools',url('resources/'))))
+    page('questions/'+p['id'].lower()+'/',group[0]['question'],body,p['abstract'])
+questionrows=''.join(row('Paper '+q['paper'],q['question'],q['url'],q['summary'],d['text'],dict(topic=q['topic'])) for q,d in zip(questions,docs))
+page('questions/','Mathematical question index',heading('Questions / 01','Ask a mathematical question','96 ways into 32 research drafts. Search by topic or phrase, then follow the statement to its source and any linked Lean steps.')+
+     actions(('How search performs',url('benchmark/')),('Questions · JSON',url('data/questions.json')),('Research tools',url('resources/')))+
+     fields('Try transcendental growth in quadratic tensors',[facet('topic',topicslist)])+'<div id="question-list">'+questionrows+'</div>')
+
 page('papers/','Papers',heading('Library / 01','Research papers','32 drafts with individual abstracts, source archives and statement indexes.')+
      fields('Search titles, abstracts or keywords',[facet('topic',topicslist)])+prows(papers))
 page('results/','Results',heading('Library / 02','Theorem catalogue','219 entries, including 173 labelled theorems. Browse the statements, proposals and supporting Lean steps.')+
@@ -280,6 +358,7 @@ for p in papers:
         (link(role['orcid'],role['name']) if 'orcid' in role else esc(role['name']))+
         '</strong> · '+esc(role['role'])+'.</p>' for role in p['contributions']))
     body+=section('Abstract',para(p['abstract'])+'<p class="keywords">'+esc('  ·  '.join(p['keywords']))+'</p>')
+    body+=section('Questions about this paper',''.join(row('Question',q['question'],q['url']) for q in questions if q['paper']==p['id']))
     body+=section('Statements',rrows([r for r in results if r['paper']==p['id']]))
     body+=section('Evidence and source notes',para('Linked Lean declarations can prove individual steps. Read the hypotheses in the manuscript and check the scope of the formal evidence.')+actions(('Evidence map',p['catalogue']),('Reading guide',p['guide']),*[('Checks',s) for s in p['checks']]))
     page('papers/'+pid+'/',p['title'],body,p['abstract'],cite(p),dict(type='ScholarlyArticle',name=p['title'],headline=p['title'],url=p['url'],abstract=p['abstract'],keywords=p['keywords'],creditText=credit_text(p),isPartOf={'@type':'CreativeWorkSeries','name':AUTHOR},editor={'@type':'Person','name':curator['name'],'url':curator['orcid']},dateModified=p['source_revision_date'],creativeWorkStatus='Draft',license=LICENSE,encoding={'@type':'MediaObject','contentUrl':p['pdf'],'encodingFormat':'application/pdf'}))
@@ -359,7 +438,10 @@ data('wiki',wikilist)
 page('wiki/','Wiki',heading('Library / 04','Research wiki',f'{len(wiki)} public reading copies. Older articles reflect the stage of the work when they were written.')+
      actions(('Research by topic',wikiurl('Research-by-topic')),('Open problems',wikiurl('Open-problems-in-the-Volume-III-research')),('Volume III',wikiurl('Volume-III-research')))+
      fields('Filter wiki titles')+''.join(wikirow(k) for k in wiki))
-datasets={'credits':'Contributions by paper, with statement sources and linked Lean steps','papers':'Paper metadata, abstracts, keywords, checksums and result IDs','theorems':'All statement records with TeX excerpts, scope notes and stable URLs','lean':'Lean declaration locations, signature excerpts and reverse links','proof-dependencies':'Manually mapped supporting steps, not a complete proof graph','definitions':'Entries extracted from the Volume III glossary','open-problems':'Historical Volume III problem list, with status as recorded at the time','wiki':'Public wiki page titles, URLs and descriptions','reviews':'Sources for corrections, review requests and verification scope'}
+datasets={'questions':'96 questions with statement sources, Lean links and semantic neighbours',
+          'benchmark':'32 separate retrieval probes with keyword and semantic ranks',
+          'embeddings':'384-dimensional MiniLM question vectors keyed by question ID',
+          'resources':'Tensor Space, TensorScript and wiki resources','credits':'Contributions by paper, with statement sources and linked Lean steps','papers':'Paper metadata, abstracts, keywords, checksums and result IDs','theorems':'All statement records with TeX excerpts, scope notes and stable URLs','lean':'Lean declaration locations, signature excerpts and reverse links','proof-dependencies':'Manually mapped supporting steps, not a complete proof graph','definitions':'Entries extracted from the Volume III glossary','open-problems':'Historical Volume III problem list, with status as recorded at the time','wiki':'Public wiki page titles, URLs and descriptions','reviews':'Sources for corrections, review requests and verification scope'}
 reviews=[dict(name=wikiitem(k),url=wikiurl(k),original=GH+'/wiki/'+k) for k in ['Review-queue','Evidence-and-review','Editions-and-corrections','Verification-register','Verification-status-and-outside-reading']]
 data('reviews',reviews)
 data('manifest',dict(version=1,mission=mission,project=AUTHOR,site=BASE,repository=GH,content_commit=rev,wiki_commit=wrev,license=LICENSE,
@@ -396,10 +478,11 @@ def diagram():
                 elements.append(f'<circle cx="{x}" cy="{y}" r="5.4" fill="#c64c2a" stroke="#faf8f1" stroke-width="1.4"/>')
     return '<svg viewBox="0 0 420 370" aria-label="Integer lattice slice where the three coordinates sum to six" role="img">'+''.join(elements)+'</svg>'
 home='<div class="hero"><div>'+eyebrow('An independent mathematics library')+'<h1>What survives<br>transformation?</h1><p class="lead">Explore the cost of transforming tensors, the arithmetic of iteration and the limits of observation.</p>'+actions(('Browse results',url('results/')),('Read the papers',url('papers/')))+'</div><figure>'+diagram()+'<figcaption>01 &nbsp; / &nbsp; Lattice section &nbsp; i + j + k = 6</figcaption></figure></div>'
+home+=actions(('Search 96 questions',url('questions/')),('Tensor Space, TensorScript and wiki',url('resources/')),('Discovery benchmark',url('benchmark/')))
 home+=section('Our mission',para(mission)+actions(('Research credits',wikiurl('Research-credits')),('Credits · JSON',url('data/credits.json'))))
 home+='<div class="totals">'+''.join(f'<a href="{url(k+"/")}"><b>{n}</b>{s}</a>' for n,s,k in [(32,'Papers','papers'),(219,'Result entries','results'),(729,'Lean declarations','lean'),(len(wiki),'Wiki articles','wiki')])+'</div>'
-home+='<form class="quick" action="'+BASE+'results/"><input type="search" name="q" aria-label="Search results" placeholder="Find a theorem, keyword or Lean declaration"><button>Search results</button></form>'
-home+=section('Start with a question',prows([papers[0],papers[19],papers[-1]]))
+home+='<form class="quick" action="'+BASE+'questions/"><input type="search" name="q" aria-label="Search questions" placeholder="Can quadratic tensors exhibit transcendental growth?"><button>Search questions</button></form>'
+home+=section('Start with a question',''.join(row('Paper '+q['paper'],q['question'],q['url'],q['summary']) for q in (questions[0],questions[57],questions[-3])))
 home+=section('Courses and workshops',row('Volume I','A First Course in Arithmetic Tensor Geometry',GH+'/blob/main/review/ATG-Volume-I-Math.pdf','44 chapters · PDF')+row('Volume II','The Arithmetic of Tensors',GH+'/blob/main/review/ATG-Volume-II-Math.pdf','97 chapters · PDF')+row('Volume III','The Geometry of Mathematical Information',wikiurl('Volume-III-research'),'Working outline and research map')+row('Workshop','Applied arithmetic tensor geometry',wikiurl('Applied-arithmetic-tensor-geometry'),'Number theory and finite experiments'))
 page('','What Survives Transformation?',home,'A searchable mathematical library of papers, individual results, formal proofs and examples in arithmetic tensor geometry.')
 print('Rendering',len(files),'pages and',len(formula),'distinct formulas',flush=True)
@@ -416,4 +499,4 @@ for path,s in files.items():
 print('Formulas retained as TeX:',len(fallback),fallback[:2])
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/1.0">\n'+''.join('<url><loc>'+esc(url(k))+'</loc></url>\n' for k in sorted(files))+'</urlset>\n')
 write('robots.txt','User-agent: *\nAllow: /\nSitemap: '+BASE+'sitemap.xml\n')
-write('llms.txt','# Arithmetic Tensor Geometry\n\n> '+mission+'\n\n'+scope+'\n\n> Independent research drafts. Verify statements against the pinned source. Lean links can cover only part of an argument.\n\n## Research data\n\n'+''.join(f'- [{k}]({BASE}data/{k}.json) — {v}\n' for k,v in datasets.items())+'\n## Papers\n\n'+''.join('- ['+p['title']+']('+p['url']+')\n' for p in papers))
+write('llms.txt','# Arithmetic Tensor Geometry\n\n> '+mission+'\n\n'+scope+'\n\n> Independent research drafts. Verify statements against the pinned source. Lean links can cover only part of an argument.\n\n## Explore\n\n- [Questions]('+url('questions/')+')\n- [Retrieval benchmark]('+url('benchmark/')+')\n'+''.join('- ['+r['name']+']('+r['url']+')\n' for r in resources)+'\n## Research data\n\n'+''.join(f'- [{k}]({BASE}data/{k}.json) — {v}\n' for k,v in datasets.items())+'\n## Papers\n\n'+''.join('- ['+p['title']+']('+p['url']+')\n' for p in papers))

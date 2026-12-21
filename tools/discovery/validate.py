@@ -74,4 +74,16 @@ for p in papers:
             assert r['excerpt_tex'] in tex.replace('\r\n','\n')
             for d in r['lean']:
                 assert rid in decls[d['id']]['results']
+questions=data('questions')
+vectors=data('embeddings')
+assert len(questions)==len(vectors)==len({q['url'] for q in questions})==96
+assert {q['paper'] for q in questions}==set(credits)
+for q,v in zip(questions,vectors):
+    r=results[q['result']]
+    assert q['paper']==r['paper'] and q['statement']==r['url'] and q['lean']==r['lean']
+    assert q['id']==v['id'] and len(v['vector'])==384
+    assert abs(sum(x*x for x in v['vector'])-1)<.0001
+    assert any(t['url']==q['related'] and t['paper']!=q['paper'] for t in questions)
+assert len(data('benchmark'))==32
+assert {t['expected'] for t in data('benchmark')}==set(credits)
 print('Validated', len(pages),'pages,',len(links),'internal links,',len(data('papers')),'PDF and source pairs,',len(results),'results and',len(decls),'Lean declarations.')
