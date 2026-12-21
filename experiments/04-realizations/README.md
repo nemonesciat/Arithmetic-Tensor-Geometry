@@ -1,5 +1,9 @@
 # Can rounding retain what a contraction forgets?
 
+Run `python wire_frame.py` for the sparse orientation compiler. It tests 152 circuit/input cases in both frames using exact integer numerators, then compiles a 1,000-input, 1,000-gate example without enumerating inputs. To use `compile_frame(m, gates)`, number the inputs from zero, then append pairs of earlier vertex indices in gate order. It returns slot pairs for reflections and the last gate’s node index. Each node occupies 48 coordinates.
+
+Run `python local_margin.py` for the represented Rule 110 thresholds on rings of sizes three through eight. It tests 2,016 combinations including the dummy bank and alternating errors strictly below the margin. This tests neither stored-bit faults nor the general PSPACE reduction.
+
 Run `python frame_budget.py` with assertions enabled. Exact integer checks cover all 50,068 tables on two through six labels and the seven-cycle. The four padding entries are computed explicitly. Global capture uses the written norm estimate in Theorem 13.
 
 [Paper XXXV](../../notes/visibility/paper-xxxv-realizations.pdf) · [TeX](../../notes/visibility/paper-xxxv-realizations.tex) · [Lean](../../lean/ATG/RoundedDynamics.lean) · [TensorScript](https://github.com/nemonesciat/TensorScript/wiki/Arithmetic-Realizations) · [Research wiki](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Paper-XXXV-Arithmetic-realizations)

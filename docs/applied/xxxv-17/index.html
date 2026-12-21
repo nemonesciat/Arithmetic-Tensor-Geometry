@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XXXV · Theorem 17 · Capacity of closed and refreshed observations · ATG</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxv-17/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "XXXV \u00b7 Theorem 17 \u00b7 Capacity of closed and refreshed observations", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxv-17/"}</script>
+<style>body{margin:auto;padding:4vw;max-width:850px;background:#faf9f4;color:#172f43;font:17px/1.55 system-ui}h1,h2{font:normal 2.5rem/1.12 Georgia}h2{font-size:1.55rem;margin-top:2em}a{color:#00665e;text-underline-offset:3px}li{margin:10px 0}input,pre{box-sizing:border-box;padding:1rem;width:100%;background:white;border:1px solid #bccdc9;font-size:1rem}pre{white-space:pre-wrap;overflow-wrap:anywhere}small{letter-spacing:.06em}</style></head>
+<body><nav><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/">ATG</a> / <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/">Applied theorems</a> / <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/applied.json">JSON</a></nav>
+<main><h1>XXXV · Theorem 17 · Capacity of closed and refreshed observations</h1><small>XXXV · Theorem 17</small><p>The arithmetic dynamics of representation · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxv-realizations.pdf">Proof and assumptions</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxv-realizations.tex">Source</a></p>
+<h2>Statement in the manuscript’s TeX notation</h2><pre>[Closed and refreshed observations]
+Suppose $N$ cases give distinct transcripts of $T\ge1$ deterministic observations of at most $a$ bits each (fixed slots, padded if necessary). Each case selects one of at most $2^B$ programs. For a fixed program and past transcript, a new hidden input can influence the observer only through a coordinatewise quantized affine response of rank at most $r$ in $p$ output coordinates. Each coordinate uses at most $L=2^b$ ordered bins with ordinary half-open thresholds. The response map for a given program and history is common to all cases reaching it. Allow dependence on earlier full responses as well. Put
+\[
+ K=\sum_{j=0}^{\min(r,p)}{p\choose j}(L-1)^j .
+\]
+Then
+\[
+ \log_2 N\le \min\{aT,\ B+T\log_2 K\}.
+\]
+If after the first response the program and that response determine the entire future, the second term improves to $B+\log_2 K$.</pre>
+<p>Definitions and standing assumptions are in the linked manuscript.</p><h2>Proof coverage</h2><p>Lean checks counting from injective encodings. The region bound and interface reduction are written proofs.</p><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/WireFrame.lean">ATG.WireFrame</a><h2>Reproduce the examples</h2><p><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/experiments/04-realizations/wire_frame.py">NAND compiler</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/experiments/04-realizations/local_margin.py">Rule 110 checks</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Circuits-in-a-frame">Research guide</a></p></main><hr>Independent review drafts · Mathematics and selected formalizations by OpenAI Codex · Research direction and curation by Ben Krueger</body></html>

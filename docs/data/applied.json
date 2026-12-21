@@ -60,7 +60,7 @@
     "statement_tex": "For every nonempty finite set of size $n$, every self-map $f$ and every $\\epsilon>0$, a rational affine map on $\\R^{2(n+1)}$ has the following properties.\n\\begin{enumerate}\n\\item Its Euclidean Lipschitz constant is less than $\\min(1,\\epsilon)$ and its second iterate is constant.\n\\item At unit grid spacing it realizes $f$ in one rounded step per transition, with strict margins on the code.\n\\item A rational proper orthogonal frame, independent of $f$, makes its rounded second iterate constant at every spacing, with the constant allowed to depend on the grid.\n\\end{enumerate}",
     "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxv-realizations.tex",
     "pdf": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxv-realizations.pdf",
-    "source_sha256_lf": "bae6c41f6e41682fcce3df80fe6567d2e0c7b21c1e8701fbc139c4ad0d4b89ba",
+    "source_sha256_lf": "2bedd6bf3ca347e937c0bdd6d1b9d48f58f3dea4fbed08a50e73747171296edc",
     "related_lean": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/RoundedDynamics.lean",
     "scope": "Related Lean results only. Check the hypotheses in the module."
   },
@@ -73,7 +73,7 @@
     "statement_tex": "The same finite rule has a single degree-two polynomial realization contracting on the unit cube with constant exact second iterate. It also has a two-phase realization by gradient steps of strictly convex quadratics with the same minimizer and positive definite contracting linear parts.",
     "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxv-realizations.tex",
     "pdf": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxv-realizations.pdf",
-    "source_sha256_lf": "bae6c41f6e41682fcce3df80fe6567d2e0c7b21c1e8701fbc139c4ad0d4b89ba",
+    "source_sha256_lf": "2bedd6bf3ca347e937c0bdd6d1b9d48f58f3dea4fbed08a50e73747171296edc",
     "related_lean": null,
     "scope": "Written proof. No formal coverage claimed here."
   },
@@ -86,7 +86,7 @@
     "statement_tex": "Suppose the phases $F_j(w)=c+A_j(w-c)$ have $\\|A_j\\|_\\infty\\le q<1$ (maximum absolute row sum) and share a rational center $c$. Write a common denominator as $2^a b$ with $b$ odd. After $a$ fractional bits the recurrent graph up to isomorphism is periodic in $k$ with period dividing the multiplicative order of $2$ modulo $b$, using period one for $b=1$.",
     "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxv-realizations.tex",
     "pdf": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxv-realizations.pdf",
-    "source_sha256_lf": "bae6c41f6e41682fcce3df80fe6567d2e0c7b21c1e8701fbc139c4ad0d4b89ba",
+    "source_sha256_lf": "2bedd6bf3ca347e937c0bdd6d1b9d48f58f3dea4fbed08a50e73747171296edc",
     "related_lean": null,
     "scope": "Written proof. No formal coverage claimed here."
   },
@@ -99,7 +99,7 @@
     "statement_tex": "For every $m\\ge2$ there are two rational symmetric positive definite contractions in dimension $2m$ with a common rational center. At every $k\\equiv0\\pmod9$ the rounded recurrent pass map is conjugate to cyclic shift on all $m$-bit words. At all other $k$ it has one recurrent point. A single rational orthogonal frame gives one recurrent point for every $k$.",
     "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxv-realizations.tex",
     "pdf": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxv-realizations.pdf",
-    "source_sha256_lf": "bae6c41f6e41682fcce3df80fe6567d2e0c7b21c1e8701fbc139c4ad0d4b89ba",
+    "source_sha256_lf": "2bedd6bf3ca347e937c0bdd6d1b9d48f58f3dea4fbed08a50e73747171296edc",
     "related_lean": null,
     "scope": "Written proof. No formal coverage claimed here."
   },
@@ -112,7 +112,7 @@
     "statement_tex": "The signal is the adjacent binary difference\n\\[\n b_k=a_{k+1}\\mathbin{\\mathrm{xor}}a_{k+2}.\n\\]\nIt is eventually periodic exactly when $\\alpha$ is rational. If $\\alpha$ is algebraic irrational, the number $p_b(m)$ of distinct length-$m$ signal blocks satisfies $p_b(m)/m\\to\\infty$.",
     "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxv-realizations.tex",
     "pdf": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxv-realizations.pdf",
-    "source_sha256_lf": "bae6c41f6e41682fcce3df80fe6567d2e0c7b21c1e8701fbc139c4ad0d4b89ba",
+    "source_sha256_lf": "2bedd6bf3ca347e937c0bdd6d1b9d48f58f3dea4fbed08a50e73747171296edc",
     "related_lean": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/RoundedDynamics.lean",
     "scope": "Related Lean results only. Check the hypotheses in the module."
   },
@@ -125,7 +125,7 @@
     "statement_tex": "[Global capture without extra cycles]\nEvery nonempty $n$-state self-map $f$ admits an affine realization in $2(n+1)$ coordinates, with rational coefficients, arbitrarily small Lipschitz constant and constant exact second iterate, such that every integer grid trajectory eventually enters the code. In particular\n\\[\n \\mathrm{Per}(Q_1F)=E(\\mathrm{Per}(f)).\n\\]\nFor a permutation the entire recurrent graph is precisely the prescribed one. The rotation of Theorem 1 still makes the rounded second iterate constant at every spacing.",
     "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxv-realizations.tex",
     "pdf": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxv-realizations.pdf",
-    "source_sha256_lf": "bae6c41f6e41682fcce3df80fe6567d2e0c7b21c1e8701fbc139c4ad0d4b89ba",
+    "source_sha256_lf": "2bedd6bf3ca347e937c0bdd6d1b9d48f58f3dea4fbed08a50e73747171296edc",
     "related_lean": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/Entire.lean",
     "scope": "Related Lean results only. Check the hypotheses in the module."
   },
@@ -138,7 +138,7 @@
     "statement_tex": "[Uniform local simulation]\nOn bounded real sequences indexed by the integers with the supremum norm, a fixed rational local affine contraction with constant exact second iterate can simulate Rule 110 under nearest-integer rounding. It uses 18 real coordinates per tape site, radius one and two rounded ticks per cellular step. The same construction on finite rings works uniformly in their length.",
     "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxv-realizations.tex",
     "pdf": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxv-realizations.pdf",
-    "source_sha256_lf": "bae6c41f6e41682fcce3df80fe6567d2e0c7b21c1e8701fbc139c4ad0d4b89ba",
+    "source_sha256_lf": "2bedd6bf3ca347e937c0bdd6d1b9d48f58f3dea4fbed08a50e73747171296edc",
     "related_lean": null,
     "scope": "Written proof. No formal coverage claimed here."
   },
@@ -151,7 +151,7 @@
     "statement_tex": "Let $F$ be affine on $\\R^p$ with maximum row sum $q<1/2$ and linear rank $r$. Assume no coordinate tie before rounding on recurrent inputs. Then the number $N$ of periodic grid points obeys\n\\[\n N\\le\\sum_{j=0}^{r}\\binom pj.\n\\]\nFor square-zero linear part $r\\le\\lfloor p/2\\rfloor$.",
     "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxv-realizations.tex",
     "pdf": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxv-realizations.pdf",
-    "source_sha256_lf": "bae6c41f6e41682fcce3df80fe6567d2e0c7b21c1e8701fbc139c4ad0d4b89ba",
+    "source_sha256_lf": "2bedd6bf3ca347e937c0bdd6d1b9d48f58f3dea4fbed08a50e73747171296edc",
     "related_lean": null,
     "scope": "Written proof. No formal coverage claimed here."
   },
@@ -164,7 +164,7 @@
     "statement_tex": "[Two limits of observation]\nNo test using only limiting frequencies of finite blocks of the fixed-point signal in Theorem 5, including the existence of those limits, separates all algebraic irrationals from all transcendentals. On the other hand, replicated realizations of Theorem 6 can retain a fixed Euclidean separation and correct a positive fraction of binary coordinate corruptions in each bank.",
     "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxv-realizations.tex",
     "pdf": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxv-realizations.pdf",
-    "source_sha256_lf": "bae6c41f6e41682fcce3df80fe6567d2e0c7b21c1e8701fbc139c4ad0d4b89ba",
+    "source_sha256_lf": "2bedd6bf3ca347e937c0bdd6d1b9d48f58f3dea4fbed08a50e73747171296edc",
     "related_lean": null,
     "scope": "Written proof. No formal coverage claimed here."
   },
@@ -177,7 +177,7 @@
     "statement_tex": "[Finite test for arbitrary rank]\nFor a fixed affine Euclidean contraction with real algebraic coefficients the spectrum is finite and computable.",
     "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxv-realizations.tex",
     "pdf": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxv-realizations.pdf",
-    "source_sha256_lf": "bae6c41f6e41682fcce3df80fe6567d2e0c7b21c1e8701fbc139c4ad0d4b89ba",
+    "source_sha256_lf": "2bedd6bf3ca347e937c0bdd6d1b9d48f58f3dea4fbed08a50e73747171296edc",
     "related_lean": null,
     "scope": "Written proof. No formal coverage claimed here."
   },
@@ -190,7 +190,7 @@
     "statement_tex": "[Small rank-one spectrum]\nSuppose $p\\ge3$ and $0<\\sigma\\le1/(8p)$.\n\\begin{enumerate}\n\\item At most $p+1$ points recur. If $\\gamma=1$ the possible permutations are exactly the identities on one through $p+1$ points. If $\\gamma=-1$ they are exactly reversals of such ordered sets (pairs and at most one fixed point).\n\\item If $|\\gamma|<1$ every self-map on $p$ labels is realizable on an attracting code. In particular every permutation on at most $p$ points occurs as the entire recurrent graph. Nonparallel directions are necessary and sufficient for this universality on $p$ labels.\n\\item A permutation on $p+1$ points occurs exactly when it admits the following test in some labeling $\\pi$ on $0,\\ldots,p$. Choose strictly increasing real numbers $t_0,\\ldots,t_p$, put $d_i=t_{\\pi(i)}-t_{\\pi(i-1)}$ for $1\\le i\\le p$, and require a strictly positive unit vector $u$ with $u^\\top d=\\gamma\\|d\\|_2$.\n\\item In particular when $A^2=0$ the spectrum consists of every permutation of size at most $p+1$ except the identity of size $p+1$.\n\\end{enumerate}",
     "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxv-realizations.tex",
     "pdf": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxv-realizations.pdf",
-    "source_sha256_lf": "bae6c41f6e41682fcce3df80fe6567d2e0c7b21c1e8701fbc139c4ad0d4b89ba",
+    "source_sha256_lf": "2bedd6bf3ca347e937c0bdd6d1b9d48f58f3dea4fbed08a50e73747171296edc",
     "related_lean": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/RankOneOrder.lean",
     "scope": "Related Lean results only. Check the hypotheses in the module."
   },
@@ -203,7 +203,7 @@
     "statement_tex": "For each $p\\ge2$ a rank-one square-zero rational linear part with Euclidean norm and maximum absolute row sum below $1/4$ gives one rounded cycle of length $p+1$ and no other recurrent state. Its minimum distance from a rounding boundary on the cycle is at least $1/(1536p)$. For any rank-one realization under Theorem 8 with $N>1$ periodic points, row sum bound $q$ and positive minimum margin $\\rho$, one has $2\\rho(N-1)\\le q$ in grid units.",
     "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxv-realizations.tex",
     "pdf": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxv-realizations.pdf",
-    "source_sha256_lf": "bae6c41f6e41682fcce3df80fe6567d2e0c7b21c1e8701fbc139c4ad0d4b89ba",
+    "source_sha256_lf": "2bedd6bf3ca347e937c0bdd6d1b9d48f58f3dea4fbed08a50e73747171296edc",
     "related_lean": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/RankOneOrder.lean",
     "scope": "Related Lean results only. Check the hypotheses in the module."
   },
@@ -216,7 +216,7 @@
     "statement_tex": "[Programming by rational frames alone]\nFor each $n\\ge2$ there is one rational affine map on $\\R^{n+6}$ with rank-one linear part, Euclidean Lipschitz constant below $1/16$ and constant second iterate. With the grid origin, affine bias, write direction and code fixed, rational orthogonal changes of frame realize every labelled self-map on $n$ letters. Every integer trajectory enters the code. Coded transitions have rounding margin at least $1/(2048n^4)$.",
     "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxv-realizations.tex",
     "pdf": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxv-realizations.pdf",
-    "source_sha256_lf": "bae6c41f6e41682fcce3df80fe6567d2e0c7b21c1e8701fbc139c4ad0d4b89ba",
+    "source_sha256_lf": "2bedd6bf3ca347e937c0bdd6d1b9d48f58f3dea4fbed08a50e73747171296edc",
     "related_lean": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/RankOneOrder.lean",
     "scope": "Related Lean results only. Check the hypotheses in the module."
   },
@@ -229,7 +229,7 @@
     "statement_tex": "[Program budget]\nFix the code, decoding, clock and interpreter. A library of $B$-bit programs covering all $n^n$ labelled transition tables with at most $h$ erroneous input labels per table, $0\\le h\\le n$, must satisfy\n\\[\n  2^B \\sum_{i=0}^h {n\\choose i}(n-1)^i\\ \\ge\\ n^n .\n\\]\nAt zero error the optimal fixed length is $\\lceil n\\log_2 n\\rceil$ bits when a common compilation algorithm is free. The preceding rational frames achieve it.",
     "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxv-realizations.tex",
     "pdf": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxv-realizations.pdf",
-    "source_sha256_lf": "bae6c41f6e41682fcce3df80fe6567d2e0c7b21c1e8701fbc139c4ad0d4b89ba",
+    "source_sha256_lf": "2bedd6bf3ca347e937c0bdd6d1b9d48f58f3dea4fbed08a50e73747171296edc",
     "related_lean": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/FrameBudget.lean",
     "scope": "Lean proves the exact counting lower bound. The covering bound and compiler are written proofs."
   },
@@ -242,8 +242,60 @@
     "statement_tex": "[Seven in three coordinates]\nAmong tie-free recurrent realizations of a seven-cycle by affine maps in dimension three with maximum absolute row sum below $1/2$, the minimum linear rank is two. The cycle attains the rank-two region bound.",
     "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxv-realizations.tex",
     "pdf": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxv-realizations.pdf",
-    "source_sha256_lf": "bae6c41f6e41682fcce3df80fe6567d2e0c7b21c1e8701fbc139c4ad0d4b89ba",
+    "source_sha256_lf": "2bedd6bf3ca347e937c0bdd6d1b9d48f58f3dea4fbed08a50e73747171296edc",
     "related_lean": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/FrameBudget.lean",
     "scope": "Lean checks the seven integer transitions. The rank and upper bound are written proofs."
+  },
+  {
+    "id": "XXXV-16",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxv-16/",
+    "paper": "XXXV",
+    "title": "The arithmetic dynamics of representation",
+    "heading": "Compiling a NAND circuit by rational orientation",
+    "statement_tex": "[A sparse orientation compiler]\nLet $m,g\\ge1$ and $s=2m+5g$. One rational affine map in $48s$ coordinates, depending only on $s$, suffices for all topologically ordered two-input NAND circuits with $m$ inputs and $g$ gates, reading the last gate. Its linear part has rank $s$, square zero and both Euclidean operator and maximum absolute row-sum norms below $1/4$. Its exact second iterate is its fixed bias. A frame of $2s$ disjoint eight-coordinate reflections programs the circuit. The coefficients of the reflections are multiples of $1/4$. The code, bias and output position are independent of the wiring. Compilation takes $O(s)$ word operations on logarithmic-size words and $O(s\\log s)$ bits of storage. The answer is stable by tick $s$. Every tick tolerates arbitrary additive pre-rounding errors strictly below $1/128$ in maximum norm on coded trajectories.",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxv-realizations.tex",
+    "pdf": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxv-realizations.pdf",
+    "source_sha256_lf": "2bedd6bf3ca347e937c0bdd6d1b9d48f58f3dea4fbed08a50e73747171296edc",
+    "related_lean": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/WireFrame.lean",
+    "scope": "Lean checks the scaled reflection norm and read exchange, NAND predicate, cancellation and signed threshold. The compiler is a written proof."
+  },
+  {
+    "id": "XXXV-17",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxv-17/",
+    "paper": "XXXV",
+    "title": "The arithmetic dynamics of representation",
+    "heading": "Capacity of closed and refreshed observations",
+    "statement_tex": "[Closed and refreshed observations]\nSuppose $N$ cases give distinct transcripts of $T\\ge1$ deterministic observations of at most $a$ bits each (fixed slots, padded if necessary). Each case selects one of at most $2^B$ programs. For a fixed program and past transcript, a new hidden input can influence the observer only through a coordinatewise quantized affine response of rank at most $r$ in $p$ output coordinates. Each coordinate uses at most $L=2^b$ ordered bins with ordinary half-open thresholds. The response map for a given program and history is common to all cases reaching it. Allow dependence on earlier full responses as well. Put\n\\[\n K=\\sum_{j=0}^{\\min(r,p)}{p\\choose j}(L-1)^j .\n\\]\nThen\n\\[\n \\log_2 N\\le \\min\\{aT,\\ B+T\\log_2 K\\}.\n\\]\nIf after the first response the program and that response determine the entire future, the second term improves to $B+\\log_2 K$.",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxv-realizations.tex",
+    "pdf": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxv-realizations.pdf",
+    "source_sha256_lf": "2bedd6bf3ca347e937c0bdd6d1b9d48f58f3dea4fbed08a50e73747171296edc",
+    "related_lean": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/WireFrame.lean",
+    "scope": "Lean checks counting from injective encodings. The region bound and interface reduction are written proofs."
+  },
+  {
+    "id": "XXXV-18",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxv-18/",
+    "paper": "XXXV",
+    "title": "The arithmetic dynamics of representation",
+    "heading": "Universal local computation with a persistent noise margin",
+    "statement_tex": "[A fixed local rule with a uniform noise margin]\nThere is a rational finite-radius affine rule on a one-dimensional unbounded tape, with finitely many coordinates per site and constant exact second iterate, that simulates a universal Turing machine from legal encoded inputs. Its represented coefficients and coded arithmetic require fixed word length independent of time and tape size. It tolerates an arbitrary perturbation of maximum norm less than a fixed positive constant before every rounding, simultaneously at every site and tick.",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxv-realizations.tex",
+    "pdf": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxv-realizations.pdf",
+    "source_sha256_lf": "2bedd6bf3ca347e937c0bdd6d1b9d48f58f3dea4fbed08a50e73747171296edc",
+    "related_lean": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/WireFrame.lean",
+    "scope": "Lean checks the scalar margin inequality. The tape simulation is a written proof."
+  },
+  {
+    "id": "XXXV-19",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxv-19/",
+    "paper": "XXXV",
+    "title": "The arithmetic dynamics of representation",
+    "heading": "Equal frame budgets and PSPACE-complete versus constant prediction",
+    "statement_tex": "[Equal frame budgets, different prediction problems]\nThere are two uniform families of rationally orthogonally conjugate affine contractions on finite rings with the same bias, code, time convention and fixed output bit. For binary time $t\\ge1$, deciding whether the output is one at tick $t$ from the explicit coded initial state is PSPACE-complete in one frame and constantly false in the other. Both frames have identical slot-address storage lengths, block counts, coefficient alphabets and local evaluation budgets under the same fixed-width layout.",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxv-realizations.tex",
+    "pdf": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxv-realizations.pdf",
+    "source_sha256_lf": "2bedd6bf3ca347e937c0bdd6d1b9d48f58f3dea4fbed08a50e73747171296edc",
+    "related_lean": null,
+    "scope": "Written proof. No formal coverage claimed here."
   }
 ]

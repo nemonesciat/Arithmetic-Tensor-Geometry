@@ -1,8 +1,16 @@
 # Volume III research in book order
 
+## Revision 5 · Programming through orientation
+
+[Paper XXXV](paper-xxxv-realizations.pdf) · [Worked wire](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Circuits-in-a-frame) · [Exact compiler](../../experiments/04-realizations/wire_frame.py) · [Lean](../../lean/ATG/WireFrame.lean)
+
+Theorems 16–19 distinguish four resources. A NAND list compiles directly using logarithmic addresses and a constant coefficient alphabet. A first quantized response limits all later distinctions in a closed system. Fresh access permits a new response at each tick. A strict local margin protects the tape against continual small arithmetic errors. Equal-size frames can have PSPACE-complete and constant prediction under a shared binary clock.
+
+The next test is spatial locality. Charge geometric wire distance, routing depth, precision and storage together. Can a nearest-neighbor compiler preserve the same matched budgets without long addresses? Distinguish threshold robustness from correction of actual stored-bit faults. Compare Valiant, Baier and coauthors, Goles and coauthors, Maass and Orponen, and Gács before making priority claims.
+
 [Applied theorem supplement · XXXIII–XXXV](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/)
 
-## The representation as a computational resource
+## Earlier baseline · The representation as a computational resource
 
 [Paper XXXV, revision 4](paper-xxxv-realizations.pdf) · [Executable checks](../../experiments/04-realizations/frame_budget.py) · [Lean](../../lean/ATG/FrameBudget.lean)
 

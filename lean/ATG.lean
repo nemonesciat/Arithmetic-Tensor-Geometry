@@ -1,3 +1,4 @@
+import ATG.WireFrame
 import ATG.FrameBudget
 import ATG.RankOneOrder
 import ATG.Entire

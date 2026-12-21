@@ -13,13 +13,14 @@
 \raggedbottom
 \emergencystretch=2em
 \begin{document}
-{\small PAPER XXXV / REVIEW DRAFT 4 \hfill ARITHMETIC TENSOR GEOMETRY}
+{\small PAPER XXXV / REVIEW DRAFT 5 \hfill ARITHMETIC TENSOR GEOMETRY}
 \section*{The arithmetic dynamics of representation}
 {\large Finite dynamics inside contractions that forget in two steps\par}
 \textbf{OpenAI Codex} developed the mathematics, code, exposition and selected Lean proofs. \href{https://orcid.org/0009-0006-4942-2716}{\textbf{Ben Krueger}} directed the inquiry, proposed connections and curated the research. Independent review and priority checks pending.
 \begin{abstract}
 Every finite self-map embeds in nearest-integer iteration of a rational affine contraction whose exact second iterate is constant. A guarded construction captures all grid trajectories, with no extra periodic points. On an unbounded tape the same read/write mechanism implements universal cellular dynamics. One rational orthogonal change of frame makes the rounded second iterate constant at every grid spacing. We give a quadratic variant on a cube and a sharp one-versus-two phase result for positive definite gradient steps. A separate one-dimensional construction reads adjacent binary digit differences from counts of fixed points. We classify the recurrent permutations of sufficiently small rank-one operators under changes of frame and grid origin. One cycle saturates the rank-one capacity bound with order-optimal margin.
 With the origin and bias fixed, rational orthogonal frames program every labelled table in dimension $n+6$. We quantify their description cost and attain the rank-two bound in dimension three.
+A sparse compiler routes NAND circuits without table expansion. We give a rank and precision bound for transcripts, a local simulation robust to bounded pre-rounding errors, and equal-layout frames with PSPACE-complete versus constant prediction.
 \end{abstract}
 
 \section{What the observer sees}
@@ -415,6 +416,87 @@ A fixed finite-dimensional rounded contraction has a finite recurrent graph. A f
 Analog neural networks already distinguish real-weight advice from uniform computation \cite{ss}. Simple cycle reservoirs approximate fading-memory filters \cite{scr}, and finite automata have classical network simulations \cite{alon}. Our candidate contribution is the simultaneous fixed-origin, fixed-bias, rational orthogonal and two-step-forgetting constraint with global capture. Priority remains open. The exact script \texttt{frame\_budget.py} checks all 50,068 tables for $2\le n\le6$ and the seven-cycle. Lean checks the seven transitions and exact program lower bound in \texttt{ATG.FrameBudget}. TensorScript checks reference and pivot identities. Neither formalizes the whole geometric argument.
 
 
+\section{Compiling the wires instead of the table}
+
+For a circuit with $m$ inputs there are $2^m$ possible rows. The next construction works from its edge list. We count the representation as part of the program. A long connection costs an address, and arbitrary addressing is allowed here. Computation uses the conjugated sparse matrix directly, with one final coordinate rounding per tick.
+
+\begin{theorem}[A sparse orientation compiler]
+Let $m,g\ge1$ and $s=2m+5g$. One rational affine map in $48s$ coordinates, depending only on $s$, suffices for all topologically ordered two-input NAND circuits with $m$ inputs and $g$ gates, reading the last gate. Its linear part has rank $s$, square zero and both Euclidean operator and maximum absolute row-sum norms below $1/4$. Its exact second iterate is its fixed bias. A frame of $2s$ disjoint eight-coordinate reflections programs the circuit. The coefficients of the reflections are multiples of $1/4$. The code, bias and output position are independent of the wiring. Compilation takes $O(s)$ word operations on logarithmic-size words and $O(s\log s)$ bits of storage. The answer is stable by tick $s$. Every tick tolerates arbitrary additive pre-rounding errors strictly below $1/128$ in maximum norm on coded trajectories.
+\end{theorem}
+
+\begin{proof}
+First compile to a synchronous network of $s$ NAND nodes, each used by at most five input pins. Hold each input with a complementary node. Each of the two nodes takes the NAND of the other with itself, so the initialized pair remains fixed. Use one node per original gate. For the first use of a source take it directly. For each subsequent use append two NAND inversions in series to the previous copy, using the new copy for this use. Here each inversion takes its predecessor on both pins. This costs at most four extra nodes per original gate across the list. Each copy drives one consumer and at most two pins of the next inversion. A held input can also drive two pins of its partner. Fill unused nodes with isolated self-inverters. Outside the held pairs and unused nodes the dependencies are acyclic. Induction on path length gives stabilization of the designated gate by tick $s$, starting all non-input nodes at zero. The output position is $2m+g-1$ with zero-based numbering.
+
+Each node has five outgoing slots, two incoming spare slots and five dummy slots. A slot is a block of four coordinates. Within an outgoing slot put
+\[
+ u=(1,1,0,0),\quad v=(1,-1,-1,-1),\quad
+ b(t)=(1/2+t,t,1/4,1/4).
+\]
+Then $v^Tu=v^Tb(t)=0$. A bit $x$ is stored as $(x,0,0,0)$ in each outgoing slot, so its read is $x$. The other slots are zero with zero bias. Write $U_i$ for the sum of the five disjoint copies of $u$ at node $i$ and $z_{ik}$ for $v$ on incoming spare $k$ there. Use $D=64$, $t=3/(2D)$ on all outgoing slots. With $b$ the assembled bias the common map is
+\[
+ F(X)=b-D^{-1}\sum_i U_i(z_{i1}+z_{i2})^TX .
+\]
+The two families of columns are orthogonal within each family and mutually perpendicular. Their lengths are $\sqrt{10}$ and $\sqrt8$. Hence the rank is $s$ and the spectral norm is $\sqrt{80}/D$. The reads annihilate $b$.
+
+Assign a distinct outgoing slot to every use of its source. Pair its read $v_e$ with the assigned incoming spare $z_e$ of the target. Since $\|z_e-v_e\|_2^2=8$, the reflection
+\[
+ H_e=I-(z_e-v_e)(z_e-v_e)^T/4
+\]
+exchanges these reads and fixes every $U_i$ and $b$. The disjoint supports make the product $H$ an orthogonal involution. Thus $HFH$ substitutes the assigned reads for the spares. The absolute row sum of the linear part is at most $8/D$ in either frame. On bits $x,y$ the first two coordinates written to each outgoing slot are
+\[
+ (1/2+h,h),\qquad h=(3/2-x-y)/D .
+\]
+Exactly the first coordinate records NAND after rounding, and the other three round to zero. The smallest distance to a rounding threshold is $1/(2D)$. This proves the error bound by induction, including the input pairs. A running last-copy pointer and a slot counter per source suffice to emit the pairs. There is no enumeration of assignments.
+\end{proof}
+
+The extra copying can increase depth. This is a programmable wiring model, distinct from Valiant's universal circuit with fixed Boolean wiring \cite{valiant}. The sparse address list pays for connectivity. In particular, a fixed coefficient alphabet does not imply a constant program length. In the same architecture with $m=g=k$ and all $k$ original gate outputs observed, programs for the $k!$ permutations of negated inputs require at least $\log_2(k!)$ bits by injectivity. Use each input twice at its assigned gate. This matches the order of address storage for that multi-output task. It is not a lower bound for one Boolean output of a particular circuit.
+
+\section{A capacity bound for observations over time}
+
+\begin{theorem}[Closed and refreshed observations]
+Suppose $N$ cases give distinct transcripts of $T\ge1$ deterministic observations of at most $a$ bits each (fixed slots, padded if necessary). Each case selects one of at most $2^B$ programs. For a fixed program and past transcript, a new hidden input can influence the observer only through a coordinatewise quantized affine response of rank at most $r$ in $p$ output coordinates. Each coordinate uses at most $L=2^b$ ordered bins with ordinary half-open thresholds. The response map for a given program and history is common to all cases reaching it. Allow dependence on earlier full responses as well. Put
+\[
+ K=\sum_{j=0}^{\min(r,p)}{p\choose j}(L-1)^j .
+\]
+Then
+\[
+ \log_2 N\le \min\{aT,\ B+T\log_2 K\}.
+\]
+If after the first response the program and that response determine the entire future, the second term improves to $B+\log_2 K$.
+\end{theorem}
+\begin{proof}
+In the affine image, each coordinate contributes a family of at most $L-1$ parallel cuts. On the finite sample move thresholds infinitesimally toward the lower bin to implement ties upward without changing any label. Constant coordinates need no cuts. Adding the last family creates at most $L-1$ times the preceding region bound in dimension one lower, by counting the old cells split on each new hyperplane. Starting at one region with no cuts or rank zero, Pascal's identity gives $K$. Degeneracies can only reduce this upper bound. Per program the response tree therefore has at most $K^T$ leaves. In the closed case identical first responses give identical futures. Count programs and also count possible visible bit strings, then take logarithms.
+\end{proof}
+
+For example with binary bins, rank one, $p=7$ and one fixed program, each response carries at most three bits. A closed trajectory cannot distinguish nine initial cases through later observations, even given indefinitely many ticks. With fresh access, three ticks can distinguish 512 cases if all seven coordinates are visible. At each tick read a new base-eight digit by seven ordered thresholds on one scalar. For independent $r$ groups of $d$ coordinates, interlacing their thresholds gives $(1+d(L-1))^r$ cells. This matches the leading order in $p=rd$ for fixed $r,L>1$. The bound concerns identifiable cases through a specified interface. A hidden full-precision recurrent state, variable stopping time, side information or input-dependent observation law must be charged separately. A bound on reading this many bits does not by itself imply a time bound for evaluating a single predicate.
+
+\section{Persistent perturbations and a complexity comparison}
+
+\begin{theorem}[A fixed local rule with a uniform noise margin]
+There is a rational finite-radius affine rule on a one-dimensional unbounded tape, with finitely many coordinates per site and constant exact second iterate, that simulates a universal Turing machine from legal encoded inputs. Its represented coefficients and coded arithmetic require fixed word length independent of time and tape size. It tolerates an arbitrary perturbation of maximum norm less than a fixed positive constant before every rounding, simultaneously at every site and tick.
+\end{theorem}
+\begin{proof}
+Use the one-hot tape alphabet of Theorem 7. At every site form a bit for each possible triple by testing the sum of the three matching symbol indicators against $5/2$. For each output symbol test the sum of the corresponding pattern bits against $1/2$. An empty sum gives zero. Update the two banks synchronously. The symbol bank after two ticks is precisely the desired local update, independently of the initial pattern bank. Start that bank at zero.
+
+More generally write each test as $\theta_i+\sum_e w_e x_e>0$ with half-integral nonintegral $\theta_i$ and signs $w_e=\pm1$. Let $d$ bound both pin count and number of uses per node, with $d\ge1$. Use $d$ outgoing slots per node and enough spares and dummies as above. Choose a fixed power of two $D>32(d+1+\max_i|\theta_i|)$. Use $b(\theta_i/D)$ and add $U_i\sum_e w_e v_e^TX/D$ to the bias. The previous orthogonality argument gives constant exact second iterate. The row sum is at most $4d/D$. On codes the signed shift has magnitude below $1/32$ and at least $1/(2D)$. The same strict error threshold $1/(2D)$ protects every coordinate. The induction is simultaneous and local, so no finite time horizon is needed. On coded inputs all nominal sums have bounded integer numerators over $2D$. The represented rule can be evaluated directly with these fixed-size integers. If intermediate operations incur errors, their total effect at the final pre-rounding value must obey the stated bound.
+\end{proof}
+
+The unlimited resource is space. Errors capable of crossing decision thresholds or corrupting stored bits require a different analysis. The analog-noise model of Maass and Orponen \cite{noise} and the stochastic fault-tolerance results of G\'acs \cite{gacs} address different hypotheses. The theorem gives no infinite-time guarantee under unbounded noise.
+
+\begin{theorem}[Equal frame budgets, different prediction problems]
+There are two uniform families of rationally orthogonally conjugate affine contractions on finite rings with the same bias, code, time convention and fixed output bit. For binary time $t\ge1$, deciding whether the output is one at tick $t$ from the explicit coded initial state is PSPACE-complete in one frame and constantly false in the other. Both frames have identical slot-address storage lengths, block counts, coefficient alphabets and local evaluation budgets under the same fixed-width layout.
+\end{theorem}
+\begin{proof}
+For completeness use the bounded-space acceptance language of triples $(M,x,1^k)$ asking whether a deterministic single-tape machine accepts $x$ within $k$ tape cells. A fixed polynomial-space decider simulates with a configuration counter, rejecting overflow and exhaustion. The logarithm of the number of configurations is polynomial in the triple length, including the descriptions of the states and alphabet. Every polynomial-space language reduces to this problem by fixing its decider and supplying its polynomial bound in unary. Thus the language is PSPACE-complete. Use the preceding simulation on a ring with a marked origin, end markers and enough work cells. Modify the decider to return to the origin and write a distinguished accepting symbol only upon acceptance, then freeze, and likewise freeze on rejection. Use a separate symbol for the origin before acceptance. Choose the accepting symbol so that an all-zero pattern bank cannot activate it. The output is its first stored bit at the origin. The local rule is the same for every ring length. Translation of the input and a polynomial tape bound into a padded ring takes polynomial time. A deterministic halting run with $l$ tape cells uses at most $2^{Cl}$ steps for a fixed sufficiently large integer $C$, by counting configurations. Supply $t=2^{Cl+1}$ in binary. The symbol bank then gives the answer. This is a polynomial many-one reduction. For membership store the ring and a binary clock and iterate in polynomial space. The decision problem can use arbitrary initial symbol and pattern bits with the slot encoding, since the bounded threshold dynamics preserves bit codes even on malformed configurations.
+
+For every incoming spare use the same reflection but replace the outgoing slot by its corresponding unused dummy at the same source. All dummy reads vanish on the code, and dummy coordinates remain zero. The output OR has negative bias shift and therefore reads zero from the first tick onward. The exact maps are conjugate through the two frames relative to the common spare map. Both programs use the same addresses with one uniform bank bit selecting active or dummy. The reflected blocks are identical up to placement, and the nominal evaluation schedules agree. These are explicit budget equalities, not statements about shortest descriptions or optimal algorithms. In fact the easy family can skip the simulation entirely. The different decision languages require no assumption that P differs from PSPACE.
+\end{proof}
+
+Baier et al.\ \cite{baier} already prove PSPACE-completeness of rounded reachability for hyperbolic systems. Goles et al.\ \cite{majority} obtain PSPACE-complete prediction in block-sequential majority networks. Our candidate refinement is the paired comparison at fixed layout, with square-zero linear part, local synchronous rules, uniform margin and a common observed bit. This concerns the relative orientation of the quantizer and map. Transforming the quantizer and all data covariantly would preserve the experiment.
+
+\textbf{Checks.} The script \texttt{wire\_frame.py} evaluates the two actual conjugations with integer numerators, checks 152 circuit/input examples in both frames and compiles a thousand-input, thousand-gate instance using 14,000 reflections. The separate \texttt{local\_margin.py} checks 2,016 combinations of binary rings of lengths three through eight, bank choices and alternating error signs for the Rule 110 threshold bank, using errors of magnitude $3/(8D)$. This checks the represented thresholds only. Lean module \texttt{ATG.WireFrame} checks the scaled reflection norm and read exchange, cancellation, NAND, the signed margin and the counting step assuming injective routes. TensorScript checks ring identities. The geometric region count, general compiler, infinite tape and complexity reduction remain written proofs.
+
+
 \section{Precedents, evidence and unresolved questions}
 Simulation by threshold networks has a long history \cite{alon}. Symmetry constrains parallel threshold dynamics \cite{goles}. Rounding creates its own reachability problems \cite{baier}, and discretized rotations can have infinitely many periodic orbits \cite{ak}. Here the exact system is globally attracted to a point in two steps in the affine case. We seek review of the joint restrictions of strict contraction, square-zero linear part, single-step simulation and uniform erasure by a rational orthogonal change of frame. We claim no priority for automaton simulation, roundoff cycles, Gray coding or the number-theoretic complexity bound.
 
@@ -447,5 +529,9 @@ Can a single cycle saturate the image-rank bound in rank two for all dimensions 
 \bibitem{ss} H. T. Siegelmann and E. D. Sontag. \href{https://sontaglab.org/FTPDIR/siegelmann_sontag_tcs1994.pdf}{Analog computation via neural networks}. Theoretical Computer Science 131 (1994), 331--360.
 \bibitem{scr} B. Li, R. S. Fong and P. Ti\v no. \href{https://arxiv.org/abs/2308.10793}{Simple cycle reservoirs are universal}. arXiv 2308.10793, v2 (2024).
 \bibitem{pz} A. Potukuchi and Y. Zhang. \href{https://arxiv.org/abs/1902.07408}{Improved efficiency for covering codes matching the sphere-covering bound}. arXiv 1902.07408 (2020).
+\bibitem{valiant} L. G. Valiant. \href{https://doi.org/10.1145/800113.803649}{Universal circuits (preliminary report)}. STOC (1976), 196--203.
+\bibitem{noise} W. Maass and P. Orponen. \href{https://papers.nips.cc/paper_files/paper/1996/hash/33ceb07bf4eeb3da587e268d663aba1a-Abstract.html}{On the effect of analog noise in discrete-time analog computations}. NIPS 9 (1996).
+\bibitem{gacs} P. G\'acs. \href{https://arxiv.org/abs/math/0003117}{Reliable cellular automata with self-organization}. arXiv math/0003117.
+\bibitem{majority} E. Goles, P. Montealegre, V. Salo and I. T\"orm\"a. \href{https://arxiv.org/abs/1501.03992}{PSPACE-completeness of majority automata networks}. arXiv 1501.03992.
 \end{thebibliography}
 \end{document}

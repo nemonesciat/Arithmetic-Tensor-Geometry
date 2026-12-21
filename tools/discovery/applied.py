@@ -25,7 +25,11 @@ papers = [
   'Limits of observing block frequencies','Computing the recurrent spectrum',
   'Small rank-one operators','A longest rank-one cycle with controlled margin',
   'Programming by rational frames at a fixed origin','How many bits must a frame encode?',
-  'Seven states on one rank-two cycle'],{1:'RoundedDynamics',5:'RoundedDynamics',6:'Entire',11:'RankOneOrder',12:'RankOneOrder',13:'RankOneOrder',14:'FrameBudget',15:'FrameBudget'})]
+  'Seven states on one rank-two cycle',
+  'Compiling a NAND circuit by rational orientation',
+  'Capacity of closed and refreshed observations',
+  'Universal local computation with a persistent noise margin',
+  'Equal frame budgets and PSPACE-complete versus constant prediction'],{1:'RoundedDynamics',5:'RoundedDynamics',6:'Entire',11:'RankOneOrder',12:'RankOneOrder',13:'RankOneOrder',14:'FrameBudget',15:'FrameBudget',16:'WireFrame',17:'WireFrame',18:'WireFrame'})]
 paths = set()
 def save(path, text):
     path.parent.mkdir(exist_ok=True,parents=True)
@@ -44,7 +48,7 @@ def page(path,title,body):
 <main><h1>{e(title)}</h1>{body}</main><hr>Independent review drafts · Mathematics and selected formalizations by OpenAI Codex · Research direction and curation by Ben Krueger</body></html>
 ''')
 
-index = '''<p>Search 19 statements across Papers XXXIII–XXXV. These drafts extend the original 32-paper benchmark. Each entry includes the source statement and links to the argument in context.</p>
+index = '''<p>Search 23 statements across Papers XXXIII–XXXV. These drafts extend the original 32-paper benchmark. Each entry includes the source statement and links to the argument in context.</p>
 <label for="query">Filter by paper, title or statement</label><input id="query" type="search" placeholder="Try rank, rounding or XXXIV"><p id="count" aria-live="polite"></p>'''
 for num,slug,title,names,lean in papers:
     stem = 'notes/visibility/paper-'+num.lower()+'-'+slug
@@ -67,6 +71,12 @@ for num,slug,title,names,lean in papers:
                 scope = 'Lean proves the exact counting lower bound. The covering bound and compiler are written proofs.'
             if num=='XXXV' and i==15:
                 scope = 'Lean checks the seven integer transitions. The rank and upper bound are written proofs.'
+            if num=='XXXV' and i==16:
+                scope = 'Lean checks the scaled reflection norm and read exchange, NAND predicate, cancellation and signed threshold. The compiler is a written proof.'
+            if num=='XXXV' and i==17:
+                scope = 'Lean checks counting from injective encodings. The region bound and interface reduction are written proofs.'
+            if num=='XXXV' and i==18:
+                scope = 'Lean checks the scalar margin inequality. The tape simulation is a written proof.'
         records.append(dict(id=f'{num}-{i}',url=base+path,paper=num,title=title,heading=name,
           statement_tex=statement.strip(),source=repo+stem+'.tex',pdf=repo+stem+'.pdf',
           source_sha256_lf=hashlib.sha256(source.encode()).hexdigest(),related_lean=link,scope=scope))
@@ -76,6 +86,8 @@ for num,slug,title,names,lean in papers:
 <p>Definitions and standing assumptions are in the linked manuscript.</p><h2>Proof coverage</h2><p>{scope}</p>'''
         if link:
             body += f'<a href="{link}">ATG.{module}</a>'
+        if num=='XXXV' and i>=16:
+            body += f'<h2>Reproduce the examples</h2><p><a href="{repo}experiments/04-realizations/wire_frame.py">NAND compiler</a> · <a href="{repo}experiments/04-realizations/local_margin.py">Rule 110 checks</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Circuits-in-a-frame">Research guide</a></p>'
         page(path,key+' · '+name,body)
     index += '</ol></section>'
 page('applied/','Arithmetic, learning and finite dynamics',index+'''<script>
@@ -92,8 +104,9 @@ for d in ('','papers','results','data','optimization','explore'):
         paths.add(base+'optimization/')
         if 'rel="canonical"' not in s:
             s=s.replace('<title>',f'<link rel="canonical" href="{base}optimization/"><script type="application/ld+json">{{"@context":"https://schema.org","@type":"WebPage","name":"Learning order"}}</script><title>',1)
+    s=re.sub(r'Applied papers XXXIII–XXXV · \d+ theorem statements', f'Applied papers XXXIII–XXXV · {len(records)} theorem statements',s)
     if home not in s:
-        s=re.sub(r'<main[^>]*>',lambda m:m[0]+f'<p><a href="{home}">Applied papers XXXIII–XXXV · 19 theorem statements and proof links</a></p>',s,count=1)
+        s=re.sub(r'<main[^>]*>',lambda m:m[0]+f'<p><a href="{home}">Applied papers XXXIII–XXXV · {len(records)} theorem statements and proof links</a></p>',s,count=1)
     assert home in s
     save(p,s)
 p=out/'sitemap.xml'

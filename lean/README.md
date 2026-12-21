@@ -1,5 +1,7 @@
 # Lean proofs for Arithmetic Tensor Geometry
 
+[ATG.WireFrame](ATG/WireFrame.lean) · Paper XXXV revision 5. Run `lake build ATG.WireFrame`. The module checks the scaled eight-coordinate reflection, NAND, signed threshold stability and two conditional counting inequalities. The compiler, region bound and complexity classification remain written proofs.
+
 [ATG.FrameBudget](ATG/FrameBudget.lean) · Paper XXXV revision 4. Run `lake build ATG.FrameBudget` to check exact program counting and seven integer transitions. The general geometry and covering estimates remain written proofs.
 
 [ATG.RankOneOrder](ATG/RankOneOrder.lean) checks the prefix encoding, iterated readout, integer rounding threshold and abstract error injectivity of Paper XXXV revision 3. Run `lake build ATG.RankOneOrder`. The upper bounds and geometric classification are written proofs.
