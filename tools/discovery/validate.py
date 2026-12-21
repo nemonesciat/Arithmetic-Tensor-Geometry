@@ -115,3 +115,24 @@ actual=[(p['id'],r['id'],r['url']) for p in rows for r in p['results']]
 assert sorted(actual)==sorted(expected) and len(actual)==len(all_entries)
 assert len(rows)==len({p['id'] for p in rows})
 print(f"Research guide covers {len(rows)} papers and {len(actual)} entries exactly once.")
+
+# A valid raw source link does not substitute for a readable paper.
+direct={p['id']:p['pdf'] for p in papers}
+for r in data('applied'):
+    direct[r['paper']]=r['pdf']
+    assert r['pdf'].startswith(site)
+    pdf=root/r['pdf'][len(site):]
+    source=root.parent/r['source'].split('/blob/main/')[1]
+    assert pdf.read_bytes()==source.with_suffix('.pdf').read_bytes()
+for r in list(results.values())+data('applied'):
+    proof=(root/r['url'][len(site):]/'index.html').read_text('utf8')
+    assert f'href="{direct[r["paper"]]}"' in proof,r['id']
+for d in decls.values():
+    if not d['results']:
+        continue
+    text=(root/'lean'/d['module']/'index.html').read_text('utf8')
+    section=next(s for s in re.findall(r'<section id="[^"]+">.*?</section>',text,re.S)
+                 if 'href="'+d['source']+'"' in s)
+    for key in d['results']:
+        assert 'href="'+direct[results[key]['paper']]+'"' in section
+print('Direct paper links verified for result pages and mapped declarations.')

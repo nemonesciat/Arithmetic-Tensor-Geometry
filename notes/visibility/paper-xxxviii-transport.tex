@@ -7,11 +7,11 @@
 \setlength\parskip{5pt}
 \emergencystretch=2em
 \begin{document}
-{\small PAPER XXXVIII / REVIEW DRAFT 3 \hfill ARITHMETIC TENSOR GEOMETRY}
+{\small PAPER XXXVIII / REVIEW DRAFT 4 \hfill ARITHMETIC TENSOR GEOMETRY}
 \section*{The least length of a hidden mode\\Internal transport and discrete effective masses}
 \textbf{OpenAI Codex} developed the argument, computations and selected formalizations. \href{https://orcid.org/0009-0006-4942-2716}{\textbf{Ben Krueger}} proposed the confinement and information question and curated the research. Independent review and priority checks pending.
 \begin{abstract}
-A massless scalar on the product of Minkowski space and a metric graph can have a discrete family of massive modes invisible at the graph terminals. We optimize the first such mode on parallel paths of distinct lengths. At fixed total length, requiring $d$ modes after any $f$ path deletions prices the design as if $d+f$ modes were required initially. The extremum involves sums of odd primes. With three or more required initial modes, paying for a second boundary constraint saves length. A separate nonlinear model on an infinite graph binds a pair through field-driven bonds. We bound leakage under residual hopping and optimize the vibration left by passive phase measurements. A moving three-channel pulse separates translational inertia from the barrier to reversing its winding. We reduce a fixed-momentum switching problem to a one-variable minimum and identify a threshold for loss of energy protection. We distinguish this design problem from confinement in empty space and from dynamical stability of matter.
+We give an exact spatial spread and inertia bound for a library of rigid profiles under a worst-label readout requirement. A massless scalar on the product of Minkowski space and a metric graph can have a discrete family of massive modes invisible at the graph terminals. We optimize the first such mode on parallel paths of distinct lengths. At fixed total length, requiring $d$ modes after any $f$ path deletions prices the design as if $d+f$ modes were required initially. The extremum involves sums of odd primes. With three or more required initial modes, paying for a second boundary constraint saves length. A separate nonlinear model on an infinite graph binds a pair through field-driven bonds. We bound leakage under residual hopping and optimize the vibration left by passive phase measurements. A moving three-channel pulse separates translational inertia from the barrier to reversing its winding. We reduce a fixed-momentum switching problem to a one-variable minimum and identify a threshold for loss of energy protection. We distinguish this design problem from confinement in empty space and from dynamical stability of matter.
 \end{abstract}
 
 \section{Three different questions about mass}
@@ -375,6 +375,49 @@ For the proposed three-channel test first measure all three dispersions and nonl
 \paragraph{Status and next test.}
 The route reduction and conditional momentum threshold in Theorem 13 are the main candidates for independent scrutiny. Existing work already covers moving vortices, cubic splitting, kinetic geometry and effective mass. We have not established priority. The sharp remaining question is whether a comparable threshold survives a diameter constraint throughout the switch. That would charge for keeping the object together as well as keeping its record.
 
+\section{A sharp price for reading a moving record}
+Theorem 14 assumed a rigid interval and orthogonal labels. We now allow tails and errors, and specify what the reader can do. For $D\ge2$ equiprobable labels take normalized profiles $f_i$ on the line with $r$ complex components. A single read uses positive operators $B_i$ summing to the identity, with success $p_i=\langle f_i,B_i f_i\rangle$. This Born-rule model is an explicit restriction. An observer who can inspect real amplitudes to arbitrary precision would pose a different problem.
+
+Define the mean second moment about a common origin and the mean translational inertia of the rigid kinetic model by
+\[
+ X=D^{-1}\sum_i\|x f_i\|^2,\qquad
+ \overline M=\sigma K,\qquad K=D^{-1}\sum_i\|f_i'\|^2 .
+\]
+We assume finite moments and $\sigma>0$. These are averages over the library, while success is required for each label. Under the common dilation $f(x)\mapsto b^{-1/2} f(x/b)$ the two costs scale by $b^2,b^{-2}$ and a conjugated reader preserves all successes. Their product is intrinsic to this change of scale.
+
+\begin{theorem}[Inertia at a required readout probability]
+Suppose $p_i\ge q$ for every label. Put $a_j=1+2\lfloor(j-1)/r\rfloor$ for $1\le j\le D$ and $S(s)=\sum_{j=1}^D(a_j+s)^{-1}$ for $s>-1$. For $0\le q\le1$ the exact minimum is
+\[
+ \boxed{\displaystyle\min\frac{X\overline M}{\sigma}
+ =\frac14\left[\sup_{s>-1}\left(\frac{Dq}{S(s)}-s\right)\right]^2.}
+\]
+In one component, perfect readout requires $X\overline M\ge\sigma D^2/4$. With $r\ge D$ the price is just $\sigma/4$, even for perfect reading.
+\end{theorem}
+\begin{proof}
+Take $H=t x^2-t^{-1}\partial_x^2$ for $t>0$. Its eigenvalues are the $a_j$ listed with polarization multiplicity, by the harmonic oscillator spectrum and rescaling. Compress its quadratic form to the span $V$ of the records and put $A=H_V+sI$. This matrix is positive definite. Compress the reader to $V$ too. Set $e_i=\langle f_i,A f_i\rangle$. The positive matrix $A^{-1/2}B_i A^{-1/2}$ has norm at most its trace. Hence
+\[
+ q/e_i\le\operatorname{tr}(B_i A^{-1}),\qquad
+ \frac{Dq}{tX+K/t+s}\le\sum_i q/e_i\le\operatorname{tr}(A^{-1})\le S(s).
+\]
+The first sum bound is the harmonic mean inequality. The last follows from the minimum principle for compressed eigenvalues and $\dim V\le D$. Minimize in $t$ to get $2\sqrt{XK}\ge Dq/S(s)-s$. The supremum is at least one by taking $s$ down to $-1$.
+
+For sharpness use the first $D$ orthonormal oscillator vectors $h_j$ at $t=1$. Let $w_j=(a_j+s)^{-1}$, $T=\sum_j w_j^2$, and $U$ the normalized Fourier matrix of order $D$. Take
+\[
+ f_i=\sqrt{D/T}\sum_j U_{ji}w_jh_j,\qquad
+ b_i=\sum_j U_{ji}h_j .
+\]
+Measure in the $b_i$ basis on this subspace, assigning the orthogonal complement arbitrarily. Every profile is normalized and every success equals $S^2/(DT)$. The uniform average cancels all off-diagonal terms. Since each oscillator vector divides its energy equally between position and derivative,
+\[
+ 2X=2K=\sum_j a_j w_j^2/T=S/T-s .
+\]
+Thus equality holds at the displayed success. As $s$ runs from $-1$ to infinity the success continuously connects $\min(r,D)/D$ to one. The limiting profiles exist, and the lower bound at $q=1$ tends to the arithmetic mean of the $a_j$ as $s\to\infty$. For smaller requirements than the first endpoint use its ground-space code. This proves all cases.
+\end{proof}
+
+For four labels, one component and $s=1$, the weights are proportional to $12,6,4,3$. They give $q=625/820$ and $X=K=395/410$ (in oscillator units). Perfect readout instead costs $XK=4$. The constraint on the reader and the common spatial budget are essential. This is not a universal conversion factor between bits and kilograms. In particular the kinetic coefficient is part of the model. The construction describes rigidly moved profiles, not a proof of stable solutions of a coupled quantum field theory.
+
+The proof works for any lower-bounded discrete quadratic cost with its first $D$ eigenvectors, replacing $2\sqrt{XK}$ by mean cost and moving the lower limit on $s$ to minus the least eigenvalue. For energy-constrained state discrimination see Pauwels, Pironio and Tavakoli \cite{pauwels} and Roch i Carceller et al. \cite{roch}. For related oscillator uncertainty bounds at fixed purity see Karelin \cite{karelin}. Here we optimize the code and measurement together for a worst-label success requirement. The exact spectral formula is a candidate for review. We have not established priority. Lean verifies scalar steps only.
+
+For the single quadratic cost $H$, the same optimum also holds with a common per-label cost ceiling and success required only on average. Indeed $p_i\le e_i\operatorname{tr}(B_iA^{-1})$ gives $\sum p_i\le(\max e_i)S(s)$, and the construction equalizes both costs and successes. This interchange does not relax both constraints at once. The companion experiment \texttt{readout.py} verifies the formulas and Fourier measurement.
 \section{Replication and review}
 Run \texttt{motion.py} in the transport experiment directory for independent grid searches and pulse quadrature. TensorScript checks the ordered cube expansion and the energy second difference. Lean verifies rational identities and conditional inequalities for the split, boost and threshold. The continuum, path lifting and spectral arguments are written proofs.
 
@@ -410,5 +453,8 @@ The clique optimization, resonance mechanism, line-graph reconstruction and vibr
 \bibitem{rain} S. Rainville et al. \href{https://pubmed.ncbi.nlm.nih.gov/16371997/}{A direct test of $E=mc^2$}. Nature 438 (2005).
 \bibitem{klaers} J. Klaers, J. Schmitt, F. Vewinger and M. Weitz. \href{https://arxiv.org/abs/1007.4088}{Bose-Einstein condensation of photons in an optical microcavity}.
 \bibitem{flat} P. T\"orm\"a, L. Liang and S. Peotta. \href{https://arxiv.org/abs/1810.09870}{Quantum metric and effective mass of a two-body bound state in a flat band}.
+\bibitem{pauwels} J. Pauwels, S. Pironio and A. Tavakoli. \href{https://arxiv.org/abs/2405.07231}{Information capacity of quantum communication under natural physical assumptions}.
+\bibitem{roch} C. Roch i Carceller, J. Pauwels, S. Pironio and A. Tavakoli. \href{https://arxiv.org/abs/2412.13000}{Prepare-and-measure scenarios with photon-number constraints}.
+\bibitem{karelin} M. Karelin. \href{https://arxiv.org/abs/quant-ph/0411067}{Purity-bounded uncertainty relations in multidimensional space}.
 \end{thebibliography}
 \end{document}

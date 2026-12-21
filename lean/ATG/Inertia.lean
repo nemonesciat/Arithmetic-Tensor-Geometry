@@ -39,4 +39,20 @@ theorem polarization (a b c : ℚ) :
 
 #print axioms tiltContact
 #print axioms radiusReserve
+-- An equivariant singleton cannot select a positive length on fixed data.
+theorem fixedScale (r s : ℚ) (h : r = s*r) (hs : s ≠ 1) : r = 0 := by
+  have h0 : (s-1)*r = 0 := by linarith
+  exact (mul_eq_zero.mp h0).resolve_left (sub_ne_zero.mpr hs)
+
+theorem pairThreshold (m e gap : ℚ) (h : 2*(m-gap) ≤ e) :
+    2*m ≤ e+2*gap := by linarith
+
+theorem recoverMetric (a g : ℚ) (ha : a ≠ 0) :
+    a*(g/a) = g := by field_simp
+
+theorem inverseGauge (r a g : ℚ) (ha : a ≠ 0) :
+    (r*a)*(r*g/a) = r^2*g := by
+  field_simp
+
+#print axioms fixedScale
 end ATG.Inertia

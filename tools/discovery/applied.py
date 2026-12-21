@@ -62,16 +62,20 @@ papers = [
    'How much energy protects a moving bit?',
    'Can momentum remove the protection of a record?',
    'Does carrying more shapes increase inertia?',
-   'When does an internal frequency determine mass?'],
-  {i:'Transport' for i in (1,2,3,4,5,8,9,11,12,13)}),
+   'When does an internal frequency determine mass?',
+   'How much inertia does reliable readout require?'],
+  {i:'Transport' for i in (1,2,3,4,5,8,9,11,12,13,16)}),
  ('XXXIX','inertia','The geometry of persistence and the cost of motion',
   ['Can massless waves coexist with a massive localized object?',
    'What does it cost to compress the angular response?',
    'When does motion release a width constraint?',
    'Can inertial measurements reconstruct an internal metric?',
    'How many digits does a geometric probe need?',
-   'Does a finite radius protect a moving record?'],
-  {i:'Inertia' for i in (1,2,3,4,6)})]
+   'Does a finite radius protect a moving record?',
+   'Can a system select its own scale?',
+   'How much energy is needed to form a pair?',
+   'Can an observer recover both metric and interaction?'],
+  {i:'Inertia' for i in (1,2,3,4,6,7,8,9)})]
 paths = set()
 def save(path, text):
     path.parent.mkdir(exist_ok=True,parents=True)
@@ -90,14 +94,18 @@ def page(path,title,body):
 <main><h1>{e(title)}</h1>{body}</main><hr>Independent review drafts · Mathematics and selected formalizations by OpenAI Codex · Research direction and curation by Ben Krueger</body></html>
 ''')
 
-index = '''<p>Search 57 statements across Papers XXXIII–XXXIX. These drafts extend the original 32-paper benchmark. Each entry includes the source statement and links to the argument in context.</p>
+index = '''<p>Search 61 statements across Papers XXXIII–XXXIX. These drafts extend the original 32-paper benchmark. Each entry includes the source statement and links to the argument in context.</p>
 <label for="query">Filter by paper, title or statement</label><input id="query" type="search" placeholder="Try rank, rounding or XXXIV"><p id="count" aria-live="polite"></p>'''
 for num,slug,title,names,lean in papers:
     stem = 'notes/visibility/paper-'+num.lower()+'-'+slug
+    pdf_path = 'manuscripts/'+num.lower()+'.pdf'
+    pdf = base+pdf_path
+    (out/'manuscripts').mkdir(exist_ok=True)
+    (out/pdf_path).write_bytes((root/(stem+'.pdf')).read_bytes())
     source = (root/(stem+'.tex')).read_text('utf8')
     statements = re.findall(r'\\begin\{theorem\}(.*?)\\end\{theorem\}',source,re.S)
     assert len(names) == len(statements)
-    index += f'<section><h2>{num} · {e(title)}</h2><a href="{repo}{stem}.pdf">Read manuscript</a><ol>'
+    index += f'<section><h2>{num} · {e(title)}</h2><a href="{pdf}">Read paper PDF</a><ol>'
     for i,(name,statement) in enumerate(zip(names,statements),1):
         path = f'applied/{num.lower()}-{i}/'
         key = f'{num} · Theorem {i}'
@@ -145,14 +153,15 @@ for num,slug,title,names,lean in papers:
                          9:'Lean checks the projection inequality and half-turn energy over rationals. Scheduling and decoding are written proofs.',
                          11:'Lean checks scalar boost identities. Field solutions and energy infima are written proofs.',
                          12:'Lean checks cubic splitting, the half-charge contradiction and barrier constants. Path lifting is a written proof.',
-                         13:'Lean checks the simplex decomposition and threshold polynomial bound. The continuum minimax theorem is a written proof.'}[i]
+                         13:'Lean checks the simplex decomposition and threshold polynomial bound. The continuum minimax theorem is a written proof.',
+                         16:'Lean checks scalar dilation, trace-bound arithmetic and equality steps. The spectral proof and attaining code are written.'}[i]
             if num=='XXXIX':
-                scope = 'Lean checks ' + {1:'square completion and a conditional mass shell identity',2:'the scalar dual cancellation',3:'the moving square identity',4:'paired probe subtraction',6:'the contact identity and a conditional radius inequality'}[i] + ' over rationals. The continuum proof remains written.'
+                scope = 'Lean checks ' + {1:'square completion and a conditional mass shell identity',2:'the scalar dual cancellation',3:'the moving square identity',4:'paired probe subtraction',6:'the contact identity and a conditional radius inequality',7:'the fixed-scale obstruction',8:'the pair threshold rearrangement',9:'metric recovery and gauge algebra'}[i] + ' over rationals. The continuum proof remains written.'
         records.append(dict(id=f'{num}-{i}',url=base+path,paper=num,title=title,heading=name,
-          statement_tex=statement.strip(),source=repo+stem+'.tex',pdf=repo+stem+'.pdf',
+          statement_tex=statement.strip(),source=repo+stem+'.tex',pdf=pdf,
           source_sha256_lf=hashlib.sha256(source.encode()).hexdigest(),related_lean=link,scope=scope))
         index += f'<li data-text="{e(num+" "+name+" "+statement.strip())}"><a href="{base}{path}">{e(name)}</a></li>'
-        body = f'''<small>{key}</small><p>{e(title)} · <a href="{repo}{stem}.pdf">Proof and assumptions</a> · <a href="{repo}{stem}.tex">Source</a></p>
+        body = f'''<small>{key}</small><p>{e(title)} · <a href="{pdf}">Paper {num} PDF</a> · <a href="{repo}{stem}.tex">Source</a></p>
 <h2>Statement in the manuscript’s TeX notation</h2><pre>{e(statement.strip())}</pre>
 <p>Definitions and standing assumptions are in the linked manuscript.</p><h2>Proof coverage</h2><p>{scope}</p>'''
         if link:
@@ -173,6 +182,10 @@ for num,slug,title,names,lean in papers:
                 trials=json.loads((root/'experiments/05-prediction/results.json').read_text('utf8'))['trials']
                 series={w:row['by_seed'] for w,row in trials.items()}
                 body += (root/'tools/discovery/prediction.html').read_text('utf8').replace('__SWEEP__',json.dumps(series))
+        if num=='XXXVIII' and i==16:
+            body += f'<p><a href="{repo}experiments/06-transport/readout.py">Verify the readout code</a></p>'
+        if num=='XXXIX' and i==9:
+            body += f'<p><a href="{repo}experiments/07-inertia/joint.py">Compare two indistinguishable geometries</a></p>'
         if num=='XXXVIII':
             body += f'<h2>Replication</h2><a href="{repo}experiments/06-transport/transport.py">Exact search</a> · <a href="{repo}experiments/06-transport/results.json">Minima</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Internal-transport-and-effective-mass">Research guide</a> · <a href="https://github.com/nemonesciat/TensorScript/blob/main/examples/realization.thm">TensorScript</a>'
             if i==3:
@@ -212,3 +225,5 @@ if home not in s:
 
 runpy.run_path(str(Path(__file__).with_name('contextualize.py')))
 runpy.run_path(str(Path(__file__).with_name('synthesis.py')))
+
+runpy.run_path(str(Path(__file__).with_name('proof_links.py')))

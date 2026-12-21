@@ -36,7 +36,7 @@ routes=[
 ('Applications','What does it cost to keep a useful record?',
  'XXXIII XXXIV XXXV XXXVI XXXVII XXXVIII XXXIX',
  'Rounding can change the preferred training order or turn a contraction into a finite machine. Communication adds deadlines. A record also has to survive the next transformation if the original input is no longer available. This last requirement connects the consistency problem of Paper XXIV to the predictive experiment in XXXVII. In XXXVIII, count what can oscillate inside a network while both exits remain silent. A separate field-driven lattice binds a pair without walls and permits two readings that cancel residual vibration. Moving pulses distinguish inertia from the energy barrier against a change of internal record. In XXXIX, a massive transition coexists with massless vacuum waves. Angular probes recover an internal metric that translation alone cannot see.',
- ['XXXIV-1','XXXV-1','XXXVI-5','xxiv-theorem-1','XXXVII-4','XXXVIII-3','XXXVIII-8','XXXVIII-9','XXXVIII-13','XXXIX-4','XXXIX-6'])]
+ ['XXXIV-1','XXXV-1','XXXVI-5','xxiv-theorem-1','XXXVII-4','XXXVIII-3','XXXVIII-8','XXXVIII-9','XXXVIII-13','XXXVIII-16','XXXIX-4','XXXIX-6','XXXIX-9'])]
 questions=[
 ('Indispensable concepts','Can we identify what every minimum set of generators has in common? On the sign cube, compare the bases (a, b) and (a, ab). They recover the same answers but use different primitive features.'),
 ('Size and computation','Hold the bit budget fixed. Compare linear and multiplicative readers on the same questions and count operations as well as stored labels. Two signs generate three orthogonal parity features, yet linear readout of all three needs three coordinates.'),
@@ -46,7 +46,7 @@ questions=[
 example='Three fair independent bits arrive. You may keep one bit, then someone asks for a uniformly chosen coordinate. Store the majority and answer with it. You succeed in 18 of 24 cases. But 100 and 010 both have majority zero. Flipping the first bit sends them to 000 and 110, with opposite majorities. The old majority and the instruction cannot determine the new majority.'
 conclusion='When every flip and cyclic shift must update the stored label exactly, even two bits cannot beat chance on individual coordinates. One bit still tracks total parity perfectly. The question and the permitted changes jointly determine what a small memory can preserve.'
 pilot='All 4,140 partitions of the eight states were checked. In a separate pilot, 40 linear predictors retained every answer under compensated rotation before rounding. Keeping only signs changed the best recoverable score across rotations for 19 of 20 width-three networks and 5 of 20 width-six networks. Width and storage changed together. This tests a finite example, not convergence of large models.'
-priority='I would ask reviewers to examine the paired-mask bound in XXXVII and the one-extra-tick criterion in XXXVI first. Both have short finite examples and proofs with clear assumptions. Paper I remains the priority for a deeper arithmetic review. The minimum response quotient itself has classical precedents in causal states and predictive state representations. For XXXVIII, review the prime cost under distinct lengths and compare with established quantum graph multiplicity formulas. Priority for the newer bounds remains open.'
+priority='I would ask reviewers to examine the paired-mask bound in XXXVII and the one-extra-tick criterion in XXXVI first. Both have short finite examples and proofs with clear assumptions. Paper I remains the priority for a deeper arithmetic review. The minimum response quotient itself has classical precedents in causal states and predictive state representations. For XXXVIII, review the prime cost under distinct lengths and compare with established quantum graph multiplicity formulas. For XXXVIII theorem 16, compare the readout optimum to energy-constrained discrimination. For XXXIX theorem 9, check what a calibration adds. Priority for the newer bounds remains open.'
 total=len(results)
 intro=f'{len(papers)} review drafts · {len(original)} original catalogue entries · {len(supp)} applied statements'
 coverage=f'Of {total} entries, {sum(bool(r["lean"]) for r in original)} original records point to Lean declarations and {sum(bool(r["related_lean"]) for r in supp)} applied statements point to related Lean modules. These links cover selected steps. The count includes lemmas, propositions and proposals. It cannot be read as a count of fully formalized theorems.'
@@ -79,13 +79,13 @@ for r in records:
         t=results[f['id']]
         label=t['paper']+' · '+(t.get('label') or 'Theorem '+t['id'].split('-')[-1])
         md.append(f'[{label}]({f["url"]}) — '+f['description'])
-        h.append('<p>'+link(label,f['url'])+' — '+esc(f['description'])+'</p>')
+        h.append('<p>'+link(label,f['url'])+' · '+link('Paper PDF',papers[t['paper']][1])+' — '+esc(f['description'])+'</p>')
     h.append(f'<details><summary>Browse {len(r["papers"])} papers and their results</summary>')
     for p in r['papers']:
         h.append('<h3>'+link(p['id']+' · '+p['title'],p['pdf'])+'</h3><ul>')
         for f in p['results']:
             t=results[f['id']]
-            h.append('<li>'+link(t.get('heading') or t.get('summary') or t['id'],f['url'])+'</li>')
+            h.append('<li>'+link(t.get('heading') or t.get('summary') or t['id'],f['url'])+' · '+link('Paper '+p['id']+' PDF',p['pdf'])+'</li>')
         h.append('</ul>')
     h.append('</details></section>')
 md+=['## What needs review',priority,'## Five questions for the next experiments']

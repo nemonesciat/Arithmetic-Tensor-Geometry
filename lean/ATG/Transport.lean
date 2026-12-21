@@ -1,4 +1,5 @@
 import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.FieldSimp
 import ATG.Predictive
 import Mathlib.Tactic.Ring
 
@@ -132,4 +133,21 @@ theorem thresholdBound (z c j a : ℚ) (hz : 0 ≤ z) (hc : 0 ≤ c)
   linarith [thresholdExpansion z c j a]
 
 #print axioms thresholdBound
+-- Homogeneous cost and the scalar step in the worst-label readout bound.
+theorem dilationBudget (x k s : ℚ) (hs : s ≠ 0) :
+    (s^2*x)*(k/s^2) = x*k := by
+  field_simp
+
+theorem balanceBudget (a b : ℚ) : 2*a*b ≤ a^2+b^2 := by
+  linarith [sq_nonneg (a-b)]
+
+theorem readoutStep (q e b : ℚ) (he : 0 < e) (h : q ≤ b*e) :
+    q/e ≤ b := (div_le_iff₀ he).mpr h
+
+theorem resolventEquality (a b s : ℚ) (hb : 0 < b) :
+    (a/b-s+s)*a*b = a^2 := by
+  rw [sub_add_cancel]
+  field_simp
+
+#print axioms readoutStep
 end ATG.Transport

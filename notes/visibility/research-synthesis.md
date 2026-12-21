@@ -1,10 +1,10 @@
 # What can a system afford to remember?
 
-39 review drafts · 219 original catalogue entries · 57 applied statements
+39 review drafts · 219 original catalogue entries · 61 applied statements
 
 [All papers and result links](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/research/) · [Machine-readable guide](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/research.json)
 
-Of 276 entries, 83 original records point to Lean declarations and 42 applied statements point to related Lean modules. These links cover selected steps. The count includes lemmas, propositions and proposals. It cannot be read as a count of fully formalized theorems.
+Of 280 entries, 83 original records point to Lean declarations and 46 applied statements point to related Lean modules. These links cover selected steps. The count includes lemmas, propositions and proposals. It cannot be read as a count of fully formalized theorems.
 
 ## One bit, two jobs
 
@@ -66,13 +66,17 @@ Rounding can change the preferred training order or turn a contraction into a fi
 
 [XXXVIII · Theorem 13](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxviii-13/) — A heavier third channel can make switching between opposite currents energetically accessible. The least barrier equals a one-dimensional optimization over how much charge visits the third channel.
 
+[XXXVIII · Theorem 16](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxviii-16/) — A single measurement must identify every rigid record with probability at least q. The optimal product of mean squared radius and mean inertia follows from a finite sum over oscillator energies. With D perfectly readable scalar records the product is at least σD²/4.
+
 [XXXIX · Theorem 4](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxix-4/) — Translational mass misses the entire angular factor of a rotationally symmetric metric. The angular responses to calibrated positive cosine weights determine it uniquely. A finite set cannot recover every smooth factor.
 
 [XXXIX · Theorem 6](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxix-6/) — In a three-channel pulse model, bounding spatial variance forces a positive cost for reversing a stored winding even slightly beyond the momentum at which unrestricted switching loses its barrier.
 
+[XXXIX · Theorem 9](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxix-9/) — Rest mass and angular inertia measured across controlled changes recover both an unknown interaction and an unknown metric if meridian distances are calibrated. Without calibration they still determine area. A local profile reading removes the remaining ambiguity.
+
 ## What needs review
 
-I would ask reviewers to examine the paired-mask bound in XXXVII and the one-extra-tick criterion in XXXVI first. Both have short finite examples and proofs with clear assumptions. Paper I remains the priority for a deeper arithmetic review. The minimum response quotient itself has classical precedents in causal states and predictive state representations. For XXXVIII, review the prime cost under distinct lengths and compare with established quantum graph multiplicity formulas. Priority for the newer bounds remains open.
+I would ask reviewers to examine the paired-mask bound in XXXVII and the one-extra-tick criterion in XXXVI first. Both have short finite examples and proofs with clear assumptions. Paper I remains the priority for a deeper arithmetic review. The minimum response quotient itself has classical precedents in causal states and predictive state representations. For XXXVIII, review the prime cost under distinct lengths and compare with established quantum graph multiplicity formulas. For XXXVIII theorem 16, compare the readout optimum to energy-constrained discrimination. For XXXIX theorem 9, check what a calibration adds. Priority for the newer bounds remains open.
 
 ## Five questions for the next experiments
 

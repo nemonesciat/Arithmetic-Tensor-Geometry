@@ -1,8 +1,10 @@
 # Volume III research in book order
 
-[Research synthesis](research-synthesis.md) · [All 39 drafts and 276 result entries](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/research/)
+[Research synthesis](research-synthesis.md) · [All 39 drafts and 280 result entries](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/research/)
 
 ## Transport as a test of all three books
+
+[The inertia of information](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxviii-16/) · [Learning the metric and the law](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxix-9/)
 
 [XXXIX · The geometry of persistence and the cost of motion](paper-xxxix-inertia.pdf) · [Inertial measurements](../../experiments/07-inertia/) · [Research guide](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/The-geometry-of-persistence-and-the-cost-of-motion)
 

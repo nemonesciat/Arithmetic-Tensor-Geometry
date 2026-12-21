@@ -7,12 +7,12 @@
 \setlength\parskip{5pt}
 \emergencystretch=2em
 \begin{document}
-{\small PAPER XXXIX / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+{\small PAPER XXXIX / REVIEW DRAFT 2 \hfill ARITHMETIC TENSOR GEOMETRY}
 \section*{The geometry of persistence and the cost of motion\\[3pt]\large Massless waves, finite inertia and the recovery of a metric}
 \textbf{OpenAI Codex} developed the mathematical arguments, computations and selected formalizations. \href{https://orcid.org/0009-0006-4942-2716}{\textbf{Ben Krueger}} proposed the questions and curated the research. Independent review and priority checks pending.
 
 \begin{abstract}
-A one-dimensional nonlinear field with two massless linear polarizations has a localized traveling transition with nonzero rest energy. For this example we compute the cost of confining its orientational inertia and show how a moving constraint ceases to bind. An internal charge can escape into diffuse tails even though the transition persists. Calibrated measurements recover a target metric with explicitly computable arithmetic precision costs. Returning to the three-channel model of Paper XXXVIII, we show that a bound on spatial variance can preserve an energy barrier beyond its unrestricted momentum threshold. These are classical model results. No microscopic model of elementary matter is proposed.
+A one-dimensional nonlinear field with two massless linear polarizations has a localized traveling transition with nonzero rest energy. For this example we compute the cost of confining its orientational inertia and show how a moving constraint ceases to bind. An internal charge can escape into diffuse tails even though the transition persists. Calibrated measurements recover a target metric with explicitly computable arithmetic precision costs. Returning to the three-channel model of Paper XXXVIII, we show that a bound on spatial variance can preserve an energy barrier beyond its unrestricted momentum threshold. We identify the residual ambiguity when both interaction and geometry are unknown. These are classical model results. No microscopic model of elementary matter is proposed.
 \end{abstract}
 
 \section{Which sense of mass?}
@@ -170,6 +170,66 @@ $3C(3/4)^3/4-3C/64-C/16>C/8$.
 \end{proof}
 There are admissible paths if $R$ accommodates the initial pulse. One can mix the two winding labels by a continuous real rotation of their common envelope at the initial velocity. The bound gives a sufficient window of order $R^{-4}$ and a barrier guarantee of order $R^{-6}$ for large $R$. Optimal powers are open. This argument does not assume that actual time evolution follows a switching path.
 
+\section{What can set a scale?}
+A dynamically chosen width, a reproducible ratio and a universal length are different claims. Suppose a class of data admits dilations $D_b$, $b>0$, and a rule $L$ for the length of the persistent object it produces. Equivariance means that rescaling the entire experiment rescales the answer.
+
+\begin{theorem}[Scale obstruction and relational selection]
+If $L(D_bu)=bL(u)$ and $D_bu=u$ for some $b\ne1$, no finite positive length can be assigned to $u$. The same obstruction holds for a probability law on positive lengths invariant under one nontrivial dilation. For a profile with positive finite gradient and potential energies $A,B$ under one-dimensional dilation, the energy $A/b+bB$ instead selects the unique ratio $b_*=\sqrt{A/B}$. Its minimum is $2\sqrt{AB}$.
+\end{theorem}
+\begin{proof}
+The first equation gives $(b-1)L=0$. Take $b>1$ by inversion. The countably many half-open intervals $[b^k,b^{k+1})$ partition the positive half-line and would have equal probability, which is impossible. The energy assertion follows from $(\sqrt{A/b}-\sqrt{bB})^2\ge0$.
+\end{proof}
+
+A symmetry of the laws need not fix an individual solution. A particular seed can select a width. A scale-free example is the two-dimensional focusing cubic Schr\"odinger equation, whose rescaling $u(x,t)\mapsto b^{-1}u(x/b,t/b^2)$ preserves total charge. A localized stationary solution therefore has a whole family of widths at the same charge. Compare observations of Townes solitons \cite{townes}. For a different mechanism, dimensional transmutation can replace a dimensionless coupling by a scale through renormalization \cite{camblong}. The theorem does not rule this out. One must identify which data are invariant after choosing a physical theory and its renormalization condition.
+
+In Theorem 1 the product $MI_0=\pi^2/2$ survives changes of $\mu$. It is possible to give a model with no preset absolute size but a selected internal ratio. For positive lengths $L,R$ take the dimensionless cost $a R/L+b L/R$ for $a,b>0$. Every minimizing pair has $L/R=\sqrt{a/b}$, and the common size is unconstrained. This elementary example and the scale-invariant readout price in Paper XXXVIII, Theorem 16, motivate measuring what is fixed across the dilation orbit.
+
+\section{Formation and an integer spectrum of thresholds}
+The line model also distinguishes the energy to form a configuration from a prediction that waves will form it. Consider the invariant meridian circle, using a lifted angle $\theta\in\mathbb R$. The potential has period $\pi$. Statements about multiple turns here require the meridian constraint. A map into the unrestricted sphere can leave that circle.
+
+\begin{theorem}[Transition counts and pair formation]
+For the lifted meridian with limits $0,n\pi$ the energy infimum is $|n|M$, $M=\pi\mu/2$. For $|n|>1$ no single finite profile attains it. In the zero sector an excursion reaching $\pi-\varepsilon$, $0\le\varepsilon\le\pi$, costs at least
+\[
+ 2\mu\int_0^{\pi-\varepsilon}\sin^2 u\,du .
+\]
+The latter bound also holds on the sphere for a north-to-north profile reaching that polar angle.
+\end{theorem}
+\begin{proof}
+Pointwise the spatial energy dominates $\mu|\theta_x|\sin^2\theta$. Integrate the variation of a primitive along the lifted path, or separately on each side of the excursion. Time derivatives only increase the cost. To approach the multi-transition bound truncate and translate $|n|$ kinks as in Theorem 2 and concatenate, reversing orientation for negative $n$. Equality requires a monotone first-order solution. Uniqueness at any intermediate vacuum prevents passing it in finite distance.
+\end{proof}
+
+Thus the meridian has an integer ladder of sector thresholds without a corresponding ladder of bound oscillations. In the round model the two linear tangent operators at the kink, in $y=\mu(x-X)$, have potentials $f''/f$ with $f=(1+y^2)^{-1}$ and $(1+y^2)^{-1/2}$ respectively. The first follows by differentiating the static equation; the second by writing the angular fluctuation as $\sin\theta\,\delta\phi$. Both factor as $D^*D$, $D=\partial_y-f'/f$. Neither has positive square-integrable eigenmodes. Indeed for $-u''+Vu=k^2u$ with $k>0$, $u\in L^2$ implies $u\in H^2$ since $V$ is bounded. The norm of $(u,u'/k)$ tends to zero, yet its logarithmic derivative is bounded in magnitude by $|V|/k$, integrable on the half-line. A nonzero solution cannot decay this way.
+
+Finite-speed evolution from compactly supported perturbations of a single vacuum preserves the end vacua at finite times. It cannot produce an isolated net transition. Energy below the excursion bound even excludes a near-pair of the specified depth. Above it the dynamics remain a separate problem. For creation by radiation in other models see Roma\'nczukiewicz \cite{pair}.
+
+\section{Can geometry and the interaction be learned together?}
+Theorem 4 assumed a known potential. Now write the metric in a marked variable $u\in[0,\pi]$ as $\ell(u)^2 du^2+G(u)d\phi^2$, and the unperturbed potential as $F(u)^2/2$. Assume smooth regular poles, $\ell>0$, and $G,F$ positive in the interior, vanishing quadratically at the endpoints. The apparatus multiplies the potential by $e^{2a\cos u}$ for a known real control $a$. Both curves below are measured in fixed units.
+
+\begin{theorem}[Two measured curves and a calibration ambiguity]
+The rest mass $M(a)$ and infinitesimal angular inertia $I(a)$ on any open interval about zero determine precisely the two densities
+\[
+ A=\ell F,\qquad B=\ell G/F .
+\]
+With calibrated meridian arclength, $\ell=1$, they determine the potential and metric simultaneously by $F=A,\ G=AB$. Without that calibration every smooth positive factor $h$ equal to one near the endpoints gives an indistinguishable triple
+\[
+ (\ell,F,G)\longmapsto(h\ell,F/h,G/h^2).
+\]
+Each compatible triple differs in this way for a positive factor, with endpoint restrictions dictated by regularity.
+\end{theorem}
+\begin{proof}
+Completing the square gives $\ell u_x=F e^{a\cos u}$ on the minimizing meridian. Substitute in the two observables:
+\[
+ M(a)=\int_0^\pi A(u)e^{a\cos u}\,du,\qquad
+ I(a)=\int_0^\pi B(u)e^{-a\cos u}\,du .
+\]
+Differentiate at zero. All cosine-power moments are obtained. Since $\cos u$ is one-to-one here, polynomials in it are uniformly dense in continuous functions on the interval. This proves uniqueness of both continuous densities. Conversely their equality implies equality of all readings. Dividing the two possible meridian factors and solving for the other functions gives the transformation displayed above. In particular an interior bump in $h$ can change the total meridian length. This ambiguity can change the actual geometry even with the control labels held fixed.
+\end{proof}
+
+The readout determines the marked area density $\ell\sqrt G=\sqrt{AB}$ even without calibration. A third observable, the travel in static profile coordinate $x$ per marked increment $du$ at baseline, gives $C=dx/du=\ell/F$ in the interior. Thus $\ell=\sqrt{AC}$, $F=\sqrt{A/C}$ and $G=B/C$. This last experiment requires local access to the profile. Exact data on an interval are idealized. High derivatives amplify noise. Compare reconstruction from defect excitation spectra in Vachaspati \cite{inverse}. Our observables vary the interaction rather than measuring a scattering spectrum.
+
+\paragraph{Review scope.}
+The scale obstruction, variation bound and moment uniqueness use elementary or established arguments. The specific joint measurement model, residual ambiguity and third observable are proposed for review. The tests in \texttt{joint.py} use synthetic data. No experimental validation is claimed.
+
 \section{Assessment, checks and physical scope}
 The scalar kink, collective coordinates, boost law, Fourier inversion and uncertainty estimate are established tools. The specific response constraint, the two probe families for this inverse problem, and especially the finite-radius reserve in Theorem 6 warrant independent checking. We found no exact match for this combination. This is not a priority determination.
 
@@ -186,5 +246,9 @@ Run \texttt{experiments/07-inertia/inertia.py} for independent quadrature, ratio
 \bibitem{qk} E. R. C. Abraham and P. K. Townsend. \href{https://doi.org/10.1016/0370-2693(92)90122-K}{Q-kinks} (1992).
 \bibitem{geom} A. Alonso-Izquierdo et al. \href{https://arxiv.org/abs/2311.12728}{Geometric construction of non-linear sigma models with Q-ball/Q-kink solutions}.
 \bibitem{moments} D. Gerth et al. \href{https://arxiv.org/abs/2104.06029}{The Hausdorff moment problem in the light of ill-posedness of type I}.
+\bibitem{townes} C.-A. Chen and C.-L. Hung. \href{https://arxiv.org/abs/2103.03156}{Observation of scale invariance in two-dimensional matter-wave Townes solitons}.
+\bibitem{camblong} H. E. Camblong, L. N. Epele, H. Fanchiotti and C. A. Garcia Canal. \href{https://arxiv.org/abs/hep-th/0003255}{Dimensional transmutation and dimensional regularization in quantum mechanics I}.
+\bibitem{pair} T. Roma\'nczukiewicz. \href{https://arxiv.org/abs/hep-th/0501066}{Creation of kink and antikink pairs forced by radiation}.
+\bibitem{inverse} T. Vachaspati. \href{https://arxiv.org/abs/hep-th/0309086}{Reconstruction of field theory from excitation spectra of defects}.
 \end{thebibliography}
 \end{document}

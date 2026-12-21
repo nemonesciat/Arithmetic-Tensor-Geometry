@@ -26,3 +26,7 @@ The extended finite search covers 142,237 sets and 397,227 deletion checks throu
 Run `python motion.py > motion.json` with assertions enabled. The first experiment moves one unit of grid occupation between two channels at a time and uses a priority queue to minimize the highest energy visited. It compares the result with the one-variable route on grids of 40, 80 and 160 divisions. Each pair reports the full grid then the reduced search. C = j = 1 and α = 1/2. K is α times the initial kinetic energy. Both methods use the analytic constrained energy, so agreement tests the reduction and does not validate the field model experimentally.
 
 The separate quadrature uses a unit-width sech profile and several boosts. It integrates charge, momentum and energy, with m = g = 1 and N = 2. These parameters are independent of the first experiment.
+
+## Readout experiment
+
+Run `python readout.py > readout.json` with assertions enabled. Each run checks 180 combinations of message count, polarization count and spectral shift. Exact fractions test the dual bound and finite complex Fourier matrices check every label. The two entries of the four-label example are success and normalized spread times inertia.
