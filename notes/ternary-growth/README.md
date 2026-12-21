@@ -4,6 +4,8 @@
 
 ## Standalone manuscripts for review
 
+[Reading path for Papers XXVII–XXXII](../visibility/observation-programme.md)
+
 | Paper | Main question | Files |
 |---|---|---|
 | I · Transcendental coefficient growth in ternary quadratic iteration | Which limits are algebraically independent? | [PDF](paper-i-growth.pdf) · [Source](paper-i-growth.tex) |
@@ -37,6 +39,7 @@
 | XXIX · Can an observer learn the dimension of its world? | How much memory does reliable inference require with reversible updates? | [PDF](../visibility/paper-xxix-dimension.pdf) · [Source](../visibility/paper-xxix-dimension.tex) · [Checks](../visibility/internal_dimension.py) |
 | XXX · Dimension from within | When can a finite instrument spread information at the rate its geometry permits? | [PDF](../visibility/paper-xxx-exchange.pdf) · [Source](../visibility/paper-xxx-exchange.tex) · [Checks](../visibility/dimension_exchange.py) |
 | XXXI · Can exchange laws determine geometry and arithmetic? | What does a return to one marked point reveal? | [PDF](../visibility/paper-xxxi-reconstruction.pdf) · [Source](../visibility/paper-xxxi-reconstruction.tex) · [Checks](../visibility/exchange_reconstruction.py) |
+| XXXII · Can an observer construct arithmetic from exchange laws? | Which numbers first become visible after a longer uninterrupted experiment? | [PDF](../visibility/paper-xxxii-arithmetic.pdf) · [Source](../visibility/paper-xxxii-arithmetic.tex) · [Checks](../visibility/constructed_arithmetic.py) |
 
 [Reproduction and Lean scope for Papers VIII and IX](../group-tensors/)
 

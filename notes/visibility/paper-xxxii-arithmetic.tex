@@ -1,0 +1,196 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{myheadings}
+\markright{\small ARITHMETIC TENSOR GEOMETRY\quad / \quad XXXII\qquad Constructing arithmetic}
+\raggedbottom
+\emergencystretch=2em
+\newtheorem{theorem}{Theorem}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\begin{document}
+{\small PAPER XXXII / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+
+\vspace{4mm}
+{\LARGE\bfseries Can an observer construct arithmetic from exchange laws?\par}
+\medskip
+{\large Signed experiments, observation depth and invisible coefficients\par}
+
+\section*{1. A three-letter experiment}
+Two devices print zeros and ones. Both print a one half the time. Both give two consecutive ones with probability $17/64$. Each is stationary, and blocks separated by even one unused position are independent. Yet their probabilities of three consecutive ones are
+\[
+ \frac{9}{64}\qquad\hbox{and}\qquad
+ \frac{9}{64}+\frac{\sqrt 2}{2048}.
+\]
+In the second device an observer can construct a code for $\sqrt 2$ by multiplying the three-letter probability by 2048 and subtracting 288. No combination of independent two-letter trials in our arithmetic can do this. Page 6 gives the devices and an optimal binary test.
+
+\textbf{Question.} What entitles the observer to multiply or subtract? Paper XXXI used visible tags and numerical probabilities. Here an observer receives symbols, can restart independently, and can ask which of two finite tests succeeds more often, with equality an exact possible answer. We must build arithmetic out of those operations. Exact comparison is a substantial idealization.
+
+\textbf{Results.} At depth $n$ the resulting ordered field is
+\[
+ K_n=\Q(P(w): |w|\le n),\qquad K_0=\Q,
+\]
+where $P(w)$ is the probability of the word $w$. We take $K_0$ as a convention. At finite predictive rank $r$ the fields stabilize by $2r-1$. Among stationary one-dependent binary processes of that rank, \emph{every} tower of real subfields starting at $\Q$ and adjoining one element per step up to this bound occurs, allowing repetitions. Strictly positive matrices suffice.
+
+Even at minimum dimension the hidden entries can generate larger fields. We classify the possibilities for the presentations constructed here. Finally, equality tests do not generally decide whether a new field appeared.
+
+\textbf{Scope.} The proposed contributions for review are the prescribed tower with positivity, its sharp parity witness and the classification of hidden coefficient fields. The realization machinery and run identities have substantial precedents (page 8). These results concern exact stochastic models.
+
+\newpage
+\section*{2. Doing arithmetic without reading probabilities}
+Fix an alphabet and a resettable law. A primitive test asks whether a fresh run begins with a specified word of length at most $n$. Use finite Boolean decision trees with independent fresh runs, constant success and failure, and no extra random source. The depth budget limits each run separately. A comparator returns the sign of the difference of two success probabilities. It may direct construction of the next test. Assume some primitive has probability $0<p<1$.
+
+\begin{theorem}
+Finite signed ratios of tests, identified by operational comparison, form an ordered field canonically isomorphic to $K_n$.
+\end{theorem}
+\begin{proof}
+Write $AB$ for independent conjunction. Run the primitive twice. On success then failure run $A$, on failure then success run $B$, otherwise fail. This gate $G(A,B)$ has probability $c(a+b)$ for $c=p(1-p)>0$ and input probabilities $a,b$. No value of $c$ is needed.
+
+For $X=(A,B)$ write $[X]=a-b$. Negate by swapping. For $Y=(C,D)$ set
+\[
+ X\oplus Y=(G(A,C),G(B,D)),\quad
+ X\odot Y=(G(AC,BD),G(AD,BC)).
+\]
+Their values are $c([X]+[Y])$ and $c[X][Y]$. Let $O$ be two failures. A code $(U,V)$ means $[U]/[V]$ with $[V]>0$, testable by comparison. Multiply codes componentwise by $\odot$. Add $(U,V)$ and $(W,Z)$ by
+\[
+ ((U\odot Z)\oplus(W\odot V),\ (V\odot Z)\oplus O).
+\]
+Padding by $O$ ensures the same $c^2$ on both sides. Negate the numerator to subtract. For a nonzero code exchange the components to invert, negating both if necessary. Compare by testing the sign of
+$(U\odot Z)\oplus (-(W\odot V))$, whose value is $c^2([U][Z]-[W][V])$.
+
+Pair any primitive with failure and use success minus failure below it. Thus all generators and the unit occur. Conversely each tree probability is polynomial in primitive probabilities by conditioning on its first trial. Comparison selects a finite expression in each world. Every valid ratio lies in $K_n$, and comparison identifies precisely equal values. The field laws descend from $\R$.
+\end{proof}
+
+Without a nontrivial trial the gate is unavailable. Deterministic tests alone give differences only in $\{-1,0,1\}$. Codes represent numbers, including negative ones. They need not generate coins with those biases.
+
+\newpage
+\section*{3. Learning a geometry without a graph}
+Let $H_{u,v}=P(uv)$ for all finite words, including the empty word $\epsilon$. Rank means the supremum of finite submatrix ranks over $\R$. The row space describes possible unnormalized predictions. No hidden graph is supplied.
+
+\begin{theorem}
+At finite rank $r$, $K_\infty=\bigcup_n K_n=K_{2r-1}$. Given a bound $R\ge r$, the observer of Theorem 1 can construct a dimension $r$ linear presentation over this field from depth $2R-1$. Distinct conditional futures of positive histories have a separating suffix of length at most $r-1$.
+\end{theorem}
+\begin{proof}
+On rows the shift for a letter $a$ takes a function $f(v)$ to $f(av)$. It sends the row at $u$ to that at $ua$. Hence a plateau in the spans of rows of length at most $k$ makes the span invariant forever. Starting at dimension one, the full span is reached by $r-1$. Prepending letters to suffixes gives the dual argument for columns.
+
+Choose row and column bases $U,V$ of these short words, each including $\epsilon$. Their intersection matrix $A=P(UV)$ is invertible since the selected columns detect every nonzero row. With only $R$ known, first find the rank on the square table through row and column length $R-1$ by comparing minors to zero. Now use the shorter bases. Put $A_a=P(UaV)$ and $z(u)=(P(uv))_{v\in V}$. Then
+\[
+ z(ua)=z(u)A^{-1}A_a,\qquad P(u)=z(u)_\epsilon .
+\]
+Indeed $z(u)A^{-1}$ gives the row coefficients before shifting. All data including $z(\epsilon)$ use depth at most $2r-1$. This proves stabilization and minimality follows since any dimension $d$ presentation factors $H$ through $d$ coordinates. Normalizing by $P(u)$ preserves detection by $V$.
+\end{proof}
+
+Identify histories with identical conditional futures. Give distinct classes distance $2^{-k}$ for the shortest separating length $k$, and equal classes distance zero. Agreement through a given length is transitive, proving the strong triangle inequality. This is predictive geometry. It can have infinitely many points even though only finitely many distances occur. The matrices above may have negative entries. Their directed edges do not identify physical neighbors.
+
+\newpage
+\section*{4. Which field sequences can occur?}
+A stationary binary law is one-dependent if past and future separated by at least one unobserved site are independent. Put $m_k=P(1^k)$, $m_0=1$.
+
+\begin{theorem}
+For rank $r\ge1$ stationary one-dependent binary laws the possible sequences are exactly
+\[
+ F_0=\Q,\quad F_i=F_{i-1}(x_i),\quad x_i\in\R
+ \quad(1\le i\le 2r-1),\qquad F_i=F_{2r-1}\ (i\ge2r).
+\]
+Every such sequence has a strictly positive $r$-state edge-emitting realization with independent uniform hidden states.
+\end{theorem}
+\begin{proof}[Proof of necessity and construction]
+Expand each zero indicator as one minus the corresponding one indicator. In every term, selected sites form consecutive runs separated by gaps. Independence and stationarity give the product of their run probabilities. Thus $K_n=\Q(m_1,\ldots,m_n)$, proving necessity with Theorem 2.
+
+Index coordinates from zero. Let $\pi$ be the uniform row, $\mathbf1$ the all-ones column and $J=\mathbf1\pi$. Take the rational basis matrix $S$ with columns $\mathbf1,e_1-e_0,\ldots,e_{r-1}-e_0$. Then $\pi S=e_0^t$ and $S^{-1}\mathbf1=e_0$. Use a tridiagonal matrix $T$ with diagonal $d_i$, upper entries $\delta$ and lower entries $T_{j,j-1}=b_j$. Set
+\[
+ M_1=STS^{-1},\qquad M_0=J-M_1,\qquad
+ P(w)=\pi M_{w_1}\cdots M_{w_k}\mathbf1 .
+\]
+At $d_0=1/2$ and all other entries zero both matrices are $J/2$. By continuity choose a small positive rational $\delta$ and an open box of the remaining parameters with all $b_j>0$ in which both matrices are strictly positive.
+
+Given state $i$, choose symbol $a$ and next state $j$ with probability $(M_a)_{ij}$. The total transition is $J$, so the hidden states are independent uniform draws. Summing over a missing symbol inserts $J$, splitting the word probability into two factors. Stationarity follows from $\pi J=\pi$. Finally $m_k=(T^k)_{00}$. We finish the proof on page 5.
+\end{proof}
+
+\newpage
+\section*{5. One new number per depth}
+\begin{proof}[Completion of Theorem 3]
+Order the parameters as
+\[
+ (s_1,\ldots,s_{2r-1})=(d_0,b_1,d_1,b_2,d_2,\ldots,b_{r-1},d_{r-1}).
+\]
+Each $m_k$ sums products of weights on length $k$ walks from zero back to zero, with steps up, down or stationary. First $m_1=d_0$. To use the downward edge at height $j$ requires at least $j$ steps up and $j$ down. At length $2j$ the only such walk ascends directly and descends directly. To wait at $j$ costs one more step and again there is only one shortest walk. Hence, with $D_j=\delta^j b_1\cdots b_j$ and $D_0=1$,
+\[
+ m_{2j}=f_j(s_1,\ldots,s_{2j-1})+\delta D_{j-1} b_j,\qquad
+ m_{2j+1}=g_j(s_1,\ldots,s_{2j})+D_j d_j
+\]
+for $1\le j<r$, with rational polynomials $f_j,g_j$. The coefficients of the new parameters are nonzero and known from earlier slots. Successive subtraction and division give
+\[
+ K_k=\Q(s_1,\ldots,s_k)\quad(1\le k\le 2r-1).
+\]
+In each interval of the box choose $s_i=a_i+c_i x_i$ with rational $a_i,c_i$ and $c_i\ne0$. This is possible even for large $x_i$ by shrinking $c_i$. Each step generates exactly the prescribed extension.
+
+Finally the matrix $(m_{i+j})_{0\le i,j<r}$ factors into rows $e_0^t T^i$ and columns $T^j e_0$. These triangular factors have respective diagonal entries $\delta^i$ and $\prod_{h=1}^j b_h$, with empty product one. Thus its determinant is $\prod_{i=0}^{r-1}D_i>0$. The presentation gives the reverse rank bound.
+\end{proof}
+
+This also proves sharpness for the last depth alone. Choose all earlier slots rational and choose the last in any prescribed simple real extension with a generator in the allowed interval. Long stretches of equality give no general stopping rule without a rank bound. Choosing algebraically independent generators gives transcendence degree $2r-1$ at rank $r$. The construction places those parameters in the device. It makes no claim that iteration of a rational device creates them.
+
+\newpage
+\section*{6. A single bit at the first visible depth}
+\begin{theorem}
+Change just the last diagonal from $t$ to $t'$ in the box of Theorem 3. Write $L=2r-1$. All shorter laws and all proper marginals at length $L$ agree. The total variation distance at length $L$ is
+\[
+ 2^{L-1}D_{r-1}|t'-t|,
+\]
+attained by asking whether the number of zeros is even.
+\end{theorem}
+\begin{proof}
+Only $m_L$ changes among runs through length $L$, by $D_{r-1}(t'-t)$. Every proper marginal splits into shorter blocks or is itself shorter. In the indicator expansion on page 4 only the term selecting all sites can change. For each word $w$ the change is
+\[
+ (-1)^{\#\{i:w_i=0\}}D_{r-1}(t'-t).
+\]
+Half the words have each sign. Summing the positive changes gives total variation and proves the event claim, also when the laws coincide.
+\end{proof}
+
+\textbf{The opening example.} For $r=2$ take $d_0=1/2$, $\delta=b_1=1/8$ and $d_1=t$. Direct multiplication gives
+\[
+ M_1=\frac12\begin{pmatrix}1/4+t&1/2-t\\1/2-t&3/4+t\end{pmatrix},
+ \quad M_0=J-M_1,\qquad |t|<1/8 .
+\]
+Now $m_2=17/64$ and $m_3=(9+t)/64$. Take $t=0$ or $\sqrt2/32$. The event $\{111,100,010,001\}$ separates the laws by $\sqrt2/512$. Shrinking the irrational parameter by any positive integer factor preserves its field while driving this distance to zero.
+
+\textbf{What the observer can certify.} With the specified alternatives a comparison decides between them. With arbitrary unknown $t$ in this interval, no procedure using finite comparisons and terminating for every $t$ decides whether $K_3=K_2$. Follow the execution at a transcendental value. Every comparison along this finite path tests a polynomial with rational coefficients by the tree argument. Any equality there is an identity, and the finitely many strict signs persist on an open interval containing a rational value. The same output must be wrong somewhere. Constructing the field and recognizing its extension type are different tasks.
+
+\newpage
+\section*{7. Which arithmetic can remain invisible?}
+Fix one presentation from Theorem 3 and write $K=K_\infty$. Its own entry field is $K$ by the slot calculation and the rational basis. For any other presentation define $F$ to be the field over $\Q$ generated by the symbol matrices and initial row. Terminal columns are always $\mathbf1$.
+
+\begin{theorem}
+Among strictly positive $r$-state edge-emitting presentations of this same law with uniform initial row, the possible $F$ are exactly
+\[
+ K(h_1,\ldots,h_s),\qquad h_i\in\R,\qquad 0\le s\le(r-1)^2 .
+\]
+Allowing the initial distribution to vary replaces the bound by $r(r-1)$.
+\end{theorem}
+\begin{proof}
+Write primes for the other presentation. Stack the rows $\pi M_1^i$ for $0\le i<r$ in $B$, and the columns $M_1^j\mathbf1$ in $D$. The invertible run matrix on page 5 is $BD=B'D'$. Thus $C=B^{-1}B'$ is invertible and $D'=C^{-1}D$. Inserting any letter gives $BM_aD=B'M'_aD'$. Consequently
+\[
+ M'_a=C^{-1}M_aC,\qquad C\mathbf1=\mathbf1,\qquad \pi'=\pi C
+\]
+by the first column and row. Since the law is computed over $F$, $K\subseteq F$. The formula for $C$ and the converse formulas give $F=K(C)$, adjoining its entries.
+
+In the rational basis $S$, the first column of $S^{-1}CS$ is $e_0$. Uniform initial row also fixes the first row to $e_0^t$. The remaining entries give the stated bounds. Conversely start with the identity in this basis. Add small nonzero rational multiples of the desired generators in distinct free positions. Near identity, invertibility, strict positivity of the transformed matrices and positivity of $\pi'$ persist. Their sum is $\mathbf1\pi'$, with $\pi'\mathbf1=1$. The initial row is stationary. Cancellation of consecutive changes of basis preserves every word. Recovering $C$ recovers each generator over $K$.
+\end{proof}
+
+For example use $t=0$ on page 6 and take $S^{-1}CS$ diagonal with entries $1,1+\varepsilon\pi_{\rm circ}$ for sufficiently small positive rational $\varepsilon$ and the circle constant $\pi_{\rm circ}$. All observations remain rational although the hidden entries generate a transcendental extension. This is coordinate freedom at minimum dimension. No distinct observable physics follows.
+
+\newpage
+\section*{8. Precedents, verification and limits}
+\textbf{Experiments.} Mossel and Peres, \href{https://arxiv.org/abs/math/0304143}{New coins from old}, study simulating coins of prescribed bias. Our output is a ratio of signed tests. Exact comparison is an additional resource. Even for independent bits, no almost surely terminating zero-error sample procedure decides whether an unknown interior bias equals $1/2$: some finite acceptance transcript at $1/2$ has positive probability at every interior bias. Conversely, if the only tests available are powers $p^j$ and their comparisons, every $0<p<1$ gives the same order. The allowed operations matter.
+
+\textbf{Prediction.} For linear realization, basis changes and short witnesses see Kiefer, \href{https://arxiv.org/abs/2009.01217}{Notes on equivalence and minimization of weighted automata}. See also \href{https://arxiv.org/abs/1207.4167}{Predictive state representations} for prediction coordinates. Theorem 2 applies standard arguments. Vandermeulen and Scott's \href{https://arxiv.org/abs/1502.06644}{grouped mixture identification} also features $2r-1$, with a shared latent component within each group. Here a missing site separates independent blocks.
+
+\textbf{Runs and moments.} See Borodin, Diaconis and Fulman, \href{https://arxiv.org/abs/0904.3740}{On adding a list of numbers}, and Pitman and You, \href{https://arxiv.org/abs/2105.08255}{Stationary 1-dependent counting processes}, for the run approach. The path expansion is classical Jacobi continued fraction combinatorics, see Flajolet, \href{https://doi.org/10.1016/0012-365X(80)90050-3}{Combinatorial aspects of continued fractions}. We ask reviewers especially about earlier prescribed-field formulations of these methods. No priority claim depends on the literature search.
+
+\textbf{Proof boundary.} The Lean module \texttt{ATG.ConstructedArithmetic} proves the signed arithmetic identities, scaled comparison identity, affine recovery and signed change calculation. The protocol interpretation, realization, path counting, variation and hidden-field arguments are written proofs. Run \texttt{python constructed\_arithmetic.py} beside this source for exact rational checks of all slots through rank five, a basis change and the two-state formulas.
+
+\textbf{Next question.} What survives when comparison is replaced by finite precision? Theorem 4 gives a natural scale for this question. Another restriction is to require every change of hidden coordinates and its inverse to preserve the entire probability simplex. Such maps permute its vertices, so the extra fields of Theorem 5 disappear under that restriction. Which interventions can enforce it from within?
+\end{document}

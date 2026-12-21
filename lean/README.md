@@ -1,5 +1,7 @@
 # Lean proofs for Arithmetic Tensor Geometry
 
+[Internal observation, XXVII–XXXII](../notes/visibility/observation-programme.md) lists the six modules by question. Run `lake build ATG.ConstructedArithmetic` here for XXXII. Its twelve theorems cover signed calculations, denominator factors, comparison, affine recovery and the parity identity. The field classification and probabilistic realization are written proofs.
+
 [InternalCost](ATG/InternalCost.lean) checks seven results for XXVI, including sharp bounds on the successful tree recurrence and scalar probe identities. The reduction to the recurrence, quotient argument and query counts remain written proofs.
 
 [Reconstruction](ATG/Reconstruction.lean) checks six lemmas for XXV including the full column projection criterion over finite fields and scalar residual elimination. The dimension counts and adaptive bound are written proofs.

@@ -37,6 +37,10 @@ Squaring $c$ gives the same reading in both worlds. What should you do next? Ask
 11. **The price of consistency.** Measure the memory needed to keep different descriptions compatible. Recover multiplication from coupled experiments.
 12. **Internal observers.** Return to the two universes. Prove the depth and leaf counts, then ask when even unlimited experiments leave hidden structure.
 
+## Workshop on internal observation
+
+Use the [six-paper reading path](../notes/visibility/observation-programme.md) to connect the opening question to arithmetic. Give readers the two devices on page 1 of Paper XXXII. Let them try every pair of symbols before offering a third. Ask what a comparison reveals, what finite samples can certify and which changes to the hidden matrices remain invisible.
+
 ## How the chapters work
 
 Begin with a question and a hand calculation. Draw the geometry, prove the result, show where it fails, and finish with a workshop. Use Tensor Space for visual experiments and TensorScript for replayable calculations. Distinguish established results, research drafts, exact Lean statements and open questions.

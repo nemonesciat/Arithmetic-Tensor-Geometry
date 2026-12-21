@@ -12,16 +12,16 @@ That question follows us from right triangles to tensors, prime numbers and the 
 
 | Resource | What you'll find |
 |---|---|
-| [Paper library](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Paper-library) | Browse 31 research drafts by topic, with a guide and PDF for each paper. |
+| [Paper library](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Paper-library) | Browse 32 research drafts by topic, with a guide and PDF for each paper. |
 | [Theorem catalogue](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Theorem-catalogue) | Find a result by question and jump to its exact statement in the manuscript. |
 | [Lean proof index](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Lean-proof-index) | Find the Lean modules associated with each paper and inspect individual declarations. |
 
 The papers are drafts for review. Some Lean proofs cover individual steps of a larger argument. See the [proof sources](lean/ATG/) and [build instructions](lean/README.md) to check the formal statements.
 
-[Manuscripts and source files](notes/ternary-growth/#standalone-manuscripts-for-review) · [Illustrated guide](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Illustrated-guide-to-the-six-papers)
+[Internal observation, Papers XXVII–XXXII](notes/visibility/observation-programme.md) · [Manuscripts and source files](notes/ternary-growth/#standalone-manuscripts-for-review) · [Illustrated guide](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Illustrated-guide-to-the-six-papers)
 
 <details>
-<summary>Direct PDF downloads by paper number (I–XXXI)</summary>
+<summary>Direct PDF downloads by paper number (I–XXXII)</summary>
 
 - [I · Transcendental coefficient growth in ternary quadratic iteration](notes/ternary-growth/paper-i-growth.pdf)
 - [II · Critical geometry and finite tests for arithmetic growth](notes/ternary-growth/paper-ii-geometry.pdf)
@@ -54,6 +54,7 @@ The papers are drafts for review. Some Lean proofs cover individual steps of a l
 - [XXIX · Can an observer learn the dimension of its world?](notes/visibility/paper-xxix-dimension.pdf)
 - [XXX · Dimension from within](notes/visibility/paper-xxx-exchange.pdf)
 - [XXXI · Can exchange laws determine geometry and arithmetic?](notes/visibility/paper-xxxi-reconstruction.pdf)
+- [XXXII · Can an observer construct arithmetic from exchange laws?](notes/visibility/paper-xxxii-arithmetic.pdf)
 
 </details>
 

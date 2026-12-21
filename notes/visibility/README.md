@@ -1,5 +1,13 @@
 # Generation, evolution and observation
 
+[Internal observation from XXVII to XXXII](observation-programme.md) · [All manuscripts](../ternary-growth/README.md#standalone-manuscripts-for-review)
+
+## Paper XXXII · Can an observer construct arithmetic from exchange laws?
+
+[Review draft](paper-xxxii-arithmetic.pdf) · [Source](paper-xxxii-arithmetic.tex) · [Lean](../../lean/ATG/ConstructedArithmetic.lean) · [Checks](constructed_arithmetic.py)
+
+Page 2 builds ratios from tests. Pages 3–5 classify the fields visible by depth for stationary one-dependent binary processes of finite rank. Page 6 gives a parity experiment. Page 7 classifies hidden fields for the constructed family.
+
 ## Paper XXXI · Can exchange laws determine geometry and arithmetic?
 
 [Review draft](paper-xxxi-reconstruction.pdf) · [Source](paper-xxxi-reconstruction.tex) · [Lean](../../lean/ATG/ExchangeReconstruction.lean) · [Checks](exchange_reconstruction.py)
