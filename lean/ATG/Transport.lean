@@ -1,3 +1,4 @@
+import Mathlib.Tactic.Linarith
 import ATG.Predictive
 import Mathlib.Tactic.Ring
 
@@ -52,4 +53,30 @@ theorem tension (t L b : ℤ) :
 #print axioms worst_loss
 #print axioms half_collision
 #print axioms earlier_pair
+-- N2 is total charge squared, D and W are edge and missing-pair weights.
+theorem gap (s N2 U D W B C : ℚ) (h : N2 = U + 2*D + 2*W) :
+    (B - D - s*U) + s*N2 + (1-2*s)*C =
+      B + (1-2*s)*(C-D) + 2*s*W := by
+  rw [h]
+  ring
+
+-- At a proposed first crossing the same-side nonedges already cost too much.
+theorem barrier (s N A W E : ℚ) (hs : 0 < s) (hn : 0 < N)
+    (ha : 3*N/8 ≤ A) (hw : N/4*(A-N/4) ≤ W)
+    (he : 2*s*W ≤ E) (small : E < s*N^2/16) : False := by
+  have h : N^2/32 ≤ W := by nlinarith
+  nlinarith [mul_le_mul_of_nonneg_left h hs.le]
+
+theorem leakage (s N W E L : ℚ) (hs : 0 ≤ s)
+    (hw : L*N/4 ≤ W) (he : 2*s*W ≤ E) : s*N*L ≤ 2*E := by
+  nlinarith [mul_le_mul_of_nonneg_left hw hs]
+
+theorem projection (x y b : ℚ) (hb : 0 ≤ b) (hx : b ≤ x) :
+    b^2 ≤ x^2+y^2 := by nlinarith [sq_nonneg y]
+
+theorem halfTurn (a b : ℚ) :
+    ((b-a)/2)^2/2 = (a^2-2*a*b+b^2)/8 := by ring
+
+#print axioms barrier
+#print axioms leakage
 end ATG.Transport

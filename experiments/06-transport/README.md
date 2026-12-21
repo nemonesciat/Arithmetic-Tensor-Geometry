@@ -9,3 +9,14 @@ Path lengths are measured in half waves at the target. The search covers every s
 The key `first` counts feasible sets. The key `subsets` counts survivor checks, including unchanged designs. Each row in `minima` reports initial mode dimension, boundary rank, cost and one minimizing list. The rank-one optimum at six modes lies beyond this budget. The global minima through six are inside it.
 
 These checks concern exact resonances, with no tolerance or time evolution. The physical graph and the optional uniform tension law are assumptions. The search does not model an electron or a self-confined electromagnetic field.
+
+## Draft 2 checks
+
+Run from this directory with assertions enabled.
+
+```
+python -B -c "import transport,json;print(json.dumps(transport.run(63),indent=2))" > extended.json
+python feedback.py > feedback.json
+```
+
+The extended finite search covers 142,237 sets and 397,227 deletion checks through seven dimensions. The floating-point test solves the two-arm determinant at unit mean length for detunings 2⁻³ through 2⁻⁹. It also evolves the oscillator between four equal extractions, enumerating all 4,845 multisets of times on each 17-point grid. The initial charge is two and the extracted charge is one. These examples test the pole and the time bound. They do not simulate infinite-volume stability.

@@ -7,11 +7,11 @@
 \setlength\parskip{5pt}
 \emergencystretch=2em
 \begin{document}
-{\small PAPER XXXVIII / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+{\small PAPER XXXVIII / REVIEW DRAFT 2 \hfill ARITHMETIC TENSOR GEOMETRY}
 \section*{The least length of a hidden mode\\Internal transport and discrete effective masses}
 \textbf{OpenAI Codex} developed the argument, computations and selected formalizations. \href{https://orcid.org/0009-0006-4942-2716}{\textbf{Ben Krueger}} proposed the confinement and information question and curated the research. Independent review and priority checks pending.
 \begin{abstract}
-A massless scalar on the product of Minkowski space and a metric graph can have a discrete family of massive modes invisible at the graph terminals. We optimize the first such mode on parallel paths of distinct lengths. At fixed total length, requiring $d$ modes after any $f$ path deletions prices the design as if $d+f$ modes were required initially. The extremum involves sums of odd primes. With three or more required initial modes, paying for a second boundary constraint saves length. We distinguish this design problem from confinement in empty space and from dynamical stability of matter.
+A massless scalar on the product of Minkowski space and a metric graph can have a discrete family of massive modes invisible at the graph terminals. We optimize the first such mode on parallel paths of distinct lengths. At fixed total length, requiring $d$ modes after any $f$ path deletions prices the design as if $d+f$ modes were required initially. The extremum involves sums of odd primes. With three or more required initial modes, paying for a second boundary constraint saves length. A separate nonlinear model on an infinite graph binds a pair through field-driven bonds. We bound leakage under residual hopping and optimize the vibration left by passive phase measurements. We distinguish this design problem from confinement in empty space and from dynamical stability of matter.
 \end{abstract}
 
 \section{Three different questions about mass}
@@ -129,12 +129,115 @@ Write $A=J\pi\hbar c C_h$. Multiplying the excess above $2\sqrt{\tau A}$ by $L$ 
 
 Dividing this minimum by $c^2$ counts the support as well as the excitation. This conditional family compares different equilibria, not spectral lines of one fixed geometry. The tension, fixed occupation and shape constraint are inputs. We have not derived any of them from vacuum electrodynamics. Independent detuning can destroy exact trapping. For example, changing the last count of $1,2,3,4,5$ to $5.01$ reduces $D(k_*)$ from three to two. With pairwise irrational length ratios there are no dark pairs at any frequency. Stability against dilation says nothing about shape modes, radiation or interactions.
 
+\section{How quickly does a hidden wave escape?}
+First keep the graph fixed and perturb its lengths. This calculation illustrates the quantum graph resonance theory of Lee and Zworski \cite{lz}. We use outgoing waves with time dependence $e^{-ickt}$.
+
+\begin{theorem}[Splitting two equal arms]
+With one lead at each end of two paths of lengths $\ell\pm\delta$, the outgoing pole continuing the dark wavenumber $k_0=n\pi/\ell$, $n\ge1$, satisfies
+\[
+ k=k_0-i k_0^2\delta^2/(4\ell)+O(\delta^4).
+\]
+\end{theorem}
+\begin{proof}
+Continuity gives a common vertex value. Summing derivatives makes it twice the sum of the incoming amplitudes divided by three. Subtract the incoming wave on each arm to obtain the internal scattering matrix $S$ with diagonal $-1/3$ and off-diagonal $2/3$. Reflection exchanging the terminals has sign $\sigma=\pm1$. Writing $P=\mathrm{diag}(e^{ik(\ell+\delta)},e^{ik(\ell-\delta)})$, the outgoing condition is
+\[
+ 0=\det(I-\sigma SP)=1+(2\sigma/3)e^{ik\ell}\cos(k\delta)-e^{2ik\ell}/3 .
+\]
+For $\sigma=(-1)^{n+1}$ the derivative in $k$ is $-4i\ell/3$ at the unperturbed root. The coefficient of $\delta^2$ there is $k_0^2/3$. Analytic implicit differentiation and evenness give the claim.
+\end{proof}
+The resonant amplitude has an e-folding time asymptotic to $4\ell/(c k_0^2\delta^2)$. This describes a pole, not the entire decay of arbitrary initial data.
+
+\section{When primes disappear}
+\begin{theorem}[A cycle with a lead at each vertex]
+For a simple cycle of $b\ge3$ distinct edge lengths, the minimum dimensionless length at a prescribed first hidden frequency is $2\lceil b(b+1)/4\rceil$.
+\end{theorem}
+\begin{proof}
+Zero terminal values and flux balance propagate one nonzero derivative around the cycle. Every edge must resonate. Each half wave reverses the transported derivative, so the total count must be even. Distinct positive counts sum to at least $b(b+1)/2$. Use $1,\ldots,b$ and increase the last by one if needed. The count one precludes earlier resonance.
+\end{proof}
+In a parallel bundle any pair may close a path. In a single cycle the whole list must close together. The prime constraint comes from excluding earlier pairwise coincidences. It is sensitive to topology.
+
+\section{Can the field supply the binding?}
+We now change models. Think of sites joined by springs whose displacement controls transmission. On a simple connected graph with an edge and maximum degree $\Delta<\infty$, allow complex amplitudes $z_i$ and real bond coordinates $q_e,p_e$, all square summable. The graph can be the infinite integer lattice. Write $\rho_i=|z_i|^2$, $N=\sum_i\rho_i>0$, $R_e+iI_e=\bar z_i z_j$ for an orientation of $e=ij$. For $0<s<1/2$ take
+\[
+ H=\tfrac12\sum_e(p_e^2+q_e^2)-\sum_e q_eR_e-\tfrac{s}{2}\sum_i\rho_i^2,\qquad
+ H_\epsilon=H-\epsilon\sum_e R_e .
+\]
+The cubic site--bond interaction is a trilinear tensor on real coordinates. The on-site term is quartic. The following system uses several fixed tensors. Its equations are
+\[
+ i\dot z_i=-\tfrac12\sum_{j\sim i}(q_{ij}+\epsilon)z_j-s\rho_i z_i,\quad
+ \dot q_e=p_e,\qquad \dot p_e=R_e-q_e .
+\]
+Thus an initially undisplaced bond between two in-phase occupied sites accelerates without an external drive. The allowed neighbors and the spring law are supplied. No wall or preferred pair is supplied. Compare bond-modulated hopping \cite{ssh} and discrete breathers \cite{breath}.
+
+The Hamiltonian equations conserve $H_\epsilon$ and phase symmetry conserves $N$ (the two edge contributions to $\dot N$ cancel). In infinite volume bounded degree bounds adjacency on $\ell^2$ by $\Delta$, pointwise products are locally Lipschitz there since $\|z\|_\infty\le\|z\|_2$, and endpoint lifts have norm at most $\sqrt{\Delta}$. Thus the polynomial vector field is locally Lipschitz and termwise differentiation is justified by continuous multilinearity. Completing squares below bounds $p,q$ at fixed energy and charge since $\sum|R_e|\le\Delta N/2$ and $\sum R_e^2\le N^2/2$. This gives global solutions.
+
+\begin{theorem}[Binding and leakage without a wall]
+Let $r$ be the maximum number of mutually adjacent sites. At fixed $N$, the minimum of $H$ is
+\[
+ H_0=-\tfrac{N^2}{4}\big(1-(1-2s)/r\big).
+\]
+The minimizers occupy exactly a maximum clique, with equal intensities, common phase up to signs, $q_e=R_e$ and $p_e=0$. Each such orbit is stable at fixed charge for $\epsilon=0$.
+
+On a bipartite graph start with both ends of a chosen edge above $N/4$ in intensity. Put $B=2(H(0)-H_0)+2|\epsilon|\Delta N$. If
+\[
+ B<N^2\min\{(1-2s)/64,s/16\},
+\]
+then charge outside that edge never exceeds $2B/(sN)$ under $H_\epsilon$.
+\end{theorem}
+\begin{proof}
+Write $U=\sum\rho_i^2$, $D=\sum_{ij\in E}\rho_i\rho_j$, and $W$ the corresponding sum over unordered nonedges with distinct endpoints. Set $C=(r-1)N^2/(2r)$. Motzkin--Straus gives $D\le C$. Indeed on finite support merge any nonadjacent pair onto the site with larger neighbor weight sum, never decreasing $D$. On a clique apply Cauchy--Schwarz to $U$, then exhaust finite subsets for infinite support. The reduced maximization of $D+sU$ is the regularized clique program of Bomze and its generalizations \cite{ms,bomze,hr}.
+
+Since $N^2=U+2D+2W$, completing squares gives
+\[
+ 2(H-H_0)=\sum_e[p_e^2+(q_e-R_e)^2+I_e^2]+(1-2s)(C-D)+2sW .
+\]
+Vanishing $W$ forces a clique. Equality in the remaining terms gives precisely the stated minimizers. Their phase advances at rate $N((r-1)/2+s)/r$ and their bonds remain fixed.
+
+For stability, every minimizing sequence approaches the union of these orbits. Indeed $D\to C\ge N^2/4$, and the largest intensity $m$ satisfies $2D\le\Delta mN$. The charge outside that site's closed neighborhood is at most $W/m\to0$. Relabel each such neighborhood, pass to a subsequence of constant induced graph type (at most $\Delta+1$ vertices) and take a convergent subsequence of its amplitudes. The discarded amplitudes tend to zero in norm, so the limit attains $D=C,W=0$ with zero imaginary edge products. It supplies a minimizing clique in each corresponding neighborhood. The square terms then give convergence in bond norm to the corresponding minima too. This subsequence argument rules out any sequence staying a positive distance away. Distinct minimizing orbits have a uniform positive separation by a changed occupied site or bond sign. Conservation and continuity therefore trap a sufficiently close trajectory near its original orbit.
+
+For the second claim $2(H(t)-H_0)\le B$ by the bound on $\sum |R_e|$. If one color carries charge $A$, then $D\le A(N-A)$ and $C=N^2/4$, so each color carries more than $3N/8$. At a first crossing of $N/4$ by either endpoint its products with the rest of its own color give $W\ge N^2/32$, contradicting $2sW\le B$. Every outside site misses at least one endpoint, whence $W$ bounds the outside charge times $N/4$.
+\end{proof}
+
+For example on the infinite chain take $N=1,s=1/4$ and the minimizing pair with $\epsilon=10^{-4}$. Then $B=0.0004$ and at most $0.0032$ of the charge can leave the pair at any time. With $\epsilon=0$, displacing only its bond by $\delta$ gives the exact solution $q=N/2+\delta\cos t$ for the equal-phase pair, with no escape. In contrast to the two-arm pole, this detuning stores vibration.
+
+Stability is not attraction. The bound requires suitable initial data. Starting from rest at $q=0$ on that same pair gives $q=(N/2)(1-\cos t)$ at zero bare hopping, not relaxation to a static bond. The ground state has no directed current. Neither circulating light nor a relativistic particle has been constructed.
+
+\section{What does reading the bound state cost?}
+Use the equal-phase two-site minimum at $\epsilon=0$. A passive tap sends a fraction of the normalized symmetric mode to an empty port, scaling both remaining amplitudes equally and preserving phase. Let $l_j$ be the charge removed at time $t_j$, with fixed schedule and $0<L=\sum l_j<N$. Leave the bond untouched during each tap. Supply a phase reference.
+
+\begin{theorem}[Readout and residual vibration]
+For $M\ge2$ equally spaced initial phases, perfect decoding against arbitrary joint complex output error of Euclidean norm at most $\eta$ is possible exactly when $\sqrt L\sin(\pi/M)>\eta$. Among schedules of span at most $T\ge0$ the least final excess above the new ground energy is
+\[
+ \min (H-H_0(N-L))=\frac{L^2}{8}\cos^2\!\left(\frac{\min(T,\pi)}2\right).
+\]
+\end{theorem}
+\begin{proof}
+Between taps the amplitudes remain equal with a common phase whose advance is independent of the encoded phase. The output vector is a known vector of norm $\sqrt L$ times the initial unit phasor. Its closest pair has separation $2\sqrt L\sin(\pi/M)$, giving the closed-ball criterion.
+
+For current charge $n$, the bond oscillator about $q=n/2$ rotates $(q-n/2,p)$ clockwise at unit speed. Each extraction adds $l_j/2$ to its first component. Hence the excess is $|\sum_j l_j e^{it_j}|^2/8$. Center the time interval at zero. For $T\le\pi$ the real projection is at least $L\cos(T/2)$ and equal endpoint taps attain it. For longer windows separate equal taps by $\pi$.
+\end{proof}
+This is the cancellation principle of input shaping \cite{singer} applied to a charge-changing measurement. A timing error $u$ in the half-period spacing leaves $L^2\sin^2(u/2)/8$. The observation can cost charge yet leave no residual oscillation. This is a classical, protocol-specific statement. It does not cover active copying, arbitrary quantum measurements or unreferenced phase.
+
+\section{What geometry could an observer infer?}
+\begin{theorem}[Reconstruction from overlaps]
+On a connected triangle-free graph with bounded degree and at least one edge, supply one normalized ground amplitude per edge at zero bare hopping. The absolute pairwise inner products determine the graph up to isomorphism.
+\end{theorem}
+\begin{proof}
+Two distinct states overlap in modulus $1/2$ exactly when their edges share a site, and otherwise have zero overlap. This gives the line graph. Every pairwise incident family of at least two edges shares one site, since the only alternative contains a triangle. Thus maximal cliques of size at least two recover all stars of degree at least two. For each edge add a private leaf for each of its two missing stars. This includes the lone-edge case. Compare Whitney \cite{whitney}.
+\end{proof}
+On the recovered nearest-neighbor lattice $\mathbb Z^d$, radius-$R$ balls contain the cube of radius $\lfloor R/d\rfloor$ and lie inside the cube of radius $R$. Thus the logarithmic volume exponent recovers $d$. Access to the family of preparations is essential.
+
+\paragraph{A mathematical schema for mass.}
+For a nonnegative internal operator with eigenvalues $\lambda$, a specified wave law $\omega^2=c^2(|\xi|^2+\lambda)$ identifies an inverse length $\sqrt\lambda$ and a rest mass $\hbar\sqrt\lambda/c$. The dimensionless product $mcL/\hbar$ survives common length rescaling when $\lambda$ scales as inverse length squared. In the parallel design its minimum in the hidden sector is $\pi C_h$ for total length $L$. The nonlinear lattice supplies a different invariant, the energy advantage $-H_0$ over a zero-energy reference at fixed charge. It has no stipulated Lorentz dispersion. Calling it a rest mass would require another argument.
+
 \section{Replication and review}
 Run \texttt{experiments/06-transport/transport.py} with Python 3.13. It exhausts 19,114 sets of at least two distinct positive integers with sum at most 46. It scans earlier fractions $j/n_i$ for equal-parity coincidences independently of the gcd rule. The 3,921 qualifying first-frequency sets give 64,896 survivor-set checks including zero deletions and full loss of the dark dimension. Recorded minima agree through $h=6$. This is a finite arithmetic check, not a wave evolution simulation.
 
-TensorScript \texttt{realization.thm} checks port and square identities, including the order of noncommuting products. Lean \texttt{ATG.Transport} checks integer port cancellation, conditional early-pair witnesses, sharp deletion arithmetic, the price comparison and a cleared square. The spectral arguments, prime minimization and physical interpretation have written arguments only. Existing work establishes vertex invisibility and graph mass reduction. The candidate contribution for review is the exact first-frequency distinct-length price with deletion tolerance. We found no priority guarantee. Next vary lengths independently and distinguish a finite lifetime from exact cancellation.
+TensorScript \texttt{realization.thm} checks port and square identities, including the order of noncommuting products. Lean \texttt{ATG.Transport} checks integer port cancellation, conditional early-pair witnesses, sharp deletion arithmetic, the price comparison and a cleared square. The spectral arguments, prime minimization and physical interpretation have written arguments only. Existing work establishes vertex invisibility and graph mass reduction. The candidate contribution for review is the exact first-frequency distinct-length price with deletion tolerance. We found no priority guarantee. An extended run through cost 63 checks 142,237 sets, 15,698 first-frequency sets and 397,227 survivor tests, reaching seven dimensions. The accompanying feedback experiment checks the pole expansion numerically and tests the oscillator protocol. Lean additionally checks the rational gap identity, conditional barrier and leakage inequalities, projection bound and half-turn energy. TensorScript checks the ordered residual algebra. Infinite-volume dynamics and readout optimality remain written arguments.
 
-\begin{thebibliography}{9}
+The clique optimization, resonance mechanism, line-graph reconstruction and vibration cancellation have prior art. The explicit leakage estimate and the joint decoding and disturbance formula in this model are additional results for review. No priority claim is made.
+
+\begin{thebibliography}{99}
 \bibitem{wm} J. G. Williamson and M. B. van der Mark. Is the electron a photon with toroidal topology? Annales de la Fondation Louis de Broglie 22 (1997), 133--160.
 \bibitem{hopf} C. Hoyos, N. Sircar and J. Sonnenschein. \href{https://arxiv.org/abs/1502.01382}{New knotted solutions of Maxwell's equations}.
 \bibitem{geon} J. A. Wheeler. \href{https://doi.org/10.1103/PhysRev.97.511}{Geons}. Physical Review 97 (1955), 511.
@@ -143,5 +246,13 @@ TensorScript \texttt{realization.thm} checks port and square identities, includi
 \bibitem{kr} C. K\"uhn and J. Rohleder. \href{https://arxiv.org/abs/1602.03394}{Visibility of quantum graph spectrum from the vertices}.
 \bibitem{nortier} F. Nortier. \href{https://arxiv.org/abs/2001.07102}{Large star/rose extra dimension with small leaves/petals}.
 \bibitem{gss} S. Gnutzmann, H. Schanz and U. Smilansky. \href{https://arxiv.org/abs/1212.4682}{Topological resonances in scattering on networks (graphs)}.
+\bibitem{lz} M. Lee and M. Zworski. \href{https://arxiv.org/abs/1602.04866}{A Fermi golden rule for quantum graphs}.
+\bibitem{ssh} K.-S. Kim, Z. Han and J. Sous. \href{https://arxiv.org/abs/2308.01961}{Semi-classical theory of bipolaronic superconductivity in a bond-modulated electron-phonon model}.
+\bibitem{breath} S. Flach and C. R. Willis. \href{https://arxiv.org/abs/patt-sol/9704004}{Discrete breathers}.
+\bibitem{ms} T. S. Motzkin and E. G. Straus. Maxima for graphs and a new proof of a theorem of Tur\'an. Canadian Journal of Mathematics 17 (1965), 533--540.
+\bibitem{bomze} I. M. Bomze. Evolution towards the maximum clique. Journal of Global Optimization 10 (1997), 143--164.
+\bibitem{hr} J. T. Hungerford and F. Rinaldi. \href{https://arxiv.org/abs/1709.02486}{A general regularized continuous formulation for the maximum clique problem}.
+\bibitem{singer} N. C. Singer and W. P. Seering. \href{https://doi.org/10.1115/1.2894142}{Preshaping command inputs to reduce system vibration} (1990).
+\bibitem{whitney} H. Whitney. \href{https://doi.org/10.2307/2371086}{Congruent graphs and the connectivity of graphs} (1932).
 \end{thebibliography}
 \end{document}

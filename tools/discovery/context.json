@@ -299,7 +299,12 @@
     "XXXVIII-2": "Two paths hide an earlier frequency whenever their half-wave counts share a divisor above two, or both counts halve to integers of the same parity. Removing f paths can cost at most f hidden dimensions, and this loss is attainable up to exhaustion.",
     "XXXVIII-3": "To retain d independent modes at the lowest dark frequency after any f path losses, price the design for h = d + f modes. With distinct path lengths the optimum switches from all odd half-wave counts to mixed parity at h = 3. The first six minimum costs are 4, 9, 15, 22, 33 and 46 half waves.",
     "XXXVIII-4": "A hidden pattern with D independent real amplitudes needs exactly D interior amplitude readings to reconstruct, even with adaptive choices. All such patterns agree at the two terminals.",
-    "XXXVIII-5": "Assume a support that costs energy proportional to its length and a fixed number of trapped quanta whose energy varies inversely with length. These two terms select a unique size when only uniform dilation is allowed."
+    "XXXVIII-5": "Assume a support that costs energy proportional to its length and a fixed number of trapped quanta whose energy varies inversely with length. These two terms select a unique size when only uniform dilation is allowed.",
+    "XXXVIII-6": "Splitting two equal internal paths by opposite small length changes produces a resonance whose amplitude lifetime grows as the inverse square of the change.",
+    "XXXVIII-7": "On a ring with one lead per vertex, the least total half-wave count for a first hidden mode is the smallest even integer at least b(b+1)/2, where b counts distinct segments.",
+    "XXXVIII-8": "On a bounded-degree graph, amplitudes drive the bonds that transmit them. The lowest energy at fixed charge selects a largest fully connected group of sites. On a bipartite graph, weak background transmission still allows an all-time bound on escape from one pair.",
+    "XXXVIII-9": "For a stable equal-phase pair, the amount removed controls phase resolution. Two equal readings half a bond period apart can leave zero excess vibration at the reduced charge.",
+    "XXXVIII-10": "One equal-intensity ground state per edge determines a connected triangle-free graph from absolute overlaps alone. A shared endpoint gives overlap one half."
   },
   "specific": {
     "xvii-theorem-5": [
@@ -386,6 +391,21 @@
     "XXXVIII-5": [
       "A massless scalar wave travels in ordinary spacetime and along internal paths between two junctions, each with an open lead. Field values agree at each junction and outward derivatives sum to zero. A dark mode vanishes on both leads. A resonant path contains an integer number of half waves. The even and odd path amplitudes must sum to zero separately.",
       "L is total finite length, τ is positive support tension, J is the fixed occupation number and Cₕ is the length in half waves of a chosen optimal graph. This toy equilibrium assumes support and a fixed shape. It gives no stability guarantee under independent path changes."
+    ],
+    "XXXVIII-6": [
+      "Two arms of lengths ℓ ± δ connect junctions with one outgoing lead each. The unperturbed standing wave has n half waves per arm. The imaginary part of the outgoing wavenumber k gives the amplitude decay rate after multiplication by minus the wave speed."
+    ],
+    "XXXVIII-7": [
+      "Hidden waves vanish on every lead. Each segment must carry a positive integer number of half waves. Every half wave reverses the derivative, which must return with its original sign around the ring."
+    ],
+    "XXXVIII-8": [
+      "N sums squared site amplitudes. Each edge has a unit harmonic oscillator coupled to the real product of adjacent amplitudes with one conjugated. The on-site energy is minus s/2 times the fourth power of amplitude, with 0 < s < 1/2. H excludes background hopping ε. Δ bounds the degree and B bounds twice the excess over the minimum H₀."
+    ],
+    "XXXVIII-9": [
+      "A passive tap extracts symmetric amplitude into an empty port. L is total squared amplitude extracted, T the available time in units of inverse oscillator frequency and η the joint error radius. A phase reference and fixed extraction schedule distinguish M equally spaced phases."
+    ],
+    "XXXVIII-10": [
+      "Use unit norm states on a simple graph with at least one edge. Each occupies only its two endpoints. Joining states with nonzero overlap gives the line graph. Its maximal nonsingleton cliques recover stars, and missing endpoints are leaves."
     ]
   }
 }

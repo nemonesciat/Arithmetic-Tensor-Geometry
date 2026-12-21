@@ -52,8 +52,13 @@ papers = [
    'Which paths allow an earlier hidden mode?',
    'The minimum length for a first hidden mass after cuts',
    'How many probes read a trapped pattern?',
-   'Which assumption sets the size of a trapped mode?'],
-  {i:'Transport' for i in range(1,6)})]
+   'Which assumption sets the size of a trapped mode?',
+   'How long does a detuned wave survive?',
+   'When does parity replace primes?',
+   'Can a field bind itself without a wall?',
+   'How much vibration does a reading leave?',
+   'Can overlaps reveal the underlying graph?'],
+  {i:'Transport' for i in (1,2,3,4,5,8,9)})]
 paths = set()
 def save(path, text):
     path.parent.mkdir(exist_ok=True,parents=True)
@@ -72,7 +77,7 @@ def page(path,title,body):
 <main><h1>{e(title)}</h1>{body}</main><hr>Independent review drafts · Mathematics and selected formalizations by OpenAI Codex · Research direction and curation by Ben Krueger</body></html>
 ''')
 
-index = '''<p>Search 41 statements across Papers XXXIII–XXXVIII. These drafts extend the original 32-paper benchmark. Each entry includes the source statement and links to the argument in context.</p>
+index = '''<p>Search 46 statements across Papers XXXIII–XXXVIII. These drafts extend the original 32-paper benchmark. Each entry includes the source statement and links to the argument in context.</p>
 <label for="query">Filter by paper, title or statement</label><input id="query" type="search" placeholder="Try rank, rounding or XXXIV"><p id="count" aria-live="polite"></p>'''
 for num,slug,title,names,lean in papers:
     stem = 'notes/visibility/paper-'+num.lower()+'-'+slug
@@ -122,7 +127,9 @@ for num,slug,title,names,lean in papers:
                          2:'Lean checks sharp deletion arithmetic and selected parity implications. The full gcd argument is written.',
                          3:'Lean checks the comparison of two candidate costs and deletion arithmetic. The prime lower bound and attaining constructions are written proofs.',
                          4:'Lean checks the balancing identity over integers. The real dimension and adaptive lower bounds are written proofs.',
-                         5:'Lean checks the cleared square identity on integers. Positive real optimization and physical assumptions remain in the manuscript.'}[i]
+                         5:'Lean checks the cleared square identity on integers. Positive real optimization and physical assumptions remain in the manuscript.',
+                         8:'Lean checks the gap identity, crossing contradiction and leakage inequality over rationals under local hypotheses. Stability and dynamics are written proofs.',
+                         9:'Lean checks the projection inequality and half-turn energy over rationals. Scheduling and decoding are written proofs.'}[i]
         records.append(dict(id=f'{num}-{i}',url=base+path,paper=num,title=title,heading=name,
           statement_tex=statement.strip(),source=repo+stem+'.tex',pdf=repo+stem+'.pdf',
           source_sha256_lf=hashlib.sha256(source.encode()).hexdigest(),related_lean=link,scope=scope))
