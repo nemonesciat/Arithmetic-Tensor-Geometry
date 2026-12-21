@@ -1,0 +1,241 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{myheadings}
+\markright{\small ARITHMETIC TENSOR GEOMETRY\quad / \quad XXXI\qquad Return experiments}
+\raggedbottom
+\emergencystretch=2em
+\newtheorem{theorem}{Theorem}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\A}{\mathcal A}
+\begin{document}
+{\small PAPER XXXI / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+
+\vspace{4mm}
+{\LARGE\bfseries Can exchange laws determine geometry and arithmetic?\par}
+\medskip
+{\large Return experiments, uniform inputs and the price of incompatible cycles\par}
+
+\section*{1. What comes back to the observer?}
+An observer can recognize a return to its starting point. Every directed edge carries a distinct stable name. For each returning word the observer knows the probability of following exactly that word from the start. It has no coordinates, no list of vertices and no access to the internal randomization. What can it reconstruct?
+
+Consider a finite strongly connected directed multigraph with a marked root, at most $N$ vertices, and at least one edge. Give each edge $e:i\to j$ a positive real probability $p_e$ with outgoing sum one. Successive transitions depend only on the current vertex. Write $P(w)=\prod_{e\in w}p_e$, counting occurrences. Every vertex has at least one outgoing edge. A return may pass through the root more than once. The empty word has probability one. We assume exact data on all returns of length at most $2N$, including which words occur. This is an identification problem, not a finite-sample guarantee.
+
+\textbf{Answer.} These records determine the graph, its transition law, a natural ultrametric on histories and the smallest real subfield containing the probabilities. They also determine the least alphabet of independent uniform inputs that can drive a finite synchronous realization, if one exists. This last quantity depends on the prime factors of whole cycles. A denominator on a single edge can be misleading.
+
+\textbf{An unexpected cost.} For a rational law let $W$ measure the fastest exponential shrinkage of history cylinders and let $R$ be the asymptotic log alphabet cost per independent copy. We find
+\[
+                      \log\lambda \ \le\ W\ \le\ R,
+\]
+where $\lambda$ is the graph growth factor. We characterize both equalities. The second gap can diverge while the geometry converges uniformly. We also give a finite test quantifying how closely a bounded-state instrument can imitate a forbidden law.
+
+\textbf{Scope.} The geometry belongs to the records. Exact returns do not certify a unique physical space or the number system used by an unseen implementation.
+\newpage
+\section*{2. Reconstruction from one marked vertex}
+\begin{theorem}[Return data]
+The stated records determine the rooted graph up to renaming vertices, all the edge probabilities, and the identity of subfields of $\R$
+\[
+       \Q\big(P(w): w\ \mathrm{returns},\ |w|\le 2N\big)
+                       =\Q(p_e:e\ \mathrm{an\ edge}).
+\]
+\end{theorem}
+\begin{proof}
+Every edge occurs in some recorded word. More strongly, two edge names can occur consecutively precisely when their pair appears in a recorded word: a shortest route to the first source and one from the second target back to the root each cost at most $N-1$ edges. The predecessor set of an edge is exactly the set of edges entering its source. These sets are nonempty, identical for equal sources and disjoint for different sources. They recover the vertices. The source class of any successor gives the target. The source of a first edge in a nonempty return identifies the root.
+
+Choose paths $U_i$ from the root to $i$ and $V_i$ back, each of length at most $N-1$, empty for the root. Form the known numbers
+\[
+ C_e=\frac{P(U_i e V_j)}{P(U_j V_j)}
+        =\frac{x_i}{x_j}p_e,\qquad x_i=P(U_i),\quad e:i\to j .
+\]
+Sum $C_e$ over parallel edges to get a matrix $C$. Normalization gives $Cx=x$ with $x_{\rm root}=1$. Its solution is unique: $C$ is diagonally similar to the irreducible stochastic vertex matrix, whose fixed space consists of constants. Indeed at a maximum of a real fixed vector every successor must attain the same maximum. Solve this unique linear system over the return field. Thus $x_i$ and $p_e=C_e x_j/x_i$ lie in that field. The reverse inclusion follows by multiplication.
+\end{proof}
+
+This argument combines adjacency reconstruction with a diagonal change of coordinates. It is related to classical cyclic-product invariants [1] and normalization of potentials [2]. We do not assert that $2N$ is the smallest horizon.
+
+\textbf{What the names buy.} If two parallel loops are both called $a$, their probabilities $u,1-u$ give the same visible word $a^n$ with probability one for every $u\in(0,1)$. The hidden field can be rational, algebraic or transcendental. The distinct-name hypothesis cannot simply be discarded.
+\newpage
+\section*{3. Geometry and a continuous realization}
+For infinite paths $x,y$ from the root, let $x\wedge y$ be their longest common initial word. Set
+\[
+       d_P(x,y)=P(x\wedge y)\quad (x\ne y),\qquad d_P(x,x)=0 .
+\]
+The common prefix of two paths is at least as long as the shorter of their prefixes with a third path. This proves the strong triangle inequality since masses decrease along extension. Shared initial history provides a notion of locality without an embedding. We choose mass as distance; positive powers of this metric preserve its balls.
+
+\begin{theorem}[Cylinder geometry and continuity]
+Suppose some vertex branches. The diameter of each cylinder $[w]$ is $P(w)$, so ratios of nested diameters recover the probabilities. After choosing an order on the edges leaving every vertex, the path space admits a continuous measure-preserving surjection onto $[0,1]$, one-to-one except over a countable set. On a fixed graph, positive rational laws can approximate any positive real law with uniform convergence of the induced metrics.
+\end{theorem}
+\begin{proof}
+A cycle of deterministic vertices would be closed, contrary to strong connectivity and branching. Thus within at most $N$ steps every path encounters a branch. The largest probability of an edge leaving a branching vertex is some $\rho<1$. Length-$n$ masses are bounded by $\rho^{\lfloor n/N\rfloor}$. Two continuations that first split at the next branch realize the cylinder diameter, because every intervening edge has probability one.
+
+Divide $[0,1]$ in the chosen order into consecutive closed intervals of lengths $p_e$ at the root, and repeat inside each interval using the next conditional probabilities. Intervals overlap only at endpoints. Nested intervals shrink to points. Every point admits a nested choice and off the countable set of endpoints the choice is unique. Each endpoint has at most two paths, of zero individual mass. The map is 1-Lipschitz and sends the path probability to length, since the cylinder intervals have their declared masses and mesh tends to zero.
+
+Approximate each outgoing vector by positive rational vectors of sum one. For all sufficiently close approximations a common bound $\rho'<1$ works. The tail of the metric is uniformly small and the finitely many shorter products converge individually. This gives uniform convergence.
+\end{proof}
+
+The interval is an ordered quotient. The choice of order and the identification of endpoints are extra operations. In particular the disconnected path space has not become homeomorphic to an interval.
+\newpage
+\section*{4. Which arithmetic suffices?}
+A finite deterministic tensor takes a hidden state $u$ over $i$ and an independent uniform letter $a\in\{1,\ldots,B\}$, and emits an edge $e:i\to j$ and new state $v$ over $j$. Its entries $T_{ua}^{ev}$ are zero or one, with sum one over $e,v$. One input buys one output, with no waiting or rejection. An arbitrary initial law on copies of the root is allowed and is charged separately from the ongoing alphabet. Exactness requires every finite word law from the root.
+
+\begin{theorem}[Cycle criterion]
+Such an instrument exists exactly when
+\[
+                  B^{|C|}P(C)\in\Z
+          \qquad\hbox{for every directed simple cycle }C.
+\]
+In that case every $p_e$ is rational. Write $v_\ell$ for the exponent of the prime $\ell$ in a nonzero rational, allowing negative exponents.
+\end{theorem}
+\begin{proof}
+\textit{Necessity.} The visible Markov law has almost sure limiting edge frequencies $\pi_i p_e$ with $\pi_i>0$, by the finite irreducible chain ergodic theorem (apply it to consecutive edges). In a finite hidden machine choose any recurrent class reached with positive probability. Its stationary vector is rational by linear equations. Its limiting emitted edge frequencies are rational as well, by applying the same theorem to hidden states with their fresh letters. These limits must coincide with the visible constants on that event. Dividing by the total frequency at the source gives rational $p_e$, even for an irrational initial law.
+
+Reach the start of $C$ along a positive word and condition on that prefix. Let $K$ be the product of the integer matrices $K_e(u,v)=\sum_a T_{ua}^{ev}$ along $C$. For the conditional hidden row $\eta$,
+\[
+                 \eta K^n{\bf1}=(B^{|C|}P(C))^n \qquad(n\ge0).
+\]
+Cayley--Hamilton makes the number on the right before exponentiation a root of the monic integer characteristic polynomial of $K$. A rational algebraic integer is an integer. This argument only needs finitely many repetitions once the state bound is known.
+\renewcommand{\qedsymbol}{}
+\end{proof}
+
+\textit{Sufficiency, first step.} Every closed walk factors into simple cycles after successive excisions. Thus all return probabilities are rational under the cycle condition. Theorem 1 gives rational edge probabilities without any initial rationality assumption.
+\newpage
+\textit{Sufficiency, construction.} For each prime occurring in $B$ or an edge numerator or denominator put $w_e=v_\ell(Bp_e)$. All cycle sums are nonnegative. Hence the least path cost $d_\ell(i)$ from the root is finite and attained, as cycles may be removed. For $e:i\to j$,
+\[
+                    d_\ell(j)\le d_\ell(i)+w_e .
+\]
+Subtract the smallest value at each prime and put
+\[
+       r_i=\prod_\ell\ell^{d_\ell(i)-\min_j d_\ell(j)},\qquad
+       k_e=Bp_e\,r_i/r_j\in\mathbb N .
+\]
+All valuations of $k_e$ are nonnegative. The inequality criterion is a shortest-path form of diagonal scaling [3].
+
+Make $r_i$ copies of each vertex. For each edge $e:i\to j$ put $k_e$ tickets to each copy of $j$ in the pool at $i$. Since $\sum_{e:i\to j} k_e r_j=Br_i$ with the sum over all outgoing edges, partition the pool into $r_i$ rows of $B$ tickets. A uniform letter selects one ticket from the current row. Starting uniformly among copies of $i$, the probability of $e$ is $p_e$ and conditional on it the next copy is uniform. Induction proves exactness from uniform preparation at the root. \hfill$\square$
+
+\textbf{A third from a bit.} Take the transition matrix and copy counts
+\[
+       P=\begin{pmatrix}1/2&1/3&1/6\\3/4&0&1/4\\0&1&0\end{pmatrix},
+       \qquad (r_0,r_1,r_2)=(3,2,1).
+\]
+All six positive edges have $k_e=1$ at $B=2$. Starting at vertex two requires no random initial copy. On reaching zero, a one-third transition is possible with a fair fresh bit because the hidden copy carries information from the earlier path. A memoryless device at zero would require a multiple of six. Six is a sufficient total number of hidden states here; we do not claim it is necessary.
+
+\textbf{Relation to Paper XXX.} For the maximum-entropy law of a graph of growth $\lambda$, $P(C)=\lambda^{-|C|}$. The criterion specializes to the earlier periodic test. Here the law may be any positive Markov law. The resource is a fixed uniform input alphabet. The field of transition probabilities alone need not reveal its size.
+\newpage
+\section*{5. Independent copies and the price of prime factors}
+Suppose now the law is rational. For each relevant prime define its largest mean deficit over directed simple cycles:
+\[
+ \alpha_\ell=\max_C \frac{-v_\ell(P(C))}{|C|}.
+\]
+This is nonnegative: at every vertex some outgoing probability has $v_\ell\le0$, since the probabilities sum to one. Following such edges yields a cycle. Other primes have zero deficit.
+
+\begin{theorem}[Exact power cost]
+Let $B_t$ be the smallest uniform alphabet for producing $t$ independent copies synchronously, starting from the same root, with arbitrary joint finite memory. Then
+\[
+ B_t=\prod_\ell \ell^{\lceil t\alpha_\ell\rceil},\qquad
+ R=\lim_{t\to\infty}\frac{\log B_t}{t}
+       =\sum_\ell\alpha_\ell\log\ell .
+\]
+In particular, the least one-copy alphabet divides every feasible alphabet.
+\end{theorem}
+\begin{proof}
+The reachable component of the synchronous graph from the diagonal root is strongly connected. Indeed a tuple reached in $n$ steps has a common phase. From each coordinate choose a path back to the root. Its length is congruent to $-n$ modulo the graph period. Pad at the root to a common length: closed lengths there contain all large multiples of the period. To see this, take a finite subset with that gcd, divide by the gcd and use nonnegative sums representing all residue classes modulo one generator. Such residues form a subgroup in the finite cyclic group and generate it. The gcd at the root equals the graph period by attaching paths to and from any other cycle and subtracting the length of the bare detour.
+
+Each closed tuple projects to $t$ closed walks of the same length. By cycle decomposition their combined mean deficit is at most $t\alpha_\ell$. This bound is attained by running the maximizing cycle on the diagonal, reachable by a common prefix. Apply Theorem 3 prime by prime. The formula for $R$ follows since there are finitely many relevant primes.
+\end{proof}
+
+For two alternating vertices with one edge out and two equiprobable edges back, $B_1=2$ but $B_2=2$ as well: the mean deficit at two is $1/2$. Joint simulation saves a factor of two. The initial preparation allowed in the definition matters when the first phase demands the larger draw.
+\newpage
+\section*{6. When do geometric and arithmetic costs agree?}
+Write $\lambda$ for the Perron root of the adjacency matrix $A$ counting edges. Define
+\[
+ W=\max_C\frac{-\log P(C)}{|C|}.
+\]
+For a branching graph this is the fastest asymptotic cylinder contraction. More precisely, the largest $-\log P(w)$ among length-$n$ words from the root is $nW+O(1)$. Remove cycles for the upper bound, leaving a bounded simple path. Reach a maximizing cycle and repeat it, using a final partial lap for the lower bound.
+
+\begin{theorem}[Two distinct gaps]
+For a positive rational law,
+\[
+                       \log\lambda\le W\le R.
+\]
+The first equality holds precisely for the Parry law. The second holds precisely when some one cycle maximizes all prime deficits simultaneously. In particular $R=\log\lambda$ exactly for rational Parry laws.
+\end{theorem}
+\begin{proof}
+Give edge $e$ cost $\log p_e+W$. Cycle sums are nonnegative. Let $d_i$ be least costs from the root and $r_i=\exp(d_i)$. Then $p_e\ge e^{-W}r_j/r_i$ and summation gives $Ar\le e^W r$. Pair with a positive left Perron vector. Equality forces equality at every edge, precisely the Parry transition rule. Conversely that rule telescopes on each cycle.
+
+Unique factorization gives $-\log P(C)=\sum_\ell -v_\ell(P(C))\log\ell$. A maximum of weighted sums is bounded by the sum of the separate maxima. Since every weight is positive, equality requires and suffices for a common maximizing cycle. Under the rational Parry law all cycles have the same mean deficit at each prime: raise their probabilities to a common length and compare.
+\end{proof}
+
+\textbf{Different bottlenecks.} On four loops with probabilities $1/2,1/3,1/10,1/15$, growth is four, the smallest branch is $1/15$, and the least alphabet is 30. The three rates are $\log4,\log15,\log30$.
+
+\textbf{Geometry converges while exact cost diverges.} On two loops take probabilities $(m,m+1)/(2m+1)$ for positive integers $m$. The metrics converge uniformly to the fair binary metric by Theorem 2. Also $W\to\log2$, yet $R=\log(2m+1)$ since both numerators are coprime to the denominator. No bounded exact alphabet cost follows from uniform closeness to this geometry.
+\newpage
+\section*{7. How much precision exposes a forbidden law?}
+Fix a loop word of length $l\ge1$ at a prepared vertex. Its target probability is $q>0$ and the target assigns probability $q^n$ to $n$ consecutive repetitions. Suppose $B^l q=a/b$ in lowest terms, $b>1$. A machine with at most $h$ states is allowed any starting distribution. Write $u_n$ for its probability of these repetitions, including $u_0=1$.
+
+\begin{theorem}[Finite witness]
+For some $1\le n\le h$,
+\[
+                   |u_n-q^n|\ge (2b B^l)^{-h}.
+\]
+Consequently uniform error at most $\epsilon$ over all repetitions requires $h\ge\log(1/\epsilon)/\log(2b B^l)$. The horizon $h$ cannot generally be reduced for this single-word test.
+\end{theorem}
+\begin{proof}
+Let $K$ be the integer word matrix from Theorem 3, of size $m\le h$. Its maximum row sum is at most $B^l$. With $\chi(X)=\sum_{n=0}^m c_n X^n$ its characteristic polynomial, Cayley--Hamilton gives $\sum_n c_n B^{ln}u_n=0$. The monic polynomial cannot vanish at the nonintegral rational $a/b$, and clearing denominators gives $|\chi(a/b)|\ge b^{-m}$. Every eigenvalue has modulus at most $B^l$. Expanding the product of linear factors gives
+\[
+ \sum_n |c_n|B^{ln}\le \prod_{j=1}^m(B^l+|\lambda_j(K)|)
+                      \le(2B^l)^m.
+\]
+Subtract the recurrence from the polynomial at $a/b$ and use $u_0=1$. This proves the bound.
+
+For sharpness take a single designated symbol of probability $q=1/3$ with $B=2$. Use $h$ states $0,\ldots,h-1$ counting remaining successes. At positive states emit that symbol and decrement; at zero emit the other symbol forever. Ignore the input. Give state $j<h-1$ initial probability $q^j(1-q)$ and the last state probability $q^{h-1}$. The first $h-1$ survival probabilities are exact, and $u_h=0$.
+\end{proof}
+For this test the example has worst error $3^{-h}$ against a lower bound $12^{-h}$. This gives logarithmic state growth for the test with free preparation. It does not approximate the full independent process. Estimating small discrepancies from samples is another cost.
+\newpage
+\section*{8. What has actually been inferred?}
+\textbf{Geometry.} Tagged returns determine local adjacency and the mass metric. They do not select an absolute unit, a coordinate order, a Euclidean space or a physical propagation law. The history tensor and the ordered interval construction even admit different topologies for closely related records.
+
+\textbf{Arithmetic.} The smallest probability field is intrinsic to exact observations in the model. Restricting to finite uniform inputs poses a different question: can the observations be generated at a specified rate? Even inside $\Q$ there are unbounded differences in the answer. Conversely, a rational observed field can sit inside many larger implementation fields. A finite precision estimate cannot in general decide rationality.
+
+\textbf{Dimension.} At fixed external scale $s>1$, the counting dimension of the allowed paths is $\log\lambda/\log s$. Exact uniform exchange imposes $\log\lambda\le R\le\log B$ for a feasible one-copy device. The rate $R$ records prime constraints that the counting dimension misses. Identifying any such dimension with spatial dimension requires the separate coverage and bounded overlap hypotheses in Paper XXX.
+
+\textbf{Related work.} Diagonal similarity and normalizing weights have a classical theory [1,2]. The potential construction uses the same cycle criterion as in graph scaling [3]. Finite transducers and rational representations of output laws appear in [4]. Our ticket construction is related to constrained encoders [5], but the input history need not be recoverable. Linear recurrence and finite distinguishing word methods are standard in weighted automata [6]. Ultrametric tree boundaries [7] and the maximum entropy Markov law [8] underlie the geometric interpretation. We seek review of the combined realization criterion, the prime-by-prime power cost and its comparison to cylinder shrinkage, and the explicit finite error estimate. No priority claim is made.
+
+\textbf{Evidence.} The Lean module \texttt{ATG.ExchangeReconstruction} proves the integer potential equivalence and local arithmetic implications, including the obstruction after clearing a monic equation. It does not formalize graph reconstruction, the probabilistic or spectral arguments, or the analytic error bound. The companion \texttt{exchange\_reconstruction.py} reconstructs examples by rational elimination from return tables, checks a fair-bit realization and exhausts small signed cost systems.
+
+\textbf{Open question.} What arithmetic can still be inferred when an observer knows only a partial labeling of the edges? The transition field need not be unique. Is there a least feasible input alphabet for the visible process, or can incomparable hidden realizations trade different primes against one another?
+\newpage
+\section*{9. A worked return experiment}
+Take a root with one outgoing edge $a$ to a second vertex. The return edges are named $b,c$. The observed return words through length four, omitting the empty word, are
+\[
+ \begin{array}{c|rrrrrr}
+ w & ab & ac & abab & abac & acab & acac\\ \hline
+ P(w)&1/2&1/2&1/4&1/4&1/4&1/4 .
+ \end{array}
+\]
+The predecessor sets are $\{b,c\}$ for $a$ and $\{a\}$ for both other names. The first two returns start with $a$. Thus the root emits $a$ with probability one, while the next vertex flips a fair coin. Prefix masses drop by half every other step. The only nonzero prime deficit is $1/2$ at the prime two. On two synchronous copies, use the first tick's fair bit to store the first choice and the second tick's fair bit to produce the other. This achieves $B_2=2$ directly.
+
+If $b$ and $c$ are indistinguishable the visible return is deterministic. Even seeing all return lengths then cannot reveal the bias. This is why the hypothesis about what the observer can name appears before any numerical reconstruction.
+
+\section*{References}
+{\small
+[1] G. M. Engel and H. Schneider, \href{https://people.math.wisc.edu/hans/cycdiag.pdf}{Cyclic and Diagonal Products on a Matrix}.
+
+[2] P. Giulietti, B. Kloeckner, A. Lopes and D. Marcon, \href{https://arxiv.org/abs/1508.01297}{The calculus of thermodynamical formalism}.
+
+[3] S. Sergeev, H. Schneider and P. Butkovi\v c, \href{https://arxiv.org/abs/0808.1992}{On visualisation scaling, subeigenvectors and Kleene stars in max algebra}.
+
+[4] O. Carton and E. Orduna, \href{https://arxiv.org/abs/1904.09133}{Preservation of normality by transducers}.
+
+[5] B. H. Marcus and R. M. Roth, \href{https://research.ibm.com/publications/bounds-on-the-number-of-states-in-encoder-graphs-for-input-constrained-channels--1}{Bounds on the Number of States in Encoder Graphs for Input-Constrained Channels}.
+
+[6] S. Kiefer, \href{https://arxiv.org/abs/2009.01217}{Notes on Equivalence and Minimization of Weighted Automata}.
+
+[7] J. Pearson and J. Bellissard, \href{https://arxiv.org/abs/0802.1336}{Noncommutative Riemannian Geometry and Diffusion on Ultrametric Cantor Sets}.
+
+[8] W. Parry, \href{https://doi.org/10.1090/S0002-9947-1964-0161372-1}{Intrinsic Markov chains}.
+}
+\end{document}

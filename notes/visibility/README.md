@@ -1,5 +1,11 @@
 # Generation, evolution and observation
 
+## Paper XXXI · Can exchange laws determine geometry and arithmetic?
+
+[Review draft](paper-xxxi-reconstruction.pdf) · [Source](paper-xxxi-reconstruction.tex) · [Lean](../../lean/ATG/ExchangeReconstruction.lean) · [Checks](exchange_reconstruction.py)
+
+Pages 2–3 recover a graph, its smallest probability field and a history metric from tagged returns. Pages 4–7 give the exact input cost of a rational Markov law and its powers. Page 8 bounds the precision needed to expose a forbidden loop probability. Page 10 works through an example.
+
 ## Paper XXX · Dimension from within
 
 [Review draft](paper-xxx-exchange.pdf) · [Source](paper-xxx-exchange.tex) · [Lean](../../lean/ATG/DimensionExchange.lean) · [Checks](dimension_exchange.py)

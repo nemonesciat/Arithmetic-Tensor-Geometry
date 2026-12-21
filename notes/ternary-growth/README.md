@@ -36,6 +36,7 @@
 | XXVIII · Can an observer recover the geometry of its world? | Which partitions survive when state and probe addresses are hidden? | [PDF](../visibility/paper-xxviii-geometry.pdf) · [Source](../visibility/paper-xxviii-geometry.tex) · [Checks](../visibility/observation_distance.py) |
 | XXIX · Can an observer learn the dimension of its world? | How much memory does reliable inference require with reversible updates? | [PDF](../visibility/paper-xxix-dimension.pdf) · [Source](../visibility/paper-xxix-dimension.tex) · [Checks](../visibility/internal_dimension.py) |
 | XXX · Dimension from within | When can a finite instrument spread information at the rate its geometry permits? | [PDF](../visibility/paper-xxx-exchange.pdf) · [Source](../visibility/paper-xxx-exchange.tex) · [Checks](../visibility/dimension_exchange.py) |
+| XXXI · Can exchange laws determine geometry and arithmetic? | What does a return to one marked point reveal? | [PDF](../visibility/paper-xxxi-reconstruction.pdf) · [Source](../visibility/paper-xxxi-reconstruction.tex) · [Checks](../visibility/exchange_reconstruction.py) |
 
 [Reproduction and Lean scope for Papers VIII and IX](../group-tensors/)
 
