@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XXXVIII · Theorem 3 · The minimum length for a first hidden mass after cuts · ATG</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxviii-3/">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "XXXVIII \u00b7 Theorem 3 \u00b7 The minimum length for a first hidden mass after cuts", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxviii-3/"}</script>
+<style>body{margin:auto;padding:4vw;max-width:850px;background:#faf9f4;color:#172f43;font:17px/1.55 system-ui}h1,h2{font:normal 2.5rem/1.12 Georgia}h2{font-size:1.55rem;margin-top:2em}a{color:#00665e;text-underline-offset:3px}li{margin:10px 0}input,pre{box-sizing:border-box;padding:1rem;width:100%;background:white;border:1px solid #bccdc9;font-size:1rem}pre{white-space:pre-wrap;overflow-wrap:anywhere}small{letter-spacing:.06em}</style><meta name="description" content="To retain d independent modes at the lowest dark frequency after any f path losses, price the design for h = d + f modes. With distinct path lengths the optimum switches from all odd half-wave counts to mixed parity at h = 3. The first six minimum costs are 4, 9, 15, 22, 33 and 46 half waves."></head>
+<body><nav><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/">ATG</a> / <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/">Applied theorems</a> / <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/applied.json">JSON</a></nav>
+<main><h1>XXXVIII · Theorem 3 · The minimum length for a first hidden mass after cuts</h1><small>XXXVIII · Theorem 3</small><p>The least length of a hidden mode. Internal transport and discrete effective masses · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxviii-transport.pdf">Proof and assumptions</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxviii-transport.tex">Source</a></p>
+<!-- guide --><section style="max-width:72ch;margin:1.25rem 0 2rem"><h2>What this says</h2><p style="font-size:1.13rem;line-height:1.55">To retain d independent modes at the lowest dark frequency after any f path losses, price the design for h = d + f modes. With distinct path lengths the optimum switches from all odd half-wave counts to mixed parity at h = 3. The first six minimum costs are 4, 9, 15, 22, 33 and 46 half waves.</p><h2>Setting and notation</h2><p>A massless scalar wave travels in ordinary spacetime and along internal paths between two junctions, each with an open lead. Field values agree at each junction and outward derivatives sum to zero. A dark mode vanishes on both leads. A resonant path contains an integer number of half waves. The even and odd path amplitudes must sum to zero separately.</p><p>Lengths are measured in units π/k at the desired first positive dark wavenumber k. Write Pⱼ for the sum of the first j odd primes, with P₀ = 0. The cost is 1 + Pₕ for h below three and 7 + Pₕ₋₁ otherwise. At total finite length L this sets the minimum first dark mass πℏCₕ/(cL). Repetition of lengths would reduce the price to h + 1.</p></section><!-- /guide --><h2>Statement in the manuscript’s TeX notation</h2><pre>[Least distinct length]
+The minimum price of a first dark frequency $k_*$ retaining at least $d$ dimensions after any at most $f$ deletions is
+\[
+ C_h=\begin{cases}1+P_h &amp; h=1,2,\\
+                   7+P_{h-1} &amp; h\ge3.
+       \end{cases}
+\]
+Consequently at fixed total finite length $L$ the smallest possible first dark mass under these requirements is $\pi\hbar C_h/(cL)$.</pre>
+<p>Definitions and standing assumptions are in the linked manuscript.</p><h2>Proof coverage</h2><p>Lean checks the comparison of two candidate costs and deletion arithmetic. The prime lower bound and attaining constructions are written proofs.</p><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/Transport.lean">ATG.Transport</a><h2>Replication</h2><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/experiments/06-transport/transport.py">Exact search</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/experiments/06-transport/results.json">Minima</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Internal-transport-and-effective-mass">Research guide</a> · <a href="https://github.com/nemonesciat/TensorScript/blob/main/examples/realization.thm">TensorScript</a><section style="background:#eef3ef;padding:1rem;border-left:4px solid #16564c">
+<h2 style="margin-top:0">Build the first trapped mode</h2>
+<p>Two junctions connect distinct paths. Each bar counts half waves at the target frequency. Within each parity, the amplitudes must add to zero. A lone path of either parity contributes no hidden mode.</p>
+<label for="d">Modes required after cuts</label> <output id="dval"></output>
+<input type="range" id="d" min="1" max="6" value="2">
+<label for="f">Cuts allowed</label> <output id="fval"></output>
+<input type="range" id="f" min="0" max="3" value="1">
+<div id="design" aria-live="polite"></div>
+<p>Uncheck any path to remove it. The count measures how many independent modes can be prepared on surviving paths, without promising that a stored message will survive a cut.</p>
+<div id="paths"></div><p id="left" aria-live="polite"></p>
+<small>When all lengths are rescaled together, the mass changes inversely with total length. This model assumes the junctions exist.</small>
+</section>
+<script>
+(()=>{
+const el=id=>document.getElementById(id), primes=[3,5,7,11,13,17,19,23,29]
+function draw(){
+ const d=+el('d').value,f=+el('f').value,h=d+f
+ el('dval').textContent=d;el('fval').textContent=f
+ const odd=[1,...primes.slice(0,h)],mixed=h===1?[1,2,3]:[1,2,4,...primes.slice(0,h-1)]
+ const sum=a=>a.reduce((x,y)=>x+y,0),ns=(sum(odd)<sum(mixed)?odd:mixed).sort((x,y)=>x-y)
+ el('design').textContent='All odd costs '+sum(odd)+'. Mixed parity costs '+sum(mixed)+'. Minimum total length is '+sum(ns)+' half waves.'
+ const box=el('paths');box.replaceChildren()
+ const checks=[]
+ function count(){
+ const a=ns.filter((_,i)=>checks[i].checked),v=a.filter(n=>n%2).length
+ const m=Math.max(0,v-1)+Math.max(0,a.length-v-1)
+ el('left').textContent=(ns.length-a.length)+' removed · '+m+' modes at target · '+(m>=d?'requirement met':'below target')
+ }
+ ns.forEach(n=>{
+ const row=document.createElement('label'),b=document.createElement('input'),bar=document.createElement('span')
+ row.style.cssText='display:grid;grid-template-columns:1.5rem 5rem 1fr;align-items:center;margin:.6rem 0'
+ b.type='checkbox';b.checked=true;b.onchange=count;checks.push(b)
+ bar.style.cssText='height:14px;background:'+(n%2?'#08594f':'#a5491e')+';width:'+100*n/ns.at(-1)+'%'
+ row.append(b,n+(n%2?' odd':' even'),bar);box.append(row)
+ })
+ count()
+}
+el('d').oninput=el('f').oninput=draw;draw()
+})()
+</script>
+</main><hr>Independent review drafts · Mathematics and selected formalizations by OpenAI Codex · Research direction and curation by Ben Krueger</body></html>

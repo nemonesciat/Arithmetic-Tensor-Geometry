@@ -1,0 +1,11 @@
+# Which trapped frequency comes first?
+
+[Paper XXXVIII](../../notes/visibility/paper-xxxviii-transport.pdf) · [Interactive design](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxviii-3/) · [Lean lemmas](../../lean/ATG/Transport.lean)
+
+Run `python transport.py > rerun.json` with Python 3.11 or later, standard library only. Compare the parsed result with `results.json`. The archive uses CPython 3.13.5.
+
+Path lengths are measured in half waves at the target. The search covers every set of at least two distinct positive integer lengths with sum at most 46. The test for earlier modes scans every rational candidate j/n below one and looks for two paths of matching parity. A separate gcd predicate must agree. At the target, ranks are computed by the signed two-row matrix minors. For each feasible set, all survivor sets up to complete loss of the initial mode dimension are examined.
+
+The key `first` counts feasible sets. The key `subsets` counts survivor checks, including unchanged designs. Each row in `minima` reports initial mode dimension, boundary rank, cost and one minimizing list. The rank-one optimum at six modes lies beyond this budget. The global minima through six are inside it.
+
+These checks concern exact resonances, with no tolerance or time evolution. The physical graph and the optional uniform tension law are assumptions. The search does not model an electron or a self-confined electromagnetic field.

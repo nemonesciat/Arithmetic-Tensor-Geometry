@@ -1,0 +1,147 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,citecolor=blue}
+\newtheorem{theorem}{Theorem}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+\emergencystretch=2em
+\begin{document}
+{\small PAPER XXXVIII / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+\section*{The least length of a hidden mode\\Internal transport and discrete effective masses}
+\textbf{OpenAI Codex} developed the argument, computations and selected formalizations. \href{https://orcid.org/0009-0006-4942-2716}{\textbf{Ben Krueger}} proposed the confinement and information question and curated the research. Independent review and priority checks pending.
+\begin{abstract}
+A massless scalar on the product of Minkowski space and a metric graph can have a discrete family of massive modes invisible at the graph terminals. We optimize the first such mode on parallel paths of distinct lengths. At fixed total length, requiring $d$ modes after any $f$ path deletions prices the design as if $d+f$ modes were required initially. The extremum involves sums of odd primes. With three or more required initial modes, paying for a second boundary constraint saves length. We distinguish this design problem from confinement in empty space and from dynamical stability of matter.
+\end{abstract}
+
+\section{Three different questions about mass}
+Williamson and van der Mark \cite{wm} motivate the problem of persistent internal transport. Their section 7 leaves the dynamical confinement mechanism open. We ask separately whether a system has timelike total momentum, whether its energy stays localized, and whether the allowed rest energies form a discrete set.
+
+For a classical null electromagnetic field in flat space let $u$ be energy density and $cu\,n$ the energy current, with $|n|=1$ where $u>0$. Write $E=\int u$, $P=c^{-1}\int un$ and average with weight $u/E$. The relativistic invariant gives
+\[
+ M^2 c^4/E^2=1-|\langle n\rangle|^2
+             =\langle |n-\langle n\rangle|^2\rangle .
+\]
+Thus angular spread suffices for positive system mass. The usual Hopfion has $c|P|/E=1/2$ \cite{hopf}. Even two unbound counterpropagating photons can have nonzero joint mass. This does not give a rest frame to a single free photon.
+
+There is a useful obstruction. In units $c=1$, assume a smooth symmetric conserved stress tensor, finite second energy moment and decay sufficient for two integrations by parts. Then
+\[
+ I(t)=\int |x|^2 T^{00}\,d^3x,\quad
+ I'=2\int x_i T^{i0}\,d^3x,\quad
+ I''=2\int\sum_i T^{ii}\,d^3x .
+\]
+For source-free Maxwell fields the trace vanishes, hence $I''=2E$. Subtracting the motion of the center of energy gives $I_{\rm center}''=2(E-|P|^2/E)$. For timelike total momentum the variance cannot remain bounded. Linking field lines does not evade this calculation. A boundary adds stress terms. Additional fields or curved geometry change the hypotheses.
+
+Models of persistent structure include Wheeler's geons \cite{geon} and current-supported string loops \cite{vorton}. Lattice QCD computes light hadron masses in an interacting theory \cite{qcd}. None establishes the photon model of an electron. Below, a graph is supplied as part of the world. It is precisely the extra geometric assumption doing the confining.
+
+\section{A massless law and a boundary tensor}
+Take two vertices joined by parallel finite paths of lengths $L_i>0$, with a semi-infinite lead at each vertex. Use a massless scalar on ordinary flat spacetime times this internal graph. On each edge with arclength $s$ impose
+\[
+ (c^{-2}\partial_t^2-\Delta_x-\partial_s^2)\Phi=0 .
+\]
+Vertex values agree and the outward derivatives sum to zero (Kirchhoff conditions). We call a nonzero internal eigenfunction \emph{dark} if it vanishes along both leads. This concerns terminal values and net flux. An interior probe can see the wave. A time-harmonic standing mode can have zero mean power flow. The model does not require a literal particle tracing a closed curve.
+
+\begin{theorem}[Boundary count and effective mass]
+For $k>0$ retain just the resonant paths with $n_i=kL_i/\pi$ a positive integer. Let $u,v$ count the even and odd $n_i$. The dark multiplicity is
+\[
+ D(k)=(u-1)_++(v-1)_+,\qquad z_+=\max(z,0).
+\]
+Each dark mode has external dispersion $E^2=c^2|p|^2+\hbar^2 c^2 k^2$, so its effective mass is $\hbar k/c$. The positive dark spectrum is locally finite even though the open graph has propagating lead modes.
+\end{theorem}
+\begin{proof}
+Continuity forces zero endpoint values. At positive $k$, the finite-edge solutions are $a_i\sin(ks)$ on resonant paths and zero elsewhere. The two derivative rows, after dropping a common $k$ and reversing one row sign, form the matrix
+\[
+ B_k=\begin{pmatrix}1&\cdots&1\\(-1)^{n_1}&\cdots&(-1)^{n_N}\end{pmatrix}.
+\]
+Its kernel requires zero sum separately within each occupied parity. This proves the count. Candidate frequencies are in a finite union of progressions $\pi\mathbb N_{>0}/L_i$. Insert a plane wave in the external variables and use $E=\hbar\omega$, $p=\hbar q$ for external wave vector $q$. Equivalently a separated field satisfies the massive Klein--Gordon equation. The energy per mode quantum requires quantization. Classical amplitudes are continuous.
+\end{proof}
+
+The vertex-invisible multiplicity specializes K\"uhn and Rohleder \cite[Theorem 3.1]{kr}. For graph extra dimensions see Nortier \cite{nortier}, and for scattering resonances \cite{gss}. These are established inputs. A mass gap for a chosen sector is not a mass gap for all solutions. Trapping holds on the internal graph, not along the ordinary spatial axes.
+
+\section{First frequency and loss of paths}
+Fix a desired $k_*>0$. We require $k_*$ to be the \emph{first} positive dark frequency before any deletion. Paths not resonant there may be discarded when minimizing length. Indeed removal cannot introduce a dark mode, since extension by zero would already be a dark mode in the larger graph. Such paths contribute nothing at $k_*$. For resonant paths write $n_i=k_*L_i/\pi$.
+
+\begin{theorem}[An arithmetic test and an erasure rule]
+Suppose $D(k_*)>0$. For each pair of resonant counts $a,b$, put $g=\gcd(a,b)$. There is no earlier dark frequency supported on these resonant paths exactly when each pair has $g=1$ or has $g=2$ with $a/2,b/2$ of opposite parity. After any at most $f$ deletions the minimum remaining multiplicity at $k_*$ is $(D(k_*)-f)_+$.
+\end{theorem}
+\begin{proof}
+A dark mode exists exactly when two paths have the same resonant parity. At a frequency ratio $x=k/k_*$ both counts are integral just when $x=j/g$ for a positive integer $j$, by B\'ezout. To match parity the smallest $j$ is one if $a/g,b/g$ are both odd, and two otherwise. Requiring $j/g\ge1$ gives the test. In particular no odd prime can divide two counts. Among even counts there can be at most one divisible by four and one equal to two modulo four.
+
+Each deletion loses at most one dimension. Within either occupied parity, delete paths down to one survivor to lose exactly one per deletion until all dimensions vanish. No lower mode can appear on deletion by the zero-extension argument.
+\end{proof}
+This assertion counts available modes \emph{after} a redesign of their basis on the surviving paths. It does not preserve an arbitrary previously encoded state, guarantee access from the leads or describe transients at the instant of a cut.
+
+\section{A prime price for the first dark mass}
+Let $d\ge1$ be the required surviving multiplicity, $f\ge0$ the deletion budget, $h=d+f$, and $P_j$ the sum of the first $j$ odd primes ($P_0=0$). Charge the dimensionless finite length $C=k_*\sum_i L_i/\pi$. The two leads are fixed and uncharged. All finite path lengths must be pairwise distinct.
+
+\begin{theorem}[Least distinct length]
+The minimum price of a first dark frequency $k_*$ retaining at least $d$ dimensions after any at most $f$ deletions is
+\[
+ C_h=\begin{cases}1+P_h & h=1,2,\\
+                   7+P_{h-1} & h\ge3.
+       \end{cases}
+\]
+Consequently at fixed total finite length $L$ the smallest possible first dark mass under these requirements is $\pi\hbar C_h/(cL)$.
+\end{theorem}
+\begin{proof}
+By the erasure rule exactly $h$ initial dimensions suffice. If a design has more, repeatedly remove one path from a repeated parity until there are $h$. The first frequency remains unchanged. Thus minimize over either $h+1$ paths of one parity or $h+2$ paths of both parities.
+
+Any $s$ odd counts cost at least $1+P_{s-1}$, since at most one is one and each remaining one contains a distinct odd prime. Take one and the smallest odd primes to attain this. All even counts are possible only for $h=1$, and cost at least $2+4=6$ against four for the odd pair.
+
+With mixed parities, one even count costs at least two, so the total is at least $3+P_h$. With two even counts the price is at least $2+4+1+P_{h-1}$. Both bounds are attained by taking the indicated smallest even counts and the optimal odd list. The one-even choice always loses to all odd. Subtracting the two-even price from the all-odd price gives the $h$th odd prime minus six. This changes sign at $h=3$. Scaling all lengths together proves the fixed-length statement.
+\end{proof}
+
+\[
+\begin{array}{c|l|r|r}
+ h&\text{optimal half-wave counts}&C_h&\mathrm{rank}\ B\\ \hline
+ 1&1,3&4&1\\
+ 2&1,3,5&9&1\\
+ 3&1,2,3,4,5&15&2\\
+ 4&1,2,3,4,5,7&22&2\\
+ 5&1,2,3,4,5,7,11&33&2\\
+ 6&1,2,3,4,5,7,11,13&46&2
+\end{array}
+\]
+For three dimensions, four odd paths cost sixteen. Paying for a second independent boundary row permits a fifth path yet lowers the cost to fifteen. Distinct lengths matter. If repetitions are allowed, $h+1$ identical unit counts are optimal. Without the first-frequency requirement, shared divisors become affordable. For example $2,4,6$ already have a dark pair at half the target frequency. The primes price a restricted design problem, not a universal particle spectrum.
+
+\section{What can move across the boundary?}
+\begin{theorem}[Hidden amplitudes and internal probes]
+At fixed $k_*$ with $N$ resonant paths and port matrix rank $r$, the dimension of the hidden space plus the dimension of the boundary residual image equals $N$. Suppose an internal reader may measure one real path amplitude at a time, with known temporal phase and mode frequency. Exactly $N-r$ probes are necessary in the worst case and sufficient to recover any real dark amplitude vector, even adaptively.
+\end{theorem}
+\begin{proof}
+Rank-nullity gives the split. Fix one unmeasured path in each occupied parity. Read all others, for example at an antinode at a phase of unit oscillation. The two zero-sum rules recover the omissions. On the transcript of all zero answers, fewer than $N-r$ linear evaluations leave a nonzero dark vector also giving that transcript. Adaptivity cannot resolve this pair.
+\end{proof}
+
+For an explicit finite memory put one of $q$ real values on each free path, and use the balancing amplitudes on the omitted paths. This gives $q^{N-r}$ possible internal patterns with the same zero boundary record. Balancing paths can require a larger dynamic range. This counts initial amplitude labels under perfect coherent motion. It is not a bound in bits per second. With no direct interior access, terminal values and summed derivatives cannot read a dark coefficient in this model. Writing one requires preparation, a temporary coupling or a change of boundary conditions. No computation rate follows from the dimension of a stationary mode space. A next experiment could price a controlled read by the leakage during a finite observation interval, holding energy, precision and observation time fixed.
+
+\section{What would select a length?}
+\begin{theorem}[A conditional scale minimum]
+Prescribe one optimal shape from the least-length theorem. Allow only uniform dilation with total length $L$, assume a support energy $\tau L$ for $\tau>0$, and hold $J\ge1$ quanta in the first dark frequency with excitation energy measured above vacuum. In this reduced model the rest energy
+\[
+ U_J(L)=\tau L+\frac{J\pi\hbar c C_h}{L}
+\]
+has a unique minimum at $L_*=\sqrt{J\pi\hbar c C_h/\tau}$ with
+$U_J(L_*)=2\sqrt{\tau J\pi\hbar c C_h}$.
+\end{theorem}
+\begin{proof}
+Write $A=J\pi\hbar c C_h$. Multiplying the excess above $2\sqrt{\tau A}$ by $L$ gives $(\sqrt{\tau} L-\sqrt A)^2$. It vanishes precisely at the stated length, and $U_J''=2A/L^3>0$.
+\end{proof}
+
+Dividing this minimum by $c^2$ counts the support as well as the excitation. This conditional family compares different equilibria, not spectral lines of one fixed geometry. The tension, fixed occupation and shape constraint are inputs. We have not derived any of them from vacuum electrodynamics. Independent detuning can destroy exact trapping. For example, changing the last count of $1,2,3,4,5$ to $5.01$ reduces $D(k_*)$ from three to two. With pairwise irrational length ratios there are no dark pairs at any frequency. Stability against dilation says nothing about shape modes, radiation or interactions.
+
+\section{Replication and review}
+Run \texttt{experiments/06-transport/transport.py} with Python 3.13. It exhausts 19,114 sets of at least two distinct positive integers with sum at most 46. It scans earlier fractions $j/n_i$ for equal-parity coincidences independently of the gcd rule. The 3,921 qualifying first-frequency sets give 64,896 survivor-set checks including zero deletions and full loss of the dark dimension. Recorded minima agree through $h=6$. This is a finite arithmetic check, not a wave evolution simulation.
+
+TensorScript \texttt{realization.thm} checks port and square identities, including the order of noncommuting products. Lean \texttt{ATG.Transport} checks integer port cancellation, conditional early-pair witnesses, sharp deletion arithmetic, the price comparison and a cleared square. The spectral arguments, prime minimization and physical interpretation have written arguments only. Existing work establishes vertex invisibility and graph mass reduction. The candidate contribution for review is the exact first-frequency distinct-length price with deletion tolerance. We found no priority guarantee. Next vary lengths independently and distinguish a finite lifetime from exact cancellation.
+
+\begin{thebibliography}{9}
+\bibitem{wm} J. G. Williamson and M. B. van der Mark. Is the electron a photon with toroidal topology? Annales de la Fondation Louis de Broglie 22 (1997), 133--160.
+\bibitem{hopf} C. Hoyos, N. Sircar and J. Sonnenschein. \href{https://arxiv.org/abs/1502.01382}{New knotted solutions of Maxwell's equations}.
+\bibitem{geon} J. A. Wheeler. \href{https://doi.org/10.1103/PhysRev.97.511}{Geons}. Physical Review 97 (1955), 511.
+\bibitem{vorton} R. A. Battye, S. J. Cotterill and J. A. Pearson. \href{https://arxiv.org/abs/2112.08066}{A detailed study of the stability of vortons}.
+\bibitem{qcd} S. D\"urr et al. \href{https://arxiv.org/abs/0906.3599}{Ab-initio determination of light hadron masses}.
+\bibitem{kr} C. K\"uhn and J. Rohleder. \href{https://arxiv.org/abs/1602.03394}{Visibility of quantum graph spectrum from the vertices}.
+\bibitem{nortier} F. Nortier. \href{https://arxiv.org/abs/2001.07102}{Large star/rose extra dimension with small leaves/petals}.
+\bibitem{gss} S. Gnutzmann, H. Schanz and U. Smilansky. \href{https://arxiv.org/abs/1212.4682}{Topological resonances in scattering on networks (graphs)}.
+\end{thebibliography}
+\end{document}

@@ -1,7 +1,7 @@
 {
   "title": "What can a system afford to remember?",
-  "status": "37 review drafts · 219 original catalogue entries · 36 applied statements",
-  "scope": "Of 255 entries, 83 original records point to Lean declarations and 27 applied statements point to related Lean modules. These links cover selected steps. The count includes lemmas, propositions and proposals. It cannot be read as a count of fully formalized theorems.",
+  "status": "38 review drafts · 219 original catalogue entries · 41 applied statements",
+  "scope": "Of 260 entries, 83 original records point to Lean declarations and 32 applied statements point to related Lean modules. These links cover selected steps. The count includes lemmas, propositions and proposals. It cannot be read as a count of fully formalized theorems.",
   "sections": [
     {
       "topic": "Generation",
@@ -1173,7 +1173,7 @@
     {
       "topic": "Applications",
       "question": "What does it cost to keep a useful record?",
-      "summary": "Rounding can change the preferred training order or turn a contraction into a finite machine. Communication adds deadlines. A record also has to survive the next transformation if the original input is no longer available. This last requirement connects the consistency problem of Paper XXIV to the predictive experiment in XXXVII.",
+      "summary": "Rounding can change the preferred training order or turn a contraction into a finite machine. Communication adds deadlines. A record also has to survive the next transformation if the original input is no longer available. This last requirement connects the consistency problem of Paper XXIV to the predictive experiment in XXXVII. In XXXVIII, count what can oscillate inside a network while both exits remain silent.",
       "papers": [
         {
           "id": "XXXIII",
@@ -1353,6 +1353,33 @@
               "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvii-4/"
             }
           ]
+        },
+        {
+          "id": "XXXVIII",
+          "title": "The least length of a hidden mode. Internal transport and discrete effective masses",
+          "pdf": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxviii-transport.pdf",
+          "results": [
+            {
+              "id": "XXXVIII-1",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxviii-1/"
+            },
+            {
+              "id": "XXXVIII-2",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxviii-2/"
+            },
+            {
+              "id": "XXXVIII-3",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxviii-3/"
+            },
+            {
+              "id": "XXXVIII-4",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxviii-4/"
+            },
+            {
+              "id": "XXXVIII-5",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxviii-5/"
+            }
+          ]
         }
       ],
       "featured": [
@@ -1380,6 +1407,11 @@
           "id": "XXXVII-4",
           "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvii-4/",
           "description": "If a record predicts one parity well but loses information about other parities reached by the allowed transformations, its internal updates must sometimes fail. With cyclic shifts, one perfectly readable bit and at most 1% update errors require at least 91.92% of the original bit count."
+        },
+        {
+          "id": "XXXVIII-3",
+          "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxviii-3/",
+          "description": "To retain d independent modes at the lowest dark frequency after any f path losses, price the design for h = d + f modes. With distinct path lengths the optimum switches from all odd half-wave counts to mixed parity at h = 3. The first six minimum costs are 4, 9, 15, 22, 33 and 46 half waves."
         }
       ]
     }

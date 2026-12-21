@@ -46,7 +46,14 @@ papers = [
    'Which parity questions fit a record that must update?',
    'How cyclic shifts erase the advantage of a partial coordinate record',
    'When readable information forces update errors'],
-  {i:'Predictive' for i in range(1,5)})]
+  {i:'Predictive' for i in range(1,5)}),
+ ('XXXVIII','transport','The least length of a hidden mode. Internal transport and discrete effective masses',
+  ['How a massless field gives a discrete effective mass',
+   'Which paths allow an earlier hidden mode?',
+   'The minimum length for a first hidden mass after cuts',
+   'How many probes read a trapped pattern?',
+   'Which assumption sets the size of a trapped mode?'],
+  {i:'Transport' for i in range(1,6)})]
 paths = set()
 def save(path, text):
     path.parent.mkdir(exist_ok=True,parents=True)
@@ -65,7 +72,7 @@ def page(path,title,body):
 <main><h1>{e(title)}</h1>{body}</main><hr>Independent review drafts · Mathematics and selected formalizations by OpenAI Codex · Research direction and curation by Ben Krueger</body></html>
 ''')
 
-index = '''<p>Search 36 statements across Papers XXXIII–XXXVII. These drafts extend the original 32-paper benchmark. Each entry includes the source statement and links to the argument in context.</p>
+index = '''<p>Search 41 statements across Papers XXXIII–XXXVIII. These drafts extend the original 32-paper benchmark. Each entry includes the source statement and links to the argument in context.</p>
 <label for="query">Filter by paper, title or statement</label><input id="query" type="search" placeholder="Try rank, rounding or XXXIV"><p id="count" aria-live="polite"></p>'''
 for num,slug,title,names,lean in papers:
     stem = 'notes/visibility/paper-'+num.lower()+'-'+slug
@@ -110,6 +117,12 @@ for num,slug,title,names,lean in papers:
                          2:'Lean checks the translation collision equivalence. The subspace optimization is a written proof.',
                          3:'Lean checks the conditional hidden flip argument. The transitivity and counting steps are written proofs.',
                          4:'Lean checks the paired mask count and aggregation given local bounds. Orbit averaging and entropy are written proofs.'}[i]
+            if num=='XXXVIII':
+                scope = {1:'Lean checks integer port cancellation. The spectral and dispersion arguments are written proofs.',
+                         2:'Lean checks sharp deletion arithmetic and selected parity implications. The full gcd argument is written.',
+                         3:'Lean checks the comparison of two candidate costs and deletion arithmetic. The prime lower bound and attaining constructions are written proofs.',
+                         4:'Lean checks the balancing identity over integers. The real dimension and adaptive lower bounds are written proofs.',
+                         5:'Lean checks the cleared square identity on integers. Positive real optimization and physical assumptions remain in the manuscript.'}[i]
         records.append(dict(id=f'{num}-{i}',url=base+path,paper=num,title=title,heading=name,
           statement_tex=statement.strip(),source=repo+stem+'.tex',pdf=repo+stem+'.pdf',
           source_sha256_lf=hashlib.sha256(source.encode()).hexdigest(),related_lean=link,scope=scope))
@@ -135,6 +148,10 @@ for num,slug,title,names,lean in papers:
                 trials=json.loads((root/'experiments/05-prediction/results.json').read_text('utf8'))['trials']
                 series={w:row['by_seed'] for w,row in trials.items()}
                 body += (root/'tools/discovery/prediction.html').read_text('utf8').replace('__SWEEP__',json.dumps(series))
+        if num=='XXXVIII':
+            body += f'<h2>Replication</h2><a href="{repo}experiments/06-transport/transport.py">Exact search</a> · <a href="{repo}experiments/06-transport/results.json">Minima</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Internal-transport-and-effective-mass">Research guide</a> · <a href="https://github.com/nemonesciat/TensorScript/blob/main/examples/realization.thm">TensorScript</a>'
+            if i==3:
+                body += (root/'tools/discovery/transport.html').read_text('utf8')
         page(path,key+' · '+name,body)
     index += '</ol></section>'
 page('applied/','Arithmetic, learning and finite dynamics',index+'''<script>
@@ -151,9 +168,9 @@ for d in ('','papers','results','data','optimization','explore'):
         paths.add(base+'optimization/')
         if 'rel="canonical"' not in s:
             s=s.replace('<title>',f'<link rel="canonical" href="{base}optimization/"><script type="application/ld+json">{{"@context":"https://schema.org","@type":"WebPage","name":"Learning order"}}</script><title>',1)
-    s=re.sub(r'Applied papers XXXIII–XXXVI{0,2} · \d+ theorem statements', f'Applied papers XXXIII–XXXVII · {len(records)} theorem statements',s)
+    s=re.sub(r'Applied papers XXXIII–XXXVI{0,3} · \d+ theorem statements', f'Applied papers XXXIII–XXXVIII · {len(records)} theorem statements',s)
     if home not in s:
-        s=re.sub(r'<main[^>]*>',lambda m:m[0]+f'<p><a href="{home}">Applied papers XXXIII–XXXVII · {len(records)} theorem statements and proof links</a></p>',s,count=1)
+        s=re.sub(r'<main[^>]*>',lambda m:m[0]+f'<p><a href="{home}">Applied papers XXXIII–XXXVIII · {len(records)} theorem statements and proof links</a></p>',s,count=1)
     assert home in s
     save(p,s)
 p=out/'sitemap.xml'
@@ -161,10 +178,10 @@ s=p.read_text('utf8')
 save(p,s.replace('</urlset>',''.join(f'<url><loc>{u}</loc></url>\n' for u in sorted(paths) if u not in s)+'</urlset>'))
 p=out/'llms.txt'
 s=p.read_text('utf8')
-s=re.sub(r'Papers XXXIII–XXXVI{0,2}\]', 'Papers XXXIII–XXXVII]', s)
+s=re.sub(r'Papers XXXIII–XXXVI{0,3}\]', 'Papers XXXIII–XXXVIII]', s)
 save(p,s)
 if home not in s:
-    save(p,s+f'\n## Applied supplement\n\n- [Papers XXXIII–XXXVII]({home})\n- [Theorem statements and proof scope]({data})\n')
+    save(p,s+f'\n## Applied supplement\n\n- [Papers XXXIII–XXXVIII]({home})\n- [Theorem statements and proof scope]({data})\n')
 
 runpy.run_path(str(Path(__file__).with_name('contextualize.py')))
 runpy.run_path(str(Path(__file__).with_name('synthesis.py')))

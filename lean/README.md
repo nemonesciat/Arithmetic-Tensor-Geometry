@@ -1,5 +1,7 @@
 # Lean proofs for Arithmetic Tensor Geometry
 
+[ATG.Transport](ATG/Transport.lean) · Run `lake build ATG.Transport` for the port, parity, deletion and scale lemmas. The spectral calculation and prime minimization are on paper.
+
 [ATG.Predictive](ATG/Predictive.lean) · Run `lake build ATG.Predictive` for response separation, translation collisions, a conditional hidden flip and the paired mask count. Group averaging, entropy and network experiments are outside these proofs.
 
 [ATG.Exchange](ATG/Exchange.lean) · Run `lake build ATG.Exchange` for conditional cut counting, five-axis norm and margin checks, the rounding counterexample and digit lemmas. The general deadline criterion, density and boundary semantics in XXXVI are written proofs.

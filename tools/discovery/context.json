@@ -36,7 +36,8 @@
     "XXXIV": "Compare exact quadratic updates with updates stored on a grid. The frame fixes the grid axes. A residual records the difference between the unrounded and stored values.",
     "XXXV": "A state is updated in a chosen coordinate frame and then rounded to the nearest integer in each coordinate, with ties upward. Exact intermediate operations are assumed unless an error budget is stated. A recurrent state belongs to a cycle.",
     "XXXVI": "Use a fixed integer grid and round after every affine update. Frame entries must have terminating expansions in base b. Frame height is the least common denominator of the entries. The number of axes in a local block is independent of the dimension of the grid of sites.",
-    "XXXVII": "A predictive record stores enough of the history to answer specified future questions. An exact internal update must compute the next record from the present record and the action alone."
+    "XXXVII": "A predictive record stores enough of the history to answer specified future questions. An exact internal update must compute the next record from the present record and the action alone.",
+    "XXXVIII": "A massless scalar wave travels in ordinary spacetime and along internal paths between two junctions, each with an open lead. Field values agree at each junction and outward derivatives sum to zero. A dark mode vanishes on both leads. A resonant path contains an integer number of half waves. The even and odd path amplitudes must sum to zero separately."
   },
   "description": {
     "i-theorem-1": "Iterate a three-variable integer quadratic and divide the least prime exponent in its coefficients at step n by 2ⁿ. The constructed limits are Liouville numbers. Intersecting integer countdown orbits give rational affine relations, while pairwise disjoint orbits give algebraic independence.",
@@ -293,7 +294,12 @@
     "XXXVII-1": "Two smallest exact predictors of the same continuation-closed tests agree up to renaming states. Their latent angles can differ. Even imperfect profiles recover the right classes if every prediction error is less than one quarter of the smallest positive response gap.",
     "XXXVII-2": "A k-bit record that updates exactly under every mask and group action can answer a whole invariant space of parity questions. The best accuracy is halfway between one and the greatest probability mass of such a space of dimension at most k.",
     "XXXVII-3": "If every bit flip and cyclic shift must update a compressed record exactly, fewer than n bits give only chance accuracy on individual coordinates. One bit can still track the total parity perfectly.",
-    "XXXVII-4": "If a record predicts one parity well but loses information about other parities reached by the allowed transformations, its internal updates must sometimes fail. With cyclic shifts, one perfectly readable bit and at most 1% update errors require at least 91.92% of the original bit count."
+    "XXXVII-4": "If a record predicts one parity well but loses information about other parities reached by the allowed transformations, its internal updates must sometimes fail. With cyclic shifts, one perfectly readable bit and at most 1% update errors require at least 91.92% of the original bit count.",
+    "XXXVIII-1": "The internal standing waves of a massless scalar can look massive to an external observer. Each occupied parity of resonant paths costs one amplitude constraint. The remaining independent amplitudes are invisible at the junctions.",
+    "XXXVIII-2": "Two paths hide an earlier frequency whenever their half-wave counts share a divisor above two, or both counts halve to integers of the same parity. Removing f paths can cost at most f hidden dimensions, and this loss is attainable up to exhaustion.",
+    "XXXVIII-3": "To retain d independent modes at the lowest dark frequency after any f path losses, price the design for h = d + f modes. With distinct path lengths the optimum switches from all odd half-wave counts to mixed parity at h = 3. The first six minimum costs are 4, 9, 15, 22, 33 and 46 half waves.",
+    "XXXVIII-4": "A hidden pattern with D independent real amplitudes needs exactly D interior amplitude readings to reconstruct, even with adaptive choices. All such patterns agree at the two terminals.",
+    "XXXVIII-5": "Assume a support that costs energy proportional to its length and a fixed number of trapped quanta whose energy varies inversely with length. These two terms select a unique size when only uniform dilation is allowed."
   },
   "specific": {
     "xvii-theorem-5": [
@@ -360,6 +366,26 @@
       "A state x is a uniform string of n bits. A query mask v asks for the sum modulo two of the selected bits. An action applies an invertible binary linear map g from a fixed group G and flips the bits indicated by a mask a. A record must update from its current label and the action alone.",
       "Sample x, g and a independently and uniformly. ε is the probability of producing the wrong next label. O contains the query masks obtained by applying all transposed group elements to one nonzero mask. D is the mean optimal error over these questions. β is twice the best accuracy minus one. The inequality ε ≥ βD allows arbitrary deterministic encoders and update tables.",
       "For a group permuting coordinates transitively and O the coordinate questions, h₂ is the binary entropy function and k bounds the number of stored bits. The experiment below compares rounding within each trained model. It does not assume exact updates."
+    ],
+    "XXXVIII-1": [
+      "A massless scalar wave travels in ordinary spacetime and along internal paths between two junctions, each with an open lead. Field values agree at each junction and outward derivatives sum to zero. A dark mode vanishes on both leads. A resonant path contains an integer number of half waves. The even and odd path amplitudes must sum to zero separately.",
+      "At internal wavenumber k, count the even and odd integers among kLᵢ/π for path lengths Lᵢ. Each group of s positive-size paths contributes max(s−1,0) modes. Each mode has effective mass ℏk/c. The graph is supplied and propagation along ordinary space is free."
+    ],
+    "XXXVIII-2": [
+      "A massless scalar wave travels in ordinary spacetime and along internal paths between two junctions, each with an open lead. Field values agree at each junction and outward derivatives sum to zero. A dark mode vanishes on both leads. A resonant path contains an integer number of half waves. The even and odd path amplitudes must sum to zero separately.",
+      "Test all pairs of counts at the target. An earlier pair occurs at the reciprocal of their greatest common divisor if the reduced counts are both odd, or at twice that reciprocal otherwise, provided that fraction is below one. The pair test assumes only target-resonant paths are retained."
+    ],
+    "XXXVIII-3": [
+      "A massless scalar wave travels in ordinary spacetime and along internal paths between two junctions, each with an open lead. Field values agree at each junction and outward derivatives sum to zero. A dark mode vanishes on both leads. A resonant path contains an integer number of half waves. The even and odd path amplitudes must sum to zero separately.",
+      "Lengths are measured in units π/k at the desired first positive dark wavenumber k. Write Pⱼ for the sum of the first j odd primes, with P₀ = 0. The cost is 1 + Pₕ for h below three and 7 + Pₕ₋₁ otherwise. At total finite length L this sets the minimum first dark mass πℏCₕ/(cL). Repetition of lengths would reduce the price to h + 1."
+    ],
+    "XXXVIII-4": [
+      "A massless scalar wave travels in ordinary spacetime and along internal paths between two junctions, each with an open lead. Field values agree at each junction and outward derivatives sum to zero. A dark mode vanishes on both leads. A resonant path contains an integer number of half waves. The even and odd path amplitudes must sum to zero separately.",
+      "The derivative matrix has N resonant columns and rank r equal to the number of occupied parities. D = N − r. At known phase and frequency, read all but one path per parity at antinodes. Each omitted value is minus the sum of its peers. This is an ideal noiseless readout."
+    ],
+    "XXXVIII-5": [
+      "A massless scalar wave travels in ordinary spacetime and along internal paths between two junctions, each with an open lead. Field values agree at each junction and outward derivatives sum to zero. A dark mode vanishes on both leads. A resonant path contains an integer number of half waves. The even and odd path amplitudes must sum to zero separately.",
+      "L is total finite length, τ is positive support tension, J is the fixed occupation number and Cₕ is the length in half waves of a chosen optimal graph. This toy equilibrium assumes support and a fixed shape. It gives no stability guarantee under independent path changes."
     ]
   }
 }

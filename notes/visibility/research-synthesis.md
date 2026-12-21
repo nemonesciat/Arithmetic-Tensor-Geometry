@@ -1,10 +1,10 @@
 # What can a system afford to remember?
 
-37 review drafts · 219 original catalogue entries · 36 applied statements
+38 review drafts · 219 original catalogue entries · 41 applied statements
 
 [All papers and result links](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/research/) · [Machine-readable guide](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/research.json)
 
-Of 255 entries, 83 original records point to Lean declarations and 27 applied statements point to related Lean modules. These links cover selected steps. The count includes lemmas, propositions and proposals. It cannot be read as a count of fully formalized theorems.
+Of 260 entries, 83 original records point to Lean declarations and 32 applied statements point to related Lean modules. These links cover selected steps. The count includes lemmas, propositions and proposals. It cannot be read as a count of fully formalized theorems.
 
 ## One bit, two jobs
 
@@ -14,7 +14,7 @@ When every flip and cyclic shift must update the stored label exactly, even two 
 
 All 4,140 partitions of the eight states were checked. In a separate pilot, 40 linear predictors retained every answer under compensated rotation before rounding. Keeping only signs changed the best recoverable score across rotations for 19 of 20 width-three networks and 5 of 20 width-six networks. Width and storage changed together. This tests a finite example, not convergence of large models.
 
-[Rotation experiment](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvii-4/) · [Five-tick exchange](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvi-5/) · [Exact checks and training data](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/tree/main/experiments/05-prediction/) · [Lean scope](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/Predictive.lean) · [Research wiki](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Minimum-predictive-geometry) · [Causal states](https://arxiv.org/abs/cond-mat/9907176) · [Predictive representations](https://proceedings.neurips.cc/paper_files/paper/2001/hash/1e4d36177d71bbb3558e43af9577d70e-Abstract.html)
+[First hidden mass](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxviii-3/) · [Rotation experiment](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvii-4/) · [Five-tick exchange](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvi-5/) · [Exact checks and training data](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/tree/main/experiments/05-prediction/) · [Lean scope](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/Predictive.lean) · [Research wiki](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Minimum-predictive-geometry) · [Causal states](https://arxiv.org/abs/cond-mat/9907176) · [Predictive representations](https://proceedings.neurips.cc/paper_files/paper/2001/hash/1e4d36177d71bbb3558e43af9577d70e-Abstract.html)
 
 ## Generation · Which complexity comes from the rule?
 
@@ -46,7 +46,7 @@ The value of adaptivity depends on the question. At cap three a binary biquadrat
 
 ## Applications · What does it cost to keep a useful record?
 
-Rounding can change the preferred training order or turn a contraction into a finite machine. Communication adds deadlines. A record also has to survive the next transformation if the original input is no longer available. This last requirement connects the consistency problem of Paper XXIV to the predictive experiment in XXXVII.
+Rounding can change the preferred training order or turn a contraction into a finite machine. Communication adds deadlines. A record also has to survive the next transformation if the original input is no longer available. This last requirement connects the consistency problem of Paper XXIV to the predictive experiment in XXXVII. In XXXVIII, count what can oscillate inside a network while both exits remain silent.
 
 [XXXIV · Theorem 1](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxiv-1/) — Two planar quadratic losses can favor the same order in exact arithmetic yet reverse their preferred rounded order when the coordinate axes rotate. Small changes in the driving terms preserve this reversal.
 
@@ -58,9 +58,11 @@ Rounding can change the preferred training order or turn a contraction into a fi
 
 [XXXVII · Theorem 4](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvii-4/) — If a record predicts one parity well but loses information about other parities reached by the allowed transformations, its internal updates must sometimes fail. With cyclic shifts, one perfectly readable bit and at most 1% update errors require at least 91.92% of the original bit count.
 
+[XXXVIII · Theorem 3](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxviii-3/) — To retain d independent modes at the lowest dark frequency after any f path losses, price the design for h = d + f modes. With distinct path lengths the optimum switches from all odd half-wave counts to mixed parity at h = 3. The first six minimum costs are 4, 9, 15, 22, 33 and 46 half waves.
+
 ## What needs review
 
-I would ask reviewers to examine the paired-mask bound in XXXVII and the one-extra-tick criterion in XXXVI first. Both have short finite examples and proofs with clear assumptions. Paper I remains the priority for a deeper arithmetic review. The minimum response quotient itself has classical precedents in causal states and predictive state representations. Priority for the newer bounds remains open.
+I would ask reviewers to examine the paired-mask bound in XXXVII and the one-extra-tick criterion in XXXVI first. Both have short finite examples and proofs with clear assumptions. Paper I remains the priority for a deeper arithmetic review. The minimum response quotient itself has classical precedents in causal states and predictive state representations. For XXXVIII, review the prime cost under distinct lengths and compare with established quantum graph multiplicity formulas. Priority for the newer bounds remains open.
 
 ## Five questions for the next experiments
 

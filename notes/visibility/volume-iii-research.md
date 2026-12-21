@@ -1,6 +1,12 @@
 # Volume III research in book order
 
-[Research synthesis](research-synthesis.md) · [All 37 drafts and 255 result entries](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/research/)
+[Research synthesis](research-synthesis.md) · [All 38 drafts and 260 result entries](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/research/)
+
+## Transport as a test of all three books
+
+[Paper XXXVIII](paper-xxxviii-transport.pdf) · [Build a hidden mode](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxviii-3/) · [Exact search](../../experiments/06-transport/)
+
+Begin with the amplitude pattern (a, b, c, −b, −a−c) on five parallel paths of lengths 1 through 5 half waves. Both terminal residuals vanish. Ask what generates a gap, which perturbations destroy it and how many internal measurements recover the state. Compare XX, XXXVI and XXXVII. Rank counts constraints here, not throughput. The extra geometry is supplied. Test detuning and finite-time leakage before interpreting support as dynamical confinement.
 
 ## Where the three books meet
 
@@ -36,7 +42,7 @@ Theorems 16–19 distinguish four resources. A NAND list compiles directly using
 
 The next test is spatial locality. Charge geometric wire distance, routing depth, precision and storage together. Can a nearest-neighbor compiler preserve the same matched budgets without long addresses? Distinguish threshold robustness from correction of actual stored-bit faults. Compare Valiant, Baier and coauthors, Goles and coauthors, Maass and Orponen, and Gács before making priority claims.
 
-[Applied theorem supplement · XXXIII–XXXVII](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/)
+[Applied theorem supplement · XXXIII–XXXVIII](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/)
 
 ## Earlier baseline · The representation as a computational resource
 

@@ -1,13 +1,15 @@
 # What Survives Transformation?
 
-[All 37 drafts and 255 result entries](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/research/) · [Research synthesis](notes/visibility/research-synthesis.md) · [Machine-readable map](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/research.json)
+[All 38 drafts and 260 result entries](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/research/) · [Research synthesis](notes/visibility/research-synthesis.md) · [Machine-readable map](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/research.json)
+
+[XXXVIII · The least length of a hidden mode](notes/visibility/paper-xxxviii-transport.pdf) · [Build a hidden mode](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxviii-3/) · [Exact search](experiments/06-transport/)
 
 <details>
-<summary>Applied papers and interactive experiments · XXXIII–XXXVII</summary>
+<summary>Applied papers and interactive experiments · XXXIII–XXXVIII</summary>
 
 [XXXVII · What must two predictors agree on?](notes/visibility/paper-xxxvii-prediction.pdf) · [Explore the rotation experiment](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvii-4/) · [Code and data](experiments/05-prediction/)
 
-[Applied theorem supplement · XXXIII–XXXVII](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/) · [Frame programs](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/How-many-bits-are-in-a-frame)
+[Applied theorem supplement · XXXIII–XXXVIII](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/) · [Frame programs](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/How-many-bits-are-in-a-frame)
 
 [XXXVI · Radix, orthogonal frames and the loss of arithmetic memory](notes/visibility/paper-xxxvi-radix.pdf) · [Interactive radix calculation](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvi-1/) · [Try the five-tick exchange](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvi-5/)
 
@@ -45,7 +47,7 @@ Each paper has a PDF, an editorial abstract, a TeX source archive and a BibTeX e
 
 | Resource | What you'll find |
 |---|---|
-| [Paper library](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Paper-library) | Browse the original 32 drafts and five applied drafts by topic, with a guide and PDF for each paper. |
+| [Paper library](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Paper-library) | Browse the original 32 drafts and six applied drafts by topic, with a guide and PDF for each paper. |
 | [Theorem catalogue](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Theorem-catalogue) | Find a result by question and jump to its exact statement in the manuscript. |
 | [Lean proof index](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Lean-proof-index) | Find the Lean modules associated with each paper and inspect individual declarations. |
 

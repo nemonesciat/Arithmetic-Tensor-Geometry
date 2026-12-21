@@ -619,5 +619,95 @@
       "Sample x, g and a independently and uniformly. ε is the probability of producing the wrong next label. O contains the query masks obtained by applying all transposed group elements to one nonzero mask. D is the mean optimal error over these questions. β is twice the best accuracy minus one. The inequality ε ≥ βD allows arbitrary deterministic encoders and update tables.",
       "For a group permuting coordinates transitively and O the coordinate questions, h₂ is the binary entropy function and k bounds the number of stored bits. The experiment below compares rounding within each trained model. It does not assume exact updates."
     ]
+  },
+  {
+    "id": "XXXVIII-1",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxviii-1/",
+    "paper": "XXXVIII",
+    "title": "The least length of a hidden mode. Internal transport and discrete effective masses",
+    "heading": "How a massless field gives a discrete effective mass",
+    "statement_tex": "[Boundary count and effective mass]\nFor $k>0$ retain just the resonant paths with $n_i=kL_i/\\pi$ a positive integer. Let $u,v$ count the even and odd $n_i$. The dark multiplicity is\n\\[\n D(k)=(u-1)_++(v-1)_+,\\qquad z_+=\\max(z,0).\n\\]\nEach dark mode has external dispersion $E^2=c^2|p|^2+\\hbar^2 c^2 k^2$, so its effective mass is $\\hbar k/c$. The positive dark spectrum is locally finite even though the open graph has propagating lead modes.",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxviii-transport.tex",
+    "pdf": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxviii-transport.pdf",
+    "source_sha256_lf": "03ee4a78527087512d393e3155cc9486bdf92bbbe5559ecf70cc8c528df772b7",
+    "related_lean": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/Transport.lean",
+    "scope": "Lean checks integer port cancellation. The spectral and dispersion arguments are written proofs.",
+    "description": "The internal standing waves of a massless scalar can look massive to an external observer. Each occupied parity of resonant paths costs one amplitude constraint. The remaining independent amplitudes are invisible at the junctions.",
+    "context": [
+      "A massless scalar wave travels in ordinary spacetime and along internal paths between two junctions, each with an open lead. Field values agree at each junction and outward derivatives sum to zero. A dark mode vanishes on both leads. A resonant path contains an integer number of half waves. The even and odd path amplitudes must sum to zero separately.",
+      "At internal wavenumber k, count the even and odd integers among kLᵢ/π for path lengths Lᵢ. Each group of s positive-size paths contributes max(s−1,0) modes. Each mode has effective mass ℏk/c. The graph is supplied and propagation along ordinary space is free."
+    ]
+  },
+  {
+    "id": "XXXVIII-2",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxviii-2/",
+    "paper": "XXXVIII",
+    "title": "The least length of a hidden mode. Internal transport and discrete effective masses",
+    "heading": "Which paths allow an earlier hidden mode?",
+    "statement_tex": "[An arithmetic test and an erasure rule]\nSuppose $D(k_*)>0$. For each pair of resonant counts $a,b$, put $g=\\gcd(a,b)$. There is no earlier dark frequency supported on these resonant paths exactly when each pair has $g=1$ or has $g=2$ with $a/2,b/2$ of opposite parity. After any at most $f$ deletions the minimum remaining multiplicity at $k_*$ is $(D(k_*)-f)_+$.",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxviii-transport.tex",
+    "pdf": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxviii-transport.pdf",
+    "source_sha256_lf": "03ee4a78527087512d393e3155cc9486bdf92bbbe5559ecf70cc8c528df772b7",
+    "related_lean": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/Transport.lean",
+    "scope": "Lean checks sharp deletion arithmetic and selected parity implications. The full gcd argument is written.",
+    "description": "Two paths hide an earlier frequency whenever their half-wave counts share a divisor above two, or both counts halve to integers of the same parity. Removing f paths can cost at most f hidden dimensions, and this loss is attainable up to exhaustion.",
+    "context": [
+      "A massless scalar wave travels in ordinary spacetime and along internal paths between two junctions, each with an open lead. Field values agree at each junction and outward derivatives sum to zero. A dark mode vanishes on both leads. A resonant path contains an integer number of half waves. The even and odd path amplitudes must sum to zero separately.",
+      "Test all pairs of counts at the target. An earlier pair occurs at the reciprocal of their greatest common divisor if the reduced counts are both odd, or at twice that reciprocal otherwise, provided that fraction is below one. The pair test assumes only target-resonant paths are retained."
+    ]
+  },
+  {
+    "id": "XXXVIII-3",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxviii-3/",
+    "paper": "XXXVIII",
+    "title": "The least length of a hidden mode. Internal transport and discrete effective masses",
+    "heading": "The minimum length for a first hidden mass after cuts",
+    "statement_tex": "[Least distinct length]\nThe minimum price of a first dark frequency $k_*$ retaining at least $d$ dimensions after any at most $f$ deletions is\n\\[\n C_h=\\begin{cases}1+P_h & h=1,2,\\\\\n                   7+P_{h-1} & h\\ge3.\n       \\end{cases}\n\\]\nConsequently at fixed total finite length $L$ the smallest possible first dark mass under these requirements is $\\pi\\hbar C_h/(cL)$.",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxviii-transport.tex",
+    "pdf": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxviii-transport.pdf",
+    "source_sha256_lf": "03ee4a78527087512d393e3155cc9486bdf92bbbe5559ecf70cc8c528df772b7",
+    "related_lean": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/Transport.lean",
+    "scope": "Lean checks the comparison of two candidate costs and deletion arithmetic. The prime lower bound and attaining constructions are written proofs.",
+    "description": "To retain d independent modes at the lowest dark frequency after any f path losses, price the design for h = d + f modes. With distinct path lengths the optimum switches from all odd half-wave counts to mixed parity at h = 3. The first six minimum costs are 4, 9, 15, 22, 33 and 46 half waves.",
+    "context": [
+      "A massless scalar wave travels in ordinary spacetime and along internal paths between two junctions, each with an open lead. Field values agree at each junction and outward derivatives sum to zero. A dark mode vanishes on both leads. A resonant path contains an integer number of half waves. The even and odd path amplitudes must sum to zero separately.",
+      "Lengths are measured in units π/k at the desired first positive dark wavenumber k. Write Pⱼ for the sum of the first j odd primes, with P₀ = 0. The cost is 1 + Pₕ for h below three and 7 + Pₕ₋₁ otherwise. At total finite length L this sets the minimum first dark mass πℏCₕ/(cL). Repetition of lengths would reduce the price to h + 1."
+    ]
+  },
+  {
+    "id": "XXXVIII-4",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxviii-4/",
+    "paper": "XXXVIII",
+    "title": "The least length of a hidden mode. Internal transport and discrete effective masses",
+    "heading": "How many probes read a trapped pattern?",
+    "statement_tex": "[Hidden amplitudes and internal probes]\nAt fixed $k_*$ with $N$ resonant paths and port matrix rank $r$, the dimension of the hidden space plus the dimension of the boundary residual image equals $N$. Suppose an internal reader may measure one real path amplitude at a time, with known temporal phase and mode frequency. Exactly $N-r$ probes are necessary in the worst case and sufficient to recover any real dark amplitude vector, even adaptively.",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxviii-transport.tex",
+    "pdf": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxviii-transport.pdf",
+    "source_sha256_lf": "03ee4a78527087512d393e3155cc9486bdf92bbbe5559ecf70cc8c528df772b7",
+    "related_lean": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/Transport.lean",
+    "scope": "Lean checks the balancing identity over integers. The real dimension and adaptive lower bounds are written proofs.",
+    "description": "A hidden pattern with D independent real amplitudes needs exactly D interior amplitude readings to reconstruct, even with adaptive choices. All such patterns agree at the two terminals.",
+    "context": [
+      "A massless scalar wave travels in ordinary spacetime and along internal paths between two junctions, each with an open lead. Field values agree at each junction and outward derivatives sum to zero. A dark mode vanishes on both leads. A resonant path contains an integer number of half waves. The even and odd path amplitudes must sum to zero separately.",
+      "The derivative matrix has N resonant columns and rank r equal to the number of occupied parities. D = N − r. At known phase and frequency, read all but one path per parity at antinodes. Each omitted value is minus the sum of its peers. This is an ideal noiseless readout."
+    ]
+  },
+  {
+    "id": "XXXVIII-5",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxviii-5/",
+    "paper": "XXXVIII",
+    "title": "The least length of a hidden mode. Internal transport and discrete effective masses",
+    "heading": "Which assumption sets the size of a trapped mode?",
+    "statement_tex": "[A conditional scale minimum]\nPrescribe one optimal shape from the least-length theorem. Allow only uniform dilation with total length $L$, assume a support energy $\\tau L$ for $\\tau>0$, and hold $J\\ge1$ quanta in the first dark frequency with excitation energy measured above vacuum. In this reduced model the rest energy\n\\[\n U_J(L)=\\tau L+\\frac{J\\pi\\hbar c C_h}{L}\n\\]\nhas a unique minimum at $L_*=\\sqrt{J\\pi\\hbar c C_h/\\tau}$ with\n$U_J(L_*)=2\\sqrt{\\tau J\\pi\\hbar c C_h}$.",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxviii-transport.tex",
+    "pdf": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxviii-transport.pdf",
+    "source_sha256_lf": "03ee4a78527087512d393e3155cc9486bdf92bbbe5559ecf70cc8c528df772b7",
+    "related_lean": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/Transport.lean",
+    "scope": "Lean checks the cleared square identity on integers. Positive real optimization and physical assumptions remain in the manuscript.",
+    "description": "Assume a support that costs energy proportional to its length and a fixed number of trapped quanta whose energy varies inversely with length. These two terms select a unique size when only uniform dilation is allowed.",
+    "context": [
+      "A massless scalar wave travels in ordinary spacetime and along internal paths between two junctions, each with an open lead. Field values agree at each junction and outward derivatives sum to zero. A dark mode vanishes on both leads. A resonant path contains an integer number of half waves. The even and odd path amplitudes must sum to zero separately.",
+      "L is total finite length, τ is positive support tension, J is the fixed occupation number and Cₕ is the length in half waves of a chosen optimal graph. This toy equilibrium assumes support and a fixed shape. It gives no stability guarantee under independent path changes."
+    ]
   }
 ]

@@ -1,4 +1,4 @@
-"""Build a 37-paper reading route without modifying the original benchmark."""
+"""Build a 38-paper reading route without modifying the original benchmark."""
 from pathlib import Path
 from html import escape as esc
 import json,re
@@ -34,9 +34,9 @@ routes=[
  'The value of adaptivity depends on the question. At cap three a binary biquadratic divisibility profile needs 17 adaptive probes or 36 fixed ones. For exact recovery of an unrestricted real linear map from partial views, adapting the views gives no worst-case saving. A separate obstacle arises when different laws agree on every allowed experiment.',
  ['vi-theorem-4','xx-theorem-3','xxiii-theorem-1','xxxii-theorem-2']),
 ('Applications','What does it cost to keep a useful record?',
- 'XXXIII XXXIV XXXV XXXVI XXXVII',
- 'Rounding can change the preferred training order or turn a contraction into a finite machine. Communication adds deadlines. A record also has to survive the next transformation if the original input is no longer available. This last requirement connects the consistency problem of Paper XXIV to the predictive experiment in XXXVII.',
- ['XXXIV-1','XXXV-1','XXXVI-5','xxiv-theorem-1','XXXVII-4'])]
+ 'XXXIII XXXIV XXXV XXXVI XXXVII XXXVIII',
+ 'Rounding can change the preferred training order or turn a contraction into a finite machine. Communication adds deadlines. A record also has to survive the next transformation if the original input is no longer available. This last requirement connects the consistency problem of Paper XXIV to the predictive experiment in XXXVII. In XXXVIII, count what can oscillate inside a network while both exits remain silent.',
+ ['XXXIV-1','XXXV-1','XXXVI-5','xxiv-theorem-1','XXXVII-4','XXXVIII-3'])]
 questions=[
 ('Indispensable concepts','Can we identify what every minimum set of generators has in common? On the sign cube, compare the bases (a, b) and (a, ab). They recover the same answers but use different primitive features.'),
 ('Size and computation','Hold the bit budget fixed. Compare linear and multiplicative readers on the same questions and count operations as well as stored labels. Two signs generate three orthogonal parity features, yet linear readout of all three needs three coordinates.'),
@@ -46,12 +46,12 @@ questions=[
 example='Three fair independent bits arrive. You may keep one bit, then someone asks for a uniformly chosen coordinate. Store the majority and answer with it. You succeed in 18 of 24 cases. But 100 and 010 both have majority zero. Flipping the first bit sends them to 000 and 110, with opposite majorities. The old majority and the instruction cannot determine the new majority.'
 conclusion='When every flip and cyclic shift must update the stored label exactly, even two bits cannot beat chance on individual coordinates. One bit still tracks total parity perfectly. The question and the permitted changes jointly determine what a small memory can preserve.'
 pilot='All 4,140 partitions of the eight states were checked. In a separate pilot, 40 linear predictors retained every answer under compensated rotation before rounding. Keeping only signs changed the best recoverable score across rotations for 19 of 20 width-three networks and 5 of 20 width-six networks. Width and storage changed together. This tests a finite example, not convergence of large models.'
-priority='I would ask reviewers to examine the paired-mask bound in XXXVII and the one-extra-tick criterion in XXXVI first. Both have short finite examples and proofs with clear assumptions. Paper I remains the priority for a deeper arithmetic review. The minimum response quotient itself has classical precedents in causal states and predictive state representations. Priority for the newer bounds remains open.'
+priority='I would ask reviewers to examine the paired-mask bound in XXXVII and the one-extra-tick criterion in XXXVI first. Both have short finite examples and proofs with clear assumptions. Paper I remains the priority for a deeper arithmetic review. The minimum response quotient itself has classical precedents in causal states and predictive state representations. For XXXVIII, review the prime cost under distinct lengths and compare with established quantum graph multiplicity formulas. Priority for the newer bounds remains open.'
 total=len(results)
 intro=f'{len(papers)} review drafts · {len(original)} original catalogue entries · {len(supp)} applied statements'
 coverage=f'Of {total} entries, {sum(bool(r["lean"]) for r in original)} original records point to Lean declarations and {sum(bool(r["related_lean"]) for r in supp)} applied statements point to related Lean modules. These links cover selected steps. The count includes lemmas, propositions and proposals. It cannot be read as a count of fully formalized theorems.'
 title='What can a system afford to remember?'
-links=[('Rotation experiment',base+'applied/xxxvii-4/'),('Five-tick exchange',base+'applied/xxxvi-5/'),('Exact checks and training data',repo+'tree/main/experiments/05-prediction/'),('Lean scope',raw+'lean/ATG/Predictive.lean'),('Research wiki',repo+'wiki/Minimum-predictive-geometry'),('Causal states','https://arxiv.org/abs/cond-mat/9907176'),('Predictive representations','https://proceedings.neurips.cc/paper_files/paper/2001/hash/1e4d36177d71bbb3558e43af9577d70e-Abstract.html')]
+links=[('First hidden mass',base+'applied/xxxviii-3/'),('Rotation experiment',base+'applied/xxxvii-4/'),('Five-tick exchange',base+'applied/xxxvi-5/'),('Exact checks and training data',repo+'tree/main/experiments/05-prediction/'),('Lean scope',raw+'lean/ATG/Predictive.lean'),('Research wiki',repo+'wiki/Minimum-predictive-geometry'),('Causal states','https://arxiv.org/abs/cond-mat/9907176'),('Predictive representations','https://proceedings.neurips.cc/paper_files/paper/2001/hash/1e4d36177d71bbb3558e43af9577d70e-Abstract.html')]
 records=[]
 seen=[]
 for book,question,ids,text,featured in routes:
