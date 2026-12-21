@@ -518,3 +518,6 @@ print('Formulas retained as TeX:',len(fallback),fallback[:2])
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/1.0">\n'+''.join('<url><loc>'+esc(url(k))+'</loc></url>\n' for k in sorted(files))+'</urlset>\n')
 write('robots.txt','User-agent: *\nAllow: /\nSitemap: '+BASE+'sitemap.xml\n')
 write('llms.txt','# Arithmetic Tensor Geometry\n\n> '+mission+'\n\n'+scope+'\n\n> Independent research drafts. Verify statements against the pinned source. Lean links can cover only part of an argument.\n\n## Explore\n\n- [Questions]('+url('questions/')+')\n- [Retrieval benchmark]('+url('benchmark/')+')\n'+''.join('- ['+r['name']+']('+r['url']+')\n' for r in resources)+'\n## Research data\n\n'+''.join(f'- [{k}]({BASE}data/{k}.json) — {v}\n' for k,v in datasets.items())+'\n## Papers\n\n'+''.join('- ['+p['title']+']('+p['url']+')\n' for p in papers))
+
+# Keep the later manuscripts separate from the fixed benchmark corpus.
+subprocess.run([sys.executable,str(HERE/"applied.py")],check=True)

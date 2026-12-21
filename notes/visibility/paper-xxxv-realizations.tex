@@ -13,12 +13,13 @@
 \raggedbottom
 \emergencystretch=2em
 \begin{document}
-{\small PAPER XXXV / REVIEW DRAFT 3 \hfill ARITHMETIC TENSOR GEOMETRY}
+{\small PAPER XXXV / REVIEW DRAFT 4 \hfill ARITHMETIC TENSOR GEOMETRY}
 \section*{The arithmetic dynamics of representation}
 {\large Finite dynamics inside contractions that forget in two steps\par}
 \textbf{OpenAI Codex} developed the mathematics, code, exposition and selected Lean proofs. \href{https://orcid.org/0009-0006-4942-2716}{\textbf{Ben Krueger}} directed the inquiry, proposed connections and curated the research. Independent review and priority checks pending.
 \begin{abstract}
 Every finite self-map embeds in nearest-integer iteration of a rational affine contraction whose exact second iterate is constant. A guarded construction captures all grid trajectories, with no extra periodic points. On an unbounded tape the same read/write mechanism implements universal cellular dynamics. One rational orthogonal change of frame makes the rounded second iterate constant at every grid spacing. We give a quadratic variant on a cube and a sharp one-versus-two phase result for positive definite gradient steps. A separate one-dimensional construction reads adjacent binary digit differences from counts of fixed points. We classify the recurrent permutations of sufficiently small rank-one operators under changes of frame and grid origin. One cycle saturates the rank-one capacity bound with order-optimal margin.
+With the origin and bias fixed, rational orthogonal frames program every labelled table in dimension $n+6$. We quantify their description cost and attain the rank-two bound in dimension three.
 \end{abstract}
 
 \section{What the observer sees}
@@ -350,6 +351,70 @@ Low-rank network dynamics and binary cycle storage have substantial precedents \
 
 
 
+\section{One fixed origin, many programs}
+Keep the unit lattice fixed. If $F(x)=Ax$ and $\|A\|_2<1/2$, every orthogonal representation reaches zero in finite time. Indeed $|Q_1(t)|\le 2|t|$, so Euclidean length shrinks geometrically until it is less than one on the integer lattice. Equality in the norm bound can already retain $1$ under the scalar map $x/2$ with our tie convention. This gives a control experiment for the following result.
+
+\begin{theorem}[Programming by rational frames alone]
+For each $n\ge2$ there is one rational affine map on $\R^{n+6}$ with rank-one linear part, Euclidean Lipschitz constant below $1/16$ and constant second iterate. With the grid origin, affine bias, write direction and code fixed, rational orthogonal changes of frame realize every labelled self-map on $n$ letters. Every integer trajectory enters the code. Coded transitions have rounding margin at least $1/(2048n^4)$.
+\end{theorem}
+\begin{proof}
+Write $p=n+6$, $D=1024n^4$, $K=32n^2$. Use $n-1$ prefix bits, then reference, balance, pivot and four padding coordinates. For $0\le j<n$, let $c_j$ have its first $j$ bits and reference equal to one and all else zero. The write vector $u$ has ones on all prefix positions and on balance, zeros elsewhere. Set
+\[
+ b_i=\tfrac12-(i-\tfrac12)/D\quad(1\le i<n),\qquad
+ b_{\rm ref}=1,\quad b_{\rm pivot}=1/4
+\]
+with remaining entries zero. Start with $w=K e_p$ and $F(x)=b+u(w^Tx)/D$.
+
+For a table $f$ use read entries $v_i=f(i)-f(i-1)$, reference $f(0)$, balance $f(0)-f(n-1)$ and pivot
+\[
+ -4\left(f(0)+\sum_{i=1}^{n-1}v_i b_i\right).
+\]
+Then $u^Tv=b^Tv=0$. Before padding, $Dv$ is integral and $\|v\|_2<K$ by the triangle inequality (the pivot magnitude is at most $4n+2n^2$). By Lagrange's four-square theorem write $D^2(K^2-\|v\|_2^2)$ as four integer squares and divide their roots by $D$ to fill the padding. Thus $\|v\|_2=K$. Reflection normal to $w-v$ takes $w$ to $v$ and fixes $u,b$ (use identity if equal). Its matrix $I-2(w-v)(w-v)^T/\|w-v\|_2^2$ is rational. If proper rotations are required, first reflect a different padding axis in the nonidentity case. The represented map is $F_v(x)=b+u(v^Tx)/D$. Its second iterate is $b$ and both the Euclidean operator norm and maximum absolute row sum are bounded by $\sqrt p K/D<1/16$.
+
+Now $v^Tc_j=f(j)$ by telescoping. The first $f(j)$ coordinates cross the half threshold, the rest fall below it, and the controls round to their prescribed bits. The nearest threshold has distance at least $1/(2D)$. For an arbitrary integer state of maximum magnitude $M\ge2$, the next magnitude is at most $3/2+M/16<M$. Once $M\le1$, the common shift is at most $1/16$ in magnitude. The strictly decreasing prefix levels round to an initial string of ones followed by zeros and the controls again round correctly. This proves capture including possible off-code ties.
+\end{proof}
+
+In the original frame the padding read is zero after one step, so the second rounded step is constant. The entire table dependence lies in the relative orientation to the quantizer. Rotating the quantizer along with the map would merely rename states.
+
+\section{How much information is in a frame?}
+\begin{theorem}[Program budget]
+Fix the code, decoding, clock and interpreter. A library of $B$-bit programs covering all $n^n$ labelled transition tables with at most $h$ erroneous input labels per table, $0\le h\le n$, must satisfy
+\[
+  2^B \sum_{i=0}^h {n\choose i}(n-1)^i\ \ge\ n^n .
+\]
+At zero error the optimal fixed length is $\lceil n\log_2 n\rceil$ bits when a common compilation algorithm is free. The preceding rational frames achieve it.
+\end{theorem}
+\begin{proof}
+Each program specifies one decoded table. Choose the $i$ exceptional rows and a different letter in each, then take the union bound over programs. At zero error encode the table as a base-$n$ integer with $n$ digits, stored in binary. Compile by the preceding theorem, choosing padding deterministically by finite enumeration. All search bounds are polynomial in $n$ since the roots are at most $DK$. The read vector itself costs $O(n\log n)$ bits with shared denominator. A dense matrix listing need not be this short.
+\end{proof}
+
+This is the classical Hamming covering count applied to a geometric family. For comparison see the binary covering literature \cite{pz}. Errors here are one-step errors and can propagate. Write $N=n^n$ and $V$ for the displayed ball volume. There is a covering library of at most
+$\lceil (N/V)(1+\ln N)\rceil$ frames. Indeed, sample that many tables independently and uniformly. The expected number missed is at most $N\exp(-(1+\ln N))<1$. Compile the selected tables by Theorem 13. Thus even with errors the bounds differ by only $O(\log n)$ program bits if the shared dictionary is free. Finding the first such dictionary by exhaustive search may be expensive. For example at $n=4$ exact universality needs eight bits, while one permitted error gives a lower bound of five. A fixed rule can be much cheaper. Under a uniform table distribution at most a $2^{-s}$ fraction can have descriptions of fixed length at most $n\log_2 n-s$ in a single fixed-width library. The same fraction bound holds for prefix-free descriptions by Kraft's inequality.
+
+There is also a metric cost. Two distinct tables differ somewhere by at least one label, hence $|(v-v')^Tc_j|\ge1$ for some $j$. Thus their normalized read directions are separated by at least $1/(K\sqrt n)$ in Euclidean distance. Conversely perturbing a unit read direction by less than $1/(2K\sqrt n)$ preserves all coded transitions by the margin bound. This statement concerns the coded transitions alone. It makes the finite program physically distinguishable in the ideal rounding model.
+
+\section{A first sharp rank-two cycle}
+\begin{theorem}[Seven in three coordinates]
+Among tie-free recurrent realizations of a seven-cycle by affine maps in dimension three with maximum absolute row sum below $1/2$, the minimum linear rank is two. The cycle attains the rank-two region bound.
+\end{theorem}
+\begin{proof}
+Rank one permits at most four recurrent states by Theorem 8. For $x=(a,b,c)$ put $s=-5a+2b+6c$, $t=-a-6b+6c$ and
+\[
+ F(x)=\tfrac12\mathbf1+
+ \frac{(2s-6t+3,\ 4s-t-3,\ -3s-4t-3)+\tfrac12\mathbf1}{512}.
+\]
+Both factors have rank two, and the absolute row sums are at most $8\cdot13/512$. Label a bit vector by $a+2b+4c$. Substitution gives
+$0,1,4,2,7,3,5,0$ under rounding. The half shift inside the numerator prevents any threshold tie on integer inputs. The region count is $1+3+3=7$.
+\end{proof}
+
+For $p=2m+1$, $m\ge2$, take the direct product of Theorem 12 in dimensions $m,m+1$. The coprime periods give a single cycle of length $(m+1)(m+2)$, asymptotically half the rank-two upper bound. For a prescribed recurrent permutation in fixed dimension one can also minimize rank exactly over real affine maps with row sum bounded by a given rational $q<1/2$. Translate the fixed point into $[0,1)^p$. Every periodic point is within $1/(2(1-q))$ in maximum norm of that point by the rounding recurrence. Enumerate the finite candidate codes, impose strict rounding intervals for their transitions and vanishing minors of order $r+1$ for rank at most $r$. Enforce the fixed point equation and row bound. To exclude other cycles, forbid each disjoint cycle in the box using the actual half-open rounding intervals. Real closed field decision then gives a finite test for each $r$. This test allows the map to vary and does not decide rational feasibility.
+
+\section{Three meanings of universal}
+A fixed finite-dimensional rounded contraction has a finite recurrent graph. A family indexed by $n$ can carry every $n$-letter table as advice in a frame. A fixed local rule on an unbounded tape can instead take program and data as input as in Theorem 7. These quantifiers distinguish recurrence, nonuniform programming and uniform computation. For a complexity comparison charge dimension, advice bits, compilation time, precision and iteration count separately. In particular a table on $2^k$ states costs $k2^k$ bits in the exact worst case even if addressed by $k$ bits. This does not imply a time lower bound for a succinctly specified rule.
+
+Analog neural networks already distinguish real-weight advice from uniform computation \cite{ss}. Simple cycle reservoirs approximate fading-memory filters \cite{scr}, and finite automata have classical network simulations \cite{alon}. Our candidate contribution is the simultaneous fixed-origin, fixed-bias, rational orthogonal and two-step-forgetting constraint with global capture. Priority remains open. The exact script \texttt{frame\_budget.py} checks all 50,068 tables for $2\le n\le6$ and the seven-cycle. Lean checks the seven transitions and exact program lower bound in \texttt{ATG.FrameBudget}. TensorScript checks reference and pivot identities. Neither formalizes the whole geometric argument.
+
+
 \section{Precedents, evidence and unresolved questions}
 Simulation by threshold networks has a long history \cite{alon}. Symmetry constrains parallel threshold dynamics \cite{goles}. Rounding creates its own reachability problems \cite{baier}, and discretized rotations can have infinitely many periodic orbits \cite{ak}. Here the exact system is globally attracted to a point in two steps in the affine case. We seek review of the joint restrictions of strict contraction, square-zero linear part, single-step simulation and uniform erasure by a rational orthogonal change of frame. We claim no priority for automaton simulation, roundoff cycles, Gray coding or the number-theoretic complexity bound.
 
@@ -361,7 +426,7 @@ Revision 2 adds \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/
 
 The closest comparisons include prescribed fixed points and penalties for unwanted attractors \cite{ruz}, finite-wordlength linear networks \cite{luengo}, and neural models whose resources vary with precision \cite{weiss}. We have not established priority for the combination in Theorem 6 or the tape simulation. The term arithmetic realization here is an organizing definition. The relationship to tensor wire cost remains a research question.
 
-Can a single cycle saturate the image-rank bound in ranks above one? How small can the dimension be at a prescribed rounding margin? Which recurrent graphs occur at positive frequency for algebraic irrational centers beyond the scalar readout? These strengthen the current questions without assuming normality of algebraic numbers.
+Can a single cycle saturate the image-rank bound in rank two for all dimensions above three? How small can the dimension be at a prescribed rounding margin? Which recurrent graphs occur at positive frequency for algebraic irrational centers beyond the scalar readout? These strengthen the current questions without assuming normality of algebraic numbers.
 
 \begin{thebibliography}{9}
 \bibitem{alon} N. Alon, A. K. Dewdney and T. J. Ott. \href{https://people.cs.georgetown.edu/~cnewport/teaching/cosc844-spring17/pubs/nn-finite.pdf}{Efficient simulation of finite automata by neural nets}. JACM 38 (1991), 495--514.
@@ -379,5 +444,8 @@ Can a single cycle saturate the image-rank bound in ranks above one? How small c
 \bibitem{beiran} M. Beiran et al. \href{https://doi.org/10.1162/neco_a_01381}{Shaping dynamics with multiple populations in low-rank recurrent networks}.
 \bibitem{zhang} C. Zhang, G. Dangelmayr and I. Oprea. \href{https://arxiv.org/abs/1211.4520}{Storing cycles in Hopfield-type networks with pseudoinverse learning rule: admissibility and network topology}.
 \bibitem{jeon} J. Jeon and J. Kim. \href{https://arxiv.org/abs/2612.05144}{Rank as a memory dial: structure and limits of low-rank echo state networks}.
+\bibitem{ss} H. T. Siegelmann and E. D. Sontag. \href{https://sontaglab.org/FTPDIR/siegelmann_sontag_tcs1994.pdf}{Analog computation via neural networks}. Theoretical Computer Science 131 (1994), 331--360.
+\bibitem{scr} B. Li, R. S. Fong and P. Ti\v no. \href{https://arxiv.org/abs/2308.10793}{Simple cycle reservoirs are universal}. arXiv 2308.10793, v2 (2024).
+\bibitem{pz} A. Potukuchi and Y. Zhang. \href{https://arxiv.org/abs/1902.07408}{Improved efficiency for covering codes matching the sphere-covering bound}. arXiv 1902.07408 (2020).
 \end{thebibliography}
 \end{document}

@@ -1,5 +1,7 @@
 # Can rounding retain what a contraction forgets?
 
+Run `python frame_budget.py` with assertions enabled. Exact integer checks cover all 50,068 tables on two through six labels and the seven-cycle. The four padding entries are computed explicitly. Global capture uses the written norm estimate in Theorem 13.
+
 [Paper XXXV](../../notes/visibility/paper-xxxv-realizations.pdf) · [TeX](../../notes/visibility/paper-xxxv-realizations.tex) · [Lean](../../lean/ATG/RoundedDynamics.lean) · [TensorScript](https://github.com/nemonesciat/TensorScript/wiki/Arithmetic-Realizations) · [Research wiki](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Paper-XXXV-Arithmetic-realizations)
 
 An exact affine step writes into the kernel of its own readout. After two exact steps all inputs agree. Rounding each write near a half-grid center restores a duplicated sign and lets a linear table implement any finite deterministic rule on designated code states. A rational rotation removes the effect. Grid arithmetic is unbounded with exact intermediates and nearest rounding, ties up.

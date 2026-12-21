@@ -1,6 +1,22 @@
 # Volume III research in book order
 
-[Working outline](../../volume-iii/README.md) · [All 32 drafts and sources](../ternary-growth/README.md#standalone-manuscripts-for-review) · [Theorem catalogue](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Theorem-catalogue) · [Lean proof index](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Lean-proof-index)
+[Applied theorem supplement · XXXIII–XXXV](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/)
+
+## The representation as a computational resource
+
+[Paper XXXV, revision 4](paper-xxxv-realizations.pdf) · [Executable checks](../../experiments/04-realizations/frame_budget.py) · [Lean](../../lean/ATG/FrameBudget.lean)
+
+Teach the distinction by holding a grid fixed and rotating only the read direction. The exact second iterate is constant. At a fixed nonzero bias one rational rank-one operator per size can nevertheless realize every labelled table. With zero bias and norm below one half all orientations collapse. Hold the clock, state code and decoder fixed so that information cannot silently move into those choices.
+
+1. **Rank two.** Seven states in three coordinates are sharp. The product construction gives quadratic growth. Test the eleven-region case in dimension four next.
+2. **Minimum rank.** For prescribed recurrent permutations and fixed dimension the bounded real problem reduces to finite polynomial feasibility. Rational witnesses need separate analysis.
+3. **Origin and orientation.** Separate a fixed lattice origin from a fixed point at that origin. Determine the smallest bias or dimension supporting full programming with robust margins.
+4. **Advice.** Exact programs cost the ceiling of n log₂ n bits in the worst case. With h allowed errors the bounds are within O(log n) bits given a free shared dictionary. Charge compilation, dictionary size, precision and runtime separately. Investigate succinct circuit descriptions without expanding the table.
+5. **Uniformity.** Compare a finite recurrent graph, a family with frame advice, and a fixed tape rule. Ask which uniform local rules remain powerful at bounded precision. No complexity-class separation follows from table counting.
+
+For review, compare analog advice, fading-memory approximation and classical covering counts in the bibliography of XXXV. The candidate advance concerns simultaneous geometric restrictions. Independent priority checks are still needed.
+
+[Working outline](../../volume-iii/README.md) · [Original 32 drafts and sources](../ternary-growth/README.md#standalone-manuscripts-for-review) · [Theorem catalogue](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Theorem-catalogue) · [Lean proof index](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Lean-proof-index)
 
 **What can a world discover about the rule that made it?** Follow one quantity through three experiments. First ask what the rule and its starting data supply. Then ask what survives iteration. Finally restrict what an observer can do and ask which distinctions remain accessible.
 

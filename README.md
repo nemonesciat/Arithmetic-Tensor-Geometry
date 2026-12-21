@@ -1,5 +1,7 @@
 # What Survives Transformation?
 
+[Applied theorem supplement · XXXIII–XXXV](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/) · [Frame programs](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/How-many-bits-are-in-a-frame)
+
 [XXXV · The arithmetic dynamics of representation](notes/visibility/paper-xxxv-realizations.pdf) · [Finite dynamics experiments](experiments/04-realizations/)
 
 **Applied review drafts** · [XXXIII · Learning order](notes/visibility/paper-xxxiii-order.pdf) · [XXXIV · Arithmetic resolution](notes/visibility/paper-xxxiv-resolution.pdf) · [Paired experiment](experiments/03-optimization/representation/)

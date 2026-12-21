@@ -1,0 +1,105 @@
+"""Refresh the applied supplement without changing the frozen retrieval benchmark."""
+from pathlib import Path
+from html import escape as e
+import json, re, hashlib
+
+root = Path(__file__).resolve().parents[2]
+out = root/'docs'
+base = json.loads((out/'data/manifest.json').read_text('utf8'))['site']
+repo = 'https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/'
+home = base+'applied/'
+data = base+'data/applied.json'
+records = []
+papers = [
+ ('XXXIII','order','Arithmetic spectra and the geometry of learning order',
+  ['Ordered expansion of a quadratic update','Divisor decomposition of the schedule'],
+  {1:'Schedule',2:'Schedule'}),
+ ('XXXIV','resolution','Arithmetic resolution and the geometry of predictability',
+  ['A change of frame reverses the better order','A uniform bound on residual memory'],
+  {1:'Orientation',2:'Residual'}),
+ ('XXXV','realizations','The arithmetic dynamics of representation',[
+  'Every finite transition table inside a contraction','Quadratic and gradient realizations',
+  'Precision and rational centers','One versus two positive definite phases',
+  'Binary differences detect rationality','Global capture without extra cycles',
+  'Uniform local computation on an unbounded tape','Rank bounds the recurrent state count',
+  'Limits of observing block frequencies','Computing the recurrent spectrum',
+  'Small rank-one operators','A longest rank-one cycle with controlled margin',
+  'Programming by rational frames at a fixed origin','How many bits must a frame encode?',
+  'Seven states on one rank-two cycle'],{1:'RoundedDynamics',5:'RoundedDynamics',6:'Entire',11:'RankOneOrder',12:'RankOneOrder',13:'RankOneOrder',14:'FrameBudget',15:'FrameBudget'})]
+paths = set()
+def save(path, text):
+    path.parent.mkdir(exist_ok=True,parents=True)
+    path.write_text(text,encoding='utf8',newline='\n')
+
+def page(path,title,body):
+    url = base+path
+    paths.add(url)
+    schema = json.dumps({'@context':'https://schema.org','@type':'WebPage','name':title,'url':url})
+    save(out/path/'index.html',f'''<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{e(title)} · ATG</title><link rel="canonical" href="{url}">
+<script type="application/ld+json">{schema}</script>
+<style>body{{margin:auto;padding:4vw;max-width:850px;background:#faf9f4;color:#172f43;font:17px/1.55 system-ui}}h1,h2{{font:normal 2.5rem/1.12 Georgia}}h2{{font-size:1.55rem;margin-top:2em}}a{{color:#00665e;text-underline-offset:3px}}li{{margin:10px 0}}input,pre{{box-sizing:border-box;padding:1rem;width:100%;background:white;border:1px solid #bccdc9;font-size:1rem}}pre{{white-space:pre-wrap;overflow-wrap:anywhere}}small{{letter-spacing:.06em}}</style></head>
+<body><nav><a href="{base}">ATG</a> / <a href="{home}">Applied theorems</a> / <a href="{data}">JSON</a></nav>
+<main><h1>{e(title)}</h1>{body}</main><hr>Independent review drafts · Mathematics and selected formalizations by OpenAI Codex · Research direction and curation by Ben Krueger</body></html>
+''')
+
+index = '''<p>Search 19 statements across Papers XXXIII–XXXV. These drafts extend the original 32-paper benchmark. Each entry includes the source statement and links to the argument in context.</p>
+<label for="query">Filter by paper, title or statement</label><input id="query" type="search" placeholder="Try rank, rounding or XXXIV"><p id="count" aria-live="polite"></p>'''
+for num,slug,title,names,lean in papers:
+    stem = 'notes/visibility/paper-'+num.lower()+'-'+slug
+    source = (root/(stem+'.tex')).read_text('utf8')
+    statements = re.findall(r'\\begin\{theorem\}(.*?)\\end\{theorem\}',source,re.S)
+    assert len(names) == len(statements)
+    index += f'<section><h2>{num} · {e(title)}</h2><a href="{repo}{stem}.pdf">Read manuscript</a><ol>'
+    for i,(name,statement) in enumerate(zip(names,statements),1):
+        path = f'applied/{num.lower()}-{i}/'
+        key = f'{num} · Theorem {i}'
+        module = lean.get(i)
+        link = repo+'lean/ATG/'+module+'.lean' if module else None
+        scope = 'Written proof. No formal coverage claimed here.'
+        if link:
+            assert (root/('lean/ATG/'+module+'.lean')).is_file()
+            scope = 'Related Lean results only. Check the hypotheses in the module.'
+            if num=='XXXIII':
+                scope = 'Related ranking and regret results only. The expansion and decomposition are written proofs.'
+            if num=='XXXV' and i==14:
+                scope = 'Lean proves the exact counting lower bound. The covering bound and compiler are written proofs.'
+            if num=='XXXV' and i==15:
+                scope = 'Lean checks the seven integer transitions. The rank and upper bound are written proofs.'
+        records.append(dict(id=f'{num}-{i}',url=base+path,paper=num,title=title,heading=name,
+          statement_tex=statement.strip(),source=repo+stem+'.tex',pdf=repo+stem+'.pdf',
+          source_sha256_lf=hashlib.sha256(source.encode()).hexdigest(),related_lean=link,scope=scope))
+        index += f'<li data-text="{e(num+" "+name+" "+statement.strip())}"><a href="{base}{path}">{e(name)}</a></li>'
+        body = f'''<small>{key}</small><p>{e(title)} · <a href="{repo}{stem}.pdf">Proof and assumptions</a> · <a href="{repo}{stem}.tex">Source</a></p>
+<h2>Statement in the manuscript’s TeX notation</h2><pre>{e(statement.strip())}</pre>
+<p>Definitions and standing assumptions are in the linked manuscript.</p><h2>Proof coverage</h2><p>{scope}</p>'''
+        if link:
+            body += f'<a href="{link}">ATG.{module}</a>'
+        page(path,key+' · '+name,body)
+    index += '</ol></section>'
+page('applied/','Arithmetic, learning and finite dynamics',index+'''<script>
+const q=document.querySelector('#query')
+q.oninput=()=>{let count=0;for(const s of document.querySelectorAll('section')){
+for(const l of s.querySelectorAll('li')){l.hidden=!l.dataset.text.toLowerCase().includes(q.value.trim().toLowerCase());if(!l.hidden)count++}
+s.hidden=!s.querySelector('li:not([hidden])')}
+document.querySelector('#count').textContent=count+' matching statements'}</script>''')
+save(out/'data/applied.json',json.dumps(records,indent=2,ensure_ascii=False)+'\n')
+for d in ('','papers','results','data','optimization','explore'):
+    p=out/d/'index.html'
+    s=p.read_text('utf8')
+    if d=='optimization':
+        paths.add(base+'optimization/')
+        if 'rel="canonical"' not in s:
+            s=s.replace('<title>',f'<link rel="canonical" href="{base}optimization/"><script type="application/ld+json">{{"@context":"https://schema.org","@type":"WebPage","name":"Learning order"}}</script><title>',1)
+    if home not in s:
+        s=re.sub(r'<main[^>]*>',lambda m:m[0]+f'<p><a href="{home}">Applied papers XXXIII–XXXV · 19 theorem statements and proof links</a></p>',s,count=1)
+    assert home in s
+    save(p,s)
+p=out/'sitemap.xml'
+s=p.read_text('utf8')
+save(p,s.replace('</urlset>',''.join(f'<url><loc>{u}</loc></url>\n' for u in sorted(paths) if u not in s)+'</urlset>'))
+p=out/'llms.txt'
+s=p.read_text('utf8')
+if home not in s:
+    save(p,s+f'\n## Applied supplement\n\n- [Papers XXXIII–XXXV]({home})\n- [Theorem statements and proof scope]({data})\n')
