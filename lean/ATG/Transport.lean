@@ -79,4 +79,57 @@ theorem halfTurn (a b : ℚ) :
 
 #print axioms barrier
 #print axioms leakage
+-- Scalar certificates for the moving carrier. The field estimates are analytic.
+theorem splitCube (x y : ℚ) :
+    (x+y)^3-x^3-y^3 = 3*(x+y)*x*y := by ring
+
+theorem mergeBound (x y : ℚ) (hx : 0 ≤ x) (hy : 0 ≤ y) :
+    x^3+y^3 ≤ (x+y)^3 := by
+  have h := mul_nonneg (mul_nonneg (add_nonneg hx hy) hx) hy
+  linarith [splitCube x y]
+
+theorem halfBarrier (n : ℚ) : n^3 - 2*(n/2)^3 = 3*n^3/4 := by ring
+
+theorem noHalfCrossing (n c excess : ℚ)
+    (split : c*(n^3 - 2*(n/2)^3) ≤ excess)
+    (small : excess < 3*c*n^3/4) : False := by
+  rw [halfBarrier] at split
+  linarith
+
+theorem boost (n p v : ℚ) :
+    (p+n*v)^2 - p^2 = n*(2*p*v+n*v^2) := by ring
+
+theorem boostDifference (h p d k : ℚ) :
+    (h+k*(p+d)^2)+(h+k*(p-d)^2)-2*(h+k*p^2) = 2*k*d^2 := by ring
+
+theorem chargeFloor (c n : ℚ) :
+    3*(c*n^3/24)/4 = c*n^3/32 := by ring
+
+theorem massRatio (m g n : ℚ) :
+    m*g^2*n^3/32 = (m*n)*(g*n)^2/32 := by ring
+
+#print axioms noHalfCrossing
+#print axioms boostDifference
+-- Three populations x,y,z with x+y+z=1.  The auxiliary coordinate is z.
+theorem corridor (x y z c : ℚ) (h : x+y+z = 1) :
+    c*(1-x^3-y^3-z^3) = 3*c*z*(1-z)+3*c*(1-z)*x*y := by
+  have hz : z = 1-x-y := by linarith
+  rw [hz]
+  ring
+
+theorem equalRidge (z c : ℚ) :
+    3*c*(1-z)*((1-z)/2)*((1-z)/2) = 3*c*(1-z)^3/4 := by ring
+
+theorem thresholdExpansion (z c j a : ℚ) :
+    3*c+j - (3*c*(1-z)+j)*(1+a*z) =
+    z*(3*c-a*(3*c+j))+3*c*a*z^2 := by ring
+
+theorem thresholdBound (z c j a : ℚ) (hz : 0 ≤ z) (hc : 0 ≤ c)
+    (ha : 0 ≤ a) (h : a*(3*c+j) ≤ 3*c) :
+    (3*c*(1-z)+j)*(1+a*z) ≤ 3*c+j := by
+  have h₁ := mul_nonneg hz (sub_nonneg.mpr h)
+  have h₂ := mul_nonneg (mul_nonneg hc ha) (sq_nonneg z)
+  linarith [thresholdExpansion z c j a]
+
+#print axioms thresholdBound
 end ATG.Transport

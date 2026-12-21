@@ -1,6 +1,6 @@
 # What Survives Transformation?
 
-[All 38 drafts and 265 result entries](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/research/) · [Research synthesis](notes/visibility/research-synthesis.md) · [Machine-readable map](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/research.json)
+[All 38 drafts and 270 result entries](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/research/) · [Research synthesis](notes/visibility/research-synthesis.md) · [Machine-readable map](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/research.json)
 
 [XXXVIII · The least length of a hidden mode](notes/visibility/paper-xxxviii-transport.pdf) · [Build a hidden mode](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxviii-3/) · [Exact search](experiments/06-transport/)
 

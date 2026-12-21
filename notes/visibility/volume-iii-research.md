@@ -1,10 +1,12 @@
 # Volume III research in book order
 
-[Research synthesis](research-synthesis.md) · [All 38 drafts and 265 result entries](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/research/)
+[Research synthesis](research-synthesis.md) · [All 38 drafts and 270 result entries](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/research/)
 
 ## Transport as a test of all three books
 
 [Paper XXXVIII](paper-xxxviii-transport.pdf) · [Build a hidden mode](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxviii-3/) · [Exact search](../../experiments/06-transport/)
+
+Draft 3 adds a moving three-channel pulse. Momentum can reduce the winding reversal barrier to zero without changing the inertia of the pure branch. Review Theorem 13 against tri-core vortex and bright-soliton splitting literature. [Research guide](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Inertia-and-the-cost-of-preserving-a-record). Next impose a diameter or variance bound throughout the switch.
 
 Draft 2 separates a geometrically hidden mode from an energetically stable pair. A driven bond can confine charge without a wall. Two passive readings can cancel the vibration they induce while consuming charge. The next test is persistent current under background transmission. The prime optimum remains a candidate for review, with a parity-only cycle as control.
 

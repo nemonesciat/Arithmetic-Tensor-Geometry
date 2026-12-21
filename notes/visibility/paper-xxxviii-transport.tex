@@ -7,11 +7,11 @@
 \setlength\parskip{5pt}
 \emergencystretch=2em
 \begin{document}
-{\small PAPER XXXVIII / REVIEW DRAFT 2 \hfill ARITHMETIC TENSOR GEOMETRY}
+{\small PAPER XXXVIII / REVIEW DRAFT 3 \hfill ARITHMETIC TENSOR GEOMETRY}
 \section*{The least length of a hidden mode\\Internal transport and discrete effective masses}
 \textbf{OpenAI Codex} developed the argument, computations and selected formalizations. \href{https://orcid.org/0009-0006-4942-2716}{\textbf{Ben Krueger}} proposed the confinement and information question and curated the research. Independent review and priority checks pending.
 \begin{abstract}
-A massless scalar on the product of Minkowski space and a metric graph can have a discrete family of massive modes invisible at the graph terminals. We optimize the first such mode on parallel paths of distinct lengths. At fixed total length, requiring $d$ modes after any $f$ path deletions prices the design as if $d+f$ modes were required initially. The extremum involves sums of odd primes. With three or more required initial modes, paying for a second boundary constraint saves length. A separate nonlinear model on an infinite graph binds a pair through field-driven bonds. We bound leakage under residual hopping and optimize the vibration left by passive phase measurements. We distinguish this design problem from confinement in empty space and from dynamical stability of matter.
+A massless scalar on the product of Minkowski space and a metric graph can have a discrete family of massive modes invisible at the graph terminals. We optimize the first such mode on parallel paths of distinct lengths. At fixed total length, requiring $d$ modes after any $f$ path deletions prices the design as if $d+f$ modes were required initially. The extremum involves sums of odd primes. With three or more required initial modes, paying for a second boundary constraint saves length. A separate nonlinear model on an infinite graph binds a pair through field-driven bonds. We bound leakage under residual hopping and optimize the vibration left by passive phase measurements. A moving three-channel pulse separates translational inertia from the barrier to reversing its winding. We reduce a fixed-momentum switching problem to a one-variable minimum and identify a threshold for loss of energy protection. We distinguish this design problem from confinement in empty space and from dynamical stability of matter.
 \end{abstract}
 
 \section{Three different questions about mass}
@@ -230,7 +230,154 @@ On the recovered nearest-neighbor lattice $\mathbb Z^d$, radius-$R$ balls contai
 \paragraph{A mathematical schema for mass.}
 For a nonnegative internal operator with eigenvalues $\lambda$, a specified wave law $\omega^2=c^2(|\xi|^2+\lambda)$ identifies an inverse length $\sqrt\lambda$ and a rest mass $\hbar\sqrt\lambda/c$. The dimensionless product $mcL/\hbar$ survives common length rescaling when $\lambda$ scales as inverse length squared. In the parallel design its minimum in the hidden sector is $\pi C_h$ for total length $L$. The nonlinear lattice supplies a different invariant, the energy advantage $-H_0$ over a zero-energy reference at fixed charge. It has no stipulated Lorentz dispersion. Calling it a rest mass would require another argument.
 
+\section{A moving record on three channels}
+The pair of Theorem 8 stays pinned. To ask about inertia we need a family that actually translates. We change to an infinite line with three internal sites at each position. There is no longitudinal wall. The internal triangle and its couplings are supplied. The field binds its longitudinal envelope. Compare the tri-core systems of Gubeskys and Malomed \cite{gratings} and the moving vortices of dos Santos et al. \cite{triple}. Chiral order in triangular lattices has laboratory precedents \cite{ozawa}.
+
+Write the site field as $\psi_l=(u_0+\zeta^l u_++\zeta^{-l}u_-)/\sqrt3$ for $l=0,1,2$ and $\zeta=e^{2\pi i/3}$. The two nonconstant Fourier vectors have opposite phase winding. Use units $\hbar=1$, complex $H^1(\mathbb R)$ fields, and
+\[
+ N_i=\int |u_i|^2,\quad N=\sum_i N_i>0,\quad
+ P=\sum_i\operatorname{Im}\int\bar u_i u_i',
+\]\[
+ H=\sum_i\int\left(\frac{|u_i'|^2}{2m_i}-\frac{g_i}2|u_i|^4\right)+J N_0+\int W(u).
+\]
+Here primes mean longitudinal derivatives, $J,m_i,g_i>0$. The local real quartic $W$ is nonnegative, invariant under common phase and vanishes on each pure channel. For example take
+\[
+ W=\kappa\sum_{i<j}|u_i u_j|^2+
+ \mu\sum_{l=0}^2\left(|\psi_l|^2-\tfrac13\sum_h|\psi_h|^2\right)^2,\qquad \kappa,\mu>0 .
+\]
+The second term permits phase-dependent exchange among channels. Independent channel charges need not be conserved. This is an engineered interaction tensor. Standard uncoupled site nonlinearities need not obey its sign condition.
+
+The canonical equation $i\partial_t u_i=\delta H/\delta\bar u_i$ conserves charge, momentum and energy by phase, translation and time invariance. For completeness the free evolution is unitary on $H^1$, an algebra in one dimension, so the integral equation is locally contractive on a bounded ball for sufficiently short time. Conservation follows first on smooth data by differentiation and then by approximation. At fixed charge $\int|u|^4\le2\|u\|_2^3\|u'\|_2$ by integrating the density derivative. Energy thus bounds the derivative norm and gives global continuation.
+
+\begin{theorem}[Moving pulse and its inertia]
+Take $m_\pm=m$, $g_\pm=g$. Each winding supports a pulse of any charge $N$ moving at any speed $v$, with
+\[
+ P=mNv,\qquad E_\pm(P)=-mg^2N^3/24+P^2/(2mN).
+\]
+The inverse curvature of this branch is $mN$ for either record. More generally the energy infimum at prescribed channel charges and total momentum is
+\[
+ \mathcal E=\frac{P^2}{2\sum_i m_i N_i}+J N_0-\sum_i m_i g_i^2 N_i^3/24 .
+\]
+\end{theorem}
+\begin{proof}
+Remove a common velocity $v=P/\sum m_iN_i$ by multiplying each field by $e^{-im_i vx}$. The removed kinetic energy is the first term. For one remaining field $f$ of charge $n$, mass parameter $m$ and coupling $g$, put $A(x)=\int_{-\infty}^x |f|^2-n/2$. Then
+\[
+ \frac{1}{2m}\int |f'+mgAf|^2
+ =\int\left(\frac{|f'|^2}{2m}-\frac g2|f|^4\right)+\frac{mg^2n^3}{24}.
+\]
+Indeed $A'=|f|^2$ and $\int A^2 A'=n^3/12$. The square vanishes on $f_n(x)=n\sqrt{mg}\,\mathrm{sech}(mg n x/2)/2$, with $f_0=0$. Separate the three centers arbitrarily far apart and restore the common velocity. The mixed integrals tend to zero. This gives an infimum even if no finite separation attains it.
+
+For either pure winding take
+\[
+ u_\pm(x,t)=f_N(x-vt)\exp\{i[mvx+(mg^2N^2/8-mv^2/2)t]\}
+\]
+in the chosen channel alone. Substitution works since $\nabla W$ vanishes where $W$ is minimal. Differentiating the branch twice in $P$ proves the inertia formula.
+\end{proof}
+
+The linear coupling $JN_0$ has off-diagonal site entries $J/3$. Its oriented current contribution $(2J/3)\operatorname{Im}(\bar\psi_l\psi_{l+1})$ is $\pm J\sqrt3 |f_N|^2/9$ on each edge, with indices cyclic. This specifies the observable even when other terms contribute to site transport. A phase winding alone would not specify a total physical current.
+
+\section{What protects the record?}
+Use continuous paths in the strong $H^1$ topology at fixed $N,P$, from the pure positive pulse to the pure negative pulse, both centered at zero. The barrier is the infimum over paths of their maximum excess above $E_+(P)$. It is a cost of changing a record. It does not count dissipated heat or predict a transition rate.
+
+\begin{theorem}[Sharp switching barrier at equal mass]
+If all $m_i=m$ and $g_i=g$, the barrier at every momentum is
+\[
+ B=mg^2N^3/32=(mN)(gN)^2/32 .
+\]
+An evolution starting with $N_+>N/2$ and excess below $B$ keeps this majority for all time. To protect against an excess budget $b$ by this strict energy test requires $N>(32b/(mg^2))^{1/3}$.
+\end{theorem}
+\begin{proof}
+At a first crossing $N_+=N/2$ the sum of the other two cubes is at most $(N/2)^3$. Theorem 11 gives the bound. Conversely use only the two windings, with charges $tN,(1-t)N$. Their separated-pulse excess tends to $3Ct(1-t)$ where $C=mg^2N^3/24$. Its maximum is $3C/4$. To make this a uniform construction, the profiles vary continuously in $H^1$ down to charge zero by their explicit norms. The family for charges in $[0,N]$ is compact. Uniformly approximate by compactly supported profiles in $H^1$ using a common cutoff. At large separation their mixed integrals vanish, and continuity of the quartic on bounded sets makes the original error uniformly small. Cutoffs are only for estimating that error. Translate the pure end states freely to meet the prescribed centers. Conservation proves the dynamical assertion.
+\end{proof}
+
+The cubic splitting cost for bright solitons already occurs in Helm et al. \cite{helm}. Here the paths connect internal labels at fixed total momentum. For any finite number of degenerate channels with the same nonnegative mixing hypothesis and zero offsets, the identical argument gives the same pairwise barrier. Enlarging the supplied alphabet therefore need not increase inertia. The cost of supplying extra channels is outside this comparison.
+
+A different constraint changes the answer. If every intermediate state has to keep the two populated profiles spatially coincident, the separated construction is unavailable. Our result allows temporary fragmentation. It does not assert that an undivided object switches at this cost.
+
+\section{A third channel can erase the energy protection}
+Let $m_0=m(1+\alpha)$ with $\alpha>0$ and choose $g_0=g/\sqrt{1+\alpha}$ to keep the pure binding coefficients equal. Use
+\[
+ C=mg^2N^3/24,\qquad j=JN,\qquad K=\alpha P^2/(2mN).
+\]
+The heavier auxiliary channel can carry momentum at a lower kinetic price. It pays a linear excitation cost.
+
+\begin{theorem}[Fixed-momentum route formula]
+Write
+\[
+ F(z)=3Cz(1-z)+jz-\frac{Kz}{1+\alpha z},\qquad
+ G(z)=F(z)+3C(1-z)^3/4 .
+\]
+The exact switching barrier is
+\[
+ B(P)=\min_{0\le z\le1}
+ \max\left\{\max_{0\le t\le z} F(t),\,G(z)\right\}.
+\]
+It is nonincreasing in $|P|$. If $\alpha(3C+j)\le3C$, then
+\[
+ B(P)=0\quad\Longleftrightarrow\quad
+ |P|\ge\sqrt{2mN(3C+j)/\alpha}.
+\]
+\end{theorem}
+\begin{proof}
+Let $x,y,z$ be the positive, negative and auxiliary charge fractions. Theorem 11 gives excess infimum $F(z)+3C(1-z)xy$. Every path crosses $x=y$. If that happens at $z$, it must have visited all auxiliary fractions from zero to $z$, paying at least $F(t)$ at each and $G(z)$ at the crossing. Conversely follow $y=0$ up to $z$, exchange $x$ and $y$ at fixed $z$, then follow $x=0$ back. The maximum along the middle segment is at equality. Lift this route by the separated profiles of Theorem 12 with three fixed distant centers and continuous common velocity $P/\sum m_iN_i$. Modulation preserves the mixed-term error bound by absolute values. This proves equality of the infima.
+
+Both functions decrease weakly with $K$. If $K<3C+j$, then $F'(0)>0$, so every positive excursion has a positive maximum, while $G(0)>0$. Compactness gives a positive minimum. Otherwise under the stated restriction
+\[
+ (3C(1-z)+j)(1+\alpha z)
+ =3C+j-z[3C-\alpha(3C+j)]-3C\alpha z^2\le K .
+\]
+Thus $F\le0$ and the route through $z=1$ costs zero above the starting energy.
+\end{proof}
+
+Here zero means arbitrarily small excess suffices for continuous paths, not that autonomous switching occurs. Below a positive barrier no trajectory connecting the two specified states is possible at smaller excess. The crossing argument also excludes a first tie along a path from the positive pulse with that energy budget. The unequal masses break the common Galilean symmetry of the full coupled problem. The effect concerns motion relative to a medium.
+
+For $C=j=1,\alpha=1/2$, the threshold is $K=4$. A nearest-neighbor minimax search on a triangular grid of step $1/160$ gives
+\[
+\begin{array}{c|rrrrrr}
+ K&0&2&3&3.5&3.9&4\\\hline
+ B_{\rm grid}&0.7500&0.4579&0.1480&0.0449&0.0023&0
+\end{array}
+\]
+This search uses the full two-dimensional energy, independently of the route reduction. It does not simulate the time evolution.
+
+\section{When a record does impose inertia}
+The preceding model priced protection. A different question is how much kinetic energy is unavoidable when the very shape of a field encodes a record. Consider a second-order field with kinetic energy $\sigma\int|\partial_t\phi|^2/2$, $\sigma>0$. Constrain it to translate as $\phi(x,t)=f(x-X(t))$. This is the pullback of the kinetic metric familiar from collective coordinates \cite{moduli}. The constraint is an assumption about the allowed motion.
+
+\begin{theorem}[Cost of rigidly carrying distinguishable shapes]
+For $r$ complex components and $D$ mutually orthonormal profiles supported in an interval of length $L$, each in $H^1_0$, put $\lambda_k=(\pi\lceil k/r\rceil/L)^2$. The least possible worst translational inertia among the $D$ named records is
+\[
+ \frac{\sigma}{D}\sum_{k=1}^D\lambda_k .
+\]
+If every unit superposition in their span must meet the same bound, the optimum instead is $\sigma\lambda_D$.
+\end{theorem}
+\begin{proof}
+The translation cost is $\tfrac12 M(f)\dot X^2$ with $M(f)=\sigma\|f'\|_2^2$, extending profiles by zero. Expand in normalized Dirichlet sine modes, with $r$ polarizations per frequency. Summed over the records, the weight on each eigenvector is at most one by Bessel and total weight is $D$. Filling the lowest $D$ costs first bounds the average from below (the Ky Fan principle \cite{fan}). Mix those $D$ eigenvectors by the normalized Fourier matrix. Every column has the same energy, attaining the bound. For arbitrary superpositions a unit vector orthogonal to the first $D-1$ modes exists in any such span, and the lowest $D$ modes attain the resulting bound.
+\end{proof}
+For a scalar field and four records the two prices in units $\sigma\pi^2/L^2$ are $7.5$ and $16$. With four free components both are one. For $b$ bits encoded by $2^b$ orthogonal scalar profiles, the first cost grows as $4^b/3$ in those units. This refers to orthogonal preparations, not the number of distinguishable classical signals with arbitrary precision. No field equation is asserted to support all these shapes as stable traveling solutions.
+
+\section{Three tests for a mass scale}
+Choose a persistent sector and specify a momentum observable. In units with explicit $\hbar$, compare the rest gap $\Delta E$, the inverse momentum Hessian of a smooth energy branch at rest, and the energy barrier for changing a record. A reference vacuum is needed for the first, differentiable motion for the second and a path class for the third.
+
+\begin{theorem}[When internal frequency fixes inertia]
+If $\omega(p)^2=\omega_*^2+c^2|p|^2/\hbar^2$ with $\omega_*>0$ and $E=\hbar\omega$ on the positive branch, then the inverse Hessian at zero is $(\hbar\omega_*/c^2)I$. In the parallel graph of Theorem 3, the smallest such scalar inertia of a first hidden sector with dimension $d$ after up to $f$ deletions at fixed total length $L$ equals $\pi\hbar C_{d+f}/(cL)$. This applies to one excitation in the chosen sector.
+\end{theorem}
+\begin{proof}
+Twice differentiate $E^2=(\hbar\omega_*)^2+c^2|p|^2$ at zero, where the gradient vanishes. Substitute $\omega_*=ck_*$ and Theorem 3.
+\end{proof}
+
+Thus the invariant product $McL/\hbar$ can reflect the arithmetic price of degeneracy under an explicit dispersion law. With arbitrary dispersion the rest value does not fix curvature. Adding a multiple of conserved charge shifts the common phase frequency in Theorem 11 while preserving the density evolution, curvature and fixed-charge barrier. Even at unchanged $mN$, varying $g$ changes the barrier. These counterexamples separate three operational questions that the word mass can hide.
+
+\paragraph{Physical checks and possible falsification.}
+In vacuum relativity a closed system at rest gaining internal energy $\delta E$ gains mass $\delta E/c^2$. Rainville et al. \cite{rain} compared atomic mass differences with gamma-ray energies in neutron capture. That comparison concerns total energy, not bit count. For a cavity photon in the ideal constant-index approximation, a fixed longitudinal wavenumber gives the dispersion in Theorem 15 with the medium light speed and transverse momentum. Klaers et al. \cite{klaers} realized a gas with effective transverse photon mass. The mirrors supply confinement. T\"orm\"a, Liang and Peotta \cite{flat} give a different link between geometry and pair mobility in flat bands.
+
+For the proposed three-channel test first measure all three dispersions and nonlinear coefficients independently. Verify the sign of the mixed energy after subtracting the pure channel terms, and check the matching $m_0g_0^2=mg^2$. Prepare opposite windings, vary the common momentum and measure the branch curvature. Independently map constrained energies versus occupations, permitting separated centers. A lower value than Theorem 11 at calibrated fixed charge and momentum would falsify the model or its calibration. A failure to switch by itself would not contradict Theorem 13. Loss, finite space, disorder and a restriction to single pulses can all change the test. The cited experiments do not implement our Hamiltonian.
+
+\paragraph{Status and next test.}
+The route reduction and conditional momentum threshold in Theorem 13 are the main candidates for independent scrutiny. Existing work already covers moving vortices, cubic splitting, kinetic geometry and effective mass. We have not established priority. The sharp remaining question is whether a comparable threshold survives a diameter constraint throughout the switch. That would charge for keeping the object together as well as keeping its record.
+
 \section{Replication and review}
+Run \texttt{motion.py} in the transport experiment directory for independent grid searches and pulse quadrature. TensorScript checks the ordered cube expansion and the energy second difference. Lean verifies rational identities and conditional inequalities for the split, boost and threshold. The continuum, path lifting and spectral arguments are written proofs.
+
 Run \texttt{experiments/06-transport/transport.py} with Python 3.13. It exhausts 19,114 sets of at least two distinct positive integers with sum at most 46. It scans earlier fractions $j/n_i$ for equal-parity coincidences independently of the gcd rule. The 3,921 qualifying first-frequency sets give 64,896 survivor-set checks including zero deletions and full loss of the dark dimension. Recorded minima agree through $h=6$. This is a finite arithmetic check, not a wave evolution simulation.
 
 TensorScript \texttt{realization.thm} checks port and square identities, including the order of noncommuting products. Lean \texttt{ATG.Transport} checks integer port cancellation, conditional early-pair witnesses, sharp deletion arithmetic, the price comparison and a cleared square. The spectral arguments, prime minimization and physical interpretation have written arguments only. Existing work establishes vertex invisibility and graph mass reduction. The candidate contribution for review is the exact first-frequency distinct-length price with deletion tolerance. We found no priority guarantee. An extended run through cost 63 checks 142,237 sets, 15,698 first-frequency sets and 397,227 survivor tests, reaching seven dimensions. The accompanying feedback experiment checks the pole expansion numerically and tests the oscillator protocol. Lean additionally checks the rational gap identity, conditional barrier and leakage inequalities, projection bound and half-turn energy. TensorScript checks the ordered residual algebra. Infinite-volume dynamics and readout optimality remain written arguments.
@@ -254,5 +401,14 @@ The clique optimization, resonance mechanism, line-graph reconstruction and vibr
 \bibitem{hr} J. T. Hungerford and F. Rinaldi. \href{https://arxiv.org/abs/1709.02486}{A general regularized continuous formulation for the maximum clique problem}.
 \bibitem{singer} N. C. Singer and W. P. Seering. \href{https://doi.org/10.1115/1.2894142}{Preshaping command inputs to reduce system vibration} (1990).
 \bibitem{whitney} H. Whitney. \href{https://doi.org/10.2307/2371086}{Congruent graphs and the connectivity of graphs} (1932).
+\bibitem{gratings} A. Gubeskys and B. A. Malomed. \href{https://arxiv.org/abs/nlin/0310017}{Solitons in a system of three linearly coupled fiber gratings}.
+\bibitem{triple} M. C. P. dos Santos, W. B. Cardoso, D. V. Strunin and B. A. Malomed. \href{https://arxiv.org/abs/2410.12610}{Spontaneous symmetry breaking and vortices in a tri-core nonlinear fractional waveguide}.
+\bibitem{ozawa} H. Ozawa, R. Yamamoto and T. Fukuhara. \href{https://arxiv.org/abs/2304.07930}{Observation of chiral-mode domains in a frustrated XY model on optical triangular lattices}.
+\bibitem{helm} J. L. Helm, S. J. Rooney, C. Weiss and S. A. Gardiner. \href{https://arxiv.org/abs/1401.7202}{Splitting bright matter-wave solitons on narrow potential barriers}.
+\bibitem{moduli} C. Adam et al. \href{https://arxiv.org/abs/2304.07895}{Moduli space for kink collisions with moving center of mass}.
+\bibitem{fan} K. Fan. \href{https://pmc.ncbi.nlm.nih.gov/articles/PMC1063101/}{On a theorem of Weyl concerning eigenvalues of linear transformations I} (1949).
+\bibitem{rain} S. Rainville et al. \href{https://pubmed.ncbi.nlm.nih.gov/16371997/}{A direct test of $E=mc^2$}. Nature 438 (2005).
+\bibitem{klaers} J. Klaers, J. Schmitt, F. Vewinger and M. Weitz. \href{https://arxiv.org/abs/1007.4088}{Bose-Einstein condensation of photons in an optical microcavity}.
+\bibitem{flat} P. T\"orm\"a, L. Liang and S. Peotta. \href{https://arxiv.org/abs/1810.09870}{Quantum metric and effective mass of a two-body bound state in a flat band}.
 \end{thebibliography}
 \end{document}

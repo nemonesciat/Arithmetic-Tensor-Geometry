@@ -304,7 +304,12 @@
     "XXXVIII-7": "On a ring with one lead per vertex, the least total half-wave count for a first hidden mode is the smallest even integer at least b(b+1)/2, where b counts distinct segments.",
     "XXXVIII-8": "On a bounded-degree graph, amplitudes drive the bonds that transmit them. The lowest energy at fixed charge selects a largest fully connected group of sites. On a bipartite graph, weak background transmission still allows an all-time bound on escape from one pair.",
     "XXXVIII-9": "For a stable equal-phase pair, the amount removed controls phase resolution. Two equal readings half a bond period apart can leave zero excess vibration at the reduced charge.",
-    "XXXVIII-10": "One equal-intensity ground state per edge determines a connected triangle-free graph from absolute overlaps alone. A shared endpoint gives overlap one half."
+    "XXXVIII-10": "One equal-intensity ground state per edge determines a connected triangle-free graph from absolute overlaps alone. A shared endpoint gives overlap one half.",
+    "XXXVIII-11": "A localized pulse on a line with three internal channels supports either direction of winding. Its momentum divided by velocity is mN, independent of the winding and focusing strength.",
+    "XXXVIII-12": "On a line with three equally dispersive channels, the least energy barrier for reversing the pulse winding is mg²N³/32 at every momentum. The bit is protected by a majority of the total charge N.",
+    "XXXVIII-13": "A heavier third channel can make switching between opposite currents energetically accessible. The least barrier equals a one-dimensional optimization over how much charge visits the third channel.",
+    "XXXVIII-14": "A field constrained to translate rigidly pays for the spatial derivatives of its record. Four orthogonal scalar records in a fixed interval can each cost 7.5 basic units, while supporting every normalized superposition costs 16.",
+    "XXXVIII-15": "For a positive relativistic dispersion branch, rest frequency fixes inverse energy curvature. On distinct parallel paths this converts a minimum length theorem into an arithmetic bound on the inertia of one hidden excitation."
   },
   "specific": {
     "xvii-theorem-5": [
@@ -406,6 +411,21 @@
     ],
     "XXXVIII-10": [
       "Use unit norm states on a simple graph with at least one edge. Each occupies only its two endpoints. Joining states with nonzero overlap gives the line graph. Its maximal nonsingleton cliques recover stars, and missing endpoints are leaves."
+    ],
+    "XXXVIII-11": [
+      "Use units with ℏ = 1. Each channel i has a positive kinetic mass mᵢ, focusing coefficient gᵢ and charge Nᵢ equal to its integrated squared amplitude. The two windings share coefficients m and g. The auxiliary channel pays J per charge. Mixed quartic energy is nonnegative and vanishes on pure states. Total momentum P is fixed and the longitudinal line is unbounded."
+    ],
+    "XXXVIII-12": [
+      "A record is one of two opposite triangle windings. All channels have kinetic mass m and cubic focusing strength g. The auxiliary channel has positive offset. At fixed total charge and momentum, continuous field paths may separate into distant pulses. The nonnegative mixed energy vanishes on each pure channel. This is a path barrier, not a rate."
+    ],
+    "XXXVIII-13": [
+      "For a three-channel pulse let the auxiliary mass be m(1+α), with α positive, and choose auxiliary focusing strength g/√(1+α). Let N be total charge and P fixed momentum. C = mg²N³/24 is binding magnitude, j = JN is the full auxiliary offset and K = αP²/(2mN). F is the edge cost at auxiliary fraction z. G is the cost at a tie between the two windings. Profiles may separate arbitrarily far on the line."
+    ],
+    "XXXVIII-14": [
+      "Profiles vanish at the interval endpoints and have r complex components, total squared norm one and kinetic coefficient σ. The interval length is L and the basic unit is σπ²/L². The first D sine frequencies with polarization multiplicity determine both optima. This is a constrained kinetic model."
+    ],
+    "XXXVIII-15": [
+      "The excitation energy is ℏ times angular frequency, p denotes momentum and c the propagation speed. A hidden mode vanishes on the two open leads. Require d independent modes after f deletions at the original first hidden frequency on total length L. For h = d + f, Cₕ is one plus the sum of the first h odd primes for h ≤ 2 and seven plus the sum of the first h − 1 odd primes otherwise."
     ]
   }
 }

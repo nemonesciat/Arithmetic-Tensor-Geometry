@@ -35,8 +35,8 @@ routes=[
  ['vi-theorem-4','xx-theorem-3','xxiii-theorem-1','xxxii-theorem-2']),
 ('Applications','What does it cost to keep a useful record?',
  'XXXIII XXXIV XXXV XXXVI XXXVII XXXVIII',
- 'Rounding can change the preferred training order or turn a contraction into a finite machine. Communication adds deadlines. A record also has to survive the next transformation if the original input is no longer available. This last requirement connects the consistency problem of Paper XXIV to the predictive experiment in XXXVII. In XXXVIII, count what can oscillate inside a network while both exits remain silent. A separate field-driven lattice binds a pair without walls and permits two readings that cancel residual vibration.',
- ['XXXIV-1','XXXV-1','XXXVI-5','xxiv-theorem-1','XXXVII-4','XXXVIII-3','XXXVIII-8','XXXVIII-9'])]
+ 'Rounding can change the preferred training order or turn a contraction into a finite machine. Communication adds deadlines. A record also has to survive the next transformation if the original input is no longer available. This last requirement connects the consistency problem of Paper XXIV to the predictive experiment in XXXVII. In XXXVIII, count what can oscillate inside a network while both exits remain silent. A separate field-driven lattice binds a pair without walls and permits two readings that cancel residual vibration. Moving pulses distinguish inertia from the energy barrier against a change of internal record.',
+ ['XXXIV-1','XXXV-1','XXXVI-5','xxiv-theorem-1','XXXVII-4','XXXVIII-3','XXXVIII-8','XXXVIII-9','XXXVIII-13'])]
 questions=[
 ('Indispensable concepts','Can we identify what every minimum set of generators has in common? On the sign cube, compare the bases (a, b) and (a, ab). They recover the same answers but use different primitive features.'),
 ('Size and computation','Hold the bit budget fixed. Compare linear and multiplicative readers on the same questions and count operations as well as stored labels. Two signs generate three orthogonal parity features, yet linear readout of all three needs three coordinates.'),

@@ -57,8 +57,13 @@ papers = [
    'When does parity replace primes?',
    'Can a field bind itself without a wall?',
    'How much vibration does a reading leave?',
-   'Can overlaps reveal the underlying graph?'],
-  {i:'Transport' for i in (1,2,3,4,5,8,9)})]
+   'Can overlaps reveal the underlying graph?',
+   'What is the inertia of a moving internal current?',
+   'How much energy protects a moving bit?',
+   'Can momentum remove the protection of a record?',
+   'Does carrying more shapes increase inertia?',
+   'When does an internal frequency determine mass?'],
+  {i:'Transport' for i in (1,2,3,4,5,8,9,11,12,13)})]
 paths = set()
 def save(path, text):
     path.parent.mkdir(exist_ok=True,parents=True)
@@ -77,7 +82,7 @@ def page(path,title,body):
 <main><h1>{e(title)}</h1>{body}</main><hr>Independent review drafts · Mathematics and selected formalizations by OpenAI Codex · Research direction and curation by Ben Krueger</body></html>
 ''')
 
-index = '''<p>Search 46 statements across Papers XXXIII–XXXVIII. These drafts extend the original 32-paper benchmark. Each entry includes the source statement and links to the argument in context.</p>
+index = '''<p>Search 51 statements across Papers XXXIII–XXXVIII. These drafts extend the original 32-paper benchmark. Each entry includes the source statement and links to the argument in context.</p>
 <label for="query">Filter by paper, title or statement</label><input id="query" type="search" placeholder="Try rank, rounding or XXXIV"><p id="count" aria-live="polite"></p>'''
 for num,slug,title,names,lean in papers:
     stem = 'notes/visibility/paper-'+num.lower()+'-'+slug
@@ -129,7 +134,10 @@ for num,slug,title,names,lean in papers:
                          4:'Lean checks the balancing identity over integers. The real dimension and adaptive lower bounds are written proofs.',
                          5:'Lean checks the cleared square identity on integers. Positive real optimization and physical assumptions remain in the manuscript.',
                          8:'Lean checks the gap identity, crossing contradiction and leakage inequality over rationals under local hypotheses. Stability and dynamics are written proofs.',
-                         9:'Lean checks the projection inequality and half-turn energy over rationals. Scheduling and decoding are written proofs.'}[i]
+                         9:'Lean checks the projection inequality and half-turn energy over rationals. Scheduling and decoding are written proofs.',
+                         11:'Lean checks scalar boost identities. Field solutions and energy infima are written proofs.',
+                         12:'Lean checks cubic splitting, the half-charge contradiction and barrier constants. Path lifting is a written proof.',
+                         13:'Lean checks the simplex decomposition and threshold polynomial bound. The continuum minimax theorem is a written proof.'}[i]
         records.append(dict(id=f'{num}-{i}',url=base+path,paper=num,title=title,heading=name,
           statement_tex=statement.strip(),source=repo+stem+'.tex',pdf=repo+stem+'.pdf',
           source_sha256_lf=hashlib.sha256(source.encode()).hexdigest(),related_lean=link,scope=scope))

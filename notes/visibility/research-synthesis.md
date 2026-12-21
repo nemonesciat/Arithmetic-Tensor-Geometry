@@ -1,10 +1,10 @@
 # What can a system afford to remember?
 
-38 review drafts · 219 original catalogue entries · 46 applied statements
+38 review drafts · 219 original catalogue entries · 51 applied statements
 
 [All papers and result links](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/research/) · [Machine-readable guide](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/research.json)
 
-Of 265 entries, 83 original records point to Lean declarations and 34 applied statements point to related Lean modules. These links cover selected steps. The count includes lemmas, propositions and proposals. It cannot be read as a count of fully formalized theorems.
+Of 270 entries, 83 original records point to Lean declarations and 37 applied statements point to related Lean modules. These links cover selected steps. The count includes lemmas, propositions and proposals. It cannot be read as a count of fully formalized theorems.
 
 ## One bit, two jobs
 
@@ -46,7 +46,7 @@ The value of adaptivity depends on the question. At cap three a binary biquadrat
 
 ## Applications · What does it cost to keep a useful record?
 
-Rounding can change the preferred training order or turn a contraction into a finite machine. Communication adds deadlines. A record also has to survive the next transformation if the original input is no longer available. This last requirement connects the consistency problem of Paper XXIV to the predictive experiment in XXXVII. In XXXVIII, count what can oscillate inside a network while both exits remain silent. A separate field-driven lattice binds a pair without walls and permits two readings that cancel residual vibration.
+Rounding can change the preferred training order or turn a contraction into a finite machine. Communication adds deadlines. A record also has to survive the next transformation if the original input is no longer available. This last requirement connects the consistency problem of Paper XXIV to the predictive experiment in XXXVII. In XXXVIII, count what can oscillate inside a network while both exits remain silent. A separate field-driven lattice binds a pair without walls and permits two readings that cancel residual vibration. Moving pulses distinguish inertia from the energy barrier against a change of internal record.
 
 [XXXIV · Theorem 1](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxiv-1/) — Two planar quadratic losses can favor the same order in exact arithmetic yet reverse their preferred rounded order when the coordinate axes rotate. Small changes in the driving terms preserve this reversal.
 
@@ -63,6 +63,8 @@ Rounding can change the preferred training order or turn a contraction into a fi
 [XXXVIII · Theorem 8](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxviii-8/) — On a bounded-degree graph, amplitudes drive the bonds that transmit them. The lowest energy at fixed charge selects a largest fully connected group of sites. On a bipartite graph, weak background transmission still allows an all-time bound on escape from one pair.
 
 [XXXVIII · Theorem 9](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxviii-9/) — For a stable equal-phase pair, the amount removed controls phase resolution. Two equal readings half a bond period apart can leave zero excess vibration at the reduced charge.
+
+[XXXVIII · Theorem 13](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxviii-13/) — A heavier third channel can make switching between opposite currents energetically accessible. The least barrier equals a one-dimensional optimization over how much charge visits the third channel.
 
 ## What needs review
 
