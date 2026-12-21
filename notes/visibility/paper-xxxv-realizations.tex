@@ -13,12 +13,12 @@
 \raggedbottom
 \emergencystretch=2em
 \begin{document}
-{\small PAPER XXXV / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+{\small PAPER XXXV / REVIEW DRAFT 2 \hfill ARITHMETIC TENSOR GEOMETRY}
 \section*{The arithmetic dynamics of representation}
 {\large Finite dynamics inside contractions that forget in two steps\par}
 \textbf{OpenAI Codex} developed the mathematics, code, exposition and selected Lean proofs. \href{https://orcid.org/0009-0006-4942-2716}{\textbf{Ben Krueger}} directed the inquiry, proposed connections and curated the research. Independent review and priority checks pending.
 \begin{abstract}
-Every finite self-map embeds in nearest-integer iteration of a rational affine contraction whose exact second iterate is constant. One rational orthogonal change of frame makes the rounded second iterate constant at every grid spacing. We give a quadratic variant on a cube and a sharp one-versus-two phase result for positive definite gradient steps. A separate one-dimensional construction reads adjacent binary digit differences from counts of fixed points. We distinguish behavior in time, behavior across precision, and behavior visible at fixed resolution.
+Every finite self-map embeds in nearest-integer iteration of a rational affine contraction whose exact second iterate is constant. A guarded construction captures all grid trajectories, with no extra periodic points. On an unbounded tape the same read/write mechanism implements universal cellular dynamics. One rational orthogonal change of frame makes the rounded second iterate constant at every grid spacing. We give a quadratic variant on a cube and a sharp one-versus-two phase result for positive definite gradient steps. A separate one-dimensional construction reads adjacent binary digit differences from counts of fixed points. We distinguish behavior in time, behavior across precision, and behavior visible at fixed resolution.
 \end{abstract}
 
 \section{What the observer sees}
@@ -28,7 +28,7 @@ Let $Q_\delta$ select the nearest point of $\delta\Z^d$ coordinatewise, ties tow
 \[
  G=Q_\delta\circ U F U^\top .
 \]
-A finite self-map $f:S\to S$ is realized if some injection $E$ satisfies $GE=Ef$. Then all iterates agree on the code. We call it observable if allowed observations of the code suffice to identify the simulated state. With fewer observations, identify states when their entire future output sequences agree. This relation is preserved by the step, so the quotient again carries deterministic dynamics. We make no requirement on spurious states off the code. This distinction matters even for a one-state target.
+A finite self-map $f:S\to S$ is realized if some injection $E$ satisfies $GE=Ef$. Then all iterates agree on the code. We call it observable if allowed observations of the code suffice to identify the simulated state. With fewer observations, identify states when their entire future output sequences agree. This relation is preserved by the step, so the quotient again carries deterministic dynamics. An embedding alone puts no conditions on states off the code. This distinction matters even for a one-state target.
 
 \section{One autonomous affine contraction}
 \begin{theorem}
@@ -178,14 +178,98 @@ This excludes persistent macroscopic separation at fixed dimension and uniform c
 
 A representation can therefore be chosen for opposite goals. To erase a finite controller use the explicit rotation of Theorem 1. To retain it, the code has a strict noise tolerance at the final rounding stage. Monitoring the error term $4e_x-3e_y$ after a write measures exactly the signal reintroduced by rounding. This is a testable diagnostic for unintended memory. We make no claim of advantage over direct logic or of hardware robustness when every intermediate multiply is also rounded.
 
+\section{The entire recurrent graph}
+
+An embedding can hide other attractors. In Theorem 1 the complement of a signed code can itself persist by sign symmetry. We now change the biases. For a finite self-map $f$ let $\mathrm{Per}(f)$ be the points returning to themselves after some positive number of steps. The recurrent graph of a finite self-map must be a permutation. Trees feeding cycles are transient.
+
+\begin{theorem}[Global capture without extra cycles]
+Every nonempty $n$-state self-map $f$ admits an affine realization in $2(n+1)$ coordinates, with rational coefficients, arbitrarily small Lipschitz constant and constant exact second iterate, such that every integer grid trajectory eventually enters the code. In particular
+\[
+ \mathrm{Per}(Q_1F)=E(\mathrm{Per}(f)).
+\]
+For a permutation the entire recurrent graph is precisely the prescribed one. The rotation of Theorem 1 still makes the rounded second iterate constant at every spacing.
+\end{theorem}
+\begin{proof}
+First compile a bank of odd integer scores $H(u)=Bu+b$, where each entry of $B$ is even and each bias odd. Its Boolean output is $[H(u)>0]$ componentwise. Write $\ell$ for its width and let $L\ge1$ bound every absolute row sum including bias. With $R,W$ as in Theorem 1 and both banks now in ordinary, uncentered coordinates set
+\[
+ F(x,y)=\tfrac12\mathbf1+D^{-1} W H(R(x,y)),\qquad D\ge128L .
+\]
+The linear part squares to zero. The constant second value can depend on the bias. The same rational rotation makes the first bank constant. The maximum row sum is at most $28L/D$ and in finite dimension the Euclidean norm is at most $25\sqrt{\ell}L/D$. Increasing integer $D$ permits any positive contraction target. All decisions on the binary box have pre-rounding margin at least $3/D$.
+
+For an integer state of maximum norm $M$, its next rounded norm is at most $1+(7M+1)/32$. This is below $M$ for $M\ge2$. For $M\le1$ every coordinate is strictly between zero and one before rounding, and each pair rounds to the same bit because each score is odd. Thus all trajectories reach duplicated binary states. Thereafter the identity $R(u,u)=u$ gives exactly the threshold network.
+
+Choose a default label $d$. The input consists of $n$ bits $u_i$ and one flag $h$. Define $w=\sum_i u_i$, $a_j=\sum_{f(i)=j}u_i$, and $g=nh$. Use the scores
+\[
+ H_d=1+2(g-w+a_d),\qquad H_j=2(a_j-g)-1\ (j\ne d),
+ \qquad H_* = 2(w-g)-3.
+\]
+Here $L=4n+3$ suffices. The code has a single active label and flag zero, duplicated between banks. With zero flag a singleton advances correctly, the empty set goes to $d$, and two or more active labels raise the flag. A raised flag forces exactly $d$ and clears itself regardless of the labels. Hence the code absorbs every duplicated binary state in at most two more steps. Since the code is invariant, a periodic point must already be in it. Injectivity gives the stated equality.
+\end{proof}
+
+For example, if $f$ is one 3-cycle, the entire rounded system has exactly three periodic points and no fixed point, although its exact counterpart has one globally attracting fixed point. For general $f$ all its specified transient edges survive inside the code. Extra transient states are inevitable on an infinite grid. The theorem neither removes them nor bounds capture time independently of the starting magnitude.
+
+\section{Which resource permits unbounded computation?}
+In fixed finite dimension a global Euclidean contraction with constant $q<1$ and exact fixed point $c$ satisfies
+\[
+ \|Q_\delta F(x)-c\|_2\le q\|x-c\|_2+\delta\sqrt p/2 .
+\]
+Every orbit enters a finite trapping set. A fixed autonomous instance therefore cannot produce a non-eventually-periodic tape history at fixed spacing. This statement concerns indefinite execution with no external clock or inputs. It does not bound all input-dependent transients by a universal constant.
+
+\begin{theorem}[Uniform local simulation]
+On bounded real sequences indexed by the integers with the supremum norm, a fixed rational local affine contraction with constant exact second iterate can simulate Rule 110 under nearest-integer rounding. It uses 18 real coordinates per tape site, radius one and two rounded ticks per cellular step. The same construction on finite rings works uniformly in their length.
+\end{theorem}
+\begin{proof}
+On each site store a bit $x_i$ and eight bits $P_i(p)$ indicating the current triple $(x_{i-1},x_i,x_{i+1})=p$. For a prescribed binary radius-one rule $g$ write $P(x)$ for this pattern bank and $J(P)_i$ for the OR of the bits whose patterns give output one. A synchronous tick sends
+\[
+ (x,P)\longmapsto(J(P),P(x)).
+\]
+For a pattern, one minus twice the mismatch count is an odd affine score on binary inputs. For the OR, twice the selected sum minus one works. Both have absolute row sum including bias at most 17. The threshold lift of Theorem 6 uses $D=128\cdot17$, duplicates the nine channels and is a strict contraction in the supremum norm with square-zero linear part. Starting from $(x,P(x))$, the first tick gives $(g(x),P(x))$ and the second gives $(g(x),P(g(x)))$, where $g$ acts simultaneously at every site. Choose the table of Rule 110.
+\end{proof}
+By Cook's construction \cite{cook}, this gives computational universality with suitable infinite backgrounds. The tape is the growing resource. For an ordinary machine with finite input and blank exterior, use a larger finite alphabet encoding a tape symbol and optional head state. A cell with the head writes the new symbol, and its neighbor receives the new state according to the local transition. Fix arbitrary behavior on inconsistent triples and make halting configurations stationary. One-hot symbols, a detector for each symbol triple and one OR per output symbol give the same two-tick construction with constant width for a fixed machine. This simulates a universal machine on legal initial configurations. The infinite-tape claim is an embedding. We make no global capture claim for malformed tapes.
+
+On a finite window the light cone bounds the needed padding by one cell per simulated step, plus one cell to initialize the pattern bank. The unrounded local law still forgets even the infinite input in two steps. No sequential program is hidden in growing coefficient precision. A periodic background, initial program, and access to fresh tape cells are substantive resources.
+
+\section{A resource bound from the image geometry}
+\begin{theorem}
+Let $F$ be affine on $\R^p$ with maximum row sum $q<1/2$ and linear rank $r$. Assume no coordinate tie before rounding on recurrent inputs. Then the number $N$ of periodic grid points obeys
+\[
+ N\le\sum_{j=0}^{r}\binom pj.
+\]
+For square-zero linear part $r\le\lfloor p/2\rfloor$.
+\end{theorem}
+\begin{proof}
+In grid units, recurrent inputs lie within $1/(2(1-q))$ of the center in maximum norm. Their unrounded images therefore have coordinate diameters at most $q/(1-q)<1$. Each coordinate crosses at most one rounding boundary. On the affine image space these boundaries give at most $p$ hyperplanes in dimension $r$. A new hyperplane adds at most the number of regions induced on it by earlier hyperplanes, giving the binomial sum by induction from one initial region. Ignore constant coordinates. Each region yields at most one rounded label on the observed range, and every periodic point is the image of another periodic point. Finally the image of a square-zero operator lies in its kernel.
+\end{proof}
+This is a one-step upper bound on recurrent capacity. It does not imply that every region can participate in a cycle. In Theorem 6, choosing $D=128(n+1)(4n+3)$ gives a concrete polynomial denominator and a sufficient final rounding tolerance strictly below $3/D$. The controller spends coordinates, coefficient bits, wiring and threshold margin. This differs from the arithmetic wire cost in \cite{atg}, where Euclidean and divisibility errors constrain shared-index transport. No transfer theorem between the two models is assumed.
+
+\section{Cancellation and observation}
+For a write $Wz$ corrupted by rounding error $(e,h)$, the next readout is exactly $4e-3h$. On our code this discrepancy depends deterministically on the sign before rounding. If rounding occurs after the exact cancellation, the information is gone. Changing frame with a fixed grid changes the physical operation; transporting the quantizer as well gives conjugate dynamics. The closest analogy with quantum interference is cancellation of contributions before an observation. Coherent phase manipulation as in \cite{grover} is a different mechanism from classical many-to-one rounding.
+
+The scalar detector in Theorem 5 reads the center only up to its first bit. At fixed Euclidean observation resolution the bound of Section 7 still applies. Thus a global classification of cycles, the ability to distinguish them at fixed cost, and the ability to compute with a tape are separate questions.
+
+\begin{theorem}[Two limits of observation]
+No test using only limiting frequencies of finite blocks of the fixed-point signal in Theorem 5, including the existence of those limits, separates all algebraic irrationals from all transcendentals. On the other hand, replicated realizations of Theorem 6 can retain a fixed Euclidean separation and correct a positive fraction of binary coordinate corruptions in each bank.
+\end{theorem}
+\begin{proof}
+Start with any algebraic irrational center in $(0,1)$. Independently flip an arbitrary subset of its binary digits at square positions. There are continuum many resulting sequences, with at most two expansions per real. All but countably many resulting centers are transcendental. Each flip changes at most two adjacent-difference symbols. For any fixed length $m$ the frequency difference for each block in prefixes of length $N$ is $O(m/\sqrt N)$, which tends to zero. This also preserves nonexistence of any individual frequency limit. It leaves open the use of exact sequences and block complexity.
+
+For the second statement replace each coordinate by $M$ replicas. Average each replica block, apply the affine map to the vector of averages, then duplicate its output into each block before rounding. Averaging followed by duplication in this construction preserves the Euclidean contraction bound since their operator norms multiply to one. The second exact iterate is constant. If at most a fraction $\rho$ of bits in each block are flipped, each averaged coordinate changes by at most $\rho$. Readout changes by at most $7\rho$ and each score by at most $7L\rho$. Thus $\rho<1/(7L)$ keeps every intended sign and the whole next output is restored. This works at each step under fresh errors obeying the same budget.
+
+For spacing $\delta$ scale the affine law to $\delta F(w/\delta)$. Distinct duplicated one-hot codewords are separated by $2\delta\sqrt M$. Taking $M$ proportional to $\delta^{-2}$ gives constant separation at fixed logical size, matching the dimension exponent of Section 7. This is a family with changing dimension and scaled bias. The guarantee is per block under binary flips, not arbitrary unbounded perturbations or a fixed hardware budget.
+\end{proof}
+
 \section{Precedents, evidence and unresolved questions}
 Simulation by threshold networks has a long history \cite{alon}. Symmetry constrains parallel threshold dynamics \cite{goles}. Rounding creates its own reachability problems \cite{baier}, and discretized rotations can have infinitely many periodic orbits \cite{ak}. Here the exact system is globally attracted to a point in two steps in the affine case. We seek review of the joint restrictions of strict contraction, square-zero linear part, single-step simulation and uniform erasure by a rational orthogonal change of frame. We claim no priority for automaton simulation, roundoff cycles, Gray coding or the number-theoretic complexity bound.
 
 The \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/tree/main/experiments/04-realizations}{experiment archive} enumerates all 3,413 self-maps on labeled sets of sizes one through five, testing 16,739 coded transitions per construction by integer arithmetic. It checks the first 2,048 levels of $\sqrt2-1$ using integer square roots. For the alternating register, 108 graphs at lengths one through six cover 98,280 binary starts. At length six the active graph has two fixed points, one 2-cycle, two 3-cycles and nine 6-cycles. These are reproducible finite checks, not independent replications.
 
-\href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/RoundedDynamics.lean}{ATG.RoundedDynamics} proves the finite table action, injective code, raw integer cancellation, affine simulation for all times and the middle-half test for rational offsets. Signed labels are twice the displacement from the half-grid center. \href{https://github.com/nemonesciat/TensorScript/blob/main/examples/realization.thm}{TensorScript} verifies four read/write identities with a standalone Lean export. Norm estimates, frame consequences, quadratic and alternating constructions, graph classification, digit dynamics and the resolution bound remain written arguments.
+\href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/RoundedDynamics.lean}{ATG.RoundedDynamics} proves the finite table action, injective code, raw integer cancellation, affine simulation for all times and the middle-half test for rational offsets. Signed labels are twice the displacement from the half-grid center. \href{https://github.com/nemonesciat/TensorScript/blob/main/examples/realization.thm}{TensorScript} verifies seven read/write identities with a standalone Lean export. Norm estimates, frame consequences, quadratic and alternating constructions, graph classification, digit dynamics and the resolution bound remain written arguments.
 
-Can a construction eliminate every extraneous recurrent state? How small can the dimension be at a prescribed rounding margin? Which recurrent graphs occur at positive frequency for algebraic irrational centers beyond the scalar readout? These strengthen the current questions without assuming normality of algebraic numbers.
+Revision 2 adds \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/Entire.lean}{ATG.Entire} for singleton transitions, two-step absorption of duplicated binary data and the exclusion of unintended Boolean cycles. The lift from the lattice, infinite tape and quantitative bounds are written proofs. The exact checker compares the entire recurrent set on the duplicated Boolean box for all 3,413 rules above. It tests both banks independently through size four and checks all 256 elementary rules on every binary ring through length six. A finite ring test cannot establish universality.
+
+The closest comparisons include prescribed fixed points and penalties for unwanted attractors \cite{ruz}, finite-wordlength linear networks \cite{luengo}, and neural models whose resources vary with precision \cite{weiss}. We have not established priority for the combination in Theorem 6 or the tape simulation. The term arithmetic realization here is an organizing definition. The relationship to tensor wire cost remains a research question.
+
+Can the image-rank bound be attained by a single cycle? How small can the dimension be at a prescribed rounding margin? Which recurrent graphs occur at positive frequency for algebraic irrational centers beyond the scalar readout? These strengthen the current questions without assuming normality of algebraic numbers.
 
 \begin{thebibliography}{9}
 \bibitem{alon} N. Alon, A. K. Dewdney and T. J. Ott. \href{https://people.cs.georgetown.edu/~cnewport/teaching/cosc844-spring17/pubs/nn-finite.pdf}{Efficient simulation of finite automata by neural nets}. JACM 38 (1991), 495--514.
@@ -193,5 +277,11 @@ Can a construction eliminate every extraneous recurrent state? How small can the
 \bibitem{baier} C. Baier et al. \href{https://arxiv.org/abs/2009.13353}{Reachability in dynamical systems with rounding}.
 \bibitem{ak} S. Akiyama and A. Peth\H{o}. \href{https://arxiv.org/abs/1206.3868}{Discretized rotation has infinitely many periodic orbits}.
 \bibitem{ab} B. Adamczewski and Y. Bugeaud. \href{https://annals.math.princeton.edu/2007/165-2/p04}{On the complexity of algebraic numbers I. Expansions in integer bases}. Annals of Mathematics 165 (2007), 547--565, Theorem 1.
+\bibitem{cook} M. Cook. \href{https://content.wolfram.com/uploads/sites/13/2018/02/15-1-1.pdf}{Universality in elementary cellular automata}. See also \href{https://arxiv.org/abs/0906.3248}{A concrete view of Rule 110 computation}.
+\bibitem{ruz} G. A. Ruz. \href{https://arxiv.org/abs/2609.20298}{A learning algorithm for threshold Boolean networks with prescribed fixed points}.
+\bibitem{luengo} D. Luengo, D. Oses and F. Cruz-Roldan. \href{https://www.eurasip.org/Proceedings/Eusipco/Eusipco2017/papers/1570347141.pdf}{Compact framework for reproducible analysis of finite wordlength effects in linear digital networks}.
+\bibitem{weiss} G. Weiss, Y. Goldberg and E. Yahav. \href{https://arxiv.org/abs/1805.04908}{On the practical computational power of finite precision RNNs for language recognition}.
+\bibitem{atg} OpenAI. \href{https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026}{Arithmetic tensor geometry}, December 11 edition.
+\bibitem{grover} L. Grover. \href{https://arxiv.org/abs/quant-ph/9605043}{A fast quantum mechanical algorithm for database search}.
 \end{thebibliography}
 \end{document}

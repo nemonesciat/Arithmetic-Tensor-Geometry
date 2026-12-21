@@ -4,6 +4,14 @@
 
 An exact affine step writes into the kernel of its own readout. After two exact steps all inputs agree. Rounding each write near a half-grid center restores a duplicated sign and lets a linear table implement any finite deterministic rule on designated code states. A rational rotation removes the effect. Grid arithmetic is unbounded with exact intermediates and nearest rounding, ties up.
 
+## Revision 2 · Entire recurrent graph and computation
+
+Run `python entire.py` with assertions enabled. The new controller is a separate construction from the original signed encoder. [ATG.Entire](../../lean/ATG/Entire.lean) proves its one-hot transition, two-step absorption and exclusion of extra Boolean cycles.
+
+- [Entire recurrent sets](entire.csv) compares the eventual image of the full duplicated Boolean cube with that of the prescribed map, rule by rule. 208,660 duplicated starts through five labels. The all_pair_starts column counts additional two-bank input checks through four labels (zero means skipped at five). The grid trapping proof covers arbitrary integer inputs. Additional transients are allowed.
+- [Elementary cellular rules](rings.csv) checks every one of the 256 binary radius-one truth tables on all binary ring inputs through length six. Its 32,256 cases compare two rounded ticks with one cellular step including the pattern bank. Finite experiments do not establish infinite-tape universality.
+- The three scripts use only exact integers. The communication and precision costs of implementing the infinite tape in physical hardware are outside this model.
+
 ## Reproduction
 
 Use Python 3.10 or newer from this directory with assertions enabled. No external packages or downloads are needed.
@@ -11,6 +19,7 @@ Use Python 3.10 or newer from this directory with assertions enabled. No externa
 ~~~sh
 python finite.py
 python register.py
+python entire.py
 ~~~
 
 - [finite.csv](finite.csv) tests all 3,413 labeled self-maps on sets of sizes 1 through 5. For each of the 16,739 coded inputs the program checks the affine and quadratic updates and a pair of positive definite updates. It uses twice-centered grid coordinates and integer numerators. In the quadratic case the zero second numerator remains zero under rescaling. It makes no assertion about arbitrary off-code states.

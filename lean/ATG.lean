@@ -1,3 +1,4 @@
+import ATG.Entire
 import ATG.RoundedDynamics
 import ATG.Orientation
 import ATG.Residual

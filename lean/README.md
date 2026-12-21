@@ -1,5 +1,7 @@
 # Lean proofs for Arithmetic Tensor Geometry
 
+[ATG.Entire](ATG/Entire.lean) checks the guarded Boolean controller in Paper XXXV revision 2. Run `lake build ATG.Entire`. The transfer from arbitrary lattice states and the tape simulation remain written proofs.
+
 [Paper XXXV](../notes/visibility/paper-xxxv-realizations.pdf) uses [ATG.RoundedDynamics](ATG/RoundedDynamics.lean) for the finite simulation and scalar threshold. Run `lake build ATG.RoundedDynamics` here.
 
 Paper XXXIV uses [ATG.Orientation](ATG/Orientation.lean) for the exact reversal and [ATG.Residual](ATG/Residual.lean) for scalar mixing and induction. Run `lake build ATG.Orientation ATG.Residual` here. The matrix argument is in the [draft](../notes/visibility/paper-xxxiv-resolution.pdf).
