@@ -1,6 +1,8 @@
 # What Survives Transformation?
 
-[All 40 drafts and 287 result entries](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/research/) · [Research synthesis](notes/visibility/research-synthesis.md) · [Machine-readable map](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/research.json)
+[All 41 drafts and 292 result entries](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/research/) · [Research synthesis](notes/visibility/research-synthesis.md) · [Machine-readable map](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/research.json)
+
+[XLI · Can a persistent record select its own size?](notes/visibility/paper-xli-scale.pdf) · [Optimal geometry](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xli-3/) · [Internal reader](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xli-4/)
 
 [XL · The inertia of information](notes/visibility/paper-xl-support.pdf) · [Cost of protecting a record](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xl-7/) · [Research programme](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Paper-XL-The-inertia-of-information)
 
@@ -11,11 +13,11 @@
 [XXXVIII · The least length of a hidden mode](notes/visibility/paper-xxxviii-transport.pdf) · [Build a hidden mode](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxviii-3/) · [Exact search](experiments/06-transport/)
 
 <details>
-<summary>Applied papers and interactive experiments · XXXIII–XL</summary>
+<summary>Applied papers and interactive experiments · XXXIII–XLI</summary>
 
 [XXXVII · What must two predictors agree on?](notes/visibility/paper-xxxvii-prediction.pdf) · [Explore the rotation experiment](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvii-4/) · [Code and data](experiments/05-prediction/)
 
-[Applied theorem supplement · XXXIII–XL](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/) · [Frame programs](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/How-many-bits-are-in-a-frame)
+[Applied theorem supplement · XXXIII–XLI](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/) · [Frame programs](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/How-many-bits-are-in-a-frame)
 
 [XXXVI · Radix, orthogonal frames and the loss of arithmetic memory](notes/visibility/paper-xxxvi-radix.pdf) · [Interactive radix calculation](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvi-1/) · [Try the five-tick exchange](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvi-5/)
 

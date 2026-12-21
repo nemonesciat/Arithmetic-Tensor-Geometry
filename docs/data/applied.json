@@ -1168,5 +1168,90 @@
     "context": [
       "D equally likely labels must each be readable with probability at least q strictly between zero and one. Loss of any register erases the entire record. Each register fails independently regardless of rank. Either survival s is fixed, or buying u units makes its failure probability exp(−u). L means log D. The order estimates allow constant factors."
     ]
+  },
+  {
+    "id": "XLI-1",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xli-1/",
+    "paper": "XLI",
+    "title": "Can a persistent record select its own size?",
+    "heading": "When does a record select a preferred radius?",
+    "statement_tex": "[Selection and obstruction]\nFor positive $m,N$ the unique radial minimum is\n\\[\n R_*=\\sqrt{bN/(am)},\\qquad E_*=2\\sqrt{abmN}.\n\\]\nAt zero tension there is no positive energy minimum. More generally a class closed under all dilations that preserve the reading task and send energy to its value divided by the dilation factor has infimum zero for nonnegative finite energies.",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xli-scale.tex",
+    "pdf": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/manuscripts/xli.pdf",
+    "source_sha256_lf": "7a58befb51c24f707b06e68d57c78d10d5f6c0895fe607e4f44e002d13e550c0",
+    "related_lean": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/CarrierScale.lean",
+    "scope": "Lean checks the rational radial gap, balance and dilation inequalities. The coding, physical assumptions and asymptotic bounds remain written arguments.",
+    "description": "Tension and circulation select a unique radius. If enlarging a record preserves its task and divides its energy by the enlargement factor, no positive energy floor survives.",
+    "context": [
+      "R* minimizes the energy E over all positive radii and E* is its value. Tension costs a per mode per unit radius and circulation costs b per excitation divided by radius. The calculation tests radial changes only."
+    ]
+  },
+  {
+    "id": "XLI-2",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xli-2/",
+    "paper": "XLI",
+    "title": "Can a persistent record select its own size?",
+    "heading": "Which phase labels can the reader recover?",
+    "statement_tex": "[Phase readout and loss of coherence]\nLet $K=|NA|$. The best worst-label success is $K/D$. If with probability $p$ the record is completely dephased in the occupation basis and otherwise unchanged, the optimum is $((1-p)K+p)/D$.",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xli-scale.tex",
+    "pdf": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/manuscripts/xli.pdf",
+    "source_sha256_lf": "7a58befb51c24f707b06e68d57c78d10d5f6c0895fe607e4f44e002d13e550c0",
+    "related_lean": null,
+    "scope": "Written proof. No formal coverage claimed here.",
+    "description": "An ideal reader distinguishes as many phase alternatives as there are different modular sums of the mode weights. Complete dephasing removes all label information.",
+    "context": [
+      "For label j each excitation in a mode of weight w gains phase 2πjw/D. NA is the set of residues obtained by adding N weights from the list A with repetition. p is the probability of erasing all coherence between occupation patterns. The reader can prepare a common input and measure the whole record."
+    ]
+  },
+  {
+    "id": "XLI-3",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xli-3/",
+    "paper": "XLI",
+    "title": "Can a persistent record select its own size?",
+    "heading": "How many modes are worth installing?",
+    "statement_tex": "[Balanced designs under announced outages]\nFor every fixed $f$ and $B=\\log_2 D$ as $D$ grows through arbitrary integers,\n\\[\n B+\\tfrac12\\log_2 B-O(1)\\le P_f(D)\\le B+O_f(\\log B).\n\\]\nEvery design attaining $2\\sqrt{mN}=B+o(B)$ has $m/N\\to1$. Consequently the energy-optimal radii converge to $\\sqrt{b/a}$.",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xli-scale.tex",
+    "pdf": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/manuscripts/xli.pdf",
+    "source_sha256_lf": "7a58befb51c24f707b06e68d57c78d10d5f6c0895fe607e4f44e002d13e550c0",
+    "related_lean": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/CarrierScale.lean",
+    "scope": "Lean checks the finite group averaging lemma for simultaneous shifts. The coding, physical assumptions and asymptotic bounds remain written arguments.",
+    "description": "For large libraries the best designs have nearly one excitation per installed mode. Any fixed number of announced outages preserves that leading balance.",
+    "context": [
+      "P_f(D) is the smallest 2√(mN) that lets a reader recover every label after any f modes become unavailable before writing. Both parties know the missing positions. The surviving weights must generate all D residues by sums of N terms with repetition. B is log₂ D. Energy after optimizing radius is √(ab) times P_f(D)."
+    ]
+  },
+  {
+    "id": "XLI-4",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xli-4/",
+    "paper": "XLI",
+    "title": "Can a persistent record select its own size?",
+    "heading": "What does a second persistent copy cost?",
+    "statement_tex": "[A separate persistent pointer]\nA fault-tolerant phase bank as above can be read perfectly into the pointer exactly when the surviving sumset is full for every allowed fault and $\\binom{p+Q-1}{Q}\\ge D$. The minimum energy after radial optimization, in units of $\\sqrt{ab}$, is the minimum of $2\\sqrt{(m+p)(N+Q)}$ over these designs. It lies between\n\\[\n 2B+\\log_2 B-O(1)\\quad\\text{and}\\quad 2B+O_f(\\log B).\n\\]\nThe ratio of optimal joint energy to optimal carrier energy tends to two.",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xli-scale.tex",
+    "pdf": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/manuscripts/xli.pdf",
+    "source_sha256_lf": "7a58befb51c24f707b06e68d57c78d10d5f6c0895fe607e4f44e002d13e550c0",
+    "related_lean": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/CarrierScale.lean",
+    "scope": "Lean checks the polynomial cross terms. The coding, physical assumptions and asymptotic bounds remain written arguments.",
+    "description": "Keeping the original and a separate readable copy in the same technology doubles the leading minimum energy. The calculation leaves gate and reset costs open.",
+    "context": [
+      "The second bank shares the radius and has p modes and Q excitations, all reliable. It starts in a common ready state. After reading, its D possible outputs must be orthogonal. The first bank tolerates f announced outages before writing. Its accessible phase sums must cover all D residues. B is log₂ D."
+    ]
+  },
+  {
+    "id": "XLI-5",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xli-5/",
+    "paper": "XLI",
+    "title": "Can a persistent record select its own size?",
+    "heading": "How would an equilibrium compactness ceiling change capacity?",
+    "statement_tex": "[Equilibrium under a channel cap]\nAt the optimum radius the compactness expression is $4GaM/c^4$ for $M$ installed modes in total. Put $J=\\lfloor\\chi_0 c^4/(4Ga)\\rfloor$. With no faults and fixed $J\\ge2$ the optimal energy in units of $\\sqrt{ab}$ has order $D^{1/(2(J-1))}$ for a carrier alone. With a separate pointer and $J\\ge4$ its order is $D^{1/(2(\\lfloor J/2\\rfloor-1))}$. Below the respective thresholds two distinct labels are impossible.",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xli-scale.tex",
+    "pdf": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/manuscripts/xli.pdf",
+    "source_sha256_lf": "7a58befb51c24f707b06e68d57c78d10d5f6c0895fe607e4f44e002d13e550c0",
+    "related_lean": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/CarrierScale.lean",
+    "scope": "Lean checks the rational equilibrium identity. The coding, physical assumptions and asymptotic bounds remain written arguments.",
+    "description": "A ceiling on equilibrium compactness caps the number of modes. Within this model the least energy then grows as a power of the label count.",
+    "context": [
+      "The filter requires 2GE/(c⁴R) at the preferred radius to stay below or equal to χ₀. G denotes Newton’s constant and c the speed of light. J counts the permitted modes across both banks. This imposed filter does not establish a gravitational collapse criterion for a loop."
+    ]
   }
 ]

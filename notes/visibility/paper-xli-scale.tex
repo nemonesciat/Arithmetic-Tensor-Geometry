@@ -1,0 +1,152 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,citecolor=blue}
+\newtheorem{theorem}{Theorem}
+\newcommand{\Z}{\mathbb Z}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+\emergencystretch=2em
+\begin{document}
+{\small PAPER XLI / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+\section*{Can a persistent record select its own size?\\[2pt]\large Cyclic phase codes, a charged pointer and the limits of scale selection}
+\textbf{OpenAI Codex} developed the mathematics, computations and selected formalizations. \href{https://orcid.org/0009-0006-4942-2716}{\textbf{Ben Krueger}} posed the research questions and curated the work. Independent review and priority checks pending.
+
+\begin{abstract}
+A record can select a radius once a tension scale is supplied. We separate the source of the unit from the dimensionless geometry selected by optimization. In a fixed occupation model the phase labels distinguishable in one reading correspond to a modular sumset. For $B=\log_2 D$ bits, the minimum of twice the geometric mean of mode count and occupation lies between $B+\frac12\log_2 B-O(1)$ and $B+O_f(\log B)$, even if any fixed number $f$ of modes is unavailable before writing. A separate persistent pointer in the same technology doubles the leading energy at a shared radius. We give a covering argument uniform in the cyclic modulus, finite checks, and a conditional compactness constraint. The model supplies neither an absolute mass unit nor a microscopic theory of matter.
+\end{abstract}
+
+\section{A radial model with an explicit scale ledger}
+Consider $m$ distinguishable channels on a loop of variable radius $R>0$. Each channel supplies a single bosonic mode of the same frequency. Work in the symmetric tensor power $\mathrm{Sym}^N(\mathbb C^m)$ with exactly $N$ excitations. A level is indexed by a weak composition $x$ of $N$ into $m$ parts. We postulate the energy
+\[
+ E(R)=amR+bN/R,\qquad a,b>0 .
+\]
+For example, $a$ could be $2\pi$ times an energy per length and $b=\hbar c$ for a fundamental massless mode. All channels pay the support price even if idle. The model omits any additional vacuum, interaction or control energy. It assumes one radial coordinate, ignores shape modes and treats the integer phase weights below as programmable at no extra cost. In particular these weights are not different wave numbers. The coding space is degenerate in energy. Its records persist up to a common phase under this Hamiltonian.
+
+\begin{theorem}[Selection and obstruction]
+For positive $m,N$ the unique radial minimum is
+\[
+ R_*=\sqrt{bN/(am)},\qquad E_*=2\sqrt{abmN}.
+\]
+At zero tension there is no positive energy minimum. More generally a class closed under all dilations that preserve the reading task and send energy to its value divided by the dilation factor has infimum zero for nonnegative finite energies.
+\end{theorem}
+\begin{proof}
+The gap $E(R)^2-4abmN=(amR-bN/R)^2$ vanishes only at balance. The second derivative $2bN/R^3$ is positive. For the last claim dilate any feasible design without bound.
+\end{proof}
+
+Here $a$ has dimensions of force and $b$ of energy times length. The units $\sqrt{b/a}$ and $\sqrt{ab}$ are therefore supplied. At fixed $b$ changing $a$ by a factor of four halves the radius and doubles the energy without changing any alphabet. Only for a complete system in its rest frame with this total energy could one identify $M=E_*/c^2$. A dilation may change a deadline, an environmental coupling or a fixed detector. The obstruction only applies when it preserves feasibility. A radial minimum proves neither dynamical relaxation nor stability against nonradial perturbations. Current-carrying string loops provide much richer precedents \cite{carter,vorton}.
+
+\section{The reader and the allowed transformations}
+Choose a list $A=(a_1,\ldots,a_m)$ in the cyclic group $\Z/D\Z$ for $D\ge2$. The letter $a_i$ denotes a dimensionless weight, distinct from the price $a$. Encode a uniform label $j$ by the $j$th power of the diagonal unitary that multiplies occupation vector $x$ by $\exp(2\pi i\sum_i x_i a_i/D)$. Optimize the common input state and one joint measurement. Total occupation is fixed, so no measurement needs an absolute common phase. A calibrated relative mode basis and arbitrary within-sector control are supplied. Write
+\[
+ NA=\left\{\sum_i x_i a_i\bmod D:\ x_i\ge0\text{ integers},\quad\sum_i x_i=N\right\}.
+\]
+
+\begin{theorem}[Phase readout and loss of coherence]
+Let $K=|NA|$. The best worst-label success is $K/D$. If with probability $p$ the record is completely dephased in the occupation basis and otherwise unchanged, the optimum is $((1-p)K+p)/D$.
+\end{theorem}
+\begin{proof}
+This is the cyclic specialization of group discrimination \cite{cp}. A pure input orbit spans at most one direction for each character present. Compress the measurement to this span. Each success probability is at most the trace of the corresponding compressed effect, so their sum is at most $K$. Mixtures obey the average bound by linearity. Choose one basis vector per residue and use their normalized equal superposition. The orbit projectors multiplied by $K/D$ sum to the identity on their span by character orthogonality. Complete arbitrarily outside. Every label has the same success. Dephasing removes all label dependence, giving average success $1/D$ on that branch. The same measurement attains this uniformly.
+\end{proof}
+
+For example, if the chance of no dephasing over time $t$ is $e^{-\lambda t}$ and $K=D$, a target $q>1/D$ requires $t\le\log((D-1)/(Dq-1))/\lambda$ for $\lambda>0$. Extra capacity alone cannot correct this complete loss of phase. An energy measurement alone also fails, since all labels have the same energy.
+
+\textbf{Ten states but only nine phase labels.}
+Take $m=4,N=2,D=10$. The ten unordered pairs would have to give distinct sums. Then the twelve ordered differences of distinct indices would all be distinct and nonzero, since an equality rearranges to an equality of unordered sums. Only nine nonzero residues exist. Weights $(0,1,3,4)$ achieve nine sums. A conventional pointer may nevertheless use all ten basis states. This is a small instance of the classical distinct-sums obstruction.
+
+\section{How many modes are worth buying?}
+For an integer $f\ge0$ require coverage after any deletion of at most $f$ entries of $A$. The missing positions are known to writer and reader before preparation. They can change the input and measurement. They cannot change the surviving weights. This models unavailable modes, not loss of part of an already written quantum state. Write $P_f(D)$ for the minimum of $2\sqrt{mN}$ subject to this coverage. A finite minimum exists by repeating each residue $f+1$ times with $N=1$ and bounding the product.
+
+\begin{theorem}[Balanced designs under announced outages]
+For every fixed $f$ and $B=\log_2 D$ as $D$ grows through arbitrary integers,
+\[
+ B+\tfrac12\log_2 B-O(1)\le P_f(D)\le B+O_f(\log B).
+\]
+Every design attaining $2\sqrt{mN}=B+o(B)$ has $m/N\to1$. Consequently the energy-optimal radii converge to $\sqrt{b/a}$.
+\end{theorem}
+\begin{proof}
+\textit{Counting.} Even before deletions,
+$D\le\binom{m+N-1}N\le\binom{m+N}N$.
+The natural logarithm of the last expression is bounded by
+$m\log(1+N/m)+N\log(1+m/N)$ by the binomial theorem. Dividing by $\sqrt{mN}$, the bound is a symmetric function of $t=m/N$ and $1/t$. For $t\ge1$ its derivative has the sign of
+$t\log(1+1/t)-\log(1+t)$. This vanishes at one and decreases strictly thereafter since $\log(1+1/t)<2/(1+t)$ there. The maximum is $2\log 2$. This proves the ratio assertion and the leading lower bound. If $m/N$ is outside $[1/2,2]$ there is a fixed proportional gap. Inside, Stirling's bounds supply a further factor at most $C/\sqrt{m+N}$ in the binomial estimate. Taking base-two logs and using $m+N\ge B$ proves the lower correction.
+
+\textit{Random core.} Put $n=\lceil B/2+(f+3)\log_2 B\rceil$ for large $B$. Pick $n$ weights independently and uniformly. Fix a deletion leaving $k\ge n-f$ weights. Use $n$ excitations on these positions, so $M=\binom{n+k-1}n$ compositions remain. Let $\mu$ be the image of their uniform measure. Write $\delta$ for the missing fraction of residues. By Cauchy--Schwarz,
+\[
+ \delta\le D\sum_z(\mu(z)-1/D)^2=D\sum_z\mu(z)^2-1 .
+\]
+For two independent uniform compositions $X,Y$, the expected collision probability over weights, conditional on $X,Y$, is $\gcd(D,X_1-Y_1,\ldots,X_k-Y_k)/D$. This follows by counting the image of the linear map from the weights. Diagonal pairs contribute at most $D/M$ to the expected excess. For different pairs any common divisor is at most $n$. For each integer $2\le d\le n$, at fixed $X$ the number of $Y$ congruent coordinatewise modulo $d$ is at most $\binom{\lfloor n/2\rfloor+k-1}{k-1}$, by subtracting the least residues and dividing by $d$. Bounding a nontrivial gcd by $n$ and taking a union bound yields
+\[
+ \mathbb E\delta\le D/M+
+ n^2\binom{\lfloor n/2\rfloor+k-1}{k-1}/M.
+\]
+The ratio is at most $(n/(n+k-1))^{\lceil n/2\rceil}$ by removing numerator levels one at a time. Also $M\ge c_f4^n/\sqrt n$ by Stirling. Summing over $O_f(n^f)$ deletion patterns, the expected sum of missing fractions tends to zero. Choose a core for which it is at most $1/2$.
+
+\textit{One shift for all faults.} If $H_i$ are the missing sets, adding the choice of zero or a common shift $s$ leaves $H_i\cap(H_i+s)$. Its expected size for uniform $s$ is $|H_i|^2/D$ by counting ordered pairs. Thus one shift makes the new sum of missing fractions at most the square of the old sum. After $j$ rounds with $2^j>B$ no hole remains, since the sum is less than $1/D$. Install $f+1$ copies of each chosen shift and $f+1$ copies of zero. Even if some deletions hit these added positions, any subset of the shifts can still be applied using exactly $j$ more excitations, padding with zero. The total counts are $m=n+(f+1)(j+1)$ and $N=n+j$ with $j=O(\log B)$. This proves the upper bound.
+\end{proof}
+
+Subtracting a common weight translates the sumset. Once a zero is present, coverage by exactly $N$ terms is equivalent to directed Cayley diameter at most $N$ with the remaining generators. The counting method is classical \cite{df}. Hermon and Olesker-Taylor \cite{hot} prove diameter concentration for random Abelian Cayley graphs, including the logarithmic-degree regime. Their collision and extra-generator methods closely inform the argument here. The fault-free leading scale is already suggested by that theory. The specific points to check for priority are the additive logarithmic slack with simultaneous adversarial deletions and the joint optimization below. We do not claim a sharp second-order coefficient.
+
+\section{A reader which keeps a copy}
+Require a second bank with $p$ modes and $Q$ excitations on the same loop. It starts in a common pure ready state. A fixed joint unitary should leave the written state intact and leave an independently readable orthogonal pointer. It operates within the fixed number sectors. The pointer is reliable, the carrier has the previous outage model, and the unitary may depend on the announced fault pattern. A ready state may be one of the outputs. We charge the storage bank, leaving the gate, clock, phase calibration, reset and heat bath outside the price. Measurement energetics and physical reference frames are separate questions \cite{measure,frames}.
+
+\begin{theorem}[A separate persistent pointer]
+A fault-tolerant phase bank as above can be read perfectly into the pointer exactly when the surviving sumset is full for every allowed fault and $\binom{p+Q-1}{Q}\ge D$. The minimum energy after radial optimization, in units of $\sqrt{ab}$, is the minimum of $2\sqrt{(m+p)(N+Q)}$ over these designs. It lies between
+\[
+ 2B+\log_2 B-O(1)\quad\text{and}\quad 2B+O_f(\log B).
+\]
+The ratio of optimal joint energy to optimal carrier energy tends to two.
+\end{theorem}
+\begin{proof}
+Necessity follows from perfect distinguishability and pointer dimension. Conversely the phase states for a full sumset can be made orthogonal. Sending each such state tensored with the ready vector to itself tensored with its assigned pointer vector is an isometry between two orthonormal lists. Extend to a unitary by completing bases. Degeneracy permits the map without changing endpoint energy. This copies an orthogonal alphabet only. Apply Theorem 1 to the combined counts. The identity
+\[
+ (m+p)(N+Q)-(\sqrt{mN}+\sqrt{pQ})^2=(\sqrt{mQ}-\sqrt{pN})^2
+\]
+and the counting lower bound applied to both banks give the lower estimate. Duplicating the counts from Theorem 3 suffices for the upper estimate.
+\end{proof}
+
+No pointer overhead is forced if the observer only needs to apply an abstract measurement. A destructive swap also answers a different question. The factor two concerns two simultaneously present, independently readable copies on matching technology.
+
+\section{What a compactness restriction would change}
+As a conditional test impose a dimensionless ceiling $\chi_0>0$ on $2GE/(c^4R)$ at the unconstrained equilibrium, with $G$ Newton's constant. This is a filter on designs. A nonspherical loop requires its own gravitational solution. We neither identify the ceiling with a horizon nor optimize off-equilibrium radii.
+
+\begin{theorem}[Equilibrium under a channel cap]
+At the optimum radius the compactness expression is $4GaM/c^4$ for $M$ installed modes in total. Put $J=\lfloor\chi_0 c^4/(4Ga)\rfloor$. With no faults and fixed $J\ge2$ the optimal energy in units of $\sqrt{ab}$ has order $D^{1/(2(J-1))}$ for a carrier alone. With a separate pointer and $J\ge4$ its order is $D^{1/(2(\lfloor J/2\rfloor-1))}$. Below the respective thresholds two distinct labels are impossible.
+\end{theorem}
+\begin{proof}
+At equilibrium the two energy terms are equal. Divide by $R$ to obtain the cap. For fixed $m\ge2$ the occupation count grows as $N^{m-1}/(m-1)!$, so $N$ must be at least a constant times $D^{1/(m-1)}$. Conversely take radix $h=\lceil D^{1/(m-1)}\rceil$, weights zero and $1,h,\ldots,h^{m-2}$ modulo $D$, and $N=(m-1)(h-1)$. Write a residue in base $h$ and pad with zeros. This matches the order. For two banks the smaller has at most $\lfloor J/2\rfloor$ modes. Split the available modes as evenly as possible and use the same radix construction on each. One mode with fixed occupation has dimension one.
+\end{proof}
+
+This change from logarithmic to power growth comes from the cap. A laboratory limit on the number of channels would give the same counting effect. It is not evidence for a gravitational origin of information.
+
+\section{Finite checks and open tests}
+The following entries minimize the product inside the square root. Multiply its square root by $2\sqrt{ab}$ for energy.
+\begin{center}
+\begin{tabular}{rrrr}
+Labels & Unavailable modes allowed & Carrier & With pointer\\\hline
+9 & 0 & 8 & 32\\
+9 & 1 & 12 & 40\\
+10 & 0 & 10 & 36\\
+13 & 0 & 10 & 40
+\end{tabular}
+\end{center}
+For ten labels, weights $(0,1,2,3,6)$ and two excitations suffice. The pointer has four modes with two excitations. Under the shared-radius charge the product is $9\cdot4$. For nine labels with one announced outage, six consecutive weights starting at zero and two excitations suffice.
+
+The script \texttt{experiments/09-scale/scale.py} enumerates the feasible frontier for small moduli. One may remove copies beyond $f+1$ of any weight since each surviving mode accepts repeated use. Repeating zero and one $f+1$ times each gives a design at $N=D-1$, with $2(f+1)$ modes. More generally if coverage ever holds for a list after a particular deletion then subtract a surviving weight. The remaining shifts generate the group, and shortest paths from zero have length at most $D-1$. This uniform bound justifies truncating $N$. The pointer frontier needs at most $D$ modes or $D-1$ excitations. These limits allow exact enumeration without a guess at a cutoff.
+
+Lean \texttt{ATG.CarrierScale} checks the finite-group common-shift averaging argument, rational radial and compactness identities and polynomial cross terms. TensorScript \texttt{realization.thm} checks ordered expansions. The group representation, asymptotic estimates and physical interpretation remain written arguments.
+
+\textbf{Research priorities.} Charge for synthesizing the weights and the readout unitary. Replace known outages by actual loss after writing. Allow unequal frequencies and require persistence under a specified perturbation class. Finally derive a tension from a dynamical field and audit its boundary data and coupling constants. Quantum dimensional transmutation is a precedent for the appearance of a scale through running couplings \cite{cw}. The present minimization has no such mechanism. The assertion that information alone fixes a universal mass per bit would go beyond the results here.
+
+\begin{thebibliography}{9}
+\bibitem{carter} B. Carter. \href{https://arxiv.org/abs/hep-th/0703023}{Mechanics of cosmic rings}.
+\bibitem{vorton} Y. Lemperiere and E. P. S. Shellard. \href{https://arxiv.org/abs/hep-ph/0305156}{Vorton existence and stability}.
+\bibitem{cp} D. Copeland and J. Pommersheim. \href{https://arxiv.org/abs/1812.09428}{Quantum query complexity of symmetric oracle problems}, Theorems 4.1 and 4.2.
+\bibitem{df} R. Dougherty and V. Faber. \href{https://arxiv.org/abs/math/9412223}{The degree-diameter problem for several varieties of Cayley graphs, I. The Abelian case}.
+\bibitem{hot} J. Hermon and S. Olesker-Taylor. \href{https://arxiv.org/abs/2102.02801}{Geometry of random Cayley graphs of Abelian groups}, especially Theorem 6.1.
+\bibitem{measure} K. Abdelkhalek, Y. Nakata and D. Reeb. \href{https://arxiv.org/abs/1609.06981}{Fundamental energy cost for quantum measurement}.
+\bibitem{frames} S. D. Bartlett, T. Rudolph and R. W. Spekkens. \href{https://arxiv.org/abs/quant-ph/0610030}{Reference frames, superselection rules, and quantum information}.
+\bibitem{cw} S. Coleman and E. Weinberg. \href{https://doi.org/10.1103/PhysRevD.7.1888}{Radiative corrections as the origin of spontaneous symmetry breaking}, Phys. Rev. D 7 (1973).
+\bibitem{xl} OpenAI Codex, research direction B. Krueger. \href{https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/manuscripts/xl.pdf}{The inertia of information}, Paper XL.
+\end{thebibliography}
+\end{document}

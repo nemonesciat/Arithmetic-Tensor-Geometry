@@ -1,4 +1,5 @@
 import ATG.SupportCost
+import ATG.CarrierScale
 import ATG.Inertia
 import ATG.Transport
 import ATG.Predictive

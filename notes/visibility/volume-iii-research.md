@@ -1,8 +1,14 @@
 # Volume III research in book order
 
-[Research synthesis](research-synthesis.md) · [All 40 drafts and 287 result entries](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/research/)
+[Research synthesis](research-synthesis.md) · [All 41 drafts and 292 result entries](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/research/)
+
+[XLI · Can a persistent record select its own size?](paper-xli-scale.pdf) · [Optimal geometry](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xli-3/) · [Internal reader](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xli-4/)
 
 [XL · The inertia of information](paper-xl-support.pdf) · [Cost of protecting a record](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xl-7/) · [Research programme](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Paper-XL-The-inertia-of-information)
+
+## Scale selection and internal observation
+
+Paper XLI starts with ten occupation states that permit only nine distinguishable cyclic phase labels. A reader with the same state space can store ten answers directly. The large-library theorem balances installed modes and circulating excitations under known outages. The ratio selects a radius in supplied units. The next test is to derive the tension from a dynamical field, price the control operations and allow faults after preparation. Keep the conditional channel cap separate from any gravitational interpretation.
 
 ## Information and the carrier
 
@@ -58,7 +64,7 @@ Theorems 16–19 distinguish four resources. A NAND list compiles directly using
 
 The next test is spatial locality. Charge geometric wire distance, routing depth, precision and storage together. Can a nearest-neighbor compiler preserve the same matched budgets without long addresses? Distinguish threshold robustness from correction of actual stored-bit faults. Compare Valiant, Baier and coauthors, Goles and coauthors, Maass and Orponen, and Gács before making priority claims.
 
-[Applied theorem supplement · XXXIII–XL](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/)
+[Applied theorem supplement · XXXIII–XLI](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/)
 
 ## Earlier baseline · The representation as a computational resource
 

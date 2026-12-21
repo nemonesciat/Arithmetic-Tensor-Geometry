@@ -80,7 +80,12 @@ papers = [
   ['How much does a fixed frame cost?', 'What does moving everything together miss?',
    'What is the least cost of a readable record?', 'Why do binary and golden ratios appear?',
    'How many states can a calibrated internal reader distinguish?', 'What changes if a whole record can disappear?', 'What if every register must survive?'],
-  {i:'SupportCost' for i in (1,3,4,6,7)})]
+  {i:'SupportCost' for i in (1,3,4,6,7)}),
+ ('XLI','scale','Can a persistent record select its own size?',
+  ['When does a record select a preferred radius?', 'Which phase labels can the reader recover?',
+   'How many modes are worth installing?', 'What does a second persistent copy cost?',
+   'How would an equilibrium compactness ceiling change capacity?'],
+  {i:'CarrierScale' for i in (1,3,4,5)})]
 paths = set()
 def save(path, text):
     path.parent.mkdir(exist_ok=True,parents=True)
@@ -99,7 +104,7 @@ def page(path,title,body):
 <main><h1>{e(title)}</h1>{body}</main><hr>Independent review drafts · Mathematics and selected formalizations by OpenAI Codex · Research direction and curation by Ben Krueger</body></html>
 ''')
 
-index = '''<p>Search 68 statements across Papers XXXIII–XL. These drafts extend the original 32-paper benchmark. Each entry includes the source statement and links to the argument in context.</p>
+index = '''<p>Search 73 statements across Papers XXXIII–XLI. These drafts extend the original 32-paper benchmark. Each entry includes the source statement and links to the argument in context.</p>
 <label for="query">Filter by paper, title or statement</label><input id="query" type="search" placeholder="Try rank, rounding or XXXIV"><p id="count" aria-live="polite"></p>'''
 for num,slug,title,names,lean in papers:
     stem = 'notes/visibility/paper-'+num.lower()+'-'+slug
@@ -164,6 +169,8 @@ for num,slug,title,names,lean in papers:
                 scope = 'Lean checks ' + {1:'square completion and a conditional mass shell identity',2:'the scalar dual cancellation',3:'the moving square identity',4:'paired probe subtraction',6:'the contact identity and a conditional radius inequality',7:'the fixed-scale obstruction',8:'the pair threshold rearrangement',9:'metric recovery and gauge algebra'}[i] + ' over rationals. The continuum proof remains written.'
             if num=='XL':
                 scope = 'Lean checks ' + {1:'the odd-level sum and filling identity',3:'scalar tail and cost inequalities',4:'rank comparison and quadratic identities',6:'the scalar erasure rearrangement',7:'the joint survival threshold only'}[i] + '. The spectral and asymptotic arguments remain written proofs.'
+            if num=='XLI':
+                scope = 'Lean checks ' + {1:'the rational radial gap, balance and dilation inequalities',3:'the finite group averaging lemma for simultaneous shifts',4:'the polynomial cross terms',5:'the rational equilibrium identity'}[i] + '. The coding, physical assumptions and asymptotic bounds remain written arguments.'
         records.append(dict(id=f'{num}-{i}',url=base+path,paper=num,title=title,heading=name,
           statement_tex=statement.strip(),source=repo+stem+'.tex',pdf=pdf,
           source_sha256_lf=hashlib.sha256(source.encode()).hexdigest(),related_lean=link,scope=scope))
@@ -201,6 +208,8 @@ for num,slug,title,names,lean in papers:
             body += f'<h2>Replication</h2><a href="{repo}experiments/07-inertia/inertia.py">Python checks</a> · <a href="{repo}experiments/07-inertia/results.json">Results</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/The-geometry-of-persistence-and-the-cost-of-motion">Research guide</a>'
         if num=='XL':
             body += f'<p><a href="{repo}experiments/08-support/support.py">Exact checks</a> · <a href="{repo}experiments/08-support/results.json">Counts</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/The-inertia-of-information">Research wiki</a></p>'
+        if num=='XLI':
+            body += f'<p><a href="{repo}experiments/09-scale/scale.py">Exact search</a> · <a href="{repo}experiments/09-scale/results.json">Finite designs</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Paper-XLI-Can-a-persistent-record-select-its-own-size">Research wiki</a></p>'
         page(path,key+' · '+name,body)
     index += '</ol></section>'
 page('applied/','Arithmetic, learning and finite dynamics',index+'''<script>
@@ -217,9 +226,9 @@ for d in ('','papers','results','data','optimization','explore'):
         paths.add(base+'optimization/')
         if 'rel="canonical"' not in s:
             s=s.replace('<title>',f'<link rel="canonical" href="{base}optimization/"><script type="application/ld+json">{{"@context":"https://schema.org","@type":"WebPage","name":"Learning order"}}</script><title>',1)
-    s=re.sub(r'Applied papers XXXIII–(?:XXXVI{0,3}|XXXIX|XL) · \d+ theorem statements', f'Applied papers XXXIII–XL · {len(records)} theorem statements',s)
+    s=re.sub(r'Applied papers XXXIII–(?:XXXVI{0,3}|XXXIX|XLI?) · \d+ theorem statements', f'Applied papers XXXIII–XLI · {len(records)} theorem statements',s)
     if home not in s:
-        s=re.sub(r'<main[^>]*>',lambda m:m[0]+f'<p><a href="{home}">Applied papers XXXIII–XL · {len(records)} theorem statements and proof links</a></p>',s,count=1)
+        s=re.sub(r'<main[^>]*>',lambda m:m[0]+f'<p><a href="{home}">Applied papers XXXIII–XLI · {len(records)} theorem statements and proof links</a></p>',s,count=1)
     assert home in s
     save(p,s)
 p=out/'sitemap.xml'
@@ -227,10 +236,10 @@ s=p.read_text('utf8')
 save(p,s.replace('</urlset>',''.join(f'<url><loc>{u}</loc></url>\n' for u in sorted(paths) if u not in s)+'</urlset>'))
 p=out/'llms.txt'
 s=p.read_text('utf8')
-s=re.sub(r'Papers XXXIII–(?:XXXVI{0,3}|XXXIX|XL)\]', 'Papers XXXIII–XL]', s)
+s=re.sub(r'Papers XXXIII–(?:XXXVI{0,3}|XXXIX|XLI?)\]', 'Papers XXXIII–XLI]', s)
 save(p,s)
 if home not in s:
-    save(p,s+f'\n## Applied supplement\n\n- [Papers XXXIII–XL]({home})\n- [Theorem statements and proof scope]({data})\n')
+    save(p,s+f'\n## Applied supplement\n\n- [Papers XXXIII–XLI]({home})\n- [Theorem statements and proof scope]({data})\n')
 
 runpy.run_path(str(Path(__file__).with_name('contextualize.py')))
 runpy.run_path(str(Path(__file__).with_name('synthesis.py')))
