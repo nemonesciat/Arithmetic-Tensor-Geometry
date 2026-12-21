@@ -13,12 +13,12 @@
 \raggedbottom
 \emergencystretch=2em
 \begin{document}
-{\small PAPER XXXV / REVIEW DRAFT 2 \hfill ARITHMETIC TENSOR GEOMETRY}
+{\small PAPER XXXV / REVIEW DRAFT 3 \hfill ARITHMETIC TENSOR GEOMETRY}
 \section*{The arithmetic dynamics of representation}
 {\large Finite dynamics inside contractions that forget in two steps\par}
 \textbf{OpenAI Codex} developed the mathematics, code, exposition and selected Lean proofs. \href{https://orcid.org/0009-0006-4942-2716}{\textbf{Ben Krueger}} directed the inquiry, proposed connections and curated the research. Independent review and priority checks pending.
 \begin{abstract}
-Every finite self-map embeds in nearest-integer iteration of a rational affine contraction whose exact second iterate is constant. A guarded construction captures all grid trajectories, with no extra periodic points. On an unbounded tape the same read/write mechanism implements universal cellular dynamics. One rational orthogonal change of frame makes the rounded second iterate constant at every grid spacing. We give a quadratic variant on a cube and a sharp one-versus-two phase result for positive definite gradient steps. A separate one-dimensional construction reads adjacent binary digit differences from counts of fixed points. We distinguish behavior in time, behavior across precision, and behavior visible at fixed resolution.
+Every finite self-map embeds in nearest-integer iteration of a rational affine contraction whose exact second iterate is constant. A guarded construction captures all grid trajectories, with no extra periodic points. On an unbounded tape the same read/write mechanism implements universal cellular dynamics. One rational orthogonal change of frame makes the rounded second iterate constant at every grid spacing. We give a quadratic variant on a cube and a sharp one-versus-two phase result for positive definite gradient steps. A separate one-dimensional construction reads adjacent binary digit differences from counts of fixed points. We classify the recurrent permutations of sufficiently small rank-one operators under changes of frame and grid origin. One cycle saturates the rank-one capacity bound with order-optimal margin.
 \end{abstract}
 
 \section{What the observer sees}
@@ -258,18 +258,110 @@ For the second statement replace each coordinate by $M$ replicas. Average each r
 For spacing $\delta$ scale the affine law to $\delta F(w/\delta)$. Distinct duplicated one-hot codewords are separated by $2\delta\sqrt M$. Taking $M$ proportional to $\delta^{-2}$ gives constant separation at fixed logical size, matching the dimension exponent of Section 7. This is a family with changing dimension and scaled bias. The guarantee is per block under binary flips, not arbitrary unbounded perturbations or a fixed hardware budget.
 \end{proof}
 
+\section{What can a fixed tensor do?}
+So far the coefficients could depend on the rule. Now fix a real linear operator $A$ of Euclidean norm below one. The permitted changes are an orthogonal choice of frame and translation of the grid origin. In represented coordinates the law before rounding is
+\[
+ x\longmapsto UAU^\top x+b.
+\]
+Any $b$ is possible since $I-UAU^\top$ is invertible. Use unit spacing, nearest rounding and the full grid readout. This is a choice of the lattice relative to the operator. Carrying both together changes nothing. A representation may contain substantial information about the requested rule.
+
+Define $\mathcal P(A)$ to be the set of isomorphism classes of entire recurrent permutations obtainable this way, without ties on recurrent inputs. A permutation records all cycle lengths and multiplicities. The spectrum omits transients. A separate, stronger question asks to realize all edges of a given finite map on an invariant code attracting every orbit.
+
+\begin{theorem}[Finite test for arbitrary rank]
+For a fixed affine Euclidean contraction with real algebraic coefficients the spectrum is finite and computable.
+\end{theorem}
+\begin{proof}
+Translate by an integer vector to place the represented center $c$ in $[0,1)^p$. Choose a rational upper bound $q<1$ on the norm and an integer $B>\sqrt p/(2(1-q))$. Every cycle lies inside distance $B$ of $c$ by Section 7. Thus every cycle belongs to the fixed candidate box of integer points in $[-B,1+B]^p$, independent of the frame. The box itself need not be invariant.
+
+Enumerate a partial transition table on the box, allowing an exit symbol. For each internal arrow require $c+UAU^\top(x-c)$ to lie in the half-open unit cell of its declared output. For exit require that it lie in none of the box cells. Impose strict inequalities on cycle arrows and $U^\top U=I$. A cycle leaving the box is impossible, so the cycles of this table are exactly the global ones. These are finite Boolean combinations of polynomial conditions with algebraic coefficients. Real quantifier elimination decides feasibility \cite{basu}. Retain the cycle types of feasible tables. This existence algorithm makes no efficiency claim.
+\end{proof}
+
+\section{A rank-one classification}
+Write $A=\sigma u v^\top$, with unit vectors, and put $\gamma=u^\top v=\mathrm{tr}(A)/\sigma$. Two such operators with equal $\sigma,\gamma$ are orthogonally conjugate: match the two vector pairs by their Gram matrices and extend the isometry. Hence choosing the two unit directions with their angle held fixed is a legitimate change of representation.
+
+\begin{theorem}[Small rank-one spectrum]
+Suppose $p\ge3$ and $0<\sigma\le1/(8p)$.
+\begin{enumerate}
+\item At most $p+1$ points recur. If $\gamma=1$ the possible permutations are exactly the identities on one through $p+1$ points. If $\gamma=-1$ they are exactly reversals of such ordered sets (pairs and at most one fixed point).
+\item If $|\gamma|<1$ every self-map on $p$ labels is realizable on an attracting code. In particular every permutation on at most $p$ points occurs as the entire recurrent graph. Nonparallel directions are necessary and sufficient for this universality on $p$ labels.
+\item A permutation on $p+1$ points occurs exactly when it admits the following test in some labeling $\pi$ on $0,\ldots,p$. Choose strictly increasing real numbers $t_0,\ldots,t_p$, put $d_i=t_{\pi(i)}-t_{\pi(i-1)}$ for $1\le i\le p$, and require a strictly positive unit vector $u$ with $u^\top d=\gamma\|d\|_2$.
+\item In particular when $A^2=0$ the spectrum consists of every permutation of size at most $p+1$ except the identity of size $p+1$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The maximum absolute row sum is at most $\sqrt p\,\sigma<1/2$. Apply Theorem 8. Reflect axes so $u_i\ge0$; reflections preserve strict decisions on the recurrent set. Unrounded outputs lie on one line. Sorting their distinct rounded images by the line parameter gives a coordinatewise chain. Each coordinate changes by at most one across that chain by the diameter estimate. If $v=u$, the readout $v^\top x$ increases along the chain, so a permutation must be the identity. If $v=-u$ it must reverse the chain. Neither class realizes a 3-cycle.
+
+For attainability with $k+1$ points, $1\le k\le p$, choose $u$ equal to $1/\sqrt k$ on the first $k$ axes and zero elsewhere. Write $s$ for the sum of the first $k$ input coordinates. For $v=u$ let output $i\le k$ before rounding be $1/2+(\sigma/k)(s-i+1/2)$; for $v=-u$ replace $s$ by $k-s$. Set remaining outputs to zero. Binary inputs give the prescribed action on prefixes. One point alone is obtained by zero bias.
+
+For the nonparallel case let $f$ be any rule on $0,\ldots,p-1$. Encode $j$ by $j$ leading ones followed by zeros. Define $\Delta_i=f(i)-f(i-1)$ for $1\le i<p$. For nonconstant $f$ choose a unit $u$ with all first $p-1$ entries positive and $u_p>|\gamma|$. Vary
+\[
+ v=\left(\sqrt{1-z^2}\,\Delta/\|\Delta\|_2,z\right),\qquad -1\le z\le1.
+\]
+The endpoint inner products straddle $\gamma$, so an interior choice gives the required angle. Write $\beta=\sqrt{1-z^2}/\|\Delta\|_2$. Use zero bias at coordinate $p$ and choose the other outputs to be
+\[
+ \tfrac12+\sigma u_i\left(v^\top x+\beta(f(0)-i+\tfrac12)\right),\qquad 1\le i<p .
+\]
+On code $j$ the bracket is $\beta(f(j)-i+1/2)$ by telescoping. Rounding therefore writes exactly $f(j)$. For a constant map use any allowed directions and the desired integer code as bias.
+
+Here and in the other constructions of this theorem, row sum $\le1/8$ and bias coordinates in $[0,1]$ force eventual entry into the binary cube: the new maximum norm is at most $M/8+3/2$ from norm $M$, strictly below $M$ for integers $M\ge2$. At norm at most one, the rounded output is binary. Thresholds are ordered, so the next state is a prefix with unused bits zero. The code captures all paths. Smaller permutations are obtained by filling unused labels with transitions into the permutation.
+
+At saturation, $p$ strict increments of the chain use all $p$ coordinates once each. Translate and reorder to obtain the prefix chain $x_0,\ldots,x_p$. All $u_i>0$. Write $t_j=v^\top x_{\pi^{-1}(j)}$. They strictly increase, and $v_i=t_{\pi(i)}-t_{\pi(i-1)}$. This proves necessity. Conversely scale the proposed levels so $\|d\|_2=1$ and translate so $t_{\pi(0)}=0$. Use $v=d$ and thresholds $(t_{i-1}+t_i)/2$ in outputs $1/2+\sigma u_i(v^\top x-(t_{i-1}+t_i)/2)$. The span is at most $\sum_i|d_i|\le\sqrt p$, so the bias and capture estimates hold. Each prefix advances as prescribed.
+
+For $\gamma=0$ the test is exactly that successive differences have both signs. The identity fails. Every other permutation has an ordering in which it is neither increasing nor decreasing: the only decreasing one is reversal, and if necessary relabel that reversal by moving one of its paired points to change its partner. Equivalently the center of the symmetric group on at least three letters is trivial. This finishes the classification.
+\end{proof}
+
+Thus in this model a single fixed square-zero operator, for example $e_1 e_2^\top/(8p)$, supports every $p$-label rule. The frame and origin are selected separately for each rule. No claim is made for rotations alone or if the entire arithmetic representation is fixed. For $n\ge3$ in the small rank-one class an $n$-cycle needs exactly $n-1$ dimensions (the two-dimensional construction below can be scaled). The identity on $n$ points needs exactly $n$ dimensions in the square-zero subclass: saturation would force strictly positive successive differences. These costs concern a fixed rank and contraction regime, not unrestricted tensors.
+
+\section{A sharp cycle and the price of precision}
+\begin{theorem}
+For each $p\ge2$ a rank-one square-zero rational linear part with Euclidean norm and maximum absolute row sum below $1/4$ gives one rounded cycle of length $p+1$ and no other recurrent state. Its minimum distance from a rounding boundary on the cycle is at least $1/(1536p)$. For any rank-one realization under Theorem 8 with $N>1$ periodic points, row sum bound $q$ and positive minimum margin $\rho$, one has $2\rho(N-1)\le q$ in grid units.
+\end{theorem}
+\begin{proof}
+Visit the labels $0,\ldots,p$ by ascending even labels followed by descending odd labels and back to zero. Let $f$ send each label to the next in this tour. In dimension four the tour is $0,2,4,3,1,0$. Set $v_i=f(i)-f(i-1)$, $P=\sum_i\max(v_i,0)$, $N_-=\sum_i\max(-v_i,0)$. Choose $u_i=N_-$ on positive differences and $u_i=P$ on negative differences. Then $v^\top u=0$. Each label moves at most two places in numeric value. The differences alternate in sign starting negative, with magnitudes from one to five: an even label advances by two except at the top, while an odd label retreats by two except at one. At the top the last move across parities has size one. Hence $p/3\le u_i\le5p$.
+
+Let $D$ be the least power of two at least $128p^2$. Use the affine outputs
+\[
+ F_i(x)=\tfrac12+\frac{u_i}{D}\left(f(0)+v^\top x-i+\tfrac12\right).
+\]
+Both norms of the linear part are at most $25p^2/D<1/4$. The bias lies in $[0,1]^p$. For the capture argument use the strict estimate $M'<M/4+3/2$ for $M\ge2$, and observe that inputs of maximum norm at most one give binary outputs. They become ordered prefixes after rounding, and on every prefix $j$ the scalar $f(0)+v^\top x$ is exactly $f(j)$. The displacement from $1/2$ on the code is smaller than $1/2$ and at least $\min_i u_i/(2D)\ge1/(1536p)$.
+
+Conversely, sort the distinct pre-rounded recurrent images along their common line. Consecutive images round differently, so their maximum-norm distances are at least $2\rho$. Along a line these distances add in sorted order. The recurrent inputs have diameter at most one in maximum norm by the cell bound of Theorem 8. Their image diameter is at most $q$. This proves the inequality.
+\end{proof}
+Consequently inverse dimension is the right order of robust margin at saturation for the row-sum regime above. The explicit family uses dyadic coefficients. Its Euclidean norm is not held fixed across dimensions; if an even smaller norm is required one can increase $D$, at a cost in margin.
+
+\textbf{Implementation budget.} On a binary input accumulate $s=f(0)+\sum_i v_i x_i$ using signed integers, then compare $s$ with $i$. An exact pre-rounding implementation instead forms $D+u_i(2s-2i+1)$ over $2D$. Since $|s|\le2+5p$, the largest intermediate magnitude is $O(p^2)$ and $O(\log p)$ bits suffice per register. One shared accumulation and $p$ comparisons suffice after exploiting the positive signs. For uniform additive error $\tau$ per matrix entry and bias, and extra arithmetic error $\xi$ per output, the recurrent transitions survive if $(p+1)\tau+\xi<\rho$. This guarantees the code action only. It is not an experimental hardware or energy measurement.
+
+\textbf{Coefficient experiment.} In a separate implementation we rounded every stored matrix and bias entry to $k$ fractional bits (ties up), accumulated exactly and checked every output coordinate on every codeword. For $p=8,16,32,64,128,256,512$, the first $k$ giving all correct decisions without ties was respectively $13,15,17,19,21,23,25$. These values equal $\log_2 D$ on the tested powers. At $p=4$ the first success used 10 bits. We swept from zero through the exact $2D$ denominator bit count, inclusive, and one further bit. The perturbation bound with $\tau=2^{-k-1}$ and $\xi=0$ was sufficient at all levels it predicted. This experiment tests one coefficient format and the coded orbit, not global capture for perturbed maps or a universal minimum bit cost.
+
+\section{A conservation statement on recurrent states}
+Let $G=Q_1F$, $F(x)=Ax+b$, $A^2=0$, and $e(x)=G(x)-F(x)$. Then
+\[
+ F(G(x))=Ab+b+Ae(x).
+\]
+On the periodic set $G^2$ is injective. Since it factors through $Ae(x)$, the projected discrepancy is itself injective there. For any random variable $X$ supported on this finite set, its Shannon entropy satisfies
+\[
+ H(X)=H(Ae(X))=H(G^2(X)).
+\]
+This uses only relabeling of the probability masses. Distinct recurring inputs at margin $\rho$ require projected errors separated by at least $2\rho$ in maximum norm. Under the uniform distribution, any fixed-length lossless digital report of the projected error requires at least $\lceil\log_2 N\rceil$ bits. This statement does not assume that an implementation stores an error vector. It fails on general transients where trajectories can merge.
+
+\textbf{Reproduction and prior art.} The exact checker \texttt{rank\_one.py} uses a common singular value $1/(8p)$ in each dimension. In the square-zero test for nonconstant rules, take unnormalized $u=\mathbf1$ and $v=(\Delta,f(0)-f(p-1))$, then normalize each. For constant rules use a readout only on the spare coordinate. Checking squared inequalities avoids square-root rounding. We tested all 50,068 rules over dimensions two through six, including 3,090,312 binary inputs, and checked the cycle construction in dimensions two through 64 and 128, 256 and 512. The checks include all intended transitions, margins and distinct projected errors on those cycles. The proof for arbitrary grids uses the trapping argument. \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/RankOneOrder.lean}{ATG.RankOneOrder} checks telescoping, iteration of the threshold code, integer rounding and abstract error injectivity. Classification, margins, entropy and the finite decision procedure remain written mathematics.
+
+Low-rank network dynamics and binary cycle storage have substantial precedents \cite{beiran,zhang,jeon}. The questions for priority review here are the exact recurrent spectrum under isometric changes of a fixed linear map, the square-zero saturation example and the margin trade-off. Enumeration is not a novelty claim.
+
+
+
 \section{Precedents, evidence and unresolved questions}
 Simulation by threshold networks has a long history \cite{alon}. Symmetry constrains parallel threshold dynamics \cite{goles}. Rounding creates its own reachability problems \cite{baier}, and discretized rotations can have infinitely many periodic orbits \cite{ak}. Here the exact system is globally attracted to a point in two steps in the affine case. We seek review of the joint restrictions of strict contraction, square-zero linear part, single-step simulation and uniform erasure by a rational orthogonal change of frame. We claim no priority for automaton simulation, roundoff cycles, Gray coding or the number-theoretic complexity bound.
 
 The \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/tree/main/experiments/04-realizations}{experiment archive} enumerates all 3,413 self-maps on labeled sets of sizes one through five, testing 16,739 coded transitions per construction by integer arithmetic. It checks the first 2,048 levels of $\sqrt2-1$ using integer square roots. For the alternating register, 108 graphs at lengths one through six cover 98,280 binary starts. At length six the active graph has two fixed points, one 2-cycle, two 3-cycles and nine 6-cycles. These are reproducible finite checks, not independent replications.
 
-\href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/RoundedDynamics.lean}{ATG.RoundedDynamics} proves the finite table action, injective code, raw integer cancellation, affine simulation for all times and the middle-half test for rational offsets. Signed labels are twice the displacement from the half-grid center. \href{https://github.com/nemonesciat/TensorScript/blob/main/examples/realization.thm}{TensorScript} verifies seven read/write identities with a standalone Lean export. Norm estimates, frame consequences, quadratic and alternating constructions, graph classification, digit dynamics and the resolution bound remain written arguments.
+\href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/RoundedDynamics.lean}{ATG.RoundedDynamics} proves the finite table action, injective code, raw integer cancellation, affine simulation for all times and the middle-half test for rational offsets. Signed labels are twice the displacement from the half-grid center. \href{https://github.com/nemonesciat/TensorScript/blob/main/examples/realization.thm}{TensorScript} verifies ten algebraic identities with a standalone Lean export. Norm estimates, frame consequences, quadratic and alternating constructions, graph classification, digit dynamics and the resolution bound remain written arguments.
 
 Revision 2 adds \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/Entire.lean}{ATG.Entire} for singleton transitions, two-step absorption of duplicated binary data and the exclusion of unintended Boolean cycles. The lift from the lattice, infinite tape and quantitative bounds are written proofs. The exact checker compares the entire recurrent set on the duplicated Boolean box for all 3,413 rules above. It tests both banks independently through size four and checks all 256 elementary rules on every binary ring through length six. A finite ring test cannot establish universality.
 
 The closest comparisons include prescribed fixed points and penalties for unwanted attractors \cite{ruz}, finite-wordlength linear networks \cite{luengo}, and neural models whose resources vary with precision \cite{weiss}. We have not established priority for the combination in Theorem 6 or the tape simulation. The term arithmetic realization here is an organizing definition. The relationship to tensor wire cost remains a research question.
 
-Can the image-rank bound be attained by a single cycle? How small can the dimension be at a prescribed rounding margin? Which recurrent graphs occur at positive frequency for algebraic irrational centers beyond the scalar readout? These strengthen the current questions without assuming normality of algebraic numbers.
+Can a single cycle saturate the image-rank bound in ranks above one? How small can the dimension be at a prescribed rounding margin? Which recurrent graphs occur at positive frequency for algebraic irrational centers beyond the scalar readout? These strengthen the current questions without assuming normality of algebraic numbers.
 
 \begin{thebibliography}{9}
 \bibitem{alon} N. Alon, A. K. Dewdney and T. J. Ott. \href{https://people.cs.georgetown.edu/~cnewport/teaching/cosc844-spring17/pubs/nn-finite.pdf}{Efficient simulation of finite automata by neural nets}. JACM 38 (1991), 495--514.
@@ -283,5 +375,9 @@ Can the image-rank bound be attained by a single cycle? How small can the dimens
 \bibitem{weiss} G. Weiss, Y. Goldberg and E. Yahav. \href{https://arxiv.org/abs/1805.04908}{On the practical computational power of finite precision RNNs for language recognition}.
 \bibitem{atg} OpenAI. \href{https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026}{Arithmetic tensor geometry}, December 11 edition.
 \bibitem{grover} L. Grover. \href{https://arxiv.org/abs/quant-ph/9605043}{A fast quantum mechanical algorithm for database search}.
+\bibitem{basu} S. Basu. \href{https://arxiv.org/abs/1409.1534}{Algorithms in real algebraic geometry: a survey}.
+\bibitem{beiran} M. Beiran et al. \href{https://doi.org/10.1162/neco_a_01381}{Shaping dynamics with multiple populations in low-rank recurrent networks}.
+\bibitem{zhang} C. Zhang, G. Dangelmayr and I. Oprea. \href{https://arxiv.org/abs/1211.4520}{Storing cycles in Hopfield-type networks with pseudoinverse learning rule: admissibility and network topology}.
+\bibitem{jeon} J. Jeon and J. Kim. \href{https://arxiv.org/abs/2612.05144}{Rank as a memory dial: structure and limits of low-rank echo state networks}.
 \end{thebibliography}
 \end{document}

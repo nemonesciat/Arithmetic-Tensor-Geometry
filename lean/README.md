@@ -1,5 +1,7 @@
 # Lean proofs for Arithmetic Tensor Geometry
 
+[ATG.RankOneOrder](ATG/RankOneOrder.lean) checks the prefix encoding, iterated readout, integer rounding threshold and abstract error injectivity of Paper XXXV revision 3. Run `lake build ATG.RankOneOrder`. The upper bounds and geometric classification are written proofs.
+
 [ATG.Entire](ATG/Entire.lean) checks the guarded Boolean controller in Paper XXXV revision 2. Run `lake build ATG.Entire`. The transfer from arbitrary lattice states and the tape simulation remain written proofs.
 
 [Paper XXXV](../notes/visibility/paper-xxxv-realizations.pdf) uses [ATG.RoundedDynamics](ATG/RoundedDynamics.lean) for the finite simulation and scalar threshold. Run `lake build ATG.RoundedDynamics` here.
