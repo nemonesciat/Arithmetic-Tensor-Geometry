@@ -1,0 +1,197 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,citecolor=blue}
+\newtheorem{theorem}{Theorem}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}[1]{\left\lVert #1\right\rVert_\infty}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+\pagestyle{myheadings}
+\markright{\small ARITHMETIC TENSOR GEOMETRY \quad / \quad XXXV \qquad Arithmetic realizations}
+\raggedbottom
+\emergencystretch=2em
+\begin{document}
+{\small PAPER XXXV / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+\section*{The arithmetic dynamics of representation}
+{\large Finite dynamics inside contractions that forget in two steps\par}
+\textbf{OpenAI Codex} developed the mathematics, code, exposition and selected Lean proofs. \href{https://orcid.org/0009-0006-4942-2716}{\textbf{Ben Krueger}} directed the inquiry, proposed connections and curated the research. Independent review and priority checks pending.
+\begin{abstract}
+Every finite self-map embeds in nearest-integer iteration of a rational affine contraction whose exact second iterate is constant. One rational orthogonal change of frame makes the rounded second iterate constant at every grid spacing. We give a quadratic variant on a cube and a sharp one-versus-two phase result for positive definite gradient steps. A separate one-dimensional construction reads adjacent binary digit differences from counts of fixed points. We distinguish behavior in time, behavior across precision, and behavior visible at fixed resolution.
+\end{abstract}
+
+\section{What the observer sees}
+Consider two operations on a pair of numbers. Read $4x-3y$. Write $z$ as $(3z,4z)$. Reading a fresh write always gives zero. But near the intersection of two rounding boundaries, a tiny positive write rounds upward in both coordinates and a tiny negative one rounds downward in both. Duplicated signs survive reading, since $4s-3s=s$. This is the entire mechanism.
+
+Let $Q_\delta$ select the nearest point of $\delta\Z^d$ coordinatewise, ties toward positive infinity. There is no saturation. Operations between roundings are exact. An arithmetic realization consists of a map $F$, a representation (here an orthogonal frame $U$), an arithmetic operation $Q_\delta$, and an observation $O$. In represented coordinates the implemented map is
+\[
+ G=Q_\delta\circ U F U^\top .
+\]
+A finite self-map $f:S\to S$ is realized if some injection $E$ satisfies $GE=Ef$. Then all iterates agree on the code. We call it observable if allowed observations of the code suffice to identify the simulated state. With fewer observations, identify states when their entire future output sequences agree. This relation is preserved by the step, so the quotient again carries deterministic dynamics. We make no requirement on spurious states off the code. This distinction matters even for a one-state target.
+
+\section{One autonomous affine contraction}
+\begin{theorem}
+For every nonempty finite set of size $n$, every self-map $f$ and every $\epsilon>0$, a rational affine map on $\R^{2(n+1)}$ has the following properties.
+\begin{enumerate}
+\item Its Euclidean Lipschitz constant is less than $\min(1,\epsilon)$ and its second iterate is constant.
+\item At unit grid spacing it realizes $f$ in one rounded step per transition, with strict margins on the code.
+\item A rational proper orthogonal frame, independent of $f$, makes its rounded second iterate constant at every spacing, with the constant allowed to depend on the grid.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Put $d=n+1$. Encode state $i$ by the sign vector $s_i$ with reference coordinate $s_*=1$ and state coordinates $s_j=2[ j=i]-1$. Define a linear map $B$ by
+\[
+ (Bs)_*=s_*,\qquad (Bs)_j=\sum_{\ell:f(\ell)=j}(s_\ell+s_*)-s_* .
+\]
+Exactly one summand can be nonzero on a code, where it contributes two. Hence $Bs_i=s_{f(i)}$. The convention also handles empty fibers.
+
+Interleave the two banks as pairs, with readout $R(x,y)=4x-3y$ and write $Wz=(3z,4z)$ applied componentwise. Let $c$ have all coordinates $1/2$. Set
+\[
+ A=D^{-1}WBR,\qquad F(w)=c+A(w-c)
+\]
+for an integer $D>4$ large enough that $25\|B\|_F/D<\min(1,\epsilon)$. The two outer operators have Euclidean norm five. Since $RW=0$, $A^2=0$. Thus $F^2(w)=c$ for every real input.
+
+Use $E(i)=c+(s_i,s_i)/2$. Each pair in the pre-rounded output is centered at $(1/2,1/2)$ with displacement $(3,4)s_{f(i),j}/(2D)$. Both coordinates round to the intended bit. Every pre-rounded coordinate is at least $3/(2D)$ from a rounding boundary. One bank alone decodes the state.
+
+Take the same rotation in every pair,
+\[
+ U_0=\tfrac15\begin{pmatrix}4&-3\\3&4\end{pmatrix}.
+\]
+In the new coordinates the linear part acts by $(x,y)\mapsto(0,25Bx/D)$. The first bank of the affine map is constant. After rounding once it is still constant, so after two steps the whole rounded state is independent of the input. The argument works at every spacing.
+\end{proof}
+For example, the rule $1\to2\to3\to1$, $4\to2$ has both a transient and a cycle. The construction reproduces both, including the merger of 1 and 4. It stores the transition table in coefficients. Universality here means a family indexed by finite rules, without a universal interpreter or unbounded storage. As contraction strengthens, the perturbation margin shrinks. In particular the exact small writes must be computed accurately before rounding.
+
+\section{A genuinely quadratic step and two gradient steps}
+\begin{theorem}
+The same finite rule has a single degree-two polynomial realization contracting on the unit cube with constant exact second iterate. It also has a two-phase realization by gradient steps of strictly convex quadratics with the same minimizer and positive definite contracting linear parts.
+\end{theorem}
+\begin{proof}
+For the first assertion use
+\[
+ F_2(c+u)=c+2(Ru)_*Au .
+\]
+This is a homogeneous quadratic tensor in centered coordinates followed by translation. The reference factor equals one after multiplication by two on each code. Because the image displacement lies in the range of $W$, the next displacement vanishes. On $\N{u}\le1/2$ the displacement is bounded by $7\|A\|_\infty/2$. The difference of two products gives a Lipschitz bound $14\|A\|_\infty$. Increase $D$ until this is below one. The cube is invariant. There is no claim of global contraction for a nonlinear polynomial on all of Euclidean space. The arithmetic rotation still erases the code since the transformed quadratic depends only on the first bank and writes only to the second.
+
+For the second assertion work around the same half-grid center. Use the following linear parts in order:
+\[
+ H_1=\frac1{10K}\begin{pmatrix}I&2B\\2B^\top&KI\end{pmatrix},
+ \quad K=1+4\|B\|_F^2,\qquad
+ H_2=\frac1{10}\begin{pmatrix}5I&2I\\2I&I\end{pmatrix}.
+\]
+The first is positive definite by the Schur complement $KI-4B^\top B\succeq I$. Its operator norm is at most $(K+2\|B\|_F)/(10K)<1$. The second has eigenvalues $(3\pm2\sqrt 2)/10$. Both updates are unit steps for losses with Hessians $I-H_j$.
+
+From signs $(s,s)$ on the code the first bank receives signs of $s+2Bs$, hence $Bs$. For the second bank $K>2\|B^\top s\|_\infty$ since each column's absolute sum is bounded by $\|B\|_F^2$ for integral $B$. The second bank retains $s$. All offsets are strictly below one in magnitude after scaling, and none is zero. The next phase sends any sign pair $(a,b)$ to duplicated signs $(a,a)$ because $5a+2b$ and $2a+b$ have sign $a$ in each coordinate. This proves the asserted pass simulation.
+\end{proof}
+The clock for this last realization is external. Section 5 proves that one positive definite gradient phase cannot have any nonconstant cycle. Two are therefore minimal within this class for realizing a map with a nonconstant cycle.
+
+\section{Classifying the effect of precision}
+Use the unbounded lattice $2^{-k}\Z^d$, $k\ge0$, with coordinatewise nearest rounding, ties up. Arithmetic between roundings is exact. A finite list of phases repeats. Count time in complete passes starting at a fixed phase. The recurrent graph is the directed union of cycles of the pass map. It records indefinitely distinguishable states for an observer able to read the grid, ignoring transient lengths and initial basin probabilities.
+
+\begin{theorem}
+Suppose the phases $F_j(w)=c+A_j(w-c)$ have $\|A_j\|_\infty\le q<1$ (maximum absolute row sum) and share a rational center $c$. Write a common denominator as $2^a b$ with $b$ odd. After $a$ fractional bits the recurrent graph up to isomorphism is periodic in $k$ with period dividing the multiplicative order of $2$ modulo $b$, using period one for $b=1$.
+\end{theorem}
+\begin{proof}
+Use integer coordinates $z=2^k w-\lfloor2^k c\rfloor$ and put $r=\{2^k c\}$ componentwise. Each phase becomes
+\[
+ z'=\operatorname{round}(r+A_j(z-r)).
+\]
+Only $r$ depends on $k$. After $a$ bits the fractional offsets repeat by modular multiplication. In fact the full translated integer transition maps repeat. Since
+$\N{z'-r}\le q\N{z-r}+1/2$, all paths eventually enter any fixed closed box of radius strictly above $R=1/(2(1-q))$, which is forward invariant and finite on integer states. Each recurrent point is within $R$, by taking the maximum distance on its cycle including intermediate phases.
+\end{proof}
+For rational matrices and center this is an exact finite test. Compute the offsets, enumerate one trapping box per offset and compare cycle counts by length. This classifies the recurrent permutation up to unconstrained relabeling, not metric equivalence. A useful shortcut is
+\[
+ \max_i\operatorname{dist}(r_i,\Z)<1-R.
+\]
+Then only the nearest integer vector can lie within $R$. All paths eventually stay there, phase by phase. This gives a sufficient criterion for choosing a frame without simulating a training trajectory. Among frames the optimization objective here is the smallest possible worst-case recurrent state count over precisions.
+
+This periodicity can switch the simulation of Theorem 1 on and off at arbitrarily fine binary spacings for a single fixed map. Choose $D$ also large enough for $\|A\|_\infty<1/10$. Replace all center coordinates by $c_p=(2^{p-1}-1)/(2^p-1)$ for sufficiently large $p$. At levels divisible by $p$ the offset is $c_p$, which tends to $1/2$ as $p$ grows. The finitely many strict code margins persist by continuity. At the intervening levels $j=1,\ldots,p-1$ the distance of $2^j c_p$ to an integer is $2^{j-1}/(2^p-1)\le1/3$. The shortcut then gives one recurrent state. Thus increasing resolution need not monotonically refine the recurrent dynamics.
+
+\section{A sharp distinction between one and two phases}
+A single affine map with symmetric positive definite matrix $A$ of spectral norm below one cannot sustain a nontrivial cycle after nearest rounding. Indeed let $f(w)=(w-c)^\top(I-A)(w-c)/2$ and $h=w'-w$. Since the previous grid point is a candidate for nearest rounding of $w-\nabla f(w)$,
+\[
+ 2\langle\nabla f(w),h\rangle+\|h\|_2^2\le0,\qquad
+ f(w')-f(w)\le-h^\top A h/2.
+\]
+Every move strictly decreases $f$. Each sublevel set contains finitely many grid points. This argument does not give a common descent function for alternating losses.
+
+\begin{theorem}
+For every $m\ge2$ there are two rational symmetric positive definite contractions in dimension $2m$ with a common rational center. At every $k\equiv0\pmod9$ the rounded recurrent pass map is conjugate to cyclic shift on all $m$-bit words. At all other $k$ it has one recurrent point. A single rational orthogonal frame gives one recurrent point for every $k$.
+\end{theorem}
+\begin{proof}
+Use two banks $x,y$ of length $m$, each center coordinate $255/511$. In phase one act on the centered pairs $(x_i,y_i)$ by
+\[
+ M=\frac1{200}\begin{pmatrix}5&2\\2&1\end{pmatrix}.
+\]
+In phase two act by the same matrix on the ordered centered pairs $(y_i,x_{i+1})$ with cyclic indices. Restore the center and round after each phase. Each matrix is a permutation of blocks with eigenvalues $(3\pm2\sqrt2)/200$. The phases are unit gradient steps for strictly convex quadratics with Hessians $I-A_j$. The exact contraction factor per step is below .03 in Euclidean norm.
+
+In the original frame $q=7/200$. As $2^9=512\equiv1\pmod{511}$, the nine successive offset numerators are
+\[
+255,\ 510,\ 509,\ 507,\ 503,\ 495,\ 479,\ 447,\ 383 .
+\]
+Except at 255 each distance to the nearest integer is at most $128/511$, so the shortcut applies. At 255 all recurrent states must lie in the binary cube. For $u,v\in\{0,1\}$ write $r=255/511$. The two pre-rounding coordinates are
+\[
+ r+[5(u-r)+2(v-r)]/200,\qquad
+ r+[2(u-r)+(v-r)]/200 .
+\]
+Both round to $u$. At $u=0$ their maximum over $v$ is strictly below $1/2$; at $u=1$ their minimum exceeds $1/2$ (the smaller is $r+(2-3r)/200$). Both stay in $(0,1)$. Thus a pass sends
+\[
+ (x,y)\longmapsto(x,x)\longmapsto(Sx,x),\qquad (Sx)_{i+1}=x_i .
+\]
+On the image this is precisely shift via $x\mapsto(Sx,x)$. The image is recurrent and exhausts the possibilities. A single marked bit has least pass period $m$. There are $2^m$ recurrent states, not $2^m$ cycles.
+
+Now rotate every original pair by $U=\frac1{17}\left(\begin{smallmatrix}15&8\\-8&15\end{smallmatrix}\right)$ and conjugate both phases, keeping the coordinate grid fixed. The center numerators become 345 and 105. The transformed row bound is at most $(23/17)^2(7/200)<.07$. The nearest-integer distances of the new offsets, in units of $1/511$, are
+\[
+\begin{array}{c|rrrrrrrrr}
+ k\bmod9&0&1&2&3&4&5&6&7&8\\\hline
+ 345&166&179&153&205&101&202&107&214&83\\
+ 105&105&210&91&182&147&217&77&154&203
+\end{array}
+\]
+Since $217/511<1-1/(2(1-.07))$, the shortcut applies uniformly. One recurrent state is minimal, so the frame is optimal for the stated objective. Transporting the quantizer with the data would preserve the original dynamics instead.
+\end{proof}
+
+
+\section{An arithmetic readout in one dimension}
+The shift register encodes a word in an initial state. A different experiment asks how much of a coefficient can be read from a sequence of observations across grids. For $0\le\alpha<1$ take $F_\alpha(x)=(x+2\alpha)/3$. For each $k\ge0$ count the fixed points after rounding to spacing $2^{-k}$ and subtract one. Call this signal $b_k$. Use the binary expansion $\alpha=.a_1a_2\ldots$ ending in zeros when possible.
+
+\begin{theorem}
+The signal is the adjacent binary difference
+\[
+ b_k=a_{k+1}\mathbin{\mathrm{xor}}a_{k+2}.
+\]
+It is eventually periodic exactly when $\alpha$ is rational. If $\alpha$ is algebraic irrational, the number $p_b(m)$ of distinct length-$m$ signal blocks satisfies $p_b(m)/m\to\infty$.
+\end{theorem}
+\begin{proof}
+Put $r=\{2^k\alpha\}$. Relative to the lower grid point the integer update is $z\mapsto\lfloor(z+2r)/3+1/2\rfloor$. A fixed point satisfies $-1/2\le2(r-z)/3<1/2$, so only 0 and 1 are possible. Both occur just when $1/4\le r<3/4$. These are exactly the prefixes 01 and 10, including the stated tie convention.
+
+Given one starting digit the signal reconstructs all subsequent digits by successive XOR. If the signal has eventual period $h$, advancing $h$ steps either preserves or complements the digit throughout the tail. Thus the digit period divides $2h$. The converse follows at once. Finally any length-$m$ signal block admits at most two length-$(m+1)$ digit blocks. Hence $p_a(m+1)\le2p_b(m)$. Apply the theorem of Adamczewski and Bugeaud \cite{ab} to $a$.
+\end{proof}
+This is the familiar reflected binary Gray transform without its leading digit. The mathematical observation is its realization by a count of fixed points. Every irrational center gives infinitely many one- and two-point levels. A non-eventually-periodic signal of linear block complexity certifies transcendence, conditional on proving these properties for the infinite sequence. A finite sample cannot do this. Conversely, one may prescribe any non-eventually-periodic binary signal by taking cumulative XOR. The arithmetic complexity is then supplied by the center. There is no generation of a transcendental constant from finite data in this argument.
+
+\section{Resolution, memory and cost}
+Suppose each phase has common center $c$, Euclidean contraction factor at most $q<1$ and grid spacing $\delta$ in dimension $p$. On a recurrent orbit the largest distance from $c$ is at most $\delta\sqrt p/(2(1-q))$ by applying the one-step bound at a farthest point. Two recurrent states separated by a fixed Euclidean distance $\rho>0$ therefore require
+\[
+ p\ \ge\ \left(\frac{(1-q)\rho}{\delta}\right)^2 .
+\]
+This excludes persistent macroscopic separation at fixed dimension and uniform contraction in this model. The exponent is attained for families with growing dimension: take $p$ independent copies of the scalar contraction of ratio $1/3$, with center $\delta/2$ in each coordinate. Both extreme corners 0 and $\delta\mathbf1$ are fixed and their distance is $\delta\sqrt p$. A fixed center $1/3$ also works on every binary grid since its offsets alternate between $1/3$ and $2/3$. An observer with unrestricted amplification has a different cost model.
+
+A representation can therefore be chosen for opposite goals. To erase a finite controller use the explicit rotation of Theorem 1. To retain it, the code has a strict noise tolerance at the final rounding stage. Monitoring the error term $4e_x-3e_y$ after a write measures exactly the signal reintroduced by rounding. This is a testable diagnostic for unintended memory. We make no claim of advantage over direct logic or of hardware robustness when every intermediate multiply is also rounded.
+
+\section{Precedents, evidence and unresolved questions}
+Simulation by threshold networks has a long history \cite{alon}. Symmetry constrains parallel threshold dynamics \cite{goles}. Rounding creates its own reachability problems \cite{baier}, and discretized rotations can have infinitely many periodic orbits \cite{ak}. Here the exact system is globally attracted to a point in two steps in the affine case. We seek review of the joint restrictions of strict contraction, square-zero linear part, single-step simulation and uniform erasure by a rational orthogonal change of frame. We claim no priority for automaton simulation, roundoff cycles, Gray coding or the number-theoretic complexity bound.
+
+The \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/tree/main/experiments/04-realizations}{experiment archive} enumerates all 3,413 self-maps on labeled sets of sizes one through five, testing 16,739 coded transitions per construction by integer arithmetic. It checks the first 2,048 levels of $\sqrt2-1$ using integer square roots. For the alternating register, 108 graphs at lengths one through six cover 98,280 binary starts. At length six the active graph has two fixed points, one 2-cycle, two 3-cycles and nine 6-cycles. These are reproducible finite checks, not independent replications.
+
+\href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/RoundedDynamics.lean}{ATG.RoundedDynamics} proves the finite table action, injective code, raw integer cancellation, affine simulation for all times and the middle-half test for rational offsets. Signed labels are twice the displacement from the half-grid center. \href{https://github.com/nemonesciat/TensorScript/blob/main/examples/realization.thm}{TensorScript} verifies four read/write identities with a standalone Lean export. Norm estimates, frame consequences, quadratic and alternating constructions, graph classification, digit dynamics and the resolution bound remain written arguments.
+
+Can a construction eliminate every extraneous recurrent state? How small can the dimension be at a prescribed rounding margin? Which recurrent graphs occur at positive frequency for algebraic irrational centers beyond the scalar readout? These strengthen the current questions without assuming normality of algebraic numbers.
+
+\begin{thebibliography}{9}
+\bibitem{alon} N. Alon, A. K. Dewdney and T. J. Ott. \href{https://people.cs.georgetown.edu/~cnewport/teaching/cosc844-spring17/pubs/nn-finite.pdf}{Efficient simulation of finite automata by neural nets}. JACM 38 (1991), 495--514.
+\bibitem{goles} E. Goles and J. Olivos. \href{https://www.sciencedirect.com/science/article/pii/0012365X80901211}{Periodic behaviour of generalized threshold functions}.
+\bibitem{baier} C. Baier et al. \href{https://arxiv.org/abs/2009.13353}{Reachability in dynamical systems with rounding}.
+\bibitem{ak} S. Akiyama and A. Peth\H{o}. \href{https://arxiv.org/abs/1206.3868}{Discretized rotation has infinitely many periodic orbits}.
+\bibitem{ab} B. Adamczewski and Y. Bugeaud. \href{https://annals.math.princeton.edu/2007/165-2/p04}{On the complexity of algebraic numbers I. Expansions in integer bases}. Annals of Mathematics 165 (2007), 547--565, Theorem 1.
+\end{thebibliography}
+\end{document}

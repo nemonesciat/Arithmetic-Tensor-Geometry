@@ -1,5 +1,7 @@
 # Generation, evolution and observation
 
+[XXXV · The arithmetic dynamics of representation](../../notes/visibility/paper-xxxv-realizations.pdf) · [Finite dynamics experiments](../../experiments/04-realizations/)
+
 **Applied review drafts** · [XXXIII · Learning order](paper-xxxiii-order.pdf) · [XXXIV · Arithmetic resolution](paper-xxxiv-resolution.pdf) · [Paired experiment](../../experiments/03-optimization/representation/)
 
 [Volume III research in book order](volume-iii-research.md) · [Internal observation from XXVII to XXXII](observation-programme.md) · [All manuscripts](../ternary-growth/README.md#standalone-manuscripts-for-review)

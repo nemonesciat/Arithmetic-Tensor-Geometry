@@ -1,5 +1,7 @@
 # What Survives Transformation? · Mathematical experiments
 
+[XXXV · The arithmetic dynamics of representation](../notes/visibility/paper-xxxv-realizations.pdf) · [Finite dynamics experiments](../experiments/04-realizations/)
+
 [Arithmetic and the order of learning](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/tree/main/experiments/03-optimization) · [Interactive optimization pilot](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/optimization/)
 
 These two investigations accompany Volume II, [draft 0.57b](../volume-ii/README.md). They run offline, independently of the textbook build and interactive companions. No data downloads or third-party packages are needed.

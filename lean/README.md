@@ -1,5 +1,7 @@
 # Lean proofs for Arithmetic Tensor Geometry
 
+[Paper XXXV](../notes/visibility/paper-xxxv-realizations.pdf) uses [ATG.RoundedDynamics](ATG/RoundedDynamics.lean) for the finite simulation and scalar threshold. Run `lake build ATG.RoundedDynamics` here.
+
 Paper XXXIV uses [ATG.Orientation](ATG/Orientation.lean) for the exact reversal and [ATG.Residual](ATG/Residual.lean) for scalar mixing and induction. Run `lake build ATG.Orientation ATG.Residual` here. The matrix argument is in the [draft](../notes/visibility/paper-xxxiv-resolution.pdf).
 
 [Schedule prediction](../experiments/03-optimization/prediction/) uses [ATG.Schedule](ATG/Schedule.lean) for scalar propagation and conditional ranking certificates. Run `lake build ATG.Schedule` here.
