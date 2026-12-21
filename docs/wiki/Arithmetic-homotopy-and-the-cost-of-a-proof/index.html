@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arithmetic homotopy and the cost of a proof · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Arithmetic-homotopy-and-the-cost-of-a-proof/">
+<meta name="description" content="Start with two commuting operations. Drawing a square proves that doing one first or the other first gives the same answer. Now ask whether the observer can still distinguish two channels at every intermediate step. A square that works over the integers can cease to be usable under that observation "><meta property="og:title" content="Arithmetic homotopy and the cost of a proof">
+<meta property="og:description" content="Start with two commuting operations. Drawing a square proves that doing one first or the other first gives the same answer. Now ask whether the observer can still distinguish two channels at every intermediate step. A square that works over the integers can cease to be usable under that observation "><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Arithmetic-homotopy-and-the-cost-of-a-proof/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "Arithmetic homotopy and the cost of a proof", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Arithmetic-homotopy-and-the-cost-of-a-proof/", "description": "Start with two commuting operations. Drawing a square proves that doing one first or the other first gives the same answer. Now ask whether the observer can still distinguish two channels at every intermediate step. A square that works over the integers can cease to be usable under that observation rule.", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Wiki   /   Reading copy</div><h1>Arithmetic homotopy and the cost of a proof</h1><a class="parent" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Arithmetic-homotopy-and-the-cost-of-a-proof">Open current GitHub wiki page ↗</a><article class="wiki"><p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Applied-arithmetic-tensor-geometry/">Applied arithmetic tensor geometry</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Experiments-for-TensorScript/">Experiments for TensorScript</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Volume-III-research/">Volume III research</a></p>
+<h2 id="arithmetic-homotopy-and-the-cost-of-a-proof">Arithmetic homotopy and the cost of a proof</h2>
+<p><strong>Can two ways of computing the same tensor be continuously interchangeable for an observer with limited arithmetic precision?</strong></p>
+<p>Start with two commuting operations. Drawing a square proves that doing one first or the other first gives the same answer. Now ask whether the observer can still distinguish two channels at every intermediate step. A square that works over the integers can cease to be usable under that observation rule.</p>
+<p>This page defines a discrete model, proves a result inside it and proposes a TensorScript experiment. <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/notes/applied-atg/path_cost.py">Run the reference checker</a>. The model uses a graph of local rewrites. Its components are defined by those rewrites. Equivalence with a particular continuous path space would require a separate theorem.</p>
+<h2 id="why-an-equality-can-look-like-a-surface">Why an equality can look like a surface</h2>
+<p>Imagine two paths from X to Y. Draw the first along the bottom of a square, the second along the top. Keep the left side at X and the right side at Y. A filling tells us where each point of the first path moves as it becomes the second one.</p>
+<p>In the geometric interpretation of homotopy type theory, a path can witness equality. A path between two such witnesses has a second parameter, hence the square. A comparison of two fillings with the same boundary has a third parameter. Some types have only trivial higher distinctions. In particular, for a set in the sense of HoTT, any two proofs of the same equality are equal.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Geometric picture</th>
+<th>Proposed TensorScript object</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Point</td>
+<td>Typed tensor state with its coefficient domain</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Path</td>
+<td>A recorded execution between states</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Surface with fixed boundary</td>
+<td>A sequence of checked local replacements between executions</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Volume between surfaces</td>
+<td>A witness that two replacement sequences agree under a coherence rule</td>
+</tr>
+</tbody>
+</table></div>
+<p>There is a crucial choice here. Equality paths in HoTT have inverses up to higher paths. Executions can discard information. We use <strong>directed</strong> executions, and give the reversible exchange of independent adjacent steps its own witness. No inverse execution is inferred. A compiler can carry an equality proof about two functions alongside the two execution records.</p>
+<h2 id="three-different-prices">Three different prices</h2>
+<p>Fix operations, observations and permitted elementary rewrites. A trace is a sequence of composable operations. A rewrite replaces one subtrace with another of the same type and denotation. The declared rules have to justify that equality.</p>
+<ul>
+<li><strong>Traversal cost</strong> belongs to one trace. Work may add along the trace while peak memory takes a maximum.</li>
+<li><strong>Area</strong> counts the elementary rewrites in a comparison. A weighted version sums their declared costs.</li>
+<li><strong>Height</strong> is the largest resource charge of any trace visited during that comparison, including the endpoints.</li>
+</ul>
+<p>For a trace charge <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math></span> and rewrite sequences <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi></mrow><annotation encoding="application/x-tex">H</annotation></semantics></math></span> between <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi></mrow><annotation encoding="application/x-tex">Q</annotation></semantics></math></span>, set</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>h</mi><mo stretchy="false">(</mo><mi>P</mi><mo separator="true">,</mo><mi>Q</mi><mo stretchy="false">)</mo><mo>=</mo><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mrow><mi>H</mi><mo>:</mo><mi>P</mi><mo>⇝</mo><mi>Q</mi></mrow></munder><mtext> </mtext><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><mi>R</mi><mo>∈</mo><mi>H</mi></mrow></munder><mi>c</mi><mo stretchy="false">(</mo><mi>R</mi><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">h(P,Q)=\inf_{H:P\leadsto Q}\ \max_{R\in H}c(R).</annotation></semantics></math></span></p>
+<p>If no sequence exists, set the value to infinity. At budget <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span> retain traces of cost at most <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span> and edges between them. In a finite graph with reversible rewrites, height is the first budget at which the two traces lie in the same component. Concatenating comparisons gives</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>h</mi><mo stretchy="false">(</mo><mi>P</mi><mo separator="true">,</mo><mi>R</mi><mo stretchy="false">)</mo><mo>≤</mo><mi>max</mi><mo>⁡</mo><mo stretchy="false">{</mo><mi>h</mi><mo stretchy="false">(</mo><mi>P</mi><mo separator="true">,</mo><mi>Q</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mi>h</mi><mo stretchy="false">(</mo><mi>Q</mi><mo separator="true">,</mo><mi>R</mi><mo stretchy="false">)</mo><mo stretchy="false">}</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">h(P,R)\le\max\{h(P,Q),h(Q,R)\}.</annotation></semantics></math></span></p>
+<p>The diagonal value is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo stretchy="false">(</mo><mi>P</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">c(P)</annotation></semantics></math></span>, so calling this an ordinary distance would be misleading. It is a threshold for connecting two executions. A minimum-area comparison need not minimize height in an arbitrary rewrite system.</p>
+<h2 id="the-laboratory--a-modular-observer">The laboratory · A modular observer</h2>
+<p>Start at the two-by-two identity. Apply each of the following operations exactly <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span> times, in any order.</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>A</mi><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo><mo>=</mo><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">g</mi></mrow><mo stretchy="false">(</mo><mn>2</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">)</mo><mi>T</mi><mo separator="true">,</mo><mspace width="2em"/><mi>B</mi><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo><mo>=</mo><mi>T</mi><mtext> </mtext><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">g</mi></mrow><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mn>2</mn><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">A(T)=\mathrm{diag}(2,1)T,\qquad B(T)=T\,\mathrm{diag}(1,2).</annotation></semantics></math></span></p>
+<p>They act on different legs and commute on every input. At a prefix containing <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span> letters A and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi></mrow><annotation encoding="application/x-tex">j</annotation></semantics></math></span> letters B the state from the identity is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">g</mi></mrow><mo stretchy="false">(</mo><msup><mn>2</mn><mi>i</mi></msup><mo separator="true">,</mo><msup><mn>2</mn><mi>j</mi></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathrm{diag}(2^i,2^j)</annotation></semantics></math></span>. A schedule draws a northeast lattice path. Swapping neighboring AB and BA crosses one unit square.</p>
+<p>An observer sees the two diagonal entries modulo an odd integer <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">m&gt;1</annotation></semantics></math></span>. Charge <strong>one collision</strong> at each nonempty proper prefix where these readings coincide. We exempt the endpoints because the entries coincide there by design. The cost of a trace is the number of such prefixes. A collision is a loss of this one distinction. It need not erase the observer's earlier memory.</p>
+<p>Write <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi></mrow><annotation encoding="application/x-tex">d</annotation></semantics></math></span> for the multiplicative order of 2 modulo <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math></span>. A collision occurs exactly when <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>−</mo><mi>j</mi></mrow><annotation encoding="application/x-tex">i-j</annotation></semantics></math></span> is divisible by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi></mrow><annotation encoding="application/x-tex">d</annotation></semantics></math></span>. This places forbidden diagonals on the grid at budget zero.</p>
+<h2 id="proposition-for-review">Proposition for review</h2>
+<p>For <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">n\ge2</annotation></semantics></math></span> and the adjacent-swap rules above, the following statements hold.</p>
+<ol>
+<li>Modulo 3 there are no collision-free schedules. At every other odd modulus greater than one there are exactly two connected components of collision-free schedules.</li>
+<li>At any of those other moduli, consider the schedules <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mi>A</mi><mo stretchy="false">(</mo><mi>A</mi><mi>B</mi><msup><mo stretchy="false">)</mo><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mi>B</mi></mrow><annotation encoding="application/x-tex">P=A(AB)^{n-1}B</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Q</mi><mo>=</mo><mi>B</mi><mo stretchy="false">(</mo><mi>B</mi><mi>A</mi><msup><mo stretchy="false">)</mo><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mi>A</mi></mrow><annotation encoding="application/x-tex">Q=B(BA)^{n-1}A</annotation></semantics></math></span>. Their minimum comparison height is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>min</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>2</mn><mo separator="true">,</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\min(2,n-1)</annotation></semantics></math></span>.</li>
+<li>The minimum area is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi>n</mi><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">3n-2</annotation></semantics></math></span> swaps. One comparison attains both minima.</li>
+</ol>
+<p><strong>Components.</strong> Write the running difference <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>−</mo><mi>j</mi></mrow><annotation encoding="application/x-tex">i-j</annotation></semantics></math></span> as a walk with steps up and down. Modulo 3 the order is two, so the second prefix always collides. Otherwise <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>≥</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">d\ge3</annotation></semantics></math></span>, since only 3 among the allowed moduli divides <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>2</mn></msup><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2^2-1</annotation></semantics></math></span>. A clean walk has all its interior heights in either <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo separator="true">,</mo><mo>…</mo><mo separator="true">,</mo><mi>d</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">1,\ldots,d-1</annotation></semantics></math></span> or their negatives. Switching the sign of the first step by a swap would require a return to zero at step two.</p>
+<p>On the positive side lower any peak of height at least three by two, swapping AB to BA. This stays in the strip and decreases the sum of heights. When no such peak remains the heights alternate 1 and 2, ending at 1 before the final step. This is P. Reflection gives Q on the other side.</p>
+<p><strong>Height lower bound.</strong> A swap changes one prefix height by two. To change the height at an odd time from positive to negative one must pass from 1 to minus 1. The two neighboring heights must then both be zero. At time three both neighbors are interior when <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">n\ge3</annotation></semantics></math></span>. For <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">n=2</annotation></semantics></math></span> changing the first step forces the single interior even time to be zero.</p>
+<p><strong>Construction.</strong> The odd interior heights of P are all 1 and the even ones are all 2. Sweep the odd positions from left to right. Before flipping an odd height to minus 1, lower its right neighbor from 2 to zero if it is interior. The left neighbor is already zero. Flip the odd height by a swap. Then lower the left neighbor to minus 2 if interior. Both of its neighbors are now minus 1. At most two interior zeros coexist. Every nonzero interior height has magnitude one or two, so no further collisions occur.</p>
+<p><strong>Area.</strong> Each odd position needs at least one change and each interior even position at least two. The sweep uses exactly <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>+</mo><mn>2</mn><mo stretchy="false">(</mo><mi>n</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mn>3</mn><mi>n</mi><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">n+2(n-1)=3n-2</annotation></semantics></math></span>. This proves optimality under the declared local rules. A primitive that exchanged whole blocks could change the answer.</p>
+<h2 id="replay-the-surface">Replay the surface</h2>
+<p>For <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">n=3</annotation></semantics></math></span> modulo 5 a shortest witness is</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Trace</th>
+<th>Colliding prefix lengths</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AABABB</td>
+<td>none</td>
+</tr>
+<tr>
+<td>ABAABB</td>
+<td>2</td>
+</tr>
+<tr>
+<td>BAAABB</td>
+<td>2</td>
+</tr>
+<tr>
+<td>BAABAB</td>
+<td>2, 4</td>
+</tr>
+<tr>
+<td>BABAAB</td>
+<td>2, 4</td>
+</tr>
+<tr>
+<td>BBAAAB</td>
+<td>4</td>
+</tr>
+<tr>
+<td>BBAABA</td>
+<td>4</td>
+</tr>
+<tr>
+<td>BBABAA</td>
+<td>none</td>
+</tr>
+</tbody>
+</table></div>
+<p>The two ends agree, but a budget of one cannot connect them. Modulo 3 there is no clean endpoint. Raise precision from one ternary digit to two, using modulus 9, and the two clean components reappear. Increasing precision changes which comparisons are accessible even with the operations fixed.</p>
+<p>The <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/notes/applied-atg/path_cost.py">Python checker</a> calculates residues directly, enumerates the schedule graph and searches at increasing collision budgets. It checks 36 cases with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>≤</mo><mi>n</mi><mo>≤</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">2\le n\le7</annotation></semantics></math></span> and moduli 3, 5, 7, 9, 11 and 25. The proof above supplies the general argument. Neither the proof nor its translation into a higher type theory has been checked in Lean.</p>
+<h2 id="from-squares-to-cubes">From squares to cubes</h2>
+<p>For three pairwise independent operations, the exchanges</p>
+<pre><code>ABC → BAC → BCA → CBA
+ABC → ACB → CAB → CBA
+</code></pre>
+<p>are two surfaces with the same boundary. In a cubical model containing a cell for their joint independence they are the two halves of the boundary of that cube. A certificate for the cube should say why the three operations can coexist and why the two derivations agree. Pairwise denotational equality alone does not install that higher rule. How much extra precision or workspace does checking the cube require?</p>
+<h2 id="literature-and-open-work">Literature and open work</h2>
+<ul>
+<li><a href="https://homotopytypetheory.org/book/">The HoTT Book, Chapter 2</a> develops paths and higher identities. <a href="https://arxiv.org/abs/1705.07442">Riehl and Shulman</a> give a directed type-theoretic setting. <a href="https://github.com/anthropics/rattle/blob/main/antt/README.md">AnTT</a> is an implementation reference for cubical proofs.</li>
+<li><a href="https://tac.mta.ca/tac/reprints/articles/1/tr1abs.html">Lawvere</a> connects categories and generalized distances. <a href="https://arxiv.org/abs/math/0604506">Grandis</a> already equips paths with weights. <a href="https://www.sciencedirect.com/science/article/pii/S030439750600274X">Directed topology in concurrency</a> studies permitted executions geometrically.</li>
+<li><a href="https://arxiv.org/abs/1711.00788">Chambers, de Mesmay and Ophelders</a> study optimal homotopies. Our charge counts colliding prefixes instead of the geometric length of an intermediate curve. <a href="https://arxiv.org/abs/1011.0558">Guiraud and Malbos</a> develop higher-dimensional rewriting and coherence.</li>
+<li><a href="https://arxiv.org/abs/2107.04663">Calf</a> and <a href="https://arxiv.org/abs/2307.05938">Decalf</a> provide precedents for reasoning about cost alongside behavior.</li>
+</ul>
+<p>Weighted paths, higher rewriting and minimax comparisons have established literatures. The proposed contribution to investigate is the arithmetic filtration of execution spaces and its behavior under tensor operations. No priority claim is made for the strip-walk calculation.</p>
+<p><strong>Next investigations.</strong> Determine the components when the two legs have different multipliers. Compare the minimum height for a pair of tensor computations with that for each separately. Find a case where minimizing area forces a larger height. Test whether a change of integral basis preserves the result when the observation is transported along with it. For each conjecture, specify which summaries a compiler may erase.</p>
+<p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Experiments-for-TensorScript/">Experiments for TensorScript</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-intrinsic-cost-of-consistency/">The intrinsic cost of consistency</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/From-internal-observation-to-arithmetic/">From internal observation to arithmetic</a></p>
+</article></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What others explain well · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/What-others-explain-well/">
+<meta name="description" content="Places where an outside author&#x27;s way of explaining something might improve the book. Each is a suggestion to the author, to be used with attribution."><meta property="og:title" content="What others explain well">
+<meta property="og:description" content="Places where an outside author&#x27;s way of explaining something might improve the book. Each is a suggestion to the author, to be used with attribution."><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/What-others-explain-well/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "What others explain well", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/What-others-explain-well/", "description": "Places where an outside author's way of explaining something might improve the book. Each is a suggestion to the author, to be used with attribution.", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Wiki   /   Reading copy</div><h1>What others explain well</h1><a class="parent" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/What-others-explain-well">Open current GitHub wiki page ↗</a><article class="wiki">
+<p><em>Last checked: 18 December 2026.</em></p>
+<p>Places where an outside author's way of explaining something might improve the book. Each is a suggestion to the author, to be used with attribution.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Who, and how they do it</th>
+<th>How the book does it now</th>
+<th>Possible use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>What the functional measures</td>
+<td>Eto: "a soft logarithm of rank", combining direct sums by log-sum-exp with the mean width as temperature</td>
+<td>Price and cost are taught by example in Vol. I ch. 4; no single phrase for the general functional</td>
+<td>One sentence where the price is first generalized</td>
+</tr>
+<tr>
+<td>The two errors</td>
+<td>Gunter: the divisible error is a register that wraps around; the fractional places are fixed-point bits</td>
+<td>Vol. II ch. 15, "Two ways to be wrong"</td>
+<td>A margin example for readers who program</td>
+</tr>
+<tr>
+<td>Why the height ignores scaling</td>
+<td>Feng: (3, 4) and (6, 8) have the same height because the factor 2 gained in length is lost at the prime 2</td>
+<td>Vol. II ch. 5</td>
+<td>Opening example or first exercise</td>
+</tr>
+<tr>
+<td>What a prime sees that the entries hide</td>
+<td>Gunter: rows (1, 1) and (1, 1 + p)</td>
+<td>Vol. II ch. 4, Smith normal form</td>
+<td>Motivating example before the general reduction</td>
+</tr>
+<tr>
+<td>Layers of the theory</td>
+<td>Eto's figure: Strassen at the bottom, each application's own machinery at the top</td>
+<td>The research bibliography lists the papers without layering them</td>
+<td>A one-page map at the end of Volume II</td>
+</tr>
+<tr>
+<td>What is formalized and what is not</td>
+<td>Eto §10: checked statements, unchecked correspondence between code and paper</td>
+<td>Notes page 868 separates quoted bounds from proved ones</td>
+<td>The same care extended to the December results</td>
+</tr>
+<tr>
+<td>Site versus place</td>
+<td>Feng §5.7: sites stay fixed while places vary</td>
+<td>Both words are used; the contrast is not drawn in one spot</td>
+<td>One sentence in Vol. II ch. 21</td>
+</tr>
+</tbody>
+</table></div>
+<p>Sources are described on <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Verification-status-and-outside-reading/">Verification status and outside reading</a>.</p>
+<h2 id="added-18-december-2026-from-arithmetic-tensor-geometry-done-right">Added 18 December 2026: from <em>Arithmetic Tensor Geometry Done Right</em></h2>
+<p>Read: its preface and Chapter 13 only.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>How that book does it</th>
+<th>How this book does it now</th>
+<th>Possible use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Depth of divisibility that the rank modulo p cannot see</td>
+<td>diag(1, p^m): the rank modulo p is 1 for every m ≥ 1, but the local gap 1 − log(1 + p^(−m)) climbs towards one bit as m grows, drawn as eight dots</td>
+<td>Smith exponents in Vol. II ch. 4; local costs in Part VIII</td>
+<td>A single figure where local cost is introduced</td>
+</tr>
+<tr>
+<td>The comparison theorem before the general statement</td>
+<td>Proves the matrix case in half a page from Smith form, then lists three limiting cases: a scalar gives the product formula; λ → ∞ gives the rank modulo p; diag(1, p^m) gives the depth</td>
+<td>The general theorem is described, the diagonal case computed</td>
+<td>The half-page proof could precede the description, with attribution</td>
+</tr>
+<tr>
+<td>Why each place may choose its own approximation</td>
+<td>"If the same nonzero tensor E were used at every place" the weighted sum is a height and cannot be negative; choosing 1 everywhere except 2²⁰ at the prime 2 makes it −20</td>
+<td>The recurring argument, interlude after ch. 63</td>
+<td>One worked line in the interlude</td>
+</tr>
+<tr>
+<td>Telling proved from quoted</td>
+<td>Blue boxes for theorems proved in full, green for results cited from the manuscripts</td>
+<td>A status word in each notes section since draft 0.98</td>
+<td>Already adopted in another form; nothing to do</td>
+</tr>
+</tbody>
+</table></div>
+</article></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

@@ -1,0 +1,27 @@
+{
+  "id": "xxxi-theorem-6",
+  "paper": "XXXI",
+  "label": "Theorem 6",
+  "kind": "Theorem",
+  "topic": "Computation and internal observers",
+  "summary": "Finite discrepancy for a forbidden rational loop.",
+  "excerpt_tex": "\\begin{theorem}[Finite witness]\nFor some $1\\le n\\le h$,\n\\[\n                   |u_n-q^n|\\ge (2b B^l)^{-h}.\n\\]\nConsequently uniform error at most $\\epsilon$ over all repetitions requires $h\\ge\\log(1/\\epsilon)/\\log(2b B^l)$. The horizon $h$ cannot generally be reduced for this single-word test.\n\\end{theorem}",
+  "excerpt_type": "statement environment",
+  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/notes/visibility/paper-xxxi-reconstruction.tex#L178-L185",
+  "catalogue_source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/9f7198ef33603d44106b0d0815d4ee83d35cb495/notes/visibility/paper-xxxi-reconstruction.tex#L179",
+  "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxxi-theorem-6/",
+  "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxxi/",
+  "lean": [
+    {
+      "id": "ExchangeReconstruction:monic_obstruction",
+      "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/9f7198ef33603d44106b0d0815d4ee83d35cb495/lean/ATG/ExchangeReconstruction.lean#L70"
+    }
+  ],
+  "evidence_note": "Cleared monic obstruction only",
+  "status": "Manuscript statement",
+  "keywords": [
+    "Return words",
+    "Markov processes",
+    "arithmetic coding"
+  ]
+}

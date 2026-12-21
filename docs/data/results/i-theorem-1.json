@@ -1,0 +1,31 @@
+{
+  "id": "i-theorem-1",
+  "paper": "I",
+  "label": "Theorem 1",
+  "kind": "Theorem",
+  "topic": "Arithmetic growth",
+  "summary": "Regular ternary quadratics with Liouville growth and dependence by orbit",
+  "excerpt_tex": "\\begin{theorem}\\label{main}\nThe maps \\eqref{eq:map} are regular. Their limits $L_p(Q_{p,B})=L_B$ are Liouville numbers and depend only on $B$. Define\n\\[\n r(B)=\\min\\{j\\ge0:2^j+j+1\\ge B\\},\\qquad\n C(B)=2^{r(B)}+\\binom{B-r(B)}{2}.\n\\]\nMore precisely, with $B_0=B$, $B_{k+1}=C(B_k)$, $n_0=3$ and $n_{k+1}=n_k+B_k+1$,\n\\[\n L_B=1-\\sum_{k\\ge0}2^{-n_k},\\qquad \\tfrac34<L_B<\\tfrac78 .\n\\]\nCall $B$ the \\emph{start} of the limit $L_B$. If the forward $C$-orbits of two starts meet, the two limits satisfy an invertible affine relation with rational coefficients. If finitely many starts have pairwise disjoint forward orbits, their limits are algebraically independent over $\\Q$.\n\\end{theorem}",
+  "excerpt_type": "statement environment",
+  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/notes/ternary-growth/paper-i-growth.tex#L53-L65",
+  "catalogue_source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-i-growth.tex#L54-L65",
+  "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/i-theorem-1/",
+  "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/i/",
+  "lean": [
+    {
+      "id": "TernaryOrbit:prime_growth",
+      "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/TernaryOrbit.lean#L156"
+    },
+    {
+      "id": "TernaryMerge:algebraic_independence",
+      "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/TernaryMerge.lean#L200"
+    }
+  ],
+  "evidence_note": "prime_growth · algebraic_independence",
+  "status": "Manuscript statement",
+  "keywords": [
+    "Liouville numbers",
+    "p-adic valuations",
+    "algebraic independence"
+  ]
+}

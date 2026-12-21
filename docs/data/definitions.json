@@ -1,0 +1,267 @@
+[
+  {
+    "heading": "Block",
+    "text_markdown": "One copy of the source, placed diagonally beside the others. Only blocks are counted; the maps that turn them into the target are free. [[A sharp block count for two diagonal matrices]].",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Glossary-for-the-Volume-III-research/"
+  },
+  {
+    "heading": "Block count",
+    "text_markdown": "The least number of *blocks* from which the target can be produced by integer maps. Written c<sub>n</sub> when source and target are n-th powers.",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Glossary-for-the-Volume-III-research/"
+  },
+  {
+    "heading": "Constant after the rate",
+    "text_markdown": "The limit of the *block count* divided by the *rate* to the n. For the original pair it is √(1 + √2) ≈ 1.554 with a growing extra factor, and larger without. [[The constant beyond the rate]], [[The constant after the rate]].",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Glossary-for-the-Volume-III-research/"
+  },
+  {
+    "heading": "Deletion",
+    "text_markdown": "Asking for the target with a fixed fraction of its entries left out. [[The cost of exactness and the price of a factor]].",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Glossary-for-the-Volume-III-research/"
+  },
+  {
+    "heading": "Exponent polynomial",
+    "text_markdown": "For a diagonal matrix or tensor with entries powers of p: the polynomial with one term z<sup>e</sup> for each entry p<sup>e</sup>. A(z) for the target, B(z) for the source. The polynomial of an n-th power is the n-th power of the polynomial.",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Glossary-for-the-Volume-III-research/"
+  },
+  {
+    "heading": "Extra factor (auxiliary)",
+    "text_markdown": "A diagonal matrix tensored onto both source and target. It can lower the *constant after the rate* and cannot lower total dimension.",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Glossary-for-the-Volume-III-research/"
+  },
+  {
+    "heading": "Grid, grid penalty",
+    "text_markdown": "If the exponents of the source all lie in a set of whole numbers with a common spacing greater than that of the target, the *threshold counts* cannot be matched exactly and the *constant* is larger than its smooth value. The excess is the grid penalty. [[Erasing the gaps]], [[Which waves survive the gaps]].",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Glossary-for-the-Volume-III-research/"
+  },
+  {
+    "heading": "Local ring",
+    "text_markdown": "The rationals with denominator prime to a fixed prime p, written ℤ<sub>(p)</sub> or V. It lies between the rationals and the integers modulo p. [[Between two fields]].",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Glossary-for-the-Volume-III-research/"
+  },
+  {
+    "heading": "Maximizer, tilt",
+    "text_markdown": "The value of z between 0 and 1 at which A(z)/B(z) is largest. For the original pair, √2 − 1. It selects the exponents that decide the count.",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Glossary-for-the-Volume-III-research/"
+  },
+  {
+    "heading": "Original pair",
+    "text_markdown": "The diagonal matrices T with entries (1, p) and Q with entries (1, p²), from Sheshadri's Example 2.22. Target T, source Q.",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Glossary-for-the-Volume-III-research/"
+  },
+  {
+    "heading": "Rate",
+    "text_markdown": "The limit of the n-th root of the *block count*: the largest value of A(z)/B(z) for z between 0 and 1. For the *original pair*, (1 + √2)/2 ≈ 1.207.",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Glossary-for-the-Volume-III-research/"
+  },
+  {
+    "heading": "Side channel",
+    "text_markdown": "Information the receiver holds before anything is sent. [[What the decoder already knows]], [[How many coordinates must travel separately]].",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Glossary-for-the-Volume-III-research/"
+  },
+  {
+    "heading": "Threshold count",
+    "text_markdown": "The number of entries with exponent at most k. Written S<sub>A</sub>(n, k) for the n-th power.",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Glossary-for-the-Volume-III-research/"
+  },
+  {
+    "heading": "Threshold criterion",
+    "text_markdown": "A diagonal target is obtained from c copies of a diagonal source exactly when every *threshold count* of the target is at most c times that of the source. True for matrices and for diagonal tensors; necessary but not sufficient for tensors that are not diagonal. [[Tensors of order three first steps]].",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Glossary-for-the-Volume-III-research/"
+  },
+  {
+    "heading": "Class 𝒲",
+    "text_markdown": "The tensors built from *W<sub>p</sub>* and weighted diagonals by direct sum and tensor product. [[Tensors of order three first steps]], §7.",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Glossary-for-the-Volume-III-research/"
+  },
+  {
+    "heading": "D",
+    "text_markdown": "The diagonal 2 × 2 × 2 tensor with two entries equal to 1. Volume II.",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Glossary-for-the-Volume-III-research/"
+  },
+  {
+    "heading": "Flattening",
+    "text_markdown": "The matrix obtained from a tensor by grouping two of its three indices into one.",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Glossary-for-the-Volume-III-research/"
+  },
+  {
+    "heading": "Depth",
+    "text_markdown": "For a tensor on the *line through W* with s divisible by p: half the exponent of p in s, rounded down. In the split kind it is the number of factors of p that bring the rank from 3 to 2. [[The line through W]].",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Glossary-for-the-Volume-III-research/"
+  },
+  {
+    "heading": "Line through W, C<sub>s</sub>",
+    "text_markdown": "The tensors W + s·e₂ ⊗ e₂ ⊗ e₂. C<sub>s</sub> is the multiplication table of the ring with x² = s; the kind of the tensor (split, inert, ramified, and its *depth*) is read off from s. [[The line through W]].",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Glossary-for-the-Volume-III-research/"
+  },
+  {
+    "heading": "Price list",
+    "text_markdown": "For a tensor that is not diagonal: the different combinations of source entries from which it can be made, such as \"two entries equal to 1, or three equal to p\". The *threshold counts* see only the cheapest. Recorded as *exponent lists*: lists of whole numbers e with the tensor equal to a sum of p<sup>e</sup> times primitive products. [[The price list at size two]].",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Glossary-for-the-Volume-III-research/"
+  },
+  {
+    "heading": "Room",
+    "text_markdown": "A factor p<sup>j</sup> in front of the target, or equivalently source entries j digits finer than the target. More room means fewer products.",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Glossary-for-the-Volume-III-research/"
+  },
+  {
+    "heading": "Rank over the local ring",
+    "text_markdown": "The least number of products a ⊗ b ⊗ c of vectors over the *local ring* that sum to the tensor. At least the rank over the rationals and at least the rank modulo p.",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Glossary-for-the-Volume-III-research/"
+  },
+  {
+    "heading": "Restriction, T ≤ S",
+    "text_markdown": "T is obtained from S by a matrix over the *local ring* in each slot.",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Glossary-for-the-Volume-III-research/"
+  },
+  {
+    "heading": "Tilted rank, R<sub>z</sub>",
+    "text_markdown": "The least value of the sum of z<sup>e</sup> over the exponents e of a way of writing the tensor as a sum of p<sup>e</sup> times primitive products, 0 < z ≤ 1. A digit of room costs a factor 1/z and a digit of lost precision earns a factor z. [[The tilted rank and the p-adic Fisher form]].",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Glossary-for-the-Volume-III-research/"
+  },
+  {
+    "heading": "Type D, type W",
+    "text_markdown": "The two kinds of 2 × 2 × 2 tensor with full flattening ranks, told apart by whether the discriminant (hyperdeterminant) is nonzero (D) or zero (W). Volume II.",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Glossary-for-the-Volume-III-research/"
+  },
+  {
+    "heading": "W",
+    "text_markdown": "The 2 × 2 × 2 tensor with its three nonzero entries at the positions with a single 2. Volume II.",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Glossary-for-the-Volume-III-research/"
+  },
+  {
+    "heading": "W<sub>p</sub>",
+    "text_markdown": "The tensor ((e₁ + pe₂)³ − e₁³)/p. It reduces to *W* modulo p, has rank 2 over the rationals and 3 over the *local ring*.",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Glossary-for-the-Volume-III-research/"
+  },
+  {
+    "heading": "Approximation K<sub>n</sub>",
+    "text_markdown": "The parameters for which the first n points of the orbit stay within the *escape radius*. The K<sub>n</sub> decrease to the *parameter set*.",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Glossary-for-the-Volume-III-research/"
+  },
+  {
+    "heading": "Biquadratic family, biquadratic locus",
+    "text_markdown": "The polynomials (z² + b)² + a, and the set of (a, b) for which their filled Julia set is connected. It is the *parameter set* of the *swap map*.",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Glossary-for-the-Volume-III-research/"
+  },
+  {
+    "heading": "Centre",
+    "text_markdown": "A parameter at which the origin is periodic. Every piece of every *approximation* contains one.",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Glossary-for-the-Volume-III-research/"
+  },
+  {
+    "heading": "Chain",
+    "text_markdown": "Copies of a tensor contracted along one index. [[A chain of tensors draws a curve]].",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Glossary-for-the-Volume-III-research/"
+  },
+  {
+    "heading": "Escape locus",
+    "text_markdown": "The parameters at which at least one critical orbit escapes: the complement of the connectedness locus.",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Glossary-for-the-Volume-III-research/"
+  },
+  {
+    "heading": "Escape radius",
+    "text_markdown": "A radius R beyond which the orbit must escape. For a *regular* map, 2/κ, where κ is the least size of Q on the unit sphere.",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Glossary-for-the-Volume-III-research/"
+  },
+  {
+    "heading": "Fibre",
+    "text_markdown": "The slice of a *parameter set* above one point of the *spine*.",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Glossary-for-the-Volume-III-research/"
+  },
+  {
+    "heading": "Four ways",
+    "text_markdown": "Powers, chains, feedback, renormalization. [[Four ways to iterate a tensor]].",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Glossary-for-the-Volume-III-research/"
+  },
+  {
+    "heading": "Heights",
+    "text_markdown": "The escape rates of the two critical orbits of a biquadratic map, written α and β. [[A proof that the biquadratic locus is connected]].",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Glossary-for-the-Volume-III-research/"
+  },
+  {
+    "heading": "Joint spectral radius",
+    "text_markdown": "The largest growth rate of products of a family of matrices, over all orders of multiplication.",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Glossary-for-the-Volume-III-research/"
+  },
+  {
+    "heading": "Modulus β",
+    "text_markdown": "For a type-W quadratic map with fixed vector e: the second eigenvalue of v ↦ 2B(e, v). It is 2 for the dual numbers. [[From D to W how the parameter set degenerates]].",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Glossary-for-the-Volume-III-research/"
+  },
+  {
+    "heading": "Multifractal, spectrum",
+    "text_markdown": "A set carrying weights, in which the points of each strength form a subset of their own dimension; the spectrum is that dimension as a function of strength. [[Tensor powers draw fractals]].",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Glossary-for-the-Volume-III-research/"
+  },
+  {
+    "heading": "Page",
+    "text_markdown": "A whole plane of parameters b above one point a of the *spine*. A page survives a degeneration when the first-order effect of b on the orbit stays bounded.",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Glossary-for-the-Volume-III-research/"
+  },
+  {
+    "heading": "Parameter set, M<sub>B</sub>",
+    "text_markdown": "For a tensor B used as a quadratic map v ↦ B(v, v) + c: the set of c for which the orbit of the origin is bounded. For the complex numbers it is the Mandelbrot set. [[What survives infinite iteration]].",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Glossary-for-the-Volume-III-research/"
+  },
+  {
+    "heading": "Polynomial on directions",
+    "text_markdown": "A quadratic map in two variables whose action on the line of directions is a polynomial. Equivalently one coordinate moves without reference to the other.",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Glossary-for-the-Volume-III-research/"
+  },
+  {
+    "heading": "Regular",
+    "text_markdown": "A quadratic map Q with Q(v) ≠ 0 for v ≠ 0. Equivalent to the tensor being of *type D*, and to the *parameter set* being bounded.",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Glossary-for-the-Volume-III-research/"
+  },
+  {
+    "heading": "Shift locus",
+    "text_markdown": "The parameters at which every critical orbit escapes.",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Glossary-for-the-Volume-III-research/"
+  },
+  {
+    "heading": "Spine",
+    "text_markdown": "The part of the *parameter set* shared by every member of a degenerating family: the Mandelbrot set, at b = 0.",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Glossary-for-the-Volume-III-research/"
+  },
+  {
+    "heading": "Stretching",
+    "text_markdown": "A deformation of a polynomial that multiplies every escape rate by a factor s and changes nothing where the escape rate is zero. [[The dynamics toolkit]], §7.",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Glossary-for-the-Volume-III-research/"
+  },
+  {
+    "heading": "Summable",
+    "text_markdown": "A parameter at which the reciprocals of the derivatives along the critical orbit have a convergent sum. At such boundary parameters the *page* is lost.",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Glossary-for-the-Volume-III-research/"
+  },
+  {
+    "heading": "Swap map",
+    "text_markdown": "Q(x, y) = (y², x²).",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Glossary-for-the-Volume-III-research/"
+  },
+  {
+    "heading": "Checked",
+    "text_markdown": "A second party has rederived or rerun it.",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Glossary-for-the-Volume-III-research/"
+  },
+  {
+    "heading": "Computed, observed",
+    "text_markdown": "Found numerically; not proved.",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Glossary-for-the-Volume-III-research/"
+  },
+  {
+    "heading": "From memory",
+    "text_markdown": "Stated without the source open.",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Glossary-for-the-Volume-III-research/"
+  },
+  {
+    "heading": "Reviewed",
+    "text_markdown": "A dated review by a second party is at the foot of the page.",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Glossary-for-the-Volume-III-research/"
+  },
+  {
+    "heading": "Unreviewed, unchecked",
+    "text_markdown": "Written by one party only. See the [[Research ledger]] for every statement by status.",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Glossary-for-the-Volume-III-research/"
+  }
+]

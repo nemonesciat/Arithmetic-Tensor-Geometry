@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A finite certificate for crossed contraction · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/A-finite-certificate-for-crossed-contraction/">
+<meta name="description" content="Use $W_q$ from the theorem page. Put $s=(1,3,B)$, $t=(D,1,3)$, $u=(1,3,C)$ and $v=(E,1,3)$. Define"><meta property="og:title" content="A finite certificate for crossed contraction">
+<meta property="og:description" content="Use $W_q$ from the theorem page. Put $s=(1,3,B)$, $t=(D,1,3)$, $u=(1,3,C)$ and $v=(E,1,3)$. Define"><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/A-finite-certificate-for-crossed-contraction/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "A finite certificate for crossed contraction", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/A-finite-certificate-for-crossed-contraction/", "description": "Use $W_q$ from the theorem page. Put $s=(1,3,B)$, $t=(D,1,3)$, $u=(1,3,C)$ and $v=(E,1,3)$. Define", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Wiki   /   Reading copy</div><h1>A finite certificate for crossed contraction</h1><a class="parent" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/A-finite-certificate-for-crossed-contraction">Open current GitHub wiki page ↗</a><article class="wiki"><p><em>Proof companion to <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Four-transcendental-factors-and-a-rational-contraction/">Four transcendental factors and a rational contraction</a> · For independent review</em></p>
+<h2 id="the-grid-and-the-two-bounds">The grid and the two bounds</h2>
+<p>Use <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>W</mi><mi>q</mi></msub></mrow><annotation encoding="application/x-tex">W_q</annotation></semantics></math></span> from the theorem page. Put <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mn>3</mn><mo separator="true">,</mo><mi>B</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">s=(1,3,B)</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>=</mo><mo stretchy="false">(</mo><mi>D</mi><mo separator="true">,</mo><mn>1</mn><mo separator="true">,</mo><mn>3</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">t=(D,1,3)</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mn>3</mn><mo separator="true">,</mo><mi>C</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">u=(1,3,C)</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>=</mo><mo stretchy="false">(</mo><mi>E</mi><mo separator="true">,</mo><mn>1</mn><mo separator="true">,</mo><mn>3</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">v=(E,1,3)</annotation></semantics></math></span>. Define</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>H</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><msup><mi>p</mi><mrow><msub><mi>s</mi><mi>i</mi></msub><mo>+</mo><msub><mi>v</mi><mi>j</mi></msub></mrow></msup><mo>+</mo><msup><mi>p</mi><mrow><msub><mi>t</mi><mi>i</mi></msub><mo>+</mo><msub><mi>u</mi><mi>j</mi></msub></mrow></msup><mo>+</mo><mi>q</mi><msup><mi>p</mi><mrow><msub><mi>s</mi><mi>i</mi></msub><mo>+</mo><msub><mi>u</mi><mi>j</mi></msub></mrow></msup><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">H_{ij}=p^{s_i+v_j}+p^{t_i+u_j}+q p^{s_i+u_j}.</annotation></semantics></math></span></p>
+<p>At cell <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mo>=</mo><mo stretchy="false">(</mo><mi>r</mi><mo separator="true">,</mo><mi>c</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">i=(r,c)</annotation></semantics></math></span> the update is</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msubsup><mi>F</mi><mi>i</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msubsup><mo>=</mo><msub><mi>F</mi><mi>i</mi></msub><munder><mo>∑</mo><mrow><mi>a</mi><mo separator="true">,</mo><mi>b</mi><mo>∈</mo><mo stretchy="false">{</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">}</mo></mrow></munder><mo stretchy="false">(</mo><msub><mi>H</mi><mi>j</mi></msub><mi mathvariant="normal">/</mi><msup><mi>p</mi><mrow><mi>a</mi><mo>+</mo><mi>b</mi></mrow></msup><mo stretchy="false">)</mo><msub><mi>F</mi><mi>j</mi></msub><mo separator="true">,</mo><mspace width="2em"/><mi>j</mi><mo>=</mo><mo stretchy="false">(</mo><mi>r</mi><mo>−</mo><mi>a</mi><mo separator="true">,</mo><mi>c</mi><mo>−</mo><mi>b</mi><mo stretchy="false">)</mo><mspace></mspace><mspace width="1em"/><mo stretchy="false">(</mo><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow><mspace width="0.3333em"/><mn>3</mn><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">F&#x27;_i=F_i\sum_{a,b\in\{0,1\}} (H_j/p^{a+b})F_j,\qquad
+j=(r-a,c-b)\pmod 3.</annotation></semantics></math></span></p>
+<p>Initially <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>i</mi></msub><mo>=</mo><msub><mi>X</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">F_i=X_i</annotation></semantics></math></span>. All divisions here are exact in the integers. Use the fixed shifts</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>S</mi><mo>=</mo><mrow><mo fence="true">(</mo><mtable rowspacing="0.16em" columnalign="center center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>2</mn><mo>+</mo><mi>ϵ</mi></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>2</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>4</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>2</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>4</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>6</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>4</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>6</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>7</mn></mstyle></mtd></mtr></mtable><mo fence="true">)</mo></mrow><mo separator="true">,</mo><mspace width="2em"/><mi>ϵ</mi><mo>=</mo><mrow><mo fence="true">{</mo><mtable rowspacing="0.36em" columnalign="left left" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi>p</mi><mo>∣</mo><mi>q</mi><mo separator="true">,</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>0</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi>p</mi><mo>∤</mo><mi>q</mi><mi mathvariant="normal">.</mi></mrow></mstyle></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">S=\begin{pmatrix}
+2+\epsilon&amp;2&amp;4\\2&amp;4&amp;6\\4&amp;6&amp;7
+\end{pmatrix},
+\qquad
+\epsilon=\begin{cases}1&amp;p\mid q,\\0&amp;p\nmid q.\end{cases}</annotation></semantics></math></span></p>
+<p>Direct substitution shows <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>p</mi></msub><mo stretchy="false">(</mo><msub><mi>H</mi><mi>i</mi></msub><mo stretchy="false">)</mo><mo>≥</mo><msub><mi>S</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">v_p(H_i)\ge S_i</annotation></semantics></math></span>, with equality at all six off-diagonal cells and also at 00 in the unit branch. Each required equality has a unique cheapest summand. In particular the possible tie at 11, including the extra factor of 2 there, never needs an equality.</p>
+<p>Use the coefficient valuation <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo stretchy="false">(</mo><mi>F</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">v(F)</annotation></semantics></math></span>, with infinity for zero. Maintain at depth <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span> the nine inequalities</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>v</mi><mo stretchy="false">(</mo><msub><mi>F</mi><mi>i</mi></msub><mo stretchy="false">)</mo><mo>+</mo><msub><mi>S</mi><mi>i</mi></msub><mo>≥</mo><msub><mi>M</mi><mi>n</mi></msub><mo>+</mo><msub><mi>g</mi><mi>i</mi></msub><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">v(F_i)+S_i\ge M_n+g_i.</annotation></semantics></math></span></p>
+<p>The row <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi></mrow><annotation encoding="application/x-tex">g</annotation></semantics></math></span> of the table below is an excess over a common offset, initially <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mn>0</mn></msub><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">M_0=2</annotation></semantics></math></span>. For a transition to row <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span> with loss <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">ℓ</mi></mrow><annotation encoding="application/x-tex">\ell</annotation></semantics></math></span>, set <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mn>2</mn><msub><mi>M</mi><mi>n</mi></msub><mo>−</mo><mi mathvariant="normal">ℓ</mi></mrow><annotation encoding="application/x-tex">M_{n+1}=2M_n-\ell</annotation></semantics></math></span>. All 36 inequalities needed for the lower bound are</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>g</mi><mi>i</mi></msub><mo>+</mo><msub><mi>g</mi><mi>j</mi></msub><mo>+</mo><mi mathvariant="normal">ℓ</mi><mo>≥</mo><msub><mi>h</mi><mi>i</mi></msub><mo>+</mo><mi>a</mi><mo>+</mo><mi>b</mi><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">g_i+g_j+\ell\ge h_i+a+b.</annotation></semantics></math></span></p>
+<p>Indeed multiplication adds valuations and summation cannot decrease their minimum. Substitution of the bounds cancels the shift of the source cell. No claim of equality is needed for the full grid at this stage.</p>
+<h2 id="how-to-witness-equality-without-assuming-no-cancellation">How to witness equality without assuming no cancellation</h2>
+<p>Keep the cells in the order <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>01</mn><mo separator="true">,</mo><mn>10</mn><mo separator="true">,</mo><mn>02</mn><mo separator="true">,</mo><mn>20</mn><mo separator="true">,</mo><mn>12</mn><mo separator="true">,</mo><mn>21</mn></mrow><annotation encoding="application/x-tex">01,10,02,20,12,21</annotation></semantics></math></span>. In the unit branch also keep 00. Set every other input to zero. Such coordinates stay zero because of the outer factor <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">F_i</annotation></semantics></math></span>. Substitute <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>X</mi><mi>i</mi></msub><mo>=</mo><msup><mi>Z</mi><msub><mi>e</mi><mi>i</mi></msub></msup></mrow><annotation encoding="application/x-tex">X_i=Z^{e_i}</annotation></semantics></math></span> at the kept cells using the initial degree row below. Polynomial substitution over the integers cannot decrease the coefficient valuation.</p>
+<p>For the resulting polynomials take the coefficient at power <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>p</mi><mrow><msub><mi>M</mi><mi>n</mi></msub><mo>+</mo><msub><mi>g</mi><mi>i</mi></msub><mo>−</mo><msub><mi>S</mi><mi>i</mi></msub></mrow></msup></mrow><annotation encoding="application/x-tex">p^{M_n+g_i-S_i}</annotation></semantics></math></span> in the valuation filtration. Concretely, divide by that power and reduce modulo <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span>; a negative exponent means first multiplying by a positive power. Call this reduced polynomial <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">P_i</annotation></semantics></math></span>. A nonzero <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">P_i</annotation></semantics></math></span> witnesses equality. For a transition only the terms attaining equality in the displayed grid inequality can contribute. For the live sources the normalized coefficients <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>j</mi></msub><mi mathvariant="normal">/</mi><msup><mi>p</mi><msub><mi>S</mi><mi>j</mi></msub></msup></mrow><annotation encoding="application/x-tex">H_j/p^{S_j}</annotation></semantics></math></span> are units. Thus the reduced update is the sum of those unit multiples of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>i</mi></msub><msub><mi>P</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">P_iP_j</annotation></semantics></math></span>.</p>
+<p>Track the <strong>least</strong> degree of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>Z</mi></mrow><annotation encoding="application/x-tex">Z</annotation></semantics></math></span> in <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>P</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">P_i</annotation></semantics></math></span>, assigning infinity to zero. The table gives lower bounds <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>n</mi></msub><mo>+</mo><msub><mi>e</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">D_n+e_i</annotation></semantics></math></span> with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mn>0</mn></msub><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">D_0=0</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo><mn>2</mn><msub><mi>D</mi><mi>n</mi></msub><mo>+</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">D_{n+1}=2D_n+k</annotation></semantics></math></span>. For entries below the cap the degree is exact. For a target with next entry <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">f_i</annotation></semantics></math></span> check the following.</p>
+<ol>
+<li>Every live source <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi></mrow><annotation encoding="application/x-tex">j</annotation></semantics></math></span> tied at the primary bound satisfies <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mi>i</mi></msub><mo>+</mo><msub><mi>e</mi><mi>j</mi></msub><mo>≥</mo><mi>k</mi><mo>+</mo><msub><mi>f</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">e_i+e_j\ge k+f_i</annotation></semantics></math></span>.</li>
+<li>If <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>f</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">f_i</annotation></semantics></math></span> is below the next cap, exactly one such source gives equality, and both current entries are below the current cap.</li>
+</ol>
+<p>The resulting lowest monomial has a nonzero coefficient over every prime field. For a capped target only the lower bound is required. At least one uncapped target in every new row has zero primary excess. The initial row has this property as well. Thus the full grid attains the shifted minimum by specialization.</p>
+<h2 id="all-rows-of-the-certificate">All rows of the certificate</h2>
+<p>The nine digits of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi></mrow><annotation encoding="application/x-tex">g</annotation></semantics></math></span> are in row-major order starting at 00. Each digit denotes one integer. The six digits of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi></mrow><annotation encoding="application/x-tex">e</annotation></semantics></math></span> use the off-diagonal order above. An optional seventh digit refers to 00. The cap is 10 before row 5 and 3 thereafter. Both numbers in the last columns apply to the step <strong>out of</strong> that row.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Row</th>
+<th><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi></mrow><annotation encoding="application/x-tex">g</annotation></semantics></math></span></th>
+<th><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi></mrow><annotation encoding="application/x-tex">e</annotation></semantics></math></span></th>
+<th style="text-align:right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">ℓ</mi></mrow><annotation encoding="application/x-tex">\ell</annotation></semantics></math></span></th>
+<th style="text-align:right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 divisible</td>
+<td>102024245</td>
+<td>012320</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>1 divisible</td>
+<td>201012125</td>
+<td>022421</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td>2 divisible</td>
+<td>301011115</td>
+<td>220401</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>3 divisible</td>
+<td>401010104</td>
+<td>510312</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>4 divisible</td>
+<td>411110104</td>
+<td>601352</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>0 unit</td>
+<td>002024245</td>
+<td>1233523</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">4</td>
+</tr>
+<tr>
+<td>1 unit</td>
+<td>102013236</td>
+<td>0101202</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>2 unit</td>
+<td>201001115</td>
+<td>010221</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td>3 unit</td>
+<td>301000104</td>
+<td>210322</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>4 unit</td>
+<td>411110104</td>
+<td>301432</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>5</td>
+<td>410110004</td>
+<td>302331</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>6</td>
+<td>410111014</td>
+<td>312330</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>7</td>
+<td>400011014</td>
+<td>321330</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>8</td>
+<td>401011114</td>
+<td>320331</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>9</td>
+<td>401010104</td>
+<td>310332</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>10</td>
+<td>411110104</td>
+<td>301332</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+</tr>
+</tbody>
+</table></div>
+<p>Both starts enter row 5. Row 10 returns to row 5. In the unit branch the first update of 00 uses its self term uniquely, since its primary source cost is 0 against <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2-1</annotation></semantics></math></span> from 02 and 20, and 22 is absent. Its degree is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>+</mo><mn>3</mn><mo>=</mo><mn>4</mn><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">3+3=4+2</annotation></semantics></math></span>. Thus its seventh entry in row 1 matters. From row 2 onward 00 is strictly too expensive for any live off-diagonal target it feeds. In the common cycle its excess is 4 and it can only feed 01 and 10 among these targets, at cost 3, above their self costs. Its actual polynomial may remain nonzero.</p>
+<h2 id="reading-the-limit">Reading the limit</h2>
+<p>In the divisible branch <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mn>1</mn></msub><mo>=</mo><mn>4</mn><mo separator="true">,</mo><msub><mi>M</mi><mn>2</mn></msub><mo>=</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">M_1=4,M_2=7</annotation></semantics></math></span>. In the unit branch <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mn>1</mn></msub><mo>=</mo><mn>3</mn><mo separator="true">,</mo><msub><mi>M</mi><mn>2</mn></msub><mo>=</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">M_1=3,M_2=6</annotation></semantics></math></span>. From depth two the losses alternate 1 and 2. Hence</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>M</mi><mrow><mn>2</mn><mi>j</mi><mo>+</mo><mn>4</mn></mrow></msub><mo>=</mo><mn>4</mn><msub><mi>M</mi><mrow><mn>2</mn><mi>j</mi><mo>+</mo><mn>2</mn></mrow></msub><mo>−</mo><mn>4</mn><mo separator="true">,</mo><mspace width="2em"/><msub><mi>M</mi><mrow><mn>2</mn><mi>j</mi><mo>+</mo><mn>2</mn></mrow></msub><mo>=</mo><mo stretchy="false">(</mo><msub><mi>M</mi><mn>2</mn></msub><mo>−</mo><mn>4</mn><mi mathvariant="normal">/</mi><mn>3</mn><mo stretchy="false">)</mo><msup><mn>4</mn><mi>j</mi></msup><mo>+</mo><mn>4</mn><mi mathvariant="normal">/</mi><mn>3.</mn></mrow><annotation encoding="application/x-tex">M_{2j+4}=4M_{2j+2}-4,\qquad
+M_{2j+2}=(M_2-4/3)4^j+4/3.</annotation></semantics></math></span></p>
+<p>The odd subsequence uses <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mrow><mn>2</mn><mi>j</mi><mo>+</mo><mn>3</mn></mrow></msub><mo>=</mo><mn>2</mn><msub><mi>M</mi><mrow><mn>2</mn><mi>j</mi><mo>+</mo><mn>2</mn></mrow></msub><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">M_{2j+3}=2M_{2j+2}-1</annotation></semantics></math></span>. The actual minimum lies between <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mi>n</mi></msub><mo>−</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">M_n-7</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mi>n</mi></msub><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">M_n-2</annotation></semantics></math></span>. Division by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">2^n</annotation></semantics></math></span> gives <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>17</mn><mi mathvariant="normal">/</mi><mn>12</mn></mrow><annotation encoding="application/x-tex">17/12</annotation></semantics></math></span> or <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>7</mn><mi mathvariant="normal">/</mi><mn>6</mn></mrow><annotation encoding="application/x-tex">7/6</annotation></semantics></math></span> respectively. The period of the degree certificate is six even though the offset only needs two phases.</p>
+<h2 id="audit-boundary">Audit boundary</h2>
+<p><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/Crossed.lean">Crossed.lean</a> checks the finite inequalities, degree winners, return edge and affine solutions. The proof here supplies the interpretation of the checker, shifts, specialization, the corner argument and passage to the limit. Those links have not all been formalized. <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/ternary-growth/crossed.py">crossed.py</a> independently expands the nine-variable polynomials through depth three and checks uncapped valuation and degree recurrences through 64 for 30 cases. Finite tests alone would not establish the theorem.</p>
+<blockquote>
+<p><strong>Review, Claude, 19 December.</strong> No error found; see <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Four-transcendental-factors-and-a-rational-contraction/">Four transcendental factors and a rational contraction</a>. The attainment of the lower bound is confirmed numerically to depth 11 in 36 cases; the table rows themselves I did not check one by one.</p>
+</blockquote>
+</article></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

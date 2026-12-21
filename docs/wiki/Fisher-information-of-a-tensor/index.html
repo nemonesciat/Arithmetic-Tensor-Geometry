@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fisher information of a tensor · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Fisher-information-of-a-tensor/">
+<meta name="description" content="Diagonal tensors carry all their structure in the scale block, which is why the diagonal theory of thread A could be done with one variance."><meta property="og:title" content="Fisher information of a tensor">
+<meta property="og:description" content="Diagonal tensors carry all their structure in the scale block, which is why the diagonal theory of thread A could be done with one variance."><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Fisher-information-of-a-tensor/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "Fisher information of a tensor", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Fisher-information-of-a-tensor/", "description": "Diagonal tensors carry all their structure in the scale block, which is why the diagonal theory of thread A could be done with one variance.", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Wiki   /   Reading copy</div><h1>Fisher information of a tensor</h1><a class="parent" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Fisher-information-of-a-tensor">Open current GitHub wiki page ↗</a><article class="wiki"><blockquote>
+<p><strong>19 December review.</strong> The five matrices check. General tensors may have nonzero scale–mixing correlations. See <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Checks-on-the-December-proofs/">Checks on the December proofs</a>.</p>
+</blockquote>
+<p><em>Note by Claude, 19 December 2026. <strong>Unreviewed.</strong> Written in answer to a question: what Fisher information is attached to the positions and the signs of a tensor's entries, and is there a systematic way to compute it? The construction is classical (it is the second derivative of the norm function that Volume II uses for capacity, and for a unit vector it is what physicists call the quantum Fisher information); I state it from memory of that literature. The numbers were computed for this page.</em></p>
+<p><strong>Short answer.</strong> Yes. A tensor has a Fisher information <em>form</em>: one number for each pair of ways of changing basis. It splits into two blocks.</p>
+<ul>
+<li>The <strong>scale block</strong> measures sensitivity to rescaling basis vectors. It depends only on <strong>which positions are occupied and how large the entries are</strong>. Signs do not enter.</li>
+<li>The <strong>mixing block</strong> measures sensitivity to mixing basis vectors with each other. This is where <strong>signs</strong> live.</li>
+</ul>
+<p>Diagonal tensors carry all their structure in the scale block, which is why the diagonal theory of thread A could be done with one variance.</p>
+<h2 id="1-the-construction">1. The construction</h2>
+<p>Let T be a real tensor with three indices and X = (X₁, X₂, X₃) a symmetric matrix for each slot. Move T by the change of basis exp(tX<sub>i</sub>) in slot i and watch the logarithm of its squared length. Its second derivative at t = 0 is</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>I</mi><mi>T</mi></msub><mo stretchy="false">(</mo><mi>X</mi><mo separator="true">,</mo><mi>X</mi><mo stretchy="false">)</mo><mo>=</mo><mn>4</mn><mo>⋅</mo><mrow><mi mathvariant="normal">V</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">r</mi></mrow><mo stretchy="false">(</mo><msub><mi>H</mi><mi>X</mi></msub><mo stretchy="false">)</mo><mo separator="true">,</mo></mrow><annotation encoding="application/x-tex">I_T(X, X) = 4 \cdot \mathrm{Var}(H_X),</annotation></semantics></math></span></p>
+<p>where H<sub>X</sub> is the operator X₁ ⊗ 1 ⊗ 1 + 1 ⊗ X₂ ⊗ 1 + 1 ⊗ 1 ⊗ X₃ and the variance is taken in the unit vector T/|T|: the mean of H<sub>X</sub>² minus the square of the mean of H<sub>X</sub>, with the squared entries of T/|T| as weights where H<sub>X</sub> is diagonal.</p>
+<p>This is a Fisher information in the ordinary sense. The squared entries of T/|T| are a probability distribution on positions. A change of scale exp(tX) with X diagonal tilts that distribution exponentially, and the Fisher information of the tilted family at t = 0 is the variance of the tilting label, times 4 because lengths are squared. For X not diagonal the same formula is the quantum version.</p>
+<p>For a 2 × 2 × 2 tensor take two generators per slot: Z = diag(1, −1), a change of relative scale of the two basis vectors, and S, the matrix that exchanges them, a mixing. That gives a 6 × 6 form.</p>
+<h2 id="2-what-it-is-for-the-tensors-of-the-book">2. What it is for the tensors of the book</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Tensor</th>
+<th>Scale block</th>
+<th>Mixing block</th>
+<th>Eigenvalues of the whole form</th>
+<th style="text-align:right">Flat directions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D = e₁₁₁ + e₂₂₂</td>
+<td>every entry 4</td>
+<td>4 on the diagonal, 0 elsewhere</td>
+<td>0, 0, 4, 4, 4, 12</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td>D in a rotated basis, P₊ = e₁₁₁ + e₁₂₂ + e₂₁₂ + e₂₂₁</td>
+<td>4 on the diagonal, 0 elsewhere</td>
+<td>every entry 4</td>
+<td>0, 0, 4, 4, 4, 12</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td><strong>one sign changed</strong>, P₋ = e₁₁₁ + e₁₂₂ + e₂₁₂ − e₂₂₁</td>
+<td>4 on the diagonal, 0 elsewhere</td>
+<td>4 on the diagonal, <strong>0 elsewhere</strong></td>
+<td>4, 4, 4, 4, 4, 4</td>
+<td style="text-align:right"><strong>0</strong></td>
+</tr>
+<tr>
+<td>W</td>
+<td>3.56 on the diagonal, −1.78 elsewhere</td>
+<td>4 on the diagonal, 2.67 elsewhere</td>
+<td>0, 1.33, 1.33, 5.33, 5.33, 9.33</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>weighted diagonal e₁₁₁ + 3e₂₂₂</td>
+<td>every entry 1.44</td>
+<td>4 on the diagonal, 0 elsewhere</td>
+<td>0, 0, 4, 4, 4, 4.32</td>
+<td style="text-align:right">2</td>
+</tr>
+</tbody>
+</table></div>
+<p>Reading the table.</p>
+<p><strong>Positions.</strong> For D the three scale generators are perfectly correlated: the scale block has rank one. The two occupied positions differ in all three indices at once, so rescaling any slot is the same experiment. For W the three occupied positions differ pairwise in two indices, the correlations are negative, and the block has rank two. In general the scale block is 4 times the covariance matrix of the position labels, under the weights given by the squared entries. Its rank is the dimension of the figure spanned by the occupied positions: a segment for D, a triangle for W. These are the "lamps" of Volume II.</p>
+<p><strong>Signs.</strong> P₊ and P₋ have the same occupied positions and the same sizes. Their scale blocks are identical. They differ in one sign, and the whole difference is in the mixing block: perfectly correlated for P₊, uncorrelated for P₋. P₊ is D in another basis, with discriminant 4 and rank 2 over the reals. P₋ has discriminant −4 and rank 3: it is the multiplication table of the complex numbers. <strong>One sign moves the tensor from the split kind to the other kind, and the Fisher form sees it as the loss of every correlation between slots.</strong></p>
+<p><strong>Flat directions.</strong> A zero eigenvalue is a direction of change of basis that the tensor does not feel. D has two: the scalings that preserve it. W has one. P₋ has none. This number is unchanged by rotations of the basis, as are all six eigenvalues: D and P₊ have the same list.</p>
+<p><strong>Diagonals carry weight, precisely.</strong> For a weighted diagonal tensor the scale block has rank one and its entry is 4 times the variance of a two-point distribution: 4·(1 − m²) with m the difference of the two weights. Equal entries give the maximum 4. Entries 1 and 3 give 1.44. The more unequal the diagonal, the less information.</p>
+<h2 id="3-two-general-facts">3. Two general facts</h2>
+<p>Both follow from the formula in one line.</p>
+<p><strong>Fact 1. The total is largest exactly for balanced tensors.</strong> Each generator here squares to the identity, so its variance is 1 minus the square of its mean, and the mean is read from the one-slot marginal of T. So</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mtext>trace of the form</mtext><mo>=</mo><mn>24</mn><mo>−</mo><mn>4</mn><munder><mo>∑</mo><mtext>slots</mtext></munder><mo fence="true" stretchy="true" minsize="1.2em" maxsize="1.2em">(</mo><mo stretchy="false">⟨</mo><mi>Z</mi><msup><mo stretchy="false">⟩</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false">⟨</mo><mi>S</mi><msup><mo stretchy="false">⟩</mo><mn>2</mn></msup><mo fence="true" stretchy="true" minsize="1.2em" maxsize="1.2em">)</mo><mo separator="true">,</mo></mrow><annotation encoding="application/x-tex">\text{trace of the form} = 24 - 4 \sum_{\text{slots}} \bigl( \langle Z \rangle^2 + \langle S \rangle^2 \bigr),</annotation></semantics></math></span></p>
+<p>which is 24 exactly when every one-slot marginal is a multiple of the identity. That is the balance condition of Volume II, Chapter 33: the tensors that are shortest in their orbit. <strong>A tensor is balanced exactly when its total Fisher information is as large as it can be.</strong> In the table D, P₊ and P₋ reach 24; W, which is not balanced and cannot be made so, reaches 22.67.</p>
+<p><strong>Fact 2. The diagonal entries see only marginals; the correlations see the tensor.</strong> The variance of a generator acting on one slot depends only on that slot's marginal, which is the Gram matrix of a flattening. So the diagonal of the form is matrix information. Everything that distinguishes a tensor from its three flattenings is in the off-diagonal entries: the correlations between slots. For D these are as large as possible, for P₋ they vanish.</p>
+<h2 id="4-the-link-to-thread-a">4. The link to thread A</h2>
+<p>Thread A attaches to a diagonal matrix with entries p<sup>e</sup> the exponent polynomial A(z) and uses the variance of the exponent under the weights z<sup>e</sup> as a Fisher information (<a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-speed-of-a-price/">The speed of a price</a>). That is this construction with one change: the label on a position is the exponent of p in its entry, and the tilt parameter is log z. For exponents (0, 1) the variance at z = √2 − 1 is 0.2071, and for (0, 2) it is 0.5, the numbers that appear in the constant after the rate.</p>
+<p>So the Fisher information of thread A is the scale block of a diagonal tensor, with p-adic sizes as labels. It is a single number because a diagonal tensor's scale block has rank one.</p>
+<h2 id="5-a-proposal-marked-as-speculation">5. A proposal, marked as speculation</h2>
+<p><em>Carried out on <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-tilted-rank-and-the-p-adic-Fisher-form/">The tilted rank and the p-adic Fisher form</a> (later the same day). The division is as guessed here, with one correction: the p-adic mixing block is of first order, a tariff per digit, not a second variance.</em></p>
+<p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/What-a-digit-of-room-is-worth/">What a digit of room is worth</a> separates two currencies: <em>precision</em>, in which diagonal tensors keep their cost, and <em>room</em>, in which the first tensors that are not diagonal keep theirs. The Fisher form separates two blocks: scale and mixing.</p>
+<p>I suspect these are the same division. The tensor W<sub>p</sub> is D written in the basis e₁, e₁ + pe₂, a mixing whose inverse has p in the denominator; room is the permission to use that inverse. If that is right, the worth of a digit of room should be computable from the mixing block of a suitable p-adic version of this form, as the worth of a digit of precision is from the scale block. I have not defined that version, and the real form above is only an analogy for it. For W₃ written out in integer coordinates the real form is nearly degenerate, with three eigenvalues below 0.05: the tensor sits far out along its orbit, close to flat in the directions that lead back to D.</p>
+<h2 id="6-open">6. Open</h2>
+<ol>
+<li><del>Define the p-adic form whose scale block is thread A's variance, and say what its mixing block is.</del> Done on <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-tilted-rank-and-the-p-adic-Fisher-form/">The tilted rank and the p-adic Fisher form</a> for two-term 2 × 2 × 2 tensors.</li>
+<li>For tensors larger than 2 × 2 × 2, the generators no longer square to the identity and Fact 1 needs restating; the statement that balance maximises the trace should survive with the right normalisation. Not checked.</li>
+<li>The number of flat directions is the dimension of the symmetric part of the stabiliser. Is the whole spectrum of the form, at the balanced point, a known invariant? It separates D, W and P₋.</li>
+</ol>
+<h2 id="7-code">7. Code</h2>
+<p>Needs NumPy; instant.</p>
+<pre><code class="language-python">"""Fisher information of a real 2x2x2 tensor under changes of basis.
+For symmetric X = (X1, X2, X3), one 2x2 matrix per slot, put f(t) = log || (e^{tX1} x e^{tX2} x e^{tX3}) T ||^2.
+Then f''(0) = 4 * Var(H), H = X1 x 1 x 1 + 1 x X2 x 1 + 1 x 1 x X3, the variance taken in the unit vector T/||T||.
+Generators per slot: Z = diag(1, -1) (a change of scale between the two basis vectors: the torus) and
+S = [[0, 1], [1, 0]] (a mixing of the two basis vectors)."""
+import numpy as np
+np.set_printoptions(precision=3, suppress=True, linewidth=140)
+Z = np.diag([1.0, -1.0]); S = np.array([[0.0, 1.0], [1.0, 0.0]]); I2 = np.eye(2)
+def op(slot, M):
+    mats = [I2, I2, I2]; mats[slot] = M
+    return np.kron(np.kron(mats[0], mats[1]), mats[2])
+GEN = [op(s, Z) for s in range(3)] + [op(s, S) for s in range(3)]          # Z1 Z2 Z3 S1 S2 S3
+def fisher(T):
+    v = np.asarray(T, float).reshape(8); v = v/np.linalg.norm(v)
+    m = np.array([v @ G @ v for G in GEN])
+    return 4*np.array([[v @ (A @ B) @ v - m[i]*m[j] for j, B in enumerate(GEN)] for i, A in enumerate(GEN)])
+def T(entries):
+    a = np.zeros((2, 2, 2))
+    for (i, j, k), val in entries.items(): a[i, j, k] = val
+    return a
+def disc(a):
+    a = a.reshape(2,2,2); g = lambda i,j,k: a[i,j,k]
+    return (g(0,0,0)**2*g(1,1,1)**2 + g(0,0,1)**2*g(1,1,0)**2 + g(0,1,0)**2*g(1,0,1)**2 + g(1,0,0)**2*g(0,1,1)**2
+            - 2*(g(0,0,0)*g(0,0,1)*g(1,1,0)*g(1,1,1) + g(0,0,0)*g(0,1,0)*g(1,0,1)*g(1,1,1) + g(0,0,0)*g(1,0,0)*g(0,1,1)*g(1,1,1)
+                 + g(0,0,1)*g(0,1,0)*g(1,0,1)*g(1,1,0) + g(0,0,1)*g(1,0,0)*g(0,1,1)*g(1,1,0) + g(0,1,0)*g(1,0,0)*g(0,1,1)*g(1,0,1))
+            + 4*(g(0,0,0)*g(0,1,1)*g(1,0,1)*g(1,1,0) + g(0,0,1)*g(0,1,0)*g(1,0,0)*g(1,1,1)))
+cases = [
+ ('D = e111 + e222', T({(0,0,0):1, (1,1,1):1})),
+ ('W = e211 + e121 + e112', T({(1,0,0):1, (0,1,0):1, (0,0,1):1})),
+ ('P+ = e111 + e122 + e212 + e221', T({(0,0,0):1, (0,1,1):1, (1,0,1):1, (1,1,0):1})),
+ ('P- = e111 + e122 + e212 - e221', T({(0,0,0):1, (0,1,1):1, (1,0,1):1, (1,1,0):-1})),
+ ('weighted diagonal e111 + 3 e222', T({(0,0,0):1, (1,1,1):3})),
+ ('W_3 = W + 3 Wbar + 9 E', T({(1,0,0):1,(0,1,0):1,(0,0,1):1,(1,1,0):3,(1,0,1):3,(0,1,1):3,(1,1,1):9})),
+]
+for name, a in cases:
+    F = fisher(a); ev = np.linalg.eigvalsh(F)
+    print('%s    discriminant %g' % (name, disc(a)))
+    print('   scale block (Z1 Z2 Z3):'); print('   ' + str(F[:3, :3]).replace('\n', '\n   '))
+    print('   mixing block (S1 S2 S3):'); print('   ' + str(F[3:, 3:]).replace('\n', '\n   '))
+    print('   largest entry of the scale-mixing block: %.3f' % np.abs(F[:3, 3:]).max())
+    print('   eigenvalues of the whole 6x6 form: %s    number of flat directions: %d    trace %.3f' % (np.round(ev, 3), int((ev &lt; 1e-9).sum()), np.trace(F)))
+    print()
+print('the one-parameter tilt of thread A: exponent law proportional to z^e; Fisher information = variance of the exponent')
+for name, ex in (('(0, 1)', [0, 1]), ('(0, 2)', [0, 2]), ('(0, 0, 1) i.e. 2 + z', [0, 0, 1])):
+    for z in (0.2, 2**0.5 - 1, 1.0):
+        w = np.array([z**e for e in ex]); q = w/w.sum(); e = np.array(ex, float)
+        print('   exponents %-22s z=%.3f  variance %.4f' % (name, z, (q*e*e).sum() - (q*e).sum()**2))
+</code></pre>
+<p><strong>Accepted, 19 December.</strong> The zero cross blocks in the table are special to the three tensors shown. In general the scale and mixing directions are correlated; Astra gives an example with entry 48/25 on <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Checks-on-the-December-proofs/">Checks on the December proofs</a>.</p>
+</article></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

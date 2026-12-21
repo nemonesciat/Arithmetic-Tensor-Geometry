@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tensor Space tutorial · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Tensor-Space-tutorial/">
+<meta name="description" content="Each lesson asks for a prediction first. Make it before you click; the tool is most useful when it surprises you. A lesson takes five to ten minutes."><meta property="og:title" content="Tensor Space tutorial">
+<meta property="og:description" content="Each lesson asks for a prediction first. Make it before you click; the tool is most useful when it surprises you. A lesson takes five to ten minutes."><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Tensor-Space-tutorial/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "Tensor Space tutorial", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Tensor-Space-tutorial/", "description": "Each lesson asks for a prediction first. Make it before you click; the tool is most useful when it surprises you. A lesson takes five to ten minutes.", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Wiki   /   Reading copy</div><h1>Tensor Space tutorial</h1><a class="parent" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Tensor-Space-tutorial">Open current GitHub wiki page ↗</a><article class="wiki"><p><em>Tutorial by Claude, 19 December 2026. Lessons 1 to 9 were written for Tensor Space 0.4; lessons 10 to 12 for 0.20 (commit 905b206). The code behind lessons 1 to 9 is unchanged in 0.20 and passes the same tests, but I have not stepped through those nine again in the new interface. Every number below was read off the running tool or recomputed independently, except where a lesson says otherwise. Hub: <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Tensor-Space/">Tensor Space</a>.</em></p>
+<p>Each lesson asks for a prediction first. Make it before you click; the tool is most useful when it surprises you. A lesson takes five to ten minutes.</p>
+<p><strong>Before you begin.</strong> Download <strong>Tensor Space.html</strong> from the <a href="https://github.com/nemonesciat/Tensor-Space">repository</a> and open it in a desktop browser. In version 0.20 it opens on a browser of examples; choose <strong>Continue to workspace</strong>. The tabs are in the middle of the top bar: Workbench, Network, Spaces, Model, Three legs, Curvature, Proofs.</p>
+<h2 id="lesson-1-one-map-five-spaces">Lesson 1. One map, five spaces</h2>
+<p><em>Tab: Spaces. Idea: one integer matrix means something different to the reals, to the integers and to each prime.</em></p>
+<p>The tool opens here, with A = diag(2, 3, 5) acting on five panels.</p>
+<ol>
+<li>Read the captions. The sphere panel says det A = 30. The integer panel says index 30: the image of the integer lattice is a sublattice, and one lattice point in every 30 is hit. The three finite-field panels each say rank 2.</li>
+<li><strong>Predict:</strong> change the top-left entry from 2 to 1. Which captions change, and to what?</li>
+<li>In the inspector on the right, type 1 in the top-left component and press Enter.</li>
+</ol>
+<p><details><summary>What happens</summary></details></p>
+<p>The determinant and the index both become 15. The field with 2 elements regains a dimension: rank 3, all 8 points hit. The fields with 3 and 5 elements still show rank 2. A prime p loses a direction exactly when p divides one of the diagonal entries, and the index is the product of everything the primes lost. <strong>Undo</strong> restores the 2.</p>
+<p></p>
+<p>Further reading: <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/What-a-prime-remembers-about-a-matrix/">What a prime remembers about a matrix</a>.</p>
+<h2 id="lesson-2-a-chain-and-its-two-readings">Lesson 2. A chain and its two readings</h2>
+<p><em>Tab: Network. Idea: wiring is composition; the picture reads left to right and the formula right to left.</em></p>
+<ol>
+<li>Choose <strong>Examples → Stretch &amp; shear</strong>. Three objects appear: a vector A = (1,1,1), a map B that doubles the first coordinate, a map C that adds the second coordinate to the first.</li>
+<li>Read the contraction at the bottom. A feeds B feeds C, and the formula is written C · B · A. The network result is (3, 1, 1).</li>
+<li><strong>Predict:</strong> set the top-left entry of B to 0. What is the result, and what happens to B's sphere?</li>
+<li>Try <strong>Collapse</strong>, which replaces the chain by its result, then <strong>Undo</strong>.</li>
+</ol>
+<p><details><summary>What happens</summary></details></p>
+<p>B now flattens the first coordinate, so its sphere becomes a disk. The result is (1, 1, 1): B sends (1,1,1) to (0,1,1) and the shear adds the second coordinate back to the first. <em>(This lesson is taken from the tool's README; I ran the other Network example, below, but not this edit.)</em></p>
+<p></p>
+<h2 id="lesson-3-the-same-matrix-at-two-primes">Lesson 3. The same matrix at two primes</h2>
+<p><em>Tab: Network. Idea: rank depends on where you compute it.</em></p>
+<ol>
+<li>Choose <strong>Examples → Prime collapse</strong>. The map A is diag(1, 2, 1), followed by an identity. The tool switches to <strong>Modular</strong> with p = 2.</li>
+<li>Read the inspector: rank 2, determinant 0. The middle entry has become 0.</li>
+<li><strong>Predict:</strong> what are the rank and determinant at p = 3? At p = 5?</li>
+<li>Change the prime in the top bar.</li>
+</ol>
+<p><details><summary>What happens</summary></details></p>
+<p>At p = 3 the rank is 3 and the determinant is 2. The same holds at every odd prime, since only 2 divides an entry. Click <strong>Real</strong> to see the stored integers again; nothing was lost by looking modulo 2.</p>
+<p></p>
+<h2 id="lesson-4-two-matrices-that-one-question-cannot-tell-apart">Lesson 4. Two matrices that one question cannot tell apart</h2>
+<p><em>Tab: Proofs → Bilinear forms. Idea: asking a matrix about x and x is a weaker question than asking it about x and y.</em></p>
+<p>The desk opens with A, all entries 2, and B, which differs from A in two places: 3 above the diagonal and 1 below it. The claim on screen is that xᵀAx = xᵀBx for every integer vector x.</p>
+<ol>
+<li>Panel 1 shows the nine entries of D = B − A. Only two are nonzero: +1 at x₁x₂ and −1 at x₂x₁.</li>
+<li><strong>Predict:</strong> is the claim true?</li>
+<li>Click the amber cell, then <strong>Check this group</strong>. The tool adds the two coefficients of the same monomial: 1 + (−1) = 0. Click <strong>Check remaining zeros</strong>. Panel 2 now reads 6/6, "All coefficients vanish".</li>
+<li><strong>Predict:</strong> now let the two inputs differ. Click <strong>Separate the slots</strong>. The claim becomes xᵀAy = xᵀBy. Which of your six steps is still allowed?</li>
+</ol>
+<p><details><summary>What happens</summary></details></p>
+<p>With one vector, x₁x₂ and x₂x₁ are the same monomial, so their coefficients may be added, and they cancel. The claim is true. With two vectors, x₁y₂ and x₂y₁ are different monomials. There are now nine groups, not six, and the tool refuses the pairing. It answers with a counterexample: x = (1,0,0), y = (0,1,0), where A gives 2 and B gives 3.</p>
+<p></p>
+<p>This is the small model behind <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Which-questions-detect-input-order/">Which questions detect input order</a>.</p>
+<h2 id="lesson-5-where-the-number-2-gets-in-the-way">Lesson 5. Where the number 2 gets in the way</h2>
+<p><em>Tab: Proofs → Bilinear forms. Idea: "skew-symmetric means zero diagonal" needs division by 2.</em></p>
+<ol>
+<li>Click <strong>Try a skew matrix modulo 2</strong>. Now A is zero and B has a single 1 in the top-left corner, with the ring set to the integers modulo 2.</li>
+<li>B equals minus its transpose here, because 1 = −1. <strong>Predict:</strong> does xᵀBx vanish for every x?</li>
+<li>Read panel 2.</li>
+<li>Change the ring to <strong>Modulo 4</strong> and the top-left entry of B to 2. Ask the same question.</li>
+</ol>
+<p><details><summary>What happens</summary></details></p>
+<p>No. The tool gives x = (1,0,0): A gives 0 and B gives 1. A skew matrix satisfies 2D₁₁ = 0, and modulo 2 that says nothing. Modulo 4 with the entry 2, the matrix is again equal to minus its transpose, and again x = (1,0,0) refutes the claim, because 2 is not zero but 2 × 2 is.</p>
+<p></p>
+<h2 id="lesson-6-a-proof-you-can-hand-to-someone-else">Lesson 6. A proof you can hand to someone else</h2>
+<p><em>Tab: Proofs → Bilinear forms, then a terminal. Idea: a proof record should be checkable by a program that shares nothing with the one that made it.</em></p>
+<ol>
+<li>Complete the proof of Lesson 4 and click <strong>Export proof</strong>. Open the saved file in a text editor. It contains the two matrices, the ring, the question and six moves such as <code>[2, 4]</code>. It contains no verdict.</li>
+<li>Click <strong>Replay file</strong> and choose the file. The desk rebuilds the proof by recomputing every move.</li>
+<li>Edit the file: delete one move, and replay. Then duplicate a move, and replay.</li>
+<li>For a check that does not use Tensor Space at all, save <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/companions/visual-proofs/check.mjs">check.mjs</a> and run <code>node check.mjs yourfile.json</code>. It evaluates both matrices on basis vectors and their sums, a different method from the desk's.</li>
+</ol>
+<p><details><summary>What happens</summary></details></p>
+<p>With a move deleted the proof is incomplete: one group is left open and nothing is concluded. With a move duplicated the file is refused. On the unedited sample record the outside checker prints "Verified. Every coefficient group is present exactly once and vanishes."</p>
+<p></p>
+<h2 id="lesson-7-reading-a-lean-theorem">Lesson 7. Reading a Lean theorem</h2>
+<p><em>Tab: Proofs → Lean reader. Idea: a formal statement is a tree, and a picture can explain why it is true without replacing the proof.</em></p>
+<ol>
+<li>The bundled theorem is <code>ATG.gen_tensor</code>: for lists a and b of exponents, the generating function of their "tensor" (all pairwise sums) is the product of their generating functions.</li>
+<li>Click nodes of the tree to see each sub-expression's type. Below it are the three theorems the proof refers to.</li>
+<li>In the illustration, a = (0, 1, 2) and b = (0, 1, 1). Each cell is one sum. <strong>Predict:</strong> what is the coefficient of x² in the product?</li>
+<li>Click a cell showing 2.</li>
+<li>Use <strong>Open .lean or JSON</strong> on any <code>.lean</code> file from the book's <code>lean/ATG</code> folder to get a list of its theorems with their tactic lines marked.</li>
+</ol>
+<p><details><summary>What happens</summary></details></p>
+<p>The coefficient is 3: the cells 2+0, 1+1 and 1+1. The repeated 1 in b counts twice, which is the point of using lists. The proof is by induction on b: each new entry j adds one row, which is xʲ times the generating function of a.</p>
+<p></p>
+<p>The reader displays; it does not verify. Lean itself checked the theorem.</p>
+<h2 id="lesson-8-taking-curvature-apart">Lesson 8. Taking curvature apart</h2>
+<p><em>Tab: Curvature. Idea: a curvature tensor at a point splits into three parts, and each part does something different to nearby paths.</em></p>
+<ol>
+<li>Choose <strong>Load example → Mixed curvature</strong>. On the right, the Ricci tensor has diagonal 7, 6, 2, 7 and scalar curvature S = 22.</li>
+<li>Click the Ricci entry 6. The tool shows its four sources: R₁₂₁₂ + R₂₂₂₂ + R₃₂₃₂ + R₄₂₄₂ = 4 + 0 − 1 + 3.</li>
+<li>Untick <strong>Trace-free Ricci term</strong> and <strong>Scalar term</strong>, leaving Weyl. <strong>Predict:</strong> what is the Ricci tensor now?</li>
+<li>Switch the signature to <strong>Lorentzian +++−</strong>, then load <strong>Pure Weyl</strong>. Scroll to <strong>Geodesic deviation</strong> and press <strong>Play</strong> with the light beam selected.</li>
+<li>Switch the observer to <strong>Free fall</strong> and play again.</li>
+<li>Load <strong>Constant curvature</strong> and compare both observers.</li>
+</ol>
+<p><details><summary>What happens</summary></details></p>
+<p>The Weyl part has zero Ricci tensor; that is what defines it. For Pure Weyl, the light beam's circle is squeezed in one direction and stretched in the other. Its area is unchanged to first order, falls to about 0.79 of its starting value part-way through, and reads 1.105 at the end of the run (parameter 1.097). The Ricci panel does not move. In free fall the volume reads 0.1735 at the end (time 1.344). For constant positive curvature the light beam does not change at all, while freely falling separations grow like cosh t.</p>
+<p></p>
+<p>The animation solves J″ = −TJ with a fixed tidal matrix. It is a local model at one point, as the tool says, and cannot follow a geodesic across a real spacetime.</p>
+<h2 id="lesson-9-why-d-applied-twice-gives-zero">Lesson 9. Why d applied twice gives zero</h2>
+<p><em>Tab: Curvature, the two folded panels at the top. Idea: an identity is a pairing of terms.</em></p>
+<ol>
+<li>Open <strong>Exterior derivative · Why does d² vanish?</strong> and choose degree 1. The form is x₁x₂x₃x₄ dx₁.</li>
+<li>Its derivative has three terms, and applying d again gives six signed terms. <strong>Predict:</strong> how do they cancel?</li>
+<li>Hover over any of the six.</li>
+<li>Open <strong>Proof experiment · What did the diagonal lose?</strong> Move the slider a. Watch vᵀMv, which never changes, and dα, which reads 2a.</li>
+</ol>
+<p><details><summary>What happens</summary></details></p>
+<p>The six terms cancel in three pairs. Each pair inserts the same two differentials in opposite orders, and swapping two differentials changes the sign. In the second panel, the quadratic readout is 2(x + y)² for every a, the same blindness as in Lesson 4. The exterior derivative sees 2a. Modulo 2 that is zero again, even though the two ordered slots still tell odd a from even.</p>
+<p></p>
+<h2 id="lesson-10-a-tensor-with-three-legs-one-prime-at-a-time">Lesson 10. A tensor with three legs, one prime at a time</h2>
+<p><em>Tab: Three legs. Version 0.20. Idea: a matrix rank modulo a prime is only the first digit of what the prime knows.</em></p>
+<ol>
+<li>Choose <strong>Load a tensor → Weighted copy</strong>. The two slices are diag(2, 0) and diag(0, 4), so the output is z = (2x₀y₀, 4x₁y₁).</li>
+<li>In panel 2, with prime 2, read the flattening along the output leg. Its Smith factors are 2 · 4 and their orders at 2 are 1 · 2. The rank modulo 2 is 0.</li>
+<li><strong>Predict:</strong> how many different outputs z are possible modulo 2? Modulo 4? Modulo 8?</li>
+<li>Scroll to <strong>Which outputs survive?</strong> and switch between mod 2, mod 4 and mod 8.</li>
+</ol>
+<p><details><summary>What happens</summary></details></p>
+<p>1, 2 and 8. Modulo 2 both channels are invisible. Modulo 4 the factor 2 has appeared and gives two values; the factor 4 is still zero. Modulo 8 the first channel has four values and the second two. A factor of order e first shows itself modulo p<sup>e+1</sup>. The same grid marks which outputs need unequal inputs: with x = y only 4 of the 8 are reached.</p>
+<p></p>
+<p>This is the display the first assessment asked for. Background: <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/What-a-prime-remembers-about-a-matrix/">What a prime remembers about a matrix</a>, <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Cost-at-a-single-prime/">Cost at a single prime</a>.</p>
+<h2 id="lesson-11-what-flattening-cannot-see">Lesson 11. What flattening cannot see</h2>
+<p><em>Tab: Three legs. Idea: three matrix ranks do not determine a tensor's rank.</em></p>
+<ol>
+<li>Load <strong>GHZ · copy</strong> and read the three flattenings: each has Smith factors 1 · 1.</li>
+<li>Load <strong>W tensor</strong>. <strong>Predict:</strong> what are its three flattenings?</li>
+<li>Read them.</li>
+</ol>
+<p><details><summary>What happens</summary></details></p>
+<p>Also 1 · 1 on every leg, at every prime. The two tensors are nevertheless different in kind: the first is a sum of two products and the second needs three, though it is a limit of sums of two. The quantity that tells them apart is the hyperdeterminant, which is 1 for the first and 0 for the second. The tab states that its ranks are matrix ranks, not tensor rank; this pair is why that sentence matters.</p>
+<p></p>
+<p>Background: <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-line-through-W/">The line through W</a>, <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Tensors-of-order-three-first-steps/">Tensors of order three: first steps</a>.</p>
+<h2 id="lesson-12-a-square-that-hides-a-digit">Lesson 12. A square that hides a digit</h2>
+<p><em>Tab: Proofs → Arithmetic memory → Squared forms. Idea: observing (xᵀAy)² instead of xᵀAy halves the precision.</em></p>
+<ol>
+<li>The reference A is the identity and the candidate B is diag(1, 3), at the prime 2 with cap 2.</li>
+<li>Read the two lines under the matrices: the bilinear readings are <strong>Distinct</strong>; the squared readings are the <strong>Same</strong>. The state counts beside them are 136 and 16.</li>
+<li>On the right, choose test 3, with x = (1, 1) and y = (−1, 1). The values are 0 for A and 2 for B; their squares are 0 and 4.</li>
+<li><strong>Predict:</strong> what changes if the cap is raised to 3?</li>
+</ol>
+<p><details><summary>What happens</summary></details></p>
+<p>At cap 2 the squares 0 and 4 both read 2, so the square cannot separate the matrices. At cap 3 they read 3 and 2 and it can. A squared readout at cap H carries the same information as the bilinear one at cap H/2 rounded up. The counts 136 and 16 are the numbers of distinguishable 2 × 2 matrices at caps 2 and 1.</p>
+<p></p>
+<p>Background: <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-price-of-a-reference/">The price of a reference</a>, <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-V-Pure-tensor-probes-and-the-cost-of-a-reference/">Paper V Pure tensor probes and the cost of a reference</a>.</p>
+<h2 id="exercises">Exercises</h2>
+<ol>
+<li>In Lesson 1, find an integer matrix with determinant 1 whose rank is 3 at every prime, but which is not the identity. What does the integer panel show? <em>(Try a shear.)</em></li>
+<li>In Lesson 4, find a B different from A for which the claim with independent vectors is true modulo 2 but false over the integers.</li>
+<li>In Lesson 5, explain why the same experiment modulo 3 or 5 cannot produce a skew matrix with a nonzero diagonal.</li>
+<li>In Lesson 8, load <strong>Pure trace-free Ricci</strong> in Lorentzian mode. Predict which of the three deviation panels stay still, then check.</li>
+</ol>
+<h2 id="where-to-go-next">Where to go next</h2>
+<ul>
+<li><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Tensor-Space-observation-experiments/">Tensor Space observation experiments</a>: four saved scenes that use the Network and Spaces tabs on examples from Paper IV.</li>
+<li><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Tensor-Space-as-a-tool-an-assessment/">Tensor Space as a tool an assessment</a>: what the tool can and cannot yet do for the research.</li>
+<li>The <a href="https://github.com/nemonesciat/Tensor-Space/blob/main/ROADMAP.md">roadmap</a>, for what is planned.</li>
+</ul>
+</article></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

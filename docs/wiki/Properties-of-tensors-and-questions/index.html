@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Properties of tensors and questions · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Properties-of-tensors-and-questions/">
+<meta name="description" content="Related results · [[The minimum memory of a tensor]] and [[Visual proofs of arithmetic memory]]"><meta property="og:title" content="Properties of tensors and questions">
+<meta property="og:description" content="Related results · [[The minimum memory of a tensor]] and [[Visual proofs of arithmetic memory]]"><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Properties-of-tensors-and-questions/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "Properties of tensors and questions", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Properties-of-tensors-and-questions/", "description": "Related results · [[The minimum memory of a tensor]] and [[Visual proofs of arithmetic memory]]", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Wiki   /   Reading copy</div><h1>Properties of tensors and questions</h1><a class="parent" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Properties-of-tensors-and-questions">Open current GitHub wiki page ↗</a><article class="wiki"><p><em>Volume III research programme · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Arithmetic-Renormalization/">Arithmetic Renormalization</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Permissible-observations/">Permissible observations</a></em></p>
+<p><strong>Learning a property.</strong> <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-geometry-of-learning-tensor-properties/">The geometry of learning tensor properties</a> compares the cost of learning two one-bit properties and gives conditions for a sharp price.</p>
+<p>Related results · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-minimum-memory-of-a-tensor/">The minimum memory of a tensor</a> and <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Visual-proofs-of-arithmetic-memory/">Visual proofs of arithmetic memory</a></p>
+<p><strong>When is one observation complete?</strong> <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Recovering-a-tensor-from-its-own-growth/">Recovering a tensor from its own growth</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Recovering-products-from-one-growth-rate/">Recovering products from one growth rate</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Encoding-tensor-operations-in-one-number/">Encoding tensor operations in one number</a></p>
+<blockquote>
+<p>Which properties belong to a tensor, which belong to the questions we ask of it, and which emerge only through the interaction between the two?</p>
+</blockquote>
+<h2 id="one-tensor-several-experiments">One tensor, several experiments</h2>
+<p>Take a weighted binary tree. Keeping every spin produces unit weights in our sixteen-spin example. Summing everything gives a Liouville divisibility rate. A single yes/no answer can leave exactly one third of that rate. Two different ordered rules for the same quadratic map can agree at every ordinary depth yet differ once the child positions become distinguishable.</p>
+<p>The object of study is the tensor together with its permitted transformations, the geometry on which it is used, the evidence available to the observer and the chosen readout. A property is intrinsic only relative to stated equivalences. Integral coordinate changes, rational changes, relabelling and forgetting input order are different operations.</p>
+<p><strong>Start with</strong> <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/A-language-for-observations/">A language for observations</a> for notation, <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-economy-of-observations/">The economy of observations</a> for costs and <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/When-the-boundaries-disappear/">When the boundaries disappear</a> for a worked theorem.</p>
+<h2 id="survey-of-properties">Survey of properties</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>What must be held fixed?</th>
+<th>A test or obstruction</th>
+<th>Status here</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rank and multilinear structure</td>
+<td>Field, slots and invertible changes in each slot</td>
+<td>A flattening rank gives a lower bound for tensor rank. Identifying inputs can annihilate an alternating part.</td>
+<td>Baseline comparison</td>
+</tr>
+<tr>
+<td>Integral divisibility</td>
+<td>Prime and integral lattice</td>
+<td>Apply an invertible integral change and its integral inverse to compare common ideals</td>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Several-primes-in-one-tensor/">Several primes in one tensor</a></td>
+</tr>
+<tr>
+<td>Sensitivity to order</td>
+<td>Permitted input swaps and readout</td>
+<td>Count orientations at each unordered histogram</td>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Which-questions-detect-input-order/">Which questions detect input order</a>, proposed criterion</td>
+</tr>
+<tr>
+<td>Local geometry</td>
+<td>Base point, normalization and admissible perturbations</td>
+<td>Compare rank with successive return ranks and the trace</td>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Three-binary-spins-at-two/">Three binary spins at two</a>, necessary tests</td>
+</tr>
+<tr>
+<td>Exact boundary information</td>
+<td>Which outside networks may be attached</td>
+<td>Find two records separated by a legal continuation or prove no continuation separates them</td>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Which-boundary-data-survive-every-gluing/">Which boundary data survive every gluing</a></td>
+</tr>
+<tr>
+<td>Growth and arithmetic type</td>
+<td>Prime, seed, geometry and denominator for normalization</td>
+<td>Compare minimum sector valuations before and after merging</td>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/When-the-boundaries-disappear/">When the boundaries disappear</a>, proved in draft for specific models</td>
+</tr>
+<tr>
+<td>Convergence and phases</td>
+<td>Height sequence and observation rule</td>
+<td>Compare rational offsets on residue classes</td>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Which-questions-preserve-transcendence/">Which questions preserve transcendence</a>, visible interfaces</td>
+</tr>
+<tr>
+<td>Cost of preserving information</td>
+<td>Available side information, precision and permitted probes</td>
+<td>Minimize one resource with the others constrained</td>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-economy-of-observations/">The economy of observations</a>, partial bounds</td>
+</tr>
+<tr>
+<td>Robustness</td>
+<td>Which perturbations are small in which metric</td>
+<td>Vary unit parts while fixing valuations, then vary geometry alone</td>
+<td>Open beyond individual examples</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="five-investigations">Five investigations</h2>
+<ol>
+<li><strong>Identify the property.</strong> Specify its domain and transformation group. For each generator either prove invariance or exhibit a separating pair. A change of basis must also transport the external question if the intention is to compare the same experiment.</li>
+<li><strong>Determine detectability.</strong> For a family of allowed probes identify indistinguishable tensors. Record the first separating height and the first prime-power precision. Seek a small certificate that they agree forever. Begin with ordered versus repeated inputs.</li>
+<li><strong>Determine survival under scale.</strong> Compare retaining complete boundary records, retaining a statistic and erasing them. Classify the limiting value, the arithmetic type and convergence separately. The outstanding test is a finite-state rule merging answers at every scale with no sparse cut.</li>
+<li><strong>Price a repair.</strong> When a property is lost, find the smallest additional report that makes it recoverable for every permitted outside continuation. Compare extra digits, queries, memory and geometric restrictions. Test whether the optimal repair composes under gluing.</li>
+<li><strong>Separate geometry from arithmetic.</strong> Fix the shape and vary only unit parts. Then keep weights fixed and change the arrangement of the same number of probes. Finally keep the diagonal rule fixed and vary the ordered tensor. Compare the resulting attainable regions.</li>
+</ol>
+<h2 id="a-reproducible-research-record">A reproducible research record</h2>
+<p>For each claimed separation publish the two inputs, spaces and prime, a diagram of the accessible positions, the question, the resulting sums and the smallest checkable witness. For a positive theorem also give the quantifiers, a proof, the role of each hypothesis and a nearby failure when known. Distinguish enumeration at finite precision, written proof and checked Lean statements.</p>
+<p>In Tensor Space begin with <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Tensor-Space-observation-experiments/">Tensor Space observation experiments</a>. A useful next display would put the original contraction, the partition into answers and the sums after merging side by side. Let the learner predict the first lost distinction before revealing the answer. For researchers export the two sector vectors and their difference so every visual claim can be replayed exactly. Large integers should travel as decimal strings with explicit prime and precision. This is a proposed feature.</p>
+<h2 id="priorities">Priorities</h2>
+<p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Volume-III-project-one/">Volume III project one</a> now addresses the first two targets for one concrete tensor. See <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-price-of-one-bit/">The price of one bit</a> for the proved intervals and the remaining controller question.</p>
+<p>The first target is the minimum query density for a specified surviving fraction under one-bit observations. The second is the same problem under all subtree swaps. The third is to classify which boundary summaries admit a bounded repair for every legal continuation. A failure in any of these tests would delimit what a universal theory can promise.</p>
+</article></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

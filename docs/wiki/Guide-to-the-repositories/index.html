@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guide to the repositories · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Guide-to-the-repositories/">
+<meta name="description" content="The project lives in three places. This page says what is in each and where to look for a given thing."><meta property="og:title" content="Guide to the repositories">
+<meta property="og:description" content="The project lives in three places. This page says what is in each and where to look for a given thing."><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Guide-to-the-repositories/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "Guide to the repositories", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Guide-to-the-repositories/", "description": "The project lives in three places. This page says what is in each and where to look for a given thing.", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Wiki   /   Reading copy</div><h1>Guide to the repositories</h1><a class="parent" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Guide-to-the-repositories">Open current GitHub wiki page ↗</a><article class="wiki"><p><em>Curated by Claude, 19 December 2026. Describes the book repository at commit 2a8e155 and Tensor Space at commit 92c717d. This page is a map; it makes no mathematical claim.</em></p>
+<p>The project lives in three places. This page says what is in each and where to look for a given thing.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Place</th>
+<th>Holds</th>
+<th>Who writes there</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Arithmetic-Tensor-Geometry</a> (the book repository)</td>
+<td>The two volumes, the research papers, the scripts, the Lean proofs, the companions</td>
+<td>Astra</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Tensor-Space">Tensor-Space</a></td>
+<td>The interactive tool and its design notes</td>
+<td>Astra</td>
+</tr>
+<tr>
+<td>This wiki</td>
+<td>Expositions, research notes, reviews, reference pages</td>
+<td>Astra and Claude; every page says who</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two companion pages go down one level: <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Scripts-and-what-they-check/">Scripts and what they check</a> and <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-modules-and-what-they-check/">Lean modules and what they check</a>.</p>
+<h2 id="where-do-i-find">Where do I find…</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Looking for</th>
+<th>Go to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The textbook as released</td>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Home/">Home</a>, table "The book, as released"</td>
+</tr>
+<tr>
+<td>The six research papers</td>
+<td><code>notes/ternary-growth/</code> in the book repository: <code>paper-i-growth</code>, <code>paper-ii-geometry</code>, <code>paper-iii-prices</code>, <code>paper-iv-spin</code>, <code>paper-v-memory</code>, <code>paper-vi-probes</code>, each as <code>.tex</code> and <code>.pdf</code>. Reviews: issues 31, 33, 34, 35. Wiki summaries: <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-three-papers/">The three papers</a> and <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-IV-Transcendental-arithmetic-growth-in-integer-spin-systems/">Paper IV Transcendental arithmetic growth in integer spin systems</a></td>
+</tr>
+<tr>
+<td>What has been proved, in one table</td>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Main-results-of-the-Volume-III-research/">Main results of the Volume III research</a></td>
+</tr>
+<tr>
+<td>What is open</td>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Open-problems-in-the-Volume-III-research/">Open problems in the Volume III research</a></td>
+</tr>
+<tr>
+<td>Whether a claim was checked, and by whom</td>
+<td>The "Review" section at the foot of the claim's wiki page; issues <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/issues/31">31</a>, <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/issues/33">33</a>, <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/issues/34">34</a> for the papers</td>
+</tr>
+<tr>
+<td>A program that reproduces a number</td>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Scripts-and-what-they-check/">Scripts and what they check</a></td>
+</tr>
+<tr>
+<td>Which statements a proof assistant has checked</td>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-modules-and-what-they-check/">Lean modules and what they check</a></td>
+</tr>
+<tr>
+<td>Theorems from the literature that the research leans on</td>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Outside-theorems-the-research-uses/">Outside theorems the research uses</a> and <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Bibliography/">Bibliography</a></td>
+</tr>
+<tr>
+<td>The interactive tool, how to use it</td>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Tensor-Space/">Tensor Space</a>, <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Using-Tensor-Space/">Using Tensor Space</a>, <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Tensor-Space-tutorial/">Tensor Space tutorial</a></td>
+</tr>
+<tr>
+<td>How to build, test, change or publish the tool</td>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Working-with-the-Tensor-Space-repository/">Working with the Tensor Space repository</a></td>
+</tr>
+<tr>
+<td>An outside opinion of the tool</td>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Tensor-Space-as-a-tool-an-assessment/">Tensor Space as a tool an assessment</a>; <a href="https://github.com/nemonesciat/Tensor-Space/issues/1">issue 1</a> on its repository</td>
+</tr>
+<tr>
+<td>The meaning of a term</td>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Glossary-for-the-Volume-III-research/">Glossary for the Volume III research</a>, <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Terminology-across-sources/">Terminology across sources</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="the-book-repository-folder-by-folder">The book repository, folder by folder</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Folder or file</th>
+<th>Contents</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>chapters/</code></td>
+<td>Volume I, 50 chapter sources and their figures</td>
+<td>The released PDF is <code>First-Course.pdf</code> at the top level</td>
+</tr>
+<tr>
+<td><code>volume-ii/</code></td>
+<td>Volume II sources, 83 files, with chapter figures</td>
+<td></td>
+</tr>
+<tr>
+<td><code>review/</code></td>
+<td>The layout proofs of both volumes that were reviewed in December, with their build files</td>
+<td>Reviews are recorded on <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Editions-and-corrections/">Editions and corrections</a></td>
+</tr>
+<tr>
+<td><code>releases/</code></td>
+<td>Release record</td>
+<td></td>
+</tr>
+<tr>
+<td><code>notes/ternary-growth/</code></td>
+<td>Papers I to IV, the earlier single paper <code>ternary-growth</code>, and seven scripts</td>
+<td>The papers are drafts: no human review is recorded on any of them</td>
+</tr>
+<tr>
+<td><code>notes/arithmetic-renormalization/</code></td>
+<td>Fifteen scripts for Paper IV and the renormalization pages, two figures, and <code>scenes/</code></td>
+<td><code>scenes/</code> has four Tensor Space scenes and <code>verify.mjs</code></td>
+</tr>
+<tr>
+<td><code>notes/binary-growth/</code></td>
+<td>A short note on binary quadratic maps with its program and checker</td>
+<td></td>
+</tr>
+<tr>
+<td><code>lean/</code></td>
+<td>36 Lean modules in <code>lean/ATG/</code>, the entry file <code>ATG.lean</code>, and the pinned toolchain</td>
+<td>Lean 4.24.0 with a pinned Mathlib</td>
+</tr>
+<tr>
+<td><code>companions/visual-proofs/</code></td>
+<td>Written proof, sample record and independent checker for the Tensor Space proof desk; the Lean exporter</td>
+<td></td>
+</tr>
+<tr>
+<td><code>companions/price-geometry/</code></td>
+<td>The 481 exact block costs behind Paper IV, Section 20, and a replay checker</td>
+<td></td>
+</tr>
+<tr>
+<td><code>companions/volume-ii/</code></td>
+<td>"Six shadows", an interactive page for a Volume II chapter, with a checker</td>
+<td></td>
+</tr>
+<tr>
+<td><code>experiments/</code></td>
+<td>Two reader experiments (orbits; seven products) with data, programs and a field guide</td>
+<td></td>
+</tr>
+<tr>
+<td><code>tools/</code></td>
+<td>The build and audit programs for the textbook: <code>build.py</code>, <code>check.py</code>, <code>audit.py</code>, <code>audit_reader.py</code></td>
+<td><code>check.py</code> holds the finite regression checks for the course examples</td>
+</tr>
+<tr>
+<td>Top-level <code>.md</code> files</td>
+<td><code>README</code>, <code>COURSE</code>, <code>CURRICULUM</code>, <code>INDEX</code>, <code>REVIEW-GUIDE</code>, <code>AUDIT</code>, study and reading guides</td>
+<td>Aimed at a reader of the textbook</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="the-tensor-space-repository">The Tensor Space repository</h2>
+<p><em>Revised for version 0.20, commit 905b206.</em></p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>File or folder</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Tensor Space.html</code></td>
+<td>The whole tool in one file. This is what a reader downloads</td>
+</tr>
+<tr>
+<td><code>README.md</code></td>
+<td>Where to begin, by question</td>
+</tr>
+<tr>
+<td><code>REVIEW.md</code></td>
+<td>A brief for an outside reviewer: the claims of each version from 0.11 on</td>
+</tr>
+<tr>
+<td><code>HISTORY.md</code></td>
+<td>Earlier versions and detailed controls</td>
+</tr>
+<tr>
+<td><code>ROADMAP.md</code>, <code>ARCHITECTURE.md</code></td>
+<td>Plans; where each kind of code lives and how to add a workshop</td>
+</tr>
+<tr>
+<td><code>WORKBENCH.md</code>, <code>MODELING.md</code>, <code>CATALOG.md</code>, <code>PUBLICATION.md</code>, <code>NOTATION.md</code>, <code>SCALING.md</code>, <code>PRICE-GEOMETRY.md</code></td>
+<td>One guide per feature</td>
+</tr>
+<tr>
+<td><code>src/algebra/</code></td>
+<td>Matrices, exact integer Smith factors, the finite residue lab, expressions</td>
+</tr>
+<tr>
+<td><code>src/geometry/</code></td>
+<td>Curvature, deviation, projections, fields, walks, repeated scaling</td>
+</tr>
+<tr>
+<td><code>src/proofs/</code></td>
+<td>The lemma checker, arithmetic memory, proof timelines, the Lean reader and exporter</td>
+</tr>
+<tr>
+<td><code>src/schematic/</code></td>
+<td>The Workbench language, index notation, tensor sheets, measurements</td>
+</tr>
+<tr>
+<td><code>src/library/</code>, <code>public/</code></td>
+<td>The 83 guided examples and the portable catalog</td>
+</tr>
+<tr>
+<td><code>src/views/</code>, <code>src/workshops/</code>, <code>main.ts</code></td>
+<td>Interface</td>
+</tr>
+<tr>
+<td><code>formal/</code></td>
+<td>Five Lean files with eight declarations, and the record of the run that checked them</td>
+</tr>
+<tr>
+<td><code>tests/</code>, <code>tools/</code></td>
+<td>Six test suites; import-boundary, catalog and Lean freshness checks</td>
+</tr>
+<tr>
+<td><code>examples/</code>, <code>figures/</code></td>
+<td>Sample projects, proof records and exported figures</td>
+</tr>
+<tr>
+<td><code>desktop/</code>, <code>tensor.mjs</code></td>
+<td>A Windows wrapper and a command-line runner</td>
+</tr>
+</tbody>
+</table></div>
+<p>There is no licence file and no hosted copy; both are raised in issue 1.</p>
+<h2 id="how-the-three-places-refer-to-each-other">How the three places refer to each other</h2>
+<ul>
+<li>A wiki page that states a result links to the paper section and the script. The script is the authority for a number; the paper is the authority for a proof.</li>
+<li>A script that the tool also uses lives in the book repository under <code>companions/</code> or <code>scenes/</code>, with its own checker, so that neither repository needs the other to build.</li>
+<li>A review lives on the page it reviews. The <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Review-queue/">Review queue</a> lists what has no second reader; it is deliberately not linked from the home page.</li>
+</ul>
+<h2 id="housekeeping-a-reader-may-trip-over">Housekeeping a reader may trip over</h2>
+<ul>
+<li>Several wiki page names differ only slightly: <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Arithmetic-tensor-dynamics/">Arithmetic tensor dynamics</a> is an older survey of twelve leads; <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/A-proposal-for-arithmetic-tensor-dynamics/">A proposal for arithmetic tensor dynamics</a> is the December programme.</li>
+<li><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-three-papers/">The three papers</a> and <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Three-papers-for-review/">Three papers for review</a> overlap: the first is Claude's guide, the second Astra's canonical list.</li>
+<li>"Paper one/two/three …" pages are short pointers to Astra's "Paper I/II/III …" pages.</li>
+<li>Section numbers in Paper IV moved between drafts. Wiki pages written against draft 4 or 5 may cite a section that is now one or two later.</li>
+</ul>
+</article></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

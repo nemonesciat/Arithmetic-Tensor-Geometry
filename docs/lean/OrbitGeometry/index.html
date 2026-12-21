@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OrbitGeometry · Lean · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/OrbitGeometry/">
+<meta name="description" content="OrbitGeometry · Lean · Arithmetic Tensor Geometry, an independent mathematical research library."><meta property="og:title" content="OrbitGeometry · Lean">
+<meta property="og:description" content="OrbitGeometry · Lean · Arithmetic Tensor Geometry, an independent mathematical research library."><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/OrbitGeometry/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "OrbitGeometry · Lean", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/OrbitGeometry/", "description": "OrbitGeometry · Lean · Arithmetic Tensor Geometry, an independent mathematical research library.", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Lean / ATG.OrbitGeometry</div><h1>OrbitGeometry</h1><p class="lead">Source declarations and links to the manuscript entries that cite them.</p><section id="regularpair"><h2><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/lean/ATG/OrbitGeometry.lean#L8">regularPair</a></h2><pre>theorem regularPair (two : (2:K) ≠ 0) (d x z u v : K)
+    (ok : 1+4*d^6 ≠ 0)
+    (a : x^2+u^2 = 0)
+    (b : z^2+v^2+2*d*x*v = 0)
+    (c : 2*x*u+d*v^2 = 0)
+    (e : 2*z*v = 0) :
+    x = 0 ∧ z = 0 ∧ u = 0 ∧ v = 0</pre></section><section id="badpair"><h2><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/lean/ATG/OrbitGeometry.lean#L40">badPair</a></h2><pre>theorem badPair (d : K) (h : 1+4*d^6 = 0) :
+    let x : K</pre></section><section id="mixed"><h2><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/lean/ATG/OrbitGeometry.lean#L53">mixed</a></h2><pre>theorem mixed (d x v a b t s : K) :
+    (d*(x*b+a*v))*s + (d*v*b)*t =
+    (d*(t*b+a*s))*v + (d*s*b)*x</pre></section><section id="nochange"><h2><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/lean/ATG/OrbitGeometry.lean#L57">noChange</a></h2><pre>theorem noChange (x z d : K) :
+    (x^2+(0:K)^2,z^2+0^2+2*d*x*0,2*x*0+d*0^2,2*z*0) =
+    (x^2,z^2,(0:K),(0:K))</pre></section><section id="extracolumn"><h2><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/lean/ATG/OrbitGeometry.lean#L61">extraColumn</a></h2><pre>theorem extraColumn (d x t : K) :
+    (0:K)^2+t^2+2*d*x*t = t*(2*d*x+t)</pre></section><section id="periodparity"><h2><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/lean/ATG/OrbitGeometry.lean#L64">periodParity</a></h2><pre>theorem periodParity (m n : ℕ) :
+    ((2*m+1)*(2*n+1)) % 2 = 1 ∧ (2*((2*m+1)*(2*n+1))) % 2 = 0</pre></section></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

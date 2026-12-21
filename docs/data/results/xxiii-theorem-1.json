@@ -1,0 +1,27 @@
+{
+  "id": "xxiii-theorem-1",
+  "paper": "XXIII",
+  "label": "Theorem 1",
+  "kind": "Theorem",
+  "topic": "Computation and internal observers",
+  "summary": "Indistinguishable local transcripts and distinct integral orders",
+  "excerpt_tex": "\\begin{theorem}\nThe orders $A,B$ give identical public transcript laws for all such observers started in matched states. This holds for any finite number of tensor copies and rounds, compatibly across moduli. Yet $A$ and $B$ are not isomorphic as rings.\n\\end{theorem}",
+  "excerpt_type": "statement environment",
+  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/notes/visibility/paper-xxiii-local.tex#L83-L86",
+  "catalogue_source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxiii-local.tex#L84-L86",
+  "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiii-theorem-1/",
+  "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxiii/",
+  "lean": [
+    {
+      "id": "LocalWorlds:parity",
+      "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/LocalWorlds.lean#L20"
+    }
+  ],
+  "evidence_note": "parity",
+  "status": "Manuscript statement",
+  "keywords": [
+    "Observational equivalence",
+    "shared references",
+    "noise"
+  ]
+}

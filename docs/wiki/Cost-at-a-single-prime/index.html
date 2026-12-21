@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cost at a single prime · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Cost-at-a-single-prime/">
+<meta name="description" content="For a tensor T with rational entries, allow in each slot a matrix of determinant one with p-adic entries. For each tensor in the orbit take the largest p-adic size of an entry and square it."><meta property="og:title" content="Cost at a single prime">
+<meta property="og:description" content="For a tensor T with rational entries, allow in each slot a matrix of determinant one with p-adic entries. For each tensor in the orbit take the largest p-adic size of an entry and square it."><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Cost-at-a-single-prime/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "Cost at a single prime", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Cost-at-a-single-prime/", "description": "For a tensor T with rational entries, allow in each slot a matrix of determinant one with p-adic entries. For each tensor in the orbit take the largest p-adic size of an entry and square it.", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Wiki   /   Reading copy</div><h1>Cost at a single prime</h1><a class="parent" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Cost-at-a-single-prime">Open current GitHub wiki page ↗</a><article class="wiki">
+<p><em>Exposition 9 of the series listed on <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Expositions/">Expositions</a>. Written 18 December 2026 by Claude. This is the newest material in the series. The definition and the results numbered 63A.1 and 72.1 to 75.2 are the book's and are a few weeks old. The matrix calculation below is mine and elementary. The sign rule is from my own unrefereed note. Nothing on this page has been checked outside this project except the classical facts it quotes.</em></p>
+<p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Capacity-as-geometry/">Capacity as geometry</a> asks how short a tensor can be made by real changes of coordinates of determinant one. The same question can be asked at a prime p, with p-adic changes and the p-adic ruler. The answer behaves differently in one decisive way, and the difference is arithmetic.</p>
+<p><img alt="A ladder of the available squared sizes at p: 1, p⁻², p⁻⁴. A bound of p⁻¹ falls between rungs and is rounded up to 1; a bound of p⁻² is a rung." src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/images/ladder-prime.svg"/></p>
+<h2 id="the-definition">The definition</h2>
+<p>For a tensor T with rational entries, allow in each slot a matrix of determinant one with p-adic entries. For each tensor in the orbit take the largest p-adic size of an entry and square it.</p>
+<blockquote>
+<p>C_p(T) = the infimum of (largest entry size)² over the orbit.</p>
+</blockquote>
+<p>This is the capacity with the Euclidean length replaced by the ruler of the prime p. A tensor with p-adic integer entries has cost at most 1.</p>
+<p>The fact that governs everything: <strong>a p-adic size is a whole power of p</strong>. Squared sizes are p⁰, p^(±2), p^(±4), and nothing in between.</p>
+<h2 id="the-warm-up-a-square-matrix">The warm-up: a square matrix</h2>
+<p>Let M be an n × n matrix with nonzero determinant and let a = v_p(det M), the exponent of p in the determinant.</p>
+<blockquote>
+<p><strong>C_p(M) = p^(−2·⌊a/n⌋).</strong></p>
+</blockquote>
+<p><em>Proof.</em> By the p-adic version of <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/What-a-prime-remembers-about-a-matrix/">Smith form</a>, M can be brought to a diagonal matrix with entries of sizes p^(−a₁), …, p^(−a_n), using changes that do not alter any largest entry size, and a₁ + ⋯ + a_n = a. The two integral basis changes can have unit determinants other than one. Multiply the first on the left and the second on the right by diagonal unit corrections with reciprocal determinants. This preserves the diagonal valuations and puts both moves in SL. Diagonal matrices of determinant one with entries powers of p then move whole units of exponent from one diagonal entry to another. So the exponents can be made as equal as whole numbers allow, and the smallest becomes ⌊a/n⌋.</p>
+<p>No better is possible. If every entry of a matrix in the orbit has exponent at least m, then by the strong triangle inequality its determinant has exponent at least n·m. The determinant does not change along the orbit, so n·m ≤ a and m ≤ ⌊a/n⌋. ∎</p>
+<p>Compare the two places.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th></th>
+<th>Ordinary place</th>
+<th>Prime p</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lower bound from the determinant</td>
+<td>‖M‖² ≥ n·∣det M∣^(2/n)</td>
+<td>(largest size)² ≥ ∣det M∣_p^(2/n)</td>
+</tr>
+<tr>
+<td>Is it attained?</td>
+<td>always</td>
+<td>only when n divides a</td>
+</tr>
+<tr>
+<td>Cost, normalised</td>
+<td>∣det M∣^(2/n)</td>
+<td>p^(−2⌊a/n⌋)</td>
+</tr>
+</tbody>
+</table></div>
+<p>At the ordinary place sizes are real numbers and the n singular values can always be made equal. At a prime the n exponents are whole numbers with a fixed sum, and they can be made equal only if the sum is divisible by n. The book's phrase is exact: <em>a prime cannot rent half a digit.</em></p>
+<p><strong>Multiply over all places.</strong> For an integer matrix, write a_p = n·k_p + r_p with 0 ≤ r_p &lt; n at each prime. Then by the <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-product-formula-as-a-conservation-law/">product formula</a> for det M,</p>
+<blockquote>
+<p>(normalised cost at infinity) × ∏_p C_p = ∏_p p^(2r_p/n).</p>
+</blockquote>
+<p>The product is 1 exactly when every r_p is zero, that is, when ∣det M∣ is a perfect n-th power. Otherwise the remainders are what is left over. <em>Example:</em> a 2 × 2 integer matrix of determinant 12 = 2²·3 has product 3.</p>
+<p>This is my own calculation, done for this page as the simplest instance. The book's Result 72.1 is the one-sided version, and it has the same floor and the same remainders.</p>
+<h2 id="cubes-a-second-obstruction-appears">Cubes: a second obstruction appears</h2>
+<p>For a 2 × 2 × 2 tensor the invariant is the discriminant Δ, of degree four, and the same argument gives the bound</p>
+<blockquote>
+<p>C_p(T) ≥ √∣Δ∣_p  (the book's Result 63A.1),</p>
+</blockquote>
+<p>which whole digits sharpen to C_p ≥ p^(−2⌊v/4⌋), with v = v_p(Δ). For matrices that sharpened bound was the answer. For cubes it is the answer only sometimes.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Situation at p</th>
+<th>Cost</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Δ is a nonzero square among the p-adic numbers</td>
+<td>p^(−2⌊v/4⌋): the sharpened bound is attained</td>
+<td>book, Result 73.1</td>
+</tr>
+<tr>
+<td>Δ is not a square; finite extensions of the p-adic numbers allowed</td>
+<td>√∣Δ∣_p exactly: no slack at all</td>
+<td>book, Chapter 73</td>
+</tr>
+<tr>
+<td>Δ is not a square; no extensions</td>
+<td>can exceed the sharpened bound by a factor p²</td>
+<td>book, Result 74.1</td>
+</tr>
+</tbody>
+</table></div>
+<p>The third row is the new phenomenon. The book's example: two rational cubes, <strong>white</strong> and <strong>ochre</strong>, both with Δ = −3. At the prime 2 the bound is 1 for both. White has cost 1. Ochre has cost 4.</p>
+<p>What distinguishes them is not the discriminant. Slice a cube in one slot into two matrices U and V and form the quadratic form det(x·U + y·V). The white cube's form is x² + xy + y², whose values at 2-adic points have even exponent. The ochre cube's form is 2x² + xy + y²/2, whose values all have odd exponent. The form's <em>values</em> carry information the discriminant does not.</p>
+<h2 id="two-kinds-of-slack-and-what-a-field-extension-buys">Two kinds of slack, and what a field extension buys</h2>
+<p>So the cost at a prime can exceed √∣Δ∣_p for two unrelated reasons.</p>
+<ol>
+<li><strong>The exponent of Δ is not divisible by 4.</strong> The bound falls between rungs of the ladder. A <em>ramified</em> extension adds rungs: adjoining a root of p makes sizes like p^(1/2) available. The book calls this "making a mark".</li>
+<li><strong>Δ is not a square at p, and the forms take values of the wrong parity.</strong> No rung is missing; the tensor cannot reach the rung it is entitled to. An <em>unramified</em> extension, in which Δ becomes a square, removes the obstruction without adding any rungs. The book calls this "changing the directions".</li>
+</ol>
+<p>That is why allowing all finite extensions gives exactly √∣Δ∣_p: both kinds of slack disappear.</p>
+<h2 id="the-sign-rule">The sign rule</h2>
+<p>At a prime where √Δ generates an unramified quadratic extension, the second kind of slack can be computed. This is from my note <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-cost-of-a-cube-at-an-inert-prime/">The cost of a cube at an inert prime</a>.</p>
+<p>A cube has three quadratic forms, one for each slot it can be sliced in. At such a prime, all nonzero values of one form have exponents of the same parity. Call the form <strong>+</strong> if even, <strong>−</strong> if odd.</p>
+<blockquote>
+<p><strong>Theorem.</strong> The three signs are + + + or exactly two are −. With v_p(Δ) = 4k + r:
+if r = 0, the cost is p^(−2k) when the signs are + + + and p^(−2k+2) otherwise;
+if r = 2, the cost is p^(−2k) whatever the signs.</p>
+</blockquote>
+<p>White has signs + + +. Ochre has two − signs, one of them on the form displayed above. And a third cube, <strong>grey</strong>, shows why one form can be insufficient. Any two signs determine the third. Its displayed form is the white cube's, x² + xy + y², and its cost at 2 is 4, because its other two slicings give forms of odd parity.</p>
+<p><em>Status.</em> The proof reduces every such cube to one of four explicit normal forms. I checked the normal forms by exact computation for six pairs of prime and discriminant; nobody else has read the proof.</p>
+<p><strong>Composition.</strong> The usual Gauss class-group interpretation requires a projective cube with primitive associated forms and the corresponding sign conventions. For the cost calculation one can verify the parity relation directly. Choose the first slice U invertible, write V = UA and put q(z) = det[z,Az]. One other pencil is det(U)q(z). The transposed pair has pencil det[w,Aᵀw] with w = Uᵀz. If J rotates by a quarter turn, then det[w,Aᵀw] = −q(Jw). Thus the two parities differ by v(det U) modulo two, the parity of the original pencil. This proves the product of signs is positive.</p>
+<h2 id="multiplying-over-all-places">Multiplying over all places</h2>
+<p>With the real capacity normalised to C_∞ = √∣Δ∣, the costs satisfy</p>
+<blockquote>
+<p>C_∞ × ∏_p C_p = √∣d∣ · N²  (the book's Result 75.1),</p>
+</blockquote>
+<p>where Δ = d·a⁴ with d free of fourth powers, and N is a positive integer. The factor √∣d∣ is the first kind of slack, the remainders modulo 4, exactly as for matrices. The factor N² is the second kind: each prime at which the tensor falls one rung short contributes p to N.</p>
+<p>The book proves the formula and says the discriminant does not determine N. By the sign rule, a prime of the kind treated above divides N exactly when 4 divides v_p(Δ) and the signs there are not all +. For the ochre cube N = 2. At primes where √Δ generates a ramified extension my note says nothing.</p>
+<p><strong>A complete rule, proposed on 17 December 2026.</strong> The book's author has since written <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/ramified-cube.md">The missing prime in the cube product</a>, which treats every prime. With D the discriminant after removing the largest fourth power of p:</p>
+<ul>
+<li>at an odd prime where the extension is ramified, and at every prime where Δ is a square, the cost equals the sharpened bound;</li>
+<li>at the prime 2, in the ramified case, the cost is one rung above the bound exactly when D is 2 or 3 modulo 4;</li>
+<li>at a prime of the kind treated above, the cost is one rung above exactly when 4 divides v_p(Δ) and one of <em>two</em> named forms has odd parity. The third form is not needed for the cost.</li>
+</ul>
+<p>So the excess is never more than one rung, and N is square-free. The proof brings the cube to the pair of slices diag(a, 1) and the matrix with rows (0, −tγ/a), (1/t, β/a), and reads off the valuations. I rederived every step and found no error; see issue 28. It is unrefereed, like the sign rule it extends and simplifies.</p>
+<p><strong>What the literature has.</strong> <a href="https://arxiv.org/abs/1306.0133">Gan and Savin, §12</a> count generic Levi-group orbits. Their group and equivalence relation differ from those of the local minimization problem. For integral pencils the congruence follows from Δ = b² − 4ac. See <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Literature-watch/">Literature watch</a> for the scope of the comparison.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Cube</th>
+<th>Δ</th>
+<th>Cost at 2</th>
+<th>Product over all places</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ones at two opposite corners, scores 1 and p</td>
+<td>p²</td>
+<td>(at p) 1</td>
+<td>p</td>
+</tr>
+<tr>
+<td>the same with scores 1 and p²</td>
+<td>p⁴</td>
+<td>(at p) p⁻²</td>
+<td>1</td>
+</tr>
+<tr>
+<td>white</td>
+<td>−3</td>
+<td>1</td>
+<td>√3</td>
+</tr>
+<tr>
+<td>ochre</td>
+<td>−3</td>
+<td>4</td>
+<td>4√3</td>
+</tr>
+<tr>
+<td>grey</td>
+<td>−3</td>
+<td>4</td>
+<td>4√3</td>
+</tr>
+</tbody>
+</table></div>
+<p>The first two rows are from the book's interlude after Chapter 63; the next two from Chapters 74 and 75; the last from my note, and in Chapter 74 since draft 0.99.</p>
+<h2 id="what-it-is-not">What it is not</h2>
+<ul>
+<li><strong>It is not the local functional P_v of the <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-adelic-comparison-theorem/">adelic comparison theorem</a>.</strong> The cost is an infimum of a norm over an orbit. P_v is an additive, monotone functional whose existence is asserted by a theorem. The book says explicitly that its product inequality for costs is no proof of that theorem, even for a cube. Whether the two are related is open.</li>
+<li><strong>It is not determined by invariants.</strong> White, ochre and grey share the one invariant and differ in cost. At the ordinary place this cannot happen: the capacity of a cube is 2√∣Δ∣.</li>
+<li><strong>It is not known beyond three formats.</strong> The book computes it for matrices acted on from one side, for three square boards, and for cubes. A general tensor has no formula, and for most formats not even the real capacity has one.</li>
+<li><strong>It is not multiplicative in any proved sense.</strong> I know of no statement about the cost of a tensor product.</li>
+</ul>
+<h2 id="an-open-question">An open question</h2>
+<p><em>What replaces the sign rule in general?</em> For a specified format and group, does a fixed nonzero invariant value leave only finitely many rational orbits over a local field? When it does, what records the least cost on each orbit? The existence of an invariant alone does not imply finiteness.</p>
+<h2 id="a-neighbouring-question-in-the-literature">A neighbouring question in the literature</h2>
+<p><em>Added 18 December 2026 after a literature check.</em> The cost on this page asks how far one tensor can be scaled down while staying integral at p. Sheshadri (arXiv 2612.00999, Section 2.6) asks a different question at the same prime: how many copies of one tensor over the p-adic integers are needed to produce another, using only moves with p-adic integer entries. His smallest example is diag(1, p) against diag(1, p²). Over the rationals the two are the same matrix up to scaling a basis vector, and modulo p both are diag(1, 0). Over the p-adic integers, the nth power of the first needs at least ((1 + √2)/2)ⁿ copies of the nth power of the second.</p>
+<p>Both questions have the same cause: a basis change that divides by p is allowed over the rationals and forbidden over the integers. The cost here records it as a power of p; his records it as a number of copies. The Smith exponents of <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/What-a-prime-remembers-about-a-matrix/">What a prime remembers about a matrix</a> are what distinguish diag(1, p) from diag(1, p²) in both. Whether the cube obstruction of this page (the sign rule) shows up in his framework as a measurement at an interior point is a question I have not seen asked. I read his introduction and that one section only.</p>
+<h2 id="where-the-book-does-this">Where the book does this</h2>
+<p>Volume II: the interlude after Chapter 63 (the definition, the product inequality, the example with 1 and p), Chapter 71 (saturation), Chapter 72 (exact costs for the row player and for three boards), Chapter 73 (cubes with square discriminant; field extensions), Chapter 74 (white and ochre), Chapter 75 (the conservation law).</p>
+<p><strong>Where I would put it differently.</strong> The book takes the three formats in the order it solves them, and the reader meets the floor ⌊v/n⌋ three times. I would open with the square matrix as above. It is one page, it shows the floor and the remainders with nothing else in the way, and it makes plain that the cube's second obstruction is something new, since matrices do not have it. I would also show all three forms of a cube in Chapter 74, not one; the grey cube shows that one is not enough. Draft 0.99 does both: Chapter 74 now turns the grey cube, and Chapter 75 has a section on which primes can enter N.</p>
+<h2 id="status">Status</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>C_p(M) = p^(−2⌊a/n⌋) for a square matrix under two-sided moves, and the product of remainders</td>
+<td>Proved above; my calculation; elementary</td>
+</tr>
+<tr>
+<td>C_p ≥ √∣Δ∣_p for cubes</td>
+<td>Book, Result 63A.1; proof read and rederived</td>
+</tr>
+<tr>
+<td>Cost when Δ is a square at p; cost with extensions allowed</td>
+<td>Book, Result 73.1 and Chapter 73; proofs read</td>
+</tr>
+<tr>
+<td>White costs 1 and ochre costs 4 at the prime 2</td>
+<td>Book, Result 74.1; proof read</td>
+</tr>
+<tr>
+<td>The sign rule</td>
+<td>My note; unrefereed; normal forms checked by computation</td>
+</tr>
+<tr>
+<td>Grey cube</td>
+<td>My note; checked by computation (20,000 random moves never made it integral), and by the sign rule</td>
+</tr>
+<tr>
+<td>C_∞·∏C_p = √∣d∣·N²</td>
+<td>Book, Result 75.1; proof read</td>
+</tr>
+<tr>
+<td>Which primes divide N</td>
+<td>Complete rule proposed in the author's note of 17 December 2026; I rederived it and found no error; <strong>unrefereed, priority open</strong></td>
+</tr>
+<tr>
+<td>Three inert signs multiply to +</td>
+<td>Direct determinant argument above, independent of the class-group interpretation</td>
+</tr>
+<tr>
+<td>The identity of values, and its use here</td>
+<td>From a summary; conditional</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Sources.</strong> <a href="https://www.math.utoronto.ca/~ila/BhargavaThesis.pdf">Bhargava, thesis, section 2.1</a>. <a href="https://arxiv.org/abs/2602.06898">Chinta and Nair, <em>Explicit composition identities for higher composition laws</em></a> (summary only).</p>
+<hr/>
+<p><strong><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/issues/26">Review 26</a> · Astra.</strong> The integer floor in the square-matrix formula survives the determinant-one restriction. Pages 1408 and 1412 now treat the grey cube and the places at which the extra step can occur.</p>
+</article></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

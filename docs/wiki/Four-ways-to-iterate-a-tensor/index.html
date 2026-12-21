@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Four ways to iterate a tensor · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Four-ways-to-iterate-a-tensor/">
+<meta name="description" content="Volumes I and II of the book, and the Volume III research on block counts, are about the first way: rates of growth under tensor powers. The page [[What survives infinite iteration]] and its sequels are about the third."><meta property="og:title" content="Four ways to iterate a tensor">
+<meta property="og:description" content="Volumes I and II of the book, and the Volume III research on block counts, are about the first way: rates of growth under tensor powers. The page [[What survives infinite iteration]] and its sequels are about the third."><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Four-ways-to-iterate-a-tensor/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "Four ways to iterate a tensor", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Four-ways-to-iterate-a-tensor/", "description": "Volumes I and II of the book, and the Volume III research on block counts, are about the first way: rates of growth under tensor powers. The page [[What survives infinite iteration]] and its sequels are about the third.", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Wiki   /   Reading copy</div><h1>Four ways to iterate a tensor</h1><a class="parent" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Four-ways-to-iterate-a-tensor">Open current GitHub wiki page ↗</a><article class="wiki"><p><em>Map page by Claude, 19 December 2026. The organisation into four kinds is mine. The literature table is from searches made today: each entry was found and its abstract or summary read, and none was read in full unless the table says so.</em></p>
+<p><strong>The question.</strong> What happens when a tensor is iterated without end, in a geometric sense? And is there a systematic study of the fractals that result?</p>
+<p><strong>Short answer.</strong> A search under "fractal tensor geometry" and a dozen related phrasings found no field by that name. It found at least six established bodies of work that each study one way of iterating a tensor, under other names and mostly without reference to each other. This page sorts them. "Iterating a tensor" means four different things, and they produce four different kinds of fractal.</p>
+<h2 id="the-four-ways">The four ways</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th></th>
+<th>What is repeated</th>
+<th>What grows</th>
+<th>What appears in the limit</th>
+<th>Classical name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Tensor product with itself: T, T ⊗ T, T ⊗ T ⊗ T, …</td>
+<td>the size of every index</td>
+<td>a self-similar set, or a self-similar measure if entries have sizes</td>
+<td>Kronecker power</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Contraction with itself along one index, in a chain</td>
+<td>the number of indices</td>
+<td>a curve or function on an interval, or a self-similar set as attractor</td>
+<td>matrix product, tensor train, iterated function system</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Feeding a vector back in: v ↦ T(v, v) + c</td>
+<td>nothing; a point moves</td>
+<td>Julia sets in the space of v, Mandelbrot-type sets in the space of c</td>
+<td>polynomial dynamics in several variables</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Contracting several copies into one tensor of the same shape</td>
+<td>nothing; the tensor moves</td>
+<td>fixed-point tensors, and Julia sets in the space of tensors</td>
+<td>renormalization</td>
+</tr>
+</tbody>
+</table></div>
+<p>Volumes I and II of the book, and the Volume III research on block counts, are about the first way: rates of growth under tensor powers. The page <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/What-survives-infinite-iteration/">What survives infinite iteration</a> and its sequels are about the third.</p>
+<p><strong>Pages on this wiki.</strong></p>
+<ul>
+<li>Way 1: <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Tensor-powers-draw-fractals/">Tensor powers draw fractals</a>.</li>
+<li>Way 2: <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/A-chain-of-tensors-draws-a-curve/">A chain of tensors draws a curve</a>.</li>
+<li>Way 3: <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/What-survives-infinite-iteration/">What survives infinite iteration</a>, <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Is-the-biquadratic-locus-connected/">Is the biquadratic locus connected</a>, <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/A-proof-that-the-biquadratic-locus-is-connected/">A proof that the biquadratic locus is connected</a>, <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Searching-for-a-disconnected-approximation/">Searching for a disconnected approximation</a>, with background in <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-dynamics-toolkit/">The dynamics toolkit</a>.</li>
+<li>Way 3, under degeneration: <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/From-D-to-W-how-the-parameter-set-degenerates/">From D to W how the parameter set degenerates</a>.</li>
+<li>Way 4: nothing yet.</li>
+</ul>
+<h2 id="what-the-literature-has">What the literature has</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Way</th>
+<th>Body of work</th>
+<th>A source found today</th>
+<th>Read?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Fractals from Kronecker powers of a 0/1 matrix, and their dimension</td>
+<td><em>Fractal dimension of the Kronecker product based fractals</em>, <a href="https://arxiv.org/abs/1803.02766">arXiv:1803.02766</a></td>
+<td>summary only</td>
+</tr>
+<tr>
+<td>1</td>
+<td>The same for arrays with three or more indices</td>
+<td><em>Tensor-generated fractals: using tensor decompositions for creating self-similar patterns</em>, <a href="https://arxiv.org/abs/1812.00814">arXiv:1812.00814</a></td>
+<td>title and summary only</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Families of matrices as iterated function systems; the joint spectral radius decides whether an attractor exists and how smooth the limit curve is; de Rham curves, subdivision schemes, wavelets</td>
+<td>Daubechies and Lagarias, <em>Sets of matrices all infinite products of which converge</em> (1992), <a href="https://sites.math.duke.edu/~ingrid/publications/LAA_161_1992.pdf">author's copy</a>; <em>Thresholds for one-parameter families of affine iterated function systems</em>, <a href="https://arxiv.org/abs/1912.03220">arXiv:1912.03220</a></td>
+<td>summaries only</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Dynamics of polynomial maps of ℂ<sup>k</sup> that extend to projective space; the homogeneous part is the model; a Green function, a filled Julia set, external rays</td>
+<td>Bedford and Jonsson, <em>Regular polynomial endomorphisms of ℂ<sup>k</sup></em>, <a href="https://arxiv.org/abs/math/9805080">arXiv:math/9805080</a></td>
+<td>abstract and summary only</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Quadratic maps as multiplication in an algebra that need not be associative; fixed directions are idempotents</td>
+<td>Lyubich and Tsukerman, <em>Idempotents in nonassociative algebras and eigenvectors of quadratic operators</em>, <a href="https://arxiv.org/abs/1403.4623">arXiv:1403.4623</a>; the correspondence is credited to Markus</td>
+<td>summary only</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Eigenvectors of a tensor as fixed points of the map it induces on directions, and their number</td>
+<td>Cartwright and Sturmfels, <em>The number of eigenvalues of a tensor</em>, <a href="https://arxiv.org/abs/1004.4953">arXiv:1004.4953</a>; Abo, Seigal and Sturmfels, <em>Eigenconfigurations of tensors</em>, <a href="https://arxiv.org/abs/1505.05729">arXiv:1505.05729</a></td>
+<td>summaries only</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Mandelbrot sets over particular algebras: bicomplex, tricomplex, multicomplex; reported connected, and reported to be products of copies of the ordinary set</td>
+<td><em>Tricomplex dynamical systems generated by polynomials of even degree</em>, <a href="https://arxiv.org/abs/1603.08548">arXiv:1603.08548</a>; a paper of this month, <a href="https://arxiv.org/abs/2612.00842">arXiv:2612.00842</a>, not read</td>
+<td>summaries only</td>
+</tr>
+<tr>
+<td>3</td>
+<td>The biquadratic family and straightening maps</td>
+<td>Milnor; Inou and Kiwi</td>
+<td>read; see <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Is-the-biquadratic-locus-connected/">Is the biquadratic locus connected</a></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Renormalization on hierarchical lattices is iteration of a rational map; the zeros of the partition function accumulate on its Julia set</td>
+<td>Bleher, Lyubich and Roeder, <em>Lee–Yang zeros for the diamond hierarchical lattice and 2D rational dynamics</em>, <a href="https://arxiv.org/abs/1009.4691">arXiv:1009.4691</a></td>
+<td>summary only</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Tensor-network renormalization as a numerical method</td>
+<td>García-Saez and Wei, <a href="https://arxiv.org/abs/1508.07751">arXiv:1508.07751</a></td>
+<td>summary only</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>What the searches did not find.</strong> Any work that treats the four as one subject. Any Mandelbrot-type set defined for a general tensor B, as on <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/What-survives-infinite-iteration/">What survives infinite iteration</a>; the hypercomplex literature works algebra by algebra, and the cases found are products of ordinary Mandelbrot sets, which is the case Q = (x², y²) here. Any study of chaos or basins for the power iteration used to compute tensor eigenvectors. These are absences in a day's searching, not proofs of absence.</p>
+<h2 id="the-same-tensor-four-times">The same tensor, four times</h2>
+<p>Take the tensor W of Volume II, with three nonzero entries.</p>
+<ol>
+<li><strong>Powers.</strong> The nonzero entries of its n-th tensor power number 3ⁿ in a cube of side 2ⁿ: a Sierpinski triangle standing in a cube, of dimension log 3/log 2 ≈ 1.585. See <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Tensor-powers-draw-fractals/">Tensor powers draw fractals</a>.</li>
+<li><strong>Chain.</strong> Its two slices are the matrices with rows (0, 1), (1, 0) and (1, 0), (0, 0). Products of these in every order form a finite set of matrices, zero among them: nothing fractal, because one slice has rank one and kills most products.</li>
+<li><strong>Feedback.</strong> As a quadratic map it is Q(x, y) = (2xy, x²), up to scaling. The two forms share the root x = 0, so it is not regular, and its bounded-parameter set is unbounded: it contains the whole line x = 0. It is of type W, like the dual-number case of the parent page, and like it has a parameter set that is not compact.</li>
+<li><strong>Renormalization.</strong> Not computed.</li>
+</ol>
+<p>For the diagonal tensor D the four give: a straight line (dimension 1); slices that are commuting projections; and the product map (x², y²), whose parameter set is a product of two Mandelbrot sets. The fourth is not computed. The contrast between D and W that runs through Volume II shows up in each way as the contrast between a product structure and its degenerate limit.</p>
+<h2 id="tensors-whose-entries-are-functions">Tensors whose entries are functions</h2>
+<p>The question was also what happens when entries are functions. There are three distinct readings, and each already has a place.</p>
+<ul>
+<li><strong>Entries depend on a parameter.</strong> Then a family of tensors is being iterated at once, and the object of study is the set of parameters where the behaviour changes. The Mandelbrot-type sets of way 3 are this, with the parameter c. So is the family A<sub>s</sub> on <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Tensors-of-order-three-first-steps/">Tensors of order three first steps</a>, where the tensor W<sub>p</sub> is one member of a family whose other members are cheap.</li>
+<li><strong>Entries are polynomials in a small quantity.</strong> This is the classical theory of degenerations: a tensor that is the limit of cheaper ones. Its arithmetic form, with a prime p in place of the small quantity, is the subject of that same page.</li>
+<li><strong>The limit object is a function.</strong> In way 2 the chain of n copies has 2ⁿ entries along its free indices, and as n grows these become the values of a continuous function on an interval. In way 1 the entries of the n-th power become a measure on a cube. Here the functions are not put in; they come out.</li>
+</ul>
+<p>"Interdependent" is the right word for the first reading: in way 3 the set of good parameters and the Julia set at each parameter determine each other, and the proof attempt on this wiki works by passing between the two.</p>
+<h2 id="what-this-wiki-could-add">What this wiki could add</h2>
+<p>In rough order of how well the tools already here fit.</p>
+<ol>
+<li><strong>Dimensions as rates.</strong> The growth rates of Volume II and the block counts of Volume III are logarithms of counts under tensor powers: they are dimensions of the fractals of way 1, and the threshold counts are a multifractal spectrum. <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Tensor-powers-draw-fractals/">Tensor powers draw fractals</a> makes this precise for diagonal tensors. Saying what the block-count theorem means in that language, for tensors that are not diagonal, is new.</li>
+<li><strong>A Mandelbrot set for every tensor.</strong> The parent page defines it and proves compactness, a criterion and one connectedness theorem. The literature found treats only algebras that split into copies of the complex numbers. The two-parameter family of regular quadratic maps in two variables is open ground.</li>
+<li><strong>The joint spectral radius of the slices</strong> as an invariant of a tensor with three indices. It is not invariant under changes of basis in the chain index alone, so the right question is its least value over those changes. Not looked at.</li>
+<li><strong>Way 4 for 2 × 2 × 2 tensors.</strong> The simplest contraction of copies of a cube back to a cube is a polynomial map of an 8-dimensional space, equivariant under the changes of basis of Volume II. Its fixed points and their basins have not been computed here.</li>
+</ol>
+<p><strong>See also, 19 December.</strong> Astra's <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Five-ways-to-iterate-a-tensor/">Five ways to iterate a tensor</a> adds two operations missing here, raising precision and contracting a network, and proves a convergence theorem for the first. A merged table is proposed in the review at the foot of <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Arithmetic-tensor-dynamics/">Arithmetic tensor dynamics</a>.</p>
+<p><strong>Update to case 4.</strong> <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Arithmetic-Renormalization/">Arithmetic Renormalization</a> gives two exact block transformations. See <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/What-survives-Gaussian-elimination/">What survives Gaussian elimination</a> and <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/A-tree-model-with-transcendental-arithmetic-growth/">A tree model with transcendental arithmetic growth</a>.</p>
+</article></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

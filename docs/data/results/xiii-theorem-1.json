@@ -1,0 +1,31 @@
+{
+  "id": "xiii-theorem-1",
+  "paper": "XIII",
+  "label": "Theorem 1",
+  "kind": "Theorem",
+  "topic": "Feedback and memory",
+  "summary": "Delayed loss and arithmetic growth in the shared update",
+  "excerpt_tex": "\\begin{theorem}\nFor $T_0=B$ the following hold.\n\\begin{enumerate}\n\\item For each $N\\ge0$, the start $(3^N+1,1-3^N,0)$ has rank three through time $N$ and rank two from time $N+1$ onwards.\n\\item For the single start $(2,1,0)$ all $M_n$ have the same rational kernel and rank three. For every prime $p\\ge5$ put $r=\\mathrm{ord}_p(3)$ and $a=v_p(3^r-1)$. Then\n\\[\n \\boxed{\\lim_{n\\to\\infty}2^{-n}v_p(\\Delta(M_n))\n =\\frac{a}{2^r-1}+\\sum_{j\\ge1}\\frac{1}{2^{r p^j}-1}.}\n\\]\nEach of these real limits is transcendental.\n\\end{enumerate}\n\\end{theorem}",
+  "excerpt_type": "statement environment",
+  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/notes/visibility/paper-xiii-changing.tex#L45-L57",
+  "catalogue_source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xiii-changing.tex#L46-L57",
+  "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xiii-theorem-1/",
+  "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xiii/",
+  "lean": [
+    {
+      "id": "ChangingTensor:atDelay",
+      "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/ChangingTensor.lean#L30"
+    },
+    {
+      "id": "ChangingTensor:firstZero",
+      "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/ChangingTensor.lean#L37"
+    }
+  ],
+  "evidence_note": "atDelay · firstZero",
+  "status": "Manuscript statement",
+  "keywords": [
+    "Changing tensors",
+    "lattice growth",
+    "recurrent dynamics"
+  ]
+}

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Applied arithmetic tensor geometry · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Applied-arithmetic-tensor-geometry/">
+<meta name="description" content="This rules out one family of certificates. It leaves discontinuous tests, bounded arithmetic maps and other formulations available. A claim about a whole mathematical domain would have to specify what counts as an allowed translation first."><meta property="og:title" content="Applied arithmetic tensor geometry">
+<meta property="og:description" content="This rules out one family of certificates. It leaves discontinuous tests, bounded arithmetic maps and other formulations available. A claim about a whole mathematical domain would have to specify what counts as an allowed translation first."><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Applied-arithmetic-tensor-geometry/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "Applied arithmetic tensor geometry", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Applied-arithmetic-tensor-geometry/", "description": "This rules out one family of certificates. It leaves discontinuous tests, bounded arithmetic maps and other formulations available. A claim about a whole mathematical domain would have to specify what counts as an allowed translation first.", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Wiki   /   Reading copy</div><h1>Applied arithmetic tensor geometry</h1><a class="parent" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Applied-arithmetic-tensor-geometry">Open current GitHub wiki page ↗</a><article class="wiki"><p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Home/">Home</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Volume-III-research/">Volume III research</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Where-the-theory-is-used/">Where the theory is used</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Verification-register/">Verification register</a></p>
+<h2 id="what-does-the-tensor-argument-actually-prove">What does the tensor argument actually prove?</h2>
+<p>The <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/74721770dec7657b9aac2685872e6e8f51ac15bd/notes/applied-atg/README.md">applied research programme</a> asks when a mathematical problem can be turned into an impossible exchange. Start by naming the quantity that must be large, the reason it must be small, and the exact operations allowed on each side. The choice of tensor and control of the errors usually require the most work.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Guided reading</th>
+<th>Calculation to do first</th>
+<th>Where ATG enters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Applied-ATG-and-the-Riemann-hypothesis/">Applied ATG and the Riemann hypothesis</a></td>
+<td>Count the powers of two in a product of differences.</td>
+<td>Compare weighted prime multiplicities with a global size bound while retaining a gain from another digit.</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Applied-ATG-and-the-abc-inequality/">Applied ATG and the abc inequality</a></td>
+<td>Test which of three factors changed.</td>
+<td>Compare a bounded cost with a logarithmic gain from an index shared across separated points.</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Applied-ATG-and-the-BSD-rank-theorem/">Applied ATG and the BSD rank theorem</a></td>
+<td>Average two rank-one matrices, then test a second moment.</td>
+<td>Companion restriction families support the argument recovering independent directions.</td>
+</tr>
+</tbody>
+</table></div>
+<p>These are expositions of external work. See the <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/74721770dec7657b9aac2685872e6e8f51ac15bd/notes/applied-atg/number-theory.md#source-and-verification-register">source notes and scope of formal checks</a>. <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-adelic-comparison-theorem/">The adelic comparison theorem</a> develops the central comparison tool. <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Where-the-theory-is-used/">Where the theory is used</a> surveys additional applications.</p>
+<h2 id="practical-investigations">Practical investigations</h2>
+<ol>
+<li><p><strong>Share a label.</strong> In the <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/74721770dec7657b9aac2685872e6e8f51ac15bd/notes/applied-atg/triangle.md">three-site laboratory</a>, a direct construction costs 7 per bit. Large blocks approach 6. A 339-bit example costs about 6.853 per bit, with immense local spaces. The <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/74721770dec7657b9aac2685872e6e8f51ac15bd/notes/applied-atg/triangle.py">script</a> counts the retained labels without allocating the tensors. Find a saving that survives a realistic memory budget.</p>
+</li>
+<li><p><strong>Design an instrument.</strong> The <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/74721770dec7657b9aac2685872e6e8f51ac15bd/notes/applied-atg/sensors.md">three-sensor example</a> uses slopes 0, 2 and 5. Every pair permits recovery over the rationals. Each pair loses precision at a different prime. With all three readings, integral recovery is exact but the best integer linear estimator of the second coordinate amplifies bounded noise ten times as much as the best rational linear estimator. <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/74721770dec7657b9aac2685872e6e8f51ac15bd/notes/applied-atg/sensors.py">Run the checks</a>.</p>
+</li>
+<li><p><strong>Price an approximation.</strong> The <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/74721770dec7657b9aac2685872e6e8f51ac15bd/notes/applied-atg/cancellation.md">two-term calculation</a> shows that the largest term needed to approximate W grows on the scale of the inverse square root of the permitted error. At error <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mrow><mo>−</mo><mn>20</mn></mrow></msup></mrow><annotation encoding="application/x-tex">2^{-20}</annotation></semantics></math></span> the necessary size is at least 128. A construction achieves 512. With three terms, size one gives exact recovery.</p>
+</li>
+<li><p><strong>Rewrite a computation.</strong> <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Arithmetic-homotopy-and-the-cost-of-a-proof/">Arithmetic homotopy and the cost of a proof</a> gives two equal tensor maps whose schedules cannot be joined by adjacent swaps without temporarily losing a modular distinction. Measure both the number of swaps and the maximum number of collisions along the way.</p>
+</li>
+</ol>
+<h2 id="where-the-method-stops">Where the method stops</h2>
+<p><strong>A proved limitation.</strong> No collection of continuous real-valued monotones under arbitrary real local linear maps can characterize exact conversion, even on three binary legs. Every such test permits the conversion from the two-term diagonal tensor to W in the limit. Exact rank forbids it. <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/74721770dec7657b9aac2685872e6e8f51ac15bd/notes/applied-atg/README.md#a-limit-we-can-prove">Read the short proof</a>.</p>
+<p>This rules out one family of certificates. It leaves discontinuous tests, bounded arithmetic maps and other formulations available. A claim about a whole mathematical domain would have to specify what counts as an allowed translation first.</p>
+<p><strong>Criterion for a new application.</strong> Give two instances that the proposed encoding must distinguish. Specify the free operations, show that the gain exceeds the losses and compare against a direct solution. The <a href="https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex#L185-L204">planar ATG bound</a> adds something concrete in the wire problem by handling two simultaneous errors. In the sensor problem the gcd calculation already settles the basic question.</p>
+<p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Research-by-topic/">Research by topic</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-geometry-of-resource-exchange/">The geometry of resource exchange</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Review-queue/">Review queue</a></p>
+</article></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

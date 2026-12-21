@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Changing tensors and attractors · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Changing-tensors-and-attractors/">
+<meta name="description" content="The first question to ask about a changing tensor is what gets reused. The second is what gets measured. A bounded state, a fixed kernel and a periodic direction describe different phenomena."><meta property="og:title" content="Changing tensors and attractors">
+<meta property="og:description" content="The first question to ask about a changing tensor is what gets reused. The second is what gets measured. A bounded state, a fixed kernel and a periodic direction describe different phenomena."><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Changing-tensors-and-attractors/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "Changing tensors and attractors", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Changing-tensors-and-attractors/", "description": "The first question to ask about a changing tensor is what gets reused. The second is what gets measured. A bounded state, a fixed kernel and a periodic direction describe different phenomena.", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Wiki   /   Reading copy</div><h1>Changing tensors and attractors</h1><a class="parent" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Changing-tensors-and-attractors">Open current GitHub wiki page ↗</a><article class="wiki">
+<p><em><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-XIII-Changing-interactions/">Paper XIII Changing interactions</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/changing.html">Download the offline demonstration</a> and open the HTML file locally.</em></p>
+<p>The first question to ask about a changing tensor is what gets reused. The second is what gets measured. A bounded state, a fixed kernel and a periodic direction describe different phenomena.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Paradigm</th>
+<th>Reused information</th>
+<th>Diagnostic</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Repeated evaluation</td>
+<td>A fixed tensor receives its previous answer</td>
+<td>Escape rate and symbolic itinerary</td>
+</tr>
+<tr>
+<td>Recursive substitution</td>
+<td>Two copies of a preceding tree enter one interaction</td>
+<td>Growth of arity and ranks of cuts</td>
+</tr>
+<tr>
+<td>Shared update</td>
+<td>The current product moves both state and product</td>
+<td>Kernel, lattice index and scale</td>
+</tr>
+<tr>
+<td>Normalization</td>
+<td>A rescaled pair represents the same direction</td>
+<td>Motion on projective space where defined</td>
+</tr>
+<tr>
+<td>Saturation</td>
+<td>Large states reduce the gain</td>
+<td>Fixed radii, stability and bifurcation</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>An extra coefficient records earlier states</td>
+<td>How many histories can be distinguished at a given precision?</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="why-chaotic-motion-need-not-attract">Why chaotic motion need not attract</h2>
+<p>For the shared update on the entire pair <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>T</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">X=(x,T)</annotation></semantics></math></span>, scaling the pair by a positive number <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi></mrow><annotation encoding="application/x-tex">\lambda</annotation></semantics></math></span> scales its next value by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>λ</mi><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">\lambda^3</annotation></semantics></math></span>. After <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span> steps the factor is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>λ</mi><msup><mn>3</mn><mi>n</mi></msup></msup></mrow><annotation encoding="application/x-tex">\lambda^{3^n}</annotation></semantics></math></span>. A compact invariant set containing a nonzero point cannot attract a neighborhood uniformly. Take a slightly enlarged copy of the set. For each depth, a preimage of that point in the original set has an enlarged counterpart whose image escapes the bounded region. This still permits interesting behavior on a constrained subset or after dividing out scale.</p>
+<p>For complex multiplication <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>a</mi></msub><mo stretchy="false">(</mo><mi>u</mi><mo separator="true">,</mo><mi>v</mi><mo stretchy="false">)</mo><mo>=</mo><mi>a</mi><mi>u</mi><mi>v</mi></mrow><annotation encoding="application/x-tex">T_a(u,v)=auv</annotation></semantics></math></span> regarded as a real bilinear operation, the ratio <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi mathvariant="normal">/</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">a/x</annotation></semantics></math></span> is conserved for nonzero data and the product <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">ax</annotation></semantics></math></span> is cubed. Magnitudes shrink if <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mi>a</mi><mi>x</mi><mi mathvariant="normal">∣</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">|ax|&lt;1</annotation></semantics></math></span> and escape if <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mi>a</mi><mi>x</mi><mi mathvariant="normal">∣</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">|ax|&gt;1</annotation></semantics></math></span>. On the diagonal <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>x</mi><mo>=</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">a=x=z</annotation></semantics></math></span> a unit vector stays on the circle but its angle triples. Nearby radii move away.</p>
+<h2 id="a-fold-of-circles">A fold of circles</h2>
+<p>In the demonstration select <strong>Below threshold</strong>, then <strong>At the fold</strong>, then <strong>Two circles</strong>. The controlled update is</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>z</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>=</mo><mfrac><mrow><mi>μ</mi><msup><mi>z</mi><mn>3</mn></msup></mrow><mrow><mn>1</mn><mo>+</mo><mi mathvariant="normal">∣</mi><mi>z</mi><msup><mi mathvariant="normal">∣</mi><mn>4</mn></msup></mrow></mfrac><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">z&#x27;=\frac{\mu z^3}{1+|z|^4}.</annotation></semantics></math></span></p>
+<p>Positive fixed radii solve <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>r</mi><mn>4</mn></msup><mo>−</mo><mi>μ</mi><msup><mi>r</mi><mn>2</mn></msup><mo>+</mo><mn>1</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">r^4-\mu r^2+1=0</annotation></semantics></math></span>. Below gain two all radii go to zero. At two the two positive roots meet. Above two the inner circle repels radially and the outer one attracts nearby radii. The origin still attracts sufficiently small inputs. Set the gain to 2.5 and compare initial radii 0.65 and 0.8. The threshold between them is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><msqrt><mn>2</mn></msqrt></mrow><annotation encoding="application/x-tex">1/\sqrt2</annotation></semantics></math></span>.</p>
+<h2 id="the-past-becomes-a-fractal">The past becomes a fractal</h2>
+<p>At gain 2.5 on the outer circle write <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>u</mi><mo>=</mo><mi>z</mi><mi mathvariant="normal">/</mi><msqrt><mn>2</mn></msqrt></mrow><annotation encoding="application/x-tex">u=z/\sqrt2</annotation></semantics></math></span>. The memory coefficient in a second tensor channel evolves by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>w</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>=</mo><mi>w</mi><mi mathvariant="normal">/</mi><mn>4</mn><mo>+</mo><mi>u</mi></mrow><annotation encoding="application/x-tex">w&#x27;=w/4+u</annotation></semantics></math></span>. This added channel reads the first but does not drive it. At fixed present angle select <strong>Add one step</strong>. Each predecessor has three predecessors of its own.</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>w</mi><mn>0</mn></msub><mo>=</mo><msub><mi>u</mi><mrow><mo>−</mo><mn>1</mn></mrow></msub><mo>+</mo><mfrac><msub><mi>u</mi><mrow><mo>−</mo><mn>2</mn></mrow></msub><mn>4</mn></mfrac><mo>+</mo><mfrac><msub><mi>u</mi><mrow><mo>−</mo><mn>3</mn></mrow></msub><mn>16</mn></mfrac><mo>+</mo><mo>⋯</mo><mtext> </mtext><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">w_0=u_{-1}+\frac{u_{-2}}4+\frac{u_{-3}}{16}+\cdots .</annotation></semantics></math></span></p>
+<p>The three choices for the first term are separated by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msqrt><mn>3</mn></msqrt></mrow><annotation encoding="application/x-tex">\sqrt3</annotation></semantics></math></span> while every remaining tail has magnitude at most <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">1/3</annotation></semantics></math></span>. Thus the first choice is recoverable. Subtract it, multiply by four and repeat. At each present angle the possible memories form a Cantor set. Taken over all angles these fibers form a solenoid, a classical type of attractor. The proof in Section 6 establishes attraction within the specified family.</p>
+<p><strong>Next results.</strong> <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/One-angle-and-three-arithmetic-behaviors/">One angle and three arithmetic behaviors</a> proves attraction to a mixing circle on oriented rays in an invariant family of the original rule. <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-XIV-Memory-and-angle/">Paper XIV Memory and angle</a> adds genuine two-way feedback and explicit precision bounds in a different model. See <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Fractal-tensors-and-recurrent-networks/">Fractal tensors and recurrent networks</a>. An intrinsic solenoid in the original shared update is still open.</p>
+</article></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

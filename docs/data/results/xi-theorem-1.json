@@ -1,0 +1,22 @@
+{
+  "id": "xi-theorem-1",
+  "paper": "XI",
+  "label": "Theorem 1",
+  "kind": "Theorem",
+  "topic": "Arithmetic growth",
+  "summary": "Four output growth laws on one orbit",
+  "excerpt_tex": "\\begin{theorem}\\label{main}\nThe following table holds on the full primitive domain.\n\\begin{center}\n\\begin{tabular}{lccc}\n\\hline\nMap & $N(n)$ & $\\rho$ & $\\mu$\\\\\n\\hline\n$M=(A-B,A)$ & $\\Theta(n)$ & $0$ & $0$\\\\\n$S=(B,-A)$ & $\\Theta(\\varphi^n)$ & $\\log_2\\varphi$ & $1$\\\\\n$P=(A,B)$ & $2^n$ & $1$ & $0$\\\\\n\\hline\n\\end{tabular}\n\\end{center}\nTheir polarized tensors agree pairwise in ordinary rank, border rank and asymptotic rank over a common characteristic-zero field, equal capacity under the independent special linear groups and equal values at every point of the standard asymptotic spectrum of tensors. Moreover $c(Mx)=c(Sx)=c(Px)$ pointwise.\n\\end{theorem}",
+  "excerpt_type": "statement environment",
+  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/notes/visibility/paper-xi-feedback.tex#L39-L54",
+  "catalogue_source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xi-feedback.tex#L40-L54",
+  "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xi-theorem-1/",
+  "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xi/",
+  "lean": [],
+  "evidence_note": "—",
+  "status": "Manuscript statement",
+  "keywords": [
+    "Output diversity",
+    "tensor rank",
+    "asymptotic spectra"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "xxxii-theorem-4",
+  "paper": "XXXII",
+  "label": "Theorem 4",
+  "kind": "Theorem",
+  "topic": "Computation and internal observers",
+  "summary": "For a last-diagonal change, parity attains total variation at the first distinguishing depth.",
+  "excerpt_tex": "\\begin{theorem}\nChange just the last diagonal from $t$ to $t'$ in the box of Theorem 3. Write $L=2r-1$. All shorter laws and all proper marginals at length $L$ agree. The total variation distance at length $L$ is\n\\[\n 2^{L-1}D_{r-1}|t'-t|,\n\\]\nattained by asking whether the number of zeros is even.\n\\end{theorem}",
+  "excerpt_type": "statement environment",
+  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/notes/visibility/paper-xxxii-arithmetic.tex#L137-L144",
+  "catalogue_source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/1540ca91465a0f5945e948b8d0c2b247cda91557/notes/visibility/paper-xxxii-arithmetic.tex#L138",
+  "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxxii-theorem-4/",
+  "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxxii/",
+  "lean": [
+    {
+      "id": "ConstructedArithmetic:parity_change",
+      "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/1540ca91465a0f5945e948b8d0c2b247cda91557/lean/ATG/ConstructedArithmetic.lean#L87"
+    }
+  ],
+  "evidence_note": "Scalar change only",
+  "status": "Manuscript statement",
+  "keywords": [
+    "Hankel rank",
+    "one-dependent processes",
+    "field extensions"
+  ]
+}

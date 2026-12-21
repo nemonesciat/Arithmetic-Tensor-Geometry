@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hard questions without a selected wire · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Hard-questions-without-a-selected-wire/">
+<meta name="description" content="The earlier construction selected one output. Can the orbit itself reveal a hard answer? In draft 3 the observer gets no special direction or measurement matrix."><meta property="og:title" content="Hard questions without a selected wire">
+<meta property="og:description" content="The earlier construction selected one output. Can the orbit itself reveal a hard answer? In draft 3 the observer gets no special direction or measurement matrix."><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Hard-questions-without-a-selected-wire/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "Hard questions without a selected wire", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Hard-questions-without-a-selected-wire/", "description": "The earlier construction selected one output. Can the orbit itself reveal a hard answer? In draft 3 the observer gets no special direction or measurement matrix.", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Wiki   /   Reading copy</div><h1>Hard questions without a selected wire</h1><a class="parent" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Hard-questions-without-a-selected-wire">Open current GitHub wiki page ↗</a><article class="wiki">
+<p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-XXI-Accessible-invariants/">Paper XXI Accessible invariants</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxi-accessible.pdf">Theorem 8, pp. 15–19</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Same-trajectories-different-derivatives/">Same trajectories different derivatives</a></p>
+<p>The earlier construction selected one output. Can the orbit itself reveal a hard answer? In draft 3 the observer gets no special direction or measurement matrix.</p>
+<h2 id="an-intrinsic-test-of-the-cycle">An intrinsic test of the cycle</h2>
+<p>A reversible computation runs forward, toggles a persistent bit by the answer, and uncomputes its work. The toggle survives the return. Let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span> be the answer to the quantified Boolean formula. The reversible clock uses <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mo>=</mo><mn>2</mn><mo>⋅</mo><msup><mn>3</mn><mi>s</mi></msup><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">C=2\cdot3^s+1</annotation></semantics></math></span> ticks. Let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>L</mi></mrow><annotation encoding="application/x-tex">L</annotation></semantics></math></span> be the odd number of layers per tick. The least projective period is</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>π</mi><mo>=</mo><mi>L</mi><mi>C</mi><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>A</mi><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\pi=LC(1+A).</annotation></semantics></math></span></p>
+<p>The counter rules out shorter returns. A nonempty word occupies one bank at a time. Distinct nonzero Boolean words cannot be scalar multiples, a fact preserved by the linear encoding. Thus even after forgetting overall scale, the period is even exactly on acceptance. The rank construction below is unnecessary for this test.</p>
+<h2 id="a-geometric-test-of-the-surrounding-map">A geometric test of the surrounding map</h2>
+<p>Compute the ranks of the Jacobian around the orbit. Subtract the smallest rank from each. This set of differences is unchanged by invertible linear conjugation, choosing another phase, or passing to projective differentials.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Ordinary formula</th>
+<th>Quantified formula</th>
+<th>Differences in the second extension</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unsatisfiable</td>
+<td>False</td>
+<td>0, 2, 4</td>
+</tr>
+<tr>
+<td>Satisfiable</td>
+<td>False</td>
+<td>0, 2, 4, 5</td>
+</tr>
+<tr>
+<td>Unsatisfiable</td>
+<td>True</td>
+<td>0, 2, 4, 6</td>
+</tr>
+<tr>
+<td>Satisfiable</td>
+<td>True</td>
+<td>0, 2, 4, 5, 6</td>
+</tr>
+</tbody>
+</table></div>
+<p>The first extension always gives 0, 2, 4. Both maps agree exactly on the whole forward subspace, including every encoded trajectory.</p>
+<p>On the prescribed input family, asking whether an odd affine rank occurs is NP-complete, its complement is coNP-complete, and deciding whether the rank spread reaches six is PSPACE-complete. The minimum rank is twice the conserved Hamming weight minus two. The formula pair is retained in the prepared data. Membership in NP uses that preparation, with no such claim on arbitrary seeds.</p>
+<h2 id="what-was-engineered">What was engineered?</h2>
+<p>The period test concerns the abstract cycle. The derivative test is intrinsic to the map and orbit together. The construction deliberately places the two answers in the derivative through extra local terms. Neither result establishes typical behavior, spatial homogeneity or a separation of complexity classes.</p>
+<h2 id="locality-and-conservation">Locality and conservation</h2>
+<p>Adjacent swaps place each controlled exchange on a consecutive triple. The banks wrap around a two-dimensional strip. Each output depends only on sites within one bank and four columns. The rule may vary across sites. Each bank transition preserves the number of decoded ones. It constrains the rank minimum while leaving the period and the maximum rank computationally expressive.</p>
+<p><strong>Open question.</strong> Can a single spatially homogeneous rule preserve these statements without extra layers dedicated to the derivatives?</p>
+<p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Reversible-computation-on-a-regular-tensor/">Reversible computation on a regular tensor</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Sources-on-computational-tensor-dynamics/">Sources on computational tensor dynamics</a></p>
+</article></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

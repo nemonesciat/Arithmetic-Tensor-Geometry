@@ -1,0 +1,22 @@
+{
+  "id": "iv-theorem-f",
+  "paper": "IV",
+  "label": "Theorem F",
+  "kind": "Theorem",
+  "topic": "Observation and learning",
+  "summary": "Periodic subsequences for finite instructions",
+  "excerpt_tex": "\\textbf{Theorem F.} For any strictly positive binary tensor with root minimum rate $\\lambda$, there is an effectively computable period $P$ and rational numbers $b_j$ such that the observed rates along $n\\equiv j\\bmod P$ converge to\n\\[\n                         q\\lambda+b_j .\n\\]\nFor the tensors here $\\lambda$ is Liouville. Every phase limit is rational if $q=0$, and every phase limit is Liouville if $q>0$. The full rate is recovered exactly for $q=1$. An ordinary limit exists exactly when all offsets agree. The theorem makes no assertion that all arbitrary observations admit these instructions.",
+  "excerpt_type": "opening passage",
+  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/notes/ternary-growth/paper-iv-spin.tex#L518-L523",
+  "catalogue_source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-iv-spin.tex#L519",
+  "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iv-theorem-f/",
+  "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/iv/",
+  "lean": [],
+  "evidence_note": "—",
+  "status": "Manuscript statement",
+  "keywords": [
+    "Spin systems",
+    "partition functions",
+    "coarse graining"
+  ]
+}

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Symmetry and the cost of a pair table · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Symmetry-and-the-cost-of-a-pair-table/">
+<meta name="description" content="Suppose we know the simultaneous conjugation action of $G$ on ordered pairs. The unknown answer is any Boolean function invariant under this action. Each question asks for one entry, and we want the complete table."><meta property="og:title" content="Symmetry and the cost of a pair table">
+<meta property="og:description" content="Suppose we know the simultaneous conjugation action of $G$ on ordered pairs. The unknown answer is any Boolean function invariant under this action. Each question asks for one entry, and we want the complete table."><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Symmetry-and-the-cost-of-a-pair-table/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "Symmetry and the cost of a pair table", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Symmetry-and-the-cost-of-a-pair-table/", "description": "Suppose we know the simultaneous conjugation action of $G$ on ordered pairs. The unknown answer is any Boolean function invariant under this action. Each question asks for one entry, and we want the complete table.", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Wiki   /   Reading copy</div><h1>Symmetry and the cost of a pair table</h1><a class="parent" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Symmetry-and-the-cost-of-a-pair-table">Open current GitHub wiki page ↗</a><article class="wiki">
+<p><em><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Finite-groups-as-tensors/">Finite groups as tensors</a> · Research draft for review</em></p>
+<p>Suppose we know the simultaneous conjugation action of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi></mrow><annotation encoding="application/x-tex">G</annotation></semantics></math></span> on ordered pairs. The unknown answer is any Boolean function invariant under this action. Each question asks for one entry, and we want the complete table.</p>
+<p><strong>Exact cost.</strong> Take one representative per orbit. Conversely, an unqueried orbit could be flipped without affecting the transcript. Thus even adaptive exact recovery needs</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mn>1</mn><mrow><mi mathvariant="normal">∣</mi><mi>G</mi><mi mathvariant="normal">∣</mi></mrow></mfrac><munder><mo>∑</mo><mrow><mi>g</mi><mo>∈</mo><mi>G</mi></mrow></munder><mi mathvariant="normal">∣</mi><msub><mi>C</mi><mi>G</mi></msub><mo stretchy="false">(</mo><mi>g</mi><mo stretchy="false">)</mo><msup><mi mathvariant="normal">∣</mi><mn>2</mn></msup><mo>=</mo><munder><mo>∑</mo><mrow><mo stretchy="false">[</mo><mi>g</mi><mo stretchy="false">]</mo></mrow></munder><mi mathvariant="normal">∣</mi><msub><mi>C</mi><mi>G</mi></msub><mo stretchy="false">(</mo><mi>g</mi><mo stretchy="false">)</mo><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex">\frac1{|G|}\sum_{g\in G}|C_G(g)|^2
+=\sum_{[g]}|C_G(g)|</annotation></semantics></math></span></p>
+<p>questions, by counting fixed ordered pairs and then grouping by conjugacy class. Here <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>G</mi></msub><mo stretchy="false">(</mo><mi>g</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">C_G(g)</annotation></semantics></math></span> denotes the centralizer. For abelian groups there is no saving at all. This oracle already supplies the symmetry action. Discovering an unknown action is a different learning problem.</p>
+<h2 id="a-mathieu-computation">A Mathieu computation</h2>
+<p>The natural action in <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/A-sporadic-group-without-a-dense-tensor/">A sporadic group without a dense tensor</a> gives ten conjugacy classes for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mn>11</mn></msub></mrow><annotation encoding="application/x-tex">M_{11}</annotation></semantics></math></span>. Summing their centralizer sizes yields <strong>8,043 orbits on 62,726,400 ordered pairs</strong>. This is the exact query count for the arbitrary invariant Boolean table above.</p>
+<p>For the structured observable given by the order of a commutator, the <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/group-tensors/observations.py">check script</a> takes a simpler computational route. Fix a representative of each first-coordinate class, enumerate all second elements and weight by the first class size. This evaluates 79,200 pairs, with no need to construct a table of pair orbits.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Commutator order</th>
+<th style="text-align:right">Ordered pairs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td style="text-align:right">79,200</td>
+</tr>
+<tr>
+<td>2</td>
+<td style="text-align:right">1,409,760</td>
+</tr>
+<tr>
+<td>3</td>
+<td style="text-align:right">4,276,800</td>
+</tr>
+<tr>
+<td>4</td>
+<td style="text-align:right">8,727,840</td>
+</tr>
+<tr>
+<td>5</td>
+<td style="text-align:right">14,968,800</td>
+</tr>
+<tr>
+<td>6</td>
+<td style="text-align:right">11,547,360</td>
+</tr>
+<tr>
+<td>8</td>
+<td style="text-align:right">14,192,640</td>
+</tr>
+<tr>
+<td>11</td>
+<td style="text-align:right">7,524,000</td>
+</tr>
+</tbody>
+</table></div>
+<p>The first row independently equals group order times class count. The histogram counts each ordered pair, including identities. The 8,043 lower bound need not apply to the commutator observable, since its values satisfy additional identities. <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Reconstructing-algebra-from-questions/">Reconstructing algebra from questions</a> explains why the answer model matters.</p>
+</article></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

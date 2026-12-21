@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Experiments for TensorScript · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Experiments-for-TensorScript/">
+<meta name="description" content="The program uses five-dimensional matrices for left multiplication and explicitly tests the intermediate basis product. [[Generation by pure deletion]] proves why this graph rule comes from permutation multiplication."><meta property="og:title" content="Experiments for TensorScript">
+<meta property="og:description" content="The program uses five-dimensional matrices for left multiplication and explicitly tests the intermediate basis product. [[Generation by pure deletion]] proves why this graph rule comes from permutation multiplication."><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Experiments-for-TensorScript/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "Experiments for TensorScript", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Experiments-for-TensorScript/", "description": "The program uses five-dimensional matrices for left multiplication and explicitly tests the intermediate basis product. [[Generation by pure deletion]] proves why this graph rule comes from permutation multiplication.", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Wiki   /   Reading copy</div><h1>Experiments for TensorScript</h1><a class="parent" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Experiments-for-TensorScript">Open current GitHub wiki page ↗</a><article class="wiki">
+<h2 id="arithmetic-homotopy--proposed-proof-canvas-experiment">Arithmetic homotopy · Proposed proof canvas experiment</h2>
+<p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Arithmetic-homotopy-and-the-cost-of-a-proof/">Arithmetic homotopy and the cost of a proof</a> gives the mathematics and <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/notes/applied-atg/path_cost.py">a reference replay</a>. This is a design proposal for the <a href="https://github.com/nemonesciat/TensorScript/blob/main/wiki/Proof-Canvas.md">TensorScript proof canvas</a>. No new language syntax is assumed.</p>
+<p><strong>Principle.</strong> Preserve what the program computes, how it computes it and how two implementations were compared as distinct objects. Normalizing the maps too early destroys the evidence needed to calculate a schedule's price.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Record</th>
+<th>What a checker should validate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Problem</td>
+<td>Domain, shape, exact input, modulus, observed entries, exempt endpoints, allowed edits and price convention</td>
+</tr>
+<tr>
+<td>Trace</td>
+<td>Ordered operations with persistent IDs, exact action and residue at each prefix. An example on the identity alone cannot establish a law for all matrices.</td>
+</tr>
+<tr>
+<td>Square</td>
+<td>Position of an adjacent swap, the rule justifying it and the unchanged surrounding trace. For this example use associativity of left and right matrix actions.</td>
+</tr>
+<tr>
+<td>Surface</td>
+<td>A chain of squares with matching boundaries. Recompute area and peak collisions, including both ends.</td>
+</tr>
+<tr>
+<td>Cube</td>
+<td>Two surfaces with the same boundary, a declared coherence rule and its independence premises. Keep an unproved obligation visible.</td>
+</tr>
+<tr>
+<td>Optimality</td>
+<td>A lower bound matched by the replay or a complete finite search for the stated instance. A successful trace alone proves an upper bound.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Interface.</strong> Plot prefix counts on the two axes. Mark equal residues. Show a trace as a staircase and animate its replacement one square at a time. Keep the cursor at the changed prefix. A budget slider controls which schedules are accessible. Show the modulus and the cost convention beside the slider.</p>
+<p><strong>Regression tests.</strong> At three copies per leg modulo five, accept the seven-swap replay at cap two. At cap one reject its fourth trace, BAABAB, with collisions at prefix lengths 2 and 4. Reject a jump straight between the two endpoints even though their composites agree. Recompute every collision if the modulus changes. Modulo three no clean schedule exists, while modulo nine the clean graph has two components.</p>
+<p><strong>Proof export.</strong> Represent traces and rewrites as inspectable data. Export propositions about the data separately. Proof irrelevance in Lean's Prop should never cause the exporter to identify two different execution records. Label checked instances, general results, external premises and open obligations separately.</p>
+<h2 id="paper-x--seeing-a-difference-at-the-first-affordable-depth">Paper X · Seeing a difference at the first affordable depth</h2>
+<p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-X-Arithmetic-instability-under-a-fixed-cyclic-mask/">Paper X Arithmetic instability under a fixed cyclic mask</a> has a <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/switch.tsr">TensorScript 0.7 example</a> and an <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/instability.html">offline replay</a>. Run the script as in the <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/README.md">experiment guide</a>. For a Tensor Space workshop, freeze the mask, set both exponents to four and advance the three class valuations together. At the tie the precision clock pauses. At depth six reveal 124 and 123 first with cap 123, then with cap 124. Ask why no later reading at the lower cap can distinguish the inputs. The replay implements the recurrence separately from Tensor Space.</p>
+<p><em><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Generation-evolution-and-observation/">Generation evolution and observation</a> · Volume III · Research draft for review</em></p>
+<p>The <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/tree/main/notes/visibility">experiment directory</a> contains two programs checked with TensorScript 0.5. They run in the existing language. The proposals below are requests for future work.</p>
+<h2 id="see-one-missing-shortcut">See one missing shortcut</h2>
+<p><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/path.tsr">Open path.tsr</a>. On four ordered vertices keep edges 12, 23, 34, 13 and 14. Observe which output occurs for each bracketing. The left path uses 13 and ends at 14. The right path needs 24, which was deleted. A covector reading 14 sees the associator. Delete that final observation and try a covector reading 13 instead. Both bracketings then look identical.</p>
+<p>The program uses five-dimensional matrices for left multiplication and explicitly tests the intermediate basis product. <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Generation-by-pure-deletion/">Generation by pure deletion</a> proves why this graph rule comes from permutation multiplication.</p>
+<h2 id="see-a-parity-change">See a parity change</h2>
+<p><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/split.tsr">Open split.tsr</a>. Four slots correspond to offsets 28, 52, 34 and 43 in a single row of the divided square. When all four agree, the two surviving products contribute two at input one. When the last two are zero the sum is one. The first vector respects the period-three constraint. The second is allowed by the period-nineteen refinement. It illustrates one row. Persistence for arbitrarily many steps needs the separate proof in <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Which-refinements-preserve-transcendence/">Which refinements preserve transcendence</a>.</p>
+<h2 id="requested-representation">Requested representation</h2>
+<ul>
+<li><strong>Generation.</strong> A sparse labeled product table and a mask with a trace of omitted outputs. Preserve an integral encoding independently from the mask. Test by replaying the five-edge example.</li>
+<li><strong>Evolution.</strong> A family of equal-coordinate constraints, per-class integer scales and a step counter. Show the extracted scalar separately from the normalized state. Permit a symbolic character calculation or a certified finite extension for a persistence witness.</li>
+<li><strong>Observation.</strong> Compare two histories through a capped valuation. Distinguish the first differing exact value from the first differing displayed value. For <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>4</mn><mo separator="true">,</mo><mi>m</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">b=4,m=2</annotation></semantics></math></span> the common raw prefix is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo separator="true">,</mo><mn>2</mn><mo separator="true">,</mo><mn>6</mn></mrow><annotation encoding="application/x-tex">0,2,6</annotation></semantics></math></span> and the next readings are 14 and 13. A cap of 13 hides all differences forever. A cap of 14 separates them at depth three.</li>
+<li><strong>Proof boundaries.</strong> Label a checked calculation, a theorem about all inputs, an external premise and an untested conjecture separately. A conditional comparison from the BSD release belongs in a proof map with its assumptions visible.</li>
+</ul>
+<p>The point of this interface is to change one of the three inputs to the research question at a time. A changed observation should not silently change the dynamics. A different starting lattice should not be presented as a new multiplication rule.</p>
+</article></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

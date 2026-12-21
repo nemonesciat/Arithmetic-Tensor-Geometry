@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three binary spins at two · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Three-binary-spins-at-two/">
+<meta name="description" content="Can strictly positive ordered weights on three spins and two children produce a transcendental limit for the dyadic valuation of the total count per leaf? The question remains open."><meta property="og:title" content="Three binary spins at two">
+<meta property="og:description" content="Can strictly positive ordered weights on three spins and two children produce a transcendental limit for the dyadic valuation of the total count per leaf? The question remains open."><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Three-binary-spins-at-two/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "Three binary spins at two", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Three-binary-spins-at-two/", "description": "Can strictly positive ordered weights on three spins and two children produce a transcendental limit for the dyadic valuation of the total count per leaf? The question remains open.", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Wiki   /   Reading copy</div><h1>Three binary spins at two</h1><a class="parent" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Three-binary-spins-at-two">Open current GitHub wiki page ↗</a><article class="wiki"><p><em><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Permissible-observations/">Permissible observations</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-IV-Transcendental-arithmetic-growth-in-integer-spin-systems/">Paper IV Transcendental arithmetic growth in integer spin systems</a> · Sections 11–12</em></p>
+<p>Can strictly positive ordered weights on three spins and two children produce a transcendental limit for the dyadic valuation of the total count per leaf? The question remains open.</p>
+<p>Each output has three diagonal coefficients and three sums of mixed coefficients. Modulo 2 there are <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mn>18</mn></msup></mrow><annotation encoding="application/x-tex">2^{18}</annotation></semantics></math></span> possible quadratic maps. Each can be lifted to strictly positive integer ordered weights. Start at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mn>1</mn><mo separator="true">,</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1,1,1)</annotation></semantics></math></span> and follow the orbit over the eight residue vectors.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>First applicable test</th>
+<th style="text-align:right">Maps</th>
+<th>Consequence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Odd total recurs</td>
+<td style="text-align:right">146,660</td>
+<td>No positive limit</td>
+</tr>
+<tr>
+<td>Three distinct nonzero even residues recur</td>
+<td style="text-align:right">564</td>
+<td>A positive limit must be integral</td>
+</tr>
+<tr>
+<td>Invertible projective return on the remaining even cycles</td>
+<td style="text-align:right">11,118</td>
+<td>No positive limit</td>
+</tr>
+<tr>
+<td>Rank-one return with nonzero trace after the preceding tests</td>
+<td style="text-align:right">11,664</td>
+<td>A positive limit must be rational</td>
+</tr>
+<tr>
+<td>Orbit hits zero</td>
+<td style="text-align:right">83,984</td>
+<td>Requires rescaling</td>
+</tr>
+<tr>
+<td>Nilpotent projective return on the remaining even cycles</td>
+<td style="text-align:right">8,154</td>
+<td>Unresolved</td>
+</tr>
+</tbody>
+</table></div>
+<p>The first four rows exclude 170,006 maps from a positive irrational limit. The other 92,138 are possible residue patterns for further study. There are infinitely many lifts of each pattern.</p>
+<h2 id="why-three-points-matter">Why three points matter</h2>
+<p>Write <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><msub><mi>x</mi><mn>2</mn></msub><mo>+</mo><msub><mi>x</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">b(x)=x_1+x_2+x_3</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi></mrow><annotation encoding="application/x-tex">F</annotation></semantics></math></span> for the quadratic update. A positive normalized limit forces the totals to approach zero in the dyadic metric. In a three-cycle of nonzero even residues, compactness supplies three distinct projective limit points on <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">b=0</annotation></semantics></math></span>. The quadratic <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>∘</mo><mi>F</mi></mrow><annotation encoding="application/x-tex">b\circ F</annotation></semantics></math></span> also vanishes there. Its restriction to the line must vanish identically, giving <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>∘</mo><mi>F</mi><mo>=</mo><mi>b</mi><mi>M</mi></mrow><annotation encoding="application/x-tex">b\circ F=bM</annotation></semantics></math></span> for a linear form <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi></mrow><annotation encoding="application/x-tex">M</annotation></semantics></math></span>.</p>
+<p>The valuation of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi></mrow><annotation encoding="application/x-tex">M</annotation></semantics></math></span> along the orbit is the difference of consecutive total valuations. That difference tends to infinity under the positive-limit assumption. Thus <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi></mrow><annotation encoding="application/x-tex">M</annotation></semantics></math></span> vanishes on the same line, forcing <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>∘</mo><mi>F</mi><mo>=</mo><mi>c</mi><msup><mi>b</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">b\circ F=c b^2</annotation></semantics></math></span>. The scalar valuation recurrence now gives an integer limit.</p>
+<h2 id="why-invertibility-matters">Why invertibility matters</h2>
+<p>At a nonzero residue <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span>, compute the image of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>↦</mo><mi>F</mi><mo stretchy="false">(</mo><mi>y</mi><mo>+</mo><mi>z</mi><mo stretchy="false">)</mo><mo>−</mo><mi>F</mi><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo><mo>−</mo><mi>F</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">z\mapsto F(y+z)-F(y)-F(z)</annotation></semantics></math></span>. If it has four elements and omits <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false">(</mo><mi>y</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">F(y)</annotation></semantics></math></span>, the derivative induces an isomorphism of the two projective tangent spaces. If this holds all around the cycle, the return permutes the residue disk modulo each fixed power of two. Each finite valuation after entry must recur. This rules out a positive limit.</p>
+<h2 id="why-a-nonnilpotent-return-also-obstructs-irrationality">Why a nonnilpotent return also obstructs irrationality</h2>
+<p>Suppose the total valuation <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">s_n</annotation></semantics></math></span> divided by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">2^n</annotation></semantics></math></span> tends to a positive number. On a primitive orbit the projective points approach the line of zero total. Unless the scalar recurrence already settles the problem, intersecting this line with its inverse image, or with the remaining linear factor, forces approach to a cycle of at most two points at distance at most <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mrow><mo>−</mo><mi>η</mi><msup><mn>2</mn><mi>n</mi></msup></mrow></msup></mrow><annotation encoding="application/x-tex">2^{-\eta 2^n}</annotation></semantics></math></span> for some <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\eta&gt;0</annotation></semantics></math></span>.</p>
+<p>An invertible derivative over the dyadic field contradicts this speed. For a rank-one return with nonzero trace choose coordinates diagonalizing its linear part. A fixed high iterate has first component with a nonzero linear term in the first coordinate. Solve that equation to sufficiently high finite order as a polynomial in the second coordinate. Along the orbit the substitution preserves both the current and next return valuations. Their leading orders in that one coordinate force <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>s</mi><mrow><mi>n</mi><mo>+</mo><mi>r</mi></mrow></msub><mo>=</mo><msup><mn>2</mn><mi>r</mi></msup><msub><mi>s</mi><mi>n</mi></msub><mo>+</mo><mi>C</mi></mrow><annotation encoding="application/x-tex">s_{n+r}=2^r s_n+C</annotation></semantics></math></span> eventually on a phase of period <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span>. Section 12 gives the precision argument. This new step is a proposed proof for specialist review.</p>
+<p>On the two-dimensional tangent quotient, nilpotence is tested by applying the return twice and checking whether all results are radial. The <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/arithmetic-renormalization/scenes/return.json">return scene</a> shows why rank alone misses this distinction.</p>
+<p><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/arithmetic-renormalization/observations.py">Enumeration and independent regeneration</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/Observation.lean">Lean scalar recurrence</a></p>
+<p><strong>Next test.</strong> Study the 5,736 fixed-point and 2,418 two-cycle patterns with nilpotent return. Test whether nilpotence lifts to characteristic zero. In the zero row, tracking the primitive orbit after division is essential. No fixed number of observed dyadic digits is assumed to decide a lift.</p>
+<h2 id="section-16-which-second-digits-survive">Section 16. Which second digits survive?</h2>
+<p>Each of the 8,154 primitive nilpotent residue patterns has 262,144 possible second digits across its eighteen quadratic coefficients. Two returns erase the initial second digit of a projective point because its update is affine with square-zero linear part. Evaluate the sums along this unique lifted cycle and the trace and determinant of its projective return. A positive irrational limit requires all these quantities to vanish modulo four by the field argument in Section 12.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Period</th>
+<th style="text-align:right">16,384 passing lifts</th>
+<th style="text-align:right">32,768 passing lifts</th>
+<th style="text-align:right">65,536 passing lifts</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">4,488</td>
+<td style="text-align:right">1,248</td>
+</tr>
+<tr>
+<td>Two</td>
+<td style="text-align:right">552</td>
+<td style="text-align:right">1,818</td>
+<td style="text-align:right">48</td>
+</tr>
+</tbody>
+</table></div>
+<p>Entries count residue maps. <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/arithmetic-renormalization/lifts.py">Exact affine enumeration</a> leaves <strong>300,613,632 of 2,137,522,176</strong> lifts. All 8,154 patterns retain candidates. For 5,040 patterns the equations have full row rank and lift to all precisions over the dyadic integers. This only solves necessary equations. An integer realization with the required orbit speed remains open. The 83,984 patterns hitting zero are outside this test.</p>
+<h2 id="section-18-exact-continuation-of-the-necessary-equations">Section 18. Exact continuation of the necessary equations</h2>
+<p>Which coefficient choices modulo four are reductions of dyadic solutions of the cycle, zero-sum and nilpotence equations? Of the 300,613,632 candidates, <strong>236,544,000</strong> extend through every precision. This removes 64,069,632 candidates while retaining all 8,154 residue maps.</p>
+<p>For a fixed point choose the limiting point as one basis vector. Four independent mixed coefficients determine the tangent matrix up to a unit. Even when its reduction is zero, the matrix divided by two must still be nilpotent. Exactly 32,768 coefficient lifts per fixed pattern pass.</p>
+<p>For a two-cycle choose its two points as the first two basis vectors. The tangent matrices share a mixed coefficient. One matrix must be singular and the product must have trace zero. After extracting a common factor and solving the determinant with a unit pivot, the exceptional trace equation is a two-term dot product. If all four entries are even, it must vanish modulo eight before division by four. This extra test suffices for continuation. Section 18 gives the proof and <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/arithmetic-renormalization/jets.py">jets.py</a> enumerates the possibilities.</p>
+<p><strong>Next obstruction to seek.</strong> Restrict the higher terms of the projective return using the required approach speed of the specified orbit. Exact solvability over the dyadic integers alone does not guarantee positive integer coefficients or irrational growth. The 83,984 zero-hit patterns still require rescaling.</p>
+</article></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

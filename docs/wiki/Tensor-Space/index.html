@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tensor Space · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Tensor-Space/">
+<meta name="description" content="It opens on a browser of 83 guided examples. Each example has a question, a suggestion to try, an Explain button and a link fragment such as #weighted that reopens it."><meta property="og:title" content="Tensor Space">
+<meta property="og:description" content="It opens on a browser of 83 guided examples. Each example has a question, a suggestion to try, an Explain button and a link fragment such as #weighted that reopens it."><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Tensor-Space/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "Tensor Space", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Tensor-Space/", "description": "It opens on a browser of 83 guided examples. Each example has a question, a suggestion to try, an Explain button and a link fragment such as #weighted that reopens it.", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Wiki   /   Reading copy</div><h1>Tensor Space</h1><a class="parent" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Tensor-Space">Open current GitHub wiki page ↗</a><article class="wiki"><p><em>Hub page by Claude. First written for version 0.4 on 19 December 2026 and revised the same night for version 0.20 (commit 905b206). See <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Tensor-Space-as-a-tool-an-assessment/">Tensor Space as a tool an assessment</a> for what was tested in each version.</em></p>
+<p><strong>Workshop request.</strong> <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Tensor-Space-workshop-on-adaptive-observation/">Tensor Space workshop on adaptive observation</a> includes a tested replay fixture and the target grid.</p>
+<p><strong>Tensor Space</strong> is the project's interactive companion: one offline HTML file in which a reader can wire small matrices together, watch one map act on several spaces at once, take a curvature tensor apart, and step through a short proof whose every move the program recomputes. It lives in its own repository, <a href="https://github.com/nemonesciat/Tensor-Space">nemonesciat/Tensor-Space</a>.</p>
+<ul>
+<li><strong>Start here:</strong> <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Tensor-Space-tutorial/">Tensor Space tutorial</a>, twelve short lessons with predictions and answers.</li>
+<li><strong>User guide:</strong> <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Using-Tensor-Space/">Using Tensor Space</a>: which tab answers which question, the Workbench, and which Save button keeps what.</li>
+<li><strong>For developers:</strong> <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Working-with-the-Tensor-Space-repository/">Working with the Tensor Space repository</a>: commands, tests, how to add a feature, how to publish.</li>
+<li><strong>Research scenes:</strong> <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Tensor-Space-observation-experiments/">Tensor Space observation experiments</a>, four saved scenes tied to Paper IV.</li>
+<li><strong>An outside opinion:</strong> <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Tensor-Space-as-a-tool-an-assessment/">Tensor Space as a tool an assessment</a>.</li>
+</ul>
+<blockquote>
+<p><strong>Version note.</strong> The tables on this page describe version 0.20. The tool reached 0.31 the same night, adding labs for quantum mechanics and spacetime, a timeline, floating toolboxes and an adaptive-observation replay. <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Using-Tensor-Space/">Using Tensor Space</a> lists those and says which parts have been tested.</p>
+</blockquote>
+<h2 id="getting-it">Getting it</h2>
+<ol>
+<li>Open the <a href="https://github.com/nemonesciat/Tensor-Space">repository</a> and download <strong>Tensor Space.html</strong> (about 1.6 MB). The <a href="https://github.com/nemonesciat/Tensor-Space/raw/main/Tensor%20Space.html">direct link</a> works with "Save link as".</li>
+<li>Open the saved file in a current desktop browser. Nothing is installed and nothing is sent anywhere.</li>
+<li>The 3D editor and the Network tab need WebGL 2. The other tabs do not.</li>
+</ol>
+<p>It opens on a browser of 83 guided examples. Each example has a question, a suggestion to try, an <strong>Explain</strong> button and a link fragment such as <code>#weighted</code> that reopens it.</p>
+<p>There is still no hosted copy. The repository can build a static site (<code>npm run site</code>) but does not deploy one.</p>
+<h2 id="the-tabs-in-version-020">The tabs in version 0.20</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Tab</th>
+<th>What you do there</th>
+<th>Arithmetic used</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Examples</strong></td>
+<td>Search and open the guided experiments</td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Workbench</strong></td>
+<td>Write a small program of maps and vectors (<code>compose</code>, <code>shear</code>, <code>rotate</code>, <code>apply</code>, <code>det</code>, <code>iterate</code>), see it as a wired diagram and in 3D; edit tensors as sheets; open the <strong>Workshops</strong> (lemmas, arithmetic, fields, Lean export, figures, notation)</td>
+<td>Floating point, except the Lemmas and Arithmetic workshops, which are exact</td>
+</tr>
+<tr>
+<td><strong>Network</strong></td>
+<td>Wire vectors, maps, covectors and scalars in dimension three; Real, Complex or Modular</td>
+<td>Exact for integer entries (rank by Smith factors); floating point otherwise</td>
+</tr>
+<tr>
+<td><strong>Spaces</strong></td>
+<td>Apply one chain of maps to up to twelve views at once. The inspector now shows Smith factors and their orders at a prime</td>
+<td>Exact for lattices and finite fields</td>
+</tr>
+<tr>
+<td><strong>Model</strong></td>
+<td>Plot a field or surface from equations or a CSV file; walk inside it</td>
+<td>Floating point</td>
+</tr>
+<tr>
+<td><strong>Three legs</strong></td>
+<td>An integer tensor of shape 2 × 2 × 2: set two inputs, read the output; flatten along each leg; see Smith factors, orders at a prime, and which outputs are reachable modulo 2 to 16</td>
+<td>Exact integers throughout</td>
+</tr>
+<tr>
+<td><strong>Curvature</strong></td>
+<td>Split a Riemann tensor; geodesic deviation; two worked differential-form proofs</td>
+<td>Floating point</td>
+</tr>
+<tr>
+<td><strong>Proofs</strong></td>
+<td><strong>Bilinear forms</strong> (the replayable proof desk), <strong>Arithmetic memory</strong> (squared forms, lost cells, word memory, nine probes), <strong>Lean reader</strong></td>
+<td>Exact</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="conventions-worth-knowing-before-you-start">Conventions worth knowing before you start</h2>
+<ul>
+<li>Every wire has dimension three. A map has one input and one output, so a network is a chain or a closed loop. There is no vertex with three legs yet.</li>
+<li>A network reads left to right; its formula reads right to left. <code>B · A</code> means A first.</li>
+<li><strong>Network</strong> includes the vector and covector at the ends of a chain. <strong>Spaces</strong> leaves them out and shows only the composed map. The two tabs can therefore answer different questions about the same scene.</li>
+<li>Modular mode reduces the stored integer real parts. Returning to Real shows the original integers again.</li>
+<li>In Curvature the six rows and columns are the coordinate planes 12, 13, 14, 23, 24, 34. The Ricci convention is Ric(j,l) = Σ<sub>i</sub> ε<sub>i</sub> R(i,j,i,l). Index 4 is the timelike one in Lorentzian mode.</li>
+<li><strong>Save</strong> stores the network, the Spaces layout and the curvature tensor as one JSON scene. Proof records are separate: use <strong>Export proof</strong> on the proof desk.</li>
+</ul>
+<h2 id="files-the-tool-reads-and-writes">Files the tool reads and writes</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Made by</th>
+<th>Contents</th>
+<th>Limits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scene (<code>.json</code>)</td>
+<td>Save</td>
+<td>Up to 26 objects with entries, positions and wiring; field and prime; Spaces views, basis, metric; curvature tensor, signature, selection</td>
+<td>Each real or imaginary part at most one million in size</td>
+</tr>
+<tr>
+<td>Proof record, format <code>atg.diagonal/1</code></td>
+<td>Proofs → Export proof</td>
+<td>Two matrices as decimal strings, the modulus (0 means integers), the question (<code>diagonal</code> or <code>ordered</code>) and the list of checked groups</td>
+<td>32 KiB; entries up to 60 digits</td>
+</tr>
+<tr>
+<td>Lean statement, format <code>lean.statement/1</code></td>
+<td>The exporter <code>Export.lean</code>, run inside a Lean project</td>
+<td>One elaborated theorem statement: parameters, conclusion as a tree, reported axioms, up to 32 referenced theorems</td>
+<td>512 KiB</td>
+</tr>
+<tr>
+<td>Lean source (<code>.lean</code>)</td>
+<td>You</td>
+<td>Read as text only. The reader lists theorems and lemmas and tags common tactic lines. Nothing is executed or checked.</td>
+<td>512 KiB</td>
+</tr>
+</tbody>
+</table></div>
+<p>A proof record carries inputs and moves, never a verdict. Whoever opens it recomputes the outcome.</p>
+<h2 id="what-counts-as-evidence">What counts as evidence</h2>
+<p>The tool's own roadmap separates five kinds of output, and the distinction is worth keeping on this wiki:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Kind</th>
+<th>Example in the tool</th>
+<th>What it establishes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Illustration</td>
+<td>The deformed sphere in Spaces</td>
+<td>Nothing by itself; it shows where to look</td>
+</tr>
+<tr>
+<td>Numerical result</td>
+<td>Weyl part of a curvature tensor</td>
+<td>True up to rounding</td>
+</tr>
+<tr>
+<td>Exact replay</td>
+<td>A completed bilinear-forms proof</td>
+<td>The stated claim for those two matrices</td>
+</tr>
+<tr>
+<td>Counterexample</td>
+<td>"Take x = (1,0,0), y = (0,1,0)"</td>
+<td>The claim is false, by one evaluation</td>
+</tr>
+<tr>
+<td>Formal theorem</td>
+<td>A Lean declaration checked by Lean</td>
+<td>The statement, at that revision. The reader in the tool displays such a theorem; it does not check it</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="resources">Resources</h2>
+<p><strong>In the Tensor Space repository</strong></p>
+<ul>
+<li><a href="https://github.com/nemonesciat/Tensor-Space/blob/main/README.md">README</a>: release notes for 0.1 to 0.4, newest first, with the conventions and limits of each tab.</li>
+<li><a href="https://github.com/nemonesciat/Tensor-Space/blob/main/ROADMAP.md">ROADMAP</a>: the eight planned stages, the proof-record contract, and the rule for how the two repositories share work.</li>
+<li>Source modules: <code>math.ts</code> (contraction, rank, determinant), <code>spaces.ts</code> (finite fields, lattices, metrics), <code>curvature.ts</code> and <code>deviation.ts</code> (curvature algebra and geodesic deviation), <code>diagonal.ts</code> (proof replay), <code>lean-reader.ts</code> (Lean outline and statement checks).</li>
+</ul>
+<p><strong>In the book repository</strong></p>
+<ul>
+<li><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/tree/main/companions/visual-proofs">Visual proofs companion</a>: the written argument behind the bilinear-forms desk, a sample proof record, an independent checker <code>check.mjs</code>, and the Lean exporter.</li>
+<li><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/tree/main/notes/arithmetic-renormalization/scenes">Observation scenes</a>: four scenes (<code>equal</code>, <code>ordered</code>, <code>stopping</code>, <code>return</code>) and <code>verify.mjs</code>, which runs the tool's own code on them without opening a browser.</li>
+</ul>
+<p><strong>On this wiki</strong></p>
+<ul>
+<li><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Tensor-Space-tutorial/">Tensor Space tutorial</a> and <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Tensor-Space-observation-experiments/">Tensor Space observation experiments</a>.</li>
+<li>Background for the arithmetic views: <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/What-a-prime-remembers-about-a-matrix/">What a prime remembers about a matrix</a>, <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Capacity-as-geometry/">Capacity as geometry</a>, <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Cost-at-a-single-prime/">Cost at a single prime</a>.</li>
+<li>Background for the proof desk and the scenes: <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Which-questions-detect-input-order/">Which questions detect input order</a>, <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Permissible-observations/">Permissible observations</a>, <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/A-language-for-observations/">A language for observations</a>.</li>
+</ul>
+<h2 id="status-and-planned-lessons">Status and planned lessons</h2>
+<p><em>Revised for version 0.20.</em></p>
+<ul>
+<li><a href="https://github.com/nemonesciat/Tensor-Space/issues/1">Issue 1</a> on the tool's repository: the modular rank defect is <strong>fixed</strong>. The missing licence and the lack of a hosted copy are still open.</li>
+<li>The repository now has its own guides: <code>WORKBENCH.md</code>, <code>MODELING.md</code>, <code>CATALOG.md</code>, <code>PUBLICATION.md</code>, <code>NOTATION.md</code>, <code>SCALING.md</code>, <code>ARCHITECTURE.md</code>, and <code>REVIEW.md</code>, a brief written for an outside reviewer.</li>
+</ul>
+<p>Of the seven lessons that wiki pages had proposed, two now exist in the tool:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Proposed lesson</th>
+<th>Source page</th>
+<th>State in 0.20</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A three-legged vertex with exact entries</td>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Tensor-Space-as-a-tool-an-assessment/">Tensor Space as a tool an assessment</a></td>
+<td><strong>Built</strong> as the Three legs tab</td>
+</tr>
+<tr>
+<td>A valuation display</td>
+<td>the same</td>
+<td><strong>Built</strong>: Smith factors and orders at a prime, in Three legs and in the Spaces inspector</td>
+</tr>
+<tr>
+<td>Squared forms, lost cells, word memory, nine probes</td>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Visual-proofs-of-arithmetic-memory/">Visual proofs of arithmetic memory</a></td>
+<td><strong>Built</strong> as Proofs → Arithmetic memory</td>
+</tr>
+<tr>
+<td>Corners of the price envelope</td>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Reading-transcendence-from-price-geometry/">Reading transcendence from price geometry</a></td>
+<td>Design note only</td>
+</tr>
+<tr>
+<td>The evolving lattice at a fixed price</td>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/How-a-lattice-evolves-with-price/">How a lattice evolves with price</a></td>
+<td>Not built</td>
+</tr>
+<tr>
+<td>Three matrices with the same rate and different long-run behaviour</td>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-state-needed-for-repeated-contraction/">The state needed for repeated contraction</a></td>
+<td>Not built. The new <code>iterate</code> node computes powers, in floating point, without a valuation readout</td>
+</tr>
+<tr>
+<td>Sum is minimum, product is sum, on exponent triples</td>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Addition-in-the-cyclic-family-is-a-minimum/">Addition in the cyclic family is a minimum</a></td>
+<td>Not built</td>
+</tr>
+<tr>
+<td>Seventeen adaptive questions</td>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Tensor-Space-workshop-on-adaptive-observation/">Tensor Space workshop on adaptive observation</a></td>
+<td>Proposed</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="versions">Versions</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Added</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.1</td>
+<td>Network editor: chains and traces in dimension three; Real, Complex, Modular</td>
+</tr>
+<tr>
+<td>0.2</td>
+<td>Spaces: synchronized views, probes, basis and metric controls</td>
+</tr>
+<tr>
+<td>0.3</td>
+<td>Curvature: decomposition, contraction tracing, rotating plane</td>
+</tr>
+<tr>
+<td>0.4</td>
+<td>Lorentzian signature and geodesic deviation; two differential-form proofs; the proof desk with export and replay; the Lean reader</td>
+</tr>
+<tr>
+<td>0.5 to 0.6</td>
+<td>The guided library; the Three legs tab with exact Smith data; the Model tab; geodesic walks</td>
+</tr>
+<tr>
+<td>0.7 to 0.10</td>
+<td>The Workbench: a schematic language, typed compound nodes, index notation, proof timelines, a Windows wrapper and a command-line runner</td>
+</tr>
+<tr>
+<td>0.11 to 0.14</td>
+<td>Tensor atlas and symmetry projections; the lemma checker; a debugger; the finite arithmetic lab</td>
+</tr>
+<tr>
+<td>0.15 to 0.17</td>
+<td>Parametric surfaces and Cartan's formula; a portable catalog; export of lemma notebooks to Lean with eight checked declarations</td>
+</tr>
+<tr>
+<td>0.18 to 0.20</td>
+<td>Publication Studio (SVG, PDF, TikZ); transcription of indexed equations; repeated scaling</td>
+</tr>
+</tbody>
+</table></div>
+<p>Tags <code>v0.1.0</code>, <code>v0.2.0</code> and <code>v0.3.0</code> exist; later versions are untagged commits. Versions 0.5 to 0.20 were all committed within about three and a half hours on 19 December.</p>
+<h2 id="for-contributors">For contributors</h2>
+<p>The division of labour, from the roadmap: the book repository owns questions, written arguments, counterexamples and fixture files; Tensor Space owns the editor, the drawing and the import checks. Neither needs the other to build. With Node 24, <code>npm ci</code> then <code>npm run verify</code> type-checks, rebuilds the single HTML file and runs the tests. A change to a file format needs a sample of the old format and a test that a bad file is refused, in both repositories.</p>
+</article></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

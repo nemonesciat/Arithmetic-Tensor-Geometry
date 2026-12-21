@@ -1,0 +1,27 @@
+{
+  "id": "xx-theorem-4",
+  "paper": "XX",
+  "label": "Theorem 4",
+  "kind": "Theorem",
+  "topic": "Prices and resources",
+  "summary": "Real and rational isotropic schedules",
+  "excerpt_tex": "\\begin{theorem}\nAn isotropic schedule exists over the reals exactly for $N\\ge9$. If both rotation matrices have rational entries it exists exactly for $12\\mid N$, $N>0$. At length nine, for any subfield $K\\subset\\R$, rotations over $K$ work exactly when\n\\[\n 2\\cos(2\\pi/9)\\in K .\n\\]\nThe necessity statements allow real seeds. The constructions use rational seed directions.\n\\end{theorem}",
+  "excerpt_type": "statement environment",
+  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/notes/visibility/paper-xx-observation.tex#L105-L112",
+  "catalogue_source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xx-observation.tex#L106-L112",
+  "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xx-theorem-4/",
+  "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xx/",
+  "lean": [
+    {
+      "id": "RotationViews:periods",
+      "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/RotationViews.lean#L14"
+    }
+  ],
+  "evidence_note": "periods",
+  "status": "Manuscript statement",
+  "keywords": [
+    "Projection geometry",
+    "tensor recovery",
+    "rotations"
+  ]
+}

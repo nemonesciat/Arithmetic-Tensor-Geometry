@@ -1,0 +1,27 @@
+{
+  "id": "vii-theorem-1",
+  "paper": "VII",
+  "label": "Theorem 1",
+  "kind": "Theorem",
+  "topic": "Observation and learning",
+  "summary": "Optimal branching costs on a profile tree",
+  "excerpt_tex": "\\begin{theorem}\\label{tree}\nThere are $N$ profiles. The adaptive depth $D$ and minimum fixed\nlist size $F$ are\n\\[\n D=\\sum_{i=1}^t(b_i-1),\\qquad F=N-N/b_t\\quad(t>0).\n\\]\nFor $t=0$ both costs vanish.\n\\end{theorem}",
+  "excerpt_type": "statement environment",
+  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/notes/ternary-growth/paper-vii-singular.tex#L70-L78",
+  "catalogue_source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-vii-singular.tex#L71-L78",
+  "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/vii-theorem-1/",
+  "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/vii/",
+  "lean": [
+    {
+      "id": "Singular:branch",
+      "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/Singular.lean#L141"
+    }
+  ],
+  "evidence_note": "branch",
+  "status": "Manuscript statement",
+  "keywords": [
+    "Quartic singularities",
+    "decision trees",
+    "query complexity"
+  ]
+}

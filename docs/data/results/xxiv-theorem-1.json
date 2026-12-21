@@ -1,0 +1,27 @@
+{
+  "id": "xxiv-theorem-1",
+  "paper": "XXIV",
+  "label": "Theorem 1",
+  "kind": "Theorem",
+  "topic": "Computation and internal observers",
+  "summary": "Stable common records and predictive colouring",
+  "excerpt_tex": "\\begin{theorem}\nThe common update cost $D$ is the least number of cells of a partition $\\pi$ of $X$ such that for each $i$ the relation\n\\[\n                 \\ker h_i\\ \\cap\\ \\pi\n\\]\nis preserved by every generator. Here a partition also denotes its equivalence relation. In particular $D\\ge\\chi(G_{\\rm pred})$. For one reader equality always holds.\n\\end{theorem}",
+  "excerpt_type": "statement environment",
+  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/notes/visibility/paper-xxiv-commuting.tex#L50-L57",
+  "catalogue_source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxiv-commuting.tex#L51-L57",
+  "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiv-theorem-1/",
+  "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxiv/",
+  "lean": [
+    {
+      "id": "DiagramCost:iterate",
+      "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/DiagramCost.lean#L51"
+    }
+  ],
+  "evidence_note": "iterate",
+  "status": "Manuscript statement",
+  "keywords": [
+    "Commuting diagrams",
+    "distributed memory",
+    "graph colouring"
+  ]
+}

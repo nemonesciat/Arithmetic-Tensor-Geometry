@@ -1,0 +1,35 @@
+{
+  "id": "xxx-theorem-2",
+  "paper": "XXX",
+  "label": "Theorem 2",
+  "kind": "Theorem",
+  "topic": "Computation and internal observers",
+  "summary": "Exact realization requires and suffices that the period power of the growth rate be an integer dividing the period input budget.",
+  "excerpt_tex": "\\begin{theorem}[Exact exchange criterion]\nA stationary finite instrument with $B$ uniform inputs per tick saturates the given graph if and only if\n\\[\n                    L=\\lambda^g\\in\\mathbb N,\\qquad L\\mid B^g .\n\\]\n\\end{theorem}",
+  "excerpt_type": "statement environment",
+  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/notes/visibility/paper-xxx-exchange.tex#L88-L94",
+  "catalogue_source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/e52a255c88d94c7a172b6bf4cddf8415d0b6f439/notes/visibility/paper-xxx-exchange.tex#L89",
+  "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxx-theorem-2/",
+  "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxx/",
+  "lean": [
+    {
+      "id": "DimensionExchange:clear_common",
+      "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/e52a255c88d94c7a172b6bf4cddf8415d0b6f439/lean/ATG/DimensionExchange.lean#L9"
+    },
+    {
+      "id": "DimensionExchange:period_divides",
+      "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/e52a255c88d94c7a172b6bf4cddf8415d0b6f439/lean/ATG/DimensionExchange.lean#L36"
+    },
+    {
+      "id": "DimensionExchange:phase_budget",
+      "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/e52a255c88d94c7a172b6bf4cddf8415d0b6f439/lean/ATG/DimensionExchange.lean#L50"
+    }
+  ],
+  "evidence_note": "Integer clearing, period reduction and phase identities",
+  "status": "Manuscript statement",
+  "keywords": [
+    "Dimension",
+    "information exchange",
+    "entropy"
+  ]
+}

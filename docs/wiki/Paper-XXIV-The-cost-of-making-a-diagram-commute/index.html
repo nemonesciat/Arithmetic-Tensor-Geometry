@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paper XXIV The cost of making a diagram commute · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-XXIV-The-cost-of-making-a-diagram-commute/">
+<meta name="description" content="A description can predict everything its reader will see and still fail to update itself. How much extra information makes the diagram commute at every step?"><meta property="og:title" content="Paper XXIV The cost of making a diagram commute">
+<meta property="og:description" content="A description can predict everything its reader will see and still fail to update itself. How much extra information makes the diagram commute at every step?"><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-XXIV-The-cost-of-making-a-diagram-commute/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "Paper XXIV The cost of making a diagram commute", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-XXIV-The-cost-of-making-a-diagram-commute/", "description": "A description can predict everything its reader will see and still fail to update itself. How much extra information makes the diagram commute at every step?", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Wiki   /   Reading copy</div><h1>Paper XXIV The cost of making a diagram commute</h1><a class="parent" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Paper-XXIV-The-cost-of-making-a-diagram-commute">Open current GitHub wiki page ↗</a><article class="wiki"><p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-library/">Paper library</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Results-in-computation-and-internal-observers/#paper-xxiv">Statement index for XXIV</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-proof-index/">Lean proof index</a></p>
+<p><strong>Review draft 2</strong> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxiv-commuting.pdf">PDF</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxiv-commuting.tex">Source</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/DiagramCost.lean">Selected Lean proofs</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/diagram_cost.py">Checks</a></p>
+<p><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/Consistency.lean">Draft 2 Lean</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/consistency.py">Draft 2 checks</a></p>
+<p>A description can predict everything its reader will see and still fail to update itself. How much extra information makes the diagram commute at every step?</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/When-does-a-transformation-survive-translation/">When does a transformation survive translation</a></td>
+<td>Equal descriptions must have equal successors.</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Predicting-and-maintaining-a-record/">Predicting and maintaining a record</a></td>
+<td>One bit for every prediction can coexist with an arbitrarily large shared register.</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/When-clocks-share-a-register/">When clocks share a register</a></td>
+<td>Independent ticks force an additive code. The rate is determined by linear Shannon capacity.</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Calibration-and-the-pentagon/">Calibration and the pentagon</a></td>
+<td>Two clocks need 20 labels jointly. Unknown independent scales raise the price to 100.</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/When-composition-changes-the-price/">When composition changes the price</a></td>
+<td>Two reflections can generate arbitrarily high cost.</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-intrinsic-cost-of-consistency/">The intrinsic cost of consistency</a></td>
+<td>The exact linear price is a codimension.</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/What-multiplication-costs-a-reader/">What multiplication costs a reader</a></td>
+<td>Two algebras of dimension <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span> cost one and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span> symbols.</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Small-errors-and-shared-memory/">Small errors and shared memory</a></td>
+<td>A matching gives a robust lower bound.</td>
+</tr>
+<tr>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/How-few-readers-certify-the-price/">How few readers certify the price</a></td>
+<td>Strong blocking sets certify the price.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The clocks arise on coordinate states of regular symmetric integral quadratic maps. The theorems concern those states and the specified readers. They do not establish a universal physical law.</p>
+<p><strong>For review.</strong> Check the nonlinear cell bound, error sampling and necessity for one-step certification on pp. 9–13. Check the subgroup argument and the quantifier order in Theorems 4–6. <a href="https://doi.org/10.1016/S0019-9958(62">Hartmanis</a>90193-6) studied stable partitions. <a href="https://doi.org/10.1109/TIT.1976.1055607">Witsenhausen</a> and <a href="https://arxiv.org/abs/1610.00867">Ravi and Dey</a> give coding precedents. The proposed contribution is the simultaneous update separation and its reduction to an existing capacity. Priority is open.</p>
+<p>Next · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-XXV-Can-consistency-costs-recover-multiplication/">Paper XXV Can consistency costs recover multiplication</a></p>
+<p>Previous · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-XXIII-Can-internal-observers-tell-two-worlds-apart/">Paper XXIII Can internal observers tell two worlds apart</a></p>
+</article></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

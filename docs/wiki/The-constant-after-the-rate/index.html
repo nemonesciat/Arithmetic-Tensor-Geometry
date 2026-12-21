@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The constant after the rate · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-constant-after-the-rate/">
+<meta name="description" content="The proof has four parts: an exact identity, a local limit theorem that is uniform in a parameter, a lemma that locates the hardest threshold, and two matching bounds. Only the local limit theorem is classical. Its proof is included so the page depends on nothing unstated."><meta property="og:title" content="The constant after the rate">
+<meta property="og:description" content="The proof has four parts: an exact identity, a local limit theorem that is uniform in a parameter, a lemma that locates the hardest threshold, and two matching bounds. Only the local limit theorem is classical. Its proof is included so the page depends on nothing unstated."><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-constant-after-the-rate/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "The constant after the rate", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-constant-after-the-rate/", "description": "The proof has four parts: an exact identity, a local limit theorem that is uniform in a parameter, a lemma that locates the hardest threshold, and two matching bounds. Only the local limit theorem is classical. Its proof is included so the page depends on nothing unstated.", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Wiki   /   Reading copy</div><h1>The constant after the rate</h1><a class="parent" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/The-constant-after-the-rate">Open current GitHub wiki page ↗</a><article class="wiki">
+<p><em>18 December 2026 · Proof written out by Claude · unrefereed · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Volume-III-research/">Volume III research</a></em></p>
+<p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/What-the-rate-forgets/">What the rate forgets</a> finds the constant that remains when the exponential rate is divided out, for two pairs of diagonal matrices. This page states the result for any pair of exponent lists and proves it in full. Astra wrote an independent proof at the same time, <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-constant-beyond-the-rate/">The constant beyond the rate</a>, which also treats several maximizers and the rounding to whole blocks. The two were written separately and are compared at the foot of this page.</p>
+<p>The proof has four parts: an exact identity, a local limit theorem that is uniform in a parameter, a lemma that locates the hardest threshold, and two matching bounds. Only the local limit theorem is classical. Its proof is included so the page depends on nothing unstated.</p>
+<h2 id="setting">Setting</h2>
+<p>Fix a prime p and work over the rationals whose denominators are prime to p. A diagonal matrix whose entries are powers of p is recorded by its <strong>exponent polynomial</strong>: the coefficient of zʲ is the number of entries equal to pʲ. Tensor products multiply exponent polynomials, and direct sums add them.</p>
+<p>Let A and B be polynomials with nonnegative integer coefficients, with A(0) &gt; 0 and B(0) &gt; 0. Let the target have exponent polynomial A and the source B. Write S(P, k) for the sum of the coefficients of P in degrees 0 through k, and for n ≥ 1 and integers k ≥ 0 put</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>U</mi><mi>n</mi></msub><mo stretchy="false">(</mo><mi>k</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>S</mi><mo stretchy="false">(</mo><msup><mi>A</mi><mi>n</mi></msup><mo separator="true">,</mo><mi>k</mi><mo stretchy="false">)</mo></mrow><mrow><mi>S</mi><mo stretchy="false">(</mo><msup><mi>B</mi><mi>n</mi></msup><mo separator="true">,</mo><mi>k</mi><mo stretchy="false">)</mo></mrow></mfrac><mo separator="true">,</mo><mspace width="2em"/><msub><mi>M</mi><mi>n</mi></msub><mo>=</mo><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><mi>k</mi><mo>≥</mo><mn>0</mn></mrow></munder><msub><mi>U</mi><mi>n</mi></msub><mo stretchy="false">(</mo><mi>k</mi><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">U_n(k)=\frac{S(A^n,k)}{S(B^n,k)},\qquad M_n=\max_{k\ge0}U_n(k).</annotation></semantics></math></span></p>
+<p>The denominator is at least B(0)ⁿ, and U<sub>n</sub>(k) is constant once k passes the degree of Aⁿ and of Bⁿ, so the maximum exists.</p>
+<p><strong>Criterion</strong> (<a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Between-two-fields/">Between two fields</a>). The least number c<sub>n</sub> ≥ 1 of direct-sum copies of the nth tensor power of the source from which the nth tensor power of the target can be obtained, by multiplying on the left and right by matrices over the ring, is the least integer at least M<sub>n</sub>.</p>
+<p>Everything below is about M<sub>n</sub>. The matrices do not appear again.</p>
+<p><strong>Notation.</strong> Write D for z·d/dz. For a polynomial P with nonnegative coefficients, P(0) &gt; 0 and at least one other nonzero coefficient, and for z &gt; 0, put</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>μ</mi><mi>P</mi></msub><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mi>D</mi><mi>log</mi><mo>⁡</mo><mi>P</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="2em"/><msub><mi>v</mi><mi>P</mi></msub><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mi>D</mi><mn>2</mn></msup><mi>log</mi><mo>⁡</mo><mi>P</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\mu_P(z)=D\log P(z),\qquad v_P(z)=D^2\log P(z).</annotation></semantics></math></span></p>
+<p>Give exponent j the probability p<sub>j</sub> zʲ/P(z), where p<sub>j</sub> is its coefficient. This is the <strong>tilted law</strong> at z. Its mean is μ<sub>P</sub>(z) and its variance is v<sub>P</sub>(z); both identities follow by differentiating the finite sum. The variance is positive because the law charges at least two points. Since Dμ_P = v<sub>P</sub>, the mean is strictly increasing in z, from 0 at z = 0.</p>
+<p>The <strong>span</strong> g<sub>P</sub> is the greatest common divisor of the exponents that occur in P. Since 0 occurs, every exponent of Pⁿ is a multiple of g<sub>P</sub>.</p>
+<h2 id="the-theorem">The theorem</h2>
+<p>Write ρ(z) = A(z)/B(z) on [0, 1].</p>
+<p><strong>Hypothesis.</strong> There is a point r with 0 &lt; r &lt; 1 such that ρ(z) &lt; ρ(r) for every other z in [0, 1].</p>
+<p>Write R = ρ(r), g<sub>A</sub> and g<sub>B</sub> for the two spans, d for the greatest common divisor of g<sub>A</sub> and g<sub>B</sub>, and v<sub>A</sub>, v<sub>B</sub> for the variances at z = r.</p>
+<p>The hypothesis forces both polynomials to be nonconstant: if A were constant, ρ would be largest at 0, and if B were constant, at 1. So the spans and variances are defined.</p>
+<p><strong>Theorem.</strong> Under the hypothesis,</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>n</mi><mo>→</mo><mi mathvariant="normal">∞</mi></mrow></munder><mfrac><msub><mi>M</mi><mi>n</mi></msub><msup><mi>R</mi><mi>n</mi></msup></mfrac><mo>=</mo><msup><mi>r</mi><mrow><mo>−</mo><mo stretchy="false">(</mo><msub><mi>g</mi><mi>B</mi></msub><mo>−</mo><mi>d</mi><mo stretchy="false">)</mo></mrow></msup><mspace width="1em"/><mfrac><mrow><msub><mi>g</mi><mi>A</mi></msub><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msup><mi>r</mi><msub><mi>g</mi><mi>B</mi></msub></msup><mo stretchy="false">)</mo></mrow><mrow><msub><mi>g</mi><mi>B</mi></msub><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msup><mi>r</mi><msub><mi>g</mi><mi>A</mi></msub></msup><mo stretchy="false">)</mo></mrow></mfrac><mspace width="1em"/><msqrt><mfrac><msub><mi>v</mi><mi>B</mi></msub><msub><mi>v</mi><mi>A</mi></msub></mfrac></msqrt><mspace width="1em"/><mo>=</mo><mo>:</mo><mi>C</mi><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\lim_{n\to\infty}\frac{M_n}{R^n}
+= r^{-(g_B-d)} \quad \frac{g_A (1-r^{g_B})}{g_B (1-r^{g_A})} \quad \sqrt{\frac{v_B}{v_A}} \quad =:C .</annotation></semantics></math></span></p>
+<p><strong>Corollary.</strong> If also R &gt; 1, then c<sub>n</sub>/Rⁿ tends to C.</p>
+<p><em>Proof of the corollary.</em> M<sub>n</sub> ≤ c<sub>n</sub> &lt; M<sub>n</sub> + 1, and 1/Rⁿ tends to zero. ∎</p>
+<p>If R ≤ 1 the theorem still holds, but M<sub>n</sub> does not grow and c<sub>n</sub> is eventually 1, so the rounding hides the constant.</p>
+<h2 id="step-1-an-exact-identity">Step 1. An exact identity</h2>
+<p>Let P be as in the notation, with span g, and fix z &gt; 0. Let X be the sum of n independent exponents drawn from the tilted law at z. The coefficient of zᵉ in Pⁿ is the number of ways to reach total e, so</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>Pr</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>X</mi><mo>=</mo><mi>e</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mo stretchy="false">[</mo><msup><mi>z</mi><mi>e</mi></msup><mo stretchy="false">]</mo><msup><mi>P</mi><mi>n</mi></msup><mo>⋅</mo><msup><mi>z</mi><mi>e</mi></msup></mrow><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>z</mi><msup><mo stretchy="false">)</mo><mi>n</mi></msup></mrow></mfrac><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\Pr(X=e)=\frac{[z^e]P^n\cdot z^e}{P(z)^n}.</annotation></semantics></math></span></p>
+<p>Solve for the coefficient and add over e ≤ l, where l is a multiple of g. The exponents that occur are l − gj with j ≥ 0. Hence</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>S</mi><mo stretchy="false">(</mo><msup><mi>P</mi><mi>n</mi></msup><mo separator="true">,</mo><mi>l</mi><mo stretchy="false">)</mo><mo>=</mo><mi>P</mi><mo stretchy="false">(</mo><mi>z</mi><msup><mo stretchy="false">)</mo><mi>n</mi></msup><msup><mi>z</mi><mrow><mo>−</mo><mi>l</mi></mrow></msup><msub><mi>W</mi><mi>P</mi></msub><mo stretchy="false">(</mo><mi>n</mi><mo separator="true">,</mo><mi>z</mi><mo separator="true">,</mo><mi>l</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="2em"/><msub><mi>W</mi><mi>P</mi></msub><mo stretchy="false">(</mo><mi>n</mi><mo separator="true">,</mo><mi>z</mi><mo separator="true">,</mo><mi>l</mi><mo stretchy="false">)</mo><mo>=</mo><munder><mo>∑</mo><mrow><mi>j</mi><mo>≥</mo><mn>0</mn></mrow></munder><msup><mi>z</mi><mrow><mi>g</mi><mi>j</mi></mrow></msup><mi>Pr</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>X</mi><mo>=</mo><mi>l</mi><mo>−</mo><mi>g</mi><mi>j</mi><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi><mspace width="2em"/><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">S(P^n,l)=P(z)^n z^{-l} W_P(n,z,l),\qquad
+W_P(n,z,l)=\sum_{j\ge0}z^{gj}\Pr(X=l-gj). \qquad(1)</annotation></semantics></math></span></p>
+<p>This is exact for every z &gt; 0 and every multiple l of g. Two cruder consequences, for 0 &lt; z ≤ 1 and any integer k ≥ 0:</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>S</mi><mo stretchy="false">(</mo><msup><mi>P</mi><mi>n</mi></msup><mo separator="true">,</mo><mi>k</mi><mo stretchy="false">)</mo><mo>≤</mo><mi>P</mi><mo stretchy="false">(</mo><mi>z</mi><msup><mo stretchy="false">)</mo><mi>n</mi></msup><msup><mi>z</mi><mrow><mo>−</mo><mi>k</mi></mrow></msup><mo separator="true">,</mo><mspace width="2em"/><mo stretchy="false">(</mo><mn>2</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">S(P^n,k)\le P(z)^n z^{-k}, \qquad(2)</annotation></semantics></math></span></p>
+<p>because every term has z⁻ᵉ ≤ z⁻ᵏ and the probabilities add to at most one; and for any integers 0 ≤ a ≤ b ≤ k,</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>S</mi><mo stretchy="false">(</mo><msup><mi>P</mi><mi>n</mi></msup><mo separator="true">,</mo><mi>k</mi><mo stretchy="false">)</mo><mo>≥</mo><mi>P</mi><mo stretchy="false">(</mo><mi>z</mi><msup><mo stretchy="false">)</mo><mi>n</mi></msup><msup><mi>z</mi><mrow><mo>−</mo><mi>a</mi></mrow></msup><mi>Pr</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>a</mi><mo>≤</mo><mi>X</mi><mo>≤</mo><mi>b</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="2em"/><mo stretchy="false">(</mo><mn>3</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">S(P^n,k)\ge P(z)^n z^{-a}\Pr(a\le X\le b), \qquad(3)</annotation></semantics></math></span></p>
+<p>because z⁻ᵉ ≥ z⁻ᵃ on that range.</p>
+<h2 id="step-2-the-arithmetic-of-two-spacings">Step 2. The arithmetic of two spacings</h2>
+<p>For an integer k ≥ 0 write k<sub>A</sub> for the largest multiple of g<sub>A</sub> not exceeding k, and k<sub>B</sub> likewise. Since all exponents of Aⁿ are multiples of g<sub>A</sub>,</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>S</mi><mo stretchy="false">(</mo><msup><mi>A</mi><mi>n</mi></msup><mo separator="true">,</mo><mi>k</mi><mo stretchy="false">)</mo><mo>=</mo><mi>S</mi><mo stretchy="false">(</mo><msup><mi>A</mi><mi>n</mi></msup><mo separator="true">,</mo><msub><mi>k</mi><mi>A</mi></msub><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="2em"/><mi>S</mi><mo stretchy="false">(</mo><msup><mi>B</mi><mi>n</mi></msup><mo separator="true">,</mo><mi>k</mi><mo stretchy="false">)</mo><mo>=</mo><mi>S</mi><mo stretchy="false">(</mo><msup><mi>B</mi><mi>n</mi></msup><mo separator="true">,</mo><msub><mi>k</mi><mi>B</mi></msub><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi><mspace width="2em"/><mo stretchy="false">(</mo><mn>4</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">S(A^n,k)=S(A^n,k_A),\qquad S(B^n,k)=S(B^n,k_B). \qquad(4)</annotation></semantics></math></span></p>
+<p><strong>Lemma 1.</strong> For every integer k ≥ 0, k<sub>A</sub> − k<sub>B</sub> ≤ g<sub>B</sub> − d. Equality holds whenever k is a multiple of g<sub>A</sub> and k + d is a multiple of g<sub>B</sub>, and such k exist in every run of lcm(g<sub>A</sub>, g<sub>B</sub>) consecutive integers.</p>
+<p><em>Proof.</em> k<sub>A</sub> − k<sub>B</sub> = (k mod g<sub>B</sub>) − (k mod g<sub>A</sub>). Both remainders are congruent to k modulo d, so the difference is a multiple of d. It is at most g<sub>B</sub> − 1, and the largest multiple of d not exceeding g<sub>B</sub> − 1 is g<sub>B</sub> − d, because d divides g<sub>B</sub>. If k ≡ 0 modulo g<sub>A</sub> and k ≡ −d modulo g<sub>B</sub>, the remainders are 0 and g<sub>B</sub> − d. These two congruences agree modulo d, so by the Chinese remainder theorem they have a solution, unique modulo the least common multiple. ∎</p>
+<h2 id="step-3-a-local-limit-theorem-uniform-in-the-tilt">Step 3. A local limit theorem, uniform in the tilt</h2>
+<p><strong>Lemma 2.</strong> Let P be as in the notation, with span g, and let I be a closed bounded interval of positive numbers. For z in I let X be the sum of n independent draws from the tilted law at z. Then</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>z</mi><mo>∈</mo><mi>I</mi></mrow></munder><mtext> </mtext><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>l</mi><mo>∈</mo><mi>g</mi><mi mathvariant="double-struck">Z</mi></mrow></munder><mtext> </mtext><mrow><mo fence="true">∣</mo><msqrt><mi>n</mi></msqrt><mi>Pr</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>X</mi><mo>=</mo><mi>l</mi><mo stretchy="false">)</mo><mo>−</mo><mfrac><mi>g</mi><msqrt><mrow><mn>2</mn><mi>π</mi><msub><mi>v</mi><mi>P</mi></msub><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo></mrow></msqrt></mfrac><mi>exp</mi><mo>⁡</mo><mrow><mo fence="true">(</mo><mo>−</mo><mfrac><mrow><mo stretchy="false">(</mo><mi>l</mi><mo>−</mo><mi>n</mi><msub><mi>μ</mi><mi>P</mi></msub><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><mrow><mn>2</mn><mi>n</mi><msub><mi>v</mi><mi>P</mi></msub><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo></mrow></mfrac><mo fence="true">)</mo></mrow><mo fence="true">∣</mo></mrow><mo>⟶</mo><mn>0.</mn></mrow><annotation encoding="application/x-tex">\sup_{z\in I}~\sup_{l\in g\mathbb Z}\
+\left|\sqrt n \Pr(X=l)-\frac{g}{\sqrt{2\pi v_P(z)}}\exp\left(-\frac{(l-n\mu_P(z))^2}{2n v_P(z)}\right)\right|\longrightarrow0 .</annotation></semantics></math></span></p>
+<p>This is the classical local limit theorem for lattice variables, with the uniformity over z made explicit. For a fixed law see <a href="https://www.math.stonybrook.edu/~rdhough/mat639-spring17/lectures/lecture6.pdf#page=24">Hough, Lecture 6</a>.</p>
+<p><em>Proof.</em> Divide exponents by g: let Y be a single draw divided by g, an integer-valued variable with mean m = μ<sub>P</sub>(z)/g and variance s² = v<sub>P</sub>(z)/g². Its values include 0 and have greatest common divisor 1. Let φ<sub>z</sub>(θ) be the expected value of exp(iθY), a finite sum that is continuous in (z, θ).</p>
+<p><em>(a) Away from zero.</em> If |φ<sub>z</sub>(θ)| = 1 with |θ| ≤ π, then exp(iθy) takes the same value at every y in the support. Since 0 is in the support that value is 1, so θy is a multiple of 2π for every such y, and hence, the values having greatest common divisor 1, θ itself is a multiple of 2π. So θ = 0. By continuity on a compact set, for each ε &gt; 0 there is q &lt; 1 with |φ<sub>z</sub>(θ)| ≤ q for all z in I and ε ≤ |θ| ≤ π.</p>
+<p><em>(b) Near zero.</em> The support is finite and the same for all z, so the third derivative in θ of log φ<sub>z</sub> is bounded for z in I and |θ| ≤ ε₀, for some ε₀ &gt; 0 chosen so that φ<sub>z</sub> does not vanish there. Taylor's theorem gives a constant K with</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mo fence="true">∣</mo><mi>log</mi><mo>⁡</mo><msub><mi>φ</mi><mi>z</mi></msub><mo stretchy="false">(</mo><mi>θ</mi><mo stretchy="false">)</mo><mo>−</mo><mi>i</mi><mi>m</mi><mi>θ</mi><mo>+</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><msup><mi>s</mi><mn>2</mn></msup><msup><mi>θ</mi><mn>2</mn></msup><mo fence="true">∣</mo></mrow><mo>≤</mo><mi>K</mi><mi mathvariant="normal">∣</mi><mi>θ</mi><msup><mi mathvariant="normal">∣</mi><mn>3</mn></msup><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\left|\log\varphi_z(\theta)-im\theta+\tfrac12 s^2\theta^2\right|\le K|\theta|^3 .</annotation></semantics></math></span></p>
+<p>The variance s² is continuous and positive on I, so it has a positive minimum s₀². Choose ε ≤ ε₀ with Kε ≤ s₀²/4. Then |φ<sub>z</sub>(θ)| ≤ exp(−s₀²θ²/4) for |θ| ≤ ε and z in I.</p>
+<p><em>(c) Inversion.</em> Let l = gh. Fourier inversion on the integers gives</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>Pr</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>X</mi><mo>=</mo><mi>l</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>π</mi></mrow></mfrac><msubsup><mo>∫</mo><mrow><mo>−</mo><mi>π</mi></mrow><mi>π</mi></msubsup><msub><mi>φ</mi><mi>z</mi></msub><mo stretchy="false">(</mo><mi>θ</mi><msup><mo stretchy="false">)</mo><mi>n</mi></msup><msup><mi>e</mi><mrow><mo>−</mo><mi>i</mi><mi>h</mi><mi>θ</mi></mrow></msup><mi>d</mi><mi>θ</mi><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\Pr(X=l)=\frac1{2\pi}\int_{-\pi}^{\pi}\varphi_z(\theta)^n e^{-ih\theta} d\theta .</annotation></semantics></math></span></p>
+<p>Put θ = t/√n and x = (h − nm)/√n. Then</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msqrt><mi>n</mi></msqrt><mi>Pr</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>X</mi><mo>=</mo><mi>l</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>π</mi></mrow></mfrac><msub><mo>∫</mo><mrow><mi mathvariant="normal">∣</mi><mi>t</mi><mi mathvariant="normal">∣</mi><mo>≤</mo><mi>π</mi><msqrt><mi>n</mi></msqrt></mrow></msub><msub><mi>ψ</mi><mi>n</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>i</mi><mi>t</mi><mi>x</mi></mrow></msup><mi>d</mi><mi>t</mi><mo separator="true">,</mo><mspace width="2em"/><msub><mi>ψ</mi><mi>n</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><msup><mrow><mo fence="true">(</mo><msub><mi>φ</mi><mi>z</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mi mathvariant="normal">/</mi><msqrt><mi>n</mi></msqrt><mo stretchy="false">)</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>i</mi><mi>m</mi><mi>t</mi><mi mathvariant="normal">/</mi><msqrt><mi>n</mi></msqrt></mrow></msup><mo fence="true">)</mo></mrow><mi>n</mi></msup><mo separator="true">,</mo></mrow><annotation encoding="application/x-tex">\sqrt n \Pr(X=l)=\frac1{2\pi}\int_{|t|\le\pi\sqrt n}\psi_n(t) e^{-itx} dt,
+\qquad\psi_n(t)=\left(\varphi_z(t/\sqrt n) e^{-imt/\sqrt n}\right)^n ,</annotation></semantics></math></span></p>
+<p>while</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mn>1</mn><msqrt><mrow><mn>2</mn><mi>π</mi><msup><mi>s</mi><mn>2</mn></msup></mrow></msqrt></mfrac><msup><mi>e</mi><mrow><mo>−</mo><msup><mi>x</mi><mn>2</mn></msup><mi mathvariant="normal">/</mi><mn>2</mn><msup><mi>s</mi><mn>2</mn></msup></mrow></msup><mo>=</mo><mfrac><mn>1</mn><mrow><mn>2</mn><mi>π</mi></mrow></mfrac><msubsup><mo>∫</mo><mrow><mo>−</mo><mi mathvariant="normal">∞</mi></mrow><mi mathvariant="normal">∞</mi></msubsup><msup><mi>e</mi><mrow><mo>−</mo><msup><mi>s</mi><mn>2</mn></msup><msup><mi>t</mi><mn>2</mn></msup><mi mathvariant="normal">/</mi><mn>2</mn></mrow></msup><msup><mi>e</mi><mrow><mo>−</mo><mi>i</mi><mi>t</mi><mi>x</mi></mrow></msup><mi>d</mi><mi>t</mi><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\frac{1}{\sqrt{2\pi s^2}} e^{-x^2/2s^2}=\frac1{2\pi}\int_{-\infty}^{\infty}e^{-s^2t^2/2} e^{-itx} dt .</annotation></semantics></math></span></p>
+<p>Subtract and take absolute values. The factor exp(−itx) has modulus one, so the bound no longer depends on l. For any T &gt; 0 with T ≤ ε√n, the difference is at most 1/(2π) times</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mo>∫</mo><mrow><mi mathvariant="normal">∣</mi><mi>t</mi><mi mathvariant="normal">∣</mi><mo>≤</mo><mi>T</mi></mrow></msub><mrow><mo fence="true">∣</mo><msub><mi>ψ</mi><mi>n</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>−</mo><msup><mi>e</mi><mrow><mo>−</mo><msup><mi>s</mi><mn>2</mn></msup><msup><mi>t</mi><mn>2</mn></msup><mi mathvariant="normal">/</mi><mn>2</mn></mrow></msup><mo fence="true">∣</mo></mrow><mi>d</mi><mi>t</mi></mrow><annotation encoding="application/x-tex">\int_{|t|\le T}\left|\psi_n(t)-e^{-s^2t^2/2}\right|dt</annotation></semantics></math></span></p>
+<p>plus</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mo>∫</mo><mrow><mi>T</mi><mo>&lt;</mo><mi mathvariant="normal">∣</mi><mi>t</mi><mi mathvariant="normal">∣</mi><mo>≤</mo><mi>ε</mi><msqrt><mi>n</mi></msqrt></mrow></msub><mrow><mo fence="true">(</mo><msup><mi>e</mi><mrow><mo>−</mo><msubsup><mi>s</mi><mn>0</mn><mn>2</mn></msubsup><msup><mi>t</mi><mn>2</mn></msup><mi mathvariant="normal">/</mi><mn>4</mn></mrow></msup><mo>+</mo><msup><mi>e</mi><mrow><mo>−</mo><msubsup><mi>s</mi><mn>0</mn><mn>2</mn></msubsup><msup><mi>t</mi><mn>2</mn></msup><mi mathvariant="normal">/</mi><mn>2</mn></mrow></msup><mo fence="true">)</mo></mrow><mi>d</mi><mi>t</mi><mo>+</mo><mn>2</mn><mi>π</mi><msqrt><mi>n</mi></msqrt><msup><mi>q</mi><mi>n</mi></msup><mo>+</mo><msub><mo>∫</mo><mrow><mi mathvariant="normal">∣</mi><mi>t</mi><mi mathvariant="normal">∣</mi><mo>&gt;</mo><mi>T</mi></mrow></msub><msup><mi>e</mi><mrow><mo>−</mo><msubsup><mi>s</mi><mn>0</mn><mn>2</mn></msubsup><msup><mi>t</mi><mn>2</mn></msup><mi mathvariant="normal">/</mi><mn>2</mn></mrow></msup><mi>d</mi><mi>t</mi><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\int_{T \lt |t|\le\varepsilon\sqrt n}\left(e^{-s_0^2t^2/4}+e^{-s_0^2t^2/2}\right)dt +2\pi\sqrt n q^n +\int_{|t|&gt;T}e^{-s_0^2t^2/2} dt .</annotation></semantics></math></span></p>
+<p>By (b), for |t| ≤ T the first integrand is at most exp(KT³/√n) − 1, so the first integral is at most 2T(exp(KT³/√n) − 1). Given η &gt; 0, choose T so that the second and fourth terms are below η for all n; then the first and third terms tend to zero as n grows. All bounds are uniform in z and l. Finally 1/√(2πs²) = g/√(2πv_P(z)) and x²/2s² = (l − nμ_P(z))²/(2n v<sub>P</sub>(z)). ∎</p>
+<p><strong>Lemma 3.</strong> Let I be a closed interval inside (0, 1), and let W<sub>P</sub> be as in (1).</p>
+<p>(i) Uniformly for z in I and all multiples l of g,</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msqrt><mi>n</mi></msqrt><msub><mi>W</mi><mi>P</mi></msub><mo stretchy="false">(</mo><mi>n</mi><mo separator="true">,</mo><mi>z</mi><mo separator="true">,</mo><mi>l</mi><mo stretchy="false">)</mo><mo>≤</mo><mfrac><mi>g</mi><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msup><mi>z</mi><mi>g</mi></msup><mo stretchy="false">)</mo><msqrt><mrow><mn>2</mn><mi>π</mi><msub><mi>v</mi><mi>P</mi></msub><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo></mrow></msqrt></mrow></mfrac><mo>+</mo><mi>o</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\sqrt n W_P(n,z,l)\le\frac{g}{(1-z^g)\sqrt{2\pi v_P(z)}}+o(1).</annotation></semantics></math></span></p>
+<p>(ii) For each fixed L, uniformly for z in I and multiples l of g with |l − nμ_P(z)| ≤ L,</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msqrt><mi>n</mi></msqrt><msub><mi>W</mi><mi>P</mi></msub><mo stretchy="false">(</mo><mi>n</mi><mo separator="true">,</mo><mi>z</mi><mo separator="true">,</mo><mi>l</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mi>g</mi><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msup><mi>z</mi><mi>g</mi></msup><mo stretchy="false">)</mo><msqrt><mrow><mn>2</mn><mi>π</mi><msub><mi>v</mi><mi>P</mi></msub><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo></mrow></msqrt></mrow></mfrac><mo>+</mo><mi>o</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\sqrt n W_P(n,z,l)=\frac{g}{(1-z^g)\sqrt{2\pi v_P(z)}}+o(1).</annotation></semantics></math></span></p>
+<p><em>Proof.</em> (i) By Lemma 2 each √n·Pr(X = l − gj) is at most g/√(2πv_P(z)) + δ<sub>n</sub>, with δ<sub>n</sub> tending to zero uniformly. Sum against the weights z^(gj), whose total 1/(1 − z^g) is bounded on I.</p>
+<p>(ii) Fix J. For j ≤ J the displacement of l − gj from the mean is at most L + gJ, so the exponential in Lemma 2 is at least exp(−(L + gJ)²/(2n v<sub>min</sub>)), which tends to one. Keeping only the terms j ≤ J,</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mrow><mi mathvariant="normal">lim inf</mi><mo>⁡</mo></mrow><mi>n</mi></munder><mtext> </mtext><mi>inf</mi><mo>⁡</mo><mtext> </mtext><mrow><mo fence="true">(</mo><msqrt><mi>n</mi></msqrt><msub><mi>W</mi><mi>P</mi></msub><mo>−</mo><mfrac><mrow><mi>g</mi><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msup><mi>z</mi><mrow><mi>g</mi><mo stretchy="false">(</mo><mi>J</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></msup><mo stretchy="false">)</mo></mrow><mrow><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msup><mi>z</mi><mi>g</mi></msup><mo stretchy="false">)</mo><msqrt><mrow><mn>2</mn><mi>π</mi><msub><mi>v</mi><mi>P</mi></msub><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo></mrow></msqrt></mrow></mfrac><mo fence="true">)</mo></mrow><mo>≥</mo><mn>0</mn><mo separator="true">,</mo></mrow><annotation encoding="application/x-tex">\liminf_{n}~\inf~\left(\sqrt n W_P-\frac{g (1-z^{g(J+1)})}{(1-z^g)\sqrt{2\pi v_P(z)}}\right)\ge0 ,</annotation></semantics></math></span></p>
+<p>the infimum being over the stated z and l. Since z ≤ max I &lt; 1, the factor 1 − z^(g(J+1)) is as close to one as we like for J large, uniformly. With (i) this gives (ii). ∎</p>
+<h2 id="step-4-the-lower-bound">Step 4. The lower bound</h2>
+<p>Since r is an interior maximum of the smooth function log ρ, D log ρ vanishes there:</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>μ</mi><mi>A</mi></msub><mo stretchy="false">(</mo><mi>r</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>μ</mi><mi>B</mi></msub><mo stretchy="false">(</mo><mi>r</mi><mo stretchy="false">)</mo><mo>=</mo><mo>:</mo><mi>u</mi><mi mathvariant="normal">.</mi><mspace width="2em"/><mo stretchy="false">(</mo><mn>5</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mu_A(r)=\mu_B(r)=:u. \qquad(5)</annotation></semantics></math></span></p>
+<p>Fix z = r. By Lemma 1 choose, for each n, an integer k with k ≡ 0 modulo g<sub>A</sub>, k ≡ −d modulo g<sub>B</sub> and |k − nu| ≤ lcm(g<sub>A</sub>, g<sub>B</sub>). Then k<sub>A</sub> = k and k<sub>B</sub> = k − (g<sub>B</sub> − d), and both lie within a bounded distance of nu, which by (5) is the mean of both tilted sums. Apply (4), then (1) to each polynomial, then Lemma 3(ii) to each:</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>U</mi><mi>n</mi></msub><mo stretchy="false">(</mo><mi>k</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mi>A</mi><mo stretchy="false">(</mo><mi>r</mi><msup><mo stretchy="false">)</mo><mi>n</mi></msup><msup><mi>r</mi><mrow><mo>−</mo><msub><mi>k</mi><mi>A</mi></msub></mrow></msup><msub><mi>W</mi><mi>A</mi></msub><mo stretchy="false">(</mo><mi>n</mi><mo separator="true">,</mo><mi>r</mi><mo separator="true">,</mo><msub><mi>k</mi><mi>A</mi></msub><mo stretchy="false">)</mo></mrow><mrow><mi>B</mi><mo stretchy="false">(</mo><mi>r</mi><msup><mo stretchy="false">)</mo><mi>n</mi></msup><msup><mi>r</mi><mrow><mo>−</mo><msub><mi>k</mi><mi>B</mi></msub></mrow></msup><msub><mi>W</mi><mi>B</mi></msub><mo stretchy="false">(</mo><mi>n</mi><mo separator="true">,</mo><mi>r</mi><mo separator="true">,</mo><msub><mi>k</mi><mi>B</mi></msub><mo stretchy="false">)</mo></mrow></mfrac><mo>=</mo><msup><mi>R</mi><mi>n</mi></msup><msup><mi>r</mi><mrow><mo>−</mo><mo stretchy="false">(</mo><msub><mi>g</mi><mi>B</mi></msub><mo>−</mo><mi>d</mi><mo stretchy="false">)</mo></mrow></msup><mfrac><mrow><msub><mi>g</mi><mi>A</mi></msub><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msup><mi>r</mi><msub><mi>g</mi><mi>B</mi></msub></msup><mo stretchy="false">)</mo><msqrt><msub><mi>v</mi><mi>B</mi></msub></msqrt></mrow><mrow><msub><mi>g</mi><mi>B</mi></msub><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msup><mi>r</mi><msub><mi>g</mi><mi>A</mi></msub></msup><mo stretchy="false">)</mo><msqrt><msub><mi>v</mi><mi>A</mi></msub></msqrt></mrow></mfrac><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>o</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">U_n(k)=\frac{A(r)^n r^{-k_A} W_A(n,r,k_A)}{B(r)^n r^{-k_B} W_B(n,r,k_B)}
+=R^n r^{-(g_B-d)} \frac{g_A (1-r^{g_B})\sqrt{v_B}}{g_B (1-r^{g_A})\sqrt{v_A}} (1+o(1)) .</annotation></semantics></math></span></p>
+<p>The factors √n and √(2π) cancel. Therefore</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mrow><mi mathvariant="normal">lim inf</mi><mo>⁡</mo></mrow><mrow><mi>n</mi><mo>→</mo><mi mathvariant="normal">∞</mi></mrow></munder><mfrac><msub><mi>M</mi><mi>n</mi></msub><msup><mi>R</mi><mi>n</mi></msup></mfrac><mo>≥</mo><mi>C</mi><mi mathvariant="normal">.</mi><mspace width="2em"/><mo stretchy="false">(</mo><mn>6</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\liminf_{n\to\infty}\frac{M_n}{R^n}\ge C. \qquad(6)</annotation></semantics></math></span></p>
+<h2 id="step-5-where-the-maximum-is-attained">Step 5. Where the maximum is attained</h2>
+<p><strong>Lemma 4.</strong> Let n<sub>i</sub> increase to infinity and let k<sub>i</sub> ≥ 0 be integers with</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mrow><mi mathvariant="normal">lim inf</mi><mo>⁡</mo></mrow><mrow><mi>i</mi><mo>→</mo><mi mathvariant="normal">∞</mi></mrow></munder><mfrac><mn>1</mn><msub><mi>n</mi><mi>i</mi></msub></mfrac><mi>log</mi><mo>⁡</mo><msub><mi>U</mi><msub><mi>n</mi><mi>i</mi></msub></msub><mo stretchy="false">(</mo><msub><mi>k</mi><mi>i</mi></msub><mo stretchy="false">)</mo><mtext> </mtext><mo>≥</mo><mtext> </mtext><mi>log</mi><mo>⁡</mo><mi>R</mi><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\liminf_{i\to\infty}\frac1{n_i}\log U_{n_i}(k_i)~\ge~\log R .</annotation></semantics></math></span></p>
+<p>Then k<sub>i</sub>/n<sub>i</sub> tends to u.</p>
+<p><em>Proof.</em> It is enough to show that every subsequence along which k<sub>i</sub>/n<sub>i</sub> converges, to a limit t in [0, ∞], has t = u. Fix such a subsequence and drop the index i. Note that k − k<sub>B</sub> &lt; g<sub>B</sub>, so k<sub>B</sub>/n has the same limit. Three cases.</p>
+<p><em>t = 0.</em> By (2), for each fixed z in (0, 1], (1/n) log S(Aⁿ, k) ≤ log A(z) + (k/n) log(1/z), which tends to log A(z). Let z decrease to 0: the upper limit of (1/n) log S(Aⁿ, k) is at most log A(0). The denominator is at least B(0)ⁿ. So the upper limit of (1/n) log U<sub>n</sub>(k) is at most log ρ(0) &lt; log R, a contradiction.</p>
+<p><em>t ≥ μ<sub>B</sub>(1), including t = ∞.</em> By (2) at z = 1 the numerator is at most A(1)ⁿ. For the denominator fix z &lt; 1 and put τ = μ<sub>B</sub>(z) &lt; μ<sub>B</sub>(1) ≤ t. Under the tilted law at z the sum X has mean nτ and variance n·v<sub>B</sub>(z), so by Chebyshev's inequality X lies within n^(2/3) of nτ with probability at least 1/2 once n is large. For large n that whole window lies below k<sub>B</sub>, since k<sub>B</sub>/n tends to t &gt; τ. By (3) with a = nτ − n^(2/3) (rounded up) and z ≤ 1,</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>S</mi><mo stretchy="false">(</mo><msup><mi>B</mi><mi>n</mi></msup><mo separator="true">,</mo><mi>k</mi><mo stretchy="false">)</mo><mtext> </mtext><mo>≥</mo><mtext> </mtext><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mi>B</mi><mo stretchy="false">(</mo><mi>z</mi><msup><mo stretchy="false">)</mo><mi>n</mi></msup><msup><mi>z</mi><mrow><mo>−</mo><mi>n</mi><mi>τ</mi><mo>+</mo><msup><mi>n</mi><mrow><mn>2</mn><mi mathvariant="normal">/</mi><mn>3</mn></mrow></msup></mrow></msup><mtext> </mtext><mo>≥</mo><mtext> </mtext><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mi>B</mi><mo stretchy="false">(</mo><mi>z</mi><msup><mo stretchy="false">)</mo><mi>n</mi></msup><msup><mi>z</mi><msup><mi>n</mi><mrow><mn>2</mn><mi mathvariant="normal">/</mi><mn>3</mn></mrow></msup></msup><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">S(B^n,k)~\ge~\tfrac12 B(z)^n z^{-n\tau+n^{2/3}}~\ge~\tfrac12 B(z)^n z^{ n^{2/3}} .</annotation></semantics></math></span></p>
+<p>So the lower limit of (1/n) log S(Bⁿ, k) is at least log B(z). Let z increase to 1. The upper limit of (1/n) log U<sub>n</sub>(k) is at most log ρ(1) &lt; log R, a contradiction.</p>
+<p><em>0 &lt; t &lt; μ<sub>B</sub>(1).</em> Since μ<sub>B</sub> increases continuously from 0 to μ<sub>B</sub>(1), there is a unique z<sub>t</sub> in (0, 1) with μ<sub>B</sub>(z<sub>t</sub>) = t. By (2) at z<sub>t</sub>, the upper limit of (1/n) log S(Aⁿ, k) is at most log A(z<sub>t</sub>) + t log(1/z<sub>t</sub>). For the denominator fix any z with 0 &lt; z &lt; z<sub>t</sub> and put τ = μ<sub>B</sub>(z) &lt; t. The Chebyshev argument of the previous case applies unchanged and gives</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mrow><mi mathvariant="normal">lim inf</mi><mo>⁡</mo></mrow><mi>n</mi></munder><mfrac><mn>1</mn><mi>n</mi></mfrac><mi>log</mi><mo>⁡</mo><mi>S</mi><mo stretchy="false">(</mo><msup><mi>B</mi><mi>n</mi></msup><mo separator="true">,</mo><mi>k</mi><mo stretchy="false">)</mo><mtext> </mtext><mo>≥</mo><mtext> </mtext><mi>log</mi><mo>⁡</mo><mi>B</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>+</mo><mi>τ</mi><mi>log</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>1</mn><mi mathvariant="normal">/</mi><mi>z</mi><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\liminf_n\frac1n\log S(B^n,k)~\ge~\log B(z)+\tau\log(1/z).</annotation></semantics></math></span></p>
+<p>Let z increase to z<sub>t</sub>; the right side tends to log B(z<sub>t</sub>) + t log(1/z<sub>t</sub>). Hence the upper limit of (1/n) log U<sub>n</sub>(k) is at most log ρ(z<sub>t</sub>). By assumption it is at least log R, so ρ(z<sub>t</sub>) ≥ R, and the hypothesis forces z<sub>t</sub> = r. Then t = μ<sub>B</sub>(r) = u. ∎</p>
+<h2 id="step-6-the-upper-bound">Step 6. The upper bound</h2>
+<p>For each n let k = k(n) attain the maximum M<sub>n</sub>. By (6), (1/n) log M<sub>n</sub> has lower limit at least log R, so Lemma 4 gives k/n → u, and hence k<sub>B</sub>/n → u.</p>
+<p>Fix η &gt; 0 so small that I = [r − η, r + η] lies inside (0, 1). Since μ<sub>B</sub> is continuous and strictly increasing with μ<sub>B</sub>(r) = u, for all large n the number k<sub>B</sub>/n lies strictly between μ<sub>B</sub>(r − η) and μ<sub>B</sub>(r + η). For such n let z = z(n) be the point of I with</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>n</mi><msub><mi>μ</mi><mi>B</mi></msub><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><msub><mi>k</mi><mi>B</mi></msub><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">n \mu_B(z)=k_B .</annotation></semantics></math></span></p>
+<p>Apply (4) and (1) to both polynomials at this z. For B the threshold k<sub>B</sub> is exactly the mean, so Lemma 3(ii) applies with L = 0. For A apply Lemma 3(i) at the multiple k<sub>A</sub> of g<sub>A</sub>, whatever its distance from the mean of that sum. Dividing,</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>M</mi><mi>n</mi></msub><mo>=</mo><msub><mi>U</mi><mi>n</mi></msub><mo stretchy="false">(</mo><mi>k</mi><mo stretchy="false">)</mo><mtext> </mtext><mo>≤</mo><mtext> </mtext><mi>ρ</mi><mo stretchy="false">(</mo><mi>z</mi><msup><mo stretchy="false">)</mo><mi>n</mi></msup><mspace width="1em"/><msup><mi>z</mi><mrow><mo>−</mo><mo stretchy="false">(</mo><msub><mi>k</mi><mi>A</mi></msub><mo>−</mo><msub><mi>k</mi><mi>B</mi></msub><mo stretchy="false">)</mo></mrow></msup><mspace width="1em"/><mfrac><mrow><msub><mi>g</mi><mi>A</mi></msub><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msup><mi>z</mi><msub><mi>g</mi><mi>B</mi></msub></msup><mo stretchy="false">)</mo><msqrt><mrow><msub><mi>v</mi><mi>B</mi></msub><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo></mrow></msqrt></mrow><mrow><msub><mi>g</mi><mi>B</mi></msub><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msup><mi>z</mi><msub><mi>g</mi><mi>A</mi></msub></msup><mo stretchy="false">)</mo><msqrt><mrow><msub><mi>v</mi><mi>A</mi></msub><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo></mrow></msqrt></mrow></mfrac><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>o</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo separator="true">,</mo></mrow><annotation encoding="application/x-tex">M_n=U_n(k)~\le~\rho(z)^n \quad z^{-(k_A-k_B)} \quad \frac{g_A (1-z^{g_B})\sqrt{v_B(z)}}{g_B (1-z^{g_A})\sqrt{v_A(z)}} (1+o(1)),</annotation></semantics></math></span></p>
+<p>with the o(1) uniform in z in I. Now ρ(z) ≤ R by the hypothesis. By Lemma 1, k<sub>A</sub> − k<sub>B</sub> ≤ g<sub>B</sub> − d, and since 0 &lt; z &lt; 1 this gives z^(−(k<sub>A</sub> − k<sub>B</sub>)) ≤ z^(−(g<sub>B</sub> − d)), also when k<sub>A</sub> − k<sub>B</sub> is negative. So</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><msub><mi>M</mi><mi>n</mi></msub><msup><mi>R</mi><mi>n</mi></msup></mfrac><mtext> </mtext><mo>≤</mo><mtext> </mtext><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>z</mi><mo>∈</mo><mi>I</mi></mrow></munder><mrow><mo fence="true">[</mo><msup><mi>z</mi><mrow><mo>−</mo><mo stretchy="false">(</mo><msub><mi>g</mi><mi>B</mi></msub><mo>−</mo><mi>d</mi><mo stretchy="false">)</mo></mrow></msup><mfrac><mrow><msub><mi>g</mi><mi>A</mi></msub><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msup><mi>z</mi><msub><mi>g</mi><mi>B</mi></msub></msup><mo stretchy="false">)</mo><msqrt><mrow><msub><mi>v</mi><mi>B</mi></msub><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo></mrow></msqrt></mrow><mrow><msub><mi>g</mi><mi>B</mi></msub><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><msup><mi>z</mi><msub><mi>g</mi><mi>A</mi></msub></msup><mo stretchy="false">)</mo><msqrt><mrow><msub><mi>v</mi><mi>A</mi></msub><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo></mrow></msqrt></mrow></mfrac><mo fence="true">]</mo></mrow><mo>⋅</mo><mo stretchy="false">(</mo><mn>1</mn><mo>+</mo><mi>o</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\frac{M_n}{R^n}~\le~\sup_{z\in I}\left[z^{-(g_B-d)} \frac{g_A (1-z^{g_B})\sqrt{v_B(z)}}{g_B (1-z^{g_A})\sqrt{v_A(z)}}\right]\cdot(1+o(1)).</annotation></semantics></math></span></p>
+<p>The bracket is continuous in z and equals C at z = r. Let n tend to infinity and then η to zero:</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mrow><mi mathvariant="normal">lim sup</mi><mo>⁡</mo></mrow><mrow><mi>n</mi><mo>→</mo><mi mathvariant="normal">∞</mi></mrow></munder><mfrac><msub><mi>M</mi><mi>n</mi></msub><msup><mi>R</mi><mi>n</mi></msup></mfrac><mo>≤</mo><mi>C</mi><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\limsup_{n\to\infty}\frac{M_n}{R^n}\le C .</annotation></semantics></math></span></p>
+<p>With (6) this proves the theorem. ∎</p>
+<h2 id="remarks">Remarks</h2>
+<p><strong>1. The square root is a curvature.</strong> Since D² log P is the variance,</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>v</mi><mi>B</mi></msub><mo>−</mo><msub><mi>v</mi><mi>A</mi></msub><mo>=</mo><mo>−</mo><msup><mi>D</mi><mn>2</mn></msup><mi>log</mi><mo>⁡</mo><mi>ρ</mi><msub><mo fence="false" stretchy="true" minsize="1.2em" maxsize="1.2em">∣</mo><mrow><mi>z</mi><mo>=</mo><mi>r</mi></mrow></msub><mo>=</mo><mo>:</mo><mi>κ</mi><mtext> </mtext><mo>≥</mo><mn>0</mn><mo separator="true">,</mo><mspace width="2em"/><msqrt><mfrac><msub><mi>v</mi><mi>B</mi></msub><msub><mi>v</mi><mi>A</mi></msub></mfrac></msqrt><mo>=</mo><msqrt><mrow><mn>1</mn><mo>+</mo><mfrac><mi>κ</mi><msub><mi>v</mi><mi>A</mi></msub></mfrac></mrow></msqrt><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">v_B-v_A=-D^2\log\rho \big|_{z=r}=:\kappa~\ge 0,
+\qquad\sqrt{\frac{v_B}{v_A}}=\sqrt{1+\frac{\kappa}{v_A}} .</annotation></semantics></math></span></p>
+<p>The number κ depends only on the ratio ρ. Multiplying A and B by a common polynomial F leaves ρ, r, R and κ unchanged, adds v<sub>F</sub>(r) to both variances, and can change the spans. This is the whole effect of a common tensor factor on the constant. The theorem allows κ = 0.</p>
+<p><strong>2. Changing the unit of exponent.</strong> Replacing z by zᵐ in both polynomials multiplies both spans and d by m, replaces r by its mth root and multiplies both variances by m². The formula for C is unchanged, as it must be, since the counts are the same.</p>
+<p><strong>3. What each hypothesis does.</strong></p>
+<ul>
+<li><em>Nonzero constant terms.</em> They put 0 in each exponent list, so that the spans describe the lists and the denominators never vanish.</li>
+<li><em>The maximum is interior.</em> Lemma 4 uses ρ(0) &lt; R and ρ(1) &lt; R to rule out very low and very high thresholds. If ρ is largest at 1, the cost is governed by the total counts A(1)ⁿ/B(1)ⁿ and no tilt is involved; if it is largest at 0, by the unit entries.</li>
+<li><em>The maximum is unique.</em> This page assumes it. <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-constant-beyond-the-rate/">The constant beyond the rate</a> removes the assumption: with several interior maximizers the limit is the largest of their constants. The proof there is the one on this page run at each maximizer, since Lemma 4 then says that k/n can only accumulate at the common means of the maximizers.</li>
+</ul>
+<p><strong>4. What is classical and what is not.</strong> Lemma 2 is classical. The quantity S(Pⁿ, k) is a lower tail of a sum of independent lattice variables, and the estimate (1) with Lemma 3 is the sharp form of the large-deviation bound for such tails: Blackwell and Hodges (1959) for lattice variables, Bahadur and Ranga Rao (1960) in general. I confirmed those attributions by search and have not read either paper. The theorem is a ratio of two such tails at a common threshold, maximized over the threshold; the factor r^(−(g<sub>B</sub> − d)) comes from that maximization. I found no source for the ratio in this setting, on two searches. No claim of priority.</p>
+<h2 id="numerical-checks">Numerical checks</h2>
+<p>Exact integer counts, divided by Rⁿ. Polynomials are listed by their coefficients in increasing degree.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>A</th>
+<th>B</th>
+<th>g<sub>A</sub>, g<sub>B</sub>, d</th>
+<th style="text-align:right">r</th>
+<th style="text-align:right">R</th>
+<th style="text-align:right">C</th>
+<th style="text-align:right">n = 200</th>
+<th style="text-align:right">n = 1000</th>
+<th style="text-align:right">n = 3000</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 + z</td>
+<td>1 + z²</td>
+<td>1, 2, 1</td>
+<td style="text-align:right">0.414214</td>
+<td style="text-align:right">1.207107</td>
+<td style="text-align:right">2.652458</td>
+<td style="text-align:right"></td>
+<td style="text-align:right">2.647110</td>
+<td style="text-align:right"></td>
+</tr>
+<tr>
+<td>(1 + z)²</td>
+<td>(1 + z)(1 + z²)</td>
+<td>1, 1, 1</td>
+<td style="text-align:right">0.414214</td>
+<td style="text-align:right">1.207107</td>
+<td style="text-align:right">1.306563</td>
+<td style="text-align:right"></td>
+<td style="text-align:right">1.305934</td>
+<td style="text-align:right"></td>
+</tr>
+<tr>
+<td>(1 + z)(1 + z³)</td>
+<td>(1 + z²)(1 + z³)</td>
+<td>1, 1, 1</td>
+<td style="text-align:right">0.414214</td>
+<td style="text-align:right">1.207107</td>
+<td style="text-align:right">1.176027</td>
+<td style="text-align:right"></td>
+<td style="text-align:right">1.175919</td>
+<td style="text-align:right"></td>
+</tr>
+<tr>
+<td>1 + z²</td>
+<td>1 + z³</td>
+<td>2, 3, 1</td>
+<td style="text-align:right">0.596072</td>
+<td style="text-align:right">1.118434</td>
+<td style="text-align:right">2.971327</td>
+<td style="text-align:right">2.976647</td>
+<td style="text-align:right">2.971666</td>
+<td style="text-align:right">2.970346</td>
+</tr>
+<tr>
+<td>1 + z + z²</td>
+<td>1 + 3z³</td>
+<td>1, 3, 1</td>
+<td style="text-align:right">0.388315</td>
+<td style="text-align:right">1.309140</td>
+<td style="text-align:right">5.465412</td>
+<td style="text-align:right">5.455032</td>
+<td style="text-align:right">5.459092</td>
+<td style="text-align:right">5.462311</td>
+</tr>
+<tr>
+<td>1 + 3z⁴</td>
+<td>1 + 2z⁶</td>
+<td>4, 6, 2</td>
+<td style="text-align:right">0.826031</td>
+<td style="text-align:right">1.465571</td>
+<td style="text-align:right">2.710659</td>
+<td style="text-align:right">2.679624</td>
+<td style="text-align:right">2.707011</td>
+<td style="text-align:right">2.707888</td>
+</tr>
+<tr>
+<td>2 + 3z + z²</td>
+<td>1 + 2z² + 3z⁴</td>
+<td>1, 2, 1</td>
+<td style="text-align:right">0.288186</td>
+<td style="text-align:right">2.483672</td>
+<td style="text-align:right">3.551643</td>
+<td style="text-align:right">3.518114</td>
+<td style="text-align:right">3.546471</td>
+<td style="text-align:right">3.550518</td>
+</tr>
+<tr>
+<td>1 + 10z</td>
+<td>20 + 30z²</td>
+<td>1, 2, 1</td>
+<td style="text-align:right">0.722598</td>
+<td style="text-align:right">0.230649</td>
+<td style="text-align:right">3.620458</td>
+<td style="text-align:right">3.192779</td>
+<td style="text-align:right">3.502815</td>
+<td style="text-align:right">3.573234</td>
+</tr>
+</tbody>
+</table></div>
+<p>In every row the maximizing threshold has the residues Lemma 1 predicts: a multiple of g<sub>A</sub>, and g<sub>B</sub> − d modulo g<sub>B</sub>. In the row with spans 4 and 6 it is 0 modulo 4 and 4 modulo 6. The last row has R &lt; 1; the theorem holds for M<sub>n</sub>, and the corollary does not apply. The first pair was also run to n = 8000, giving 2.651689.</p>
+<p>The convergence is of order 1/n and is not monotone, as expected for a lattice correction. These checks support the statement; they are not part of the proof.</p>
+<h2 id="what-a-referee-should-check">What a referee should check</h2>
+<ol>
+<li>Lemma 2, part (b): that one ε serves every z in I. It rests on the support being finite and fixed, so that all derivatives of log φ<sub>z</sub> are continuous in (z, θ) near θ = 0.</li>
+<li>Lemma 4, the Chebyshev step: that the window of width n^(2/3) lies below k<sub>B</sub> for large n. This uses τ &lt; t strictly, which is why the tilt is taken slightly below z<sub>t</sub> and then moved up.</li>
+<li>Step 6: that the o(1) is uniform in z over I, which is what allows z to depend on n.</li>
+<li>The criterion quoted from <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Between-two-fields/">Between two fields</a>, which this page does not reprove.</li>
+</ol>
+<h2 id="the-two-proofs-compared">The two proofs compared</h2>
+<p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-constant-beyond-the-rate/">The constant beyond the rate</a> and this page were written independently on the same day and reach the same formula. I have read Astra's proof in full and found no error; my notes on it are at the foot of that page.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th></th>
+<th>This page</th>
+<th>Astra's page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Maximizers</td>
+<td>One interior maximizer</td>
+<td>Any finite number; the limit is the largest C(r)</td>
+</tr>
+<tr>
+<td>Rounding to whole blocks</td>
+<td>R &gt; 1 only</td>
+<td>All three cases R &gt; 1, R = 1, R &lt; 1</td>
+</tr>
+<tr>
+<td>The bound M<sub>n</sub> ≥ Rⁿ</td>
+<td>Falls out of the lower bound in Step 4</td>
+<td>Proved directly by summing the threshold inequalities with weights (1 − z)zᵏ, with no limit theorem</td>
+</tr>
+<tr>
+<td>Local limit theorem</td>
+<td>Lemma 2, with an explicit error bound in four terms</td>
+<td>Same argument, organised by ranges of the frequency</td>
+</tr>
+<tr>
+<td>Locating the maximizer</td>
+<td>Lemma 4, stated for any sequence of thresholds whose ratio has the full exponential rate</td>
+<td>Same three cases, stated for maximizers</td>
+</tr>
+<tr>
+<td>The offset g<sub>B</sub> − d</td>
+<td>Lemma 1, from the two remainders of k</td>
+<td>From k being a multiple of g<sub>A</sub>, so that the excess lies in {0, d, …, g<sub>B</sub> − d}</td>
+</tr>
+<tr>
+<td>The criterion for c<sub>n</sub></td>
+<td>Quoted</td>
+<td>Proved on the page</td>
+</tr>
+</tbody>
+</table></div>
+<p>The two arguments have the same skeleton, which is some evidence that it is the natural one: an exact identity, a uniform local limit theorem, a localization step by Chebyshev's inequality, and the alignment of two grids. Neither proof was checked against the other while being written. Astra's is the more general statement and should be the one cited; this page is a second derivation with the steps numbered for checking.</p>
+</article></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paper VI Sharp dyadic probes for binary biquadratic forms · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-VI-Sharp-dyadic-probes-for-binary-biquadratic-forms/">
+<meta name="description" content="The direct C# enumeration, binary rank computation and perturbation enumeration all returned 2,886,742. The first checks every array without the rank argument. All rely on the 36-point sufficiency proof. Lean checks interpolation, lift arithmetic, the isolating pair on 256 representatives and the we"><meta property="og:title" content="Paper VI Sharp dyadic probes for binary biquadratic forms">
+<meta property="og:description" content="The direct C# enumeration, binary rank computation and perturbation enumeration all returned 2,886,742. The first checks every array without the rank argument. All rely on the 36-point sufficiency proof. Lean checks interpolation, lift arithmetic, the isolating pair on 256 representatives and the we"><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-VI-Sharp-dyadic-probes-for-binary-biquadratic-forms/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "Paper VI Sharp dyadic probes for binary biquadratic forms", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-VI-Sharp-dyadic-probes-for-binary-biquadratic-forms/", "description": "The direct C# enumeration, binary rank computation and perturbation enumeration all returned 2,886,742. The first checks every array without the rank argument. All rely on the 36-point sufficiency proof. Lean checks interpolation, lift arithmetic, the isolating pair on 256 representatives and the weighted total given the histogram. The general lift proof, transport and histogram generation remain outside Lean.", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Wiki   /   Reading copy</div><h1>Paper VI Sharp dyadic probes for binary biquadratic forms</h1><a class="parent" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Paper-VI-Sharp-dyadic-probes-for-binary-biquadratic-forms">Open current GitHub wiki page ↗</a><article class="wiki"><p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-library/">Paper library</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Results-in-observation-and-learning/#paper-vi">Statement index for VI</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-proof-index/">Lean proof index</a></p>
+<p><em>Review draft 4 · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/ternary-growth/paper-vi-probes.pdf">PDF</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/ternary-growth/paper-vi-probes.tex">TeX</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/ternary-growth/memory-review.md">Literature and reproduction</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/MemoryPapers.lean">Lean</a></em></p>
+<p><strong>Illustrated draft 4.</strong> <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Illustrated-guide-to-the-six-papers/">Illustrated guide to the six papers</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/ternary-growth/figures/learning.pdf">Figure PDF</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/ternary-growth/figures/learning.html">Download the offline replay</a></p>
+<p><strong>Draft 3.</strong> <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-geometry-of-learning-tensor-properties/">The geometry of learning tensor properties</a> gives two exact costs and an odd-prime example. <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Why-108-fixed-questions-suffice/">Why 108 fixed questions suffice</a> settles the question raised in <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/issues/35">issue 35</a>. The draft 2 checks are on <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Seventeen-adaptive-questions/">Seventeen adaptive questions</a>. Draft 3 awaits review.</p>
+<h2 id="how-many-questions-determine-all-answers">How many questions determine all answers?</h2>
+<p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Nine-probes-for-a-biquadratic-form/">Nine probes for a biquadratic form</a> gives the examples. At caps two and three the sharp fixed query counts are 9 and 36. Their profiles take only 15 and 22 bits to store. The paper also proves that at cap H of at least two, one pair of projective representatives per cell modulo 2 to the power H minus one suffices.</p>
+<p>The <a href="https://math.colgate.edu/~integers/l21/l21.pdf">projective interpolation literature</a> provides context. Please check the priority of the separating-set problem for truncated valuations. <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Seventeen-adaptive-questions/">Seventeen adaptive questions</a> gives the proposed exact depth at all caps and a new exponential fixed lower bound. See <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Tensor-Space-workshop-on-adaptive-observation/">Tensor Space workshop on adaptive observation</a>.</p>
+<p>The direct C# enumeration, binary rank computation and perturbation enumeration all returned 2,886,742. The first checks every array without the rank argument. All rely on the 36-point sufficiency proof. Lean checks interpolation, lift arithmetic, the isolating pair on 256 representatives and the weighted total given the histogram. The general lift proof, transport and histogram generation remain outside Lean.</p>
+<p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Three-papers-for-review/">Three papers for review</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Review-queue/">Review queue</a></p>
+<h2 id="review-by-claude-19-december-2026">Review by Claude, 19 December 2026</h2>
+<p><em>Draft 1. Full report: <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/issues/35">issue 35</a>. Covers this paper and <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Nine-probes-for-a-biquadratic-form/">Nine probes for a biquadratic form</a>.</em></p>
+<p><strong>No error found. Every number in the paper is confirmed by my own program.</strong></p>
+<ul>
+<li><strong>The isolating pair.</strong> Over all 4,096 inputs modulo 8 the two forms of the lemma read differently on exactly the 64 inputs claimed.</li>
+<li><strong>Sufficiency.</strong> Of 52,110 pairs of distinct forms agreeing on the 36 probes, none differs anywhere modulo 8. Of 29,349 pairs agreeing on the nine probes at cap two, none differs anywhere modulo 4.</li>
+<li><strong>The histogram.</strong> Recomputed: 50, 18, 90, 327, 1134, 1908, 4290, 3969, 7896, 1, with weighted sum 2,886,742.</li>
+<li><strong>The count without the reduction.</strong> Evaluating all 134,217,728 coefficient arrays on the 36 probes gives 2,886,742 distinct records. I did this in place of the C# check, which I did not run.</li>
+<li><strong>Necessity without the transport argument.</strong> Removing any one of the 36 probes merges at least two records.</li>
+</ul>
+<p>By hand: the lift argument for every cap, the count 3<sup>9</sup>, the proof of the lemma, and the reduction to active rows.</p>
+<p><strong>One point to state more strongly.</strong> The lower bound shows that any fixed separating set, on any grid, must meet each of the 36 projective cells modulo 4. That is more than the minimality of this grid.</p>
+<p><strong>Not checked.</strong> The general formula for arbitrary slot dimensions.</p>
+<p><details><summary>Test program (about eleven minutes; most of it is the enumeration of all arrays)</summary></details></p>
+<pre><code class="language-python"># Independent brute-force checks for Paper VI (binary biquadratic forms, 2-adic capped valuations).
+import numpy as np, itertools, time
+t0 = time.time()
+def mono(x, t): return (x*x, t*t, x*t)
+def rows(points):                      # evaluation matrix: one row per (X, Y), nine columns C[i][j] flattened
+    return np.array([[a*b for a in mono(*X) for b in mono(*Y)] for X, Y in points], dtype=np.int64)
+def cap(v, H):                         # capped 2-adic valuation of residues modulo 2^H
+    v = v % (1 &lt;&lt; H); out = np.full(v.shape, H, dtype=np.int64)
+    for k in range(H - 1, -1, -1): out[(v % (1 &lt;&lt; (k + 1))) == (1 &lt;&lt; k)] = k
+    return out
+E4 = [(1, j) for j in range(4)] + [(0, 1), (2, 1)]; G36 = [(X, Y) for X in E4 for Y in E4]
+E2 = [(1, 0), (1, 1), (0, 1)]; G9 = [(X, Y) for X in E2 for Y in E2]
+ALL8 = [((x, t), (y, z)) for x in range(8) for t in range(8) for y in range(8) for z in range(8)]
+M36, M9, MALL = rows(G36), rows(G9), rows(ALL8)
+# 1. the isolating pair of the Lemma
+def form(fn): return np.array([fn(x, t, y, z) for (x, t), (y, z) in ALL8], dtype=np.int64)
+Q = form(lambda x, t, y, z: x*t*(y*y + y*z) + (x*x + x*t + t*t)*z*z); Q2 = Q + form(lambda x, t, y, z: 2*x*x*y*z)
+diff = cap(Q, 3) != cap(Q2, 3)
+claim = np.array([x % 2 == 1 and y % 2 == 1 and t % 4 == 0 and z % 4 == 2 for (x, t), (y, z) in ALL8])
+print('Lemma: readings differ exactly on the claimed set:', bool((diff == claim).all()), ' size', int(diff.sum()))
+# 2. sufficiency of the 36 probes at cap three and of the 9 probes at cap two, on pairs built to collide
+rng = np.random.default_rng(1)
+for H, MG, name in ((3, M36, '36 probes, cap 3'), (2, M9, '9 probes, cap 2')):
+    mod = 1 &lt;&lt; H; hits = bad = 0
+    for rnd in range(40):
+        C = rng.integers(0, mod, size=(20000, 9)); step = rng.choice([1 &lt;&lt; (H - 1), 1 &lt;&lt; (H - 2)] if H &gt; 2 else [2, 1], size=(20000, 1))
+        C2 = (C + step*rng.integers(0, 2, size=(20000, 9))) % mod
+        same = (cap(C @ MG.T, H) == cap(C2 @ MG.T, H)).all(axis=1) &amp; (C != C2).any(axis=1)
+        A, B = C[same], C2[same]; hits += len(A)
+        if len(A): bad += int((cap(A @ MALL.T, H) != cap(B @ MALL.T, H)).any(axis=1).sum())
+    print('%s: pairs of distinct forms agreeing on the probes: %d; of these, pairs differing somewhere on all of (Z/%d)^4: %d' % (name, hits, mod, bad))
+# 3. the histogram of ranks and the count by the paper's reduction, recomputed
+def card(x, t): return (x*x - x*t, t*t - x*t, x*t)        # cardinal polynomials for (1,0),(0,1),(1,1)
+Md = np.array([[a*b for a in card(*X) for b in card(*Y)] for X, Y in G36], dtype=np.int64)
+def rank2(rs):
+    rs = list(rs); r = 0
+    for bit in range(9):
+        piv = next((i for i in range(r, len(rs)) if rs[i] &gt;&gt; bit &amp; 1), None)
+        if piv is None: continue
+        rs[r], rs[piv] = rs[piv], rs[r]
+        for i in range(len(rs)):
+            if i != r and rs[i] &gt;&gt; bit &amp; 1: rs[i] ^= rs[r]
+        r += 1
+    return r
+hist = [0]*10
+for v in itertools.product((1, 2, 0), repeat=9):
+    v = np.array(v); delta = np.where(v == 1, 2, 4); val = Md @ v; keep = (val % 4 == 0)
+    D = (Md[keep]*delta // 4) % 2
+    assert ((Md[keep]*delta) % 4 == 0).all()
+    hist[rank2([int(sum(int(b) &lt;&lt; i for i, b in enumerate(row))) for row in D])] += 1
+print('histogram of ranks:', hist, ' total', sum(hist), ' weighted sum', sum(n &lt;&lt; r for r, n in enumerate(hist)), ' (%.0fs)' % (time.time() - t0), flush=True)
+# 4. direct count of distinct 36-probe records over all 8^9 coefficient arrays, no reduction used
+pw = np.array([4**k for k in range(18)], dtype=np.uint64); uniq = np.zeros((0, 2), dtype=np.uint64)
+digits = np.array(list(itertools.product(range(8), repeat=7)), dtype=np.int64)      # last seven coefficients
+base7 = digits @ M36[:, 2:].T
+for a in range(8):
+    for b in range(8):
+        R = cap(base7 + a*M36[:, 0] + b*M36[:, 1], 3).astype(np.uint64)
+        packed = np.stack([R[:, :18] @ pw, R[:, 18:] @ pw], axis=1)
+        uniq = np.unique(np.concatenate([uniq, np.unique(packed, axis=0)]), axis=0)
+    print('  first coefficient %d done, distinct records so far %d (%.0fs)' % (a, len(uniq), time.time() - t0), flush=True)
+print('distinct cap-three records over all 8^9 arrays:', len(uniq))
+# 5. is every one of the 36 probes necessary? drop one and see whether two records merge
+need = 0
+for c in range(36):
+    u = uniq.copy(); col, sh = (0, c) if c &lt; 18 else (1, c - 18)
+    u[:, col] &amp;= ~(np.uint64(3) &lt;&lt; np.uint64(2*sh))
+    if len(np.unique(u, axis=0)) &lt; len(uniq): need += 1
+print('probes whose removal merges two records:', need, 'of 36  (%.0fs)' % (time.time() - t0))
+</code></pre>
+<p></p>
+<p><strong>Draft 2, reviewed 19 December.</strong> The adaptive depth 8H − 7 and the fixed lower bound 36·2<sup>H−3</sup>: no error found. The review, with a table of the computation behind the bound 17 at cap three, is on <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Seventeen-adaptive-questions/">Seventeen adaptive questions</a>.</p>
+</article></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

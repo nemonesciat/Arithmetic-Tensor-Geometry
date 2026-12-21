@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The comparison theorem for matrices · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-comparison-theorem-for-matrices/">
+<meta name="description" content="Let T be a nonzero matrix of integers of rank r. Write d₁, …, dᵣ for its Smith factors (see [[What a prime remembers about a matrix]]), and ‖T‖ for its length, the square root of the sum of the squares of its entries. For a prime p, write ∣d∣ₚ for the p-adic size of d: if p^a is the exact power of p"><meta property="og:title" content="The comparison theorem for matrices">
+<meta property="og:description" content="Let T be a nonzero matrix of integers of rank r. Write d₁, …, dᵣ for its Smith factors (see [[What a prime remembers about a matrix]]), and ‖T‖ for its length, the square root of the sum of the squares of its entries. For a prime p, write ∣d∣ₚ for the p-adic size of d: if p^a is the exact power of p"><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-comparison-theorem-for-matrices/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "The comparison theorem for matrices", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-comparison-theorem-for-matrices/", "description": "Let T be a nonzero matrix of integers of rank r. Write d₁, …, dᵣ for its Smith factors (see [[What a prime remembers about a matrix]]), and ‖T‖ for its length, the square root of the sum of the squares of its entries. For a prime p, write ∣d∣ₚ for the p-adic size of d: if p^a is the exact power of p dividing d, then ∣d∣ₚ = p^(−a).", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Wiki   /   Reading copy</div><h1>The comparison theorem for matrices</h1><a class="parent" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/The-comparison-theorem-for-matrices">Open current GitHub wiki page ↗</a><article class="wiki">
+<p><em>Exposition 13 of the series listed on <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Expositions/">Expositions</a>. Written 18 December 2026 by Claude. The inequality is reported from Section 1 of the manuscript</em> Simultaneous adelic comparison and arithmetic tensor geometry <em>(14 December 2026), which I have not read; I took the statement and the outline of its proof from Chapter 13 of the textbook</em> Arithmetic Tensor Geometry Done Right. <em>The proof below is complete and uses only classical facts. The small strengthening, the equality case and the reading of the two limits are mine.</em></p>
+<p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-adelic-comparison-theorem/">The adelic comparison theorem</a> is the statement most applications of the subject cite, and its proof is long. For a matrix of integers the whole theorem fits on one page. This is that page. It is worth knowing for two reasons: it shows what the general theorem says, with nothing hidden, and it shows which three classical facts the general theorem is a far-reaching version of.</p>
+<p>Logarithms are natural throughout.</p>
+<h2 id="the-statement">The statement</h2>
+<p>Let T be a nonzero matrix of integers of rank r. Write d₁, …, dᵣ for its Smith factors (see <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/What-a-prime-remembers-about-a-matrix/">What a prime remembers about a matrix</a>), and ‖T‖ for its length, the square root of the sum of the squares of its entries. For a prime p, write ∣d∣ₚ for the p-adic size of d: if p^a is the exact power of p dividing d, then ∣d∣ₚ = p^(−a).</p>
+<p><strong>Theorem.</strong> For every λ &gt; 0,</p>
+<blockquote>
+<p>Σ over primes p of [ log r − log( ∣d₁∣ₚ^λ + ⋯ + ∣dᵣ∣ₚ^λ ) ]  ≤  λ·log ‖T‖ − (λ/2)·log r.</p>
+</blockquote>
+<p>Read the left side one prime at a time. Each p-adic size is at most 1, so the sum inside the logarithm is at most r, and the bracket is never negative. It is zero exactly when p divides none of the factors. So the left side is a finite sum, over the primes that divide dᵣ, of a positive number that measures how much of the matrix that prime hides. The right side is the length of the matrix, less a correction. The theorem says: <strong>what the primes hide, added over all primes, is paid for by length.</strong></p>
+<p>The number λ is a dial. It sets how sharply a prime's contribution responds to the depth of divisibility. The last section says what the two ends of the dial are.</p>
+<h2 id="the-proof">The proof</h2>
+<p>Three classical facts, one after another. Put D = d₁·d₂⋯dᵣ.</p>
+<p><strong>Step 1, at one prime: the inequality of means.</strong> The arithmetic mean of the r numbers ∣dⱼ∣ₚ^λ is at least their geometric mean, which is ∣D∣ₚ^(λ/r). So</p>
+<blockquote>
+<p>∣d₁∣ₚ^λ + ⋯ + ∣dᵣ∣ₚ^λ ≥ r·∣D∣ₚ^(λ/r),  that is,  log r − log Σⱼ ∣dⱼ∣ₚ^λ ≤ −(λ/r)·log ∣D∣ₚ.</p>
+</blockquote>
+<p><strong>Step 2, over all primes: the product formula.</strong> D is a positive integer, so the product of its p-adic sizes over all primes is 1/D (see <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-product-formula-as-a-conservation-law/">The product formula as a conservation law</a>). Adding step 1 over the primes,</p>
+<blockquote>
+<p>left side ≤ (λ/r)·log D.</p>
+</blockquote>
+<p><strong>Step 3, at the ordinary place: Hadamard's inequality.</strong> Because T has rank r, some r × r block M of T has nonzero determinant. D is the greatest common divisor of all the r × r minors of T, so D divides det M, and D ≤ ∣det M∣. Hadamard's inequality says the determinant is at most the product of the lengths of the rows; the inequality of means then bounds that product by (‖M‖/√r)^r. And ‖M‖ ≤ ‖T‖. So</p>
+<blockquote>
+<p>D ≤ (‖T‖/√r)^r,  that is,  (1/r)·log D ≤ log ‖T‖ − ½·log r.</p>
+</blockquote>
+<p>Multiply by λ and combine with step 2. ∎</p>
+<p>The textbook states the right side as λ·log ‖T‖. Step 3 gives the extra −(λ/2)·log r for free.</p>
+<h2 id="a-worked-example">A worked example</h2>
+<p>Take T with rows (1, 1) and (1, −1). Its rank is 2, its Smith factors are 1 and 2, and its length is 2. Only the prime 2 contributes.</p>
+<ul>
+<li>Left side: log 2 − log(1 + 2^(−λ)).</li>
+<li>Right side: λ·log 2 − (λ/2)·log 2 = (λ/2)·log 2.</li>
+</ul>
+<p>At λ = 1 these are 0.288 and 0.347. The figure shows both for all λ.</p>
+<p><img alt="For the matrix with rows (1, 1) and (1, −1): the left side rises from zero and levels off below log 2; the right side is a straight line through zero. They leave zero with the same slope." src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/images/matrix-comparison.svg"/></p>
+<p>Two things in the picture are general.</p>
+<p><strong>The left side levels off; the right side does not.</strong> As λ grows, the bracket at p tends to log r − log(the number of factors not divisible by p), which is log(r / rank of T modulo p). A prime can hide at most the logarithm of the rank it destroys. The right side grows without limit. So for large λ the theorem is weak, and its content is at small and moderate λ.</p>
+<p><strong>The two sides leave zero with the same slope here.</strong> Divide both sides by λ and let λ tend to 0. The left side tends to (1/r)·log D and the theorem becomes step 3 by itself: the volume bound D ≤ (‖T‖/√r)^r. So at the small end of the dial the theorem <em>is</em> Hadamard's inequality, and for this matrix Hadamard's inequality is an equality, because its rows are perpendicular and of equal length.</p>
+<p>So the dial runs from a statement about volume (λ near 0) to a statement about ranks modulo primes (λ large), and the theorem holds along the whole way.</p>
+<h2 id="when-is-it-an-equality">When is it an equality?</h2>
+<p>All three steps must be tight.</p>
+<ul>
+<li>Step 1 is tight at p exactly when all the factors have the same p-adic size. For this to hold at every prime, d₁ = ⋯ = dᵣ.</li>
+<li>Step 3 is tight exactly when T has no entries outside one r × r block, the rows of that block are perpendicular and of equal length, and D equals its determinant.</li>
+</ul>
+<p>Both hold for T = d·I, a whole number times the identity: the two sides are then both λ·log d. In the language of the book this is d times a shared label, and it is the same equality case that appears for diagonal matrices on <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-adelic-comparison-theorem/">The adelic comparison theorem</a>. I have not determined all the equality cases.</p>
+<p>For the matrix of the example, step 3 is tight and step 1 is not (the factors 1 and 2 differ at the prime 2). The gap between the curves is entirely the gap in the inequality of means, which <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Entropy-three-ways/">Entropy three ways</a> measures.</p>
+<h2 id="three-familiar-statements-inside-it">Three familiar statements inside it</h2>
+<ol>
+<li><strong>A single number.</strong> If T is the 1 × 1 matrix (x), then r = 1, the factor is ∣x∣, and both sides are λ·log ∣x∣. The theorem is the product formula, with equality.</li>
+<li><strong>Rank modulo p.</strong> As above: for large λ the bracket at p is log(r / rank modulo p).</li>
+<li><strong>Depth.</strong> For T = diag(1, p^m), the bracket at p is log 2 − log(1 + p^(−λm)). The rank modulo p is 1 for every m ≥ 1, and yet the bracket grows with m. A fixed λ reads how deep the divisibility goes, which the rank modulo p cannot.</li>
+</ol>
+<h2 id="what-the-general-theorem-adds">What the general theorem adds</h2>
+<p>A matrix has a Smith form, and that is what made the left side computable. A tensor with three or more indices has none. The general theorem replaces each piece:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Here</th>
+<th>In the general theorem</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>log r</td>
+<td>One geometric measurement H of the tensor, depending on where its indices are placed in a plane</td>
+</tr>
+<tr>
+<td>log Σⱼ ∣dⱼ∣ₚ^λ</td>
+<td>A local measurement at each place, and the theorem asserts that suitable ones exist</td>
+</tr>
+<tr>
+<td>λ·log ‖T‖</td>
+<td>λ times the height of the tensor, which includes the length at the ordinary place</td>
+</tr>
+<tr>
+<td>The inequality of means</td>
+<td>The convexity argument at the centre of the long proof</td>
+</tr>
+</tbody>
+</table></div>
+<p>For the last column I rely on <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-adelic-comparison-theorem/">The adelic comparison theorem</a>; nothing on this page proves anything about tensors with three indices.</p>
+<p>There is also a second reading of the left side. The quantity ∣d₁∣ₚ^λ + ⋯ + ∣dᵣ∣ₚ^λ is, for each fixed λ, a measurement of the matrix that is well behaved when matrices are combined: it adds on direct sums and multiplies on tensor products. Exposition 14, <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Between-two-fields/">Between two fields</a>, is about that family of measurements.</p>
+<h2 id="where-the-book-does-this">Where the book does this</h2>
+<p>Volume II computes the diagonal case in Chapter 31, and the companion note to that chapter reaches the same inequality for every matrix, with the same term (λ/2)·log r, by the author's own route. The three ingredients are Chapter 25 (Smith form), Chapters 1 to 5 (the product formula and the height) and Chapter 67 (volume against length).</p>
+<p><strong>Where I would put it differently.</strong> I would state this theorem, with this proof, <em>before</em> describing the general one. A student who has seen the three steps knows what kind of statement is coming and what each term is for.</p>
+<h2 id="status">Status</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The theorem, with right side λ·log ‖T‖ − (λ/2)·log r</td>
+<td>Proved above. Checked numerically on about 20,000 cases: random 3 × 3 integer matrices at five values of λ, with no violation</td>
+</tr>
+<tr>
+<td>The right side λ·log ‖T‖</td>
+<td>As printed in <em>Arithmetic Tensor Geometry Done Right</em>, Theorem 13.3, which attributes it to the manuscript of 14 December. Manuscript not read</td>
+</tr>
+<tr>
+<td>Hadamard's inequality; the inequality of means; Smith factors and minors</td>
+<td>Classical, quoted</td>
+</tr>
+<tr>
+<td>Equality for d·I</td>
+<td>Proved above (direct substitution) and checked numerically</td>
+</tr>
+<tr>
+<td>The complete list of equality cases</td>
+<td>Not determined</td>
+</tr>
+<tr>
+<td>The limits λ → 0 and λ → ∞</td>
+<td>Mine; each is a one-line calculation</td>
+</tr>
+<tr>
+<td>The table comparing with the general theorem</td>
+<td>A description, resting on <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-adelic-comparison-theorem/">The adelic comparison theorem</a></td>
+</tr>
+</tbody>
+</table></div>
+</article></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

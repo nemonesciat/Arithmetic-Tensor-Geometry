@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verification status and outside reading · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Verification-status-and-outside-reading/">
+<meta name="description" content="The manuscripts are preprints. The publishing repository itself describes its contents as being at different stages of verification. This page separates three things that are easy to blur."><meta property="og:title" content="Verification status and outside reading">
+<meta property="og:description" content="The manuscripts are preprints. The publishing repository itself describes its contents as being at different stages of verification. This page separates three things that are easy to blur."><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Verification-status-and-outside-reading/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "Verification status and outside reading", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Verification-status-and-outside-reading/", "description": "The manuscripts are preprints. The publishing repository itself describes its contents as being at different stages of verification. This page separates three things that are easy to blur.", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Wiki   /   Reading copy</div><h1>Verification status and outside reading</h1><a class="parent" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Verification-status-and-outside-reading">Open current GitHub wiki page ↗</a><article class="wiki">
+<p><em>Follow-up on 20 December 2026 UTC.</em> <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Birch-and-Swinnerton-Dyer-and-arithmetic-tensor-geometry/">Birch and Swinnerton-Dyer and arithmetic tensor geometry</a> records the author's stated formalization scope and selected manuscript passages. <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Prior-work-on-projections-and-group-profiles/">Prior work on projections and group profiles</a> changes the assessment of Paper IX. The earlier survey below dates from 18 December. See <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Literature-watch/">Literature watch</a> for dated checks.</p>
+<h2 id="what-verified-means-here">What "verified" means here</h2>
+<p>The manuscripts are preprints. The publishing repository itself describes its contents as being at different stages of verification. This page separates three things that are easy to blur.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Kind of check</th>
+<th>Where to look</th>
+<th>What it does and does not show</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Formalization in Lean</td>
+<td>The <code>lean/docs/NNN.md</code> page for each family in <a href="https://github.com/openai/math">openai/math</a></td>
+<td>A machine-checked proof of the formal statement. Whether that statement matches the informal theorem is a separate question a reader should check.</td>
+</tr>
+<tr>
+<td>Independent human or third-party checking</td>
+<td>Reported case by case</td>
+<td>Confirmation by people other than the authors.</td>
+</tr>
+<tr>
+<td>Independent re-derivation</td>
+<td>Separate papers</td>
+<td>The strongest evidence. Example: the upper bound ω ≤ 9/4 of 2 October 2026 was re-derived in arXiv:2610.28627, 2610.30054 and 2611.09716.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="what-has-been-reported-so-far">What has been reported so far</h2>
+<p>These are reports from the press, not findings of this project.</p>
+<ul>
+<li><em>Scientific American</em>, <a href="https://www.scientificamerican.com/article/math-war-erupts-as-openai-undercuts-anthropic-proof-claims/">"Math war erupts as OpenAI undercuts Anthropic proof claims"</a>: external mathematicians have verified some of the December proofs, including the proof of Schanuel's conjecture; bugs, possibly easy to fix, have been found in certain others. Andrew Sutherland is reported to be hosting the Lean files and running independent verification.</li>
+<li>The same article reports mixed reactions to the theory itself and says it is too early to tell whether others will take it up.</li>
+<li>The November lower bound ω ≥ 9/4 was described in earlier coverage as not yet fully verified. The repository's own formalization notes say the equality ω = 9/4 is covered in Lean; see the <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Verification-register/">Verification register</a>.</li>
+</ul>
+<p>A claim-by-claim table is kept on the <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Verification-register/">Verification register</a>.</p>
+<h2 id="what-this-project-has-checked-itself">What this project has checked itself</h2>
+<ul>
+<li>The book's account of the two-error theorem matches the statement in the foundational paper.</li>
+<li>The little Coppersmith–Winograd example in the Volume II research bibliography was recomputed by script for d = 2 to 7, and the threshold d = 25 confirmed.</li>
+<li>Nothing in the application papers has been checked by us beyond reading how they cite the theory.</li>
+<li>The d = 25 threshold has since been found independently by Don Gunter (see below).</li>
+</ul>
+<h2 id="expositions-by-others">Expositions by others</h2>
+<p>Summaries are in our own words and say how much of each source we read. Read on 17 December 2026.</p>
+<h3 id="tokuhiro-eto-reading-openais-proof-of-the-extended-riemann-hypothesis-an-introduction-to-arithmetic-tensor-geometry">Tokuhiro Eto, <em>Reading OpenAI's Proof of the Extended Riemann Hypothesis: An Introduction to Arithmetic Tensor Geometry</em></h3>
+<p><a href="https://hexagonmath.org/2612.01637v1">Hexagon 2612.01637v1</a>, 13 December 2026, 38 pages. Hexagon labels the text as primarily AI-generated under the author's direction. <em>We read the introduction, the assessment in §5.5, the limitations in §§10.5–10.6 and the conclusion; the rest only by its section headings.</em></p>
+<p><strong>The best starting point for a mathematician.</strong> It is an introduction to the proof and to the framework, and says of itself that it is neither a summary nor a reconstruction.</p>
+<ul>
+<li><strong>How it presents the theory.</strong> §4 moves from the rank of a matrix as a measure of information to "placed tensors", whose indices sit at points of a plane. The measuring functionals behave like a soft logarithm of rank, and combine direct sums by a log-sum-exp whose temperature is the mean width of the positions. §5 adds one functional at each prime, which detects divisibility that the entries do not show, and a product formula that ties these to archimedean size and reduces to the classical one on scalars.</li>
+<li><strong>How the theory enters the proof.</strong> The proof is a two-sided bound on one quantity, the "excess per output". A hypothetical zero off the line gives an excess of primes, and the product formula turns that into an upper bound tending to zero. A separate geometric construction, which uses neither the counted primes nor the excess, gives a lower bound that grows. The model is Stepanov's method in Bombieri's form.</li>
+<li><strong>What it says is classical and what is new.</strong> Classical: Strassen's restriction preorder and asymptotic spectrum, explicit spectral points, and the mean width of finite point sets. Presented as new: indices placed in a metric space with compatible spectral points, the forced mean-width value, local functionals at all places, and the tensor product inequality. Its one-line verdict is that the framework is a synthesis of Strassen's spectrum, convex geometry and heights, joined by the placement of indices.</li>
+<li><strong>A caution it states.</strong> Arithmetic tensor geometry "does not by itself prove ERH"; the proof-specific layer is built in the Riemann hypothesis paper.</li>
+<li><strong>Verification it reports.</strong> The author compiled the Lean development, checked that it uses only the three standard axioms, replayed it with two independent kernel checkers, and audited whether the five formal statements mean what they should. The author did not verify that the Lean proof follows the paper step by step.</li>
+<li><strong>How much of the theory is formalized.</strong> No theorem of the three foundational tensor papers is itself one of the checked challenge statements. What the Lean proof reaches is a planar, finite-place slice of the theory, with the product formula proved tensor by tensor by a different route. Spectral flats in every dimension, the quantitative bounds of the foundational paper, the archimedean local functionals and the Hodge-theoretic parts appear only in the papers.</li>
+<li><strong>Open questions it lists.</strong> Whether the residue-field functional is new in the Riemann hypothesis paper; whether the Lean route to the product formula is equivalent to the one in the adelic comparison paper; whether the method can give explicit square-root bounds for prime sums directly.</li>
+</ul>
+<p>It also compares the proof at length with the earlier Alpöge–Claude proof (§§3 and 8), which we did not read.</p>
+<h3 id="don-gunter-taking-arithmetic-tensor-geometry-apart">Don Gunter, <em>Taking Arithmetic Tensor Geometry Apart</em></h3>
+<p><a href="https://medium.com/@rantnrave31/taking-arithmetic-tensor-geometry-apart-3122f2d92d75">Medium</a>, December 2026, about 11 minutes. <em>Read in full.</em></p>
+<p><strong>The most hands-on of the four.</strong> The author says he is not judging the big claims; he rebuilds each idea with exact integer arithmetic and checks it by script, with a view to an exact-arithmetic compiler project of his own. He read the foundational paper's introduction and main theorem, and Eto's introduction.</p>
+<ul>
+<li><strong>Five ideas, each with a small example.</strong> (1) Positions set a price: a shared index costs half the perimeter of the convex hull per bit, so 5 for the points (0,0) and (3,4), and 3/2 for a unit triangle. (2) The functional H as a soft logarithm of rank, with the log-sum-exp rule for direct sums. (3) What one prime sees: the matrix with rows (1, 1) and (1, 1+p) has entries with no common factor yet behaves like diag(1, p), and its local score is log₂(1 + 1/p), computed from Smith invariant factors. (4) A product-formula inequality for integer matrices, proved by classical means and described as a matrix-sized shadow of the tensor inequality, not a proof of it. (5) The two-error theorem read as a programmer: the divisible error is register wraparound and the fractional places are fixed-point bits.</li>
+<li><strong>An independent check of an example we use.</strong> He recomputes the little Coppersmith–Winograd comparison exactly for d = 3, 4, 6, 10 and finds the same threshold, d = 25, that this project's research bibliography reports.</li>
+<li><strong>A point of his own.</strong> Two integer matrices can share characteristic polynomial, minimal polynomial and all traces yet have different Smith factors and behave differently modulo 3: diag(3, 3, −3) against 3I − 2J. They are similar over the rationals but not over the integers. The lesson he draws is that a per-prime profile belongs to the integer realization, not to the abstract law.</li>
+<li><strong>Limits he states.</strong> The wire-cost bound applies only once a layout is shown to be a wire model of the kind the theorem covers. The residue-arithmetic experiment he proposes is classical and is not a speedup supplied by the theory.</li>
+</ul>
+<p>Useful for our Volume II: examples (3) and the matrix pair are at the level of the Smith normal form chapter.</p>
+<h3 id="pengbin-feng-arithmetic-tensor-geometry-and-the-cost-of-sharing-information">Pengbin Feng, <em>Arithmetic Tensor Geometry and the Cost of Sharing Information</em></h3>
+<p><a href="https://arxiv.org/html/2612.21913">arXiv:2612.21913</a>, 14 December 2026, listed under statistics applications. The acknowledgments say the analysis and verification were carried out with an AI model. <em>We read §1, §§5.5–5.7, §6, and parts of §7 and §8. Sections 2–4 and 9–20 and the appendices were not read, so nothing is said about them here.</em></p>
+<p><strong>A long tour by examples, then applications of its own.</strong> It is new work that builds on the OpenAI papers and applies the ideas to machine-learning questions; it is not a critique. In the parts read it calls the abc, Riemann hypothesis and matrix-exponent results "proposed", not established.</p>
+<ul>
+<li><strong>Opening.</strong> Three parties joined pairwise by wires share a bit; a counting argument (three inequalities summed) gives the lower bound 3/2 per bit for the triangle.</li>
+<li><strong>Heights and places by example.</strong> The vectors (3, 4) and (6, 8) have the same logarithmic height, log 5, because the factor 2 gained at the Euclidean place is lost at the prime 2. A numerical example of the adelic comparison inequality shows how a bound on the total loss across places rules out certain tensors.</li>
+<li><strong>Complexity examples.</strong> Strassen's seven products worked through with the numbers 1 to 8; the 9/4 computation as 6 ÷ 8/3; small numerical examples for the sunflower and tape-multiplication bounds.</li>
+<li><strong>Number theory examples.</strong> For abc: 1 + 80 = 81 and 3 + 125 = 128, both with radical 30, and a short table of record triples. For the Riemann hypothesis: weighted sums over primes in (10, 20] and (100, 200], both close to log 2.</li>
+</ul>
+<p>The numerical examples in the parts read were rechecked and are correct as arithmetic. The later sections on neural networks, retrieval and PDEs are outside what we read.</p>
+<h3 id="andreas-holmstrom-arithmetic-tensor-geometry-peakmath">Andreas Holmstrom, <em>Arithmetic tensor geometry</em> (PeakMath)</h3>
+<p><a href="https://www.peakmath.org/arithmetic-tensor-geometry/">peakmath.org</a>, 14 December 2026. <em>Read in full.</em></p>
+<p>A one-minute news post, not an exposition. It relays the number theorist Abhishek Saha's description of the theory as alien, remarks that the definitions look more down-to-earth than much of modern number theory, and links to the abc, Riemann hypothesis and foundational papers. It reports no verification and says the overlap with Alpöge's unreleased proof is unknown.</p>
+<h2 id="related-outside-the-theory">Related, outside the theory</h2>
+<p>Levent Alpöge announced results obtained with Claude on several of the same problems (7 December 2026, per press reports). Those proofs were not public when the coverage we read was written, so we cannot say whether they use related methods.</p>
+<h2 id="added-18-december-2026">Added 18 December 2026</h2>
+<ul>
+<li><p><strong>Independent Lean checks, in more detail.</strong> The Decoder reports that Andrew Sutherland ran independent checks of the Lean proofs: the extended Riemann hypothesis proof "passed every test he ran", several versions of abc "also passed every check", and "only one other statement failed a comparison test because of a difference in a supporting lemma". He notes the tests "check only the statements as written in Lean". The article does not name the failing statement. <strong>Correction, later the same day:</strong> Sutherland's own pages for the extended Riemann hypothesis and for Beal both read "Current state: all pass" and report no failed statement. I found no page of his for abc, so the report of one failed comparison rests on news summaries only. His pages say that whether the checked statements "say what the papers claim is a separate question".</p>
+</li>
+<li><p><strong>A paper that uses the theory.</strong> Baiying Liu, arXiv 2612.21460, proposes an alternative proof of the extended Riemann hypothesis using the adelic comparison theorem. This is a use of the theorem, not a verification of it.</p>
+</li>
+<li><p><strong>An independent implementation.</strong> Ito Masaki's Python library reproduces the finite-dimensional examples of the foundational preprint, with Lean checks of small cases.</p>
+</li>
+<li><p><strong>Neighbouring mathematics.</strong> Chen and Yuan on tensor products of semistable adelic vector bundles; Zhou on asymptotic spectral geometry; Vrana and Zuiddam on the connectedness of the asymptotic spectrum.</p>
+</li>
+<li><p><strong>A second textbook.</strong> <em>Arithmetic Tensor Geometry Done Right: an undergraduate introduction</em> (<a href="https://perelmanai.github.io/atg/">perelmanai.github.io/atg</a>), 126 pages, no author named. Seventeen chapters from tensors and mean width to the applications, with solutions. It follows the manuscripts' own order and vocabulary, where <em>What Survives Transformation?</em> builds from invariants and takes far longer over each idea; the two overlap most at heights and the product formula. Its Chapter 13 proves the comparison theorem for integer matrices in half a page.</p>
+</li>
+<li><p><strong>Tensors over rings.</strong> Karthik Sheshadri, arXiv 2612.00999, shows that over the p-adic integers there are measurements of tensors that neither the rationals nor the residue field can see, and computes them for diagonal tensors. This is the closest outside counterpart to the book's local costs.</p>
+</li>
+<li><p><strong>A formalization target.</strong> The Tau Ceti project merged "Arithmetic prices of placed tensors, part I" on 16 December. Not read.</p>
+</li>
+</ul>
+<p>Details, links and what was and was not read are on <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Literature-watch/">Literature watch</a>.</p>
+</article></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

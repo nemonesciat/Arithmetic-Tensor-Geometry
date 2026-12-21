@@ -1,0 +1,27 @@
+{
+  "id": "xvi-theorem-2",
+  "paper": "XVI",
+  "label": "Theorem 2",
+  "kind": "Theorem",
+  "topic": "Feedback and memory",
+  "summary": "When a compatible shear removes the coupling",
+  "excerpt_tex": "\\begin{theorem}\nThe following are equivalent.\n\\begin{enumerate}\n\\item $D_s(P)=0$.\n\\item A compatible shear $(x,y)\\mapsto(x,y-g(x))$ conjugates $F_P$ to $F_0$.\n\\item At each precision $F_P$ and $F_0$ are conjugate by some permutation of the finite plane.\n\\end{enumerate}\n\\end{theorem}",
+  "excerpt_type": "statement environment",
+  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/notes/visibility/paper-xvi-coupling.tex#L84-L92",
+  "catalogue_source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xvi-coupling.tex#L85-L92",
+  "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xvi-theorem-2/",
+  "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xvi/",
+  "lean": [
+    {
+      "id": "Coupling:fixedObstruction",
+      "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/Coupling.lean#L18"
+    }
+  ],
+  "evidence_note": "fixedObstruction",
+  "status": "Manuscript statement",
+  "keywords": [
+    "Integral conjugacy",
+    "switching systems",
+    "memory"
+  ]
+}

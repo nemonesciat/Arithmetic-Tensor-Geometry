@@ -1,0 +1,27 @@
+{
+  "id": "xx-theorem-8",
+  "paper": "XX",
+  "label": "Theorem 8",
+  "kind": "Theorem",
+  "topic": "Prices and resources",
+  "summary": "Coprime period constraints",
+  "excerpt_tex": "\\begin{theorem}\nAn isotropic consecutive schedule of length $N$ forces coprime divisors $a,b$ of $N$ with $a\\ge n$, $b\\ge m$ and $ab\\mid N$. Thus $N=nm$ is possible exactly when $\\gcd(n,m)=1$. In square odd dimension $d$ one needs at least $d(d+1)$ views. This is sharp for $d=5$ and every $d=2^k-1\\ge3$.\n\\end{theorem}",
+  "excerpt_type": "statement environment",
+  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/notes/visibility/paper-xx-observation.tex#L244-L247",
+  "catalogue_source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xx-observation.tex#L245-L247",
+  "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xx-theorem-8/",
+  "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xx/",
+  "lean": [
+    {
+      "id": "RotationViews:periodCost",
+      "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/RotationViews.lean#L55"
+    }
+  ],
+  "evidence_note": "periodCost",
+  "status": "Manuscript statement",
+  "keywords": [
+    "Projection geometry",
+    "tensor recovery",
+    "rotations"
+  ]
+}

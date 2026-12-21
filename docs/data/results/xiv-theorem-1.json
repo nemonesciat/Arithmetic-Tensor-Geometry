@@ -1,0 +1,27 @@
+{
+  "id": "xiv-theorem-1",
+  "paper": "XIV",
+  "label": "Theorem 1",
+  "kind": "Theorem",
+  "topic": "Feedback and memory",
+  "summary": "Quantitative trapping and solenoid recovery",
+  "excerpt_tex": "\\begin{theorem}\nSuppose\n\\[\n |\\delta(u,w)-\\delta(v,b)|\\le A|u-v|+B|w-b|,\n \\qquad A,B\\ge0,\\quad A+4B<3,\\quad A+4B/3<2.\n\\]\nThen $F$ maps $D$ injectively into its interior relative to the cylinder. Its attracting set $K=\\bigcap_{n\\ge0}F^n(D)$ is conjugate to the inverse limit of circle tripling with its shift. At every specified present angle the possible memory values on $K$ form a Cantor set.\n\\end{theorem}",
+  "excerpt_type": "statement environment",
+  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/notes/visibility/paper-xiv-memory.tex#L30-L38",
+  "catalogue_source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xiv-memory.tex#L31-L38",
+  "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xiv-theorem-1/",
+  "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xiv/",
+  "lean": [
+    {
+      "id": "ChangingTensor:stableCone",
+      "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/ChangingTensor.lean#L150"
+    }
+  ],
+  "evidence_note": "stableCone",
+  "status": "Manuscript statement",
+  "keywords": [
+    "Solenoids",
+    "dynamical systems",
+    "feedback"
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "id": "iv-theorem-g",
+  "paper": "IV",
+  "label": "Theorem G",
+  "kind": "Theorem",
+  "topic": "Observation and learning",
+  "summary": "Order sensitivity at a fixed height",
+  "excerpt_tex": "\\textbf{Theorem G (one height).} Fix a tree height and an answer event $E$ specified independently of the weights. Sort the two child spins at every vertex. Write $m$ for the histogram of parent and sorted child pair over all vertices. For each mixed type $t=(i;\\{j,k\\})$, $j<k$, let $l_t$ count occurrences with the smaller child on the left. Let $N_E(m,l)$ count spin assignments in $E$ with these statistics. The answer weight is independent of the ordered realization exactly when, for every $m$,\n\\[\n N_E(m,l)=N_E(m,0)\\prod_{t\\ {\\rm mixed}}\\binom{m_t}{l_t}\n                   \\qquad (0\\le l_t\\le m_t).\n\\]\nThis tests each answer separately, including the case of zero counts.",
+  "excerpt_type": "opening passage",
+  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/notes/ternary-growth/paper-iv-spin.tex#L565-L571",
+  "catalogue_source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-iv-spin.tex#L566",
+  "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iv-theorem-g/",
+  "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/iv/",
+  "lean": [
+    {
+      "id": "Pooling:histogram",
+      "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/Pooling.lean#L6"
+    }
+  ],
+  "evidence_note": "histogram",
+  "status": "Manuscript statement",
+  "keywords": [
+    "Spin systems",
+    "partition functions",
+    "coarse graining"
+  ]
+}

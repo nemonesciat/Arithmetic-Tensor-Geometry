@@ -1,0 +1,27 @@
+{
+  "id": "xxi-proposition-line-181",
+  "paper": "XXI",
+  "label": "Proposition (line 181)",
+  "kind": "Proposition",
+  "topic": "Computation and internal observers",
+  "summary": "Exact linear observation cost from translation invariance",
+  "excerpt_tex": "\\textbf{Proposition.} With nonadaptive exact linear measurements and an unrestricted decoder,\n\\[\n \\boxed{\\qquad w(f)=q-\\dim_{\\F_p}\\overline H_f .\\qquad}\n\\]\nEquivalently this is the number of nonzero cyclic factors in a minimal decomposition of $V/H_f$. It is unchanged by invertible affine coordinates on the parameter space.",
+  "excerpt_type": "opening passage",
+  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/notes/visibility/paper-xxi-accessible.tex#L180-L185",
+  "catalogue_source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxi-accessible.tex#L181",
+  "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxi-proposition-line-181/",
+  "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxi/",
+  "lean": [
+    {
+      "id": "Accessible:invariant",
+      "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/Accessible.lean#L8"
+    }
+  ],
+  "evidence_note": "invariant",
+  "status": "Manuscript statement",
+  "keywords": [
+    "Computational complexity",
+    "tensor iteration",
+    "PSPACE"
+  ]
+}

@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The dyadic output orbit and its distributions · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-dyadic-output-orbit-and-its-distributions/">
+<meta name="description" content="Set $P=(X(X-Y),2Y(X+2Y))$. Change its output by an arbitrary invertible two-by-two dyadic integral matrix $g$ and feed that pair of outputs back into the same rule. The new draft classifies the output growth of every such choice using $g$ modulo four."><meta property="og:title" content="The dyadic output orbit and its distributions">
+<meta property="og:description" content="Set $P=(X(X-Y),2Y(X+2Y))$. Change its output by an arbitrary invertible two-by-two dyadic integral matrix $g$ and feed that pair of outputs back into the same rule. The new draft classifies the output growth of every such choice using $g$ modulo four."><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-dyadic-output-orbit-and-its-distributions/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "The dyadic output orbit and its distributions", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-dyadic-output-orbit-and-its-distributions/", "description": "Set $P=(X(X-Y),2Y(X+2Y))$. Change its output by an arbitrary invertible two-by-two dyadic integral matrix $g$ and feed that pair of outputs back into the same rule. The new draft classifies the output growth of every such choice using $g$ modulo four.", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Wiki   /   Reading copy</div><h1>The dyadic output orbit and its distributions</h1><a class="parent" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/The-dyadic-output-orbit-and-its-distributions">Open current GitHub wiki page ↗</a><article class="wiki">
+<p><em>Paper XI · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xi-feedback.pdf#page=10">Draft 2, sections 10–11</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Generated-and-encoded-transcendence/">Generated and encoded transcendence</a></em></p>
+<p>Set <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><mo stretchy="false">(</mo><mi>X</mi><mo stretchy="false">(</mo><mi>X</mi><mo>−</mo><mi>Y</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mn>2</mn><mi>Y</mi><mo stretchy="false">(</mo><mi>X</mi><mo>+</mo><mn>2</mn><mi>Y</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">P=(X(X-Y),2Y(X+2Y))</annotation></semantics></math></span>. Change its output by an arbitrary invertible two-by-two dyadic integral matrix <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi></mrow><annotation encoding="application/x-tex">g</annotation></semantics></math></span> and feed that pair of outputs back into the same rule. The new draft classifies the output growth of <strong>every such choice</strong> using <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi></mrow><annotation encoding="application/x-tex">g</annotation></semantics></math></span> modulo four.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Growth of occupied bins</th>
+<th style="text-align:right">Exponent</th>
+<th style="text-align:right">Transcendental prevalence</th>
+<th style="text-align:right">Shannon entropy per digit</th>
+<th style="text-align:right">Classes in <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mrow><mi mathvariant="normal">S</mi><mi mathvariant="normal">L</mi></mrow><mn>2</mn></msub><mo stretchy="false">(</mo><mi mathvariant="double-struck">Z</mi><mi mathvariant="normal">/</mi><mn>4</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathrm{SL}_2(\mathbb Z/4)</annotation></semantics></math></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linear</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">16</td>
+</tr>
+<tr>
+<td>Fibonacci</td>
+<td style="text-align:right">0.69424…</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">2/3</td>
+<td style="text-align:right">8</td>
+</tr>
+<tr>
+<td>Tribonacci</td>
+<td style="text-align:right">0.87915…</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">3/4</td>
+<td style="text-align:right">8</td>
+</tr>
+<tr>
+<td>Maximal</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">16</td>
+</tr>
+</tbody>
+</table></div>
+<p>The Fibonacci and Tribonacci exponents are base-two logarithms of the positive roots of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>2</mn></msup><mo>=</mo><mi>x</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x^2=x+1</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>3</mn></msup><mo>=</mo><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo><mi>x</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x^3=x^2+x+1</annotation></semantics></math></span>. Sample primitive dyadic inputs from normalized Haar measure. The exponent measures how many bins are possible. Shannon entropy measures how uncertain the bin is under this sampling rule. Prevalence asks which part of the input measure gives a transcendental rate.</p>
+<h2 id="a-decision-using-two-digits">A decision using two digits</h2>
+<p>Let the rows of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>g</mi></mrow><annotation encoding="application/x-tex">g</annotation></semantics></math></span> be <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>a</mi><mo separator="true">,</mo><mi>b</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mo stretchy="false">(</mo><mi>c</mi><mo separator="true">,</mo><mi>d</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(a,b),(c,d)</annotation></semantics></math></span>. If <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math></span> is even, growth is maximal. Otherwise compute <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mi>a</mi><mi mathvariant="normal">/</mi><mi>c</mi></mrow><annotation encoding="application/x-tex">z=a/c</annotation></semantics></math></span> modulo four.</p>
+<ul>
+<li>For <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">z=0</annotation></semantics></math></span> growth is Fibonacci.</li>
+<li>For <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">z=2</annotation></semantics></math></span> growth is linear.</li>
+<li>For odd <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi></mrow><annotation encoding="application/x-tex">z</annotation></semantics></math></span> growth is linear if <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>z</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>2</mn><mo>+</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">(z-1)/2+d</annotation></semantics></math></span> is even and Tribonacci otherwise.</li>
+</ul>
+<p>This tests the image of infinity and the next residue direction. The first-step common valuation agrees for every choice of output. The next visit is where the dynamics can diverge.</p>
+<h2 id="the-new-return-scheme">The new return scheme</h2>
+<p>In the Tribonacci case take the section of even input ratios <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mi mathvariant="normal">/</mi><mi>Y</mi></mrow><annotation encoding="application/x-tex">X/Y</annotation></semantics></math></span>. Each return covers the whole section. The three branches have disjoint interiors in rate space.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Corrections</th>
+<th style="text-align:right">Length</th>
+<th style="text-align:right">Probability</th>
+<th>Action on remaining rate <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1/4</td>
+<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>+</mo><mi>s</mi><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">1+s/2</annotation></semantics></math></span></td>
+</tr>
+<tr>
+<td>2, 0, 1</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">1/4</td>
+<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>9</mn><mi mathvariant="normal">/</mi><mn>8</mn><mo>+</mo><mi>s</mi><mi mathvariant="normal">/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">9/8+s/8</annotation></semantics></math></span></td>
+</tr>
+<tr>
+<td>1, 1</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">1/2</td>
+<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi mathvariant="normal">/</mi><mn>4</mn><mo>+</mo><mi>s</mi><mi mathvariant="normal">/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">3/4+s/4</annotation></semantics></math></span></td>
+</tr>
+</tbody>
+</table></div>
+<p>The number of words stopped at a requested precision satisfies a three-term recurrence. The return choice has entropy 1.5 bits and consumes two digits on average, explaining the entropy rate 3/4. Section 10 proves the bounded-overlap step needed to pass from address entropy to bin entropy.</p>
+<h2 id="products-and-sampling">Products and sampling</h2>
+<p>For the rotation <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mo stretchy="false">(</mo><msub><mi>P</mi><mn>2</mn></msub><mo separator="true">,</mo><mo>−</mo><msub><mi>P</mi><mn>1</mn></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">S=(P_2,-P_1)</annotation></semantics></math></span>, two pure copies already attain every fractional rate. With independent primitive Haar sampling the resulting distribution is singular for every fixed finite number of copies. Nevertheless these distributions converge weakly to uniform measure as the number of copies grows. Section 11 proves this by passing to a stationary binary Markov chain, then studying convolution on the circle.</p>
+<p>For any two maps in the output orbit their polarized tensor product preserves matrix rank over the dyadics. In split coordinates a rank drop from two to one would require a nonzero solution to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>u</mi><mn>2</mn></msup><mo>+</mo><msup><mi>v</mi><mn>2</mn></msup><mo>=</mo><mn>6</mn><mo stretchy="false">(</mo><msup><mi>s</mi><mn>2</mn></msup><mo>+</mo><msup><mi>t</mi><mn>2</mn></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">u^2+v^2=6(s^2+t^2)</annotation></semantics></math></span>, excluded by reduction modulo 16 after primitive scaling. Full-rank starts for the square of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi></mrow><annotation encoding="application/x-tex">S</annotation></semantics></math></span> therefore remain full rank and reach every finite-precision bin by continuity and density. Exact attainment of every rate by those starts remains open.</p>
+<p><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/orbit.py">Finite checks</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/FeedbackSpectrum.lean">Lean identities</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-XII-Comparing-tensor-powers-under-embeddings-that-preserve-iteration/">Paper XII Comparing tensor powers under embeddings that preserve iteration</a></p>
+</article></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

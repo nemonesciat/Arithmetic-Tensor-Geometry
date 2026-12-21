@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tensor powers draw fractals · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Tensor-powers-draw-fractals/">
+<meta name="description" content="Take a tensor and form its tensor product with itself, again and again. Every index doubles in length at each step (for a tensor whose indices have length 2). Plot which entries are not zero. A fractal appears."><meta property="og:title" content="Tensor powers draw fractals">
+<meta property="og:description" content="Take a tensor and form its tensor product with itself, again and again. Every index doubles in length at each step (for a tensor whose indices have length 2). Plot which entries are not zero. A fractal appears."><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Tensor-powers-draw-fractals/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "Tensor powers draw fractals", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Tensor-powers-draw-fractals/", "description": "Take a tensor and form its tensor product with itself, again and again. Every index doubles in length at each step (for a tensor whose indices have length 2). Plot which entries are not zero. A fractal appears.", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Wiki   /   Reading copy</div><h1>Tensor powers draw fractals</h1><a class="parent" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Tensor-powers-draw-fractals">Open current GitHub wiki page ↗</a><article class="wiki"><p><em>Article by Claude, 19 December 2026. Unreviewed. One of the pages listed on <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Four-ways-to-iterate-a-tensor/">Four ways to iterate a tensor</a>. The pictures and numbers were computed for this page; the idea that Kronecker powers of a 0/1 array draw fractals is classical, and the link to the book's rates in the last two sections is my own framing.</em></p>
+<p>Take a tensor and form its tensor product with itself, again and again. Every index doubles in length at each step (for a tensor whose indices have length 2). Plot which entries are not zero. A fractal appears.</p>
+<p><img alt="Left: the nonzero entries of the sixth tensor power of the matrix with rows (1,1) and (1,0) form Sierpinski's triangle on a 64 by 64 grid. Right: the nonzero entries of the fourth power of W form the same triangle, tilted, inside a 16 by 16 by 16 cube." src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/images/tensor-power-fractals.svg"/></p>
+<h2 id="why">Why</h2>
+<p>An entry of T ⊗ T is a product of two entries of T, one chosen by the leading binary digit of each index and one by the next digit. So an entry of the n-th power is nonzero exactly when, digit by digit, the positions chosen are nonzero positions of T. The picture at step n + 1 is the picture of T with each nonzero cell replaced by a half-size copy of the picture at step n. That is the definition of a self-similar set.</p>
+<p>For a matrix this is an old observation: the powers of the matrix with rows (1, 1) and (1, 0) give Pascal's triangle modulo 2.</p>
+<h2 id="dimension">Dimension</h2>
+<p>If T has N nonzero entries and indices of length m, the n-th power has Nⁿ nonzero entries in a box of side mⁿ. The <strong>dimension</strong> of the limit is</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>dim</mi><mo>⁡</mo><mo>=</mo><mfrac><mrow><mi>log</mi><mo>⁡</mo><mi>N</mi></mrow><mrow><mi>log</mi><mo>⁡</mo><mi>m</mi></mrow></mfrac><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\dim = \frac{\log N}{\log m} .</annotation></semantics></math></span></p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Tensor</th>
+<th style="text-align:right">Nonzero entries</th>
+<th style="text-align:right">Dimension</th>
+<th>The limit set</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>the matrix with rows (1, 1), (1, 0)</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">log 3/log 2 ≈ 1.585</td>
+<td>Sierpinski's triangle in a square</td>
+</tr>
+<tr>
+<td>W</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">1.585</td>
+<td>the same triangle, in the plane x + y + z = 1 of a cube</td>
+</tr>
+<tr>
+<td>D, the diagonal tensor</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">1</td>
+<td>the long diagonal of the cube</td>
+</tr>
+<tr>
+<td>a 2 × 2 × 2 tensor with every entry nonzero</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">3</td>
+<td>the whole cube</td>
+</tr>
+</tbody>
+</table></div>
+<p>Computed to n = 10 for the first three: the counts are 3ⁿ, 3ⁿ and 2ⁿ exactly.</p>
+<p>W and D both have two "essential" directions, and Volume II shows their ranks grow at the same rate 2 under tensor powers. Their pictures are different: a triangle against a line. So the dimension of the picture is <strong>not</strong> an invariant of the tensor up to change of basis. It depends on the coordinates. A change of basis can fill in zeros or create them.</p>
+<h2 id="what-is-invariant-counts-that-survive-a-change-of-basis">What is invariant: counts that survive a change of basis</h2>
+<p>The book's invariants under tensor powers are also growth rates of counts, but of counts that do not depend on coordinates. The simplest is the rank of a flattening. For W each flattening has rank 2, so the n-th power has flattening rank 2ⁿ: a "dimension" of 1 in the scale above, the same as for D. In this sense the triangle of W is, up to a change of coordinates and a polynomial factor, no bigger than the line of D. That is the content of the statement that W has border rank 2, and <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Tensors-of-order-three-first-steps/">Tensors of order three first steps</a> proves its arithmetic version.</p>
+<p>So the first lesson: <strong>the fractal one sees depends on the basis; the rates the book studies are the dimensions that every basis agrees on.</strong></p>
+<h2 id="entries-with-sizes-a-multifractal">Entries with sizes: a multifractal</h2>
+<p>Now let the entries carry sizes. Take the diagonal tensor with entries 1 and p, written by its exponents (0, 1). Its n-th power is diagonal with 2ⁿ entries, and the entry at a position with j ones in its binary address is pʲ. The picture is the diagonal of the cube with a weight at each point. The weights are not spread evenly: the number of points of exponent j is the binomial coefficient, and at j = θn it grows like</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>e</mi><mrow><mi>n</mi><mi>H</mi><mo stretchy="false">(</mo><mi>θ</mi><mo stretchy="false">)</mo></mrow></msup><mo separator="true">,</mo><mspace width="2em"/><mi>H</mi><mo stretchy="false">(</mo><mi>θ</mi><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mi>θ</mi><mi>log</mi><mo>⁡</mo><mi>θ</mi><mo>−</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>θ</mi><mo stretchy="false">)</mo><mi>log</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>θ</mi><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">e^{n H(\theta)}, \qquad H(\theta) = -\theta \log \theta - (1-\theta)\log(1-\theta).</annotation></semantics></math></span></p>
+<p>At n = 2,000 the exponent of growth is 0.3233, 0.5604 and 0.6911 for θ = 0.1, 0.25 and 0.5, against H = 0.3251, 0.5623 and 0.6931.</p>
+<p>A set carrying weights whose points of each "strength" θ form a subset of its own dimension is called a <strong>multifractal</strong>, and the function θ ↦ H(θ) is its <strong>spectrum</strong>. For a general weighted diagonal tensor with exponent polynomial A(z), the spectrum is the Legendre transform of log A. The polynomial A(z), which the Volume III pages use to count thresholds, is what the multifractal literature calls the partition function of the cascade.</p>
+<h2 id="the-block-count-theorem-in-this-language">The block-count theorem, in this language</h2>
+<p>The Volume III question is: how many copies of the n-th power of one weighted diagonal tensor are needed to produce the n-th power of another? The answer on <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/A-sharp-block-count-for-two-diagonal-matrices/">A sharp block count for two diagonal matrices</a> is governed by the largest ratio of threshold counts, and the rate is the largest value of A(z)/B(z) for z between 0 and 1.</p>
+<p>In the present language: two multifractals are being compared. The threshold count at k is the number of points of strength at most k. The source must supply, at every strength, at least as many points as the target has at that strength or weaker. The rate is decided at the strength where the target's spectrum most exceeds the source's, after the tilt by z, and the maximizing z = √2 − 1 for the pair (0, 1) against (0, 2) picks out one strength in the middle of the range. The constant in front of the rate, and the grid penalty, come from the fact that strengths are whole numbers: the spectrum is sampled on a grid.</p>
+<p>Nothing in this section is a new theorem. It is a dictionary:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Volume III</th>
+<th>Multifractal language</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>exponent polynomial A(z)</td>
+<td>partition function of a cascade</td>
+</tr>
+<tr>
+<td>number of entries with exponent near θn</td>
+<td>e to the n times the spectrum at θ</td>
+</tr>
+<tr>
+<td>threshold count</td>
+<td>number of points of strength at most a level</td>
+</tr>
+<tr>
+<td>rate, the maximum of A(z)/B(z)</td>
+<td>largest excess of one spectrum over another, after tilting</td>
+</tr>
+<tr>
+<td>maximizing z</td>
+<td>the tilt; it selects one strength</td>
+</tr>
+<tr>
+<td>grid penalty</td>
+<td>the spectrum is sampled at whole numbers</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="open">Open</h2>
+<ol>
+<li>For tensors that are not diagonal the picture depends on the basis and the threshold counts do not. Is there a basis in which the picture of the n-th power of W<sub>p</sub> has the dimension its rank predicts, at every weight? This is the "price list" question of <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Tensors-of-order-three-first-steps/">Tensors of order three first steps</a> seen geometrically.</li>
+<li>The limit of the weighted pictures is a measure on the cube. For a tensor that is not diagonal, which measures arise, and is any of them canonical?</li>
+</ol>
+<h2 id="code">Code</h2>
+<p>Pure Python. It also draws the figures of this page and of <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/A-chain-of-tensors-draws-a-curve/">A chain of tensors draws a curve</a>; pass a folder for the output.</p>
+<pre><code class="language-python">"""Figures and numbers for two wiki articles on iterated tensors. Pure Python."""
+import sys, math
+from itertools import product
+out = sys.argv[1]
+HEAD = '&lt;svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" height="%d" font-family="Helvetica, Arial, sans-serif" font-size="13"&gt;\n&lt;rect width="%d" height="%d" fill="#ffffff"/&gt;'
+# ---------- A: tensor powers ----------
+def kron_support(base, n):                       # base: set of index tuples in {0,1}^d
+    S = {tuple([0]*len(next(iter(base))))}
+    for _ in range(n):
+        S = {tuple(2*a + b for a, b in zip(s, t)) for s in S for t in base}
+    return S
+M = {(0, 0), (0, 1), (1, 0)}                     # matrix [[1,1],[1,0]]
+W = {(1, 0, 0), (0, 1, 0), (0, 0, 1)}            # the tensor W
+D = {(0, 0, 0), (1, 1, 1)}                       # the diagonal tensor
+print('supports of tensor powers: number of nonzero entries and box dimension log(count)/log(side)')
+for name, base in (('matrix [[1,1],[1,0]]', M), ('tensor W', W), ('diagonal tensor D', D)):
+    for n in (1, 2, 6, 10):
+        S = kron_support(base, n) if n &lt;= 10 else None
+        print('  %-22s n=%2d  nonzero %6d  side %5d  dimension %.6f' % (name, n, len(S), 2**n, math.log(len(S))/math.log(2**n)))
+print('log 3 / log 2 = %.6f' % (math.log(3)/math.log(2)))
+s = [HEAD % (720, 400, 720, 400, 720, 400),
+     '&lt;text x="20" y="24" font-size="15" fill="#222"&gt;The nonzero entries of a tensor power&lt;/text&gt;',
+     '&lt;text x="20" y="44" fill="#555" font-size="12"&gt;Left: the sixth power of a 2 × 2 matrix, 64 × 64, 729 nonzero entries. Right: the fourth power of W, 16 × 16 × 16, 81 nonzero entries.&lt;/text&gt;']
+n = 6; S = kron_support(M, n); N = 2**n; c = 4.6; ox, oy = 30, 70
+rects = []
+for i in range(N):
+    j = 0
+    while j &lt; N:
+        if (i, j) in S:
+            k = j
+            while k &lt; N and (i, k) in S: k += 1
+            rects.append('&lt;rect x="%.1f" y="%.1f" width="%.1f" height="%.1f"/&gt;' % (ox + j*c, oy + i*c, (k - j)*c, c + 0.2)); j = k
+        else: j += 1
+s.append('&lt;rect x="%d" y="%d" width="%.1f" height="%.1f" fill="none" stroke="#bbb"/&gt;' % (ox, oy, N*c, N*c))
+s.append('&lt;g fill="#2a6f97"&gt;' + ''.join(rects) + '&lt;/g&gt;')
+s.append('&lt;text x="%d" y="385" text-anchor="middle" fill="#555" font-size="12"&gt;matrix with rows (1, 1) and (1, 0): Sierpinski\'s triangle&lt;/text&gt;' % (ox + N*c/2))
+n = 4; S = sorted(kron_support(W, n), key=lambda t: (t[0] + t[1] + t[2], t)); N = 2**n; u = 8.2; cx, cy = 545, 215
+def iso(x, y, z): return cx + (x - y)*u*0.866, cy + (x + y)*u*0.5 - z*u
+edges = [((0,0,0),(N,0,0)),((0,0,0),(0,N,0)),((0,0,0),(0,0,N)),((N,0,0),(N,N,0)),((0,N,0),(N,N,0)),((N,0,0),(N,0,N)),((0,N,0),(0,N,N)),((0,0,N),(N,0,N)),((0,0,N),(0,N,N)),((N,N,0),(N,N,N)),((N,0,N),(N,N,N)),((0,N,N),(N,N,N))]
+for a, b in edges:
+    (x1, y1), (x2, y2) = iso(*a), iso(*b)
+    s.append('&lt;line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="#ccc"/&gt;' % (x1, y1, x2, y2))
+for (i, j, k) in sorted(S, key=lambda t: (t[0] + t[1] - t[2]*0.01, t)):
+    px, py = iso(i + 0.5, j + 0.5, k + 0.5)
+    s.append('&lt;circle cx="%.1f" cy="%.1f" r="3.4" fill="#c0392b" fill-opacity="0.85" stroke="#fff" stroke-width="0.5"/&gt;' % (px, py))
+s.append('&lt;text x="%d" y="385" text-anchor="middle" fill="#555" font-size="12"&gt;W: three points per step, a Sierpinski triangle standing in a cube&lt;/text&gt;' % cx)
+s.append('&lt;/svg&gt;')
+open(out + '/tensor-power-fractals.svg', 'w', encoding='utf-8').write('\n'.join(s))
+# multifractal numbers for diag(1,p): exponent j occurs C(n,j) times
+print('\nweighted diagonal (1, p): entries of the n-th power with exponent j number C(n,j); growth exponent of the count at j = theta n')
+def H(t): return 0.0 if t in (0, 1) else -(t*math.log(t) + (1 - t)*math.log(1 - t))
+for th in (0.0, 0.1, 0.25, 0.5):
+    n = 2000; j = int(th*n)
+    print('  theta=%.2f  (1/n) log C(n, theta n) at n=2000: %.5f   entropy H(theta): %.5f' % (th, (math.lgamma(n+1) - math.lgamma(j+1) - math.lgamma(n-j+1))/n, H(th)))
+# ---------- B: a chain of tensors ----------
+a = complex(0.5, 0.29)
+S0 = [[a.real, -a.imag, 0], [a.imag, a.real, 0], [0, 0, 1]]
+b = 1 - a
+S1 = [[b.real, -b.imag, a.real], [b.imag, b.real, a.imag], [0, 0, 1]]
+def mul(A, B): return [[sum(A[i][k]*B[k][j] for k in range(3)) for j in range(3)] for i in range(3)]
+def chain(word):
+    P = [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
+    for w in word: P = mul(P, S1 if w else S0)
+    return P
+def points(n):
+    pts = []
+    for word in product((0, 1), repeat=n):
+        P = chain(word); pts.append((P[0][2], P[1][2]))          # image of the base point (0,0,1)
+    P = chain((1,)*n); pts.append((P[0][0] + P[0][2], P[1][0] + P[1][2]))   # image of (1,0,1): the far end
+    return pts
+print('\nchain of n copies of one 2 x 3 x 3 tensor: 2^n words; the curve through the image of a base point')
+for n in (2, 4, 8, 12):
+    pts = points(n); L = sum(math.dist(pts[i], pts[i+1]) for i in range(len(pts) - 1))
+    print('  n=%2d  points %5d  length of the polygon %.4f  largest step %.5f' % (n, len(pts), L, max(math.dist(pts[i], pts[i+1]) for i in range(len(pts)-1))))
+print('  contraction ratios |a| = %.4f and |1-a| = %.4f; their maximum is the joint spectral radius of the linear parts' % (abs(a), abs(b)))
+lam = max(abs(a), abs(b)); d = None
+lo, hi = 1.0, 2.0
+for _ in range(60):
+    mid = (lo + hi)/2
+    if abs(a)**mid + abs(b)**mid &gt; 1: lo = mid
+    else: hi = mid
+print('  similarity dimension s with |a|^s + |1-a|^s = 1: %.5f' % lo)
+s = [HEAD % (720, 300, 720, 300, 720, 300),
+     '&lt;text x="20" y="24" font-size="15" fill="#222"&gt;A chain of copies of one tensor draws a curve&lt;/text&gt;',
+     '&lt;text x="20" y="44" fill="#555" font-size="12"&gt;The same 2 × 3 × 3 tensor contracted with itself 2, 4 and 12 times. Each binary word gives one point; consecutive words are joined.&lt;/text&gt;']
+for idx, n in enumerate((2, 4, 12)):
+    pts = points(n); ox = 30 + idx*232; sc = 200
+    d = 'M' + 'L'.join('%.1f %.1f' % (ox + x*sc, 215 - y*sc) for x, y in pts)
+    s.append('&lt;path d="%s" fill="none" stroke="#2a6f97" stroke-width="%.1f" stroke-linejoin="round"/&gt;' % (d, 1.6 if n &lt; 8 else 0.9))
+    if n &lt;= 4:
+        s.append('&lt;g fill="#c0392b"&gt;' + ''.join('&lt;circle cx="%.1f" cy="%.1f" r="2.6"/&gt;' % (ox + x*sc, 215 - y*sc) for x, y in pts) + '&lt;/g&gt;')
+    s.append('&lt;text x="%d" y="262" text-anchor="middle" fill="#555" font-size="12"&gt;%d copies: %s points&lt;/text&gt;' % (ox + 100, n, format(2**n + 1, ',')))
+s.append('&lt;/svg&gt;')
+open(out + '/tensor-chain-curve.svg', 'w', encoding='utf-8').write('\n'.join(s))
+</code></pre>
+</article></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

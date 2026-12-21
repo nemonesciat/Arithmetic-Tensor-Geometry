@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paper XXVIII Can an observer recover the geometry of its world · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-XXVIII-Can-an-observer-recover-the-geometry-of-its-world/">
+<meta name="description" content="The four states are residues modulo four. A test answers one when the state agrees with its center modulo two but differs modulo four. The observer knows the rule and lacks the addresses of both rows and columns."><meta property="og:title" content="Paper XXVIII Can an observer recover the geometry of its world">
+<meta property="og:description" content="The four states are residues modulo four. A test answers one when the state agrees with its center modulo two but differs modulo four. The observer knows the rule and lacks the addresses of both rows and columns."><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-XXVIII-Can-an-observer-recover-the-geometry-of-its-world/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "Paper XXVIII Can an observer recover the geometry of its world", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-XXVIII-Can-an-observer-recover-the-geometry-of-its-world/", "description": "The four states are residues modulo four. A test answers one when the state agrees with its center modulo two but differs modulo four. The observer knows the rule and lacks the addresses of both rows and columns.", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Wiki   /   Reading copy</div><h1>Paper XXVIII Can an observer recover the geometry of its world</h1><a class="parent" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Paper-XXVIII-Can-an-observer-recover-the-geometry-of-its-world">Open current GitHub wiki page ↗</a><article class="wiki"><p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Home/">Home</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-library/">Paper library</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Theorem-catalogue/">Theorem catalogue</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-proof-index/">Lean proof index</a></p>
+<p><strong>Paper XXVIII · Review draft 1</strong> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/151cd9bc29cf834a2ca48d305aff29379e12a891/notes/visibility/paper-xxviii-geometry.pdf">PDF</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/151cd9bc29cf834a2ca48d305aff29379e12a891/notes/visibility/paper-xxviii-geometry.tex">Source</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/151cd9bc29cf834a2ca48d305aff29379e12a891/lean/ATG/ObservationDistance.lean">Lean</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/151cd9bc29cf834a2ca48d305aff29379e12a891/notes/visibility/observation_distance.py">Finite checks</a></p>
+<h2 id="four-states-with-three-possible-geometries">Four states with three possible geometries</h2>
+<p>An observer knows every response to every test.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>State</th>
+<th>u</th>
+<th>v</th>
+<th>w</th>
+<th>z</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>B</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>C</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>D</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<p>The four states are residues modulo four. A test answers one when the state agrees with its center modulo two but differs modulo four. The observer knows the rule and lacks the addresses of both rows and columns.</p>
+<p>Who shares a low digit with A? Any of B, C or D can. For any chosen pairing, place each column at the sibling of its positive row. All three geometries give precisely this table. <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/151cd9bc29cf834a2ca48d305aff29379e12a891/lean/ATG/ObservationDistance.lean#L101">Lean checks that no decoder works in both of two incompatible assignments</a>.</p>
+<p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-XXVII-What-geometry-must-every-observer-simulate/">Paper XXVII What geometry must every observer simulate</a> used corresponding state and probe names. Hiding that correspondence changes what can be learned even with a complete table.</p>
+<h2 id="which-levels-are-visible">Which levels are visible?</h2>
+<p>Color the number of matching low digits by any fixed rule. For two rows count the columns in which their answers differ. On a regular congruence tree this Hamming distance decreases weakly as the rows get closer. A level is recoverable exactly when the distance drops strictly there. This recovers the actual groups of rows, with no requirement to name their digits.</p>
+<p>For a level <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math></span> strictly between the root and leaves, compare the colors of depths <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t-1</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math></span>. Equal colors hide the split. Unequal colors expose it except when the prime is two and every depth after <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math></span> has the color of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t-1</annotation></semantics></math></span>. In that case, permuting the columns can conceal a different pairing. Theorem 3 describes all the remaining row symmetries.</p>
+<h2 id="two-costs-that-can-pull-apart">Two costs that can pull apart</h2>
+<p>With known coordinates, an instrument that reports only selected precision levels rounds the actual depth down. To simulate another such instrument, round each requested threshold <strong>up</strong> to the next available source level. The largest extra depth gives the exponent of the adaptive probe count in base <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span>. Taking the worse exponent in both directions defines a metric on these scales.</p>
+<p>With hidden coordinates, a <strong>landmark</strong> reveals one named row's true address. The minimum number depends on the deepest missing interval. For consecutive visible levels <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo separator="true">,</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a,b</annotation></semantics></math></span> with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>&gt;</mo><mi>a</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">b&gt;a+1</annotation></semantics></math></span>, take the last such gap. A certificate chosen with knowledge of the assignment needs <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>p</mi><mi>b</mi></msup><mo>−</mo><msup><mi>p</mi><mrow><mi>a</mi><mo>+</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">p^b-p^{a+1}</annotation></semantics></math></span> addresses. An observer choosing rows as it learns needs <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>p</mi><mi>b</mi></msup><mo>−</mo><msup><mi>p</mi><mi>a</mi></msup></mrow><annotation encoding="application/x-tex">p^b-p^a</annotation></semantics></math></span> in the worst case. Both costs vanish when every level is visible.</p>
+<p>For 64 binary states with visible depths 0, 3 and 6, recovering a single full depth takes four adaptive probes or seven fixed probes given addresses. Without addresses, even with the entire table, restoring the hierarchy requires 48 well-chosen landmarks or 56 in the worst case of discovery. These are different experiments.</p>
+<h2 id="evidence-and-prior-work">Evidence and prior work</h2>
+<p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Results-in-computation-and-internal-observers/#paper-xxviii">Four theorem statements and proof links</a>. Lean covers the comparison rules, scalar implications and four-state impossibility. The general counting and symmetry arguments are written proofs. The script compares decision trees and fixed lists on small scales and tests all binary colorings through eight binary states.</p>
+<p><a href="https://www.sciencedirect.com/science/article/pii/S0001870898917431">Symbolic ultrametrics</a> study tree recovery with paired data. <a href="https://arxiv.org/abs/1401.6552">Two-fold automorphisms</a> allow different permutations on the two sides. Compare <a href="https://arxiv.org/abs/1002.4377">neighborhood distances</a>, <a href="https://www.combinatorics.org/ojs/index.php/eljc/article/view/v13i1r78">determining sets</a> and <a href="https://arxiv.org/abs/1504.03661">resource conversion</a>.</p>
+<p>Please review the exceptional sibling permutation on p. 5 and the adversary on p. 6. Priority for these specific formulas remains open.</p>
+<h2 id="where-this-leads">Where this leads</h2>
+<p><strong>Follow-up proof.</strong> <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/What-motion-reveals-about-hidden-geometry/">What motion reveals about hidden geometry</a> gives the precise criterion when an unknown translation is visible as a permutation of the states.</p>
+<p>A landmark supplies information from outside the anonymous table. Could dynamics supply the same correspondence internally? Give the observer a repeatable translation of the states and ask which hidden partitions must become visible. A known one-step cyclic translation already determines all congruence classes by taking orbits of its prime-power steps. The harder question concerns partial actions or unknown update laws.</p>
+</article></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

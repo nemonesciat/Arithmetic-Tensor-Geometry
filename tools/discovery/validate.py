@@ -1,0 +1,63 @@
+"""Check the built Pages site without starting a server or browser."""
+from pathlib import Path
+from urllib.parse import urlsplit, unquote
+from html import unescape
+from collections import defaultdict
+import xml.etree.ElementTree as ET
+import hashlib, json, re, zipfile
+
+root=Path(__file__).resolve().parents[2]/'docs'
+def data(name):
+    return json.loads((root/'data'/(name+'.json')).read_text(encoding='utf8'))
+manifest=data('manifest')
+site=manifest['site']
+files={p.relative_to(root).as_posix() for p in root.rglob('*') if p.is_file()}
+pages={p for p in files if p.endswith('index.html')}
+assert len(pages)==len(ET.parse(root/'sitemap.xml').getroot())
+anchors=defaultdict(set)
+links=[]
+for filename in sorted(pages):
+    s=(root/filename).read_text(encoding='utf8')
+    assert 'ATGFORMULA' not in s and 'file:///' not in s,filename
+    assert 'class="katex-error"' not in s
+    assert f'rel="canonical" href="{site}{filename[:-10]}"' in s
+    json.loads(re.search('<script type="application/ld\\+json">(.*?)</script>',s)[1])
+    anchors[filename]=set(re.findall(r' id="([^"]+)"',s))
+    for target in re.findall(r' (?:href|src)="([^"]+)"',s):
+        target=unescape(target)
+        assert not re.match(r'(?i)(javascript|file|data):',target)
+        if target.startswith(site):
+            u=urlsplit(target[len(site):])
+            f=unquote(u.path)
+            if not f or f.endswith('/'): f+='index.html'
+            links.append((filename,f,unquote(u.fragment)))
+        elif target.startswith('#'):
+            links.append((filename,filename,target[1:]))
+        else:
+            assert target.startswith(('https://','http://','mailto:')), (filename,target)
+missing=[(f,t) for f,t,_ in links if t not in files]
+assert not missing,missing[:8]
+bad=[(f,t,h) for f,t,h in links if h and t in pages and h not in anchors[t]]
+if bad:
+    raise ValueError(('Unmatched fragments',len(bad),bad[:6]))
+for k,v in manifest['datasets'].items():
+    assert v['count']==len(data(k))
+    assert v['sha256']==hashlib.sha256((root/'data'/(k+'.json')).read_bytes()).hexdigest()
+results={r['id']:r for r in data('theorems')}
+decls={d['id']:d for d in data('lean')}
+assert len(results)==219 and len(decls)==729
+for p in data('papers'):
+    folder=root/'papers'/p['id'].lower()
+    assert hashlib.sha256((folder/'paper.pdf').read_bytes()).hexdigest()==p['pdf_sha256']
+    with zipfile.ZipFile(folder/'source.zip') as z:
+        assert not z.testzip()
+        tex=z.read('main.tex').decode('utf-8-sig')
+        for img in re.findall(r'\\includegraphics(?:\[[^]]*\])?\{([^}]+)\}',tex):
+            assert img in z.namelist()
+        for rid in p['results']:
+            r=results[rid]
+            assert r==data('results/'+rid) and r['paper']==p['id']
+            assert r['excerpt_tex'] in tex.replace('\r\n','\n')
+            for d in r['lean']:
+                assert rid in decls[d['id']]['results']
+print('Validated', len(pages),'pages,',len(links),'internal links,',len(data('papers')),'PDF and source pairs,',len(results),'results and',len(decls),'Lean declarations.')

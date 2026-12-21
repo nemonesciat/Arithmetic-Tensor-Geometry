@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 400" width="680" height="400" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <rect width="680" height="400" fill="#ffffff"/>
+  <text x="20" y="24" font-size="15" fill="#222">The 2 × 2 × 2 tensors, sorted by what they can degenerate to</text>
+  <text x="20" y="44" fill="#555" font-size="12">Complex tensors under invertible changes in each slot. A line downward means: is a limit of.</text>
+  <g stroke="#999" stroke-width="1.5">
+    <line x1="300" y1="92" x2="300" y2="128"/>
+    <line x1="300" y1="162" x2="170" y2="208"/>
+    <line x1="300" y1="162" x2="300" y2="208"/>
+    <line x1="300" y1="162" x2="430" y2="208"/>
+    <line x1="170" y1="242" x2="300" y2="288"/>
+    <line x1="300" y1="242" x2="300" y2="288"/>
+    <line x1="430" y1="242" x2="300" y2="288"/>
+    <line x1="300" y1="322" x2="300" y2="352"/>
+  </g>
+  <rect x="210" y="60" width="180" height="32" rx="5" fill="#2a6f97"/>
+  <text x="300" y="81" text-anchor="middle" fill="#ffffff">D and its relatives</text>
+  <rect x="210" y="130" width="180" height="32" rx="5" fill="#b5651d"/>
+  <text x="300" y="151" text-anchor="middle" fill="#ffffff">W and its relatives</text>
+  <rect x="110" y="210" width="120" height="32" rx="5" fill="#eeeeee" stroke="#999"/>
+  <text x="170" y="231" text-anchor="middle" fill="#222">slot 1 split off</text>
+  <rect x="240" y="210" width="120" height="32" rx="5" fill="#eeeeee" stroke="#999"/>
+  <text x="300" y="231" text-anchor="middle" fill="#222">slot 2 split off</text>
+  <rect x="370" y="210" width="120" height="32" rx="5" fill="#eeeeee" stroke="#999"/>
+  <text x="430" y="231" text-anchor="middle" fill="#222">slot 3 split off</text>
+  <rect x="230" y="290" width="140" height="32" rx="5" fill="#eeeeee" stroke="#999"/>
+  <text x="300" y="311" text-anchor="middle" fill="#222">one simple term</text>
+  <rect x="270" y="354" width="60" height="28" rx="5" fill="#eeeeee" stroke="#999"/>
+  <text x="300" y="373" text-anchor="middle" fill="#222">zero</text>
+  <text x="20" y="81" fill="#555" font-size="12">dimension 8</text>
+  <text x="20" y="151" fill="#555" font-size="12">dimension 7</text>
+  <text x="20" y="231" fill="#555" font-size="12">dimension 5</text>
+  <text x="20" y="311" fill="#555" font-size="12">dimension 4</text>
+  <text x="510" y="75" fill="#222">rank 2, discriminant ≠ 0</text>
+  <text x="510" y="91" fill="#555" font-size="12">nearly every tensor</text>
+  <text x="510" y="145" fill="#222">rank 3, discriminant = 0</text>
+  <text x="510" y="161" fill="#555" font-size="12">a limit of rank 2</text>
+  <text x="510" y="225" fill="#222">rank 2</text>
+  <text x="510" y="241" fill="#555" font-size="12">a matrix times a vector</text>
+  <text x="510" y="311" fill="#222">rank 1</text>
+</svg>

@@ -1,0 +1,22 @@
+{
+  "id": "xix-representation-theorem",
+  "paper": "XIX",
+  "label": "Representation theorem",
+  "kind": "Representation",
+  "topic": "Prices and resources",
+  "summary": "Rational changes of representation and bit budgets",
+  "excerpt_tex": "\\textbf{Representation theorem.} Fix an invertible rational matrix and transport every direction, reducing to primitive form. The bit budgets of feasible frames change by at most dimension- and matrix-dependent constants in each direction. Indeed clear denominators to obtain an integer matrix $P$, and put $v'=Pv/g$ with $g$ the gcd. From a frame $A$ take the independent rows of $A\\,\\mathrm{adj}(P)$. Their entry bound is $O_P(M)$ and their outputs on $v'$ are bounded by $|\\det P|R/g$. The basis argument gives a unimodular frame. Apply the inverse transformation for the reverse bound. Heights are comparable, so normalized profiles are unchanged.",
+  "excerpt_type": "opening passage",
+  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/notes/visibility/paper-xix-frames.tex#L149",
+  "catalogue_source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xix-frames.tex#L150",
+  "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xix-representation-theorem/",
+  "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xix/",
+  "lean": [],
+  "evidence_note": "—",
+  "status": "Manuscript statement",
+  "keywords": [
+    "Change of basis",
+    "denominators",
+    "arithmetic complexity"
+  ]
+}

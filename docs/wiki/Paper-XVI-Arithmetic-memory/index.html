@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paper XVI Arithmetic memory · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-XVI-Arithmetic-memory/">
+<meta name="description" content="One preserves $y$, the other preserves $y-x$. Each splits in its own integral coordinates. Apply the second rule once, then the first eight times. Repeat this nine-letter block modulo 27, starting at $(1,0)$."><meta property="og:title" content="Paper XVI Arithmetic memory">
+<meta property="og:description" content="One preserves $y$, the other preserves $y-x$. Each splits in its own integral coordinates. Apply the second rule once, then the first eight times. Repeat this nine-letter block modulo 27, starting at $(1,0)$."><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-XVI-Arithmetic-memory/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "Paper XVI Arithmetic memory", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-XVI-Arithmetic-memory/", "description": "One preserves $y$, the other preserves $y-x$. Each splits in its own integral coordinates. Apply the second rule once, then the first eight times. Repeat this nine-letter block modulo 27, starting at $(1,0)$.", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Wiki   /   Reading copy</div><h1>Paper XVI Arithmetic memory</h1><a class="parent" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Paper-XVI-Arithmetic-memory">Open current GitHub wiki page ↗</a><article class="wiki">
+<p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-library/">Paper library</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Results-in-feedback-and-memory/#paper-xvi">Statement index for XVI</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-proof-index/">Lean proof index</a></p>
+<p><em>Review draft 2 · 20 December 2026 UTC · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Catalogue-of-tensor-dynamics/">Catalogue of tensor dynamics</a></em></p>
+<p><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xvi-coupling.pdf">Nine-page paper</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xvi-coupling.tex">Source</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/Coupling.lean">Lean</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/coupling.py">Finite checks</a></p>
+<p><strong>Can a coupling disappear geometrically and still leave arithmetic memory?</strong> Yes, relative to an integral lattice. At a given precision, follow one orbit. Every time the first coordinate comes back, record the second. Count the distinct values. A count above one means the visible coordinate alone leaves the phase unresolved.</p>
+<p><strong>New in draft 2.</strong> <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/A-tensor-that-reads-its-own-clock/">A tensor that reads its own clock</a> proves transcendental orbit content for a fixed ternary quadratic and classifies every periodic schedule of two rules. Section 8 gives the typical memory law in <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Arithmetic-memory-in-a-Cantor-set/">Arithmetic memory in a Cantor set</a>.</p>
+<h2 id="the-smallest-experiment-in-the-draft">The smallest experiment in the draft</h2>
+<p>Use two integer matrices acting by</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>F</mi><mn>0</mn></msub><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mn>4</mn><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="2em"/><msub><mi>F</mi><mn>1</mn></msub><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mn>4</mn><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo>+</mo><mn>3</mn><mi>x</mi><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">F_0(x,y)=(4x,y),\qquad F_1(x,y)=(4x,y+3x).</annotation></semantics></math></span></p>
+<p>One preserves <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi></mrow><annotation encoding="application/x-tex">y</annotation></semantics></math></span>, the other preserves <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>−</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">y-x</annotation></semantics></math></span>. Each splits in its own integral coordinates. Apply the second rule once, then the first eight times. Repeat this nine-letter block modulo 27, starting at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mn>0</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1,0)</annotation></semantics></math></span>.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Block repetitions</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+<th>9</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Visible</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Hidden</td>
+<td>0</td>
+<td>3</td>
+<td>6</td>
+<td>9</td>
+<td>12</td>
+<td>15</td>
+<td>18</td>
+<td>21</td>
+<td>24</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>The rational coordinate <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>−</mo><mn>3</mn><mi>x</mi><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><msup><mn>4</mn><mn>9</mn></msup><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">y-3x/(4^9-1)</annotation></semantics></math></span> is conserved, but its denominator after reduction is divisible by nine. The diagonal block is the identity at this precision. No permutation of the finite states can remove the nine-cycle. See <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Arithmetic-memory-in-a-Cantor-set/">Arithmetic memory in a Cantor set</a> for the full history result.</p>
+<h2 id="what-the-three-investigations-yielded">What the three investigations yielded</h2>
+<ol>
+<li><strong>Removal.</strong> For odd <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><msub><mi>v</mi><mi>p</mi></msub><mo stretchy="false">(</mo><mi>a</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">s=v_p(a-1)&gt;0</annotation></semantics></math></span>, integer <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">a&gt;1</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math></span> over the <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span>-adic integers with zero constant term, consider <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>a</mi><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo>+</mo><mi>P</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(ax,y+P(x))</annotation></semantics></math></span>. The maximum logarithmic return count is</li>
+</ol>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>D</mi><mi>s</mi></msub><mo stretchy="false">(</mo><mi>P</mi><mo stretchy="false">)</mo><mo>=</mo><munder><mrow><mi>max</mi><mo>⁡</mo></mrow><mrow><mi>x</mi><mo mathvariant="normal">≠</mo><mn>0</mn></mrow></munder><mo stretchy="false">(</mo><mi>s</mi><mo>−</mo><msub><mi>v</mi><mi>p</mi></msub><mo stretchy="false">(</mo><mi>P</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mi>x</mi><mo stretchy="false">)</mo><msub><mo stretchy="false">)</mo><mo>+</mo></msub><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">D_s(P)=\max_{x\ne0}(s-v_p(P(x)/x))_+ .</annotation></semantics></math></span></p>
+<p>Evaluate the polynomial <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo stretchy="false">(</mo><mi>X</mi><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mi>X</mi></mrow><annotation encoding="application/x-tex">P(X)/X</annotation></semantics></math></span> on the residues modulo <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>p</mi><mi>s</mi></msup></mrow><annotation encoding="application/x-tex">p^s</annotation></semantics></math></span> including zero. Zero defect is equivalent to a change of coordinates respecting every congruence in both directions. The proof constructs a shear on orbit closures. A polynomial shear with integral coefficients is a stricter requirement. For example <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>=</mo><msup><mi>p</mi><mi>s</mi></msup><msup><mi>X</mi><msup><mi>p</mi><mi>r</mi></msup></msup></mrow><annotation encoding="application/x-tex">P=p^s X^{p^r}</annotation></semantics></math></span> has zero defect and requires a polynomial shear coefficient of valuation <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">-r</annotation></semantics></math></span>.</p>
+<ol start="2">
+<li><strong>Composition.</strong> For a finite alphabet with common multiplier, take the largest individual defect <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi></mrow><annotation encoding="application/x-tex">D</annotation></semantics></math></span>. Define <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi></mrow><annotation encoding="application/x-tex">J</annotation></semantics></math></span> by the same maximum on pairwise differences, dropping the positive part. It can be negative. With identical rules set <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mo>=</mo><mo>−</mo><mi mathvariant="normal">∞</mi></mrow><annotation encoding="application/x-tex">J=-\infty</annotation></semantics></math></span>. The largest defect of a length <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi></mrow><annotation encoding="application/x-tex">N</annotation></semantics></math></span> block is</li>
+</ol>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>max</mi><mo>⁡</mo><mo stretchy="false">{</mo><mi>D</mi><mo separator="true">,</mo><msub><mi>v</mi><mi>p</mi></msub><mo stretchy="false">(</mo><mi>N</mi><mo stretchy="false">)</mo><mo>+</mo><mi>J</mi><mo stretchy="false">}</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\max\{D,v_p(N)+J\}.</annotation></semantics></math></span></p>
+<p>Constant words preserve their original defect. Two words differing in the first position realize the discrepancy bound between them. Unrestricted switching has bounded defect over all lengths exactly when all rules coincide. Length matters through divisibility, so the maximum need not increase monotonically.</p>
+<ol start="3">
+<li><strong>Fractal history.</strong> For the two matrices every admissible sequence of defects at lengths <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>3</mn><mi>r</mi></msup></mrow><annotation encoding="application/x-tex">3^r</annotation></semantics></math></span> for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">r\ge2</annotation></semantics></math></span> occurs on a set of full dimension in the real attractor. The digits are chosen to prescribe a profile. The autonomous example uses a different clock and does not generate arbitrary prescribed profiles.</li>
+</ol>
+<h2 id="what-is-intrinsic">What is intrinsic?</h2>
+<p>Zero versus positive defect distinguishes the split rule even when finite coordinates are freely relabelled. The general numerical count uses a chosen projection. In the linear example at precision <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>3</mn><mrow><mi>r</mi><mo>+</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">3^{r+1}</annotation></semantics></math></span> the maximum period itself is the count, independent of labels. Across the specified two registers it also equals the exact operator Schmidt rank. See <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Birch-and-Swinnerton-Dyer-and-arithmetic-tensor-geometry/">Birch and Swinnerton-Dyer and arithmetic tensor geometry</a> for the controlled-shift comparison.</p>
+<p><strong>Proof status.</strong> Eight Lean lemmas cover integer identities and obstructions. The general theorems are manuscript proofs. Finite checks cover 3,024 returns, 36 maxima and all correction residues at scales 2 through 9. See <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Literature-watch/">Literature watch</a> for prior work. <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/autonomous.py">Additional checks</a> cover 504 word–prime pairs, four autonomous orbits and six exact distributions. Priority and independent review are pending.</p>
+</article></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

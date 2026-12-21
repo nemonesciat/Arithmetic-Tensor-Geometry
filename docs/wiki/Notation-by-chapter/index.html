@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Notation by chapter · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Notation-by-chapter/">
+<meta name="description" content="The book reuses letters freely: D, W, B, P and H each mean five or more things across chapters 24–57. Draft 0.57b removed the worst collisions and the book&#x27;s own reference.md now has a notation section; this page remains as a chapter-by-chapter key. This page says what each letter means in each chap"><meta property="og:title" content="Notation by chapter">
+<meta property="og:description" content="The book reuses letters freely: D, W, B, P and H each mean five or more things across chapters 24–57. Draft 0.57b removed the worst collisions and the book&#x27;s own reference.md now has a notation section; this page remains as a chapter-by-chapter key. This page says what each letter means in each chap"><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Notation-by-chapter/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "Notation by chapter", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Notation-by-chapter/", "description": "The book reuses letters freely: D, W, B, P and H each mean five or more things across chapters 24–57. Draft 0.57b removed the worst collisions and the book's own reference.md now has a notation section; this page remains as a chapter-by-chapter key. This page says what each letter means in each chapter, so a reader who opens the book in the middle, or returns after a break, can get their bearings.", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Wiki   /   Reading copy</div><h1>Notation by chapter</h1><a class="parent" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Notation-by-chapter">Open current GitHub wiki page ↗</a><article class="wiki">
+<p><em>Volume II, chapters 24–97, reader draft 0.97a. Written 17 December 2026; chapters 58–75 added the same day and chapters 76–97 on 18 December.</em></p>
+<p><em>Checked against Volume II reader draft 0.99 (17 December 2026) on 18 December 2026.</em> Draft 0.99 uses one convention for W in Chapter 84 (settings 1 and 2, so the lamps are 211, 121, 112) and says how it relates to the 100, 010, 001 of Chapter 31.</p>
+<p>The book reuses letters freely: D, W, B, P and H each mean five or more things across chapters 24–57. Draft 0.57b removed the worst collisions and the book's own reference.md now has a notation section; this page remains as a chapter-by-chapter key. This page says what each letter means <strong>in each chapter</strong>, so a reader who opens the book in the middle, or returns after a break, can get their bearings.</p>
+<p><strong>How this page was made.</strong> By hand, from a full reading of the chapters. It lists the letters that carry a chapter's argument, not every letter that appears in a workshop. It is interim: the book's own <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/reference.md">reference.md</a> should eventually hold this (<a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/issues/19">issue 19</a>). If a line here disagrees with the chapter, the chapter is right; please correct the line.</p>
+<h2 id="conventions-that-hold-throughout">Conventions that hold throughout</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Symbol</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>e, f</td>
+<td>the lists (1, 0) and (0, 1); a word such as <em>efe</em> is the pure tensor e ⊗ f ⊗ e</td>
+</tr>
+<tr>
+<td>1, 2 in an address</td>
+<td>the two settings of a binary switch; 121 is the entry with first digit 1, second 2, third 1</td>
+</tr>
+<tr>
+<td>D (as a tensor)</td>
+<td>two unit lamps at 111 and 222, that is eee + fff</td>
+</tr>
+<tr>
+<td>W (as a tensor)</td>
+<td>three unit lamps at 211, 121, 112, that is fee + efe + eef</td>
+</tr>
+<tr>
+<td>U, V</td>
+<td>the two slices (boards) of a tensor at a chosen switch, unless the chapter says otherwise</td>
+</tr>
+<tr>
+<td>a, b, c (Gram)</td>
+<td>a = U · U, b = U · V, c = V · V</td>
+</tr>
+<tr>
+<td>S</td>
+<td>total squared length of a tensor (sum of squares of all entries)</td>
+</tr>
+<tr>
+<td>Δ</td>
+<td>usually the discriminant b² − 4ac of det(xU + yV); see chapters 24–25, 31 and 46–47 for other uses</td>
+</tr>
+<tr>
+<td>cap(T)</td>
+<td>infimum of squared length over determinant-one moves in every slot (from chapter 36)</td>
+</tr>
+<tr>
+<td>t</td>
+<td>a squeeze factor or a real parameter; a time in the interlude after chapter 34</td>
+</tr>
+<tr>
+<td>p</td>
+<td>a prime</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Logarithms.</strong> Natural in chapter 31 (from "A logarithm of rank" to the end of the comparison theorem) and in chapter 40. Base two in chapters 46–47.</p>
+<h2 id="chapters-2430">Chapters 24–30</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Ch.</th>
+<th>Letters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>24</td>
+<td><strong>A</strong>: the four-by-four board of an operation on two-by-two matrices. <strong>X</strong>: a fixed two-by-two matrix; <strong>Y</strong>: its input. <strong>C₂(A)</strong>: the six-by-six board of two-by-two minors. <strong>u, v</strong>: two lists whose shadows are measured. <strong>T</strong> = A⁻¹B. <strong>Δ(k)</strong>: greatest common divisor of all minors of size k. <strong>I, U, V, D</strong>: a basis adapted to the dial of chapter 23 (here D is a matrix with diagonal 1, −1).</td>
+</tr>
+<tr>
+<td>25</td>
+<td><strong>u, v</strong>: the two allowed moves. <strong>A</strong>: an integer matrix. <strong>U, V</strong>: unimodular row and column changes. <strong>D</strong>: the diagonal Smith form. <strong>d(i)</strong>: the steps (invariant factors). <strong>Δ(k)</strong>: as in chapter 24. <strong>m</strong> = 2^k: a modulus; <strong>e</strong>: the exponent of 2 in a step.</td>
+</tr>
+<tr>
+<td>26</td>
+<td><strong>m</strong>: the modulus already reached (a power of p). <strong>a</strong>: a solution modulo m. <strong>t</strong>: the new digit. <strong>q</strong> = f(a)/m. <strong>f′</strong>: formal derivative. <strong>α</strong>: a p-adic root. <strong>F</strong>: a list of polynomials; <strong>J</strong>: its Jacobian. <strong>u, v</strong>: correction digits, later correction lists. <strong>a, b</strong>: the two lists of a pure tensor (from "A tensor gains a digit"). <strong>B</strong>: the demanded change.</td>
+</tr>
+<tr>
+<td>27</td>
+<td><strong>a, b, c, d</strong>: entries of the left matrix. <strong>e, f, g, h</strong>: entries of the right matrix (not the lists e, f). <strong>P, Q, R, S</strong>: the four outputs. <strong>aeR</strong> and the like: an address, "how much of ae goes to R". <strong>Moves 1–84</strong>: one per coefficient digit, twelve per product in the order a b c d, e g f h, P R Q S. <strong>Home</strong>: the address aeR. <strong>B</strong>: a requested binary change.</td>
+</tr>
+<tr>
+<td>28</td>
+<td><strong>A, B, C</strong>: changes of basis in the final, middle and starting planes. <strong>X, Y</strong>: the two input matrices. <strong>W</strong>: the output board of one term. <strong>m</strong>: a power of 2. <strong>H, K, L</strong>: the binary digit boards in A = I + mH and so on. <strong>u, v</strong>: scaling bits of a term; on page 570 also entries of L, with <strong>w</strong>. <strong>h(i,j), k(i,j)</strong>: entries of H and K. <strong>s</strong>: an odd scaling, later a particular 2-adic number.</td>
+</tr>
+<tr>
+<td>29</td>
+<td><strong>r, s</strong>: a quarter turn and a reflection of the square. <strong>g, h, k</strong>: group elements. <strong>u, v, w</strong>: the three nonzero arrows (1,0), (0,1), (1,1) over the field of two elements. <strong>A, B, C</strong>: as in chapter 28. <strong>D, E, W</strong>: the three boards (left, right, output) of one term. <strong>G</strong>: a common change in all three planes. <strong>P(i,j)</strong>: the projection fixing arrow i and killing arrow j, written "ij".</td>
+</tr>
+<tr>
+<td>Interlude</td>
+<td><strong>D(u,v)</strong>: signed area. <strong>S, S(t)</strong>: a shear. <strong>P(t)</strong>: a change of scale. <strong>f</strong>: a conjugation invariant; <strong>c</strong> = f(S). <strong>d(M)</strong>: dimension of the fixed space. <strong>N</strong> = S − I.</td>
+</tr>
+<tr>
+<td>30</td>
+<td><strong>D, W</strong>: the two tensors (first use). <strong>A, B, C</strong>: invertible changes in the three slots. <strong>p, q</strong> = e ± tf. <strong>C(t)</strong>: the centred family. <strong>Z</strong> = fff. <strong>F(x,y)</strong> = det(xU + yV); <strong>a, b, c</strong>: its coefficients. <strong>u</strong> = t²; <strong>H(u)</strong> = W + uZ. <strong>X * Y</strong>: grouped product. From "Two copies deserve another look": <strong>a, b, c, d</strong> are labels (neither win, first only, second only, both); <strong>L</strong>: a linear expression; <strong>v</strong>: its coefficient list; <strong>s, t</strong>: signs.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="chapters-3136">Chapters 31–36</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Ch.</th>
+<th>Letters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>31</td>
+<td><strong>R</strong>: rank across a cut. <strong>f</strong>: a spectral point. <strong>X ≤ Y</strong>: X is a restriction of Y. <strong>ε, c, C</strong>: rates in the modular comparison. <strong>W(S)</strong>: normalized mean width of a set S of points (not the tensor W). <strong>soft_w</strong>: soft maximum at scale w. <strong>H</strong>: a geometric tensor functional. <strong>M</strong>: an integer matrix; <strong>r</strong>: its rank; <strong>s_i</strong>: Smith factors; <strong>L_p</strong>: local score; <strong>Δ</strong>: product of the Smith factors (not a discriminant). <strong>K</strong>: a number field; <strong>v</strong>: a place; <strong>n_v</strong>: its weight; <strong>F_v</strong>: local size. <strong>P_v</strong>: a local functional; <strong>λ</strong>: its parameter; <strong>E</strong>: expectation.</td>
+</tr>
+<tr>
+<td>32</td>
+<td><strong>G</strong>: the group of determinant-one changes in three slots. <strong>S(t)</strong>: the diagonal squeeze (t, 1/t). <strong>P</strong>: any continuous invariant. <strong>Q</strong>: the symmetric board of the quadratic F. <strong>r, s, u, v, h</strong>: entries of U and V after the reduction on page 675. <strong>m, n</strong>: squared lengths of the two boards.</td>
+</tr>
+<tr>
+<td>33</td>
+<td><strong>G₁, G₂, G₃</strong>: Gram matrices of the three switches. <strong>N</strong> = ‖T‖². <strong>A</strong>: a determinant-one matrix; <strong>u, v</strong>: perpendicular unit arrows. <strong>X</strong>: the tensor after the initial rotations. <strong>r, s, t</strong>: three squeeze factors; <strong>m</strong>: the resulting multiplier at an address.</td>
+</tr>
+<tr>
+<td>34</td>
+<td><strong>Ledger</strong>: three integers proportional to the lamp weights, in address order 211, 121, 112. <strong>a, b, c</strong>: ledger entries (not Gram entries); <strong>d</strong>: their common divisor; <strong>p</strong> = b + c; <strong>u</strong>: weight factor of a move. <strong>P, Q</strong>: actual weights of two slices; <strong>r</strong> = pair weight over solitary weight.</td>
+</tr>
+<tr>
+<td>Interlude</td>
+<td><strong>D</strong>: differentiation; <strong>exp(tD)</strong>: translation. <strong>X</strong>: a vector field; <strong>Φ</strong>: its flow. <strong>H</strong>: a velocity matrix (diagonal 1, −1 in the squeeze). <strong>A</strong>: signed area. <strong>J</strong>: the quarter-turn velocity. <strong>A, B, C</strong>: velocity matrices in three slots. <strong>r, s, q</strong>: entries of a traceless H.</td>
+</tr>
+<tr>
+<td>35</td>
+<td><strong>g</strong>: the gap, g² = (a − c)² + 4b². <strong>G</strong>: a Gram matrix. <strong>L</strong> = 2√(det G): least sum in one switch. <strong>r</strong> = g/S; <strong>R</strong>: the largest r over the three switches. <strong>B</strong>: the limit of the squared lengths, then the infimum over the orbit. <strong>x, y</strong> and <strong>r, s, t, u</strong>: entries of the diagonal board U and of V on pages 748–749.</td>
+</tr>
+<tr>
+<td>36</td>
+<td><strong>A, B</strong>: two tensors with three boards (format 2 × 2 × 3). <strong>h</strong>: the score of the extra lamp (h = 0 gives A, h = 1 gives B); also a group element on page 760. <strong>U, V, W</strong>: the three boards as columns of four (W is not the tensor). <strong>Z</strong>: a test board. <strong>N</strong>: the normal, as a list and as a board. <strong>P(T)</strong> = det N, the degree-six invariant. <strong>R</strong>: a row change; <strong>L</strong>: its action on four positions. <strong>a, b, c</strong>: squared lengths of the three boards. <strong>w</strong>: the cube root of 2. <strong>p</strong> = det N; <strong>K</strong>: a target normal; <strong>k</strong>: a common factor.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="chapters-3745">Chapters 37–45</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Ch.</th>
+<th>Letters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>37</td>
+<td><strong>D(T)</strong>: determinant of the four-by-four flattening (not the tensor D). <strong>S(T)</strong>: squared length. <strong>F</strong>: an integer invariant; <strong>d</strong>: its degree; <strong>C</strong>: a constant with ∣F(X)∣ ≤ C‖X‖^d. <strong>H</strong>: the opposite-pair sum. <strong>u, v</strong>: two columns inside H. <strong>q</strong>: a common denominator.</td>
+</tr>
+<tr>
+<td>38</td>
+<td><strong>[i, j]</strong>: the wire weight j − i. <strong>A, B, C</strong>: the three pairings of four copies, (12)(34), (13)(24), (14)(23). <strong>x, y</strong>: lists of four digits, one per copy. <strong>W(ABBA)</strong> and the like: the reading of a closed drawing (not the tensor). <strong>a, b, c, d</strong>: diagonal scores at 1111, 1212, 2121, 2222. <strong>E(x,y)</strong>: the alternating test. <strong>J</strong>: the sum over four addresses, equal to 24D. <strong>s</strong>: a squeeze factor.</td>
+</tr>
+<tr>
+<td>39</td>
+<td><strong>O</strong>: the origin. <strong>v</strong>: the weight (sign) vector of an address. <strong>u</strong>: a list of exponents, one per switch. <strong>K</strong>: the convex hull of the occupied weight vectors. <strong>p</strong>: the nearest point of K to O. <strong>w</strong>: a supporting direction. <strong>r</strong>: radius of a ball inside K. <strong>m</strong>: smallest nonzero squared score.</td>
+</tr>
+<tr>
+<td>40</td>
+<td><strong>x</strong>: the list of squeeze records; <strong>u</strong>: a unit direction; <strong>s</strong>: amount spent. <strong>m</strong>: decay rate. <strong>L(s)</strong>: length after spending s. <strong>d</strong> = ‖p‖. <strong>k</strong>: an integer direction. <strong>B</strong>: the tensor after the limiting turns. <strong>D</strong>: the largest hull distance over all choices of axes (not the tensor). <strong>r</strong>: cost of a move; <strong>c, C</strong>: positive constants; <strong>M(s)</strong>: best length within budget s.</td>
+</tr>
+<tr>
+<td>41</td>
+<td><strong>A, B</strong>: two two-by-two boards, all ones and all ones with a −1 (not the pairings, not chapter 36). <strong>a, b, c, d</strong>: entries of a board. <strong>F</strong>: an invariant polynomial. <strong>L</strong>: a limiting shortest array. <strong>U, V</strong>: two slices; <strong>U</strong> also a unitary matrix and <strong>D</strong> a Gram table on page 867. <strong>x, s, w</strong>: stretch logarithm, its sum at an address, squared magnitude there. <strong>P, Q</strong>: polynomials from the orbit closure theorem. <strong>J(t)</strong>: a product of three row additions.</td>
+</tr>
+<tr>
+<td>42</td>
+<td><strong>A, B, C</strong>: pairings, as in chapter 38. <strong>Words</strong> such as 1212: a choice of one entry from each of four columns. <strong>D</strong>: erase one mark; <strong>U</strong>: add one mark (operators on lists). <strong>f</strong>: a list of coefficients. <strong>n</strong> = 2m: number of visitors. <strong>P</strong>: the polarization of F. <strong>M(i,j)</strong>: partial reading between two slices; <strong>a, b, c</strong>: its entries. <strong>J</strong>: a signed permutation. <strong>p, q</strong>: slice lengths.</td>
+</tr>
+<tr>
+<td>43</td>
+<td><strong>P, A, B, C, D</strong>: five lamps (P at 1111, the others with a single 1). <strong>p, a, b, c, e</strong>: how many copies of each. <strong>d</strong>: total number of copies; <strong>q</strong>: the common count of the four small lamps. <strong>Q</strong>: the average of A, B, C, D. <strong>b</strong>: least number of copies that balance the support. <strong>w</strong>: least number of copies on which a whole drawing reads nonzero. <strong>h, a, b, c, e</strong>: the five scores, on page 907 only. <strong>D</strong>: an absolute determinant, on page 909.</td>
+</tr>
+<tr>
+<td>44</td>
+<td><strong>u, v</strong>: two strips of the frame. <strong>F, G, H</strong>: readings kept in the drawer (H is not the pair sum here). <strong>x, y</strong>: two scores. <strong>W</strong>: any closed drawing; <strong>d</strong>: its number of copies.</td>
+</tr>
+<tr>
+<td>45</td>
+<td><strong>Content</strong>: the greatest common divisor of a polynomial's coefficients. <strong>X</strong>: the four-by-four matrix of a four-switch tensor. <strong>J</strong>: the signed permutation of a double wire. <strong>M</strong> = Xᵀ J X J.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="chapters-4657">Chapters 46–57</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Ch.</th>
+<th>Letters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>46</td>
+<td><strong>A, B, C</strong>: sites in the plane. <strong>d</strong>: number of settings of a label. <strong>i, j, k</strong>: labels on the three edges. <strong>a, b, c</strong>: side lengths; <strong>x, y, z</strong>: vertex weights. <strong>Δ(I)</strong>: half the perimeter of the hull of I (the same number as W(S) in chapter 31). <strong>w(Y)</strong>: weight of a product of shared labels. <strong>H</strong>: one planar measurement; <strong>f</strong>: with H = Δ(S) log f. <strong>P</strong>: the supremum of all H. <strong>B</strong>: the largest input cost; <strong>m</strong>: number of terms. <strong>Y, U</strong>: the two tensors that fool every cut.</td>
+</tr>
+<tr>
+<td>47</td>
+<td><strong>Y</strong>: target; <strong>Z</strong>: output; <strong>G</strong>: grid correction; <strong>L</strong>: ordinary residual, with Y = Z + G + L. <strong>b</strong>: denominator bits of Z; <strong>q</strong>: bits of congruence of G; <strong>β</strong> = b/(b + q). <strong>r</strong> = ‖L‖/‖Y‖; <strong>α</strong> = log(1 + 3r); <strong>t</strong> = α + β. <strong>R</strong>: diameter of the sites; <strong>Δ</strong>: half-perimeter; <strong>D</strong>: number of entries of Y, zeros included. <strong>E</strong>: a single-entry array.</td>
+</tr>
+<tr>
+<td>48</td>
+<td><strong>N</strong>: an unknown norm. <strong>E</strong>: the Euclidean norm. <strong>k</strong>: the gain of a round. <strong>e</strong>: the first unit arrow; <strong>v</strong>: the flat arrow; <strong>u, w</strong>: unit arrows on the other seven lamps. <strong>U</strong>: three normalized rounds. <strong>R, S</strong>: two mirrors. <strong>c(j)</strong>: twice the cosine after j turns; <strong>a(j)</strong> = 2^j c(j).</td>
+</tr>
+<tr>
+<td>49</td>
+<td><strong>O</strong>: a point off the strip. <strong>p</strong>: the pin (nearest point). <strong>w</strong>: a direction along the edge. <strong>N</strong>: the visitor's norm. <strong>u, v</strong>: Euclidean unit arrows; <strong>t</strong>: the angle between them; <strong>A</strong>: a total angle; <strong>n</strong>: number of steps.</td>
+</tr>
+<tr>
+<td>50</td>
+<td><strong>(a, b), (c, d)</strong>: rows of an integer board. <strong>N</strong>: its determinant (not a norm). <strong>S</strong>: its squared length. <strong>r</strong> = S − 2N: the excess. <strong>x, y, u, v</strong>: two representations x² + y² = r and u² + v² = 4N + r.</td>
+</tr>
+<tr>
+<td>51</td>
+<td><strong>A, B, C</strong>: coefficients of det(xU + yV) = Ax² + Bxy + Cy². <strong>a, b, c, d</strong>: entries of U; <strong>e, f, g, h</strong>: entries of V. <strong>m, n</strong>: squared lengths of two opposite faces. <strong>t</strong>: the score of one spare lamp. <strong>F, C, d, Q</strong>: an invariant, its constant, its degree, a product of primes.</td>
+</tr>
+<tr>
+<td>52</td>
+<td><strong>Q(x,y)</strong> = x² + y². <strong>J</strong>: the quarter turn. <strong>m</strong>: a slope with 1 + m² = 0. <strong>h</strong> = (p − 1)/2. <strong>(x, y), (a, b)</strong>: the two inputs; <strong>s, t</strong>: the two outputs. <strong>P, R</strong>: the two products of the cheap recipe. <strong>F</strong> = Ax² + Bxy + Cy².</td>
+</tr>
+<tr>
+<td>53</td>
+<td><strong>s, t</strong>: outputs, as in chapter 52. <strong>k</strong>: number of steps of seventeen. <strong>m</strong>: a root of −1 in a room. <strong>a, b</strong>: two remainders of one output (from "The fare home"). <strong>z</strong> = a + 17k. <strong>Mark</strong>: one counted arithmetic instruction.</td>
+</tr>
+<tr>
+<td>54</td>
+<td><strong>w</strong>: the weight a visitor gives position one. <strong>z</strong>: an eighth root of unity. <strong>H</strong>: the sum of its eight powers. <strong>Visitor k</strong>: uses the kth power of two. <strong>E, O</strong>: reports on the even and odd lamps.</td>
+</tr>
+<tr>
+<td>55</td>
+<td><strong>p, q</strong>: the primes 12,289 and 40,961. <strong>n</strong> = 2^k: the wheel size. <strong>Home, Away</strong>: the two operation counts.</td>
+</tr>
+<tr>
+<td>56</td>
+<td><strong>c</strong>: the dial, with determinant x² − cy². <strong>h</strong>: with c = h². <strong>F(z)</strong>: the quadratic xa + (xb + ya)z + ybz². <strong>e</strong>: the marker with e² = 0 (not the list e). <strong>d</strong>: an error allowance. <strong>A, B, C, D</strong>: increments of the four entries on page 1146.</td>
+</tr>
+<tr>
+<td>57</td>
+<td><strong>h</strong> = p^r u: the visitors' position. <strong>k</strong>: digits wanted. <strong>m</strong>: a root; <strong>j</strong>: its next digit. <strong>D</strong> = f(m)/p^k. <strong>v</strong>: with m = 5v.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="chapters-5875">Chapters 58–75</h2>
+<p>Conventions for these chapters: a <strong>visitor</strong> is an evaluation point and its <strong>address</strong> is the point; a <strong>lamp</strong> is a basis polynomial and its <strong>score</strong> a coefficient; <strong>v_p(x)</strong> is the exponent of p in x; logarithms are natural from chapter 67 on.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Ch.</th>
+<th>Letters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>58</td>
+<td><strong>a, b, c</strong>: coefficients of a + bx + cx². <strong>f</strong>: that polynomial. <strong>h</strong>: the spacing of three visitors.</td>
+</tr>
+<tr>
+<td>59</td>
+<td><strong>x₁, …, x_n</strong>: addresses. <strong>t</strong>: the visitor now entering; <strong>a, b, c</strong>: earlier addresses (not coefficients). <strong>V</strong>: the evaluation (Vandermonde) board. From "The height above a chord": <strong>a, t, b</strong> are three addresses in order and <strong>h</strong> a height.</td>
+</tr>
+<tr>
+<td>60</td>
+<td><strong>V</strong>: evaluation board; <strong>G</strong> = VᵀV, the Gram board of power sums. <strong>s_k</strong>: sum of kth powers of the addresses. <strong>F</strong>: the monic polynomial with those roots; <strong>Q(t)</strong>: its reversal.</td>
+</tr>
+<tr>
+<td>61</td>
+<td><strong>s</strong>: inner visitors at ±s; <strong>m</strong>: midpoint of the inner pair. <strong>V(s)</strong>: the gap product (not a board). <strong>F</strong>: monic polynomial of the addresses; <strong>G</strong> = F/(x − t). <strong>q</strong>: square of an interior address.</td>
+</tr>
+<tr>
+<td>62</td>
+<td><strong>L_t</strong>: the polynomial that is 1 at t and 0 at the other addresses. <strong>w(t)</strong>: its leading coefficient, the weight of the report at t. <strong>T(x)</strong> = 4x³ − 3x. <strong>q</strong> = s². <strong>A, B, C, D</strong>: the four columns of the evaluation board; <strong>e</strong>: the part of D perpendicular to the others.</td>
+</tr>
+<tr>
+<td>63</td>
+<td><strong>v_p(d)</strong>: exponent of p in d. <strong>m</strong>: population of a remainder box (also a modulus). <strong>d(t)</strong>: product of the gaps from t to the other visitors. <strong>e</strong>: extra digits; <strong>k</strong>: digits wanted.</td>
+</tr>
+<tr>
+<td>Interlude</td>
+<td><strong>Δ</strong>: discriminant of a cube. <strong>C∞</strong> = cap/2. <strong>C_p</strong>: infimum of the squared largest p-adic entry size over determinant-one moves at p. <strong>M</strong>: largest entry size.</td>
+</tr>
+<tr>
+<td>64</td>
+<td><strong>u</strong>: a small step, x = t + u. <strong>D_k f(t)</strong>: coefficient of u^k in f(t + u). <strong>d</strong> = b − a. <strong>h</strong>: separation of two visitors about to meet. <strong>U, V</strong>: residual value and slope (solution 5).</td>
+</tr>
+<tr>
+<td>65</td>
+<td><strong>a, b, c, d</strong>: coefficients of a + bx + cy + dxy. <strong>h, k</strong>: side lengths of a rectangle. <strong>T</strong>: an array of coefficients; <strong>V, U</strong>: evaluation boards for the two directions. <strong>e, g</strong>: worst losses in the two directions. <strong>t</strong> = 1/√2.</td>
+</tr>
+<tr>
+<td>66</td>
+<td><strong>A, B, C, D, E</strong>: the five pins and their reports. <strong>M</strong>: the 5 × 4 board with rows (1, x, y, xy). <strong>z</strong>: a primitive relation.</td>
+</tr>
+<tr>
+<td>67</td>
+<td><strong>M</strong>: integer board of rank <strong>r</strong>. <strong>C, R</strong>: its rational column and row spaces. <strong>U, W</strong>: integer bases of the full lattices in C and R; <strong>L, K</strong>: their integer left inverses; <strong>A</strong> = LMKᵀ. <strong>δ</strong>: gcd of the r-minors (this is the Δ of chapter 31). <strong>V</strong>: length of the list of r-minors (not a board). <strong>E( )</strong>: Euclidean height of a subspace. <strong>η</strong> = log(V/δ)/r.</td>
+</tr>
+<tr>
+<td>68</td>
+<td><strong>a_i</strong>: pile sizes; <strong>A</strong>: their sum; <strong>q_i</strong> = a_i/A. <strong>p</strong>: demand frequencies; <strong>q</strong>: allowances. <strong>K(p, q)</strong>: relative entropy. <strong>H(p)</strong>: entropy (not a functional). <strong>u</strong>: the uniform distribution. <strong>D</strong>, <strong>D_p</strong>: the loss at a prime. <strong>w</strong>: shares of squared singular values. <strong>L</strong> = log(‖M‖/√r).</td>
+</tr>
+<tr>
+<td>Interlude</td>
+<td><strong>p, q, m</strong>: three distributions on four labels; m has the block totals of p and the within-block proportions of q.</td>
+</tr>
+<tr>
+<td>69</td>
+<td><strong>r</strong>: number of rows; <strong>n</strong>: their length; <strong>q</strong> = n − r. <strong>V</strong>: volume of the rows. <strong>z</strong>: primitive list of maximal minors, so the minors are δz. <strong>h</strong>: the other players' combined move; <strong>k</strong>: its inverse transpose. <strong>∧^r h</strong>: its action on r-minors. <strong>m</strong>: infimum of ‖(∧^r h)z‖. <strong>T⊥</strong>: the complementary tensor.</td>
+</tr>
+<tr>
+<td>70</td>
+<td><strong>Minus, Plus</strong>: the two stacks. <strong>s</strong>: their common sign. <strong>a, b, c</strong>: three signs in the workshop.</td>
+</tr>
+<tr>
+<td>71</td>
+<td><strong>M</strong> = AU with U a basis of the saturation; <strong>δ</strong> = ∣det A∣. <strong>S</strong>: the saturated tensor. <strong>h</strong> = δ^(1/r). <strong>u, v</strong>: two scores in the collectors' family. <strong>F</strong>: an integral invariant of degree <strong>d</strong>; <strong>L</strong>: its constant (not a logarithm). <strong>P</strong>: the degree-six invariant of chapter 36.</td>
+</tr>
+<tr>
+<td>72</td>
+<td><strong>c_p</strong>: row player's local cost. <strong>C_p</strong>: cost with all players. <strong>a</strong>: least valuation of the maximal minors; a = rk + b. <strong>m</strong>: least entry valuation. <strong>c∞</strong>, <strong>C∞</strong>: normalized real costs. <strong>U, W</strong>: p-adic Smith changes.</td>
+</tr>
+<tr>
+<td>73</td>
+<td><strong>I_p</strong> = √∣Δ∣_p. <strong>C_p</strong>: cost over the p-adic numbers. <strong>G_p</strong>: cost allowing finite extensions. <strong>A, B, C</strong>: coefficients of the pencil. <strong>L</strong>: matrix of left factors. <strong>a, b</strong>: scores of two opposite lamps; <strong>h</strong> = v_p(a) + v_p(b). <strong>r</strong>: a fourth root of Δ. <strong>e</strong>: ramification index.</td>
+</tr>
+<tr>
+<td>74</td>
+<td><strong>White, Ochre</strong>: the two cubes. <strong>j</strong>: smaller valuation of x and y. <strong>z</strong>: a root of z² + z + 1. <strong>c</strong>: a parameter in the pencil x² + cy².</td>
+</tr>
+<tr>
+<td>75</td>
+<td><strong>m</strong>: largest attainable least valuation at p. v_p(Δ) = 4k + r; <strong>j</strong> = k − m. <strong>d</strong>: fourth-power-free part of Δ with its sign; <strong>a</strong>: with Δ = d·a⁴; <strong>N</strong>: product of p^j. <strong>n</strong>: number of tickets; <strong>h</strong>: visits to the smaller pile; <strong>H</strong>: entropy.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="chapters-7685-part-ix">Chapters 76–85 (Part IX)</h2>
+<p>Conventions for these chapters: a <strong>drawer</strong> or <strong>address</strong> is a coordinate, and a <strong>word</strong> is an address of n copies; a <strong>share</strong> is a squared entry divided by the squared length; logarithms are to base two from chapter 78 to chapter 85, and the unit is the bit. <strong>The first relation</strong> is (1, 1, 0, 0, −2) and <strong>the turned relation</strong> is (1, −1, −1, 1, 0), both from chapters 66 and 75. The capital letters A, B, C, D, E are also the names of the five drawers, so E is a drawer, an average and (in Part X) a bill.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Ch.</th>
+<th>Letters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>76</td>
+<td><strong>x</strong>: the list; <strong>y</strong>: what is put back. <strong>p_i</strong>: share at i. <strong>ε</strong>: allowed fraction of squared length lost. <strong>N(x, ε)</strong>: fewest coordinates that keep 1 − ε. <strong>n</strong>: number of copies.</td>
+</tr>
+<tr>
+<td>77</td>
+<td><strong>h</strong>: number of light letters (A or B) in a word. <strong>C(n, h)</strong>: binomial coefficient. <strong>M_h</strong>: share of layer h. <strong>X_i</strong>: mark at position i. <strong>E[ ]</strong>: average weighted by shares (the chapter warns that E is also a drawer). <strong>t</strong>: tolerance on h/n.</td>
+</tr>
+<tr>
+<td>78</td>
+<td><strong>L_i</strong> = −log p_i: charge of a letter. <strong>S(w)</strong>: charge of a word; <strong>P(w)</strong>: its share. <strong>H</strong>: entropy in bits. <strong>V</strong>: variance of the charge. <strong>t</strong>: half-width of the band; <strong>b</strong>: share outside it. <strong>M</strong>: number of typical words. <strong>s</strong> = n(H + t), <strong>r</strong> = n(H − t). <strong>N_n</strong>: N for n copies.</td>
+</tr>
+<tr>
+<td>79</td>
+<td><strong>h</strong>: number of the smaller letter. <strong>R</strong>: running shortage. <strong>B_n</strong>: fewest binary switches addressing the shelf. <strong>D, k</strong>: positions and places kept, in C(D, k). <strong>a</strong>: rounding error per stored entry.</td>
+</tr>
+<tr>
+<td>80</td>
+<td><strong>p, q</strong>: two distributions. <strong>a, b</strong>: the unit arrows of their square roots. <strong>c</strong>: their dot product. <strong>θ_n</strong>: angle after n copies. <strong>P, Q</strong>: shares of one word at the two desks. <strong>t</strong>: a small departure (problems 5–6).</td>
+</tr>
+<tr>
+<td>81</td>
+<td><strong>M</strong>: the board across a cut (a matrix, not a count). <strong>u, v</strong>: unit arrows. <strong>L</strong>: a space of dimension at most k; <strong>P</strong>: projection onto it. <strong>σ_i</strong>: stretches. <strong>a_i</strong> = ‖Pu_i‖². <strong>w_i</strong>: squared stretch shares. <strong>r_n</strong>: least rank at the allowed loss.</td>
+</tr>
+<tr>
+<td>82</td>
+<td><strong>A</strong>: an invertible board; <strong>B</strong>: its inverse. <strong>e</strong>: error in the stored list. <strong>‖ ‖_o</strong>: operator norm. <strong>κ</strong>: condition number. <strong>δ</strong>: error fraction at the transformed desk. <strong>m</strong>: size of the shear.</td>
+</tr>
+<tr>
+<td>83</td>
+<td><strong>B</strong>: the integer receiver; <strong>z</strong>: stored list with at most <strong>k</strong> nonzero entries. <strong>s</strong>: largest column support. <strong>A</strong>: unimodular board. <strong>κ_n</strong>, <strong>k_n</strong>: condition number and count at n copies. <strong>α</strong>: conditioning budget. <strong>q</strong>: common denominator of B.</td>
+</tr>
+<tr>
+<td>84</td>
+<td><strong>d</strong>: number of slots. <strong>L_i</strong>: space kept at slot i. <strong>e_i</strong>: loss from projection i alone; <strong>e</strong>: joint loss. <strong>H_i</strong>: entropy across cut i. <strong>k_i</strong>: dimension at desk i.</td>
+</tr>
+<tr>
+<td>85</td>
+<td><strong>m</strong>: block size (and, in the last section, a number of copies). <strong>h</strong>: depth of the tree, the integer part of log m. <strong>A</strong>: the differencing board; <strong>B</strong>: its inverse. <strong>d</strong>: number of letters, dark ones included. <strong>M</strong>: number of typical words; <strong>t</strong> = n^(−1/4). <strong>R(α)</strong>: the rate. <strong>f</strong>: a spectral point; <strong>S, T</strong>: two tensors.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="chapters-8697-part-x">Chapters 86–97 (Part X)</h2>
+<p>Conventions for these chapters: <strong>filing</strong> adds the entries whose addresses have the same sum (or, on the integers, the same product); a <strong>drawer</strong> is now the set of entries filed together; a <strong>bill</strong> is a sum of squared magnitudes. Logarithms are natural, declared in chapter 91; the one exception is the base-two logarithm in chapter 90, problem 8, and log₂ N written out in chapter 91. <strong>A mean</strong> is a time average, or an average over independent dials, and the chapter says which.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Ch.</th>
+<th>Letters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>86</td>
+<td><strong>z, w</strong>: the dials of the two hands. <strong>u, v</strong>: the two readings that meet in the middle drawer. <strong>(a, b), (c, d)</strong>: the two hands' lists. <strong>A, B, C</strong>: the three drawer readings (problem 6).</td>
+</tr>
+<tr>
+<td>87</td>
+<td><strong>x_j</strong>: readings in one drawer of size <strong>m</strong>. <strong>s</strong>: their sum; <strong>u</strong> = s/m. <strong>M</strong>: size of the fullest drawer. <strong>E</strong>: bill before filing. <strong>F</strong>: bill after filing.</td>
+</tr>
+<tr>
+<td>88</td>
+<td><strong>E, F</strong> as in 87. <strong>a, b</strong>: two strips; <strong>c_k</strong>: their convolution. <strong>r, s</strong>: lengths of two strips of ones (s is no longer a sum).</td>
+</tr>
+<tr>
+<td>89</td>
+<td><strong>z</strong>: dial of the prime 2; <strong>w</strong>: dial of 3. <strong>F(z, w)</strong>: the six-place board as a polynomial (not the bill F). <strong>A</strong> = (1 + z)², <strong>B</strong> = 1 − z². <strong>a, b</strong>: lists on the positive integers; <strong>c(n)</strong>: their Dirichlet convolution. <strong>e</strong>: the list with a one at address 1.</td>
+</tr>
+<tr>
+<td>90</td>
+<td><strong>A</strong>: a finite set of positive integers. <strong>r(n)</strong>: number of ordered pairs from A with product n. <strong>E(A)</strong>: multiplicative energy. This is the <em>filed</em> bill, the F of chapter 87 for a board of ones; the unfiled bill is N². <strong>N</strong>: size of A. <strong>M</strong>: number of distinct products.</td>
+</tr>
+<tr>
+<td>91</td>
+<td><strong>N</strong>: the shelf is 1, …, N. <strong>r_N(n)</strong>: orders reaching n. <strong>E_N</strong>: energy of the shelf. <strong>(u, v)</strong>: first integer point on a ray; <strong>m</strong>: its larger coordinate. <strong>φ</strong>: Euler's count. <strong>L</strong>: side of a square border.</td>
+</tr>
+<tr>
+<td>92</td>
+<td><strong>F</strong>: the board of 89. <strong>D(t)</strong>: sum of a(n) exp(−it log n). <strong>c(m)</strong>: coefficients of D². <strong>U, V</strong>: second and fourth means (problem 5).</td>
+</tr>
+<tr>
+<td>93</td>
+<td><strong>B</strong>: a polynomial on addresses 1, …, <strong>M</strong>; <strong>b(j)</strong>: its scores. <strong>S</strong>: sum of squared magnitudes. <strong>h</strong> = k − j: distance in places. <strong>H_j</strong>: sum of reciprocals through j. <strong>V</strong>: observed mean on 0 to <strong>T</strong>.</td>
+</tr>
+<tr>
+<td>94</td>
+<td><strong>σ</strong>: real exponent. <strong>q</strong> = p^(−2σ). <strong>J</strong>: largest exponent kept. <strong>r</strong>: number of primes kept. <strong>L</strong>: an initial shelf. <strong>ζ(u)</strong>: sum of n^(−u).</td>
+</tr>
+<tr>
+<td>95</td>
+<td><strong>τ(n)</strong>: number of divisors. <strong>S</strong>: local squared bill, 1 + 4q + 9q² + …. <strong>r_N(n)</strong> as in 91.</td>
+</tr>
+<tr>
+<td>96</td>
+<td><strong>s</strong> = σ + it. <strong>a</strong>: a list of squared length one, and later a small distance to the line σ = 1/2. <strong>k_s</strong>: the testing row. <strong>D_a(s)</strong>: the reading. <strong>u, v</strong>: two real positions. <strong>c</strong>: ratio of two distances. <strong>B</strong>: a bound.</td>
+</tr>
+<tr>
+<td>97</td>
+<td><strong>q</strong>: the moving tip, a complex number of magnitude one (not p^(−2σ)). <strong>θ</strong>: its angle. <strong>a(n)</strong>: scores at 1, 2, 3, 6. <strong>V</strong>: limiting fourth mean. <strong>W</strong>: mean with the reference lamp (problem 5). <strong>L</strong>: a lattice of area one; <strong>u, v</strong>: its generators; <strong>J</strong>: a quarter turn. <strong>Θ(t)</strong>: its Gaussian sum.</td>
+</tr>
+</tbody>
+</table></div>
+</article></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

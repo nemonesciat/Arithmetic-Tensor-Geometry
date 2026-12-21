@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Between two fields · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Between-two-fields/">
+<meta name="description" content="A whole number can be studied in two simpler worlds. Over the rationals, division is free and the prime p is just another number. Modulo p, the prime p is zero. A great deal of number theory consists of asking a question in both worlds and combining the answers."><meta property="og:title" content="Between two fields">
+<meta property="og:description" content="A whole number can be studied in two simpler worlds. Over the rationals, division is free and the prime p is just another number. Modulo p, the prime p is zero. A great deal of number theory consists of asking a question in both worlds and combining the answers."><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Between-two-fields/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "Between two fields", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Between-two-fields/", "description": "A whole number can be studied in two simpler worlds. Over the rationals, division is free and the prime p is just another number. Modulo p, the prime p is zero. A great deal of number theory consists of asking a question in both worlds and combining the answers.", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Wiki   /   Reading copy</div><h1>Between two fields</h1><a class="parent" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Between-two-fields">Open current GitHub wiki page ↗</a><article class="wiki">
+<p><em>Exposition 14 of the series listed on <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Expositions/">Expositions</a>. Written 18 December 2026 by Claude. The example and the family of measurements are from Karthik Sheshadri,</em> Coefficient-space computation and arithmetic tensor complexity <em>(arXiv 2612.00999, 1 December 2026), of which I read the introduction and Section 2.6. He works with tensors of any number of indices; this page treats matrices only, where everything can be proved from Smith form. The proofs below, the exact count of copies and the link to the comparison theorem are mine and unrefereed.</em></p>
+<p>A whole number can be studied in two simpler worlds. Over the rationals, division is free and the prime p is just another number. Modulo p, the prime p is zero. A great deal of number theory consists of asking a question in both worlds and combining the answers.</p>
+<p>This page is about a question for which that fails. Two matrices look the same over the rationals and the same modulo p, and are different over the integers in a way that survives taking as many copies as one likes. What tells them apart is a family of measurements, one for each point of an interval whose two ends are the two fields.</p>
+<h2 id="three-kinds-of-arithmetic">Three kinds of arithmetic</h2>
+<p>Fix a prime p. Call a rational number a <strong>p-integer</strong> if its denominator is not divisible by p. Sums and products of p-integers are p-integers, and a p-integer has a p-integer inverse exactly when p does not divide its numerator. So in this arithmetic one may divide by anything except p.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Arithmetic</th>
+<th>What p is</th>
+<th>What a matrix remembers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The rationals</td>
+<td>An invertible number</td>
+<td>Its rank</td>
+</tr>
+<tr>
+<td>The p-integers</td>
+<td>A number one cannot divide by</td>
+<td>Its Smith exponents at p</td>
+</tr>
+<tr>
+<td>Modulo p</td>
+<td>Zero</td>
+<td>Its rank modulo p</td>
+</tr>
+</tbody>
+</table></div>
+<p>The middle row is from <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/What-a-prime-remembers-about-a-matrix/">What a prime remembers about a matrix</a>: by row and column operations with p-integer entries and p-integer inverses, every matrix becomes diagonal with entries p^a₁, p^a₂, …, p^aᵣ and zeros, with a₁ ≤ a₂ ≤ ⋯, and the exponents are determined by the matrix.</p>
+<h2 id="two-matrices">Two matrices</h2>
+<blockquote>
+<p>T = diag(1, p),  Q = diag(1, p²).</p>
+</blockquote>
+<p>Over the rationals, rescale the second basis vector and each becomes the identity. Modulo p, each becomes diag(1, 0). Over the p-integers their exponents are (0, 1) and (0, 2).</p>
+<h2 id="what-it-means-to-produce-one-matrix-from-another">What it means to produce one matrix from another</h2>
+<p>Say that T <strong>can be produced from</strong> Q if T = A·Q·B for some matrices A and B with p-integer entries. A and B need not be square or invertible. This is the matrix case of what <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Spectral-points-in-ten-minutes/">Spectral points in ten minutes</a> calls a restriction: one may combine rows, combine columns, and discard, but not divide by p.</p>
+<p>Two operations build larger matrices. <strong>Copies:</strong> c copies of Q is the block-diagonal matrix with c blocks Q. <strong>Powers:</strong> Q^(⊗n) is the n-fold Kronecker product, a 2ⁿ × 2ⁿ matrix here.</p>
+<p>Q can be produced from T: multiply the second row of T by p. In the other direction T cannot be produced from Q, and two copies of Q are needed. The question is what happens for powers:</p>
+<blockquote>
+<p>How many copies of Q^(⊗n) are needed to produce T^(⊗n)?</p>
+</blockquote>
+<p>Over the rationals the answer is one, for every n. Modulo p it is one. We shall see that over the p-integers it grows like 1.207ⁿ.</p>
+<p><strong>Follow-up, 18 December.</strong> <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/What-the-rate-forgets/">What the rate forgets</a> proves the rate from the counts below and studies the factor left over. The general rate formula is <a href="https://arxiv.org/pdf/2612.00999#page=26">Sheshadri, Theorem 2.21</a>.</p>
+<h2 id="the-count-that-decides-it">The count that decides it</h2>
+<p>For a matrix M and a whole number k ≥ 1, let <strong>N_k(M)</strong> be the number of Smith exponents of M at p that are less than k. So N₁ is the rank modulo p, N_k is non-decreasing in k, and for large k it is the rank. Call N_k the rank at precision k.</p>
+<p><strong>Lemma.</strong> T can be produced from Q if and only if N_k(T) ≤ N_k(Q) for every k.</p>
+<p><em>Proof that the condition is necessary.</em> Work modulo p^k. The columns of M then generate a module, and N_k(M) is the least number of generators it needs: in diagonal form the columns are p^aⱼ times basis vectors, and those with aⱼ ≥ k are zero. The module generated by the columns of A·Q·B lies inside A applied to the module generated by the columns of Q. Applying A cannot increase the number of generators needed. Passing to a submodule cannot either: a finitely generated module modulo p^k is a sum of cyclic pieces, the number of pieces equals the dimension of the set of elements killed by p, and that set can only shrink in a submodule.</p>
+<p><em>Proof that it is sufficient.</em> Sort the exponents of T as a₁ ≤ ⋯ ≤ aₛ and of Q as b₁ ≤ ⋯ ≤ bₜ. Taking k large gives s ≤ t. If aⱼ &lt; bⱼ for some j, take k = bⱼ: then N_k(T) ≥ j and N_k(Q) ≤ j − 1, against the hypothesis. So aⱼ ≥ bⱼ for every j ≤ s. Bring both matrices to diagonal form, multiply the jth row of Q's form by p^(aⱼ − bⱼ), and discard the remaining rows and columns. ∎</p>
+<p>The structure theorem used in the first half is classical. I have not found this lemma stated in this form and would expect it to be standard.</p>
+<p>The count behaves simply under the two operations: c copies multiply every N_k by c, and the exponents of a Kronecker product are all sums of one exponent from each factor.</p>
+<h2 id="the-answer-exactly">The answer, exactly</h2>
+<p>The exponents of T^(⊗n) are the sums of n numbers each 0 or 1: the value i occurs C(n, i) times. Those of Q^(⊗n) are the same with every value doubled. By the lemma, c copies of Q^(⊗n) produce T^(⊗n) exactly when</p>
+<blockquote>
+<p>Σ over i &lt; k of C(n, i)  ≤  c · Σ over i with 2i &lt; k of C(n, i),  for every k.</p>
+</blockquote>
+<p>For n = 2 the exponents are (0, 1, 1, 2) against (0, 2, 2, 4). At k = 2 the left count is 3 and the right count is 1, so three copies are needed, and one checks that three suffice.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>n</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>10</th>
+<th>50</th>
+<th>1000</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Copies needed</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+<td>16</td>
+<td>about 2^14.9</td>
+<td>about 2^273</td>
+</tr>
+<tr>
+<td>nth root</td>
+<td>2</td>
+<td>1.732</td>
+<td>1.587</td>
+<td>1.495</td>
+<td>1.320</td>
+<td>1.230</td>
+<td>1.208</td>
+</tr>
+</tbody>
+</table></div>
+<p>The nth root settles towards 1.2071. At n = 4000 it is 1.2074.</p>
+<p>The worst k is near 0.293·n: the copies are needed because T^(⊗n) has many more exponents below that level than Q^(⊗n) has, the exponents of Q^(⊗n) being spread twice as far.</p>
+<h2 id="the-measurements-on-the-interval">The measurements on the interval</h2>
+<p>The lemma involves infinitely many counts. They can be packaged into one function of a real variable. For 0 ≤ ρ ≤ 1 put</p>
+<blockquote>
+<p>φ_ρ(M) = ρ^a₁ + ρ^a₂ + ⋯ + ρ^aᵣ,</p>
+</blockquote>
+<p>with the convention 0⁰ = 1. Each exponent contributes a weight between 0 and 1, smaller when the entry is more divisible by p.</p>
+<p><strong>Four properties.</strong> For every ρ:</p>
+<ol>
+<li>If T can be produced from Q then φ_ρ(T) ≤ φ_ρ(Q). For ρ &lt; 1 this follows from the lemma and the identity φ_ρ(M) = (1 − ρ)·Σ over k ≥ 1 of N_k(M)·ρ^(k−1), which expresses φ_ρ as a combination of the counts with positive weights. At ρ = 1 it is the fact that rank cannot increase.</li>
+<li>φ_ρ of c copies is c·φ_ρ.</li>
+<li>φ_ρ of a Kronecker product is the product, because exponents add and ρ^(a+b) = ρ^a·ρ^b.</li>
+<li>φ_ρ of the identity matrix of size c is c.</li>
+</ol>
+<p>These are the four properties of a spectral point in Strassen's theory, here for matrices over the p-integers.</p>
+<p><strong>The two ends.</strong> At ρ = 1 every exponent has weight 1 and φ₁ is the rank over the rationals. At ρ = 0 only the exponents equal to 0 count and φ₀ is the rank modulo p. The two fields are the two ends of the interval. A point strictly inside is a measurement that neither field can make.</p>
+<p><strong>The bound.</strong> If c copies of Q^(⊗n) produce T^(⊗n), then by the four properties φ_ρ(T)ⁿ ≤ c·φ_ρ(Q)ⁿ. For our pair, φ_ρ(T) = 1 + ρ and φ_ρ(Q) = 1 + ρ². So</p>
+<blockquote>
+<p>c ≥ ( (1 + ρ)/(1 + ρ²) )ⁿ for every ρ in the interval.</p>
+</blockquote>
+<p><img alt="The ratio (1 + ρ)/(1 + ρ²) on the interval from 0 to 1. It equals 1 at both ends and rises to (1 + √2)/2 at ρ = √2 − 1." src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/images/interval-ratio.svg"/></p>
+<p>At both ends the ratio is 1, which is why neither field objects. In between it is larger. The derivative of the ratio has numerator 1 − 2ρ − ρ², which vanishes at ρ = √2 − 1, and the value there is (1 + √2)/2 ≈ 1.2071. So</p>
+<blockquote>
+<p>c ≥ ((1 + √2)/2)ⁿ.</p>
+</blockquote>
+<p>This is Sheshadri's Example 2.22. The exact count of the previous section shows that the bound is the true rate of growth for this pair: the best measurement on the interval gives exactly the exponential rate, and the rest is a factor that grows more slowly than any exponential. That agreement is an instance of the duality theorem described in <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Spectral-points-in-ten-minutes/">Spectral points in ten minutes</a>: the measurements are a complete set of obstructions, up to such factors. Here both sides can be computed by hand.</p>
+<h2 id="the-dial-of-the-comparison-theorem">The dial of the comparison theorem</h2>
+<p>Put ρ = p^(−λ). Then ρ^a = (p^(−a))^λ, which is the p-adic size of p^a raised to the power λ, and</p>
+<blockquote>
+<p>φ_ρ(M) = ∣d₁∣ₚ^λ + ⋯ + ∣dᵣ∣ₚ^λ.</p>
+</blockquote>
+<p>This is the quantity inside the logarithm in <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-comparison-theorem-for-matrices/">The comparison theorem for matrices</a>. So the scale λ of that theorem is a coordinate on this interval, the same at every prime: λ near 0 is the rational end, λ large is the end modulo p, and each fixed λ picks one interior point at each prime. The comparison theorem says that the logarithms of these interior measurements, taken at all primes together, fall short of log r by no more than the length of the matrix allows.</p>
+<p>That identification is an identity between two formulas for matrices. Whether the local measurements of the general comparison theorem, for tensors with three indices, are measurements of this kind over the p-integers is a question I have not seen addressed. It is on <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Open-questions/">Open questions</a>.</p>
+<h2 id="what-the-paper-does-that-this-page-does-not">What the paper does that this page does not</h2>
+<ul>
+<li><strong>More than two indices.</strong> His Theorem 2.21 gives the same formula for diagonal tensors of any order whose entries are powers of p, over any discrete valuation ring. A tensor with three indices has no Smith form, so the lemma above is not available and his argument is different: he constructs the measurements abstractly and shows every ρ occurs.</li>
+<li><strong>Any ring.</strong> The interval is the case of one prime. For a general ring the measurements map onto the bounded multiplicative seminorms on the ring, a space studied by Berkovich. For matrices he states a complete description (his Theorem 3.7), which I have not read.</li>
+<li><strong>A caution he states (Remark 2.23).</strong> The example concerns the cost of one tensor relative to another. It does not show that the asymptotic rank over the p-integers differs from the rank over the fields; for these two matrices it is 2 in every case.</li>
+</ul>
+<h2 id="what-it-is-not">What it is not</h2>
+<ul>
+<li><strong>It is not the cost of <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Cost-at-a-single-prime/">Cost at a single prime</a>.</strong> That cost is a scaling factor: how far a tensor can be shrunk and stay integral. This one is a number of copies. Both exist because one cannot divide by p.</li>
+<li><strong>It is not a statement about p-adic numbers against rationals.</strong> The p-adic numbers are a field and behave like the rationals here. The middle row of the table is about a ring, where p is neither invertible nor zero.</li>
+<li><strong>It is not special to diag(1, p) and diag(1, p²).</strong> Any two lists of exponents can be compared the same way: the rate is the largest value on the interval of the ratio of the two sums of powers of ρ, or 1 if that is larger.</li>
+</ul>
+<h2 id="where-the-book-does-this">Where the book does this</h2>
+<p>It does not, yet. Volume II has the three ingredients: Smith exponents (Chapters 25 and 26, including the solution counts modulo p^k that are the counts N_k in another form), spectral points (Chapter 31), and local cost (Part VIII). The companion note to Chapter 31 computes the local measurement of every matrix and so contains φ_ρ at ρ = p^(−λ) without naming the interval.</p>
+<p><strong>Where I would put it.</strong> As a single worked example after Chapter 31, under a title such as "what neither field sees". It answers a question a student will ask at that point: if a matrix is understood over the rationals and modulo every prime, what is left? The answer, the exponents, is already in Chapter 25. This example shows that they matter even after taking powers.</p>
+<h2 id="status">Status</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The example: at least ((1 + √2)/2)ⁿ copies</td>
+<td>Sheshadri, Example 2.22, read. Proved above for matrices by a different route</td>
+</tr>
+<tr>
+<td>The lemma on N_k</td>
+<td>Proved above from the structure of modules modulo p^k, which is classical and quoted. I expect the lemma is standard; no source found</td>
+</tr>
+<tr>
+<td>The exact number of copies, and the table</td>
+<td>Mine. Follows from the lemma; computed exactly for n up to 4000</td>
+</tr>
+<tr>
+<td>The rate is exactly (1 + √2)/2</td>
+<td>Sheshadri, Theorem 2.21 and Example 2.22. Direct matrix argument in <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/What-the-rate-forgets/">What the rate forgets</a>. The additional constant there awaits review.</td>
+</tr>
+<tr>
+<td>The four properties of φ_ρ for matrices</td>
+<td>Proved above</td>
+</tr>
+<tr>
+<td>The same formula for diagonal tensors of any order</td>
+<td>Sheshadri, Theorem 2.21, read; not proved here</td>
+</tr>
+<tr>
+<td>Seminorms, Berkovich, general rings, his Theorem 3.7</td>
+<td>From his introduction; not read in detail</td>
+</tr>
+<tr>
+<td>ρ = p^(−λ) and the comparison theorem</td>
+<td>Mine; an identity of formulas for matrices</td>
+</tr>
+<tr>
+<td>The duality theorem</td>
+<td>Classical (Strassen), quoted on <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Spectral-points-in-ten-minutes/">Spectral points in ten minutes</a></td>
+</tr>
+</tbody>
+</table></div>
+</article></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 330" width="660" height="330" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <rect width="660" height="330" fill="#ffffff"/>
+  <text x="20" y="24" font-size="15" fill="#222">What the asymptotic spectrum sees of three tensors</text>
+  <text x="20" y="44" fill="#555" font-size="12">Each tensor is a function on the spectrum. Its smallest value is its asymptotic subrank; its largest, its asymptotic rank.</text>
+  <line x1="200" y1="280" x2="620" y2="280" stroke="#222"/>
+  <line x1="252.5" y1="280" x2="252.5" y2="285" stroke="#222"/>
+  <text x="252.5" y="300" fill="#555" font-size="12" text-anchor="middle">2</text>
+  <line x1="357.5" y1="280" x2="357.5" y2="285" stroke="#222"/>
+  <text x="357.5" y="300" fill="#555" font-size="12" text-anchor="middle">3</text>
+  <line x1="462.5" y1="280" x2="462.5" y2="285" stroke="#222"/>
+  <text x="462.5" y="300" fill="#555" font-size="12" text-anchor="middle">4</text>
+  <line x1="567.5" y1="280" x2="567.5" y2="285" stroke="#222"/>
+  <text x="567.5" y="300" fill="#555" font-size="12" text-anchor="middle">5</text>
+  <text x="186" y="95" fill="#222" text-anchor="end">D, two shared lamps</text>
+  <line x1="200" y1="90" x2="620" y2="90" stroke="#eee"/>
+  <circle cx="252.5" cy="90" r="6" fill="#2a6f97"/>
+  <text x="252.5" y="114" fill="#555" font-size="12">every point reads 2</text>
+  <text x="186" y="157" fill="#222" text-anchor="end">W</text>
+  <line x1="200" y1="152" x2="620" y2="152" stroke="#eee"/>
+  <line x1="240.9" y1="152" x2="252.5" y2="152" stroke="#2a6f97" stroke-width="7"/>
+  <circle cx="240.9" cy="152" r="6" fill="#2a6f97"/>
+  <circle cx="252.5" cy="152" r="6" fill="#2a6f97"/>
+  <text x="240.9" y="176" fill="#555" font-size="12">from 1.890 to 2</text>
+  <text x="186" y="219" fill="#222" text-anchor="end">2 × 2 matrix multiplication</text>
+  <line x1="200" y1="214" x2="620" y2="214" stroke="#eee"/>
+  <line x1="462.5" y1="214" x2="585.8" y2="214" stroke="#b5651d" stroke-width="7" stroke-dasharray="4 4" stroke-opacity="0.7"/>
+  <circle cx="462.5" cy="214" r="6" fill="#2a6f97"/>
+  <text x="462.5" y="238" fill="#555" font-size="12">from 4 to 2^ω, which is at most 5.17</text>
+  <text x="20" y="318" fill="#555" font-size="12">Solid: known. Dashed: the largest value for matrix multiplication is not known; ω = 2 would close the gap.</text>
+</svg>

@@ -1,0 +1,31 @@
+{
+  "id": "xxviii-theorem-3",
+  "paper": "XXVIII",
+  "label": "Theorem 3",
+  "kind": "Theorem",
+  "topic": "Computation and internal observers",
+  "summary": "Hamming drops classify all visible levels and remaining row symmetries.",
+  "excerpt_tex": "\\begin{theorem}[Visible levels and full ambiguity]\nFor $0<t<h$, the row partition $\\B_t$ is determined precisely when $L_{t-1}>L_t$. Equivalently $c(t-1)\\ne c(t)$ and the following exception is absent:\n\\[\n           p=2,\\qquad c(j)=c(t-1)\\quad\\hbox{for all }j>t.\n\\]\nLet $V$ consist of the determined levels including $0,h$. The row permutations admitting a compensating column permutation are exactly those preserving every $\\B_t$ for $t\\in V$.\n\\end{theorem}",
+  "excerpt_type": "statement environment",
+  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/notes/visibility/paper-xxviii-geometry.tex#L95-L102",
+  "catalogue_source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/151cd9bc29cf834a2ca48d305aff29379e12a891/notes/visibility/paper-xxviii-geometry.tex#L96",
+  "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxviii-theorem-3/",
+  "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxviii/",
+  "lean": [
+    {
+      "id": "ObservationDistance:contrast",
+      "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/151cd9bc29cf834a2ca48d305aff29379e12a891/lean/ATG/ObservationDistance.lean#L72"
+    },
+    {
+      "id": "ObservationDistance:no_decoder",
+      "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/151cd9bc29cf834a2ca48d305aff29379e12a891/lean/ATG/ObservationDistance.lean#L101"
+    }
+  ],
+  "evidence_note": "Contrast inequality and four-point obstruction",
+  "status": "Manuscript statement",
+  "keywords": [
+    "Metric reconstruction",
+    "hidden labels",
+    "landmarks"
+  ]
+}

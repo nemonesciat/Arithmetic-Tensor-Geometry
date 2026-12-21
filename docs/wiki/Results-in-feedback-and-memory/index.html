@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Results in feedback and memory · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Results-in-feedback-and-memory/">
+<meta name="description" content="A Lean link identifies a supporting declaration. It may prove only one step under additional hypotheses. A dash means no specific declaration is mapped here. Use the statement link for the full hypotheses, and check the paper guide for the limits of formalization."><meta property="og:title" content="Results in feedback and memory">
+<meta property="og:description" content="A Lean link identifies a supporting declaration. It may prove only one step under additional hypotheses. A dash means no specific declaration is mapped here. Use the statement link for the full hypotheses, and check the paper guide for the limits of formalization."><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Results-in-feedback-and-memory/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "Results in feedback and memory", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Results-in-feedback-and-memory/", "description": "A Lean link identifies a supporting declaration. It may prove only one step under additional hypotheses. A dash means no specific declaration is mapped here. Use the statement link for the full hypotheses, and check the paper guide for the limits of formalization.", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Wiki   /   Reading copy</div><h1>Results in feedback and memory</h1><a class="parent" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Results-in-feedback-and-memory">Open current GitHub wiki page ↗</a><article class="wiki"><p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Home/">Home</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-library/">Paper library</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Theorem-catalogue/">Theorem catalogue</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-proof-index/">Lean proof index</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Wiki-directory/">Wiki directory</a></p>
+<p><strong>How does a changing tensor store its history?</strong> XIII and XIV construct changing systems and attractors. XV studies learning. XVI and XVII connect memory to arithmetic growth.</p>
+<p><a href="#paper-xiii">Paper XIII</a> · <a href="#paper-xiv">Paper XIV</a> · <a href="#paper-xv">Paper XV</a> · <a href="#paper-xvi">Paper XVI</a> · <a href="#paper-xvii">Paper XVII</a></p>
+<p>A Lean link identifies a supporting declaration. It may prove only one step under additional hypotheses. A dash means no specific declaration is mapped here. Use the statement link for the full hypotheses, and check the paper guide for the limits of formalization.</p>
+<h2 id="paper-xiii">Paper XIII</h2>
+<p><strong>Transcendental lattice growth with a fixed kernel in a changing tensor</strong></p>
+<p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-XIII-Changing-interactions/">Guide</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xiii-changing.pdf">PDF</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xiii-changing.tex">TeX</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/changing.py">Checks</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/../visibility/changing.html">Demo</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/memory_rate.py">Memory</a></p>
+<p><strong>Lean companions</strong> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-declarations-A-to-D/#changingtensor"><code>ChangingTensor</code></a></p>
+<p>Clock delay and update identities are formalized separately from the attractor and growth arguments.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>What to look for</th>
+<th>Lean steps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xiii-changing.tex#L46-L57">Theorem 1</a></td>
+<td>Delayed loss and arithmetic growth in the shared update</td>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/ChangingTensor.lean#L30"><code>atDelay</code></a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/ChangingTensor.lean#L37"><code>firstZero</code></a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xiii-changing.tex#L151-L153">Theorem 2</a></td>
+<td>An attracting set that retains histories</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xiii-changing.tex#L183-L190">Theorem 3</a></td>
+<td>An attracting circle in the invariant family</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xiii-changing.tex#L247-L257">Theorem 4</a></td>
+<td>A mixing projective system with no common factor</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xiii-changing.tex#L336-L342">Theorem 5</a></td>
+<td>A doubling solenoid for small positive feedback</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="paper-xiv">Paper XIV</h2>
+<p><strong>A solenoid with two-way feedback from an integral homogeneous map</strong></p>
+<p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-XIV-Memory-and-angle/">Guide</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xiv-memory.pdf">PDF</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xiv-memory.tex">TeX</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/phase_memory.py">Checks</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/memory_rate.py">Gradients</a></p>
+<p><strong>Lean companions</strong> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-declarations-A-to-D/#changingtensor"><code>ChangingTensor</code></a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-declarations-M-to-R/#memorylearning"><code>MemoryLearning</code></a></p>
+<p>Cone bounds and scalar estimates support the proof. The conjugacy and decoding claims need the paper.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>What to look for</th>
+<th>Lean steps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xiv-memory.tex#L31-L38">Theorem 1</a></td>
+<td>Quantitative trapping and solenoid recovery</td>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/ChangingTensor.lean#L150"><code>stableCone</code></a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xiv-memory.tex#L150-L152">Theorem 2</a></td>
+<td>Derivative estimates along trapped trajectories</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xiv-memory.tex#L222-L229">Theorem 3</a></td>
+<td>Nonconstant readout and detectable response</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="paper-xv">Paper XV</h2>
+<p><strong>Memory and learning in fractal tensor dynamics</strong></p>
+<p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-XV-Memory-and-learning/">Guide</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xv-behavior.pdf">PDF</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xv-behavior.tex">TeX</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/learning.py">Checks</a></p>
+<p><strong>Lean companions</strong> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-declarations-M-to-R/#memorylearning"><code>MemoryLearning</code></a></p>
+<p>The Lean module checks scalar transport and sensitivity bounds used in the response criterion.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>What to look for</th>
+<th>Lean steps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xv-behavior.tex#L44-L50">Theorem 1</a></td>
+<td>When a tied parameter excites the unstable direction</td>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/MemoryLearning.lean#L15"><code>transverse</code></a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="paper-xvi">Paper XVI</h2>
+<p><strong>When removable couplings leave arithmetic memory</strong></p>
+<p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-XVI-Arithmetic-memory/">Guide</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xvi-coupling.pdf">PDF</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xvi-coupling.tex">TeX</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/coupling.py">Checks</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/autonomous.py">Clock</a></p>
+<p><strong>Lean companions</strong> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-declarations-A-to-D/#coupling"><code>Coupling</code></a></p>
+<p>Look for telescoping, clock orbit and switching calculations. The series argument is a separate analytic step.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>What to look for</th>
+<th>Lean steps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xvi-coupling.tex#L56-L62">Theorem 1</a></td>
+<td>Exact memory count at finite precision</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xvi-coupling.tex#L85-L92">Theorem 2</a></td>
+<td>When a compatible shear removes the coupling</td>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/Coupling.lean#L18"><code>fixedObstruction</code></a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xvi-coupling.tex#L116-L121">Theorem 3</a></td>
+<td>Extremal obstruction under switching</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xvi-coupling.tex#L133-L135">Theorem 4</a></td>
+<td>Prescribing memory digits in a Cantor family</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xvi-coupling.tex#L159-L170">Theorem 5</a></td>
+<td>A fixed quadratic reads its own clock</td>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/Coupling.lean#L63"><code>clockOrbit</code></a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xvi-coupling.tex#L198-L200">Theorem 6</a></td>
+<td>Growth under a periodically repeated word</td>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/Coupling.lean#L75"><code>mixedOrbit</code></a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xvi-coupling.tex#L217-L219">Theorem 7</a></td>
+<td>Linear independence of the valuation series</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xvi-coupling.tex#L244-L246">Theorem 8</a></td>
+<td>Conditional distribution of memory digits</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="paper-xvii">Paper XVII</h2>
+<p><strong>The Geometry of Arithmetic Memory and the Emergence of Invariants</strong></p>
+<p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-XVII-The-geometry-of-arithmetic-memory/">Guide</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xvii-emergence.pdf">PDF</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xvii-emergence.tex">TeX</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/emergence.py">Checks</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/regular_memory.py">Regular map</a></p>
+<p><strong>Lean companions</strong> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-declarations-E-to-L/#emergence"><code>Emergence</code></a></p>
+<p>The companion includes controller arithmetic and forecast bounds. Consult the paper for degree and irrationality hypotheses.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>What to look for</th>
+<th>Lean steps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xvii-emergence.tex#L57-L63">Theorem 1</a></td>
+<td>Algebraic degree and controller limits</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xvii-emergence.tex#L127-L129">Theorem 2</a></td>
+<td>Unique minimizing monomials and rationality</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xvii-emergence.tex#L165-L171">Theorem 3</a></td>
+<td>Rationality and preperiodicity for a dyadic map</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xvii-emergence.tex#L208">Recurrence lemma</a></td>
+<td>Recurrence on a long interval</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xvii-emergence.tex#L216-L218">Theorem 4</a></td>
+<td>Escape from bounded prime support</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xvii-emergence.tex#L228-L230">Theorem 5</a></td>
+<td>Superlinear state cost for algebraic irrational growth</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xvii-emergence.tex#L249-L255">Theorem 6</a></td>
+<td>Additional bits for an incomplete forecast</td>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/Emergence.lean#L46"><code>forecastBudget</code></a></td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Home/">Home</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-library/">Paper library</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Theorem-catalogue/">Theorem catalogue</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-proof-index/">Lean proof index</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Wiki-directory/">Wiki directory</a></p>
+</article></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

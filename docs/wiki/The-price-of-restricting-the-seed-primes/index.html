@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The price of restricting the seed primes · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-price-of-restricting-the-seed-primes/">
+<meta name="description" content="Use coprime odd integer seeds. The height is the larger absolute coordinate. At each step remove the common power of two and record its exponent. How large a seed must we allow to produce every possible word of $m$ pulses? A different seed may be chosen for each word."><meta property="og:title" content="The price of restricting the seed primes">
+<meta property="og:description" content="Use coprime odd integer seeds. The height is the larger absolute coordinate. At each step remove the common power of two and record its exponent. How large a seed must we allow to produce every possible word of $m$ pulses? A different seed may be chosen for each word."><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-price-of-restricting-the-seed-primes/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "The price of restricting the seed primes", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-price-of-restricting-the-seed-primes/", "description": "Use coprime odd integer seeds. The height is the larger absolute coordinate. At each step remove the common power of two and record its exponent. How large a seed must we allow to produce every possible word of $m$ pulses? A different seed may be chosen for each word.", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Wiki   /   Reading copy</div><h1>The price of restricting the seed primes</h1><a class="parent" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/The-price-of-restricting-the-seed-primes">Open current GitHub wiki page ↗</a><article class="wiki">
+<p><em><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-XVIII-The-cost-of-an-arithmetic-invariant/">Paper XVIII The cost of an arithmetic invariant</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xviii-resources.pdf#page=3">Sections 3–5 and 8</a></em></p>
+<p>Keep the tensor from <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Six-rational-directions/">Six rational directions</a> fixed.</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>F</mi><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mn>2</mn><mi>y</mi><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mn>2</mn><mi>y</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mi>x</mi><mo stretchy="false">(</mo><mi>y</mi><mo>−</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">F(x,y)=(2y(x+2y),x(y-x)).</annotation></semantics></math></span></p>
+<p>Use coprime odd integer seeds. The height is the larger absolute coordinate. At each step remove the common power of two and record its exponent. How large a seed must we allow to produce every possible word of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math></span> pulses? A different seed may be chosen for each word.</p>
+<h2 id="the-same-histories-at-two-different-prices">The same histories at two different prices</h2>
+<p>For <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>≥</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">m\ge3</annotation></semantics></math></span>, the least worst-case height is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mrow><mi>m</mi><mo>−</mo><mn>2</mn></mrow></msup><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2^{m-2}+1</annotation></semantics></math></span> with unrestricted odd rational ratios. Requiring the ratio to be a signed power of three with any integer exponent raises it to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>3</mn><msup><mn>2</mn><mrow><mi>m</mi><mo>−</mo><mn>3</mn></mrow></msup></msup></mrow><annotation encoding="application/x-tex">3^{2^{m-3}}</annotation></semantics></math></span>.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Pulses</th>
+<th>Distinct words</th>
+<th>Unrestricted height</th>
+<th>Height with three alone</th>
+<th>Extra answers given four digits</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4</td>
+<td>5</td>
+<td>5</td>
+<td>9</td>
+<td>0</td>
+</tr>
+<tr>
+<td>8</td>
+<td>34</td>
+<td>65</td>
+<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>3</mn><mn>32</mn></msup></mrow><annotation encoding="application/x-tex">3^{32}</annotation></semantics></math></span></td>
+<td>3</td>
+</tr>
+<tr>
+<td>12</td>
+<td>233</td>
+<td>1,025</td>
+<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>3</mn><mn>512</mn></msup></mrow><annotation encoding="application/x-tex">3^{512}</annotation></semantics></math></span></td>
+<td>6</td>
+</tr>
+<tr>
+<td>16</td>
+<td>1,597</td>
+<td>16,385</td>
+<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>3</mn><mn>8192</mn></msup></mrow><annotation encoding="application/x-tex">3^{8192}</annotation></semantics></math></span></td>
+<td>9</td>
+</tr>
+</tbody>
+</table></div>
+<p>Why? Each short return writes 1 and the long return writes 02. The short branch fixes the ratio <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math></span>. A run of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">m-1</annotation></semantics></math></span> ones followed by zero requires exactly <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mn>2</mn></msub><mo stretchy="false">(</mo><mi>y</mi><mi mathvariant="normal">/</mi><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mi>m</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">v_2(y/x+1)=m-1</annotation></semantics></math></span>. For odd pairs the nonzero sum <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>+</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x+y</annotation></semantics></math></span> must then have magnitude at least <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">2^{m-1}</annotation></semantics></math></span>. For signed powers, the identity <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mn>2</mn></msub><mo stretchy="false">(</mo><mo stretchy="false">(</mo><mo>−</mo><mn>3</mn><msup><mo stretchy="false">)</mo><mi>j</mi></msup><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn><mo>+</mo><msub><mi>v</mi><mn>2</mn></msub><mo stretchy="false">(</mo><mi>j</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">v_2((-3)^j-1)=2+v_2(j)</annotation></semantics></math></span> forces an exponent of magnitude at least <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mrow><mi>m</mi><mo>−</mo><mn>3</mn></mrow></msup></mrow><annotation encoding="application/x-tex">2^{m-3}</annotation></semantics></math></span>. Both bounds are attainable and sufficient for the whole language. See the paper for the residue constructions.</p>
+<p>For any collection covering the words, the worst-case cost with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k\ge1</annotation></semantics></math></span> supplied dyadic digits remains the ceiling of the binary logarithm of Fibonacci number <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>F</mi><mrow><mi>max</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>m</mi><mo>−</mo><mi>k</mi><mo separator="true">,</mo><mn>0</mn><mo stretchy="false">)</mo><mo>+</mo><mn>2</mn></mrow></msub></mrow><annotation encoding="application/x-tex">F_{\max(m-k,0)+2}</annotation></semantics></math></span>. A single representative per word suffices. Answer costs assume arbitrary yes-or-no predicates and free computation.</p>
+<h2 id="why-multiple-primes-are-subtler">Why multiple primes are subtler</h2>
+<p>For a fixed multiplicative group of signed odd rational ratios compare three heights.</p>
+<ol>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">D_m</annotation></semantics></math></span> covers the separate patterns of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi></mrow><annotation encoding="application/x-tex">j</annotation></semantics></math></span> ones followed by zero for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><mi>j</mi><mo>&lt;</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">1\le j&lt;m</annotation></semantics></math></span>.</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">H_m</annotation></semantics></math></span> covers all length-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi></mrow><annotation encoding="application/x-tex">m</annotation></semantics></math></span> pulse words.</li>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>U</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">U_m</annotation></semantics></math></span> covers all odd residues modulo <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>m</mi></msup></mrow><annotation encoding="application/x-tex">2^m</annotation></semantics></math></span>.</li>
+</ol>
+<p>The draft proves</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>D</mi><mi>m</mi></msub><mo>≤</mo><msub><mi>H</mi><mi>m</mi></msub><mo>≤</mo><msub><mi>U</mi><mi>m</mi></msub><mo>≤</mo><msubsup><mi>D</mi><mi>m</mi><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow></msubsup><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">D_m\le H_m\le U_m\le D_m^{m-1}.</annotation></semantics></math></span></p>
+<p>Negating a seed ratio for pattern <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi></mrow><annotation encoding="application/x-tex">j</annotation></semantics></math></span> gives a factor differing from one at precisely digit <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi></mrow><annotation encoding="application/x-tex">j</annotation></semantics></math></span>. Subset products of these factors represent all odd residues. Counting those products gives the stronger bound for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span> allowed odd primes</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>3</mn></msub><msub><mi>H</mi><mi>m</mi></msub><mo>≥</mo><mfrac><mrow><msup><mn>2</mn><mrow><mo stretchy="false">(</mo><mi>m</mi><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mi>s</mi></mrow></msup><mo>−</mo><mn>1</mn></mrow><mrow><mn>2</mn><mo stretchy="false">(</mo><mi>m</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo></mrow></mfrac><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\log_3 H_m\ge\frac{2^{(m-2)/s}-1}{2(m-1)}.</annotation></semantics></math></span></p>
+<p>The <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/resources.py">exact search</a> separates the three objectives.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Primes</th>
+<th>Horizon</th>
+<th><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>D</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">D_m</annotation></semantics></math></span></th>
+<th><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">H_m</annotation></semantics></math></span></th>
+<th><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>U</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">U_m</annotation></semantics></math></span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3, 5</td>
+<td>8</td>
+<td>729</td>
+<td>729</td>
+<td>729</td>
+</tr>
+<tr>
+<td>3, 5</td>
+<td>9</td>
+<td>15,625</td>
+<td>15,625</td>
+<td>19,683</td>
+</tr>
+<tr>
+<td>3, 73</td>
+<td>8</td>
+<td>6,561</td>
+<td>17,739</td>
+<td>143,883</td>
+</tr>
+</tbody>
+</table></div>
+<p>For 3 and 5 the first two prices agreed through horizon 16. Whether this continues is open here. The count of allowed primes alone does not predict the finite price.</p>
+<p><strong>Draft 2.</strong> <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Two-primes-and-the-cost-of-a-history/">Two primes and the cost of a history</a> determines the lower limiting exponent and reduces the upper one to a dyadic approximation problem.</p>
+<h2 id="a-single-orbit">A single orbit</h2>
+<p>These finite choices use fresh seeds. The prime support obstruction in <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-cost-of-irrational-arithmetic-growth/">The cost of irrational arithmetic growth</a> concerns the coordinates visited over time. One can reproduce every finite experiment from a sparse seed alphabet even though a single irrational orbit cannot keep returning to that alphabet at positive upper Banach density.</p>
+</article></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

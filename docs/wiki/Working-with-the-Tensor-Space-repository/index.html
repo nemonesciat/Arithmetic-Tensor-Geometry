@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Working with the Tensor Space repository · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Working-with-the-Tensor-Space-repository/">
+<meta name="description" content="This page is for someone who wants to run the tool from source, test it, change it, or release it. The commands are from the repository&#x27;s own files. Where I have run something myself I say so; the last section is advice, marked as such."><meta property="og:title" content="Working with the Tensor Space repository">
+<meta property="og:description" content="This page is for someone who wants to run the tool from source, test it, change it, or release it. The commands are from the repository&#x27;s own files. Where I have run something myself I say so; the last section is advice, marked as such."><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Working-with-the-Tensor-Space-repository/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "Working with the Tensor Space repository", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Working-with-the-Tensor-Space-repository/", "description": "This page is for someone who wants to run the tool from source, test it, change it, or release it. The commands are from the repository's own files. Where I have run something myself I say so; the last section is advice, marked as such.", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Wiki   /   Reading copy</div><h1>Working with the Tensor Space repository</h1><a class="parent" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Working-with-the-Tensor-Space-repository">Open current GitHub wiki page ↗</a><article class="wiki"><p><em>Repository guide by Claude, 19 December 2026, for Tensor Space 0.31 (commit 06d30d6). Hub: <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Tensor-Space/">Tensor Space</a>. For using the tool see <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Using-Tensor-Space/">Using Tensor Space</a>. Map of both repositories: <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Guide-to-the-repositories/">Guide to the repositories</a>.</em></p>
+<p>This page is for someone who wants to run the tool from source, test it, change it, or release it. The commands are from the repository's own files. Where I have run something myself I say so; the last section is advice, marked as such.</p>
+<h2 id="getting-the-code">Getting the code</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>You want</th>
+<th>Do this</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Only to use the tool</td>
+<td>Download the single file <code>Tensor Space.html</code>. You do not need the rest</td>
+</tr>
+<tr>
+<td>To read or test the source</td>
+<td>On the <a href="https://github.com/nemonesciat/Tensor-Space">repository page</a> choose <strong>Code → Download ZIP</strong>, or run <code>git clone https://github.com/nemonesciat/Tensor-Space.git</code></td>
+</tr>
+<tr>
+<td>To build or run the full tests</td>
+<td>The above, plus <a href="https://nodejs.org">Node 24</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="what-is-where">What is where</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Location</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Tensor Space.html</code></td>
+<td>The built tool. It is committed, so a download always works</td>
+</tr>
+<tr>
+<td><code>main.ts</code>, <code>src/views/</code>, <code>src/workshops/</code></td>
+<td>Interface</td>
+</tr>
+<tr>
+<td><code>src/algebra/</code>, <code>src/geometry/</code>, <code>src/proofs/</code>, <code>src/schematic/</code>, <code>src/motion/</code></td>
+<td>The mathematics. None of it touches the browser, which is why it can be tested from a terminal</td>
+</tr>
+<tr>
+<td><code>src/library/</code>, <code>public/</code>, <code>examples/</code></td>
+<td>Guided examples, the portable catalog, sample files</td>
+</tr>
+<tr>
+<td><code>tests/</code></td>
+<td>Seventeen test suites</td>
+</tr>
+<tr>
+<td><code>tools/</code></td>
+<td>Checks run before a release: import boundaries, catalog freshness, Lean freshness, figure export</td>
+</tr>
+<tr>
+<td><code>formal/</code></td>
+<td>Five Lean files and the record of the run that checked them</td>
+</tr>
+<tr>
+<td><code>desktop/</code>, <code>tensor.mjs</code></td>
+<td>Windows wrapper; command-line runner</td>
+</tr>
+<tr>
+<td><code>*.md</code> at the top level</td>
+<td>One guide per feature, plus <code>README</code>, <code>REVIEW</code>, <code>ROADMAP</code>, <code>ARCHITECTURE</code>, <code>HISTORY</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="commands">Commands</h2>
+<p>Run these from the top folder of the repository.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Command</th>
+<th>What it does</th>
+<th>Needs packages</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>npm ci</code></td>
+<td>Downloads the pinned packages (TypeScript, esbuild, three.js, KaTeX) into <code>node_modules/</code></td>
+<td>It is the download</td>
+</tr>
+<tr>
+<td><code>npm run verify</code></td>
+<td>Everything before a release: boundary check, Lean and catalog freshness, type check, rebuild, all tests</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>npm test</code></td>
+<td>All test suites</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>npm run build</code></td>
+<td>Rebuilds <code>Tensor Space.html</code> from the sources</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>npm run site</code></td>
+<td>Builds, then writes <code>site/index.html</code> and <code>site/lessons.html</code> for hosting</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>npm run lean</code></td>
+<td>Re-runs Lean on the five formal files (needs Lean 4.24 installed)</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td><code>npm run catalog</code></td>
+<td>Regenerates the public catalog</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Testing without downloading anything.</strong> Many suites import only the mathematical modules and run on a bare Node 24:</p>
+<pre><code>node --experimental-strip-types tests/memory.test.mjs
+node --experimental-strip-types tests/workshop.test.mjs
+node --experimental-strip-types tests/publication.test.mjs
+node --experimental-strip-types tests/notation.test.mjs
+</code></pre>
+<p>I ran these four at version 0.20: 21 tests, all passing. <code>tests/test.mjs</code> and <code>tests/iteration.test.mjs</code> need the packages. I have not tried the suites added since.</p>
+<p><strong>Checking the Lean files yourself.</strong> Each file in <code>formal/</code> is self-contained and needs only Lean's standard library. With Lean 4.24 installed, <code>lean formal/Notebook3.lean</code> checks one. I checked all five at version 0.20: eight declarations, standard axioms only.</p>
+<h2 id="changing-the-tool">Changing the tool</h2>
+<p>The repository's <code>ARCHITECTURE.md</code> gives the procedure. In short:</p>
+<ol>
+<li><strong>Put the mathematics in a computational module</strong> under <code>src/algebra</code>, <code>src/geometry</code>, <code>src/proofs</code> or <code>src/schematic</code>. It must not import interface code or use browser globals. A tool enforces this.</li>
+<li><strong>Add a test beside it</strong> covering a known result, an invalid input, and a save-and-reopen round trip where there is a file format. Add the new test file to the <code>test</code> command in <code>package.json</code>, or it will not run.</li>
+<li><strong>Write one view</strong> that takes a container and a session, and register it once in <code>src/workshops/workshops.ts</code>.</li>
+<li><strong>Run <code>npm run verify</code></strong> and commit the rebuilt <code>Tensor Space.html</code> together with the source change.</li>
+</ol>
+<p>Two rules from the roadmap about files:</p>
+<ul>
+<li>A change to a file format needs a sample in the old format and a test that a bad file is refused, in both this repository and the book's.</li>
+<li>Saved files hold data only. Nothing opened from disk is ever executed.</li>
+</ul>
+<h2 id="how-the-tool-is-reviewed">How the tool is reviewed</h2>
+<ul>
+<li><code>REVIEW.md</code> lists, version by version, what each new feature claims and how to try to break it.</li>
+<li>Outside test results are on <a href="https://github.com/nemonesciat/Tensor-Space/issues/1">issue 1</a> and on <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Tensor-Space-as-a-tool-an-assessment/">Tensor Space as a tool an assessment</a>, which has two test programs that run on bare Node.</li>
+<li>The book repository holds independent checkers for the tool's proof records and data: <code>companions/visual-proofs/</code> and <code>companions/price-geometry/</code>. See <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Scripts-and-what-they-check/">Scripts and what they check</a>.</li>
+</ul>
+<h2 id="publishing-the-hosted-copy">Publishing the hosted copy</h2>
+<p><a href="https://github.com/nemonesciat/Tensor-Space/pull/2">Pull request 2</a> adds a licence and a workflow that publishes the site. Once it is merged:</p>
+<ol>
+<li>In the repository, <strong>Settings → Pages → Source: GitHub Actions</strong>. This is done once.</li>
+<li>To publish, push a tag whose name starts with <code>v</code>, or open <strong>Actions → Publish site → Run workflow</strong>.</li>
+</ol>
+<p>The tool then appears at <code>https://nemonesciat.github.io/Tensor-Space/</code>, with every lesson at an address ending in its short name. As of this writing the pull request is open and unmerged and the workflow has never run.</p>
+<h2 id="suggested-release-practice">Suggested release practice</h2>
+<p><em>This section is advice from one reviewer. It describes nothing the project does yet.</em></p>
+<p>Versions 0.5 to 0.31 were committed in about four and a half hours. Nothing is wrong with building quickly; the difficulty is that no reader or reviewer can keep up with a version every nine minutes. A small amount of ceremony would fix that.</p>
+<ol>
+<li><strong>Build on a working branch, release on <code>main</code>.</strong> Let development commits go to a branch named, say, <code>dev</code>. Merge to <code>main</code> once a day or once a week. <code>main</code> then always holds a version someone could reasonably be asked to look at.</li>
+<li><strong>One entry in <code>REVIEW.md</code> per release</strong>, as now, but grouped: what is new, which claims are mathematical, the example that shows each, and what is known not to work.</li>
+<li><strong>Tag the release.</strong> The last tag is <code>v0.3.0</code>. A tag gives a release a permanent address, lets the wiki cite a version exactly, and is what triggers the hosted copy.</li>
+<li><strong>Label each feature in the tool</strong> with one of three words: <em>experimental</em>, <em>tested</em> (by the tool's own suite), <em>checked</em> (by an outside test). Today the Three legs tab and the bilinear-forms desk would carry the third.</li>
+<li><strong>Keep the two audiences apart.</strong> Features that serve the book (arithmetic, three legs, proofs, observation) need careful review because the book's readers will rely on them. Features that are a playground (quantum labs, spacetime, painting fields) can say so on their first screen and be reviewed lightly.</li>
+<li><strong>Before each release, run <code>npm run verify</code> and say in the release note that it passed.</strong></li>
+</ol>
+<p>With these in place a review becomes: read one release note, run one command, and spend the remaining time on independent checks of the new mathematical claims.</p>
+</article></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

@@ -1,0 +1,1127 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Running examples · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Running-examples/">
+<meta name="description" content="The second half of Volume II returns again and again to about a dozen small tensors and boards. Each time, a new measurement is tried on an old example. This page collects, for each example, what it is, where it appears, and everything the book establishes about it."><meta property="og:title" content="Running examples">
+<meta property="og:description" content="The second half of Volume II returns again and again to about a dozen small tensors and boards. Each time, a new measurement is tried on an old example. This page collects, for each example, what it is, where it appears, and everything the book establishes about it."><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Running-examples/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "Running examples", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Running-examples/", "description": "The second half of Volume II returns again and again to about a dozen small tensors and boards. Each time, a new measurement is tried on an old example. This page collects, for each example, what it is, where it appears, and everything the book establishes about it.", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Wiki   /   Reading copy</div><h1>Running examples</h1><a class="parent" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Running-examples">Open current GitHub wiki page ↗</a><article class="wiki">
+<p><em>Volume II, chapters 24–97, reader draft 0.97a. Written 17 December 2026; the examples from Chapters 58–75 were added the same day and those from Chapters 76–97 on 18 December.</em></p>
+<p><em>Checked against Volume II reader draft 0.99 (17 December 2026) on 18 December 2026.</em></p>
+<p>The second half of Volume II returns again and again to about a dozen small tensors and boards. Each time, a new measurement is tried on an old example. This page collects, for each example, what it is, where it appears, and everything the book establishes about it.</p>
+<p><strong>How this page was made.</strong> By hand, from a full reading. Every number below is taken from the chapter named beside it, and was reworked during the review recorded on <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Editions-and-corrections/">Editions and corrections</a>. "Proved" means the book gives an argument; "quoted" means the book cites it. Page numbers are those of draft 0.57 and will move.</p>
+<p><strong>Reading an address.</strong> A tensor with binary switches has one entry (a "lamp") for each string of 1s and 2s. "Unit lamps at 111 and 222" means those two entries are 1 and the rest are 0.</p>
+<hr/>
+<h2 id="d--two-opposite-lamps">D — two opposite lamps</h2>
+<p><strong>What it is.</strong> Unit lamps at 111 and 222. In the book's shorthand, eee + fff.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tensor rank</td>
+<td>2</td>
+<td>ch. 30</td>
+</tr>
+<tr>
+<td>Degenerates to W</td>
+<td>yes; W does not degenerate back</td>
+<td>ch. 30, proved</td>
+</tr>
+<tr>
+<td>Discriminant Δ</td>
+<td>1</td>
+<td>ch. 30, 32</td>
+</tr>
+<tr>
+<td>Balanced</td>
+<td>yes; every Gram matrix is the identity</td>
+<td>ch. 33</td>
+</tr>
+<tr>
+<td>Capacity</td>
+<td>2, attained at D itself</td>
+<td>ch. 32, proved</td>
+</tr>
+<tr>
+<td>Origin and support hull</td>
+<td>origin in the relative interior of a segment</td>
+<td>ch. 39</td>
+</tr>
+<tr>
+<td>Two-copy drawing</td>
+<td>reads 0 (three sign reversals cancel)</td>
+<td>ch. 42</td>
+</tr>
+<tr>
+<td>Four-copy drawing AAC</td>
+<td>reads −2</td>
+<td>ch. 42</td>
+</tr>
+<tr>
+<td>First balanced term / first nonzero reading</td>
+<td>2 copies / 4 copies</td>
+<td>ch. 43</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Why it matters.</strong> D is the standard survivor: it cannot be squeezed toward zero, and each new chapter finds another reason. It is also the example that separates "some term is nonzero" from "the whole drawing is nonzero".</p>
+<h2 id="w--three-neighbours-of-a-corner">W — three neighbours of a corner</h2>
+<p><strong>What it is.</strong> Unit lamps at 211, 121 and 112. In shorthand, fee + efe + eef.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tensor rank</td>
+<td>3</td>
+<td>Volume II page 276, used from ch. 30</td>
+</tr>
+<tr>
+<td>Border rank</td>
+<td>2 (limit of transforms of D; no smaller limit rank)</td>
+<td>ch. 30, ch. 56 notes</td>
+</tr>
+<tr>
+<td>Discriminant Δ</td>
+<td>0</td>
+<td>ch. 30</td>
+</tr>
+<tr>
+<td>Rank of n grouped copies</td>
+<td>at most (n + 1)·2ⁿ</td>
+<td>ch. 30, proved by interpolation</td>
+</tr>
+<tr>
+<td>Rank of two grouped copies</td>
+<td>exactly 7</td>
+<td>ch. 30, proved both ways; quoted from Yu, Chitambar, Guo and Duan</td>
+</tr>
+<tr>
+<td>Asymptotic rank</td>
+<td>2</td>
+<td>ch. 31</td>
+</tr>
+<tr>
+<td>Cut rank, any cut</td>
+<td>2</td>
+<td>ch. 31</td>
+</tr>
+<tr>
+<td>Capacity</td>
+<td>0, not attained</td>
+<td>ch. 32</td>
+</tr>
+<tr>
+<td>One switch at a time</td>
+<td>weights follow Fibonacci numbers; squared length tends to 0</td>
+<td>ch. 34, proved</td>
+</tr>
+<tr>
+<td>Origin and support hull</td>
+<td>origin outside; nearest point (1/3, 1/3, 1/3)</td>
+<td>ch. 39</td>
+</tr>
+<tr>
+<td>Best decay rate in the given axes</td>
+<td>1/√3 per unit cost</td>
+<td>ch. 40</td>
+</tr>
+<tr>
+<td>As a multiplication</td>
+<td>multiplying two dual numbers</td>
+<td>ch. 56</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Why it matters.</strong> W is the standard example of a tensor that can vanish in the limit but not in any finite step, and of a rank that drops in a limit.</p>
+<h2 id="a-single-lamp">A single lamp</h2>
+<p><strong>What it is.</strong> One unit lamp at 111.</p>
+<p>Capacity 0. No balancing equation has a solution (one slice is empty), yet halving the entry is always allowed (ch. 34). Under the greedy rule each step halves the squared length and every relative gap stays at 1 (ch. 35).</p>
+<h2 id="the-four-lamps-of-chapter-33">The four lamps of Chapter 33</h2>
+<p><strong>What it is.</strong> Scores 4, 1, 1, 1 at 111, 122, 212, 221.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Squared length</td>
+<td>19</td>
+<td>ch. 33</td>
+</tr>
+<tr>
+<td>After the squeeze t = 1/√2 in every slot</td>
+<td>all four scores √2; squared length 8; balanced</td>
+<td>ch. 33</td>
+</tr>
+<tr>
+<td>Capacity</td>
+<td>8</td>
+<td>ch. 33, proved</td>
+</tr>
+<tr>
+<td>Discriminant Δ</td>
+<td>16, so 2√Δ = 8 as well</td>
+<td>ch. 33 workshop, ch. 35</td>
+</tr>
+<tr>
+<td>Gram determinants before / after balancing</td>
+<td>34 / 16</td>
+<td>ch. 35</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The same four addresses, as a support.</strong> Equal shares are the only way to average their sign vectors to the origin, and four copies are needed (ch. 39 workshop). Every invariant that sees an array on this support has degree divisible by four (ch. 41 workshop).</p>
+<h2 id="the-opening-array-of-chapter-35">The opening array of Chapter 35</h2>
+<p><strong>What it is.</strong> Two boards, with rows (1, 1), (1, 2) and rows (−1, 2), (−1, 1).</p>
+<p>Squared length 14. The three gaps are 12, 6 and 4, so the first switch is the best first move even though its two slice weights are equal. The pencil is (x − y)², so Δ = 0 and the capacity is 0 (ch. 35).</p>
+<h2 id="a-and-b-of-chapter-36--three-boards">A and B of Chapter 36 — three boards</h2>
+<p><strong>What they are.</strong> Format 2 × 2 × 3. <strong>A</strong> has unit lamps at position 11 on board one, 12 on board two, 21 on board three. <strong>B</strong> is A with one more unit lamp at 22 on board one.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>A</th>
+<th>B</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Squared length</td>
+<td>3</td>
+<td>4</td>
+<td>ch. 36</td>
+</tr>
+<tr>
+<td>All three flattening ranks</td>
+<td>full</td>
+<td>full</td>
+<td>ch. 36</td>
+</tr>
+<tr>
+<td>Normal N (signed three-by-three minors)</td>
+<td>rank one</td>
+<td>rank two</td>
+<td>ch. 36</td>
+</tr>
+<tr>
+<td>Degree-six invariant P = det N</td>
+<td>0</td>
+<td>−1</td>
+<td>ch. 36</td>
+</tr>
+<tr>
+<td>Capacity</td>
+<td>0</td>
+<td>3·∛2 ≈ 3.780, attained</td>
+<td>ch. 36, proved</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Why they matter.</strong> One extra lamp changes a tensor that can vanish into one that cannot, and no rank sees the difference. For this format the book proves cap(T) = 3·∛(2∣P(T)∣) in general.</p>
+<p><strong>Warning.</strong> Chapter 41 uses the letters A and B for a different pair: the two-by-two board of all ones and the same board with −1 at the lower right.</p>
+<h2 id="the-pyramid-the-first-five-lamp-example">The pyramid (the first five-lamp example)</h2>
+<p><strong>What it is.</strong> Four switches. Score 1 at 1111, 1112, 1212 and 2121; score 2 at 2222. Introduced on page 777.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Squared length</td>
+<td>8</td>
+<td>ch. 37</td>
+</tr>
+<tr>
+<td>Flattening determinant D</td>
+<td>2, giving capacity ≥ 4√2 ≈ 5.657</td>
+<td>ch. 37</td>
+</tr>
+<tr>
+<td>Opposite-pair sum H</td>
+<td>3, giving capacity ≥ 6</td>
+<td>ch. 37</td>
+</tr>
+<tr>
+<td>One explicit move</td>
+<td>reaches 20/3</td>
+<td>ch. 37</td>
+</tr>
+<tr>
+<td>Capacity</td>
+<td>exactly 6, not attained</td>
+<td>ch. 38, proved</td>
+</tr>
+<tr>
+<td>Four-copy readings</td>
+<td>W(AAAA) = 36, W(ABBA) = 10, W(ABAB) = 34</td>
+<td>ch. 38 workshop</td>
+</tr>
+<tr>
+<td>Origin and support hull</td>
+<td>origin on the relative boundary (centre of the base of a pyramid; 1112 is the apex)</td>
+<td>ch. 39</td>
+</tr>
+<tr>
+<td>Copies in a balanced list</td>
+<td>6: two each of 1111 and 2222, one each of 1212 and 2121, none of 1112</td>
+<td>ch. 39</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Why it matters.</strong> The lamp at 1112 is invisible to every closed drawing and can be dimmed as far as one likes but never removed. This is the book's example of a positive infimum that is not attained.</p>
+<h2 id="the-corner-and-four-neighbors-the-second-five-lamp-example">The corner and four neighbors (the second five-lamp example)</h2>
+<p><strong>What it is.</strong> Four switches. Unit lamps at 1111 (called P) and at the four addresses with a single 1: 1222, 2122, 2212, 2221 (called A, B, C, D). Introduced in the solutions of chapter 39 and on page 899.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shares that balance</td>
+<td>1/3 on P, 1/6 on each other lamp; unique</td>
+<td>ch. 43</td>
+</tr>
+<tr>
+<td>Copies in any nonzero term</td>
+<td>a multiple of 6</td>
+<td>ch. 43, proved</td>
+</tr>
+<tr>
+<td>Six-chair ring</td>
+<td>reads 12 (twelve seatings, all with sign +)</td>
+<td>ch. 43, proved</td>
+</tr>
+<tr>
+<td>First balanced term / first nonzero reading</td>
+<td>6 / 6</td>
+<td>ch. 43</td>
+</tr>
+<tr>
+<td>Content of the ring as a polynomial</td>
+<td>2, so the primitive ring reads 6 here</td>
+<td>ch. 45</td>
+</tr>
+<tr>
+<td>Capacity</td>
+<td>6/∛2 ≈ 4.76</td>
+<td>ch. 43 workshop</td>
+</tr>
+<tr>
+<td>Bound from the ring alone</td>
+<td>capacity ≥ ∛12 ≈ 2.29</td>
+<td>ch. 44 workshop</td>
+</tr>
+<tr>
+<td>If lamp C is put out</td>
+<td>capacity 0</td>
+<td>ch. 43 workshop</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The family.</strong> With n switches (P at all ones, plus n lamps with a single 1), a nonzero term needs 2(n − 1) copies. Giving P the score √(n − 2) makes the board balanced with capacity 2(n − 1), so the number of copies needed grows without bound among genuine survivors (ch. 43).</p>
+<p><strong>Names.</strong> Until draft 0.57 the book called both this and the previous example "the five lamps". From 0.57b they are "the pyramid" and "the corner and four neighbors". An earlier version of this page called the second one "the star"; the book's name is the one to use.</p>
+<h2 id="the-square-and-the-signed-square">The square and the signed square</h2>
+<p><strong>What they are.</strong> Four switches, lamps at 1111, 1212, 2121, 2222, which is a diagonal four-by-four board after flattening. <strong>Square:</strong> all four scores 1. <strong>Signed square:</strong> the score at 2222 is −1.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Square</th>
+<th>Signed square</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Flattening determinant D</td>
+<td>1</td>
+<td>−1</td>
+<td>ch. 37, 38</td>
+</tr>
+<tr>
+<td>Opposite-pair sum H</td>
+<td>2</td>
+<td>0</td>
+<td>ch. 37, 38</td>
+</tr>
+<tr>
+<td>W(ABBA)</td>
+<td>4</td>
+<td>4</td>
+<td>ch. 38</td>
+</tr>
+<tr>
+<td>W(ABAB)</td>
+<td>16</td>
+<td>−8</td>
+<td>from W(ABAB) − W(ABBA) = 12D, ch. 38</td>
+</tr>
+<tr>
+<td>Capacity</td>
+<td>4</td>
+<td>4</td>
+<td>ch. 37 workshop</td>
+</tr>
+<tr>
+<td>First nonzero reading</td>
+<td>2 copies</td>
+<td>4 copies</td>
+<td>ch. 43</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Why they matter.</strong> Same support, same shares, same Gram tables; one sign decides whether the shortest test works.</p>
+<h2 id="the-board-of-all-ones-and-its-signed-partner">The board of all ones, and its signed partner</h2>
+<p><strong>What they are.</strong> Two switches. All four entries 1; and the same with −1 at the lower right.</p>
+<p>The all-ones board has its four sign vectors around the origin, so no diagonal squeeze shrinks it below 4; but a turn of both axes leaves a single entry 2, and then it vanishes. Capacity 0. With the −1, the determinant is −2 and the capacity is 4, attained without moving (ch. 39, 40, 41). No rule that looks only at which entries are occupied can tell the two apart.</p>
+<h2 id="strassens-recipe-modulo-two">Strassen's recipe modulo two</h2>
+<p><strong>What it is.</strong> The seven products for two-by-two matrix multiplication, with every coefficient reduced modulo 2; 84 coefficient digits in all.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rank of the binary Jacobian</td>
+<td>61</td>
+<td>ch. 27 (hand argument resting on three figure tables; confirmed by the book's script)</td>
+</tr>
+<tr>
+<td>Attainable one-digit corrections</td>
+<td>even weight, and zero at bfR and cgQ</td>
+<td>ch. 27</td>
+</tr>
+<tr>
+<td>Kernel dimension</td>
+<td>23 = 14 scalings + 9 changes of basis</td>
+<td>ch. 27, 28</td>
+</tr>
+<tr>
+<td>Lifts modulo 2^k above this recipe</td>
+<td>2^(23k − 23), each extending indefinitely</td>
+<td>ch. 28, proved</td>
+</tr>
+<tr>
+<td>Orbit under the 216 binary basis changes</td>
+<td>36 unordered recipes; 216 labelled</td>
+<td>ch. 29, proved</td>
+</tr>
+<tr>
+<td>Additions, each sum formed separately</td>
+<td>18, 22 or 24, for 4, 24 and 8 of the 36</td>
+<td>ch. 29, proved</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="y-and-u--two-tensors-every-cut-prices-alike">Y and U — two tensors every cut prices alike</h2>
+<p><strong>What they are.</strong> Three sites at the corners of a unit triangle, d settings each. <strong>Y</strong> is the common label. <strong>U</strong> lights the addresses where one site shows 1 and the other two agree on a setting from 2 to d.</p>
+<p>Every one-site cut gives rank d on both. Y has price exactly (3/2)·log d. U is a sum of three cheap constructions, so its price is at most log(d − 1) + (3/2)·log 3. The second is smaller exactly when d³ &gt; 27(d − 1)², which first happens at d = 25 (margin 73). So from d = 25 on, Y cannot be made from U by local maps (ch. 46). This rests on the planar theorem the chapter borrows from the research manuscript; the exact price of U is not determined.</p>
+<h2 id="integer-boards-against-a-real-bound">Integer boards against a real bound</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Board</th>
+<th>Determinant</th>
+<th>Squared length</th>
+<th>What it shows</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>columns (10, 0), (10, 0)</td>
+<td>0</td>
+<td>200</td>
+<td>at 200 units, columns dependent at 3, 5 and 7 must be dependent</td>
+<td>ch. 48</td>
+</tr>
+<tr>
+<td>columns (8, −7), (7, 7)</td>
+<td>105</td>
+<td>211</td>
+<td>210 is impossible because 105 is not a sum of two squares; 211 is the least</td>
+<td>ch. 50</td>
+</tr>
+<tr>
+<td>rows (5, 3), (−1, 4)</td>
+<td>23</td>
+<td>51</td>
+<td>least squared length for determinant 23</td>
+<td>ch. 50</td>
+</tr>
+<tr>
+<td>rows (4, 2), (−1, 3)</td>
+<td>14</td>
+<td>30</td>
+<td>least for determinant 14</td>
+<td>ch. 50 workshop</td>
+</tr>
+<tr>
+<td>5·identity; columns (3, 4), (−4, 3)</td>
+<td>25</td>
+<td>50</td>
+<td>equal area and price, yet not connected by integer moves</td>
+<td>ch. 50</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The rule behind them (ch. 50, proved).</strong> An integer board with determinant N &gt; 0 and squared length 2N + r exists exactly when r and 4N + r are both sums of two squares.</p>
+<h2 id="the-winning-box-of-chapter-51">The winning box of Chapter 51</h2>
+<p><strong>What it is.</strong> A 2 × 2 × 2 integer tensor: first board diagonal with entries 3 and 2; second board with rows (0, 2) and (2, 1).</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pencil</td>
+<td>6x² + 3xy − 4y²</td>
+<td>ch. 51</td>
+</tr>
+<tr>
+<td>Discriminant</td>
+<td>105</td>
+<td>ch. 51</td>
+</tr>
+<tr>
+<td>Squared length</td>
+<td>22</td>
+<td>ch. 51</td>
+</tr>
+<tr>
+<td>Capacity (real moves)</td>
+<td>2√105 ≈ 20.49</td>
+<td>from ch. 35</td>
+</tr>
+<tr>
+<td>Least squared length of any integer tensor with nonzero discriminant divisible by 105</td>
+<td>22; 21 is impossible</td>
+<td>ch. 51, proved by hand</td>
+</tr>
+<tr>
+<td>Number of integer boxes at that price</td>
+<td>128</td>
+<td>ch. 51, by exhaustive count in the book's script</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Why it matters.</strong> A real operator can shorten this box (a shear by −2/9 saves 4/9); no integer operator can. It is the book's closing example of a saving visible in one arithmetic and forbidden in another.</p>
+<h2 id="multiplying-pairs-the-pencil-x²--cy²">Multiplying pairs: the pencil x² − cy²</h2>
+<p><strong>What it is.</strong> The 2 × 2 × 2 tensor of the rule (x, y)·(a, b) = (xa + c·yb, xb + ya). At c = −1 this multiplies complex numbers; at c = 0, dual numbers.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Singular directions</th>
+<th>Products needed</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>c = −1, real numbers</td>
+<td>none</td>
+<td>3</td>
+<td>ch. 52</td>
+</tr>
+<tr>
+<td>c = −1, prime p ≡ 1 mod 4 (5, 13, 17, 97)</td>
+<td>two</td>
+<td>2</td>
+<td>ch. 52</td>
+</tr>
+<tr>
+<td>c = −1, prime p ≡ 3 mod 4 (3, 7, 11)</td>
+<td>none</td>
+<td>3</td>
+<td>ch. 52</td>
+</tr>
+<tr>
+<td>c = −1, the prime 2</td>
+<td>one, doubled</td>
+<td>3</td>
+<td>ch. 52</td>
+</tr>
+<tr>
+<td>c &gt; 0, real numbers</td>
+<td>two</td>
+<td>2</td>
+<td>ch. 56</td>
+</tr>
+<tr>
+<td>c = 0, real numbers; also modulo 5</td>
+<td>one, doubled</td>
+<td>3 (this is W)</td>
+<td>ch. 56, 57</td>
+</tr>
+<tr>
+<td>integers modulo p^k, p odd</td>
+<td>decided by c modulo p</td>
+<td>2 if c is a nonzero square modulo p, otherwise 3</td>
+<td>ch. 57, proved</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Why it matters.</strong> The discriminant being nonzero does not decide the cost; what decides it is whether the discriminant is a square, that is, whether two distinct singular directions exist.</p>
+<h2 id="the-eight-place-wheels-of-chapter-54">The eight-place wheels of Chapter 54</h2>
+<p><strong>What they are.</strong> Two lists of eight scores, (1, 2, 0, 0, 0, 0, 0, −1) and (2, −1, 1, 0, 0, 0, 0, 0), multiplied cyclically modulo 17 using the eighth root of unity 2.</p>
+<p>Reports of the first: 2, 13, 13, 2, 0, 6, 6, 0. Reports of the second: 2, 4, 14, 7, 4, 8, 5, 6. Products: 4, 1, 12, 14, 0, 14, 13, 0, which add to 58. Result: (3, 2, 16, 2, 0, 0, 0, 15), where 16 and 15 stand for −1 and −2. The text on page 1110 prints 48 for the sum; 58 is correct (<a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/issues/20">issue 20</a>).</p>
+<hr/>
+<h2 id="examples-from-parts-vii-and-viii-chapters-5875">Examples from Parts VII and VIII (Chapters 58–75)</h2>
+<h2 id="visitors-at-0-5-and-10">Visitors at 0, 5 and 10</h2>
+<p><strong>What it is.</strong> Three evaluation points for a quadratic a + bx + cx².</p>
+<p>Smith factors 1, 5, 50, product 250 = the product of the three gaps (ch. 58). With reports modulo 25 there are 125 invisible messages; four base-five digits sent return 4, 3 and 2 digits of a, b and c. Moving the middle visitor to 1 changes the determinant to 90: two digits gained at 5, two lost at 3, and the ordinary size falls by 25/9, in agreement with the product formula.</p>
+<h2 id="the-board-with-rows-1-1-0-and-1-7-12">The board with rows (1, 1, 0) and (1, 7, 12)</h2>
+<p><strong>What it is.</strong> A 2 × 3 integer matrix, first met in the research note of issue 23 and used throughout Part VIII.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Minors</td>
+<td>6, 12, 12</td>
+<td>ch. 67</td>
+</tr>
+<tr>
+<td>Index δ (gcd of minors)</td>
+<td>6</td>
+<td>ch. 67</td>
+</tr>
+<tr>
+<td>Volume V</td>
+<td>18</td>
+<td>ch. 67</td>
+</tr>
+<tr>
+<td>Height of the row space</td>
+<td>3; the forgotten message is (2, −2, 1)</td>
+<td>ch. 67</td>
+</tr>
+<tr>
+<td>V = δ·E(C)·E(R)</td>
+<td>18 = 6 · 1 · 3</td>
+<td>Result 67.1</td>
+</tr>
+<tr>
+<td>With a third report equal to the sum</td>
+<td>V = 18√3; the relation (1, 1, −1) has length √3</td>
+<td>ch. 67</td>
+</tr>
+<tr>
+<td>Saturation</td>
+<td>rows (1, 1, 0), (0, 1, 2); capacity multiplier 6</td>
+<td>ch. 71</td>
+</tr>
+<tr>
+<td>Row-player product over all places</td>
+<td>18: height 3 times remainders 2 and 3</td>
+<td>Result 72.1</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="the-five-visitors-of-chapter-66">The five visitors of Chapter 66</h2>
+<p><strong>What it is.</strong> Four corners of a square of side 2 and the midpoint of its bottom edge, reporting a + bx + cy + dxy; then the same after a turn-and-stretch (x, y) → (x − y, x + y).</p>
+<p>Primitive relation before the turn (1, 1, 0, 0, −2), squared length 6; after, (1, −1, −1, 1, 0), squared length 4. Index 8 and Smith factors 1, 1, 2, 4 in both. The volume of the four columns is 8√6 before and 16 after (Result 66.1). The same two relations open the wiki note <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Compression-and-integer-recovery/">Compression and integer recovery</a>.</p>
+<h2 id="the-seven-boards">The seven boards</h2>
+<p><strong>What it is.</strong> Format 2 × 2 × 2 × 7: six boards each with one unit lamp, and a seventh with +1 at 111 and −1 at 222.</p>
+<p>Squared length 8. The space perpendicular to all seven is spanned by the cube D. By the exchange of Result 69.2 the capacity is 7 · 2^(1/7) ≈ 7.729. Tripling the seventh board triples the index and gives 7 · 18^(1/7) ≈ 10.578.</p>
+<h2 id="minus-and-plus--every-cut-agrees">Minus and Plus — every cut agrees</h2>
+<p><strong>What they are.</strong> Format 2 × 2 × 3. Three boards with a unit at 11, 12 and 21 respectively, and −1 (Minus) or +1 (Plus) at 22 on every board.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Minus</th>
+<th>Plus</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Squared length</td>
+<td>6</td>
+<td>6</td>
+<td>ch. 70</td>
+</tr>
+<tr>
+<td>Board cut: Smith list, volume, height</td>
+<td>1, 1, 1; 2; 2</td>
+<td>the same</td>
+<td>ch. 70</td>
+</tr>
+<tr>
+<td>Row cut and column cut: Smith list, volume, height</td>
+<td>1, 1; √7; √7</td>
+<td>the same</td>
+<td>ch. 70</td>
+</tr>
+<tr>
+<td>Squared stretches on each cut</td>
+<td>4, 1, 1 and 3 ± √2</td>
+<td>the same</td>
+<td>ch. 70</td>
+</tr>
+<tr>
+<td>Primitive normal</td>
+<td>(1, 1, 1, 1)</td>
+<td>(1, 1, 1, −1)</td>
+<td>ch. 70</td>
+</tr>
+<tr>
+<td>Folded determinant</td>
+<td>0</td>
+<td>−2</td>
+<td>ch. 70</td>
+</tr>
+<tr>
+<td>Capacity</td>
+<td>0</td>
+<td>3·∛4 ≈ 4.762</td>
+<td>Result 70.1</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Why they matter.</strong> Every scalar reading on every cut, at every prime and at the ordinary place, is the same; one tensor can vanish and the other cannot. The height of the missing direction is the same; how its four coordinates fold into a square is not.</p>
+<h2 id="the-two-collectors">The two collectors</h2>
+<p><strong>What it is.</strong> Format 2 × 2 × 3 with scores u at 11 on the first board, 1 at 22 on the first board, v at 12 on the second board and 1 at 21 on the third.</p>
+<p>∣P∣ = uv² and capacity 3·∛(2uv²). With u = v = p, removing the common factor from the rows first leaves ∣P∣ = 1; from the boards first leaves ∣P∣ = p with every slot already primitive. The order of saturation matters, and a prime can divide an invariant although no unfolding shows it (ch. 71).</p>
+<h2 id="one-and-five-one-and-twenty-five">One and five; one and twenty-five</h2>
+<p><strong>What they are.</strong> Cubes with two opposite lamps.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Scores</th>
+<th>Δ</th>
+<th>Real cost C∞</th>
+<th>Cost at 5</th>
+<th>Product over all places</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 and 5</td>
+<td>25</td>
+<td>5</td>
+<td>1 (no half step is available)</td>
+<td>5</td>
+</tr>
+<tr>
+<td>1 and 25</td>
+<td>625</td>
+<td>25</td>
+<td>1/25</td>
+<td>1</td>
+</tr>
+</tbody>
+</table></div>
+<p>From the interlude after ch. 63 and chs. 73 and 75. Over a field containing √5 the first product also becomes 1.</p>
+<h2 id="white-and-ochre--same-discriminant-different-local-cost">White and ochre — same discriminant, different local cost</h2>
+<p><strong>What they are.</strong> Two rational cubes with pencils x² + xy + y² (white) and 2x² + xy + y²/2 (ochre). Slices in reading order: white U = (1, 0, 0, 1), V = (1, −1, 1, 0); ochre U = (2, 0, 0, 1), V = (1, −1/2, 1, 0).</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>White</th>
+<th>Ochre</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Discriminant</td>
+<td>−3</td>
+<td>−3</td>
+<td>ch. 74</td>
+</tr>
+<tr>
+<td>Real minimum squared length</td>
+<td>2√3</td>
+<td>2√3</td>
+<td>ch. 74</td>
+</tr>
+<tr>
+<td>Valuations at 2 of the values of the pencil</td>
+<td>all even</td>
+<td>all odd</td>
+<td>ch. 74</td>
+</tr>
+<tr>
+<td>Cost at 2 over the 2-adic numbers</td>
+<td>1</td>
+<td>4</td>
+<td>Result 74.1</td>
+</tr>
+<tr>
+<td>Cost at 2 allowing field extensions</td>
+<td>1</td>
+<td>1</td>
+<td>ch. 74</td>
+</tr>
+<tr>
+<td>Cost at 3</td>
+<td>1</td>
+<td>1</td>
+<td>ch. 75</td>
+</tr>
+<tr>
+<td>Product over all places</td>
+<td>√3</td>
+<td>4√3</td>
+<td>Result 75.1</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The grey cube.</strong> U = identity, V = rows (0, −2), (1/2, 1). Its pencil is x² + xy + y², the same as the white cube's, but its cost at 2 is 4. The other two ways of slicing it give forms whose values have odd valuation at 2. It entered the book in draft 0.99 (Chapter 74, "Turn the grey cube"); it comes from <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-cost-of-a-cube-at-an-inert-prime/">The cost of a cube at an inert prime</a>, where the three cubes are compared.</p>
+<p><strong>A reader's note.</strong> The two also differ at 3, where the cost does not show it: the ochre pencil represents 2, which is not a norm from the 3-adic field with √−3 adjoined. By Hilbert reciprocity a rational cube cannot differ from another in this way at exactly one place. This is my observation, posted on <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/issues/23">issue 23</a>; the book does not make it.</p>
+<h2 id="examples-from-parts-ix-and-x-chapters-7697">Examples from Parts IX and X (Chapters 76–97)</h2>
+<h2 id="the-first-relation-and-the-turned-relation">The first relation and the turned relation</h2>
+<p><strong>What they are.</strong> The two checks of the five visitors of Chapter 66, as lists on drawers A to E: (1, 1, 0, 0, −2) before the square turns and (1, −1, −1, 1, 0) after. The turned relation is the shorter arrow, and Part IX opens by showing that it is the more expensive to store.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>First</th>
+<th>Turned</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Squared length</td>
+<td>6</td>
+<td>4</td>
+<td>ch. 76</td>
+</tr>
+<tr>
+<td>Shares</td>
+<td>2/3, 1/6, 1/6</td>
+<td>four of 1/4</td>
+<td>ch. 76</td>
+</tr>
+<tr>
+<td>Drawers needed to keep three quarters, one copy</td>
+<td>2</td>
+<td>3</td>
+<td>ch. 76</td>
+</tr>
+<tr>
+<td>The same, two copies</td>
+<td>4 of 25</td>
+<td>12 of 25</td>
+<td>ch. 76</td>
+</tr>
+<tr>
+<td>The same, four copies</td>
+<td>22</td>
+<td>192</td>
+<td>ch. 76, problem 6; the second by the same count</td>
+</tr>
+<tr>
+<td>The same, six copies</td>
+<td>124</td>
+<td>3,072</td>
+<td>ch. 77, problem 3; the second by the same count</td>
+</tr>
+<tr>
+<td>Entropy, bits per copy</td>
+<td>log(3/2) + 2/3 ≈ 1.252</td>
+<td>2</td>
+<td>ch. 78</td>
+</tr>
+<tr>
+<td>Variance of the charge</td>
+<td>8/9</td>
+<td>0</td>
+<td>ch. 78, problem 1</td>
+</tr>
+<tr>
+<td>Rate when nothing may be lost</td>
+<td>log 3 ≈ 1.585</td>
+<td>2</td>
+<td>ch. 78, problem 6</td>
+</tr>
+<tr>
+<td>Rate with integer changes at conditioning budget 1/4</td>
+<td>≈ 0.752</td>
+<td>1.5</td>
+<td>ch. 85, problem 4</td>
+</tr>
+<tr>
+<td>Budget at which the rate reaches zero</td>
+<td>≈ 0.626</td>
+<td>1</td>
+<td>ch. 85, problem 4</td>
+</tr>
+</tbody>
+</table></div>
+<p>The two entries marked "by the same count" are not printed; every occupied drawer of the turned relation carries the same share, so three quarters of 4^n are needed.</p>
+<h2 id="the-scores-3-and-1">The scores √3 and 1</h2>
+<p><strong>What it is.</strong> A list of two entries with shares 3/4 and 1/4, entropy about 0.811 bits. Chapter 79 counts its shelves exactly; Chapter 80 turns it onto one axis; Chapter 81 reads it as a diagonal board.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Entries kept for 99 percent at n = 4, 8, 16</td>
+<td>15, 205, 37,547</td>
+<td>ch. 79</td>
+</tr>
+<tr>
+<td>Address bits at n = 100</td>
+<td>91, against 100·H ≈ 81</td>
+<td>ch. 79</td>
+</tr>
+<tr>
+<td>After one rotation by thirty degrees in every copy</td>
+<td>a single entry; entropy 0</td>
+<td>ch. 80</td>
+</tr>
+<tr>
+<td>As the diagonal board with those scores, rate across the cut</td>
+<td>≈ 0.811, and no turn by the two sides lowers it</td>
+<td>ch. 81</td>
+</tr>
+<tr>
+<td>Cosine between it and its reversal (1, √3) after n copies</td>
+<td>(√3/2)^n</td>
+<td>ch. 80</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="the-squeeze-and-the-shear">The squeeze and the shear</h2>
+<p><strong>What they are.</strong> Two changes of basis of determinant one in Chapter 82. The squeeze has stretches 10 and 1/10; a share of 1/10001 is discarded and half the message is lost. The shear has rows (1, m) and (0, 1), with integer inverse; on the input (0, 1), keeping the larger reading and undoing the shear loses 1 + m² times the whole squared length. For m = 3: keeping the larger costs 10, keeping the smaller costs 9, keeping nothing costs 1.</p>
+<h2 id="w-with-three-owners">W with three owners</h2>
+<p><strong>What it is.</strong> W again, as lamps 211, 121, 112 with a one apiece and one switch per observer (Chapter 84).</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Squared shares at each desk</td>
+<td>2/3, 1/3</td>
+<td>ch. 84</td>
+</tr>
+<tr>
+<td>Entropy at each desk</td>
+<td>log 3 − 2/3 ≈ 0.918 bits</td>
+<td>ch. 84</td>
+</tr>
+<tr>
+<td>Loss if every desk keeps only its first setting</td>
+<td>each alone 1/3; together everything</td>
+<td>ch. 84</td>
+</tr>
+<tr>
+<td>Rate of the smaller full box</td>
+<td>≈ 2.755</td>
+<td>ch. 84</td>
+</tr>
+<tr>
+<td>Rate of the lit addresses</td>
+<td>log 3 ≈ 1.585</td>
+<td>ch. 84</td>
+</tr>
+<tr>
+<td>Six visits, two second letters per desk</td>
+<td>90 lit addresses in a box of 3,375; share 90/729</td>
+<td>ch. 84, problem 2</td>
+</tr>
+<tr>
+<td>Geometric price with legs at sites S</td>
+<td>between diam(S)·log 2 and W(S)·log 2</td>
+<td>companion to ch. 31</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="the-tree-of-seven">The tree of seven</h2>
+<p><strong>What it is.</strong> Seven places, with the parent of j at the integer part of j/2; each place but the root reports its difference from its parent (Chapter 85). On seven equal readings only the root survives. A unit error at the root, at vertex two, at vertex six costs 7, 3, 1 after recovery. On the input (4, 7, 2, 8, 6, 3, 1) the readings are (4, 3, −2, 1, −1, 1, −1); dropping the last four costs 4 in either room.</p>
+<h2 id="the-four-slips">The four slips</h2>
+<p><strong>What it is.</strong> Four ones labelled 00, 01, 10, 11, filed under the sum of the digits (Chapter 86). The bill rises from 4 to 6. With the sign reversed on the slips ending in 1 it falls to 2. These are the two extremes E/2 and 3E/2 of Chapter 88.</p>
+<h2 id="the-six-place-board">The six-place board</h2>
+<p><strong>What it is.</strong> The board of Volume I, Chapter 44: scores 1, 2, 1 at 1, 2, 4 and 1, 0, −1 at 3, 6, 12. As a polynomial, 1 + 2z + z² + w − z²w.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bill (second mean)</td>
+<td>8</td>
+<td>ch. 89, 92</td>
+</tr>
+<tr>
+<td>Bill of the ordered pairs before filing</td>
+<td>64</td>
+<td>ch. 89</td>
+</tr>
+<tr>
+<td>Bill of its square, by rows</td>
+<td>70 + 40 + 6 = 116</td>
+<td>ch. 89</td>
+</tr>
+<tr>
+<td>Score at 6 after squaring (empty before)</td>
+<td>4</td>
+<td>ch. 89</td>
+</tr>
+<tr>
+<td>Score at 12 after squaring (−1 before)</td>
+<td>0</td>
+<td>ch. 89</td>
+</tr>
+<tr>
+<td>Fourth mean</td>
+<td>116</td>
+<td>ch. 92</td>
+</tr>
+<tr>
+<td>Mean square departure of ∣F∣² from 8</td>
+<td>52</td>
+<td>ch. 92</td>
+</tr>
+<tr>
+<td>With the sign at 12 reversed, bill of the square</td>
+<td>70 + 56 + 6 = 132</td>
+<td>ch. 89, problem 5</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="two-shops-and-the-shelf-through-six">Two shops, and the shelf through six</h2>
+<p><strong>What they are.</strong> The sets {1, 2, 3, 4} and {1, 2, 4, 8} of Chapter 90, and the integers 1 to 6 of Chapter 91.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>{1, 2, 3, 4}</th>
+<th>{1, 2, 4, 8}</th>
+<th>1 to 6</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Distinct products</td>
+<td>9</td>
+<td>7</td>
+<td>—</td>
+<td>ch. 90</td>
+</tr>
+<tr>
+<td>Energy</td>
+<td>32</td>
+<td>44</td>
+<td>86</td>
+<td>ch. 90, 91</td>
+</tr>
+<tr>
+<td>Lower bound N⁴/E for the number of products</td>
+<td>8</td>
+<td>6</td>
+<td>—</td>
+<td>ch. 90</td>
+</tr>
+</tbody>
+</table></div>
+<p>The 86 is found twice: as 36 + 2(9 + 8 + 2 + 4 + 2) from rays, and as a count of equal products.</p>
+<h2 id="lamps-at-100-and-101">Lamps at 100 and 101</h2>
+<p><strong>What it is.</strong> Two unit lamps whose relative angle moves by log(101/100) per unit time (Chapter 93). Their squared magnitude is 2 + 2 cos(t·log(101/100)); the long mean is 2 and an early reading is near 4. One exact period is 2π/log(101/100).</p>
+<h2 id="the-hinge-with-four-lamps">The hinge with four lamps</h2>
+<p><strong>What it is.</strong> The leaning frame of Volume I, Chapter 1, with scores 1, 1, 1, q at addresses 1, 2, 3, 6, where q is the moving tip (Chapter 97).</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Value</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Second mean</td>
+<td>4, whatever q is</td>
+<td>ch. 97</td>
+</tr>
+<tr>
+<td>Fourth mean V</td>
+<td>20 + 4∣1 + q∣² = 28 + 8·Re(q)</td>
+<td>ch. 97</td>
+</tr>
+<tr>
+<td>Range of V</td>
+<td>20 (q = −1) to 36 (q = 1, the separable board)</td>
+<td>ch. 97</td>
+</tr>
+<tr>
+<td>Square frame</td>
+<td>V = 28</td>
+<td>ch. 97</td>
+</tr>
+<tr>
+<td>With a reference lamp i at six, second mean W</td>
+<td>5 + 2·Im(q)</td>
+<td>ch. 97</td>
+</tr>
+<tr>
+<td>Reports (V, W) that can occur</td>
+<td>((V − 28)/8)² + ((W − 5)/2)² = 1</td>
+<td>ch. 97, problem 5</td>
+</tr>
+</tbody>
+</table></div>
+</article></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

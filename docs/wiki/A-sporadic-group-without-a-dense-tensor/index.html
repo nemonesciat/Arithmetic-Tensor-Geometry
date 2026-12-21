@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A sporadic group without a dense tensor · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/A-sporadic-group-without-a-dense-tensor/">
+<meta name="description" content="At two there are 165 readings of one, 990 of one half, 1980 of one quarter and 4784 zeros. The identity contributes infinity. All 1320 elements of order six disappear into the zero class at every prime. [[The growth spectrum of a group]] explains why."><meta property="og:title" content="A sporadic group without a dense tensor">
+<meta property="og:description" content="At two there are 165 readings of one, 990 of one half, 1980 of one quarter and 4784 zeros. The identity contributes infinity. All 1320 elements of order six disappear into the zero class at every prime. [[The growth spectrum of a group]] explains why."><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/A-sporadic-group-without-a-dense-tensor/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "A sporadic group without a dense tensor", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/A-sporadic-group-without-a-dense-tensor/", "description": "At two there are 165 readings of one, 990 of one half, 1980 of one quarter and 4784 zeros. The identity contributes infinity. All 1320 elements of order six disappear into the zero class at every prime. [[The growth spectrum of a group]] explains why.", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Wiki   /   Reading copy</div><h1>A sporadic group without a dense tensor</h1><a class="parent" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/A-sporadic-group-without-a-dense-tensor">Open current GitHub wiki page ↗</a><article class="wiki">
+<p><em><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Finite-groups-as-tensors/">Finite groups as tensors</a> · Research note 7 · 19 December 2026</em></p>
+<p>A multiplication tensor of order three for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>M</mi><mn>11</mn></msub></mrow><annotation encoding="application/x-tex">M_{11}</annotation></semantics></math></span> would have <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>7920</mn><mn>3</mn></msup></mrow><annotation encoding="application/x-tex">7920^3</annotation></semantics></math></span> slots and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>62</mn><mtext> </mtext><mn>726</mn><mtext> </mtext><mn>400</mn></mrow><annotation encoding="application/x-tex">62\,726\,400</annotation></semantics></math></span> ones. To get the arithmetic histogram we need neither array. Use the <a href="https://brauer.maths.qmul.ac.uk/Atlas/spor/M11/">ATLAS standard generators</a> acting on eleven letters.</p>
+<p>Start at the identity permutation, append each generator and queue newly encountered permutations. When the queue empties the set is closed under the generators and contains every positive word. Finiteness supplies inverses. Compute each order by taking the least common multiple of cycle lengths. The <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/group-tensors/survey.py">reproducible calculation</a> gives the following counts.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Order</th>
+<th style="text-align:right">1</th>
+<th style="text-align:right">2</th>
+<th style="text-align:right">3</th>
+<th style="text-align:right">4</th>
+<th style="text-align:right">5</th>
+<th style="text-align:right">6</th>
+<th style="text-align:right">8</th>
+<th style="text-align:right">11</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Elements</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">165</td>
+<td style="text-align:right">440</td>
+<td style="text-align:right">990</td>
+<td style="text-align:right">1584</td>
+<td style="text-align:right">1320</td>
+<td style="text-align:right">1980</td>
+<td style="text-align:right">1440</td>
+</tr>
+</tbody>
+</table></div>
+<p>At two there are 165 readings of one, 990 of one half, 1980 of one quarter and 4784 zeros. The identity contributes infinity. All 1320 elements of order six disappear into the zero class at every prime. <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-growth-spectrum-of-a-group/">The growth spectrum of a group</a> explains why.</p>
+<h2 id="what-scales">What scales</h2>
+<p>The method stores each permutation once, so storage still grows with the order. A further reduction is to take one representative of each conjugacy class, weight its order by the class size and aggregate. This works because a class has constant element order. For two-element probes, independent conjugation of the two elements can change the answer. Use simultaneous conjugation instead. After fixing the first representative, the remaining symmetry is its centralizer.</p>
+<p><strong>Experiment to run next.</strong> Compare the cost of this centralizer procedure with reading all commuting pairs. The total number of commuting pairs is already <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∣</mi><mi>G</mi><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex">|G|</annotation></semantics></math></span> times the number of conjugacy classes, since each class contributes its size times its centralizer order. The more informative target is the distribution of nonidentity commutator orders. This is where exceptional symmetry might buy a measurement advantage.</p>
+</article></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

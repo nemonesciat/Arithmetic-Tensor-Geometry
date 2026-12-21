@@ -1,0 +1,31 @@
+{
+  "id": "xxiii-theorem-9",
+  "paper": "XXIII",
+  "label": "Theorem 9",
+  "kind": "Theorem",
+  "topic": "Computation and internal observers",
+  "summary": "Optimal two-copy selection at the 70 threshold",
+  "excerpt_tex": "\\begin{theorem}\nAt two copies the minimum nonzero rank for numerical budget $D$ is\n\\[\n R_{L_N}(2,D)=\n \\begin{cases}\n N^2 & 1\\le D<10,\\\\\n N & 10\\le D<70,\\\\\n 2 & 70\\le D<100,\\\\\n 1 & D\\ge100 .\n \\end{cases}\n\\]\nThe rank-two step is impossible for a product of two masks below budget 100.\n\\end{theorem}",
+  "excerpt_type": "statement environment",
+  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/notes/visibility/paper-xxiii-local.tex#L349-L362",
+  "catalogue_source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxiii-local.tex#L350-L362",
+  "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiii-theorem-9/",
+  "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxiii/",
+  "lean": [
+    {
+      "id": "JointSelection:maskPrice",
+      "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/JointSelection.lean#L66"
+    },
+    {
+      "id": "JointSelection:strict",
+      "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/JointSelection.lean#L69"
+    }
+  ],
+  "evidence_note": "maskPrice · strict",
+  "status": "Manuscript statement",
+  "keywords": [
+    "Observational equivalence",
+    "shared references",
+    "noise"
+  ]
+}

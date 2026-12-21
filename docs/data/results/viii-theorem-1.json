@@ -1,0 +1,27 @@
+{
+  "id": "viii-theorem-1",
+  "paper": "VIII",
+  "label": "Theorem 1",
+  "kind": "Theorem",
+  "topic": "Groups and simulation",
+  "summary": "A uniform group host for multilinear operations",
+  "excerpt_tex": "\\begin{theorem}\nFor $r\\ge1,d\\ge2$ one group of order $dr^d$ and one coordinate encoding work for all $T$ of that size. Any such universal fixed encoding requires $|G|\\ge r^d+r$. With a larger group, $P$ can have entries in $\\{-1,0,1\\}$, or in $\\{0,1\\}$ for nonnegative structure constants.\n\\end{theorem}",
+  "excerpt_type": "statement environment",
+  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/notes/group-tensors/paper-viii-projection.tex#L33-L36",
+  "catalogue_source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/group-tensors/paper-viii-projection.tex#L34-L36",
+  "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/viii-theorem-1/",
+  "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/viii/",
+  "lean": [
+    {
+      "id": "Realization:realize",
+      "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/Realization.lean#L20"
+    }
+  ],
+  "evidence_note": "realize",
+  "status": "Manuscript statement",
+  "keywords": [
+    "Group algebras",
+    "multilinear maps",
+    "projection"
+  ]
+}

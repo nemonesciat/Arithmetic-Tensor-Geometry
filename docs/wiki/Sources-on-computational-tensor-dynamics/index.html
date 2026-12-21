@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sources on computational tensor dynamics · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Sources-on-computational-tensor-dynamics/">
+<meta name="description" content="The search covered reversible circuit iteration, conservative gates, symmetric homogeneous maps, cubic gradients and finite-field prediction. The proposed contribution in [[Reversible computation on a regular tensor]] is the simultaneous realization, especially [[A six variable regular gate]]. No ex"><meta property="og:title" content="Sources on computational tensor dynamics">
+<meta property="og:description" content="The search covered reversible circuit iteration, conservative gates, symmetric homogeneous maps, cubic gradients and finite-field prediction. The proposed contribution in [[Reversible computation on a regular tensor]] is the simultaneous realization, especially [[A six variable regular gate]]. No ex"><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Sources-on-computational-tensor-dynamics/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "Sources on computational tensor dynamics", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Sources-on-computational-tensor-dynamics/", "description": "The search covered reversible circuit iteration, conservative gates, symmetric homogeneous maps, cubic gradients and finite-field prediction. The proposed contribution in [[Reversible computation on a regular tensor]] is the simultaneous realization, especially [[A six variable regular gate]]. No exact match was located. Priority is unresolved.", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Wiki   /   Reading copy</div><h1>Sources on computational tensor dynamics</h1><a class="parent" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Sources-on-computational-tensor-dynamics">Open current GitHub wiki page ↗</a><article class="wiki">
+<p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-XXI-Accessible-invariants/">Paper XXI Accessible invariants</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Can-one-measurement-be-discarded/">Can one measurement be discarded</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Literature-watch/">Literature watch</a></p>
+<h2 id="prior-results-and-their-role">Prior results and their role</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Literature</th>
+<th>What we use or compare</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://doi.org/10.1016/j.jcss.2006.03.006">Barrett et al., Complexity of reachability problems for finite discrete dynamical systems</a></td>
+<td>Background on computational complexity for finite dynamical systems. Reaching a target and remaining in an output kernel forever are different decisions.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/1501.03992">Goles, Montealegre, Salo and Törmä, PSPACE-Completeness of Majority Automata Networks</a> and <a href="https://arxiv.org/pdf/2503.04591">Perrot, Sené and Tapin, §4.1</a></td>
+<td>Iterated Boolean circuit reductions. The simulation idea is established. XXI gives a synchronous homogeneous realization with explicit initialization.</td>
+</tr>
+<tr>
+<td><a href="https://ggramlich.github.io/Publications/unaryMFCS03.pdf">Gramlich, Probabilistic and Nondeterministic Unary Automata, pp. 5–6</a></td>
+<td>Explains the prime-cycle encoding of satisfiability following Stockmeyer and Meyer. Our scales and terminal precision adapt this device to symmetric tensors.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/1510.03007">Brunton et al., Koopman invariant subspaces</a> and <a href="https://arxiv.org/abs/2404.02336">Anantharaman and Sule, Observability of Nonlinear Dynamical Systems over Finite Fields</a></td>
+<td>Established linear evolution on functions of state. Paper XXI needs explicit sizes for representations over prime power rings.</td>
+</tr>
+<tr>
+<td><a href="https://doi.org/10.1093/bioinformatics/btab223">Ovchinnikov et al., CLUE</a></td>
+<td>Exact constrained linear reduction of continuous models. Compare the discrete kernel iteration in Section 2.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/1611.01879">Kannan, Mossel and Yaroslavtsev, Linear Sketching over F₂</a></td>
+<td>Linear observations under a different error model. We require deterministic exact answers over a finite ring.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/math/0502354">Binder, Braverman and Yampolsky, On computational complexity of Siegel Julia sets</a></td>
+<td>Context for computational questions about fractals. The box dimension example here concerns a supplied family of seeds.</td>
+</tr>
+<tr>
+<td><a href="https://arxiv.org/abs/2612.22767">Doron-Arad and Mossel, The Three-Body Problem is Computationally Hard</a></td>
+<td>Motivation only. Fixed physical time, real trajectories and approximation are separate from iteration of finite-ring tensors.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="reversibility-and-regularity-in-draft-2">Reversibility and regularity in draft 2</h2>
+<ul>
+<li><a href="https://doi.org/10.1137/0218053">Bennett, Time/Space Trade-Offs for Reversible Computation</a> supplies the recursive computation with clean intermediate storage.</li>
+<li><a href="https://arxiv.org/abs/1504.05155">Aaronson, Grier and Schaeffer, The Classification of Reversible Bit Operations</a> discusses dual-rail conservative universality and the role of ancillary bits.</li>
+<li><a href="https://arxiv.org/abs/2112.11607">Eppstein, The Complexity of Iterated Reversible Computation</a> and <a href="https://arxiv.org/abs/2207.07229">Demaine, Hearn, Hendrickson and Lynch, PSPACE-Completeness of Reversible Deterministic Systems</a> establish the computational scope of reversibility. Reversible hardness alone is established prior work.</li>
+<li><a href="https://arxiv.org/abs/1505.05729">Abo, Seigal and Sturmfels, Eigenconfigurations of Tensors</a> gives the projective symmetric tensor and gradient context.</li>
+</ul>
+<p>The search covered reversible circuit iteration, conservative gates, symmetric homogeneous maps, cubic gradients and finite-field prediction. The proposed contribution in <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Reversible-computation-on-a-regular-tensor/">Reversible computation on a regular tensor</a> is the simultaneous realization, especially <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/A-six-variable-regular-gate/">A six variable regular gate</a>. No exact match was located. Priority is unresolved.</p>
+<h2 id="draft-3--orbit-geometry">Draft 3 · Orbit geometry</h2>
+<p><a href="https://arxiv.org/abs/0912.1777">Goles, Meunier, Rapaport and Theyssier</a> study cycle-length questions for cellular automata, including reversible ones, in a communication complexity setting. <a href="https://arxiv.org/abs/2112.11607">Eppstein</a> is also relevant for local reversible simulation. <a href="https://arxiv.org/abs/2607.21923">Olechnowicz and Weinreich</a> study critical loci of projective self-maps, a geometric context for derivative rank, with different hypotheses and questions.</p>
+<p>The search included period parity, cycle length in reversible systems, iteration of permutations, critical loci and Jacobian rank along discrete orbits. We do not claim novelty for cycle length as an observable, reversible simulation, or the elementary block-rank identity. The simultaneous regular, fully symmetric realization and the two extensions agreeing on all encoded states in <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Hard-questions-without-a-selected-wire/">Hard questions without a selected wire</a> merit a priority check. The proof deliberately constructs the rank signals. It makes no assertion about generic tensors.</p>
+<h2 id="claims-worth-checking-for-priority">Claims worth checking for priority</h2>
+<p>The targeted search covered finite dynamical systems, iterated circuit value, unary automata, polynomial maps over finite rings, observability, exact lumping, local polynomial lifts, linear sketches and complexity of fractals. It did not settle priority. Equivalent results could appear under automata or modular recurrence terminology.</p>
+<ol>
+<li>Does an earlier theorem classify binary-time prediction versus eventual zero for diagonals of symmetric bilinear maps over powers of two? Verify the weighted squarefree expansion and the uniformity in precision.</li>
+<li>Are there earlier polynomial bounds in explicit precision for fixed dimension via residue-class monomials? The method is a finite linear representation, and no new general theory of that method is claimed.</li>
+<li>Is exact measurement deletion for a succinctly presented invariant already PSPACE-complete on a three-parameter slice? The intrinsic cost formula is elementary module theory. The question concerns the computational difficulty of evaluating it.</li>
+<li>Check the distinction between an externally supplied fractal input set and endogenous memory. A result for the latter would be stronger.</li>
+</ol>
+<p><strong>Independent checks still needed.</strong> Verify the circuit pipeline on legal seeds, the many-one reductions with precision charged in full, and the difference between an efficiently evaluable invariant and a decidable property of the eventual orbit.</p>
+</article></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

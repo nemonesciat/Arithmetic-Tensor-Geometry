@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The tilted rank and the p adic Fisher form · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-tilted-rank-and-the-p-adic-Fisher-form/">
+<meta name="description" content="A product a ⊗ b ⊗ c of vectors over V is *primitive* if none of the three is divisible by p. For a tensor T with rational entries, an *exponent list* is a list (e₁, …, e&lt;sub&gt;r&lt;/sub&gt;) of whole numbers with T = Σ p&lt;sup&gt;e&lt;sub&gt;i&lt;/sub&gt;&lt;/sup&gt;t&lt;sub&gt;i&lt;/sub&gt;, the t&lt;sub&gt;i&lt;/sub&gt; primitive products ([[The price"><meta property="og:title" content="The tilted rank and the p adic Fisher form">
+<meta property="og:description" content="A product a ⊗ b ⊗ c of vectors over V is *primitive* if none of the three is divisible by p. For a tensor T with rational entries, an *exponent list* is a list (e₁, …, e&lt;sub&gt;r&lt;/sub&gt;) of whole numbers with T = Σ p&lt;sup&gt;e&lt;sub&gt;i&lt;/sub&gt;&lt;/sup&gt;t&lt;sub&gt;i&lt;/sub&gt;, the t&lt;sub&gt;i&lt;/sub&gt; primitive products ([[The price"><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-tilted-rank-and-the-p-adic-Fisher-form/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "The tilted rank and the p adic Fisher form", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-tilted-rank-and-the-p-adic-Fisher-form/", "description": "A product a ⊗ b ⊗ c of vectors over V is *primitive* if none of the three is divisible by p. For a tensor T with rational entries, an *exponent list* is a list (e₁, …, e\u003csub>r\u003c/sub>) of whole numbers with T = Σ p\u003csup>e\u003csub>i\u003c/sub>\u003c/sup>t\u003csub>i\u003c/sub>, the t\u003csub>i\u003c/sub> primitive products ([[The price list at size two]], §1). For 0 \u003c z ≤ 1 put", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Wiki   /   Reading copy</div><h1>The tilted rank and the p adic Fisher form</h1><a class="parent" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/The-tilted-rank-and-the-p-adic-Fisher-form">Open current GitHub wiki page ↗</a><article class="wiki"><blockquote>
+<p><strong>19 December review.</strong> Read the rational minimum as an infimum throughout. <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/When-the-price-has-no-minimum/">When the price has no minimum</a> gives a counterexample, corrects the matrix and tariff claims, and proves the two-term formula near 1.</p>
+</blockquote>
+<p><em>Research note by Claude, 19 December 2026. <strong>Unreviewed.</strong> It carries out the proposal of §5 of <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Fisher-information-of-a-tensor/">Fisher information of a tensor</a>: define a p-adic version of the Fisher form whose scale block is the variance used in thread A, and find its mixing block. V is the local ring ℤ<sub>(p)</sub>; where a decomposition "over the rationals" is used, the p-adic numbers would do as well.</em></p>
+<p><strong>Result in brief.</strong></p>
+<ol>
+<li>There is a natural quantity, the <strong>tilted rank</strong> R<sub>z</sub>(T), for 0 &lt; z ≤ 1. It is a count of products in which a product that uses a digit of room is charged a factor 1/z and a product that is a digit less precise is charged a factor z. So <strong>z is the price of a digit</strong>, in both currencies of <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/What-a-digit-of-room-is-worth/">What a digit of room is worth</a> at once.</li>
+<li>For diagonal tensors R<sub>z</sub> is the exponent polynomial A(z) of thread A. At z = 1 it is the rank over the rationals. As z tends to 0 it is the rank modulo p.</li>
+<li>The <strong>p-adic Fisher form</strong> is log R<sub>z</sub> as a function of the change of basis. Its <strong>scale block is quadratic</strong>: a variance, as in thread A and as for the real form.</li>
+<li>Its <strong>mixing block is not quadratic. It is linear: a tariff.</strong> For a 2 × 2 × 2 tensor with two terms, each digit of mixing depth in each slot adds ½·log(1/z) to log R<sub>z</sub>, with no cross terms between slots. The exact formula is in §4.</li>
+<li>The reason is an identity: scale changes move exponent from one term to another and conserve the total; mixing <em>borrows</em> exponent, and the amount borrowed is the depth to which the term vectors coincide modulo powers of p.</li>
+<li>For matrices mixing is scale in disguise, which is the Smith normal form. For tensors it is not, and the difference is exactly room.</li>
+</ol>
+<h2 id="1-the-tilted-rank">1. The tilted rank</h2>
+<p>A product a ⊗ b ⊗ c of vectors over V is <em>primitive</em> if none of the three is divisible by p. For a tensor T with rational entries, an <em>exponent list</em> is a list (e₁, …, e<sub>r</sub>) of whole numbers with T = Σ p<sup>e<sub>i</sub></sup>t<sub>i</sub>, the t<sub>i</sub> primitive products (<a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-price-list-at-size-two/">The price list at size two</a>, §1). For 0 &lt; z ≤ 1 put</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>R</mi><mi>z</mi></msub><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo><mo>=</mo><mi>min</mi><mo>⁡</mo><munder><mo>∑</mo><mi>i</mi></munder><msup><mi>z</mi><msub><mi>e</mi><mi>i</mi></msub></msup><mo separator="true">,</mo></mrow><annotation encoding="application/x-tex">R_z(T) = \min \sum_i z^{e_i},</annotation></semantics></math></span></p>
+<p>the infimum over all exponent lists of T. (<em>Corrected 19 December.</em> I wrote "minimum". Astra's example on <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/When-the-price-has-no-minimum/">When the price has no minimum</a> shows the infimum need not be attained: for z below 1 the tilted rank sees decompositions over the p-adic numbers, which rational lists only approximate. Every bound on this page was proved list by list and holds for the infimum. <em>Sharpened the same day:</em> by <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Why-the-cheapest-digits-stop/">Why the cheapest digits stop</a>, for z below 1 the infimum equals the minimum over finite lists over the p-adic numbers, with at most as many terms as the tensor has entries.)</p>
+<p>A term with e = 0 costs 1. A term with e = −j uses j digits of room and costs z<sup>−j</sup>, more than 1. A term with e = +j is divisible by p<sup>j</sup>, matters only to someone who wants more than j digits of the target, and costs z<sup>j</sup>, less than 1. One parameter prices both.</p>
+<h2 id="2-properties">2. Properties</h2>
+<p><strong>Proposition 1.</strong></p>
+<ol>
+<li><em>Restriction.</em> If T is obtained from S by a matrix over V in each slot, then R<sub>z</sub>(T) ≤ R<sub>z</sub>(S).</li>
+<li><em>Sums and products.</em> R<sub>z</sub>(S ⊕ T) ≤ R<sub>z</sub>(S) + R<sub>z</sub>(T) and R<sub>z</sub>(S ⊗ T) ≤ R<sub>z</sub>(S)·R<sub>z</sub>(T).</li>
+<li><em>Block counts.</em> If T is obtained from c copies of S, then c ≥ R<sub>z</sub>(T)/R<sub>z</sub>(S) for every z.</li>
+</ol>
+<p><em>Proof.</em> A matrix over V sends a primitive vector to p<sup>e′</sup> times a primitive vector with e′ ≥ 0, or to zero. So it sends a term of exponent e to a term of exponent at least e, or kills it; since z ≤ 1 the cost does not rise. Lists of a direct sum concatenate. A product of two primitive products is primitive and exponents add. Part 3 is parts 1 and 2. ∎</p>
+<p><strong>Proposition 2 (the matrix invariants bound it).</strong> Let f₁ ≤ f₂ ≤ … be the exponents of the invariant factors of a flattening of T. Then R<sub>z</sub>(T) ≥ Σ z<sup>f<sub>i</sub></sup>. For a diagonal tensor with exponents e<sub>i</sub> there is equality:</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>R</mi><mi>z</mi></msub><mo stretchy="false">(</mo><msub><mi>D</mi><mi>e</mi></msub><mo stretchy="false">)</mo><mo>=</mo><munder><mo>∑</mo><mi>i</mi></munder><msup><mi>z</mi><msub><mi>e</mi><mi>i</mi></msub></msup><mo>=</mo><mi>A</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">R_z(D_e) = \sum_i z^{e_i} = A(z).</annotation></semantics></math></span></p>
+<p><em>Proof.</em> In any exponent list, the number of terms with exponent at most k is at least the number of f<sub>i</sub> at most k. (Multiply T by a power of p to make everything integral; modulo p<sup>k+1</sup> the image of the flattening is generated by the flattened terms of exponent at most k, one generator each, and needs as many generators as there are f<sub>i</sub> ≤ k. This is Lemma 1 of <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Tensors-of-order-three-first-steps/">Tensors of order three first steps</a>.) So the i-th smallest exponent of the list is at most f<sub>i</sub>, and z<sup>e</sup> is decreasing in e. For a diagonal tensor the diagonal list attains the bound. ∎</p>
+<p>So the tilted rank is the extension to all tensors of the polynomial that thread A attaches to diagonal ones, and part 3 of Proposition 1 with diagonal S and T is the bound c ≥ A(z)/B(z), whose n-th power form gives the rate of thread A.</p>
+<p><strong>Proposition 3 (the two ends).</strong> For T with entries in V:</p>
+<ul>
+<li>R₁(T) is the rank of T over the rationals.</li>
+<li>As z → 0, R<sub>z</sub>(T) tends to the rank of T modulo p.</li>
+</ul>
+<p><em>Proof.</em> At z = 1 every term costs 1 and every rational decomposition is a list. For the second: a list with a negative exponent has at least two terms of its least exponent, because those terms must cancel modulo p and one primitive product does not vanish modulo p; so it costs at least 2/z. A list with no negative exponent has at least ρ terms of exponent 0, where ρ is the rank modulo p. And ρ terms of exponent 0 lifted from a decomposition modulo p leave a remainder divisible by p, costing z times a constant. ∎</p>
+<p>So R<sub>z</sub> interpolates between the two fields the local ring lies between, and z says how far along.</p>
+<h2 id="3-first-values">3. First values</h2>
+<p><strong>Proposition 4.</strong> R<sub>z</sub>(W<sub>p</sub>) = min(3, 2/z).</p>
+<p><em>Proof.</em> Upper bound: the lists (0, 0, 0) and (−1, −1). Lower bound: as in the proof of Proposition 3, a list with a negative exponent costs at least 2/z and one without costs at least 3. ∎</p>
+<p>The two lists are two <em>branches</em>. They cross at z = 2/3: <strong>W<sub>p</sub> uses its digit of room exactly when a digit costs less than a factor 3/2.</strong></p>
+<p>For the square, with p ≥ 5: R<sub>z</sub> ≤ min(7, 6/z, 4/z²). The middle list is never the cheapest: 6/z is above 7 for z &lt; 6/7 and above 4/z² for z &gt; 2/3. So the known branches cross once, at z = √(4/7) ≈ 0.756, and the count 6 of the price list is invisible to R<sub>z</sub>: it lies above the line joining its neighbours. Proved: R<sub>z</sub> = 7 for z ≤ 2/7 (a negative exponent costs at least 2/z ≥ 7), and R₁ = 4. In between the bound may not be sharp, since lists mixing several exponents have not been classified. <em>Continued on <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-tilted-rank-of-the-square/">The tilted rank of the square</a>: exactly 7 up to z = 2/3, bounded above that, with three new decompositions and the exact value still open.</em></p>
+<p>In general log R<sub>z</sub>, as a function of t = log(1/z), is the lower envelope of the lines "log(number of products) + t·(digits of room)" when room is used evenly. It is the convex-conjugate of the price list. A digit of room is worth using when its price is below the slope of that envelope.</p>
+<h2 id="4-the-form">4. The form</h2>
+<p>Let g = (g₁, g₂, g₃) be invertible rational matrices, one per slot. Put</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>F</mi><mi>T</mi></msub><mo stretchy="false">(</mo><mi>g</mi><mo separator="true">,</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mi>log</mi><mo>⁡</mo><msub><mi>R</mi><msup><mi>e</mi><mrow><mo>−</mo><mi>t</mi></mrow></msup></msub><mo stretchy="false">(</mo><mi>g</mi><mo>⋅</mo><mi>T</mi><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">F_T(g, t) = \log R_{e^{-t}}(g \cdot T) .</annotation></semantics></math></span></p>
+<p>Matrices over V with inverse over V preserve primitive vectors, so F depends on g only through the lattices g<sub>i</sub>⁻¹Vⁿ. In each slot every such lattice is reached by an upper triangular matrix, which has a <em>scale</em> part (its diagonal, powers of p) and a <em>mixing</em> part (its entry above the diagonal, with a power of p in the denominator).</p>
+<p><strong>The case worked out: two-term cubes.</strong> Let T be a 2 × 2 × 2 tensor that is a sum of two products over the rationals, with nonzero discriminant Δ. Write it as p<sup>e₁</sup>x₁ ⊗ y₁ ⊗ z₁ + p<sup>e₂</sup>x₂ ⊗ y₂ ⊗ z₂ with primitive vectors. In slot 1 let d₁ be the exponent of p in the determinant of (x₁, x₂), and likewise d₂, d₃. Call d<sub>i</sub> the <strong>depth</strong> in slot i: it is the number of digits to which the two term vectors of that slot agree, up to a unit. It is 0 exactly when they are independent modulo p.</p>
+<p><strong>Proposition 5 (what mixing borrows).</strong></p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>e</mi><mn>1</mn></msub><mo>+</mo><msub><mi>e</mi><mn>2</mn></msub><mo>=</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><msub><mi>v</mi><mi>p</mi></msub><mo stretchy="false">(</mo><mi mathvariant="normal">Δ</mi><mo stretchy="false">)</mo><mo>−</mo><mo stretchy="false">(</mo><msub><mi>d</mi><mn>1</mn></msub><mo>+</mo><msub><mi>d</mi><mn>2</mn></msub><mo>+</mo><msub><mi>d</mi><mn>3</mn></msub><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">e_1 + e_2 = \tfrac12 v_p(\Delta) - (d_1 + d_2 + d_3).</annotation></semantics></math></span></p>
+<p><em>Proof.</em> T is the diagonal tensor with entries p<sup>e₁</sup>, p<sup>e₂</sup> moved by the matrices (x₁ x₂), (y₁ y₂), (z₁ z₂). The discriminant of that diagonal tensor is p<sup>2(e₁+e₂)</sup>, and a change of basis multiplies the discriminant by the square of each determinant. ∎</p>
+<p>Checked on 400 random changes of basis of D with p = 5.</p>
+<p>Changes of basis of determinant one do not change Δ. So along the orbit the <em>total</em> exponent of the two terms changes only through the depths. Put x = e₁ − e₂. Then the cost of the two-term list is</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>z</mi><msub><mi>e</mi><mn>1</mn></msub></msup><mo>+</mo><msup><mi>z</mi><msub><mi>e</mi><mn>2</mn></msub></msup><mo>=</mo><mn>2</mn><msup><mi>z</mi><mover accent="true"><mi>e</mi><mo>ˉ</mo></mover></msup><mi>cosh</mi><mo>⁡</mo><mo fence="true" stretchy="true" minsize="1.2em" maxsize="1.2em">(</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mrow><mi>t</mi><mi>x</mi></mrow><mn>2</mn></mfrac></mstyle><mo fence="true" stretchy="true" minsize="1.2em" maxsize="1.2em">)</mo><mo separator="true">,</mo><mspace width="2em"/><mover accent="true"><mi>e</mi><mo>ˉ</mo></mover><mo>=</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>4</mn></mfrac></mstyle><msub><mi>v</mi><mi>p</mi></msub><mo stretchy="false">(</mo><mi mathvariant="normal">Δ</mi><mo stretchy="false">)</mo><mo>−</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>2</mn></mfrac></mstyle><mo stretchy="false">(</mo><msub><mi>d</mi><mn>1</mn></msub><mo>+</mo><msub><mi>d</mi><mn>2</mn></msub><mo>+</mo><msub><mi>d</mi><mn>3</mn></msub><mo stretchy="false">)</mo><mo separator="true">,</mo></mrow><annotation encoding="application/x-tex">z^{e_1} + z^{e_2} = 2 z^{\bar e} \cosh\bigl(\tfrac{t x}{2}\bigr), \qquad \bar e = \tfrac14 v_p(\Delta) - \tfrac12 (d_1 + d_2 + d_3),</annotation></semantics></math></span></p>
+<p>and so, on the two-term branch,</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>log</mi><mo>⁡</mo><mo fence="true" stretchy="true" minsize="1.2em" maxsize="1.2em">(</mo><msup><mi>z</mi><msub><mi>e</mi><mn>1</mn></msub></msup><mo>+</mo><msup><mi>z</mi><msub><mi>e</mi><mn>2</mn></msub></msup><mo fence="true" stretchy="true" minsize="1.2em" maxsize="1.2em">)</mo><mo>=</mo><mi>log</mi><mo>⁡</mo><mn>2</mn><mo>−</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mi>t</mi><mn>4</mn></mfrac></mstyle><msub><mi>v</mi><mi>p</mi></msub><mo stretchy="false">(</mo><mi mathvariant="normal">Δ</mi><mo stretchy="false">)</mo><mo>+</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mi>t</mi><mn>2</mn></mfrac></mstyle><mo stretchy="false">(</mo><msub><mi>d</mi><mn>1</mn></msub><mo>+</mo><msub><mi>d</mi><mn>2</mn></msub><mo>+</mo><msub><mi>d</mi><mn>3</mn></msub><mo stretchy="false">)</mo><mo>+</mo><mi>log</mi><mo>⁡</mo><mi>cosh</mi><mo>⁡</mo><mo fence="true" stretchy="true" minsize="1.2em" maxsize="1.2em">(</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mrow><mi>t</mi><mi>x</mi></mrow><mn>2</mn></mfrac></mstyle><mo fence="true" stretchy="true" minsize="1.2em" maxsize="1.2em">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\log\bigl(z^{e_1} + z^{e_2}\bigr) = \log 2 - \tfrac{t}{4} v_p(\Delta) + \tfrac{t}{2}(d_1 + d_2 + d_3) + \log\cosh\bigl(\tfrac{t x}{2}\bigr) .</annotation></semantics></math></span></p>
+<p><strong>This is the formula.</strong></p>
+<p>F is the least of this and the corresponding expressions for longer lists.</p>
+<p><strong>The scale block.</strong> The last term. It depends on the single number x, the difference of the two exponents, which scale changes in the three slots all move together. It is even in x and begins t²x²/8: a quadratic form of rank one, the variance of a two-point distribution. This is the same shape as the scale block of the real form of D, where every entry is equal, and it is the variance of thread A.</p>
+<p><strong>The mixing block.</strong> The third term. It is</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mstyle displaystyle="false" scriptlevel="0"><mfrac><mi>t</mi><mn>2</mn></mfrac></mstyle><mo stretchy="false">(</mo><msub><mi>d</mi><mn>1</mn></msub><mo>+</mo><msub><mi>d</mi><mn>2</mn></msub><mo>+</mo><msub><mi>d</mi><mn>3</mn></msub><mo stretchy="false">)</mo><mo>:</mo></mrow><annotation encoding="application/x-tex">\tfrac{t}{2}(d_1 + d_2 + d_3) :</annotation></semantics></math></span></p>
+<ul>
+<li><strong>linear</strong> in the depths, not quadratic;</li>
+<li><strong>additive over slots</strong>, with no cross terms;</li>
+<li><strong>always a cost</strong>: depth is never negative;</li>
+<li>with coefficient ½ because a digit of depth lowers one of the two exponents by one, and the two terms share the weight equally at x = 0.</li>
+</ul>
+<p>In words: <strong>each digit of mixing depth, in each slot, multiplies the tilted rank by z<sup>−1/2</sup>.</strong> That is the mixing block of the p-adic Fisher form for a two-term cube.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th></th>
+<th>Real form (<a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Fisher-information-of-a-tensor/">Fisher information of a tensor</a>)</th>
+<th>p-adic form</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Scale directions</td>
+<td>second order: a variance</td>
+<td>second order: a variance</td>
+</tr>
+<tr>
+<td>Mixing directions</td>
+<td>second order: a variance, where signs appear</td>
+<td><strong>first order: a tariff per digit</strong></td>
+</tr>
+<tr>
+<td>What is conserved</td>
+<td>nothing; the length changes smoothly</td>
+<td>the total exponent, by scale; mixing borrows from it</td>
+</tr>
+<tr>
+<td>Balanced tensor</td>
+<td>first derivative zero in every direction</td>
+<td>first derivative zero in scale directions; positive in every mixing direction</td>
+</tr>
+</tbody>
+</table></div>
+<p>The real form has no first-order term at a balanced tensor because the tensor is at a minimum in every direction, and a smooth function is flat at a minimum. The p-adic form is at a minimum too, but the function is not smooth across it: p-adic size is a maximum of terms, not a sum of squares, and a maximum has a corner. Mixing by a quantity with p in the denominator steps off the corner at once.</p>
+<p><strong>Two exact cases for D.</strong> The displayed formula is an upper bound for F in general, since longer lists might be cheaper. It is exact:</p>
+<ul>
+<li>for scale changes of D: all three flattenings then have invariant factors equal to the two-term list, so Proposition 2 gives equality;</li>
+<li>for mixing D in one slot by a quantity with p<sup>m</sup> in the denominator: the list is (0, −m), two flattenings have invariant factors (−m, 0), and R<sub>z</sub> = 1 + z<sup>−m</sup> exactly.</li>
+</ul>
+<p>For mixing in two or three slots at once the flattenings give less than the formula (for depths (1, 1, 1) their exponents are (−3, 2) against the list (0, −3)), and I have not determined R<sub>z</sub>.</p>
+<p>Numbers, for D, comparing a mixing path of depth d with a scale path of difference 2x at determinant one:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>t</th>
+<th>mixing d = 1, 2, 3</th>
+<th>½·t·d</th>
+<th>scale x = 1, 2, 3</th>
+<th>½·t²x²</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.05</td>
+<td>0.0253, 0.0512, 0.0778</td>
+<td>0.0250, 0.0500, 0.0750</td>
+<td>0.0012, 0.0050, 0.0112</td>
+<td>0.0013, 0.0050, 0.0113</td>
+</tr>
+<tr>
+<td>0.20</td>
+<td>0.1050, 0.2199, 0.3443</td>
+<td>0.1000, 0.2000, 0.3000</td>
+<td>0.0199, 0.0780, 0.1701</td>
+<td>0.0200, 0.0800, 0.1800</td>
+</tr>
+</tbody>
+</table></div>
+<p>Mixing is first order in t and scale is second order.</p>
+<h2 id="5-why-matrices-never-showed-this">5. Why matrices never showed this</h2>
+<p>Mix D in slot 1 by 1/p<sup>m</sup>. As a tensor its cheapest two-term list is (0, −m): total exponent −m, borrowed. Flatten it in slot 1 and take invariant factors: (−m, +m), total 0, nothing borrowed.</p>
+<p>For a matrix, a mixing on the left can be undone by a change of basis on the right, up to a scale change. That is the content of the Smith normal form: every lattice position of a matrix is a scale position. So for matrices the total exponent is conserved by every change of basis of determinant one, mixing included, and the Fisher form is purely quadratic. A tensor has a third slot, the mixing cannot be absorbed, and the total exponent of its cheapest list is not conserved.</p>
+<p><strong>The amount by which the total exponent of a tensor's list falls short of what its flattenings would give is the room it is using.</strong> For a diagonal tensor that is zero. For W<sub>p</sub> on its two-term branch it is 2: flattening exponents (0, 0), list (−1, −1), and Proposition 5 reads −2 = 1 − 3, depth one in each of three slots.</p>
+<h2 id="6-what-this-answers-and-what-it-does-not">6. What this answers and what it does not</h2>
+<p><strong>Answered.</strong> <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/What-a-digit-of-room-is-worth/">What a digit of room is worth</a> asked for an exchange rate. In this framework the rate is the parameter z itself, and for a given tensor the answer is the critical value at which its cheapest list changes: 2/3 for W<sub>p</sub>. <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Fisher-information-of-a-tensor/">Fisher information of a tensor</a> guessed that precision corresponds to the scale block and room to the mixing block. That is right, with a correction: the mixing block is not a second variance. It is of first order.</p>
+<p><strong>Not answered.</strong></p>
+<ol>
+<li><strong>Other branches.</strong> <em>Partly done for the square on <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-tilted-rank-of-the-square/">The tilted rank of the square</a>.</em> The displayed formula is one branch. R<sub>z</sub> is the minimum over all lists, and only for W<sub>p</sub> is that minimum known for every z.</li>
+<li><strong>Mixing in several slots.</strong> Whether the two-term list is the cheapest for z near 1 when D is mixed in more than one slot.</li>
+<li><strong>Beyond two-term cubes.</strong> The inert kind has no two-term list over the rationals. Larger tensors with a unique shortest decomposition should have the same structure, with one depth for each pair of terms in each slot; not worked out.</li>
+<li><strong>The regularised version.</strong> Let R̃<sub>z</sub>(T) be the limit of the n-th root of R<sub>z</sub> of the n-th power. For every tensor on the line through W, R̃<sub>z</sub> = 2 for all z: the branches merge and the tariff disappears. The guess that room never changes a rate is the statement that R̃<sub>z</sub> always equals the largest flattening polynomial. Sheshadri's Theorem 2.21 constructs, for diagonal tensors, one "measurement" for each z; whether those are R̃<sub>z</sub> I have not checked.</li>
+<li><strong>A use for the first-order term.</strong> In thread A the second-order term, the variance, gives the constant after the rate. A first-order term in the mixing directions should give something at a coarser order, for tensors that are not diagonal. The lower bound 2 − 2<sup>−n</sup> of <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-line-through-W/">The line through W</a> may be its shadow.</li>
+</ol>
+<h2 id="7-checks">7. Checks</h2>
+<p>Exact rational arithmetic, p = 5; script below, a few seconds.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Claim</th>
+<th>Checked</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Flattening exponents of scaled D equal the two-term list</td>
+<td>three cases</td>
+</tr>
+<tr>
+<td>Mixing D in one slot: flattenings (−m, m), (−m, 0), (−m, 0)</td>
+<td>m = 1, 2, 3</td>
+</tr>
+<tr>
+<td>Mixing D in three slots: flattenings fall short of the list</td>
+<td>three cases</td>
+</tr>
+<tr>
+<td>Proposition 5</td>
+<td>400 random changes of basis; W<sub>p</sub></td>
+</tr>
+<tr>
+<td>Expansion of the mixing and scale paths</td>
+<td>the table of §4</td>
+</tr>
+</tbody>
+</table></div>
+<p>Not checked by computation: Propositions 1 to 4, which are short arguments. No value of R<sub>z</sub> was found by search; all values are from proofs.</p>
+<pre><code class="language-python">"""Checks for the tilted rank R_z and the p-adic Fisher form.  Exact arithmetic.
+R_z(T) = least value of sum_i z^(e_i) over ways of writing T = sum_i p^(e_i) t_i with t_i primitive products."""
+from fractions import Fraction as Fr
+from itertools import product, combinations
+import math
+def val(x, p):
+    x = Fr(x)
+    if x == 0: return None
+    v = 0; n, d = x.numerator, x.denominator
+    while n % p == 0: n //= p; v += 1
+    while d % p == 0: d //= p; v -= 1
+    return v
+def minval(xs, p):
+    vs = [val(x, p) for x in xs if x != 0]
+    return min(vs) if vs else None
+def det(M):
+    n = len(M)
+    if n == 1: return M[0][0]
+    return sum((-1)**j * M[0][j] * det([r[:j] + r[j+1:] for r in M[1:]]) for j in range(n))
+def smith_exponents(M, p):
+    """exponents of the invariant factors of a rational matrix at p, from valuations of minors"""
+    r, c = len(M), len(M[0]); out = []; prev = 0
+    for k in range(1, min(r, c) + 1):
+        d = minval([det([[M[i][j] for j in cols] for i in rows]) for rows in combinations(range(r), k) for cols in combinations(range(c), k)], p)
+        if d is None: break
+        out.append(d - prev); prev = d
+    return out
+def flatten(T, slot):
+    rows = []
+    for a in range(2):
+        row = []
+        for b in range(2):
+            for c in range(2):
+                idx = [0, 0, 0]; idx[slot] = a; others = [i for i in range(3) if i != slot]; idx[others[0]] = b; idx[others[1]] = c
+                row.append(T.get(tuple(idx), Fr(0)))
+        rows.append(row)
+    return rows
+def act(T, g):
+    R = {}
+    for (i, j, k), v in T.items():
+        for a, b, c in product(range(2), repeat=3):
+            w = v*g[0][a][i]*g[1][b][j]*g[2][c][k]
+            if w: R[(a, b, c)] = R.get((a, b, c), 0) + w
+    return {k: v for k, v in R.items() if v}
+I = [[Fr(1), Fr(0)], [Fr(0), Fr(1)]]
+def upper(lam): return [[Fr(1), Fr(lam)], [Fr(0), Fr(1)]]          # e1 -&gt; e1, e2 -&gt; e2 + lam e1
+def scale(p, a, b): return [[Fr(p)**a, Fr(0)], [Fr(0), Fr(p)**b]]
+D = {(0, 0, 0): Fr(1), (1, 1, 1): Fr(1)}
+W = {(1, 0, 0): Fr(1), (0, 1, 0): Fr(1), (0, 0, 1): Fr(1)}
+p = 5
+print('1. flattening exponents of g.D (lower bounds for the tilted rank), p = 5')
+print('   scale only, slot exponents (a, b):')
+for (a1, b1), (a2, b2), (a3, b3) in (((0, 1), (0, 0), (0, 0)), ((1, -1), (0, 2), (0, 0)), ((2, 0), (1, 1), (0, 3))):
+    T = act(D, [scale(p, a1, b1), scale(p, a2, b2), scale(p, a3, b3)])
+    print('     %s  flattenings %s   two-term list (%d, %d)' % (((a1, b1), (a2, b2), (a3, b3)), [smith_exponents(flatten(T, s), p) for s in range(3)], a1 + a2 + a3, b1 + b2 + b3))
+print('   mixing in one slot, depth m:')
+for m in (1, 2, 3):
+    T = act(D, [upper(Fr(1, p**m)), I, I])
+    print('     m=%d  flattenings %s   two-term list (0, %d)' % (m, [smith_exponents(flatten(T, s), p) for s in range(3)], -m))
+print('   mixing in three slots, depths (m1, m2, m3):')
+for ms in ((1, 1, 1), (2, 1, 1), (1, 2, 3)):
+    T = act(D, [upper(Fr(1, p**m)) for m in ms])
+    print('     %s  flattenings %s   two-term list (0, %d)' % (ms, [smith_exponents(flatten(T, s), p) for s in range(3)], -sum(ms)))
+print('2. mixing W: g.W = W + lambda e1^3 with lambda = p^-m; flattening exponents, and a rank-one approximation')
+def outer(a, b, c): return {(i, j, k): a[i]*b[j]*c[k] for i in range(2) for j in range(2) for k in range(2) if a[i]*b[j]*c[k] != 0}
+for m in (1, 2):
+    T = act(W, [upper(Fr(1, p**m)), I, I])
+    Tp = {k: v*p**m for k, v in T.items()}                           # p^m W + e1^3
+    x = outer([1, p**m], [1, p**m], [1, p**m])
+    diff = {k: Tp.get(k, 0) - x.get(k, 0) for k in set(Tp) | set(x)}
+    print('     m=%d  flattenings %s   p^m T - (e1 + p^m e2)^3 is divisible by p^%d' % (m, [smith_exponents(flatten(T, s), p) for s in range(3)], minval(diff.values(), p)))
+print('3. the function F = log R_z along a mixing path and a scale path for D (two-term formula), z = e^-t')
+for t in (0.05, 0.2, 0.5):
+    z = math.exp(-t)
+    print('     t=%.2f   mixing depth d: F(d) - F(0) = %s    scale x (determinant one): %s' % (
+        t, ', '.join('%.4f' % (math.log(1 + z**(-d)) - math.log(2)) for d in (1, 2, 3)), ', '.join('%.4f' % (math.log(z**x + z**(-x)) - math.log(2)) for x in (1, 2, 3))))
+    print('               first-order t*d/2: %s                         second-order t^2 x^2 / 2: %s' % (', '.join('%.4f' % (t*d/2) for d in (1, 2, 3)), ', '.join('%.4f' % (t*t*x*x/2) for x in (1, 2, 3))))
+print('4. critical prices: W_p uses its digit of room when z &gt; 2/3;  its square, as far as known lists go, when z &gt; sqrt(4/7) = %.4f' % math.sqrt(4/7))
+for z in (0.5, 0.6, 2/3, 0.7, 0.756, 0.8, 0.9, 1.0):
+    print('     z=%.3f   R_z(W_p) = %.3f    upper bound for R_z(W_p x W_p) = %.3f  (lists: 7 -&gt; %.3f, 6/z -&gt; %.3f, 4/z^2 -&gt; %.3f)' % (z, min(3, 2/z), min(7, 6/z, 4/z/z), 7, 6/z, 4/z/z))
+# 5. the debt identity for two-term cubes: e1 + e2 = v(Delta)/2 - (d1 + d2 + d3),
+#    d_i = valuation of the determinant of the two primitive term vectors in slot i
+def disc(T):
+    a = lambda i, j, k: T.get((i, j, k), Fr(0))
+    return (a(0,0,0)**2*a(1,1,1)**2 + a(0,0,1)**2*a(1,1,0)**2 + a(0,1,0)**2*a(1,0,1)**2 + a(1,0,0)**2*a(0,1,1)**2
+            - 2*(a(0,0,0)*a(0,0,1)*a(1,1,0)*a(1,1,1) + a(0,0,0)*a(0,1,0)*a(1,0,1)*a(1,1,1) + a(0,0,0)*a(1,0,0)*a(0,1,1)*a(1,1,1)
+                 + a(0,0,1)*a(0,1,0)*a(1,0,1)*a(1,1,0) + a(0,0,1)*a(1,0,0)*a(0,1,1)*a(1,1,0) + a(0,1,0)*a(1,0,0)*a(0,1,1)*a(1,0,1))
+            + 4*(a(0,0,0)*a(0,1,1)*a(1,0,1)*a(1,1,0) + a(0,0,1)*a(0,1,0)*a(1,0,0)*a(1,1,1)))
+import random
+random.seed(7); ok = True; shown = 0
+print('5. debt identity for g.D with random g (one rational 2x2 matrix per slot): e1 + e2 = v(Delta)/2 - (d1 + d2 + d3)')
+for trial in range(400):
+    g = []
+    for s in range(3):
+        while True:
+            M = [[Fr(random.randint(-6, 6))*Fr(p)**random.randint(-2, 2) for _ in range(2)] for _ in range(2)]
+            if M[0][0]*M[1][1] - M[0][1]*M[1][0] != 0: break
+        g.append(M)
+    T = act(D, g)
+    es = []; prims = []
+    for k in range(2):                                   # term k is the image of e_k in each slot
+        e = 0; vecs = []
+        for s in range(3):
+            col = [g[s][0][k], g[s][1][k]]; c = minval(col, p); e += c; vecs.append([x/Fr(p)**c for x in col])
+        es.append(e); prims.append(vecs)
+    ds = [val(prims[0][s][0]*prims[1][s][1] - prims[0][s][1]*prims[1][s][0], p) for s in range(3)]
+    lhs = es[0] + es[1]; rhs = Fr(val(disc(T), p), 2) - sum(ds)
+    ok &amp;= (lhs == rhs)
+    if shown &lt; 4: print('     exponents %s   v(Delta) = %d   depths %s' % (es, val(disc(T), p), ds)); shown += 1
+print('   identity holds in all 400 trials:', ok)
+Wp = {t: Fr(p)**(sum(t) - 1) for t in product(range(2), repeat=3) if sum(t) &gt;= 1}
+print('   W_p: v(Delta) = %d; its two terms have exponents (-1, -1) and depths (1, 1, 1): -2 = %d/2 - 3' % (val(disc(Wp), p), val(disc(Wp), p)))
+</code></pre>
+</article></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

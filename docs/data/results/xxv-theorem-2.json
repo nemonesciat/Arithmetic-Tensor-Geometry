@@ -1,0 +1,31 @@
+{
+  "id": "xxv-theorem-2",
+  "paper": "XXV",
+  "label": "Theorem 2",
+  "kind": "Theorem",
+  "topic": "Computation and internal observers",
+  "summary": "Size-two matrix experiments recover multiplication",
+  "excerpt_tex": "\\begin{theorem}\nFor arbitrary $a,b,c\\in A$ define\n\\[\n X_t=\\begin{pmatrix}a&c+ta\\\\1&b+t1\\end{pmatrix}.\n \\qquad\n \\boxed{\\quad c=ab\\quad\\Longleftrightarrow\\quad\n              P_2(X_t)=2n\\ \\forall t\\in k.\\quad}\n\\]\nThus the marked singleton profile at matrix size two determines the entire multiplication. Size one fails in general even with all subfamilies.\n\\end{theorem}",
+  "excerpt_type": "statement environment",
+  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/notes/visibility/paper-xxv-reconstruction.tex#L68-L78",
+  "catalogue_source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxv-reconstruction.tex#L69-L78",
+  "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxv-theorem-2/",
+  "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxv/",
+  "lean": [
+    {
+      "id": "Reconstruction:recover",
+      "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/Reconstruction.lean#L32"
+    },
+    {
+      "id": "Reconstruction:schur",
+      "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/Reconstruction.lean#L19"
+    }
+  ],
+  "evidence_note": "recover · schur",
+  "status": "Manuscript statement",
+  "keywords": [
+    "Algebra reconstruction",
+    "consistency cost",
+    "inverse problems"
+  ]
+}

@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verification register · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Verification-register/">
+<meta name="description" content="One row per claim, not per paper. The Lean column reports what the source repository&#x27;s own formalization notes say is covered; we have not run the Lean code. &quot;Not covered&quot; quotes those notes too. The Independent column records checks by people other than the authors, with who reported them. The summ"><meta property="og:title" content="Verification register">
+<meta property="og:description" content="One row per claim, not per paper. The Lean column reports what the source repository&#x27;s own formalization notes say is covered; we have not run the Lean code. &quot;Not covered&quot; quotes those notes too. The Independent column records checks by people other than the authors, with who reported them. The summ"><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Verification-register/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "Verification register", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Verification-register/", "description": "One row per claim, not per paper. The Lean column reports what the source repository's own formalization notes say is covered; we have not run the Lean code. \"Not covered\" quotes those notes too. The Independent column records checks by people other than the authors, with who reported them. The summary page is [[Verification status and outside reading]].", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Wiki   /   Reading copy</div><h1>Verification register</h1><a class="parent" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Verification-register">Open current GitHub wiki page ↗</a><article class="wiki">
+<p><em>Original survey, 17 December 2026. Supplement for <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Applied-arithmetic-tensor-geometry/">Applied arithmetic tensor geometry</a> below.</em></p>
+<p><strong>Supplement.</strong> Andrew Sutherland reports successful checks of the formal challenges for <a href="https://math.mit.edu/~drew/erh/">RH</a>, <a href="https://math.mit.edu/~drew/abc/">abc</a> and <a href="https://math.mit.edu/~drew/openai-bsd/">BSD and related results</a>. The reports specify the tested revisions. The <a href="https://github.com/openai/math/blob/25d68c071b4859f800ddbe07a3d51f37830104d2/lean/docs/386.md">family 386 scope note</a> separates rank over the rationals from the full formula over global function fields. This update records the reports without rerunning the builds or auditing the equivalence of every formal statement. The earlier survey follows.</p>
+<p>One row per claim, not per paper. The <strong>Lean</strong> column reports what the source repository's own formalization notes say is covered; we have not run the Lean code. "Not covered" quotes those notes too. The <strong>Independent</strong> column records checks by people other than the authors, with who reported them. The summary page is <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Verification-status-and-outside-reading/">Verification status and outside reading</a>.</p>
+<p><strong>Reading the Lean column.</strong> A machine-checked statement shows the formal statement follows from the axioms. Whether the formal statement says what the informal theorem says is a separate question; Eto audited that for the five Riemann hypothesis statements only.</p>
+<h2 id="the-theory-itself">The theory itself</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Claim</th>
+<th>Lean (per the repository's notes)</th>
+<th>Independent</th>
+<th>Known objections or corrections</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Euclidean prices exist over every field; a bit shared by a finite set of sites costs the normalized mean width of the convex hull, half the perimeter for three sites</td>
+<td>Covered in finite dimension (<a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/379">379</a>). The extension to infinite-dimensional Hilbert space is not.</td>
+<td>None found</td>
+<td>None found</td>
+</tr>
+<tr>
+<td>Two-error theorem (<em>Arithmetic tensor geometry</em>, main theorem)</td>
+<td>Not covered: the notes for <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/382">382</a> say the challenge statements "do not cover the papers' general tensor bounds"</td>
+<td>Gunter recomputed the paper's cut-rank example and the d = 25 threshold exactly; this project did the same for d = 2 to 7</td>
+<td>None found</td>
+</tr>
+<tr>
+<td>Adelic comparison theorem for tensors (Theorem A.1)</td>
+<td>Not covered as a general statement (<a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/382">382</a>). Eto reports that the Riemann hypothesis development proves a planar, finite-place version by a different route.</td>
+<td>None found</td>
+<td>None found</td>
+</tr>
+<tr>
+<td>Simultaneous adelic comparison; absolute spectral height inequalities</td>
+<td>Not covered: the notes for <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/385">385</a> say the formalization "does not cover the main results of the other three papers"</td>
+<td>None found</td>
+<td>None found</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="complexity-family-379">Complexity (family 379)</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Claim</th>
+<th>Lean</th>
+<th>Independent</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ω = 9/4 over every field, division-free model</td>
+<td>Covered</td>
+<td>Upper bound re-derived independently (arXiv:2610.28627, 2610.30054, 2611.09716)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Allowing division does not change the exponent</td>
+<td>Covered</td>
+<td>None found</td>
+<td>—</td>
+</tr>
+<tr>
+<td>At each side n ≥ 2, any circuit needs at least ⌈n^{9/4}/2⌉ nonscalar multiplications or divisions (the paper's Corollary)</td>
+<td><strong>Not covered</strong></td>
+<td>None found</td>
+<td>The half comes from extracting the bilinear part of a gate</td>
+</tr>
+<tr>
+<td>At each side n, an exact bilinear recipe needs at least ⌈n^{9/4}⌉ products (stated after the Corollary, from border rank at least n^{9/4})</td>
+<td>The notes do not say</td>
+<td>None found</td>
+<td>This is the form the book quotes, in the Volume II research bibliography; checked against the paper on 17 December 2026 and it matches, including the value 23 at side 4</td>
+</tr>
+<tr>
+<td>VF ⊊ VBP ⊊ VP ⊊ VNP over every field</td>
+<td>Covered; the explicit grid lower bound is not</td>
+<td>None found</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Hamiltonian cycle and permanent lower bounds</td>
+<td>Polynomial version covered; the stronger quasi-polynomial bound is not</td>
+<td>None found</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Sunflower bound</td>
+<td>Partly; the stated threshold for sets of size at most k is not covered</td>
+<td>None found</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="transcendence-family-382">Transcendence (family 382)</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Claim</th>
+<th>Lean</th>
+<th>Independent</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Schanuel's conjecture over ℂ; e and π algebraically independent</td>
+<td>Covered</td>
+<td>Reported verified by outside mathematicians (Scientific American, quoting Hector Pasten's interest in it)</td>
+<td>—</td>
+</tr>
+<tr>
+<td>p-adic Schanuel for every prime</td>
+<td>Covered</td>
+<td>None found</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Four exponentials; independence of logarithms</td>
+<td>Covered</td>
+<td>None found</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Leopoldt and Gross–Kuz'min for every number field and prime</td>
+<td>Covered</td>
+<td>None found</td>
+<td>—</td>
+</tr>
+<tr>
+<td>π, ζ(3), ζ(5), … algebraically independent; Zagier's dimension formula</td>
+<td>Covered</td>
+<td>None found</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Mumford–Tate for abelian varieties</td>
+<td><strong>Not covered</strong></td>
+<td>None found</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Monodromy theorem for period relations; adelic comparison of Hodge filtrations</td>
+<td><strong>Not covered</strong></td>
+<td>None found</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Decidability of the real exponential field</td>
+<td><strong>Not stated</strong> in the challenge files</td>
+<td>None found</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="diophantine-problems-family-383">Diophantine problems (family 383)</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Claim</th>
+<th>Lean</th>
+<th>Independent</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>abc for integers with explicit, computable constant; abc over number fields</td>
+<td>Covered</td>
+<td><a href="https://math.mit.edu/~drew/abc/">Sutherland’s checks</a> for the listed integer challenges. Check scope separately for number fields.</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Truncated Vojta inequality in bounded degree, effective</td>
+<td>Covered</td>
+<td>None found</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Lang's geometric conjecture; strong Bombieri–Lang over finitely generated fields</td>
+<td>Covered</td>
+<td>None found</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Rational points on curves bounded in terms of genus and field alone</td>
+<td><strong>Not covered</strong>: the notes say the finiteness statement "does not give a bound for curves in terms of the genus and number field alone"</td>
+<td>None found</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Effective Zilber–Pink for mixed Shimura varieties</td>
+<td>Covered</td>
+<td>None found</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="zeta-functions-family-384">Zeta functions (family 384)</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Claim</th>
+<th>Lean</th>
+<th>Independent</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Riemann hypothesis; extended RH for every Dedekind zeta function; GRH for primitive Dirichlet characters</td>
+<td>Covered</td>
+<td>Eto compiled the development, confirmed the three standard axioms, replayed it with two independent kernel checkers, and audited the five statements. Scientific American reports outside verification and that Andrew Sutherland is running independent checks.</td>
+<td>Eto: the formal ERH quantifies over all continuations and would be vacuous alone; he checked in Lean that it is not</td>
+</tr>
+<tr>
+<td>Zeros of finite-order Hecke L-functions; zeros and poles of Artin L-functions in the open strip</td>
+<td>Covered</td>
+<td>As above</td>
+<td>Not Artin's holomorphy conjecture: poles on the critical line are not excluded (Eto, citing the paper)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="beal-and-powerful-numbers-family-385">Beal and powerful numbers (family 385)</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Claim</th>
+<th>Lean</th>
+<th>Independent</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Beal's conjecture; Fermat's Last Theorem as a corollary</td>
+<td>Covered, <strong>by a different proof from the paper's</strong></td>
+<td>None found</td>
+<td>The Lean proof therefore does not check the paper's use of spectral height inequalities</td>
+</tr>
+<tr>
+<td>Erdős–Mollin–Walsh; gap bounds for powerful progressions</td>
+<td><strong>Not covered</strong></td>
+<td>None found</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="reported-in-general-terms">Reported in general terms</h2>
+<p>Scientific American reports that bugs, possibly easy to fix, have been found in certain of the December proofs. It does not say which. No row above can be marked with an objection until someone names the paper.</p>
+<h2 id="corrections-on-record-at-the-source">Corrections on record at the source</h2>
+<p>From the repository's release history: on 7 October 2026 three manuscripts were withdrawn after a sign error and fourteen were revised; on 29 October a formalization's namespaces were fixed. None of these is in the tensor-geometry families.</p>
+<h2 id="correction-to-this-wiki">Correction to this wiki</h2>
+<p>An earlier version of our pages described the November lower bound for ω as "not yet fully verified", relying on press coverage. The repository's formalization notes say the equality ω = 9/4 is covered in Lean. What remains unformalized is the finer bound at each fixed size n.</p>
+</article></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

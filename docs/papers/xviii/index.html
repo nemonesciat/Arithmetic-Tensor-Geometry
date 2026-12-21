@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The cost of an arithmetic invariant · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xviii/">
+<meta name="description" content="Realizing an invariant and predicting it place different demands on a model. The paper compares the costs of coefficient primes, starting height and access to observations."><meta property="og:title" content="The cost of an arithmetic invariant">
+<meta property="og:description" content="Realizing an invariant and predicting it place different demands on a model. The paper compares the costs of coefficient primes, starting height and access to observations."><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xviii/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><meta name="citation_title" content="The cost of an arithmetic invariant"><meta name="citation_author" content="What Survives Transformation?"><meta name="citation_publication_date" content="2026/12/20"><meta name="citation_pdf_url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xviii/paper.pdf"><meta name="citation_abstract_html_url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xviii/"><meta name="citation_keywords" content="Resource tradeoffs; prime support; height"><script type="application/ld+json">{"name": "The cost of an arithmetic invariant", "headline": "The cost of an arithmetic invariant", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xviii/", "abstract": "Realizing an invariant and predicting it place different demands on a model. The paper compares the costs of coefficient primes, starting height and access to observations.", "keywords": ["Resource tradeoffs", "prime support", "height"], "author": {"@type": "Organization", "name": "What Survives Transformation?"}, "dateModified": "2026-12-20", "creativeWorkStatus": "Draft", "license": "https://creativecommons.org/licenses/by/4.0/", "encoding": {"@type": "MediaObject", "contentUrl": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xviii/paper.pdf", "encodingFormat": "application/pdf"}, "@context": "https://schema.org", "@type": "ScholarlyArticle"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Paper XVIII   /   Prices and resources</div><h1>The cost of an arithmetic invariant</h1><p class="lead">How do prime support, seed height and forecast costs interact?</p><div class="actions"><a class="button" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xviii/paper.pdf">Read PDF</a><a class="alternative" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xviii/source.zip">Source ZIP</a><a class="alternative" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/notes/visibility/paper-xviii-resources.tex">TeX</a><a class="alternative" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xviii/citation.bib">Cite · BibTeX</a><a class="alternative" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-XVIII-The-cost-of-an-arithmetic-invariant/">Reading guide</a></div><p class="meta">Research draft · What Survives Transformation? · Source revision 2026-12-20 · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits &amp; review status</a></p><section><h2>Abstract</h2><p>Realizing an invariant and predicting it place different demands on a model. The paper compares the costs of coefficient primes, starting height and access to observations.</p><p class="keywords">Resource tradeoffs  ·  prime support  ·  height</p></section><section><h2>Statements</h2><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xviii-theorem-1/" data-search="Resource tradeoffs prime support height \begin{theorem}
+For complete realization and exact prediction,
+\[
+ |W|\le\min\{TN,\ |Z|2^b\},\qquad
+ b_{\min}=\left\lceil\log_2\max_z |W_z|\right\rceil.
+\]
+\end{theorem} The cost of an arithmetic invariant MemoryResources:bothBudgets" data-topic="Prices and resources" data-kind="Theorem" data-evidence="Lean steps linked"><span class="tag">XVIII · Theorem 1</span><span><strong>Separate realization and prediction budgets</strong><small>Prices and resources  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xviii-theorem-2/" data-search="Resource tradeoffs prime support height \begin{theorem}
+For $m\ge3$, put $B=2^{m-2}$. Over all odd rational ratios,
+\[
+ H_{\rm all}(m)=B+1.
+\]
+For ratios $\pm g^j$ with $j\in\mathbb Z$ and a fixed odd integer $g&gt;1$,
+\[
+ H_g(m)=
+ \begin{cases}
+ g^{B/2}&amp; g\equiv3,5\pmod8,\\
+ \infty&amp;g\equiv1,7\pmod8 .
+ \end{cases}
+\]
+Thus three minimizes the height among single odd prime alphabets.
+\end{theorem} The cost of an arithmetic invariant MemoryResources:heightBarrier" data-topic="Prices and resources" data-kind="Theorem" data-evidence="Lean steps linked"><span class="tag">XVIII · Theorem 2</span><span><strong>Sharp height for odd rational ratios</strong><small>Prices and resources  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xviii-theorem-3/" data-search="Resource tradeoffs prime support height \begin{theorem}
+For any set of odd ratios covering $W_m$, including a set with one minimum-height representative per word, the minimum extra answers given $k\ge1$ dyadic digits of the ratio are
+\[
+ b(m,k)=\left\lceil\log_2 F_{\max(m-k,0)+2}\right\rceil.
+\]
+\end{theorem} The cost of an arithmetic invariant " data-topic="Prices and resources" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XVIII · Theorem 3</span><span><strong>Additional answers after partial dyadic information</strong><small>Prices and resources  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xviii-theorem-4/" data-search="Resource tradeoffs prime support height \begin{theorem}
+For a finite menu $A$ of real algebraic irrationals in $(0,1)$, let $\mathcal F$ be the distinct monic minimal polynomials over $K$ of its members. Then the least total test degree is
+\[
+ D_{\rm total}=\sum_{f\in\mathcal F}\deg f .
+\]
+The least maximum degree is $\max_{f\in\mathcal F}\deg f$ for a nonempty menu. At least $|A|$ distinct initial labels are needed when the label alone selects the target, and that many suffice.
+\end{theorem} The cost of an arithmetic invariant " data-topic="Prices and resources" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XVIII · Theorem 4</span><span><strong>Least degree for a finite menu of algebraic targets</strong><small>Prices and resources  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xviii-theorem-5/" data-search="Resource tradeoffs prime support height \begin{theorem}
+For $m\ge3$,
+\[
+ D_m\le H_m\le U_m\le\prod_{j=1}^{m-1} A_j\le D_m^{m-1},
+ \qquad
+ \log_3 H_m\ge\frac{2^{(m-2)/s}-1}{2(m-1)}.
+\]
+\end{theorem} The cost of an arithmetic invariant " data-topic="Prices and resources" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XVIII · Theorem 5</span><span><strong>Bounds for simultaneous prime coverage</strong><small>Prices and resources  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xviii-theorem-6/" data-search="Resource tradeoffs prime support height \begin{theorem}
+For every such covering collection,
+\[
+ \frac{t}{D}\big(F_{n+2}^{1/t}-1\big)
+ \ \le Q\le\
+ t\big(F_{\lceil n/t\rceil+2}-1\big).
+\]
+For one batch of linear tests the exact cost is $F_{n+2}-1$.
+\end{theorem} The cost of an arithmetic invariant MemoryResources:batchBound" data-topic="Prices and resources" data-kind="Theorem" data-evidence="Lean steps linked"><span class="tag">XVIII · Theorem 6</span><span><strong>Tradeoff between batches and questions</strong><small>Prices and resources  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xviii-theorem-7/" data-search="Resource tradeoffs prime support height \begin{theorem}
+With $H_m$ as in Section 8, $1/\infty=0$, and $h_m=m^{-1}\log_2(1+\log H_m)$,
+\[
+ h_m=1-\frac{\log_2\lambda_m}{m}+O\left(\frac{\log m}{m}\right),
+ \qquad \liminf h_m=\tfrac12,\qquad \limsup h_m=1-1/\omega .
+\]
+\end{theorem} The cost of an arithmetic invariant " data-topic="Prices and resources" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XVIII · Theorem 7</span><span><strong>Normalized height in the resource region</strong><small>Prices and resources  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xviii-theorem-8/" data-search="Resource tradeoffs prime support height \begin{theorem}
+Transport the seeds and output function by any fixed rational projective change of coordinates on the line. Measure precision by the primitive projective residue and allow the same polynomial test model in the new coordinates. The limiting region is unchanged.
+\end{theorem} The cost of an arithmetic invariant " data-topic="Prices and resources" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XVIII · Theorem 8</span><span><strong>Persistence under rational changes of coordinates</strong><small>Prices and resources  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xviii-theorem-9/" data-search="Resource tradeoffs prime support height \begin{theorem}
+Let an integral regular homogeneous map of degree $d\ge2$ have an irrational normalized orbit content rate at a prime $p$ from a nonzero integer seed. Fix finitely many invertible rational matrices and a finite set of primes $S$. The times when \emph{some} matrix from the list puts the projective direction on support $S$ have upper Banach density zero.
+\end{theorem} The cost of an arithmetic invariant " data-topic="Prices and resources" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XVIII · Theorem 9</span><span><strong>Irrational content rates across a finite menu of frames</strong><small>Prices and resources  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xviii-theorem-10/" data-search="Resource tradeoffs prime support height \begin{theorem}
+For fixed generators the logarithm of the residue covering height $U_m$ is comparable to $\lambda_s(m)$. For the word height of Section 8,
+\[
+ h_m=\frac{\log_2\lambda_s(m)}m+O\left(\frac{\log m}{m}\right).
+\]
+For $s\ge2$ this gives $1/s\le\liminf h_m\le1/2$.
+\end{theorem} The cost of an arithmetic invariant " data-topic="Prices and resources" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XVIII · Theorem 10</span><span><strong>Residue covering height for fixed generators</strong><small>Prices and resources  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a></section><section><h2>Evidence and source notes</h2><p>Linked Lean declarations can prove individual steps. Read the hypotheses in the manuscript and check the scope of the formal evidence.</p><div class="actions"><a class="button" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Results-in-prices-and-resources/#paper-xviii">Evidence map</a><a class="alternative" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-XVIII-The-cost-of-an-arithmetic-invariant/">Reading guide</a><a class="alternative" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/notes/visibility/resources.py">Checks</a></div></section></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

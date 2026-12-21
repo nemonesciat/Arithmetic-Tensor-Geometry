@@ -1,0 +1,35 @@
+{
+  "id": "xxxii-theorem-1",
+  "paper": "XXXII",
+  "label": "Theorem 1",
+  "kind": "Theorem",
+  "topic": "Computation and internal observers",
+  "summary": "Signed ratios of finite tests construct exactly the visible ordered field under independent resets and exact comparison.",
+  "excerpt_tex": "\\begin{theorem}\nFinite signed ratios of tests, identified by operational comparison, form an ordered field canonically isomorphic to $K_n$.\n\\end{theorem}",
+  "excerpt_type": "statement environment",
+  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/notes/visibility/paper-xxxii-arithmetic.tex#L45-L48",
+  "catalogue_source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/1540ca91465a0f5945e948b8d0c2b247cda91557/notes/visibility/paper-xxxii-arithmetic.tex#L46",
+  "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxxii-theorem-1/",
+  "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxxii/",
+  "lean": [
+    {
+      "id": "ConstructedArithmetic:read_add",
+      "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/1540ca91465a0f5945e948b8d0c2b247cda91557/lean/ATG/ConstructedArithmetic.lean#L56"
+    },
+    {
+      "id": "ConstructedArithmetic:read_mul",
+      "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/1540ca91465a0f5945e948b8d0c2b247cda91557/lean/ATG/ConstructedArithmetic.lean#L63"
+    },
+    {
+      "id": "ConstructedArithmetic:difference",
+      "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/1540ca91465a0f5945e948b8d0c2b247cda91557/lean/ATG/ConstructedArithmetic.lean#L76"
+    }
+  ],
+  "evidence_note": "Addition, multiplication, comparison identity",
+  "status": "Manuscript statement",
+  "keywords": [
+    "Hankel rank",
+    "one-dependent processes",
+    "field extensions"
+  ]
+}

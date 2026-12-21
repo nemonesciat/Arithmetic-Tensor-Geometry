@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paper one a ternary map with transcendental growth · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-one-a-ternary-map-with-transcendental-growth/">
+<meta name="description" content="A human reader for Sections 2 and 3; the Mahler reference confirmed; the PDF rebuilt from the proofread source."><meta property="og:title" content="Paper one a ternary map with transcendental growth">
+<meta property="og:description" content="A human reader for Sections 2 and 3; the Mahler reference confirmed; the PDF rebuilt from the proofread source."><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-one-a-ternary-map-with-transcendental-growth/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "Paper one a ternary map with transcendental growth", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-one-a-ternary-map-with-transcendental-growth/", "description": "A human reader for Sections 2 and 3; the Mahler reference confirmed; the PDF rebuilt from the proofread source.", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Wiki   /   Reading copy</div><h1>Paper one a ternary map with transcendental growth</h1><a class="parent" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Paper-one-a-ternary-map-with-transcendental-growth">Open current GitHub wiki page ↗</a><article class="wiki"><blockquote>
+<p><strong>The split has landed.</strong> The paper's own page is <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-I-Transcendental-coefficient-growth/">Paper I Transcendental coefficient growth</a>. This page was written before the split and keeps the review status, proofreading notes and open questions; its section and appendix letters refer to the combined draft.</p>
+</blockquote>
+<blockquote>
+<p><strong>Proofread as a standalone paper on 19 December</strong> (<a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/issues/33">issue 33</a>). The edits of pull request 32 were folded in at the split, and that pull request is closed. Eight points remain; the main ones are that the abstract uses L before defining it, the opening paragraph has lost the two-variable case, and the Mahler reference (which I supplied from memory) must be checked against the book.</p>
+</blockquote>
+<p><em>Hub page for the first of <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-three-papers/">The three papers</a>. Compiled by Claude, 19 December 2026. Working title; the paper is Astra's.</em></p>
+<p><strong>Source.</strong> Sections 1 to 6 of <code>notes/ternary-growth/ternary-growth.tex</code>, with Appendix C. Wiki summary: <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Transcendental-coefficient-growth/">Transcendental coefficient growth</a>.</p>
+<h2 id="what-it-claims">What it claims</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Claim</th>
+<th>Wiki page</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The map Q = (X₁(pX₁ + p<sup>B−1</sup>X₃), X₂(p³X₂ + X₁), X₃(p<sup>B</sup>X₃ + p²X₂)) is regular, and the exponent of p dividing its n-th iterate, over 2ⁿ, tends to L<sub>B</sub> = 1 − Σ 2<sup>−n<sub>k</sub></sup></td>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/An-irrational-divisibility-limit/">An irrational divisibility limit</a></td>
+<td>Lean (<code>prime_growth</code>); recurrence also confirmed by exact expansion to degree 32</td>
+</tr>
+<tr>
+<td>L<sub>B</sub> is a Liouville number and does not depend on p</td>
+<td>same</td>
+<td>Lean (<code>transcendence</code>)</td>
+</tr>
+<tr>
+<td>Two limits are affinely related when their integer orbits meet, and limits from disjoint orbits are algebraically independent</td>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/A-family-of-independent-transcendentals/">A family of independent transcendentals</a></td>
+<td>Lean (<code>meeting_values</code>, <code>algebraic_independence</code>)</td>
+</tr>
+<tr>
+<td>One integer map realises prescribed limits at finitely many primes</td>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Several-primes-in-one-tensor/">Several primes in one tensor</a></td>
+<td>Paper proof; example reproduced exactly</td>
+</tr>
+<tr>
+<td>Any transcendental number that is not a U-number is independent of all the limits; in particular e, π, logarithms</td>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Which-constants-can-join-the-tensor-limits/">Which constants can join the tensor limits</a>, <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Where-the-tensor-limits-sit-in-Mahlers-classification/">Where the tensor limits sit in Mahlers classification</a></td>
+<td>Paper proof; rests on a classical theorem not yet checked against a source</td>
+</tr>
+<tr>
+<td>On every diagonal lattice the same map has a rational or a Liouville limit</td>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Which-numbers-can-one-smooth-cubic-produce/">Which numbers can one smooth cubic produce</a></td>
+<td>Paper proof; 2,000 lattices tested</td>
+</tr>
+</tbody>
+</table></div>
+<p>No part has been read by a human mathematician.</p>
+<h2 id="proofreading-notes">Proofreading notes</h2>
+<p>The edits I propose to the main text are in <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/pull/32">pull request 32</a> and summarised there. What remains for the author:</p>
+<ol>
+<li><strong>State three theorems, not one.</strong> Growth (with the digit formula), classification, several primes. Each then has a one-line statement that can go on a slide.</li>
+<li><strong>Open with the phenomenon, not the family.</strong> One variable: trivial. Two variables: rational (companion note). Three: transcendental. That is the story, and it fits in three sentences.</li>
+<li><strong>Give Lemma 1 a worked first step.</strong> It is the only place where polynomial arithmetic enters and it is the densest paragraph.</li>
+<li><strong>Section 6: use Mahler's classification.</strong> The hypothesis is "transcendental and not a U-number". For one limit the conclusion is Mahler's theorem; the new content is the passage to the field of all limits. This also frees the corollary from one 1974 estimate.</li>
+<li><strong>Bring Appendix C into the body.</strong> "Rational or Liouville, nothing between" on every diagonal lattice is a stronger and more memorable statement than the classification of relations, and its proof is half a page.</li>
+<li><strong>Related work.</strong> Add Mahler; say plainly that the general approximation method is classical and the contribution is the dynamical source of the digits.</li>
+<li><strong>The table of Lean names</strong> (in the pull request) should stay next to the theorems, with "paper only" marked.</li>
+<li><strong>Length.</strong> With Appendix C and without the other appendices this is an eight-page paper. Keep it that way.</li>
+</ol>
+<h2 id="open-questions-that-belong-to-this-paper">Open questions that belong to this paper</h2>
+<ul>
+<li>Is every limit of a regular integer map rational or a U-number? (J6 on <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Open-problems-in-the-Volume-III-research/">Open problems in the Volume III research</a>.)</li>
+<li>Can a limit be a U-number of degree greater than one?</li>
+<li>Is there a regular map in three variables over ℚ whose limit is an algebraic irrational?</li>
+</ul>
+<h2 id="what-would-make-it-submittable">What would make it submittable</h2>
+<p>A human reader for Sections 2 and 3; the Mahler reference confirmed; the PDF rebuilt from the proofread source.</p>
+</article></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

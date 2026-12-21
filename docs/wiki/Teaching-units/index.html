@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Teaching units · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Teaching-units/">
+<meta name="description" content="Ten units a teacher could run from Volume II after chapter 23, each with what students need first, a session-by-session plan, problems to assign, and what to watch for. They are built from the dependency table on [[Prerequisites map]] and from having worked every workshop problem in these chapters."><meta property="og:title" content="Teaching units">
+<meta property="og:description" content="Ten units a teacher could run from Volume II after chapter 23, each with what students need first, a session-by-session plan, problems to assign, and what to watch for. They are built from the dependency table on [[Prerequisites map]] and from having worked every workshop problem in these chapters."><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Teaching-units/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "Teaching units", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Teaching-units/", "description": "Ten units a teacher could run from Volume II after chapter 23, each with what students need first, a session-by-session plan, problems to assign, and what to watch for. They are built from the dependency table on [[Prerequisites map]] and from having worked every workshop problem in these chapters.", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Wiki   /   Reading copy</div><h1>Teaching units</h1><a class="parent" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Teaching-units">Open current GitHub wiki page ↗</a><article class="wiki">
+<p><em>Written 17 December 2026 by Claude from reader draft 0.57; Units 7 and 8 added for draft 0.75a, Units 9 and 10 on 18 December for draft 0.97a.</em></p>
+<p><em>Checked against Volume II reader draft 0.99 (17 December 2026) on 18 December 2026.</em> Problem numbers are unchanged since the drafts the units were written from. From Chapter 58 the last two problems of each chapter are labelled "No solution printed" and "Investigation".</p>
+<p>Ten units a teacher could run from Volume II after chapter 23, each with what students need first, a session-by-session plan, problems to assign, and what to watch for. They are built from the dependency table on <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Prerequisites-map/">Prerequisites map</a> and from having worked every workshop problem in these chapters.</p>
+<p><strong>What this page is and is not.</strong> These are proposals from a reader, not a tested syllabus; nobody has taught from them. Session lengths assume about ninety minutes and a class that has done the reading. Problem numbers refer to each chapter's two workshops, which are numbered 1–8 and all have worked solutions in the book, so they suit practice more than assessment; each unit therefore ends with a question that has no solution in the book.</p>
+<p>Before teaching any unit, check <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Editions-and-corrections/">Editions and corrections</a> for open errata. The error in chapter 54 noted below was fixed in draft 0.57b; one sentence in chapter 58 is open.</p>
+<p><strong>Useful companions:</strong> <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Notation-by-chapter/">Notation by chapter</a>, <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Running-examples/">Running examples</a>, <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Results-in-Volume-II/">Results in Volume II</a>, <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Classical-names/">Classical names</a>.</p>
+<hr/>
+<h2 id="unit-1-what-a-prime-remembers-about-a-matrix">Unit 1. What a prime remembers about a matrix</h2>
+<p><strong>Chapters 24, 25, 26; then 57 as a coda.</strong> Four or five sessions.</p>
+<p><strong>For whom.</strong> Students who know determinants and modular arithmetic. No tensors needed until the last pages of chapter 26. This is the most self-contained unit and the best place to start.</p>
+<p><strong>Before starting.</strong> Volume II chapters 3 (p-adic integers as compatible residues), 6 (shadows of a parallelogram) and 22–23 (reading a matrix as a list; the Cauchy–Binet formula on page 468).</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Session</th>
+<th>Reading</th>
+<th>In class</th>
+<th>Assign</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>24</td>
+<td>Two-by-two minors as a board; why a determinant can vanish modulo 2 while a smaller minor survives</td>
+<td>24: 2, 5, 8</td>
+</tr>
+<tr>
+<td>2</td>
+<td>25, to "Why the chain is forced"</td>
+<td>Run the reduction by hand on a three-by-three example of the class's choosing</td>
+<td>25: 3, 4</td>
+</tr>
+<tr>
+<td>3</td>
+<td>25, remainder</td>
+<td>Uniqueness through determinantal divisors; reading the factors from solution counts</td>
+<td>25: 6, 7, 8</td>
+</tr>
+<tr>
+<td>4</td>
+<td>26</td>
+<td>The next-digit test; one root, all roots or none</td>
+<td>26: 1, 2, 4, 6</td>
+</tr>
+<tr>
+<td>5 (optional)</td>
+<td>57</td>
+<td>Why two measurements must be far apart: the missing digit</td>
+<td>57: 1, 2, 5</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The idea to leave them with.</strong> Reduction modulo p is a measurement, and the Smith factors say exactly how much it loses.</p>
+<p><strong>Watch for.</strong> Students sort the diagonal and stop; chapter 25's example 4, 6 → 2, 12 and its tensor example 1, 3, 2, 6 → 1, 1, 6, 6 are there to break that habit. In chapter 26, insist on the order of operations: divide by the modulus first, reduce second.</p>
+<p><strong>A question with no solution in the book.</strong> A three-by-three integer matrix has 1, 4, 8, 8 solutions of Ax = 0 modulo 1, 2, 4, 8 and 1, 3, 9 modulo 1, 3, 9. What can its determinant be, and what further counts would settle it?</p>
+<h2 id="unit-2-one-algorithm-many-descriptions">Unit 2. One algorithm, many descriptions</h2>
+<p><strong>Chapters 27, 28, 29.</strong> Four sessions. Needs Unit 1's chapter 26 and Volume II chapter 17 (Strassen's seven products).</p>
+<p><strong>For whom.</strong> Students interested in algorithms or in symmetry. The mathematics is finite and entirely checkable.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Session</th>
+<th>Reading</th>
+<th>In class</th>
+<th>Assign</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>27, to "Two positions that never light"</td>
+<td>The 64 addresses; what one changed digit does; the parity obstruction</td>
+<td>27: 1, 2</td>
+</tr>
+<tr>
+<td>2</td>
+<td>27, remainder</td>
+<td>Passing a mark along; the count 84 − 61 = 23</td>
+<td>27: 3, 4, 6</td>
+</tr>
+<tr>
+<td>3</td>
+<td>28</td>
+<td>Where the 23 come from: 14 scalings and 9 changes of basis; every lift continues</td>
+<td>28: 1, 4, 5, 7</td>
+</tr>
+<tr>
+<td>4</td>
+<td>29</td>
+<td>Orbit and stabilizer; 216/6 = 36; the cost that changes inside an orbit</td>
+<td>29: 3, 5, 6, 8</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The idea to leave them with.</strong> Counting descriptions and counting objects are different problems, and the group tells you the ratio.</p>
+<p><strong>Watch for.</strong> The proof that the Jacobian has rank 61 rests on three tables printed only as figures (<a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/issues/21">issue 21</a>). Have students verify a round each from the figures, or run the book's script, and say plainly which they did. The letters e, f, g, h are matrix entries in chapter 27, not the lists e and f of later chapters.</p>
+<p><strong>A question with no solution in the book.</strong> Chapter 27's last workshop problem observes that the binary argument fails modulo 3 and stops there. What is the rank of the Jacobian of the signed recipe modulo 3? The book says it has not determined this by its argument; a class with a computer can.</p>
+<h2 id="unit-3-how-small-can-a-tensor-become">Unit 3. How small can a tensor become?</h2>
+<p><strong>Chapters 30, 32, 33, 35, 36, 37, 38.</strong> Seven or eight sessions. Chapter 34 and the interlude after it are optional enrichment; chapter 35 uses one formula from the interlude (page 732), which can be taken on trust or derived in ten minutes.</p>
+<p><strong>For whom.</strong> The core unit. Students need real linear algebra (Gram matrices, rotations), the Cauchy–Schwarz and arithmetic–geometric mean inequalities, and limits of sequences. Volume II chapter 13 (approximate recipes) helps for chapter 30.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Session</th>
+<th>Reading</th>
+<th>In class</th>
+<th>Assign</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>30, to "When every continuous invariant agrees"</td>
+<td>D reaches W; W cannot return; a zero set that survives</td>
+<td>30: 1, 2, 3</td>
+</tr>
+<tr>
+<td>2</td>
+<td>32</td>
+<td>Determinant-one moves; the null cone of a 2 × 2 × 2 tensor is Δ = 0</td>
+<td>32: 2, 4, 6, 8</td>
+</tr>
+<tr>
+<td>3</td>
+<td>33, to "Could the three players cooperate?"</td>
+<td>Gram matrix of two slices; turn, then squeeze</td>
+<td>33: 1, 2, 4</td>
+</tr>
+<tr>
+<td>4</td>
+<td>33, remainder</td>
+<td>The minimum theorem by the logarithm inequality</td>
+<td>33: 5, 6, 7, 8</td>
+</tr>
+<tr>
+<td>5</td>
+<td>35</td>
+<td>Choosing a switch; the exact capacity 2√∣Δ∣</td>
+<td>35: 1, 2, 7, 8</td>
+</tr>
+<tr>
+<td>6</td>
+<td>36</td>
+<td>A third board; an invariant of degree six; capacity for a second format</td>
+<td>36: 2, 3, 5, 7</td>
+</tr>
+<tr>
+<td>7</td>
+<td>37</td>
+<td>What an integer can certify: an interval for a capacity</td>
+<td>37: 2, 3, 4, 5, 8</td>
+</tr>
+<tr>
+<td>8</td>
+<td>38</td>
+<td>Wires; closing the interval at exactly 6</td>
+<td>38: 2, 5, 7, 8</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The idea to leave them with.</strong> A lower bound needs something preserved; an upper bound needs one move you can actually make. Sessions 7 and 8 show both ends meeting.</p>
+<p><strong>Watch for.</strong> "Invariant" changes meaning between chapters 30 and 32: under all invertible changes only the vanishing of Δ survives; under determinant-one changes its value does. Chapter 36 names its two tensors A and B and its boards U, V, W; none of these is the tensor W.</p>
+<p><strong>A question with no solution in the book.</strong> The book computes capacity exactly for formats 2 × 2 × 2 and 2 × 2 × 3 and bounds it for 2 × 2 × 2 × 2. Take the four-switch tensor with score 1 at 1111, 1122 and 2211 and score 2 at 2222. Find D and H and the lower bounds they give, find an upper bound from one explicit move, and decide whether the bounds meet.</p>
+<h2 id="unit-4-when-are-the-invariants-enough">Unit 4. When are the invariants enough?</h2>
+<p><strong>Chapters 39, 40, 41, 42, 43, 44, 45.</strong> Seven sessions. Needs Unit 3.</p>
+<p><strong>For whom.</strong> A second, harder course. Chapter 41 borrows one theorem from algebraic geometry and uses Haar measure and the singular value decomposition; students should be told in advance that this is the one place the unit leaves elementary ground.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Session</th>
+<th>Reading</th>
+<th>In class</th>
+<th>Assign</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>39</td>
+<td>Where is the origin: outside, on the boundary, inside</td>
+<td>39: 1, 2, 5, 6</td>
+</tr>
+<tr>
+<td>2</td>
+<td>40, to "From a length to whole numbers"</td>
+<td>The distance to the hull is the best decay rate</td>
+<td>40: 2, 3, 4</td>
+</tr>
+<tr>
+<td>3</td>
+<td>40, remainder</td>
+<td>Changing axes: the real Hilbert–Mumford criterion</td>
+<td>40: 5, 6, 7</td>
+</tr>
+<tr>
+<td>4</td>
+<td>41</td>
+<td>The null cone theorem; exactly what is borrowed</td>
+<td>41: 1, 2, 5, 7</td>
+</tr>
+<tr>
+<td>5</td>
+<td>42</td>
+<td>Noncrossing pairings are a basis; one drawing suffices</td>
+<td>42: 1, 2, 3, 7, 8</td>
+</tr>
+<tr>
+<td>6</td>
+<td>43</td>
+<td>How many copies: a term versus a reading</td>
+<td>43: 1, 3, 6, 7, 8</td>
+</tr>
+<tr>
+<td>7</td>
+<td>44, with 45 as reading</td>
+<td>A finite drawer exists; integer survivors have capacity at least 1</td>
+<td>44: 2, 3, 4, 7; 45: 1, 5, 6</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The idea to leave them with.</strong> Three questions with three different answers: can it vanish (geometry of the support, after the right turn); does some polynomial see that it cannot (yes); how large a polynomial (finite, but the proof gives no number).</p>
+<p><strong>Watch for.</strong> Before draft 0.57b two different examples were both called "the five lamps"; they are now the pyramid (chapters 37–39) and the corner and four neighbors (chapters 43–45). Chapter 41 reuses A and B for two-by-two boards. In chapter 44, be clear that the argument is non-constructive, and that the bound "capacity at least 1" does not need it.</p>
+<p><strong>A question with no solution in the book.</strong> Chapter 44 proves that for four binary switches a finite set of drawings detects every survivor, and names three that are needed (sizes 2, 4 and 6). Is that set sufficient? Find a surviving four-switch tensor that all three miss, or explain what would be needed to prove there is none. The book does not answer this.</p>
+<h2 id="unit-5-prices-errors-and-rulers">Unit 5. Prices, errors and rulers</h2>
+<p><strong>Chapters 31, 46, 47, 48, 49.</strong> Five sessions. Needs Volume I chapter 4 (the price of a wire), Volume II chapters 4 and 15, and chapter 25 for the Smith factors used in chapter 31.</p>
+<p><strong>For whom.</strong> Students who want to reach the research papers. This is the only unit in which the main results are quoted, not proved, and it should be taught that way: the skill being practised is working correctly from a stated theorem.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Session</th>
+<th>Reading</th>
+<th>In class</th>
+<th>Assign</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>31, to "How much can all primes take?"</td>
+<td>Spectral points; mean width; the matrix loss bound, which is fully proved</td>
+<td>31: 2, 3, 4, 5, 6</td>
+</tr>
+<tr>
+<td>2</td>
+<td>31, remainder</td>
+<td>Reading Theorem A.1; testing it on scalars and matrices</td>
+<td>31: 7, 8</td>
+</tr>
+<tr>
+<td>3</td>
+<td>46</td>
+<td>Supplies and instructions; two tensors every cut prices alike</td>
+<td>46: 2, 5, 6, 8</td>
+</tr>
+<tr>
+<td>4</td>
+<td>47</td>
+<td>The two-error estimate; what it guarantees at n = 10 and why it says nothing at n = 2</td>
+<td>47: 1, 2, 6, 7</td>
+</tr>
+<tr>
+<td>5</td>
+<td>48 or 49</td>
+<td>Why the Euclidean ruler: by mixing, or by nearest points</td>
+<td>48: 1, 2, 3 or 49: 2, 6, 7</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The idea to leave them with.</strong> How to use a theorem you have not proved: state it exactly, test it where you can compute, and keep track of which conclusions depend on it.</p>
+<p><strong>Watch for.</strong> Chapter 31 writes W(S) and chapter 46 writes Δ(S) for the same number, and the letters H and P change meaning between them (<a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/issues/18">issue 18</a>). Chapter 31 uses natural logarithms; chapters 46–47 use base two. Tell students at the start. For what has and has not been independently checked in the manuscripts, point them to <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Verification-register/">Verification register</a>.</p>
+<p><strong>A question with no solution in the book.</strong> Chapter 46 bounds the price of U from above and says "we do not identify the exact price of U". For d = 2, where U has three lit addresses, identify U with a tensor from <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Running-examples/">Running examples</a> and say what the chapter's bounds give. Is the upper bound attained?</p>
+<h2 id="unit-6-borrowing-a-geometry-fast-multiplication">Unit 6. Borrowing a geometry: fast multiplication</h2>
+<p><strong>Chapters 52, 53, 54, 55, 56, 57.</strong> Six sessions. Chapter 50 is a good optional opener. Needs modular arithmetic and Unit 1's chapter 26 for the last session.</p>
+<p><strong>For whom.</strong> Students from computing. The unit ends with a program they run themselves.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Session</th>
+<th>Reading</th>
+<th>In class</th>
+<th>Assign</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>52</td>
+<td>A hypotenuse of length zero; two products where the reals need three</td>
+<td>52: 1, 3, 5, 6, 8</td>
+</tr>
+<tr>
+<td>2</td>
+<td>53</td>
+<td>Two rooms and a promise made in advance</td>
+<td>53: 2, 3, 4, 7</td>
+</tr>
+<tr>
+<td>3</td>
+<td>54</td>
+<td>Who can read a wheel: characters, inversion, the even–odd split</td>
+<td>54: 2, 3, 5, 6, 8</td>
+</tr>
+<tr>
+<td>4</td>
+<td>55</td>
+<td>Count the operations, then time them; run the book's timing program</td>
+<td>55: 2, 3, 5, 6, 8</td>
+</tr>
+<tr>
+<td>5</td>
+<td>56</td>
+<td>Let the two roots meet: the derivative, and the price of nearness</td>
+<td>56: 2, 3, 5, 7</td>
+</tr>
+<tr>
+<td>6</td>
+<td>57</td>
+<td>Roots that agree in the first digit: the classification modulo p^k</td>
+<td>57: 2, 4, 6, 7</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The idea to leave them with.</strong> A saving came from two things: coordinates in which a product separates, and a cheap way of changing coordinates. An operation count and a clock can disagree, and both are data.</p>
+<p><strong>Watch for.</strong> Drafts before 0.57b said on page 1110 that the eight products add to 48; the correct sum, 58, is now printed. If your copy is older, have the class find it. The timings in chapter 55 are one run on one machine and the crossover size will differ.</p>
+<p><strong>A question with no solution in the book.</strong> Chapter 55 notes that winning the race against the direct method "establishes no lower bound on all possible integer algorithms". Implement the three-product trick of chapter 52 recursively on the wheel (splitting each wheel in half) and add it to the race. Where does it sit, by count and by clock?</p>
+<hr/>
+<h2 id="unit-7-where-should-we-measure">Unit 7. Where should we measure?</h2>
+<p><strong>Chapters 58–66 (Part VII).</strong> Seven or eight sessions. Needs Unit 1 (Smith form, the next-digit test) and one-variable calculus for chapter 61.</p>
+<p><strong>For whom.</strong> Students from numerical analysis, coding or statistics. This is the book's account of interpolation, and it is self-contained: the evaluation board of a polynomial is the one measurement whose determinant, Smith factors and error behaviour can all be written down.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Session</th>
+<th>Reading</th>
+<th>In class</th>
+<th>Assign</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>58</td>
+<td>Three visitors; second differences; how many digits each coefficient loses</td>
+<td>58: 1, 2, 4, 5</td>
+</tr>
+<tr>
+<td>2</td>
+<td>59</td>
+<td>The Newton basis and the gap product; failure modulo a composite</td>
+<td>59: 1, 2, 4, 6</td>
+</tr>
+<tr>
+<td>3</td>
+<td>60</td>
+<td>Power sums, the discriminant, and the sum of squared minors</td>
+<td>60: 1, 2, 4, 5</td>
+</tr>
+<tr>
+<td>4</td>
+<td>61</td>
+<td>Best positions for volume: the pushes and the differential equation</td>
+<td>61: 1, 3, 4, 5</td>
+</tr>
+<tr>
+<td>5</td>
+<td>62</td>
+<td>Best positions for error: two error rules, two more answers</td>
+<td>62: 1, 2, 4, 6</td>
+</tr>
+<tr>
+<td>6</td>
+<td>63 and the interlude</td>
+<td>Consecutive integers win at every prime; a capacity at a prime</td>
+<td>63: 1, 3, 5, 6</td>
+</tr>
+<tr>
+<td>7</td>
+<td>64</td>
+<td>Visitors that meet: local coefficients in place of derivatives</td>
+<td>64: 1, 2, 4, 5</td>
+</tr>
+<tr>
+<td>8</td>
+<td>65, 66</td>
+<td>Two coordinates; a turn that preserves distances and loses a measurement</td>
+<td>65: 1, 2, 4; 66: 2, 4, 5</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The idea to leave them with.</strong> "Best" is not defined until you say what must be recovered and how errors are charged. Chapter 62 ends with three different optimal arrangements for one shelf.</p>
+<p><strong>Watch for.</strong> In chapter 58 the number 82 is the straight-line prediction at ten, not the report with the third lamp dark (<a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/issues/24">issue 24</a>). In chapters 58–65 the solution to problem 4 is printed under the second workshop's solutions.</p>
+<p><strong>Questions with no solution in the book.</strong> Each workshop's problems 7 and 8. Chapter 61's investigation (six visitors) and chapter 66's (one extra point through every rotation) are the richest.</p>
+<h2 id="unit-8-the-height-of-what-survives">Unit 8. The height of what survives</h2>
+<p><strong>Chapters 67–75 (Part VIII).</strong> Eight sessions. Needs Unit 3 (capacity for cubes and three boards), Unit 1, Volume II chapters 6–9 (heights of subspaces), and chapters 60 and 66 from Unit 7.</p>
+<p><strong>For whom.</strong> The research-facing unit. Unlike Unit 5, everything here is proved in the text.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Session</th>
+<th>Reading</th>
+<th>In class</th>
+<th>Assign</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>67</td>
+<td>Volume = index × two heights; a reading that adds on tensor products</td>
+<td>67: 1, 2, 3, 6</td>
+</tr>
+<tr>
+<td>2</td>
+<td>68 and the interlude</td>
+<td>What an inequality costs: relative entropy; the exact three-term account</td>
+<td>68: 1, 2, 5, 6</td>
+</tr>
+<tr>
+<td>3</td>
+<td>69</td>
+<td>Trading an occupied space for its perpendicular; seven boards for one cube</td>
+<td>69: 1, 2, 3, 6</td>
+</tr>
+<tr>
+<td>4</td>
+<td>70</td>
+<td>Two tensors every cut prices alike</td>
+<td>70: 2, 3, 4, 6</td>
+</tr>
+<tr>
+<td>5</td>
+<td>71</td>
+<td>Removing integer factors; why the order matters</td>
+<td>71: 1, 2, 4, 5</td>
+</tr>
+<tr>
+<td>6</td>
+<td>72</td>
+<td>A prime cannot rent half a digit: exact local costs</td>
+<td>72: 1, 2, 5, 6</td>
+</tr>
+<tr>
+<td>7</td>
+<td>73, 74</td>
+<td>What a field extension supplies: a mark, or a direction</td>
+<td>73: 1, 3, 4; 74: 1, 2, 5</td>
+</tr>
+<tr>
+<td>8</td>
+<td>75</td>
+<td>The conservation law and its defect</td>
+<td>75: 1, 2, 3, 4</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The idea to leave them with.</strong> A rational object has a cost at every place; the costs multiply to at least one; and the excess has named parts: a height, a remainder that cannot be split, and missing directions.</p>
+<p><strong>Watch for.</strong> Lower-case c_p (one player) and upper-case C_p (all players) in chapter 72. The archimedean reading is divided by a different constant in each format; the rule is to divide by the capacity of the balanced integral tensor with invariant ±1.</p>
+<p><strong>A question with no solution in the book.</strong> Result 75.1 leaves an integer N that "the discriminant does not calculate". For the ochre cube N = 2. Find a rational cube with N = 3, and one with N = 6. What do their pencils have in common with the ochre one? Then find a cube with N = 2 whose displayed pencil is the white cube's. (Answers and the theory behind them are on <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-cost-of-a-cube-at-an-inert-prime/">The cost of a cube at an inert prime</a>; set the question before pointing students there.)</p>
+<h2 id="unit-9-how-much-room-does-a-tensor-need">Unit 9. How much room does a tensor need?</h2>
+<p><strong>Chapters 76–85 (Part IX).</strong> Seven sessions. Needs the two relations of the five visitors as examples only (chapters 66 and 75), the stretches of chapter 67 for session 5, and Smith steps (Unit 1) for one section of chapter 83. It does not need Units 2–8.</p>
+<p><strong>For whom.</strong> The most self-contained unit after chapter 23, and the one closest to a standard course: it is information theory and matrix approximation, arrived at from tensors. The last two sessions are new material.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Session</th>
+<th>Reading</th>
+<th>In class</th>
+<th>Assign</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>76, 77</td>
+<td>Sort the shares; why two good shelves make a poor joint shelf; the heaviest word, the heaviest layer and the most crowded layer are three different things</td>
+<td>76: 1, 2, 3, 5; 77: 1, 2, 3</td>
+</tr>
+<tr>
+<td>2</td>
+<td>78</td>
+<td>The band of typical words; the two shelf arguments</td>
+<td>78: 1, 2, 3, 6</td>
+</tr>
+<tr>
+<td>3</td>
+<td>79</td>
+<td>A rate is not a count: 91 bits where the entropy says 81</td>
+<td>79: 1, 2, 4, 5</td>
+</tr>
+<tr>
+<td>4</td>
+<td>80</td>
+<td>Whose coordinates? The angle between two sources</td>
+<td>80: 1, 2, 3, 4</td>
+</tr>
+<tr>
+<td>5</td>
+<td>81, 84</td>
+<td>The best cut; several observers at once</td>
+<td>81: 1, 2, 3; 84: 1, 2, 3</td>
+</tr>
+<tr>
+<td>6</td>
+<td>82, 83</td>
+<td>Undoing a change of basis has a price; what an integer inverse can light</td>
+<td>82: 1, 2, 3, 6; 83: 1, 2, 3, 4</td>
+</tr>
+<tr>
+<td>7</td>
+<td>85</td>
+<td>Trees of differences; the exact rate max(0, H − 2α)</td>
+<td>85: 1, 2, 4, 5, 6</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The idea to leave them with.</strong> How much room an object needs depends on who may change the coordinates and on what it costs to change them back. Free rotations: none. Fixed coordinates: the entropy. Integer changes with a budget for the return journey: the entropy less twice the budget.</p>
+<p><strong>Watch for.</strong> Logarithms are base two here and natural before and after. E is a drawer, then an average. The problems headed "Unsolved" have answers; they are exercises without printed solutions. Result 85.2 is new and unrefereed, and students should be told so.</p>
+<p><strong>A question with no solution in the book.</strong> For the first relation at loss one quarter the least number of drawers is 2, 4, 22, 124 at n = 1, 2, 4, 6. Find it at n = 3 and n = 5. Then compare (log₂ of the count)/n with the entropy 1.252 at all six values. From which side does it approach, and why does chapter 79 predict that? (The counts are 8 and 47.)</p>
+<h2 id="unit-10-what-does-multiplication-do-to-length">Unit 10. What does multiplication do to length?</h2>
+<p><strong>Chapters 86–97 (Part X).</strong> Six sessions. Needs Volume I: chapter 15 (two squares), 21 (prime boxes), 26 (the moving spike), 44 (the six-place board and the second mean), 45 (the Gaussian exchange). From Volume II it needs only the angle of chapter 80, for one comparison in chapter 96. It is independent of Units 1–9.</p>
+<p><strong>For whom.</strong> A sequel to Volume I's analytic chapters more than to Volume II. A class that has read Volume I can go straight here.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Session</th>
+<th>Reading</th>
+<th>In class</th>
+<th>Assign</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>86, 87</td>
+<td>Four slips, three drawers: where two units came from; the gap from the ceiling is a sum of squares</td>
+<td>86: 1, 2, 4, 6; 87: 1, 2, 4, 5</td>
+</tr>
+<tr>
+<td>2</td>
+<td>88, 89</td>
+<td>What two hands can and cannot reach; the integers as boards of prime exponents</td>
+<td>88: 1, 2, 3, 6; 89: 1, 3, 5</td>
+</tr>
+<tr>
+<td>3</td>
+<td>90, 91</td>
+<td>Equal products counted as points on rays; where the logarithm comes from</td>
+<td>90: 1, 2, 5, 6; 91: 1, 2, 3, 5</td>
+</tr>
+<tr>
+<td>4</td>
+<td>92, 93</td>
+<td>A fourth mean is the bill of a square; the same statement true for one order of limits and false for another</td>
+<td>92: 2, 4, 5, 6; 93: 1, 3, 4, 6</td>
+</tr>
+<tr>
+<td>5</td>
+<td>94, 95</td>
+<td>Infinite strips; the divisor bill ζ(2σ)⁴/ζ(4σ)</td>
+<td>94: 1, 2, 3, 5; 95: 1, 2, 3, 6</td>
+</tr>
+<tr>
+<td>6</td>
+<td>96, 97</td>
+<td>Testing rows and their angles; measuring a hidden diagonal with four lamps</td>
+<td>96: 1, 2, 5, 6; 97: 1, 2, 3, 4, 5</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The idea to leave them with.</strong> When different routes arrive at the same address their readings add before they are squared. Everything in the part is an account of that: how much can be gained, how much lost, how to count the routes, and how long one must listen before the unequal routes stop mattering.</p>
+<p><strong>Watch for.</strong> E changes sides: in chapters 87–88 it is the bill before filing, and in chapters 90–91 the energy E(A) is the bill after. Session 4 has two parameters, N and T; keep a column for each. Chapter 96 proves a mean for the zeta function only where its series converges absolutely, and says so; students will want it to say more.</p>
+<p><strong>A question with no solution in the book.</strong> Chapter 91 shows that the energy of 1, …, N lies between two multiples of N² log N and leaves the constant open. Compute E_N from the ray formula at N = 10 and N = 100. Then use the fact that the sum of φ(m)/m² up to N is (6/π²)·log N plus a bounded amount to find the constant. (It is 12/π².)</p>
+<h2 id="a-one-semester-course">A one-semester course</h2>
+<p>Fourteen weeks, two sessions a week, for students who have finished Volume II chapters 1–23.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Weeks</th>
+<th>Unit</th>
+<th>Sessions</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1–2</td>
+<td>Unit 1, without the coda</td>
+<td>4</td>
+</tr>
+<tr>
+<td>3–4</td>
+<td>Unit 2</td>
+<td>4</td>
+</tr>
+<tr>
+<td>5–8</td>
+<td>Unit 3</td>
+<td>8</td>
+</tr>
+<tr>
+<td>9–11</td>
+<td>Unit 4, sessions 1 and 4–7 (omit chapter 40)</td>
+<td>5, plus one for review</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Unit 5, sessions 1–2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>13–14</td>
+<td>Unit 6, sessions 1–3 and 6</td>
+<td>4</td>
+</tr>
+</tbody>
+</table></div>
+<p>This reaches the null cone theorem, the statement of the comparison theorem, and the classification of chapter 57, and it omits chapters 34, 40, 46–51 and 55–56. A course aimed at the research papers would instead drop Unit 2 and Unit 6 and teach all of Unit 5.</p>
+<p><strong>Two shorter courses from the later parts.</strong> Unit 9 alone is a seven-session course on compression for students who know linear algebra and have read Volume II to chapter 23. Unit 10 alone is a six-session sequel to Volume I. Neither needs the other.</p>
+<h2 id="what-a-course-would-still-need">What a course would still need</h2>
+<ul>
+<li><strong>Problems without solutions.</strong> Through chapter 57 every workshop problem in the book is solved in the book; from chapter 58 two problems per chapter are left without printed solutions. The six questions above are a start; see <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Open-questions/">Open questions</a> for ones the text itself leaves open.</li>
+<li><strong>Stated outcomes.</strong> The repository has a skills curriculum (CURRICULUM.md); it does not yet cover these chapters (<a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/issues/19">issue 19</a>).</li>
+<li><strong>A trial.</strong> If you teach any of this, please record what happened on this page: which sessions ran long, which problems failed, what students asked.</li>
+</ul>
+</article></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

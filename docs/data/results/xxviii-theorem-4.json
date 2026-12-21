@@ -1,0 +1,27 @@
+{
+  "id": "xxviii-theorem-4",
+  "paper": "XXVIII",
+  "label": "Theorem 4",
+  "kind": "Theorem",
+  "topic": "Computation and internal observers",
+  "summary": "Exact certificate and online landmark counts.",
+  "excerpt_tex": "\\begin{theorem}[Certificate versus discovery]\nIf $V$ contains every level, both costs are zero. Otherwise take the deepest consecutive pair $a,b$ in $V$ with $b>a+1$. The minimum certificate size $K$ and optimal worst-case online cost $W$ are\n\\[\n             K=p^b-p^{a+1},\\qquad W=p^b-p^a.\n\\]\n\\end{theorem}",
+  "excerpt_type": "statement environment",
+  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/notes/visibility/paper-xxviii-geometry.tex#L121-L127",
+  "catalogue_source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/151cd9bc29cf834a2ca48d305aff29379e12a891/notes/visibility/paper-xxviii-geometry.tex#L122",
+  "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxviii-theorem-4/",
+  "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxviii/",
+  "lean": [
+    {
+      "id": "ObservationDistance:landmark_identity",
+      "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/151cd9bc29cf834a2ca48d305aff29379e12a891/lean/ATG/ObservationDistance.lean#L63"
+    }
+  ],
+  "evidence_note": "Scalar identity only",
+  "status": "Manuscript statement",
+  "keywords": [
+    "Metric reconstruction",
+    "hidden labels",
+    "landmarks"
+  ]
+}

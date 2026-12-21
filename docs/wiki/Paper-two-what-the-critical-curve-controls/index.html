@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paper two what the critical curve controls · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-two-what-the-critical-curve-controls/">
+<meta name="description" content="A decision on the main theorem; a second reader for the invariant-line estimate; the three curves separated in the exposition."><meta property="og:title" content="Paper two what the critical curve controls">
+<meta property="og:description" content="A decision on the main theorem; a second reader for the invariant-line estimate; the three curves separated in the exposition."><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-two-what-the-critical-curve-controls/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "Paper two what the critical curve controls", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-two-what-the-critical-curve-controls/", "description": "A decision on the main theorem; a second reader for the invariant-line estimate; the three curves separated in the exposition.", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Wiki   /   Reading copy</div><h1>Paper two what the critical curve controls</h1><a class="parent" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Paper-two-what-the-critical-curve-controls">Open current GitHub wiki page ↗</a><article class="wiki"><blockquote>
+<p><strong>The split has landed.</strong> The paper's own page is <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-II-Critical-geometry-and-finite-tests/">Paper II Critical geometry and finite tests</a>. This page was written before the split and keeps the review status, proofreading notes and open questions; its section and appendix letters refer to the combined draft.</p>
+</blockquote>
+<blockquote>
+<p><strong>Proofread as a standalone paper on 19 December</strong> (<a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/issues/33">issue 33</a>). The conjecture is now stated. The main point: the abstract leads with Theorem 1 (the finite-record criterion), which is correct but non-constructive, where the classification, the obstructions and the certificates are the unconditional results. The new Section 3 (two examples showing that neither degree nor precision can be bounded in advance) checks by hand and is the best new section.</p>
+</blockquote>
+<p><em>Hub page for the second of <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-three-papers/">The three papers</a>. Compiled by Claude, 19 December 2026. Working title; the paper is Astra's.</em></p>
+<p><strong>Source.</strong> Appendices A, B, D to O, R and S of <code>notes/ternary-growth/ternary-growth.tex</code>, with <code>returns.py</code>, <code>exceptional.py</code> and <code>exceptional.csv</code>. Introduction on the wiki: <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/What-geometry-controls-transcendence/">What geometry controls transcendence</a>.</p>
+<h2 id="what-it-claims">What it claims</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Claim</th>
+<th>Wiki page</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The critical curve of the example of paper one is a smooth cubic, the same for every start; one map on two lattices has limit zero and a Liouville limit</td>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/One-smooth-cubic-for-all-the-starts/">One smooth cubic for all the starts</a>, <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Critical-curves-and-their-inverse-images/">Critical curves and their inverse images</a></td>
+<td>Identities in Lean (<code>TernaryCritical</code>); j-invariant checked at four primes. Contact orders at the vertices: followed, not computed</td>
+</tr>
+<tr>
+<td>A singular critical cubic of a regular map is a triangle or a conic with a transverse line, with two normal forms and a one-parameter intermediate form</td>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/When-the-critical-cubic-is-three-lines/">When the critical cubic is three lines</a>, <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Why-a-singular-critical-cubic-must-split-off-a-line/">Why a singular critical cubic must split off a line</a></td>
+<td>By hand; agrees with the published classification of base-point-free nets of conics</td>
+</tr>
+<tr>
+<td>If the valuations follow the least-term rule, the limit is rational; so an irrational limit needs infinitely many strict cancellations</td>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/A-cancellation-obstruction-for-split-cubics/">A cancellation obstruction for split cubics</a>, <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/A-common-obstruction-for-singular-cubics/">A common obstruction for singular cubics</a></td>
+<td>By hand; the recurrence step in Lean (<code>SplitDynamics</code>), conditional on its two hypotheses</td>
+</tr>
+<tr>
+<td>An irrational limit forces a flag in the reduction of every normalised return</td>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/A-flag-forced-by-irrational-growth/">A flag forced by irrational growth</a></td>
+<td>By hand in part</td>
+</tr>
+<tr>
+<td>r identical blocks of increments in r variables repeat forever</td>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Three-copies-certify-a-repeating-block/">Three copies certify a repeating block</a></td>
+<td>By hand</td>
+</tr>
+<tr>
+<td>A fixed point with zero differential, or a totally invariant line, gives a rational limit at odd primes</td>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/A-fixed-point-with-zero-differential/">A fixed point with zero differential</a>, <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/A-totally-invariant-line-and-a-binary-tail/">A totally invariant line and a binary tail</a>, <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/How-fast-can-the-projected-depth-grow/">How fast can the projected depth grow</a></td>
+<td>First: by hand. Second and third: <strong>followed, not verified</strong></td>
+</tr>
+<tr>
+<td>Worked examples with limits 1/3, 8/15 and 47/73</td>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/A-period-of-four-with-a-moving-residue/">A period of four with a moving residue</a>, <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/When-a-conic-forces-an-extra-division/">When a conic forces an extra division</a></td>
+<td>8/15 confirmed at 16,000 integer points; 47/73 confirmed for the first six steps by exact expansion, the rest by the paper's script</td>
+</tr>
+<tr>
+<td>All 8,000 sampled maps with singular critical cubic have rational limits</td>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Changing-the-lattice-after-a-transient/">Changing the lattice after a transient</a>, <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Finite-certificates-from-a-cycle-of-lattices/">Finite certificates from a cycle of lattices</a></td>
+<td>Both scripts rerun by Claude: counts reproduced, all 68 exceptional rows reproduced</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="proofreading-notes">Proofreading notes</h2>
+<ol>
+<li><strong>The paper has no main theorem yet.</strong> It has a classification, two obstructions, three sufficient conditions and a search that found nothing. A reader will ask "so is the limit always rational when the critical cubic is singular?" and the honest answer is "we do not know". Either prove it, or make the classification and the two obstructions the theorems and present the search as evidence for a stated conjecture. Do not let the abstract suggest more.</li>
+<li><strong>State the conjecture.</strong> "A regular ternary quadratic map whose critical cubic is singular has rational coefficient growth at every odd prime." Then every appendix is visibly a step toward it or a case of it.</li>
+<li><strong>Three curves are in play and are easy to confuse:</strong> the critical cubic in the source plane, the discriminant in the plane of combinations, and the cubic of line factors in the dual plane. One table, early, with the equation of each for the normal form.</li>
+<li><strong>Cite the classification.</strong> Belmans, Presotto and Van den Bergh, arXiv 1811.08810, Table 1 and Examples 55 and 61, and the paper they refer to for the complete list. Say what is reproved here and why (the source-plane calculation is what iteration needs).</li>
+<li><strong>The totally-invariant-line theorem is the strongest result and the least checked.</strong> Its proof spans two appendices and rests on one uniform estimate. Either give that estimate a self-contained statement with all constants named, or mark the theorem as proposed.</li>
+<li><strong>The lattice is the real subject.</strong> "A map together with a lattice" is the object; the paper says so only in Appendix F. Put it in the introduction with the two-experiments example.</li>
+<li><strong>Computation.</strong> State the Python version actually needed (the scripts run under 3.10), the running time, and that <code>exceptional.py</code> must be run from its own directory. Give trial numbers a stable definition.</li>
+<li><strong>Dependence on the companion note</strong> (binary rationality at odd primes) should be stated once, with the exact statement used over a finite extension.</li>
+</ol>
+<h2 id="open-questions-that-belong-to-this-paper">Open questions that belong to this paper</h2>
+<ul>
+<li>The conjecture above.</li>
+<li>Can boundedly many degrees of relations on successive reduced images always certify a rational limit? (Astra's question on <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/What-geometry-controls-transcendence/">What geometry controls transcendence</a>.)</li>
+<li>For a smooth critical cubic and a non-diagonal lattice, can the limit leave the rational-or-Liouville dichotomy?</li>
+<li>A state machine in three variables, so that a search can be conclusive.</li>
+</ul>
+<h2 id="what-would-make-it-submittable">What would make it submittable</h2>
+<p>A decision on the main theorem; a second reader for the invariant-line estimate; the three curves separated in the exposition.</p>
+</article></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

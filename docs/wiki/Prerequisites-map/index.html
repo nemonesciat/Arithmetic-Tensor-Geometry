@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prerequisites map · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Prerequisites-map/">
+<meta name="description" content="Chapters 1–10 form one chain. Chapters 11, 12 and 17 are the hubs of the second half."><meta property="og:title" content="Prerequisites map">
+<meta property="og:description" content="Chapters 1–10 form one chain. Chapters 11, 12 and 17 are the hubs of the second half."><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Prerequisites-map/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "Prerequisites map", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Prerequisites-map/", "description": "Chapters 1–10 form one chain. Chapters 11, 12 and 17 are the hubs of the second half.", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Wiki   /   Reading copy</div><h1>Prerequisites map</h1><a class="parent" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Prerequisites-map">Open current GitHub wiki page ↗</a><article class="wiki">
+<p><em>Last checked: 17 December 2026, against reader drafts 0.55a (Volume I) and 0.23a (Volume II).</em></p>
+<blockquote>
+<p><strong>Volume II after chapter 23.</strong> The script-derived tables below stop at chapter 23. Part 1b below was written by hand from full readings of drafts 0.57 to 0.97a and covers chapters 24–97; it was checked against draft 0.99, whose chapter numbers are unchanged. The book's own prerequisites.md now covers the whole volume and is the authority where the two differ.</p>
+</blockquote>
+<p>The book already answers "where should I start?" in <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/prerequisites.md">prerequisites.md</a>, by goal, and gives a skills curriculum in <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/CURRICULUM.md">CURRICULUM.md</a>. This page adds two things those do not have: which chapters lean on which, and what a reader needs beyond the book to open the research papers.</p>
+<h2 id="part-1-which-chapters-lean-on-which">Part 1. Which chapters lean on which</h2>
+<p><strong>How this was made.</strong> A script read every chapter, collected each reference of the form "page N" or "Chapter N", and resolved it to the chapter containing that page using the contents tables. The table lists, for each chapter, the earlier chapters it points back to most often (up to three, most frequent first). This is a count of explicit references, so it shows what the text itself tells the reader to look back at. It does not capture dependence that is never signposted, and nobody has checked it by hand.</p>
+<h3 id="volume-i">Volume I</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Chapter</th>
+<th>Leans most on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 What does geometry preserve?</td>
+<td>—</td>
+</tr>
+<tr>
+<td>2 Vectors and rotations</td>
+<td>1</td>
+</tr>
+<tr>
+<td>3 Orthogonality and cancellation</td>
+<td>2</td>
+</tr>
+<tr>
+<td>4 What does a shared index cost?</td>
+<td>3</td>
+</tr>
+<tr>
+<td>5 Gram matrices and volume</td>
+<td>4, 1</td>
+</tr>
+<tr>
+<td>6 The cost of many copies</td>
+<td>4</td>
+</tr>
+<tr>
+<td>7 The mathematics of optimality</td>
+<td>6, 3</td>
+</tr>
+<tr>
+<td>8 From equations to tensor powers</td>
+<td>3, then 2, 4, 5, 7</td>
+</tr>
+<tr>
+<td>9 How close is too close?</td>
+<td>8</td>
+</tr>
+<tr>
+<td>10 When one equation has infinitely many solutions</td>
+<td>9, 8</td>
+</tr>
+<tr>
+<td>11 What can a table of points reveal?</td>
+<td>8, 10</td>
+</tr>
+<tr>
+<td>12 How small can the weights be?</td>
+<td>11</td>
+</tr>
+<tr>
+<td>13 Lattices and fundamental regions</td>
+<td>— (a fresh start)</td>
+</tr>
+<tr>
+<td>14 Minkowski's convex body theorem</td>
+<td>13</td>
+</tr>
+<tr>
+<td>15 The arithmetic of rotations</td>
+<td>14, 13, 1</td>
+</tr>
+<tr>
+<td>16 Division on a square grid</td>
+<td>15</td>
+</tr>
+<tr>
+<td>17 Counting sums of two squares</td>
+<td>16</td>
+</tr>
+<tr>
+<td>18 Which arrows read whole numbers?</td>
+<td>13</td>
+</tr>
+<tr>
+<td>19 How can a wave recognize a lattice?</td>
+<td>18</td>
+</tr>
+<tr>
+<td>20 How much weight lies on each circle?</td>
+<td>17</td>
+</tr>
+<tr>
+<td>21 How do the primes supply the terms?</td>
+<td>20, 17</td>
+</tr>
+<tr>
+<td>22 How does a square grid separate?</td>
+<td>20, 17</td>
+</tr>
+<tr>
+<td>23 Can waves reconstruct a list?</td>
+<td>19</td>
+</tr>
+<tr>
+<td>24 From five lamps to continuous waves</td>
+<td>23, 19, 22</td>
+</tr>
+<tr>
+<td>25 How much area lies under the Gaussian?</td>
+<td>22, 24</td>
+</tr>
+<tr>
+<td>26 Can we recover the height from the area?</td>
+<td>25 and its interlude, 24</td>
+</tr>
+<tr>
+<td>27 Can two meters drift apart?</td>
+<td>26</td>
+</tr>
+<tr>
+<td>28 Products, tensor products and infinitesimal change</td>
+<td>27, 26</td>
+</tr>
+<tr>
+<td>29 What forces the quadratic exponent?</td>
+<td>28, 27, 8</td>
+</tr>
+<tr>
+<td>30 Building a rotating wave</td>
+<td>29, 25</td>
+</tr>
+<tr>
+<td>31 The Gaussian hears its own shape</td>
+<td>30</td>
+</tr>
+<tr>
+<td>32 A bell at every integer</td>
+<td>18, 31</td>
+</tr>
+<tr>
+<td>33 Can a wave find a point?</td>
+<td>32</td>
+</tr>
+<tr>
+<td>34 Poisson summation and the dual lattice</td>
+<td>33, 31</td>
+</tr>
+<tr>
+<td>35 The theta transformation</td>
+<td>22, 34</td>
+</tr>
+<tr>
+<td>36 Measuring all scales</td>
+<td>35</td>
+</tr>
+<tr>
+<td>37 The scale mirror and the central lamp</td>
+<td>36, 35</td>
+</tr>
+<tr>
+<td>38 One derivative in every direction</td>
+<td>37, 1</td>
+</tr>
+<tr>
+<td>39 How far does agreement travel?</td>
+<td>38, 32</td>
+</tr>
+<tr>
+<td>40–44 Continuation, functional equation, zeros</td>
+<td>36, 39, 40</td>
+</tr>
+<tr>
+<td>45 Workshop; 46 Epilogue</td>
+<td>draw on 31, 38, 39, 40</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Three things the table shows.</strong> Chapter 4 is the root of the tensor thread: 5, 6, 7 and 8 all point back to it. Chapter 13 opens a second, independent thread (lattices) that the wave chapters 18 and 19 build on. Chapter 8 is the place the threads first meet, pointing back to five earlier chapters.</p>
+<h3 id="volume-ii">Volume II</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Chapter</th>
+<th>Leans most on</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 How small can a large number be?</td>
+<td>— (refers to Volume I)</td>
+</tr>
+<tr>
+<td>2 The triangle with a missing side</td>
+<td>1</td>
+</tr>
+<tr>
+<td>3 Completing the rational numbers</td>
+<td>1, 2</td>
+</tr>
+<tr>
+<td>4 The determinant at every scale</td>
+<td>3</td>
+</tr>
+<tr>
+<td>5 The height of a direction</td>
+<td>4</td>
+</tr>
+<tr>
+<td>6 The arithmetic of a plane</td>
+<td>5</td>
+</tr>
+<tr>
+<td>7 Short arrows in a rational plane</td>
+<td>6</td>
+</tr>
+<tr>
+<td>8 The height of what is missing</td>
+<td>7, 6</td>
+</tr>
+<tr>
+<td>9 How many short solutions?</td>
+<td>7, 8</td>
+</tr>
+<tr>
+<td>10 Can cancellation win?</td>
+<td>9, 7, 8</td>
+</tr>
+<tr>
+<td>11 The cost of repetition</td>
+<td>10</td>
+</tr>
+<tr>
+<td>12 The price of a prescribed pattern</td>
+<td>11</td>
+</tr>
+<tr>
+<td>13 Exact and approximate reconstruction</td>
+<td>12, 4</td>
+</tr>
+<tr>
+<td>14 The cost of error</td>
+<td>13, 5</td>
+</tr>
+<tr>
+<td>15 Two ways to be wrong</td>
+<td>12, 13</td>
+</tr>
+<tr>
+<td>16 Repeating an imperfect construction</td>
+<td>11, 12, 15</td>
+</tr>
+<tr>
+<td>17 Why seven products are necessary</td>
+<td>11, 12, 15</td>
+</tr>
+<tr>
+<td>18 What survives reduction?</td>
+<td>17, 13</td>
+</tr>
+<tr>
+<td>19 When two products agree</td>
+<td>18, 17</td>
+</tr>
+<tr>
+<td>20 The price of cancellation</td>
+<td>18, 13, 17</td>
+</tr>
+<tr>
+<td>21 One account for all places</td>
+<td>20, 5</td>
+</tr>
+<tr>
+<td>22 The same map twice</td>
+<td>17</td>
+</tr>
+<tr>
+<td>23 Inside the determinant</td>
+<td>22, 17</td>
+</tr>
+</tbody>
+</table></div>
+<p>Chapters 1–10 form one chain. Chapters 11, 12 and 17 are the hubs of the second half.</p>
+<h2 id="part-1b-volume-ii-chapters-2497-by-hand">Part 1b. Volume II chapters 24–97, by hand</h2>
+<p>Each row names what the chapter actually uses, not everything it mentions. "II.n" is Volume II chapter n.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Thread</th>
+<th>Chapters</th>
+<th>Leans on</th>
+<th>Can be read without</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Minors, integer grids, lifting</td>
+<td>24, 25, 26</td>
+<td>II.6, II.22–23; 25 needs 24; 26 needs 25 and II.3</td>
+<td>everything after 26</td>
+</tr>
+<tr>
+<td>Strassen's recipe one digit at a time</td>
+<td>27, 28, 29</td>
+<td>26 (the Jacobian test), II.17; each needs the one before</td>
+<td>24–25 except Smith form in 26</td>
+</tr>
+<tr>
+<td>Orbits and their closures</td>
+<td>29b, 30</td>
+<td>29 (orbits), II.13 (border rank, interpolation)</td>
+<td>27–28</td>
+</tr>
+<tr>
+<td>Measurements and the adelic theorem</td>
+<td>31</td>
+<td>25 (Smith factors), 30 (D and W), II.4, II.15</td>
+<td>26–29</td>
+</tr>
+<tr>
+<td>Invariants, balance, capacity</td>
+<td>32, 33, 34, 34b, 35, 36</td>
+<td>30; 33 needs 32; 35 needs 33 and 34b; 36 needs 32 and 35</td>
+<td>24–29, 31</td>
+</tr>
+<tr>
+<td>Integer certificates and wires</td>
+<td>37, 38</td>
+<td>36; 38 needs 37</td>
+<td>34, 34b</td>
+</tr>
+<tr>
+<td>Supports, speed, the null cone</td>
+<td>39, 40, 41</td>
+<td>38, 33; 40 needs 39; 41 needs 33, 37 and 39</td>
+<td>34–36 for 39–40</td>
+</tr>
+<tr>
+<td>Are the wires enough</td>
+<td>42, 43, 44, 45</td>
+<td>38 and 41; 43 needs 39; 44 needs 42–43; 45 needs 44 and 24</td>
+<td>40</td>
+</tr>
+<tr>
+<td>Planar prices and two errors</td>
+<td>46, 47</td>
+<td>Volume I ch. 4, II.15; 47 needs 46. Chapter 31 covers the same ground but neither chapter relies on it</td>
+<td>32–45</td>
+</tr>
+<tr>
+<td>Which ruler</td>
+<td>48, 49</td>
+<td>Volume I ch. 29; 49 needs 39 (nearest point)</td>
+<td>46–47</td>
+</tr>
+<tr>
+<td>Integer boards against real bounds</td>
+<td>50, 51</td>
+<td>41 (the two squares identity), 48 (closing pages); 51 needs 35 and 50</td>
+<td>42–47</td>
+</tr>
+<tr>
+<td>Fields, rooms and transforms</td>
+<td>52, 53, 54, 55</td>
+<td>50; each needs the one before; 54 also uses 48 (the mixer)</td>
+<td>32–47</td>
+</tr>
+<tr>
+<td>Roots that meet, roots that lift</td>
+<td>56, 57</td>
+<td>52, 30 (W); 57 needs 26 (Hensel) and 56</td>
+<td>53–55</td>
+</tr>
+</tbody>
+</table></div>
+<p>| Measuring by evaluation (Part VII) | 58, 59, 60, 61, 62, 63, 64, 65, 66 | 25 (Smith form), 26 (digits), II.4 (product formula); each needs the one before, except that 61–62 can be skipped on the way to 63, and 64 on the way to 65 | 27–57, apart from 52 for one remark in 65 |
+| A capacity at a prime (interlude after 63) | — | 35 (the cube's capacity), 31, 37, 44, 48–51 for the four appearances | Part VII itself |
+| Heights and the exact account (Part VIII, first half) | 67, 68, interlude | II.6–9 (heights of subspaces), 25, 31 (the loss bound), 60 (sum of squared minors), 66 (one missing direction) | 32–57 |
+| Complements, cuts and saturation | 69, 70, 71 | 67; 36 (three boards); 24 (minor boards); 71 needs 37 | 68 |
+| Local costs and the conservation law | 72, 73, 74, 75 | 71, 69, 35, 36, the interlude after 63; 74 needs 52 (represented values) in spirit only; 75's last section needs 68 | 58–62, 64–65 |
+| Shelves, layers and typical words (Part IX, first half) | 76, 77, 78, 79 | 66 and 75 for the two relations, as examples only; 68 for entropy, with the unit changing to bits in 78; each needs the one before | 24–65, 67, 69–74 |
+| Who chooses the coordinates | 80, 81, 82 | 78; 81 needs 67 (stretches) and the real spectral theorem; 82 needs 81 | 79 |
+| Integer changes and the exact rate | 83, 84, 85 | 82 and 78; 83 uses 25 (Smith steps) in one section; 84 needs 81 and W from 30; 85 needs 83, and 31 (spectral points) for its last two sections | 79, 80; 84 on the way to 85 |
+| Filing and interference (Part X, first third) | 86, 87, 88, 89 | Volume I ch. 15 and ch. 44; 88 needs 86–87; 89 needs 88 | all of Volume II before 86, apart from one backward glance at 85 in 88 |
+| Equal products, and how long to listen | 90, 91, 92, 93 | 87 (the gap identity); 91 needs 90; 92 needs 89 and Volume I ch. 44; 93 needs 92 and Volume I ch. 26 | 94–97 |
+| Infinite strips, testing rows, the hinge | 94, 95, 96, 97 | Volume I ch. 21, 41–43 and 45; 95 needs 91, 92 and 94; 96 needs 94–95 and 93, and uses 80 for one comparison; 97 needs 92 and Volume I ch. 1 and 45 | 90–91 and 93, for 97 alone |</p>
+<p>Shortest routes a teacher might take: 24–26 then 57 for p-adic lifting; 32–33, 35–38 for capacity with integer certificates; 52–55 as a self-contained unit on fast multiplication by transforms; 76–79 for typical sets; 86–89, 92 and 97 for the hinge experiment, straight from Volume I.</p>
+<h2 id="part-2-from-the-book-to-the-papers">Part 2. From the book to the papers</h2>
+<p>Tokuhiro Eto's introduction (see <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Verification-status-and-outside-reading/">Verification status and outside reading</a>) sorts the material behind the December proofs into layers, classical at the bottom. We use his layers here because he gives sources for each; the right-hand column is ours.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Layer (after Eto, §5.5)</th>
+<th>What it is</th>
+<th>Where the book stands</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Strassen's theory</td>
+<td>Restriction and degeneration of tensors; the asymptotic spectrum and its duality theorem</td>
+<td>Restriction is in Volume I ch. 4. The words "spectral point" and "asymptotic spectrum" do not occur in either volume.</td>
+</tr>
+<tr>
+<td>2. Explicit spectral points</td>
+<td>Support functionals, quantum functionals</td>
+<td>Not in the book.</td>
+</tr>
+<tr>
+<td>3. Euclidean tensor geometry</td>
+<td>Indices at points; half-perimeter (mean width) as the forced price</td>
+<td>Volume I ch. 4 (half-perimeter, sites, wires). The triangle and tripod are in the Volume II research bibliography.</td>
+</tr>
+<tr>
+<td>4. Arithmetic tensor geometry</td>
+<td>Spectral points compatible with 2-adic and size errors; local functionals at every place</td>
+<td>Volume II follows the two-error theorem (ch. 13–16). Places and heights are in ch. 1–5 and 21.</td>
+</tr>
+<tr>
+<td>5. Adelic comparison</td>
+<td>The product formula for tensors</td>
+<td>Volume II has the product formula for numbers and determinants (ch. 4) and "one account for all places" (ch. 21). The tensor version is cited, not proved.</td>
+</tr>
+<tr>
+<td>6. Each application's own machinery</td>
+<td>For the Riemann hypothesis paper: Dwork's congruences, Stepanov's method, digit arithmetic</td>
+<td>Outside the book's scope.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Classical background the manuscripts themselves cite.</strong> This list is taken from the history section of <em>The matrix multiplication exponent is nine fourths</em> and from the definitions in <em>Arithmetic tensor geometry</em>; it is not a reading list from memory.</p>
+<ul>
+<li>Strassen's seven-product identity and his asymptotic spectrum of tensors.</li>
+<li>The line from Pan, Bini and Schönhage through Coppersmith–Winograd and the laser method, which the paper credits for the earlier upper bounds.</li>
+<li>The survey of the asymptotic spectrum by Wigderson and Zuiddam, which the paper recommends for the framework.</li>
+<li>For lower bounds: Bläser, Landsberg, and Landsberg–Michałek on the rank and border rank of matrix multiplication.</li>
+</ul>
+<p>We have not checked bibliographic details of these beyond the names as the paper gives them. Full references are in the paper's bibliography.</p>
+<h2 id="what-a-reader-should-be-able-to-do-before-opening-the-foundational-paper">What a reader should be able to do before opening the foundational paper</h2>
+<p>From the two tables above, in the book's terms:</p>
+<ol>
+<li>Compute the half-perimeter price of a shared index on a triangle (Volume I ch. 4).</li>
+<li>Say what a local map may and may not do, and why it cannot raise a cut rank (Volume I ch. 4).</li>
+<li>Measure a rational number at every place and check the product formula (Volume II ch. 1–4).</li>
+<li>State what the two errors are and why they are different (Volume II ch. 15).</li>
+<li>Then learn one new term the book does not yet supply: <em>spectral point</em>. See <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Terminology-across-sources/">Terminology across sources</a>.</li>
+</ol>
+</article></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

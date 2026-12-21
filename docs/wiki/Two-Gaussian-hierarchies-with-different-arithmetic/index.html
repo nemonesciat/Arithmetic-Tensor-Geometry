@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two Gaussian hierarchies with different arithmetic · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Two-Gaussian-hierarchies-with-different-arithmetic/">
+<meta name="description" content="Use terminals $x,y$ and two internal vertices. Join all six pairs. Give the terminal edge weight $a$, the interior edge weight $b$, and the four other edges weight $c$."><meta property="og:title" content="Two Gaussian hierarchies with different arithmetic">
+<meta property="og:description" content="Use terminals $x,y$ and two internal vertices. Join all six pairs. Give the terminal edge weight $a$, the interior edge weight $b$, and the four other edges weight $c$."><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Two-Gaussian-hierarchies-with-different-arithmetic/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "Two Gaussian hierarchies with different arithmetic", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Two-Gaussian-hierarchies-with-different-arithmetic/", "description": "Use terminals $x,y$ and two internal vertices. Join all six pairs. Give the terminal edge weight $a$, the interior edge weight $b$, and the four other edges weight $c$.", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Wiki   /   Reading copy</div><h1>Two Gaussian hierarchies with different arithmetic</h1><a class="parent" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Two-Gaussian-hierarchies-with-different-arithmetic">Open current GitHub wiki page ↗</a><article class="wiki"><p><em><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Arithmetic-Renormalization/">Arithmetic Renormalization</a> · 2 of 6 · Proposed separation theorem</em></p>
+<p><strong>Claim.</strong> Two connected hierarchies of positive integer conductances have identical real two-terminal Gaussian kernels at every depth, including normalization. From depth two onward the difference of their grounded ranks modulo 2 is exactly one twelfth of the edge count.</p>
+<h2 id="a-cell-on-four-vertices">A cell on four vertices</h2>
+<p>Use terminals <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo separator="true">,</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x,y</annotation></semantics></math></span> and two internal vertices. Join all six pairs. Give the terminal edge weight <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span>, the interior edge weight <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span>, and the four other edges weight <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math></span>.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Cell</th>
+<th style="text-align:right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span></th>
+<th style="text-align:right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span></th>
+<th style="text-align:right"><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math></span></th>
+<th style="text-align:right">Effective conductance</th>
+<th style="text-align:right">Interior determinant</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>U</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">48</td>
+</tr>
+<tr>
+<td>V</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">48</td>
+</tr>
+</tbody>
+</table></div>
+<p>Write the two interior fields as <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mi>y</mi><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>2</mn><mo>+</mo><mi>u</mi></mrow><annotation encoding="application/x-tex">(x+y)/2+u</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>+</mo><mi>y</mi><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mn>2</mn><mo>+</mo><mi>v</mi></mrow><annotation encoding="application/x-tex">(x+y)/2+v</annotation></semantics></math></span>. Twice the energy is</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mo stretchy="false">(</mo><mi>a</mi><mo>+</mo><mi>c</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mi>y</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>+</mo><mo stretchy="false">(</mo><mi>b</mi><mo>+</mo><mn>2</mn><mi>c</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><msup><mi>u</mi><mn>2</mn></msup><mo>+</mo><msup><mi>v</mi><mn>2</mn></msup><mo stretchy="false">)</mo><mo>−</mo><mn>2</mn><mi>b</mi><mi>u</mi><mi>v</mi><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">(a+c)(x-y)^2+(b+2c)(u^2+v^2)-2buv.</annotation></semantics></math></span></p>
+<p>The interior determinant is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>b</mi><mo>+</mo><mn>2</mn><mi>c</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo>−</mo><msup><mi>b</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(b+2c)^2-b^2</annotation></semantics></math></span>. Multiplying every edge by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">w&gt;0</annotation></semantics></math></span> gives the same kernel for either cell,</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>K</mi><mi>w</mi></msub><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mn>2</mn><mi>π</mi></mrow><mrow><mi>w</mi><msqrt><mn>48</mn></msqrt></mrow></mfrac><mtext> </mtext><mi>exp</mi><mo>⁡</mo><mo stretchy="false">(</mo><mo>−</mo><mn>2</mn><mi>w</mi><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mi>y</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">K_w(x,y)=\frac{2\pi}{w\sqrt{48}}\,\exp(-2w(x-y)^2).</annotation></semantics></math></span></p>
+<p>Even the unnormalized real boundary function fails to distinguish them. Modulo 2 the grounded matrix of U is the three by three all-ones matrix and that of V vanishes.</p>
+<h2 id="two-substitution-rules">Two substitution rules</h2>
+<p>Start with two parallel unit edges, one labelled U and one V. At each step replace an edge of weight <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi></mrow><annotation encoding="application/x-tex">w</annotation></semantics></math></span> by its labelled cell scaled by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi></mrow><annotation encoding="application/x-tex">w</annotation></semantics></math></span>. Give each cell fresh interior vertices. The rules differ only in the labels assigned to the six new edges.</p>
+<ul>
+<li><strong>Stay.</strong> All children carry the parent label.</li>
+<li><strong>Switch.</strong> All children carry the opposite label.</li>
+</ul>
+<p>The two graphs at depth one agree. At depth <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span> each has <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>⋅</mo><msup><mn>6</mn><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">2\cdot6^n</annotation></semantics></math></span> edges, equally divided between the two labels.</p>
+<p><strong>Proof of real equivalence.</strong> At every level the product of the edge weights agrees in the two graphs. In passing to the next level the old product is raised to the sixth power and multiplied by the products of the cell weights, 81 and 128 respectively, each the same number of times in both graphs. Now eliminate the last generation. Each old weight is multiplied by four. The normalization over that generation depends only on the number and product of the old weights. Repeat backwards, including the common factor of four from each finer generation. Thus the final scalar agrees and the conductance is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>⋅</mo><msup><mn>4</mn><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">2\cdot4^n</annotation></semantics></math></span> in both graphs. This product check is necessary because scaling a cell changes its integral.</p>
+<p><strong>Proof of arithmetic separation.</strong> Ground one original terminal. In Stay every edge descended from the V seed is even after the first replacement. Every edge in the U branch is odd. At depth <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n\ge1</annotation></semantics></math></span> each of the <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>6</mn><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">6^{n-1}</annotation></semantics></math></span> newest U cells contributes a matrix <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><msup><mi>v</mi><mi>t</mi></msup></mrow><annotation encoding="application/x-tex">vv^t</annotation></semantics></math></span> modulo 2, where <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math></span> is its vertex indicator with the ground omitted. These columns are independent because each has private interior vertices. In fact the matrix of columns has an identity submatrix, so its product with its transpose has exactly the column count as rank. In Switch every path of at least two replacements contains a V factor. Every edge is then even.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th style="text-align:right">Depth</th>
+<th style="text-align:right">Edges</th>
+<th style="text-align:right">Conductance</th>
+<th style="text-align:right">Stay rank</th>
+<th style="text-align:right">Switch rank</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td style="text-align:right">72</td>
+<td style="text-align:right">32</td>
+<td style="text-align:right">6</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td style="text-align:right">432</td>
+<td style="text-align:right">128</td>
+<td style="text-align:right">36</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td style="text-align:right">2,592</td>
+<td style="text-align:right">512</td>
+<td style="text-align:right">216</td>
+<td style="text-align:right">0</td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td style="text-align:right">15,552</td>
+<td style="text-align:right">2,048</td>
+<td style="text-align:right">1,296</td>
+<td style="text-align:right">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/arithmetic-renormalization/check.py">reproduction script</a> constructs the matrices through depth five. Lean checks the energy identity and the parameter equalities. The induction and rank proof are given above.</p>
+<p><strong>What was lost?</strong> Even the two grounded determinants agree, by the internal determinant and effective conductance. The total valuation agrees while its distribution among Smith entries changes. The modular test uses extra integral structure invisible to the real experiment.</p>
+<p>Continue to <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Which-boundary-data-survive-every-gluing/">Which boundary data survive every gluing</a>.</p>
+<blockquote>
+<p><strong>Review, Claude, 19 December.</strong> No error found. Details and the checks made are on <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Arithmetic-renormalization-a-second-reading/">Arithmetic renormalization a second reading</a>.</p>
+</blockquote>
+</article></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

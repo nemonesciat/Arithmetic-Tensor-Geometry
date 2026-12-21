@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Transformer compression experiment code · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Transformer-compression-experiment-code/">
+<meta name="description" content="Copy the Python block to a file named experiment.py. Save these three files under the indicated names in a data directory, preserving their bytes and line endings. The script verifies SHA-256 before reading each artifact."><meta property="og:title" content="Transformer compression experiment code">
+<meta property="og:description" content="Copy the Python block to a file named experiment.py. Save these three files under the indicated names in a data directory, preserving their bytes and line endings. The script verifies SHA-256 before reading each artifact."><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Transformer-compression-experiment-code/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "Transformer compression experiment code", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Transformer-compression-experiment-code/", "description": "Copy the Python block to a file named experiment.py. Save these three files under the indicated names in a data directory, preserving their bytes and line endings. The script verifies SHA-256 before reading each artifact.", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Wiki   /   Reading copy</div><h1>Transformer compression experiment code</h1><a class="parent" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Transformer-compression-experiment-code">Open current GitHub wiki page ↗</a><article class="wiki">
+<p><em>Companion to <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Can-arithmetic-compress-a-transformer/">Can arithmetic compress a transformer</a> · 18 December 2026</em></p>
+<p>Copy the Python block to a file named <code>experiment.py</code>. Save these three files under the indicated names in a data directory, preserving their bytes and line endings. The script verifies SHA-256 before reading each artifact.</p>
+<ul>
+<li><a href="https://huggingface.co/karpathy/tinyllamas/resolve/0bd21da7698eaf29a0d7de3992de8a46ef624add/stories260K/stories260K.bin">stories260K.bin</a></li>
+<li><a href="https://huggingface.co/karpathy/tinyllamas/resolve/0bd21da7698eaf29a0d7de3992de8a46ef624add/stories260K/tok512.bin">tok512.bin</a></li>
+<li><a href="https://raw.githubusercontent.com/nemonesciat/Arithmetic-Tensor-Geometry/e1ab0838c2d1e9b0b9d6dae0fb3e59e5d0e2f406/README.md">README.md</a></li>
+</ul>
+<p>Run <code>python experiment.py path/to/data</code> with assertions enabled. Reference run on little-endian Windows with Python 3.12.16, NumPy 2.3.5 and zlib 1.4. NumPy is the only nonstandard dependency. Floating point, BLAS, tokenizer preprocessing and codec versions affect sizes. Reproduction should check byte equality on the local run. The forward pass is a batch NumPy implementation for this checkpoint, using the model’s own tokenizer merge scores on the restricted ASCII inputs. It does not execute downloaded model code.</p>
+<p>Packet modes 0 through 4 mean no prediction, lag-one XOR, lag-one modular difference plus zigzag, same-token XOR and same-token modular difference plus zigzag. In the book test the five sizes are baseline, lag options, scrambled labels, XOR options and full. The last five mode numbers describe the full packet.</p>
+<pre><code class="language-python">"""ATG side information experiment. Python 3.11+, NumPy. No model code execution."""
+import os
+os.environ["OPENBLAS_NUM_THREADS"]="1"
+os.environ["MKL_NUM_THREADS"]="1"
+from pathlib import Path
+from hashlib import sha256
+import struct, zlib, sys
+import numpy as np
+
+base = Path(sys.argv[1]) if len(sys.argv)&gt;1 else Path(".")
+def asset(name,digest):
+    data=(base/name).read_bytes()
+    if sha256(data).hexdigest()!=digest:
+        raise ValueError("Unexpected bytes: "+name)
+    return data
+
+model=asset("stories260K.bin","b0a507e7ad0f626624f17112325e66691f9076d622e1d3274d103d00299f2696")
+tok=asset("tok512.bin","037cb335abb25d1fa9e8ecae30ed2a3a8ace9302862ebcdc05d51a6bbb10c312")
+assert struct.unpack("&lt;7i",model[:28])==(64,172,5,8,4,512,512)
+
+# All formats encode byte strings of little-endian binary32 words.
+# Payloads below use fixed schemes agreed by the two endpoints.
+def pack(raw,mode):
+    if mode=="raw": return zlib.compress(raw,9)
+    x=np.frombuffer(raw,dtype=np.uint8).reshape(-1,4)
+    if mode=="bytes": y=x.T.tobytes()
+    if mode=="planes": y=np.packbits(np.unpackbits(x,axis=1).T).tobytes()
+    if mode=="split":
+        w=np.frombuffer(raw,dtype="&lt;u4")
+        exponent=((w&gt;&gt;23)&amp;255).astype("u1").tobytes()
+        tail=((w&amp;0x7fffff)|((w&gt;&gt;8)&amp;0x800000)).astype("&lt;u4").view("u1").reshape(-1,4)
+        h=zlib.compress(exponent,9)
+        return struct.pack("&lt;I",len(h))+h+tail[:,:3].tobytes()
+    return zlib.compress(y,9)
+
+def unpack(buf,mode):
+    if mode=="split":
+        n=struct.unpack("&lt;I",buf[:4])[0]
+        e=np.frombuffer(zlib.decompress(buf[4:4+n]),"u1").astype("&lt;u4")
+        a=np.frombuffer(buf[4+n:],"u1").reshape(-1,3)
+        w=np.pad(a,((0,0),(0,1))).copy().view("&lt;u4").ravel()
+        return ((w&amp;0x7fffff)|((w&amp;0x800000)&lt;&lt;8)|(e&lt;&lt;23)).astype("&lt;u4").tobytes()
+    raw=zlib.decompress(buf)
+    if mode=="raw":return raw
+    y=np.frombuffer(raw,"u1")
+    if mode=="bytes":return y.reshape(4,-1).T.tobytes()
+    return np.packbits(np.unpackbits(y).reshape(32,-1).T,axis=1).tobytes()
+
+def bench(tag,raw,header=b""):
+    sizes=[]
+    for m in ["raw","bytes","planes","split"]:
+        data=header+pack(raw,m)
+        assert header+unpack(data[len(header):],m)==header+raw
+        sizes.append(len(data))
+    print(tag,len(header)+len(raw),*sizes)
+
+# Weights end before the two unused 512 by 4 frequency tables.
+end=len(model)-4096*4
+print("name original zlib byte_shuffle bit_planes split_exponent")
+bench("file",model[28:],model[:28])
+bench("weights",model[28:end])
+w=np.frombuffer(model[28:end],"&lt;f4")
+def take(*shape):
+    global w
+    n=int(np.prod(shape))
+    a=w[:n].reshape(shape)
+    w=w[n:]
+    return a
+emb=take(512,64)
+attn=take(5,64)
+Wq,Wk,Wv,Wo=[take(5,d,64) for d in (64,32,32,64)]
+ff=take(5,64)
+W1,W2,W3=take(5,172,64),take(5,64,172),take(5,172,64)
+last=take(64)
+assert not w.size
+
+vocab={}
+p=4
+for i in range(512):
+    score,size=struct.unpack_from("&lt;fi",tok,p)
+    p+=8
+    vocab[tok[p:p+size]]=(score,i)
+    p+=size
+assert p==len(tok)
+def encode(text):
+    parts=[bytes([i]) for i in (" "+text).encode("ascii")]
+    while len(parts)&gt;1:
+        score,neg=max((vocab.get(a+b,(-1e9,0))[0],-i)
+                      for i,(a,b) in enumerate(zip(parts,parts[1:])))
+        if score==-1e9:break
+        i=-neg
+        parts[i:i+2]=[parts[i]+parts[i+1]]
+    return [1]+[vocab[b][1] for b in parts]
+
+def norm(x,weight):
+    return x/np.sqrt(np.mean(x*x,axis=-1,keepdims=True)+np.float32(1e-5))*weight
+def rope(x):
+    angles=np.arange(len(x),dtype="f")[:,None,None]*10000.**(-np.arange(4,dtype="f")/4)
+    c,s=np.cos(angles),np.sin(angles)
+    y=x.copy()
+    y[...,::2]=x[...,::2]*c-x[...,1::2]*s
+    y[...,1::2]=x[...,::2]*s+x[...,1::2]*c
+    return y
+
+def forward(ids,restore=None):
+    n=len(ids)
+    x=emb[ids]
+    cache=[]
+    gates=[]
+    for i in range(5):
+        z=norm(x,attn[i])
+        q=rope((z@Wq[i].T).reshape(n,8,8))
+        kv=np.hstack((z@Wk[i].T,z@Wv[i].T)).astype("&lt;f4")
+        if restore is not None:kv=restore[i]
+        cache.append(kv)
+        k=rope(kv[:,:32].reshape(n,4,8))
+        v=kv[:,32:].reshape(n,4,8)
+        a=q.transpose(1,0,2)@k.repeat(2,axis=1).transpose(1,2,0)
+        a/=np.float32(8**.5)
+        a[:,np.triu_indices(n,1)[0],np.triu_indices(n,1)[1]]=-np.inf
+        a=np.exp(a-a.max(-1,keepdims=True))
+        a/=a.sum(-1,keepdims=True)
+        x=x+(a@v.repeat(2,axis=1).transpose(1,0,2)).transpose(1,0,2).reshape(n,64)@Wo[i].T
+        z=norm(x,ff[i])
+        g=z@W1[i].T
+        b=z@W3[i].T
+        hidden=g/(1+np.exp(-g))*b
+        gates.append((g,g*b,hidden))
+        x=x+hidden@W2[i].T
+    return np.stack(cache),norm(x,last)@emb.T,np.array(gates,dtype="&lt;f4")
+# Every packet covers five 512 x 64 arrays of little-endian FP32 words.
+# Predict from an earlier decoded row. The reference graph is acyclic.
+def refs(ids):
+    prev={}
+    result=[]
+    for i,t in enumerate(ids):
+        result.append(prev.get(t,-1))
+        prev[t]=i
+    return result
+
+def residual(a,ref,kind):
+    p=a[ref].copy()
+    p[np.array(ref)&lt;0]=0
+    if kind==1:return a^p
+    d=a-p                       # subtraction modulo 2**32
+    return (d&lt;&lt;1) ^ (0-(d&gt;&gt;31)) # zigzag bijection
+
+def invert(y,ref,kind):
+    if kind==2:y=(y&gt;&gt;1) ^ (0-(y&amp;1))
+    for i,j in enumerate(ref):
+        if j&gt;=0:
+            if kind==1:y[i]^=y[j]
+            else:y[i]+=y[j]
+    return y
+
+# Five bytes per layer for method and byte count, one global flag.
+# Mode 0: plain. Modes 1/2: lag one. Modes 3/4: same token.
+def wire(cache,ids,limit,xor_only=False):
+    parts=[]
+    lag=list(range(-1,511))
+    same=refs(ids)
+    for x in cache:
+        a=x.view("&lt;u4")
+        options=[pack(a.tobytes(),"bytes")]
+        for code in range(1,limit+1):
+            delta=residual(a,lag if code&lt;=2 else same,1+(code-1)%2)
+            options.append(pack(delta.tobytes(),"bytes"))
+        code=min(([0,1,3] if xor_only else range(len(options))),key=lambda i:len(options[i]))
+        best=options[code]
+        parts.append(struct.pack("&lt;BI",code,len(best))+best)
+    use=any(part[0]&gt;2 for part in parts)
+    prefix=b""
+    if use:
+        tokens=zlib.compress(np.array(ids,dtype="&lt;u2").tobytes(),9)
+        prefix=struct.pack("&lt;H",len(tokens))+tokens
+    return bytes([use])+prefix+b"".join(parts)
+
+def decode(data):
+    flag,data=data[0],data[1:]
+    if flag:
+        length=struct.unpack("&lt;H",data[:2])[0]
+        ids=np.frombuffer(zlib.decompress(data[2:2+length]),"&lt;u2")
+        same=refs(ids)
+        data=data[2+length:]
+    result=[]
+    codes=[]
+    for _ in range(5):
+        code,n=struct.unpack("&lt;BI",data[:5])
+        y=np.frombuffer(unpack(data[5:n+5],"bytes"),"&lt;u4").reshape(512,64).copy()
+        data=data[n+5:]
+        if code:
+            y=invert(y,list(range(-1,511)) if code&lt;=2 else same,1+(code-1)%2)
+        result.append(y.view("&lt;f4"))
+        codes.append(code)
+    assert not data
+    return np.stack(result),codes
+
+story=("A little bird sat on the red gate. The cat watched the bird. "
+       "A little bird sat on the blue gate. The cat watched the bird. ")
+rng=np.random.default_rng(24)
+varied=" ".join("The %s %s found a %s by the %s." % (
+    rng.choice(["quiet","tiny","clever","little","happy","sleepy"]),
+    rng.choice(["girl","boy","cat","fox","dog","bird"]),
+    rng.choice(["key","hat","ball","book","cup","leaf"]),
+    rng.choice(["lake","tree","gate","house","river","hill"])) for _ in range(60))
+for label,ids in [("repeated",encode(story*20)[:512]),
+                  ("varied",encode(varied)[:512]),
+                  ("distinct",list(range(512)))]:
+    assert len(ids)==512
+    cache,logits,gates=forward(ids)
+    assert np.isfinite(logits).all()
+    print(label,"tokens",len(set(ids)),"unique rows",
+          [len({r.tobytes() for r in x}) for x in cache])
+    bench("KV",cache.tobytes())
+    bench("gate input",gates[:,0].tobytes())
+    bench("product without SiLU",gates[:,1].tobytes())
+    bench("gate output",gates[:,2].tobytes())
+    for limit in (0,2,4):
+        data=wire(cache,ids,limit)
+        restored,codes=decode(data)
+        assert restored.tobytes()==cache.tobytes()
+        _,out,_=forward(ids,restored)
+        assert logits.tobytes()==out.tobytes()
+        print("packet",limit,len(data),codes,"identical logits",logits.size)
+print("versions",sys.version.split()[0],np.__version__,zlib.ZLIB_RUNTIME_VERSION)
+# Additional fixed English sample, chosen after the synthetic runs.
+import re
+src=asset("README.md","ba7fc5cde2b922ae7acea0867e9acfa6ab40a434c3ab177a89d95601fb6400ea")
+text=" ".join(re.findall("[a-z]+",src.decode("utf8").lower()))
+# Separated chunks avoid quadratic merge search over the entire input.
+words=text.split()
+stream=[]
+for j in range(0,len(words),100):
+    stream+=encode(" ".join(words[j:j+100]))[1:]
+    if len(stream)&gt;=2048:break
+assert len(stream)&gt;=2048
+for j in range(4):
+    ids=stream[512*j:512*(j+1)]
+    cache,logits,_=forward(ids)
+    assert np.isfinite(logits).all()
+    sizes=[]
+    for index,limit in enumerate((0,2,4,4,4)):
+        labels=np.random.default_rng(j).permutation(ids).tolist() if index==2 else ids
+        data=wire(cache,labels,limit,xor_only=(index==3))
+        restored,codes=decode(data)
+        assert restored.tobytes()==cache.tobytes()
+        sizes.append(len(data))
+    _,out,_=forward(ids,restored)
+    assert logits.tobytes()==out.tobytes()
+    print("book",j,len(set(ids)),sizes,codes)
+</code></pre>
+</article></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

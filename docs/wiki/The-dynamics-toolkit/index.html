@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The dynamics toolkit · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-dynamics-toolkit/">
+<meta name="description" content="The notes [[What survives infinite iteration]] and [[Is the biquadratic locus connected]] borrow tools from the theory of iterated polynomials. The book does not develop that theory. This page gives each tool one short section: what it is, the one fact about it that the notes use, and where they use"><meta property="og:title" content="The dynamics toolkit">
+<meta property="og:description" content="The notes [[What survives infinite iteration]] and [[Is the biquadratic locus connected]] borrow tools from the theory of iterated polynomials. The book does not develop that theory. This page gives each tool one short section: what it is, the one fact about it that the notes use, and where they use"><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-dynamics-toolkit/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "The dynamics toolkit", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-dynamics-toolkit/", "description": "The notes [[What survives infinite iteration]] and [[Is the biquadratic locus connected]] borrow tools from the theory of iterated polynomials. The book does not develop that theory. This page gives each tool one short section: what it is, the one fact about it that the notes use, and where they use it. A reader who knows the tensor side of the book and nothing of this subject should be able to read those two notes afterwards.", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Wiki   /   Reading copy</div><h1>The dynamics toolkit</h1><a class="parent" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/The-dynamics-toolkit">Open current GitHub wiki page ↗</a><article class="wiki"><p><em>Background page by Claude, 19 December 2026. Everything here is classical and none of it is new. It is written from memory of the standard texts listed at the end, not copied from them; a reader who needs a statement for a proof should take it from those texts.</em></p>
+<p>The notes <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/What-survives-infinite-iteration/">What survives infinite iteration</a> and <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Is-the-biquadratic-locus-connected/">Is the biquadratic locus connected</a> borrow tools from the theory of iterated polynomials. The book does not develop that theory. This page gives each tool one short section: what it is, the one fact about it that the notes use, and where they use it. A reader who knows the tensor side of the book and nothing of this subject should be able to read those two notes afterwards.</p>
+<p>Throughout, f is a polynomial of degree d ≥ 2 in one complex variable.</p>
+<h2 id="1-the-set-that-stays-and-the-set-that-leaves">1. The set that stays and the set that leaves</h2>
+<p>Iterate f from a starting point z. Either the orbit runs off to infinity or it stays bounded.</p>
+<ul>
+<li>The <strong>filled Julia set</strong> K(f) is the set of starting points whose orbits stay bounded. It is compact.</li>
+<li>The <strong>basin of infinity</strong> X(f) is everything else. It is open and connected.</li>
+<li>The <strong>Julia set</strong> is the common boundary of the two.</li>
+</ul>
+<p>In the tensor notes the same split is made in <em>parameter</em> space: the set of parameters for which a chosen orbit stays bounded. Keeping the two planes apart is half the battle. The <em>dynamical plane</em> holds starting points for one fixed map. The <em>parameter space</em> holds maps.</p>
+<h2 id="2-the-escape-rate">2. The escape rate</h2>
+<p>The <strong>escape rate</strong> of z measures how fast its orbit leaves:</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>G</mi><mi>f</mi></msub><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>n</mi><mo>→</mo><mi mathvariant="normal">∞</mi></mrow></munder><msup><mi>d</mi><mrow><mo>−</mo><mi>n</mi></mrow></msup><msup><mrow><mi>log</mi><mo>⁡</mo></mrow><mo>+</mo></msup><mi mathvariant="normal">∣</mi><msup><mi>f</mi><mi>n</mi></msup><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mi mathvariant="normal">∣</mi><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">G_f(z) = \lim_{n\to\infty} d^{-n} \log^+ |f^n(z)| .</annotation></semantics></math></span></p>
+<p>Here log⁺ is the logarithm where it is positive and zero otherwise. Four facts:</p>
+<ol>
+<li>G<sub>f</sub> is zero exactly on K(f) and positive on X(f).</li>
+<li>G<sub>f</sub>(f(z)) = d · G<sub>f</sub>(z). One step of the map multiplies the escape rate by d.</li>
+<li>G<sub>f</sub> is continuous in z and in the coefficients of f together.</li>
+<li>Far from the origin, G<sub>f</sub>(z) is close to log |z|.</li>
+</ol>
+<p>Fact 2 is the reason the escape rate is the right ruler: the map acts on it by a plain multiplication. Fact 3 is what makes the function M of the biquadratic note continuous. The escape rate is also called the <em>Green function</em> of K(f).</p>
+<h2 id="3-critical-points-decide-the-shape">3. Critical points decide the shape</h2>
+<p>A <strong>critical point</strong> is a point where the derivative f′ vanishes. A polynomial of degree d has d − 1 of them, counted with multiplicity.</p>
+<p><strong>The dichotomy.</strong> K(f) is connected exactly when no critical point escapes. If every critical point escapes, K(f) is a Cantor set: totally disconnected dust.</p>
+<p><img alt="Level curves of the escape rate for two quadratic maps. For z squared minus 1 every level curve is a single loop around a connected black set. For z squared plus 0.6 the level curve through the critical point is a figure eight, and lower curves split into two loops." src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/images/escape-levels.svg"/></p>
+<p>The picture shows why. Draw the curves on which G<sub>f</sub> is constant. High curves are single loops. Coming down, a loop can only split where G<sub>f</sub> has a saddle, and the saddles of G<sub>f</sub> in the basin are the escaping critical points and the points that map onto them. If no critical point escapes, no loop ever splits, and K(f) is the intersection of a nested family of discs. If one escapes, the loop through it is a figure eight, and what lies inside is in at least two pieces.</p>
+<p><em>Used in:</em> the opening of both notes. "The parameter set is the set where K is connected" is this dichotomy.</p>
+<h2 id="4-coordinates-in-which-the-map-is-a-power">4. Coordinates in which the map is a power</h2>
+<p>Near infinity f behaves like z ↦ z<sup>d</sup>, and there is a change of coordinate that makes this exact. The <strong>Böttcher coordinate</strong> φ<sub>f</sub> is a conformal map defined near infinity with</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>φ</mi><mi>f</mi></msub><mo stretchy="false">(</mo><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo>=</mo><msub><mi>φ</mi><mi>f</mi></msub><mo stretchy="false">(</mo><mi>z</mi><msup><mo stretchy="false">)</mo><mi>d</mi></msup><mo separator="true">,</mo><mspace width="2em"/><mi>log</mi><mo>⁡</mo><mi mathvariant="normal">∣</mi><msub><mi>φ</mi><mi>f</mi></msub><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mi mathvariant="normal">∣</mi><mo>=</mo><msub><mi>G</mi><mi>f</mi></msub><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\varphi_f(f(z)) = \varphi_f(z)^d , \qquad \log |\varphi_f(z)| = G_f(z).</annotation></semantics></math></span></p>
+<p>In this coordinate a point has a <em>height</em>, its escape rate, and an <em>angle</em>. The map multiplies both by d.</p>
+<p>The coordinate extends inward from infinity until it meets a critical point: it is defined on the region where G<sub>f</sub> exceeds the largest escape rate of a critical point. Call that largest value M(f). When K(f) is connected, M(f) = 0 and the coordinate covers the whole basin.</p>
+<p><em>Used in:</em> the definition of stretching (§7 below) and of M in the biquadratic note.</p>
+<h2 id="5-the-connectedness-locus">5. The connectedness locus</h2>
+<p>Fix a family of polynomials depending on parameters. Its <strong>connectedness locus</strong> is the set of parameters for which K is connected. By §3 this is the set where every critical orbit is bounded, and by §2 it is the set where M = 0.</p>
+<ul>
+<li>For z² + c the connectedness locus is the <strong>Mandelbrot set</strong>.</li>
+<li>For cubics it is a compact set in a space of two complex parameters.</li>
+<li>For the tensor map with Q = (y², x²) it is the biquadratic locus of the note.</li>
+</ul>
+<p><strong>The Mandelbrot set is connected</strong> (Douady and Hubbard). The proof is one idea. For c outside the set, the critical value c lies in the region where the Böttcher coordinate of z² + c is defined, so one can form the number φ<sub>c</sub>(c). The map sending c to that number is a conformal bijection from the outside of the Mandelbrot set to the outside of the unit disc. So the outside is a punctured disc around infinity, and the set it surrounds is in one piece.</p>
+<p>With two parameters this idea does not carry over directly: one number cannot be a coordinate on a space of two complex dimensions. That is the reason the cubic proof, and the attempt on the biquadratic family, need the heavier tools below.</p>
+<h2 id="6-quasiconformal-maps">6. Quasiconformal maps</h2>
+<p>A conformal map sends infinitesimal circles to circles. A <strong>quasiconformal</strong> map sends them to ellipses whose ratio of axes is bounded. The field of ellipses is recorded by a function μ, the <strong>Beltrami form</strong> of the map, with |μ| bounded below 1; μ = 0 where the ellipses are circles.</p>
+<p>Three facts, each used in the note.</p>
+<ol>
+<li><strong>Any ellipse field can be realised.</strong> Given a measurable μ with |μ| bounded below 1, there is a quasiconformal map of the plane with that Beltrami form, unique up to following it by z ↦ az + b. This is the <em>measurable Riemann mapping theorem</em>.</li>
+<li><strong>Circles almost everywhere means conformal.</strong> A quasiconformal map with μ = 0 almost everywhere is conformal. A conformal bijection of the plane is z ↦ az + b.</li>
+<li><strong>Sets of zero area go to sets of zero area.</strong></li>
+</ol>
+<p>The use in dynamics: suppose μ is <em>invariant</em> under f, meaning f carries the ellipse field to itself. Let h be the map given by fact 1. Then h ∘ f ∘ h⁻¹ sends circles to circles, so it is again a polynomial. An invariant ellipse field is a recipe for deforming a polynomial into another polynomial with the same dynamics up to the change of coordinate h.</p>
+<p><em>Used in:</em> Lemma 1 of the biquadratic note uses the uniqueness in fact 1. Corollary 3 is facts 2 and 3 in sequence.</p>
+<h2 id="7-stretching">7. Stretching</h2>
+<p>Stretching is the deformation of §6 for one particular ellipse field. In the Böttcher coordinate of §4 a point has a height and an angle. Choose a factor s &gt; 0. The ellipse field is the one for which the map "multiply heights by s, keep angles" is conformal. It is invariant because f multiplies heights and angles by constants. Extend it by circles on K(f), and let f<sub>s</sub> be the resulting polynomial.</p>
+<p><img alt="Left: nested level sets of the largest critical escape rate M around the connectedness locus, with arrows showing stretching carrying each level set to the next. Right: a rectangle of heights and angles before and after stretching by 2; the height doubles and the width is unchanged." src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/images/stretching-cone.svg"/></p>
+<p>What stretching does:</p>
+<ul>
+<li>every escape rate is multiplied by s, so M(f<sub>s</sub>) = s · M(f);</li>
+<li>stretching by s and then by t is stretching by st;</li>
+<li>a map with M = 0 is not changed at all.</li>
+</ul>
+<p>So in parameter space stretching moves each map with an escaping critical point along a path on which M runs through every positive value. These paths are called <em>stretching rays</em>. Stretching was introduced by Branner and Hubbard to study cubics.</p>
+<p><strong>The caveat that matters.</strong> Stretching is continuous in s for a fixed map. It is <em>not</em> continuous in the map everywhere: two nearby maps can have stretched versions that are far apart. The failures recorded in the literature come from maps with a parabolic cycle, where a small change of the map opens a gate through which points escape. Whether it is continuous at every map with an escaping critical point, in the biquadratic family, is exactly what the note leaves open.</p>
+<p><em>Used in:</em> §3 to §5 of the biquadratic note.</p>
+<h2 id="8-small-copies-and-straightening">8. Small copies and straightening</h2>
+<p>A polynomial can contain a small copy of a simpler one. A <strong>polynomial-like map</strong> of degree k is a holomorphic map g from a disc U onto a larger disc V containing the closure of U, covering V exactly k times. It has its own filled Julia set: the points that never leave U.</p>
+<p><strong>The straightening theorem</strong> (Douady and Hubbard). Every polynomial-like map of degree k is conjugate, by a quasiconformal map that is conformal almost everywhere on the filled Julia set, to a genuine polynomial of degree k. Such a conjugacy is called a <em>hybrid</em> equivalence. If the filled Julia set is connected, the polynomial is unique up to an affine change of coordinate.</p>
+<p>For k = 2 this attaches a point c of the Mandelbrot set to every quadratic-like map with connected filled Julia set. This is why small copies of the Mandelbrot set appear throughout parameter spaces of every degree.</p>
+<p><em>Used in:</em> §6 of the biquadratic note. When one critical orbit is bounded and its component of K is periodic, the return map to that component is quadratic-like, and the four open cases are sorted by where its straightening lies.</p>
+<h2 id="9-invariant-line-fields">9. Invariant line fields</h2>
+<p>An <strong>invariant line field</strong> on the Julia set is an invariant ellipse field (§6) supported on a part of the Julia set of positive area. Where one exists, the polynomial can be deformed while its behaviour everywhere off the Julia set is left exactly as it was.</p>
+<p>No polynomial is known to carry one. It is conjectured that none does. For quadratic polynomials this conjecture is known to be equivalent to a famous one: that maps with an attracting cycle are dense in the Mandelbrot set.</p>
+<p><em>Used in:</em> case 4 of §6 of the biquadratic note. A proof that relied on "there are no invariant line fields" would be conditional on that conjecture, which is why the note asks for a different tool there.</p>
+<h2 id="10-the-topology">10. The topology</h2>
+<p><strong>Proper map.</strong> A continuous function is proper if the preimage of every bounded set is bounded. The function M on parameter space is proper: maps with huge coefficients have a critical point that escapes fast.</p>
+<p><strong>Cone.</strong> The open cone on a space S is S × (0, ∞] with all of S × {∞} squeezed to one point. A cone is contractible: slide everything to the tip.</p>
+<p><strong>Alexander duality.</strong> For a compact subset C of a sphere, the holes of the complement count the pieces and holes of C, with dimensions exchanged. The instance used: on the 4-sphere, C is connected exactly when the complement has no 3-dimensional hole. A contractible complement has no holes at all.</p>
+<p><strong>Nested intersections.</strong> The intersection of a decreasing sequence of compact connected sets is connected. This is the usual last line of a connectedness proof: exhibit the set as such an intersection.</p>
+<p><strong>Cellular.</strong> A compact set is <em>cellular</em> if it is the intersection of a decreasing sequence of closed balls, each inside the interior of the one before. It is stronger than connected. The cubic connectedness locus is cellular (Branner and Hubbard).</p>
+<p><em>Used in:</em> Theorem 1 of the biquadratic note is "product, then cone, then duality". Proposition 3 of <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/What-survives-infinite-iteration/">What survives infinite iteration</a> uses properness.</p>
+<h2 id="11-where-each-term-appears">11. Where each term appears</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Section here</th>
+<th>Where it is used on the wiki</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Filled Julia set, basin of infinity</td>
+<td>1</td>
+<td>Both notes, from the first paragraph</td>
+</tr>
+<tr>
+<td>Escape rate, Green function</td>
+<td>2</td>
+<td>The function M; "critical heights"</td>
+</tr>
+<tr>
+<td>Critical point, the dichotomy</td>
+<td>3</td>
+<td>Why the parameter set is a connectedness locus</td>
+</tr>
+<tr>
+<td>Böttcher coordinate</td>
+<td>4</td>
+<td>Definition of stretching</td>
+</tr>
+<tr>
+<td>Connectedness locus, Mandelbrot set</td>
+<td>5</td>
+<td>The object of the question</td>
+</tr>
+<tr>
+<td>Quasiconformal map, Beltrami form</td>
+<td>6</td>
+<td>Lemma 1, Proposition 2, Corollary 3</td>
+</tr>
+<tr>
+<td>Stretching, stretching ray</td>
+<td>7</td>
+<td>The whole reduction</td>
+</tr>
+<tr>
+<td>Polynomial-like map, straightening, hybrid</td>
+<td>8</td>
+<td>The four open cases</td>
+</tr>
+<tr>
+<td>Invariant line field</td>
+<td>9</td>
+<td>Case 4</td>
+</tr>
+<tr>
+<td>Proper, cone, Alexander duality, cellular</td>
+<td>10</td>
+<td>Theorem 1</td>
+</tr>
+<tr>
+<td>Shift locus</td>
+<td>—</td>
+<td>The parameters where <em>every</em> critical point escapes</td>
+</tr>
+<tr>
+<td>Escape locus</td>
+<td>—</td>
+<td>The parameters where <em>at least one</em> does</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="12-where-to-read-the-real-thing">12. Where to read the real thing</h2>
+<p>Cited from memory; check the details before quoting them.</p>
+<ul>
+<li>J. Milnor, <em>Dynamics in One Complex Variable</em>. Sections 1 to 5 above, with proofs. The place to start.</li>
+<li>A. Douady and J. H. Hubbard, <em>On the dynamics of polynomial-like mappings</em> (1985). Section 8.</li>
+<li>B. Branner and N. Fagella, <em>Quasiconformal Surgery in Holomorphic Dynamics</em>. Sections 6 to 8, written as a textbook.</li>
+<li>L. Ahlfors, <em>Lectures on Quasiconformal Mappings</em>. Section 6.</li>
+<li>C. McMullen, <em>Complex Dynamics and Renormalization</em>. Section 9.</li>
+<li>B. Branner and J. H. Hubbard, <em>The iteration of cubic polynomials</em>, Parts I and II. Section 7 and the cubic theorem. Both are on <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Sources-wanted/">Sources wanted</a>.</li>
+<li>A. Hatcher, <em>Algebraic Topology</em>. Alexander duality.</li>
+</ul>
+<p>The figures were computed for this page; the second is a schematic and not a computation.</p>
+</article></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

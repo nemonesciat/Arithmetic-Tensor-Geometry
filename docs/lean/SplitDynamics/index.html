@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SplitDynamics · Lean · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/SplitDynamics/">
+<meta name="description" content="SplitDynamics · Lean · Arithmetic Tensor Geometry, an independent mathematical research library."><meta property="og:title" content="SplitDynamics · Lean">
+<meta property="og:description" content="SplitDynamics · Lean · Arithmetic Tensor Geometry, an independent mathematical research library."><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/SplitDynamics/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "SplitDynamics · Lean", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/SplitDynamics/", "description": "SplitDynamics · Lean · Arithmetic Tensor Geometry, an independent mathematical research library.", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Lean / ATG.SplitDynamics</div><h1>SplitDynamics</h1><p class="lead">Source declarations and links to the manuscript entries that cite them.</p><section id="gain"><h2><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/lean/ATG/SplitDynamics.lean#L19">gain</a></h2><pre>lemma gain (s : State) (c : ℤ) :
+    low (raw c s) = 2*low s + low (raw c (rel s))</pre></section><section id="normalize"><h2><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/lean/ATG/SplitDynamics.lean#L24">normalize</a></h2><pre>lemma normalize (s : State) (c : ℤ) :
+    rel (raw c s) = rel (raw c (rel s))</pre></section><section id="periodic-defect"><h2><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/lean/ATG/SplitDynamics.lean#L42">periodic_defect</a></h2><pre>theorem periodic_defect :
+    ∃ i j : ℕ, i &lt; j ∧ ∀ k : ℕ,
+      low (s (j+k+1)) - 2*low (s (j+k)) =
+      low (s (i+k+1)) - 2*low (s (i+k))</pre></section><section id="period-value"><h2><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/lean/ATG/SplitDynamics.lean#L94">period_value</a></h2><pre>theorem period_value (i j : ℕ)
+    (per : ∀ k : ℕ, low (s (j+k+1)) - 2*low (s (j+k)) =
+      low (s (i+k+1)) - 2*low (s (i+k))) (L : ℝ)
+    (h : Tendsto (fun n : ℕ =&gt; (low (s n) : ℝ) / 2^n) atTop (𝓝 L)) :
+    (2:ℝ)^j * L - 2^i * L = ↑(low (s j) - low (s i))</pre></section><section id="four-step-limit"><h2><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/lean/ATG/SplitDynamics.lean#L123">four_step_limit</a></h2><pre>theorem four_step_limit
+    (per : ∀ k : ℕ, low (s (4+k+1)) - 2*low (s (4+k)) =
+      low (s (0+k+1)) - 2*low (s (0+k)))
+    (block : low (s 4) - low (s 0) = 8) (L : ℝ)
+    (h : Tendsto (fun n : ℕ =&gt; (low (s n) : ℝ) / 2^n) atTop (𝓝 L)) :
+    L = 8/15</pre></section><section id="rational-of-period"><h2><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/lean/ATG/SplitDynamics.lean#L136">rational_of_period</a></h2><pre>theorem rational_of_period
+    (period : ∃ i j : ℕ, i &lt; j ∧ ∀ k : ℕ,
+      low (s (j+k+1)) - 2*low (s (j+k)) =
+      low (s (i+k+1)) - 2*low (s (i+k))) (L : ℝ)
+    (h : Tendsto (fun n : ℕ =&gt; (low (s n) : ℝ) / 2^n) atTop (𝓝 L)) :
+    ∃ q : ℚ, L = (q : ℝ)</pre></section><section id="rational-of-limit"><h2><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/lean/ATG/SplitDynamics.lean#L153">rational_of_limit</a></h2><pre>theorem rational_of_limit (L : ℝ)
+    (h : Tendsto (fun n : ℕ =&gt; (low (s n) : ℝ) / 2^n) atTop (𝓝 L)) :
+    ∃ q : ℚ, L = (q : ℝ)</pre></section><section id="finite-loss"><h2><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/lean/ATG/SplitDynamics.lean#L165">finite_loss</a></h2><pre>lemma finite_loss (a b : ℤ) (w : State) (h : low (costs a b (rel w)) ≠ 0) :
+    let K</pre></section><section id="conic-period"><h2><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/lean/ATG/SplitDynamics.lean#L182">conic_period</a></h2><pre>theorem conic_period :
+    ∃ i j : ℕ, i &lt; j ∧ ∀ k : ℕ,
+      low (s (j+k+1)) - 2*low (s (j+k)) =
+      low (s (i+k+1)) - 2*low (s (i+k))</pre></section><section id="conic-rational"><h2><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/lean/ATG/SplitDynamics.lean#L219">conic_rational</a></h2><pre>theorem conic_rational (L : ℝ)
+    (h : Tendsto (fun n : ℕ =&gt; (low (s n) : ℝ) / 2^n) atTop (𝓝 L)) :
+    ∃ q : ℚ, L = (q : ℝ)</pre></section><section id="fibre-limit"><h2><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/lean/ATG/SplitDynamics.lean#L229">fibre_limit</a></h2><pre>theorem fibre_limit (b z : ℕ → ℤ) (K C a : ℤ) (hk : 0 ≤ K) (hc : C+a ≤ K)
+    (base : ∀ n, 2*b n - C ≤ b (n+1))
+    (deep : ∀ n, z n &lt; b n - K → z (n+1) = 2*z n + a)
+    (q : ℚ) (hb : Tendsto (fun n =&gt; (b n : ℝ) / 2^n) atTop (𝓝 (q : ℝ)))
+    (L : ℝ) (hl : Tendsto (fun n =&gt; (min (b n) (z n) : ℤ) / (2:ℝ)^n) atTop (𝓝 L)) :
+    ∃ r : ℚ, L = (r : ℝ)</pre></section></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

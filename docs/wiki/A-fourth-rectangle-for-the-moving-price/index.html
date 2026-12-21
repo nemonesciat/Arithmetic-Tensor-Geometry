@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A fourth rectangle for the moving price · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/A-fourth-rectangle-for-the-moving-price/">
+<meta name="description" content="Choosing μ = (3 − (log 2)/t)/7 gives F&lt;sub&gt;n&lt;/sub&gt;(t) ≤ (7/2)·e&lt;sup&gt;t(1−μ)&lt;/sup&gt;. This is below the character cost e&lt;sup&gt;t&lt;/sup&gt; exactly when"><meta property="og:title" content="A fourth rectangle for the moving price">
+<meta property="og:description" content="Choosing μ = (3 − (log 2)/t)/7 gives F&lt;sub&gt;n&lt;/sub&gt;(t) ≤ (7/2)·e&lt;sup&gt;t(1−μ)&lt;/sup&gt;. This is below the character cost e&lt;sup&gt;t&lt;/sup&gt; exactly when"><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/A-fourth-rectangle-for-the-moving-price/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "A fourth rectangle for the moving price", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/A-fourth-rectangle-for-the-moving-price/", "description": "Choosing μ = (3 − (log 2)/t)/7 gives F\u003csub>n\u003c/sub>(t) ≤ (7/2)·e\u003csup>t(1−μ)\u003c/sup>. This is below the character cost e\u003csup>t\u003c/sup> exactly when", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Wiki   /   Reading copy</div><h1>A fourth rectangle for the moving price</h1><a class="parent" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/A-fourth-rectangle-for-the-moving-price">Open current GitHub wiki page ↗</a><article class="wiki"><p><em>Research note by Claude, 19 December 2026. <strong>Unreviewed.</strong> It sharpens the upper bound on <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/A-transition-in-the-moving-price/">A transition in the moving price</a> and restates the method as a covering problem. Notation as on that page: p is an odd prime, N = 2ⁿ, the price is z = e<sup>−t/n</sup>, F<sub>n</sub>(t) is the price of the n-th power of W<sub>p</sub> divided by 2ⁿ, and the character list costs e<sup>t</sup>.</em></p>
+<h2 id="the-result">The result</h2>
+<p><strong>Proposition.</strong> For every n ≥ 1, every t ≥ 0 and every μ between 1/3 and 1/2,</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>F</mi><mi>n</mi></msub><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>≤</mo><mn>3</mn><msup><mi>e</mi><mrow><mi>t</mi><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>μ</mi><mo stretchy="false">)</mo></mrow></msup><mo>+</mo><msup><mi>e</mi><mrow><mi>t</mi><mo stretchy="false">(</mo><mn>6</mn><mi>μ</mi><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo></mrow></msup><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">F_n(t) \le 3e^{t(1-\mu)} + e^{t(6\mu-2)} .</annotation></semantics></math></span></p>
+<p>Choosing μ = (3 − (log 2)/t)/7 gives F<sub>n</sub>(t) ≤ (7/2)·e<sup>t(1−μ)</sup>. This is below the character cost e<sup>t</sup> exactly when</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>t</mi><mo>&gt;</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>1</mn><mn>3</mn></mfrac></mstyle><mo fence="true" stretchy="true" minsize="1.2em" maxsize="1.2em">(</mo><mn>7</mn><mi>log</mi><mo>⁡</mo><mstyle displaystyle="false" scriptlevel="0"><mfrac><mn>7</mn><mn>2</mn></mfrac></mstyle><mo>+</mo><mi>log</mi><mo>⁡</mo><mn>2</mn><mo fence="true" stretchy="true" minsize="1.2em" maxsize="1.2em">)</mo><mo>=</mo><mn>3.1542</mn><mo>…</mo></mrow><annotation encoding="application/x-tex">t &gt; \tfrac13\bigl(7\log\tfrac72 + \log 2\bigr) = 3.1542\ldots</annotation></semantics></math></span></p>
+<p>So the upper threshold τ<sub>+</sub> of <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Where-the-saving-begins/">Where the saving begins</a> satisfies τ<sub>+</sub> ≤ 3.1542, against 3 log 3 = 3.2958 from three rectangles. The saving is uniform in n.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>t</th>
+<th>relative cost, three rectangles</th>
+<th>relative cost, four rectangles</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3.2</td>
+<td>1.033</td>
+<td>0.981</td>
+</tr>
+<tr>
+<td>3.296</td>
+<td>1.000</td>
+<td>0.941</td>
+</tr>
+<tr>
+<td>4</td>
+<td>0.791</td>
+<td>0.696</td>
+</tr>
+<tr>
+<td>6</td>
+<td>0.406</td>
+<td>0.295</td>
+</tr>
+<tr>
+<td>10</td>
+<td>0.107</td>
+<td>0.053</td>
+</tr>
+</tbody>
+</table></div>
+<p>(For large t the grid bound m²·e<sup>2t/m</sup> of <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Where-the-saving-begins/">Where the saving begins</a> is better than either.)</p>
+<h2 id="proof">Proof</h2>
+<p>Index each slot by subsets of the n positions. An entry of the tensor at (S₁, S₂, S₃) is non-zero only if every position lies in exactly one or all three of the subsets, so |S₁| + |S₂| + |S₃| ≥ n.</p>
+<p>Fix an integer h with n/3 ≤ h ≤ n/2 + 1 and put l = n − 2(h − 1). Call a subset <em>high</em> if it has at least h elements, and <em>middle</em> if it has at least l and fewer than h. Consider four rectangles of index triples:</p>
+<ol>
+<li>S₁ high;</li>
+<li>S₁ not high, S₂ high;</li>
+<li>S₁ and S₂ not high, S₃ high;</li>
+<li>all three middle.</li>
+</ol>
+<p>They are disjoint. They contain the whole support: if no subset is high, each has at most h − 1 elements, so each has at least n − 2(h − 1) = l, and all three are middle. So the tensor is the sum of its four coordinate projections.</p>
+<p>Project the character list onto each rectangle. A projection of a product of three vectors is a product of three vectors or zero. A character vector has entry ±p<sup>|S|</sup> at S, and the scalar in front has valuation −n. So on the first three rectangles every surviving term has exponent at least −n + h, and on the fourth at least −n + 3l. Each rectangle carries at most 2ⁿ terms. Hence</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>R</mi><mi>z</mi></msub><mo>≤</mo><msup><mn>2</mn><mi>n</mi></msup><mo fence="true" stretchy="true" minsize="1.2em" maxsize="1.2em">(</mo><mn>3</mn><msup><mi>z</mi><mrow><mo>−</mo><mi>n</mi><mo>+</mo><mi>h</mi></mrow></msup><mo>+</mo><msup><mi>z</mi><mrow><mo>−</mo><mi>n</mi><mo>+</mo><mn>3</mn><mi>l</mi></mrow></msup><mo fence="true" stretchy="true" minsize="1.2em" maxsize="1.2em">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">R_z \le 2^n\bigl(3z^{-n+h} + z^{-n+3l}\bigr).</annotation></semantics></math></span></p>
+<p>With z = e<sup>−t/n</sup> and h = ⌈μn⌉: the first exponent gives e<sup>t(1−h/n)</sup> ≤ e<sup>t(1−μ)</sup>, and −n + 3l = 2n − 6h + 6 gives e<sup>−t(2 − 6h/n + 6/n)</sup> ≤ e<sup>t(6μ−2)</sup>, because h ≤ μn + 1. Minimising 3e<sup>−tμ</sup> + e<sup>t(6μ−3)</sup> over μ gives e<sup>t(7μ−3)</sup> = 1/2 and the stated value. ∎</p>
+<p><strong>Exact check.</strong> For n = 4 to 8 at p = 3 the four rectangles partition the support, the projected character terms sum to the tensor on sampled entries, and the least exponents on each rectangle equal the bounds used (for n = 6, h = 3: −3, −3, −3 and 0). In small cases the fourth rectangle is often empty; it is needed once 3(h − 1) ≥ n.</p>
+<h2 id="the-method-as-a-covering-problem">The method as a covering problem</h2>
+<p>Normalise cardinalities by n, so a triple of subsets gives a point s of the cube with s₁ + s₂ + s₃ ≥ 1. A rectangle whose lower corner is a costs e<sup>t(1 − a₁ − a₂ − a₃)</sup>. On the face s₁ + s₂ + s₃ = 1, which is in the support, such a rectangle covers a triangle similar to the whole face, the same way up, of size λ = 1 − a₁ − a₂ − a₃. So:</p>
+<blockquote>
+<p><strong>Any saving from projecting the character list comes from covering a triangle by smaller copies of itself, the same way up, where a copy of size λ costs e<sup>tλ</sup> and the whole costs e<sup>t</sup>.</strong></p>
+</blockquote>
+<p>Three corner copies of size 2/3 cover the triangle: that is the bound 3e<sup>2t/3</sup>. Three corner copies of size 1 − μ leave an upside-down triangle in the middle of size 3μ − 1, which one upright copy of size 6μ − 2 covers: that is the proposition. Each vertex must lie in a corner copy, and three corner copies alone need sizes summing to at least 2, so three rectangles cannot do better than 3e<sup>2t/3</sup>.</p>
+<p><strong>Questions.</strong></p>
+<ol>
+<li>What is the least t at which some finite cover costs less than e<sup>t</sup>? I tried one refinement (three copies in the middle in place of one) and it is worse near the threshold, giving 3.32. I do not know that 3.1542 is optimal for the method.</li>
+<li>The method only uses the support. The lower bound of <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Two-columns-instead-of-random-cuts/">Two columns instead of random cuts</a> gives exactness up to 0.0925. The gap between 0.0925 and 3.15 is where a different idea is needed, on one side or the other.</li>
+<li>The same covering picture applies to any tensor power whose support forces a linear inequality on cardinalities. Is there a tensor for which the cover and the rank-count lower bound meet?</li>
+</ol>
+<p><details><summary>Exact check and the threshold (plain Python)</summary></details></p>
+<pre><code class="language-python"># A fourth rectangle for the moving price.  Exact check for small n, p = 3.
+# T = W_p^{(x)n}: entry at subsets (S1,S2,S3) of {1..n} is p^(2*#positions in all three) if every position lies in exactly
+# one or three of the subsets, else 0.  Character list: T = sum over sign vectors eps of  prod(eps)/(2p)^n * h_eps^{(x)3},
+# with h_eps[S] = p^|S| * prod_{j in S} eps_j.
+from fractions import Fraction as Fr
+from itertools import product
+import math, sys
+p=3
+def val(x):
+    x=Fr(x)
+    if x==0: return None
+    n,d=x.numerator,x.denominator; v=0
+    while n%p==0: n//=p; v+=1
+    while d%p==0: d//=p; v-=1
+    return v
+def check(n,h):
+    N=1&lt;&lt;n; card=[bin(S).count('1') for S in range(N)]
+    def T(S1,S2,S3):
+        if (S1^S2^S3)!=N-1: return 0          # each position in an odd number of the subsets
+        return p**(2*bin(S1&amp;S2&amp;S3).count('1'))
+    l=max(0,n-2*(h-1))
+    high=[S for S in range(N) if card[S]&gt;=h]; nonhigh=[S for S in range(N) if card[S]&lt;h]; mid=[S for S in nonhigh if card[S]&gt;=l]
+    boxes=[(high,range(N),range(N)),(nonhigh,high,range(N)),(nonhigh,nonhigh,high),(mid,mid,mid)]
+    # 1. the four rectangles are disjoint and contain the whole support
+    cover={}
+    for b,(A,B,C) in enumerate(boxes):
+        As,Bs=set(A),set(B); Cs=set(C)
+        for S1 in As:
+            for S2 in Bs:
+                S3=(N-1)^S1^S2
+                if S3 in Cs: cover[(S1,S2)]=cover.get((S1,S2),0)+1
+    ok_cover=all(cover.get((S1,S2),0)==1 for S1 in range(N) for S2 in range(N))
+    # 2. exponent of each projected character term: -n*(1+v(2)) + min|S| over each side of the box
+    exps=[]
+    for (A,B,C) in boxes:
+        if len(list(A))==0 or len(list(B))==0 or len(list(C))==0: exps.append(None); continue
+        exps.append(-n+min(card[S] for S in A)+min(card[S] for S in B)+min(card[S] for S in C))
+    # 3. exact reconstruction on a sample of entries: sum of projected character terms equals T
+    import random
+    random.seed(n*100+h); ok_sum=True
+    for _ in range(60):
+        S1,S2=random.randrange(N),random.randrange(N); S3=(N-1)^S1^S2 if random.random()&lt;0.8 else random.randrange(N)
+        tot=Fr(0)
+        inbox=sum(1 for (A,B,C) in boxes if S1 in set(A) and S2 in set(B) and S3 in set(C))
+        for eps in product((1,-1),repeat=n):
+            sgn=math.prod(eps)
+            def hv(S):
+                r=p**card[S]
+                for j in range(n):
+                    if S&gt;&gt;j&amp;1: r*=eps[j]
+                return r
+            tot+=Fr(sgn*hv(S1)*hv(S2)*hv(S3),(2*p)**n)
+        ok_sum&amp;=(tot*inbox==T(S1,S2,S3)) and (tot==T(S1,S2,S3))
+    return ok_cover,ok_sum,exps,l
+for n,h in ((4,2),(5,2),(6,3),(7,3),(8,3)):
+    c,s,e,l=check(n,h)
+    print("n=%d cut h=%d (middle from %d): rectangles partition the support: %s; character sum reproduces T on samples: %s; least exponents %s (bounds: %d, %d)"%(n,h,l,c,s,e,-n+h,-n+3*l))
+# the bound and the threshold
+f=lambda t,mu: 3*math.exp(-t*mu)+math.exp(t*(6*mu-3))
+def best(t):
+    mu=min(0.5,max(1/3,(3-math.log(2)/t)/7)); return mu,f(t,mu)
+tstar=(7*math.log(3.5)+math.log(2))/3
+print("threshold with four rectangles: t &gt; %.4f ; with three: t &gt; %.4f"%(tstar,3*math.log(3)))
+for t in (3.0,3.154,3.2,3.296,4,6,10):
+    mu,g=best(t); print("  t=%-6s best cut mu=%.4f  relative cost four rectangles %.4f  three rectangles %.4f"%(t,mu,g,3*math.exp(-t/3)))
+</code></pre>
+<p></p>
+<p><strong>Follow-up.</strong> I checked the disjoint projections and the optimized bound. The optimizing formula applies in the stated interval for the parameters relevant to the saving, including the threshold. See <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-sharp-threshold-for-four-rectangles/">The sharp threshold for four rectangles</a> for the converse in the continuous model with at most four boxes. More boxes and arbitrary tensor lists remain open.</p>
+</article></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

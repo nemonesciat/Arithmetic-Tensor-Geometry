@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paper XX The geometry of observation · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-XX-The-geometry-of-observation/">
+<meta name="description" content="In the deformed Jacobi demonstration, looking straight along a nonzero residual hides it. What would it take to recover the whole operator from such images? Assume an arbitrary real three-by-three matrix, known input unit vectors and known plane normals. Each image gives the two coordinates of the p"><meta property="og:title" content="Paper XX The geometry of observation">
+<meta property="og:description" content="In the deformed Jacobi demonstration, looking straight along a nonzero residual hides it. What would it take to recover the whole operator from such images? Assume an arbitrary real three-by-three matrix, known input unit vectors and known plane normals. Each image gives the two coordinates of the p"><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-XX-The-geometry-of-observation/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "Paper XX The geometry of observation", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-XX-The-geometry-of-observation/", "description": "In the deformed Jacobi demonstration, looking straight along a nonzero residual hides it. What would it take to recover the whole operator from such images? Assume an arbitrary real three-by-three matrix, known input unit vectors and known plane normals. Each image gives the two coordinates of the projected output. Equal sensitivity means that every matrix difference of Frobenius norm one produces the same total squared change in the images.", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Wiki   /   Reading copy</div><h1>Paper XX The geometry of observation</h1><a class="parent" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Paper-XX-The-geometry-of-observation">Open current GitHub wiki page ↗</a><article class="wiki">
+<p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-library/">Paper library</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Results-in-prices-and-resources/#paper-xx">Statement index for XX</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-proof-index/">Lean proof index</a></p>
+<p><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xx-observation.pdf">Review draft</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xx-observation.tex">TeX</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/observation.py">Exact checks</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/RotationViews.lean">Supporting Lean lemmas</a></p>
+<p>In the deformed Jacobi demonstration, looking straight along a nonzero residual hides it. What would it take to recover the whole operator from such images? Assume an arbitrary real three-by-three matrix, known input unit vectors and known plane normals. Each image gives the two coordinates of the projected output. Equal sensitivity means that every matrix difference of Frobenius norm one produces the same total squared change in the images.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Goal</th>
+<th style="text-align:right">Least views</th>
+<th>Construction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Exact recovery</td>
+<td style="text-align:right">5</td>
+<td>Group two columns and measure the last separately</td>
+</tr>
+<tr>
+<td>Equal sensitivity with freely chosen directions</td>
+<td style="text-align:right">9</td>
+<td>Every coordinate input paired with every coordinate normal</td>
+</tr>
+<tr>
+<td>Equal sensitivity with fixed real rotations</td>
+<td style="text-align:right">9</td>
+<td>Turns of 40 and 120 degrees around the body diagonal</td>
+</tr>
+<tr>
+<td>Equal sensitivity with fixed rational rotation matrices</td>
+<td style="text-align:right">12</td>
+<td>Coordinate cycle and quarter turn</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="why-the-number-field-matters">Why the number field matters</h2>
+<p>The invisible line in each output contributes one product vector, the input tensored with the normal. Pythagoras and partial traces turn equal sensitivity into a tight frame condition on those product vectors. Nine orthogonal missing directions suffice.</p>
+<p>When a fixed rotation drives each factor, the axis and the two transverse complex modes give three frequencies per factor. The nine sums must all differ modulo the experiment length. At length nine one rotation must have order nine. Its powers require the field to contain <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>cos</mi><mo>⁡</mo><mo stretchy="false">(</mo><mn>2</mn><mi>π</mi><mi mathvariant="normal">/</mi><mn>9</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">2\cos(2\pi/9)</annotation></semantics></math></span>, a root of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>x</mi><mn>3</mn></msup><mo>−</mo><mn>3</mn><mi>x</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">x^3-3x+1</annotation></semantics></math></span>. That cubic extension suffices.</p>
+<p>For rational matrices the usable orders reduce to 3, 4 and 6. The joint period must be at least nine. Only twelve survives, and every positive multiple works by repetition. This restriction concerns consecutive, equally weighted views of a fixed matrix. Choosing nine rational pairs freely is easy.</p>
+<p><strong>Follow-up.</strong> <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-XXI-Accessible-invariants/">Paper XXI Accessible invariants</a> asks how difficult it is to decide whether a measurement can be discarded.</p>
+<h2 id="draft-2--conservation-and-higher-dimensions">Draft 2 · Conservation and higher dimensions</h2>
+<p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Conservation-of-observational-sensitivity/">Conservation of observational sensitivity</a> explains the fixed trace and three terms in the deviation from equal sensitivity. Theorem 7 excludes the top 1/8000 of the former five-view upper bound in absolute units. The exact optimum remains open.</p>
+<p>Theorem 8 gives a necessary condition in odd dimensions. The experiment length must contain coprime factors at least as large as the two dimensions. At the rank threshold this works exactly for coprime dimensions. In odd square dimension d the minimum is at least d(d+1), with equality at five and at every dimension one less than a power of two starting at three. Real seeds are allowed.</p>
+<p><strong>Independent review wanted.</strong> <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Review-a-claim-from-Paper-XX/">Review a claim from Paper XX</a> isolates the roots-of-unity lemma. Priority remains open. Nine supporting Lean statements pass. The main proofs are in the manuscript.</p>
+<p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Six-questions-about-projected-measurements/">Six questions about projected measurements</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Sources-on-projected-observations/">Sources on projected observations</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Generation-evolution-and-observation/">Generation evolution and observation</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-XIX-What-does-a-change-of-basis-cost/">Paper XIX What does a change of basis cost</a></p>
+</article></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

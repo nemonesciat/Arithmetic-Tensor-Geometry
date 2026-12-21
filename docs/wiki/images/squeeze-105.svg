@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 390" width="640" height="390" font-family="Helvetica, Arial, sans-serif" font-size="14">
+  <rect width="640" height="390" fill="#ffffff"/>
+  <text x="20" y="26" font-size="15" fill="#222">The squeeze, for an integer that 3, 5 and 7 are forced to divide</text>
+  <text x="20" y="46" fill="#555" font-size="12">Scale: 40 units per unit of natural logarithm. The four solid bars sum to zero.</text>
+  <g transform="translate(0,28)">
+  <line x1="60" y1="250" x2="600" y2="250" stroke="#222" stroke-width="1.5"/>
+  <!-- ordinary place: log 105 = 4.654 -> 186 -->
+  <rect x="100" y="64" width="70" height="186" fill="#2a6f97"/>
+  <!-- primes: 1.099 -> 44, 1.609 -> 64, 1.946 -> 78 -->
+  <rect x="250" y="250" width="70" height="44" fill="#b5651d"/>
+  <rect x="370" y="250" width="70" height="64" fill="#b5651d"/>
+  <rect x="490" y="250" width="70" height="78" fill="#b5651d"/>
+  <!-- ceiling for squared length 20: 2 log 10 = 4.605 -> 184 ; for 22: 2 log 11 = 4.796 -> 192 -->
+  <line x1="80" y1="58" x2="230" y2="58" stroke="#222" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="236" y="62" fill="#222" font-size="12">ceiling for squared length 22: allowed</text>
+  <line x1="80" y1="66" x2="230" y2="66" stroke="#c0392b" stroke-width="1.5" stroke-dasharray="2 3"/>
+  <text x="236" y="80" fill="#c0392b" font-size="12">ceiling for squared length 20: below the bar, impossible</text>
+  <text x="135" y="270" text-anchor="middle" fill="#222">ordinary</text>
+  <text x="135" y="288" text-anchor="middle" fill="#555" font-size="12">at least log 105</text>
+  <text x="285" y="240" text-anchor="middle" fill="#222">at 3</text>
+  <text x="405" y="240" text-anchor="middle" fill="#222">at 5</text>
+  <text x="525" y="240" text-anchor="middle" fill="#222">at 7</text>
+  <text x="285" y="312" text-anchor="middle" fill="#555" font-size="12">−log 3 or lower</text>
+  <text x="405" y="332" text-anchor="middle" fill="#555" font-size="12">−log 5 or lower</text>
+  <text x="525" y="346" text-anchor="middle" fill="#555" font-size="12">−log 7 or lower</text>
+  <text x="250" y="130" fill="#222" font-size="13">The primes push the brown bars down.</text>
+  <text x="250" y="150" fill="#222" font-size="13">The product formula makes the blue bar rise to match.</text>
+  <text x="250" y="170" fill="#222" font-size="13">Geometry caps the blue bar. The object must be long enough</text>
+  <text x="250" y="190" fill="#222" font-size="13">for the cap to clear it.</text>
+  </g>
+</svg>

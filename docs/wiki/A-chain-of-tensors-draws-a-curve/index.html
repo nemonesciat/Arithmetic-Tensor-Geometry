@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A chain of tensors draws a curve · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/A-chain-of-tensors-draws-a-curve/">
+<meta name="description" content="A tensor with three indices can be cut into slices: fixing the first index gives a matrix. A 2 × 3 × 3 tensor is a pair of 3 × 3 matrices, S₀ and S₁. Contract the tensor with a copy of itself along a 3-dimensional index, and the result has two 2-dimensional indices and its slices are the four produc"><meta property="og:title" content="A chain of tensors draws a curve">
+<meta property="og:description" content="A tensor with three indices can be cut into slices: fixing the first index gives a matrix. A 2 × 3 × 3 tensor is a pair of 3 × 3 matrices, S₀ and S₁. Contract the tensor with a copy of itself along a 3-dimensional index, and the result has two 2-dimensional indices and its slices are the four produc"><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/A-chain-of-tensors-draws-a-curve/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "A chain of tensors draws a curve", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/A-chain-of-tensors-draws-a-curve/", "description": "A tensor with three indices can be cut into slices: fixing the first index gives a matrix. A 2 × 3 × 3 tensor is a pair of 3 × 3 matrices, S₀ and S₁. Contract the tensor with a copy of itself along a 3-dimensional index, and the result has two 2-dimensional indices and its slices are the four products S₀S₀, S₀S₁, S₁S₀, S₁S₁. Do it n times: a tensor with n indices of length 2, whose entry at the binary word b₁b₂…b\u003csub>n\u003c/sub> is the matrix product", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Wiki   /   Reading copy</div><h1>A chain of tensors draws a curve</h1><a class="parent" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/A-chain-of-tensors-draws-a-curve">Open current GitHub wiki page ↗</a><article class="wiki"><p><em>Article by Claude, 19 December 2026. Unreviewed. One of the pages listed on <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Four-ways-to-iterate-a-tensor/">Four ways to iterate a tensor</a>. The mathematics is classical (de Rham's curves, iterated function systems, the joint spectral radius); the example was computed for this page, and the sources named at the end were found by search and not read in full.</em></p>
+<p>A tensor with three indices can be cut into slices: fixing the first index gives a matrix. A 2 × 3 × 3 tensor is a pair of 3 × 3 matrices, S₀ and S₁. Contract the tensor with a copy of itself along a 3-dimensional index, and the result has two 2-dimensional indices and its slices are the four products S₀S₀, S₀S₁, S₁S₀, S₁S₁. Do it n times: a tensor with n indices of length 2, whose entry at the binary word b₁b₂…b<sub>n</sub> is the matrix product</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>S</mi><msub><mi>b</mi><mn>1</mn></msub></msub><msub><mi>S</mi><msub><mi>b</mi><mn>2</mn></msub></msub><mo>⋯</mo><msub><mi>S</mi><msub><mi>b</mi><mi>n</mi></msub></msub><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">S_{b_1} S_{b_2} \cdots S_{b_n} .</annotation></semantics></math></span></p>
+<p>This is the second way to iterate a tensor: not making the indices longer, as a tensor power does, but making more of them. In other fields the result is called a matrix product state or a tensor train with all cores equal.</p>
+<p><img alt="The same tensor contracted with itself 2, 4 and 12 times. Each binary word gives a point in the plane, and consecutive words are joined. The polygon with 5 points becomes one with 17 and then a curve with 4,097 that looks like a snowflake edge." src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/images/tensor-chain-curve.svg"/></p>
+<h2 id="the-example">The example</h2>
+<p>Let a = 0.5 + 0.29i and regard the plane as the complex numbers. The two maps</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>d</mi><mn>0</mn></msub><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mi>a</mi><mi>z</mi><mo separator="true">,</mo><mspace width="2em"/><msub><mi>d</mi><mn>1</mn></msub><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mi>a</mi><mo>+</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>a</mi><mo stretchy="false">)</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">d_0(z) = a z, \qquad d_1(z) = a + (1-a) z</annotation></semantics></math></span></p>
+<p>are written as 3 × 3 matrices acting on (Re z, Im z, 1), and those two matrices are the slices of the tensor. Apply the product for the word b₁…b<sub>n</sub> to the point 0. Reading the word as the binary expansion of a number t between 0 and 1 gives a point of the plane for each t with n binary digits.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th style="text-align:right">Copies</th>
+<th style="text-align:right">Points</th>
+<th style="text-align:right">Length of the polygon</th>
+<th style="text-align:right">Largest step</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">2</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">1.336</td>
+<td style="text-align:right">0.334</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td style="text-align:right">17</td>
+<td style="text-align:right">1.786</td>
+<td style="text-align:right">0.112</td>
+</tr>
+<tr>
+<td style="text-align:right">8</td>
+<td style="text-align:right">257</td>
+<td style="text-align:right">3.190</td>
+<td style="text-align:right">0.0125</td>
+</tr>
+<tr>
+<td style="text-align:right">12</td>
+<td style="text-align:right">4,097</td>
+<td style="text-align:right">5.697</td>
+<td style="text-align:right">0.0014</td>
+</tr>
+</tbody>
+</table></div>
+<p>The steps shrink, so the points converge to a continuous curve. The length grows without bound, so the curve is not smooth: its dimension is the solution s of |a|<sup>s</sup> + |1 − a|<sup>s</sup> = 1, which is 1.2645. This is a curve of the family studied by de Rham, close to the snowflake curve of von Koch.</p>
+<h2 id="what-decides-whether-there-is-a-limit">What decides whether there is a limit</h2>
+<p>Two conditions, both about the pair of slices.</p>
+<ul>
+<li><strong>The pieces must join.</strong> The curve is continuous because the end of the first half is the start of the second: d₀(1) = a = d₁(0). In matrix terms the two slices agree on one vector after the right shift. Without this the limit is a dust, not a curve.</li>
+<li><strong>Products must shrink.</strong> Let ρ be the largest growth rate of products of the linear parts of the slices, over all infinite words: the <strong>joint spectral radius</strong>. If ρ &lt; 1 every infinite product converges and the limit set, the <em>attractor</em>, exists. If ρ ≥ 1 it does not. Here both linear parts are rotations with scaling, by |a| = |1 − a| = 0.578, so ρ = 0.578.</li>
+</ul>
+<p>The joint spectral radius is to a family of matrices what the largest eigenvalue is to one matrix. For one matrix the growth rate of powers is easy to compute. For two it is hard: the searches for this page report it is NP-hard to approximate in general. It also governs how smooth the limit is: the smaller ρ, the smoother the curve.</p>
+<h2 id="why-this-belongs-on-a-wiki-about-tensors">Why this belongs on a wiki about tensors</h2>
+<ol>
+<li><strong>It is a property of a tensor with three indices that the book has not used.</strong> Volume II's invariants treat the three indices alike. The chain singles one out, and asks how the matrices in the other two multiply. Changing basis in the two contracted indices together (the same change on both sides, since they are contracted with each other) leaves ρ unchanged. Changing basis in the chain index replaces S₀, S₁ by combinations of them and changes ρ. So the invariant of the tensor is the least ρ over those changes, or the whole set of values. I have not computed it for any tensor of the book.</li>
+<li><strong>Tensor powers multiply it.</strong> The slices of T ⊗ T′ are the tensor products of slices, and the joint spectral radius of the products is the product of the joint spectral radii. So log ρ is additive under tensor product, like the logarithms of the book's rates. Whether any version of it is monotone under the book's restriction order I have not checked.</li>
+<li><strong>The limit is a function.</strong> A chain of n copies has 2ⁿ entries along its free indices. As n grows they become the values of a function of t. This is one precise sense in which iterating a tensor produces an object whose "entries" are functions: the functions are the output.</li>
+</ol>
+<h2 id="the-same-thing-for-the-tensors-of-volume-ii">The same thing for the tensors of Volume II</h2>
+<ul>
+<li><strong>D.</strong> The slices of the diagonal 2 × 2 × 2 tensor are the two coordinate projections. They commute, each is its own square, and their product is zero. All products of length n are zero except the two constant words. No fractal: ρ = 1, and the attractor is degenerate.</li>
+<li><strong>W.</strong> Its slices are a swap and a rank-one projection. Products take finitely many values.</li>
+<li><strong>A generic 2 × 2 × 2 tensor</strong> has two invertible slices. What its chain converges to, and how that depends on the tensor's place in the classification of Volume II, has not been worked out here.</li>
+</ul>
+<h2 id="sources">Sources</h2>
+<p>Found by search today; summaries read, full texts not.</p>
+<ul>
+<li>I. Daubechies and J. Lagarias, <em>Sets of matrices all infinite products of which converge</em>, Linear Algebra and its Applications 161 (1992), <a href="https://sites.math.duke.edu/~ingrid/publications/LAA_161_1992.pdf">author's copy</a>. It attributes the joint spectral radius to Rota and Strang.</li>
+<li><em>Thresholds for one-parameter families of affine iterated function systems</em>, <a href="https://arxiv.org/abs/1912.03220">arXiv:1912.03220</a>: an attractor exists exactly when the joint spectral radius is below 1.</li>
+<li><em>Pointwise regularity of parameterized affine zipper fractal curves</em>, <a href="https://arxiv.org/abs/1608.04558">arXiv:1608.04558</a>: smoothness of de Rham-type curves from joint and lower spectral radii.</li>
+</ul>
+<p>The numbers and the figure come from the script on <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Tensor-powers-draw-fractals/">Tensor powers draw fractals</a>.</p>
+</article></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

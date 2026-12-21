@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Five ways to iterate a tensor · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Five-ways-to-iterate-a-tensor/">
+<meta name="description" content="The operation determines the state space and the comparisons that make sense."><meta property="og:title" content="Five ways to iterate a tensor">
+<meta property="og:description" content="The operation determines the state space and the comparisons that make sense."><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Five-ways-to-iterate-a-tensor/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "Five ways to iterate a tensor", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Five-ways-to-iterate-a-tensor/", "description": "The operation determines the state space and the comparisons that make sense.", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Wiki   /   Reading copy</div><h1>Five ways to iterate a tensor</h1><a class="parent" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Five-ways-to-iterate-a-tensor">Open current GitHub wiki page ↗</a><article class="wiki"><p><em>Lead 5 of 12 · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Arithmetic-tensor-dynamics/">Arithmetic tensor dynamics</a> · Research note, 19 December 2026</em></p>
+<p>The operation determines the state space and the comparisons that make sense.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>State after a step</th>
+<th>A useful test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tensor with a fixed factor</td>
+<td>A larger tensor</td>
+<td>Normalize log cost by depth</td>
+</tr>
+<tr>
+<td>Feed output back</td>
+<td>A vector in the original space</td>
+<td>Test escape or periodicity</td>
+</tr>
+<tr>
+<td>Apply changes of basis</td>
+<td>A point of an orbit</td>
+<td>Specify the group and normalization</td>
+</tr>
+<tr>
+<td>Raise precision</td>
+<td>A compatible system of residues</td>
+<td>Ask whether decompositions lift</td>
+</tr>
+<tr>
+<td>Contract a network</td>
+<td>A tensor on its free legs</td>
+<td>Specify the graph and pairings</td>
+</tr>
+</tbody>
+</table></div>
+<p>Raising precision describes an inverse system of reductions. A low-precision tensor has many lifts. A sequence of arbitrary basis changes likewise has no intrinsic time evolution until a rule chooses the next change.</p>
+<h2 id="a-convergence-theorem-for-the-fourth-row">A convergence theorem for the fourth row</h2>
+<p>Fix an integral tensor <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span> and write <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">r_k</annotation></semantics></math></span> for the least length of a product decomposition modulo <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>p</mi><mi>k</mi></msup></mrow><annotation encoding="application/x-tex">p^k</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k\ge1</annotation></semantics></math></span>. Then</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mrow><mi>lim</mi><mo>⁡</mo></mrow><mrow><mi>k</mi><mo>→</mo><mi mathvariant="normal">∞</mi></mrow></munder><msub><mi>r</mi><mi>k</mi></msub><mo>=</mo><msub><mrow><mi mathvariant="normal">r</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">n</mi><mi mathvariant="normal">k</mi></mrow><msub><mi mathvariant="double-struck">Z</mi><mi>p</mi></msub></msub><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\lim_{k\to\infty} r_k=\mathrm{rank}_{\mathbb Z_p}(T)</annotation></semantics></math></span></p>
+<p>where the right side means the least length using integral <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span>-adic factors.</p>
+<p>Reduction makes <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">r_k</annotation></semantics></math></span> nondecreasing. Coordinate expansion bounds it by the number of entries. It stabilizes at an integer <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span>. Pad shorter lists by zeros. In the compact space of all length-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span> tuples of integral <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span>-adic factors, the tuples solving the equation modulo <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>p</mi><mi>k</mi></msup></mrow><annotation encoding="application/x-tex">p^k</annotation></semantics></math></span> form nested nonempty closed sets. Their intersection gives an exact list. Conversely every exact list reduces at every level. No prior compatibility of the minimizing lists was needed.</p>
+<p>For <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mrow><mo>−</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">C_{-1}</annotation></semantics></math></span> at 5, two integral products suffice at every finite precision by the lifted square root of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math></span>. Three are necessary over the rationals. See <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/When-the-price-has-no-minimum/">When the price has no minimum</a>. This also separates integral <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span>-adic rank from the demand for an exact list over the local ring of rational numbers.</p>
+<p><strong>Next question.</strong> Can the last jump in <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>k</mi></msub></mrow><annotation encoding="application/x-tex">r_k</annotation></semantics></math></span> be bounded in terms of input size? Format alone fails already for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mrow><mi mathvariant="normal">d</mi><mi mathvariant="normal">i</mi><mi mathvariant="normal">a</mi><mi mathvariant="normal">g</mi></mrow><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><msup><mi>p</mi><mi>M</mi></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathrm{diag}(1,p^M)</annotation></semantics></math></span>, whose second slot first appears at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>=</mo><mi>M</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k=M+1</annotation></semantics></math></span>. For a specified tensor family, which extra data bound the stabilization depth of its powers?</p>
+</article></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

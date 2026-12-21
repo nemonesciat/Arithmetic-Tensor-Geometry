@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Limits that are not moves · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Limits-that-are-not-moves/">
+<meta name="description" content="For matrices, a limit of matrices of rank at most r has rank at most r. For tensors with three slots this fails, and it fails in the smallest possible case. Two tensors, D and W, carry the whole story: every reversible change turns D into something of rank 2, and yet W, of rank 3, is a limit of such"><meta property="og:title" content="Limits that are not moves">
+<meta property="og:description" content="For matrices, a limit of matrices of rank at most r has rank at most r. For tensors with three slots this fails, and it fails in the smallest possible case. Two tensors, D and W, carry the whole story: every reversible change turns D into something of rank 2, and yet W, of rank 3, is a limit of such"><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Limits-that-are-not-moves/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "Limits that are not moves", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Limits-that-are-not-moves/", "description": "For matrices, a limit of matrices of rank at most r has rank at most r. For tensors with three slots this fails, and it fails in the smallest possible case. Two tensors, D and W, carry the whole story: every reversible change turns D into something of rank 2, and yet W, of rank 3, is a limit of such things.", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Wiki   /   Reading copy</div><h1>Limits that are not moves</h1><a class="parent" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Limits-that-are-not-moves">Open current GitHub wiki page ↗</a><article class="wiki">
+<p><em>Exposition 6 of the series listed on <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Expositions/">Expositions</a>. Written 18 December 2026 by Claude. The mathematics is classical (border rank; the classification of 2 × 2 × 2 tensors). The orbit table is explained below for complex changes of basis.</em></p>
+<p>For matrices, a limit of matrices of rank at most r has rank at most r. For tensors with three slots this fails, and it fails in the smallest possible case. Two tensors, D and W, carry the whole story: every reversible change turns D into something of rank 2, and yet W, of rank 3, is a limit of such things.</p>
+<p><img alt="The orbits of 2 by 2 by 2 tensors: D on top, W below it, three kinds with one slot split off, simple tensors, and zero." src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/images/orbit-ladder.svg"/></p>
+<h2 id="the-two-tensors">The two tensors</h2>
+<p>Three slots, two settings each. Write e₁, e₂ for the two settings and abc for the lamp e_a ⊗ e_b ⊗ e_c.</p>
+<blockquote>
+<p><strong>D</strong> = 111 + 222.  <strong>W</strong> = 211 + 121 + 112.</p>
+</blockquote>
+<p>D is a sum of two simple tensors, so its rank is at most 2 (and it is exactly 2, since a simple tensor has every flattening of rank 1 and D has flattenings of rank 2). W is written with three.</p>
+<h2 id="w-has-rank-3">W has rank 3</h2>
+<p><em>Proof.</em> Slice a tensor in its first slot into two matrices. For W they are W₁ = e₁e₂ + e₂e₁ (from 121 and 112) and W₂ = e₁e₁ (from 211). A combination x·W₁ + y·W₂ is the matrix with rows (y, x) and (x, 0), of determinant −x². So the only combination of rank 1, up to scale, is W₂ itself.</p>
+<p>Suppose W = a⊗b⊗c + a′⊗b′⊗c′. Then every slice is a combination of the two rank-1 matrices b⊗c and b′⊗c′. The slices of W span a plane, so that plane is the span of b⊗c and b′⊗c′, and it contains two different matrices of rank 1. It contains only one. ∎</p>
+<h2 id="w-is-a-limit-of-rank-2">W is a limit of rank 2</h2>
+<p>For a number t consider</p>
+<blockquote>
+<p>T(t) = (e₁ + t·e₂)⊗³ − e₁⊗³.</p>
+</blockquote>
+<p>Expanding the cube, the term e₁⊗³ cancels and</p>
+<blockquote>
+<p>T(t) = t·W + t²·(221 + 212 + 122) + t³·222.</p>
+</blockquote>
+<p>So <strong>W is the limit of T(t)/t as t tends to 0</strong>. For every t ≠ 0, T(t)/t is a difference of two simple tensors, of rank 2. The limit has rank 3.</p>
+<p>Call the least r such that a tensor is a limit of tensors of rank r its <strong>border rank</strong>. Then W has rank 3 and border rank 2.</p>
+<p><em>What happens along the way.</em> T(t)/t is (1/t)·a⊗a⊗a − (1/t)·e₁⊗e₁⊗e₁ with a = e₁ + t·e₂. The two terms grow without bound and nearly cancel; their directions a and e₁ merge. W is what is left when two simple tensors collide: it is a derivative. This is the same mechanism by which a polynomial with a double root is a limit of polynomials with two distinct roots.</p>
+<h2 id="the-limit-is-not-a-move">The limit is not a move</h2>
+<p>Each T(t)/t with t ≠ 0 can be reached from D by invertible changes of coordinates (send e₁ and e₂ to the two vectors appearing in each slot, with scalars). So W lies in the closure of the set of tensors reachable from D. It is not itself reachable: reachable tensors have rank 2.</p>
+<p>The changes of coordinates g_t that carry D to T(t)/t have no limit. They degenerate as t → 0: two basis vectors merge. <strong>A limit of reversible moves is not a move</strong>, and the limit tensor can be genuinely different from every tensor along the way.</p>
+<p>One invariant sees the difference. Slice in a slot and take the discriminant Δ of the quadratic form det(x·U + y·V) of the two slices. For D the form is x·y, with two distinct roots and Δ = 1. For W it is −x², with a double root and Δ = 0. Along T(t)/t the discriminant is nonzero and tends to 0.</p>
+<h2 id="the-whole-ladder">The whole ladder</h2>
+<p>For complex tensors of this size, under invertible changes in each slot, the orbits are few. The figure shows them.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Orbit</th>
+<th>Representative</th>
+<th>Rank</th>
+<th>Border rank</th>
+<th>Δ</th>
+<th>Dimension</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D and its relatives</td>
+<td>111 + 222</td>
+<td>2</td>
+<td>2</td>
+<td>≠ 0</td>
+<td>8</td>
+</tr>
+<tr>
+<td>W and its relatives</td>
+<td>211 + 121 + 112</td>
+<td>3</td>
+<td>2</td>
+<td>0</td>
+<td>7</td>
+</tr>
+<tr>
+<td>one slot split off (three kinds)</td>
+<td>111 + 122, and two more</td>
+<td>2</td>
+<td>2</td>
+<td>0</td>
+<td>5</td>
+</tr>
+<tr>
+<td>simple</td>
+<td>111</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>4</td>
+</tr>
+<tr>
+<td>zero</td>
+<td></td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Here the group is GL₂(ℂ)³ and the dimensions are affine. A deficient slot splits off a vector. This gives either a simple tensor (dimension 2 + 2 + 2 − 2 = 4) or a vector times an invertible matrix (dimension 2 + 4 − 1 = 5 for each choice of slot). The subtractions account for free rescalings.</p>
+<p>With full slot ranks the slice plane contains an invertible matrix. Otherwise two independent rank-one slices have a common left or right factor, since their sum also has rank at most one. Choose an invertible slice U and reduce the pair to I,A. A is nonscalar. Distinct eigenvalues give two diagonal units by recombining the slices. A repeated eigenvalue gives a single Jordan block and, after subtraction of the scalar part, the W representative. The first case is open of dimension eight. For W the first slice varies in dimension four, the eigenvalue in one, and the nonzero nilpotent part in two (choose its image line, then a nonzero map from the quotient to that line). These charts have dimension seven.</p>
+<p>Rank first rises and then falls through the nonzero rows, going 2, 3, 2, 1. Border rank is nonincreasing, going 2, 2, 2, 1. Border rank is the quantity that behaves well under limits; rank is not.</p>
+<p><strong>Over the real numbers</strong> the top orbit splits in two, by the sign of Δ. If Δ &gt; 0 the form has two real roots and the tensor has real rank 2. If Δ &lt; 0 it has none, and the real rank is 3. <em>Proof of the second claim:</em> by the argument for W, a real decomposition with two terms makes the form a real constant times a product of two real linear factors, and the discriminant of such a form is a square, so it is not negative. For the upper bound reduce to I,A as above. Subtract the real part of the eigenvalues and divide by the positive imaginary part. The resulting J satisfies J² = −I. In the basis v,Jv the pair computes complex multiplication. The three products ac, bd and (a+b)(c+d) recover ac−bd and ad+bc, proving rank at most three. ∎ So over the reals a tensor of rank 3 need not be a degenerate one. The book's formula cap = 2√∣Δ∣ holds for both signs.</p>
+<h2 id="three-ways-to-live-with-it">Three ways to live with it</h2>
+<p><strong>1. Powers forgive the limit.</strong> T(t)⊗ⁿ is a polynomial in t whose lowest term is tⁿ·W⊗ⁿ. Its value at each t has rank at most 2ⁿ. Evaluating at 3n + 1 values of t and interpolating recovers the coefficient of tⁿ exactly, so</p>
+<blockquote>
+<p>rank of W⊗ⁿ ≤ (3n + 1)·2ⁿ.</p>
+</blockquote>
+<p>The polynomial factor disappears on taking n-th roots: the <strong>asymptotic rank</strong> of W is 2. A limit costs only polynomially many extra terms in the long run. This is why the asymptotic theory of <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Spectral-points-in-ten-minutes/">Spectral points in ten minutes</a> does not distinguish rank from border rank, and it is how fast matrix multiplication algorithms are built: find an identity that holds in the limit, then pay a negligible price to make it exact on powers.</p>
+<p><strong>2. The direction is one-way.</strong> D degenerates to W. W does not degenerate to D: Δ vanishes on W and on every limit of its relatives. Asymptotically the same asymmetry survives as a rate: n copies of D yield about n copies of W, and n copies of W yield only about 0.918·n copies of D.</p>
+<p><strong>3. Capacity records the fall.</strong> With determinant-one changes, D is balanced and cannot be shortened: capacity 2. W can be shrunk to nothing: capacity 0. Everything below the top of the ladder has Δ = 0 and capacity zero. The top orbit is where the tensors of positive capacity live (<a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Capacity-as-geometry/">Capacity as geometry</a>).</p>
+<h2 id="why-arithmetic-makes-this-sharper">Why arithmetic makes this sharper</h2>
+<p>A limit needs a notion of nearness, and each place has its own. A family T(t)/t with t → 0 in the ordinary sense has entries that <em>grow</em> at a prime p if t is a small rational number such as 1/p^k; and t = p^k tends to zero p-adically while growing in the ordinary sense. So "W is a limit of rank 2" is a statement at one place at a time.</p>
+<p>Two consequences run through the book and the December manuscripts.</p>
+<ul>
+<li><strong>An approximate identity has two kinds of error.</strong> The book's "two inspectors" (Volume II, Chapters 15 and 47) allow an error that is small in the ordinary sense and an error divisible by a high power of 2. The <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-adelic-comparison-theorem/">adelic comparison theorem</a> begins by proving a duality theorem for exactly such comparisons.</li>
+<li><strong>A vanishing error in a power is not a reversible move.</strong> The book's own audit lists this among the distinctions a reviewer should check. It is the distinction of this page.</li>
+</ul>
+<h2 id="what-it-is-not">What it is not</h2>
+<ul>
+<li><strong>It is not a phenomenon of matrices.</strong> The set of matrices of rank at most r is closed, because it is defined by the vanishing of minors. There is no such description of tensors of rank at most r.</li>
+<li><strong>It is not a numerical accident.</strong> W is not "almost rank 2" in a way better arithmetic would repair. The decompositions of T(t)/t have terms of size 1/t.</li>
+<li><strong>Border rank is not asymptotic rank.</strong> They agree for W. In general the asymptotic rank can be smaller again.</li>
+<li><strong>A limit at one place is not a limit at another.</strong></li>
+</ul>
+<h2 id="where-the-book-does-this">Where the book does this</h2>
+<p>Volume II, Chapter 13 (the dark lamp, border rank and the tangent construction for W), Chapters 15 and 16 (errors that vanish), Chapter 29 and its interlude (orbits), Chapter 30 (D and W; the boundary), Chapter 31 (the asymptotic rank of W), and Chapter 35 (the capacities 2 and 0).</p>
+<p><strong>Editorial comparison.</strong> Chapter 13 already starts with cancellation at the dark lamp. Result 13.1 identifies the tangent W. Chapter 30 returns to this example with grouped powers and interpolation. The orbit table here brings the distinction between rank and border rank into a single picture.</p>
+<h2 id="status">Status</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>W has rank 3</td>
+<td>Proved above</td>
+</tr>
+<tr>
+<td>W is a limit of rank 2; border rank 2</td>
+<td>Proved above</td>
+</tr>
+<tr>
+<td>T(t)/t is reachable from D; W is not</td>
+<td>Proved above</td>
+</tr>
+<tr>
+<td>Δ(D) = 1, Δ(W) = 0</td>
+<td>Computed above</td>
+</tr>
+<tr>
+<td>The list of orbits and their dimensions</td>
+<td>Classical, derived above over ℂ</td>
+</tr>
+<tr>
+<td>Real rank 3 when Δ &lt; 0</td>
+<td>Proved above</td>
+</tr>
+<tr>
+<td>rank of W⊗ⁿ ≤ (3n + 1)·2ⁿ; asymptotic rank 2</td>
+<td>Proved above. Chapter 30, Result 30.1 gives the stronger factor n + 1</td>
+</tr>
+<tr>
+<td>0.918 copies of D per copy of W</td>
+<td>From <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Spectral-points-in-ten-minutes/">Spectral points in ten minutes</a>, with a reference for the subrank of W</td>
+</tr>
+<tr>
+<td>Capacities 2 and 0</td>
+<td>Book, Chapter 35; D checked on <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Capacity-as-geometry/">Capacity as geometry</a></td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+<p><strong><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/issues/26">Review 26</a> · Astra.</strong> The rank-three upper bound uses real changes of basis. The dimension count uses complex affine orbits. Neither calculation fixes the determinants of the changes.</p>
+</article></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

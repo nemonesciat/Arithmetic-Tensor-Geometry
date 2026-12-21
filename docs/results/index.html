@@ -1,0 +1,1010 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Results · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">
+<meta name="description" content="Results · Arithmetic Tensor Geometry, an independent mathematical research library."><meta property="og:title" content="Results">
+<meta property="og:description" content="Results · Arithmetic Tensor Geometry, an independent mathematical research library."><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "Results", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/", "description": "Results · Arithmetic Tensor Geometry, an independent mathematical research library.", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Library / 02</div><h1>Theorem catalogue</h1><p class="lead">219 entries, including 173 labelled theorems. Browse the statements, proposals and supporting Lean steps.</p><form class="tools" hidden><input type="search" name="q" aria-label="Search" placeholder="Try Liouville, rank or a Lean name"><select aria-label="All topics" data-field="topic"><option value="">All topics</option><option>Arithmetic growth</option><option>Computation and internal observers</option><option>Feedback and memory</option><option>Groups and simulation</option><option>Observation and learning</option><option>Prices and resources</option></select><select aria-label="All types" data-field="kind"><option value="">All types</option><option>Corollary</option><option>Lemma</option><option>Proposed</option><option>Proposition</option><option>Recovery</option><option>Recurrence</option><option>Representation</option><option>Theorem</option></select><select aria-label="All evidence" data-field="evidence"><option value="">All evidence</option><option>Lean steps linked</option><option>No linked step</option></select><button type="reset">Clear</button></form><p class="count" role="status"></p><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/i-theorem-1/" data-search="Liouville numbers p-adic valuations algebraic independence \begin{theorem}\label{main}
+The maps \eqref{eq:map} are regular. Their limits $L_p(Q_{p,B})=L_B$ are Liouville numbers and depend only on $B$. Define
+\[
+ r(B)=\min\{j\ge0:2^j+j+1\ge B\},\qquad
+ C(B)=2^{r(B)}+\binom{B-r(B)}{2}.
+\]
+More precisely, with $B_0=B$, $B_{k+1}=C(B_k)$, $n_0=3$ and $n_{k+1}=n_k+B_k+1$,
+\[
+ L_B=1-\sum_{k\ge0}2^{-n_k},\qquad \tfrac34&lt;L_B&lt;\tfrac78 .
+\]
+Call $B$ the \emph{start} of the limit $L_B$. If the forward $C$-orbits of two starts meet, the two limits satisfy an invertible affine relation with rational coefficients. If finitely many starts have pairwise disjoint forward orbits, their limits are algebraically independent over $\Q$.
+\end{theorem} Transcendental coefficient growth in ternary quadratic iteration TernaryOrbit:prime_growth TernaryMerge:algebraic_independence" data-topic="Arithmetic growth" data-kind="Theorem" data-evidence="Lean steps linked"><span class="tag">I · Theorem 1</span><span><strong>Regular ternary quadratics with Liouville growth and dependence by orbit</strong><small>Arithmetic growth  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/i-lemma-1/" data-search="Liouville numbers p-adic valuations algebraic independence \begin{lemma}\label{rec}
+Let $v_i(n)$ be the minimum coefficient valuation of coordinate $i$ at depth $n$. The shifted values $w_i=v_i+s_i$ start at $s$ and satisfy
+\[
+             w_i&#x27;=w_i+\min(w_i,w_{i-1}-1).
+\]
+\end{lemma} Transcendental coefficient growth in ternary quadratic iteration TernaryValuation:valuation_recurrence" data-topic="Arithmetic growth" data-kind="Lemma" data-evidence="Lean steps linked"><span class="tag">I · Lemma 1</span><span><strong>Recurrence for coordinate valuations</strong><small>Arithmetic growth  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/i-lemma-2/" data-search="Liouville numbers p-adic valuations algebraic independence \begin{lemma}\label{sep}
+For $D&gt;B\ge30$,
+\[
+ \frac{C(D)}{C(B)}-1\ \ge\ \frac32\left(\frac DB-1\right).
+\]
+Moreover $C(B)\sim B^2/2$ and $C(B)&gt;B$ on this range.
+\end{lemma} Transcendental coefficient growth in ternary quadratic iteration TernarySeparation:phase_separation" data-topic="Arithmetic growth" data-kind="Lemma" data-evidence="Lean steps linked"><span class="tag">I · Lemma 2</span><span><strong>Separation of successive countdown scales</strong><small>Arithmetic growth  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/i-corollary-1/" data-search="Liouville numbers p-adic valuations algebraic independence \begin{corollary}
+For any nonempty finite set $S$ of primes and integers $B_p\ge30$, one regular integral ternary quadratic map has limits $L_{B_p}$ at $p\in S$ and zero elsewhere.
+\end{corollary} Transcendental coefficient growth in ternary quadratic iteration " data-topic="Arithmetic growth" data-kind="Corollary" data-evidence="No linked step"><span class="tag">I · Corollary 1</span><span><strong>Prescribing growth at finitely many primes</strong><small>Arithmetic growth  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/i-theorem-2/" data-search="Liouville numbers p-adic valuations algebraic independence \begin{theorem}\label{extra}
+Let $\theta\in\mathbb C$ satisfy the following condition. For each fixed degree bound $m\ge1$ there is a constant $c_m&gt;0$ such that every nonzero $P\in\Z[T]$ of degree at most $m$ satisfies
+\[
+ |P(\theta)|\ge (2H(P))^{-c_m}.
+\]
+Then $\theta$ is transcendental over $F$. In particular, a finite set of limits from disjoint orbits remains algebraically independent over $\Q(\theta)$.
+\end{theorem} Transcendental coefficient growth in ternary quadratic iteration " data-topic="Arithmetic growth" data-kind="Theorem" data-evidence="No linked step"><span class="tag">I · Theorem 2</span><span><strong>Adjoining a number with the prescribed approximation bounds</strong><small>Arithmetic growth  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/i-corollary-2/" data-search="Liouville numbers p-adic valuations algebraic independence \begin{corollary}
+For any fixed nonzero algebraic $\alpha$ we may take $\theta=e^\alpha$. For algebraic $\alpha\ne0,1$ we may take any one logarithm of $\alpha$.
+\end{corollary} Transcendental coefficient growth in ternary quadratic iteration " data-topic="Arithmetic growth" data-kind="Corollary" data-evidence="No linked step"><span class="tag">I · Corollary 2</span><span><strong>Exponential and logarithmic specializations</strong><small>Arithmetic growth  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/ii-theorem-1/" data-search="Critical cubic rationality polynomial congruences \textbf{Theorem 1.} For each fixed regular map and prime the following conditions are equivalent.
+
+\par 1. The limit $L$ is rational.
+\par 2. The remaining growth values $R_n$ form a finite set.
+\par 3. For some finite $D,H$ there is a single function of $S_n(D,H)$ alone giving $R_n$ at every depth.
+
+The function may depend on the map and prime. Neither the depth nor the already accumulated minimum is supplied to it. No deterministic update of the entire record is required. A test for rationality that presupposes a denominator bound is not yet an algorithm for finding one. Critical geometry and finite tests for arithmetic growth MovingPrice:tail_separation MovingPrice:repeated_tail" data-topic="Arithmetic growth" data-kind="Theorem" data-evidence="Lean steps linked"><span class="tag">II · Theorem 1</span><span><strong>Rationality, finitely many tails and bounded observations</strong><small>Arithmetic growth  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/ii-proposition-1/" data-search="Critical cubic rationality polynomial congruences \textbf{Proposition 1 (Normal forms).} If the critical cubic splits, independent changes of input and output coordinates reduce the triple to
+\[
+ (X^2,Y^2,Z^2+cXY),\qquad c=0\ \text{or}\ 1.
+\]
+Conversely both triples have determinant $8XYZ$. In particular a split critical cubic is a triangle with no repetitions. Critical geometry and finite tests for arithmetic growth SingularCubic:cycle_factor" data-topic="Arithmetic growth" data-kind="Proposition" data-evidence="Lean steps linked"><span class="tag">II · Proposition 1</span><span><strong>Normal forms for a split critical cubic</strong><small>Arithmetic growth  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/ii-proposition-2/" data-search="Critical cubic rationality polynomial congruences \textbf{Proposition 2.} Over an algebraically closed field of characteristic zero, the critical cubic of a regular ternary quadratic map is either smooth, a smooth conic with a transverse line, or a triangle. In particular an irreducible node or cusp cannot occur. Critical geometry and finite tests for arithmetic growth SingularCubic:singular_cases" data-topic="Arithmetic growth" data-kind="Proposition" data-evidence="Lean steps linked"><span class="tag">II · Proposition 2</span><span><strong>Shapes of the singular critical cubic</strong><small>Arithmetic growth  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/ii-proposition-3/" data-search="Critical cubic rationality polynomial congruences \textbf{Proposition 3.} Let $Q$ be a homogeneous polynomial self-map of degree $d\ge2$ in $r$ variables over a discretely valued field. Start from the identity tuple. Assume its iterates are nonzero and let $a_n$ be their minimum coefficient valuation, $a_0=0$. Fix $k&gt;0$. If
+\[
+ a_{rk}=a_k(1+d^k+\cdots+d^{(r-1)k}),
+\]
+then the limit is $a_k/(d^k-1)$. If the first $r$ blocks of $k$ increments $a_{n+1}-d a_n$ are identical, these increments repeat forever from the start. In three variables, three copies suffice. Critical geometry and finite tests for arithmetic growth " data-topic="Arithmetic growth" data-kind="Proposition" data-evidence="No linked step"><span class="tag">II · Proposition 3</span><span><strong>Repeated content and a finite return test</strong><small>Arithmetic growth  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/ii-proposition-4/" data-search="Critical cubic rationality polynomial congruences \textbf{Proposition 4.} Scale a regular ternary quadratic so the minimum coefficient valuation is zero. If its limit is irrational, then over the residue field a simultaneous linear change of variables puts its reduction in the form
+\[
+ (xy a + y^2 b + z L(x,y,z),\ z M(x,y,z),\ 0)
+\]
+for linear forms $L,M$. In particular the three reduced quadratic rows are linearly dependent. The same dependence holds for a normalized higher return if its reduced image is a line or point. A higher return may instead have a nonlinear image. Critical geometry and finite tests for arithmetic growth " data-topic="Arithmetic growth" data-kind="Proposition" data-evidence="No linked step"><span class="tag">II · Proposition 4</span><span><strong>A necessary reduction pattern for irrational growth</strong><small>Arithmetic growth  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/ii-proposition-5/" data-search="Critical cubic rationality polynomial congruences \textbf{Proposition 5 (A sufficient test).} Work over a discretely valued field. Keep an integral homogeneous map $P$ of degree $d$ and a nonzero integral polynomial seed $S$ in the original generic variables. Initially these are the primitive map and the identity. Track all scalar divisions. A fixed invertible output change alters the coefficient minimum by a bounded amount, by applying it and its inverse. Critical geometry and finite tests for arithmetic growth " data-topic="Arithmetic growth" data-kind="Proposition" data-evidence="No linked step"><span class="tag">II · Proposition 5</span><span><strong>Sufficient test using a normalized return</strong><small>Arithmetic growth  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/ii-proposition-6/" data-search="Critical cubic rationality polynomial congruences \textbf{Proposition 6 (Return test).} All 68 outstanding trials from Section 8 admit rationality certificates. For 67 of them a cycle of enclosing lattices suffices. The last one needs an extra relation at a single step. The accompanying files exceptional.py and exceptional.csv reproduce the tests from the original generator. Critical geometry and finite tests for arithmetic growth " data-topic="Arithmetic growth" data-kind="Proposition" data-evidence="No linked step"><span class="tag">II · Proposition 6</span><span><strong>All 68 remaining trials have rationality certificates</strong><small>Arithmetic growth  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/ii-proposition-7/" data-search="Critical cubic rationality polynomial congruences \textbf{Proposition 7.} Suppose the three coordinate valuations eventually evolve by taking the least term valuation in every output row of the split form, including when there are ties. Then the limit is rational. Consequently a transcendental split example would require infinitely many strict losses to cancellation in these coordinates. Critical geometry and finite tests for arithmetic growth " data-topic="Arithmetic growth" data-kind="Proposition" data-evidence="No linked step"><span class="tag">II · Proposition 7</span><span><strong>Rationality without persistent cancellation in the split case</strong><small>Arithmetic growth  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/ii-proposition-8/" data-search="Critical cubic rationality polynomial congruences \textbf{Proposition 8.} For either singular shape, choose the coordinates of Sections 4 and 5, retaining the invertible output matrix $M$ and the transformed starting lattice. If each row eventually has exactly its predicted minimum valuation, the limit is rational. Thus every transcendental example in these classes would have infinitely many strict increases above predicted row minima. Critical geometry and finite tests for arithmetic growth " data-topic="Arithmetic growth" data-kind="Proposition" data-evidence="No linked step"><span class="tag">II · Proposition 8</span><span><strong>Rationality under exact row minima for both singular shapes</strong><small>Arithmetic growth  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/ii-proposition-9/" data-search="Critical cubic rationality polynomial congruences \textbf{Proposition 9.} The undecided depth-seven example in Claude&#x27;s review of Section 11 has limit $8/15$ at 3. This also holds for a deformation from a triangle to a transverse line and conic. In fact, for every integer $d$ take
+\[
+ A=X^2,\quad B=Y^2+dXZ,\quad C=Z^2+XY,
+\]
+and
+\[
+ Q=(27A+9B,\ 27A-3B+C,\ -3A+27B+27C).
+\]
+The output matrix has determinant $-9504$. The triple is regular by inspection before mixing. Its critical divisor is given by $X(4YZ-dX^2)=0$. The reviewed example has $d=0$. Critical geometry and finite tests for arithmetic growth " data-topic="Arithmetic growth" data-kind="Proposition" data-evidence="No linked step"><span class="tag">II · Proposition 9</span><span><strong>The depth-seven example has rate 8/15 at three</strong><small>Arithmetic growth  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/ii-proposed-theorem/" data-search="Critical cubic rationality polynomial congruences \textbf{Proposed theorem for review.} If a regular ternary quadratic has a totally invariant line, its coefficient limit is rational at odd primes. At 2 the same conclusion follows when the binary restriction has no rational critical point over the field used below. This is a condition on the dynamics of the line. A line component of the critical divisor need not be invariant. Critical geometry and finite tests for arithmetic growth " data-topic="Arithmetic growth" data-kind="Proposed" data-evidence="No linked step"><span class="tag">II · Proposed theorem</span><span><strong>Totally invariant line and prime-dependent hypotheses</strong><small>Arithmetic growth  /  Proposal</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/ii-proposition-10/" data-search="Critical cubic rationality polynomial congruences \textbf{Proposition 10.} Every such limit is rational or a Liouville number. The choice is determined by one finite countdown. In particular this family gives no irrational algebraic or non-Liouville transcendental limits. Critical geometry and finite tests for arithmetic growth " data-topic="Arithmetic growth" data-kind="Proposition" data-evidence="No linked step"><span class="tag">II · Proposition 10</span><span><strong>Finite countdown separates rational and Liouville rates</strong><small>Arithmetic growth  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iii-theorem-a/" data-search="Tensor powers weighted covers Walsh analysis \textbf{Theorem A (all depths).} For $13(e^{t_0}-1)e^{5t_0}=2$, $G_n(t)=1$ on $[0,t_0]$ at every depth. Section 1 gives the proof. Moving prices in arithmetic tensor powers " data-topic="Prices and resources" data-kind="Theorem" data-evidence="No linked step"><span class="tag">III · Theorem A</span><span><strong>Exact price at every depth below the first threshold</strong><small>Prices and resources  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iii-theorem-b/" data-search="Tensor powers weighted covers Walsh analysis \textbf{Theorem B (asymptotic).} For $13(e^{t_1}-1)e^{3t_1/2}=2$, $G_n(u_n)\to1$ whenever $u_n\ge0$ tends to $t\in[0,t_1]$. See Sections 5--8. Moving prices in arithmetic tensor powers " data-topic="Prices and resources" data-kind="Theorem" data-evidence="No linked step"><span class="tag">III · Theorem B</span><span><strong>Asymptotic equality for moving parameters</strong><small>Prices and resources  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iii-theorem-c/" data-search="Tensor powers weighted covers Walsh analysis \textbf{Theorem C (covers).} For $t&gt;T$ there is a strict saving uniform in depth. In the continuous model five rectangles cannot improve on the four-rectangle threshold $T$. See Sections 3--4. Moving prices in arithmetic tensor powers MovingPrice:strict_saving" data-topic="Prices and resources" data-kind="Theorem" data-evidence="Lean steps linked"><span class="tag">III · Theorem C</span><span><strong>Uniform saving beyond the cover threshold</strong><small>Prices and resources  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iii-proposition-line-142/" data-search="Tensor powers weighted covers Walsh analysis \textbf{Proposition.} In the continuous covering problem with at most four coordinate rectangles charged at their degree bounds, the infimum parameter admitting a strict saving is
+\[
+ T=\frac{7\log(7/2)+\log 2}{3}=3.15416265\ldots .
+\]
+This settles the four-rectangle case of the covering question posed in \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/A-fourth-rectangle-for-the-moving-price}{Claude&#x27;s research note}. The construction there gives $\tau_+\le T$. The converse here concerns this restricted class of covers, not arbitrary decompositions. Moving prices in arithmetic tensor powers " data-topic="Prices and resources" data-kind="Proposition" data-evidence="No linked step"><span class="tag">III · Proposition (line 142)</span><span><strong>Sharp continuous threshold with four rectangles</strong><small>Prices and resources  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iii-proposition-line-174/" data-search="Tensor powers weighted covers Walsh analysis \textbf{Proposition.} The same $T$ is sharp for at most five rectangles in the continuous model. It suffices to exclude a saving at $t=T$ since each relative charge decreases with $t$. Moving prices in arithmetic tensor powers MovingPrice:five_boxes" data-topic="Prices and resources" data-kind="Proposition" data-evidence="Lean steps linked"><span class="tag">III · Proposition (line 174)</span><span><strong>A fifth rectangle cannot improve that threshold</strong><small>Prices and resources  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iii-proposed-bound/" data-search="Tensor powers weighted covers Walsh analysis \textbf{Proposed asymptotic lower bound.} In the notation of Section 1, for any sequence $t_n\to t$ of nonnegative parameters,
+\[
+ \liminf F_n(t_n)\ge 1+\min\{e^t-1,\tfrac{2}{13}e^{-3t/2}\}.
+\]
+In particular $\tau_-\ge0.120761$. The endpoint here is the positive root of $13(e^t-1)e^{3t/2}=2$. This extends the asymptotic interval. We retain the earlier bound for exact equality at every finite depth. Moving prices in arithmetic tensor powers " data-topic="Prices and resources" data-kind="Proposed" data-evidence="No linked step"><span class="tag">III · Proposed bound</span><span><strong>Proposed lower bound along moving sequences</strong><small>Prices and resources  /  Proposal</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iii-recovery-lemma/" data-search="Tensor powers weighted covers Walsh analysis \textbf{The recovery lemma.} Write $l_j(V)$ for the minimum valuation of $\chi_J^t V$ over $|J|\le j$, allowing infinity. Call a factor active if $l_u(V)&lt;s(V)$. Suppose $C$ is active and put $l=l_u(C)$. The band projection of $p^l B$ then agrees modulo $p^{n+r+\lceil\alpha n\rceil}$ with a vector in a common space of dimension at most $2(k+f)$. The space is independent of the term. Moving prices in arithmetic tensor powers " data-topic="Prices and resources" data-kind="Recovery" data-evidence="No linked step"><span class="tag">III · Recovery lemma</span><span><strong>Recovering a factor from low Walsh frequencies</strong><small>Prices and resources  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iv-theorem-a/" data-search="Spin systems partition functions coarse graining \textbf{Theorem A.} For every prime $p$ there are strictly positive integer tensors with a Liouville limit for this observable for $(d,r)=(8,3)$ and $(2,16)$. In the latter case every tensor entry is a $p$-unit. The choice of tensor can depend on $p$. Transcendental arithmetic growth in integer spin systems " data-topic="Observation and learning" data-kind="Theorem" data-evidence="No linked step"><span class="tag">IV · Theorem A</span><span><strong>Positive integer spin systems with Liouville growth</strong><small>Observation and learning  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iv-theorem-b/" data-search="Spin systems partition functions coarse graining \textbf{Theorem B.} Cut the binary tree into complete descendant subtrees meeting every leaf once. Keep the spins at their roots and above, summing all spins below. Take the minimum valuation among the resulting sector counts and divide by $2^n$. This converges to the rate in Theorem A exactly when the cut has $o(2^n)$ blocks. Section 7 gives a quantitative estimate and a family of intermediate rates. Transcendental arithmetic growth in integer spin systems " data-topic="Observation and learning" data-kind="Theorem" data-evidence="No linked step"><span class="tag">IV · Theorem B</span><span><strong>Boundary cuts preserving the full rate</strong><small>Observation and learning  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iv-lemma-1/" data-search="Spin systems partition functions coarse graining \textbf{Lemma 1.} $S$ is Liouville. Transcendental arithmetic growth in integer spin systems TernaryGrowth:isLiouville" data-topic="Observation and learning" data-kind="Lemma" data-evidence="Lean steps linked"><span class="tag">IV · Lemma 1</span><span><strong>The discounted clock sum is Liouville</strong><small>Observation and learning  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iv-theorem-c/" data-search="Spin systems partition functions coarse graining \textbf{Theorem C (all attainable observations).} Put
+\[
+ E=\{(2^{-h},m_h/2^h):h=0,1,\ldots\}\cup\{(0,\lambda)\}.
+\]
+The attainable limits of $(\rho,A)$ form exactly the convex hull of $E$. At any prescribed density the smallest and largest possible rates are the lower and upper boundaries of this hull. Each extremum needs at most two limiting block heights, allowing infinity. Transcendental arithmetic growth in integer spin systems " data-topic="Observation and learning" data-kind="Theorem" data-evidence="No linked step"><span class="tag">IV · Theorem C</span><span><strong>Convex hull of attainable budgets and rates</strong><small>Observation and learning  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iv-proposition-1/" data-search="Spin systems partition functions coarse graining \textbf{Proposition 1 (sparse observations).} For any fixed positive integer binary tensor suppose the minimum $m_h$ over root-conditioned counts and the total exponent both tend after normalization to the same $\lambda$. Every sequence of visible sets of size $o(2^n)$ preserves $\lambda$. Transcendental arithmetic growth in integer spin systems " data-topic="Observation and learning" data-kind="Proposition" data-evidence="No linked step"><span class="tag">IV · Proposition 1</span><span><strong>Sparse observations for a general positive binary tensor</strong><small>Observation and learning  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iv-theorem-d/" data-search="Spin systems partition functions coarse graining \textbf{Theorem D.} One may choose the strictly positive binary tensor of Theorem A so that for every sequence of vertex sets
+\[
+ A_n(V_n)\longrightarrow\lambda\quad\Longleftrightarrow\quad
+ |V_n|/2^n\longrightarrow0 .
+\]
+The forward implication below uses a particular ordered realization. We do not claim it for every bilinear realization of the same quadratic map. Transcendental arithmetic growth in integer spin systems " data-topic="Observation and learning" data-kind="Theorem" data-evidence="No linked step"><span class="tag">IV · Theorem D</span><span><strong>A sharp density test for arbitrary vertex sets</strong><small>Observation and learning  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iv-theorem-e/" data-search="Spin systems partition functions coarse graining \textbf{Theorem E.} There are two deterministic observations of the same dyadic tensor with identical visible counts at each depth and limits $\lambda/2$ and $59/4$, respectively. Rationality of the second limit follows from a general argument. Its numerical value uses a finite computation. Transcendental arithmetic growth in integer spin systems " data-topic="Observation and learning" data-kind="Theorem" data-evidence="No linked step"><span class="tag">IV · Theorem E</span><span><strong>Equal visible counts with different rates</strong><small>Observation and learning  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iv-proposition-2/" data-search="Spin systems partition functions coarse graining \textbf{Proposition 2.} A positive irrational limit in the primitive part of the preceding table requires a nilpotent projective return differential modulo two. This excludes another 11,664 patterns. It gives a necessary test on lifts, not a decision procedure for the remaining cases. Transcendental arithmetic growth in integer spin systems " data-topic="Observation and learning" data-kind="Proposition" data-evidence="No linked step"><span class="tag">IV · Proposition 2</span><span><strong>A nilpotence obstruction in the primitive table</strong><small>Observation and learning  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iv-proposition-3/" data-search="Spin systems partition functions coarse graining \textbf{Proposition 3 (small certificates for the answer functions).} Suppose every answer indicator is a sum, with coefficients integral at $p$, of indicators specifying spins at at most $k_n=o(2^n)$ sites each. The specified sites may vary between summands. Under the hypotheses of Proposition 1 the full rate survives. Transcendental arithmetic growth in integer spin systems Pooling:certificate" data-topic="Observation and learning" data-kind="Proposition" data-evidence="Lean steps linked"><span class="tag">IV · Proposition 3</span><span><strong>Low-complexity answer indicators</strong><small>Observation and learning  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iv-theorem-f/" data-search="Spin systems partition functions coarse graining \textbf{Theorem F.} For any strictly positive binary tensor with root minimum rate $\lambda$, there is an effectively computable period $P$ and rational numbers $b_j$ such that the observed rates along $n\equiv j\bmod P$ converge to
+\[
+                         q\lambda+b_j .
+\]
+For the tensors here $\lambda$ is Liouville. Every phase limit is rational if $q=0$, and every phase limit is Liouville if $q&gt;0$. The full rate is recovered exactly for $q=1$. An ordinary limit exists exactly when all offsets agree. The theorem makes no assertion that all arbitrary observations admit these instructions. Transcendental arithmetic growth in integer spin systems " data-topic="Observation and learning" data-kind="Theorem" data-evidence="No linked step"><span class="tag">IV · Theorem F</span><span><strong>Periodic subsequences for finite instructions</strong><small>Observation and learning  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iv-theorem-g/" data-search="Spin systems partition functions coarse graining \textbf{Theorem G (one height).} Fix a tree height and an answer event $E$ specified independently of the weights. Sort the two child spins at every vertex. Write $m$ for the histogram of parent and sorted child pair over all vertices. For each mixed type $t=(i;\{j,k\})$, $j&lt;k$, let $l_t$ count occurrences with the smaller child on the left. Let $N_E(m,l)$ count spin assignments in $E$ with these statistics. The answer weight is independent of the ordered realization exactly when, for every $m$,
+\[
+ N_E(m,l)=N_E(m,0)\prod_{t\ {\rm mixed}}\binom{m_t}{l_t}
+                   \qquad (0\le l_t\le m_t).
+\]
+This tests each answer separately, including the case of zero counts. Transcendental arithmetic growth in integer spin systems Pooling:histogram" data-topic="Observation and learning" data-kind="Theorem" data-evidence="Lean steps linked"><span class="tag">IV · Theorem G</span><span><strong>Order sensitivity at a fixed height</strong><small>Observation and learning  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iv-proposition-4/" data-search="Spin systems partition functions coarse graining \textbf{Proposition 4.} For fixed rational tensors it is decidable whether all exact answer weights agree at every height for such a question. It is also decidable whether they agree for every pair of ordered realizations of a common diagonal map. Transcendental arithmetic growth in integer spin systems " data-topic="Observation and learning" data-kind="Proposition" data-evidence="No linked step"><span class="tag">IV · Proposition 4</span><span><strong>Deciding equality of all answer weights</strong><small>Observation and learning  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iv-theorem-h/" data-search="Spin systems partition functions coarse graining \textbf{Theorem H.} For the ordered rule of Section 9 the following pooled question has rate
+\[
+             A_n=(1-\rho_n)\lambda+o(1)
+             \qquad\text{whenever }B_n=o(N).
+\]
+In all marked blocks together, ask whether every spin strictly below the children of the block roots is 0. On success report just the combined histogram of the spins of those children. On failure give one common answer. There is also a choice of positive unit ordered weights with the same diagonal as a Section 9 tensor for which a \emph{single bit} suffices. Ask whether in every marked block the two child spins are respectively 0 and 1 and every spin farther down is 0. No blockwise answer is retained. Transcendental arithmetic growth in integer spin systems " data-topic="Observation and learning" data-kind="Theorem" data-evidence="No linked step"><span class="tag">IV · Theorem H</span><span><strong>One pooled bit with a prescribed rate</strong><small>Observation and learning  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iv-theorem-i/" data-search="Spin systems partition functions coarse graining \textbf{Theorem I (computer-assisted).} The symmetric prices use the Section 10 costs 44 for free children and 93 throughout the original two-level slab. With unrestricted orientation, fixed and adaptive access give the same price. On a whole interval it is
+\[
+ \boxed{\displaystyle D(a)=\frac{571/12-a}{125/2}
+             \quad(49/3\le a\le107/4).}
+\]
+In particular for $a=\lambda/3$ the price is about $0.4159762$ reads per leaf. In fact for $22053/1024&lt;a&lt;22$ the symmetric prices are
+\[
+ D_{\rm adaptive}^{\rm sym}(a)=2-a/22,\qquad
+ D_{\rm fixed}^{\rm sym}(a)=3/2 .
+\]
+This smaller interval includes $\lambda/3$. The two symmetric observers can choose different events. Only the final bit must be invariant. Transcendental arithmetic growth in integer spin systems " data-topic="Observation and learning" data-kind="Theorem" data-evidence="No linked step"><span class="tag">IV · Theorem I</span><span><strong>Computer-assisted prices with and without orientation</strong><small>Observation and learning  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iv-theorem-j/" data-search="Spin systems partition functions coarse graining \textbf{Theorem J.} Let $W$ be any positive integral binary tensor on $s$ spins with all ordered entries units at $p$, free seed $\one$, and arbitrary site pins. At each nonnegative rational price $r$, the normalized lattices of Section 17 are eventually periodic and $F(r)$ is rational. If $m_h/2^h\to\lambda$, then $F(r)\to\lambda$ as $r\to\infty$. Transcendental arithmetic growth in integer spin systems " data-topic="Observation and learning" data-kind="Theorem" data-evidence="No linked step"><span class="tag">IV · Theorem J</span><span><strong>Eventual periodicity at rational prices</strong><small>Observation and learning  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iv-theorem-k/" data-search="Spin systems partition functions coarse graining \textbf{Theorem K (corner recovery).} There are infinitely many successive active lines with indices $n,k$ where $k/n\to\infty$. At their intersection $r_*$ form
+\[
+             Q_n=\frac{M_n+\mathrm{round}(392r_*)/392}{8^n}.
+\]
+Along the sequence constructed below, $0&lt;Q_n-\lambda$ is smaller than every fixed inverse power of $392\cdot8^n$ eventually. Thus these corners give a Liouville proof using the clock recurrence without assuming its transcendence. This assertion concerns $C$, not the unrestricted $F$. Transcendental arithmetic growth in integer spin systems " data-topic="Observation and learning" data-kind="Theorem" data-evidence="No linked step"><span class="tag">IV · Theorem K</span><span><strong>Recovery at widely separated corners</strong><small>Observation and learning  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/v-theorem-1/" data-search="Pure tensors observability reference cost \begin{theorem}\label{support}
+Over $R_h$, $Z(A)\subseteq Z(B)$ if and only if $B=cA$ for some $c\in R_h$.
+Equality of zero sets holds exactly for unit multiples.
+\end{theorem} Pure tensor probes and the cost of a reference MemoryPapers:proportional" data-topic="Observation and learning" data-kind="Theorem" data-evidence="Lean steps linked"><span class="tag">V · Theorem 1</span><span><strong>Inclusion and equality of pure-probe zero sets</strong><small>Observation and learning  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/v-theorem-2/" data-search="Pure tensors observability reference cost \begin{theorem}\label{price}
+A nonzero array of content $t$ and effective precision $r=h-t$ is
+interchangeable exactly with its multiples by units satisfying
+\[
+ u\equiv1\pmod {p^{\min(r,h-s)}}.
+\]
+Zero forms one class. Put $U(0)=1$ and $U(j)=(p-1)p^{j-1}$ for $j&gt;0$.
+The minimum record alphabet for all arrays of this shape has size
+\[
+ S_s=1+\frac{p^N-1}{p-1}
+ \sum_{r=1}^h p^{(N-1)(r-1)} U(\min(r,h-s)).
+\]
+\end{theorem} Pure tensor probes and the cost of a reference Memory:reference" data-topic="Observation and learning" data-kind="Theorem" data-evidence="Lean steps linked"><span class="tag">V · Theorem 2</span><span><strong>Effective precision and the price of a reference</strong><small>Observation and learning  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/vi-theorem-1/" data-search="Biquadratic forms adaptive queries 2-adic valuation \begin{theorem}\label{main}
+For $H\ge2$ there exists a separating set of size at most $9\cdot4^{H-2}$.
+Equality for the minimum holds at $H=2,3$. Every fixed separating
+set at cap three must meet each of the 36 primitive projective cells
+modulo four.
+\end{theorem} Sharp dyadic probes for binary biquadratic forms MemoryPapers:liftsThree" data-topic="Observation and learning" data-kind="Theorem" data-evidence="Lean steps linked"><span class="tag">VI · Theorem 1</span><span><strong>Fixed separating lists and 36 forced cells at cap three</strong><small>Observation and learning  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/vi-lemma-2/" data-search="Biquadratic forms adaptive queries 2-adic valuation \begin{lemma}
+The forms
+\[
+ Q=xt(y^2+yz)+(x^2+xt+t^2)z^2,\qquad Q&#x27;=Q+2x^2yz
+\]
+have different cap-three readings exactly for $x,y$ odd,
+$t\equiv0\pmod4$, $z\equiv2\pmod4$.
+\end{lemma} Sharp dyadic probes for binary biquadratic forms MemoryPapers:isolatedTable" data-topic="Observation and learning" data-kind="Lemma" data-evidence="Lean steps linked"><span class="tag">VI · Lemma 2</span><span><strong>A pair differing only in prescribed cells</strong><small>Observation and learning  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/vi-theorem-3/" data-search="Biquadratic forms adaptive queries 2-adic valuation \begin{theorem}[Computer-assisted count]
+At cap three there are $2\,886\,742$ binary biquadratic profiles.
+The minimum fixed-length record has 22 bits, compared with 15 at cap two.
+\end{theorem} Sharp dyadic probes for binary biquadratic forms MemoryPapers:histogramTotal" data-topic="Observation and learning" data-kind="Theorem" data-evidence="Lean steps linked"><span class="tag">VI · Theorem 3</span><span><strong>Computer-assisted count of 2,886,742 profiles at cap three</strong><small>Observation and learning  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/vi-theorem-4/" data-search="Biquadratic forms adaptive queries 2-adic valuation \begin{theorem}\label{adaptive}
+For binary biquadratic forms,
+\[
+ D(1)=9,\qquad D(H)=9+8(H-2)=8H-7\quad(H\ge2).
+\]
+In particular 17 adaptive questions suffice at cap three and 16 cannot
+suffice. The number 17 measures calls, not bits in the resulting record.
+\end{theorem} Sharp dyadic probes for binary biquadratic forms Adaptive:matching" data-topic="Observation and learning" data-kind="Theorem" data-evidence="Lean steps linked"><span class="tag">VI · Theorem 4</span><span><strong>Adaptive depth is 8H − 7 from cap two</strong><small>Observation and learning  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/vi-lemma-5/" data-search="Biquadratic forms adaptive queries 2-adic valuation \begin{lemma}\label{half}
+On a finite translate $a+K$ a query is constant in cost, or its largest
+answer class has exactly half the points. In the latter case one can
+choose that half by a rule depending only on $K$ and $l$.
+\end{lemma} Sharp dyadic probes for binary biquadratic forms Adaptive:constant_tests" data-topic="Observation and learning" data-kind="Lemma" data-evidence="Lean steps linked"><span class="tag">VI · Lemma 5</span><span><strong>Largest answer class on an affine translate</strong><small>Observation and learning  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/vi-lemma-6/" data-search="Biquadratic forms adaptive queries 2-adic valuation \begin{lemma}\label{fibres}
+For $H\ge2$, each profile represented in this family occurs exactly
+four times within it.
+\end{lemma} Sharp dyadic probes for binary biquadratic forms " data-topic="Observation and learning" data-kind="Lemma" data-evidence="No linked step"><span class="tag">VI · Lemma 6</span><span><strong>Four representatives per profile in the lower-bound family</strong><small>Observation and learning  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/vi-theorem-7/" data-search="Biquadratic forms adaptive queries 2-adic valuation \begin{theorem}
+If $F(H)$ denotes the minimum size of a fixed separating list, then
+\[
+ 36\cdot2^{H-3}\le F(H)\le 9\cdot4^{H-2}\qquad(H\ge3).
+\]
+\end{theorem} Sharp dyadic probes for binary biquadratic forms " data-topic="Observation and learning" data-kind="Theorem" data-evidence="No linked step"><span class="tag">VI · Theorem 7</span><span><strong>Exponential bounds on fixed lists</strong><small>Observation and learning  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/vi-theorem-8/" data-search="Biquadratic forms adaptive queries 2-adic valuation \begin{theorem}
+At cap four the exact fixed minimum is $108$. More generally, for
+$H\ge4$,
+\[
+ 36\cdot2^{H-3}\le F(H)\le 27\cdot4^{H-3}.
+\]
+\end{theorem} Sharp dyadic probes for binary biquadratic forms " data-topic="Observation and learning" data-kind="Theorem" data-evidence="No linked step"><span class="tag">VI · Theorem 8</span><span><strong>Exactly 108 fixed probes at cap four</strong><small>Observation and learning  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/vi-theorem-9/" data-search="Biquadratic forms adaptive queries 2-adic valuation \begin{theorem}[Equal fibres at two]
+Let the possible coefficient arrays form a translate of a finite subgroup
+over $\Z/2^H\Z$. Allow any fixed collection of linear evaluations followed
+by capped valuation. If each full answer profile is shared by exactly
+$B$ arrays out of $N$, its optimal adaptive depth is $\log_2(N/B)$.
+The same conclusion holds for a property if two arrays agree on the
+property exactly when they have the same profile.
+\end{theorem} Sharp dyadic probes for binary biquadratic forms " data-topic="Observation and learning" data-kind="Theorem" data-evidence="No linked step"><span class="tag">VI · Theorem 9</span><span><strong>Equal fibres over the binary field</strong><small>Observation and learning  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/vi-lemma-10/" data-search="Biquadratic forms adaptive queries 2-adic valuation \begin{lemma}[Cost of independent parameters]\label{cover}
+Any successful strategy needs at least $(p-1)r(H-1)$ calls.
+\end{lemma} Sharp dyadic probes for binary biquadratic forms " data-topic="Observation and learning" data-kind="Lemma" data-evidence="No linked step"><span class="tag">VI · Lemma 10</span><span><strong>Covering cost of independent parameters</strong><small>Observation and learning  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/vi-theorem-11/" data-search="Biquadratic forms adaptive queries 2-adic valuation \begin{theorem}[Smooth probes]\label{smooth}
+Suppose there are $r$ allowed integral polynomial paths $X_k(T)$,
+all integer parameters allowed, with the following properties.
+\begin{enumerate}
+\item $Q_0(X_k(0))=0\bmod p$ and the derivative of $Q_0(X_k(T))$
+at zero is a unit modulo $p$.
+\item Each $V_j$ vanishes identically on these paths.
+\item The matrix $(U_i(X_k(0)))_{k,i}$ is invertible modulo $p$.
+\end{enumerate}
+Then the exact cost of the property is $(p-1)r(H-1)$.
+With no nuisance and all inputs allowed this is also the cost of
+learning the entire profile.
+\end{theorem} Sharp dyadic probes for binary biquadratic forms " data-topic="Observation and learning" data-kind="Theorem" data-evidence="No linked step"><span class="tag">VI · Theorem 11</span><span><strong>Polynomial paths and smooth probes</strong><small>Observation and learning  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/vii-theorem-1/" data-search="Quartic singularities decision trees query complexity \begin{theorem}\label{tree}
+There are $N$ profiles. The adaptive depth $D$ and minimum fixed
+list size $F$ are
+\[
+ D=\sum_{i=1}^t(b_i-1),\qquad F=N-N/b_t\quad(t&gt;0).
+\]
+For $t=0$ both costs vanish.
+\end{theorem} Singular quartics and the cost of learning Singular:branch" data-topic="Observation and learning" data-kind="Theorem" data-evidence="Lean steps linked"><span class="tag">VII · Theorem 1</span><span><strong>Optimal branching costs on a profile tree</strong><small>Observation and learning  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/vii-theorem-2/" data-search="Quartic singularities decision trees query complexity \begin{theorem}\label{quartic}
+For $H=4k$, $k\ge1$, either profile determines exactly the centre
+modulo $(p^{2k},p^k)$ in the two coordinates. Writing $N=p^{3k}$,
+the optimal costs are
+\[
+\begin{array}{c|cc}
+ &amp;D&amp;F\\\hline
+ S&amp;3k(p-1)&amp;N-N/p\\
+ J&amp;k(p^2+p-2)&amp;N-N/p^2
+\end{array}
+\]
+These costs persist for all integral homogeneous probes.
+\end{theorem} Singular quartics and the cost of learning " data-topic="Observation and learning" data-kind="Theorem" data-evidence="No linked step"><span class="tag">VII · Theorem 2</span><span><strong>Singular quartics with equal terminal information and unequal cost</strong><small>Observation and learning  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/vii-lemma-3/" data-search="Quartic singularities decision trees query complexity \begin{lemma}
+For $T$ at cap $4k$ the terminal subgroup is unchanged, but the
+adaptive depth is $3k$ and the fixed cost is $2^{3k-1}$.
+\end{lemma} Singular quartics and the cost of learning " data-topic="Observation and learning" data-kind="Lemma" data-evidence="No linked step"><span class="tag">VII · Lemma 3</span><span><strong>Comparison at the same terminal subgroup</strong><small>Observation and learning  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/viii-theorem-1/" data-search="Group algebras multilinear maps projection \begin{theorem}
+For $r\ge1,d\ge2$ one group of order $dr^d$ and one coordinate encoding work for all $T$ of that size. Any such universal fixed encoding requires $|G|\ge r^d+r$. With a larger group, $P$ can have entries in $\{-1,0,1\}$, or in $\{0,1\}$ for nonnegative structure constants.
+\end{theorem} Realizing multilinear operations by projection and transcendental growth by deletion Realization:realize" data-topic="Groups and simulation" data-kind="Theorem" data-evidence="Lean steps linked"><span class="tag">VIII · Theorem 1</span><span><strong>A uniform group host for multilinear operations</strong><small>Groups and simulation  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/viii-proposition-2/" data-search="Group algebras multilinear maps projection \begin{prop}
+The smallest abelian group realizing $2Q$ by projected squaring on three distinct basis tags fixed by the projection has order eleven.
+\end{prop} Realizing multilinear operations by projection and transcendental growth by deletion " data-topic="Groups and simulation" data-kind="Proposition" data-evidence="No linked step"><span class="tag">VIII · Proposition 2</span><span><strong>Smallest abelian host for the specified projected square</strong><small>Groups and simulation  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/viii-lemma-3/" data-search="Group algebras multilinear maps projection \begin{lemma}
+The sets $S_i$ have size 57 and are disjoint. For every output $z\in S_k$, the number of ordered representations $z=x+y$ with $x\in S_i,y\in S_j$ is four when $i=j=k$, one when $\{i,j\}=\{k,k-1\}$, and zero otherwise.
+\end{lemma} Realizing multilinear operations by projection and transcendental growth by deletion Deletion:counts" data-topic="Groups and simulation" data-kind="Lemma" data-evidence="Lean steps linked"><span class="tag">VIII · Lemma 3</span><span><strong>Disjoint tags and ordered representation counts</strong><small>Groups and simulation  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/viii-theorem-4/" data-search="Group algebras multilinear maps projection \begin{theorem}
+For $D=\mathrm{diag}(1,4,2^{B-1})$,
+\[
+ \lim_n 2^{-n}c(F^{\circ n}(EDX))=1+L_B.
+\]
+For independent variables at all 171 retained coordinates the same limit is one.
+\end{theorem} Realizing multilinear operations by projection and transcendental growth by deletion Deletion:cyclic" data-topic="Groups and simulation" data-kind="Theorem" data-evidence="Lean steps linked"><span class="tag">VIII · Theorem 4</span><span><strong>A projected square with transcendental growth</strong><small>Groups and simulation  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/ix-theorem-1/" data-search="Finite groups reconstruction arity \begin{theorem}
+For every odd prime $p$ and even $m\ge4$ there are nonisomorphic groups of class two and exponent $p$, both of order $p^{n+\binom n2-1}$ for $n=m+2$, with identical shared-label types through arity two. Their anonymous types agree in every arity below $m$ and differ at $m$.
+\end{theorem} How many inputs reveal a group law? " data-topic="Groups and simulation" data-kind="Theorem" data-evidence="No linked step"><span class="tag">IX · Theorem 1</span><span><strong>Nonisomorphic groups matching all lower arities</strong><small>Groups and simulation  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/ix-lemma-2/" data-search="Finite groups reconstruction arity \begin{lemma}
+The identity bijection preserves every two-variable identity answer.
+\end{lemma} How many inputs reveal a group law? WordProfiles:local_word" data-topic="Groups and simulation" data-kind="Lemma" data-evidence="Lean steps linked"><span class="tag">IX · Lemma 2</span><span><strong>Identity labels preserve two-variable identities</strong><small>Groups and simulation  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/ix-lemma-3/" data-search="Finite groups reconstruction arity \begin{lemma}
+For $k&lt;m$, the ordered $k$-tuples can be matched bijectively with equal complete types.
+\end{lemma} How many inputs reveal a group law? WordProfiles:histogram" data-topic="Groups and simulation" data-kind="Lemma" data-evidence="Lean steps linked"><span class="tag">IX · Lemma 3</span><span><strong>Matching tuples below the separating arity</strong><small>Groups and simulation  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/ix-proposition-4/" data-search="Finite groups reconstruction arity \begin{prop}
+At arity $m$ the word
+\[
+ w_m=\prod_{i=1}^{m/2}[x_{2i-1},x_{2i}]
+\]
+has more identity answers for $G_m$ than for $G_n$. The excess is
+\[
+ |W|^m(p-1)|\mathrm{Sp}_m(\F_p)|,
+\]
+where the symplectic group acts on $m$ coordinates.
+\end{prop} How many inputs reveal a group law? " data-topic="Groups and simulation" data-kind="Proposition" data-evidence="No linked step"><span class="tag">IX · Proposition 4</span><span><strong>A separating word at arity m</strong><small>Groups and simulation  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/x-theorem-1/" data-search="Arithmetic dynamics perturbations initial conditions \begin{theorem}\label{main}
+For every $u$, $L(u,0)=1+\sum_{j\ge0} e_j2^{-j-1}$ is Liouville. If $t\ne0$ and $m=v_2(t)$, then with $N=N_m$,
+\[
+ a_n(u,t)=2^n-1+
+ \begin{cases}M_n&amp;n\le N,\\2^{n-N}M_N&amp;n\ge N,\end{cases}
+ \qquad L(u,t)=1+2^{-N}M_N .
+\]
+The baseline has $a_n(u,0)=2^n-1+M_n$. The first discrepancy is one unit at depth $d_m$, and the least cap $h$ allowing any distinction through $\min(h,a_n)$ is $a_{d_m}(u,0)$.
+\end{theorem} Open and exceptional regions of arithmetic growth Instability:single" data-topic="Arithmetic growth" data-kind="Theorem" data-evidence="Lean steps linked"><span class="tag">X · Theorem 1</span><span><strong>Liouville baseline and rational perturbations</strong><small>Arithmetic growth  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/x-lemma-2/" data-search="Arithmetic dynamics perturbations initial conditions \begin{lemma}
+At depth $N$ the mode has a single nonzero coefficient. Its class is the unique minimum or the first minimum in the cyclic pair $(0,0,C)$ of gaps.
+\end{lemma} Open and exceptional regions of arithmetic growth Instability:switch" data-topic="Arithmetic growth" data-kind="Lemma" data-evidence="Lean steps linked"><span class="tag">X · Lemma 2</span><span><strong>Unique mode at the first minimum</strong><small>Arithmetic growth  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/x-proposition-3/" data-search="Arithmetic dynamics perturbations initial conditions \begin{prop}
+On $\Z_2^2$ with its maximum metric, $L$ is 1-Lipschitz. The Liouville locus is exactly $t=0$. Its complement is open, dense and of full normalized Haar measure.
+\end{prop} Open and exceptional regions of arithmetic growth " data-topic="Arithmetic growth" data-kind="Proposition" data-evidence="No linked step"><span class="tag">X · Proposition 3</span><span><strong>Lipschitz rate and the thin Liouville locus</strong><small>Arithmetic growth  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/x-theorem-4/" data-search="Arithmetic dynamics perturbations initial conditions \begin{theorem}
+Fix $b\ge4$. In the original three variables take $A_{1j}=2^bY$, $A_{2j}=2Z$ and
+\[
+ A_{0j}=(1+u h_{j\bmod3}+t\eta^j)X,\qquad u,t\in2\mathcal O ,
+\]
+where $h_0,h_1,h_2\in\mathcal O$ are arbitrary fixed coefficients. The formulas of Theorem~\ref{main} hold, with the same baseline. The three columns remain independent and their individual contents are constant.
+\end{theorem} Open and exceptional regions of arithmetic growth " data-topic="Arithmetic growth" data-kind="Theorem" data-evidence="No linked step"><span class="tag">X · Theorem 4</span><span><strong>Three-variable realization over an extension</strong><small>Arithmetic growth  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/x-theorem-5/" data-search="Arithmetic dynamics perturbations initial conditions \begin{theorem}\label{open}
+The rate is Liouville precisely when all three rows are nonzero and their valuations are not all equal. Every other finite rate is rational. The Liouville locus is open in the entire input space. Its normalized Haar measure, with $q=p^{-r}$, is
+\[
+ 1-\frac{(1-q)^3}{1-q^3}.
+\]
+Its boundary in the ambient space consists of the triples with a zero row.
+\end{theorem} Open and exceptional regions of arithmetic growth " data-topic="Arithmetic growth" data-kind="Theorem" data-evidence="No linked step"><span class="tag">X · Theorem 5</span><span><strong>Open Liouville regions and their measure</strong><small>Arithmetic growth  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/x-proposition-6/" data-search="Arithmetic dynamics perturbations initial conditions \begin{prop}
+For every input, numerical or polynomial as above,
+\[
+ R_Q(x,y)=\min\{R_4(x),\tfrac12 R_4(V(y))\}.
+\]
+Both rational and Liouville rates occur on open subsets of the full input space for the same fixed $Q$. Every finite rate belongs to one of these two types.
+\end{prop} Open and exceptional regions of arithmetic growth " data-topic="Arithmetic growth" data-kind="Proposition" data-evidence="No linked step"><span class="tag">X · Proposition 6</span><span><strong>Open rational and Liouville regions for one quadratic</strong><small>Arithmetic growth  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/x-theorem-7/" data-search="Arithmetic dynamics perturbations initial conditions \begin{theorem}\label{code}
+The survivor set $C$ of ratios remaining in $D_1\cup D_2$ forever is a Cantor set of measure zero. Its rates fill $[1,2]$. In every nonempty relatively open part of $C$ the rates include rationals, algebraic irrationals and transcendentals. Outside $C$ the rates on the integral chart are rational.
+\end{theorem} Open and exceptional regions of arithmetic growth " data-topic="Arithmetic growth" data-kind="Theorem" data-evidence="No linked step"><span class="tag">X · Theorem 7</span><span><strong>Cantor survivor set and interval of rates</strong><small>Arithmetic growth  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/x-theorem-8/" data-search="Arithmetic dynamics perturbations initial conditions \begin{theorem}\label{origin}
+For a continuous real rate on a compact metric space exactly one of the following occurs at a given start $x$.
+\begin{enumerate}
+\item Some neighbourhood has constant rate.
+\item Every neighbourhood has infinitely many rates and some neighbourhood has only countably many.
+\item Inside every neighbourhood there is a continuous assignment of starts to infinite binary strings with distinct rates for distinct strings.
+\end{enumerate}
+The division is invariant under homeomorphic changes of input and invertible affine changes of rate. In the second case locally constant points are dense in some neighbourhood of $x$.
+\end{theorem} Open and exceptional regions of arithmetic growth " data-topic="Arithmetic growth" data-kind="Theorem" data-evidence="No linked step"><span class="tag">X · Theorem 8</span><span><strong>Local constancy versus persistent distinctions</strong><small>Arithmetic growth  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/x-proposition-9/" data-search="Arithmetic dynamics perturbations initial conditions \begin{prop}
+One integral quadratic tensor has two starts with the same Liouville rate, one locally constant and the other admitting an interval of rates in every neighbourhood.
+\end{prop} Open and exceptional regions of arithmetic growth " data-topic="Arithmetic growth" data-kind="Proposition" data-evidence="No linked step"><span class="tag">X · Proposition 9</span><span><strong>Equal Liouville values with different local behaviour</strong><small>Arithmetic growth  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/x-proposition-10/" data-search="Arithmetic dynamics perturbations initial conditions \begin{prop}
+Every off-line seed of Theorem~\ref{main}, with $v_2(t)=m$, has the same entire content transcript throughout its ambient congruence class modulo $2^{m+1}$. Every on-line seed therefore has open rational regions arbitrarily close to it. No open Liouville region in the full space can intersect that line.
+\end{prop} Open and exceptional regions of arithmetic growth " data-topic="Arithmetic growth" data-kind="Proposition" data-evidence="No linked step"><span class="tag">X · Proposition 10</span><span><strong>How long an off-line seed agrees with the baseline</strong><small>Arithmetic growth  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/x-theorem-11/" data-search="Arithmetic dynamics perturbations initial conditions \begin{theorem}
+On a compact set in the chart $(1,4u,2v)$ with $u,v$ odd dyadic units, the rates of $G$ are twice the binary fractions formed by concatenating the blocks $1$ and $10$ in arbitrary order. Every neighbourhood of a coded point contains points with rational and Liouville rates.
+\end{theorem} Open and exceptional regions of arithmetic growth " data-topic="Arithmetic growth" data-kind="Theorem" data-evidence="No linked step"><span class="tag">X · Theorem 11</span><span><strong>Concatenated binary blocks and local variation</strong><small>Arithmetic growth  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/x-theorem-12/" data-search="Arithmetic dynamics perturbations initial conditions \begin{theorem}\label{count}
+The counts are invariant under invertible linear conjugacy over $\mathbb Q_p$ between integral lifts and satisfy
+\[
+ N(n+m)\le N(n)N(m),\qquad
+ \rho=\lim_n\frac{\log N(n)}{n\log d}=\inf_{n\ge1}\frac{\log N(n)}{n\log d}.
+\]
+Either the spectrum is finite and rational or $N(n)\ge n+1$ for every $n$. The exponent is one exactly when the spectrum modulo one is the full circle. It is also the box dimension of this spectrum.
+\end{theorem} Open and exceptional regions of arithmetic growth " data-topic="Arithmetic growth" data-kind="Theorem" data-evidence="No linked step"><span class="tag">X · Theorem 12</span><span><strong>Output counts under linear conjugacy</strong><small>Arithmetic growth  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/x-theorem-13/" data-search="Arithmetic dynamics perturbations initial conditions \begin{theorem}
+For $H$ of Section 7 with $k=d-1\ge2$ and every prime,
+\[
+ N(n)=\frac23\sqrt{\frac2k}\,n^{3/2}+O_k(n).
+\]
+\end{theorem} Open and exceptional regions of arithmetic growth OutputGrowth:highGap" data-topic="Arithmetic growth" data-kind="Theorem" data-evidence="Lean steps linked"><span class="tag">X · Theorem 13</span><span><strong>A count growing as n to the power 3/2</strong><small>Arithmetic growth  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/x-theorem-14/" data-search="Arithmetic dynamics perturbations initial conditions \begin{theorem}
+For $G$ of Section 14, every sequence of charts is realized with step corrections 2 in chart 2 and 3 in chart 4. The real spectrum contains $[2,3]$. Hence $N(n)=2^n$ on all primitive starts.
+\end{theorem} Open and exceptional regions of arithmetic growth " data-topic="Arithmetic growth" data-kind="Theorem" data-evidence="No linked step"><span class="tag">X · Theorem 14</span><span><strong>All chart itineraries and an interval of rates</strong><small>Arithmetic growth  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/x-theorem-15/" data-search="Arithmetic dynamics perturbations initial conditions \begin{theorem}
+This regular quartic has no nonzero proper linear quotient compatible with iteration. It realizes one Liouville value both locally constantly and with an interval of values in every neighbourhood of another start. A homogeneous quadratic rule in twenty coordinates has the same contrast and its polarized algebra is simple over $\mathbb Q_2$.
+\end{theorem} Open and exceptional regions of arithmetic growth " data-topic="Arithmetic growth" data-kind="Theorem" data-evidence="No linked step"><span class="tag">X · Theorem 15</span><span><strong>Regular quartic without a proper linear quotient</strong><small>Arithmetic growth  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/x-theorem-16/" data-search="Arithmetic dynamics perturbations initial conditions \begin{theorem}
+These binary maps are regular. On all primitive dyadic inputs,
+\[
+ N(n)=3\cdot2^{n-1}\quad(n\ge1),\qquad \rho=\log_d2 .
+\]
+\end{theorem} Open and exceptional regions of arithmetic growth " data-topic="Arithmetic growth" data-kind="Theorem" data-evidence="No linked step"><span class="tag">X · Theorem 16</span><span><strong>Exact exponential counts on primitive dyadic inputs</strong><small>Arithmetic growth  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/x-theorem-17/" data-search="Arithmetic dynamics perturbations initial conditions \begin{theorem}
+Adaptive queries of individual rate digits require exactly $n$ answers in the worst case, even with access beyond the prefix. Adaptive tests of divisibility of individual input coordinates by powers $p^t$ require between $b$ and $b+4$ answers. Exponents $t\le n$ suffice.
+\end{theorem} Open and exceptional regions of arithmetic growth " data-topic="Arithmetic growth" data-kind="Theorem" data-evidence="No linked step"><span class="tag">X · Theorem 17</span><span><strong>Exact digit-query cost</strong><small>Arithmetic growth  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/x-theorem-18/" data-search="Arithmetic dynamics perturbations initial conditions \begin{theorem}
+For fixed $d\ge3$ the minimax price with reuse lies between $n$ and $n+2$. With fresh payment it is
+\[
+ n\log n-n\log\log n+O_d(n).
+\]
+\end{theorem} Open and exceptional regions of arithmetic growth " data-topic="Arithmetic growth" data-kind="Theorem" data-evidence="No linked step"><span class="tag">X · Theorem 18</span><span><strong>Minimax price with and without reuse</strong><small>Arithmetic growth  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xi-theorem-1/" data-search="Output diversity tensor rank asymptotic spectra \begin{theorem}\label{main}
+The following table holds on the full primitive domain.
+\begin{center}
+\begin{tabular}{lccc}
+\hline
+Map &amp; $N(n)$ &amp; $\rho$ &amp; $\mu$\\
+\hline
+$M=(A-B,A)$ &amp; $\Theta(n)$ &amp; $0$ &amp; $0$\\
+$S=(B,-A)$ &amp; $\Theta(\varphi^n)$ &amp; $\log_2\varphi$ &amp; $1$\\
+$P=(A,B)$ &amp; $2^n$ &amp; $1$ &amp; $0$\\
+\hline
+\end{tabular}
+\end{center}
+Their polarized tensors agree pairwise in ordinary rank, border rank and asymptotic rank over a common characteristic-zero field, equal capacity under the independent special linear groups and equal values at every point of the standard asymptotic spectrum of tensors. Moreover $c(Mx)=c(Sx)=c(Px)$ pointwise.
+\end{theorem} One tensor orbit, four arithmetic growth laws " data-topic="Arithmetic growth" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XI · Theorem 1</span><span><strong>Four output growth laws on one orbit</strong><small>Arithmetic growth  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xi-proposition-2/" data-search="Output diversity tensor rank asymptotic spectra \begin{prop}
+Two copies of $S$ on pure inputs have maximal output counts $2^n$.
+\end{prop} One tensor orbit, four arithmetic growth laws " data-topic="Arithmetic growth" data-kind="Proposition" data-evidence="No linked step"><span class="tag">XI · Proposition 2</span><span><strong>Two pure copies have maximal output count</strong><small>Arithmetic growth  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xi-theorem-3/" data-search="Output diversity tensor rank asymptotic spectra \begin{theorem}
+The complete list is as follows. The last column counts determinant-one classes modulo four. The entropy column gives the limiting Shannon entropy per binary digit of the fractional output under primitive Haar sampling.
+\begin{center}
+\begin{tabular}{lcccc}
+\hline
+Condition &amp; $N(n)$ &amp; $\mu$ &amp; entropy &amp; classes\\
+\hline
+$W=I$ &amp; $2^n$ &amp; 0 &amp; 0 &amp; 16\\
+$D=J$ &amp; $\Theta(n)$ &amp; 0 &amp; 0 &amp; 8\\
+$D=E$ &amp; $\Theta(\varphi^n)$ &amp; 1 &amp; $2/3$ &amp; 8\\
+$W=O,\ V=I$ &amp; $\Theta(n)$ &amp; 0 &amp; 0 &amp; 8\\
+$W=O,\ V=E\cup J$ &amp; $\Theta(\tau^n)$ &amp; 1 &amp; $3/4$ &amp; 8\\
+\hline
+\end{tabular}
+\end{center}
+\end{theorem} One tensor orbit, four arithmetic growth laws " data-topic="Arithmetic growth" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XI · Theorem 3</span><span><strong>Classification of determinant-one classes modulo four</strong><small>Arithmetic growth  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xi-proposition-4/" data-search="Output diversity tensor rank asymptotic spectra \begin{prop}
+For any two rules from the integral output orbit, the product of their polarized tensors is regular. The rank of a nonzero dyadic two-by-two input matrix stays constant under iteration. For $S\otimes S$ every fractional bin meets the rates of rank-two inputs.
+\end{prop} One tensor orbit, four arithmetic growth laws " data-topic="Arithmetic growth" data-kind="Proposition" data-evidence="No linked step"><span class="tag">XI · Proposition 4</span><span><strong>Regularity and rank of polarized products</strong><small>Arithmetic growth  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xi-proposition-5/" data-search="Output diversity tensor rank asymptotic spectra \begin{prop}
+For every finite positive number of independent primitive Haar inputs to $S$, the fractional rate of their pure tensor product has a singular distribution relative to Lebesgue measure. Yet these distributions converge weakly to Lebesgue measure as the number of copies tends to infinity.
+\end{prop} One tensor orbit, four arithmetic growth laws " data-topic="Arithmetic growth" data-kind="Proposition" data-evidence="No linked step"><span class="tag">XI · Proposition 5</span><span><strong>Fractional rate under independent Haar inputs</strong><small>Arithmetic growth  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xii-proposition-1/" data-search="Simulation tensor restriction catalytic embeddings \begin{prop}
+Every such $f_T$ is a real spectral point. More generally, evaluating an ordinary restriction-monotone tensor spectral point of the appropriate order on $T_\A$ gives a spectral point here.
+\end{prop} Comparing tensor powers under embeddings that preserve iteration " data-topic="Groups and simulation" data-kind="Proposition" data-evidence="No linked step"><span class="tag">XII · Proposition 1</span><span><strong>Spectral points from tensor restrictions</strong><small>Groups and simulation  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xii-theorem-2/" data-search="Simulation tensor restriction catalytic embeddings \begin{theorem}\label{period}
+For nonempty finite permutation systems
+\[
+ \boxed{\ E_X\lesssim E_Y
+ \quad\Longleftrightarrow\quad
+ |X|\le |Y|\quad\hbox{and}\quad p_X\mid p_Y.\ }
+\]
+When possible, a constant number of copies suffices at all sufficiently large powers.
+\end{theorem} Comparing tensor powers under embeddings that preserve iteration FeedbackSpectrum:periodTransfer" data-topic="Groups and simulation" data-kind="Theorem" data-evidence="Lean steps linked"><span class="tag">XII · Theorem 2</span><span><strong>Permutation systems classified by period data</strong><small>Groups and simulation  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xii-theorem-3/" data-search="Simulation tensor restriction catalytic embeddings \begin{theorem}
+For distinct choices from $P,S,M$, no positive power of one embeds in any finite direct sum of copies of the same power of the other. Infinitely many rules in a single integral output orbit are likewise pairwise incomparable even with identical full fractional arithmetic spectra.
+\end{theorem} Comparing tensor powers under embeddings that preserve iteration " data-topic="Groups and simulation" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XII · Theorem 3</span><span><strong>Separation of three binary rules at every power</strong><small>Groups and simulation  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xii-theorem-4/" data-search="Simulation tensor restriction catalytic embeddings \begin{theorem}
+For $B=A_Y\oplus Z_w$ in the same class,
+\[
+ A\lesssim B\ \Longleftrightarrow\
+ a_A\le a_B,\quad d_A\le d_B,\quad b_A\le b_B,\quad K_Y\subseteq K_X.
+\]
+Constant parallel overhead suffices. The two dimensions exhaust the restrictions of real spectral points on this family.
+\end{theorem} Comparing tensor powers under embeddings that preserve iteration " data-topic="Groups and simulation" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XII · Theorem 4</span><span><strong>Complete comparison with field symmetry and loss</strong><small>Groups and simulation  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xii-theorem-5/" data-search="Simulation tensor restriction catalytic embeddings \begin{theorem}
+Both dimension inequalities remain necessary. Subject to them a fixed catalyst works exactly when
+\[
+ (b_A\le b_B\ \mathrm{or}\ u&gt;0),\qquad
+ I\subseteq K_X\quad\mathrm{for\ every\ minimal\ }I\in\{K_Y\cap H_c:c\in D\},
+\]
+where $H_c$ is the stabilizer of $c$. Consequently the minimum cost in this class is
+\[
+ \boxed{\min_{J\le H,\ K_Y\cap J\subseteq K_X}[H:J]
+       +{\bf1}_{b_A&gt;b_B}.}
+\]
+\end{theorem} Comparing tensor powers under embeddings that preserve iteration " data-topic="Groups and simulation" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XII · Theorem 5</span><span><strong>When a fixed catalyst suffices</strong><small>Groups and simulation  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xiii-theorem-1/" data-search="Changing tensors lattice growth recurrent dynamics \begin{theorem}
+For $T_0=B$ the following hold.
+\begin{enumerate}
+\item For each $N\ge0$, the start $(3^N+1,1-3^N,0)$ has rank three through time $N$ and rank two from time $N+1$ onwards.
+\item For the single start $(2,1,0)$ all $M_n$ have the same rational kernel and rank three. For every prime $p\ge5$ put $r=\mathrm{ord}_p(3)$ and $a=v_p(3^r-1)$. Then
+\[
+ \boxed{\lim_{n\to\infty}2^{-n}v_p(\Delta(M_n))
+ =\frac{a}{2^r-1}+\sum_{j\ge1}\frac{1}{2^{r p^j}-1}.}
+\]
+Each of these real limits is transcendental.
+\end{enumerate}
+\end{theorem} Transcendental lattice growth with a fixed kernel in a changing tensor ChangingTensor:atDelay ChangingTensor:firstZero" data-topic="Feedback and memory" data-kind="Theorem" data-evidence="Lean steps linked"><span class="tag">XIII · Theorem 1</span><span><strong>Delayed loss and arithmetic growth in the shared update</strong><small>Feedback and memory  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xiii-theorem-2/" data-search="Changing tensors lattice growth recurrent dynamics \begin{theorem}
+Within this parametrized family there is a compact attracting set conjugate to the shift on the inverse limit of circle tripling. Each present angle on the attractor has a Cantor set of memory values.
+\end{theorem} Transcendental lattice growth with a fixed kernel in a changing tensor " data-topic="Feedback and memory" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XIII · Theorem 2</span><span><strong>An attracting set that retains histories</strong><small>Feedback and memory  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xiii-theorem-3/" data-search="Changing tensors lattice growth recurrent dynamics \begin{theorem}
+Within this invariant family the real dynamics modulo positive scale has a locally attracting circle carrying the mixing map of angle tripling. The indicated integral orbit approaches this circle and has nonperiodic angular itinerary in the sense of never repeating an angle. Its third output contracts to zero over $\Q_7$. The combined matrix has constant rational kernel and
+\[
+ \lim_{n\to\infty}2^{-n}v_7(\Delta(M_n))
+ =\frac13+\sum_{j\ge0}\frac1{2^{6\cdot7^j}-1}.
+\]
+The limit is transcendental.
+\end{theorem} Transcendental lattice growth with a fixed kernel in a changing tensor " data-topic="Feedback and memory" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XIII · Theorem 3</span><span><strong>An attracting circle in the invariant family</strong><small>Feedback and memory  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xiii-theorem-4/" data-search="Changing tensors lattice growth recurrent dynamics \begin{theorem}
+The four coordinate polynomials have no common nonconstant factor. On positive rays the map has a mixing solenoid attractor with two-way memory as proved in the companion Paper XIV \cite{fourteen}. Start at $(z,y)=(1,1)$ or $(1,i)$. Both have the same angle and memory magnitude and lie in its basin. For the least eleven-adic valuation $c_n$ of the four unscaled integer coordinates after $n$ applications,
+\[
+ \lim_{n\to\infty}9^{-n}c_n=
+ \begin{cases}
+ 2\displaystyle\sum_{j\ge0}(9^{5\cdot11^j}-1)^{-1}&amp;(1,1),\\
+ 0&amp;(1,i).
+ \end{cases}
+\]
+The positive value is transcendental.
+\end{theorem} Transcendental lattice growth with a fixed kernel in a changing tensor " data-topic="Feedback and memory" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XIII · Theorem 4</span><span><strong>A mixing projective system with no common factor</strong><small>Feedback and memory  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xiii-theorem-5/" data-search="Changing tensors lattice growth recurrent dynamics \begin{theorem}
+For all sufficiently small positive $\epsilon$, the attracting set is a doubling solenoid, with Cantor fibers over the physical angle. Two points $(1,1)$ and $(1,-1)$ belong to its same fiber. With $d_0=1$ use the common observation
+\[
+ d_{n+1}=|9+w_n|^2 d_n^9 .
+\]
+The limits of $9^{-n}v_{11}(d_n)$ on these points are respectively zero and the transcendental number in Section 11.
+\end{theorem} Transcendental lattice growth with a fixed kernel in a changing tensor " data-topic="Feedback and memory" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XIII · Theorem 5</span><span><strong>A doubling solenoid for small positive feedback</strong><small>Feedback and memory  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xiv-theorem-1/" data-search="Solenoids dynamical systems feedback \begin{theorem}
+Suppose
+\[
+ |\delta(u,w)-\delta(v,b)|\le A|u-v|+B|w-b|,
+ \qquad A,B\ge0,\quad A+4B&lt;3,\quad A+4B/3&lt;2.
+\]
+Then $F$ maps $D$ injectively into its interior relative to the cylinder. Its attracting set $K=\bigcap_{n\ge0}F^n(D)$ is conjugate to the inverse limit of circle tripling with its shift. At every specified present angle the possible memory values on $K$ form a Cantor set.
+\end{theorem} A solenoid with two-way feedback from an integral homogeneous map ChangingTensor:stableCone" data-topic="Feedback and memory" data-kind="Theorem" data-evidence="Lean steps linked"><span class="tag">XIV · Theorem 1</span><span><strong>Quantitative trapping and solenoid recovery</strong><small>Feedback and memory  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xiv-theorem-2/" data-search="Solenoids dynamical systems feedback \begin{theorem}
+For every length-$n$ trajectory segment in the trapping region, the derivative of the normalized state map has largest singular value at least $2.8^n$ and its two smaller singular values are at most $0.26^n$ in the product Euclidean metric. Its condition number is at least $(2.8/0.26)^n$.
+\end{theorem} A solenoid with two-way feedback from an integral homogeneous map " data-topic="Feedback and memory" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XIV · Theorem 2</span><span><strong>Derivative estimates along trapped trajectories</strong><small>Feedback and memory  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xiv-theorem-3/" data-search="Solenoids dynamical systems feedback \begin{theorem}
+If $H$ is nonconstant on $K$, there exist a nonempty relatively open set $U\subset K$ and $c&gt;0$ such that for all sufficiently large $n$ and all $x\in K$ ending in $U$,
+\[
+ \left|\left.\partial_\beta H(F_\beta^n x)\right|_{\beta=0}\right|
+ \ge c\,2.8^n .
+\]
+In particular this holds on a set of probability bounded below independently of depth for any fixed full-support invariant probability on $K$.
+\end{theorem} A solenoid with two-way feedback from an integral homogeneous map " data-topic="Feedback and memory" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XIV · Theorem 3</span><span><strong>Nonconstant readout and detectable response</strong><small>Feedback and memory  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xv-theorem-1/" data-search="Fractal memory sensitivity learning \begin{theorem}
+Set $\omega(x)=\ell_{Fx}b(x)$. If $\omega$ vanishes throughout $K$, the state responses to the tied parameter are bounded uniformly in time and initial state. Otherwise for each fixed $C^1$ scalar readout $H$ nonconstant on $K$, there exist $c,\delta&gt;0$ such that for all sufficiently large $n$, writing $g_n(x)=\partial_\beta H(F_\beta^n x)|_0$,
+\[
+ \mu\{x:|g_n(x)|\ge c\lambda^n\}\ge\delta .
+\]
+A readout constant on $K$ has bounded response even when $\omega$ is nonzero.
+\end{theorem} Memory and learning in fractal tensor dynamics MemoryLearning:transverse" data-topic="Feedback and memory" data-kind="Theorem" data-evidence="Lean steps linked"><span class="tag">XV · Theorem 1</span><span><strong>When a tied parameter excites the unstable direction</strong><small>Feedback and memory  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xvi-theorem-1/" data-search="Integral conjugacy switching systems memory \begin{theorem}
+For $x\ne0$, $t=v(x)$ and $b=v(P(x))$,
+\[
+ \log_p M_k(x)=(\min(k,s+t)-b)_+ .
+\]
+At zero the count is one. In particular the maximum over all points and precisions is $p^{D_s(P)}$.
+\end{theorem} When removable couplings leave arithmetic memory " data-topic="Feedback and memory" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XVI · Theorem 1</span><span><strong>Exact memory count at finite precision</strong><small>Feedback and memory  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xvi-theorem-2/" data-search="Integral conjugacy switching systems memory \begin{theorem}
+The following are equivalent.
+\begin{enumerate}
+\item $D_s(P)=0$.
+\item A compatible shear $(x,y)\mapsto(x,y-g(x))$ conjugates $F_P$ to $F_0$.
+\item At each precision $F_P$ and $F_0$ are conjugate by some permutation of the finite plane.
+\end{enumerate}
+\end{theorem} When removable couplings leave arithmetic memory Coupling:fixedObstruction" data-topic="Feedback and memory" data-kind="Theorem" data-evidence="Lean steps linked"><span class="tag">XVI · Theorem 2</span><span><strong>When a compatible shear removes the coupling</strong><small>Feedback and memory  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xvi-theorem-3/" data-search="Integral conjugacy switching systems memory \begin{theorem}
+For every $N\ge1$,
+\[
+ \max_{|w|=N} D_{s+v(N)}(P_w)=\max\{D,v(N)+J\}.
+\]
+\end{theorem} When removable couplings leave arithmetic memory " data-topic="Feedback and memory" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XVI · Theorem 3</span><span><strong>Extremal obstruction under switching</strong><small>Feedback and memory  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xvi-theorem-4/" data-search="Integral conjugacy switching systems memory \begin{theorem}
+For every sequence of integers $0\le e_r\le r$, $r\ge2$, the set of $z\in K$ with $d_r=e_r$ for every $r\ge2$ has Hausdorff dimension $1/2$. At any one such scale, fixing the most recent third of the letters permits all $r+1$ answers.
+\end{theorem} When removable couplings leave arithmetic memory " data-topic="Feedback and memory" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XVI · Theorem 4</span><span><strong>Prescribing memory digits in a Cantor family</strong><small>Feedback and memory  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xvi-theorem-5/" data-search="Integral conjugacy switching systems memory \begin{theorem}
+The fixed homogeneous quadratic map
+\[
+ F(x,y,z)=(xy,y(y+x),z^2),\qquad X_0=(1,1,p)
+\]
+has coprime coordinate polynomials and a Zariski dense projective orbit. Its pulse at time $n$ is $v_p(n+1)$, and
+\[
+ \lim_{n\to\infty}2^{-n}c_n
+ =\sum_{j\ge1}\frac{1}{2^{p^j}-1}
+\]
+is transcendental. Predicting all future pulses clipped at $k$ on this orbit needs exactly $p^k$ states in a deterministic time-homogeneous machine with no external clock.
+\end{theorem} When removable couplings leave arithmetic memory Coupling:clockOrbit" data-topic="Feedback and memory" data-kind="Theorem" data-evidence="Lean steps linked"><span class="tag">XVI · Theorem 5</span><span><strong>A fixed quadratic reads its own clock</strong><small>Feedback and memory  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xvi-theorem-6/" data-search="Integral conjugacy switching systems memory \begin{theorem}
+Repeat any nonempty word of length $L$ in chronological order from $(1,1,p)$. Let $b$ count advances. If $b=0$ the rate is zero. Otherwise put $g=p^{v_p(b)}$. At each read slot $i$, numbered from zero, let $c_i$ be one plus the number of earlier advances in the word. The rate is transcendental exactly when some read satisfies $g\mid c_i$. Otherwise it is rational.
+\end{theorem} When removable couplings leave arithmetic memory Coupling:mixedOrbit" data-topic="Feedback and memory" data-kind="Theorem" data-evidence="Lean steps linked"><span class="tag">XVI · Theorem 6</span><span><strong>Growth under a periodically repeated word</strong><small>Feedback and memory  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xvi-theorem-7/" data-search="Integral conjugacy switching systems memory \begin{theorem}
+At each algebraic $\alpha$ with $0&lt;|\alpha|&lt;1$, the values $1,f_1(\alpha),\ldots,f_B(\alpha)$ are linearly independent over the algebraic numbers.
+\end{theorem} When removable couplings leave arithmetic memory " data-topic="Feedback and memory" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XVI · Theorem 7</span><span><strong>Linear independence of the valuation series</strong><small>Feedback and memory  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xvi-theorem-8/" data-search="Integral conjugacy switching systems memory \begin{theorem}
+Conditionally on the most recent $h=3^{r-1}$ digits, the law of $A_r$ modulo $3^r$ is a mixture of the uniform law with weight $1-4^{-h}$ and one point mass with weight $4^{-h}$. Almost surely $d_r/r\to1$. For each fixed $j\ge0$, the limiting frequency of $H_r=j$ is $2/3^{j+1}$. Every single prescribed infinite profile from Section 4 has probability zero.
+\end{theorem} When removable couplings leave arithmetic memory " data-topic="Feedback and memory" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XVI · Theorem 8</span><span><strong>Conditional distribution of memory digits</strong><small>Feedback and memory  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xvii-theorem-1/" data-search="Predictive memory arithmetic growth emergence \begin{theorem}
+For $D\ge1$ the attainable limits in this model are exactly
+\[
+ \boxed{\ \{\alpha\in[0,1]:[K(\alpha):K]\le D\}\ }.
+\]
+For any one controller all its irrational limits over choices of initial finite state lie among the roots of the leading homogeneous parts $H_P(X,1)$ of its nonzero tests.
+\end{theorem} The Geometry of Arithmetic Memory and the Emergence of Invariants " data-topic="Feedback and memory" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XVII · Theorem 1</span><span><strong>Algebraic degree and controller limits</strong><small>Feedback and memory  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xvii-theorem-2/" data-search="Predictive memory arithmetic growth emergence \begin{theorem}
+Suppose $w_n/d^n$ converges to a finite vector $\lambda$. If each output has a unique monomial minimizing the inner product of its exponent vector with $\lambda$, then every coordinate of $\lambda$ is rational.
+\end{theorem} The Geometry of Arithmetic Memory and the Emergence of Invariants " data-topic="Feedback and memory" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XVII · Theorem 2</span><span><strong>Unique minimizing monomials and rationality</strong><small>Feedback and memory  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xvii-theorem-3/" data-search="Predictive memory arithmetic growth emergence \begin{theorem}
+At two, for the Paper XI map $F(x,y)=(2y(x+2y),x(y-x))$, an integer seed has rational rate precisely when its projective orbit is preperiodic. The primitive representatives with first nonzero entry positive are
+\[
+ (0,1),\ (1,-1),\ (1,0),\ (1,1),\ (2,-1),\ (4,1).
+\]
+The finite enumeration below is computer assisted. Irrationality for $(1,2)$ needs no enumeration.
+\end{theorem} The Geometry of Arithmetic Memory and the Emergence of Invariants " data-topic="Feedback and memory" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XVII · Theorem 3</span><span><strong>Rationality and preperiodicity for a dyadic map</strong><small>Feedback and memory  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xvii-recurrence-lemma/" data-search="Predictive memory arithmetic growth emergence \textbf{Recurrence lemma.} Suppose a rational sequence $s_n$ satisfies a constant-coefficient linear recurrence over $\Q$ of order $r$ on a tail. If $s_n\to L$ along a set of positive upper Banach density, then $L\in\Q$. The Geometry of Arithmetic Memory and the Emergence of Invariants " data-topic="Feedback and memory" data-kind="Recurrence" data-evidence="No linked step"><span class="tag">XVII · Recurrence lemma</span><span><strong>Recurrence on a long interval</strong><small>Feedback and memory  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xvii-theorem-4/" data-search="Predictive memory arithmetic growth emergence \begin{theorem}
+If $L$ is irrational, then for every fixed finite set of primes $S$ the times when even one coordinate attaining $c_n$ has all prime factors in $S$ have upper Banach density zero.
+\end{theorem} The Geometry of Arithmetic Memory and the Emergence of Invariants " data-topic="Feedback and memory" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XVII · Theorem 4</span><span><strong>Escape from bounded prime support</strong><small>Feedback and memory  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xvii-theorem-5/" data-search="Predictive memory arithmetic growth emergence \begin{theorem}
+For a regular integral map as in Section 8, if $L$ is algebraic irrational then $R(m)/m\to\infty$.
+\end{theorem} The Geometry of Arithmetic Memory and the Emergence of Invariants " data-topic="Feedback and memory" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XVII · Theorem 5</span><span><strong>Superlinear state cost for algebraic irrational growth</strong><small>Feedback and memory  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xvii-theorem-6/" data-search="Predictive memory arithmetic growth emergence \begin{theorem}
+The minimum number of additional bits is exactly
+\[
+ \boxed{ b(m,k)=\left\lceil\log_2 F_{\max(m-k,0)+2}\right\rceil. }
+\]
+In particular $m$ dyadic digits are necessary and sufficient without extra answers, whereas the unrestricted binary cost with no supplied digits is $m\log_2((1+\sqrt5)/2)+O(1)$.
+\end{theorem} The Geometry of Arithmetic Memory and the Emergence of Invariants Emergence:forecastBudget" data-topic="Feedback and memory" data-kind="Theorem" data-evidence="Lean steps linked"><span class="tag">XVII · Theorem 6</span><span><strong>Additional bits for an incomplete forecast</strong><small>Feedback and memory  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xviii-theorem-1/" data-search="Resource tradeoffs prime support height \begin{theorem}
+For complete realization and exact prediction,
+\[
+ |W|\le\min\{TN,\ |Z|2^b\},\qquad
+ b_{\min}=\left\lceil\log_2\max_z |W_z|\right\rceil.
+\]
+\end{theorem} The cost of an arithmetic invariant MemoryResources:bothBudgets" data-topic="Prices and resources" data-kind="Theorem" data-evidence="Lean steps linked"><span class="tag">XVIII · Theorem 1</span><span><strong>Separate realization and prediction budgets</strong><small>Prices and resources  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xviii-theorem-2/" data-search="Resource tradeoffs prime support height \begin{theorem}
+For $m\ge3$, put $B=2^{m-2}$. Over all odd rational ratios,
+\[
+ H_{\rm all}(m)=B+1.
+\]
+For ratios $\pm g^j$ with $j\in\mathbb Z$ and a fixed odd integer $g&gt;1$,
+\[
+ H_g(m)=
+ \begin{cases}
+ g^{B/2}&amp; g\equiv3,5\pmod8,\\
+ \infty&amp;g\equiv1,7\pmod8 .
+ \end{cases}
+\]
+Thus three minimizes the height among single odd prime alphabets.
+\end{theorem} The cost of an arithmetic invariant MemoryResources:heightBarrier" data-topic="Prices and resources" data-kind="Theorem" data-evidence="Lean steps linked"><span class="tag">XVIII · Theorem 2</span><span><strong>Sharp height for odd rational ratios</strong><small>Prices and resources  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xviii-theorem-3/" data-search="Resource tradeoffs prime support height \begin{theorem}
+For any set of odd ratios covering $W_m$, including a set with one minimum-height representative per word, the minimum extra answers given $k\ge1$ dyadic digits of the ratio are
+\[
+ b(m,k)=\left\lceil\log_2 F_{\max(m-k,0)+2}\right\rceil.
+\]
+\end{theorem} The cost of an arithmetic invariant " data-topic="Prices and resources" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XVIII · Theorem 3</span><span><strong>Additional answers after partial dyadic information</strong><small>Prices and resources  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xviii-theorem-4/" data-search="Resource tradeoffs prime support height \begin{theorem}
+For a finite menu $A$ of real algebraic irrationals in $(0,1)$, let $\mathcal F$ be the distinct monic minimal polynomials over $K$ of its members. Then the least total test degree is
+\[
+ D_{\rm total}=\sum_{f\in\mathcal F}\deg f .
+\]
+The least maximum degree is $\max_{f\in\mathcal F}\deg f$ for a nonempty menu. At least $|A|$ distinct initial labels are needed when the label alone selects the target, and that many suffice.
+\end{theorem} The cost of an arithmetic invariant " data-topic="Prices and resources" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XVIII · Theorem 4</span><span><strong>Least degree for a finite menu of algebraic targets</strong><small>Prices and resources  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xviii-theorem-5/" data-search="Resource tradeoffs prime support height \begin{theorem}
+For $m\ge3$,
+\[
+ D_m\le H_m\le U_m\le\prod_{j=1}^{m-1} A_j\le D_m^{m-1},
+ \qquad
+ \log_3 H_m\ge\frac{2^{(m-2)/s}-1}{2(m-1)}.
+\]
+\end{theorem} The cost of an arithmetic invariant " data-topic="Prices and resources" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XVIII · Theorem 5</span><span><strong>Bounds for simultaneous prime coverage</strong><small>Prices and resources  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xviii-theorem-6/" data-search="Resource tradeoffs prime support height \begin{theorem}
+For every such covering collection,
+\[
+ \frac{t}{D}\big(F_{n+2}^{1/t}-1\big)
+ \ \le Q\le\
+ t\big(F_{\lceil n/t\rceil+2}-1\big).
+\]
+For one batch of linear tests the exact cost is $F_{n+2}-1$.
+\end{theorem} The cost of an arithmetic invariant MemoryResources:batchBound" data-topic="Prices and resources" data-kind="Theorem" data-evidence="Lean steps linked"><span class="tag">XVIII · Theorem 6</span><span><strong>Tradeoff between batches and questions</strong><small>Prices and resources  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xviii-theorem-7/" data-search="Resource tradeoffs prime support height \begin{theorem}
+With $H_m$ as in Section 8, $1/\infty=0$, and $h_m=m^{-1}\log_2(1+\log H_m)$,
+\[
+ h_m=1-\frac{\log_2\lambda_m}{m}+O\left(\frac{\log m}{m}\right),
+ \qquad \liminf h_m=\tfrac12,\qquad \limsup h_m=1-1/\omega .
+\]
+\end{theorem} The cost of an arithmetic invariant " data-topic="Prices and resources" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XVIII · Theorem 7</span><span><strong>Normalized height in the resource region</strong><small>Prices and resources  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xviii-theorem-8/" data-search="Resource tradeoffs prime support height \begin{theorem}
+Transport the seeds and output function by any fixed rational projective change of coordinates on the line. Measure precision by the primitive projective residue and allow the same polynomial test model in the new coordinates. The limiting region is unchanged.
+\end{theorem} The cost of an arithmetic invariant " data-topic="Prices and resources" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XVIII · Theorem 8</span><span><strong>Persistence under rational changes of coordinates</strong><small>Prices and resources  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xviii-theorem-9/" data-search="Resource tradeoffs prime support height \begin{theorem}
+Let an integral regular homogeneous map of degree $d\ge2$ have an irrational normalized orbit content rate at a prime $p$ from a nonzero integer seed. Fix finitely many invertible rational matrices and a finite set of primes $S$. The times when \emph{some} matrix from the list puts the projective direction on support $S$ have upper Banach density zero.
+\end{theorem} The cost of an arithmetic invariant " data-topic="Prices and resources" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XVIII · Theorem 9</span><span><strong>Irrational content rates across a finite menu of frames</strong><small>Prices and resources  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xviii-theorem-10/" data-search="Resource tradeoffs prime support height \begin{theorem}
+For fixed generators the logarithm of the residue covering height $U_m$ is comparable to $\lambda_s(m)$. For the word height of Section 8,
+\[
+ h_m=\frac{\log_2\lambda_s(m)}m+O\left(\frac{\log m}{m}\right).
+\]
+For $s\ge2$ this gives $1/s\le\liminf h_m\le1/2$.
+\end{theorem} The cost of an arithmetic invariant " data-topic="Prices and resources" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XVIII · Theorem 10</span><span><strong>Residue covering height for fixed generators</strong><small>Prices and resources  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xix-theorem-1/" data-search="Change of basis denominators arithmetic complexity \begin{theorem}
+For every convergent denominator $q_i$ one can attain
+\[
+ M\le q_i,\qquad R\le H/q_i .
+\]
+Conversely, for every unimodular frame with costs $(M,R)$ some denominator satisfies
+\[
+ q_i\le 2M,\qquad H/q_i\le2R .
+\]
+\end{theorem} What does a change of basis cost? FrameCost:pairIdentity" data-topic="Prices and resources" data-kind="Theorem" data-evidence="Lean steps linked"><span class="tag">XIX · Theorem 1</span><span><strong>Convergent denominators and balanced budgets</strong><small>Prices and resources  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xix-theorem-2/" data-search="Change of basis denominators arithmetic complexity \begin{theorem}
+Every closed subset $K\subset[0,1]$ containing $0$ and $1$ occurs as a limiting profile.
+\end{theorem} What does a change of basis cost? " data-topic="Prices and resources" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XIX · Theorem 2</span><span><strong>Realization of closed limiting profiles</strong><small>Prices and resources  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xix-theorem-3/" data-search="Change of basis denominators arithmetic complexity \begin{theorem}
+$\Delta_K(s)=\dist(s,K)$. These tests at rational $s$ are complete for budget inclusion. Every nonnegative linear price gives the same optimum on all the profiles.
+\end{theorem} What does a change of basis cost? " data-topic="Prices and resources" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XIX · Theorem 3</span><span><strong>Distance tests for budget inclusion</strong><small>Prices and resources  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xix-representation-theorem/" data-search="Change of basis denominators arithmetic complexity \textbf{Representation theorem.} Fix an invertible rational matrix and transport every direction, reducing to primitive form. The bit budgets of feasible frames change by at most dimension- and matrix-dependent constants in each direction. Indeed clear denominators to obtain an integer matrix $P$, and put $v&#x27;=Pv/g$ with $g$ the gcd. From a frame $A$ take the independent rows of $A\,\mathrm{adj}(P)$. Their entry bound is $O_P(M)$ and their outputs on $v&#x27;$ are bounded by $|\det P|R/g$. The basis argument gives a unimodular frame. Apply the inverse transformation for the reverse bound. Heights are comparable, so normalized profiles are unchanged. What does a change of basis cost? " data-topic="Prices and resources" data-kind="Representation" data-evidence="No linked step"><span class="tag">XIX · Representation theorem</span><span><strong>Rational changes of representation and bit budgets</strong><small>Prices and resources  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xix-theorem-4/" data-search="Change of basis denominators arithmetic complexity \begin{theorem}
+Suppose $\|w_n\|_\infty$ is bounded. If no real projective point has its first $\ell$ successive positions (including itself) all on $J=0$, then in every block of $\ell$ steps some index $j$ satisfies
+\[
+ C_j\ \ge\ c\, H_j^{\,r(d-1)/(r-1)}
+\]
+for a positive constant independent of the block. For the orbit of Section 7 we may take $\ell=2$, giving exponent two.
+\end{theorem} What does a change of basis cost? " data-topic="Prices and resources" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XIX · Theorem 4</span><span><strong>Escape of successive directions from a bounded region</strong><small>Prices and resources  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xx-theorem-1/" data-search="Projection geometry tensor recovery rotations \begin{theorem}
+Free exact recovery requires and admits $N=n+\lceil n/(m-1)\rceil$ views. Rational directions suffice.
+\end{theorem} The geometry of observation " data-topic="Prices and resources" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XX · Theorem 1</span><span><strong>Exact view count for unrestricted recovery</strong><small>Prices and resources  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xx-theorem-2/" data-search="Projection geometry tensor recovery rotations \begin{theorem}
+For every design $\lambda\le N/n-1$ if it is injective. Equality holds precisely when $S=(N/n)I$ and the missing product vectors are pairwise orthogonal.
+\end{theorem} The geometry of observation " data-topic="Prices and resources" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XX · Theorem 2</span><span><strong>Stability bound and its equality conditions</strong><small>Prices and resources  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xx-theorem-3/" data-search="Projection geometry tensor recovery rotations \begin{theorem}
+For unrestricted exact recovery, deterministic adaptive choice of the next view has the same worst-case minimum as in Theorem 1. Let $\lambda_N^*$ be the maximum of $\lambda$ over fixed designs of length $N$. With additive errors of total squared norm at most $\epsilon^2$, $\epsilon&gt;0$, the minimax Frobenius error at length $N$ is $\epsilon/\sqrt{\lambda_N^*}$, interpreted as infinite at zero.
+\end{theorem} The geometry of observation " data-topic="Prices and resources" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XX · Theorem 3</span><span><strong>Adaptation cannot reduce the unrestricted worst case</strong><small>Prices and resources  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xx-theorem-4/" data-search="Projection geometry tensor recovery rotations \begin{theorem}
+An isotropic schedule exists over the reals exactly for $N\ge9$. If both rotation matrices have rational entries it exists exactly for $12\mid N$, $N&gt;0$. At length nine, for any subfield $K\subset\R$, rotations over $K$ work exactly when
+\[
+ 2\cos(2\pi/9)\in K .
+\]
+The necessity statements allow real seeds. The constructions use rational seed directions.
+\end{theorem} The geometry of observation RotationViews:periods" data-topic="Prices and resources" data-kind="Theorem" data-evidence="Lean steps linked"><span class="tag">XX · Theorem 4</span><span><strong>Real and rational isotropic schedules</strong><small>Prices and resources  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xx-theorem-5/" data-search="Projection geometry tensor recovery rotations \begin{theorem}
+For the calibrated family above,
+\[
+ \Delta(H)=\min_{H(t)\le H}(2-\lambda_{\min}(G(t)))=H^{-2+o(1)}.
+\]
+\end{theorem} The geometry of observation RotationViews:defect" data-topic="Prices and resources" data-kind="Theorem" data-evidence="Lean steps linked"><span class="tag">XX · Theorem 5</span><span><strong>Approximation at bounded rational height</strong><small>Prices and resources  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xx-theorem-6/" data-search="Projection geometry tensor recovery rotations \begin{theorem}
+If $\mu_j$ are the eigenvalues of $G$ and $\lambda$ their minimum, then
+\[
+ D\lambda+\sum_j(\mu_j-\lambda)=N(m-1),
+\]
+\[
+ \boxed{\quad\sum_j(\mu_j-c)^2=
+ \frac{(m-1)^2}{m}\|X\|^2+\frac1n\|Y\|^2+\|C\|^2.\quad}
+\]
+For $N\le D$ this second quantity is at least $N(1-N/D)$. For $m&gt;2$ equality in this lower bound requires and suffices that $X=0$ and the missing product vectors be pairwise orthogonal.
+\end{theorem} The geometry of observation RotationViews:budget" data-topic="Prices and resources" data-kind="Theorem" data-evidence="Lean steps linked"><span class="tag">XX · Theorem 6</span><span><strong>Conservation of the observation budget</strong><small>Prices and resources  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xx-theorem-7/" data-search="Projection geometry tensor recovery rotations \begin{theorem}
+For five views in dimension three,
+\[
+ 1/2\le \lambda_5^* &lt; 2/3-1/8000.
+\]
+\end{theorem} The geometry of observation " data-topic="Prices and resources" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XX · Theorem 7</span><span><strong>A strict obstruction at five views</strong><small>Prices and resources  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xx-theorem-8/" data-search="Projection geometry tensor recovery rotations \begin{theorem}
+An isotropic consecutive schedule of length $N$ forces coprime divisors $a,b$ of $N$ with $a\ge n$, $b\ge m$ and $ab\mid N$. Thus $N=nm$ is possible exactly when $\gcd(n,m)=1$. In square odd dimension $d$ one needs at least $d(d+1)$ views. This is sharp for $d=5$ and every $d=2^k-1\ge3$.
+\end{theorem} The geometry of observation RotationViews:periodCost" data-topic="Prices and resources" data-kind="Theorem" data-evidence="Lean steps linked"><span class="tag">XX · Theorem 8</span><span><strong>Coprime period constraints</strong><small>Prices and resources  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxi-theorem-1/" data-search="Computational complexity tensor iteration PSPACE \begin{theorem}
+At fixed $p$ and fixed dimension, both problems are in P even at variable precision. The same holds for linear readouts through supplied fixed-dimensional quadratic factors.
+\end{theorem} Which invariants can we compute? " data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XXI · Theorem 1</span><span><strong>Polynomial time at fixed dimension</strong><small>Computation and internal observers  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxi-theorem-2/" data-search="Computational complexity tensor iteration PSPACE \begin{theorem}
+For every explicit $k$ the full state at binary time $N$ modulo $2^k$ is computable in polynomial time in the input length. For fixed $k$, eventual zero is also in P.
+\end{theorem} Which invariants can we compute? " data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XXI · Theorem 2</span><span><strong>Dyadic state prediction at binary time</strong><small>Computation and internal observers  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxi-theorem-3/" data-search="Computational complexity tensor iteration PSPACE \begin{theorem}
+For variable explicit precision and dimension at $p=2$, $\EZ$ is coNP-complete.
+\end{theorem} Which invariants can we compute? " data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XXI · Theorem 3</span><span><strong>A coNP-complete dyadic decision problem</strong><small>Computation and internal observers  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxi-theorem-4/" data-search="Computational complexity tensor iteration PSPACE \begin{theorem}
+At each fixed odd prime, $\At$ and $\EZ$ are PSPACE-complete for variable dimension at any fixed positive precision. For any prescribed $r\ge1$ there is a family with a designated coordinate $y$ on which $\EZ$ modulo $p^r$ is simply $p\mid y_0$, while modulo $p^{r+1}$ it is PSPACE-complete.
+\end{theorem} Which invariants can we compute? " data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XXI · Theorem 4</span><span><strong>PSPACE completeness at odd primes</strong><small>Computation and internal observers  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxi-theorem-5/" data-search="Computational complexity tensor iteration PSPACE \begin{theorem}
+For any fixed odd prime and $r\ge1$, at precision $r+1$ deciding whether the linear observation cost is at most a supplied bound is PSPACE-complete. Even a slice on which the cost is promised to be $2m$ or $2m+1$ suffices, for any fixed $m\ge1$.
+\end{theorem} Which invariants can we compute? " data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XXI · Theorem 5</span><span><strong>Hardness of deciding the cost of one more digit</strong><small>Computation and internal observers  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxi-proposition-line-181/" data-search="Computational complexity tensor iteration PSPACE \textbf{Proposition.} With nonadaptive exact linear measurements and an unrestricted decoder,
+\[
+ \boxed{\qquad w(f)=q-\dim_{\F_p}\overline H_f .\qquad}
+\]
+Equivalently this is the number of nonzero cyclic factors in a minimal decomposition of $V/H_f$. It is unchanged by invertible affine coordinates on the parameter space. Which invariants can we compute? Accessible:invariant" data-topic="Computation and internal observers" data-kind="Proposition" data-evidence="Lean steps linked"><span class="tag">XXI · Proposition (line 181)</span><span><strong>Exact linear observation cost from translation invariance</strong><small>Computation and internal observers  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxi-theorem-6/" data-search="Computational complexity tensor iteration PSPACE \begin{theorem}
+For distinct $g,g&#x27;$ in $\Z_p$,
+\[
+ v_p(Y(g)-Y(g&#x27;))=r+v_p(g-g&#x27;).
+\]
+Consequently the limiting sensor stores the forcing exactly with a delay of $r$ digits. For $y_0\in p\Z_p$ eventual zero at precision $k$ holds precisely when $r+v_p(g)\ge k$, with infinite valuation at zero.
+\end{theorem} Which invariants can we compute? " data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XXI · Theorem 6</span><span><strong>The limiting sensor preserves valuation differences</strong><small>Computation and internal observers  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxi-theorem-7/" data-search="Computational complexity tensor iteration PSPACE \begin{theorem}
+Fix any odd prime $p$. There is a polynomial-time uniform family of integral fully symmetric three-index tensors, of growing dimension, with all the following properties.
+\begin{enumerate}
+\item The homogeneous quadratic maps are regular over both $\overline{\F}_p$ and $\overline{\mathbb Q}$, meaning that the only common zero of their components is the origin.
+\item Each output depends on at most 48 coordinates. Each input affects at most 48 outputs. The entries can be chosen in the centered representatives modulo $p^2$.
+\item Over $\Z/p^2\Z$ there is an explicit injective linear encoding of Boolean wires (a linear map restricted to bits). On the code the update is a permutation preserving the number of ones in the decoded word. The same holds on reduction modulo $p$.
+\item For the same physical coordinate and the same prepared inputs, eventual vanishing modulo $p$ is a single bit test. Modulo $p^2$ it is PSPACE-complete. The input length fixes the wiring. Only the prepared word varies. Even the need for one additional observation on a one-bit seed family is PSPACE-complete.
+\end{enumerate}
+\end{theorem} Which invariants can we compute? ReversibleGate:swapOnBits" data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="Lean steps linked"><span class="tag">XXI · Theorem 7</span><span><strong>Reversible computation with regular symmetric tensors</strong><small>Computation and internal observers  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxi-theorem-8/" data-search="Computational complexity tensor iteration PSPACE \begin{theorem}
+For every odd prime there are two polynomial-time uniform families of fully symmetric regular integral tensors with bounded incidence as in Theorem 7, used modulo that prime. At each size they agree on the entire encoded subspace. On common prepared Boolean words of weight $W$ their rank sets are
+\[
+\begin{aligned}
+ \mathcal R_0 &amp;=(2W-2)+\{0,2,4\},\\
+ \mathcal R_1 &amp;=(2W-2)+\big(\{0,2,4\}\cup E_5\cup E_6\big).
+\end{aligned}
+\]
+Here $E_5$ contains just 5 if a supplied Boolean formula is satisfiable and is empty otherwise. Independently, $E_6$ contains just 6 if a supplied quantified Boolean formula is true and is empty otherwise. The common projective period is even exactly in the latter case. The formulas specify the seed. No measurement matrix is input.
+\end{theorem} Which invariants can we compute? " data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XXI · Theorem 8</span><span><strong>Equal encoded dynamics with different rank sets</strong><small>Computation and internal observers  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxii-theorem-1/" data-search="Higher derivatives perturbation identifiability \begin{theorem}
+Two such rules give identical internal transcripts for all adaptive internal experiments if and only if their restrictions agree. The extensions of any given $Q$ form an affine space of dimension
+\[
+             M=m\binom{m+1}{2}+\binom{m+2}{3}.
+\]
+When restricted to a class of admissible laws, an ambient property is identifiable from all internal data exactly when it is constant on each nonempty fiber of restriction.
+\end{theorem} The geometry beyond an orbit Transverse:inside" data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="Lean steps linked"><span class="tag">XXII · Theorem 1</span><span><strong>When internal transcripts agree</strong><small>Computation and internal observers  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxii-theorem-2/" data-search="Higher derivatives perturbation identifiability \begin{theorem}
+The nonregular locus in the affine space of Theorem 1 is an irreducible hypersurface. Its resultant $R_Q$ is reduced and irreducible up to a nonzero constant, with
+\[
+        R_Q(tA,t^2 C)=t^{m2^{2m-1}}R_Q(A,C).
+\]
+A general point of this hypersurface has exactly one projective common zero, and that zero is simple.
+\end{theorem} The geometry beyond an orbit " data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XXII · Theorem 2</span><span><strong>The nonregular hypersurface in an extension fibre</strong><small>Computation and internal observers  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxii-theorem-3/" data-search="Higher derivatives perturbation identifiability \begin{theorem}
+Over an algebraically closed field of characteristic zero, with $Q$ regular, the minimum number of directions for exact identification even among regular completions is
+\[
+ s_m=\left\lceil\frac{(m+1)(m+2)}6\right\rceil
+       +\begin{cases}1&amp;m=5,\\0&amp;m\ne5.\end{cases}
+\]
+Generic choices suffice. Deterministic adaptive choice does not improve the count.
+\end{theorem} The geometry beyond an orbit " data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XXII · Theorem 3</span><span><strong>Minimum directions needed to leave the subspace</strong><small>Computation and internal observers  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxii-theorem-4/" data-search="Higher derivatives perturbation identifiability \begin{theorem}
+Over $\F_5$, for each $n\ge2$ there is a polynomial-time uniform construction of two regular fully symmetric integral quadratic tensors used modulo five, agreeing on an invariant subspace. One scalar input kick and one scalar output give formal responses $X_\pm(t,\epsilon)$ with
+\[
+  X_+(t,\epsilon)-X_-(t,\epsilon)=0\pmod{\epsilon^{2^n}}
+                 \quad\forall\,t.
+\]
+On the prepared instances described below a specified binary time $T$ satisfies
+\[
+ [\epsilon^{2^n}](X_+(T,\epsilon)-X_-(T,\epsilon))=2^{n+1}A
+                      \quad\mathrm{in}\ \F_5,
+\]
+where $A$ is the answer to a quantified Boolean formula. Deciding nonzero at this order is PSPACE-complete on the prepared family for each fixed $n$. Incidence is bounded independently of $n$ and formula size.
+\end{theorem} The geometry beyond an orbit " data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XXII · Theorem 4</span><span><strong>A computational distinction at high order</strong><small>Computation and internal observers  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxii-theorem-5/" data-search="Higher derivatives perturbation identifiability \begin{theorem}
+For each fixed odd prime there is a fixed translation-invariant finite-range quadratic rule on one-dimensional rings with a constant number of scalar channels per site, fully symmetric and regular on each ring, whose whole-state prediction is complete for polynomial-output polynomial-space functions under the reductions of \cite{ep}. Its restriction to an explicit code implements a reversible evolution.
+\end{theorem} The geometry beyond an orbit " data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XXII · Theorem 5</span><span><strong>A fixed local translation-invariant rule</strong><small>Computation and internal observers  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxii-theorem-6/" data-search="Higher derivatives perturbation identifiability \begin{theorem}
+The $2^n$ laws (1) are regular fully symmetric integral quadratics. For $0\le t\le n$,
+\[
+ z(t)=e_{t\bmod n},\qquad r_i(t)=
+ \begin{cases}b_i&amp;i&lt;t,\\0&amp;i\ge t.\end{cases}
+\]
+At the first return the memory is a complete description of the unknown law. It uses the minimum number of binary record cells for this class.
+\end{theorem} The geometry beyond an orbit InternalRecord:circuit" data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="Lean steps linked"><span class="tag">XXII · Theorem 6</span><span><strong>A symmetric quadratic ring recording its law</strong><small>Computation and internal observers  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxii-theorem-7/" data-search="Higher derivatives perturbation identifiability \begin{theorem}
+For $n\ge3$ and $D=2^n$, the return at time $n$ is $\epsilon^D$. At time $n+1$ it is
+\[
+                  z_0(n+1)=2\epsilon^{2D}+4\theta^D\epsilon^D.
+\]
+All readings of $z_0$ at all times agree below degree $D$ for all $\theta$. Thus the first distinguishing degree for $0$ versus $1$ is exactly $D$ in characteristic zero.
+\end{theorem} The geometry beyond an orbit " data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XXII · Theorem 7</span><span><strong>The first returning signal at exponential order</strong><small>Computation and internal observers  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxii-theorem-8/" data-search="Higher derivatives perturbation identifiability \begin{theorem}
+The bound below degree $D$ survives repeated additive kicks of positive order to $z_1$, even when chosen adaptively from the past $x$ readings truncated below $D$. In the original single-kick experiment one can also replace the selected output by the quadratic form of the whole state. If $E_\pm$ denote those two scalar readings, their difference vanishes below degree $D$ for every time, and
+\[
+ [\epsilon^D](E_+(\tau+1)-E_-(\tau+1))=8A\quad\mathrm{in}\ \F_5.
+\]
+The nonzero test at this specified time on the prepared family remains PSPACE-complete for each fixed $n$.
+\end{theorem} The geometry beyond an orbit " data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XXII · Theorem 8</span><span><strong>The obstruction survives repeated additive kicks</strong><small>Computation and internal observers  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiii-theorem-1/" data-search="Observational equivalence shared references noise \begin{theorem}
+The orders $A,B$ give identical public transcript laws for all such observers started in matched states. This holds for any finite number of tensor copies and rounds, compatibly across moduli. Yet $A$ and $B$ are not isomorphic as rings.
+\end{theorem} Can internal observers tell two worlds apart? LocalWorlds:parity" data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="Lean steps linked"><span class="tag">XXIII · Theorem 1</span><span><strong>Indistinguishable local transcripts and distinct integral orders</strong><small>Computation and internal observers  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiii-theorem-2/" data-search="Observational equivalence shared references noise \begin{theorem}
+Suppose a finite classical instrument takes a state $s$ to a communicated outcome $y(s)$ and retained memory $r(s)$. A family of questions $q_i$ remains jointly recoverable exactly when the joint answer $q$ is constant on the fibers of $(y,r)$. For a fixed $y$, the smallest possible number of memory symbols with unrestricted encoding is
+\[
+                    \max_u |\{q(s):y(s)=u\}|.
+\]
+For two instruments on the same state set, every future question of the second is recoverable from the first exactly when its joint record factors through the first joint record.
+\end{theorem} Can internal observers tell two worlds apart? LocalWorlds:transfer" data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="Lean steps linked"><span class="tag">XXIII · Theorem 2</span><span><strong>Finite instruments and matched evolution</strong><small>Computation and internal observers  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiii-theorem-3/" data-search="Observational equivalence shared references noise \begin{theorem}
+For this pair, one certified common component suffices and zero do not. If the labels are supplied by untrusted devices that can choose components independently at each place, no protocol of Theorem 1 can certify common origin in general.
+\end{theorem} Can internal observers tell two worlds apart? " data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XXIII · Theorem 3</span><span><strong>A common calibrated component separates the pair</strong><small>Computation and internal observers  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiii-theorem-4/" data-search="Observational equivalence shared references noise \begin{theorem}
+Every proper calibrated view agrees, but the full views disagree. Within the model of one distinguished nonsingleton block per prime, $2^{k-1}$ is the minimum rank for a pair of unequal full incidence histograms with all proper views equal.
+\end{theorem} Can internal observers tell two worlds apart? " data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XXIII · Theorem 4</span><span><strong>Every proper calibrated view can agree</strong><small>Computation and internal observers  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiii-theorem-5/" data-search="Observational equivalence shared references noise \begin{theorem}
+For every odd prime power $m&gt;4$,
+\[
+                       h_A(m)=1,\qquad h_B(m)=m-1.
+\]
+\end{theorem} Can internal observers tell two worlds apart? LocalWorlds:starHeight" data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="Lean steps linked"><span class="tag">XXIII · Theorem 5</span><span><strong>A sharp modular height gap</strong><small>Computation and internal observers  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiii-theorem-6/" data-search="Observational equivalence shared references noise \begin{theorem}
+For $r\ge1$,
+\[
+ R_A(r,D)=1,\qquad
+ R_B(r,D)=4^{\max\{0,r-\lfloor\log_2 D\rfloor\}} .
+\]
+More generally for a connected prime-labeled graph on $N\ge2$ vertices with smallest edge label $p$, the corresponding lower bound is $N^{\max\{0,r-\lfloor\log_p D\rfloor\}}$. It is sharp if a singleton has price $p$.
+\end{theorem} Can internal observers tell two worlds apart? LocalWorlds:starSingleton" data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="Lean steps linked"><span class="tag">XXIII · Theorem 6</span><span><strong>Exact rank versus denominator in the star example</strong><small>Computation and internal observers  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiii-theorem-7/" data-search="Observational equivalence shared references noise \begin{theorem}
+For every such connected graph, $q_*\le\log_p N$. If a singleton has price $p$, equality holds already at one copy and
+\[
+       \min_S d s^{1/q}=\min\{p^r,N^{r/q}\}.
+\]
+In this class the Euclidean transition occurs exactly when $N=p^2$.
+\end{theorem} Can internal observers tell two worlds apart? LocalWorlds:cut" data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="Lean steps linked"><span class="tag">XXIII · Theorem 7</span><span><strong>Graph bound for the critical exponent</strong><small>Computation and internal observers  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiii-theorem-8/" data-search="Observational equivalence shared references noise \begin{theorem}
+The limit exists and equals $\sup_r H_r(\lambda)/r$. The region $\mathcal C_L$ is convex and determined by these prices:
+\[
+ F_L(x)=\inf_{\lambda\ge0}\{ H_L(\lambda)+\lambda x\},
+ \qquad q_*=\inf\{\lambda\ge0:H_L(\lambda)=0\}.
+\]
+Thus the prices determine all comparisons by inclusion of these closed two-resource regions.
+\end{theorem} Can internal observers tell two worlds apart? " data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XXIII · Theorem 8</span><span><strong>Supporting lines for the closed price region</strong><small>Computation and internal observers  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiii-theorem-9/" data-search="Observational equivalence shared references noise \begin{theorem}
+At two copies the minimum nonzero rank for numerical budget $D$ is
+\[
+ R_{L_N}(2,D)=
+ \begin{cases}
+ N^2 &amp; 1\le D&lt;10,\\
+ N &amp; 10\le D&lt;70,\\
+ 2 &amp; 70\le D&lt;100,\\
+ 1 &amp; D\ge100 .
+ \end{cases}
+\]
+The rank-two step is impossible for a product of two masks below budget 100.
+\end{theorem} Can internal observers tell two worlds apart? JointSelection:maskPrice JointSelection:strict" data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="Lean steps linked"><span class="tag">XXIII · Theorem 9</span><span><strong>Optimal two-copy selection at the 70 threshold</strong><small>Computation and internal observers  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiii-theorem-10/" data-search="Observational equivalence shared references noise \begin{theorem}
+For every $r\ge1$,
+\[
+ M_r(\lambda)=\min_{0\le j\le\lfloor r/2\rfloor} B^j A^{r-2j}.
+\]
+Thus single sites and off-diagonal pairs suffice for every scalar price, even allowing arbitrary correlated masks.
+\end{theorem} Can internal observers tell two worlds apart? DiagramCost:packing" data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="Lean steps linked"><span class="tag">XXIII · Theorem 10</span><span><strong>Singles and pairs suffice at every depth</strong><small>Computation and internal observers  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiii-theorem-11/" data-search="Observational equivalence shared references noise \begin{theorem}
+The minimum variance of a nonempty cleared sum is
+\[
+ 100^r\min_{0\le j\le\lfloor r/2\rfloor}
+       (49/50)^j(1-\rho+\rho\,2^j).
+\]
+Adding the next pair when available strictly improves this value for that design exactly when $\rho&lt;1/(1+48\cdot 2^j)$.
+\end{theorem} Can internal observers tell two worlds apart? DiagramCost:nextPair DiagramCost:noiseThreshold" data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="Lean steps linked"><span class="tag">XXIII · Theorem 11</span><span><strong>Equal-correlation noise and the next pair threshold</strong><small>Computation and internal observers  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiv-theorem-1/" data-search="Commuting diagrams distributed memory graph colouring \begin{theorem}
+The common update cost $D$ is the least number of cells of a partition $\pi$ of $X$ such that for each $i$ the relation
+\[
+                 \ker h_i\ \cap\ \pi
+\]
+is preserved by every generator. Here a partition also denotes its equivalence relation. In particular $D\ge\chi(G_{\rm pred})$. For one reader equality always holds.
+\end{theorem} The cost of making a diagram commute DiagramCost:iterate" data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="Lean steps linked"><span class="tag">XXIV · Theorem 1</span><span><strong>Stable common records and predictive colouring</strong><small>Computation and internal observers  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiv-theorem-2/" data-search="Commuting diagrams distributed memory graph colouring \begin{theorem}
+One common bit suffices and is necessary for all future predictions. Each reader alone can maintain a bit. For a shared maintained record the exact alphabet size is
+\[
+              D(n)=2\min\{d&gt;1:d\mid n\}.
+\]
+\end{theorem} The cost of making a diagram commute DiagramCost:primeClock" data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="Lean steps linked"><span class="tag">XXIV · Theorem 2</span><span><strong>A bit predicts but the shared price is twice the least prime factor</strong><small>Computation and internal observers  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiv-theorem-3/" data-search="Commuting diagrams distributed memory graph colouring \begin{theorem}
+For alphabet sizes $2\le M&lt;D(n)$ the minimum, over common labels and deterministic update maps, of the maximum single-step error probability over the two readers is $1/(3n)$ under uniform input states. This scores the output pair against the true next record, starting each trial with the correct current label.
+\end{theorem} The cost of making a diagram commute " data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XXIV · Theorem 3</span><span><strong>One erroneous update per cycle is optimal</strong><small>Computation and internal observers  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiv-theorem-4/" data-search="Commuting diagrams distributed memory graph colouring \begin{theorem}
+Write $H=(\Z/n\Z)^r$, $B=\{0,1,-1\}^r$ in $H$. The cost of a common message for all predictions is $2^r$. The maintained cost is
+\[
+ D_r=\frac{2^r n^r}{\max\{|K|:K\le H,\ K\cap B=\{0\}\}}.
+\]
+\end{theorem} The cost of making a diagram commute " data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XXIV · Theorem 4</span><span><strong>Independent clocks and subgroup avoidance</strong><small>Computation and internal observers  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiv-theorem-5/" data-search="Commuting diagrams distributed memory graph colouring \begin{theorem}
+For each such graph there is a cyclic system with two nested cameras satisfying
+\[
+ D_r=\frac{(2p)^r}{\alpha_{\rm lin}(G^{\boxtimes r})},
+ \qquad \lim_{r\to\infty}D_r^{1/r}=\frac{2p}{\Theta_{\rm lin}(G)}.
+\]
+The common prediction cost remains $2^r$.
+\end{theorem} The cost of making a diagram commute " data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XXIV · Theorem 5</span><span><strong>A reduction to linear Shannon capacity</strong><small>Computation and internal observers  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiv-theorem-6/" data-search="Commuting diagrams distributed memory graph colouring \begin{theorem}
+For the prime clock replace the fine ambiguity by two phase-two positions separated by $d\ne0$ in $\F_p$. Fix the register before calibration and allow the fine decoder to know the calibration. A common unknown $d$ across copies leaves the optimal cost unchanged. Arbitrary independent nonzero $d_j$ force $(2p)^r$ labels.
+\end{theorem} The cost of making a diagram commute " data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XXIV · Theorem 6</span><span><strong>Shared versus independent calibration scales</strong><small>Computation and internal observers  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiv-theorem-7/" data-search="Commuting diagrams distributed memory graph colouring \begin{theorem}
+For every $n\ge3$ there are involutions $A,B$ on $n$ states and one binary sensor with
+\[
+ D(A)=1,\quad D(B)=2,\quad D(BA)=D(\{A,B\})=n-1.
+\]
+\end{theorem} The cost of making a diagram commute " data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XXIV · Theorem 7</span><span><strong>Two reflections give unbounded composition cost</strong><small>Computation and internal observers  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiv-theorem-8/" data-search="Commuting diagrams distributed memory graph colouring \begin{theorem}
+The minimum alphabet for one-step prediction, for prediction of all futures, and for common maintenance is the same:
+\[
+                 D=q^{n-d}.
+\]
+In particular the cost in field symbols $C(S)=\log_q D$ is invariant under simultaneous changes of basis.
+\end{theorem} The cost of making a diagram commute Consistency:quotientStable Consistency:sameScalar" data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="Lean steps linked"><span class="tag">XXIV · Theorem 8</span><span><strong>Common scalar subspaces determine the linear price</strong><small>Computation and internal observers  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiv-theorem-9/" data-search="Commuting diagrams distributed memory graph colouring \begin{theorem}
+With the full linear sensor family,
+\[
+ C(BA)\le C(\{A,B\})\le C(A)+C(B).
+\]
+More generally the cost of maintaining a finite family is at most the sum of the individual costs. All words in that family can then use the same register.
+\end{theorem} The cost of making a diagram commute Consistency:compose Consistency:scalarProduct" data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="Lean steps linked"><span class="tag">XXIV · Theorem 9</span><span><strong>Subadditivity for the full linear reader family</strong><small>Computation and internal observers  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiv-theorem-10/" data-search="Commuting diagrams distributed memory graph colouring \begin{theorem}
+The average one-step error satisfies
+\[
+          \varepsilon\ \ge\
+          \frac{q-1}{2s q^2}\max\{0,1-M/D\}.
+\]
+\end{theorem} The cost of making a diagram commute Consistency:errorPair" data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="Lean steps linked"><span class="tag">XXIV · Theorem 10</span><span><strong>Average error from disjoint conflicting pairs</strong><small>Computation and internal observers  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiv-theorem-11/" data-search="Commuting diagrams distributed memory graph colouring \begin{theorem}
+Discard singleton groups and let $g_1,\ldots,g_k$ be the remaining sizes. The largest safe subgroup dimension $b$ satisfies
+\[
+ \sum_j\lfloor g_j/2\rfloor\le b\le\left\lfloor\sum_j g_j/2\right\rfloor.
+\]
+Both bounds coincide when at most one remaining group is odd. For two groups of three, $b=2$ (finite check below). With $r$ total clocks the maintained price is $2^r5^{r-b}$.
+\end{theorem} The cost of making a diagram commute " data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XXIV · Theorem 11</span><span><strong>Partial calibration and two triples of clocks</strong><small>Computation and internal observers  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiv-theorem-12/" data-search="Commuting diagrams distributed memory graph colouring \begin{theorem}
+The following conditions are equivalent:
+\begin{enumerate}
+\item $H$ is a strong blocking set in the dual projective space.
+\item $H$ detects every failure of parallelism.
+\item For every single linear action, the one-step prediction cost for $H$ equals the full linear price.
+\end{enumerate}
+These conditions suffice for all three prices of Theorem 8 for every action family.
+\end{theorem} The cost of making a diagram commute " data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XXIV · Theorem 12</span><span><strong>Strong blocking sets certify the full one-step price</strong><small>Computation and internal observers  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxv-theorem-1/" data-search="Algebra reconstruction consistency cost inverse problems \begin{theorem}
+For every $S$, if all elements are scalar then $P_{A_B}(S)=0$. Otherwise, writing $r$ for the dimension spanned by their $U$ components,
+\[
+                            P_{A_B}(S)=1+r.
+\]
+Over $\F_3$, the forms with matrices $\mathrm{diag}(1,1)$ and $\mathrm{diag}(1,-1)$ yield nonisomorphic algebras with identical profiles over every finite extension.
+\end{theorem} Can consistency costs recover multiplication? " data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XXV · Theorem 1</span><span><strong>Nonisomorphic algebras with identical ordinary costs</strong><small>Computation and internal observers  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxv-theorem-2/" data-search="Algebra reconstruction consistency cost inverse problems \begin{theorem}
+For arbitrary $a,b,c\in A$ define
+\[
+ X_t=\begin{pmatrix}a&amp;c+ta\\1&amp;b+t1\end{pmatrix}.
+ \qquad
+ \boxed{\quad c=ab\quad\Longleftrightarrow\quad
+              P_2(X_t)=2n\ \forall t\in k.\quad}
+\]
+Thus the marked singleton profile at matrix size two determines the entire multiplication. Size one fails in general even with all subfamilies.
+\end{theorem} Can consistency costs recover multiplication? Reconstruction:recover Reconstruction:schur" data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="Lean steps linked"><span class="tag">XXV · Theorem 2</span><span><strong>Size-two matrix experiments recover multiplication</strong><small>Computation and internal observers  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxv-theorem-3/" data-search="Algebra reconstruction consistency cost inverse problems \begin{theorem}
+For $n\ge2$, fix any $d\notin k1$. Put $R=L_a L_b-L_c$. Then
+\[
+                 c=ab\quad\Longleftrightarrow\quad
+                   C(R)=C(RL_d)=0.
+\]
+For $n\ge3$ the costs of linear combinations of words of length at most two already determine the marked multiplication. In general dimension two requires length three in this model.
+\end{theorem} Can consistency costs recover multiplication? Reconstruction:scalarResidual" data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="Lean steps linked"><span class="tag">XXV · Theorem 3</span><span><strong>Depth two or three for internal product tests</strong><small>Computation and internal observers  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxv-theorem-4/" data-search="Algebra reconstruction consistency cost inverse problems \begin{theorem}
+For dimension $n=h+2$ with $h&gt;m^2$, some marked commutative algebras require at least
+\[
+                    \left\lceil\frac{q^h-2}{q^{m^2}-1}\right\rceil
+\]
+queries in the worst case to recover their exact multiplication table.
+\end{theorem} Can consistency costs recover multiplication? " data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XXV · Theorem 4</span><span><strong>Exponential query cost for a marked law</strong><small>Computation and internal observers  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxvi-theorem-1/" data-search="Internal observers observable quotient query complexity \begin{theorem}
+The complete experimental record determines $B=U/N$ with its seeds, reading and multiplication up to isomorphism. For every world producing the record,
+\[
+                C(B)\le C(V).
+\]
+Equality is achieved by $B$ itself. In particular if the seeds generate $V$ and contexts separate states, the observer can recover the full law up to isomorphism and its exact cost.
+\end{theorem} Can a system discover its own consistency cost? " data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XXVI · Theorem 1</span><span><strong>The observable quotient realizes the smallest possible cost</strong><small>Computation and internal observers  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxvi-theorem-2/" data-search="Internal observers observable quotient query complexity \begin{theorem}
+The readings through height $2n-1$ suffice to determine the minimal law and its cost. This is an application of Seidl&#x27;s equivalence bound as stated in \cite[Proposition 11]{marusic}.
+\end{theorem} Can a system discover its own consistency cost? " data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XXVI · Theorem 2</span><span><strong>Height 2n − 1 suffices under a dimension bound</strong><small>Computation and internal observers  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxvi-theorem-3/" data-search="Internal observers observable quotient query complexity \begin{theorem}
+Over every finite field and for $n\ge2$, two generated, context-separated commutative products in dimension $n$ have costs $n-1$ and $n$ but first differ at height $2n-1$. The fewest leaves of any distinguishing tree is $3\cdot2^{n-1}-1$.
+\end{theorem} Can a system discover its own consistency cost? InternalCost:bounds InternalCost:sharp" data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="Lean steps linked"><span class="tag">XXVI · Theorem 3</span><span><strong>Sharp depth and leaf count for the chain and cycle</strong><small>Computation and internal observers  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxvi-theorem-4/" data-search="Internal observers observable quotient query complexity \begin{theorem}
+Fix $n\ge2$. One record with $n$ named seeds spanning the entire space occurs in commutative associative unital algebras of dimension $n$ at every integer cost $1,\ldots,n-1$. This is the full range for a unit plus a nonzero nilpotent ideal of codimension one in this class.
+\end{theorem} Can a system discover its own consistency cost? " data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XXVI · Theorem 4</span><span><strong>One record accommodates all costs from 1 to n − 1</strong><small>Computation and internal observers  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxvi-theorem-5/" data-search="Internal observers observable quotient query complexity \begin{theorem}
+For $s$ independently unknown linear actions in dimension $n\ge1$, the exact deterministic worst-case number of individual queries for their joint consistency cost is $s(n^2-1)$.
+\end{theorem} Can a system discover its own consistency cost? InternalCost:blind InternalCost:pivot" data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="Lean steps linked"><span class="tag">XXVI · Theorem 5</span><span><strong>Exact query count for calibrated linear actions</strong><small>Computation and internal observers  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxvi-theorem-6/" data-search="Internal observers observable quotient query complexity \begin{theorem}
+Left experiments alone determine the law exactly modulo $T(a,x)\mapsto T(a,x)+f(a)x$ for linear $f$. With both orientations, exactly $n^3$ individual readings suffice in the deterministic worst case for each of the following tasks: recovering the table, identifying its isomorphism class, and finding the joint consistency cost of all left and right multiplications.
+\end{theorem} Can a system discover its own consistency cost? InternalCost:twoSides" data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="Lean steps linked"><span class="tag">XXVI · Theorem 6</span><span><strong>Two-sided probes require n³ readings even for isomorphism</strong><small>Computation and internal observers  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxvii-theorem-1/" data-search="Observation geometry minimal realization parity queries \begin{theorem}[Profile quotient]
+Every such record has a unique surjection $u:S\to R$ with $ue=\pi$. If a transformation $t$ admits a pullback of questions $t^*$ with $F(tx,q)=F(x,t^*q)$, it induces $r\mapsto r\circ t^*$ on $R$. Every update lifting $t$ on the record commutes with this projection.
+\end{theorem} What geometry must every observer simulate? ObservationCore:factors ObservationCore:transition" data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="Lean steps linked"><span class="tag">XXVII · Theorem 1</span><span><strong>Every reachable exact record projects uniquely onto its answer profiles.</strong><small>Computation and internal observers  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxvii-theorem-2/" data-search="Observation geometry minimal realization parity queries \begin{theorem}[Tree recovery]
+The parity rows are distinct. Given the complete table with points indexing both axes, its off-diagonal colors determine the rooted congruence tree up to isomorphism. Consequently the exact profile quotient carries the depth geometry even if a particular realizing record contains redundant states.
+\end{theorem} What geometry must every observer simulate? " data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XXVII · Theorem 2</span><span><strong>The parity table determines the congruence tree.</strong><small>Computation and internal observers  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxvii-theorem-3/" data-search="Observation geometry minimal realization parity queries \begin{theorem}[Adaptive cost]
+The exact worst-case adaptive cost is $\lceil\log_2(h+1)\rceil$. If the requested depth parity is supplied free, put $n=\lceil(h+1)/2\rceil$. With $r\ge1$ rounds of respective batch limits $b_1,\ldots,b_r$, recovery for both parities is possible precisely when
+\[
+                         \prod_{i=1}^r(1+b_i)\ge n.
+\]
+\end{theorem} What geometry must every observer simulate? ObservationCore:threshold ObservationCore:sameParityProbe" data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="Lean steps linked"><span class="tag">XXVII · Theorem 3</span><span><strong>Adaptive cost and exact batch condition given parity.</strong><small>Computation and internal observers  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxvii-theorem-4/" data-search="Observation geometry minimal realization parity queries \begin{theorem}[Fixed cost]
+The minimum fixed list has length $h$ except when $p=2$ and $h\ge3$, when it has length $h-1$.
+\end{theorem} What geometry must every observer simulate? " data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XXVII · Theorem 4</span><span><strong>Fixed cost is the height, saving one at prime two from height three.</strong><small>Computation and internal observers  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxviii-theorem-1/" data-search="Metric reconstruction hidden labels landmarks \begin{theorem}[Exact conversion costs]
+The adaptive cost and the fixed-list cost, respectively, are
+\[
+ C(S,T)=p^{\delta(S,T)},\qquad
+ F(S,T)=1+\sum_{\rm active}(m_{ab}-1),\qquad
+ \delta(S,T)=\max_{t\in T}(\up_S(t)-t).
+\]
+\end{theorem} Can an observer recover the geometry of its world? ObservationDistance:default_branch" data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="Lean steps linked"><span class="tag">XXVIII · Theorem 1</span><span><strong>Exact adaptive and fixed costs between interval scales.</strong><small>Computation and internal observers  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxviii-theorem-2/" data-search="Metric reconstruction hidden labels landmarks \begin{theorem}[Scale metric]
+$\delta(S,U)\le\delta(S,T)+\delta(T,U)$. The directed cost exponent vanishes precisely when $T\subseteq S$. Thus
+\[
+ d(S,T)=\max\{\delta(S,T),\delta(T,S)\}
+\]
+is a metric on scales. It is the base-$p$ logarithm of the worse of the two adaptive conversion costs.
+\end{theorem} Can an observer recover the geometry of its world? ObservationDistance:compose" data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="Lean steps linked"><span class="tag">XXVIII · Theorem 2</span><span><strong>The worse directed exponent gives a metric.</strong><small>Computation and internal observers  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxviii-theorem-3/" data-search="Metric reconstruction hidden labels landmarks \begin{theorem}[Visible levels and full ambiguity]
+For $0&lt;t&lt;h$, the row partition $\B_t$ is determined precisely when $L_{t-1}&gt;L_t$. Equivalently $c(t-1)\ne c(t)$ and the following exception is absent:
+\[
+           p=2,\qquad c(j)=c(t-1)\quad\hbox{for all }j&gt;t.
+\]
+Let $V$ consist of the determined levels including $0,h$. The row permutations admitting a compensating column permutation are exactly those preserving every $\B_t$ for $t\in V$.
+\end{theorem} Can an observer recover the geometry of its world? ObservationDistance:contrast ObservationDistance:no_decoder" data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="Lean steps linked"><span class="tag">XXVIII · Theorem 3</span><span><strong>Hamming drops classify all visible levels and remaining row symmetries.</strong><small>Computation and internal observers  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxviii-theorem-4/" data-search="Metric reconstruction hidden labels landmarks \begin{theorem}[Certificate versus discovery]
+If $V$ contains every level, both costs are zero. Otherwise take the deepest consecutive pair $a,b$ in $V$ with $b&gt;a+1$. The minimum certificate size $K$ and optimal worst-case online cost $W$ are
+\[
+             K=p^b-p^{a+1},\qquad W=p^b-p^a.
+\]
+\end{theorem} Can an observer recover the geometry of its world? ObservationDistance:landmark_identity" data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="Lean steps linked"><span class="tag">XXVIII · Theorem 4</span><span><strong>Exact certificate and online landmark counts.</strong><small>Computation and internal observers  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxix-theorem-1/" data-search="Dimension inference reversibility finite memory \begin{theorem}[Exact ambiguity]
+Record $m_i=H-\log_p|\mathrm{im}(T_i)|$ for each map, and $\log_p$ of the number of classes for each partition. Call all these integers $m_i$. For data from the model, the possible dimensions are exactly the positive divisors of
+\[
+                           G=\gcd(H,m_1,\ldots,m_n).
+\]
+Even the complete transition tables, repeated compositions and the supplied partitions cannot distinguish these alternatives.
+\end{theorem} Can an observer learn the dimension of its world? " data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XXIX · Theorem 1</span><span><strong>Compatible arithmetic dimensions are the divisors of a common gcd.</strong><small>Computation and internal observers  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxix-theorem-2/" data-search="Dimension inference reversibility finite memory \begin{theorem}[Sharp worst-case threshold]
+Assume $P$ is nonempty. Suppose every absent feature is omitted by at least $w\ge1$ clean reports before corruption. After at most $e$ erasures and $f$ arbitrary replacements, uniform exact recovery for all such streams is possible precisely when
+\[
+                             w&gt;e+2f.
+\]
+\end{theorem} Can an observer learn the dimension of its world? " data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XXIX · Theorem 2</span><span><strong>Sharp worst-case witness threshold under replacements and erasures.</strong><small>Computation and internal observers  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxix-theorem-3/" data-search="Dimension inference reversibility finite memory \begin{theorem}[Optimal memory]
+The minimum number of states for arbitrary lengths is $\Om(f+2)$.
+\end{theorem} Can an observer learn the dimension of its world? InternalDimension:online InternalDimension:promised_suffix InternalDimension:minimum_memory" data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="Lean steps linked"><span class="tag">XXIX · Theorem 3</span><span><strong>Exact memory for evidence with downward closed prerequisites.</strong><small>Computation and internal observers  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxix-theorem-4/" data-search="Dimension inference reversibility finite memory \begin{theorem}[Reversible memory]
+The exact minimum is $\Om(N+1)$ states. In particular no fixed finite reversible register suffices for unbounded clean histories if $P$ is nonempty.
+\end{theorem} Can an observer learn the dimension of its world? InternalDimension:reversible_cuts" data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="Lean steps linked"><span class="tag">XXIX · Theorem 4</span><span><strong>Exact clean reversible cost at a finite horizon.</strong><small>Computation and internal observers  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxix-theorem-5/" data-search="Dimension inference reversibility finite memory \begin{theorem}[Joint reversible and faulty regime]
+For the received-word promise of Section 4, the minimum reversible state count through horizon $N$ is
+\[
+ \begin{cases}
+  1 &amp; N\le f,\\
+  \Om(N+1) &amp; N&gt;f.
+ \end{cases}
+\]
+The same holds for correctness required only at length $N$.
+\end{theorem} Can an observer learn the dimension of its world? InternalDimension:reversible_faults" data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="Lean steps linked"><span class="tag">XXIX · Theorem 5</span><span><strong>The reversible state minimum persists through all fault budgets below the horizon.</strong><small>Computation and internal observers  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxx-theorem-1/" data-search="Dimension information exchange entropy \begin{theorem}[Agreement and missing information]
+$D_2\le D_1\le D_0$. Either equality $D_1=D_0$ or $D_2=D_0$ implies all three agree and the output is the Parry law. Conversely that law gives equality. The rate of unresolved input information is
+\[
+ \lim_n n^{-1}H(U_0,a_1,\ldots,a_n\mid W_n)=\log B-D_1\log s.
+\]
+At saturation the rate is zero precisely when $B=\lambda$.
+\end{theorem} Dimension from within " data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XXX · Theorem 1</span><span><strong>Agreement at maximum entropy and conditional information loss.</strong><small>Computation and internal observers  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxx-theorem-2/" data-search="Dimension information exchange entropy \begin{theorem}[Exact exchange criterion]
+A stationary finite instrument with $B$ uniform inputs per tick saturates the given graph if and only if
+\[
+                    L=\lambda^g\in\mathbb N,\qquad L\mid B^g .
+\]
+\end{theorem} Dimension from within DimensionExchange:clear_common DimensionExchange:period_divides DimensionExchange:phase_budget" data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="Lean steps linked"><span class="tag">XXX · Theorem 2</span><span><strong>Exact realization requires and suffices that the period power of the growth rate be an integer dividing the period input budget.</strong><small>Computation and internal observers  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxx-theorem-3/" data-search="Dimension information exchange entropy \begin{theorem}[Approximation above capacity]
+If $B&gt;\lambda$, finite stationary instruments can approach $D_0$ in collision dimension, even when Theorem 2 forbids equality.
+\end{theorem} Dimension from within DimensionExchange:balanced_counts" data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="Lean steps linked"><span class="tag">XXX · Theorem 3</span><span><strong>Above capacity, finite devices approach saturation.</strong><small>Computation and internal observers  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxx-theorem-4/" data-search="Dimension information exchange entropy \begin{theorem}[Common dimensions]
+Let three strongly connected finite graph instruments be saturated at distinct prime scales $p_i$, periods $g_i$ and ticket counts $B_i$. If their dimensions coincide at $D$, put $G=\gcd_i g_i$ and $V=\min_i v_{p_i}(B_i)$. Exactly the values $D=k/G$ with integer $0\le k\le GV$ can occur as the graphs and routings vary with these parameters fixed.
+\end{theorem} Dimension from within DimensionExchange:rational_constraint" data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="Lean steps linked"><span class="tag">XXX · Theorem 4</span><span><strong>Classification of common dimensions at three prime scales.</strong><small>Computation and internal observers  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxx-theorem-5/" data-search="Dimension information exchange entropy \begin{theorem}[Oscillating finite-scale readings]
+At scale two, count, Shannon and collision readings agree at every depth. Each has lower and upper limiting slopes
+\[
+              1+\frac1{1+e^\pi},\qquad 1+\frac{e^\pi}{1+e^\pi}.
+\]
+\end{theorem} Dimension from within " data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XXX · Theorem 5</span><span><strong>Three finite-depth readings agree but oscillate under a quadratic clock and sign gate.</strong><small>Computation and internal observers  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxxi-theorem-1/" data-search="Return words Markov processes arithmetic coding \begin{theorem}[Return data]
+The stated records determine the rooted graph up to renaming vertices, all the edge probabilities, and the identity of subfields of $\R$
+\[
+       \Q\big(P(w): w\ \mathrm{returns},\ |w|\le 2N\big)
+                       =\Q(p_e:e\ \mathrm{an\ edge}).
+\]
+\end{theorem} Can exchange laws determine geometry and arithmetic? " data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XXXI · Theorem 1</span><span><strong>Return words through twice the vertex bound recover the graph and probability field.</strong><small>Computation and internal observers  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxxi-theorem-2/" data-search="Return words Markov processes arithmetic coding \begin{theorem}[Cylinder geometry and continuity]
+Suppose some vertex branches. The diameter of each cylinder $[w]$ is $P(w)$, so ratios of nested diameters recover the probabilities. After choosing an order on the edges leaving every vertex, the path space admits a continuous measure-preserving surjection onto $[0,1]$, one-to-one except over a countable set. On a fixed graph, positive rational laws can approximate any positive real law with uniform convergence of the induced metrics.
+\end{theorem} Can exchange laws determine geometry and arithmetic? " data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XXXI · Theorem 2</span><span><strong>Cylinder geometry, ordered interval quotient and uniform convergence.</strong><small>Computation and internal observers  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxxi-theorem-3/" data-search="Return words Markov processes arithmetic coding \begin{theorem}[Cycle criterion]
+Such an instrument exists exactly when
+\[
+                  B^{|C|}P(C)\in\Z
+          \qquad\hbox{for every directed simple cycle }C.
+\]
+In that case every $p_e$ is rational. Write $v_\ell$ for the exponent of the prime $\ell$ in a nonzero rational, allowing negative exponents.
+\end{theorem} Can exchange laws determine geometry and arithmetic? ExchangeReconstruction:potential_iff ExchangeReconstruction:copy_equation ExchangeReconstruction:monic_obstruction" data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="Lean steps linked"><span class="tag">XXXI · Theorem 3</span><span><strong>Simple cycle probabilities characterize finite uniform-input realizability.</strong><small>Computation and internal observers  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxxi-theorem-4/" data-search="Return words Markov processes arithmetic coding \begin{theorem}[Exact power cost]
+Let $B_t$ be the smallest uniform alphabet for producing $t$ independent copies synchronously, starting from the same root, with arbitrary joint finite memory. Then
+\[
+ B_t=\prod_\ell \ell^{\lceil t\alpha_\ell\rceil},\qquad
+ R=\lim_{t\to\infty}\frac{\log B_t}{t}
+       =\sum_\ell\alpha_\ell\log\ell .
+\]
+In particular, the least one-copy alphabet divides every feasible alphabet.
+\end{theorem} Can exchange laws determine geometry and arithmetic? ExchangeReconstruction:block_test ExchangeReconstruction:deficit_bound" data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="Lean steps linked"><span class="tag">XXXI · Theorem 4</span><span><strong>Least input alphabet for independent synchronous copies.</strong><small>Computation and internal observers  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxxi-theorem-5/" data-search="Return words Markov processes arithmetic coding \begin{theorem}[Two distinct gaps]
+For a positive rational law,
+\[
+                       \log\lambda\le W\le R.
+\]
+The first equality holds precisely for the Parry law. The second holds precisely when some one cycle maximizes all prime deficits simultaneously. In particular $R=\log\lambda$ exactly for rational Parry laws.
+\end{theorem} Can exchange laws determine geometry and arithmetic? " data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XXXI · Theorem 5</span><span><strong>Two gaps between graph growth, fastest cylinder contraction and exact exchange cost.</strong><small>Computation and internal observers  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxxi-theorem-6/" data-search="Return words Markov processes arithmetic coding \begin{theorem}[Finite witness]
+For some $1\le n\le h$,
+\[
+                   |u_n-q^n|\ge (2b B^l)^{-h}.
+\]
+Consequently uniform error at most $\epsilon$ over all repetitions requires $h\ge\log(1/\epsilon)/\log(2b B^l)$. The horizon $h$ cannot generally be reduced for this single-word test.
+\end{theorem} Can exchange laws determine geometry and arithmetic? ExchangeReconstruction:monic_obstruction" data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="Lean steps linked"><span class="tag">XXXI · Theorem 6</span><span><strong>Finite discrepancy for a forbidden rational loop.</strong><small>Computation and internal observers  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxxii-theorem-1/" data-search="Hankel rank one-dependent processes field extensions \begin{theorem}
+Finite signed ratios of tests, identified by operational comparison, form an ordered field canonically isomorphic to $K_n$.
+\end{theorem} Can an observer construct arithmetic from exchange laws? ConstructedArithmetic:read_add ConstructedArithmetic:read_mul ConstructedArithmetic:difference" data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="Lean steps linked"><span class="tag">XXXII · Theorem 1</span><span><strong>Signed ratios of finite tests construct exactly the visible ordered field under independent resets and exact comparison.</strong><small>Computation and internal observers  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxxii-theorem-2/" data-search="Hankel rank one-dependent processes field extensions \begin{theorem}
+At finite rank $r$, $K_\infty=\bigcup_n K_n=K_{2r-1}$. Given a bound $R\ge r$, the observer of Theorem 1 can construct a dimension $r$ linear presentation over this field from depth $2R-1$. Distinct conditional futures of positive histories have a separating suffix of length at most $r-1$.
+\end{theorem} Can an observer construct arithmetic from exchange laws? " data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XXXII · Theorem 2</span><span><strong>A rank bound gives a finite prediction table and a separating suffix.</strong><small>Computation and internal observers  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxxii-theorem-3/" data-search="Hankel rank one-dependent processes field extensions \begin{theorem}
+For rank $r\ge1$ stationary one-dependent binary laws the possible sequences are exactly
+\[
+ F_0=\Q,\quad F_i=F_{i-1}(x_i),\quad x_i\in\R
+ \quad(1\le i\le 2r-1),\qquad F_i=F_{2r-1}\ (i\ge2r).
+\]
+Every such sequence has a strictly positive $r$-state edge-emitting realization with independent uniform hidden states.
+\end{theorem} Can an observer construct arithmetic from exchange laws? ConstructedArithmetic:recover_slot" data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="Lean steps linked"><span class="tag">XXXII · Theorem 3</span><span><strong>At rank r, every sequence adjoining one real per depth through 2r − 1 occurs with positive one-dependent binary data.</strong><small>Computation and internal observers  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxxii-theorem-4/" data-search="Hankel rank one-dependent processes field extensions \begin{theorem}
+Change just the last diagonal from $t$ to $t&#x27;$ in the box of Theorem 3. Write $L=2r-1$. All shorter laws and all proper marginals at length $L$ agree. The total variation distance at length $L$ is
+\[
+ 2^{L-1}D_{r-1}|t&#x27;-t|,
+\]
+attained by asking whether the number of zeros is even.
+\end{theorem} Can an observer construct arithmetic from exchange laws? ConstructedArithmetic:parity_change" data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="Lean steps linked"><span class="tag">XXXII · Theorem 4</span><span><strong>For a last-diagonal change, parity attains total variation at the first distinguishing depth.</strong><small>Computation and internal observers  /  Lean steps</small></span><span class="out" aria-hidden="true">↗</span></a><a class="row" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxxii-theorem-5/" data-search="Hankel rank one-dependent processes field extensions \begin{theorem}
+Among strictly positive $r$-state edge-emitting presentations of this same law with uniform initial row, the possible $F$ are exactly
+\[
+ K(h_1,\ldots,h_s),\qquad h_i\in\R,\qquad 0\le s\le(r-1)^2 .
+\]
+Allowing the initial distribution to vary replaces the bound by $r(r-1)$.
+\end{theorem} Can an observer construct arithmetic from exchange laws? " data-topic="Computation and internal observers" data-kind="Theorem" data-evidence="No linked step"><span class="tag">XXXII · Theorem 5</span><span><strong>Minimal positive presentations of the constructed law can hide up to (r − 1)² generators with a fixed uniform initial row, or r(r − 1) with a variable row.</strong><small>Computation and internal observers  /  Manuscript statement</small></span><span class="out" aria-hidden="true">↗</span></a></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

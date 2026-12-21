@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Terminology across sources · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Terminology-across-sources/">
+<meta name="description" content="Draft 0.57 closed the gap this section used to list. Volume II Chapter 31 defines *spectral point*, *asymptotic spectrum*, *modular spectral point*, *placed tensor*, *leg* (in the manuscripts&#x27; sense, said to be the book&#x27;s *site* for its point), *normalized mean width*, *geometric tensor functional* "><meta property="og:title" content="Terminology across sources">
+<meta property="og:description" content="Draft 0.57 closed the gap this section used to list. Volume II Chapter 31 defines *spectral point*, *asymptotic spectrum*, *modular spectral point*, *placed tensor*, *leg* (in the manuscripts&#x27; sense, said to be the book&#x27;s *site* for its point), *normalized mean width*, *geometric tensor functional* "><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Terminology-across-sources/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "Terminology across sources", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Terminology-across-sources/", "description": "Draft 0.57 closed the gap this section used to list. Volume II Chapter 31 defines *spectral point*, *asymptotic spectrum*, *modular spectral point*, *placed tensor*, *leg* (in the manuscripts' sense, said to be the book's *site* for its point), *normalized mean width*, *geometric tensor functional* and the *tripod*.", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Wiki   /   Reading copy</div><h1>Terminology across sources</h1><a class="parent" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Terminology-across-sources">Open current GitHub wiki page ↗</a><article class="wiki">
+<p><em>Last checked against the sources: 17 December 2026.</em></p>
+<p>The book has its own <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/reference.md">glossary and notation page</a>, with page numbers. This page does a different job: it lines up the book's words with the words used in the research manuscripts and in outside expositions, so a reader can move between them.</p>
+<p><strong>How this page was made.</strong> Each row was filled by searching the text of the source for the term. "Book" means Volumes I and II as of reader drafts 0.55a and 0.23a; the section "Now in the book" was added for draft 0.57 and the tables above were not re-searched against it. "Manuscripts" means the TeX of <em>Arithmetic tensor geometry</em>, <em>Adelic comparison</em>, <em>Simultaneous adelic comparison</em> and the <em>Extended Riemann hypothesis</em> paper. Definitions marked ⟨paper⟩ paraphrase the foundational paper's own definition. Where a cell says "not found", the search found no use; the idea may still be present under other words.</p>
+<h2 id="the-objects">The objects</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Idea</th>
+<th>Book</th>
+<th>Manuscripts</th>
+<th>Eto</th>
+<th>Gunter</th>
+<th>Feng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A point where part of a tensor lives and where one party may act</td>
+<td><strong>site</strong> (Vol. I ch. 4)</td>
+<td><strong>point</strong> in the plane; "site" appears once in the foundational paper</td>
+<td>position</td>
+<td>position, point</td>
+<td><strong>site</strong></td>
+</tr>
+<tr>
+<td>One index slot of a tensor</td>
+<td>"index"; "leg" is used in the book only for the side of a triangle</td>
+<td><strong>leg</strong>, also "factor" and "index"</td>
+<td><strong>leg</strong></td>
+<td><strong>leg</strong></td>
+<td>index</td>
+</tr>
+<tr>
+<td>A tensor together with positions for its indices</td>
+<td>described, not named</td>
+<td><strong>placed tensor</strong></td>
+<td>placed tensor</td>
+<td>"where the legs sit"</td>
+<td>—</td>
+</tr>
+<tr>
+<td>One index shared by exactly two points</td>
+<td><strong>wire</strong> (Vol. I ch. 4)</td>
+<td><strong>wire</strong> ⟨paper: a shared index on two points⟩</td>
+<td>wire</td>
+<td>wire</td>
+<td>wire</td>
+</tr>
+<tr>
+<td>One index shared by a set of points</td>
+<td>"common label", "shared index"</td>
+<td><strong>shared label</strong>, the diagonal D_I(d)</td>
+<td>three-point label</td>
+<td>shared index</td>
+<td>shared bit</td>
+</tr>
+<tr>
+<td>A separate linear map at each point</td>
+<td><strong>local map</strong>; <strong>tensor restriction</strong> (Vol. I ch. 4)</td>
+<td><strong>tensor restriction</strong>, written X ≤ Y ⟨paper⟩</td>
+<td>restriction, local map</td>
+<td>—</td>
+<td>restriction</td>
+</tr>
+<tr>
+<td>A way of building a tensor from products</td>
+<td><strong>recipe</strong></td>
+<td>sum of restrictions of wire products</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="the-measurements">The measurements</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Idea</th>
+<th>Book</th>
+<th>Manuscripts</th>
+<th>Eto</th>
+<th>Gunter</th>
+<th>Feng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Half the perimeter of the convex hull of a set of points</td>
+<td><strong>half-perimeter</strong> (Vol. I ch. 4)</td>
+<td>Δ(I), half-perimeter; "width"</td>
+<td><strong>mean width</strong>, the "temperature" W(S); also half-perimeter</td>
+<td>half-perimeter, width</td>
+<td>half-perimeter</td>
+</tr>
+<tr>
+<td>Cost of a product of shared indices</td>
+<td><strong>price</strong>, <strong>cost</strong></td>
+<td><strong>weighted wire length</strong> w(Y) ⟨paper: sum of half-perimeter times log of dimension⟩</td>
+<td>—</td>
+<td>cost, price</td>
+<td>price, cost</td>
+</tr>
+<tr>
+<td>Function that is additive on direct sums, multiplicative on tensor products, monotone under restriction</td>
+<td>not found in either volume</td>
+<td><strong>spectral point</strong> ⟨paper, following Strassen⟩</td>
+<td>spectral point</td>
+<td>—</td>
+<td>spectral point</td>
+</tr>
+<tr>
+<td>The functional the applications use</td>
+<td>not found</td>
+<td><strong>geometric tensor functional</strong>, written P or H depending on the paper</td>
+<td>functional H, "a soft logarithm of rank"</td>
+<td>H</td>
+<td>price</td>
+</tr>
+<tr>
+<td>Rank of a tensor read as a matrix across a split of the points</td>
+<td><strong>cut rank</strong>, <strong>flattening</strong> (Vol. I ch. 4)</td>
+<td><strong>flattening rank</strong>; "cut rank"</td>
+<td>—</td>
+<td>"rank across a split"</td>
+<td>—</td>
+</tr>
+<tr>
+<td>A spectral point that also respects the 2-adic and size errors</td>
+<td>not found</td>
+<td><strong>modular</strong> spectral point ⟨paper⟩</td>
+<td>modular spectral flat</td>
+<td>—</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="the-arithmetic">The arithmetic</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Idea</th>
+<th>Book</th>
+<th>Manuscripts</th>
+<th>Eto</th>
+<th>Gunter</th>
+<th>Feng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One way of measuring size: the ordinary absolute value or one prime's</td>
+<td><strong>place</strong> (Vol. II ch. 1 and 21)</td>
+<td><strong>place</strong></td>
+<td>place</td>
+<td>"what one prime sees"</td>
+<td><strong>place</strong></td>
+</tr>
+<tr>
+<td>Size summed over all places</td>
+<td><strong>height</strong> (Vol. II ch. 5, 21)</td>
+<td>height</td>
+<td>height</td>
+<td>global size</td>
+<td>logarithmic height</td>
+</tr>
+<tr>
+<td>Local sizes of a nonzero rational multiply to one</td>
+<td><strong>product formula</strong> (Vol. II ch. 4)</td>
+<td>product formula; <strong>adelic comparison</strong> for tensors</td>
+<td><strong>tensor product formula</strong></td>
+<td>product-formula inequality</td>
+<td>adelic comparison inequality</td>
+</tr>
+<tr>
+<td>Diagonal form of an integer matrix under invertible integer row and column operations</td>
+<td><strong>Smith normal form</strong> (Vol. II ch. 4)</td>
+<td>Smith normal form</td>
+<td>elementary divisors</td>
+<td><strong>Smith invariant factors</strong></td>
+<td>—</td>
+</tr>
+<tr>
+<td>An error small in size together with an error divisible by a high power of two</td>
+<td><strong>two errors</strong> (Vol. I ch. 4, Vol. II ch. 15)</td>
+<td><strong>two-error</strong> theorem: Y = Z + G + L</td>
+<td>2-adic and archimedean errors</td>
+<td>rounding and wraparound</td>
+<td>two kinds of error</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="three-warnings">Three warnings</h2>
+<ol>
+<li><strong>"Site" and "place" are different things.</strong> A site is a position in the auxiliary plane. A place is a way of measuring numbers. Feng's paper makes the same distinction in its §5.7: the sites stay fixed while the places vary.</li>
+<li><strong>"Leg" means two things.</strong> In the manuscripts and in Eto and Gunter it is an index of a tensor. In the book it is so far only the side of a triangle.</li>
+<li><strong>"Width", "price", "cost" and "H" overlap but are not interchangeable.</strong> The half-perimeter is a property of the points. The weighted wire length is a property of one particular product of shared indices. The geometric functional is defined on every tensor. They agree on the simplest examples, which is why different authors can use one word for all three.</li>
+</ol>
+<h2 id="added-18-december-2026">Added 18 December 2026</h2>
+<ul>
+<li><strong>"Price"</strong> is the Tau Ceti formalization's word for the manuscripts' measurements ("arithmetic prices of placed tensors"). The book uses "price" from Volume I chapter 4 in the same sense.</li>
+<li><strong>"Relative cost"</strong> in Sheshadri (arXiv 2612.00999) is the growth rate of the number of copies of one tensor needed to produce powers of another. It is not the book's "cost at a prime", which is a scaling factor. Both are called cost; they answer different questions.</li>
+<li><strong>"Character"</strong> in Sheshadri is what the book and Strassen's literature call a spectral point, taken over a ring.</li>
+<li><strong>"Gap"</strong> in <em>Arithmetic Tensor Geometry Done Right</em> is the local shortfall H + λ·log Fᵥ − Pᵥ, a nonnegative quantity whose weighted sum over the places is at most λ times the height. Compare the surplus on <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-adelic-comparison-theorem/">The adelic comparison theorem</a>.</li>
+</ul>
+<h2 id="now-in-the-book">Now in the book</h2>
+<p>Draft 0.57 closed the gap this section used to list. Volume II Chapter 31 defines <em>spectral point</em>, <em>asymptotic spectrum</em>, <em>modular spectral point</em>, <em>placed tensor</em>, <em>leg</em> (in the manuscripts' sense, said to be the book's <em>site</em> for its point), <em>normalized mean width</em>, <em>geometric tensor functional</em> and the <em>tripod</em>.</p>
+<p>Two things for a reader to watch, both reported in <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/issues/18">issue 18</a>:</p>
+<ul>
+<li><strong>One quantity has two names.</strong> Chapter 31 writes W(S) for normalized mean width. Chapter 46 writes Δ(S) for half the perimeter of the convex hull. They are the same number, and the chapters do not say so. The manuscripts use Δ.</li>
+<li><strong>H and P change meaning.</strong> In Chapter 31, H is the geometric functional of the adelic theorem and P_v a local functional. In Chapters 46–47, H is any member of a family of planar measurements and P their supremum. Chapter 31 uses natural logarithms; Chapters 46–47 use base two.</li>
+<li><strong>"The five lamps" named two different examples until draft 0.57.</strong> They are now <strong>the pyramid</strong> (chapters 37–39: 1111, 1112, 1212, 2121 and 2222, the last with score two) and <strong>the corner and four neighbors</strong> (chapters 43–45: 1111 and the four addresses with a single 1).</li>
+<li><strong>Several letters are reused heavily in chapters 24–57</strong>, D, W, B, P and H most of all. Issue 21 lists the meanings chapter by chapter.</li>
+<li><strong>New in draft 0.75a.</strong> <em>Visitor</em> (an evaluation point), <em>saturation</em> (all integer points of a rational span), <em>height</em> E of a subspace as in Volume II chapters 6–9, <em>index</em> δ, <em>local cost</em> (c_p, C_p), <em>geometric cost</em> (G_p, allowing field extensions). The research papers' "local functional P_v" of chapter 31 is a different object from these local costs; the interlude after chapter 63 says so.</li>
+<li><strong>New in drafts 0.97a to 0.99.</strong> <em>Drawer</em> or <em>address</em> (a coordinate), <em>share</em> (a squared entry over the squared length), <em>shelf</em> (the coordinates kept), <em>layer</em> and <em>type</em> (words with the same letter counts), <em>conditioning budget</em> (growth rate of the logarithm of a condition number), <em>filing</em> (adding entries whose addresses have the same sum or product), <em>bill</em> (a sum of squares), <em>energy</em> (the number of equal products), <em>testing row</em> (the vector representing an evaluation), <em>reference lamp</em> (a known phase). Standard names for all of these are on <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Classical-names/">Classical names</a>.</li>
+</ul>
+</article></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

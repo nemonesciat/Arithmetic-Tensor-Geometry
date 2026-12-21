@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 340" width="660" height="340" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <rect width="660" height="340" fill="#ffffff"/>
+  <!-- left panel: closed orbit -->
+  <text x="20" y="24" font-size="15" fill="#222">A closed orbit: the minimum is reached</text>
+  <line x1="60" y1="270" x2="300" y2="270" stroke="#222"/>
+  <line x1="60" y1="270" x2="60" y2="50" stroke="#222"/>
+  <path d="M 130.7 270 A 70.7 70.7 0 0 0 60 199.3" fill="none" stroke="#999" stroke-dasharray="4 3"/>
+  <polyline fill="none" stroke="#2a6f97" stroke-width="2.5" points="72.5,70 75,103.3 80,145 85,170 95,198.6 110,220 135,236.7 160,245 210,253.3 260,257.5 300,259.6"/>
+  <line x1="60" y1="270" x2="110" y2="220" stroke="#b5651d" stroke-width="1.5"/>
+  <circle cx="110" cy="220" r="5" fill="#b5651d"/>
+  <circle cx="210" cy="253.3" r="4" fill="#2a6f97"/>
+  <text x="118" y="214" fill="#222">balanced point (√(ab), √(ab))</text>
+  <text x="216" y="246" fill="#222">(a·t, b/t)</text>
+  <text x="305" y="274" fill="#555" font-size="12">first entry</text>
+  <text x="20" y="46" fill="#555" font-size="12">second entry</text>
+  <text x="60" y="300" fill="#555" font-size="12">The orbit of diag(a, b) under diag(t, 1/t): a hyperbola.</text>
+  <text x="60" y="316" fill="#555" font-size="12">Nearest the origin where the entries are equal.</text>
+  <!-- right panel: null orbit -->
+  <text x="370" y="24" font-size="15" fill="#222">A null orbit: the infimum is zero</text>
+  <line x1="400" y1="270" x2="640" y2="270" stroke="#222"/>
+  <line x1="400" y1="270" x2="400" y2="50" stroke="#222"/>
+  <line x1="408" y1="265" x2="610" y2="130" stroke="#2a6f97" stroke-width="2.5"/>
+  <circle cx="400" cy="270" r="5" fill="#ffffff" stroke="#b5651d" stroke-width="2"/>
+  <circle cx="550" cy="170" r="4" fill="#2a6f97"/>
+  <text x="560" y="188" fill="#222">W</text>
+  <circle cx="460" cy="230" r="4" fill="#2a6f97"/>
+  <text x="470" y="248" fill="#222">t·W</text>
+  <text x="412" y="290" fill="#222">the origin is a limit, not a member</text>
+  <text x="400" y="310" fill="#555" font-size="12">Three squeezes diag(t, 1/t) send W to t·W.</text>
+  <text x="400" y="326" fill="#555" font-size="12">Nothing stops it.</text>
+</svg>

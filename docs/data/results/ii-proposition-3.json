@@ -1,0 +1,22 @@
+{
+  "id": "ii-proposition-3",
+  "paper": "II",
+  "label": "Proposition 3",
+  "kind": "Proposition",
+  "topic": "Arithmetic growth",
+  "summary": "Repeated content and a finite return test",
+  "excerpt_tex": "\\textbf{Proposition 3.} Let $Q$ be a homogeneous polynomial self-map of degree $d\\ge2$ in $r$ variables over a discretely valued field. Start from the identity tuple. Assume its iterates are nonzero and let $a_n$ be their minimum coefficient valuation, $a_0=0$. Fix $k>0$. If\n\\[\n a_{rk}=a_k(1+d^k+\\cdots+d^{(r-1)k}),\n\\]\nthen the limit is $a_k/(d^k-1)$. If the first $r$ blocks of $k$ increments $a_{n+1}-d a_n$ are identical, these increments repeat forever from the start. In three variables, three copies suffice.",
+  "excerpt_type": "opening passage",
+  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/notes/ternary-growth/paper-ii-geometry.tex#L164-L169",
+  "catalogue_source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-ii-geometry.tex#L165",
+  "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/ii-proposition-3/",
+  "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/ii/",
+  "lean": [],
+  "evidence_note": "—",
+  "status": "Manuscript statement",
+  "keywords": [
+    "Critical cubic",
+    "rationality",
+    "polynomial congruences"
+  ]
+}

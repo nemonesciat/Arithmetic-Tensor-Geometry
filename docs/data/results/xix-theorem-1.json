@@ -1,0 +1,27 @@
+{
+  "id": "xix-theorem-1",
+  "paper": "XIX",
+  "label": "Theorem 1",
+  "kind": "Theorem",
+  "topic": "Prices and resources",
+  "summary": "Convergent denominators and balanced budgets",
+  "excerpt_tex": "\\begin{theorem}\nFor every convergent denominator $q_i$ one can attain\n\\[\n M\\le q_i,\\qquad R\\le H/q_i .\n\\]\nConversely, for every unimodular frame with costs $(M,R)$ some denominator satisfies\n\\[\n q_i\\le 2M,\\qquad H/q_i\\le2R .\n\\]\n\\end{theorem}",
+  "excerpt_type": "statement environment",
+  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/notes/visibility/paper-xix-frames.tex#L44-L54",
+  "catalogue_source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xix-frames.tex#L45-L54",
+  "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xix-theorem-1/",
+  "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xix/",
+  "lean": [
+    {
+      "id": "FrameCost:pairIdentity",
+      "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/FrameCost.lean#L20"
+    }
+  ],
+  "evidence_note": "pairIdentity",
+  "status": "Manuscript statement",
+  "keywords": [
+    "Change of basis",
+    "denominators",
+    "arithmetic complexity"
+  ]
+}

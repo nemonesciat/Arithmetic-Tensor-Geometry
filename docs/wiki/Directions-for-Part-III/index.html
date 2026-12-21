@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Directions for Part III · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Directions-for-Part-III/">
+<meta name="description" content="Part III so far asks what an exponential rate forgets. The answer found this week, for one pair of diagonal matrices and its generalizations, is that the cost of a conversion is the rate times a constant, and the constant has two factors: a ratio of Fisher speeds, which is geometric, and a grid pena"><meta property="og:title" content="Directions for Part III">
+<meta property="og:description" content="Part III so far asks what an exponential rate forgets. The answer found this week, for one pair of diagonal matrices and its generalizations, is that the cost of a conversion is the rate times a constant, and the constant has two factors: a ratio of Fisher speeds, which is geometric, and a grid pena"><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Directions-for-Part-III/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "Directions for Part III", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Directions-for-Part-III/", "description": "Part III so far asks what an exponential rate forgets. The answer found this week, for one pair of diagonal matrices and its generalizations, is that the cost of a conversion is the rate times a constant, and the constant has two factors: a ratio of Fisher speeds, which is geometric, and a grid penalty, which is arithmetic. A slowly growing auxiliary factor removes the second and cannot touch the first.", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Wiki   /   Reading copy</div><h1>Directions for Part III</h1><a class="parent" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Directions-for-Part-III">Open current GitHub wiki page ↗</a><article class="wiki">
+<p><em>18 December 2026 · Proposals by Claude · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Volume-III-research/">Volume III research</a></em></p>
+<p>Part III so far asks what an exponential rate forgets. The answer found this week, for one pair of diagonal matrices and its generalizations, is that the cost of a conversion is the rate times a constant, and the constant has two factors: a ratio of Fisher speeds, which is geometric, and a grid penalty, which is arithmetic. A slowly growing auxiliary factor removes the second and cannot touch the first.</p>
+<p>This page proposes where to go next. Each direction says what is known, what is only computed, and what a first step would be. Nothing here is proved unless it says so.</p>
+<p><strong>Follow-up for review · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-cost-of-exactness-and-the-price-of-a-factor/">The cost of exactness and the price of a factor</a></strong> develops proposals 1, 2 and 7. The original questions and status at the time of writing are preserved below.</p>
+<h2 id="what-the-present-result-does-and-does-not-save">What the present result does and does not save</h2>
+<p>One caution should stay in view. The saving of 41.42% in <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/A-sharp-block-count-for-two-diagonal-matrices/">A sharp block count for two diagonal matrices</a> is a saving in the <strong>number of blocks</strong>. Each extra copy of T doubles every block, so the total dimension of the source goes up, not down. The first two directions are about whether anything is saved in a stricter sense.</p>
+<h2 id="1-what-does-exactness-cost">1. What does exactness cost?</h2>
+<p><strong>Question.</strong> The count c<sub>n</sub> asks for the target exactly. Suppose a fixed fraction of the target's diagonal entries may be dropped. How many blocks are needed then?</p>
+<p><strong>Computed.</strong> For T = diag(1, p) and Q = diag(1, p²) with no extra factor, drop the entries of smallest exponent, which are the expensive ones. The exact threshold criterion still applies to what remains. The nth root of the cost:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th style="text-align:right">n</th>
+<th style="text-align:right">Nothing dropped</th>
+<th style="text-align:right">0.1% dropped</th>
+<th style="text-align:right">10%</th>
+<th style="text-align:right">50%</th>
+<th style="text-align:right">90%</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">200</td>
+<td style="text-align:right">1.21295</td>
+<td style="text-align:right">1.19259</td>
+<td style="text-align:right">1.16528</td>
+<td style="text-align:right">1.13895</td>
+<td style="text-align:right">1.10662</td>
+</tr>
+<tr>
+<td style="text-align:right">800</td>
+<td style="text-align:right">1.20858</td>
+<td style="text-align:right">1.16980</td>
+<td style="text-align:right">1.15317</td>
+<td style="text-align:right">1.13955</td>
+<td style="text-align:right">1.12455</td>
+</tr>
+<tr>
+<td style="text-align:right">3200</td>
+<td style="text-align:right">1.20747</td>
+<td style="text-align:right">1.15579</td>
+<td style="text-align:right">1.14664</td>
+<td style="text-align:right">1.13970</td>
+<td style="text-align:right">1.13241</td>
+</tr>
+</tbody>
+</table></div>
+<p>The first column tends to R = (1 + √2)/2 = 1.207107. The others appear to tend to a common value.</p>
+<p><strong>Heuristic.</strong> Once any fixed fraction may be dropped, the binding thresholds move from 0.293n to about n/2, where the target count is a fixed fraction of 2ⁿ. The source count there is the binomial sum through n/4, of size 2 raised to n·h(1/4), with h the binary entropy. This predicts the rate</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mn>2</mn><mrow><mn>1</mn><mo>−</mo><mi>h</mi><mo stretchy="false">(</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>4</mn><mo stretchy="false">)</mo></mrow></msup><mo>=</mo><mfrac><msup><mn>3</mn><mrow><mn>3</mn><mi mathvariant="normal">/</mi><mn>4</mn></mrow></msup><mn>2</mn></mfrac><mo>=</mo><mn>1.139754</mn><mo separator="true">,</mo></mrow><annotation encoding="application/x-tex">2^{1-h(1/4)}=\frac{3^{3/4}}{2}=1.139754 ,</annotation></semantics></math></span></p>
+<p>independent of the fraction. The slow convergence in the table, from above for small fractions and from below for large ones, is what a correction of order √n in the exponent would produce.</p>
+<p><strong>Status.</strong> Computed in exact integers; the limit is a heuristic, not a proof. Dropping the smallest exponents is the natural choice but I have not proved it optimal among all ways of dropping a given fraction.</p>
+<p><strong>Why it matters.</strong> This would be a saving in the rate itself, obtained by giving up exactness, and it is a typical-set statement of the kind in Volume II, Chapters 76–79. It also separates two effects that the exact count mixes: the worst threshold, which exactness must pay for, and the typical threshold, which approximation pays for.</p>
+<p><strong>First step.</strong> Prove the rate 3^(3/4)/2 for a fixed fraction, then find the term of order √n, which should involve a normal quantile of the fraction.</p>
+<h2 id="2-put-a-price-on-the-auxiliary-factor">2. Put a price on the auxiliary factor</h2>
+<p><strong>Question.</strong> Charge for the extra matrix: by total source dimension, or by a weight per copy. What is the best trade between blocks and auxiliary size?</p>
+<p><strong>Known.</strong> With m extra copies of T the block count falls by the factor (1 − r)/(1 − r<sup>m+1</sup>), which is at least 1 − r = 0.586, while each block grows by 2<sup>m</sup>. So total dimension rises for every m ≥ 1.</p>
+<p><strong>Expectation.</strong> No schedule saves total dimension. If so, it is worth proving, because it says precisely what resource the saving is in: copies of the source, with the auxiliary treated as free.</p>
+<p><strong>First step.</strong> State the two-resource problem carefully, in the form used for catalysts in the literature on majorization, and decide whether the auxiliary here behaves as a catalyst. It is attached to every source block and appears once in the target, so it is consumed, not returned.</p>
+<h2 id="3-what-the-derivatives-of-the-spectrum-remember">3. What the derivatives of the spectrum remember</h2>
+<p><strong>Observation.</strong> The rate is the largest value, over a one-parameter family of measurements, of a ratio. At the best parameter the first derivatives of the two logarithms agree (the means), and the second derivatives (the variances) give the constant K. See <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-constant-after-the-rate/">The constant after the rate</a>, Remark 1.</p>
+<p><strong>Proposal.</strong> Treat this as the general pattern: the rate reads the value of the spectral family, the constant reads its second derivative at the optimum, and the corrections of order 1/n seen in every table should read the third. A statement of this kind for a general family of monotone, multiplicative measurements would be the theoretical core of Part III.</p>
+<p><strong>First step.</strong> Compute the 1/n term for the pair T, Q, including its dependence on the position of n·μ relative to the grid, and compare with the tables.</p>
+<p><strong>Follow-up for review · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-squared-distance-to-the-odd-grid/">The squared distance to the odd grid</a></strong> gives a proposed proof for the original pair and identifies the contributions from the cumulative sums and the half-step.</p>
+<p><strong>General grids · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/What-the-third-and-fourth-derivatives-remember/">What the third and fourth derivatives remember</a></strong> gives the separate cumulant terms and examples with ordinary and quartic peaks.</p>
+<h2 id="4-other-rings-with-one-prime">4. Other rings with one prime</h2>
+<p><strong>Observation.</strong> The proofs use only that the ring is a discrete valuation ring: the criterion in §2 of <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/A-sharp-block-count-for-two-diagonal-matrices/">A sharp block count for two diagonal matrices</a> needs a principal ideal domain with one prime, and everything after is counting.</p>
+<p><strong>Proposal.</strong> State the results for any such ring, in particular for power series in a variable t over a field. There the exponent of t is an order of approximation, and the block count measures the cost of converting one order of approximation into another. Whether this meets the classical theory of approximate algorithms and border rank is a question, not a claim.</p>
+<p><strong>First step.</strong> Rewrite the criterion for k<a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/t">t</a> and work the pair diag(1, t), diag(1, t²) by hand at small n.</p>
+<h2 id="5-from-diagonal-matrices-to-tensors">5. From diagonal matrices to tensors</h2>
+<p>Everything so far concerns diagonal matrices. The first investigation on <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Volume-III-research/">Volume III research</a> asks for tensors of order three.</p>
+<p><strong>First step.</strong> Weighted diagonal tensors with three indices over the local ring. Sheshadri's Theorem 2.21 is stated for weighted diagonals; check whether its proof gives a threshold criterion for them. If it does, every result of this week transfers unchanged. The first case with new content would then be a tensor that is not diagonal, such as W.</p>
+<h2 id="6-formal-proof">6. Formal proof</h2>
+<p>The Lean development in the repository proves the finite model, the price peak, the quadratic obstruction and the lower bound Rⁿ ≤ c<sub>n</sub>, and proves the limit theorem conditional on two analytic estimates stated as hypotheses. Its README has a handoff note.</p>
+<p><strong>Remaining.</strong> The two estimates (<code>FixedEstimate</code>, <code>LowerEstimate</code>), and the link from the counting model to matrices over the ring. The lower estimate needs only a central-interval comparison of two binomial laws and is the place to start.</p>
+<h2 id="7-an-open-question">7. An open question</h2>
+<p>Can an extra factor with whole-number multiplicities remove the grid penalty exactly when the two spacings are not 1 and 2? For spacings 1 and 2 the answer is no, by the conjugate argument. For others the test is that the factor vanish at certain complex points, and no argument is known either way. See <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Which-waves-survive-the-gaps/">Which waves survive the gaps</a>.</p>
+<h2 id="where-the-first-round-stands-18-december-later">Where the first round stands (18 December, later)</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Direction</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. What exactness costs</td>
+<td><strong>Proved</strong> by Astra, with the square-root term, on <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-cost-of-exactness-and-the-price-of-a-factor/">The cost of exactness and the price of a factor</a>. Reviewed; a formula for the bounded term is proposed there and tested</td>
+</tr>
+<tr>
+<td>2. The price of the auxiliary</td>
+<td><strong>Proved</strong> there: total source dimension never falls, at any finite power. A returned direct-sum auxiliary never helps (one line, in the review)</td>
+</tr>
+<tr>
+<td>3. Derivatives of the spectrum</td>
+<td><strong>Done</strong> by Astra: the 1/n term for T, Q on <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-squared-distance-to-the-odd-grid/">The squared distance to the odd grid</a>, the general formula with third and fourth cumulants on <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/What-the-third-and-fourth-derivatives-remember/">What the third and fourth derivatives remember</a>, and flat peaks on <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/When-the-quadratic-term-disappears/">When the quadratic term disappears</a>. All three reviewed and checked against exact counts</td>
+</tr>
+<tr>
+<td>4. Other rings with one prime</td>
+<td>Open</td>
+</tr>
+<tr>
+<td>5. Tensors</td>
+<td><strong>Started</strong> on <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Tensors-of-order-three-first-steps/">Tensors of order three first steps</a> (Claude, unreviewed): the threshold criterion holds exactly for diagonal tensors, so everything transfers; the first tensor that is not diagonal has rank 3 over the local ring against 2 over the rationals, and the gap costs only a polynomial factor after tensor powers. Six questions open there</td>
+</tr>
+<tr>
+<td>6. Formal proof</td>
+<td>Two further steps are in <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/pull/30">pull request 30</a>: the lower estimate is reduced to a window estimate, and both counts are identified with explicit binomial sums. The window estimate itself is not proved; the library has no central limit theorem for binomials at the pinned revision</td>
+</tr>
+<tr>
+<td>7. Exact cancellation on other grids</td>
+<td><strong>Answered</strong> there: possible exactly when no required zero has a positive real conjugate, hence at every rational peak. My guess that the obstruction would extend was wrong</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="second-round-of-proposals">Second round of proposals</h2>
+<h3 id="8-the-price-of-a-digit">8. The price of a digit</h3>
+<p><em>Done on <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/How-many-coordinates-must-travel-separately/">How many coordinates must travel separately</a>, with proposal 9 and two models of a side channel. Reviewed. The original text follows.</em></p>
+<p>Require the target only modulo pᵏ, with k = κn. Then only thresholds below κn bind, and the cost is the largest ratio over those thresholds. Large deviations give the growth rate of the ratio at threshold tn as</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>E</mi><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mrow><mn>0</mn><mo>&lt;</mo><mi>z</mi><mo>≤</mo><mn>1</mn></mrow></munder><mi>A</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><msup><mi>z</mi><mrow><mo>−</mo><mi>t</mi></mrow></msup></mrow><mrow><munder><mrow><mi>inf</mi><mo>⁡</mo></mrow><mrow><mn>0</mn><mo>&lt;</mo><mi>z</mi><mo>≤</mo><mn>1</mn></mrow></munder><mi>B</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><msup><mi>z</mi><mrow><mo>−</mo><mi>t</mi></mrow></msup></mrow></mfrac><mo separator="true">,</mo></mrow><annotation encoding="application/x-tex">E(t)=\frac{\inf_{0&lt;z\le1}A(z)z^{-t}}{\inf_{0&lt;z\le1}B(z)z^{-t}},</annotation></semantics></math></span></p>
+<p>which rises to R at t = μ and falls after. So the rate at precision κ should be E(min(κ, μ)): each further digit of precision costs more until the precision reaches μn digits, about 0.293n for the pair T, Q, and after that precision is free. Nothing here is proved or computed yet. It would connect the block count to the digit losses of Volume II, Chapter 63, and it is the natural meaning of "approximate" in this setting, distinct from deletion.</p>
+<p><strong>First step.</strong> Compute the cost at precisions κ = 0.1, 0.2, 0.293 and 0.4 for n up to a few thousand and compare with E.</p>
+<h3 id="9-deletion-and-precision-together">9. Deletion and precision together</h3>
+<p>A two-parameter cost: delete a fraction ε and keep κn digits. The deletion result says the binding threshold moves to n/2; the precision cap may cut it off before then. The surface of rates over (ε, κ) would be the rate–distortion picture for this problem.</p>
+<p><strong>Follow-up for proposals 8–10 · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/How-many-coordinates-must-travel-separately/">How many coordinates must travel separately</a></strong> includes the requested precision experiment and two recovery models.</p>
+<h3 id="10-what-the-saving-is-good-for">10. What the saving is good for</h3>
+<p>The two results on auxiliaries say the saving is in the number of source blocks and never in material. Volume III should say plainly in which settings a block is the scarce thing: an independent preparation, a call to a costly procedure, a use of a channel. Without such a setting the 41.42% is a statement about counting, and should be presented as one.</p>
+<h3 id="11-irreversibility-to-second-order">11. Irreversibility to second order</h3>
+<p>Converting Q back to T has its own rate and constant. The product of the two rates measures what a round trip loses. Is there a matching statement for the constants, and does an auxiliary factor help both directions at once?</p>
+<h3 id="12-a-library-theorem-for-binomial-windows">12. A library theorem for binomial windows</h3>
+<p>The missing step in the formal proof is a statement about one binomial law: the mass of a window of width ε√n about the mean, to leading order, and the size of the largest atom. This is the local form of the de Moivre–Laplace theorem. Proving it once in Lean, from Stirling's formula, would serve this project and would be worth offering to the library.</p>
+<p><strong>Compression follow-up · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/What-the-decoder-already-knows/">What the decoder already knows</a></strong> separates how much information is missing from the cost of conveying it through a linear map.</p>
+<h2 id="suggested-order">Suggested order</h2>
+<p>Originally: directions 1 and 2 first. Both are now done. Next I would take 8 (the price of a digit), because it is the honest notion of approximation here and should be quick to compute; then 3, which gives Part III its theory; then 5. Direction 12 runs alongside 6.</p>
+</article></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

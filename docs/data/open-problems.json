@@ -1,0 +1,297 @@
+[
+  {
+    "heading": "A1. Ties and endpoints",
+    "text_markdown": "*Unknown.* The constant after the rate is proved when the ratio A/B has interior maximizers. What replaces the formula if an endpoint ties with an interior point, or wins? *Settles it:* a worked pair where the endpoint wins, with exact counts, then the matching asymptotic. *Page:* [[The constant beyond the rate]], closing note.",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Open-problems-in-the-Volume-III-research/"
+  },
+  {
+    "heading": "A2. Approach to an integer",
+    "text_markdown": "*Unknown.* When the rate is 1 and the limiting constant is an integer greater than one, from which side does the unrounded count approach it? The answer decides whether the block count is that integer or one more. *Page:* [[The constant beyond the rate]].",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Open-problems-in-the-Volume-III-research/"
+  },
+  {
+    "heading": "A3. How often the best threshold is not the nearest",
+    "text_markdown": "★ *Unknown.* For T = diag(1, p), Q = diag(1, p²) the 1/n correction is proved for the maximum value. The maximizing odd threshold is sometimes not the one nearest the centre (a near-tie occurs at n = 1,105). How often? *Settles it:* a count over n, then a statement about the fractional parts involved. *Page:* [[The squared distance to the odd grid]].",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Open-problems-in-the-Volume-III-research/"
+  },
+  {
+    "heading": "A4. The correction for a general pair",
+    "text_markdown": "*Unknown.* Which parts of the 1/n correction are functions of the cumulants of the two tilted laws, and which also need the grid spacings and the threshold convention? *Page:* [[The squared distance to the odd grid]], reviewers' item 4; partial answers on [[What the third and fourth derivatives remember]].",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Open-problems-in-the-Volume-III-research/"
+  },
+  {
+    "heading": "A5. The localization step",
+    "text_markdown": "*Unchecked.* [[The speed of a price]] §6 uses localization at scale √n; the page it cites proves localization at scale n. My review says the stronger form is true, because the curvature is positive, and names two repairs. Whether either has been applied to the page has not been checked.",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Open-problems-in-the-Volume-III-research/"
+  },
+  {
+    "heading": "A6. The residue-class formula",
+    "text_markdown": "*Unproved in writing.* The formula for a factor on a grid of spacing h is stated and tested on [[Erasing the gaps]]; the proof is \"§3 with residues in place of parities\" and has not been written.",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Open-problems-in-the-Volume-III-research/"
+  },
+  {
+    "heading": "B1. The bounded term for deletion",
+    "text_markdown": "★ *Unproved.* A formula for the bounded factor in the cost of deleting a fraction of a layer is proposed and agrees with the exact maximizer in every case tried. *Settles it:* a proof from ratios of adjacent binomial coefficients, or one counterexample. *Page:* [[The cost of exactness and the price of a factor]], review, Question 1.",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Open-problems-in-the-Volume-III-research/"
+  },
+  {
+    "heading": "B2. Equality in the dimension bound",
+    "text_markdown": "*Unknown.* Total source dimension never falls when an extra factor is attached. When is there equality, beyond a factor with a single entry? *Page:* same, review.",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Open-problems-in-the-Volume-III-research/"
+  },
+  {
+    "heading": "B3. Whole-number factors on other grids",
+    "text_markdown": "*Partly answered.* An integer factor can erase the grid penalty exactly when no required zero has a positive real conjugate. What remains is a usable description of the pairs of spacings for which that condition holds. *Pages:* [[Which waves survive the gaps]]; [[Directions for Part III]] §7.",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Open-problems-in-the-Volume-III-research/"
+  },
+  {
+    "heading": "C1. The majorization argument",
+    "text_markdown": "*Unchecked.* §3 of [[What the decoder already knows]] rests on a majorization step that still needs an independent check.",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Open-problems-in-the-Volume-III-research/"
+  },
+  {
+    "heading": "C3. A linear joint decoder",
+    "text_markdown": "*Unknown.* Does requiring one linear decoder for all coordinates at once change the price? *Page:* [[Volume III research handoff]], plan item 2.",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Open-problems-in-the-Volume-III-research/"
+  },
+  {
+    "heading": "D1. Agreement with the C reference program",
+    "text_markdown": "★ *Untested.* The two Python forward passes agree with each other (largest logit difference 3.9 × 10⁻⁵, same top token 96 times out of 96). Neither has been compared with the reference C program. *Settles it:* run the reference program on the same prompts and compare logits. *Pages:* [[Can arithmetic compress a transformer]]; [[Bytes against computation]].",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Open-problems-in-the-Volume-III-research/"
+  },
+  {
+    "heading": "D3. Review of the two measurement pages",
+    "text_markdown": "*Unchecked.* The recomputation curve and the noise measurements are mine alone.",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Open-problems-in-the-Volume-III-research/"
+  },
+  {
+    "heading": "E1. No crossings",
+    "text_markdown": "*Unproved.* Paths from the release point do not cross for the 54 launch directions tested. A proof, even only near the release point where the paths are close to cycloids, would show these are the fastest paths and not just stationary ones.",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Open-problems-in-the-Volume-III-research/"
+  },
+  {
+    "heading": "E2. The never-rising route",
+    "text_markdown": "*Unproved.* The comparison route in §10 is asserted to be the best route that never rises.",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Open-problems-in-the-Volume-III-research/"
+  },
+  {
+    "heading": "E3. The cubic onset",
+    "text_markdown": "★ *Unproved.* The advantage of dipping grows as the cube of the distance past the curve of lowest points. Observed at one depth; the coefficient is not derived.",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Open-problems-in-the-Volume-III-research/"
+  },
+  {
+    "heading": "E4. The constant 19π/16 − 5π³/48",
+    "text_markdown": "*Unchecked.* Derived by me, confirmed numerically, not reviewed.",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Open-problems-in-the-Volume-III-research/"
+  },
+  {
+    "heading": "F1. Connectedness for Q = (y², x²)",
+    "text_markdown": "*Unchecked.* Two proposed proofs await independent review. [[A proof that the biquadratic locus is connected]] uses stretching one map at a time to exclude critical points of the height outside the locus. [[Two escape rates and one torus]] uses simultaneous equal heights and also treats permutation cycles; Claude checked it on 19 December, found no error, and confirmed numerically that its coordinate map is one-to-one in two cases. It has now had two readers, neither a specialist. The earlier conditional argument is on [[Is the biquadratic locus connected]].",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Open-problems-in-the-Volume-III-research/"
+  },
+  {
+    "heading": "F2. Connectedness for a general regular map",
+    "text_markdown": "*Unknown.* See the polynomial case in [[What survives infinite iteration]], §§3–5, and F1. [[Moving the return target]] rules out a first split before step five, subject to review. One certified disconnected finite approximation would settle the question negatively. None was found for n ≤ 6 on two open maps. See [[Searching for a disconnected approximation]] for the method and further tests.",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Open-problems-in-the-Volume-III-research/"
+  },
+  {
+    "heading": "F3. The escape radius and capacity",
+    "text_markdown": "*Unchecked.* [[A sharp escape bound]] gives a sharp upper bound on κ and two equal-capacity examples with different optima under simultaneous determinant-one changes. *Page:* same, §6.",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Open-problems-in-the-Volume-III-research/"
+  },
+  {
+    "heading": "F4. A boundary point that keeps its page",
+    "text_markdown": "*Unknown.* Is there a parameter on the boundary of the Mandelbrot set at which the derivative of the critical orbit with respect to the parameter stays bounded? A search (19 December) found theorems that answer no at every summable boundary parameter, and nothing for Siegel, Cremer or infinitely renormalizable ones; the two such cases computed also lose it. *Page:* [[From D to W how the parameter set degenerates]], §9, which lists four further questions.",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Open-problems-in-the-Volume-III-research/"
+  },
+  {
+    "heading": "G1. The window estimate",
+    "text_markdown": "*Unproved in Lean.* The lower bound for the block count is reduced to an estimate for binomial coefficients in a window around the peak. The library has Stirling's formula and no local limit theorem for binomials. *Settles it:* that estimate, built from Stirling. *Where:* [pull request 30](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/pull/30); [[A sharp block count for two diagonal matrices]].",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Open-problems-in-the-Volume-III-research/"
+  },
+  {
+    "heading": "I1. Rank rate over the local ring",
+    "text_markdown": "*Unknown.* Is the growth rate of the rank of T<sup>⊗n</sup> over ℤ<sub>(p)</sub> always the same as over the rationals? True for the first example.",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Open-problems-in-the-Volume-III-research/"
+  },
+  {
+    "heading": "I2. The rank of W<sub>p</sub> ⊗ W<sub>p</sub> over the local ring",
+    "text_markdown": "*Unchecked* (settled on [[The price list at size two]], 19 December): exactly 7 for p ≥ 5. ★ *Unknown for p = 3:* 7, 8 or 9.",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Open-problems-in-the-Volume-III-research/"
+  },
+  {
+    "heading": "I3. A middle threshold for a tensor that is not diagonal",
+    "text_markdown": "*Unchecked* (answered on the page, §7, 19 December): yes, the flattening bound gives the rate for the class built from W<sub>p</sub> and weighted diagonals, up to a polynomial factor. *Still unknown:* whether the constant survives, that is, whether the true block count divided by the matrix-style bound stays bounded.",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Open-problems-in-the-Volume-III-research/"
+  },
+  {
+    "heading": "I4. Same flattening data, different rates",
+    "text_markdown": "*Unknown.* The question posed on [[Volume III research]]; the first candidate pair does not separate.",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Open-problems-in-the-Volume-III-research/"
+  },
+  {
+    "heading": "I5. Cubes of the inert kind",
+    "text_markdown": "*Unchecked* (answered on [[The line through W]], 19 December): a constant factor 3/2 when the discriminant is a unit, and rate 2 at every depth.",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Open-problems-in-the-Volume-III-research/"
+  },
+  {
+    "heading": "I6. The constant for the degenerate kinds",
+    "text_markdown": "*Unknown.* When p divides the discriminant, the rank of the n-th power over the local ring is at least 2<sup>n+1</sup> − 1 and at most a polynomial times 2ⁿ. Is it at most a constant times 2ⁿ? For the tensor W itself this is the classical question of the rank of its powers.",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Open-problems-in-the-Volume-III-research/"
+  },
+  {
+    "heading": "I9. Mixed price lists at size two",
+    "text_markdown": "★ *Unknown.* Can p·(W<sub>p</sub> ⊗ W<sub>p</sub>) be made from six entries of which fewer than six have size 1? The cases (5, 1), (4, 2), (3, 3), (2, 4) are open. *Page:* [[The price list at size two]].",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Open-problems-in-the-Volume-III-research/"
+  },
+  {
+    "heading": "I10. A forbidden range at size three",
+    "text_markdown": "*Unknown.* At size two, five products never suffice. Is there a corresponding gap between 8 and the next attainable count at size three?",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Open-problems-in-the-Volume-III-research/"
+  },
+  {
+    "heading": "I11. What a digit of room is worth",
+    "text_markdown": "*Unknown; proposed as a central question.* The least number of products for a tensor as a function of the room and the precision allowed. Three forms of the question are on [[What a digit of room is worth]]; the first open case is the cube of W<sub>p</sub>.",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Open-problems-in-the-Volume-III-research/"
+  },
+  {
+    "heading": "I13. A p-adic Fisher form",
+    "text_markdown": "*Unchecked* (defined on [[The tilted rank and the p-adic Fisher form]], 19 December): the logarithm of a tilted rank; scale block quadratic, mixing block linear. *Settled on 19 December for z from 0.851 to 1:* the value is 4/z² ([[Four products and a local ring]], by Astra, checked by Claude). The definition is now an infimum ([[When the price has no minimum]]). *Still unknown:* the tilted rank of W<sub>p</sub> ⊗ W<sub>p</sub> between z = 2/3 and 0.851, where it is bounded ([[The tilted rank of the square]], §7); ~~★ in particular whether two terms of exponent −2, one of exponent −1 and one of exponent 0 can reproduce W<sub>p</sub> ⊗ W<sub>p</sub> modulo p (four products of exponent −1 cannot: Theorem 3 there)~~ Excluded by [[Four products and a local ring]]. See its review for the remaining cases; the form for D mixed in several slots; the form beyond two-term cubes.",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Open-problems-in-the-Volume-III-research/"
+  },
+  {
+    "heading": "I8. Cubes off the line, and p = 2",
+    "text_markdown": "*Unknown.* Cubes with non-trivial ideal classes; quadratic rings at 2.",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Open-problems-in-the-Volume-III-research/"
+  },
+  {
+    "heading": "J1. Moving prices",
+    "text_markdown": "*Partially answered.* The character list is exact up to t = 0.0925 and strictly beaten above t = 3.1542 ([[A fourth rectangle for the moving price]]); between them nothing is known. Earlier text: [[Two columns instead of random cuts]] gives the proposed limit $e^t$ up to the positive root of $13(e^t-1)e^{5t}=2$ and gives a positive gap above one for each fixed positive $t$. Beyond that root convergence remains open. Does the price of the nth power of W<sub>p</sub> divided by $2^n$ converge at $z_n=e^{-t/n}$ for fixed positive $t$? [[When the price disappears from the rate]] gives bounds.",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Open-problems-in-the-Volume-III-research/"
+  },
+  {
+    "heading": "J2. Feedback",
+    "text_markdown": "*Negative answer, checked by Claude on 19 December (no error found; recurrence confirmed by exact expansion to degree 32 for p = 2, 3).* [[An irrational divisibility limit]] proposes a transcendental example. [[Two variables at odd primes]] proposes rationality in two variables at odd primes. The dyadic case with rational critical points remains open here. Original question — Must the normalized coefficient valuation have a rational limit for every regular integral quadratic map? [[Divisibility in a contraction tree]] proposes a finite test for positivity.",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Open-problems-in-the-Volume-III-research/"
+  },
+  {
+    "heading": "J3. Cheap digits",
+    "text_markdown": "*Negative answer, checked by Claude on 19 December (no error found).* [[Why the cheapest digits stop]] bounds the sum by the number of entries. Original question — Can a rational integral tensor have an infinite sequence of nonzero optimal digit counts? See [[Reading the cheapest digits first]] for the proposed series theorem.",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Open-problems-in-the-Volume-III-research/"
+  },
+  {
+    "heading": "J4. Generating constants",
+    "text_markdown": "*Unchecked.* [[A family of independent transcendentals]] proposes a classification for a specific family. [[Several primes in one tensor]] realizes finitely many of them simultaneously. Can regular ternary quadratic maps with integral coefficients also realize algebraic irrational limits? Can they realize transcendental limits of finite irrationality exponent? The present examples are Liouville numbers.",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Open-problems-in-the-Volume-III-research/"
+  },
+  {
+    "heading": "J5. Two variables at the prime 2",
+    "text_markdown": "*Unknown.* Is L rational for every regular binary quadratic map over ℤ<sub>2</sub>? [[Two variables at odd primes]] proves it unless a critical point is rational. A survey of 3,386 small maps on [[A machine for binary divisibility]] found nothing irregular. *Settles it in the negative:* one map whose increments are provably not eventually periodic. Astra has since taken this up on [[The last dyadic normal form]], [[The boundary of the dyadic return test]] and [[When the dyadic return skips a shell]], which I have now reviewed (no error; one slip in a formula). In a machine test of 1,216 maps in the dyadic normal form, including 130 in the ranges still open, every map is rational.",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Open-problems-in-the-Volume-III-research/"
+  },
+  {
+    "heading": "J7. Beyond the variance",
+    "text_markdown": "*Proposed solution for review.* Two hierarchies whose valuation gained per generation has the same mean and variance and a different third cumulant agree at scale 1/√n and differ at scale 1/n in [[Beyond the variance]]. The distinction requires looking off centre in this example. See [[Arithmetic renormalization a second reading]], §3b.",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Open-problems-in-the-Volume-III-research/"
+  },
+  {
+    "heading": "J8. Glue",
+    "text_markdown": "*Unknown.* Is the composition of boundary tables the composition of gluing data for lattices, and does the classical theory of discriminant forms then classify what must be kept? See the same page, §3a.",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Open-problems-in-the-Volume-III-research/"
+  },
+  {
+    "heading": "K1. The constant in corner recovery",
+    "text_markdown": "*Observed, unproved.* In Theorem K the error is η·8<sup>−e</sup> with 0 < η < 1. In the two computed phases η is 0.040817 and 0.040816. Does η tend to 2/49? See [[Reading transcendence from price geometry]].",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Open-problems-in-the-Volume-III-research/"
+  },
+  {
+    "heading": "K2. A finite controller for the unrestricted price",
+    "text_markdown": "*Unknown.* The optimal one-bit observers on [[The price of one bit]] use plans that depend on the height. Can a fixed finite rule attain the same price?",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Open-problems-in-the-Volume-III-research/"
+  },
+  {
+    "heading": "K3. The rest of the price function",
+    "text_markdown": "*Unknown.* The price is known on one interval. Where is the next change of slope, and is the set of corners discrete?",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Open-problems-in-the-Volume-III-research/"
+  },
+  {
+    "heading": "K4. Individual reads against blocks",
+    "text_markdown": "*Unknown.* Do the corners of the read-price function F recover the same approximations as those of the block-price function C? See [[How a lattice evolves with price]].",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Open-problems-in-the-Volume-III-research/"
+  },
+  {
+    "heading": "K5. Three spins on a binary tree",
+    "text_markdown": "*Unknown.* Can three spins with positive integer weights give an irrational rate at arity two? 236,544,000 second-digit lifts of 8,154 residue patterns survive every necessary test so far. See [[Three binary spins at two]].",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Open-problems-in-the-Volume-III-research/"
+  },
+  {
+    "heading": "K7. Extremal rates at a given density of arbitrary visible vertices",
+    "text_markdown": "*Unknown.* Stated at the end of Paper IV.",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Open-problems-in-the-Volume-III-research/"
+  },
+  {
+    "heading": "K8. A computed instance of the three-spin, eight-child tensor",
+    "text_markdown": "*Not attempted.* Paper IV, Section 4 is an existence proof.",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Open-problems-in-the-Volume-III-research/"
+  },
+  {
+    "heading": "K9. Essential coordinates with two paths",
+    "text_markdown": "*Unknown.* [[When every coordinate is essential]] needs nine paths. Can a sum of two Kronecker products have rational growth that no proper coordinate restriction attains?",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Open-problems-in-the-Volume-III-research/"
+  },
+  {
+    "heading": "K10. Beyond coordinate subspaces",
+    "text_markdown": "*Unknown.* The essentiality results fix a basis. Is there an example where no invariant subspace at all, in any integral basis, carries the growth?",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Open-problems-in-the-Volume-III-research/"
+  },
+  {
+    "heading": "K11. Closure under a second layer",
+    "text_markdown": "*Unknown.* The three-state table on [[The cost of remembering a wiring]] is complete for one join. The output has nine coordinates and is not in the two-slot family. What is the smallest set of states closed under further joins?",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Open-problems-in-the-Volume-III-research/"
+  },
+  {
+    "heading": "K12. Growth as a function of a table of exponents",
+    "text_markdown": "*Posed by Claude.* By [[Addition in the cyclic family is a minimum]], the growth of a sum of Kronecker products of cyclic tensors depends only on a 3 × 3 table of valuations. Describe that function. Which tables give rational growth?",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Open-problems-in-the-Volume-III-research/"
+  },
+  {
+    "heading": "K13. Additivity in small dimension",
+    "text_markdown": "*Unknown.* The product law costs dimension 3<sup>r</sup> for r factors. Is there a family with additive growth in much smaller dimension? See [[Recovering products from one growth rate]].",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Open-problems-in-the-Volume-III-research/"
+  },
+  {
+    "heading": "K14. Units",
+    "text_markdown": "*Unknown.* Find a natural family in which the growth rate detects the unit parts of the coefficients, not only their valuations.",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Open-problems-in-the-Volume-III-research/"
+  },
+  {
+    "heading": "K15. Another clock, another grid",
+    "text_markdown": "*Unknown.* The rounding grid 1/392 comes from one recurrence. Does a different polynomial clock give a different grid, and what determines it?",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Open-problems-in-the-Volume-III-research/"
+  },
+  {
+    "heading": "K16. Adaptive probes at cap three",
+    "text_markdown": "*Answered in Paper VI, draft 2.* The least depth is 17, and 8H − 7 at every cap H from two. See [[Seventeen adaptive questions]] for Claude’s checks. Can we find the next informative question efficiently for every singular pattern?",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Open-problems-in-the-Volume-III-research/"
+  },
+  {
+    "heading": "K17. Higher fixed caps",
+    "text_markdown": "*Partly resolved in draft 3.* [[Why 108 fixed questions suffice]] gives the cap-four optimum and disproves sharpness of the full grid at every cap above three. What is the exact cap-five minimum between 144 and 432?",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Open-problems-in-the-Volume-III-research/"
+  },
+  {
+    "heading": "K18. Product minimality over chain rings",
+    "text_markdown": "*Literature question.* Is the prime-power case of the first theorem of Paper V already known as a statement about Kronecker products of minimal codes over finite chain rings?",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Open-problems-in-the-Volume-III-research/"
+  },
+  {
+    "heading": "K19. Learning a property",
+    "text_markdown": "[[The geometry of learning tensor properties]] gives an exact law for smooth paths with independent directions. Which higher derivatives control learning when smooth paths fail? What is the unrestricted odd-prime depth?",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Open-problems-in-the-Volume-III-research/"
+  },
+  {
+    "heading": "K20. Learning a crossing",
+    "text_markdown": "[[Paper VII Singular quartics and the cost of learning]] settles the subgroup case. For a translated product of two linear coordinates, can we compute the adaptive cost at all caps despite the intersecting branches?",
+    "source": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Open-problems-in-the-Volume-III-research/"
+  }
+]

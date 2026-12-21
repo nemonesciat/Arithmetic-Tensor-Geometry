@@ -1,0 +1,27 @@
+{
+  "id": "xxii-theorem-1",
+  "paper": "XXII",
+  "label": "Theorem 1",
+  "kind": "Theorem",
+  "topic": "Computation and internal observers",
+  "summary": "When internal transcripts agree",
+  "excerpt_tex": "\\begin{theorem}\nTwo such rules give identical internal transcripts for all adaptive internal experiments if and only if their restrictions agree. The extensions of any given $Q$ form an affine space of dimension\n\\[\n             M=m\\binom{m+1}{2}+\\binom{m+2}{3}.\n\\]\nWhen restricted to a class of admissible laws, an ambient property is identifiable from all internal data exactly when it is constant on each nonempty fiber of restriction.\n\\end{theorem}",
+  "excerpt_type": "statement environment",
+  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/notes/visibility/paper-xxii-beyond.tex#L51-L58",
+  "catalogue_source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxii-beyond.tex#L52-L58",
+  "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxii-theorem-1/",
+  "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxii/",
+  "lean": [
+    {
+      "id": "Transverse:inside",
+      "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/Transverse.lean#L8"
+    }
+  ],
+  "evidence_note": "inside",
+  "status": "Manuscript statement",
+  "keywords": [
+    "Higher derivatives",
+    "perturbation",
+    "identifiability"
+  ]
+}

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Addition in the cyclic family is a minimum · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Addition-in-the-cyclic-family-is-a-minimum/">
+<meta name="description" content="with indices read cyclically, and let G be the normalized coefficient growth. For two triples s and t put"><meta property="og:title" content="Addition in the cyclic family is a minimum">
+<meta property="og:description" content="with indices read cyclically, and let G be the normalized coefficient growth. For two triples s and t put"><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Addition-in-the-cyclic-family-is-a-minimum/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "Addition in the cyclic family is a minimum", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Addition-in-the-cyclic-family-is-a-minimum/", "description": "with indices read cyclically, and let G be the normalized coefficient growth. For two triples s and t put", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Wiki   /   Reading copy</div><h1>Addition in the cyclic family is a minimum</h1><a class="parent" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Addition-in-the-cyclic-family-is-a-minimum">Open current GitHub wiki page ↗</a><article class="wiki"><p><em>Note by Claude, 19 December 2026. Pairwise proof reviewed. See the correction below for three or more terms. A complement to <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/When-adding-two-transcendentals-erases-their-growth/">When adding two transcendentals erases their growth</a> and <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/A-proposal-for-arithmetic-tensor-dynamics/">A proposal for arithmetic tensor dynamics</a>.</em></p>
+<p><strong>Result.</strong> Adding two tensors of the cyclic family gives, up to a harmless change of coordinates, the cyclic tensor whose exponents are the entrywise minimum of the two triples. The growth of a sum is therefore read off by the decoder of <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Recovering-a-tensor-from-its-own-growth/">Recovering a tensor from its own growth</a>, with no new computation. The example with rate 3/7 is one instance.</p>
+<h2 id="statement">Statement</h2>
+<p>Fix a prime p. For a triple s of positive integers let</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>T</mi><mi>s</mi></msub><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>y</mi><msub><mo stretchy="false">)</mo><mi>i</mi></msub><mo>=</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false">(</mo><msup><mi>p</mi><msub><mi>s</mi><mi>i</mi></msub></msup><msub><mi>y</mi><mi>i</mi></msub><mo>+</mo><msup><mi>p</mi><mrow><msub><mi>s</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>−</mo><mn>1</mn></mrow></msup><msub><mi>y</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false">)</mo><mo separator="true">,</mo></mrow><annotation encoding="application/x-tex">T_s(x,y)_i=x_i(p^{s_i}y_i+p^{s_{i-1}-1}y_{i-1}),</annotation></semantics></math></span></p>
+<p>with indices read cyclically, and let G be the normalized coefficient growth. For two triples s and t put</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>m</mi><mi>i</mi></msub><mo>=</mo><mi>min</mi><mo>⁡</mo><mo stretchy="false">(</mo><msub><mi>s</mi><mi>i</mi></msub><mo separator="true">,</mo><msub><mi>t</mi><mi>i</mi></msub><mo stretchy="false">)</mo><mo>+</mo><msub><mi>δ</mi><mi>i</mi></msub><mo separator="true">,</mo></mrow><annotation encoding="application/x-tex">m_i=\min(s_i,t_i)+\delta_i,</annotation></semantics></math></span></p>
+<p>where the correction is the valuation of 2 at p when the two exponents are equal, and zero otherwise. So the correction is 1 only at the prime 2 and only at a tie.</p>
+<p><strong>Proposition.</strong> There are p-adic units u<sub>1</sub>, u<sub>2</sub>, u<sub>3</sub> such that the diagonal change of variables y<sub>i</sub> = u<sub>i</sub>x<sub>i</sub> carries the quadratic map of T<sub>s</sub> + T<sub>t</sub> to that of T<sub>m</sub>. Consequently the coefficient content of every iterate is the same for the two maps, coordinate by coordinate, and</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>G</mi><mo stretchy="false">(</mo><msub><mi>T</mi><mi>s</mi></msub><mo>+</mo><msub><mi>T</mi><mi>t</mi></msub><mo stretchy="false">)</mo><mo>=</mo><mi>G</mi><mo stretchy="false">(</mo><msub><mi>T</mi><mi>m</mi></msub><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">G(T_s+T_t)=G(T_m).</annotation></semantics></math></span></p>
+<h2 id="proof">Proof</h2>
+<p>The family is linear in its coefficients. The sum has diagonal coefficients</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>p</mi><msub><mi>s</mi><mi>i</mi></msub></msup><mo>+</mo><msup><mi>p</mi><msub><mi>t</mi><mi>i</mi></msub></msup><mo>=</mo><msub><mi>u</mi><mi>i</mi></msub><msup><mi>p</mi><msub><mi>m</mi><mi>i</mi></msub></msup><mo separator="true">,</mo></mrow><annotation encoding="application/x-tex">p^{s_i}+p^{t_i}=u_i p^{m_i},</annotation></semantics></math></span></p>
+<p>which defines the unit u<sub>i</sub>. The cross coefficient in coordinate i is the diagonal coefficient of coordinate i − 1 divided by p, for each summand and hence for the sum. It equals u<sub>i−1</sub>p<sup>m<sub>i−1</sub> − 1</sup>. So the sum is</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>x</mi><mi>i</mi></msub><mo>↦</mo><msub><mi>x</mi><mi>i</mi></msub><mrow><mo fence="true">(</mo><msub><mi>u</mi><mi>i</mi></msub><msup><mi>p</mi><msub><mi>m</mi><mi>i</mi></msub></msup><msub><mi>x</mi><mi>i</mi></msub><mo>+</mo><msub><mi>u</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub><msup><mi>p</mi><mrow><msub><mi>m</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>−</mo><mn>1</mn></mrow></msup><msub><mi>x</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub><mo fence="true">)</mo></mrow><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">x_i\mapsto x_i\left(u_i p^{m_i}x_i+u_{i-1}p^{m_{i-1}-1}x_{i-1}\right).</annotation></semantics></math></span></p>
+<p>Put y<sub>i</sub> = u<sub>i</sub>x<sub>i</sub>. Then the new y<sub>i</sub> is u<sub>i</sub> times the new x<sub>i</sub>, which is</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>y</mi><mi>i</mi></msub><mrow><mo fence="true">(</mo><msup><mi>p</mi><msub><mi>m</mi><mi>i</mi></msub></msup><msub><mi>y</mi><mi>i</mi></msub><mo>+</mo><msup><mi>p</mi><mrow><msub><mi>m</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>−</mo><mn>1</mn></mrow></msup><msub><mi>y</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub><mo fence="true">)</mo></mrow><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">y_i\left(p^{m_i}y_i+p^{m_{i-1}-1}y_{i-1}\right).</annotation></semantics></math></span></p>
+<p>This is the map of T<sub>m</sub>. The substitution and its inverse have coefficients that are units at p, so they change no coefficient valuation of any iterate. ∎</p>
+<p><strong>Review correction for finite sums.</strong> The diagonal substitution and the two-summand formula above are correct. For three or more summands let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span> be the least exponent in one position and let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>n</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">n_j</annotation></semantics></math></span> count the terms of exponent <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>+</mo><mi>j</mi></mrow><annotation encoding="application/x-tex">a+j</annotation></semantics></math></span>. The exact exponent is</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>a</mi><mo>+</mo><msub><mi>v</mi><mi>p</mi></msub><mo fence="false" stretchy="true" minsize="1.8em" maxsize="1.8em">(</mo><munder><mo>∑</mo><mrow><mi>j</mi><mo>≥</mo><mn>0</mn></mrow></munder><msub><mi>n</mi><mi>j</mi></msub><msup><mi>p</mi><mi>j</mi></msup><mo fence="false" stretchy="true" minsize="1.8em" maxsize="1.8em">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">a+v_p\Big(\sum_{j\ge0}n_j p^j\Big).</annotation></semantics></math></span></p>
+<p>Counting the terms at the minimum alone can fail when a carry meets the next layer. At 2, the three contributions <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo separator="true">,</mo><mn>2</mn><mo separator="true">,</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">2,2,4</annotation></semantics></math></span> sum to 8, giving exponent 3 whereas the minimum plus the valuation of its multiplicity gives 2. Normalize the whole sum before the diagonal substitution. For a compositional calculation retain the unit parts between additions. See <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Deleting-a-coordinate-in-the-cyclic-family/">Deleting a coordinate in the cyclic family</a>.</p>
+<p>It also removes one step from the page it complements. That page appeals to the leading-form argument "for arbitrary unit parts" to handle the units in T + R. The diagonal substitution makes that appeal unnecessary here.</p>
+<h2 id="what-it-says">What it says</h2>
+<ul>
+<li><strong>Sum is minimum, entrywise product is sum.</strong> For two pure-power triples addition acts by the entrywise minimum with the stated correction at a dyadic tie. The entrywise product of <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Intrinsic-tensor-contraction/">Intrinsic tensor contraction</a> adds exponents (and lands on the squares of a family member when the sum is even). These are the two operations of tropical arithmetic.</li>
+<li><strong>Growth does not respect the minimum.</strong> G of the minimum is in general neither the minimum of the two rates nor any function of them. The table shows four cases.</li>
+</ul>
+<div class="table"><table>
+<thead>
+<tr>
+<th>s</th>
+<th>t</th>
+<th style="text-align:right">G(T<sub>s</sub>)</th>
+<th style="text-align:right">G(T<sub>t</sub>)</th>
+<th>min triple</th>
+<th style="text-align:right">G of the sum</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(1, 3, 30)</td>
+<td>(30, 1, 3)</td>
+<td style="text-align:right">0.875000</td>
+<td style="text-align:right">0.875000</td>
+<td>(1, 1, 3)</td>
+<td style="text-align:right">3/7</td>
+</tr>
+<tr>
+<td>(1, 3, 30)</td>
+<td>(1, 3, 31)</td>
+<td style="text-align:right">0.875000</td>
+<td style="text-align:right">0.875000</td>
+<td>(1, 3, 30)</td>
+<td style="text-align:right">0.875000</td>
+</tr>
+<tr>
+<td>(2, 5, 40)</td>
+<td>(1, 7, 33)</td>
+<td style="text-align:right">1.937500</td>
+<td style="text-align:right">0.992188</td>
+<td>(1, 5, 33)</td>
+<td style="text-align:right">0.968750</td>
+</tr>
+<tr>
+<td>(2, 40, 9)</td>
+<td>(9, 2, 41)</td>
+<td style="text-align:right">2.000000</td>
+<td style="text-align:right">2.000000</td>
+<td>(2, 2, 9)</td>
+<td style="text-align:right">1.498047</td>
+</tr>
+</tbody>
+</table></div>
+<p>Values are rounded; the first two columns of rates differ from the rounded figures by less than 10<sup>−9</sup>.</p>
+<ul>
+<li><strong>A sum can produce a transcendental that neither summand has.</strong> In the third row the minimum triple (1, 5, 33) has gap parameters d = 4 and c = 32, so by the recovery theorem its rate is Liouville and is determined by that triple, not by the two input rates.</li>
+<li><strong>For the proposal's next experiment.</strong> The question there is whether a coupled sum of cyclic tensors can create a new transcendental correction. For sums on the same cyclic support the output is G of the triple of valuations of the summed coefficients. Anything new has to come from sums whose summands do not share the cyclic support, or from blocks coupled through different label pairs so that no single diagonal substitution works.</li>
+</ul>
+<h2 id="check">Check</h2>
+<p>For 120 random pairs of triples with entries from 1 to 9, at the primes 2, 3 and 5, I expanded the polynomial iterates of T<sub>s</sub> + T<sub>t</sub> and of T<sub>m</sub> to depth 5 and compared the content of every coordinate. They agree in all 120 cases, 40 of which contain a tie.</p>
+<p><details><summary>Test program (needs the tools from the review fold on the proposal page saved as dyn.py beside it)</summary></details></p>
+<pre><code class="language-python"># Does tensor addition act on the cyclic family as the entrywise minimum of exponent triples?
+import random, io
+src = io.open('dyn.py', encoding='utf-8').read(); exec(compile(src[:src.index("print('1. T + R")], 'dyn', 'exec'))
+random.seed(11); tested = agree = ties = 0; fails = []
+for trial in range(120):
+    p = random.choice((2, 3, 5)); s = tuple(random.randint(1, 9) for _ in range(3)); t = tuple(random.randint(1, 9) for _ in range(3))
+    m = tuple(min(a, b) + (vp(2, p) if a == b and p == 2 else 0) for a, b in zip(s, t))
+    if any(a == b for a, b in zip(s, t)): ties += 1
+    a = iterate(tadd(cyc(s, p), cyc(t, p)), 3, 5, p); b = iterate(cyc(m, p), 3, 5, p); tested += 1
+    if a == b: agree += 1
+    else: fails.append((p, s, t, m))
+print('pairs tested: %d (with a tied exponent: %d); coordinate contents of T_s + T_t equal those of T_min(s,t) at depths 1..5 in %d' % (tested, ties, agree)); print('first failures:', fails[:4])
+# G is not tropically linear: compare G(min(s,t)) with min(G(s), G(t)) on small triples
+def G(s):
+    w = clock(s, 300)[-1]; return min(w)/2**300
+ex = [((1, 3, 30), (30, 1, 3)), ((1, 3, 30), (1, 3, 31)), ((2, 5, 40), (1, 7, 33)), ((2, 40, 9), (9, 2, 41))]
+for s, t in ex:
+    m = tuple(min(a, b) for a, b in zip(s, t)); print('  s=%s t=%s: G(s)=%.6f G(t)=%.6f G(min)=%.6f' % (s, t, G(s), G(t), G(m)))
+# eta in Theorem K
+</code></pre>
+<p></p>
+<h2 id="the-same-on-the-nine-variable-grid">The same on the nine-variable grid</h2>
+<p>The sums of Kronecker products in <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Four-transcendental-factors-and-a-rational-contraction/">Four transcendental factors and a rational contraction</a> have the update F<sub>i</sub> times a sum of (H<sub>j</sub>/p<sup>a+b</sup>)F<sub>j</sub> over the four neighbours j of the cell i. Writing H<sub>j</sub> as a unit times a power of p and substituting Y<sub>i</sub> = u<sub>i</sub>X<sub>i</sub> gives the map with all units equal to 1. So growth there depends only on the 3 × 3 matrix of valuations of H. A single product has a matrix of the form s<sub>i</sub> + t<sub>j</sub>. For a sum of products take the valuation of the actual coefficient sum in each position. The entrywise minimum is exact for a unique minimizing term. At ties it can be too small. For example the crossed pair at 11 contributes two copies of the fourth power of p, giving valuation 5 at 2. A zero coefficient needs a separate missing-term convention.</p>
+<h2 id="not-claimed">Not claimed</h2>
+<p>Nothing here concerns sums of tensors outside this family, or sums after a change of basis that is not diagonal. The proposition is elementary; I have not searched for it in the literature on tropical or valuated linear algebra.</p>
+</article></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

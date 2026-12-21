@@ -1,0 +1,1573 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How the symmetric powers paper uses arithmetic tensor geometry · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/How-the-symmetric-powers-paper-uses-arithmetic-tensor-geometry/">
+<meta name="description" content="The theory is the foundation of Part I (Chapters 2 to 4), and Part I is the foundation of the rest."><meta property="og:title" content="How the symmetric powers paper uses arithmetic tensor geometry">
+<meta property="og:description" content="The theory is the foundation of Part I (Chapters 2 to 4), and Part I is the foundation of the rest."><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/How-the-symmetric-powers-paper-uses-arithmetic-tensor-geometry/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "How the symmetric powers paper uses arithmetic tensor geometry", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/How-the-symmetric-powers-paper-uses-arithmetic-tensor-geometry/", "description": "The theory is the foundation of Part I (Chapters 2 to 4), and Part I is the foundation of the rest.", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Wiki   /   Reading copy</div><h1>How the symmetric powers paper uses arithmetic tensor geometry</h1><a class="parent" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/How-the-symmetric-powers-paper-uses-arithmetic-tensor-geometry">Open current GitHub wiki page ↗</a><article class="wiki"><p><em>Compiled by Claude, 19 December 2026, from the LaTeX source of the paper's 19 December edition. This page documents where and how the paper uses the theory. It checks none of the mathematics.</em></p>
+<p>The paper is <a href="https://github.com/openai/math/blob/main/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026/paper.pdf">The Riemann hypothesis for elliptic curves over ℚ and their symmetric powers</a>, OpenAI, 988 pages. It is one of four manuscripts released on 19 December; the other three, including the one on the Birch and Swinnerton-Dyer rank conjecture, say they use its estimates. See <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Literature-watch/">Literature watch</a> for the release and <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Where-the-theory-is-used/">Where the theory is used</a> for the wider list.</p>
+<h2 id="how-this-page-was-made-and-its-limits">How this page was made, and its limits</h2>
+<ul>
+<li>I downloaded the paper and its source and extracted every citation of the theory's papers mechanically: 154 citations. I read each one in its sentence.</li>
+<li>I read in full: the abstract; the introduction's passages on the global height, the local contributions and simultaneous approximation; the introduction's table of waypoints; the opening of Chapter 3; the statements of Theorem 3.5, the Euclidean product formula, the localized packet estimate, Theorem 4.1 and Proposition 3.154; and Example 3.6.</li>
+<li>I counted, chapter by chapter, where tensor functionals and the Part I theorems are invoked.</li>
+<li><strong>I read no proof to the end and verified nothing.</strong> A statement here that the paper "uses" a result means the paper says so at that place.</li>
+<li>The paper is one day old and unreviewed. So are the papers it builds on.</li>
+</ul>
+<h2 id="the-short-answer">The short answer</h2>
+<p>The theory is the foundation of Part I (Chapters 2 to 4), and Part I is the foundation of the rest.</p>
+<ol>
+<li><strong>Chapter 2</strong> builds a geometry of filtrations and of entropy on lattices of subobjects, following two appendices of the Hodge-filtrations paper.</li>
+<li><strong>Chapter 3</strong> proves a new comparison theorem for tensors at all places at once, <strong>Theorem 3.5, the "Arithmetic tensor product formula"</strong>, in arbitrary dimension. It then builds a machinery of "pressure", "taps", "packets" and frequency cells on top of it, following the extended Riemann hypothesis paper step by step.</li>
+<li><strong>Chapter 4</strong> feeds Theorem 3.5 into a construction that controls ranks, heights and reductions of many subspaces at once: <strong>Theorem 4.1, "Simultaneous approximation"</strong>.</li>
+<li><strong>Chapters 5 and 6</strong> turn that into arithmetic vector bundles and evaluation maps. Chapter 6 invokes Theorem 4.1 twelve times.</li>
+<li><strong>Chapters 7 to 12</strong>, where the elliptic curve, Frobenius and the critical line appear, cite none of the theory's papers and never mention a tensor functional. They use what Chapters 4 to 6 deliver.</li>
+</ol>
+<p>In the paper's own words: "Arithmetic tensor geometry then gives simultaneous estimates for many subspaces, allowing us to retain their maps and reductions in a single approximation."</p>
+<p>There is one more dependence of a different kind. The paper uses the <strong>extended Riemann hypothesis for Dedekind zeta functions</strong> as a theorem (its Lemma 3.20), citing OpenAI's proof of 11 December and a second, Lean-formalized proof. That earlier proof is itself built on the theory.</p>
+<h2 id="the-sources-it-draws-on">The sources it draws on</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Short name</th>
+<th>Paper</th>
+<th style="text-align:right">Citations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ATG</td>
+<td><a href="https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf">Arithmetic tensor geometry</a>, 11 December</td>
+<td style="text-align:right">19</td>
+</tr>
+<tr>
+<td>Hodge</td>
+<td><a href="https://github.com/openai/math/blob/main/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf">Adelic comparison for tensors and Hodge filtrations</a>, 11 December</td>
+<td style="text-align:right">40</td>
+</tr>
+<tr>
+<td>Simultaneous</td>
+<td><a href="https://github.com/openai/math/blob/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf">Simultaneous adelic comparison and arithmetic tensor geometry</a>, 14 December</td>
+<td style="text-align:right">23</td>
+</tr>
+<tr>
+<td>Euclidean</td>
+<td>Euclidean geometry in the asymptotic spectrum of tensors, 24 November (the predecessor)</td>
+<td style="text-align:right">19</td>
+</tr>
+<tr>
+<td>Circuits</td>
+<td>Circuit lower bounds for Hamiltonian cycle and the permanent, 24 November</td>
+<td style="text-align:right">6</td>
+</tr>
+<tr>
+<td>ERH</td>
+<td>The extended Riemann hypothesis for Dedekind zeta functions, 11 December</td>
+<td style="text-align:right">36</td>
+</tr>
+<tr>
+<td>abc</td>
+<td>The abc conjecture, 11 December</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>Lean ERH</td>
+<td>Alpöge–Anonymous–Claude, Lean proofs, project 14, in a readable edition by A. V. Sutherland, 16 December</td>
+<td style="text-align:right">5</td>
+</tr>
+<tr>
+<td>Bryant–Tupper</td>
+<td>Two papers on diversities (2014, 2024) and a set of slides</td>
+<td style="text-align:right">5</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="where-the-citations-fall">Where the citations fall</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Chapter</th>
+<th style="text-align:right">ATG</th>
+<th style="text-align:right">Hodge</th>
+<th style="text-align:right">Simultaneous</th>
+<th style="text-align:right">Euclidean</th>
+<th style="text-align:right">Circuits</th>
+<th style="text-align:right">ERH</th>
+<th style="text-align:right">abc</th>
+<th style="text-align:right">Lean ERH</th>
+<th style="text-align:right">B–T 2014</th>
+<th style="text-align:right">B–T 2024</th>
+<th style="text-align:right">B–T slides</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Introduction</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right"></td>
+<td style="text-align:right">1</td>
+<td style="text-align:right"></td>
+<td style="text-align:right">1</td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+</tr>
+<tr>
+<td>2. Filtrations, specialization and height</td>
+<td style="text-align:right"></td>
+<td style="text-align:right">16</td>
+<td style="text-align:right"></td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+</tr>
+<tr>
+<td>3. Adelic comparison and prescribed divisibility</td>
+<td style="text-align:right">17</td>
+<td style="text-align:right">13</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">26</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>4. Simultaneous approximation of arithmetic lattices</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right"></td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+</tr>
+<tr>
+<td>5. Arithmetic vector bundles and reduction at a prime</td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+</tr>
+<tr>
+<td>6. Evaluation on frequency bands and at points of an elliptic curve</td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right">2</td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+</tr>
+<tr>
+<td>7. Multiplication by sections on powers of an elliptic curve</td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+</tr>
+<tr>
+<td>8. Quaternionic forms from an auxiliary elliptic curve</td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+</tr>
+<tr>
+<td>9. Frobenius graphs and local intersection estimates</td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+</tr>
+<tr>
+<td>10. Symmetry of the two factors and the global degree bound</td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+</tr>
+<tr>
+<td>11. Sums of Frobenius traces and the critical line</td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right">1</td>
+<td style="text-align:right"></td>
+<td style="text-align:right">1</td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+</tr>
+<tr>
+<td>12. The analytic rank and uniform estimates for prime sums</td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align:right"><strong>19</strong></td>
+<td style="text-align:right"><strong>40</strong></td>
+<td style="text-align:right"><strong>23</strong></td>
+<td style="text-align:right"><strong>19</strong></td>
+<td style="text-align:right"><strong>6</strong></td>
+<td style="text-align:right"><strong>36</strong></td>
+<td style="text-align:right"><strong>1</strong></td>
+<td style="text-align:right"><strong>5</strong></td>
+<td style="text-align:right"><strong>3</strong></td>
+<td style="text-align:right"><strong>1</strong></td>
+<td style="text-align:right"><strong>1</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Other counts, from the source: the phrase "tensor functional" occurs 44 times in Chapter 3, 39 in Chapter 4, 3 in Chapter 2, and nowhere from Chapter 5 on. Theorem 3.5 is invoked 14 times in Chapter 3 and 8 in Chapter 4. Theorem 4.1 is invoked 9 times in Chapter 4, once each in Chapters 5 and 7, and 12 times in Chapter 6. Chapters 11 and 12 do not contain the word "tensor".</p>
+<h2 id="the-uses-one-by-one">The uses, one by one</h2>
+<h3 id="1-vocabulary-and-basic-objects">1. Vocabulary and basic objects</h3>
+<p>The paper adopts the theory's language without redefining its origins.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Object</th>
+<th>Taken from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tensors whose legs are placed at points; apartments</td>
+<td>Hodge §A1; Simultaneous, Definitions 1.1–1.2</td>
+</tr>
+<tr>
+<td>Strassen's restriction order</td>
+<td>as reviewed in Euclidean §§1 and 2.4</td>
+</tr>
+<tr>
+<td>A "wire": an identity matrix of dimension M with its two legs at two points</td>
+<td>ATG §1.1</td>
+</tr>
+<tr>
+<td>The width of a set of points</td>
+<td>"Δ(S) in ATG §1.1 and W(S) in Hodge §A1"</td>
+</tr>
+<tr>
+<td>Signals, taps, sectors</td>
+<td>ERH §4.1 and §7; Circuits §11.1</td>
+</tr>
+<tr>
+<td>The scale parameter</td>
+<td>t is the reciprocal of the scale λ of Hodge §A1</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="2-the-new-comparison-theorem-chapter-3-sections-31-to-33">2. The new comparison theorem (Chapter 3, Sections 3.1 to 3.3)</h3>
+<p><strong>Statement, as I read it.</strong> Over a number field there is a geometric tensor functional H and, at each finite place and each integer t, a family of local functionals with a fixed average. Each is additive on products, monotone under restriction and jointly convex in the positions of the legs. A direct sum has value given by a soft maximum scaled by the Gaussian width of the set of points. For every nonzero tensor T and every finite set of places containing those where T is not integral, the weighted sum over those places of H(T) minus the averaged local value is at most 1/t times the weighted sum of the logarithms of the Euclidean norms of T at the archimedean places.</p>
+<p><strong>How the paper relates it to earlier work.</strong></p>
+<ul>
+<li>The comparison in the ERH paper (§4.3) takes a supremum over admissible local functionals; here the local deficit is averaged over a family fixed in advance.</li>
+<li>"For the plane, Theorem 1.3 of [Simultaneous] gives a simultaneous comparison over all positive scales. Here we need a single choice of functionals on the union of apartments of arbitrarily large dimension."</li>
+</ul>
+<p><strong>What the proof draws on, by step.</strong></p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Step in the paper</th>
+<th>Source used</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Geometry of the tensor spectrum</td>
+<td>Euclidean, throughout</td>
+</tr>
+<tr>
+<td>Existence of rational modular flats in every dimension</td>
+<td>ATG, Theorem 5.8</td>
+</tr>
+<tr>
+<td>Modular comparison and the blocking argument; errors "through b bits"</td>
+<td>ATG, Definition 5.1, Lemma 5.2</td>
+</tr>
+<tr>
+<td>Recovering a comparison of tensors from a strict inequality on the spectrum</td>
+<td>Euclidean, Lemma 2.2; ATG, Lemma 5.3</td>
+</tr>
+<tr>
+<td>Strict comparison and the midpoint construction</td>
+<td>Euclidean, Lemma 2.3, Theorem 3.1; ATG, Lemma 5.5, Proposition 5.7; Hodge, Lemma A.5</td>
+</tr>
+<tr>
+<td>The exterior-algebra construction for the midpoint inequality</td>
+<td>Euclidean, Lemma 3.2, Proposition 3.3; compare abc, Proposition 10.1; Simultaneous, Lemma 2.1; ERH, Lemma 4.4</td>
+</tr>
+<tr>
+<td>Two cuts of a product of wires; shifted rank bounds</td>
+<td>Euclidean, Theorem 4.1</td>
+</tr>
+<tr>
+<td>Rigidity of a patch of a normed plane; the parallelogram law</td>
+<td>Euclidean, Lemma 4.2, Theorem 4.3, Lemma 4.4</td>
+</tr>
+<tr>
+<td>The adelic envelope and stationarity</td>
+<td>Hodge, Lemma A.5, §§A7–A9</td>
+</tr>
+<tr>
+<td>The local laws at each place</td>
+<td>Simultaneous §2.1</td>
+</tr>
+<tr>
+<td>Auxiliary grid, smoothing, boundary tests</td>
+<td>Hodge §§A3–A4, Lemma A.7</td>
+</tr>
+<tr>
+<td>Extracting a tensor that violates modular comparison</td>
+<td>Hodge §A5, Lemma A.8</td>
+</tr>
+<tr>
+<td>Second-moment argument; precision estimates</td>
+<td>Hodge §A6; ATG §§5.3 and 16.1</td>
+</tr>
+<tr>
+<td>Compatibility on intersecting apartments</td>
+<td>Simultaneous, Theorem 1.3; Hodge §A7, Lemma A.10</td>
+</tr>
+<tr>
+<td>Integral restrictions at a finite place</td>
+<td>Euclidean, Lemma 2.2, Theorem 3.1(i); ATG, Propositions 3.1, 3.3</td>
+</tr>
+<tr>
+<td>Recovering all wire distances from one coordinate</td>
+<td>Circuits (5.3) and §6</td>
+</tr>
+<tr>
+<td>A tensor on the vertices of a cube; adding a "star"</td>
+<td>ERH, Lemmas 16.3–16.8</td>
+</tr>
+<tr>
+<td>Reduction to the residue field; Gauss valuation</td>
+<td>ERH, Lemma 4.3; Simultaneous, Proposition 2.5</td>
+</tr>
+<tr>
+<td>Normalisation over number fields</td>
+<td>ERH §4.3</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="3-pressure-taps-packets-chapter-3-sections-34-to-36-and-39">3. Pressure, taps, packets (Chapter 3, Sections 3.4 to 3.6 and 3.9)</h3>
+<p>Here the paper follows the extended Riemann hypothesis paper closely, with the simultaneous-comparison paper as a second source. This is where the 26 ERH citations of Chapter 3 fall.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Device</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Testing vanishing on a frequency interval by taps and "the pressure of a dummy reading"</td>
+<td>ERH §§7.1, 7.5, 11.1–11.2, 12.1; Simultaneous §11.1</td>
+</tr>
+<tr>
+<td>Copying a symbol to several points; the iterated width bound</td>
+<td>ERH, Lemma 6.1; Euclidean, Proposition 5.2; ATG (A.3)</td>
+</tr>
+<tr>
+<td>Sectors and rules for taps; the translation argument</td>
+<td>ERH, Definition 7.1 to Remark 7.5, Lemma 7.6; Circuits §11.1</td>
+</tr>
+<tr>
+<td>The measure for linear signals</td>
+<td>ERH §7.4, Theorem 7.8, Lemmas 7.9–7.10; ATG §§B.4–B.5; Bryant–Tupper 2024</td>
+</tr>
+<tr>
+<td>Comparing piecewise linear bounds by paths, trees and cycles</td>
+<td>ERH, Definition 7.11, Theorem 7.12</td>
+</tr>
+<tr>
+<td>Bounding degrees by varying intercepts</td>
+<td>ERH, Lemma 11.1; Simultaneous §11.1</td>
+</tr>
+<tr>
+<td>Cutting into frequency cells</td>
+<td>ERH, Definition 5.1, Lemma 10.2, §§10.3–10.4; Simultaneous, Lemma 9.7</td>
+</tr>
+<tr>
+<td>The tilt and its Witt algebra</td>
+<td>Simultaneous, Theorem 15.5 and Definitions 15.7 to 15.13</td>
+</tr>
+<tr>
+<td>Copying digits; recovering a reading from a shell</td>
+<td>ERH, Theorem 8.2, Corollary 8.3; Simultaneous, Theorem 10.6, Corollary 15.21</td>
+</tr>
+<tr>
+<td>The method of types for degree histograms</td>
+<td>Simultaneous §3.5; ERH §12.1</td>
+</tr>
+<tr>
+<td>Angular tags and gates; packets of every order</td>
+<td>ERH §§15.1–15.3, 17.1; Lemma 19.3</td>
+</tr>
+</tbody>
+</table></div>
+<p>The output of this part is a "localized packet estimate", which Chapter 4 uses.</p>
+<h3 id="4-scores-and-the-two-wire-gaussian-law-chapter-3-sections-310-and-311">4. Scores and the two-wire Gaussian law (Chapter 3, Sections 3.10 and 3.11)</h3>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The functional on the plane is "an ordinary spectral system … in the units of"</td>
+<td>ATG, Section 3</td>
+</tr>
+<tr>
+<td>Joint convexity in the placements</td>
+<td>ATG, Lemma 3.2; Euclidean, Proposition 3.3</td>
+</tr>
+<tr>
+<td>Value of a wire for the archimedean functional</td>
+<td>Hodge §B1</td>
+</tr>
+<tr>
+<td>Comparison with independent blocks, exchanges between columns, conditioning</td>
+<td>Hodge, Lemma B.14; compare Circuits (8.1)</td>
+</tr>
+<tr>
+<td>The scored exterior-power formula</td>
+<td>ATG, Theorem B.1</td>
+</tr>
+<tr>
+<td>"The logistic law in rank one"</td>
+<td>ATG §B.4</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Proposition 3.154 (two-wire estimate).</strong> For a switch in which each of d rows of an identity matrix can go to either of two destinations a distance w apart, the normalized log volume differs from a Gaussian expectation by at most an absolute constant times w, for every d. The paper says the order in w is sharp and that the estimate "may be of independent interest".</p>
+<h3 id="5-filtrations-lattices-and-entropy-chapter-2">5. Filtrations, lattices and entropy (Chapter 2)</h3>
+<p>All but two of this chapter's citations are to two appendices of the Hodge-filtrations paper.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Topic</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Two chains generate a distributive lattice, argued by lengths</td>
+<td>Hodge §B3, Lemma B.6</td>
+</tr>
+<tr>
+<td>Shifted positive parts and relative displacement</td>
+<td>Hodge §B3, Lemmas B.5–B.6, Theorem B.7</td>
+</tr>
+<tr>
+<td>The four-point inequality; the tensor-product metric theorem</td>
+<td>Hodge, Theorem B.12</td>
+</tr>
+<tr>
+<td>Entropy by reading permutations; bounds on states</td>
+<td>Hodge §§D1–D3, Lemma D.4</td>
+</tr>
+<tr>
+<td>Grading by a subgroup; swap argument; transport across a section</td>
+<td>Hodge §§D4–D6, Proposition D.8, Theorem D.9</td>
+</tr>
+<tr>
+<td>The order and metric of "emitters"; the integrated distance formula</td>
+<td>Hodge §§D3–D8, Propositions D.6, D.11, Theorem D.12</td>
+</tr>
+<tr>
+<td>Purity, truncation, normalization by length</td>
+<td>Hodge §§D8–D9, Lemma D.13, Proposition D.15</td>
+</tr>
+<tr>
+<td>A midpoint inequality forces a quadratic form</td>
+<td>Euclidean §4.3, "as used in" Hodge, Theorem B.12</td>
+</tr>
+<tr>
+<td>Relative positions against a third flag</td>
+<td>Circuits §9.3</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="6-simultaneous-approximation-chapter-4">6. Simultaneous approximation (Chapter 4)</h3>
+<p>Chapter 4 states its use of Chapter 3 directly: "Theorem 3.5 supplies a geometric tensor functional and tensor functionals at all finite places with a common archimedean bound." It then reuses the Hodge appendices (ten citations: balanced readings, the lattice of states, normalized volumes and scores, linear models and witnesses, additivity on tensor products), the ERH and simultaneous-comparison devices of item 3 (frequency measures, masks, cell projections, shells, weighted Witt coordinates), the copying argument of the Euclidean paper, and the two-wire comparison (Hodge, Lemma B.14; ATG, Theorem B.1).</p>
+<p>Its result, Theorem 4.1, asserts the existence of an "entropy geometry" on labels, measured at all finite places, in which ranks, heights and reductions are controlled simultaneously. This is the object the rest of the paper uses.</p>
+<h3 id="7-after-part-i">7. After Part I</h3>
+<ul>
+<li><strong>Chapter 5</strong> cites none of the theory's papers. It invokes Theorem 4.1 once.</li>
+<li><strong>Chapter 6</strong> cites the simultaneous-comparison paper twice, for Witt coordinates (§§15.3, 15.6), and invokes Theorem 4.1 twelve times. The introduction says of this chapter: "Tensor comparison allows us to retain both [realizations] in the limit."</li>
+<li><strong>Chapters 7 to 10</strong> cite none.</li>
+<li><strong>Chapter 11</strong> uses the extended Riemann hypothesis for ℚ in one scalar estimate.</li>
+<li><strong>Chapter 12</strong> cites none.</li>
+</ul>
+<h3 id="8-the-extended-riemann-hypothesis-as-an-input">8. The extended Riemann hypothesis as an input</h3>
+<p>Lemma 3.20 states that all nontrivial zeros of every Dedekind zeta function have real part 1/2, with a count of prime ideals. Its proof reads: "The assertion about zeros is [ERH, Theorem 1.1]. Another proof, formalized in Lean, is given in [Alpöge–Anonymous–Claude, project 14]." The lemma is used in Chapter 3 (interpolation over auxiliary number fields, in the construction of packets), in Chapter 4, and in Chapter 11.</p>
+<p>So the paper's conclusions are conditional on that result. The paper cites two proofs of it; I have checked neither.</p>
+<h2 id="what-is-new-here-according-to-the-paper">What is new here, according to the paper</h2>
+<ul>
+<li>A comparison theorem in arbitrary dimension with a single choice of functionals, where the earlier one was for the plane.</li>
+<li>Local deficits averaged over a fixed family, where the ERH paper took a supremum.</li>
+<li>The two-wire Gaussian estimate.</li>
+<li>Everything in Parts II and III, which is number theory built on Part I and is outside this page.</li>
+</ul>
+<h2 id="a-point-about-credit">A point about credit</h2>
+<p>The paper states that the width function in its direct-sum rule "is the mean-width diversity of Bryant and Tupper", and that "as Bryant and Tupper observed", the tensor theorem of the Euclidean paper realizes this function as the value of the binary diagonal tensor. It cites their 2014 paper, a 2024 paper, and a set of slides whose title is "Euclidean tensor geometries, attribution issues, and OpenAI regurgitation of diversity theory". I have not seen the slides. The wiki's page <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Capacity-as-geometry/">Capacity as geometry</a> describes the same width and does not mention Bryant and Tupper; it should.</p>
+<h2 id="where-this-meets-the-wiki">Where this meets the wiki</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>In the paper</th>
+<th>On the wiki</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The product formula for an integer as the model for the comparison (opening of Chapter 3)</td>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-product-formula-as-a-conservation-law/">The product formula as a conservation law</a></td>
+</tr>
+<tr>
+<td>Theorem 3.5</td>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-adelic-comparison-theorem/">The adelic comparison theorem</a>, <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-comparison-theorem-for-matrices/">The comparison theorem for matrices</a></td>
+</tr>
+<tr>
+<td>Example 3.6: for diag(1, p) the geometric value is log 2 and the local value is log(1 + p<sup>−1/t</sup>)</td>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Cost-at-a-single-prime/">Cost at a single prime</a>, <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-tilted-rank-and-the-p-adic-Fisher-form/">The tilted rank and the p-adic Fisher form</a></td>
+</tr>
+<tr>
+<td>A wire of dimension M between points a distance s apart has value s log M; every matrix of rank M has the same value</td>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Capacity-as-geometry/">Capacity as geometry</a></td>
+</tr>
+<tr>
+<td>Width as twice the expected maximum of a Gaussian projection; half the perimeter in the plane</td>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Capacity-as-geometry/">Capacity as geometry</a></td>
+</tr>
+<tr>
+<td>The two-wire estimate, a Gaussian law for two identity blocks</td>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/A-sharp-block-count-for-two-diagonal-matrices/">A sharp block count for two diagonal matrices</a>, <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/What-the-rate-forgets/">What the rate forgets</a> (relation not yet examined)</td>
+</tr>
+<tr>
+<td>Entropy, method of types</td>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Entropy-three-ways/">Entropy three ways</a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="what-remains-to-do">What remains to do</h2>
+<ol>
+<li>Read Sections 3.10 and 3.11 and compare Proposition 3.154 with the sharp block count.</li>
+<li>Read the proof of Theorem 3.5 far enough to state its hypotheses exactly on <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-adelic-comparison-theorem/">The adelic comparison theorem</a>.</li>
+<li>Done: the other three manuscripts are documented on <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/How-the-rest-of-the-December-19-release-uses-arithmetic-tensor-geometry/">How the rest of the December 19 release uses arithmetic tensor geometry</a>.</li>
+<li>Find the Bryant–Tupper slides and papers and correct the credit on <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Capacity-as-geometry/">Capacity as geometry</a>.</li>
+</ol>
+<p><details><summary>All 154 citations, in order of appearance</summary></details></p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Ch.</th>
+<th>Section</th>
+<th>Source</th>
+<th>Where in the source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Introduction</td>
+<td>Euclidean</td>
+<td>cited as a whole</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Introduction</td>
+<td>ATG</td>
+<td>Theorem 5.8</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Introduction</td>
+<td>Hodge</td>
+<td>proof of Theorem B.12</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Introduction</td>
+<td>Simultaneous</td>
+<td>Theorem 1.3</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Introduction</td>
+<td>ERH</td>
+<td>Theorem 1.1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Introduction</td>
+<td>Lean ERH</td>
+<td>cited as a whole</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Length, directed gaps and two chains</td>
+<td>Hodge</td>
+<td>§ B3, Lemma B.6</td>
+</tr>
+<tr>
+<td>2</td>
+<td>The metric cone of filtrations</td>
+<td>Circuits</td>
+<td>§9.3, (9.3)–(9.4), Proposition 9.3</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Grading along a chain of subobjects</td>
+<td>Hodge</td>
+<td>Theorem B.12</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Shifted lattices and relative displacement</td>
+<td>Hodge</td>
+<td>§ B3, Lemmas B.5–B.6 and Theorem B.7</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Entropy and the lattice of subobjects</td>
+<td>Hodge</td>
+<td>§§ D1–D3, Lemma D.4</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Grading by a subgroup and its quotient</td>
+<td>Hodge</td>
+<td>§ D4</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Grading by a subgroup and its quotient</td>
+<td>Hodge</td>
+<td>§§ D1, D5, Proposition D.8</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Grading by a subgroup and its quotient</td>
+<td>Hodge</td>
+<td>§ D6, Theorem D.9, (D4)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>The order and metric of emitters</td>
+<td>Hodge</td>
+<td>§§ D3–D4, Proposition D.6, (D3), Example D.7</td>
+</tr>
+<tr>
+<td>2</td>
+<td>The order and metric of emitters</td>
+<td>Hodge</td>
+<td>§ D7, Proposition D.11</td>
+</tr>
+<tr>
+<td>2</td>
+<td>The order and metric of emitters</td>
+<td>Hodge</td>
+<td>§ D8, Theorem D.12, (D7)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Generic indicators and the effect of a group flag</td>
+<td>Hodge</td>
+<td>§§ D8–D9, Lemma D.13 and Proposition D.15</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Height and minimization on the cone of states</td>
+<td>Hodge</td>
+<td>§§ D6–D7, E2–E3</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Euclidean boxes and changes of basepoint</td>
+<td>Euclidean</td>
+<td>§4.3, before Lemma 4.4</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Euclidean boxes and changes of basepoint</td>
+<td>Hodge</td>
+<td>proof of Theorem B.12</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Metric systems and their categories</td>
+<td>Hodge</td>
+<td>§ D1, Lemma D.1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Metric systems and their categories</td>
+<td>Hodge</td>
+<td>§ D2</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Local valuations and convolution</td>
+<td>Hodge</td>
+<td>Theorem B.12</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Local valuations and convolution</td>
+<td>ATG</td>
+<td>§1.1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Placed tensors and tensor restriction</td>
+<td>Euclidean</td>
+<td>§§1 and 2.4</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Placed tensors and tensor restriction</td>
+<td>Hodge</td>
+<td>§ A1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Placed tensors and tensor restriction</td>
+<td>Simultaneous</td>
+<td>Definitions 1.1–1.2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Placed tensors and tensor restriction</td>
+<td>ATG</td>
+<td>§1.1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Placed tensors and tensor restriction</td>
+<td>Hodge</td>
+<td>§ A1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Placed tensors and tensor restriction</td>
+<td>Hodge</td>
+<td>§ A1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Placed tensors and tensor restriction</td>
+<td>ERH</td>
+<td>§4.3</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Placed tensors and tensor restriction</td>
+<td>Bryant–Tupper 2014</td>
+<td>Example 10 and (3)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Placed tensors and tensor restriction</td>
+<td>Bryant–Tupper slides</td>
+<td>slides 14–15</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Placed tensors and tensor restriction</td>
+<td>Euclidean</td>
+<td>Theorems 1.1 and 5.3</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Placed tensors and tensor restriction</td>
+<td>Simultaneous</td>
+<td>cited as a whole</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Testing vanishing on a frequency interval</td>
+<td>ERH</td>
+<td>§§7.1, 7.5, 11.1–11.2, 12.1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Testing vanishing on a frequency interval</td>
+<td>Simultaneous</td>
+<td>§11.1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Testing vanishing on a frequency interval</td>
+<td>ERH</td>
+<td>§4.1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Dedekind zeros and the count of prime ideals</td>
+<td>ERH</td>
+<td>Theorem 1.1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Dedekind zeros and the count of prime ideals</td>
+<td>Lean ERH</td>
+<td>project 14</td>
+</tr>
+<tr>
+<td>3</td>
+<td>The arithmetic product formula on Euclidean spaces</td>
+<td>Euclidean</td>
+<td>cited as a whole</td>
+</tr>
+<tr>
+<td>3</td>
+<td>The arithmetic product formula on Euclidean spaces</td>
+<td>ATG</td>
+<td>Theorem 5.8</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Tensor comparisons and the geometry of placements</td>
+<td>ERH</td>
+<td>Lemma 4.3</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Tensor comparisons and the geometry of placements</td>
+<td>Simultaneous</td>
+<td>Proposition 2.5</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Tensor comparisons and the geometry of placements</td>
+<td>Euclidean</td>
+<td>Lemma 3.2 and Proposition 3.3</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Tensor comparisons and the geometry of placements</td>
+<td>abc</td>
+<td>Proposition 10.1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Tensor comparisons and the geometry of placements</td>
+<td>Simultaneous</td>
+<td>Lemma 2.1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Tensor comparisons and the geometry of placements</td>
+<td>ERH</td>
+<td>Lemma 4.4</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Tensor comparisons and the geometry of placements</td>
+<td>Euclidean</td>
+<td>Proposition 5.2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Tensor comparisons and the geometry of placements</td>
+<td>Euclidean</td>
+<td>Theorem 5.3</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Tensor comparisons and the geometry of placements</td>
+<td>Euclidean</td>
+<td>§5.1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Tensor comparisons and the geometry of placements</td>
+<td>Euclidean</td>
+<td>§5.1, pp. 24–25</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Tensor comparisons and the geometry of placements</td>
+<td>ATG</td>
+<td>Definition 5.1 and Lemma 5.2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Tensor comparisons and the geometry of placements</td>
+<td>Euclidean</td>
+<td>Lemma 2.2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Tensor comparisons and the geometry of placements</td>
+<td>ATG</td>
+<td>Lemma 5.3</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Tensor comparisons and the geometry of placements</td>
+<td>Euclidean</td>
+<td>Lemma 2.3 and Theorem 3.1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Tensor comparisons and the geometry of placements</td>
+<td>ATG</td>
+<td>Lemma 5.5 and Proposition 5.7</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Tensor comparisons and the geometry of placements</td>
+<td>Hodge</td>
+<td>Lemma A.5</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Tensor comparisons and the geometry of placements</td>
+<td>Euclidean</td>
+<td>Theorem 4.1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Tensor comparisons and the geometry of placements</td>
+<td>Euclidean</td>
+<td>Lemma 4.2, Theorem 4.3 and Lemma 4.4</td>
+</tr>
+<tr>
+<td>3</td>
+<td>The adelic bound from modular comparison</td>
+<td>Hodge</td>
+<td>Lemma A.5 and §§ A7–A9</td>
+</tr>
+<tr>
+<td>3</td>
+<td>The adelic bound from modular comparison</td>
+<td>Simultaneous</td>
+<td>§2.1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>The adelic bound from modular comparison</td>
+<td>ATG</td>
+<td>Theorem 5.8</td>
+</tr>
+<tr>
+<td>3</td>
+<td>The adelic bound from modular comparison</td>
+<td>ATG</td>
+<td>Definition 5.1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>The adelic bound from modular comparison</td>
+<td>Hodge</td>
+<td>§§ A3–A4, Lemma A.7</td>
+</tr>
+<tr>
+<td>3</td>
+<td>The adelic bound from modular comparison</td>
+<td>Hodge</td>
+<td>§ A5, Lemma A.8</td>
+</tr>
+<tr>
+<td>3</td>
+<td>The adelic bound from modular comparison</td>
+<td>Hodge</td>
+<td>§ A6</td>
+</tr>
+<tr>
+<td>3</td>
+<td>The adelic bound from modular comparison</td>
+<td>ATG</td>
+<td>§§5.3 and 16.1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Compatibility on intersecting apartments</td>
+<td>Simultaneous</td>
+<td>Theorem 1.3</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Compatibility on intersecting apartments</td>
+<td>Hodge</td>
+<td>§ A7, Lemma A.10</td>
+</tr>
+<tr>
+<td>3</td>
+<td>The metric extension for integral restrictions</td>
+<td>Euclidean</td>
+<td>Lemma 2.2 and Theorem 3.1(i)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>The metric extension for integral restrictions</td>
+<td>ATG</td>
+<td>Propositions 3.1 and 3.3</td>
+</tr>
+<tr>
+<td>3</td>
+<td>The metric extension for integral restrictions</td>
+<td>Euclidean</td>
+<td>Theorem 4.1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Recovering all the wire distances</td>
+<td>Circuits</td>
+<td>(5.3) and §6</td>
+</tr>
+<tr>
+<td>3</td>
+<td>A tensor on the vertices of a cube</td>
+<td>ERH</td>
+<td>Lemmas 16.3–16.4</td>
+</tr>
+<tr>
+<td>3</td>
+<td>A tensor on the vertices of a cube</td>
+<td>ATG</td>
+<td>Theorem 4.2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>A tensor on the vertices of a cube</td>
+<td>Circuits</td>
+<td>Lemma 2.2, pp. 8–9</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Adding a star by permutations of tensor copies</td>
+<td>ERH</td>
+<td>Lemma 16.6</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Adding a star by permutations of tensor copies</td>
+<td>ERH</td>
+<td>Lemmas 16.7–16.8</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Normalization for number fields</td>
+<td>ERH</td>
+<td>§4.3</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Copying a symbol to several points</td>
+<td>ERH</td>
+<td>Lemma 4.3</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Copying a symbol to several points</td>
+<td>ERH</td>
+<td>Lemma 6.1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Copying a symbol to several points</td>
+<td>Euclidean</td>
+<td>Proposition 5.2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Copying a symbol to several points</td>
+<td>ATG</td>
+<td>(A.3)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Arrays of polynomial coefficients</td>
+<td>Circuits</td>
+<td>§11.1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Arrays of polynomial coefficients</td>
+<td>ERH</td>
+<td>Definition 7.1, Lemma 7.2, Example 7.3, Lemma 7.4 and Remark 7.5</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Arrays of polynomial coefficients</td>
+<td>ERH</td>
+<td>Lemma 7.6</td>
+</tr>
+<tr>
+<td>3</td>
+<td>The measure for linear signals</td>
+<td>ERH</td>
+<td>§7.4, Theorem 7.8 and Lemmas 7.9–7.10</td>
+</tr>
+<tr>
+<td>3</td>
+<td>The measure for linear signals</td>
+<td>ATG</td>
+<td>§§ B.4–B.5</td>
+</tr>
+<tr>
+<td>3</td>
+<td>The measure for linear signals</td>
+<td>Bryant–Tupper 2024</td>
+<td>Theorems 5 and 7</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Comparing piecewise linear bounds</td>
+<td>ERH</td>
+<td>Definition 7.11, Theorem 7.12 and Remark 7.13</td>
+</tr>
+<tr>
+<td>3</td>
+<td>The uniform height bound</td>
+<td>ERH</td>
+<td>Example 7.3, Lemma 11.1 and §§11.1–11.2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>The uniform height bound</td>
+<td>Simultaneous</td>
+<td>§11.1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Cutting into frequency cells</td>
+<td>ERH</td>
+<td>Definition 5.1, Lemma 10.2 and §§10.3–10.4</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Cutting into frequency cells</td>
+<td>Simultaneous</td>
+<td>Lemma 9.7</td>
+</tr>
+<tr>
+<td>3</td>
+<td>The tilt and its Witt algebra</td>
+<td>Simultaneous</td>
+<td>Theorem 15.5(i),(iii),(vi), Definitions 15.7, 15.10 and 15.13 and Proposition 15.11</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Copying digits</td>
+<td>ERH</td>
+<td>Lemma 7.14, Theorem 8.2, Corollary 8.3 and §8.3.2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Copying digits</td>
+<td>Simultaneous</td>
+<td>Theorem 10.6 and Corollary 15.21</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Entropy loss and the gain from a projected valuation</td>
+<td>ERH</td>
+<td>Lemma 11.1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Archimedean certificates for the height bound</td>
+<td>Simultaneous</td>
+<td>§3.5</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Archimedean certificates for the height bound</td>
+<td>ERH</td>
+<td>§12.1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Archimedean certificates for the height bound</td>
+<td>Simultaneous</td>
+<td>§3.5</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Operations on the observed tuple</td>
+<td>Simultaneous</td>
+<td>Lemma 3.4</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Operations on the observed tuple</td>
+<td>Hodge</td>
+<td>§ D3</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Splitting with bounded supports</td>
+<td>ERH</td>
+<td>Lemma 15.1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Splitting with bounded supports</td>
+<td>Simultaneous</td>
+<td>§6.7</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Shell probes</td>
+<td>ERH</td>
+<td>§8.3.2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Shell probes</td>
+<td>Simultaneous</td>
+<td>Corollary 15.21</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Packets of every order</td>
+<td>ERH</td>
+<td>§§15.1–15.3 and 17.1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>The power lemma for multiplying the order by a prime</td>
+<td>ERH</td>
+<td>Lemma 19.3 with k=2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>The completed zeta function</td>
+<td>ERH</td>
+<td>Theorem 1.1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>The completed zeta function</td>
+<td>Lean ERH</td>
+<td>cited as a whole</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Scores and normalized log volume</td>
+<td>Bryant–Tupper 2014</td>
+<td>(3)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Scores and normalized log volume</td>
+<td>ATG</td>
+<td>Section 3</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Scores and normalized log volume</td>
+<td>ATG</td>
+<td>Lemma 3.2</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Scores and normalized log volume</td>
+<td>Euclidean</td>
+<td>Proposition 3.3</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Scores and normalized log volume</td>
+<td>Hodge</td>
+<td>§ B7, pp. 42–43</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Scores and normalized log volume</td>
+<td>Hodge</td>
+<td>§ B1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>The Gaussian law for two wires</td>
+<td>Hodge</td>
+<td>Lemma B.14, pp. 43–45</td>
+</tr>
+<tr>
+<td>3</td>
+<td>The Gaussian law for two wires</td>
+<td>Circuits</td>
+<td>(8.1)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>The Gaussian law for two wires</td>
+<td>ATG</td>
+<td>Theorem B.1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>The Gaussian law for two wires</td>
+<td>ATG</td>
+<td>§ B.4, p. 101, "The logistic law in rank one"</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Metric and height rules</td>
+<td>Hodge</td>
+<td>§ D1</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Separating flags, binary permutations and integral matrix gr</td>
+<td>Hodge</td>
+<td>Lemma D.2, (D1), pp. 102–103</td>
+</tr>
+<tr>
+<td>4</td>
+<td>A second lattice obtained from addition of labels</td>
+<td>Hodge</td>
+<td>Definition D.5, Theorem D.9, Definition D.10, Proposition D.11 and Theorem D.12</td>
+</tr>
+<tr>
+<td>4</td>
+<td>A common Gaussian lift preserving minimizers</td>
+<td>Hodge</td>
+<td>§§ D1 and D5</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Local metrics from tensor functionals</td>
+<td>Hodge</td>
+<td>§§ B1 and B7</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Local metrics from tensor functionals</td>
+<td>Bryant–Tupper 2014</td>
+<td>Example 10, (3)</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Contractions and increasing differences</td>
+<td>Hodge</td>
+<td>discussion after Lemma B.2</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Valuations on subspaces defined by row equations</td>
+<td>Circuits</td>
+<td>proof of Proposition 9.2</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Valuations on subspaces defined by row equations</td>
+<td>Hodge</td>
+<td>Definition B.3 and Proposition B.4</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Valuations on subspaces defined by row equations</td>
+<td>Hodge</td>
+<td>Proposition B.4</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Making the valuation additive on tensor products</td>
+<td>Hodge</td>
+<td>Proposition B.11</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Polynomial observations of labels</td>
+<td>ERH</td>
+<td>Lemma 6.1</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Polynomial observations of labels</td>
+<td>ERH</td>
+<td>Lemma 7.6</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Polynomial observations of labels</td>
+<td>ERH</td>
+<td>Theorem 7.8 and Lemmas 7.9–7.10</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Polynomial observations of labels</td>
+<td>ERH</td>
+<td>Definition 7.11 and Theorem 7.12</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Cutting and transporting an observation</td>
+<td>ERH</td>
+<td>Definition 5.1, Lemma 10.2 and §§10.3–10.4</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Cutting and transporting an observation</td>
+<td>Simultaneous</td>
+<td>Lemma 9.7</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Copying an arbitrary finite abelian p-group symbol</td>
+<td>ERH</td>
+<td>Theorem 8.2 and Corollary 8.3</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Copying an arbitrary finite abelian p-group symbol</td>
+<td>Simultaneous</td>
+<td>Theorem 10.6 and Corollary 15.21</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Integral bases in a nearly maximizing sector</td>
+<td>ERH</td>
+<td>Lemma 11.1</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Integral bases in a nearly maximizing sector</td>
+<td>Simultaneous</td>
+<td>§11.1</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Excess height in a sector</td>
+<td>ERH</td>
+<td>Theorem 1.1</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Excess height in a sector</td>
+<td>Lean ERH</td>
+<td>cited as a whole</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Finite tensors realizing depth conditions</td>
+<td>Simultaneous</td>
+<td>§§15.3 and 15.6, Lemmas 15.14 and 15.18</td>
+</tr>
+<tr>
+<td>4</td>
+<td>An additive functional with distinguished factors</td>
+<td>Euclidean</td>
+<td>Proposition 5.2</td>
+</tr>
+<tr>
+<td>4</td>
+<td>A single comparison tensor for separating flags</td>
+<td>Hodge</td>
+<td>Lemma B.14</td>
+</tr>
+<tr>
+<td>4</td>
+<td>A single comparison tensor for separating flags</td>
+<td>ATG</td>
+<td>Theorem B.1</td>
+</tr>
+<tr>
+<td>6</td>
+<td>A neutral bundle for the restricted data</td>
+<td>Simultaneous</td>
+<td>§§15.3 and 15.6</td>
+</tr>
+<tr>
+<td>6</td>
+<td>A neutral bundle for the restricted data</td>
+<td>Simultaneous</td>
+<td>§15.6</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Convergence for a fixed focus profile</td>
+<td>ERH</td>
+<td>Theorem 1.1</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Convergence for a fixed focus profile</td>
+<td>Lean ERH</td>
+<td>cited as a whole</td>
+</tr>
+</tbody>
+</table></div>
+<p></p>
+</article></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

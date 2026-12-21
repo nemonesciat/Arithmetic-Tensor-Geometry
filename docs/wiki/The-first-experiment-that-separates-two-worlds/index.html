@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The first experiment that separates two worlds · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-first-experiment-that-separates-two-worlds/">
+<meta name="description" content="Use a single seed $e_0$ and read only the last coordinate. Distinct basis vectors multiply to zero. Both worlds satisfy $e_i^2=e_{i+1}$ up to the last index. The chain ends in $e_{n-1}^2=0$. The cycle ends in $e_{n-1}^2=e_0$."><meta property="og:title" content="The first experiment that separates two worlds">
+<meta property="og:description" content="Use a single seed $e_0$ and read only the last coordinate. Distinct basis vectors multiply to zero. Both worlds satisfy $e_i^2=e_{i+1}$ up to the last index. The chain ends in $e_{n-1}^2=0$. The cycle ends in $e_{n-1}^2=e_0$."><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-first-experiment-that-separates-two-worlds/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "The first experiment that separates two worlds", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-first-experiment-that-separates-two-worlds/", "description": "Use a single seed $e_0$ and read only the last coordinate. Distinct basis vectors multiply to zero. Both worlds satisfy $e_i^2=e_{i+1}$ up to the last index. The chain ends in $e_{n-1}^2=0$. The cycle ends in $e_{n-1}^2=e_0$.", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Wiki   /   Reading copy</div><h1>The first experiment that separates two worlds</h1><a class="parent" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/The-first-experiment-that-separates-two-worlds">Open current GitHub wiki page ↗</a><article class="wiki"><p>Use a single seed <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">e_0</annotation></semantics></math></span> and read only the last coordinate. Distinct basis vectors multiply to zero. Both worlds satisfy <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>e</mi><mi>i</mi><mn>2</mn></msubsup><mo>=</mo><msub><mi>e</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">e_i^2=e_{i+1}</annotation></semantics></math></span> up to the last index. The chain ends in <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>e</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><mn>2</mn></msubsup><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">e_{n-1}^2=0</annotation></semantics></math></span>. The cycle ends in <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>e</mi><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><mn>2</mn></msubsup><mo>=</mo><msub><mi>e</mi><mn>0</mn></msub></mrow><annotation encoding="application/x-tex">e_{n-1}^2=e_0</annotation></semantics></math></span>.</p>
+<p>Every basis vector can be prepared. To read a hidden coordinate <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span>, multiply the unknown state successively by the prepared vectors <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">e_i</annotation></semantics></math></span> through <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>e</mi><mrow><mi>n</mi><mo>−</mo><mn>2</mn></mrow></msub></mrow><annotation encoding="application/x-tex">e_{n-2}</annotation></semantics></math></span>. Thus both worlds are minimal. The common kernel of the basis multiplications is the last line in the chain and zero in the cycle. Their costs are <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n-1</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span>.</p>
+<p>For a difference to appear, the computation must reach the last vector, square once more, then bring the result back to the last coordinate. A binary tree with leaves at height zero needs height <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2n-1</annotation></semantics></math></span>. The shortest unrolled witness uses <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mo>⋅</mo><msup><mn>2</mn><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">3\cdot2^{n-1}-1</annotation></semantics></math></span> leaves.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th style="text-align:right">First height</th>
+<th style="text-align:right">Minimum leaves</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">5</td>
+</tr>
+<tr>
+<td>3</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">11</td>
+</tr>
+<tr>
+<td>4</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">23</td>
+</tr>
+<tr>
+<td>10</td>
+<td style="text-align:right">19</td>
+<td style="text-align:right">1535</td>
+</tr>
+</tbody>
+</table></div>
+<p>Reusing intermediate states reduces the witness to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2n-1</annotation></semantics></math></span> multiplication gates. The general height bound is classical, due to Seidl as recorded in <a href="https://jmlr.csail.mit.edu/papers/volume16/marusic15a/marusic15a.pdf">Proposition 11</a>. The example attains it for the minimum-cost question alone. See <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-XXVI-Can-a-system-discover-its-own-consistency-cost/">Paper XXVI Can a system discover its own consistency cost</a>, Theorem 3.</p>
+</article></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

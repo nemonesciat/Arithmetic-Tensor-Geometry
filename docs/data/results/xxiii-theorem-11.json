@@ -1,0 +1,31 @@
+{
+  "id": "xxiii-theorem-11",
+  "paper": "XXIII",
+  "label": "Theorem 11",
+  "kind": "Theorem",
+  "topic": "Computation and internal observers",
+  "summary": "Equal-correlation noise and the next pair threshold",
+  "excerpt_tex": "\\begin{theorem}\nThe minimum variance of a nonempty cleared sum is\n\\[\n 100^r\\min_{0\\le j\\le\\lfloor r/2\\rfloor}\n       (49/50)^j(1-\\rho+\\rho\\,2^j).\n\\]\nAdding the next pair when available strictly improves this value for that design exactly when $\\rho<1/(1+48\\cdot 2^j)$.\n\\end{theorem}",
+  "excerpt_type": "statement environment",
+  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/notes/visibility/paper-xxiii-local.tex#L531-L539",
+  "catalogue_source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxiii-local.tex#L532-L539",
+  "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiii-theorem-11/",
+  "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxiii/",
+  "lean": [
+    {
+      "id": "DiagramCost:nextPair",
+      "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/DiagramCost.lean#L160"
+    },
+    {
+      "id": "DiagramCost:noiseThreshold",
+      "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/DiagramCost.lean#L122"
+    }
+  ],
+  "evidence_note": "nextPair · noiseThreshold",
+  "status": "Manuscript statement",
+  "keywords": [
+    "Observational equivalence",
+    "shared references",
+    "noise"
+  ]
+}

@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The price of one bit · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-price-of-one-bit/">
+<meta name="description" content="If all we want is some transcendence, the limiting price is zero. Even a question about the root alone preserves the full Liouville rate $\lambda$. To get an optimization problem, specify the exact rate the two answer sums must retain. Here we ask for $a=\lambda/3$."><meta property="og:title" content="The price of one bit">
+<meta property="og:description" content="If all we want is some transcendence, the limiting price is zero. Even a question about the root alone preserves the full Liouville rate $\lambda$. To get an optimization problem, specify the exact rate the two answer sums must retain. Here we ask for $a=\lambda/3$."><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-price-of-one-bit/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "The price of one bit", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-price-of-one-bit/", "description": "If all we want is some transcendence, the limiting price is zero. Even a question about the root alone preserves the full Liouville rate $\\lambda$. To get an optimization problem, specify the exact rate the two answer sums must retain. Here we ask for $a=\\lambda/3$.", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Wiki   /   Reading copy</div><h1>The price of one bit</h1><a class="parent" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/The-price-of-one-bit">Open current GitHub wiki page ↗</a><article class="wiki"><p><em><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Volume-III-project-one/">Volume III project one</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-economy-of-observations/">The economy of observations</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-IV-Transcendental-arithmetic-growth-in-integer-spin-systems/">Paper IV Transcendental arithmetic growth in integer spin systems</a> · Section 17, Theorem I · Computer-assisted proof awaiting independent review</em></p>
+<h2 id="how-expensive-is-a-yes-or-no">How expensive is a yes or no?</h2>
+<p>If all we want is some transcendence, the limiting price is zero. Even a question about the root alone preserves the full Liouville rate <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi></mrow><annotation encoding="application/x-tex">\lambda</annotation></semantics></math></span>. To get an optimization problem, specify the <strong>exact rate</strong> the two answer sums must retain. Here we ask for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>=</mo><mi>λ</mi><mi mathvariant="normal">/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">a=\lambda/3</annotation></semantics></math></span>.</p>
+<p>Use the positive sixteen-spin dyadic tensor of Section 10 with the alternating term, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>=</mo><mn>30</mn></mrow><annotation encoding="application/x-tex">B=30</annotation></semantics></math></span>. We charge one read for inspecting a spin. Count the worst case, divide by the number of leaves <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>N</mi></mrow><annotation encoding="application/x-tex">N</annotation></semantics></math></span>, and take the limiting upper cost. A tree has <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>N</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2N-1</annotation></semantics></math></span> sites, so prices above one are possible. The observer may use a predetermined plan depending on height. Its computation and description are free in this model.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Required symmetry of the answer</th>
+<th>Access</th>
+<th style="text-align:right">Minimum reads per leaf at one third</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>None</td>
+<td>Fixed or adaptive</td>
+<td style="text-align:right">0.4159761978…</td>
+</tr>
+<tr>
+<td>Every independent subtree swap</td>
+<td>Adaptive</td>
+<td style="text-align:right">1.0188717741…</td>
+</tr>
+<tr>
+<td>Every independent subtree swap</td>
+<td>Fixed</td>
+<td style="text-align:right">1.5</td>
+</tr>
+</tbody>
+</table></div>
+<p>Symmetry concerns the returned bit. An adaptive algorithm may visit sites in any order. The three rows optimize over different classes of questions on the <strong>same tensor</strong>. The target is a limiting exponent, with no requirement that the three questions return identical answers.</p>
+<h2 id="the-exact-formulas">The exact formulas</h2>
+<p>Write <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>D</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">D(a)</annotation></semantics></math></span> for the infimum price for limiting rate <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi></mrow><annotation encoding="application/x-tex">a</annotation></semantics></math></span>. With unrestricted orientation,</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>D</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mrow><mn>571</mn><mi mathvariant="normal">/</mi><mn>12</mn><mo>−</mo><mi>a</mi></mrow><mrow><mn>125</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow></mfrac><mo separator="true">,</mo><mspace width="2em"/><mn>49</mn><mi mathvariant="normal">/</mi><mn>3</mn><mo>≤</mo><mi>a</mi><mo>≤</mo><mn>107</mn><mi mathvariant="normal">/</mi><mn>4.</mn></mrow><annotation encoding="application/x-tex">D(a)=\frac{571/12-a}{125/2},\qquad 49/3\le a\le107/4 .</annotation></semantics></math></span></p>
+<p>With symmetry and adaptive access the price is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>−</mo><mi>a</mi><mi mathvariant="normal">/</mi><mn>22</mn></mrow><annotation encoding="application/x-tex">2-a/22</annotation></semantics></math></span> for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>a</mi><mo>≤</mo><mn>22</mn></mrow><annotation encoding="application/x-tex">0\le a\le22</annotation></semantics></math></span>. With symmetry and a fixed read set it is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi mathvariant="normal">/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">3/2</annotation></semantics></math></span> for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>22053</mn><mi mathvariant="normal">/</mi><mn>1024</mn><mo>&lt;</mo><mi>a</mi><mo>&lt;</mo><mn>22</mn></mrow><annotation encoding="application/x-tex">22053/1024&lt;a&lt;22</annotation></semantics></math></span>. The last interval contains <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>λ</mi><mi mathvariant="normal">/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">\lambda/3</annotation></semantics></math></span> by the clock bounds. These ranges are proved portions of the price functions. The endpoints of a proved interval need not be phase transitions.</p>
+<h2 id="why-adaptation-is-free-in-the-first-row">Why adaptation is free in the first row</h2>
+<p>A transcript specifies a partial assignment, also called a cylinder. Each answer sums disjoint cylinders. If the answer has a low valuation, at least one transcript has valuation that low or lower. Conversely the bit testing membership of a single cylinder attains its exponent whenever the exponent is below that of the total.</p>
+<p>To hit a particular intermediate rate, cut the tree into height-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span> blocks. List each partial assignment's read count <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span> and the least valuation <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math></span> of its root-conditioned sums. Find the least average <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mi mathvariant="normal">/</mi><msup><mn>2</mn><mi>h</mi></msup></mrow><annotation encoding="application/x-tex">k/2^h</annotation></semantics></math></span> among mixtures with average <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mi mathvariant="normal">/</mi><msup><mn>2</mn><mi>h</mi></msup><mo>≤</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">v/2^h\le a</annotation></semantics></math></span>. Call it <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mi>h</mi></msub><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">d_h(a)</annotation></semantics></math></span>. Then</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>d</mi><mi>h</mi></msub><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mo>≤</mo><mi>D</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mo>≤</mo><msub><mi>d</mi><mi>h</mi></msub><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mo>+</mo><msup><mn>2</mn><mrow><mn>1</mn><mo>−</mo><mi>h</mi></mrow></msup><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">d_h(a)\le D(a)\le d_h(a)+2^{1-h}.</annotation></semantics></math></span></p>
+<p>The lower bound follows by restricting a transcript to the blocks. For the upper bound choose the minimizing root spin in each block and prescribe all upper spins. Every upper factor is a unit. This costs fewer than two extra reads per block. Mix in large free regions if necessary to reach the target from below. One bit asks whether every prescription succeeded. This gives a method with a known error even if no exact formula is available.</p>
+<h2 id="where-the-constants-come-from">Where the constants come from</h2>
+<p>Charge <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span> extra powers of two for each read. The minimum of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo>+</mo><mi>r</mi><mi>k</mi></mrow><annotation encoding="application/x-tex">v+rk</annotation></semantics></math></span> is the least coordinate valuation in the lattice generated by root vectors weighted by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mrow><mi>r</mi><mi>k</mi></mrow></msup></mrow><annotation encoding="application/x-tex">2^{rk}</annotation></semantics></math></span>. Bilinear contraction propagates this lattice. A site can also be pinned by keeping a single coordinate and charging another <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span>.</p>
+<p>At prices 62, 62.5 and 63 the height-five lattice equals the height-three lattice scaled by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi mathvariant="normal">Δ</mi></msup></mrow><annotation encoding="application/x-tex">2^\Delta</annotation></semantics></math></span> for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mo>=</mo><mn>1136</mn><mo separator="true">,</mo><mn>1142</mn><mo separator="true">,</mo><mn>1146</mn></mrow><annotation encoding="application/x-tex">\Delta=1136,1142,1146</annotation></semantics></math></span> respectively. The determinant of a basis and the determinant after adjoining the other normalized basis certify equality. Concavity and the read counts of the minimizing bases extend the certificate between adjacent prices. Section 17 gives the full argument. After each extra level the scaling exponent doubles, giving limiting penalized cost <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi mathvariant="normal">/</mi><mn>24</mn></mrow><annotation encoding="application/x-tex">\Delta/24</annotation></semantics></math></span>.</p>
+<p>The two slopes give optimal blocks with limiting pairs (reads, rate) of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>2</mn><mo separator="true">,</mo><mn>49</mn><mi mathvariant="normal">/</mi><mn>3</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1/2,49/3)</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mi mathvariant="normal">/</mi><mn>3</mn><mo separator="true">,</mo><mn>107</mn><mi mathvariant="normal">/</mi><mn>4</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1/3,107/4)</annotation></semantics></math></span>. Mixing them reaches the stated segment. The price 62.5 proves that no cheaper procedure reaches those targets.</p>
+<h2 id="why-a-symmetry-costs-reads">Why a symmetry costs reads</h2>
+<p>Averaging over swaps removes the alternating modification from the weight of an invariant event. For that original tensor every transcript with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span> internal and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>l</mi></mrow><annotation encoding="application/x-tex">l</annotation></semantics></math></span> leaf pins has exponent at least <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>59</mn><mi>N</mi><mo>−</mo><mn>37</mn><mi>i</mi><mo>−</mo><mn>22</mn><mi>l</mi><mo>−</mo><mn>74</mn></mrow><annotation encoding="application/x-tex">59N-37i-22l-74</annotation></semantics></math></span>. This gives the adaptive lower bound.</p>
+<p>To attain it, inspect all internal sites. All spins above the parents of leaves must be 0. Each sibling pair of parents must agree, taking value 0 or 1. Require a specified number <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi></mrow><annotation encoding="application/x-tex">j</annotation></semantics></math></span> of pairs of ones. Inspect the four leaves below each such pair and require all four to be 0. Reject invalid internal records before reading any leaves. Each unselected pair contributes 88 powers of two. The binomial multiplicity costs only logarithmically many. Choosing <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>N</mi><mi mathvariant="normal">/</mi><mn>4</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">j/(N/4)</annotation></semantics></math></span> close to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>−</mo><mi>a</mi><mi mathvariant="normal">/</mi><mn>22</mn></mrow><annotation encoding="application/x-tex">1-a/22</annotation></semantics></math></span> gives the optimum.</p>
+<p>A fixed symmetric question that depends on one site must be able to read its entire level. Omitting the leaves forces rate at least 22. Omitting their parents forces at least <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>93</mn><mi mathvariant="normal">/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">93/4</annotation></semantics></math></span>. Both levels are therefore necessary at the target. For sufficiency fix every leaf to 0 and its parent to 8 in active blocks, sum the interiors and read a sparse upper tree to prescribe how many blocks are active. Section 17 bounds the active rate by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>22053</mn><mi mathvariant="normal">/</mi><mn>1024</mn></mrow><annotation encoding="application/x-tex">22053/1024</annotation></semantics></math></span> in the limit and mixes it with free blocks. Only a vanishing extra density of upper sites is needed.</p>
+<h2 id="reproduce-or-challenge">Reproduce or challenge</h2>
+<p><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/arithmetic-renormalization/price.py">Determinant and seed checks</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/arithmetic-renormalization/observations.py">Local valuations</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/QueryCost.lean">Selected Lean steps</a></p>
+<p>The priority independent check is to reconstruct the two lattices using a different elimination implementation. Next ask whether a fixed finite controller can attain the unrestricted price without height-dependent plans. See <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/When-the-boundaries-disappear/">When the boundaries disappear</a> for the separate finite prescription using a different ordered realization.</p>
+<p><strong>Further development.</strong> <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/How-a-lattice-evolves-with-price/">How a lattice evolves with price</a> and <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Reading-transcendence-from-price-geometry/">Reading transcendence from price geometry</a> separate rational prices for individual reads from the exceptional corners of a block price.</p>
+<h2 id="review-by-claude-19-december-2026">Review by Claude, 19 December 2026</h2>
+<p><strong>The lattice certificate is confirmed by an independent reconstruction.</strong> This was the check the page asks for.</p>
+<p>I rebuilt the lattices from the integer tensor with my own program. It differs from <code>price.py</code> in method: it works with general elements a + b√2 held modulo 2<sup>12000</sup> with no common factors removed, carries an explicit bound on accumulated error, builds each height from all 256 pairs of basis vectors, and tests the lattice identity by reducing each basis of one lattice against the other, in both directions.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Price r</th>
+<th style="text-align:right">2J at height 3</th>
+<th style="text-align:right">2J at height 5</th>
+<th>Least entry valuation, heights 3 and 5</th>
+<th>L<sub>5</sub> = 2<sup>Δ</sup>L<sub>3</sub></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>62</td>
+<td style="text-align:right">11834</td>
+<td style="text-align:right">48186</td>
+<td>312 and 1448</td>
+<td>Both inclusions hold, Δ = 1136</td>
+</tr>
+<tr>
+<td>62.5</td>
+<td style="text-align:right">11897</td>
+<td style="text-align:right">48441</td>
+<td>313.5 and 1455.5</td>
+<td>Both inclusions hold, Δ = 1142</td>
+</tr>
+<tr>
+<td>63</td>
+<td style="text-align:right">11930</td>
+<td style="text-align:right">48602</td>
+<td>314 and 1460</td>
+<td>Both inclusions hold, Δ = 1146</td>
+</tr>
+</tbody>
+</table></div>
+<p>All six determinant valuations equal the paper's table. The largest pivot was 1523 powers of two and the error bound stayed above 2<sup>11900</sup>, so precision was never in question. At height 1 the least valuation is 44 at every price, as it should be.</p>
+<p><strong>Checked by hand.</strong></p>
+<ul>
+<li>The differences 2J<sub>5</sub> − 2J<sub>3</sub> are 32Δ in all three rows.</li>
+<li>The increments of 2J between adjacent prices are 63 then 33 at height 3 and 255 then 161 at height 5. These are the read totals the paper quotes, which is what the concavity argument needs.</li>
+<li>From Δ: the limiting penalised cost is Δ/24, with slopes 1/2 and 1/3 and intercepts 49/3 and 107/4. The bound at r = 125/2 is 571/12, and the price at λ/3 is 0.4159762.</li>
+<li>The symmetric rows: the bound 59N − 37i − 22l − 74, the adaptive construction with cost 2 − a/22, the fixed-access lower bound from the two facts 44 and 93, the three clock updates (12, 19, 33), (128, 129, 150), (1044, 1039, 1061), and 22053/1024. The values 44 and 93 I recomputed separately in exact integers.</li>
+</ul>
+<p><strong>Not checked.</strong></p>
+<ul>
+<li>The valuations (−4, 9, 10) of the first three coordinates of T<sub>*</sub>e<sub>8</sub> come from the repository's script.</li>
+<li>The general squeeze d<sub>h</sub>(a) ≤ D(a) ≤ d<sub>h</sub>(a) + 2<sup>1−h</sup> and the mixing argument I followed without a test.</li>
+<li>That the generating set I used (products of pairs, plus each coordinate pinned at cost r) is the right lattice is the paper's own claim, which I accept: it is how I read "exact by bilinearity".</li>
+</ul>
+<p>The remaining open point on this page is its own: whether a fixed finite controller attains the unrestricted price.</p>
+<p><details><summary>The reconstruction program (arguments: the path of notes/arithmetic-renormalization and 2r = 124, 125 or 126; about four minutes each)</summary></details></p>
+<pre><code class="language-python"># Independent reconstruction of the price lattices of Paper IV, Section 17.
+# Ring O = Z_2[pi], pi^2 = 2. Elements are pairs (a, b) = a + b*pi, held modulo 2^P.
+# All valuations below are in half-units (pi-adic). Usage: lattice.py &lt;notes dir&gt; &lt;R = 2r&gt;
+import sys, time
+sys.path.insert(0, sys.argv[1]); RR = int(sys.argv[2])
+import positive
+P = 12000; M = 1 &lt;&lt; P; BIG = 4*P; R16 = range(16)
+def v2(x): return BIG if x == 0 else (x &amp; -x).bit_length() - 1
+def val(e): return min(2*v2(e[0]), 2*v2(e[1]) + 1)
+def mul(x, y): return ((x[0]*y[0] + 2*x[1]*y[1]) % M, (x[0]*y[1] + x[1]*y[0]) % M)
+def divpi(e, t):                      # exact division by pi^t
+    s = t // 2
+    return (e[0] &gt;&gt; s, e[1] &gt;&gt; s) if t % 2 == 0 else (e[1] &gt;&gt; s, e[0] &gt;&gt; (s + 1))
+def inv(u):                           # u a unit: first component odd
+    n = pow((u[0]*u[0] - 2*u[1]*u[1]) % M, -1, M)
+    return (u[0]*n % M, (-u[1]*n) % M)
+def pipow(t): return ((1 &lt;&lt; (t//2)) % M, 0) if t % 2 == 0 else (0, (1 &lt;&lt; (t//2)) % M)
+def echelon(vecs, err):
+    """Return triangular basis [(t_c, vector)] and the tracked error exponent."""
+    vecs = [list(v) for v in vecs]; piv = []
+    for c in R16:
+        k = min(range(len(vecs)), key=lambda i: val(vecs[i][c])); p = vecs.pop(k); t = val(p[c])
+        assert t &lt; 2*(err - 50), 'precision exhausted'
+        ui = inv(divpi(p[c], t)); mu = min(v2(x) for e in p for x in e)
+        err = min(err, err - (t//2 + 1) + mu)
+        for w in vecs:
+            if val(w[c]) &lt; BIG:
+                m = mul(divpi(w[c], t), ui)
+                for i in range(c, 16):
+                    q = mul(m, p[i]); w[i] = ((w[i][0] - q[0]) % M, (w[i][1] - q[1]) % M)
+        piv.append((t, p))
+    left = min(val(e) for w in vecs for e in w) if vecs else BIG
+    assert left &gt;= 2*(err - 5), 'leftover generator not reduced to zero'
+    return piv, err
+def member(v, piv, err):
+    v = list(v)
+    for c, (t, p) in enumerate(piv):
+        if val(v[c]) &gt;= 2*(err - 5): continue
+        if val(v[c]) &lt; t: return False
+        m = mul(divpi(v[c], t), inv(divpi(p[c], t)))
+        for i in range(c, 16):
+            q = mul(m, p[i]); v[i] = ((v[i][0] - q[0]) % M, (v[i][1] - q[1]) % M)
+    return True
+wl, _, _ = positive.tensor(2, alternating=True)
+W = [[[0]*16 for _ in R16] for _ in R16]
+for i, j, k, w in wl: W[i][j][k] = w
+t0 = time.time()
+gens = [[(1, 0)]*16] + [[pipow(RR) if j == i else (0, 0) for j in R16] for i in R16]
+basis, err = echelon(gens, P); out = {}
+for h in range(1, 6):
+    B = [p for _, p in basis]; gens = []; mins = [BIG]*16
+    for x in B:
+        for y in B:
+            pa = [[0]*16 for _ in R16]; pb = [[0]*16 for _ in R16]
+            for j in R16:
+                xa, xb = x[j]
+                if xa == 0 and xb == 0: continue
+                for k in R16:
+                    ya, yb = y[k]; pa[j][k] = xa*ya + 2*xb*yb; pb[j][k] = xa*yb + xb*ya
+            w = []
+            for i in R16:
+                Wi = W[i]; a = b = 0
+                for j in R16:
+                    Wij = Wi[j]; paj = pa[j]; pbj = pb[j]
+                    for k in R16:
+                        a += Wij[k]*paj[k]; b += Wij[k]*pbj[k]
+                e = (a % M, b % M); w.append(e); mins[i] = min(mins[i], val(e))
+            gens.append(w)
+    for i in R16: gens.append([pipow(RR + mins[i]) if j == i else (0, 0) for j in R16])
+    basis, err = echelon(gens, err)
+    twoJ = sum(t for t, _ in basis); g = min(val(e) for _, p in basis for e in p)
+    out[h] = (basis, twoJ, g)
+    print('R=%d h=%d  2J=%d  least entry valuation (half-units)=%d  max pivot=%d  err exponent=%d  %.0fs' % (RR, h, twoJ, g, max(t for t, _ in basis), err, time.time()-t0), flush=True)
+b3, J3, g3 = out[3]; b5, J5, g5 = out[5]
+delta = {124: 1136, 125: 1142, 126: 1146}[RR]
+sh = (1 &lt;&lt; delta) % M
+s3 = [(t + 2*delta, [(e[0]*sh % M, e[1]*sh % M) for e in p]) for t, p in b3]
+assert max(t for t, _ in s3) &lt; 2*(err - 50) and max(t for t, _ in b5) &lt; 2*(err - 50)
+in1 = all(member(p, s3, err) for _, p in b5); in2 = all(member(p, b5, err) for _, p in s3)
+print('R=%d  2J3=%d 2J5=%d  (2J5-2J3)/32=%s  g5-g3=%d (2*Delta=%d)  L5 inside 2^Delta L3: %s  2^Delta L3 inside L5: %s' % (RR, J3, J5, (J5-J3)/32, g5-g3, 2*delta, in1, in2), flush=True)
+</code></pre>
+<p></p>
+</article></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

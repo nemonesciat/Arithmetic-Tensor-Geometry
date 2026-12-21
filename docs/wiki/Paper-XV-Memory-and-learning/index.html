@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paper XV Memory and learning · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-XV-Memory-and-learning/">
+<meta name="description" content="Let a unit complex number triple its angle and let the memory update by $w&#x27;=u+w/4$. Observe only the real part of memory. Sample the initial angle uniformly and hold the initial state fixed during differentiation."><meta property="og:title" content="Paper XV Memory and learning">
+<meta property="og:description" content="Let a unit complex number triple its angle and let the memory update by $w&#x27;=u+w/4$. Observe only the real part of memory. Sample the initial angle uniformly and hold the initial state fixed during differentiation."><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-XV-Memory-and-learning/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "Paper XV Memory and learning", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-XV-Memory-and-learning/", "description": "Let a unit complex number triple its angle and let the memory update by $w'=u+w/4$. Observe only the real part of memory. Sample the initial angle uniformly and hold the initial state fixed during differentiation.", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Wiki   /   Reading copy</div><h1>Paper XV Memory and learning</h1><a class="parent" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Paper-XV-Memory-and-learning">Open current GitHub wiki page ↗</a><article class="wiki">
+<p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-library/">Paper library</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Results-in-feedback-and-memory/#paper-xv">Statement index for XV</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-proof-index/">Lean proof index</a></p>
+<p><em>Review draft 1 · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xv-behavior.pdf">PDF</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xv-behavior.tex">Source</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/MemoryLearning.lean">Lean lemmas</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/learning.py">Finite checks</a></em></p>
+<p><strong>Do memory and learning compete?</strong> Sometimes. Fix the system, what is observed, what the learner may change, and the error being minimized. Different answers can occur even with the same stored histories.</p>
+<h2 id="the-controlled-comparison">The controlled comparison</h2>
+<p>Let a unit complex number triple its angle and let the memory update by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>w</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo>=</mo><mi>u</mi><mo>+</mo><mi>w</mi><mi mathvariant="normal">/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">w&#x27;=u+w/4</annotation></semantics></math></span>. Observe only the real part of memory. Sample the initial angle uniformly and hold the initial state fixed during differentiation.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Change applied at each step</th>
+<th>Mean square terminal sensitivity after <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span> steps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Real offset in memory</td>
+<td>Between 1 and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>16</mn><mi mathvariant="normal">/</mi><mn>9</mn></mrow><annotation encoding="application/x-tex">16/9</annotation></semantics></math></span> for every positive horizon</td>
+</tr>
+<tr>
+<td>Angular offset</td>
+<td>At least <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msup><mn>3</mn><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow></msup><mo>−</mo><mn>1</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mi mathvariant="normal">/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">(3^{n-1}-1)^2/8</annotation></semantics></math></span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Both rows use the very same system at zero offset. The derivative for the first row is a geometric sum. For the second it is a sum of sines at distinct frequencies, whose squared contributions add under uniform sampling. The choice of trainable direction changes the conditioning even when the entire memory geometry stays fixed.</p>
+<h2 id="the-general-test">The general test</h2>
+<p>Assume one uniformly expanding direction, uniformly contracting transverse dynamics, a dense curve tangent to expansion, and a mixing invariant probability with full support. A perturbation of a stored coefficient may turn into an angle change later. The test accounts for that deferred effect by summing all future contributions after dividing out the intervening expansion.</p>
+<ul>
+<li>If the total projection of the one-step forcing onto expansion vanishes everywhere, sensitivity of the state stays bounded.</li>
+<li>Otherwise <strong>every fixed smooth scalar observation nonconstant on the attractor</strong> has exponentially large sensitivity on a set of initial states of probability bounded below for every sufficiently long horizon. Those sets may depend on the horizon.</li>
+</ul>
+<p>For <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-XIV-Memory-and-angle/">Paper XIV Memory and angle</a> the angular bias is in the second class. For simultaneous fitting of this bias and a terminal offset with noiseless planted squared-error labels, the Hessian condition number grows at least as a constant times <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2.8</mn><mrow><mn>2</mn><mi>n</mi></mrow></msup></mrow><annotation encoding="application/x-tex">2.8^{2n}</annotation></semantics></math></span>. Singular cases count as infinite. This applies in the specified coordinates. Training only a final linear coefficient can have constant curvature. Larger sensitivity can also improve local statistical information when the other parameters are known.</p>
+<h2 id="a-case-where-both-scores-improve">A case where both scores improve</h2>
+<p>Use equiprobable independent signs, newest first, in <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>X</mi><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>r</mi><mo stretchy="false">)</mo><msub><mo>∑</mo><mrow><mi>j</mi><mo>≥</mo><mn>0</mn></mrow></msub><msup><mi>r</mi><mi>j</mi></msup><msub><mi>b</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">X=(1-r)\sum_{j\ge0} r^j b_j</annotation></semantics></math></span>. Compare the worst separation between two-bit prefixes with the fraction of variance explained by an optimal linear prediction of each sign.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Retention</th>
+<th style="text-align:right">Two-bit gap</th>
+<th style="text-align:right">Newest sign</th>
+<th style="text-align:right">Previous sign</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1/8</td>
+<td style="text-align:right">0.1875</td>
+<td style="text-align:right">98.44%</td>
+<td style="text-align:right">1.54%</td>
+</tr>
+<tr>
+<td>1/4</td>
+<td style="text-align:right">0.2500</td>
+<td style="text-align:right">93.75%</td>
+<td style="text-align:right">5.86%</td>
+</tr>
+<tr>
+<td>3/8</td>
+<td style="text-align:right">0.1875</td>
+<td style="text-align:right">85.94%</td>
+<td style="text-align:right">12.08%</td>
+</tr>
+</tbody>
+</table></div>
+<p>The first change improves both two-bit separation and prediction of the previous sign. The newest sign becomes harder to predict. The three rows have total linear memory score one across all lags. The best gap for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span> bits occurs at retention <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>k</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mn>2</mn><mi>k</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(k-1)/(2k)</annotation></semantics></math></span> for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">k\ge2</annotation></semantics></math></span>. No single retention is optimal at all depths.</p>
+<p>For prior work see <a href="https://www.nature.com/articles/srep00514">Dambre et al. on computational capacity</a> and <a href="https://papers.neurips.cc/paper_files/paper/2024/hash/fbb07254ef01868967dc891ea3fa6c13-Abstract-Conference.html">Zucchet and Orvieto on sensitivity to recurrent parameters</a>. The specific criterion and examples in the draft await independent review.</p>
+<p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Catalogue-of-tensor-dynamics/">Catalogue of tensor dynamics</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Memory-precision-and-gradient-stability/">Memory precision and gradient stability</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Two-pasts-in-one-smooth-fiber/">Two pasts in one smooth fiber</a></p>
+</article></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

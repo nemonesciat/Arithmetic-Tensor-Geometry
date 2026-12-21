@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Results in observation and learning · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Results-in-observation-and-learning/">
+<meta name="description" content="A Lean link identifies a supporting declaration. It may prove only one step under additional hypotheses. A dash means no specific declaration is mapped here. Use the statement link for the full hypotheses, and check the paper guide for the limits of formalization."><meta property="og:title" content="Results in observation and learning">
+<meta property="og:description" content="A Lean link identifies a supporting declaration. It may prove only one step under additional hypotheses. A dash means no specific declaration is mapped here. Use the statement link for the full hypotheses, and check the paper guide for the limits of formalization."><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Results-in-observation-and-learning/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "Results in observation and learning", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Results-in-observation-and-learning/", "description": "A Lean link identifies a supporting declaration. It may prove only one step under additional hypotheses. A dash means no specific declaration is mapped here. Use the statement link for the full hypotheses, and check the paper guide for the limits of formalization.", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Wiki   /   Reading copy</div><h1>Results in observation and learning</h1><a class="parent" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Results-in-observation-and-learning">Open current GitHub wiki page ↗</a><article class="wiki"><p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Home/">Home</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-library/">Paper library</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Theorem-catalogue/">Theorem catalogue</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-proof-index/">Lean proof index</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Wiki-directory/">Wiki directory</a></p>
+<p><strong>Which observations preserve information, and how many suffice?</strong> IV follows information through a spin system. V introduces reference costs. VI compares fixed and adaptive probes. VII varies the singularity.</p>
+<p><a href="#paper-iv">Paper IV</a> · <a href="#paper-v">Paper V</a> · <a href="#paper-vi">Paper VI</a> · <a href="#paper-vii">Paper VII</a></p>
+<p>A Lean link identifies a supporting declaration. It may prove only one step under additional hypotheses. A dash means no specific declaration is mapped here. Use the statement link for the full hypotheses, and check the paper guide for the limits of formalization.</p>
+<h2 id="paper-iv">Paper IV</h2>
+<p><strong>Transcendental arithmetic growth in integer spin systems</strong></p>
+<p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-IV-Transcendental-arithmetic-growth-in-integer-spin-systems/">Guide</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-iv-spin.pdf">PDF</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-iv-spin.tex">TeX</a></p>
+<p><strong>Lean companions</strong> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-declarations-M-to-R/#partition"><code>Partition</code></a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-declarations-M-to-R/#pooling"><code>Pooling</code></a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-declarations-M-to-R/#observation"><code>Observation</code></a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-declarations-M-to-R/#questions"><code>Questions</code></a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-declarations-S-to-Z/#visibility"><code>Visibility</code></a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-declarations-M-to-R/#pricegeometry"><code>PriceGeometry</code></a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-declarations-M-to-R/#querycost"><code>QueryCost</code></a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-declarations-S-to-Z/#ternarygrowth"><code>TernaryGrowth</code></a></p>
+<p>The clock, merging identities and price calculations have separate modules. The construction and observation thresholds need the written arguments.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>What to look for</th>
+<th>Lean steps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-iv-spin.tex#L36">Theorem A</a></td>
+<td>Positive integer spin systems with Liouville growth</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-iv-spin.tex#L38">Theorem B</a></td>
+<td>Boundary cuts preserving the full rate</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-iv-spin.tex#L63">Lemma 1</a></td>
+<td>The discounted clock sum is Liouville</td>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/TernaryGrowth.lean#L198"><code>isLiouville</code></a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-iv-spin.tex#L199">Theorem C</a></td>
+<td>Convex hull of attainable budgets and rates</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-iv-spin.tex#L220">Proposition 1</a></td>
+<td>Sparse observations for a general positive binary tensor</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-iv-spin.tex#L234">Theorem D</a></td>
+<td>A sharp density test for arbitrary vertex sets</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-iv-spin.tex#L282">Theorem E</a></td>
+<td>Equal visible counts with different rates</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-iv-spin.tex#L474">Proposition 2</a></td>
+<td>A nilpotence obstruction in the primitive table</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-iv-spin.tex#L506">Proposition 3</a></td>
+<td>Low-complexity answer indicators</td>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/Pooling.lean#L22"><code>certificate</code></a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-iv-spin.tex#L519">Theorem F</a></td>
+<td>Periodic subsequences for finite instructions</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-iv-spin.tex#L566">Theorem G</a></td>
+<td>Order sensitivity at a fixed height</td>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/Pooling.lean#L6"><code>histogram</code></a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-iv-spin.tex#L588">Proposition 4</a></td>
+<td>Deciding equality of all answer weights</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-iv-spin.tex#L606">Theorem H</a></td>
+<td>One pooled bit with a prescribed rate</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-iv-spin.tex#L680">Theorem I</a></td>
+<td>Computer-assisted prices with and without orientation</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-iv-spin.tex#L835">Theorem J</a></td>
+<td>Eventual periodicity at rational prices</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-iv-spin.tex#L880">Theorem K</a></td>
+<td>Recovery at widely separated corners</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="paper-v">Paper V</h2>
+<p><strong>Pure tensor probes and the cost of a reference</strong></p>
+<p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-V-Pure-tensor-probes-and-the-cost-of-a-reference/">Guide</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-v-memory.pdf">PDF</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-v-memory.tex">TeX</a></p>
+<p><strong>Lean companions</strong> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-declarations-M-to-R/#memory"><code>Memory</code></a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-declarations-M-to-R/#memorypapers"><code>MemoryPapers</code></a></p>
+<p>The proportionality lemma covers a normalized bilinear step. The pure-probe classification also requires the reduction in the paper.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>What to look for</th>
+<th>Lean steps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-v-memory.tex#L59-L62">Theorem 1</a></td>
+<td>Inclusion and equality of pure-probe zero sets</td>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/MemoryPapers.lean#L8"><code>proportional</code></a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-v-memory.tex#L108-L120">Theorem 2</a></td>
+<td>Effective precision and the price of a reference</td>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/Memory.lean#L49"><code>reference</code></a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="paper-vi">Paper VI</h2>
+<p><strong>Sharp dyadic probes for binary biquadratic forms</strong></p>
+<p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-VI-Sharp-dyadic-probes-for-binary-biquadratic-forms/">Guide</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-vi-probes.pdf">PDF</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-vi-probes.tex">TeX</a></p>
+<p><strong>Lean companions</strong> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-declarations-A-to-D/#adaptive"><code>Adaptive</code></a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-declarations-E-to-L/#learning"><code>Learning</code></a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-declarations-M-to-R/#memorypapers"><code>MemoryPapers</code></a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-declarations-M-to-R/#memory"><code>Memory</code></a></p>
+<p>The profile total is checked from a supplied histogram. The enumeration and the global optimality arguments are distinct checks.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>What to look for</th>
+<th>Lean steps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-vi-probes.tex#L62-L67">Theorem 1</a></td>
+<td>Fixed separating lists and 36 forced cells at cap three</td>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/MemoryPapers.lean#L26"><code>liftsThree</code></a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-vi-probes.tex#L110-L117">Lemma 2</a></td>
+<td>A pair differing only in prescribed cells</td>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/MemoryPapers.lean#L40"><code>isolatedTable</code></a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-vi-probes.tex#L154-L157">Theorem 3</a></td>
+<td>Computer-assisted count of 2,886,742 profiles at cap three</td>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/MemoryPapers.lean#L46"><code>histogramTotal</code></a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-vi-probes.tex#L200-L207">Theorem 4</a></td>
+<td>Adaptive depth is 8H − 7 from cap two</td>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/Adaptive.lean#L30"><code>matching</code></a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-vi-probes.tex#L216-L220">Lemma 5</a></td>
+<td>Largest answer class on an affine translate</td>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/Adaptive.lean#L7"><code>constant_tests</code></a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-vi-probes.tex#L271-L274">Lemma 6</a></td>
+<td>Four representatives per profile in the lower-bound family</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-vi-probes.tex#L382-L387">Theorem 7</a></td>
+<td>Exponential bounds on fixed lists</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-vi-probes.tex#L415-L421">Theorem 8</a></td>
+<td>Exactly 108 fixed probes at cap four</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-vi-probes.tex#L486-L493">Theorem 9</a></td>
+<td>Equal fibres over the binary field</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-vi-probes.tex#L519-L521">Lemma 10</a></td>
+<td>Covering cost of independent parameters</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-vi-probes.tex#L537-L549">Theorem 11</a></td>
+<td>Polynomial paths and smooth probes</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="paper-vii">Paper VII</h2>
+<p><strong>Singular quartics and the cost of learning</strong></p>
+<p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-VII-Singular-quartics-and-the-cost-of-learning/">Guide</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-vii-singular.pdf">PDF</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-vii-singular.tex">TeX</a></p>
+<p><strong>Lean companions</strong> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-declarations-S-to-Z/#singular"><code>Singular</code></a></p>
+<p>The branch lemma proves upper and lower adaptive costs for a leading comparison. The quartic reduction and fixed lists need the written proof.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>What to look for</th>
+<th>Lean steps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-vii-singular.tex#L71-L78">Theorem 1</a></td>
+<td>Optimal branching costs on a profile tree</td>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/Singular.lean#L141"><code>branch</code></a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-vii-singular.tex#L131-L143">Theorem 2</a></td>
+<td>Singular quartics with equal terminal information and unequal cost</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-vii-singular.tex#L208-L211">Lemma 3</a></td>
+<td>Comparison at the same terminal subgroup</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Home/">Home</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-library/">Paper library</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Theorem-catalogue/">Theorem catalogue</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-proof-index/">Lean proof index</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Wiki-directory/">Wiki directory</a></p>
+</article></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

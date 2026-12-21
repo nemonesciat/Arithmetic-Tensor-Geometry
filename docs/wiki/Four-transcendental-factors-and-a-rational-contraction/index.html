@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Four transcendental factors and a rational contraction · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Four-transcendental-factors-and-a-rational-contraction/">
+<meta name="description" content="Fix any prime $p$, including 2. Use zero-based cyclic indices and the ordered bilinear tensor"><meta property="og:title" content="Four transcendental factors and a rational contraction">
+<meta property="og:description" content="Fix any prime $p$, including 2. Use zero-based cyclic indices and the ordered bilinear tensor"><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Four-transcendental-factors-and-a-rational-contraction/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "Four transcendental factors and a rational contraction", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Four-transcendental-factors-and-a-rational-contraction/", "description": "Fix any prime $p$, including 2. Use zero-based cyclic indices and the ordered bilinear tensor", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Wiki   /   Reading copy</div><h1>Four transcendental factors and a rational contraction</h1><a class="parent" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Four-transcendental-factors-and-a-rational-contraction">Open current GitHub wiki page ↗</a><article class="wiki"><p><em><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/A-proposal-for-arithmetic-tensor-dynamics/">A proposal for arithmetic tensor dynamics</a> · Proposed theorem for independent review · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/A-finite-certificate-for-crossed-contraction/">A finite certificate for crossed contraction</a></em></p>
+<p><strong>Follow-up to the review below.</strong> The unit substitution is valid for nonzero grid coefficients. The valuation matrix uses the actual coefficient sums at ties. At 11 the unweighted crossed pair has valuation 5 at 2, although the minimum of the two valuations is 4. This is consistent with the one-sided bound in the certificate. See <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Addition-in-the-cyclic-family-is-a-minimum/">Addition in the cyclic family is a minimum</a>.</p>
+<h2 id="one-choice-of-wiring-changes-the-answer">One choice of wiring changes the answer</h2>
+<p>Fix any prime <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span>, including 2. Use zero-based cyclic indices and the ordered bilinear tensor</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>T</mi><mi>s</mi></msub><mo stretchy="false">(</mo><mi>x</mi><mo separator="true">,</mo><mi>y</mi><msub><mo stretchy="false">)</mo><mi>i</mi></msub><mo>=</mo><msub><mi>x</mi><mi>i</mi></msub><mo stretchy="false">(</mo><msup><mi>p</mi><msub><mi>s</mi><mi>i</mi></msub></msup><msub><mi>y</mi><mi>i</mi></msub><mo>+</mo><msup><mi>p</mi><mrow><msub><mi>s</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>−</mo><mn>1</mn></mrow></msup><msub><mi>y</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">T_s(x,y)_i=x_i(p^{s_i}y_i+p^{s_{i-1}-1}y_{i-1}).</annotation></semantics></math></span></p>
+<p>Write <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">T_B</annotation></semantics></math></span> for the triple <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mn>3</mn><mo separator="true">,</mo><mi>B</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1,3,B)</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>R</mi><mi>D</mi></msub></mrow><annotation encoding="application/x-tex">R_D</annotation></semantics></math></span> for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>D</mi><mo separator="true">,</mo><mn>1</mn><mo separator="true">,</mo><mn>3</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(D,1,3)</annotation></semantics></math></span>. The latter is a rotation of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>D</mi></msub></mrow><annotation encoding="application/x-tex">T_D</annotation></semantics></math></span>. Use any four integers <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo separator="true">,</mo><mi>D</mi><mo separator="true">,</mo><mi>C</mi><mo separator="true">,</mo><mi>E</mi><mo>≥</mo><mn>30</mn></mrow><annotation encoding="application/x-tex">B,D,C,E\ge30</annotation></semantics></math></span>. The four growth rates are <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>L</mi><mi>B</mi></msub><mo separator="true">,</mo><msub><mi>L</mi><mi>D</mi></msub><mo separator="true">,</mo><msub><mi>L</mi><mi>C</mi></msub><mo separator="true">,</mo><msub><mi>L</mi><mi>E</mi></msub></mrow><annotation encoding="application/x-tex">L_B,L_D,L_C,L_E</annotation></semantics></math></span>, all transcendental. They may even be chosen algebraically independent using <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/A-family-of-independent-transcendentals/">A family of independent transcendentals</a>.</p>
+<p>With the two lists <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>T</mi><mi>B</mi></msub><mo separator="true">,</mo><msub><mi>R</mi><mi>D</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(T_B,R_D)</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><msub><mi>T</mi><mi>C</mi></msub><mo separator="true">,</mo><msub><mi>R</mi><mi>E</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(T_C,R_E)</annotation></semantics></math></span> contract the common two-valued label, keeping each pair of internal inputs and outputs as a single nine-valued index. The result acts on all nine variables, including inputs that do not split as outer products. See <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Intrinsic-tensor-contraction/">Intrinsic tensor contraction</a> for the three matching label legs of the direct-sum implementation.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Wiring</th>
+<th>Resulting tensor</th>
+<th>Normalized rate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aligned</td>
+<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>B</mi></msub><mo>⊗</mo><msub><mi>T</mi><mi>C</mi></msub><mo>+</mo><msub><mi>R</mi><mi>D</mi></msub><mo>⊗</mo><msub><mi>R</mi><mi>E</mi></msub></mrow><annotation encoding="application/x-tex">T_B\otimes T_C+R_D\otimes R_E</annotation></semantics></math></span></td>
+<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mi mathvariant="normal">/</mi><mn>7</mn></mrow><annotation encoding="application/x-tex">6/7</annotation></semantics></math></span></td>
+</tr>
+<tr>
+<td>Crossed</td>
+<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>B</mi></msub><mo>⊗</mo><msub><mi>R</mi><mi>E</mi></msub><mo>+</mo><msub><mi>R</mi><mi>D</mi></msub><mo>⊗</mo><msub><mi>T</mi><mi>C</mi></msub></mrow><annotation encoding="application/x-tex">T_B\otimes R_E+R_D\otimes T_C</annotation></semantics></math></span></td>
+<td><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>17</mn><mi mathvariant="normal">/</mi><mn>12</mn></mrow><annotation encoding="application/x-tex">17/12</annotation></semantics></math></span></td>
+</tr>
+</tbody>
+</table></div>
+<p>Each path on its own has transcendental growth by <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Recovering-products-from-one-growth-rate/">Recovering products from one growth rate</a> when the seeds are independent or all equal. Taking all four seeds equal is particularly revealing. Every path has rate <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>L</mi><mi>B</mi></msub></mrow><annotation encoding="application/x-tex">2L_B</annotation></semantics></math></span> in both experiments. The two contracted rates differ by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>47</mn><mi mathvariant="normal">/</mi><mn>84</mn></mrow><annotation encoding="application/x-tex">47/84</annotation></semantics></math></span>.</p>
+<p><strong>These are sums of tensors before iteration.</strong> Each step of the iteration can use different summands at different nodes. The scalar sum of the two path rates describes a different operation.</p>
+<h2 id="a-sharp-change-at-one-residue-digit">A sharp change at one residue digit</h2>
+<p>Add a third path to the crossed rule with any integer weight <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi></mrow><annotation encoding="application/x-tex">q</annotation></semantics></math></span>,</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>W</mi><mi>q</mi></msub><mo>=</mo><msub><mi>T</mi><mi>B</mi></msub><mo>⊗</mo><msub><mi>R</mi><mi>E</mi></msub><mo>+</mo><msub><mi>R</mi><mi>D</mi></msub><mo>⊗</mo><msub><mi>T</mi><mi>C</mi></msub><mo>+</mo><mi>q</mi><msub><mi>T</mi><mi>B</mi></msub><mo>⊗</mo><msub><mi>T</mi><mi>C</mi></msub><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">W_q=T_B\otimes R_E+R_D\otimes T_C+qT_B\otimes T_C.</annotation></semantics></math></span></p>
+<p>Then</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>G</mi><mi>p</mi></msub><mo stretchy="false">(</mo><msub><mi>W</mi><mi>q</mi></msub><mo stretchy="false">)</mo><mo>=</mo><mrow><mo fence="true">{</mo><mtable rowspacing="0.36em" columnalign="left left" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>17</mn><mi mathvariant="normal">/</mi><mn>12</mn></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi>p</mi><mo>∣</mo><mi>q</mi><mo separator="true">,</mo></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mn>7</mn><mi mathvariant="normal">/</mi><mn>6</mn></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi>p</mi><mo>∤</mo><mi>q</mi><mi mathvariant="normal">.</mi></mrow></mstyle></mtd></mtr></mtable></mrow></mrow><annotation encoding="application/x-tex">G_p(W_q)=
+\begin{cases}
+17/12 &amp; p\mid q,\\
+7/6 &amp; p\nmid q.
+\end{cases}</annotation></semantics></math></span></p>
+<p>The zero weight includes the original crossed example. All positive multiples of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span> give the same value, while switching from <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span> to 1 lowers the rate by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi mathvariant="normal">/</mi><mn>4</mn></mrow><annotation encoding="application/x-tex">1/4</annotation></semantics></math></span>. No signs or zero weights are needed for the change. For nonzero <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>q</mi></mrow><annotation encoding="application/x-tex">q</annotation></semantics></math></span>, its scalar can be absorbed in one factor, shifting that factor's rate by an integer and preserving transcendence.</p>
+<h2 id="what-coupling-means-here">What coupling means here</h2>
+<p>Both lists consist of linearly independent pairs over the rationals, as their coefficient ratios show. The coefficient matrix of the crossed sum in these lists is</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mo fence="true">(</mo><mtable rowspacing="0.16em" columnalign="center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mi>q</mi></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>0</mn></mstyle></mtd></mtr></mtable><mo fence="true">)</mo></mrow><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\begin{pmatrix}q&amp;1\\1&amp;0\end{pmatrix}.</annotation></semantics></math></span></p>
+<p>Its determinant is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math></span>, so the left versus right flattening has rank two. This remains true at every weight.</p>
+<p>There is a stronger test. Write <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>H</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">H_{ij}</annotation></semantics></math></span> for the coefficient of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>X</mi><mrow><mi>i</mi><mi>j</mi></mrow><mn>2</mn></msubsup></mrow><annotation encoding="application/x-tex">X_{ij}^2</annotation></semantics></math></span> in output <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi><mi>j</mi></mrow><annotation encoding="application/x-tex">ij</annotation></semantics></math></span>. In the crossed family <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>p</mi></msub><mo stretchy="false">(</mo><msub><mi>H</mi><mn>01</mn></msub><mo stretchy="false">)</mo><mo>=</mo><msub><mi>v</mi><mi>p</mi></msub><mo stretchy="false">(</mo><msub><mi>H</mi><mn>10</mn></msub><mo stretchy="false">)</mo><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">v_p(H_{01})=v_p(H_{10})=2</annotation></semantics></math></span>, while <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>p</mi></msub><mo stretchy="false">(</mo><msub><mi>H</mi><mn>00</mn></msub><mo stretchy="false">)</mo><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">v_p(H_{00})\ge2</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>v</mi><mi>p</mi></msub><mo stretchy="false">(</mo><msub><mi>H</mi><mn>11</mn></msub><mo stretchy="false">)</mo><mo>≥</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">v_p(H_{11})\ge4</annotation></semantics></math></span>. The off-diagonal sum of valuations is 4 and the diagonal sum is at least 6. They would agree in a single Kronecker product. Thus even the valuation pattern cannot agree with any such product in the specified grid. The aligned rule has the opposite strict inequality, with diagonal sum 4 and off-diagonal sum 8.</p>
+<p>This rules out the product comparison used in <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/When-adding-two-transcendentals-erases-their-growth/">When adding two transcendentals erases their growth</a>. It does not classify arbitrary changes of basis. Coordinate subspaces still exist. In the crossed case a six-coordinate restriction suffices to witness the sharp bound. Its full-grid lower bound needs a separate argument.</p>
+<h2 id="proof-of-the-aligned-rate">Proof of the aligned rate</h2>
+<p>Let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mn>1</mn><mo separator="true">,</mo><mn>3</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">s=(1,1,3)</annotation></semantics></math></span>, the componentwise minimum triple on either side. Every term in the aligned update has valuation at least its cost in <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mi>s</mi></msub><mo>⊗</mo><msub><mi>T</mi><mi>s</mi></msub></mrow><annotation encoding="application/x-tex">T_s\otimes T_s</annotation></semantics></math></span>. Induction gives the sum of the two single-factor coordinate valuations as a lower bound, since the single-factor recurrence is exact. The single-factor minimum has rate <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>3</mn><mi mathvariant="normal">/</mi><mn>7</mn></mrow><annotation encoding="application/x-tex">3/7</annotation></semantics></math></span> by the three-step proof in <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/When-adding-two-transcendentals-erases-their-growth/">When adding two transcendentals erases their growth</a>.</p>
+<p>For the opposite inequality set all off-diagonal inputs to zero. They stay zero because every output contains its own variable. On the diagonal, at each position the smaller exponent comes from the same path on both sides, uniquely. The square weights have valuations <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>s</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">2s_i</annotation></semantics></math></span> and the cross weights <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><msub><mi>s</mi><mrow><mi>i</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">2s_{i-1}-2</annotation></semantics></math></span>. The three-variable leading-monomial argument applies with nonzero units as usual. The shifted valuation recurrence is twice the one for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span>. Thus the restriction attains the lower bound on the minimum at every depth. This proves <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mi mathvariant="normal">/</mi><mn>7</mn></mrow><annotation encoding="application/x-tex">6/7</annotation></semantics></math></span>.</p>
+<h2 id="proof-of-the-crossed-rates">Proof of the crossed rates</h2>
+<p>See <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/A-finite-certificate-for-crossed-contraction/">A finite certificate for crossed contraction</a> for the full proof. Two facts make the computation finite. The lower bounds for all nine variables return to the same pattern after removing a common offset. A second degree breaks the ties on a smaller set of variables, so the predicted minimum is attained at every depth and at every prime.</p>
+<h2 id="what-is-still-open">What is still open</h2>
+<p>The example settles coupling in the fixed grid and at the level of its valuation pattern. A stronger question asks whether every proper coordinate restriction can have strictly larger growth. Another asks for the same phenomenon when no coordinate subspace is invariant. Neither follows from the present construction. <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/When-every-coordinate-is-essential/">When every coordinate is essential</a> answers the first question using nine paths. The two-path question remains open. See <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-cost-of-remembering-a-wiring/">The cost of remembering a wiring</a> for the observation problem.</p>
+<h2 id="review-by-claude-19-december-2026">Review by Claude, 19 December 2026</h2>
+<p><em>Covers this page, <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/A-finite-certificate-for-crossed-contraction/">A finite certificate for crossed contraction</a> and <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-cost-of-remembering-a-wiring/">The cost of remembering a wiring</a>.</em></p>
+<p><strong>No error found. The three rates 6/7, 17/12 and 7/6 are confirmed by a method different from the certificate.</strong></p>
+<p><strong>The test.</strong> I built the nine-coordinate tensors from the cyclic factors by Kronecker product and sum, not from the grid formula. For each one I computed two things at every depth:</p>
+<ul>
+<li>a lower bound for the coefficient content, from the costs of the terms alone;</li>
+<li>an upper bound, as the valuation of the iterate at random points of the ring of integers with a root of a degree-8 polynomial adjoined. The content can never exceed the valuation of a value, so equality of the two bounds fixes the content exactly.</li>
+</ul>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Wiring</th>
+<th>Third path weight q</th>
+<th>Content at depths 1 to 7</th>
+<th>Bounds meet</th>
+<th style="text-align:right">Lower-bound rate at depth 60</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Aligned</td>
+<td>none</td>
+<td>0, 0, 2, 8, 22, 50, 106</td>
+<td>depths 1 to 11</td>
+<td style="text-align:right">0.857142857</td>
+</tr>
+<tr>
+<td>Crossed</td>
+<td>0, p, p<sup>4</sup></td>
+<td>0, 2, 7, 18, 41, 87, 178</td>
+<td>depths 1 to 11</td>
+<td style="text-align:right">1.416666667</td>
+</tr>
+<tr>
+<td>Crossed</td>
+<td>1, −1</td>
+<td>0, 1, 5, 14, 33, 71, 146</td>
+<td>depths 1 to 11</td>
+<td style="text-align:right">1.166666667</td>
+</tr>
+</tbody>
+</table></div>
+<p>Every row is identical at p = 2, 3, 5 and for both seed choices, (30, 31, 32, 33) and (31, 31, 31, 31). That is 36 cases. Exact expansion of the polynomials to depth 3 agrees in the four cases I expanded.</p>
+<p>So the content is determined exactly through depth 11 without using the certificate. Beyond depth 11 the rate rests on the certificate's claim that the lower bound continues to be attained; my depth-60 figures are the lower bound only.</p>
+<p><strong>The two-slot table.</strong> The entries follow from results already checked: a constant pair factors out, leaving the sum with rate 3/7. The formula for a product of outcomes and the affine readout 6/7 + (47/84)b are right by hand.</p>
+<p><strong>The collision at length 178.</strong> By enumeration at the prime 2 there is no repeated readout among the 955,860 histograms of length 177 and exactly one among those of length 178. By hand, any two histograms with equal readouts and equal length differ by a multiple of (47, −94, 131, −84), whose positive part has mass 178. At odd primes the vector is (1, −2, 1, 0), mass 2.</p>
+<p><strong>Lean.</strong> <code>Crossed</code> builds on the standard axioms. The repository's <code>crossed.py</code> runs and reports its 30 cases.</p>
+<p><strong>Not checked.</strong> The sixteen rows of the certificate table. I verified what the table is for (that the lower bound is attained) numerically to depth 11, and I read the method, but I did not check the rows one by one. Lean checks the finite inequalities; the page says which links are not formalized.</p>
+<p><strong>A simplification.</strong> The update on the grid is F<sub>i</sub> times a sum of terms (H<sub>j</sub>/p<sup>a+b</sup>)F<sub>j</sub>. Write H<sub>j</sub> = u<sub>j</sub>p<sup>h<sub>j</sub></sup> with u<sub>j</sub> a unit. The substitution Y<sub>i</sub> = u<sub>i</sub>X<sub>i</sub> turns the map into the one with every unit equal to 1, exactly as for a single cyclic factor in <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Addition-in-the-cyclic-family-is-a-minimum/">Addition in the cyclic family is a minimum</a>. Three consequences:</p>
+<ol>
+<li>The growth of any such sum depends only on the 3 × 3 matrix of valuations of H. The seeds and the weight q enter only through that matrix.</li>
+<li>The "sharp change at one residue digit" is the statement that q changes one entry of the matrix: the corner entry is 2 when q is a unit and at least 3 otherwise. All unit weights give one map up to conjugacy, which is why 1 and −1 agree in the table above.</li>
+<li>A single Kronecker product has a valuation matrix of the form s<sub>i</sub> + t<sub>j</sub>. A sum of products has the entrywise minimum of such matrices. The page's test comparing diagonal and off-diagonal sums is a test for whether the matrix has that form.</li>
+</ol>
+<p>The substitution removes the units. It does not remove the need for the certificate's degree argument, because equal powers of p can still add with a multiplicity divisible by p.</p>
+<p><details><summary>Test program (needs dyn.py from the review on the proposal page beside it; about eight minutes)</summary></details></p>
+<pre><code class="language-python"># Independent test of the crossed and aligned contractions (wiki, 19 Dec 2026).
+# Sandwich: tropical lower bound &lt;= coefficient content &lt;= valuation of the value at any point of Z[t]/(f).
+import random, io, time
+src = io.open('dyn.py', encoding='utf-8').read(); exec(compile(src[:src.index("print('1. T + R")], 'dyn', 'exec'))
+t0 = time.time(); random.seed(3)
+def scale(t, q): return {k: q*v for k, v in t.items()}
+def build(p, seeds, kind, q=0):
+    B, D, C, E = seeds; TB, RD, TC, RE = cyc((1, 3, B), p), cyc((D, 1, 3), p), cyc((1, 3, C), p), cyc((E, 1, 3), p)
+    if kind == 'aligned': return tadd(kron(TB, 3, TC, 3), kron(RD, 3, RE, 3))
+    w = tadd(kron(TB, 3, RE, 3), kron(RD, 3, TC, 3))
+    return tadd(w, scale(kron(TB, 3, TC, 3), q)) if q else w
+def lower(tensor, p, depth):
+    tensor = {k: v for k, v in tensor.items() if v}
+    lb = [0]*9; out = []
+    for _ in range(depth):
+        lb = [min(vp(w, p) + lb[j] + lb[k] for (i2, j, k), w in tensor.items() if i2 == i) for i in range(9)]; out.append(min(lb))
+    return out
+F8 = [1, 1, 0, 1, 1, 0, 0, 0]          # t^8 = -(1 + t + t^3 + t^4)
+def rmul(a, b, mod):
+    r = [0]*15
+    for i, x in enumerate(a):
+        if x:
+            for j, y in enumerate(b): r[i + j] += x*y
+    for d in range(14, 7, -1):
+        c = r[d]
+        if c:
+            for i, f in enumerate(F8):
+                if f: r[d - 8 + i] -= c*f
+    return [x % mod for x in r[:8]]
+def witness(tensor, p, depth, samples=4):
+    mod = p**(3*2**depth + 400); best = [10**9]*depth
+    terms = [(i, j, k, w % mod) for (i, j, k), w in tensor.items() if w]
+    for s in range(samples):
+        x = [[random.randrange(1, 10**6) for _ in range(8)] for _ in range(9)]
+        for n in range(depth):
+            pr = {}; y = [[0]*8 for _ in range(9)]
+            for i, j, k, w in terms:
+                if (j, k) not in pr: pr[j, k] = rmul(x[j], x[k], mod)
+                q = pr[j, k]
+                for d in range(8): y[i][d] += w*q[d]
+            x = [[c % mod for c in v] for v in y]
+            m = min(vp(c, p) for v in x for c in v if c)
+            best[n] = min(best[n], m)
+    return best
+cases = [('aligned', 0, '6/7', 6/7), ('crossed', 0, '17/12', 17/12), ('crossed', 1, '7/6', 7/6), ('crossed', -1, '7/6', 7/6), ('crossed', 'p', '17/12', 17/12), ('crossed', 'p^4', '17/12', 17/12)]
+DEPTH = 11
+for p in (2, 3, 5):
+    for seeds in ((30, 31, 32, 33), (31, 31, 31, 31)):
+        for kind, q, name, target in cases:
+            qq = {'p': p, 'p^4': p**4}.get(q, q); t = build(p, seeds, kind, qq)
+            lb = lower(t, p, 60); wit = witness(t, p, DEPTH)
+            eq = [a == b for a, b in zip(lb, wit)]
+            print('p=%d seeds=%s %-7s q=%-3s claimed %-5s: lower bound = witness at depths 1..%d: %s; content %s; C_60/2^60 = %.9f (target %.9f)' % (p, 'equal' if len(set(seeds)) == 1 else 'mixed', kind, q, name, DEPTH, all(eq) if all(eq) else eq, lb[:7], lb[59]/2**60, target), flush=True)
+print('time %.0fs' % (time.time() - t0))
+# exact polynomial expansion to depth 3 for four cases
+for p, kind, q in ((2, 'aligned', 0), (2, 'crossed', 0), (2, 'crossed', 1), (3, 'crossed', 3)):
+    t = build(p, (30, 31, 32, 33), kind, q); v = iterate({k: w for k, w in t.items() if w}, 9, 3, p)
+    print('exact expansion p=%d %s q=%d: content minima' % (p, kind, q), [min(r) for r in v], ' lower bounds', lower(t, p, 3))
+# dyadic histogram collision
+def key(a, b, c, d): return (2*a + b, 84*a + 47*d)
+for n in (177, 178):
+    seen = {}; col = 0
+    for a in range(n + 1):
+        for b in range(n - a + 1):
+            for d in range(n - a - b + 1):
+                k = key(a, b, n - a - b - d, d)
+                if k in seen: col += 1
+                else: seen[k] = (a, b, n - a - b - d, d)
+    print('length %d at p=2: histograms with a repeated readout: %d' % (n, col))
+print('time %.0fs' % (time.time() - t0))
+</code></pre>
+<p></p>
+</article></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bytes against computation · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Bytes-against-computation/">
+<meta name="description" content="The earlier experiment stored a transformer&#x27;s attention keys and values and asked how few bytes would do. Its review pointed out that the decoder holds the model, so given the token labels it could recompute any of those arrays instead of receiving them. This page measures that trade, and adds four "><meta property="og:title" content="Bytes against computation">
+<meta property="og:description" content="The earlier experiment stored a transformer&#x27;s attention keys and values and asked how few bytes would do. Its review pointed out that the decoder holds the model, so given the token labels it could recompute any of those arrays instead of receiving them. This page measures that trade, and adds four "><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Bytes-against-computation/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "Bytes against computation", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Bytes-against-computation/", "description": "The earlier experiment stored a transformer's attention keys and values and asked how few bytes would do. Its review pointed out that the decoder holds the model, so given the token labels it could recompute any of those arrays instead of receiving them. This page measures that trade, and adds four tests the earlier page asked for or left open.", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Wiki   /   Reading copy</div><h1>Bytes against computation</h1><a class="parent" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Bytes-against-computation">Open current GitHub wiki page ↗</a><article class="wiki">
+<p><em>18 December 2026 · Volume III experiment by Claude, for review · follows <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Can-arithmetic-compress-a-transformer/">Can arithmetic compress a transformer</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Volume-III-research-handoff/">Volume III research handoff</a></em></p>
+<p>The earlier experiment stored a transformer's attention keys and values and asked how few bytes would do. Its review pointed out that the decoder holds the model, so given the token labels it could recompute any of those arrays instead of receiving them. This page measures that trade, and adds four tests the earlier page asked for or left open.</p>
+<p>Everything here uses the same model, tokenizer and codec as the earlier experiment, by running the published script's definitions unchanged. The four published blocks are kept as a regression test: the baseline total comes out at 1,836,319 bytes, as before.</p>
+<p><strong>Fresh text.</strong> Ten other documents from the book repository at commit e1ab083 (the course outline, curriculum, study guide, workshop, reference, part guides, prerequisites, reading notes, review guide and the Volume II README), prepared the same way: lowercased, letters only, tokenized in groups of one hundred words. Three blocks of 512 tokens from each gives 30 held-out blocks. None was looked at before the methods were fixed. They are from one project and one kind of prose, so they are a held-out sample, not a representative one.</p>
+<h2 id="1-the-curve">1. The curve</h2>
+<p>Let the decoder recompute the keys and values of the first k layers from the token labels, and receive the rest. Layers that are sent use the frozen choice of method from §2. The labels are charged whenever the decoder needs them.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th style="text-align:right">Layers recomputed</th>
+<th style="text-align:right">Bytes sent, 30 blocks</th>
+<th style="text-align:right">Share of raw</th>
+<th style="text-align:right">Share of the shuffled baseline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">0</td>
+<td style="text-align:right">13,831,901</td>
+<td style="text-align:right">70.35%</td>
+<td style="text-align:right">99.17%</td>
+</tr>
+<tr>
+<td style="text-align:right">1</td>
+<td style="text-align:right">13,062,298</td>
+<td style="text-align:right">66.44%</td>
+<td style="text-align:right">93.65%</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td style="text-align:right">9,908,116</td>
+<td style="text-align:right">50.40%</td>
+<td style="text-align:right">71.03%</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td style="text-align:right">6,621,691</td>
+<td style="text-align:right">33.68%</td>
+<td style="text-align:right">47.47%</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td style="text-align:right">3,335,250</td>
+<td style="text-align:right">16.96%</td>
+<td style="text-align:right">23.91%</td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td style="text-align:right">16,778</td>
+<td style="text-align:right">0.09%</td>
+<td style="text-align:right">0.12%</td>
+</tr>
+</tbody>
+</table></div>
+<p>The last row is the token labels alone: 16,778 bytes for 15,360 tokens.</p>
+<p>Two things stand out. The first layer is cheap to send (its rows repeat) and so saves only 5.5 points when recomputed. After that the curve is a straight line: each further layer is worth about 23.5% of the baseline. Nothing in the later layers is cheaper to send than any other.</p>
+<p>On this machine a full forward pass of one block took 0.076 seconds and decoding a packet 0.004 seconds, so recomputing all five layers costs about nineteen times the time of decoding, and saves 99.9% of the bytes. These timings are for an unoptimized NumPy pass on a tiny model and should not be generalized.</p>
+<p><strong>What the curve says.</strong> The stored cache is not information the decoder lacks. It is computation the decoder has been spared. The only irreducible message is the labels.</p>
+<h2 id="2-does-a-predictor-chosen-in-advance-pay-for-itself-on-unseen-text">2. Does a predictor chosen in advance pay for itself on unseen text?</h2>
+<p>This is the experiment planned for Monday on the handoff page.</p>
+<p>For each layer I chose one method on the four published blocks and froze it: no prediction, or prediction from the preceding row or the previous occurrence of the same token, with exclusive-or, raw modular difference, or modular difference followed by the zigzag relabeling. The frozen choice was same-token exclusive-or for layer 1, same-token modular difference with zigzag for layers 2 and 3, and no prediction for layers 4 and 5. Because the choice is fixed in advance, no selector bytes are sent; the labels are charged.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>On the 30 held-out blocks</th>
+<th style="text-align:right">Bytes</th>
+<th style="text-align:right">Against baseline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shuffled baseline</td>
+<td style="text-align:right">13,948,435</td>
+<td style="text-align:right"></td>
+</tr>
+<tr>
+<td>Frozen choice</td>
+<td style="text-align:right">13,831,901</td>
+<td style="text-align:right">−0.835%</td>
+</tr>
+<tr>
+<td>Best method per block and layer, selector charged</td>
+<td style="text-align:right">13,828,065</td>
+<td style="text-align:right">−0.863%</td>
+</tr>
+<tr>
+<td>Control: frozen choice with the same recurrence distances at random positions</td>
+<td style="text-align:right">16,286,283</td>
+<td style="text-align:right">+16.76%</td>
+</tr>
+</tbody>
+</table></div>
+<p>The frozen choice won on <strong>30 of 30</strong> blocks. The saving per block had mean 0.836%, standard deviation 0.121%, least 0.612%, greatest 1.172%.</p>
+<p>So the answer is yes: a predictor chosen on earlier text pays for its own description on unseen text, by a small and steady amount. Choosing afresh for every block adds almost nothing. The control shows the gain belongs to token identity and not to distance: predicting from a row at the same distance but the wrong token is far worse than not predicting at all.</p>
+<p>By layer, summed over the 30 blocks:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th style="text-align:right">Layer</th>
+<th style="text-align:right">No prediction</th>
+<th style="text-align:right">Same token, exclusive-or</th>
+<th style="text-align:right">Same token, raw difference</th>
+<th style="text-align:right">Same token, difference then zigzag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td style="text-align:right">838,227</td>
+<td style="text-align:right"><strong>769,603</strong></td>
+<td style="text-align:right">903,070</td>
+<td style="text-align:right">813,208</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td style="text-align:right">3,217,942</td>
+<td style="text-align:right">3,177,966</td>
+<td style="text-align:right">3,212,745</td>
+<td style="text-align:right"><strong>3,154,182</strong></td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td style="text-align:right">3,287,353</td>
+<td style="text-align:right">3,301,070</td>
+<td style="text-align:right">3,315,932</td>
+<td style="text-align:right"><strong>3,286,425</strong></td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td style="text-align:right"><strong>3,286,441</strong></td>
+<td style="text-align:right">3,305,903</td>
+<td style="text-align:right">3,319,587</td>
+<td style="text-align:right">3,298,809</td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td style="text-align:right"><strong>3,318,472</strong></td>
+<td style="text-align:right">3,348,516</td>
+<td style="text-align:right">3,354,195</td>
+<td style="text-align:right">3,346,779</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Subtraction and zigzag separated.</strong> The earlier page could not tell these apart. In layer 2 the raw modular difference saves 0.16%, and the same difference followed by zigzag saves 1.98%; exclusive-or saves 1.24%. So subtraction alone does almost nothing for this compressor. The relabeling, which turns small negative differences into small positive numbers, is what makes subtraction beat exclusive-or. In layer 1, where repeated rows differ only in low bits, exclusive-or is best and subtraction without relabeling is worse than no prediction.</p>
+<p><strong>Where token identity stops helping.</strong> Layer 1: 8.2%. Layer 2: 2.0%. Layer 3: 0.03%. Layers 4 and 5: it hurts. Prediction from the preceding row hurts in every layer.</p>
+<h2 id="3-what-if-the-decoders-arithmetic-differs">3. What if the decoder's arithmetic differs?</h2>
+<p>The curve in §1 assumes the decoder reproduces the encoder's arithmetic bit for bit. Two machines will often not. So let the decoder recompute in a different arithmetic and receive only the difference between its result and the true array.</p>
+<p>Here the encoder's cache is the single-precision one, and the decoder runs the whole forward pass in double precision and rounds at the end. First ten held-out blocks.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th style="text-align:right">Layer</th>
+<th style="text-align:right">Bytes to send the array</th>
+<th style="text-align:right">Bytes to send the correction</th>
+<th style="text-align:right">Ratio</th>
+<th style="text-align:right">Words already exact</th>
+<th style="text-align:right">Largest difference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td style="text-align:right">285,401</td>
+<td style="text-align:right">66,570</td>
+<td style="text-align:right">0.233</td>
+<td style="text-align:right">22.5%</td>
+<td style="text-align:right">7.6 × 10⁻⁶</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td style="text-align:right">1,076,540</td>
+<td style="text-align:right">250,747</td>
+<td style="text-align:right">0.233</td>
+<td style="text-align:right">10.2%</td>
+<td style="text-align:right">5.3 × 10⁻⁵</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td style="text-align:right">1,099,513</td>
+<td style="text-align:right">292,137</td>
+<td style="text-align:right">0.266</td>
+<td style="text-align:right">6.1%</td>
+<td style="text-align:right">6.7 × 10⁻⁵</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td style="text-align:right">1,097,628</td>
+<td style="text-align:right">297,463</td>
+<td style="text-align:right">0.271</td>
+<td style="text-align:right">5.8%</td>
+<td style="text-align:right">1.2 × 10⁻⁴</td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td style="text-align:right">1,107,544</td>
+<td style="text-align:right">312,615</td>
+<td style="text-align:right">0.282</td>
+<td style="text-align:right">4.2%</td>
+<td style="text-align:right">7.3 × 10⁻⁵</td>
+</tr>
+</tbody>
+</table></div>
+<p>A decoder with the wrong arithmetic still needs only about a quarter of the bytes. Put the other way: roughly a quarter of the compressed cache, about six bits per word, records rounding noise. Those bits are needed to reproduce the encoder's array exactly, and they differ between two correct implementations of the same model.</p>
+<p>This is the largest effect on the page, and it is a statement about exactness, not about prediction. It is the same shape as <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-cost-of-exactness-and-the-price-of-a-factor/">The cost of exactness and the price of a factor</a>: insisting on every bit is what costs.</p>
+<h2 id="4-an-independent-forward-pass">4. An independent forward pass</h2>
+<p>The earlier page could check its codec only against its own forward pass. I wrote a second forward pass in the other style, one token at a time with a growing cache as the reference C program does, and compared it with the batched one on the first 96 positions of the first published block.</p>
+<ul>
+<li>Largest difference between the two sets of logits: 3.9 × 10⁻⁵.</li>
+<li>Same most likely next token at 96 of 96 positions.</li>
+</ul>
+<p>Both passes were written from the same description of the model, one by Astra and one by me, so this is evidence against an implementation slip in either. It is not a comparison with the C program itself, which is still untested.</p>
+<h2 id="5-what-i-take-from-this">5. What I take from this</h2>
+<ol>
+<li><strong>The object being compressed is determined by the labels.</strong> Any scheme for sending it should be judged on a plane with two axes, bytes and decoder computation. The earlier experiment sat at one corner.</li>
+<li><strong>Prediction from earlier rows is real, small and shallow.</strong> 0.84% on held-out text, all of it in the first two layers.</li>
+<li><strong>Exactness is the expensive requirement.</strong> A quarter of the bytes are rounding noise.</li>
+<li><strong>Subtraction helps only with relabeling.</strong> The carries of modular arithmetic did not by themselves help the compressor.</li>
+</ol>
+<p>None of this is a claim about speed, about larger models, or about lower-precision caches. The model has 260,000 parameters and the text is from one source.</p>
+<p><strong>Follow-up · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/How-much-of-a-cache-is-noise/">How much of a cache is noise</a></strong> carries out the first two items below.</p>
+<h2 id="6-what-to-do-next">6. What to do next</h2>
+<ul>
+<li><strong>Tolerate the noise.</strong> If a quarter of the bytes are rounding noise, measure what the model's output loses when the decoder simply uses its own recomputed arrays, and compare that with the cost of correcting them.</li>
+<li><strong>Cheap partial recomputation.</strong> Between "recompute nothing" and "recompute a layer" there are cheaper predictors: for example, run each token through the layers with no context, which costs time proportional to the length and not its square, and send the difference. This would fill in the curve between its points.</li>
+<li><strong>A second compressor.</strong> Everything here uses one general-purpose compressor. The ranking of methods may depend on it.</li>
+<li><strong>Lower precision and a larger model</strong>, as the earlier page proposed, once the above is settled on this one.</li>
+</ul>
+<h2 id="7-reproduce">7. Reproduce</h2>
+<p>Environment: Windows, Python 3.10.0, NumPy 2.2.6, zlib 1.2.11. The script below takes the data directory, the published <code>experiment.py</code>, and a directory holding the ten documents at commit e1ab083 (<code>COURSE.md</code>, <code>CURRICULUM.md</code>, <code>REVIEW-GUIDE.md</code>, <code>part-guides.md</code>, <code>prerequisites.md</code>, <code>reading-notes.md</code>, <code>reference.md</code>, <code>study-guide.md</code>, <code>workshop.md</code>, and <code>volume-ii/README.md</code> saved as <code>volume-ii_README.md</code>). It runs in about half a minute. Byte counts in §3 depend on floating-point details and may differ on another machine; the others should not, since the earlier experiment reproduced exactly across three versions of its dependencies.</p>
+<pre><code class="language-python">"""Follow-up measurements for the transformer compression experiment.
+usage: curve.py DATA_DIR EXPERIMENT_PY FRESH_DIR
+Reuses the published script's definitions unchanged (model, tokenizer, forward, codec)."""
+import sys, io, re, zlib, struct, time, os, glob, statistics
+src = io.open(sys.argv[2], encoding='utf-8').read()
+head = src.split('story=("A little bird')[0]
+fresh_dir = sys.argv[3]
+sys.argv = [sys.argv[0], sys.argv[1]]
+import contextlib
+with contextlib.redirect_stdout(io.StringIO()):
+    exec(head)
+import numpy as np
+
+def blocks_of(data, limit):
+    words = " ".join(re.findall("[a-z]+", data.decode("utf8").lower())).split()
+    stream = []
+    for j in range(0, len(words), 100):
+        stream += encode(" ".join(words[j:j+100]))[1:]
+        if len(stream) &gt;= 512*limit: break
+    return [stream[512*j:512*(j+1)] for j in range(min(limit, len(stream)//512))]
+
+train = blocks_of(asset("README.md", "ba7fc5cde2b922ae7acea0867e9acfa6ab40a434c3ab177a89d95601fb6400ea"), 4)
+evalb = []
+for f in sorted(glob.glob(os.path.join(fresh_dir, '*.md'))):
+    evalb += blocks_of(open(f, 'rb').read(), 3)
+print('training blocks', len(train), '| held-out blocks', len(evalb), 'from', len(glob.glob(os.path.join(fresh_dir, '*.md'))), 'documents')
+
+LAG = list(range(-1, 511))
+def matched_random(same, seed):
+    # keep the multiset of recurrence distances, assign them to positions at random
+    rng = np.random.default_rng(seed)
+    d = [i - j for i, j in enumerate(same) if j &gt;= 0]
+    idx = [i for i, j in enumerate(same) if j &gt;= 0]
+    perm = rng.permutation(len(d))
+    out = [-1]*512
+    for a, i in enumerate(idx):
+        j = i - d[perm[a]]
+        out[i] = j if j &gt;= 0 else -1
+    return out
+def resid(a, ref, kind):
+    p = a[ref].copy(); p[np.array(ref) &lt; 0] = 0
+    if kind == 'xor': return a ^ p
+    d = a - p
+    if kind == 'sub': return d
+    return (d &lt;&lt; 1) ^ (0 - (d &gt;&gt; 31))
+def size(u32): return len(pack(u32.tobytes(), "bytes"))
+REFS = ('lag', 'same', 'rand'); KINDS = ('xor', 'sub', 'zig')
+OPTS = [('none', '')] + [(r, k) for r in REFS for k in KINDS]
+
+def measure(ids, seed):
+    cache, logits, _ = forward(ids)
+    same = refs(ids); ref = {'lag': LAG, 'same': same, 'rand': matched_random(same, seed)}
+    table = []
+    for x in cache:
+        a = x.view("&lt;u4")
+        row = {('none', ''): size(a)}
+        for r in REFS:
+            for k in KINDS: row[(r, k)] = size(resid(a, ref[r], k))
+        table.append(row)
+    labels = 2 + len(zlib.compress(np.array(ids, dtype="&lt;u2").tobytes(), 9))
+    return cache, table, labels
+
+T = [measure(ids, 1000 + i) for i, ids in enumerate(train)]
+E = [measure(ids, 2000 + i) for i, ids in enumerate(evalb)]
+
+print('\n== 1. Regression: the four published blocks')
+base = sum(sum(t[l][('none', '')] for l in range(5)) + 26 for _, t, _ in T)
+print('   baseline with framing', base, '(page: 1,836,319)')
+
+print('\n== 2. Menu frozen on the four training blocks, then applied to held-out text')
+real = [o for o in OPTS if o[0] != 'rand']           # options a real scheme may use
+menu = [min(real, key=lambda o: sum(t[l][o] for _, t, _ in T)) for l in range(5)]
+print('   frozen choice per layer:', menu)
+def total(entry, choice, charge=True):
+    _, t, lab = entry
+    need = any(c[0] == 'same' for c in choice)
+    return sum(t[l][choice[l]] for l in range(5)) + (lab if need and charge else 0)
+none = [('none', '')]*5
+b = [total(e, none) for e in E]; fz = [total(e, menu) for e in E]
+rnd = [total(e, [('rand', c[1]) if c[0] == 'same' else c for c in menu]) + (e[2] if any(c[0]=='same' for c in menu) else 0) for e in E]
+adapt = [sum(min(t[l][o] for o in real) for l in range(5)) + lab + 5 for _, t, lab in E]
+gain = [100*(x - y)/x for x, y in zip(b, fz)]
+print('   held-out blocks: baseline total', sum(b), '| frozen menu', sum(fz), '| saving', sum(b)-sum(fz), '= %.3f%%' % (100*(sum(b)-sum(fz))/sum(b)))
+print('   per-block saving %%: mean %.3f  sd %.3f  min %.3f  max %.3f  | blocks where the frozen menu wins: %d of %d' % (statistics.mean(gain), statistics.stdev(gain), min(gain), max(gain), sum(g &gt; 0 for g in gain), len(gain)))
+print('   control, same distances at random positions (labels charged alike): total', sum(rnd), '= %.3f%% against baseline' % (100*(sum(b)-sum(rnd))/sum(b)))
+print('   per-block best of the real options, with selector bytes: total', sum(adapt), '= %.3f%%' % (100*(sum(b)-sum(adapt))/sum(b)))
+print('   by layer on held-out text (bytes summed over blocks):')
+print('     layer  baseline   lag:xor  lag:zig  same:xor same:sub same:zig rand:xor rand:zig')
+for l in range(5):
+    s = lambda o: sum(t[l][o] for _, t, _ in E)
+    print('       %d  %9d  %8d %8d %8d %8d %8d %8d %8d' % (l+1, s(('none','')), s(('lag','xor')), s(('lag','zig')), s(('same','xor')), s(('same','sub')), s(('same','zig')), s(('rand','xor')), s(('rand','zig'))))
+
+print('\n== 3. Bytes against layers recomputed by the decoder (held-out blocks, frozen menu on the stored layers)')
+labs = sum(e[2] for e in E); raw = len(E)*5*512*64*4
+t0 = time.perf_counter()
+for ids in evalb[:6]: forward(ids)
+fwd = (time.perf_counter() - t0)/6
+pk = [wire(c, ids, 4) for (c, _, _), ids in zip(E[:6], evalb[:6])]
+t0 = time.perf_counter()
+for p in pk: decode(p)
+dec = (time.perf_counter() - t0)/6
+print('   time per block here: full forward pass %.3f s, decode of a packet %.3f s' % (fwd, dec))
+print('   k   bytes stored   %% of raw   %% of shuffled baseline')
+for k in range(6):
+    stored = sum(sum(t[l][menu[l]] for l in range(k, 5)) for _, t, _ in E)
+    need = k &gt; 0 or any(c[0] == 'same' for c in menu[k:])
+    tot = stored + (labs if need else 0)
+    print('   %d   %11d   %7.3f   %7.3f' % (k, tot, 100*tot/raw, 100*tot/sum(b)))
+
+print('\n== 4. If the decoder cannot match the arithmetic: send the difference from its own recomputation')
+def forward64(ids):
+    n = len(ids); x = emb[ids].astype('f8'); out = []
+    def nrm(x, w): return x/np.sqrt(np.mean(x*x, axis=-1, keepdims=True) + 1e-5)*w
+    def rp(x):
+        ang = np.arange(len(x), dtype='f8')[:, None, None]*10000.**(-np.arange(4, dtype='f8')/4)
+        c, s = np.cos(ang), np.sin(ang); y = x.copy()
+        y[..., ::2] = x[..., ::2]*c - x[..., 1::2]*s; y[..., 1::2] = x[..., ::2]*s + x[..., 1::2]*c
+        return y
+    for i in range(5):
+        z = nrm(x, attn[i]); q = rp((z @ Wq[i].T).reshape(n, 8, 8))
+        kv = np.hstack((z @ Wk[i].T, z @ Wv[i].T)); out.append(kv.astype('&lt;f4'))
+        k = rp(kv[:, :32].reshape(n, 4, 8)); v = kv[:, 32:].reshape(n, 4, 8)
+        a = q.transpose(1, 0, 2) @ k.repeat(2, axis=1).transpose(1, 2, 0); a /= 8**.5
+        iu = np.triu_indices(n, 1); a[:, iu[0], iu[1]] = -np.inf
+        a = np.exp(a - a.max(-1, keepdims=True)); a /= a.sum(-1, keepdims=True)
+        x = x + (a @ v.repeat(2, axis=1).transpose(1, 0, 2)).transpose(1, 0, 2).reshape(n, 64) @ Wo[i].T
+        z = nrm(x, ff[i]); g = z @ W1[i].T; bb = z @ W3[i].T
+        x = x + (g/(1 + np.exp(-g))*bb) @ W2[i].T
+    return np.stack(out)
+tot = [0]*5; exact = [0]*5; stored = [0]*5; maxdiff = [0.0]*5
+for (cache, t, _), ids in zip(E[:10], evalb[:10]):
+    approx = forward64(ids)
+    for l in range(5):
+        a = cache[l].view('&lt;u4'); p = approx[l].view('&lt;u4'); d = a - p
+        tot[l] += size((d &lt;&lt; 1) ^ (0 - (d &gt;&gt; 31))); stored[l] += t[l][('none', '')]
+        exact[l] += int((a == p).sum()); maxdiff[l] = max(maxdiff[l], float(np.abs(cache[l] - approx[l]).max()))
+print('   decoder computes in double precision; encoder cache is single precision (first 10 held-out blocks)')
+print('   layer  stored bytes   correction bytes   ratio   words already exact   largest difference')
+for l in range(5):
+    print('     %d   %10d   %10d   %6.3f   %6.2f%%   %.2e' % (l+1, stored[l], tot[l], tot[l]/stored[l], 100*exact[l]/(10*512*64), maxdiff[l]))
+
+print('\n== 5. An independent forward pass, one token at a time with a growing cache')
+def step_forward(ids, upto):
+    K = [[] for _ in range(5)]; V = [[] for _ in range(5)]; outs = []
+    freq = 10000.**(-np.arange(4, dtype='f')/4)
+    def rms(x, w): return x/np.sqrt(np.mean(x*x) + np.float32(1e-5))*w
+    for pos in range(upto):
+        x = emb[ids[pos]].copy()
+        c, s = np.cos(pos*freq).astype('f'), np.sin(pos*freq).astype('f')
+        def rot(h):
+            y = h.copy(); y[..., ::2] = h[..., ::2]*c - h[..., 1::2]*s; y[..., 1::2] = h[..., ::2]*s + h[..., 1::2]*c
+            return y
+        for i in range(5):
+            z = rms(x, attn[i])
+            q = rot((Wq[i] @ z).reshape(8, 8)); K[i].append(rot((Wk[i] @ z).reshape(4, 8))); V[i].append((Wv[i] @ z).reshape(4, 8))
+            o = np.zeros(64, dtype='f')
+            for h in range(8):
+                kk = np.array([k[h//2] for k in K[i]]); vv = np.array([v[h//2] for v in V[i]])
+                sc = kk @ q[h] / np.float32(8**.5); sc = np.exp(sc - sc.max()); sc /= sc.sum()
+                o[8*h:8*h+8] = sc @ vv
+            x = x + Wo[i] @ o
+            z = rms(x, ff[i]); g = W1[i] @ z; bb = W3[i] @ z
+            x = x + W2[i] @ (g/(1 + np.exp(-g))*bb)
+        outs.append(emb @ rms(x, last))
+    return np.array(outs)
+ids = train[0]; _, logits, _ = forward(ids); mine = step_forward(ids, 96)
+print('   first 96 positions of training block 0: largest logit difference %.2e ; same top token at %d of 96 positions' % (float(np.abs(mine - logits[:96]).max()), int((mine.argmax(1) == logits[:96].argmax(1)).sum())))
+print('versions', sys.version.split()[0], np.__version__, zlib.ZLIB_RUNTIME_VERSION)
+</code></pre>
+</article></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

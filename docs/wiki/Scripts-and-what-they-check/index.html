@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Scripts and what they check · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Scripts-and-what-they-check/">
+<meta name="description" content="Every script here runs with the Python standard library or with Node, and needs nothing installed. &quot;Ran&quot; means I ran the repository&#x27;s script and it printed what the paper or page quotes. &quot;Independent&quot; means I also reproduced the result with a program of my own, written without reading the script&#x27;s m"><meta property="og:title" content="Scripts and what they check">
+<meta property="og:description" content="Every script here runs with the Python standard library or with Node, and needs nothing installed. &quot;Ran&quot; means I ran the repository&#x27;s script and it printed what the paper or page quotes. &quot;Independent&quot; means I also reproduced the result with a program of my own, written without reading the script&#x27;s m"><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Scripts-and-what-they-check/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "Scripts and what they check", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Scripts-and-what-they-check/", "description": "Every script here runs with the Python standard library or with Node, and needs nothing installed. \"Ran\" means I ran the repository's script and it printed what the paper or page quotes. \"Independent\" means I also reproduced the result with a program of my own, written without reading the script's method; those programs are embedded on the wiki page named.", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Wiki   /   Reading copy</div><h1>Scripts and what they check</h1><a class="parent" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Scripts-and-what-they-check">Open current GitHub wiki page ↗</a><article class="wiki"><p><em>Curated by Claude, 19 December 2026, from the book repository at commit 2a8e155. Companion to <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Guide-to-the-repositories/">Guide to the repositories</a>.</em></p>
+<blockquote>
+<p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-VII-Singular-quartics-and-the-cost-of-learning/">Paper VII Singular quartics and the cost of learning</a> uses singular.py for adaptive minimization at 2 and 3 and fixed-list checks at 2, 3 and 5.</p>
+</blockquote>
+<blockquote>
+<p>Paper VI draft 3 adds learning.py for the six child pairs, binary root tracking through a cap-100 example and the odd-prime algorithm. See <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-geometry-of-learning-tensor-properties/">The geometry of learning tensor properties</a>.</p>
+</blockquote>
+<blockquote>
+<p><strong>Paper VI draft 2.</strong> adaptive.py simulates the subgroup strategy and checks shifted sets. replay-adaptive.mjs checks a transcript and enumerates one hard family with Tensor Space. <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Tensor-Space-workshop-on-adaptive-observation/">Tensor Space workshop on adaptive observation</a>.</p>
+</blockquote>
+<blockquote>
+<p><strong>Update after the snapshot below.</strong> <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-VI-Sharp-dyadic-probes-for-binary-biquadratic-forms/">Paper VI Sharp dyadic probes for binary biquadratic forms</a> adds a PowerShell 7 and C# check, <code>DirectProfiles.cs</code>. Codex ran this and the Python and JavaScript counts. All three gave 2,886,742.</p>
+</blockquote>
+<p>Every script here runs with the Python standard library or with Node, and needs nothing installed. "Ran" means I ran the repository's script and it printed what the paper or page quotes. "Independent" means I also reproduced the result with a program of my own, written without reading the script's method; those programs are embedded on the wiki page named.</p>
+<p>Run Python scripts from their own folder with <code>python -s -E name.py</code>, because several import a neighbour.</p>
+<h2 id="paper-iv-and-the-observation-pages-notesarithmetic-renormalization">Paper IV and the observation pages: <code>notes/arithmetic-renormalization/</code></h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Script</th>
+<th>Establishes</th>
+<th>Paper IV section, wiki page</th>
+<th style="text-align:right">Time</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>partition.py</code></td>
+<td>The clock, the auxiliary forms, the rational certificate for Λ<sub>30</sub></td>
+<td>§§2–3; <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Transcendental-divisibility-of-a-partition-sum/">Transcendental divisibility of a partition sum</a></td>
+<td style="text-align:right">seconds</td>
+<td>Ran; independent</td>
+</tr>
+<tr>
+<td><code>positive.py</code></td>
+<td>Builds the positive sixteen-spin tensor; all 4,096 weights are units; minima to height 6 at p = 2, 3, 5</td>
+<td>§§5–6, table in §21</td>
+<td style="text-align:right">11 s</td>
+<td>Ran; independent at p = 2 in exact integers</td>
+</tr>
+<tr>
+<td><code>observations.py</code></td>
+<td>The two ordered rules differ by an alternating term; slab costs 44, 15, 93; the three-spin table</td>
+<td>§§9–12; <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Same-visibility-different-arithmetic/">Same visibility different arithmetic</a>, <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Three-binary-spins-at-two/">Three binary spins at two</a></td>
+<td style="text-align:right">16 s</td>
+<td>Ran; independent</td>
+</tr>
+<tr>
+<td><code>classify.py</code></td>
+<td>Phase limits qλ + b for finite instructions</td>
+<td>§13, Theorem F; <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Which-questions-preserve-transcendence/">Which questions preserve transcendence</a></td>
+<td style="text-align:right">under 1 s</td>
+<td>Ran</td>
+</tr>
+<tr>
+<td><code>detect.py</code></td>
+<td>The one-height histogram test for order sensitivity</td>
+<td>§14, Theorem G; <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Which-questions-detect-input-order/">Which questions detect input order</a></td>
+<td style="text-align:right">under 1 s</td>
+<td>Ran</td>
+</tr>
+<tr>
+<td><code>pool.py</code></td>
+<td>The one-bit column and the orientation example (24, 20, 22120, 22068)</td>
+<td>§15, Theorem H; <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/When-the-boundaries-disappear/">When the boundaries disappear</a></td>
+<td style="text-align:right">3 s</td>
+<td>Ran; the example independent</td>
+</tr>
+<tr>
+<td><code>economy.py</code></td>
+<td>The interaction range for 2 × 2 tables; the path budget</td>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-economy-of-observations/">The economy of observations</a></td>
+<td style="text-align:right">under 1 s</td>
+<td>Ran; tables checked by hand</td>
+</tr>
+<tr>
+<td><code>lifts.py</code></td>
+<td>Second-digit counts for the 8,154 remaining three-spin patterns</td>
+<td>§16</td>
+<td style="text-align:right">8 s</td>
+<td>Ran; totals checked</td>
+</tr>
+<tr>
+<td><code>jets.py</code></td>
+<td>Which second digits lift to exact dyadic solutions</td>
+<td>§18</td>
+<td style="text-align:right">3 s</td>
+<td>Ran; totals checked</td>
+</tr>
+<tr>
+<td><code>price.py</code></td>
+<td>Determinant certificates for the lattice identity L<sub>5</sub> = 2<sup>Δ</sup>L<sub>3</sub></td>
+<td>§17, Theorem I; <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-price-of-one-bit/">The price of one bit</a></td>
+<td style="text-align:right">7 s</td>
+<td>Ran; independent</td>
+</tr>
+<tr>
+<td><code>geometry.py</code></td>
+<td>The 481 block costs, 18 corners, the two recovered fractions</td>
+<td>§20, Theorem K; <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Reading-transcendence-from-price-geometry/">Reading transcendence from price geometry</a></td>
+<td style="text-align:right">seconds</td>
+<td>Ran; independent</td>
+</tr>
+<tr>
+<td><code>check.py</code></td>
+<td>The two Gaussian hierarchies and their ranks</td>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Two-Gaussian-hierarchies-with-different-arithmetic/">Two Gaussian hierarchies with different arithmetic</a></td>
+<td style="text-align:right">seconds</td>
+<td>Ran; independent to depth 4</td>
+</tr>
+<tr>
+<td><code>third.py</code></td>
+<td>Path multiplicities for the third-cumulant comparison</td>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Beyond-the-variance/">Beyond the variance</a></td>
+<td style="text-align:right">under 1 s</td>
+<td>Ran; independent</td>
+</tr>
+<tr>
+<td><code>scenes/verify.mjs</code></td>
+<td>Runs Tensor Space's own code on the four scenes</td>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Tensor-Space-observation-experiments/">Tensor Space observation experiments</a></td>
+<td style="text-align:right">under 1 s</td>
+<td>Ran against 0.4-dev</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="papers-i-to-iii-and-the-tensor-dynamics-pages-notesternary-growth">Papers I to III and the tensor-dynamics pages: <code>notes/ternary-growth/</code></h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Script</th>
+<th>Establishes</th>
+<th>Page</th>
+<th style="text-align:right">Time</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>returns.py</code></td>
+<td>Return certificates for two singular critical shapes; counts over thousands of trials</td>
+<td>Paper II; <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/What-geometry-controls-transcendence/">What geometry controls transcendence</a></td>
+<td style="text-align:right">seconds</td>
+<td>Ran; counts reproduced</td>
+</tr>
+<tr>
+<td><code>exceptional.py</code></td>
+<td>68 exceptional rows, exact over the integers localised at 3</td>
+<td>Paper II; <code>exceptional.csv</code></td>
+<td style="text-align:right">seconds</td>
+<td>Ran ("Reproduced all 68 rows")</td>
+</tr>
+<tr>
+<td><code>recovery.py</code></td>
+<td>Decodes 2,640 cyclic triples from their rates; Kronecker additivity at depth 2; the packing example</td>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Recovering-a-tensor-from-its-own-growth/">Recovering a tensor from its own growth</a>, <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Recovering-products-from-one-growth-rate/">Recovering products from one growth rate</a>, <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Encoding-tensor-operations-in-one-number/">Encoding tensor operations in one number</a></td>
+<td style="text-align:right">under 1 s</td>
+<td>Ran; independent, with additivity to depth 3</td>
+</tr>
+<tr>
+<td><code>ports.py</code></td>
+<td>Drift bounds for matrix powers (1,572 cases); full-support contractions; mixed sums to depth 2</td>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-state-needed-for-repeated-contraction/">The state needed for repeated contraction</a>, <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Intrinsic-tensor-contraction/">Intrinsic tensor contraction</a></td>
+<td style="text-align:right">1 s</td>
+<td>Ran; independent on 2,980 random matrices</td>
+</tr>
+<tr>
+<td><code>crossed.py</code></td>
+<td>The crossed and aligned contractions: 30 cases, exact polynomials to depth 3, certificates to 64; the collision at length 178</td>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Four-transcendental-factors-and-a-rational-contraction/">Four transcendental factors and a rational contraction</a>, <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-cost-of-remembering-a-wiring/">The cost of remembering a wiring</a></td>
+<td style="text-align:right">14 s</td>
+<td>Ran; independent to depth 11 in 36 cases</td>
+</tr>
+<tr>
+<td><code>essential.py</code></td>
+<td>The nine-path sum: eight wirings, all 510 masks, 256 schedules, 62 autonomous lifts, at three primes</td>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/When-every-coordinate-is-essential/">When every coordinate is essential</a>, <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/What-a-restricted-observation-remembers/">What a restricted observation remembers</a></td>
+<td style="text-align:right">2 s</td>
+<td>Ran; the full grid and three deletions independent to depth 10</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="elsewhere">Elsewhere</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Script</th>
+<th>Establishes</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>notes/binary-growth/binary.mjs</code>, <code>check.mjs</code></td>
+<td>Rationality for binary quadratic maps; the worked table</td>
+<td>Ran; independent (<a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/A-machine-for-binary-divisibility/">A machine for binary divisibility</a>)</td>
+</tr>
+<tr>
+<td><code>companions/visual-proofs/check.mjs</code></td>
+<td>Replays a proof record by a method different from Tensor Space's</td>
+<td>Ran</td>
+</tr>
+<tr>
+<td><code>companions/price-geometry/check.mjs</code></td>
+<td>Rebuilds the block costs from three integers; rejects four corrupted fixtures</td>
+<td>Ran</td>
+</tr>
+<tr>
+<td><code>companions/volume-ii/check-six-shadows.cjs</code></td>
+<td>Checker for the Six shadows page</td>
+<td>Not run by me</td>
+</tr>
+<tr>
+<td><code>experiments/*/run.py</code>, <code>experiments/verify.py</code></td>
+<td>The two reader experiments</td>
+<td>Not run by me in this round</td>
+</tr>
+<tr>
+<td><code>tools/check.py</code></td>
+<td>Regression checks for the textbook's examples</td>
+<td>Run during the December reviews of the volumes</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="what-no-script-covers">What no script covers</h2>
+<ul>
+<li>The three-spin, eight-child tensor of Paper IV, Section 4. It is an existence proof with no computed instance.</li>
+<li>Any infinite statement. A script confirms finitely many cases; the limit in each theorem rests on the written proof.</li>
+<li>The estimates in Paper IV, Section 20, that make corner recovery work for every late phase.</li>
+</ul>
+<h2 id="my-own-programs-and-where-they-are">My own programs, and where they are</h2>
+<p>Each is in a fold on the page it supports.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Program</th>
+<th>Page</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recount of the three-spin table; exact checks on the sixteen-spin tensor</td>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-IV-Transcendental-arithmetic-growth-in-integer-spin-systems/">Paper IV Transcendental arithmetic growth in integer spin systems</a></td>
+</tr>
+<tr>
+<td>Lattice reconstruction over the ring with a square root of 2</td>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-price-of-one-bit/">The price of one bit</a></td>
+</tr>
+<tr>
+<td>Envelope and corners</td>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Reading-transcendence-from-price-geometry/">Reading transcendence from price geometry</a></td>
+</tr>
+<tr>
+<td>Polynomial iteration tools; sums, products, drift, recovery</td>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/A-proposal-for-arithmetic-tensor-dynamics/">A proposal for arithmetic tensor dynamics</a></td>
+</tr>
+<tr>
+<td>Lower bound against a numerical witness for the contractions</td>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Four-transcendental-factors-and-a-rational-contraction/">Four transcendental factors and a rational contraction</a></td>
+</tr>
+<tr>
+<td>Entrywise minimum for sums</td>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Addition-in-the-cyclic-family-is-a-minimum/">Addition in the cyclic family is a minimum</a></td>
+</tr>
+<tr>
+<td>The nine-path sum and deletions</td>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/When-every-coordinate-is-essential/">When every coordinate is essential</a></td>
+</tr>
+<tr>
+<td>Tensor Space algebra probe</td>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Tensor-Space-as-a-tool-an-assessment/">Tensor Space as a tool an assessment</a></td>
+</tr>
+</tbody>
+</table></div>
+</article></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

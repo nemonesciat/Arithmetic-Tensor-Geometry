@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Results in arithmetic growth · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Results-in-arithmetic-growth/">
+<meta name="description" content="A Lean link identifies a supporting declaration. It may prove only one step under additional hypotheses. A dash means no specific declaration is mapped here. Use the statement link for the full hypotheses, and check the paper guide for the limits of formalization."><meta property="og:title" content="Results in arithmetic growth">
+<meta property="og:description" content="A Lean link identifies a supporting declaration. It may prove only one step under additional hypotheses. A dash means no specific declaration is mapped here. Use the statement link for the full hypotheses, and check the paper guide for the limits of formalization."><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Results-in-arithmetic-growth/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "Results in arithmetic growth", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Results-in-arithmetic-growth/", "description": "A Lean link identifies a supporting declaration. It may prove only one step under additional hypotheses. A dash means no specific declaration is mapped here. Use the statement link for the full hypotheses, and check the paper guide for the limits of formalization.", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Wiki   /   Reading copy</div><h1>Results in arithmetic growth</h1><a class="parent" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Results-in-arithmetic-growth">Open current GitHub wiki page ↗</a><article class="wiki"><p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Home/">Home</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-library/">Paper library</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Theorem-catalogue/">Theorem catalogue</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-proof-index/">Lean proof index</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Wiki-directory/">Wiki directory</a></p>
+<p><strong>When does iteration produce rational or transcendental growth?</strong> Start with the ternary example in I. II tests the role of the critical cubic. X varies the input and XI counts the resulting distinctions.</p>
+<p><a href="#paper-i">Paper I</a> · <a href="#paper-ii">Paper II</a> · <a href="#paper-x">Paper X</a> · <a href="#paper-xi">Paper XI</a></p>
+<p>A Lean link identifies a supporting declaration. It may prove only one step under additional hypotheses. A dash means no specific declaration is mapped here. Use the statement link for the full hypotheses, and check the paper guide for the limits of formalization.</p>
+<h2 id="paper-i">Paper I</h2>
+<p><strong>Transcendental coefficient growth in ternary quadratic iteration</strong></p>
+<p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-I-Transcendental-coefficient-growth/">Guide</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-i-growth.pdf">PDF</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-i-growth.tex">TeX</a></p>
+<p><strong>Lean companions</strong> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-declarations-S-to-Z/#ternaryorbit"><code>TernaryOrbit</code></a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-declarations-S-to-Z/#ternarygrowth"><code>TernaryGrowth</code></a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-declarations-S-to-Z/#ternaryvaluation"><code>TernaryValuation</code></a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-declarations-S-to-Z/#ternarymerge"><code>TernaryMerge</code></a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-declarations-S-to-Z/#ternaryindependence"><code>TernaryIndependence</code></a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-declarations-S-to-Z/#ternarycut"><code>TernaryCut</code></a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-declarations-S-to-Z/#ternaryseparation"><code>TernarySeparation</code></a></p>
+<p>Start with prime_growth for the valuation limit and algebraic_independence for the orbit representatives. Check the separate hypotheses for adjoining further constants.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>What to look for</th>
+<th>Lean steps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-i-growth.tex#L54-L65">Theorem 1</a></td>
+<td>Regular ternary quadratics with Liouville growth and dependence by orbit</td>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/TernaryOrbit.lean#L156"><code>prime_growth</code></a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/TernaryMerge.lean#L200"><code>algebraic_independence</code></a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-i-growth.tex#L79-L84">Lemma 1</a></td>
+<td>Recurrence for coordinate valuations</td>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/TernaryValuation.lean#L192"><code>valuation_recurrence</code></a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-i-growth.tex#L118-L124">Lemma 2</a></td>
+<td>Separation of successive countdown scales</td>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/TernarySeparation.lean#L93"><code>phase_separation</code></a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-i-growth.tex#L145-L147">Corollary 1</a></td>
+<td>Prescribing growth at finitely many primes</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-i-growth.tex#L188-L194">Theorem 2</a></td>
+<td>Adjoining a number with the prescribed approximation bounds</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-i-growth.tex#L214-L216">Corollary 2</a></td>
+<td>Exponential and logarithmic specializations</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="paper-ii">Paper II</h2>
+<p><strong>Critical geometry and finite tests for arithmetic growth</strong></p>
+<p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-II-Critical-geometry-and-finite-tests/">Guide</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-ii-geometry.pdf">PDF</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-ii-geometry.tex">TeX</a></p>
+<p><strong>Lean companions</strong> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-declarations-M-to-R/#movingprice"><code>MovingPrice</code></a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-declarations-S-to-Z/#singularcubic"><code>SingularCubic</code></a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-declarations-S-to-Z/#ternarycritical"><code>TernaryCritical</code></a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-declarations-S-to-Z/#splitdynamics"><code>SplitDynamics</code></a></p>
+<p>The Lean files include determinant, singularity and tail identities. Read the normalization hypotheses before applying any rationality test. The invariant-line proposal is separate from the opening conjecture.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>What to look for</th>
+<th>Lean steps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-ii-geometry.tex#L48">Theorem 1</a></td>
+<td>Rationality, finitely many tails and bounded observations</td>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/MovingPrice.lean#L102"><code>tail_separation</code></a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/MovingPrice.lean#L112"><code>repeated_tail</code></a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-ii-geometry.tex#L107">Proposition 1</a></td>
+<td>Normal forms for a split critical cubic</td>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/SingularCubic.lean#L115"><code>cycle_factor</code></a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-ii-geometry.tex#L138">Proposition 2</a></td>
+<td>Shapes of the singular critical cubic</td>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/SingularCubic.lean#L71"><code>singular_cases</code></a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-ii-geometry.tex#L165">Proposition 3</a></td>
+<td>Repeated content and a finite return test</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-ii-geometry.tex#L192">Proposition 4</a></td>
+<td>A necessary reduction pattern for irrational growth</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-ii-geometry.tex#L232">Proposition 5</a></td>
+<td>Sufficient test using a normalized return</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-ii-geometry.tex#L257">Proposition 6</a></td>
+<td>All 68 remaining trials have rationality certificates</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-ii-geometry.tex#L314">Proposition 7</a></td>
+<td>Rationality without persistent cancellation in the split case</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-ii-geometry.tex#L345">Proposition 8</a></td>
+<td>Rationality under exact row minima for both singular shapes</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-ii-geometry.tex#L374">Proposition 9</a></td>
+<td>The depth-seven example has rate 8/15 at three</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-ii-geometry.tex#L437">Proposed theorem</a></td>
+<td>Totally invariant line and prime-dependent hypotheses</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-ii-geometry.tex#L547">Proposition 10</a></td>
+<td>Finite countdown separates rational and Liouville rates</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="paper-x">Paper X</h2>
+<p><strong>Open and exceptional regions of arithmetic growth</strong></p>
+<p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-X-Arithmetic-instability-under-a-fixed-cyclic-mask/">Guide</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-x-instability.pdf">PDF</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-x-instability.tex">TeX</a></p>
+<p><strong>Lean companions</strong> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-declarations-E-to-L/#instability"><code>Instability</code></a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-declarations-M-to-R/#opengrowth"><code>OpenGrowth</code></a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-declarations-M-to-R/#origins"><code>Origins</code></a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-declarations-M-to-R/#outputgrowth"><code>OutputGrowth</code></a></p>
+<p>The Lean files cover perturbation, branching, recoding and selected counts. The full classification uses the manuscript.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>What to look for</th>
+<th>Lean steps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-x-instability.tex#L48-L56">Theorem 1</a></td>
+<td>Liouville baseline and rational perturbations</td>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/Instability.lean#L19"><code>single</code></a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-x-instability.tex#L107-L109">Lemma 2</a></td>
+<td>Unique mode at the first minimum</td>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/Instability.lean#L23"><code>switch</code></a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-x-instability.tex#L146-L148">Proposition 3</a></td>
+<td>Lipschitz rate and the thin Liouville locus</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-x-instability.tex#L162-L168">Theorem 4</a></td>
+<td>Three-variable realization over an extension</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-x-instability.tex#L194-L200">Theorem 5</a></td>
+<td>Open Liouville regions and their measure</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-x-instability.tex#L238-L244">Proposition 6</a></td>
+<td>Open rational and Liouville regions for one quadratic</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-x-instability.tex#L270-L272">Theorem 7</a></td>
+<td>Cantor survivor set and interval of rates</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-x-instability.tex#L332-L340">Theorem 8</a></td>
+<td>Local constancy versus persistent distinctions</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-x-instability.tex#L353-L355">Proposition 9</a></td>
+<td>Equal Liouville values with different local behaviour</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-x-instability.tex#L370-L372">Proposition 10</a></td>
+<td>How long an off-line seed agrees with the baseline</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-x-instability.tex#L397-L399">Theorem 11</a></td>
+<td>Concatenated binary blocks and local variation</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-x-instability.tex#L444-L451">Theorem 12</a></td>
+<td>Output counts under linear conjugacy</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-x-instability.tex#L471-L476">Theorem 13</a></td>
+<td>A count growing as n to the power 3/2</td>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/OutputGrowth.lean#L17"><code>highGap</code></a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-x-instability.tex#L500-L502">Theorem 14</a></td>
+<td>All chart itineraries and an interval of rates</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-x-instability.tex#L528-L530">Theorem 15</a></td>
+<td>Regular quartic without a proper linear quotient</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-x-instability.tex#L566-L571">Theorem 16</a></td>
+<td>Exact exponential counts on primitive dyadic inputs</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-x-instability.tex#L588-L590">Theorem 17</a></td>
+<td>Exact digit-query cost</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-x-instability.tex#L607-L612">Theorem 18</a></td>
+<td>Minimax price with and without reuse</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="paper-xi">Paper XI</h2>
+<p><strong>One tensor orbit, four arithmetic growth laws</strong></p>
+<p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-XI-One-tensor-orbit-three-arithmetic-spectra/">Guide</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xi-feedback.pdf">PDF</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xi-feedback.tex">TeX</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/feedback.py">Checks</a></p>
+<p><strong>Lean companions</strong> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-declarations-E-to-L/#feedback"><code>Feedback</code></a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-declarations-E-to-L/#feedbackspectrum"><code>FeedbackSpectrum</code></a></p>
+<p>Feedback records matrix and return calculations. The classification and distribution results need the written argument.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>What to look for</th>
+<th>Lean steps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xi-feedback.tex#L40-L54">Theorem 1</a></td>
+<td>Four output growth laws on one orbit</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xi-feedback.tex#L153-L155">Proposition 2</a></td>
+<td>Two pure copies have maximal output count</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xi-feedback.tex#L213-L228">Theorem 3</a></td>
+<td>Classification of determinant-one classes modulo four</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xi-feedback.tex#L266-L268">Proposition 4</a></td>
+<td>Regularity and rank of polarized products</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xi-feedback.tex#L277-L279">Proposition 5</a></td>
+<td>Fractional rate under independent Haar inputs</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Home/">Home</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-library/">Paper library</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Theorem-catalogue/">Theorem catalogue</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-proof-index/">Lean proof index</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Wiki-directory/">Wiki directory</a></p>
+</article></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

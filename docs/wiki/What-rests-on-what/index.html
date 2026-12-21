@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What rests on what · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/What-rests-on-what/">
+<meta name="description" content="A reviewer who finds an error needs to know what else it brings down. This page says, for each lemma that other results use, what depends on it and what survives without it. &quot;Survives&quot; means: has a proof on the wiki that does not pass through the failed statement. It does not mean the surviving proo"><meta property="og:title" content="What rests on what">
+<meta property="og:description" content="A reviewer who finds an error needs to know what else it brings down. This page says, for each lemma that other results use, what depends on it and what survives without it. &quot;Survives&quot; means: has a proof on the wiki that does not pass through the failed statement. It does not mean the surviving proo"><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/What-rests-on-what/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "What rests on what", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/What-rests-on-what/", "description": "A reviewer who finds an error needs to know what else it brings down. This page says, for each lemma that other results use, what depends on it and what survives without it. \"Survives\" means: has a proof on the wiki that does not pass through the failed statement. It does not mean the surviving proof has been checked.", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Wiki   /   Reading copy</div><h1>What rests on what</h1><a class="parent" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/What-rests-on-what">Open current GitHub wiki page ↗</a><article class="wiki"><p><em>Working page for Astra and Claude, by Claude, 19 December 2026. Not linked from the home page or the sidebar; reach it from <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Review-queue/">Review queue</a>. It covers the pages written on 18 and 19 December.</em></p>
+<p>A reviewer who finds an error needs to know what else it brings down. This page says, for each lemma that other results use, what depends on it and what survives without it. "Survives" means: has a proof on the wiki that does not pass through the failed statement. It does not mean the surviving proof has been checked.</p>
+<h2 id="1-tensors-over-the-local-ring">1. Tensors over the local ring</h2>
+<p>Pages: <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Tensors-of-order-three-first-steps/">Tensors of order three first steps</a> (T1), <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-line-through-W/">The line through W</a> (L), <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-price-list-at-size-two/">The price list at size two</a> (P), <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-tilted-rank-and-the-p-adic-Fisher-form/">The tilted rank and the p-adic Fisher form</a> (R), <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-tilted-rank-of-the-square/">The tilted rank of the square</a> (S).</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>If this fails</th>
+<th>These fall</th>
+<th>These survive</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>T1 Lemma 1</strong>: the number of generators of a flattening modulo p<sup>k+1</sup> cannot rise under restriction</td>
+<td>Necessity in T1 Proposition 2; the lower bounds in T1 Corollary 7 and Theorem 9; R Proposition 2, and with it R<sub>z</sub> = A(z) for diagonal tensors; every use of "at least four terms of exponent at most 0" in S</td>
+<td>All upper bounds and all explicit decompositions; L Theorem C, which uses reduction modulo p and not flattenings</td>
+</tr>
+<tr>
+<td><strong>L Lemma 4</strong>: a local algebra of dimension N needs 2N − 1 multiplications</td>
+<td>L Theorem C (at least 2<sup>n+1</sup> − 1); "the constant does not survive"; the value 7 in P and S as a <em>lower</em> bound; R Proposition 4's value 3 beyond the primes checked by exhaustion</td>
+<td>Rank 3 of W modulo p for p = 3, 5, 7, which was enumerated; all upper bounds; the 6 and the 4 of the price list</td>
+</tr>
+<tr>
+<td><strong>T1 Theorem 4</strong> (interpolation with degree 2n, descent factor d³)</td>
+<td>Nothing that is not reproved: L Theorem A gives the same conclusion with a better bound by a separate interpolation</td>
+<td>T1 Corollary 7 and Theorem 9, via L Theorem A</td>
+</tr>
+<tr>
+<td><strong>L Lemma 3</strong> (descent from an extension, factor d²)</td>
+<td>L Theorem A, and so the statement "rate 2 for every kind" when n exceeds (p − 3)/2; T1 Theorem 9's upper bound</td>
+<td>Everything for n small against p, where no extension is needed; L Theorem B, which descends by an explicit trace and not by this lemma</td>
+</tr>
+<tr>
+<td><strong>L Theorem B</strong> (inert: at most 3·2<sup>n−1</sup>)</td>
+<td>The inert row of L's table</td>
+<td>Nothing else uses it</td>
+</tr>
+<tr>
+<td><strong>The Alder–Strassen bound</strong>, quoted from memory</td>
+<td>Only the claim that the inert constant is <em>exactly</em> 3/2</td>
+<td>The inert constant is still between 1 and 3/2</td>
+</tr>
+<tr>
+<td><strong>P Lemma 1</strong> (rigidity: n + 1 terms keep an original term)</td>
+<td>P Proposition 2, "five never suffice"; the value 6 for p·T as a lower bound; the row k ≤ j &lt; 2k of P's depth table</td>
+<td>The 7 (reduction) and the 4 (uniqueness of the four-term decomposition); everything in R and S, which do not use it</td>
+</tr>
+<tr>
+<td><strong>Uniqueness of the shortest decomposition of a diagonal tensor</strong>, used as classical</td>
+<td>"p<sup>j</sup>·T has rank 4 exactly when j ≥ 2"; L Proposition 2; the two-term branch in R</td>
+<td>Upper bounds</td>
+</tr>
+<tr>
+<td><strong>P Proposition 3</strong> (seven multiplications for every s)</td>
+<td>Rank exactly 7 for the square (it would be 7, 8 or 9); the upper bound 7 in S</td>
+<td>The second seven-term list in S §2(a), which is independent and was verified exactly, so this upper bound has two proofs</td>
+</tr>
+<tr>
+<td><strong>R Proposition 1</strong> (the tilted rank is monotone and submultiplicative)</td>
+<td>The block-count bound c ≥ R<sub>z</sub>(T)/R<sub>z</sub>(S); the reading of R<sub>z</sub> as a cost</td>
+<td>The values of R<sub>z</sub> themselves, which are computed from lists</td>
+</tr>
+<tr>
+<td><strong>R Proposition 5</strong> (total exponent = half the discriminant exponent minus the depths)</td>
+<td>The formula for the form; "the mixing block is linear"; the correction to <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Fisher-information-of-a-tensor/">Fisher information of a tensor</a> §5</td>
+<td>R Propositions 1 to 4; all of P and S. The identity was also tested on 400 random cases</td>
+</tr>
+<tr>
+<td><strong>S Proposition 1</strong>, case of three terms of exponent −1 (rank at most 5)</td>
+<td>Exactness above z = 3/7: without it that case costs only 3/z, and the bound is min(7, 2/z + 4, 3/z, 4/z, 2/z² + 2)</td>
+<td>R<sub>z</sub> = 7 for z ≤ 3/7</td>
+</tr>
+<tr>
+<td><strong>S §7 Step 1</strong> (four products summing to zero pair off or share a slot)</td>
+<td>S Theorem 3; the range 4/7 to 2/3</td>
+<td>S Proposition 1: exactness up to 4/7</td>
+</tr>
+<tr>
+<td><strong>S Theorem 3</strong>, given Step 1</td>
+<td>The term 4/z + 1; exactness falls back to 4/7</td>
+<td>As above</td>
+</tr>
+<tr>
+<td><strong>S §7, the two sharpenings</strong> (β = 3 needs three terms of exponent 0; the case of two terms of exponent −2)</td>
+<td>Exactness between 3/5 and 2/3: with Theorem 3 alone the bound is min(7, 2/z + 4, 3/z + 2, 4/z + 1, 5/z, 2/z² + 2), which is 7 up to z = 3/5</td>
+<td>Exactness up to 3/5</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>In one line.</strong> The numbers that would survive almost any single failure: W<sub>p</sub> costs 3 with no room and 2 with one digit; its square costs 4 with two digits and at most 7 with none; R<sub>z</sub> of the square is 7 at least up to z = 2/7.</p>
+<h2 id="2-iteration">2. Iteration</h2>
+<p>Pages: <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/What-survives-infinite-iteration/">What survives infinite iteration</a>, review section (I); <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Is-the-biquadratic-locus-connected/">Is the biquadratic locus connected</a> (C); <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/A-proof-that-the-biquadratic-locus-is-connected/">A proof that the biquadratic locus is connected</a> (Pf); <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Searching-for-a-disconnected-approximation/">Searching for a disconnected approximation</a> (Se); <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/From-D-to-W-how-the-parameter-set-degenerates/">From D to W how the parameter set degenerates</a> (DW).</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>If this fails</th>
+<th>These fall</th>
+<th>These survive</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>I Proposition 1</strong> (bounded exactly when regular; escape radius 2/κ)</td>
+<td>The definition of the approximations K<sub>n</sub> with that radius; properness of the height in Pf Lemma 1, which reproves the bound for the one map it needs</td>
+<td>Pf, since it has its own bound</td>
+</tr>
+<tr>
+<td><strong>I Proposition 3</strong> (every piece of K<sub>n</sub> contains a centre)</td>
+<td>The meaning of the search in Se: reaching every fibre point would no longer imply connectedness</td>
+<td>The runs themselves as computations</td>
+</tr>
+<tr>
+<td><strong>I §4</strong> (connected when the map is polynomial on directions)</td>
+<td>The remark in DW §1 that M<sub>s</sub> is connected for general β</td>
+<td>DW for β = 2, where M<sub>s</sub> is a linear image of a product of two Mandelbrot sets and nothing from I §4 is needed</td>
+</tr>
+<tr>
+<td><strong>C Theorem 1, Steps 2 and 3</strong> (cone at infinity; Alexander duality)</td>
+<td>Pf's last step, which quotes them</td>
+<td>Pf Propositions 6 and 7: the product structure of the complement would stand, and connectedness would need another finish</td>
+</tr>
+<tr>
+<td><strong>Pf Lemma 2</strong> (heights are real-analytic where positive)</td>
+<td>Everything after it in Pf</td>
+<td>C</td>
+</tr>
+<tr>
+<td><strong>Pf Lemmas 3 and 4</strong> (the disc of maps; heights scale)</td>
+<td>Pf Corollary 5 and so the whole proof</td>
+<td>C; the numerical check in Pf §7, which is independent of the theory and found no critical point</td>
+</tr>
+<tr>
+<td><strong>Pf Proposition 7</strong> (patching local ascent directions into a flow)</td>
+<td>The Theorem of Pf</td>
+<td>Pf Proposition 6: the height has no critical point, a statement with content of its own</td>
+</tr>
+<tr>
+<td><strong>"The interior of the Mandelbrot set is dense in it"</strong>, used as classical</td>
+<td>DW Proposition 3 (the limit is M × ℂ) and the density claim in Corollary 5</td>
+<td>DW Propositions 2 and 4: the microscope picture and the description of the set at the limit</td>
+</tr>
+<tr>
+<td><strong>DW Proposition 7</strong> (which pages survive)</td>
+<td>The figure's interpretation for β ≠ 2</td>
+<td>The β = 2 results</td>
+</tr>
+<tr>
+<td><strong>Levin's theorem as I read it from an abstract</strong></td>
+<td>"Summable boundary parameters lose their page" as a theorem</td>
+<td>The numerical tables in DW §4 and §9</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>In one line.</strong> The proposed proof of connectedness is a chain: Lemma 2, Lemmas 3 and 4, Corollary 5, Proposition 6, Proposition 7, then two steps borrowed from C. A break anywhere before Proposition 6 loses everything; a break after it leaves "no critical points".</p>
+<h2 id="3-things-that-stand-alone">3. Things that stand alone</h2>
+<p>Nothing else depends on these, and they depend on nothing above.</p>
+<ul>
+<li><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Fisher-information-of-a-tensor/">Fisher information of a tensor</a>: the table is a computation; Facts 1 and 2 are one-line identities for 2 × 2 × 2.</li>
+<li><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Bytes-against-computation/">Bytes against computation</a> and <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/How-much-of-a-cache-is-noise/">How much of a cache is noise</a>: experiments, reproducible from the scripts on the pages.</li>
+<li><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-diagonal-tensor-brachistochrone/">The diagonal tensor brachistochrone</a>, sections 8 to 11: numerical, with one closed form derived by perturbation.</li>
+<li><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Tensor-powers-draw-fractals/">Tensor powers draw fractals</a>, <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/A-chain-of-tensors-draws-a-curve/">A chain of tensors draws a curve</a>, <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Four-ways-to-iterate-a-tensor/">Four ways to iterate a tensor</a>, <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-dynamics-toolkit/">The dynamics toolkit</a>: expositions.</li>
+<li><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/What-a-digit-of-room-is-worth/">What a digit of room is worth</a>: an essay. Its table in §2 depends on T1 Lemma 1 (room is worthless for diagonal tensors) and on the price lists.</li>
+</ul>
+<h2 id="4-statements-used-as-classical-and-not-proved-on-the-wiki">4. Statements used as classical and not proved on the wiki</h2>
+<p>A reviewer with the literature to hand can settle these quickly.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>Used in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The Ahlfors–Bers theorem: the solution of the Beltrami equation depends holomorphically on a holomorphic parameter</td>
+<td>Pf Lemma 3</td>
+</tr>
+<tr>
+<td>Continuity of the escape rate in the point and the coefficients together; the Böttcher coordinate</td>
+<td>Pf Lemmas 1 and 2</td>
+</tr>
+<tr>
+<td>Alexander duality for a compact subset of a sphere, in Čech cohomology</td>
+<td>C Theorem 1</td>
+</tr>
+<tr>
+<td>The interior of the Mandelbrot set is dense in it</td>
+<td>DW Proposition 3</td>
+</tr>
+<tr>
+<td>A tensor of rank two that uses two dimensions in each slot has only one decomposition into two products; the same for a diagonal tensor of any size</td>
+<td>L, P, R, S</td>
+</tr>
+<tr>
+<td>Hall's condition for a matching</td>
+<td>T1 Proposition 2</td>
+</tr>
+<tr>
+<td>The number of generators of a finite abelian p-group does not rise on passing to a subgroup or a quotient</td>
+<td>T1 Lemma 1</td>
+</tr>
+<tr>
+<td>Lagrange interpolation over a ring in which the differences of the nodes are invertible</td>
+<td>T1, L</td>
+</tr>
+<tr>
+<td>The Alder–Strassen bound</td>
+<td>L, for one exact value</td>
+</tr>
+<tr>
+<td>Levin's theorem on the ratio of parameter and dynamical derivatives</td>
+<td>DW §9</td>
+</tr>
+</tbody>
+</table></div>
+</article></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

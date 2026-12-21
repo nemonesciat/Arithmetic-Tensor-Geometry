@@ -1,0 +1,27 @@
+{
+  "id": "vi-lemma-2",
+  "paper": "VI",
+  "label": "Lemma 2",
+  "kind": "Lemma",
+  "topic": "Observation and learning",
+  "summary": "A pair differing only in prescribed cells",
+  "excerpt_tex": "\\begin{lemma}\nThe forms\n\\[\n Q=xt(y^2+yz)+(x^2+xt+t^2)z^2,\\qquad Q'=Q+2x^2yz\n\\]\nhave different cap-three readings exactly for $x,y$ odd,\n$t\\equiv0\\pmod4$, $z\\equiv2\\pmod4$.\n\\end{lemma}",
+  "excerpt_type": "statement environment",
+  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/notes/ternary-growth/paper-vi-probes.tex#L109-L117",
+  "catalogue_source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-vi-probes.tex#L110-L117",
+  "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/vi-lemma-2/",
+  "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/vi/",
+  "lean": [
+    {
+      "id": "MemoryPapers:isolatedTable",
+      "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/MemoryPapers.lean#L40"
+    }
+  ],
+  "evidence_note": "isolatedTable",
+  "status": "Manuscript statement",
+  "keywords": [
+    "Biquadratic forms",
+    "adaptive queries",
+    "2-adic valuation"
+  ]
+}

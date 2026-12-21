@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <rect width="640" height="360" fill="#ffffff"/>
+  <text x="20" y="24" font-size="15" fill="#222">A prime cannot rent half a digit</text>
+  <text x="20" y="44" fill="#555" font-size="12">Squared sizes at p are even powers of p. A lower bound that falls between rungs is rounded up.</text>
+  <line x1="120" y1="70" x2="120" y2="330" stroke="#222" stroke-width="2"/>
+  <line x1="94" y1="90" x2="146" y2="90" stroke="#2a6f97" stroke-width="3"/>
+  <text x="86" y="95" fill="#2a6f97" text-anchor="end">1</text>
+  <line x1="94" y1="200" x2="146" y2="200" stroke="#2a6f97" stroke-width="3"/>
+  <text x="86" y="205" fill="#2a6f97" text-anchor="end">p⁻²</text>
+  <line x1="94" y1="310" x2="146" y2="310" stroke="#2a6f97" stroke-width="3"/>
+  <text x="86" y="315" fill="#2a6f97" text-anchor="end">p⁻⁴</text>
+  <line x1="104" y1="145" x2="136" y2="145" stroke="#999" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="86" y="149" fill="#999" text-anchor="end" font-size="12">p⁻¹ (no rung)</text>
+  <line x1="104" y1="255" x2="136" y2="255" stroke="#999" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="86" y="259" fill="#999" text-anchor="end" font-size="12">p⁻³ (no rung)</text>
+  <line x1="150" y1="145" x2="400" y2="145" stroke="#b5651d" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="250" y="137" fill="#b5651d">bound p⁻¹  (discriminant p²)</text>
+  <text x="250" y="161" fill="#222" font-size="12">no rung here: the cost is 1,</text>
+  <text x="250" y="177" fill="#222" font-size="12">the next rung up. Slack: a factor p.</text>
+  <path d="M 180 145 L 180 96" stroke="#b5651d" stroke-width="2" fill="none"/>
+  <path d="M 180 92 l -5 9 l 10 0 z" fill="#b5651d"/>
+  <line x1="150" y1="200" x2="400" y2="200" stroke="#b5651d" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <text x="250" y="192" fill="#b5651d">bound p⁻²  (discriminant p⁴)</text>
+  <text x="250" y="216" fill="#222" font-size="12">a rung: the cost can equal the bound</text>
+  <text x="250" y="232" fill="#222" font-size="12">(and does, if the discriminant is a square at p).</text>
+  <text x="20" y="350" fill="#555" font-size="12">Smaller is lower on the ladder. The cost at p is the lowest rung the tensor can reach.</text>
+</svg>

@@ -1,0 +1,27 @@
+{
+  "id": "xviii-theorem-2",
+  "paper": "XVIII",
+  "label": "Theorem 2",
+  "kind": "Theorem",
+  "topic": "Prices and resources",
+  "summary": "Sharp height for odd rational ratios",
+  "excerpt_tex": "\\begin{theorem}\nFor $m\\ge3$, put $B=2^{m-2}$. Over all odd rational ratios,\n\\[\n H_{\\rm all}(m)=B+1.\n\\]\nFor ratios $\\pm g^j$ with $j\\in\\mathbb Z$ and a fixed odd integer $g>1$,\n\\[\n H_g(m)=\n \\begin{cases}\n g^{B/2}& g\\equiv3,5\\pmod8,\\\\\n \\infty&g\\equiv1,7\\pmod8 .\n \\end{cases}\n\\]\nThus three minimizes the height among single odd prime alphabets.\n\\end{theorem}",
+  "excerpt_type": "statement environment",
+  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/notes/visibility/paper-xviii-resources.tex#L76-L91",
+  "catalogue_source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xviii-resources.tex#L77-L91",
+  "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xviii-theorem-2/",
+  "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xviii/",
+  "lean": [
+    {
+      "id": "MemoryResources:heightBarrier",
+      "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/MemoryResources.lean#L20"
+    }
+  ],
+  "evidence_note": "heightBarrier",
+  "status": "Manuscript statement",
+  "keywords": [
+    "Resource tradeoffs",
+    "prime support",
+    "height"
+  ]
+}

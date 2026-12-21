@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The economy of observations · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-economy-of-observations/">
+<meta name="description" content="If Alice has already learned the row of a weighted table, how much more divisibility will she lose by learning the column? At the prime 2 take these two tables."><meta property="og:title" content="The economy of observations">
+<meta property="og:description" content="If Alice has already learned the row of a weighted table, how much more divisibility will she lose by learning the column? At the prime 2 take these two tables."><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-economy-of-observations/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "The economy of observations", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-economy-of-observations/", "description": "If Alice has already learned the row of a weighted table, how much more divisibility will she lose by learning the column? At the prime 2 take these two tables.", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Wiki   /   Reading copy</div><h1>The economy of observations</h1><a class="parent" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/The-economy-of-observations">Open current GitHub wiki page ↗</a><article class="wiki"><p><em><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Properties-of-tensors-and-questions/">Properties of tensors and questions</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/A-language-for-observations/">A language for observations</a> · Proposed framework and elementary results</em></p>
+<h2 id="the-price-of-a-second-question">The price of a second question</h2>
+<p>If Alice has already learned the row of a weighted table, how much more divisibility will she lose by learning the column? At the prime 2 take these two tables.</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>X</mi><mo>=</mo><mrow><mo fence="true">(</mo><mtable rowspacing="0.16em" columnalign="center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>21</mn></mstyle></mtd></mtr></mtable><mo fence="true">)</mo></mrow><mo separator="true">,</mo><mspace width="2em"/><mi>Y</mi><mo>=</mo><mrow><mo fence="true">(</mo><mtable rowspacing="0.16em" columnalign="center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>7</mn></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>7</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>9</mn></mstyle></mtd></mtr></mtable><mo fence="true">)</mo></mrow><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">X=\begin{pmatrix}1&amp;1\\1&amp;21\end{pmatrix},\qquad
+ Y=\begin{pmatrix}1&amp;7\\7&amp;9\end{pmatrix}.</annotation></semantics></math></span></p>
+<p>Both totals are 24. Every entry is odd. The same two yes/no questions are available.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Information retained</th>
+<th style="text-align:right">Common exponent for X</th>
+<th style="text-align:right">Common exponent for Y</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Neither</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">3</td>
+</tr>
+<tr>
+<td>Row only</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">3</td>
+</tr>
+<tr>
+<td>Column only</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">3</td>
+</tr>
+<tr>
+<td>Both</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>On X the column costs two powers of 2 alone, one after the row. On Y it costs nothing alone and three after the row. These are also examples on a single tensor slice with two ordered input slots. The effect survives normalization by taking independent products of the tables and reporting the row and column strings. Sector weights multiply, so exponents add.</p>
+<h2 id="an-exact-range-at-fixed-mass">An exact range at fixed mass</h2>
+<p>For positive integral weights let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ν</mi><mo stretchy="false">(</mo><mi>P</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\nu(P)</annotation></semantics></math></span> be the minimum valuation of the answer sums. Write <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi><mo>∨</mo><mi>Q</mi></mrow><annotation encoding="application/x-tex">P\vee Q</annotation></semantics></math></span> for reporting both, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn></mrow><annotation encoding="application/x-tex">0</annotation></semantics></math></span> for reporting nothing. Define</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>L</mi><mo stretchy="false">(</mo><mi>Q</mi><mo>∣</mo><mi>P</mi><mo stretchy="false">)</mo><mo>=</mo><mi>ν</mi><mo stretchy="false">(</mo><mi>P</mi><mo stretchy="false">)</mo><mo>−</mo><mi>ν</mi><mo stretchy="false">(</mo><mi>P</mi><mo>∨</mo><mi>Q</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="2em"/><mi>I</mi><mo stretchy="false">(</mo><mi>P</mi><mo separator="true">,</mo><mi>Q</mi><mo stretchy="false">)</mo><mo>=</mo><mi>L</mi><mo stretchy="false">(</mo><mi>Q</mi><mo>∣</mo><mi>P</mi><mo stretchy="false">)</mo><mo>−</mo><mi>L</mi><mo stretchy="false">(</mo><mi>Q</mi><mo>∣</mo><mn>0</mn><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">L(Q\mid P)=\nu(P)-\nu(P\vee Q),\qquad
+ I(P,Q)=L(Q\mid P)-L(Q\mid 0).</annotation></semantics></math></span></p>
+<p>The loss is nonnegative. The interaction is symmetric, since it equals <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>ν</mi><mo stretchy="false">(</mo><mi>P</mi><mo stretchy="false">)</mo><mo>+</mo><mi>ν</mi><mo stretchy="false">(</mo><mi>Q</mi><mo stretchy="false">)</mo><mo>−</mo><mi>ν</mi><mo stretchy="false">(</mo><mi>P</mi><mo>∨</mo><mi>Q</mi><mo stretchy="false">)</mo><mo>−</mo><mi>ν</mi><mo stretchy="false">(</mo><mn>0</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\nu(P)+\nu(Q)-\nu(P\vee Q)-\nu(0)</annotation></semantics></math></span>. A positive value means the second question exposes more after the first. A negative value means some of the loss has already been paid. Zero alone does not prove statistical independence.</p>
+<p><strong>Proposition.</strong> For positive odd two-by-two tables with total <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi><mo>=</mo><mn>3</mn><mo>⋅</mo><msup><mn>2</mn><mi>k</mi></msup></mrow><annotation encoding="application/x-tex">T=3\cdot2^k</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k\ge1</annotation></semantics></math></span>, row and column interaction takes <strong>every integer</strong> from <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>−</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">2-k</annotation></semantics></math></span> through <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span> and no others.</p>
+<p>Each marginal exponent lies between 1 and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span> by parity and summation. Joint exponent is zero. Conversely choose <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi><mo>=</mo><msup><mn>2</mn><mi>r</mi></msup><mo separator="true">,</mo><mi>C</mi><mo>=</mo><msup><mn>2</mn><mi>c</mi></msup></mrow><annotation encoding="application/x-tex">R=2^r,C=2^c</annotation></semantics></math></span> independently for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo>≤</mo><mi>r</mi><mo separator="true">,</mo><mi>c</mi><mo>≤</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">1\le r,c\le k</annotation></semantics></math></span>. Take</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mrow><mo fence="true">(</mo><mtable rowspacing="0.16em" columnalign="center center" columnspacing="1em"><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mn>1</mn></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi>C</mi><mo>−</mo><mn>1</mn></mrow></mstyle></mtd></mtr><mtr><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi>R</mi><mo>−</mo><mn>1</mn></mrow></mstyle></mtd><mtd><mstyle scriptlevel="0" displaystyle="false"><mrow><mi>T</mi><mo>−</mo><mi>R</mi><mo>−</mo><mi>C</mi><mo>+</mo><mn>1</mn></mrow></mstyle></mtd></mtr></mtable><mo fence="true">)</mo></mrow><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\begin{pmatrix}1&amp;C-1\\ R-1&amp;T-R-C+1\end{pmatrix}.</annotation></semantics></math></span></p>
+<p>The entries are positive and odd. The marginal minima are <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo separator="true">,</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">c,r</annotation></semantics></math></span> because <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span> is divisible by each chosen power. Thus <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>I</mi><mo>=</mo><mi>r</mi><mo>+</mo><mi>c</mi><mo>−</mo><mi>k</mi></mrow><annotation encoding="application/x-tex">I=r+c-k</annotation></semantics></math></span>. Even at fixed total, fixed geometry, identical entry valuations and identical output sizes there is no universal law of diminishing or increasing marginal loss.</p>
+<h2 id="what-should-the-budget-count">What should the budget count?</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Unit</th>
+<th>Geometric reason to keep it separate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Output</td>
+<td>Worst-case bits to name an answer</td>
+<td>Pooling can erase locations</td>
+</tr>
+<tr>
+<td>Inspection</td>
+<td>Worst-case distinct sites read</td>
+<td>A conjunction may inspect a whole region</td>
+</tr>
+<tr>
+<td>Interface</td>
+<td>Number of cut edges and dimensions of transmitted spaces</td>
+<td>A thin separator can serve many leaves</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>States or working bits during evaluation</td>
+<td>Counting exactly differs from a yes/no flag</td>
+</tr>
+<tr>
+<td>Precision</td>
+<td>Prime-power digits needed by a certificate</td>
+<td>Equal low digits can separate later</td>
+</tr>
+<tr>
+<td>Description</td>
+<td>Finite control, advice or externally supplied sequence</td>
+<td>An infinite mask can import a constant</td>
+</tr>
+<tr>
+<td>Symmetry</td>
+<td>Permitted permutations and changes of basis</td>
+<td>Some distinctions are disallowed altogether</td>
+</tr>
+</tbody>
+</table></div>
+<p>Keep symmetry and access as constraints. Compare the other costs component by component before attaching exchange rates. Record which information is free at the receiver. Converting a vector of costs to a scalar requires stated prices. For an unpriced resource, give the attainable region and its undominated boundary.</p>
+<p>For a target retained fraction <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi></mrow><annotation encoding="application/x-tex">t</annotation></semantics></math></span>, minimize worst-case reads per leaf subject to a bit budget, allowed geometry and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>A</mi><mi>n</mi></msub><mo>→</mo><mi>t</mi><mi>λ</mi></mrow><annotation encoding="application/x-tex">A_n\to t\lambda</annotation></semantics></math></span>. In Theorem H one bit is optimal whenever <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t&lt;1</annotation></semantics></math></span> is rational, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">2(1-t)</annotation></semantics></math></span> reads per leaf suffice asymptotically. Section 13 rules out sublinear worst-case reads for any strict loss. For a quantitative bound, with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>m</mi><mi>h</mi></msub></mrow><annotation encoding="application/x-tex">m_h</annotation></semantics></math></span> the ordinary minimum and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi></mrow><annotation encoding="application/x-tex">d</annotation></semantics></math></span> the limiting upper density of reads, every terminal transcript leaves at least <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mrow><mi>n</mi><mo>−</mo><mi>h</mi></mrow></msup><mo>−</mo><msub><mi>d</mi><mi>n</mi></msub><msup><mn>2</mn><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">2^{n-h}-d_n2^n</annotation></semantics></math></span> blocks untouched. Thus</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>d</mi><mtext> </mtext><mo>≥</mo><mtext> </mtext><munder><mrow><mi>sup</mi><mo>⁡</mo></mrow><mrow><mi>h</mi><mo>:</mo><msub><mi>m</mi><mi>h</mi></msub><mo>&gt;</mo><mn>0</mn></mrow></munder><msub><mrow><mo fence="true">(</mo><msup><mn>2</mn><mrow><mo>−</mo><mi>h</mi></mrow></msup><mo>−</mo><mfrac><mrow><mi>t</mi><mi>λ</mi></mrow><msub><mi>m</mi><mi>h</mi></msub></mfrac><mo fence="true">)</mo></mrow><mo>+</mo></msub><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">d\ \ge\ \sup_{h:m_h&gt;0}\left(2^{-h}-\frac{t\lambda}{m_h}\right)_+ .</annotation></semantics></math></span></p>
+<p>The same bound holds for the lower limiting density by taking a subsequence. This is positive for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>t</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">t&lt;1</annotation></semantics></math></span>. For the ordered dyadic example <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-price-of-one-bit/">The price of one bit</a> closes the gap on an interval using determinant certificates. It also gives the exact adaptive and fixed symmetric prices at one third. The full frontier is open. Compare <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/When-the-boundaries-disappear/">When the boundaries disappear</a>, <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/How-much-microscopic-information-can-survive/">How much microscopic information can survive</a> and <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Same-visibility-different-arithmetic/">Same visibility different arithmetic</a>.</p>
+<h2 id="next-experiments">Next experiments</h2>
+<ol>
+<li>Fix the entry valuations and vary only the unit parts. Which interaction ranges survive in larger tables and at odd primes?</li>
+<li>Impose invariance under subtree swaps. Compute the least query cost for a strict fractional rate under that restriction.</li>
+<li>Hold the geometry fixed and optimize over the choice of ordered realization of a given quadratic map. Record which changes preserve all allowed answers.</li>
+<li>Keep a local record at each cut. Compare the cost of keeping those records to reconstructing them from the outside. See <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Which-boundary-data-survive-every-gluing/">Which boundary data survive every gluing</a>.</li>
+</ol>
+</article></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

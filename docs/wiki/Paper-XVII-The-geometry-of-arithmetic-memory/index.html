@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paper XVII The geometry of arithmetic memory · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-XVII-The-geometry-of-arithmetic-memory/">
+<meta name="description" content="For the comparison model, draw the two valuations as a point $(a,b)$ with $0\le a&lt;b$. Each iteration doubles the vertical coordinate and writes one bit into the horizontal coordinate. The limiting slope is the invariant."><meta property="og:title" content="Paper XVII The geometry of arithmetic memory">
+<meta property="og:description" content="For the comparison model, draw the two valuations as a point $(a,b)$ with $0\le a&lt;b$. Each iteration doubles the vertical coordinate and writes one bit into the horizontal coordinate. The limiting slope is the invariant."><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-XVII-The-geometry-of-arithmetic-memory/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "Paper XVII The geometry of arithmetic memory", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-XVII-The-geometry-of-arithmetic-memory/", "description": "For the comparison model, draw the two valuations as a point $(a,b)$ with $0\\le a\u003cb$. Each iteration doubles the vertical coordinate and writes one bit into the horizontal coordinate. The limiting slope is the invariant.", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Wiki   /   Reading copy</div><h1>Paper XVII The geometry of arithmetic memory</h1><a class="parent" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Paper-XVII-The-geometry-of-arithmetic-memory">Open current GitHub wiki page ↗</a><article class="wiki">
+<p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-library/">Paper library</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Results-in-feedback-and-memory/#paper-xvii">Statement index for XVII</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-proof-index/">Lean proof index</a></p>
+<p><em>The Geometry of Arithmetic Memory and the Emergence of Invariants · Review draft 2 · 20 December 2026 UTC</em></p>
+<p><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xvii-emergence.pdf">Paper</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xvii-emergence.tex">Source</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/Emergence.lean">Lean</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/emergence.py">Checks</a></p>
+<p><strong>Thesis.</strong> Which arithmetic invariants emerge depends on what information survives, which distinctions can be observed and how the answers change subsequent interactions.</p>
+<p><strong>Draft 2.</strong> <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Six-rational-directions/">Six rational directions</a> settles rationality for the integer seeds of one regular tensor. <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-cost-of-irrational-arithmetic-growth/">The cost of irrational arithmetic growth</a> gives a prime support obstruction, a forecast bound and the exact exchange between dyadic precision and answers. The algebraic type of the irrational seed (1,2) remains unresolved.</p>
+<h2 id="the-five-investigations">The five investigations</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Question</th>
+<th>Result in this draft</th>
+<th>What remains</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Memory geometry</td>
+<td>Predictively equivalent states have the same future answers. The clock in <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/A-tensor-that-reads-its-own-clock/">A tensor that reads its own clock</a> completes to the <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span>-adic integers.</td>
+<td>Which completed histories have integral realizations?</td>
+</tr>
+<tr>
+<td>Arithmetic type</td>
+<td>In a two-map model the least comparison degree for an irrational target equals its degree over the comparison field.</td>
+<td>Can one regular tensor generate an algebraic irrational rate from an integer point?</td>
+</tr>
+<tr>
+<td>Composition</td>
+<td>Concatenating binary words gives an affine law on valuation coordinates. Grouping bounded blocks preserves the comparison bound.</td>
+<td>Characterize pairs for which changing the schedule changes the available numbers.</td>
+</tr>
+<tr>
+<td>Memory dimension</td>
+<td>Algebraic irrational binary addresses have superlinear block complexity by Adamczewski and Bugeaud.</td>
+<td>Relate finite-horizon diversity to precision and observation cost.</td>
+</tr>
+<tr>
+<td>Reflexive dynamics</td>
+<td>An observed valuation chooses the operation that writes the next valuation. A factorial computation admits <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi></mrow><annotation encoding="application/x-tex">e</annotation></semantics></math></span> after a scale shift.</td>
+<td>Which comparisons can the tensor implement internally?</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="a-geometry-of-decision-boundaries">A geometry of decision boundaries</h2>
+<p>For the comparison model, draw the two valuations as a point <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>a</mi><mo separator="true">,</mo><mi>b</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(a,b)</annotation></semantics></math></span> with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo>≤</mo><mi>a</mi><mo>&lt;</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">0\le a&lt;b</annotation></semantics></math></span>. Each iteration doubles the vertical coordinate and writes one bit into the horizontal coordinate. The limiting slope is the invariant.</p>
+<p>For any finite list of polynomial comparisons, a direction away from all leading zero sets eventually gives fixed signs. Finite control then repeats. An irrational slope therefore has to land on a comparison boundary. <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Algebraic-irrationals-from-arithmetic-feedback/">Algebraic irrationals from arithmetic feedback</a> gives the converse, the exact model and an example with integer tests.</p>
+<h2 id="what-survives-without-a-selector">What survives without a selector?</h2>
+<p>For a single homogeneous map assume all orbit coordinates remain nonzero and the coordinate valuations divided by the degree to the power of time converge to a finite vector. If one monomial per output strictly minimizes the scalar product of its exponent vector with this limit, the winning terms eventually stabilize. The valuation update becomes affine with integer coefficients. Its normalized generating function is rational, so convergence forces a rational limit vector.</p>
+<p>An irrational component requires a tie at the limiting scale. A tie need not produce an irrational number. The observation suggests examining what happens near ties in <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-XVI-Arithmetic-memory/">Paper XVI Arithmetic memory</a> and <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/An-irrational-divisibility-limit/">An irrational divisibility limit</a> while keeping orbit growth separate from coefficient growth.</p>
+<h2 id="reading-and-proof-status">Reading and proof status</h2>
+<p>Start with <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Generation-evolution-and-observation/">Generation evolution and observation</a>, then compare <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Arithmetic-memory-in-a-Cantor-set/">Arithmetic memory in a Cantor set</a> with the two memory measures in Section 5. Full Hausdorff dimension, frequency and number of distinguishable futures answer different questions.</p>
+<p>Twelve Lean lemmas check elementary steps. The main necessity, realization and single-map proofs are on paper. The <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/regular_memory.py">regular map script</a> checks the rational exceptions, forecasts through horizon twelve and a sample of 8,192 pulses. The original integer checks verify four sets of 256 prefixes and the first twelve actual orbit gcds per example. Independent review and priority assessment remain pending.</p>
+</article></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

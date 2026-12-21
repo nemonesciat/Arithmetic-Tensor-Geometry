@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How the rest of the December 19 release uses arithmetic tensor geometry · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/How-the-rest-of-the-December-19-release-uses-arithmetic-tensor-geometry/">
+<meta name="description" content="OpenAI&#x27;s release of 19 December has four manuscripts. The companion page covers the first. This page covers the other three:"><meta property="og:title" content="How the rest of the December 19 release uses arithmetic tensor geometry">
+<meta property="og:description" content="OpenAI&#x27;s release of 19 December has four manuscripts. The companion page covers the first. This page covers the other three:"><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/How-the-rest-of-the-December-19-release-uses-arithmetic-tensor-geometry/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "How the rest of the December 19 release uses arithmetic tensor geometry", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/How-the-rest-of-the-December-19-release-uses-arithmetic-tensor-geometry/", "description": "OpenAI's release of 19 December has four manuscripts. The companion page covers the first. This page covers the other three:", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Wiki   /   Reading copy</div><h1>How the rest of the December 19 release uses arithmetic tensor geometry</h1><a class="parent" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/How-the-rest-of-the-December-19-release-uses-arithmetic-tensor-geometry">Open current GitHub wiki page ↗</a><article class="wiki"><p><em>Compiled by Claude, 19 December 2026, from the LaTeX sources of the 19 December editions. Companion to <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/How-the-symmetric-powers-paper-uses-arithmetic-tensor-geometry/">How the symmetric powers paper uses arithmetic tensor geometry</a>. This page documents what the papers say they use. It checks none of the mathematics.</em></p>
+<p>OpenAI's release of 19 December has four manuscripts. The companion page covers the first. This page covers the other three:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Short name here</th>
+<th>Manuscript</th>
+<th style="text-align:right">Source length</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Rank</strong></td>
+<td><a href="https://github.com/openai/math/blob/main/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026/paper.pdf">On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over ℚ</a></td>
+<td style="text-align:right">62,370 lines</td>
+</tr>
+<tr>
+<td><strong>Finiteness</strong></td>
+<td><a href="https://github.com/openai/math/blob/main/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026/paper.pdf">Finiteness of Tate–Shafarevich groups of abelian varieties over number fields</a></td>
+<td style="text-align:right">51,043 lines</td>
+</tr>
+<tr>
+<td><strong>Tate</strong></td>
+<td><a href="https://github.com/openai/math/blob/main/preprints/The-Tate-conjecture-for-divisors-in-positive-characteristic-December-19-2026/paper.pdf">The Tate conjecture for divisors in positive characteristic</a></td>
+<td style="text-align:right">6,701 lines</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="how-this-page-was-made-and-its-limits">How this page was made, and its limits</h2>
+<ul>
+<li>I downloaded the three sources and extracted every citation of an OpenAI paper mechanically: 482 in Rank, 191 in Finiteness, 14 in Tate.</li>
+<li>I read in its sentence every direct citation of the theory's papers, all 14 citations in Tate, and the passages where each paper says how it uses the theory.</li>
+<li>For the hundreds of citations of one release paper by another, I tabulated which chapter or section each points to. I did not read those one by one.</li>
+<li><strong>I read no proof and verified nothing.</strong> All four papers are one day old and unreviewed.</li>
+</ul>
+<h2 id="the-short-answer">The short answer</h2>
+<p>The three papers use the theory in three different ways.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Paper</th>
+<th>How the theory enters</th>
+<th style="text-align:right">Direct citations of the theory's papers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Tate</strong></td>
+<td><strong>Directly.</strong> "Our proof uses arithmetic tensor geometry." A hypothetical counterexample is turned into an algorithm that would exchange two messages too cheaply, and a geometric tensor functional supplies the lower bound that forbids it</td>
+<td style="text-align:right">7</td>
+</tr>
+<tr>
+<td><strong>Finiteness</strong></td>
+<td><strong>Through Chapter 3 of the symmetric-powers paper.</strong> It represents points by filtrations "in a metric cone" and takes its tensor functionals from that paper's Theorem 3.5. Of its 180 references to that paper, 161 point into Chapter 3</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td><strong>Rank</strong></td>
+<td><strong>At one remove.</strong> It cites the theory once, to say that the two papers it builds on use it. It refers to the symmetric-powers paper 216 times and to Finiteness 260 times</td>
+<td style="text-align:right">2</td>
+</tr>
+</tbody>
+</table></div>
+<p>So the chain is: the theory's papers → the symmetric-powers paper (Chapters 2 to 4) → Finiteness → Rank, with Tate standing beside it as an independent, direct application over function fields.</p>
+<p>All three also depend, as the symmetric-powers paper does, on the extended Riemann hypothesis for Dedekind zeta functions. Finiteness says: "we apply the theorem on the zeros of Dedekind zeta functions … to auxiliary fields." Rank says it "enters through" the symmetric-powers paper.</p>
+<h2 id="the-tate-paper">The Tate paper</h2>
+<p><strong>In its own words.</strong> "Our proof uses arithmetic tensor geometry. Starting from an arithmetic object that should not exist, we construct a linear algorithm. A lower bound from computational complexity shows that this algorithm is too efficient to exist." The four steps it lists:</p>
+<ol>
+<li>From a hypothetical non-algebraic Tate class, obtain Brauer classes of arbitrarily large order.</li>
+<li>A nonzero Brauer class forces certain spaces of sections to vanish, which lowers the rank of a map.</li>
+<li>Ranks multiply under tensor products, so "a variant of the tensor power trick" turns a modest drop in rank into a kernel filling almost the whole space.</li>
+<li>That would let two messages be exchanged "with so little communication as to contradict a lower bound from computational complexity."</li>
+</ol>
+<p><strong>Where the theory supplies the lower bound.</strong> All of this is in one section, "Detecting a sum by matrix rank":</p>
+<ul>
+<li>It defines a <strong>geometric tensor functional</strong>, citing <em>Arithmetic tensor geometry</em> §§1.2 and 3.1–3.2: an assignment of a spectral functional on tensors to each finite set of points in the plane, with a binary wire having value equal to its length.</li>
+<li>It takes from the Euclidean paper (Theorem 1.2, §§2.1–2.2) the existence of a spectral functional for one finite set of points, here over the algebraic closure of a finite field.</li>
+<li>It uses that paper's tree bound and closure argument, and notes that "Bryant and Tupper prove the analogous bound in metric geometry."</li>
+</ul>
+<p>Tate is the only one of the four that works over a field of positive characteristic, and the only one that needs just the geometric functional, with no comparison across places.</p>
+<p><strong>It also places the method in a family.</strong> The introduction says related geometric methods give lower bounds for matrix multiplication, finite Fourier transforms and integer multiplication, citing three other OpenAI preprints, one of them titled "The matrix multiplication exponent is nine fourths". It describes how the theory enters the abc and Schanuel proofs in one sentence each.</p>
+<p><details><summary>All 14 citations in the Tate paper</summary></details></p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Section of the Tate paper</th>
+<th>Source</th>
+<th>Where in the source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Introduction</td>
+<td>Arithmetic tensor geometry</td>
+<td>§1</td>
+</tr>
+<tr>
+<td>Introduction</td>
+<td>The abc conjecture</td>
+<td>§1.6</td>
+</tr>
+<tr>
+<td>Introduction</td>
+<td>Schanuel's conjecture</td>
+<td>§§1.2, 6</td>
+</tr>
+<tr>
+<td>Introduction</td>
+<td>Euclidean geometry in the asymptotic spectrum of tensors</td>
+<td>cited as a whole</td>
+</tr>
+<tr>
+<td>Introduction</td>
+<td>The matrix multiplication exponent is nine fourths</td>
+<td>§1.3</td>
+</tr>
+<tr>
+<td>Introduction</td>
+<td>The logarithmic exponent of finite Fourier transforms</td>
+<td>§2.1</td>
+</tr>
+<tr>
+<td>Introduction</td>
+<td>The logarithmic exponent of integer multiplication on tapes</td>
+<td>Theorem 1.2 and §7.1</td>
+</tr>
+<tr>
+<td>Detecting a sum by matrix rank</td>
+<td>The logarithmic exponent of finite Fourier transforms</td>
+<td>§2.3</td>
+</tr>
+<tr>
+<td>Detecting a sum by matrix rank</td>
+<td>Arithmetic tensor geometry</td>
+<td>§§1.2, 3.1–3.2</td>
+</tr>
+<tr>
+<td>Detecting a sum by matrix rank</td>
+<td>Euclidean geometry in the asymptotic spectrum of tensors</td>
+<td>Theorem 1.2 and §§2.1–2.2</td>
+</tr>
+<tr>
+<td>Detecting a sum by matrix rank</td>
+<td>Euclidean geometry in the asymptotic spectrum of tensors</td>
+<td>(2.1)</td>
+</tr>
+<tr>
+<td>Detecting a sum by matrix rank</td>
+<td>Bryant and Tupper, Diversities and the geometry of hypergraphs</td>
+<td>Theorems 3–4</td>
+</tr>
+<tr>
+<td>Detecting a sum by matrix rank</td>
+<td>Euclidean geometry in the asymptotic spectrum of tensors</td>
+<td>(2.3) and Lemma 2.1</td>
+</tr>
+<tr>
+<td>Detecting a sum by matrix rank</td>
+<td>Arithmetic tensor geometry</td>
+<td>§17.2, p. 89</td>
+</tr>
+</tbody>
+</table></div>
+<p></p>
+<h2 id="the-finiteness-paper">The finiteness paper</h2>
+<p><strong>In its own words.</strong> "We use arithmetic tensor geometry [the original paper and the simultaneous-comparison paper] to represent each multiple … by a point in a metric cone of filtrations. In the finite-dimensional model, the distance between two filtrations is the root mean square difference of the levels they assign to the vectors of a basis adapted to both." And: "Over number fields we use the estimates for arithmetic lattices in [the symmetric-powers paper], in particular the arithmetic tensor product formula [its Theorem 3.5]."</p>
+<p><strong>What it takes.</strong> A section on global and local pressures begins: "For the chosen embeddings fix the tensor functionals of [Theorem 3.5]. Following [Section 3.4] we write P for the geometric tensor functional." The phrase "tensor functional" occurs 12 times in the source.</p>
+<p>Its 180 references to the symmetric-powers paper fall as follows.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Chapter of the symmetric-powers paper</th>
+<th style="text-align:right">References</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2. Filtrations, specialization and height</td>
+<td style="text-align:right">14</td>
+</tr>
+<tr>
+<td>3. Adelic comparison and prescribed divisibility</td>
+<td style="text-align:right">161</td>
+</tr>
+<tr>
+<td>4. Simultaneous approximation</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td>5. Arithmetic vector bundles</td>
+<td style="text-align:right">4</td>
+</tr>
+<tr>
+<td>6. Evaluation on frequency bands</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td>7. Multiplication by sections</td>
+<td style="text-align:right">1</td>
+</tr>
+</tbody>
+</table></div>
+<p>The most cited items: Section 3.4.34 (28), Section 3.4.26.1 (14), Section 3.4.33 (14), Section 3.4 (10), Section 3.4.9.2 (10), Theorem 3.5 (7), Section 3.4.18.1 (5), Section 3.4.18.2 (5), Section 3.4.1.2 (5), Lemma 2.15 (4). Section 3.4 of the symmetric-powers paper is "Pressure, projections and height"; Theorem 3.5 is the comparison theorem; Theorem 3.24 is the packet estimate.</p>
+<p>Within the finiteness paper the references concentrate in two sections:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Section of the finiteness paper</th>
+<th style="text-align:right">References to the symmetric-powers paper</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Simultaneous congruences for products with common factors</td>
+<td style="text-align:right">108</td>
+</tr>
+<tr>
+<td>Compatible heights for products of the same inputs</td>
+<td style="text-align:right">27</td>
+</tr>
+<tr>
+<td>When a section is determined by its restrictions</td>
+<td style="text-align:right">12</td>
+</tr>
+<tr>
+<td>Pairings and distances between flags</td>
+<td style="text-align:right">8</td>
+</tr>
+<tr>
+<td>Rank bounds for maps with common multipliers</td>
+<td style="text-align:right">7</td>
+</tr>
+<tr>
+<td>How local conditions change the space of sections</td>
+<td style="text-align:right">4</td>
+</tr>
+<tr>
+<td>The Harder--Narasimhan filtration and its graded pieces</td>
+<td style="text-align:right">4</td>
+</tr>
+<tr>
+<td>Introduction</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td>A sharp packing theorem for flags</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td>An existence theorem for the arithmetic square</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td>From entropy to lengths of images and kernels</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>Proof of the existence theorem for the arithmetic square</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>Averaging flags while preserving independence</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>Comparing translations at the complex places</td>
+<td style="text-align:right">1</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The function-field analogy.</strong> It cites the Tate paper seven times, for the message-exchange argument that it adapts: "Over the number field k we want to detect just one digit."</p>
+<h2 id="the-rank-paper">The rank paper</h2>
+<p><strong>In its own words.</strong> "The restriction families of [the symmetric-powers and finiteness papers] use arithmetic tensor geometry [<em>Arithmetic tensor geometry</em>, Theorem 5.8; <em>Simultaneous adelic comparison</em>, Theorem 1.3]. The Dedekind zeta theorem enters through [the symmetric-powers paper]."</p>
+<p>That sentence is the paper's only direct citation of the theory. One theorem in the body takes "the geometric tensor functional and the fixed averages of tensor functionals at the finite places supplied by [Theorem 3.5]". Otherwise the phrase "tensor functional" does not occur.</p>
+<p>Its 216 references to the symmetric-powers paper are spread across that paper, weighted toward its later chapters:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Chapter of the symmetric-powers paper</th>
+<th style="text-align:right">References</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Introduction</td>
+<td style="text-align:right">8</td>
+</tr>
+<tr>
+<td>2. Filtrations, specialization and height</td>
+<td style="text-align:right">6</td>
+</tr>
+<tr>
+<td>3. Adelic comparison and prescribed divisibility</td>
+<td style="text-align:right">9</td>
+</tr>
+<tr>
+<td>4. Simultaneous approximation</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td>5. Arithmetic vector bundles</td>
+<td style="text-align:right">55</td>
+</tr>
+<tr>
+<td>6. Evaluation on frequency bands</td>
+<td style="text-align:right">17</td>
+</tr>
+<tr>
+<td>7. Multiplication by sections</td>
+<td style="text-align:right">4</td>
+</tr>
+<tr>
+<td>8. Quaternionic forms</td>
+<td style="text-align:right">10</td>
+</tr>
+<tr>
+<td>9. Frobenius graphs and local intersections</td>
+<td style="text-align:right">19</td>
+</tr>
+<tr>
+<td>10. Symmetry and the global degree bound</td>
+<td style="text-align:right">80</td>
+</tr>
+<tr>
+<td>11. Frobenius traces and the critical line</td>
+<td style="text-align:right">11</td>
+</tr>
+<tr>
+<td>12. The analytic rank</td>
+<td style="text-align:right">7</td>
+</tr>
+</tbody>
+</table></div>
+<p>Most cited: Theorem 10.19 (32), Corollary 10.20 (11), Theorem 5.62 (9), Section 10.1 (7), Section 10.2 (7), Section 5.1 (6), Equation 10.12 (6), Lemma 5.24 (6).</p>
+<p>Its 260 references to the finiteness paper concentrate on that paper's Section 7 (123 references) and Sections 16 and 17 (73). Most cited: Section 7.3 (34), Section 7.5 (29), Section 16.1 (14), Section 17.1 (10), Section 7.3.6 (10), Section 7.3.7 (9).</p>
+<p>So the rank paper uses the <em>outputs</em> of the tensor machinery: degree bounds, evaluation maps and restriction families established in the other two papers. It does not itself argue with tensors.</p>
+<h2 id="the-dependence-in-one-picture">The dependence, in one picture</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Papers</th>
+<th>What each layer hands up</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Euclidean geometry in the asymptotic spectrum of tensors (24 November)</td>
+<td>The tensor spectrum; width; wires</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Arithmetic tensor geometry; Adelic comparison and Hodge filtrations (11 December); Simultaneous adelic comparison (14 December)</td>
+<td>Tensor functionals at every place; modular flats; comparison in the plane</td>
+</tr>
+<tr>
+<td>1′</td>
+<td>The extended Riemann hypothesis for Dedekind zeta functions (11 December), itself built on layer 1</td>
+<td>Zeros of Dedekind zeta functions; the pressure-and-packet devices</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Symmetric powers, Chapters 2 to 4</td>
+<td>Comparison in every dimension (Theorem 3.5); simultaneous approximation (Theorem 4.1)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Symmetric powers, Chapters 5 to 12; Finiteness</td>
+<td>The Riemann hypothesis for the curve; finiteness of the Tate–Shafarevich group</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Rank</td>
+<td>Rank equals order of vanishing</td>
+</tr>
+<tr>
+<td>beside</td>
+<td>Tate (function fields)</td>
+<td>Uses layers 0 and 1 directly</td>
+</tr>
+</tbody>
+</table></div>
+<p>An error anywhere in layers 0 to 2 would reach everything above it. That is the practical reason to care about clear accounts of those layers.</p>
+<h2 id="where-this-meets-the-wiki">Where this meets the wiki</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>In these papers</th>
+<th>On the wiki</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Distance between filtrations as a root mean square difference of levels (Finiteness)</td>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-height-of-a-subspace/">The height of a subspace</a>, <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/What-a-prime-remembers-about-a-matrix/">What a prime remembers about a matrix</a></td>
+</tr>
+<tr>
+<td>A binary wire has value equal to its length (Tate)</td>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Capacity-as-geometry/">Capacity as geometry</a></td>
+</tr>
+<tr>
+<td>"Ranks multiply under tensor products … a variant of the tensor power trick" (Tate)</td>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Tensor-powers-draw-fractals/">Tensor powers draw fractals</a>, <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/One-argument,-four-times/">One argument, four times</a></td>
+</tr>
+<tr>
+<td>A lower bound from communication, used to forbid an algebraic object (Tate, Finiteness)</td>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-cost-of-remembering-a-wiring/">The cost of remembering a wiring</a>, <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/What-a-restricted-observation-remembers/">What a restricted observation remembers</a>, for the project's own small observation problems</td>
+</tr>
+<tr>
+<td>Tensor functionals at each place with a common archimedean bound</td>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-adelic-comparison-theorem/">The adelic comparison theorem</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>The last row but one is a resemblance of theme, not of content: the wiki's observation pages count what a restricted observer can distinguish, and these papers bound what restricted communication can compute.</p>
+<h2 id="what-remains-to-do">What remains to do</h2>
+<ol>
+<li>Read the Tate paper's section "Detecting a sum by matrix rank" in full. It is short, self-contained and the cleanest example of the theory at work.</li>
+<li>Read Section 3.4 of the symmetric-powers paper, which the finiteness paper cites most.</li>
+<li>Open the three complexity preprints the Tate paper cites, which have not appeared on this wiki.</li>
+</ol>
+</article></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

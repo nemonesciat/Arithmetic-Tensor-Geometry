@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Results in computation and internal observers · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Results-in-computation-and-internal-observers/">
+<meta name="description" content="A Lean link identifies a supporting declaration. It may prove only one step under additional hypotheses. A dash means no specific declaration is mapped here. Use the statement link for the full hypotheses, and check the paper guide for the limits of formalization."><meta property="og:title" content="Results in computation and internal observers">
+<meta property="og:description" content="A Lean link identifies a supporting declaration. It may prove only one step under additional hypotheses. A dash means no specific declaration is mapped here. Use the statement link for the full hypotheses, and check the paper guide for the limits of formalization."><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Results-in-computation-and-internal-observers/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "Results in computation and internal observers", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Results-in-computation-and-internal-observers/", "description": "A Lean link identifies a supporting declaration. It may prove only one step under additional hypotheses. A dash means no specific declaration is mapped here. Use the statement link for the full hypotheses, and check the paper guide for the limits of formalization.", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Wiki   /   Reading copy</div><h1>Results in computation and internal observers</h1><a class="parent" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Results-in-computation-and-internal-observers">Open current GitHub wiki page ↗</a><article class="wiki"><p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Home/">Home</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-library/">Paper library</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Theorem-catalogue/">Theorem catalogue</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-proof-index/">Lean proof index</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Wiki-directory/">Wiki directory</a></p>
+<p><strong>What can observers discover about the laws of their world?</strong> XXI separates computational tasks. XXII and XXIII compare experiments. XXIV prices shared memory. XXV and XXVI ask how to reconstruct a law with and without a cost oracle. For XXVII–XXXII see <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/From-internal-observation-to-arithmetic/">From internal observation to arithmetic</a>.</p>
+<p><a href="#paper-xxi">Paper XXI</a> · <a href="#paper-xxii">Paper XXII</a> · <a href="#paper-xxiii">Paper XXIII</a> · <a href="#paper-xxiv">Paper XXIV</a> · <a href="#paper-xxv">Paper XXV</a> · <a href="#paper-xxvi">Paper XXVI</a> · <a href="#paper-xxvii">Paper XXVII</a> · <a href="#paper-xxviii">Paper XXVIII</a> · <a href="#paper-xxix">Paper XXIX</a> · <a href="#paper-xxx">Paper XXX</a> · <a href="#paper-xxxi">Paper XXXI</a> · <a href="#paper-xxxii">Paper XXXII</a></p>
+<p>A Lean link identifies a supporting declaration. It may prove only one step under additional hypotheses. A dash means no specific declaration is mapped here. Use the statement link for the full hypotheses, and check the paper guide for the limits of formalization.</p>
+<h2 id="paper-xxi">Paper XXI</h2>
+<p><strong>Which invariants can we compute?</strong></p>
+<p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-XXI-Accessible-invariants/">Guide</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxi-accessible.pdf">PDF</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxi-accessible.tex">TeX</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/accessible.py">Checks</a></p>
+<p><strong>Lean companions</strong> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-declarations-A-to-D/#accessible"><code>Accessible</code></a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-declarations-M-to-R/#reversiblegate"><code>ReversibleGate</code></a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-declarations-M-to-R/#orbitgeometry"><code>OrbitGeometry</code></a></p>
+<p>The gate algebra and sensor identities support the reductions. A Lean gate identity alone does not establish a complexity classification.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>What to look for</th>
+<th>Lean steps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxi-accessible.tex#L65-L67">Theorem 1</a></td>
+<td>Polynomial time at fixed dimension</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxi-accessible.tex#L74-L76">Theorem 2</a></td>
+<td>Dyadic state prediction at binary time</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxi-accessible.tex#L102-L104">Theorem 3</a></td>
+<td>A coNP-complete dyadic decision problem</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxi-accessible.tex#L127-L129">Theorem 4</a></td>
+<td>PSPACE completeness at odd primes</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxi-accessible.tex#L154-L156">Theorem 5</a></td>
+<td>Hardness of deciding the cost of one more digit</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxi-accessible.tex#L181">Proposition (line 181)</a></td>
+<td>Exact linear observation cost from translation invariance</td>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/Accessible.lean#L8"><code>invariant</code></a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxi-accessible.tex#L204-L210">Theorem 6</a></td>
+<td>The limiting sensor preserves valuation differences</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxi-accessible.tex#L245-L253">Theorem 7</a></td>
+<td>Reversible computation with regular symmetric tensors</td>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/ReversibleGate.lean#L90"><code>swapOnBits</code></a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxi-accessible.tex#L364-L373">Theorem 8</a></td>
+<td>Equal encoded dynamics with different rank sets</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="paper-xxii">Paper XXII</h2>
+<p><strong>The geometry beyond an orbit</strong></p>
+<p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-XXII-The-geometry-beyond-an-orbit/">Guide</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxii-beyond.pdf">PDF</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxii-beyond.tex">TeX</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/transverse.py">Checks</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/internal_record.py">Recording ring</a></p>
+<p><strong>Lean companions</strong> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-declarations-S-to-Z/#transverse"><code>Transverse</code></a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-declarations-E-to-L/#internalrecord"><code>InternalRecord</code></a></p>
+<p>The circuit induction and response identities have formal checks. The geometry and complexity bounds require the manuscript.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>What to look for</th>
+<th>Lean steps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxii-beyond.tex#L52-L58">Theorem 1</a></td>
+<td>When internal transcripts agree</td>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/Transverse.lean#L8"><code>inside</code></a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxii-beyond.tex#L77-L83">Theorem 2</a></td>
+<td>The nonregular hypersurface in an extension fibre</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxii-beyond.tex#L116-L123">Theorem 3</a></td>
+<td>Minimum directions needed to leave the subspace</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxii-beyond.tex#L146-L158">Theorem 4</a></td>
+<td>A computational distinction at high order</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxii-beyond.tex#L228-L230">Theorem 5</a></td>
+<td>A fixed local translation-invariant rule</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxii-beyond.tex#L272-L279">Theorem 6</a></td>
+<td>A symmetric quadratic ring recording its law</td>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/InternalRecord.lean#L10"><code>circuit</code></a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxii-beyond.tex#L310-L316">Theorem 7</a></td>
+<td>The first returning signal at exponential order</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxii-beyond.tex#L367-L373">Theorem 8</a></td>
+<td>The obstruction survives repeated additive kicks</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="paper-xxiii">Paper XXIII</h2>
+<p><strong>Can internal observers tell two worlds apart?</strong></p>
+<p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-XXIII-Can-internal-observers-tell-two-worlds-apart/">Guide</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxiii-local.pdf">PDF</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxiii-local.tex">TeX</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/local_worlds.py">Checks</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/joint_selection.py">Joint masks</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/diagram_cost.py">Depth checks</a></p>
+<p><strong>Lean companions</strong> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-declarations-E-to-L/#localworlds"><code>LocalWorlds</code></a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-declarations-E-to-L/#jointselection"><code>JointSelection</code></a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-declarations-A-to-D/#diagramcost"><code>DiagramCost</code></a></p>
+<p>The packing result assumes the valuation and support inequalities. The manuscript supplies the lattice and counting arguments.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>What to look for</th>
+<th>Lean steps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxiii-local.tex#L84-L86">Theorem 1</a></td>
+<td>Indistinguishable local transcripts and distinct integral orders</td>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/LocalWorlds.lean#L20"><code>parity</code></a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxiii-local.tex#L103-L109">Theorem 2</a></td>
+<td>Finite instruments and matched evolution</td>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/LocalWorlds.lean#L71"><code>transfer</code></a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxiii-local.tex#L131-L133">Theorem 3</a></td>
+<td>A common calibrated component separates the pair</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxiii-local.tex#L150-L152">Theorem 4</a></td>
+<td>Every proper calibrated view can agree</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxiii-local.tex#L172-L177">Theorem 5</a></td>
+<td>A sharp modular height gap</td>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/LocalWorlds.lean#L104"><code>starHeight</code></a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxiii-local.tex#L213-L220">Theorem 6</a></td>
+<td>Exact rank versus denominator in the star example</td>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/LocalWorlds.lean#L119"><code>starSingleton</code></a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxiii-local.tex#L302-L308">Theorem 7</a></td>
+<td>Graph bound for the critical exponent</td>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/LocalWorlds.lean#L123"><code>cut</code></a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxiii-local.tex#L324-L331">Theorem 8</a></td>
+<td>Supporting lines for the closed price region</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxiii-local.tex#L350-L362">Theorem 9</a></td>
+<td>Optimal two-copy selection at the 70 threshold</td>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/JointSelection.lean#L66"><code>maskPrice</code></a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/JointSelection.lean#L69"><code>strict</code></a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxiii-local.tex#L479-L485">Theorem 10</a></td>
+<td>Singles and pairs suffice at every depth</td>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/DiagramCost.lean#L8"><code>packing</code></a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxiii-local.tex#L532-L539">Theorem 11</a></td>
+<td>Equal-correlation noise and the next pair threshold</td>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/DiagramCost.lean#L160"><code>nextPair</code></a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/DiagramCost.lean#L122"><code>noiseThreshold</code></a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="paper-xxiv">Paper XXIV</h2>
+<p><strong>The cost of making a diagram commute</strong></p>
+<p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-XXIV-The-cost-of-making-a-diagram-commute/">Guide</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxiv-commuting.pdf">PDF</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxiv-commuting.tex">TeX</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/diagram_cost.py">Checks</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/consistency.py">Draft 2 checks</a></p>
+<p><strong>Lean companions</strong> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-declarations-A-to-D/#diagramcost"><code>DiagramCost</code></a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-declarations-A-to-D/#consistency"><code>Consistency</code></a></p>
+<p>The prime-clock lower bound and scalar-subspace calculations have Lean companions. The capacity reduction and counting proofs are in the paper.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>What to look for</th>
+<th>Lean steps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxiv-commuting.tex#L51-L57">Theorem 1</a></td>
+<td>Stable common records and predictive colouring</td>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/DiagramCost.lean#L51"><code>iterate</code></a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxiv-commuting.tex#L80-L85">Theorem 2</a></td>
+<td>A bit predicts but the shared price is twice the least prime factor</td>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/DiagramCost.lean#L135"><code>primeClock</code></a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxiv-commuting.tex#L96-L98">Theorem 3</a></td>
+<td>One erroneous update per cycle is optimal</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxiv-commuting.tex#L121-L126">Theorem 4</a></td>
+<td>Independent clocks and subgroup avoidance</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxiv-commuting.tex#L147-L154">Theorem 5</a></td>
+<td>A reduction to linear Shannon capacity</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxiv-commuting.tex#L183-L185">Theorem 6</a></td>
+<td>Shared versus independent calibration scales</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxiv-commuting.tex#L195-L200">Theorem 7</a></td>
+<td>Two reflections give unbounded composition cost</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxiv-commuting.tex#L220-L226">Theorem 8</a></td>
+<td>Common scalar subspaces determine the linear price</td>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/Consistency.lean#L24"><code>quotientStable</code></a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/Consistency.lean#L37"><code>sameScalar</code></a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxiv-commuting.tex#L249-L255">Theorem 9</a></td>
+<td>Subadditivity for the full linear reader family</td>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/Consistency.lean#L8"><code>compose</code></a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/Consistency.lean#L53"><code>scalarProduct</code></a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxiv-commuting.tex#L271-L277">Theorem 10</a></td>
+<td>Average error from disjoint conflicting pairs</td>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/Consistency.lean#L64"><code>errorPair</code></a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxiv-commuting.tex#L292-L298">Theorem 11</a></td>
+<td>Partial calibration and two triples of clocks</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxiv-commuting.tex#L319-L327">Theorem 12</a></td>
+<td>Strong blocking sets certify the full one-step price</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="paper-xxv">Paper XXV</h2>
+<p><strong>Can consistency costs recover multiplication?</strong></p>
+<p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-XXV-Can-consistency-costs-recover-multiplication/">Guide</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxv-reconstruction.pdf">PDF</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxv-reconstruction.tex">TeX</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/reconstruction.py">Checks</a></p>
+<p><strong>Lean companions</strong> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-declarations-M-to-R/#reconstruction"><code>Reconstruction</code></a></p>
+<p>The full projection test checks elimination of the unknown shift. Read the rank interpretation and adaptive lower bound in the paper.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>What to look for</th>
+<th>Lean steps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxv-reconstruction.tex#L46-L52">Theorem 1</a></td>
+<td>Nonisomorphic algebras with identical ordinary costs</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxv-reconstruction.tex#L69-L78">Theorem 2</a></td>
+<td>Size-two matrix experiments recover multiplication</td>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/Reconstruction.lean#L32"><code>recover</code></a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/Reconstruction.lean#L19"><code>schur</code></a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxv-reconstruction.tex#L98-L105">Theorem 3</a></td>
+<td>Depth two or three for internal product tests</td>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/Reconstruction.lean#L70"><code>scalarResidual</code></a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxv-reconstruction.tex#L124-L130">Theorem 4</a></td>
+<td>Exponential query cost for a marked law</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="paper-xxvi">Paper XXVI</h2>
+<p><strong>Can a system discover its own consistency cost?</strong></p>
+<p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-XXVI-Can-a-system-discover-its-own-consistency-cost/">Guide</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxvi-internal-cost.pdf">PDF</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxvi-internal-cost.tex">TeX</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/internal_cost.py">Checks</a></p>
+<p><strong>Lean companions</strong> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-declarations-E-to-L/#internalcost"><code>InternalCost</code></a></p>
+<p>The Lean witness is for successful basis recurrences. The tree interpretation, quotient argument and query counts are in the paper.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>What to look for</th>
+<th>Lean steps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxvi-internal-cost.tex#L40-L46">Theorem 1</a></td>
+<td>The observable quotient realizes the smallest possible cost</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxvi-internal-cost.tex#L63-L65">Theorem 2</a></td>
+<td>Height 2n − 1 suffices under a dimension bound</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxvi-internal-cost.tex#L80-L82">Theorem 3</a></td>
+<td>Sharp depth and leaf count for the chain and cycle</td>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/InternalCost.lean#L17"><code>bounds</code></a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/InternalCost.lean#L65"><code>sharp</code></a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxvi-internal-cost.tex#L109-L111">Theorem 4</a></td>
+<td>One record accommodates all costs from 1 to n − 1</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxvi-internal-cost.tex#L129-L131">Theorem 5</a></td>
+<td>Exact query count for calibrated linear actions</td>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/InternalCost.lean#L75"><code>blind</code></a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/InternalCost.lean#L78"><code>pivot</code></a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xxvi-internal-cost.tex#L150-L152">Theorem 6</a></td>
+<td>Two-sided probes require n³ readings even for isomorphism</td>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/InternalCost.lean#L81"><code>twoSides</code></a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="paper-xxvii">Paper XXVII</h2>
+<p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-XXVII-What-geometry-must-every-observer-simulate/">Paper XXVII What geometry must every observer simulate</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/d1753657d05511df34a82e6de2e4e3f789c4f688/notes/visibility/paper-xxvii-observation.pdf">PDF</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/d1753657d05511df34a82e6de2e4e3f789c4f688/notes/visibility/paper-xxvii-observation.tex">Source</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/d1753657d05511df34a82e6de2e4e3f789c4f688/lean/ATG/ObservationCore.lean">Lean</a></p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>Result</th>
+<th>Formal evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/d1753657d05511df34a82e6de2e4e3f789c4f688/notes/visibility/paper-xxvii-observation.tex#L54">Theorem 1</a></td>
+<td>Every reachable exact record projects uniquely onto its answer profiles.</td>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/d1753657d05511df34a82e6de2e4e3f789c4f688/lean/ATG/ObservationCore.lean#L25">Factorization</a> through <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/d1753657d05511df34a82e6de2e4e3f789c4f688/lean/ATG/ObservationCore.lean#L39">transition</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/d1753657d05511df34a82e6de2e4e3f789c4f688/notes/visibility/paper-xxvii-observation.tex#L74">Theorem 2</a></td>
+<td>The parity table determines the congruence tree.</td>
+<td>Written proof</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/d1753657d05511df34a82e6de2e4e3f789c4f688/notes/visibility/paper-xxvii-observation.tex#L94">Theorem 3</a></td>
+<td>Adaptive cost and exact batch condition given parity.</td>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/d1753657d05511df34a82e6de2e4e3f789c4f688/lean/ATG/ObservationCore.lean#L49">Threshold rule</a> and <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/d1753657d05511df34a82e6de2e4e3f789c4f688/lean/ATG/ObservationCore.lean#L57">collision rule</a> only</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/d1753657d05511df34a82e6de2e4e3f789c4f688/notes/visibility/paper-xxvii-observation.tex#L111">Theorem 4</a></td>
+<td>Fixed cost is the height, saving one at prime two from height three.</td>
+<td>Written proof</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="paper-xxviii">Paper XXVIII</h2>
+<p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-XXVIII-Can-an-observer-recover-the-geometry-of-its-world/">Paper XXVIII Can an observer recover the geometry of its world</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/151cd9bc29cf834a2ca48d305aff29379e12a891/notes/visibility/paper-xxviii-geometry.pdf">PDF</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/151cd9bc29cf834a2ca48d305aff29379e12a891/notes/visibility/paper-xxviii-geometry.tex">Source</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/151cd9bc29cf834a2ca48d305aff29379e12a891/lean/ATG/ObservationDistance.lean">Lean</a></p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>Result</th>
+<th>Formal evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/151cd9bc29cf834a2ca48d305aff29379e12a891/notes/visibility/paper-xxviii-geometry.tex#L51">Theorem 1</a></td>
+<td>Exact adaptive and fixed costs between interval scales.</td>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/151cd9bc29cf834a2ca48d305aff29379e12a891/lean/ATG/ObservationDistance.lean#L57">Default-branch arithmetic</a> only</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/151cd9bc29cf834a2ca48d305aff29379e12a891/notes/visibility/paper-xxviii-geometry.tex#L67">Theorem 2</a></td>
+<td>The worse directed exponent gives a metric.</td>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/151cd9bc29cf834a2ca48d305aff29379e12a891/lean/ATG/ObservationDistance.lean#L20">Composition through triangle</a> in bound form</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/151cd9bc29cf834a2ca48d305aff29379e12a891/notes/visibility/paper-xxviii-geometry.tex#L96">Theorem 3</a></td>
+<td>Hamming drops classify all visible levels and remaining row symmetries.</td>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/151cd9bc29cf834a2ca48d305aff29379e12a891/lean/ATG/ObservationDistance.lean#L72">Contrast inequality</a> and <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/151cd9bc29cf834a2ca48d305aff29379e12a891/lean/ATG/ObservationDistance.lean#L101">four-point obstruction</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/151cd9bc29cf834a2ca48d305aff29379e12a891/notes/visibility/paper-xxviii-geometry.tex#L122">Theorem 4</a></td>
+<td>Exact certificate and online landmark counts.</td>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/151cd9bc29cf834a2ca48d305aff29379e12a891/lean/ATG/ObservationDistance.lean#L63">Scalar identity</a> only</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="paper-xxix">Paper XXIX</h2>
+<p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-XXIX-Can-an-observer-learn-the-dimension-of-its-world/">Paper XXIX Can an observer learn the dimension of its world</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/0597389ba099085184d1d41478a504089494522e/notes/visibility/paper-xxix-dimension.pdf">PDF</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/0597389ba099085184d1d41478a504089494522e/notes/visibility/paper-xxix-dimension.tex">Source</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/0597389ba099085184d1d41478a504089494522e/lean/ATG/InternalDimension.lean">Lean</a></p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>Result</th>
+<th>Formal evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/0597389ba099085184d1d41478a504089494522e/notes/visibility/paper-xxix-dimension.tex#L42">Theorem 1</a></td>
+<td>Compatible arithmetic dimensions are the divisors of a common gcd.</td>
+<td>Written proof</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/0597389ba099085184d1d41478a504089494522e/notes/visibility/paper-xxix-dimension.tex#L60">Theorem 2</a></td>
+<td>Sharp worst-case witness threshold under replacements and erasures.</td>
+<td>Written proof</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/0597389ba099085184d1d41478a504089494522e/notes/visibility/paper-xxix-dimension.tex#L79">Theorem 3</a></td>
+<td>Exact memory for evidence with downward closed prerequisites.</td>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/0597389ba099085184d1d41478a504089494522e/lean/ATG/InternalDimension.lean#L67">Update and readout</a>, <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/0597389ba099085184d1d41478a504089494522e/lean/ATG/InternalDimension.lean#L139">valid suffixes</a>, <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/0597389ba099085184d1d41478a504089494522e/lean/ATG/InternalDimension.lean#L153">injection</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/0597389ba099085184d1d41478a504089494522e/notes/visibility/paper-xxix-dimension.tex#L99">Theorem 4</a></td>
+<td>Exact clean reversible cost at a finite horizon.</td>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/0597389ba099085184d1d41478a504089494522e/lean/ATG/InternalDimension.lean#L202">Recovery of history cuts</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/0597389ba099085184d1d41478a504089494522e/notes/visibility/paper-xxix-dimension.tex#L117">Theorem 5</a></td>
+<td>The reversible state minimum persists through all fault budgets below the horizon.</td>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/0597389ba099085184d1d41478a504089494522e/lean/ATG/InternalDimension.lean#L240">Cancellation under common padding</a>. Construction of the padding is a written proof.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="paper-xxx">Paper XXX</h2>
+<p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-XXX-Dimension-from-within/">Paper XXX Dimension from within</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/e52a255c88d94c7a172b6bf4cddf8415d0b6f439/notes/visibility/paper-xxx-exchange.pdf">PDF</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/e52a255c88d94c7a172b6bf4cddf8415d0b6f439/notes/visibility/paper-xxx-exchange.tex">Source</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/e52a255c88d94c7a172b6bf4cddf8415d0b6f439/lean/ATG/DimensionExchange.lean">Lean</a></p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>Result</th>
+<th>Formal evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/e52a255c88d94c7a172b6bf4cddf8415d0b6f439/notes/visibility/paper-xxx-exchange.tex#L65">Theorem 1</a></td>
+<td>Agreement at maximum entropy and conditional information loss.</td>
+<td>Written proof using the Parry law</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/e52a255c88d94c7a172b6bf4cddf8415d0b6f439/notes/visibility/paper-xxx-exchange.tex#L89">Theorem 2</a></td>
+<td>Exact realization requires and suffices that the period power of the growth rate be an integer dividing the period input budget.</td>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/e52a255c88d94c7a172b6bf4cddf8415d0b6f439/lean/ATG/DimensionExchange.lean#L9">Integer clearing</a>, <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/e52a255c88d94c7a172b6bf4cddf8415d0b6f439/lean/ATG/DimensionExchange.lean#L36">period reduction</a> and <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/e52a255c88d94c7a172b6bf4cddf8415d0b6f439/lean/ATG/DimensionExchange.lean#L50">phase identities</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/e52a255c88d94c7a172b6bf4cddf8415d0b6f439/notes/visibility/paper-xxx-exchange.tex#L123">Theorem 3</a></td>
+<td>Above capacity, finite devices approach saturation.</td>
+<td>Written proof. <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/e52a255c88d94c7a172b6bf4cddf8415d0b6f439/lean/ATG/DimensionExchange.lean#L65">Collision identity</a> for the example</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/e52a255c88d94c7a172b6bf4cddf8415d0b6f439/notes/visibility/paper-xxx-exchange.tex#L151">Theorem 4</a></td>
+<td>Classification of common dimensions at three prime scales.</td>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/e52a255c88d94c7a172b6bf4cddf8415d0b6f439/lean/ATG/DimensionExchange.lean#L78">Arithmetic after rationality</a>. Six Exponentials is external</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/e52a255c88d94c7a172b6bf4cddf8415d0b6f439/notes/visibility/paper-xxx-exchange.tex#L177">Theorem 5</a></td>
+<td>Three finite-depth readings agree but oscillate under a quadratic clock and sign gate.</td>
+<td>Written proof</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="paper-xxxi">Paper XXXI</h2>
+<p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-XXXI-Can-exchange-laws-determine-geometry-and-arithmetic/">Paper XXXI Can exchange laws determine geometry and arithmetic</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/9f7198ef33603d44106b0d0815d4ee83d35cb495/notes/visibility/paper-xxxi-reconstruction.pdf">PDF</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/9f7198ef33603d44106b0d0815d4ee83d35cb495/notes/visibility/paper-xxxi-reconstruction.tex">Source</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/9f7198ef33603d44106b0d0815d4ee83d35cb495/lean/ATG/ExchangeReconstruction.lean">Lean</a></p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>Result</th>
+<th>Formal evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/9f7198ef33603d44106b0d0815d4ee83d35cb495/notes/visibility/paper-xxxi-reconstruction.tex#L40">Theorem 1</a></td>
+<td>Return words through twice the vertex bound recover the graph and probability field.</td>
+<td>Written proof</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/9f7198ef33603d44106b0d0815d4ee83d35cb495/notes/visibility/paper-xxxi-reconstruction.tex#L69">Theorem 2</a></td>
+<td>Cylinder geometry, ordered interval quotient and uniform convergence.</td>
+<td>Written proof</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/9f7198ef33603d44106b0d0815d4ee83d35cb495/notes/visibility/paper-xxxi-reconstruction.tex#L85">Theorem 3</a></td>
+<td>Simple cycle probabilities characterize finite uniform-input realizability.</td>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/9f7198ef33603d44106b0d0815d4ee83d35cb495/lean/ATG/ExchangeReconstruction.lean#L48">Integer potential equivalence</a>, <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/9f7198ef33603d44106b0d0815d4ee83d35cb495/lean/ATG/ExchangeReconstruction.lean#L80">copy identity</a> and <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/9f7198ef33603d44106b0d0815d4ee83d35cb495/lean/ATG/ExchangeReconstruction.lean#L70">monic obstruction</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/9f7198ef33603d44106b0d0815d4ee83d35cb495/notes/visibility/paper-xxxi-reconstruction.tex#L135">Theorem 4</a></td>
+<td>Least input alphabet for independent synchronous copies.</td>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/9f7198ef33603d44106b0d0815d4ee83d35cb495/lean/ATG/ExchangeReconstruction.lean#L64">Prime test</a> and <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/9f7198ef33603d44106b0d0815d4ee83d35cb495/lean/ATG/ExchangeReconstruction.lean#L85">deficit arithmetic</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/9f7198ef33603d44106b0d0815d4ee83d35cb495/notes/visibility/paper-xxxi-reconstruction.tex#L159">Theorem 5</a></td>
+<td>Two gaps between graph growth, fastest cylinder contraction and exact exchange cost.</td>
+<td>Written proof</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/9f7198ef33603d44106b0d0815d4ee83d35cb495/notes/visibility/paper-xxxi-reconstruction.tex#L179">Theorem 6</a></td>
+<td>Finite discrepancy for a forbidden rational loop.</td>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/9f7198ef33603d44106b0d0815d4ee83d35cb495/lean/ATG/ExchangeReconstruction.lean#L70">Cleared monic obstruction</a> only</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="paper-xxxii">Paper XXXII</h2>
+<p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-XXXII-Can-an-observer-construct-arithmetic-from-exchange-laws/">Paper XXXII Can an observer construct arithmetic from exchange laws</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/1540ca91465a0f5945e948b8d0c2b247cda91557/notes/visibility/paper-xxxii-arithmetic.pdf">PDF</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/1540ca91465a0f5945e948b8d0c2b247cda91557/lean/ATG/ConstructedArithmetic.lean">Lean module</a></p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>What to look for</th>
+<th>Lean steps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/1540ca91465a0f5945e948b8d0c2b247cda91557/notes/visibility/paper-xxxii-arithmetic.tex#L46">Theorem 1</a></td>
+<td>Signed ratios of finite tests construct exactly the visible ordered field under independent resets and exact comparison.</td>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/1540ca91465a0f5945e948b8d0c2b247cda91557/lean/ATG/ConstructedArithmetic.lean#L56">Addition</a>, <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/1540ca91465a0f5945e948b8d0c2b247cda91557/lean/ATG/ConstructedArithmetic.lean#L63">multiplication</a>, <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/1540ca91465a0f5945e948b8d0c2b247cda91557/lean/ATG/ConstructedArithmetic.lean#L76">comparison identity</a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/1540ca91465a0f5945e948b8d0c2b247cda91557/notes/visibility/paper-xxxii-arithmetic.tex#L73">Theorem 2</a></td>
+<td>A rank bound gives a finite prediction table and a separating suffix.</td>
+<td>Written proof</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/1540ca91465a0f5945e948b8d0c2b247cda91557/notes/visibility/paper-xxxii-arithmetic.tex#L92">Theorem 3</a></td>
+<td>At rank r, every sequence adjoining one real per depth through 2r − 1 occurs with positive one-dependent binary data.</td>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/1540ca91465a0f5945e948b8d0c2b247cda91557/lean/ATG/ConstructedArithmetic.lean#L82">Affine extraction</a> only</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/1540ca91465a0f5945e948b8d0c2b247cda91557/notes/visibility/paper-xxxii-arithmetic.tex#L138">Theorem 4</a></td>
+<td>For a last-diagonal change, parity attains total variation at the first distinguishing depth.</td>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/1540ca91465a0f5945e948b8d0c2b247cda91557/lean/ATG/ConstructedArithmetic.lean#L87">Scalar change</a> only</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/1540ca91465a0f5945e948b8d0c2b247cda91557/notes/visibility/paper-xxxii-arithmetic.tex#L166">Theorem 5</a></td>
+<td>Minimal positive presentations of the constructed law can hide up to (r − 1)² generators with a fixed uniform initial row, or r(r − 1) with a variable row.</td>
+<td>Written proof</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Home/">Home</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-library/">Paper library</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Theorem-catalogue/">Theorem catalogue</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-proof-index/">Lean proof index</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Wiki-directory/">Wiki directory</a></p>
+</article></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

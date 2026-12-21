@@ -10,6 +10,10 @@ That question follows us from right triangles to tensors, prime numbers and the 
 
 ## Research library
 
+**[Search the research library](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/)** · [Theorem pages](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/) · [Lean declarations](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/) · [Machine-readable data](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/) · [Reviews and corrections](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/)
+
+Each paper has a PDF, an editorial abstract, a TeX source archive and a BibTeX entry. [Build and archival notes](tools/discovery/README.md) explain how to reproduce the catalogue and interpret its evidence links.
+
 **[Applied arithmetic tensor geometry](notes/applied-atg/)** · Guided readings of RH, abc and the BSD rank theorem, with experiments on shared indices, integer sensing and the limits of tensor comparisons.
 
 | Resource | What you'll find |

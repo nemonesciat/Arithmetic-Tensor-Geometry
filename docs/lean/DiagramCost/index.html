@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DiagramCost · Lean · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/DiagramCost/">
+<meta name="description" content="DiagramCost · Lean · Arithmetic Tensor Geometry, an independent mathematical research library."><meta property="og:title" content="DiagramCost · Lean">
+<meta property="og:description" content="DiagramCost · Lean · Arithmetic Tensor Geometry, an independent mathematical research library."><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/DiagramCost/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "DiagramCost · Lean", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/DiagramCost/", "description": "DiagramCost · Lean · Arithmetic Tensor Geometry, an independent mathematical research library.", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Lean / ATG.DiagramCost</div><h1>DiagramCost</h1><p class="lead">Source declarations and links to the manuscript entries that cite them.</p><section id="packing"><h2><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/lean/ATG/DiagramCost.lean#L8">packing</a></h2><pre>theorem packing (r t u v s : ℕ) (slices : 2^(r-t) ≤ s)
+    (sum : r ≤ u+v) (a : r ≤ t+u) (b : r ≤ t+v) :
+    ∃ j, 2*j ≤ r ∧ 2^j ≤ s ∧
+    70^j * 10^(r-2*j) ≤ 2^t * 5^u * 7^v</pre><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiii-theorem-10/">xxiii-theorem-10</a></section><section id="iterate"><h2><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/lean/ATG/DiagramCost.lean#L51">iterate</a></h2><pre>theorem iterate {X Y M : Type*} {f : X → X} {h : X → Y} {m : X → M}
+    (ok : Stable f h m) (x y : X) (e : h x = h y) (l : m x = m y) (t : ℕ) :
+    h (f^[t] x) = h (f^[t] y) ∧ m (f^[t] x) = m (f^[t] y)</pre><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiv-theorem-1/">xxiv-theorem-1</a></section><section id="primerigid"><h2><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/lean/ATG/DiagramCost.lean#L62">primeRigid</a></h2><pre>theorem primeRigid {p : ℕ} [Fact p.Prime] {M : Type*} (m : ZMod p → M)
+    (shift : ∀ x y z, m x = m y → m (x+z) = m (y+z))
+    (ne : m 0 ≠ m 1) : Function.Injective m</pre></section><section id="disjointbound"><h2><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/lean/ATG/DiagramCost.lean#L84">disjointBound</a></h2><pre>theorem disjointBound {X M : Type*} [Fintype X] [Fintype M]
+    (a b : X → M) (ha : Function.Injective a) (hb : Function.Injective b)
+    (cross : ∀ x y, a x ≠ b y) : 2 * Fintype.card X ≤ Fintype.card M</pre></section><section id="clockbound"><h2><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/lean/ATG/DiagramCost.lean#L100">clockBound</a></h2><pre>theorem clockBound {p : ℕ} [Fact p.Prime] {M : Type*} [Fintype M]
+    (a b c : ZMod p → M)
+    (ab : ∀ x y, a x = a y → b x = b y)
+    (bc : ∀ x y, b x = b y → c x = c y)
+    (ca : ∀ x y, c x = c y → a (x+1) = a (y+1))
+    (cross : ∀ x y, a x ≠ b y)
+    (fine : c 0 ≠ c 1) : 2*p ≤ Fintype.card M</pre></section><section id="noisethreshold"><h2><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/lean/ATG/DiagramCost.lean#L122">noiseThreshold</a></h2><pre>theorem noiseThreshold (rho : ℚ) :
+    9800 * (1+rho) &lt; 10000 ↔ rho &lt; 1/49</pre><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiii-theorem-11/">xxiii-theorem-11</a></section><section id="primeclock"><h2><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/lean/ATG/DiagramCost.lean#L135">primeClock</a></h2><pre>theorem primeClock {p : ℕ} [Fact p.Prime] {M : Type*} [Fintype M]
+    (m : Fin 3 × ZMod p → M)
+    (h : Stable tick coarse m) (k : Stable tick fine m) :
+    2*p ≤ Fintype.card M</pre><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiv-theorem-2/">xxiv-theorem-2</a></section><section id="pentagon"><h2><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/lean/ATG/DiagramCost.lean#L154">pentagon</a></h2><pre>theorem pentagon (x y : ZMod 5)
+    (hx : x=0 ∨ x=1 ∨ x= -1) (hy : y=0 ∨ y=1 ∨ y= -1)
+    (eq : y=2*x) : x=0 ∧ y=0</pre></section><section id="nextpair"><h2><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/lean/ATG/DiagramCost.lean#L160">nextPair</a></h2><pre>theorem nextPair (rho : ℚ) (j : ℕ) :
+    49*(1-rho+rho*2^(j+1)) &lt; 50*(1-rho+rho*2^j) ↔
+      rho*(1+48*2^j) &lt; 1</pre><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiii-theorem-11/">xxiii-theorem-11</a></section></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

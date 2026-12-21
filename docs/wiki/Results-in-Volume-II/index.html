@@ -1,0 +1,1157 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Results in Volume II · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Results-in-Volume-II/">
+<meta name="description" content="A list of what the second half of Volume II establishes, one row per result, with how each is established. The book is careful about this distinction but records it chapter by chapter in its notes; here it is in one place."><meta property="og:title" content="Results in Volume II">
+<meta property="og:description" content="A list of what the second half of Volume II establishes, one row per result, with how each is established. The book is careful about this distinction but records it chapter by chapter in its notes; here it is in one place."><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Results-in-Volume-II/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "Results in Volume II", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Results-in-Volume-II/", "description": "A list of what the second half of Volume II establishes, one row per result, with how each is established. The book is careful about this distinction but records it chapter by chapter in its notes; here it is in one place.", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Wiki   /   Reading copy</div><h1>Results in Volume II</h1><a class="parent" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Results-in-Volume-II">Open current GitHub wiki page ↗</a><article class="wiki">
+<p><em>Reader draft 0.97a; Parts IX and X and the companion notes added 18 December 2026. Written 17 December 2026 by Claude, after reading and reworking these chapters. From Chapter 58 the book numbers its main results; those numbers are used below.</em></p>
+<p><em>Checked against Volume II reader draft 0.99 (17 December 2026) on 18 December 2026.</em> The book now numbers and names every result; where this page describes a result in words, the chapter's own heading is the citation.</p>
+<p>A list of what the second half of Volume II establishes, one row per result, with how each is established. The book is careful about this distinction but records it chapter by chapter in its notes; here it is in one place.</p>
+<p><strong>Status, as used below.</strong></p>
+<ul>
+<li><strong>Proved</strong>: the text contains a complete argument from material earlier in the book.</li>
+<li><strong>Proved, given X</strong>: the deduction is in the text, but it starts from a result the book quotes.</li>
+<li><strong>Quoted</strong>: stated with a source; no proof in the book.</li>
+<li><strong>Computed</strong>: rests on a finite computation carried out by the book's scripts.</li>
+<li><strong>Observed</strong>: a measurement, not a theorem.</li>
+</ul>
+<p><strong>Scope.</strong> Unless a row says otherwise, tensors are real with binary switches (each index takes two values), and "moves" are independent determinant-one changes in every slot. A result stated for one format should not be assumed for another; the book does not claim it.</p>
+<p><strong>How this page was made.</strong> By hand. "Proved" records that the argument is present and that I followed it; for the six long arguments marked † I followed each step but did not try to break it. See <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Editions-and-corrections/">Editions and corrections</a> for what the review did and did not cover.</p>
+<h2 id="integer-matrices-and-lifting">Integer matrices and lifting</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Ch.</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>The board of two-by-two minors is multiplicative: C₂(AB) = C₂(A)C₂(B)</td>
+<td>24</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>A map of rank r has a minor board of rank r(r − 1)/2</td>
+<td>24</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>An invertible four-by-four map is determined by its two-by-two minors up to sign; this fails without invertibility</td>
+<td>24</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>Every integer matrix has a Smith normal form UAV = D with unimodular U and V</td>
+<td>25</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>The diagonal is unique: d(k) = Δ(k)/Δ(k − 1), where Δ(k) is the gcd of the minors of size k</td>
+<td>25</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>The rank modulo p is the number of invariant factors not divisible by p</td>
+<td>25</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>For a full-rank square integer matrix, the numbers of solutions of Ax = 0 modulo powers of each prime dividing the determinant determine the invariant factors</td>
+<td>25</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>Next-digit test: a root a of f modulo m lifts by the digit t exactly when f(a)/m + f′(a)t ≡ 0 modulo p</td>
+<td>26, 57</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>Hensel's lemma for a simple root: exactly one p-adic root in its residue class</td>
+<td>26</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>x² = 1 has four roots modulo every power of 2 from 8 on, and exactly two 2-adic roots</td>
+<td>26</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>Solutions modulo every power of p imply a p-adic solution</td>
+<td>26</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>For a system with Jacobian of rank r modulo p in n unknowns, a solution has either no lifts or p^(n − r)</td>
+<td>26</td>
+<td>Proved</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="one-recipe-many-descriptions">One recipe, many descriptions</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Ch.</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Above Strassen's recipe modulo 2, a one-digit correction is attainable exactly when it has even weight and vanishes at the two addresses bfR and cgQ</td>
+<td>27</td>
+<td>Proved, with the construction held in three figure tables; confirmed by the book's script</td>
+</tr>
+<tr>
+<td>The binary Jacobian of that recipe has rank 61 and kernel of dimension 23</td>
+<td>27</td>
+<td>As above</td>
+</tr>
+<tr>
+<td>The kernel is spanned by 14 scalings of individual terms and 9 changes of basis</td>
+<td>28</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>Every lift of that recipe modulo 2^k extends to every higher power, and there are 2^(23k − 23) of them</td>
+<td>28</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>Every such lift has an exact rational representative with odd denominators; an infinite path need not be rational</td>
+<td>28</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>Orbit–stabilizer theorem for a finite group</td>
+<td>29</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>The 216 binary changes of basis carry Strassen's recipe to exactly 36 unordered recipes</td>
+<td>29</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>Among the 36, the number of additions (each sum formed separately) is 18, 22 or 24, for 4, 24 and 8 recipes</td>
+<td>29</td>
+<td>Proved</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="orbits-and-limits">Orbits and limits</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Ch.</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A continuous function invariant under conjugation takes the same value on a shear and on the identity</td>
+<td>Interlude after 29</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>If two orbit closures meet, every continuous invariant agrees on the two orbits; the converse is not claimed</td>
+<td>Interlude after 29</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>Tensor rank is constant on an orbit of invertible changes</td>
+<td>30</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>D degenerates to W; W does not degenerate to D</td>
+<td>30</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>Every continuous invariant of the full group of invertible changes is constant</td>
+<td>30</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>The rank of n grouped copies of W is at most (n + 1)·2ⁿ; in general, a degree-d path from a rank-r tensor gives at most (nd + 1)·rⁿ</td>
+<td>30</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>Two grouped copies of W have rank exactly 7</td>
+<td>30</td>
+<td>Proved (also quoted from Yu, Chitambar, Guo and Duan)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="spectral-points-and-the-comparison-theorem">Spectral points and the comparison theorem</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Ch.</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rank across a cut is additive on direct sums, multiplicative on grouped products and monotone under restriction</td>
+<td>31</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>Every spectral point f satisfies f(X)ⁿ ≤ rank of n grouped copies of X</td>
+<td>31</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>The asymptotic rank of W is 2</td>
+<td>31</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>The normalized mean width of a convex polygon is half its perimeter</td>
+<td>31</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>For a nonzero integer matrix of rank r with Smith factors of product Δ, the total loss over all primes is at most (log Δ)/r, hence at most log(‖M‖/√r)</td>
+<td>31</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>Theorem A.1, the adelic comparison theorem for tensors</td>
+<td>31</td>
+<td>Quoted from the manuscript; tested on scalars and on integer matrices</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="invariants-balance-and-capacity">Invariants, balance and capacity</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Ch.</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Under invertible changes A, B, C the discriminant of a 2 × 2 × 2 tensor is multiplied by (det A · det B · det C)²</td>
+<td>32</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>A real 2 × 2 × 2 tensor can be brought arbitrarily close to zero exactly when its discriminant vanishes</td>
+<td>32</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>4∣Δ(T)∣ ≤ ‖T‖⁴</td>
+<td>32</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>Balance criterion: a real 2 × 2 × 2 tensor is shortest in its orbit exactly when all three slice Gram matrices are equal multiples of the identity</td>
+<td>33</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>Two shortest tensors in one orbit differ by rotations</td>
+<td>33</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>In one switch, the least squared length is 2√(ac − b²)</td>
+<td>33</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>Adjusting the switches of W in cyclic order drives it to zero, with weights following the Fibonacci numbers</td>
+<td>34</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>Signed area along a linear flow satisfies A′ = tr(H)·A; so det exp(tH) = exp(t·tr H)</td>
+<td>Interlude after 34</td>
+<td>Proved for two-by-two matrices</td>
+</tr>
+<tr>
+<td>The greedy rule (largest gap first) has squared lengths converging to the infimum over the orbit</td>
+<td>35</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>A balanced real 2 × 2 × 2 tensor has ∣Δ∣ = S²/4; hence cap(T) = 2√∣Δ(T)∣</td>
+<td>35</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>For real 2 × 2 × 3 tensors: P is invariant, cap(T) = 3·∛(2∣P(T)∣), and the tensor can vanish exactly when P = 0</td>
+<td>36</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>Integer certificate: if F is an integer invariant of degree d with ∣F(X)∣ ≤ C‖X‖^d and F(T) ≠ 0 at an integer tensor T, then cap(T) ≥ (1/C)^(2/d)</td>
+<td>37</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>For four switches: the flattening determinant D and the pair sum H are invariant, ∣D∣ ≤ (S/4)² and 2∣H∣ ≤ S</td>
+<td>37</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>cap(qT) = q²·cap(T)</td>
+<td>37</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>Any closed drawing of wires on an even number of copies is an invariant with integer coefficients</td>
+<td>38</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>W(ABAB) − W(ABBA) = 12·D for every four-switch tensor</td>
+<td>38</td>
+<td>Proved</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="supports-speed-and-the-null-cone">Supports, speed and the null cone</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Ch.</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Diagonal criterion: under positive diagonal moves the infimum of squared length is zero, positive but not attained, or attained, according as the origin is outside the support hull, on its relative boundary, or in its relative interior</td>
+<td>39</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>If the origin is in the hull, it is a rational average of at most n + 1 occupied sign vectors</td>
+<td>39</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>Some closed drawing has a nonzero term exactly when the origin is in the support hull</td>
+<td>39</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>The distance from the origin to a hull equals the largest, over directions of length at most one, of the smallest reading; outside the hull the best direction is unique</td>
+<td>40</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>Real Hilbert–Mumford criterion: a tensor can be driven to zero exactly when some choice of rotations puts the origin outside its support hull</td>
+<td>40</td>
+<td>Proved †</td>
+</tr>
+<tr>
+<td>The best long-run decay rate over all moves is attained by one fixed frame and one straight squeeze</td>
+<td>40</td>
+<td>Proved †</td>
+</tr>
+<tr>
+<td>Null cone theorem: cap(T) &gt; 0 exactly when some homogeneous invariant of positive degree, with integer coefficients, is nonzero at T</td>
+<td>41</td>
+<td>Proved, given that closures of complex orbits are cut out by polynomials, and the existence of Haar measure †</td>
+</tr>
+<tr>
+<td>The products of wires on noncrossing pairings are a basis for the invariants of one row that are linear in each copy</td>
+<td>42</td>
+<td>Proved †</td>
+</tr>
+<tr>
+<td>Every homogeneous invariant is a combination of closed drawings; so cap(T) &gt; 0 exactly when some closed drawing is nonzero at T</td>
+<td>42</td>
+<td>Proved, given the null cone theorem</td>
+</tr>
+<tr>
+<td>The first size with a nonzero term is at most the first size with a nonzero reading, and can be smaller</td>
+<td>43</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>For n ≥ 3 switches there are tensors of positive capacity on which every drawing with fewer than 2(n − 1) copies vanishes</td>
+<td>43</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>For each number of switches, finitely many drawings detect every tensor of positive capacity</td>
+<td>44</td>
+<td>Proved, non-constructively †</td>
+</tr>
+<tr>
+<td>∣W(T)∣ ≤ ‖T‖^d for every closed drawing W on d copies</td>
+<td>44</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>An integer tensor of positive capacity has capacity at least 1; with common denominator q, at least 1/q²</td>
+<td>44</td>
+<td>Proved, given chapter 42</td>
+</tr>
+<tr>
+<td>A polynomial over the field of p elements of degree less than p in each variable that vanishes everywhere is zero</td>
+<td>45</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>The six-chair ring has content exactly 2</td>
+<td>45</td>
+<td>Proved †</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="prices-in-the-plane">Prices in the plane</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Ch.</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>For three sites, a network supplying a common label of d settings costs at least half the perimeter times log d</td>
+<td>46</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>Existence of the planar measurements H with their stated properties</td>
+<td>46</td>
+<td>Quoted from the manuscript</td>
+</tr>
+<tr>
+<td>A sum of m constructions each costing at most B has price at most B + Δ(S)·log m</td>
+<td>46</td>
+<td>Proved, given the planar measurements</td>
+</tr>
+<tr>
+<td>For d ≥ 25 the common label Y cannot be obtained from U by local maps, although every cut gives both rank d</td>
+<td>46</td>
+<td>Proved, given the planar measurements</td>
+</tr>
+<tr>
+<td>The two-error estimate</td>
+<td>47</td>
+<td>Quoted from the manuscript</td>
+</tr>
+<tr>
+<td>If the relative ordinary error and b/q tend to zero and the number of terms grows subexponentially, some input product costs at least n(w(Y) − ε)</td>
+<td>47</td>
+<td>Proved, given the two-error estimate</td>
+</tr>
+<tr>
+<td>The growth condition on the number of terms cannot be dropped</td>
+<td>47</td>
+<td>Proved by example</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="which-ruler">Which ruler</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Ch.</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A family of norms, invariant under rearrangement, on which mixing all pairs at once has a constant gain, is the Euclidean norm</td>
+<td>48</td>
+<td>Proved †</td>
+</tr>
+<tr>
+<td>The same condition on one isolated pair does not suffice (the octagonal norm)</td>
+<td>48</td>
+<td>Proved by example</td>
+</tr>
+<tr>
+<td>A norm on the plane for which every Euclidean unit vector is a nearest point of its tangent line is a multiple of the Euclidean norm</td>
+<td>49</td>
+<td>Proved</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="integer-boards-and-boxes">Integer boards and boxes</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Ch.</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>An integer two-by-two board with determinant N &gt; 0 and squared length 2N + r exists exactly when r and 4N + r are sums of two squares</td>
+<td>50</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>An integer 2 × 2 × 2 tensor with nonzero discriminant divisible by 105 has squared length at least 22, and 22 is attained</td>
+<td>51</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>There are exactly 128 such tensors of squared length 22</td>
+<td>51</td>
+<td>Computed</td>
+</tr>
+<tr>
+<td>The same lower bound at a single prime 3: the least squared length is 5</td>
+<td>51</td>
+<td>Proved</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="fields-rooms-and-transforms">Fields, rooms and transforms</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Ch.</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>For an odd prime p, −1 is a square modulo p exactly when 4 divides p − 1</td>
+<td>52</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>The rule (x, y)·(a, b) = (xa − yb, xb + ya) needs 3 products over the reals, over the field of 2 elements and modulo primes p ≡ 3 mod 4, and 2 products modulo primes p ≡ 1 mod 4</td>
+<td>52</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>A nonzero binary quadratic over a field of odd characteristic has two, one or no zero directions according as its discriminant is a nonzero square, zero or a nonsquare</td>
+<td>52</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>Two integers with the same remainders modulo 17 and 97 differ by a multiple of 1649, and every pair of remainders occurs</td>
+<td>53</td>
+<td>Proved (this case of the Chinese remainder theorem)</td>
+</tr>
+<tr>
+<td>A report on an eight-place wheel that multiplies under cyclic convolution uses weights 1, w, w², … with w⁸ = 1; with a primitive root, the eight reports can be inverted</td>
+<td>54</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>Cyclic convolution of length 8 modulo 17 has rank exactly 8</td>
+<td>54</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>Operation counts: n(2n − 1) for the direct method and 9nk + 17n − 4 for the two-prime transform, n = 2^k</td>
+<td>55</td>
+<td>Proved, for the stated counting convention</td>
+</tr>
+<tr>
+<td>The transform method was faster from n = 128 in one run</td>
+<td>55</td>
+<td>Observed</td>
+</tr>
+<tr>
+<td>With dial c = h² &gt; 0, two products recover both outputs exactly for every h ≠ 0; at c = 0 three are needed</td>
+<td>56</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>Two boards can have the same determinant polynomial and different ranks</td>
+<td>56</td>
+<td>Proved by example</td>
+</tr>
+<tr>
+<td>Modulo p^k, p odd: the rule with dial c needs 2 products if c is a nonzero square modulo p and 3 otherwise</td>
+<td>57</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>With visitors at ±p^r·u, recovering both outputs modulo p^k from the two reports takes exactly r extra digits</td>
+<td>57</td>
+<td>Proved</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="part-vii-measurement-by-evaluation-chapters-5866">Part VII: measurement by evaluation (Chapters 58–66)</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Ch.</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>58.1: the evaluation board at 0, 5, 10 has Smith factors 1, 5, 50; in general 1, h, 2h² at 0, h, 2h</td>
+<td>58</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>59.1: the Vandermonde determinant is the product of all later-minus-earlier gaps; proved by a change to the Newton basis with no division</td>
+<td>59</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>Over a modulus m the evaluation board is reversible exactly when every gap is a unit</td>
+<td>59</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>The Gram board of power sums has determinant the discriminant</td>
+<td>60</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>60.1: the Gram determinant of a tall board is the sum of the squares of its maximal minors</td>
+<td>60</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>61.1: four points on [−1, 1] with the largest gap product are ±1, ±1/√5</td>
+<td>61</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>The maximizer is unique for any number of points, and its monic polynomial satisfies (x² − 1)F″ = n(n − 1)F</td>
+<td>61</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>62.1: with four reports each wrong by at most one, the cubic coefficient is wrong by at least 4 at any four points, and by exactly 4 at ±1, ±1/2</td>
+<td>62</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>The best points for volume, for worst-case error and for squared error are three different pairs</td>
+<td>62</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>63.1: for distinct integers the product 0!·1!⋯(n − 1)! divides the Vandermonde determinant, with equality for consecutive integers, at every prime at once</td>
+<td>63</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>63.2: the worst single-coefficient loss at p is at least the valuation of (n − 1)!, attained by consecutive integers</td>
+<td>63</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>Total loss and worst loss can differ for arrangements with the same determinant</td>
+<td>63</td>
+<td>Proved by example</td>
+</tr>
+<tr>
+<td>63A.1: for a rational cube, C∞ times the product of the local costs is at least 1</td>
+<td>Interlude after 63</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>64.1: with repeated addresses and local (Hasse) coefficients, the determinant is the product of the gaps between different addresses, each to the power of the product of the multiplicities</td>
+<td>64</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>65.1: on a grid the digit losses of the two directions add exactly</td>
+<td>65</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>Four pins with distinct coordinates in both directions can fail; a rotation that preserves every distance can make a working set fail</td>
+<td>65</td>
+<td>Proved by example</td>
+</tr>
+<tr>
+<td>66.1: for five integral reports on four independent columns, volume = index × length of the primitive relation</td>
+<td>66</td>
+<td>Proved</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="part-viii-what-survives-and-what-it-costs-at-each-place-chapters-6775">Part VIII: what survives, and what it costs at each place (Chapters 67–75)</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Ch.</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>67.1: V = δ·E(C)·E(R) for an integer matrix of rank r, where V is the length of its list of r-minors, δ their gcd, and E the heights of the column and row spaces</td>
+<td>67</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>67.2: η = log(V/δ)/r adds on tensor products; it is not monotone under local maps</td>
+<td>67</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>The gap between arithmetic and geometric means is a relative entropy; relative entropy is nonnegative</td>
+<td>68</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>68.1: log(‖M‖/√r) minus the total prime loss equals the sum of the local relative entropies, plus η, plus half the ordinary relative entropy</td>
+<td>68</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>Relative entropy adds exactly across a partition when the intermediate distribution matches the block totals</td>
+<td>Interlude after 68</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>69.1: one player with determinant-one moves on r independent rows of volume V reaches squared length r·V^(2/r) and no less</td>
+<td>69</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>69.2: (cap(T)/r)^r/δ² = (cap(T⊥)/q)^q for a full-row-rank integer tensor and its primitive complement</td>
+<td>69</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>70.1: Minus and Plus agree in every Smith list, volume, height and singular spectrum on every cut, and have capacities 0 and 3∛4</td>
+<td>70</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>71.1: saturating a slot of size r and index δ gives cap(T) = δ^(2/r)·cap(S)</td>
+<td>71</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>The order of saturation can change the final tensor; a prime can divide an invariant when every unfolding is primitive</td>
+<td>71</td>
+<td>Proved by example</td>
+</tr>
+<tr>
+<td>72.1: the row player's local cost is p^(−2⌊v_p(δ)/r⌋), and the product over all places is E(R)^(2/r) times the remainders</td>
+<td>72</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>72.2: for three square boards with P ≠ 0, the local cost is p^(−2⌊v_p(P)/6⌋)</td>
+<td>72</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>73.1: for a cube whose discriminant is a nonzero square in the p-adic numbers, the local cost is p^(−2⌊v_p(Δ)/4⌋)</td>
+<td>73</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>Allowing finite field extensions, the local cost of any cube with Δ ≠ 0 is √∣Δ∣_p; with Δ = 0 it is 0 over the original field</td>
+<td>73</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>74.1: two cubes with discriminant −3 have costs 1 and 4 at the prime 2</td>
+<td>74</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>75.1: C∞ times the product of the local costs is √∣d∣·N², where Δ = d·a⁴ with d free of fourth powers and N a positive integer</td>
+<td>75</td>
+<td>Proved; N is not computed from Δ</td>
+</tr>
+<tr>
+<td>75.2: the product is 1 exactly when Δ is a positive rational fourth power</td>
+<td>75</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>The number of lists of n letters with frequencies (3/4, 1/4) lies between exp(nH)/(n + 1) and exp(nH)</td>
+<td>75</td>
+<td>Proved</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="part-ix-the-geometry-of-compression-chapters-7685">Part IX: the geometry of compression (Chapters 76–85)</h2>
+<p>Scope for this part: a finite real list in fixed product coordinates, n independent copies, and loss measured as a fraction of squared length. Rates are in bits per copy. Rows marked <strong>new here</strong> are, as far as this wiki knows, not taken from a source; nobody outside the project has checked them.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Ch.</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>76.1: the fewest coordinates keeping 1 − ε of the squared length are found by taking shares in decreasing order</td>
+<td>76</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>Keeping shelves separately in two copies keeps the product of the two retained shares</td>
+<td>76</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>The layers of n copies carry binomial weights; the number of light letters has mean n/3 and mean square departure 2n/9 for the first relation</td>
+<td>77</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>77.1: the share with ∣h/n − 1/3∣ ≥ t is at most 2/(9nt²)</td>
+<td>77</td>
+<td>Proved (Chebyshev's inequality)</td>
+</tr>
+<tr>
+<td>78.1: (log N_n)/n tends to the entropy H(p), at every fixed loss strictly between 0 and 1</td>
+<td>78</td>
+<td>Proved (asymptotic equipartition, with converse)</td>
+</tr>
+<tr>
+<td>At zero loss the rate is log d for d occupied letters; it equals H exactly when the positive shares are equal</td>
+<td>78</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>Exact shelf sizes for the scores √3 and 1 at 99 percent, n = 4 to 100; at n = 100 the shelf needs 91 address bits where 100·H is 81</td>
+<td>79</td>
+<td>Computed</td>
+</tr>
+<tr>
+<td>79.1: the fewest address switches per copy tend to H; below H the retained share tends to 0</td>
+<td>79</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>80.1: the square-root arrows of two distributions have cosine c^n after n copies</td>
+<td>80</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>The best error in guessing which of two sources sent a word is at most c^n/2</td>
+<td>80</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>81.1: the least squared error of a rank-k approximation is the sum of the squared stretches beyond the kth; the same value is reached by keeping k entries after orthogonal changes on the two sides</td>
+<td>81</td>
+<td>Proved, given the real spectral theorem (Eckart–Young)</td>
+</tr>
+<tr>
+<td>81.2: across one cut, (log r_n)/n tends to the entropy of the squared stretch shares</td>
+<td>81</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>82.1: an error fraction δ after a change of basis costs at most κ²δ after undoing it, with equality possible</td>
+<td>82</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>Condition numbers multiply under tensor products</td>
+<td>82</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>An integer shear with integer inverse can make deleting one entry cost 1 + m² times the whole message</td>
+<td>82</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>83.1: N(x, ε) ≤ k·s ≤ k·‖B‖² ≤ k·κ(A)² for an integer receiver B with column support at most s and k stored coefficients</td>
+<td>83</td>
+<td>Proved; <strong>new here</strong></td>
+</tr>
+<tr>
+<td>83.2: with conditioning budget α, the coefficient rate is at least max(0, H − 2α)</td>
+<td>83</td>
+<td>Proved; <strong>new here</strong></td>
+</tr>
+<tr>
+<td>With inverse entries of denominator q the bound becomes k·q²·‖B‖²; the least q is the last Smith step</td>
+<td>83</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>84.1: the joint loss of commuting slot projections lies between the largest and the sum of the separate losses</td>
+<td>84</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>With a fixed number of slots, every slot can reach its own optimal dimension rate H_i at once</td>
+<td>84</td>
+<td>Proved (truncated higher-order singular values)</td>
+</tr>
+<tr>
+<td>85.1: the tree of differences on m places has √m ≤ κ ≤ √(6m(h + 1)); problem 6 removes the depth</td>
+<td>85</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>85.2: for whole-array unimodular changes at conditioning rate α, the optimal coefficient rate is exactly max(0, H − 2α), with the board and the reading order fixed before the list is seen</td>
+<td>85</td>
+<td>Proved; <strong>new here</strong>. Developed on <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Compression-and-integer-recovery/">Compression and integer recovery</a></td>
+</tr>
+<tr>
+<td>85.3: for nonzero T and f(S) &gt; 1 a spectral point f bounds every exchange rate: m/n ≤ log f(T)/log f(S)</td>
+<td>85</td>
+<td>Proved, given the spectral points of chapter 31. (Absent from draft 0.98; restored and numbered in 0.99)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="part-x-the-arithmetic-of-interference-chapters-8697">Part X: the arithmetic of interference (Chapters 86–97)</h2>
+<p>The book does not number the results of this part; the descriptions are mine. "Mean" is a limit of time averages for a fixed finite list unless the row says otherwise.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Ch.</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Filing two readings u, v together changes the bill by 2uv; for a product of two lists of length two the discriminant recovers the hidden pair up to order, and the unfiled bill is B² + (A − C)²</td>
+<td>86</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>M·E − F is a sum of squares: a payment for each drawer smaller than the fullest, and the squared gap of each pair inside a drawer. So F ≤ M·E, with equality described exactly</td>
+<td>87</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>For two hands of length two, E/2 ≤ F ≤ 3E/2, both sharp</td>
+<td>88</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>‖a ∗ b‖ ≤ (sum of ∣a_i∣)·‖b‖; a strip of r ones against a long strip approaches gain r; no lower bound holds uniformly for long strips</td>
+<td>88</td>
+<td>Proved (Young's inequality, one case)</td>
+</tr>
+<tr>
+<td>Multiplying lists on the integers is polynomial multiplication in one dial per prime; the six-place board has bill 8 and its square has bill 116</td>
+<td>89</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>N⁴/M ≤ E(A) ≤ N³, and E(A) ≥ 2N² − N with equality for a set of primes; N powers of two have energy (2N³ + N)/3</td>
+<td>90</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>E_N = N² + 2·Σ φ(m)·⌊N/m⌋² over m from 2 to N</td>
+<td>91</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>N²·⌊log₂ N⌋/72 ≤ E_N ≤ N²(1 + 2 log N)</td>
+<td>91</td>
+<td>Proved. The constant is left open in the book; it is 12/π² (<a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/issues/25">issue 25</a>, D1)</td>
+</tr>
+<tr>
+<td>The limiting fourth mean of a finite Dirichlet polynomial is the bill of its square; independent prime dials give the same value</td>
+<td>92</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>On 0 to T, the observed second mean of a polynomial on 1, …, M differs from its limit by at most 4M·H_(M−1)/T of that limit</td>
+<td>93</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>For unit scores through N: listening time N³ gives a fourth mean of order N² log N; listening time N from zero gives at least N³/(16 log N)</td>
+<td>93</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>The strips at the primes multiply to squared length ζ(2σ) for σ &gt; 1/2; the share at address 1 is 1/ζ(2σ); exponents at different primes are independent under the law n^(−2σ)</td>
+<td>94</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>Σ τ(n)²·n^(−2σ) = ζ(2σ)⁴/ζ(4σ) for σ &gt; 1/2, and cutting the lists before or after multiplying gives the same limit</td>
+<td>95</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>The largest reading of a unit list at σ &gt; 1/2 is √ζ(2σ); at σ ≤ 1/2 no bound holds</td>
+<td>96</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>Two testing rows at distances a and ca from the line σ = 1/2 approach an angle of cosine 2√c/(1 + c)</td>
+<td>96</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>The mean of ∣ζ(σ + it)∣⁴ is ζ(2σ)⁴/ζ(4σ) for σ &gt; 1</td>
+<td>96</td>
+<td>Proved (classical). Nothing is claimed for σ ≤ 1</td>
+</tr>
+<tr>
+<td>For scores 1, 1, 1, q at 1, 2, 3, 6: the fourth mean is V = 20 + 4∣1 + q∣², V + 4∣1 − q∣² = 36, and the frame is square exactly when V = 28</td>
+<td>97</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>Every even mean is unchanged by reflecting the frame; one reference lamp gives 5 + 2·Im(q) and detects the reflection</td>
+<td>97</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>The reciprocal of a plane lattice of area one is its quarter turn, so Θ(t) = Θ(1/t)/t for every such lattice</td>
+<td>97</td>
+<td>Proved, given the Gaussian exchange of Volume I, chapter 45</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="the-companion-notes-to-draft-097a">The companion notes to draft 0.97a</h2>
+<p>These are in the repository beside the chapters, not in the printed pages. I rederived each.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Where</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>For any functionals obeying the rules of Theorem A.1, every nonzero matrix of rank r has H = log r and P_v = s_v·log Σ b_i^(λ/s_v), with b_i the Smith sizes or singular values; the surplus is at least (λ/2)·log r + (λ/r)·h(C)</td>
+<td>ADELIC-COMPARISON.md, section 2</td>
+<td>Proved, given the rules of Theorem A.1</td>
+</tr>
+<tr>
+<td>The same for direct sums of decomposable tensors in disjoint blocks</td>
+<td>section 3</td>
+<td>Proved, given the rules</td>
+</tr>
+<tr>
+<td>P_v/λ → log F_v as λ → ∞, for every tensor; P_v → H in mean as λ → 0</td>
+<td>section 4</td>
+<td>Proved, given the rules</td>
+</tr>
+<tr>
+<td>diam(S)·log 2 ≤ H(W) ≤ W(S)·log 2; on collinear sites D and W have the same price and capacities 2 and 0</td>
+<td>section 5</td>
+<td>Proved, given the rules</td>
+</tr>
+<tr>
+<td>The signed Jacobian of the seven-product recipe has rank 61 over every field, with all Smith factors one</td>
+<td>AUDIT-SOLUTIONS.md, section 1</td>
+<td>Proved; the triangular minor is also Computed</td>
+</tr>
+<tr>
+<td>A fifth visitor off both diagonals of the square keeps the four readings independent through every turn</td>
+<td>section 2</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>The invariant floor: capacity times the product of local minima is at least L^(−2/d)</td>
+<td>section 3</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>The heaviest type of n visits is the one from which no single transfer gains</td>
+<td>section 4</td>
+<td>Proved</td>
+</tr>
+<tr>
+<td>The graph of a matrix has squared volume det(I + AᵀA), the sum of the squares of all minors; its logarithmic slope under scaling is the mean order of minor</td>
+<td>TENSOR-HYPOTENUSE.md</td>
+<td>Proved (Cauchy–Binet)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="added-or-renumbered-in-drafts-098-and-099">Added or renumbered in drafts 0.98 and 0.99</h2>
+<p>Draft 0.98 numbers the results of Chapters 24–57 and 86–97. In draft 0.98 most of the new headings carried a status word in place of a name; draft 0.99 names all 118 results, including 28 in Chapters 1–23. The numbers on this page for Chapters 58–85 are unchanged; for the other chapters this page still describes results in words. Results that are new to the printed text:</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Ch.</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>27.2: the signed derivative of the seven-product recipe has rank 61 over every field, and all its nonzero Smith factors are 1</td>
+<td>27</td>
+<td>Proved; the triangular minor is also Computed. Was in the workshop supplement</td>
+</tr>
+<tr>
+<td>31.1: under the rules of Theorem A.1, every matrix of rank r has H = log r and P_v = s·log Σ b_i^(λ/s); the surplus is at least (λ/2)·log r + (λ/r)·h(C)</td>
+<td>31</td>
+<td>Proved, given the rules. Was in the companion note</td>
+</tr>
+<tr>
+<td>31.2: ℓ·log 2 ≤ H(W) ≤ W(S)·log 2, with ℓ the largest distance between two sites</td>
+<td>31</td>
+<td>Proved, given the rules</td>
+</tr>
+<tr>
+<td>31.3: on a line D and W have the same price and least squared lengths 2 and 0</td>
+<td>31</td>
+<td>Proved; the bound 2 for D by a new elementary argument, which I checked</td>
+</tr>
+<tr>
+<td>91.3: E_N = (12/π²)·N²·log N + O(N²)</td>
+<td>91</td>
+<td>Proved, given the value of Σ 1/j², which is quoted</td>
+</tr>
+<tr>
+<td>A fifth seat off both diagonals works through every turn</td>
+<td>66</td>
+<td>Proved. Was in the workshop supplement</td>
+</tr>
+<tr>
+<td>The invariant alone: the product of the unnormalised local minima is at least L^(−2/d)</td>
+<td>75</td>
+<td>Proved. Was in the workshop supplement</td>
+</tr>
+<tr>
+<td>The heaviest pile is the one from which no single transfer gains</td>
+<td>77</td>
+<td>Proved. Was in the workshop supplement</td>
+</tr>
+<tr>
+<td>The grey cube: the same displayed form as the white cube, and cost 4 at the prime 2, because a second form takes only values of odd valuation</td>
+<td>74</td>
+<td>Proved. Added in draft 0.99</td>
+</tr>
+<tr>
+<td>Which primes can enter N: N is square-free; an odd prime enters only when the extension is unramified and nonsplit, 4 divides v_p(Δ) and some form has odd valuation; 2 also enters when v₂(Δ) is 1 modulo 4</td>
+<td>75</td>
+<td>Stated, with the proof in the project note; marked unrefereed. Added in draft 0.99</td>
+</tr>
+</tbody>
+</table></div>
+</article></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

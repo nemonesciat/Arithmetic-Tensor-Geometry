@@ -1,0 +1,31 @@
+{
+  "id": "xxvii-theorem-3",
+  "paper": "XXVII",
+  "label": "Theorem 3",
+  "kind": "Theorem",
+  "topic": "Computation and internal observers",
+  "summary": "Adaptive cost and exact batch condition given parity.",
+  "excerpt_tex": "\\begin{theorem}[Adaptive cost]\nThe exact worst-case adaptive cost is $\\lceil\\log_2(h+1)\\rceil$. If the requested depth parity is supplied free, put $n=\\lceil(h+1)/2\\rceil$. With $r\\ge1$ rounds of respective batch limits $b_1,\\ldots,b_r$, recovery for both parities is possible precisely when\n\\[\n                         \\prod_{i=1}^r(1+b_i)\\ge n.\n\\]\n\\end{theorem}",
+  "excerpt_type": "statement environment",
+  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/fa7eee8cae5ec6b8a51da8d2e3d3283370454de9/notes/visibility/paper-xxvii-observation.tex#L93-L99",
+  "catalogue_source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/d1753657d05511df34a82e6de2e4e3f789c4f688/notes/visibility/paper-xxvii-observation.tex#L94",
+  "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxvii-theorem-3/",
+  "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxvii/",
+  "lean": [
+    {
+      "id": "ObservationCore:threshold",
+      "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/d1753657d05511df34a82e6de2e4e3f789c4f688/lean/ATG/ObservationCore.lean#L49"
+    },
+    {
+      "id": "ObservationCore:sameParityProbe",
+      "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/d1753657d05511df34a82e6de2e4e3f789c4f688/lean/ATG/ObservationCore.lean#L57"
+    }
+  ],
+  "evidence_note": "Threshold rule and collision rule only",
+  "status": "Manuscript statement",
+  "keywords": [
+    "Observation geometry",
+    "minimal realization",
+    "parity queries"
+  ]
+}

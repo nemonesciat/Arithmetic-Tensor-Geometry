@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Results in groups and simulation · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Results-in-groups-and-simulation/">
+<meta name="description" content="A Lean link identifies a supporting declaration. It may prove only one step under additional hypotheses. A dash means no specific declaration is mapped here. Use the statement link for the full hypotheses, and check the paper guide for the limits of formalization."><meta property="og:title" content="Results in groups and simulation">
+<meta property="og:description" content="A Lean link identifies a supporting declaration. It may prove only one step under additional hypotheses. A dash means no specific declaration is mapped here. Use the statement link for the full hypotheses, and check the paper guide for the limits of formalization."><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Results-in-groups-and-simulation/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "Results in groups and simulation", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Results-in-groups-and-simulation/", "description": "A Lean link identifies a supporting declaration. It may prove only one step under additional hypotheses. A dash means no specific declaration is mapped here. Use the statement link for the full hypotheses, and check the paper guide for the limits of formalization.", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Wiki   /   Reading copy</div><h1>Results in groups and simulation</h1><a class="parent" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Results-in-groups-and-simulation">Open current GitHub wiki page ↗</a><article class="wiki"><p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Home/">Home</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-library/">Paper library</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Theorem-catalogue/">Theorem catalogue</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-proof-index/">Lean proof index</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Wiki-directory/">Wiki directory</a></p>
+<p><strong>What survives projection, relabeling or simulation?</strong> VIII realizes operations inside groups. IX varies the number of inputs. XII compares systems by embeddings that respect iteration.</p>
+<p><a href="#paper-viii">Paper VIII</a> · <a href="#paper-ix">Paper IX</a> · <a href="#paper-xii">Paper XII</a></p>
+<p>A Lean link identifies a supporting declaration. It may prove only one step under additional hypotheses. A dash means no specific declaration is mapped here. Use the statement link for the full hypotheses, and check the paper guide for the limits of formalization.</p>
+<h2 id="paper-viii">Paper VIII</h2>
+<p><strong>Realizing multilinear operations by projection and transcendental growth by deletion</strong></p>
+<p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-VIII-Realizing-operations-and-growth-by-deletion/">Guide</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/group-tensors/paper-viii-projection.pdf">PDF</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/group-tensors/paper-viii-projection.tex">TeX</a></p>
+<p><strong>Lean companions</strong> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-declarations-M-to-R/#realization"><code>Realization</code></a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-declarations-A-to-D/#deletion"><code>Deletion</code></a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-declarations-M-to-R/#projected"><code>Projected</code></a></p>
+<p>Separate the finite tag counts from the transfer to a ternary map and the limiting valuation argument.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>What to look for</th>
+<th>Lean steps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/group-tensors/paper-viii-projection.tex#L34-L36">Theorem 1</a></td>
+<td>A uniform group host for multilinear operations</td>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/Realization.lean#L20"><code>realize</code></a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/group-tensors/paper-viii-projection.tex#L66-L68">Proposition 2</a></td>
+<td>Smallest abelian host for the specified projected square</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/group-tensors/paper-viii-projection.tex#L85-L87">Lemma 3</a></td>
+<td>Disjoint tags and ordered representation counts</td>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/Deletion.lean#L18"><code>counts</code></a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/group-tensors/paper-viii-projection.tex#L97-L103">Theorem 4</a></td>
+<td>A projected square with transcendental growth</td>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/Deletion.lean#L25"><code>cyclic</code></a></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="paper-ix">Paper IX</h2>
+<p><strong>How many inputs reveal a group law?</strong></p>
+<p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-IX-How-many-inputs-reveal-a-group-law/">Guide</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/group-tensors/paper-ix-words.pdf">PDF</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/group-tensors/paper-ix-words.tex">TeX</a></p>
+<p><strong>Lean companions</strong> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-declarations-S-to-Z/#wordprofiles"><code>WordProfiles</code></a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-declarations-E-to-L/#groupsurvey"><code>GroupSurvey</code></a></p>
+<p>Local word evaluation and histogram transport support the group construction. The nonisomorphism argument is in the paper.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>What to look for</th>
+<th>Lean steps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/group-tensors/paper-ix-words.tex#L38-L40">Theorem 1</a></td>
+<td>Nonisomorphic groups matching all lower arities</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/group-tensors/paper-ix-words.tex#L59-L61">Lemma 2</a></td>
+<td>Identity labels preserve two-variable identities</td>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/WordProfiles.lean#L22"><code>local_word</code></a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/group-tensors/paper-ix-words.tex#L70-L72">Lemma 3</a></td>
+<td>Matching tuples below the separating arity</td>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/WordProfiles.lean#L41"><code>histogram</code></a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/group-tensors/paper-ix-words.tex#L81-L91">Proposition 4</a></td>
+<td>A separating word at arity m</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="paper-xii">Paper XII</h2>
+<p><strong>Comparing tensor powers under embeddings that preserve iteration</strong></p>
+<p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-XII-Comparing-tensor-powers-under-embeddings-that-preserve-iteration/">Guide</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xii-embeddings.pdf">PDF</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xii-embeddings.tex">TeX</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/catalysts.py">Checks</a></p>
+<p><strong>Lean companions</strong> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-declarations-E-to-L/#feedbackspectrum"><code>FeedbackSpectrum</code></a></p>
+<p>Period transfer is one direction of the comparison. The sufficiency constructions and catalyst conditions are stated in the paper.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>What to look for</th>
+<th>Lean steps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xii-embeddings.tex#L62-L64">Proposition 1</a></td>
+<td>Spectral points from tensor restrictions</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xii-embeddings.tex#L98-L106">Theorem 2</a></td>
+<td>Permutation systems classified by period data</td>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/FeedbackSpectrum.lean#L17"><code>periodTransfer</code></a></td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xii-embeddings.tex#L137-L139">Theorem 3</a></td>
+<td>Separation of three binary rules at every power</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xii-embeddings.tex#L207-L214">Theorem 4</a></td>
+<td>Complete comparison with field symmetry and loss</td>
+<td>—</td>
+</tr>
+<tr>
+<td><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/visibility/paper-xii-embeddings.tex#L232-L243">Theorem 5</a></td>
+<td>When a fixed catalyst suffices</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Home/">Home</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-library/">Paper library</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Theorem-catalogue/">Theorem catalogue</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-proof-index/">Lean proof index</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Wiki-directory/">Wiki directory</a></p>
+</article></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

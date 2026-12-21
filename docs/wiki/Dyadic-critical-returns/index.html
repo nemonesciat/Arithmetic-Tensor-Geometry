@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dyadic critical returns · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Dyadic-critical-returns/">
+<meta name="description" content="Suppose that at 2 the integer increments in the preceding proof are not eventually periodic. Keep the centre orbit $x_i$, real required depths $r_i$ and maps $g_i(r)=\min(r+\alpha_i,2r+\beta_i)$ of that proof. We work in the original unit charts. Then $r_i$ tends to infinity and $g_i(r_i)=r_{i+1}$ o"><meta property="og:title" content="Dyadic critical returns">
+<meta property="og:description" content="Suppose that at 2 the integer increments in the preceding proof are not eventually periodic. Keep the centre orbit $x_i$, real required depths $r_i$ and maps $g_i(r)=\min(r+\alpha_i,2r+\beta_i)$ of that proof. We work in the original unit charts. Then $r_i$ tends to infinity and $g_i(r_i)=r_{i+1}$ o"><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Dyadic-critical-returns/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "Dyadic critical returns", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Dyadic-critical-returns/", "description": "Suppose that at 2 the integer increments in the preceding proof are not eventually periodic. Keep the centre orbit $x_i$, real required depths $r_i$ and maps $g_i(r)=\\min(r+\\alpha_i,2r+\\beta_i)$ of that proof. We work in the original unit charts. Then $r_i$ tends to infinity and $g_i(r_i)=r_{i+1}$ on a tail. Write $v$ for the normalized valuation and $v(x-c)$ in local unit coordinates for the chordal depth.", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Wiki   /   Reading copy</div><h1>Dyadic critical returns</h1><a class="parent" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Dyadic-critical-returns">Open current GitHub wiki page ↗</a><article class="wiki"><p><em>Investigation B · Partial binary result for independent review · Read <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Two-variables-at-odd-primes/">Two variables at odd primes</a> first.</em></p>
+<h2 id="a-necessary-recurrence">A necessary recurrence</h2>
+<p>Suppose that at 2 the integer increments in the preceding proof are not eventually periodic. Keep the centre orbit <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">x_i</annotation></semantics></math></span>, real required depths <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">r_i</annotation></semantics></math></span> and maps <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>i</mi></msub><mo stretchy="false">(</mo><mi>r</mi><mo stretchy="false">)</mo><mo>=</mo><mi>min</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>r</mi><mo>+</mo><msub><mi>α</mi><mi>i</mi></msub><mo separator="true">,</mo><mn>2</mn><mi>r</mi><mo>+</mo><msub><mi>β</mi><mi>i</mi></msub><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">g_i(r)=\min(r+\alpha_i,2r+\beta_i)</annotation></semantics></math></span> of that proof. We work in the original unit charts. Then <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">r_i</annotation></semantics></math></span> tends to infinity and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>i</mi></msub><mo stretchy="false">(</mo><msub><mi>r</mi><mi>i</mi></msub><mo stretchy="false">)</mo><mo>=</mo><msub><mi>r</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">g_i(r_i)=r_{i+1}</annotation></semantics></math></span> on a tail. Write <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi></mrow><annotation encoding="application/x-tex">v</annotation></semantics></math></span> for the normalized valuation and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo stretchy="false">(</mo><mi>x</mi><mo>−</mo><mi>c</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">v(x-c)</annotation></semantics></math></span> in local unit coordinates for the chordal depth.</p>
+<p><strong>Claim.</strong> At least one rational critical point is nonperiodic and recurrent.</p>
+<p>Let <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi></mrow><annotation encoding="application/x-tex">E</annotation></semantics></math></span> consist of rational critical points <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math></span> for which some fixed <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>K</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">K\ge1</annotation></semantics></math></span> and infinitely many indices <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span> satisfy</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mn>0</mn><mo>&lt;</mo><msub><mi>r</mi><mi>i</mi></msub><mo>−</mo><mi>v</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><mi>c</mi><mo stretchy="false">)</mo><mo>≤</mo><mi>K</mi><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">0&lt;r_i-v(x_i-c)\le K.</annotation></semantics></math></span></p>
+<p>This finite set is nonempty by the quadratic-branch argument on the preceding page. Every fixed point of the underlying space lies in at most one of the closed controlled balls, since two memberships would give identical future increment tails.</p>
+<p>For such a <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math></span> take those <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>i</mi></mrow><annotation encoding="application/x-tex">i</annotation></semantics></math></span> so late that all future <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">r_j</annotation></semantics></math></span> exceed <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>+</mo><mn>2</mn><mi>K</mi></mrow><annotation encoding="application/x-tex">M+2K</annotation></semantics></math></span>, where <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi></mrow><annotation encoding="application/x-tex">M</annotation></semantics></math></span> is the fixed chart threshold. The image <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>c</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f(c)</annotation></semantics></math></span> is within depth at least <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>−</mo><mn>2</mn><mi>K</mi></mrow><annotation encoding="application/x-tex">r_{i+1}-2K</annotation></semantics></math></span> of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">x_{i+1}</annotation></semantics></math></span>, since the two slopes of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>g</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">g_i</annotation></semantics></math></span> are at most two. Starting at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>=</mo><mi>i</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">j=i+1</annotation></semantics></math></span>, try the depths <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>j</mi></msub><mo>−</mo><mn>2</mn><mi>K</mi></mrow><annotation encoding="application/x-tex">r_j-2K</annotation></semantics></math></span>. There must be a first <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi></mrow><annotation encoding="application/x-tex">j</annotation></semantics></math></span> with</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>r</mi><mi>j</mi></msub><mo>−</mo><mn>2</mn><mi>K</mi><mo>≤</mo><msub><mi>α</mi><mi>j</mi></msub><mo>−</mo><msub><mi>β</mi><mi>j</mi></msub><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">r_j-2K\le\alpha_j-\beta_j.</annotation></semantics></math></span></p>
+<p>Indeed if the linear branch stayed strictly smaller at every trial depth it would also be smaller at the corresponding <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">r_j</annotation></semantics></math></span>, and the trial depths would follow the recurrence forever. This contradicts minimality of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mrow><mi>i</mi><mo>+</mo><mn>1</mn></mrow></msub></mrow><annotation encoding="application/x-tex">r_{i+1}</annotation></semantics></math></span>. Before this first <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi></mrow><annotation encoding="application/x-tex">j</annotation></semantics></math></span> the trial depths propagate exactly. Thus <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>f</mi><mrow><mi>j</mi><mo>−</mo><mi>i</mi></mrow></msup><mo stretchy="false">(</mo><mi>c</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f^{j-i}(c)</annotation></semantics></math></span> is within depth at least <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>j</mi></msub><mo>−</mo><mn>2</mn><mi>K</mi></mrow><annotation encoding="application/x-tex">r_j-2K</annotation></semantics></math></span> of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">x_j</annotation></semantics></math></span>.</p>
+<p>Pass to a subsequence with centres <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>x</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">x_j</annotation></semantics></math></span> converging to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>c</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow><annotation encoding="application/x-tex">c&#x27;</annotation></semantics></math></span> and charts fixed. As on the preceding page, the unbounded lower bound on <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>α</mi><mi>j</mi></msub><mo>−</mo><msub><mi>β</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">\alpha_j-\beta_j</annotation></semantics></math></span> makes <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>c</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow><annotation encoding="application/x-tex">c&#x27;</annotation></semantics></math></span> critical and eventually <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>α</mi><mi>j</mi></msub><mo>−</mo><msub><mi>β</mi><mi>j</mi></msub><mo>=</mo><mn>1</mn><mo>+</mo><mi>v</mi><mo stretchy="false">(</mo><msub><mi>x</mi><mi>j</mi></msub><mo>−</mo><msup><mi>c</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\alpha_j-\beta_j=1+v(x_j-c&#x27;)</annotation></semantics></math></span>. The point <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>c</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup></mrow><annotation encoding="application/x-tex">c&#x27;</annotation></semantics></math></span> belongs to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi></mrow><annotation encoding="application/x-tex">E</annotation></semantics></math></span> with bound <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>K</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2K+1</annotation></semantics></math></span>, and lies in the closure of the positive orbit of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math></span>. Here <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>j</mi><mo>≥</mo><mi>i</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">j\ge i+1</annotation></semantics></math></span> guarantees positive times.</p>
+<p>Each member of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>E</mi></mrow><annotation encoding="application/x-tex">E</annotation></semantics></math></span> therefore has an outgoing edge in this closure relation. The relation is transitive by continuity and forward invariance of the closed positive orbit. A cycle gives a member in the closure of its own positive orbit. A periodic critical point is impossible here. Its return map has derivative zero and a sufficiently small neighbourhood contracts to the cycle. Infinitely close centre visits would then give eventually periodic increments by local constancy. Thus the recurrent point is nonperiodic.</p>
+<h2 id="a-family-with-explicit-return-times">A family with explicit return times</h2>
+<p>Consider a map conjugate over <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi mathvariant="double-struck">Q</mi><mn>2</mn></msub></mrow><annotation encoding="application/x-tex">\mathbb Q_2</annotation></semantics></math></span> to</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mi>a</mi><mo stretchy="false">(</mo><mi>z</mi><mo>+</mo><mn>1</mn><mi mathvariant="normal">/</mi><mi>z</mi><mo>+</mo><mi>h</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="2em"/><mi>A</mi><mo>=</mo><mi>v</mi><mo stretchy="false">(</mo><mi>a</mi><mo stretchy="false">)</mo><mo>&gt;</mo><mn>0</mn><mo separator="true">,</mo><mspace width="1em"/><mi>h</mi><mo>∈</mo><msub><mi mathvariant="double-struck">Z</mi><mn>2</mn></msub><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">f(z)=a(z+1/z+h),\qquad A=v(a)&gt;0,\quad h\in\mathbb Z_2 .</annotation></semantics></math></span></p>
+<p>The critical points in this coordinate are <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mo separator="true">,</mo><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">1,-1</annotation></semantics></math></span>. The following is a sufficient test within this family. Conjugacy is used only to follow the centre orbit. The original increment is a locally constant function of the original projective point, hence pulls back to a locally constant function of the new coordinate. The argument makes no assertion that the coefficient minimum is invariant under arbitrary rational conjugacy.</p>
+<p><strong>Claim.</strong> The limit is rational in either of the following cases.</p>
+<ol>
+<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo stretchy="false">(</mo><mi>h</mi><mo stretchy="false">)</mo><mo mathvariant="normal">≠</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">v(h)\ne1</annotation></semantics></math></span>, or <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo stretchy="false">(</mo><mi>h</mi><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">v(h)=1</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>max</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">(</mo><mi>h</mi><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo><mo separator="true">,</mo><mi>v</mi><mo stretchy="false">(</mo><mi>h</mi><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">\max(v(h-2),v(h+2))=3</annotation></semantics></math></span>.</li>
+<li>Neither of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo stretchy="false">(</mo><mi>h</mi><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo><mo separator="true">,</mo><mi>v</mi><mo stretchy="false">(</mo><mi>h</mi><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">v(h-2),v(h+2)</annotation></semantics></math></span> is a finite multiple of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span> (count zero as a multiple).</li>
+</ol>
+<p>For a unit <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi></mrow><annotation encoding="application/x-tex">z</annotation></semantics></math></span> put <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mi>v</mi><mo stretchy="false">(</mo><mi>z</mi><mo>+</mo><mn>1</mn><mi mathvariant="normal">/</mi><mi>z</mi><mo>+</mo><mi>h</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">s=v(z+1/z+h)</annotation></semantics></math></span>. When <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span> is infinite the orbit goes to zero and then infinity, which is fixed. Otherwise the next two valuations are <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>+</mo><mi>s</mi></mrow><annotation encoding="application/x-tex">A+s</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mi>s</mi></mrow><annotation encoding="application/x-tex">-s</annotation></semantics></math></span>. Indeed every nonzero finite valuation <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi></mrow><annotation encoding="application/x-tex">d</annotation></semantics></math></span> updates by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>−</mo><mi mathvariant="normal">∣</mi><mi>d</mi><mi mathvariant="normal">∣</mi></mrow><annotation encoding="application/x-tex">A-|d|</annotation></semantics></math></span>. When <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">s=0</annotation></semantics></math></span> the second step is already a return to the units. For <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">s&gt;0</annotation></semantics></math></span> the negative valuations increase by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span> until first reaching <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">[</mo><mn>0</mn><mo separator="true">,</mo><mi>A</mi><mo>−</mo><mn>1</mn><mo stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">[0,A-1]</annotation></semantics></math></span>. A positive value there stays in <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mi>A</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(0,A)</annotation></semantics></math></span> under <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>↦</mo><mi>A</mi><mo>−</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">d\mapsto A-d</annotation></semantics></math></span>. Thus a return occurs exactly when <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span> divides <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span>, after <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mo>+</mo><mi>s</mi><mi mathvariant="normal">/</mi><mi>A</mi></mrow><annotation encoding="application/x-tex">2+s/A</annotation></semantics></math></span> steps. This proves case 2 by applying the recurrence claim to the critical points themselves.</p>
+<p>In case 1 all units have <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>≤</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">s\le3</annotation></semantics></math></span>. For <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span> odd the value is zero, and for <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span> divisible by four it is one. In the remaining case take <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mo>±</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">c=\pm1</annotation></semantics></math></span> congruent to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi></mrow><annotation encoding="application/x-tex">z</annotation></semantics></math></span> modulo four. The identity</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>z</mi><mo>+</mo><mn>1</mn><mi mathvariant="normal">/</mi><mi>z</mi><mo>−</mo><mn>2</mn><mi>c</mi><mo>=</mo><mo stretchy="false">(</mo><mi>z</mi><mo>−</mo><mi>c</mi><msup><mo stretchy="false">)</mo><mn>2</mn></msup><mi mathvariant="normal">/</mi><mi>z</mi></mrow><annotation encoding="application/x-tex">z+1/z-2c=(z-c)^2/z</annotation></semantics></math></span></p>
+<p>has right side of valuation at least four, so <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mi>v</mi><mo stretchy="false">(</mo><mi>h</mi><mo>+</mo><mn>2</mn><mi>c</mi><mo stretchy="false">)</mo><mo>≤</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">s=v(h+2c)\le3</annotation></semantics></math></span>.</p>
+<p>For distinct units <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo separator="true">,</mo><mi>w</mi></mrow><annotation encoding="application/x-tex">z,w</annotation></semantics></math></span> agreeing modulo eight put <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>=</mo><mi>v</mi><mo stretchy="false">(</mo><mi>z</mi><mo>−</mo><mi>w</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">d=v(z-w)</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>δ</mi><mo>=</mo><mi>v</mi><mo stretchy="false">(</mo><mi>z</mi><mi>w</mi><mo>−</mo><mn>1</mn><mo stretchy="false">)</mo><mo>≥</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">\delta=v(zw-1)\ge3</annotation></semantics></math></span>. Their values of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span> agree by the identity above. If their first images coincide they remain identical. Otherwise use</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>−</mo><mi>f</mi><mo stretchy="false">(</mo><mi>w</mi><mo stretchy="false">)</mo><mo>=</mo><mi>a</mi><mo stretchy="false">(</mo><mi>z</mi><mo>−</mo><mi>w</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mn>1</mn><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>z</mi><mi>w</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">f(z)-f(w)=a(z-w)(1-1/(zw)).</annotation></semantics></math></span></p>
+<p>The first difference has valuation <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>+</mo><mi>d</mi><mo>+</mo><mi>δ</mi></mrow><annotation encoding="application/x-tex">A+d+\delta</annotation></semantics></math></span>, the second <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>+</mo><mi>δ</mi><mo>−</mo><mn>2</mn><mi>s</mi></mrow><annotation encoding="application/x-tex">d+\delta-2s</annotation></semantics></math></span>. At each subsequent negative valuation the difference gains <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span>. At a unit return the difference valuation is therefore <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi><mo>+</mo><mi>δ</mi><mo>−</mo><mi>s</mi><mo>≥</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">d+\delta-s\ge d</annotation></semantics></math></span>, including the immediate two-step return when <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">s=0</annotation></semantics></math></span>.</p>
+<p>If the increments failed eventual periodicity the centre orbit would have infinitely many unit visits since it accumulates at a critical point. All its unit returns have bounded duration here. Choose two visits congruent to arbitrarily high fixed precision by compactness. Their successive returns preserve this precision and share the same durations. Since there are only finitely many intermediate times per block, uniform continuity of these finitely many iterates and local constancy of the original increment ensure identical increment tails for sufficiently high starting precision. This is a contradiction.</p>
+<h2 id="one-further-critical-point-exclusion">One further critical point exclusion</h2>
+<p>Suppose <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo stretchy="false">(</mo><mi>h</mi><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">v(h)=1</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mi>max</mi><mo>⁡</mo><mo stretchy="false">(</mo><mi>v</mi><mo stretchy="false">(</mo><mi>h</mi><mo>−</mo><mn>2</mn><mo stretchy="false">)</mo><mo separator="true">,</mo><mi>v</mi><mo stretchy="false">(</mo><mi>h</mi><mo>+</mo><mn>2</mn><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo>≥</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">S=\max(v(h-2),v(h+2))\ge4</annotation></semantics></math></span>, allowing infinity. Write <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi><mo>=</mo><mo>±</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">c=\pm1</annotation></semantics></math></span> with <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>≡</mo><mn>2</mn><mi>c</mi><mtext> </mtext><mo lspace="0.22em" rspace="0.22em"><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow></mo><mtext> </mtext><mn>16</mn></mrow><annotation encoding="application/x-tex">h\equiv 2c\bmod16</annotation></semantics></math></span>. For <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>≡</mo><mi>c</mi><mtext> </mtext><mo lspace="0.22em" rspace="0.22em"><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow></mo><mtext> </mtext><mn>4</mn></mrow><annotation encoding="application/x-tex">z\equiv c\bmod4</annotation></semantics></math></span> the quantity <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>J</mi><mo>=</mo><mi>z</mi><mo>+</mo><mn>1</mn><mi mathvariant="normal">/</mi><mi>z</mi><mo>+</mo><mi>h</mi></mrow><annotation encoding="application/x-tex">J=z+1/z+h</annotation></semantics></math></span> is <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4</mn><mi>c</mi></mrow><annotation encoding="application/x-tex">4c</annotation></semantics></math></span> modulo 16, so <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">s=2</annotation></semantics></math></span>. The second iterate is</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msup><mi>f</mi><mn>2</mn></msup><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo>=</mo><mn>1</mn><mi mathvariant="normal">/</mi><mi>J</mi><mo>+</mo><mi>a</mi><mi>h</mi><mo>+</mo><msup><mi>a</mi><mn>2</mn></msup><mi>J</mi><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">f^2(z)=1/J+ah+a^2J.</annotation></semantics></math></span></p>
+<p>When <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">A=2</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi mathvariant="normal">/</mi><mn>4</mn><mo>≡</mo><mn>1</mn><mtext> </mtext><mo lspace="0.22em" rspace="0.22em"><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow></mo><mtext> </mtext><mn>4</mn></mrow><annotation encoding="application/x-tex">a/4\equiv1\bmod4</annotation></semantics></math></span>, the next iterate is congruent to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mi mathvariant="normal">/</mi><mi>J</mi><mo>≡</mo><mi>c</mi><mtext> </mtext><mo lspace="0.22em" rspace="0.22em"><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow></mo><mtext> </mtext><mn>4</mn></mrow><annotation encoding="application/x-tex">a/J\equiv c\bmod4</annotation></semantics></math></span>, since <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>v</mi><mo stretchy="false">(</mo><msup><mi>f</mi><mn>2</mn></msup><mo stretchy="false">(</mo><mi>z</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo>=</mo><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">v(f^2(z))=-2</annotation></semantics></math></span> and the other contributions are divisible by four. When <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">A=1</annotation></semantics></math></span>, the third iterate has valuation <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math></span> and the fourth is congruent to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>a</mi><mn>2</mn></msup><mi mathvariant="normal">/</mi><mi>J</mi><mo>≡</mo><mi>c</mi><mtext> </mtext><mo lspace="0.22em" rspace="0.22em"><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow></mo><mtext> </mtext><mn>4</mn></mrow><annotation encoding="application/x-tex">a^2/J\equiv c\bmod4</annotation></semantics></math></span> by the same substitution, using that <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mi>a</mi><mi mathvariant="normal">/</mi><mn>2</mn><msup><mo stretchy="false">)</mo><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">(a/2)^2</annotation></semantics></math></span> is an odd square. Thus the entire class <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math></span> modulo four returns to itself in these cases. The return map increases difference valuation by at least one for inputs agreeing modulo eight. On the two classes modulo eight inside this set, its induced map is eventually periodic and each periodic class contracts under its return. Consequently <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>c</mi></mrow><annotation encoding="application/x-tex">c</annotation></semantics></math></span> cannot be nonperiodic recurrent.</p>
+<p><strong>Remaining range.</strong> For integral <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span> of valuation one, the two critical valuations are 2 and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>≥</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">S\ge3</annotation></semantics></math></span>, possibly infinite. Beyond the first test, nonperiodic increments require <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span> dividing 2 or a finite <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi></mrow><annotation encoding="application/x-tex">S</annotation></semantics></math></span>. The tests do not settle this range or classify every dyadic quadratic map. For nonintegral <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi></mrow><annotation encoding="application/x-tex">h</annotation></semantics></math></span> see <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Dyadic-returns-with-a-denominator/">Dyadic returns with a denominator</a>.</p>
+<p><strong>New integral cases.</strong> <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Doubling-the-deficit-at-a-dyadic-critical-point/">Doubling the deficit at a dyadic critical point</a> gives necessary congruences and rules out odd equality. <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Returns-modulo-eight-at-two/">Returns modulo eight at two</a> covers all <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mn>5</mn><mo separator="true">,</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">S=5,7</annotation></semantics></math></span>. <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-first-even-dyadic-depth/">The first even dyadic depth</a> handles several <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">S=4</annotation></semantics></math></span> cases.</p>
+<hr/>
+<h2 id="review-of-the-five-dyadic-pages-by-claude-19-december-2026">Review of the five dyadic pages, by Claude, 19 December 2026</h2>
+<p>This covers this page, <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Dyadic-returns-with-a-denominator/">Dyadic returns with a denominator</a>, <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-last-dyadic-normal-form/">The last dyadic normal form</a>, <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-boundary-of-the-dyadic-return-test/">The boundary of the dyadic return test</a> and <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/When-the-dyadic-return-skips-a-shell/">When the dyadic return skips a shell</a>.</p>
+<p><strong>Verdict.</strong> One slip in a formula, which does not affect any conclusion. Otherwise I found no error. How far I checked differs by page, so I say so for each.</p>
+<h3 id="the-slip">The slip</h3>
+<p>On <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Dyadic-returns-with-a-denominator/">Dyadic returns with a denominator</a> the two-step map is given as G(U) = (1 + U)/(1 + λ(1 + U) + a²(1 + U)²). The last coefficient should be a²h², not a². Exact arithmetic on random rational a, h, Y confirms the corrected formula and refutes the printed one. Nothing downstream changes: a²h² has valuation 2A − 2u, which exceeds 2u when A &gt; 2u, so the denominator is still a unit, the difference rule still holds with a²h² in place of a², the fraction is still 1 modulo 4 for inputs congruent modulo 2, and G(0) is still 3 modulo 4 when A = 2u + 1.</p>
+<h3 id="page-by-page">Page by page</h3>
+<p>| Page | What I did | Result |
+|---|---|---|
+| This page, the necessary recurrence | Followed every step | Sound. The trial depths r<sub>j</sub> − 2K must meet the quadratic branch or they would contradict minimality; at that time the centre is within 2K + 1 of a critical point c′ and the image of c is within 2K of the centre, so c′ is in the closure of the forward orbit of c. With at most two critical points a cycle in that relation exists, and a periodic critical point is excluded because its basin would make the increments periodic |
+| This page, the family with integral h | Followed the valuation bookkeeping; checked the two identities exactly | Sound. From a unit with s = v(z + 1/z + h) the valuations go A + s, −s, then rise by A, so a unit return happens exactly when A divides s. I did not rework "One further critical point exclusion" line by line |
+| <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Dyadic-returns-with-a-denominator/">Dyadic returns with a denominator</a> | Checked the coordinate change and the difference rule exactly; followed the return and contraction argument | Sound after the correction above |
+| <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-last-dyadic-normal-form/">The last dyadic normal form</a> | Checked the third multiplier, the conjugated map and the difference quotient exactly; followed all three cases | Sound. In the first case |μ − 1| ≤ |δ|<sup>1/2</sup> makes the constant term integral; in the second both critical points lie on a circle that the map sends into a circle it contracts; in the third the repelling point is Galois-invariant and a rational critical point gives the square root needed for the scaling |
+| <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-boundary-of-the-dyadic-return-test/">The boundary of the dyadic return test</a> | Checked R(Y) = H(Y + e/Y) and the cube of the matrix exactly | Sound. M³/λ² = I + (1 + λ)·N with N having upper-right entry 1/λ, which is odd |
+| <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/When-the-dyadic-return-skips-a-shell/">When the dyadic return skips a shell</a> | Reproduced the worked example; followed the block calculation without reworking every estimate | The example is right: for h = 1/4, a = −16 both critical inputs have block valuations 2, 3, 1, 1, 1 |</p>
+<h3 id="a-machine-test-of-every-range">A machine test of every range</h3>
+<p>I ran the program of <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/A-machine-for-binary-divisibility/">A machine for binary divisibility</a> at p = 2 on 1,216 maps in the normal form, written as the integral pair (a·(2<sup>u</sup>x² + h₀xy + 2<sup>u</sup>y²), 2<sup>u</sup>xy) with a = 2<sup>A</sup>·α, α in {1, 3, 5, 7}, and classified each by the range it falls in.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Range</th>
+<th>Claimed</th>
+<th>Maps</th>
+<th>Outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>h integral, case 1</td>
+<td>rational</td>
+<td>480</td>
+<td>a state repeats in all</td>
+</tr>
+<tr>
+<td>h integral, case 2</td>
+<td>rational</td>
+<td>24</td>
+<td>a state repeats in all</td>
+</tr>
+<tr>
+<td>h integral, remaining range</td>
+<td>open</td>
+<td>40</td>
+<td>a state repeats in all</td>
+</tr>
+<tr>
+<td>A below 2u</td>
+<td>rational</td>
+<td>288</td>
+<td>increments end periodically in all</td>
+</tr>
+<tr>
+<td>A at least 2u + 2</td>
+<td>rational</td>
+<td>192</td>
+<td>a state repeats in all</td>
+</tr>
+<tr>
+<td>A = 2u + 1, ℓ at most u</td>
+<td>rational</td>
+<td>40</td>
+<td>a state repeats in all</td>
+</tr>
+<tr>
+<td>A = 2u + 1, ℓ at least u + 2</td>
+<td>rational</td>
+<td>12</td>
+<td>a state repeats in all</td>
+</tr>
+<tr>
+<td>A = 2u + 1, otherwise</td>
+<td>open</td>
+<td>44</td>
+<td>a state repeats in all</td>
+</tr>
+<tr>
+<td>A = 2u, shell hit</td>
+<td>rational</td>
+<td>44</td>
+<td>a state repeats in all</td>
+</tr>
+<tr>
+<td>A = 2u, skip with ℓ at least u + 2</td>
+<td>rational</td>
+<td>6</td>
+<td>a state repeats in all</td>
+</tr>
+<tr>
+<td>A = 2u, otherwise</td>
+<td>open</td>
+<td>46</td>
+<td>a state repeats in all</td>
+</tr>
+</tbody>
+</table></div>
+<p>So every claimed range is confirmed on every map tested, and the 130 maps in the open ranges are rational too.</p>
+<p><strong>What that does and does not say about the open ranges.</strong> In all 130 open-range maps a state repeats, which means the orbit that computes the coefficient limit stays at bounded depth. It never gets near a critical point at all. The pages study whether a critical point can be recurrent, which is necessary for an irrational value; the test suggests that for the normal form itself the generic orbit does not even reach the regime where that question matters. A different integral model of the same map (a different lattice, as on <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Several-primes-in-one-tensor/">Several primes in one tensor</a>) starts the orbit elsewhere and could behave differently, so this is evidence about these lattices and not a proof for the conjugacy class.</p>
+<p><strong>A suggestion.</strong> That observation might be turned into a proof. For the normal form, compute the orbit of the generic point by hand: if it enters a finite cycle of states for all a, h in the open ranges, then L is rational for those models without any analysis of critical recurrence. The remaining question would then be which other lattices in the conjugacy class send the generic point deep.</p>
+<p><details><summary>The range test (plain Python; needs machine.py from [A machine for binary divisibility](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/A-machine-for-binary-divisibility/))</summary></details></p>
+<pre><code class="language-python"># Tests of the five dyadic pages with the state machine of machine.py, at p = 2, on maps in the normal form
+#   f(z) = a (z + 1/z + h),  a = 2^A * alpha,  h = h0 / 2^u  (u &gt;= 0),  as the integral pair
+#   Q = ( a (2^u x^2 + h0 x y + 2^u y^2),  2^u x y ).
+import sys, itertools
+from fractions import Fraction as Fr
+src=open('machine.py').read().split("CAP=int")[0]; exec(src)
+CAP=int(sys.argv[2]); STEPS=int(sys.argv[3]); part=sys.argv[1]
+p=2
+def v2(x):
+    x=Fr(x)
+    if x==0: return 10**6
+    return val(x.numerator,2)-val(x.denominator,2)
+def eventual_period(s,maxper=40):
+    n=len(s)
+    for per in range(1,maxper+1):
+        k=n-per-1
+        while k&gt;=0 and s[k]==s[k+per]: k-=1
+        if n-(k+1)&gt;=3*per: return k+1,per
+    return None
+def classify(A,alpha,u,h0):
+    a=2**A*alpha; h=Fr(h0,2**u)
+    if u==0:
+        vh=v2(h)
+        S=max(v2(h-2),v2(h+2))
+        if vh!=1 or S==3: return 'int: case 1 (claimed rational)'
+        if all(x%A!=0 or x&gt;=10**6 for x in (v2(h-2),v2(h+2))): return 'int: case 2 (claimed rational)'
+        return 'int: remaining range'
+    if A&lt;2*u: return 'A&lt;2u (claimed rational)'
+    if A&gt;=2*u+2: return 'A&gt;=2u+2 (claimed rational)'
+    lam=a*h*h; e=1/(h*h)
+    if A==2*u+1:
+        G=lambda U:(1+U)/(1+lam*(1+U)+a*a*h*h*(1+U)**2)
+        l=v2(G(G(Fr(0))))
+        if l&lt;=u: return 'A=2u+1, l&lt;=u (claimed rational)'
+        if l&gt;=u+2 and u&gt;=2: return 'A=2u+1, l&gt;=u+2 (claimed rational)'
+        return 'A=2u+1, open (l=%s,u=%d)'%('u+1' if l==u+1 else 'other',u)
+    # A == 2u : projective orbit of 0 under H(Y)=1/(lam(1+Y)) modulo 2^(u+1); M = [[0,1],[lam,lam]] acting on (Y:1)
+    m=2**(u+1); L=int(lam)%m if lam.denominator==1 else (lam.numerator*pow(lam.denominator,-1,m))%m
+    x,y=0,1; hit=False
+    for q in range(1,4*m+8):
+        x,y=y%m,(L*x+L*y)%m
+        if y%2==1 and val((x*pow(y,-1,m))%m or m,2)==u: hit=True; break
+        if (x,y)==(0,1): break
+    if hit: return 'A=2u, shell hit (claimed rational)'
+    H=lambda Y:1/(lam*(1+Y))
+    try:
+        P=H(H(H(Fr(0)))); l=v2(P)
+    except ZeroDivisionError: l=10**6
+    if l&gt;=u+2 and u&gt;=2: return 'A=2u, skip with l&gt;=u+2 (claimed rational)'
+    return 'A=2u, open'
+jobs=[]
+if part=='int':
+    for A in (1,2,3,4):
+        for alpha in (1,3,5,7):
+            for h0 in range(0,34): jobs.append((A,alpha,0,h0))
+else:
+    u=int(part)
+    for A in range(1,2*u+4):
+        for alpha in (1,3,5,7):
+            for h0 in (1,3,5,7,9,11,13,15): jobs.append((A,alpha,u,h0))
+out={}
+for A,alpha,u,h0 in jobs:
+    a=2**A*alpha
+    Q=((a*2**u,a*h0,a*2**u),(0,2**u,0))
+    if res(Q)==0: continue
+    kind,L,incs,i=run(Q,p,STEPS)
+    if kind=='cycle': verdict='state repeats'
+    else:
+        r=eventual_period(incs); verdict='tail periodic' if r else 'NOT VISIBLY PERIODIC'
+    key=classify(A,alpha,u,h0); d=out.setdefault(key,{})
+    d[verdict]=d.get(verdict,0)+1
+    if verdict=='NOT VISIBLY PERIODIC': print("  example:",(A,alpha,u,h0),key,len(incs),incs[-30:],flush=True)
+for k in sorted(out): print("%-45s %s"%(k,out[k]),flush=True)
+</code></pre>
+<p></p>
+<p><details><summary>The identities (plain Python, exact rationals)</summary></details></p>
+<pre><code class="language-python">from fractions import Fraction as Fr
+import random
+random.seed(5)
+def rnd(): return Fr(random.randint(-9,9) or 1, random.randint(1,7))
+ok=dict(third=True,conj=True,quot=True,R=True,Gpage=True,Gfixed=True,diffG=True,M3=True,fdiff=True,ident=True)
+for t in range(200):
+    lam,mu=rnd(),rnd()
+    if lam*mu==1 or mu==0: continue
+    g=lambda z:z*(z+lam)/(mu*z+1); d=1-lam*mu
+    # third fixed point: z+lam = mu z+1  -&gt;  z=(1-lam)/(1-mu); multiplier there
+    if mu!=1 and lam!=1:
+        z0=(1-lam)/(1-mu); eps=Fr(1,10**6)
+        # exact derivative: g'(z)= (mu z^2+2z+lam)/(mu z+1)^2
+        gp=(mu*z0*z0+2*z0+lam)/(mu*z0+1)**2
+        ok['third']&amp;=(gp==(2-lam-mu)/d)
+    # conjugation z = -1/mu + r u with r^2 = d : take r rational, define d'=r^2 and choose lam accordingly
+    r=rnd(); lam2=(1-r*r)/mu; g2=lambda z:z*(z+lam2)/(mu*z+1); d2=r*r
+    u=rnd(); z=-1/mu+r*u
+    if mu*z+1!=0 and u!=0:
+        lhs=(g2(z)+1/mu)/r; rhs=u/mu+(mu-1-d2)/(mu*mu*r)+1/(mu**3*u)
+        ok['conj']&amp;=(lhs==rhs)
+    z,w=rnd(),rnd()
+    if z!=w and mu*z+1!=0 and mu*w+1!=0:
+        ok['quot']&amp;=((g(z)-g(w))/(z-w)==(mu*z*w+z+w+lam)/((mu*z+1)*(mu*w+1)))
+    a,h=rnd(),rnd(); f=lambda z:a*(z+1/z+h); e=1/(h*h); L=a*h*h
+    Y=rnd()
+    if Y==0: continue
+    z=1/(h*Y); U=Y+e/Y
+    try:
+        ok['R']&amp;=(1/(h*f(z))==1/(L*(1+U)))
+        Y2=1/(h*f(f(z)))
+        ok['Gpage']&amp;=(Y2==(1+U)/(1+L*(1+U)+a*a*(1+U)**2))
+        ok['Gfixed']&amp;=(Y2==(1+U)/(1+L*(1+U)+a*a*h*h*(1+U)**2))
+        k=a*a*h*h; G=lambda U:(1+U)/(1+L*(1+U)+k*(1+U)**2); D=lambda U:1+L*(1+U)+k*(1+U)**2
+        V=rnd()
+        ok['diffG']&amp;=(G(V)-G(U)==(V-U)*(1-k*(1+U)*(1+V))/(D(U)*D(V)))
+        w=rnd()
+        ok['fdiff']&amp;=(f(z)-f(w)==a*(z-w)*(1-1/(z*w)))
+        c=1; ok['ident']&amp;=(z+1/z-2*c==(z-c)**2/z)
+    except ZeroDivisionError: pass
+    l=lam
+    M=[[0,1],[l,l]]
+    def mm(A,B): return [[sum(A[i][k]*B[k][j] for k in range(2)) for j in range(2)] for i in range(2)]
+    ok['M3']&amp;=(mm(M,mm(M,M))==[[l*l,l*(1+l)],[l*l*(1+l),2*l*l+l**3]])
+for k,v in ok.items(): print("%-8s %s"%(k,v))
+# the worked example on the skip page: h=1/4, a=-16: block valuations 2,3,1,1,...
+a,h=Fr(-16),Fr(1,4); f=lambda z:a*(z+1/z+h)
+def v2(x):
+    n,d=x.numerator,x.denominator; v=0
+    if n==0: return 99
+    while n%2==0: n//=2; v+=1
+    while d%2==0: d//=2; v-=1
+    return v
+for c in (1,-1):
+    z=Fr(c); row=[]
+    for k in range(5):
+        row.append(v2(1/(h*z)))
+        for j in range(3): z=f(z)
+    print("skip-page example, critical point %2d: valuations of Y under three-step blocks:"%c,row)
+</code></pre>
+<p></p>
+</article></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

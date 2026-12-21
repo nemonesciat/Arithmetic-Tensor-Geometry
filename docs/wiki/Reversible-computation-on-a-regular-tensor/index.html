@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reversible computation on a regular tensor · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Reversible-computation-on-a-regular-tensor/">
+<meta name="description" content="A finite permutation has no transient. If a coordinate ever lights up, it will do so again. Thus eventual zero is equivalent to never seeing a nonzero value. Both descriptions are invariant under changing the starting point along an orbit."><meta property="og:title" content="Reversible computation on a regular tensor">
+<meta property="og:description" content="A finite permutation has no transient. If a coordinate ever lights up, it will do so again. Thus eventual zero is equivalent to never seeing a nonzero value. Both descriptions are invariant under changing the starting point along an orbit."><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Reversible-computation-on-a-regular-tensor/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "Reversible computation on a regular tensor", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Reversible-computation-on-a-regular-tensor/", "description": "A finite permutation has no transient. If a coordinate ever lights up, it will do so again. Thus eventual zero is equivalent to never seeing a nonzero value. Both descriptions are invariant under changing the starting point along an orbit.", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Wiki   /   Reading copy</div><h1>Reversible computation on a regular tensor</h1><a class="parent" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Reversible-computation-on-a-regular-tensor">Open current GitHub wiki page ↗</a><article class="wiki">
+<p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-XXI-Accessible-invariants/">Paper XXI Accessible invariants</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxi-accessible.pdf">Draft 2, Theorem 7, pp. 10–14</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/A-six-variable-regular-gate/">A six variable regular gate</a></p>
+<p><strong>Can a reversible orbit carry an easy invariant and a PSPACE-complete one?</strong> The proposed construction answers yes for an explicit family of prepared Boolean states inside finite rings. It uses a single physical coordinate observed to two precisions.</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Restriction</th>
+<th>What holds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Regularity</td>
+<td>Only the origin maps to zero over the algebraic closures of the rationals and the chosen odd prime field.</td>
+</tr>
+<tr>
+<td>Symmetry</td>
+<td>All three tensor indices are interchangeable in ordinary coordinates.</td>
+</tr>
+<tr>
+<td>Bounded interaction</td>
+<td>Each output sees at most 48 inputs and each input affects at most 48 outputs, independent of size.</td>
+</tr>
+<tr>
+<td>Reversibility</td>
+<td>The encoded Boolean states are permuted. Hamming weight of the decoded word is conserved.</td>
+</tr>
+<tr>
+<td>Uniformity</td>
+<td>At fixed prime, input length determines the tensor. Seeds carry the instances. Dimension grows.</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="why-the-question-changes-on-a-reversible-orbit">Why the question changes on a reversible orbit</h2>
+<p>A finite permutation has no transient. If a coordinate ever lights up, it will do so again. Thus eventual zero is equivalent to never seeing a nonzero value. Both descriptions are invariant under changing the starting point along an orbit.</p>
+<p>Simulate a polynomial-space decider reversibly by computing its answer, toggling a flag, undoing the toggle and running the computation backwards. The simulated machine may halt. The orbit of the simulator keeps cycling. Its flag is sampled only at clock boundaries.</p>
+<h2 id="one-output-two-questions">One output, two questions</h2>
+<p>At each visit to the sample bank a control bit <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi></mrow><annotation encoding="application/x-tex">e</annotation></semantics></math></span> copies the flag by a controlled swap into a clean wire. Another control <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi></mrow><annotation encoding="application/x-tex">b</annotation></semantics></math></span> hides it if <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">b=1</annotation></semantics></math></span>. Undo both swaps after sampling. A two-coordinate orthogonal change modulo <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>p</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">p^2</annotation></semantics></math></span> gives the physical output <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>+</mo><mi>p</mi><mi>a</mi></mrow><annotation encoding="application/x-tex">b+pa</annotation></semantics></math></span>. It is zero between visits.</p>
+<ul>
+<li>Modulo <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span>, eventual zero asks whether <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">b=0</annotation></semantics></math></span>.</li>
+<li>Modulo <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>p</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">p^2</annotation></semantics></math></span>, it asks whether <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">b=0</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mi>A</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">eA=0</annotation></semantics></math></span>, where <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span> is the answer bit.</li>
+</ul>
+<p>For <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">p=3</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">b=0</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">e=1</annotation></semantics></math></span>, an accepting instance produces a recurring 3 modulo nine. It looks exactly like zero modulo three. A rejecting instance produces zero throughout. Even knowing whether <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi></mrow><annotation encoding="application/x-tex">e</annotation></semantics></math></span> may be ignored decides rejection.</p>
+<p>The sensor direction was chosen to hide the flag at the first digit. The unmixed flag already exposes the hard question modulo the prime. At fine precision one can still read the easy control through an inverse linear change. The cost belongs to the <strong>system and the observation together</strong>.</p>
+<h2 id="boundaries">Boundaries</h2>
+<p>A quadratic map identifies opposite vectors, so global reversibility on the whole odd-characteristic vector space is impossible. Regularity is a condition on common zeros, not on invertibility of every Jacobian. The construction imposes bounded incidence, with no bound on distances between wires. The integer lift is regular, while the reversible code is guaranteed over the specified finite rings.</p>
+<p><strong>Draft 3.</strong> <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Hard-questions-without-a-selected-wire/">Hard questions without a selected wire</a> answers the question about removing the selected output, and proves bounded range on a cyclic strip. <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Same-trajectories-different-derivatives/">Same trajectories different derivatives</a> characterizes the freedom to change derivatives.</p>
+<p><strong>Further questions.</strong> Can the precision jump be forced by an observation selected by a symmetry of the tensor, without choosing a direction to hide the flag? Can nearest-neighbor wiring preserve all the restrictions?</p>
+<p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Sources-on-computational-tensor-dynamics/">Sources on computational tensor dynamics</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Can-one-measurement-be-discarded/">Can one measurement be discarded</a></p>
+</article></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

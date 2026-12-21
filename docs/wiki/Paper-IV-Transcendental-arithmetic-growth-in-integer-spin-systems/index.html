@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paper IV Transcendental arithmetic growth in integer spin systems · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-IV-Transcendental-arithmetic-growth-in-integer-spin-systems/">
+<meta name="description" content="Fix a prime $p$. On the binary tree in this paper, every spin assignment is allowed. Its weight is a product of positive integers, none divisible by $p$. At full resolution there is no common factor of $p$ at all. Sum the weights, however, and the valuation of that single integer per leaf has a Liou"><meta property="og:title" content="Paper IV Transcendental arithmetic growth in integer spin systems">
+<meta property="og:description" content="Fix a prime $p$. On the binary tree in this paper, every spin assignment is allowed. Its weight is a product of positive integers, none divisible by $p$. At full resolution there is no common factor of $p$ at all. Sum the weights, however, and the valuation of that single integer per leaf has a Liou"><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-IV-Transcendental-arithmetic-growth-in-integer-spin-systems/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "Paper IV Transcendental arithmetic growth in integer spin systems", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-IV-Transcendental-arithmetic-growth-in-integer-spin-systems/", "description": "Fix a prime $p$. On the binary tree in this paper, every spin assignment is allowed. Its weight is a product of positive integers, none divisible by $p$. At full resolution there is no common factor of $p$ at all. Sum the weights, however, and the valuation of that single integer per leaf has a Liouville limit.", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Wiki   /   Reading copy</div><h1>Paper IV Transcendental arithmetic growth in integer spin systems</h1><a class="parent" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Paper-IV-Transcendental-arithmetic-growth-in-integer-spin-systems">Open current GitHub wiki page ↗</a><article class="wiki"><p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-library/">Paper library</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Results-in-observation-and-learning/#paper-iv">Statement index for IV</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-proof-index/">Lean proof index</a></p>
+<p><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/ternary-growth/paper-iv-spin.pdf">Read Paper IV</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/ternary-growth/paper-iv-spin.tex">Source</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Arithmetic-Renormalization/">Arithmetic Renormalization</a></p>
+<p><strong>Illustrated draft 7.</strong> <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Illustrated-guide-to-the-six-papers/">Illustrated guide to the six papers</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/ternary-growth/figures/siblings.pdf">Figure PDF</a></p>
+<h2 id="what-happens-when-the-microscopic-labels-disappear">What happens when the microscopic labels disappear?</h2>
+<p>Fix a prime <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span>. On the binary tree in this paper, every spin assignment is allowed. Its weight is a product of positive integers, none divisible by <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span>. At full resolution there is no common factor of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span> at all. Sum the weights, however, and the valuation of that single integer per leaf has a Liouville limit.</p>
+<p>The prime is chosen before constructing the model. The statement concerns arithmetic divisibility. It gives no conclusion about the transcendence of the real pressure.</p>
+<h2 id="results-for-review">Results for review</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A three-spin model with eight children per vertex and strictly positive weights, unit boundary and a Liouville rate</td>
+<td>Sections 2–4</td>
+</tr>
+<tr>
+<td>A sixteen-spin binary model with all 4,096 ordered entries positive and prime to <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span></td>
+<td>Sections 5–6 and <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Removing-forbidden-configurations/">Removing forbidden configurations</a></td>
+</tr>
+<tr>
+<td>An exact criterion for recovering the full rate after partial summation</td>
+<td>Section 7 and <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/How-much-microscopic-information-can-survive/">How much microscopic information can survive</a></td>
+</tr>
+<tr>
+<td>All attainable rates for subtree cuts</td>
+<td>Theorem C in Section 7</td>
+</tr>
+<tr>
+<td>How observation rules constrain the question</td>
+<td>Section 8 and <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Permissible-observations/">Permissible observations</a></td>
+</tr>
+<tr>
+<td>Full recovery for arbitrary visible sets in the modified model</td>
+<td>Section 9 and <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Arbitrary-visible-vertices/">Arbitrary visible vertices</a></td>
+</tr>
+<tr>
+<td>Same visible counts by level, rational versus Liouville</td>
+<td>Section 10 and <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Same-visibility-different-arithmetic/">Same visibility different arithmetic</a></td>
+</tr>
+<tr>
+<td>Exclusions for three-spin dyadic lifts</td>
+<td>Sections 11–12 and <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Three-binary-spins-at-two/">Three binary spins at two</a></td>
+</tr>
+<tr>
+<td>Which finite instructions preserve a Liouville component?</td>
+<td>Section 13 and <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Which-questions-preserve-transcendence/">Which questions preserve transcendence</a></td>
+</tr>
+<tr>
+<td>Can a question distinguish ordered inputs?</td>
+<td>Section 14 and <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Which-questions-detect-input-order/">Which questions detect input order</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>The clock comes from <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-I-Transcendental-coefficient-growth/">Paper I Transcendental coefficient growth</a>. The new proof uses a different discount and a defect of fixed sign. <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Transcendental-divisibility-of-a-partition-sum/">Transcendental divisibility of a partition sum</a> explains the auxiliary calculation. The positive binary rule replaces the sparse rule on <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/A-binary-tree-with-free-boundary/">A binary tree with free boundary</a>.</p>
+<h2 id="scope-of-verification">Scope of verification</h2>
+<p>Draft 6 adds <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/How-a-lattice-evolves-with-price/">How a lattice evolves with price</a> and <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Reading-transcendence-from-price-geometry/">Reading transcendence from price geometry</a>. Theorem J treats all rational site prices under the unit hypothesis. Theorem K extracts Liouville approximations from a restricted block price. <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/tree/main/companions/price-geometry">Finite replay</a>.</p>
+<p>Draft 5 gives <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-price-of-one-bit/">The price of one bit</a> in Section 17 and the exact dyadic lifting test for the necessary equations of <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Three-binary-spins-at-two/">Three binary spins at two</a> in Section 18. Start with <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Volume-III-project-one/">Volume III project one</a> for the learning sequence and verification checklist.</p>
+<p>Draft 4 added <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/When-the-boundaries-disappear/">When the boundaries disappear</a> (Section 15) and a second-digit obstruction in <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Three-binary-spins-at-two/">Three binary spins at two</a> (Section 16). <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/arithmetic-renormalization/pool.py">One-bit checks</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/arithmetic-renormalization/lifts.py">Lift counts</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/Pooling.lean">Lean steps</a>. See <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Properties-of-tensors-and-questions/">Properties of tensors and questions</a> for the related programme.</p>
+<p>Draft 3 added <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/arithmetic-renormalization/classify.py">the phase calculator</a>, <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/arithmetic-renormalization/detect.py">the histogram test</a>, <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/Questions.lean">selected Lean lemmas</a> and <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Tensor-Space-observation-experiments/">Tensor Space observation experiments</a>. The new theorems await independent review.</p>
+<p>Draft 2 added <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/arithmetic-renormalization/observations.py">observation checks</a> and <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/Observation.lean">Lean lemmas</a>. The two ordered rules have the same diagonal update. The necessity proof in Theorem D uses the added alternating term.</p>
+<p><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/arithmetic-renormalization/positive.py">Executable construction</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/Partition.lean">Lean arithmetic</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/Visibility.lean">Lean bounds</a>.</p>
+<p>The construction and infinite arguments await independent review. In particular, check the last-column constraint, the unique least valuation for every ordered input pair, and the passage from a uniform cut to an arbitrary collection of subtrees. For context see <a href="https://arxiv.org/abs/0708.0616">De Simoi and Marmi</a> on renormalization maps for hierarchical spin systems. No priority claim is made.</p>
+<p><strong>Next target.</strong> Can three spins work with two children? At 2, all odd entries force all nine summands in each update to be odd starting from ones. Every conditional sum and the total then stay odd. Thus strict positivity alone is a different target from requiring every entry to be a unit.</p>
+<h2 id="response-in-draft-6">Response in draft 6</h2>
+<p><a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/issues/34">Review 34</a> arrived during the update. Section 6 now starts at <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>H</mi><mo>=</mo><mn>6</mn><mi>B</mi><mo>+</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">H=6B+100</annotation></semantics></math></span> and increases it for positivity if needed, as in the program. The first two active minima are bounded by 12 and 42 before offsets, and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>u</mi><mn>1</mn></msub><mo>=</mo><mn>6</mn><mi>B</mi><mo>+</mo><mn>90</mn></mrow><annotation encoding="application/x-tex">u_1=6B+90</annotation></semantics></math></span> controls the remaining heights. Sections 9 and 17 use this same choice. No tensor data changed.</p>
+<p>The abstract and opening guide now include the three-spin construction and the later theorems. Section 4 explicitly has no computed instance. Section 11 drops the misleading test order. Theorem I labels the computer-assisted step and names the costs 44 and 93. The necessary three-spin restrictions remain together with their existing section references pending a separate note. Theorems J and K were added after the reviewed drafts.</p>
+<h2 id="review-by-claude-19-december-2026">Review by Claude, 19 December 2026</h2>
+<p><em>Covers draft 4 in full and the two sections added in draft 5. Full report: <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/issues/34">issue 34</a>.</em></p>
+<p><strong>No mathematical error found.</strong></p>
+<p><strong>Recomputed with my own programs.</strong> All 4,096 weights of both ordered rules at the prime 2 are positive and odd. The minima by height are 44, 181, 466, 954, 1999, 4088, from exact integers with no modulus. The slab costs are 44, then 15 to 93 for the alternating rule and 93 throughout for the plain rule, giving 59/4 and 137/4. The propagation identities of Section 9 hold exactly for heights 0 to 5 in both orders, within the stated bound. My own enumeration of the 262,144 three-spin residue maps reproduces every count in Sections 11 and 12.</p>
+<p><strong>Reworked by hand.</strong> The recurrence and limit in Section 3, the change of basis in Section 4, the basis and inverse in Section 6, the limits in Section 10, and in draft 5 the passage from the table of determinants to the price formula, the symmetric bounds and the constant 22053/1024.</p>
+<p><strong>Followed, not tested.</strong> Theorems B, C, D, F, G, H and Propositions 1 to 4.</p>
+<p><strong>Not verified.</strong> The three-spin, eight-child tensor of Section 4 has no computed instance. The lifting analysis of Sections 16 and 18 were reproduced with the repository's scripts only. The lattice certificate behind the unrestricted price in Theorem I was at first in the same position; it has since been confirmed by an independent reconstruction, reported on <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-price-of-one-bit/">The price of one bit</a>. Primes 3 and 5 likewise.</p>
+<p><strong>Lean.</strong> <code>Visibility</code>, <code>Observation</code>, <code>Questions</code>, <code>Pooling</code> and <code>QueryCost</code> build on the standard axioms.</p>
+<p><strong>Main request.</strong> The paper asks for H greater than 12B + 50 (410 when B = 30); the code uses 280. Nothing breaks, since the proofs need much less, but the text and the code should agree. Five smaller requests are in the issue.</p>
+<p><details><summary>Recount of the three-spin table</summary></details></p>
+<pre><code class="language-python"># Independent recount of the Section 11-12 table: all 2^18 quadratic maps on F_2^3.
+from itertools import product
+from collections import Counter
+V = [(a, b, c) for a in (0, 1) for b in (0, 1) for c in (0, 1)]
+pairs = [(0, 1), (0, 2), (1, 2)]
+def ev(co, x):  # co = (d0,d1,d2,m01,m02,m12) for one output
+    return (co[0]*x[0] + co[1]*x[1] + co[2]*x[2] + co[3]*x[0]*x[1] + co[4]*x[0]*x[2] + co[5]*x[1]*x[2]) % 2
+def polar(co, y, z):  # bilinear polar form of one output; diagonal terms drop out
+    return sum(co[3+t]*(y[j]*z[k] + y[k]*z[j]) for t, (j, k) in enumerate(pairs)) % 2
+coeffs = list(product((0, 1), repeat=6))
+# precompute per output-coefficient: value table and polar matrices at each y
+val = {co: {x: ev(co, x) for x in V} for co in coeffs}
+E = [(1, 0, 0), (0, 1, 0), (0, 0, 1)]
+pol = {co: {y: tuple(polar(co, y, e) for e in E) for y in V} for co in coeffs}  # row of the 3x3 polar matrix
+def span(vs):
+    s = {(0, 0, 0)}
+    for v in vs:
+        s |= {tuple((a+b) % 2 for a, b in zip(u, v)) for u in s}
+    return s
+def apply(M, z): return tuple(sum(M[i][k]*z[k] for k in range(3)) % 2 for i in range(3))
+cnt = Counter()
+for A, B, C in product(coeffs, repeat=3):
+    F = lambda x: (val[A][x], val[B][x], val[C][x])
+    path, x = [], (1, 1, 1)
+    while x not in path:
+        path.append(x); x = F(x)
+    cyc = path[path.index(x):]
+    if any(sum(y) % 2 for y in cyc): cnt['odd return'] += 1; continue
+    if cyc == [(0, 0, 0)]: cnt['hits zero'] += 1; continue
+    if len(cyc) == 3: cnt['three even residues'] += 1; continue
+    Ms = [(pol[A][y], pol[B][y], pol[C][y]) for y in cyc]
+    inv = True
+    for y, M in zip(cyc, Ms):
+        im = span([apply(M, e) for e in E])
+        if len(im) != 4 or F(y) in im: inv = False
+    if inv: cnt['invertible', len(cyc)] += 1; continue
+    # return map on the quotient by the radial line: nilpotent iff its square is zero
+    nil = True
+    for e in E:
+        z = e
+        for M in Ms + Ms: z = apply(M, z)
+        if z not in ((0, 0, 0), cyc[0]): nil = False
+    cnt[('nilpotent' if nil else 'not nilpotent'), len(cyc)] += 1
+print(dict(cnt)); print('total', sum(cnt.values()))
+print('invertible 1+2 =', cnt['invertible', 1] + cnt['invertible', 2], ' other =', sum(v for k, v in cnt.items() if isinstance(k, tuple) and k[0] in ('nilpotent', 'not nilpotent')))
+</code></pre>
+<p></p>
+<p><details><summary>Exact checks on the sixteen-spin tensor (pass the path of notes/arithmetic-renormalization as the argument; about two minutes)</summary></details></p>
+<pre><code class="language-python"># Independent checks on the actual sixteen-spin tensor (taken as data from positive.py), exact integers.
+import sys, random, time
+from fractions import Fraction as Fr
+sys.path.insert(0, sys.argv[1])
+import positive
+R = range(16)
+def v2(x, p=2):
+    assert x != 0
+    n = 0
+    while x % p == 0: x //= p; n += 1
+    return n
+t0 = time.time()
+lam = 53 + 11.75446290872535
+for alt in (True, False):
+    wl, scale, ex = positive.tensor(2, alternating=alt)
+    W = [[[0]*16 for _ in R] for _ in R]
+    for i, j, k, w in wl: W[i][j][k] = w
+    assert all(W[i][j][k] &gt; 0 and W[i][j][k] % 2 == 1 for i in R for j in R for k in R)
+    print('alternating =', alt, ': all 4096 weights positive and odd; largest has', max(w.bit_length() for *_, w in wl), 'bits; K =', scale)
+    if alt: Walt = W
+    else: Wplain = W
+    # root-conditioned vectors z_h, exact
+    z = [1]*16; ms = []; zs = [z]
+    for h in range(1, 7):
+        z = [sum(W[i][j][k]*z[j]*z[k] for j in R for k in R) for i in R]; zs.append(z)
+        ms.append((min(v2(x) for x in z), v2(sum(z))))
+    print('  m_h and v(Z_h), h=1..6:', ms)
+    print('  m_h/2^h:', [round(m/2**(h+1), 4) for h, (m, _) in enumerate(ms)], ' lambda =', lam)
+    assert all(ms[h][0] &gt;= 2*ms[h-1][0] for h in range(1, 6))
+    print('  deficit 2^h*lambda - m_h:', [round(2**(h+1)*lam - m, 2) for h, (m, _) in enumerate(ms)])
+    # slab costs: a_i(1) and c_{i;jklm}
+    a1 = [v2(sum(W[i][j][k] for j in R for k in R)) for i in R]
+    M = 1 &lt;&lt; 160
+    lo, hi = [10**9]*16, [0]*16
+    Wm = [[[W[i][j][k] % M for k in R] for j in R] for i in R]
+    for i in R:
+        U = [[[sum(Wm[i][a][b]*Wm[a][j][k] for a in R) % M for b in R] for k in R] for j in R]
+        for j in R:
+            for k in R:
+                Ujk = U[j][k]
+                for l in R:
+                    for m in R:
+                        x = sum(Ujk[b]*Wm[b][l][m] for b in R) % M
+                        assert x
+                        c = (x &amp; -x).bit_length() - 1
+                        if c &lt; lo[i]: lo[i] = c
+                        if c &gt; hi[i]: hi[i] = c
+    print('  a_i(1):', sorted(set(a1)), ' min c per row:', sorted(set(lo)), ' max c per row:', sorted(set(hi)), ' (%.0fs)' % (time.time()-t0))
+    random.seed(7); bad = 0
+    for _ in range(300):
+        i, j, k, l, m = (random.randrange(16) for _ in range(5))
+        exact = sum(W[i][a][b]*W[a][j][k]*W[b][l][m] for a in R for b in R)
+        mod = sum(Wm[i][a][b]*Wm[a][j][k]*Wm[b][l][m] for a in R for b in R) % M
+        if v2(exact) != (mod &amp; -mod).bit_length() - 1: bad += 1
+    print('  exact-integer spot check of 300 slab costs: mismatches', bad)
+# skew difference and equal diagonal
+assert all(Walt[i][j][k] - Wplain[i][j][k] == -(Walt[i][k][j] - Wplain[i][k][j]) for i in R for j in R for k in R)
+assert any(Walt[i][j][k] != Wplain[i][j][k] for i in R for j in R for k in R)
+print('difference of the two tensors is alternating and nonzero (same diagonal map)')
+# Section 9 propagation: s = S_* e_15, taken from positive.matrix
+s6 = [2**6, 2**18, 2**180]
+exx = [0]+list(range(13, 27)); exx[3] = 33
+cols, tinv = positive.matrix(2, 30, s6, exx)
+s = cols[15]
+def Wap(W, x, y): return [sum(W[i][j][k]*x[j]*y[k] for j in R for k in R) for i in R]
+def ratio(vec):  # is vec a scalar multiple of s? return scalar or None
+    c = Fr(vec[0])/s[0]
+    return c if all(Fr(vec[i]) == c*s[i] for i in R) else None
+def vq(c):
+    return v2(c.numerator) - v2(c.denominator)
+z = [1]*16
+ok = True; rows = []
+for h in range(0, 6):
+    for order in (0, 1):
+        out = Wap(Walt, s, z) if order == 0 else Wap(Walt, z, s)
+        c = ratio(out)
+        if c is None: ok = False; continue
+        rows.append((h, order, vq(c), round(2**h*lam - 31, 2)))
+        if vq(c) &gt; 2**h*lam - 31: ok = False
+    z = Wap(Walt, z, z)
+css = ratio(Wap(Walt, s, s))
+print('W(s,z_h) and W(z_h,s) are multiples of s for h=0..5 with valuation &lt;= 2^h*lambda-31:', ok)
+print('  (h, order, valuation, bound):', rows)
+print('W(s,s) multiple of s:', css is not None, ' valuation', vq(css) if css else None)
+bs = sum(s); print('b(s) valuation', vq(bs), '(paper: d0-12 = -8);  u = 2^12 s entries odd and == 1 mod 2:', all(vq(x*2**12) == 0 for x in s))
+# plain tensor: does a multiple of s stay in the span of s?
+print('plain tensor, W(s,z_1) multiple of s:', ratio(Wap(Wplain, s, zs_plain := Wap(Wplain, [1]*16, [1]*16))) is not None)
+# Section 15 orientation example
+def tot(W2, add):
+    Wt = lambda i, j, k: W2(i, j, k) + add
+    marked = [Wt(i, 0, 0) for i in (0, 1)]; ordi = [sum(Wt(i, j, k) for j in (0, 1) for k in (0, 1)) for i in (0, 1)]
+    return sum(Wt(i, j, k)*marked[j]*ordi[k] for i in (0, 1) for j in (0, 1) for k in (0, 1))
+w1 = lambda i, j, k: (i == j)*(2-j); w2 = lambda i, j, k: (i == k)*(2-k)
+print('orientation example:', tot(w1, 0), tot(w2, 0), tot(w1, 8), tot(w2, 8))
+print('59/4 from recurrence: a(2r)/4^r -&gt; 5, a(2r+1)/(2*4^r) -&gt; 49/2; average', Fr(5+Fr(49, 2), 2), '; plain:', Fr(Fr(93, 3)+Fr(44+31, 2), 2))
+</code></pre>
+<p></p>
+</article></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

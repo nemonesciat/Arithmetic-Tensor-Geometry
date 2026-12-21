@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" width="640" height="400" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <rect width="640" height="400" fill="#ffffff"/>
+  <text x="20" y="24" font-size="15" fill="#222">Equal products are points on a common ray: the integers 1 to 6</text>
+  <line x1="50" y1="360" x2="338" y2="72" stroke="#2a6f97" stroke-width="2" stroke-opacity="0.8"/>
+  <line x1="50" y1="360" x2="194" y2="72" stroke="#b5651d" stroke-width="2" stroke-opacity="0.8"/>
+  <line x1="50" y1="360" x2="146" y2="72" stroke="#6a994e" stroke-width="2" stroke-opacity="0.8"/>
+  <line x1="50" y1="360" x2="338" y2="216" stroke="#b5651d" stroke-width="2" stroke-opacity="0.8"/>
+  <line x1="50" y1="360" x2="242" y2="72" stroke="#6a994e" stroke-width="2" stroke-opacity="0.8"/>
+  <line x1="50" y1="360" x2="338" y2="264" stroke="#6a994e" stroke-width="2" stroke-opacity="0.8"/>
+  <line x1="50" y1="360" x2="338" y2="168" stroke="#6a994e" stroke-width="2" stroke-opacity="0.8"/>
+  <circle cx="98" cy="312" r="5.5" fill="#2a6f97"/>
+  <circle cx="146" cy="264" r="5.5" fill="#2a6f97"/>
+  <circle cx="194" cy="216" r="5.5" fill="#2a6f97"/>
+  <circle cx="242" cy="168" r="5.5" fill="#2a6f97"/>
+  <circle cx="290" cy="120" r="5.5" fill="#2a6f97"/>
+  <circle cx="338" cy="72" r="5.5" fill="#2a6f97"/>
+  <circle cx="98" cy="264" r="5.5" fill="#b5651d"/>
+  <circle cx="146" cy="168" r="5.5" fill="#b5651d"/>
+  <circle cx="194" cy="72" r="5.5" fill="#b5651d"/>
+  <circle cx="98" cy="216" r="5.5" fill="#6a994e"/>
+  <circle cx="146" cy="72" r="5.5" fill="#6a994e"/>
+  <circle cx="98" cy="168" r="3" fill="#999"/>
+  <circle cx="98" cy="120" r="3" fill="#999"/>
+  <circle cx="98" cy="72" r="3" fill="#999"/>
+  <circle cx="146" cy="312" r="5.5" fill="#b5651d"/>
+  <circle cx="242" cy="264" r="5.5" fill="#b5651d"/>
+  <circle cx="338" cy="216" r="5.5" fill="#b5651d"/>
+  <circle cx="146" cy="216" r="5.5" fill="#6a994e"/>
+  <circle cx="242" cy="72" r="5.5" fill="#6a994e"/>
+  <circle cx="146" cy="120" r="3" fill="#999"/>
+  <circle cx="194" cy="312" r="5.5" fill="#6a994e"/>
+  <circle cx="338" cy="264" r="5.5" fill="#6a994e"/>
+  <circle cx="194" cy="264" r="5.5" fill="#6a994e"/>
+  <circle cx="338" cy="168" r="5.5" fill="#6a994e"/>
+  <circle cx="194" cy="168" r="3" fill="#999"/>
+  <circle cx="194" cy="120" r="3" fill="#999"/>
+  <circle cx="242" cy="312" r="3" fill="#999"/>
+  <circle cx="242" cy="216" r="3" fill="#999"/>
+  <circle cx="242" cy="120" r="3" fill="#999"/>
+  <circle cx="290" cy="312" r="3" fill="#999"/>
+  <circle cx="290" cy="264" r="3" fill="#999"/>
+  <circle cx="290" cy="216" r="3" fill="#999"/>
+  <circle cx="290" cy="168" r="3" fill="#999"/>
+  <circle cx="290" cy="72" r="3" fill="#999"/>
+  <circle cx="338" cy="312" r="3" fill="#999"/>
+  <circle cx="338" cy="120" r="3" fill="#999"/>
+  <circle cx="50" cy="360" r="3" fill="#222"/>
+  <text x="380" y="80" fill="#222">A point (c, a) and a point (b, d) lie on one</text>
+  <text x="380" y="102" fill="#222">ray from the corner exactly when a·b = c·d.</text>
+  <text x="380" y="124" fill="#555"></text>
+  <text x="380" y="146" fill="#2a6f97">1 ray with 6 points:   36 pairs</text>
+  <text x="380" y="168" fill="#b5651d">2 rays with 3 points:   9 pairs each</text>
+  <text x="380" y="190" fill="#6a994e">4 rays with 2 points:   4 pairs each</text>
+  <text x="380" y="212" fill="#555">16 points alone:   1 pair each</text>
+  <text x="380" y="234" fill="#555"></text>
+  <text x="380" y="256" fill="#222">Total: 36 + 18 + 16 + 16 = 86.</text>
+  <text x="380" y="278" fill="#555"></text>
+  <text x="380" y="300" fill="#222">This number is the limiting fourth mean</text>
+  <text x="380" y="322" fill="#222">of 1 + 2^(−it) + … + 6^(−it).</text>
+</svg>

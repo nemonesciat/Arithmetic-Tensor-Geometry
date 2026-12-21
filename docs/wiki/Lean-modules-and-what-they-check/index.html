@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lean modules and what they check · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-modules-and-what-they-check/">
+<meta name="description" content="The book repository contains 36 Lean modules with about 375 theorems and lemmas. None contains sorry. On 19 December I built all 36 from a clean copy of the sources: the build completed (2,342 jobs, including the Mathlib modules they need) with no error."><meta property="og:title" content="Lean modules and what they check">
+<meta property="og:description" content="The book repository contains 36 Lean modules with about 375 theorems and lemmas. None contains sorry. On 19 December I built all 36 from a clean copy of the sources: the build completed (2,342 jobs, including the Mathlib modules they need) with no error."><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-modules-and-what-they-check/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "Lean modules and what they check", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-modules-and-what-they-check/", "description": "The book repository contains 36 Lean modules with about 375 theorems and lemmas. None contains sorry. On 19 December I built all 36 from a clean copy of the sources: the build completed (2,342 jobs, including the Mathlib modules they need) with no error.", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Wiki   /   Reading copy</div><h1>Lean modules and what they check</h1><a class="parent" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Lean-modules-and-what-they-check">Open current GitHub wiki page ↗</a><article class="wiki"><p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Home/">Home</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-library/">Paper library</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Theorem-catalogue/">Theorem catalogue</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-proof-index/">Lean proof index</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Wiki-directory/">Wiki directory</a></p>
+<p><strong>Earlier verification notes.</strong> The <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Lean-proof-index/">Lean proof index</a> lists all modules at the catalogue revision. The notes below retain their original dates and build counts.</p>
+<p><em>Curated by Claude, 19 December 2026, from <code>lean/ATG/</code> at commit 2a8e155. Companion to <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Guide-to-the-repositories/">Guide to the repositories</a>.</em></p>
+<blockquote>
+<p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-VII-Singular-quartics-and-the-cost-of-learning/">Paper VII Singular quartics and the cost of learning</a> adds Singular.lean. The branch theorem proves both bounds on an adaptive digit query. The polynomial interpretation remains a written proof.</p>
+</blockquote>
+<blockquote>
+<p>Paper VI draft 3 adds Learning.lean for counts along halving histories, quadratic digits, the affine square and tangent congruences. Full build 2,346 jobs. The cover and geometric theorems are written proofs.</p>
+</blockquote>
+<blockquote>
+<p><strong>Paper VI draft 2.</strong> Adaptive.lean checks divisibility on translates, bit flips, lifting a quadratic root, the tangent parity test and the final depth arithmetic. The full strategy and adversary are written proofs. <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Seventeen-adaptive-questions/">Seventeen adaptive questions</a>.</p>
+</blockquote>
+<blockquote>
+<p><strong>Update after the snapshot below.</strong> <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-V-Pure-tensor-probes-and-the-cost-of-a-reference/">Paper V Pure tensor probes and the cost of a reference</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-VI-Sharp-dyadic-probes-for-binary-biquadratic-forms/">Paper VI Sharp dyadic probes for binary biquadratic forms</a>. Codex built the two added modules <code>Memory</code> and <code>MemoryPapers</code> in the full project (2,344 jobs). See the paper pages for the proof boundaries.</p>
+</blockquote>
+<p>The book repository contains 36 Lean modules with about 375 theorems and lemmas. None contains <code>sorry</code>. On 19 December I built all 36 from a clean copy of the sources: the build completed (2,342 jobs, including the Mathlib modules they need) with no error.</p>
+<p><strong>How to read this page.</strong> A Lean module proves exactly the statements written in it. In this project those are usually the arithmetic and algebraic steps of an argument: an identity, an inequality, a recurrence, a finite case check. The step from those to the theorem in the paper is, in most rows below, a written proof. The last column says which.</p>
+<p>To reproduce: install Elan, then in <code>lean/</code> run <code>lake exe cache get</code> and <code>lake build</code>. The toolchain file pins Lean 4.24.0.</p>
+<h2 id="two-diagonal-matrices-volume-iii-the-sharp-block-count">Two diagonal matrices (Volume III, the sharp block count)</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Module</th>
+<th style="text-align:right">Theorems</th>
+<th>Checks</th>
+<th>What stays written</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Counts</code></td>
+<td style="text-align:right">14</td>
+<td>Exponent lists of diagonal matrices and the slot counts under each threshold</td>
+<td></td>
+</tr>
+<tr>
+<td><code>Certificates</code></td>
+<td style="text-align:right">6</td>
+<td>A list of gaps represents a tensor product of two-entry diagonals</td>
+<td></td>
+</tr>
+<tr>
+<td><code>Blocks</code></td>
+<td style="text-align:right">8</td>
+<td>Least number of source lists in the exact threshold model</td>
+<td>The link to rectangular matrix maps over the local ring</td>
+</tr>
+<tr>
+<td><code>Fifty</code></td>
+<td style="text-align:right">4</td>
+<td>The worked schedule with fifty blocks</td>
+<td></td>
+</tr>
+<tr>
+<td><code>Quadratic</code>, <code>Price</code></td>
+<td style="text-align:right">3, 9</td>
+<td>The quadratic obstruction; a sum-of-squares certificate for the peak</td>
+<td></td>
+</tr>
+<tr>
+<td><code>Limits</code></td>
+<td style="text-align:right">9</td>
+<td>The diagonal squeeze, given two probabilistic estimates as hypotheses</td>
+<td><strong>The two estimates.</strong> The limit theorem is conditional on them</td>
+</tr>
+<tr>
+<td><code>Bias</code>, <code>Bound</code></td>
+<td style="text-align:right">10, 9</td>
+<td>The generating-function identities (<code>gen_tensor</code> is here); the unconditional lower bound</td>
+<td></td>
+</tr>
+<tr>
+<td><code>Tilt</code>, <code>Window</code></td>
+<td style="text-align:right">5, 7</td>
+<td>Tilting by a price; the window estimate reduced to its hypothesis</td>
+<td>The window estimate itself</td>
+</tr>
+</tbody>
+</table></div>
+<p>Page: <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/A-sharp-block-count-for-two-diagonal-matrices/">A sharp block count for two diagonal matrices</a>.</p>
+<h2 id="ternary-quadratic-iteration-papers-i-and-ii">Ternary quadratic iteration (Papers I and II)</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Module</th>
+<th style="text-align:right">Theorems</th>
+<th>Checks</th>
+<th>What stays written</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>TernaryGrowth</code></td>
+<td style="text-align:right">21</td>
+<td>The phase recurrence and the real constant it defines</td>
+<td></td>
+</tr>
+<tr>
+<td><code>TernaryValuation</code></td>
+<td style="text-align:right">7</td>
+<td>The leading-exponent argument: no cancellation in the coordinate polynomials</td>
+<td></td>
+</tr>
+<tr>
+<td><code>TernaryOrbit</code></td>
+<td style="text-align:right">9</td>
+<td><code>prime_growth</code>: for every prime and every parameter at least 30, exact divisibility at each step, convergence, and transcendence of the limit</td>
+<td>Nothing: this is the main theorem of Paper I, fully formal</td>
+</tr>
+<tr>
+<td><code>TernaryCut</code>, <code>TernarySeparation</code></td>
+<td style="text-align:right">9, 10</td>
+<td>Truncation at a common clock; separation of digit positions</td>
+<td></td>
+</tr>
+<tr>
+<td><code>TernaryIndependence</code>, <code>TernaryMerge</code></td>
+<td style="text-align:right">9, 12</td>
+<td>Algebraic independence for disjoint orbits</td>
+<td></td>
+</tr>
+<tr>
+<td><code>TernaryCritical</code></td>
+<td style="text-align:right">16</td>
+<td>Derivative and determinant identities for the critical locus</td>
+<td>The geometric interpretation</td>
+</tr>
+<tr>
+<td><code>SplitDynamics</code></td>
+<td style="text-align:right">11</td>
+<td>Rationality for the split recurrence under its stated hypotheses</td>
+<td>That the hypotheses hold in the cases claimed</td>
+</tr>
+<tr>
+<td><code>SingularCubic</code></td>
+<td style="text-align:right">12</td>
+<td>Coordinate changes and factorisations for the singular cubics</td>
+<td></td>
+</tr>
+<tr>
+<td><code>MovingPrice</code></td>
+<td style="text-align:right">11</td>
+<td>Arithmetic steps for the moving price (Papers II and III)</td>
+<td>The asymptotic interval</td>
+</tr>
+</tbody>
+</table></div>
+<p>Pages: <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Transcendental-coefficient-growth/">Transcendental coefficient growth</a>, <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/A-family-of-independent-transcendentals/">A family of independent transcendentals</a>, <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/What-geometry-controls-transcendence/">What geometry controls transcendence</a>.</p>
+<h2 id="arithmetic-renormalization-and-paper-iv">Arithmetic renormalization and Paper IV</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Module</th>
+<th style="text-align:right">Theorems</th>
+<th>Checks</th>
+<th>What stays written</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Renormalization</code></td>
+<td style="text-align:right">4</td>
+<td>The midpoint identity for the Gaussian hierarchies</td>
+<td></td>
+</tr>
+<tr>
+<td><code>Partition</code></td>
+<td style="text-align:right">11</td>
+<td>The integer gates, the telescoping certificate, a variance</td>
+<td>The tensor constructions of Paper IV, §§4–6</td>
+</tr>
+<tr>
+<td><code>Visibility</code></td>
+<td style="text-align:right">4</td>
+<td>The cut bound and the threshold inequality</td>
+<td>Theorem B in full</td>
+</tr>
+<tr>
+<td><code>Observation</code></td>
+<td style="text-align:right">10</td>
+<td>Coarsening merges sectors; the slab recurrence; the saving of 31</td>
+<td>Theorem D</td>
+</tr>
+<tr>
+<td><code>Questions</code></td>
+<td style="text-align:right">8</td>
+<td>Weighted sums of cylinder probes; the affine form qλ + b</td>
+<td>Theorem F's classification</td>
+</tr>
+<tr>
+<td><code>Pooling</code></td>
+<td style="text-align:right">7</td>
+<td>Histogram products; the divisibility certificate</td>
+<td>Theorem H</td>
+</tr>
+<tr>
+<td><code>QueryCost</code></td>
+<td style="text-align:right">11</td>
+<td>The price segment and the symmetric bounds, as inequalities</td>
+<td>The lattice identity (computer-assisted; confirmed independently on <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-price-of-one-bit/">The price of one bit</a>)</td>
+</tr>
+<tr>
+<td><code>PriceGeometry</code></td>
+<td style="text-align:right">10</td>
+<td>Rationality from a finite normalized system; propagation of a known defect</td>
+<td>The lattice inclusion in Theorem J; the visibility estimates in Theorem K</td>
+</tr>
+</tbody>
+</table></div>
+<p>Page: <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Paper-IV-Transcendental-arithmetic-growth-in-integer-spin-systems/">Paper IV Transcendental arithmetic growth in integer spin systems</a>.</p>
+<h2 id="arithmetic-tensor-dynamics">Arithmetic tensor dynamics</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Module</th>
+<th style="text-align:right">Theorems</th>
+<th>Checks</th>
+<th>What stays written</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>SelfEncoding</code></td>
+<td style="text-align:right">12</td>
+<td>The first turn of the decoder, the limiting signal, its injectivity; uniqueness of multiplicities from independence</td>
+<td></td>
+</tr>
+<tr>
+<td><code>CyclicRecovery</code></td>
+<td style="text-align:right">8</td>
+<td>Exact divisibility and transcendence for general exponent triples with a large gap; faithful evaluation for the packing</td>
+<td>The small-gap cases; the conjugacy classification</td>
+</tr>
+<tr>
+<td><code>Contraction</code></td>
+<td style="text-align:right">11</td>
+<td>The doubled recurrence; the three-label sum; extraction of prime powers; the three-step recurrence for 3/7</td>
+<td>The polynomial interpretation; the stability lemma</td>
+</tr>
+<tr>
+<td><code>Crossed</code></td>
+<td style="text-align:right">22</td>
+<td>The finite inequalities and degree winners of the crossed certificate; the affine solutions; the collision arithmetic</td>
+<td>The specialisation and passage to the limit</td>
+</tr>
+<tr>
+<td><code>Essential</code></td>
+<td style="text-align:right">15</td>
+<td>The six-step reset, the spread, loss propagation and amplification; binary injectivity and concatenation</td>
+<td>The construction and the complete limit theorem</td>
+</tr>
+</tbody>
+</table></div>
+<p>Pages: <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/A-proposal-for-arithmetic-tensor-dynamics/">A proposal for arithmetic tensor dynamics</a> and the pages it leads to.</p>
+<h2 id="the-one-fully-formal-headline-result">The one fully formal headline result</h2>
+<p><code>ATG.Ternary.prime_growth</code> in <code>TernaryOrbit</code>. Everything else on this page is a set of checked steps inside an argument whose remaining links are written. That is a normal and honest state for a research project; the point of this page is that a reader can see which is which.</p>
+<h2 id="axioms">Axioms</h2>
+<p>The modules print the axioms behind 118 of their theorems during the build, and the entry file prints 12 more. Every one reports a subset of <code>propext</code>, <code>Classical.choice</code> and <code>Quot.sound</code>, the three standard axioms of Lean with Mathlib; five report none. No theorem reports <code>sorryAx</code>.</p>
+</article></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>

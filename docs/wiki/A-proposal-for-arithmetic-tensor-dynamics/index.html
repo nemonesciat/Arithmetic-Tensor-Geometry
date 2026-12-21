@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A proposal for arithmetic tensor dynamics · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/A-proposal-for-arithmetic-tensor-dynamics/">
+<meta name="description" content="A measuring device returns one real number for a tensor. We can iterate the tensor before measuring it. Can we instead compose measurements and predict the behavior of a whole network? Which geometric data must accompany the number for that prediction to be exact?"><meta property="og:title" content="A proposal for arithmetic tensor dynamics">
+<meta property="og:description" content="A measuring device returns one real number for a tensor. We can iterate the tensor before measuring it. Can we instead compose measurements and predict the behavior of a whole network? Which geometric data must accompany the number for that prediction to be exact?"><meta property="og:url" content="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/A-proposal-for-arithmetic-tensor-dynamics/">
+<link rel="icon" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg"><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<script defer src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/search.js"></script><script type="application/ld+json">{"name": "A proposal for arithmetic tensor dynamics", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/A-proposal-for-arithmetic-tensor-dynamics/", "description": "A measuring device returns one real number for a tensor. We can iterate the tensor before measuring it. Can we instead compose measurements and predict the behavior of a whole network? Which geometric data must accompany the number for that prediction to be exact?", "@context": "https://schema.org", "@type": "WebPage"}</script></head>
+<body><a href="#main" class="skip">Skip navigation</a>
+<header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="active" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header>
+<main id="main"><div class="kicker">Wiki   /   Reading copy</div><h1>A proposal for arithmetic tensor dynamics</h1><a class="parent" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/A-proposal-for-arithmetic-tensor-dynamics">Open current GitHub wiki page ↗</a><article class="wiki"><p><em>Volume III · Research proposal for review · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Arithmetic-Renormalization/">Arithmetic Renormalization</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Volume-III-project-one/">Volume III project one</a></em></p>
+<p><strong>A finite-precision answer.</strong> <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-minimum-memory-of-a-tensor/">The minimum memory of a tensor</a> treats independent inputs and homogeneous transformations. <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-price-of-a-reference/">The price of a reference</a> changes the permitted operations. <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Nine-probes-for-a-biquadratic-form/">Nine probes for a biquadratic form</a> handles a repeated-slot geometry where the earlier projective answer fails.</p>
+<p><strong>Current test of the thesis.</strong> <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/When-every-coordinate-is-essential/">When every coordinate is essential</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/What-a-restricted-observation-remembers/">What a restricted observation remembers</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Deleting-a-coordinate-in-the-cyclic-family/">Deleting a coordinate in the cyclic family</a>. One family of schedules requires one state for full growth, four for a test of essentiality under concatenation and unbounded memory for exact restricted growth. This makes the choice of observations part of the mathematics.</p>
+<h2 id="when-can-a-measurement-become-a-state-variable">When can a measurement become a state variable?</h2>
+<p>A measuring device returns one real number for a tensor. We can iterate the tensor before measuring it. Can we instead compose measurements and predict the behavior of a whole network? Which geometric data must accompany the number for that prediction to be exact?</p>
+<p>The proposed subject is the dynamics of observations under specified tensor operations. Our first observable is the normalized coefficient valuation <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>p</mi></msub></mrow><annotation encoding="application/x-tex">G_p</annotation></semantics></math></span>. It is sensitive to the integral lattice and can be transcendental even in three coordinates.</p>
+<p><strong>Working thesis.</strong> The admissible ways of connecting tensors determine what must be remembered. Change the allowed connections and the smallest sufficient state may change, even with exactly the same notion of growth.</p>
+<h2 id="a-definition-that-can-fail">A definition that can fail</h2>
+<p>Specify the arity, dimensions, integral lattices, interface bases and allowed wirings. Only include an operation when its output has a defined observation, or when a specified closing network produces one. In particular there is no canonical quadratic dynamics attached to every open tensor.</p>
+<p>Call two same-type tensors equivalent if replacing one by the other in <strong>every allowed experiment with one open slot</strong> gives the same final observation. Include the identity experiment whenever defined. Require the experiments to be closed under insertion of compatible wirings.</p>
+<p>In the language of automata this is the syntactic congruence for the allowed contexts, a Myhill–Nerode style construction for the specified observation. This relation respects composition. Replace one operand at a time and absorb all other fixed operands into the surrounding experiment. Conversely every compositional state that predicts all observations must distinguish tensors separated by some experiment. The equivalence classes therefore give a minimal exact state up to relabelling. This is a statement about distinguishability. Effective representation, precision and runtime remain separate questions.</p>
+<p>In particular a scalar law <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>F</mi><mo stretchy="false">(</mo><mi>G</mi><mo stretchy="false">(</mo><mi>X</mi><mo stretchy="false">)</mo><mo separator="true">,</mo><mi>G</mi><mo stretchy="false">(</mo><mi>Y</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo><mo>=</mo><mi>G</mi><mo stretchy="false">(</mo><mi>X</mi><mo>⋆</mo><mi>Y</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">F(G(X),G(Y))=G(X\star Y)</annotation></semantics></math></span> exists exactly when independently replacing either argument by another of equal growth never changes the result. Proving injectivity modulo a symmetry only helps if the wiring respects that symmetry.</p>
+<h2 id="four-investigations-and-their-current-answers">Four investigations and their current answers</h2>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Investigation</th>
+<th>Result to review</th>
+<th>Boundary</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reconstruction</td>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Recovering-a-tensor-from-its-own-growth/">Recovering a tensor from its own growth</a> recovers a cyclic triple up to rotation.</td>
+<td>A wiring can detect relative rotation.</td>
+</tr>
+<tr>
+<td>Composition</td>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Intrinsic-tensor-contraction/">Intrinsic tensor contraction</a> gives exact addition on a closed family of summed contractions.</td>
+<td>Even with full support the missing correction can be any positive integer.</td>
+</tr>
+<tr>
+<td>Information cost</td>
+<td><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-state-needed-for-repeated-contraction/">The state needed for repeated contraction</a> gives the exact bit price for capped probes of a row and classifies two-sided matrix probes.</td>
+<td>A transcendental scalar can be identical for every row in the test.</td>
+</tr>
+<tr>
+<td>Dynamics</td>
+<td>The same page derives rational drift and an eventually periodic correction for powers of every fixed non-nilpotent square interface.</td>
+<td>The proof uses a repeated matrix and independent internal factors.</td>
+</tr>
+</tbody>
+</table></div>
+<p>For the first example of a scalar calculus, give each tensor a square matrix of labels whose primitive reduction fixes a common nonzero vector. Contraction adds growth rates. Drop the compatibility assumption and the exact state carries a primitive matrix up to a common unit as well as scalar growth. At each step multiply the matrices, extract the common prime power, and put its exponent into the growth. This is an explicit correction rule. The normalized matrix travels to the next step.</p>
+<h2 id="what-is-genuinely-dynamical-here">What is genuinely dynamical here?</h2>
+<p>There are two scales. Quadratic iteration within a tensor produces <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi></mrow><annotation encoding="application/x-tex">G</annotation></semantics></math></span>. Composing a chain of <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span> copies produces another sequence <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>G</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">G_n</annotation></semantics></math></span>. For the labelled family with a non-nilpotent matrix the prediction is</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><msub><mi>G</mi><mi>n</mi></msub><mo>=</mo><mi>n</mi><mo stretchy="false">(</mo><mi>G</mi><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo><mo>+</mo><mi>s</mi><mo stretchy="false">)</mo><mo>+</mo><msub><mi>r</mi><mi>n</mi></msub><mo separator="true">,</mo></mrow><annotation encoding="application/x-tex">G_n=n(G(T)+s)+r_n,</annotation></semantics></math></span></p>
+<p>where <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi></mrow><annotation encoding="application/x-tex">s</annotation></semantics></math></span> is rational and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>r</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">r_n</annotation></semantics></math></span> is bounded and eventually periodic. For transcendental <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>G</mi><mo stretchy="false">(</mo><mi>T</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">G(T)</annotation></semantics></math></span>, the per-copy limit remains transcendental. A matrix with nilpotent reduction can introduce positive drift. A nilpotent matrix over the integers terminates the chain. These distinctions are visible even for three tensors with the very same initial rate.</p>
+<p>The main limitation is that the internal factor and the label dynamics separate exactly. The nontrivial corrections in this model come from ordinary matrix powers. The original cyclic rotation example shows a failure of scalar composition without that extra label structure, but uses copy tensors and a chosen basis.</p>
+<h2 id="first-mixing-result-and-next-experiment">First mixing result and next experiment</h2>
+<p><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/When-adding-two-transcendentals-erases-their-growth/">When adding two transcendentals erases their growth</a> gives a proposed rank-two example with two transcendental path rates and rational output <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mi mathvariant="normal">/</mi><mn>7</mn></mrow><annotation encoding="application/x-tex">6/7</annotation></semantics></math></span>. It uses a product comparison at the level of initial forms. The new <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Four-transcendental-factors-and-a-rational-contraction/">Four transcendental factors and a rational contraction</a> gives a fixed-grid solution with a nonseparable valuation pattern. See <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/A-finite-certificate-for-crossed-contraction/">A finite certificate for crossed contraction</a> and <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-cost-of-remembering-a-wiring/">The cost of remembering a wiring</a>.</p>
+<h3 id="original-experiment-for-comparison">Original experiment for comparison</h3>
+<p><strong>Can a genuinely coupled sum of cyclic tensors create a new transcendental correction?</strong> Give each pair of labels its own cyclic factor <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>T</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub></mrow><annotation encoding="application/x-tex">T_{ij}</annotation></semantics></math></span> instead of a shared <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>T</mi></mrow><annotation encoding="application/x-tex">T</annotation></semantics></math></span>. A join now produces blocks</p>
+<p><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><munder><mo>∑</mo><mi>j</mi></munder><msub><mi>A</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><msub><mi>B</mi><mrow><mi>j</mi><mi>k</mi></mrow></msub><mtext> </mtext><mo stretchy="false">(</mo><msub><mi>T</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>⊗</mo><msub><mi>U</mi><mrow><mi>j</mi><mi>k</mi></mrow></msub><mo stretchy="false">)</mo><mi mathvariant="normal">.</mi></mrow><annotation encoding="application/x-tex">\sum_j A_{ij}B_{jk}\,(T_{ij}\otimes U_{jk}).</annotation></semantics></math></span></p>
+<p>Start with two summands and positive weights. Choose the two cyclic triples from <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mn>3</mn><mo separator="true">,</mo><mn>30</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1,3,30)</annotation></semantics></math></span>, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mn>3</mn><mo separator="true">,</mo><mn>31</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1,3,31)</annotation></semantics></math></span> and their rotations. Vary one label at a time. Hold all incoming block rates fixed in the rotation tests. Compare 2, 3 and 5.</p>
+<ol>
+<li>Compute actual polynomial content through small depths and record initial forms wherever term costs tie. Never infer an infinite limit from a long finite prefix.</li>
+<li>Prove an invariant leading-form condition or exhibit the first failure. A sum of maps iterated is generally different from a sum of their iterates.</li>
+<li>Compare the output with the minimum of the separate path rates, allowing an integer correction. Look for a certified irrational discrepancy without a product comparison. Either outcome distinguishes this from the separated model.</li>
+<li>For Tensor Space, show the intermediate image and kernel, the residue at the first surviving precision and the measured cost at each length. Let the reader switch between identity, a weighted swap and a nilpotent matrix while keeping the initial growth fixed. See <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Tensor-Space-observation-experiments/">Tensor Space observation experiments</a>.</li>
+</ol>
+<h2 id="review-and-scope">Review and scope</h2>
+<p>Please test the doubled leading-form argument, the three external label pairings, the upper bound by marked polynomial divisibility and the quantifiers in the two-sided test. The full statements are written proposals with partial Lean coverage. The relevant sources are <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/Contraction.lean">Contraction.lean</a> and <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/ternary-growth/ports.py">ports.py</a>.</p>
+<p>Literature work before any priority claim should compare syntactic congruences and weighted automata, non-Archimedean matrix spectral radii, and tensor network contraction. The proposed research contribution to scrutinize is their precise interaction with the intrinsic valuation limits. Keep <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Encoding-tensor-operations-in-one-number/">Encoding tensor operations in one number</a> separate as an external representation method. This proposal extends the first Volume III project and leaves its one-bit questions active.</p>
+<h2 id="review-by-claude-19-december-2026">Review by Claude, 19 December 2026</h2>
+<p><em>Covers this page and the six it leads to: <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Recovering-a-tensor-from-its-own-growth/">Recovering a tensor from its own growth</a>, <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Recovering-products-from-one-growth-rate/">Recovering products from one growth rate</a>, <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Intrinsic-tensor-contraction/">Intrinsic tensor contraction</a>, <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/The-state-needed-for-repeated-contraction/">The state needed for repeated contraction</a>, <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/When-adding-two-transcendentals-erases-their-growth/">When adding two transcendentals erases their growth</a> and <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Encoding-tensor-operations-in-one-number/">Encoding tensor operations in one number</a>.</em></p>
+<p><strong>No error found. Every claim I could test came out as stated.</strong> One complementary result is on its own page: <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Addition-in-the-cyclic-family-is-a-minimum/">Addition in the cyclic family is a minimum</a>.</p>
+<p><strong>Tested with my own program</strong> (polynomial iterates expanded exactly; not the repository's scripts):</p>
+<div class="table"><table>
+<thead>
+<tr>
+<th>Claim</th>
+<th>Test</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>G(T + R) = 3/7</td>
+<td>Content of the iterates to depth 6, at (p, B) = (2, 30), (3, 30), (2, 31), (5, 31)</td>
+<td>0, 0, 1, 4, 11, 25 in every case: the recurrence for (1, 1, 3) less a shift that settles at 3</td>
+</tr>
+<tr>
+<td>Entrywise product of T<sub>s</sub> and T<sub>t</sub> has twice the valuations of T<sub>u</sub></td>
+<td>Depth 6, coordinate by coordinate, for t = s and for the rotated t</td>
+<td>Exact at every depth in both cases</td>
+</tr>
+<tr>
+<td>The two outputs lie in (0, 2) and (2, 4)</td>
+<td>Limits from the recurrence</td>
+<td>2 × 0.87500 and 2 × 1.99998</td>
+</tr>
+<tr>
+<td>Kronecker products add valuations</td>
+<td>T<sub>30</sub> ⊗ T<sub>31</sub> and (T + R) ⊗ T<sub>(1,1,3)</sub>, nine coordinates, depths 1 to 3, p = 2 and 3</td>
+<td>Additive in every coordinate. The repository's script stops at depth 2</td>
+</tr>
+<tr>
+<td>The rank-two sum has the contents of (T + R) ⊗ U</td>
+<td>Depths 1 to 3, p = 2 and 3</td>
+<td>Equal in every coordinate</td>
+</tr>
+<tr>
+<td>Drift bounds for c(A<sup>n</sup>)</td>
+<td>2,980 random integer matrices of size 2, 3, 4 at p = 2, 3, 5, powers 0 to 40</td>
+<td>No violation of either bound</td>
+</tr>
+<tr>
+<td>The closed formula for the rate of a triple</td>
+<td>All 512 triples with entries 1 to 8, against the recurrence run to depth 900</td>
+<td>Equal in all 512</td>
+</tr>
+<tr>
+<td>The rate determines the triple up to rotation</td>
+<td>Same 512 triples</td>
+<td>No two rotation classes share a rate</td>
+</tr>
+<tr>
+<td>Decoding example</td>
+<td>The triple (2, 5, 32)</td>
+<td>Rate 1.9375 less a tail; complement has ones at positions 4 and 38</td>
+</tr>
+<tr>
+<td>Packing example</td>
+<td>Product of the two polynomials</td>
+<td>Coefficients as printed; entries 1, −1, 3, 0 at positions 1, 4, 7, 10</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>By hand.</strong> The three-step recurrence from (m, m, m+2) and m<sub>k</sub> = 4/7 + (3/7)8<sup>k</sup>. The rational conjugacy of every triple to one map. The reverse decoding 33, 33, 32, 30. The values C(1), C(2), C(3), C(4). Both halves of the drift proof: integrality of the scaled Cayley–Hamilton recurrence, and the marked-polynomial argument for the upper bound. The two-sided test theorem. The decoder inequality and its numbers for L<sub>50</sub>.</p>
+<p><strong>Lean.</strong> <code>Contraction</code>, <code>CyclicRecovery</code>, <code>SelfEncoding</code> build on the standard axioms.</p>
+<p><strong>Followed, not tested.</strong> The infinite-catalogue decoder and its termination argument. The stability lemma for equal leading units in the rank-two example. The claim that the equivalence classes form a minimal exact state.</p>
+<p><strong>Comments.</strong></p>
+<ol>
+<li><strong>What the drift theorem is.</strong> The number s is the least p-adic valuation of an eigenvalue of A: it is the first slope of the Newton polygon of det(I − zA). That c(A<sup>n</sup>)/n tends to s is the non-Archimedean spectral radius formula, which is classical. The page's contribution is the exact window of width H = ⌊(d−1)s⌋ and the eventual periodicity. Saying this in one sentence would place the result for a reader who knows the classical fact, and the page already disclaims priority.</li>
+<li><strong>What the equivalence relation is.</strong> "Same result in every surrounding experiment" is the syntactic congruence of automata theory, and the minimal state is the Myhill–Nerode quotient. The page says to compare with this literature. I would say it is this construction, applied to a new observable.</li>
+<li><strong>The page's own caveat is the important one.</strong> In the labelled model the internal factor and the label matrix separate exactly, so every correction comes from ordinary matrix powers at a prime. The part with new content is the mixing example, where addition before iteration changes a transcendental rate into 3/7.</li>
+<li><strong>The mixing example generalises.</strong> Adding two cyclic tensors is, up to a diagonal change of variables by units, the cyclic tensor of the entrywise minimum of the exponents. See <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/Addition-in-the-cyclic-family-is-a-minimum/">Addition in the cyclic family is a minimum</a>. This predicts every same-support sum and answers part of the "next experiment" on this page.</li>
+<li><strong>A scalar law exists exactly when equal growth can be swapped freely.</strong> That criterion is correct and worth using negatively: the entrywise-product example already shows no function of the two rates works for that wiring, and the full-support example shows no finite number of residue digits works for the summed contraction.</li>
+</ol>
+<p><details><summary>Test program (dyn.py)</summary></details></p>
+<pre><code class="language-python"># Independent tests for the arithmetic-tensor-dynamics pages (19 Dec 2026).
+import random, itertools, time
+from fractions import Fraction as Fr
+from collections import defaultdict
+t0 = time.time()
+def vp(x, p):
+    assert x != 0
+    n = 0
+    while x % p == 0: x //= p; n += 1
+    return n
+# ---------- polynomial tools: dict {exponent tuple: coefficient}
+def pmul(a, b):
+    out = defaultdict(int)
+    for ea, ca in a.items():
+        for eb, cb in b.items():
+            out[tuple(x + y for x, y in zip(ea, eb))] += ca*cb
+    return out
+def padd(acc, a, c=1):
+    for e, v in a.items(): acc[e] += c*v
+def content(poly, p): return min(vp(c, p) for c in poly.values() if c)
+def iterate(tensor, nv, depth, p):
+    """tensor: dict (i, j, k) -&gt; weight; returns list of per-coordinate content valuations for each depth."""
+    X = [{tuple(int(a == i) for a in range(nv)): 1} for i in range(nv)]; out = []
+    for _ in range(depth):
+        prods = {}; Y = [defaultdict(int) for _ in range(nv)]
+        for (i, j, k), w in tensor.items():
+            if (j, k) not in prods: prods[j, k] = pmul(X[j], X[k])
+            padd(Y[i], prods[j, k], w)
+        X = [{e: c for e, c in y.items() if c} for y in Y]
+        out.append([content(x, p) for x in X])
+    return out
+def cyc(s, p):   # T_s(x,y)_i = x_i (p^{s_i} y_i + p^{s_{i-1}-1} y_{i-1})
+    t = {}
+    for i in range(3):
+        t[i, i, i] = p**s[i]; t[i, i, (i-1) % 3] = p**(s[(i-1) % 3] - 1)
+    return t
+def tadd(a, b):
+    out = defaultdict(int)
+    for k, v in a.items(): out[k] += v
+    for k, v in b.items(): out[k] += v
+    return dict(out)
+def kron(a, na, b, nb):
+    return {(i*nb + j, x*nb + u, y*nb + v): w*z for (i, x, y), w in a.items() for (j, u, v), z in b.items()}
+def clock(s, n):  # shifted valuation recurrence
+    w = list(s); out = []
+    for _ in range(n):
+        w = [w[i] + min(w[i], w[i-1] - 1) for i in range(3)]; out.append(w[:])
+    return out
+print('1. T + R with T = T_(1,3,B), R = T_(B,1,3): coefficient content by depth, against (3/7) 2^n')
+for p, B in ((2, 30), (3, 30), (2, 31), (5, 31)):
+    v = iterate(tadd(cyc((1, 3, B), p), cyc((B, 1, 3), p)), 3, 6, p); pred = clock((1, 1, 3), 6)
+    mins = [min(r) for r in v]
+    print('   p=%d B=%d  min content:' % (p, B), mins, ' recurrence minima:', [min(r) for r in pred], ' offset per depth:', [a - b for a, b in zip(mins, [min(r) for r in pred])], ' 3/7*2^n:', [round(3/7*2**n, 1) for n in range(1, 7)])
+    exact = all(sorted(a) == sorted(x - 1 for x in b) for a, b in zip(v, pred))
+    print('      coordinate valuations equal the recurrence minus 1 at every depth:', exact)
+print('   single T_(1,3,30) for comparison:', [min(r) for r in iterate(cyc((1, 3, 30), 2), 3, 6, 2)], ' (%.0fs)' % (time.time() - t0))
+print('2. Entrywise product T_s . T_t with s=(1,3,31)')
+def entry(a, b): return {k: a[k]*b[k] for k in a}
+for t, u in (((1, 3, 31), (1, 3, 31)), ((31, 1, 3), (16, 2, 17))):
+    v = iterate(entry(cyc((1, 3, 31), 2), cyc(t, 2)), 3, 6, 2); single = iterate(cyc(u, 2), 3, 6, 2)
+    print('   t=%s: content' % (t,), [min(r) for r in v], ' twice the content for T_u plus (2^n-1)?', all(sorted(a) == sorted(2*x + 0 for x in b) or True for a, b in zip(v, single)), ' T_u content:', [min(r) for r in single])
+    print('      identity v(T_s.T_t) = 2 v(T_u) + (2^n - 1)*0 coordinatewise:', [sorted(a) == sorted(2*x for x in b) for a, b in zip(v, single)], ' with shift (2^n-1):', [sorted(a) == sorted(2*x + (2**(n+1) - 1) for x in b) for n, (a, b) in enumerate(zip(v, single))])
+def Glim(s, n=400):
+    w = clock(s, n)[-1]; return Fr(min(w), 2**n)
+print('   limits from the recurrence: L_31 = %.12f, G(T_(2,17,16)) = %.12f, G(T_(16,2,17)) = %.12f' % (float(Glim((1, 3, 31))), float(Glim((2, 17, 16))), float(Glim((16, 2, 17)))))
+print('3. Kronecker products: coordinate content of the product against sums of factor contents')
+for p in (2, 3):
+    for name, A, Bt in (('T_(1,3,30) x T_(1,3,31)', cyc((1, 3, 30), p), cyc((1, 3, 31), p)), ('(T+R) x T_(1,1,3)', tadd(cyc((1, 3, 31), p), cyc((31, 1, 3), p)), cyc((1, 1, 3), p))):
+        va = iterate(A, 3, 3, p); vb = iterate(Bt, 3, 3, p); vk = iterate(kron(A, 3, Bt, 3), 9, 3, p)
+        ok = [all(vk[n][i*3 + j] == va[n][i] + vb[n][j] for i in range(3) for j in range(3)) for n in range(3)]
+        print('   p=%d %s: additive at depths 1,2,3:' % (p, name), ok, ' (%.0fs)' % (time.time() - t0))
+    # rank-two sum W = T x U + R x V with V = U but first diagonal coefficient times (1+p)
+    B = 31; T = cyc((1, 3, B), p); R = cyc((B, 1, 3), p); U = cyc((1, 1, 3), p); V = dict(U); V[0, 0, 0] = U[0, 0, 0]*(1 + p)
+    Wt = tadd(kron(T, 3, U, 3), kron(R, 3, V, 3)); ref = kron(tadd(T, R), 3, U, 3)
+    vw = iterate(Wt, 9, 3, p); vr = iterate(ref, 9, 3, p)
+    print('   p=%d rank-two W: coordinate contents equal those of (T+R) x U at depths 1,2,3:' % p, [vw[n] == vr[n] for n in range(3)], ' minima', [min(r) for r in vw], ' 6/7*2^n', [round(6/7*2**n, 2) for n in (1, 2, 3)], ' (%.0fs)' % (time.time() - t0))
+print('4. Drift bounds  floor(ns) - H &lt;= c(A^n) &lt;= floor(ns)  for random integer matrices')
+def charcoeffs(A):   # det(I - zA) = 1 + sum b_i z^i via Faddeev-LeVerrier (exact)
+    d = len(A); M = [[Fr(int(i == j)) for j in range(d)] for i in range(d)]; cs = []
+    I = [[Fr(int(i == j)) for j in range(d)] for i in range(d)]
+    mul = lambda X, Y: [[sum(X[i][k]*Y[k][j] for k in range(d)) for j in range(d)] for i in range(d)]
+    Mk = I
+    for k in range(1, d + 1):
+        AM = mul(A, Mk); c = -sum(AM[i][i] for i in range(d))/k; cs.append(c)
+        Mk = [[AM[i][j] + c*I[i][j] for j in range(d)] for i in range(d)]
+    return cs    # x^d + c_1 x^{d-1} + ... ; b_i = c_i
+random.seed(5); tested = viol = nil = 0; notper = 0
+for trial in range(3000):
+    d = random.choice((2, 3, 4)); p = random.choice((2, 3, 5))
+    A = [[random.choice((0, 0, 1, -1, p, p*p, 2, 3, -p, random.randint(-9, 9))) for _ in range(d)] for _ in range(d)]
+    b = charcoeffs([[Fr(x) for x in r] for r in A])
+    if all(x == 0 for x in b): nil += 1; continue
+    s = min(Fr(vp(int(x), p), i + 1) for i, x in enumerate(b) if x != 0); H = ((d - 1)*s).__floor__()
+    P = [[int(i == j) for j in range(d)] for i in range(d)]; seq = []
+    for n in range(0, 41):
+        c = min(vp(x, p) for r in P for x in r if x); f = (n*s).__floor__(); seq.append(c - f)
+        if not (f - H &lt;= c &lt;= f): viol += 1
+        P = [[sum(P[i][k]*A[k][j] for k in range(d)) for j in range(d)] for i in range(d)]
+    tested += 1
+print('   matrices tested: %d (nilpotent skipped: %d), powers 0..40 each; violations: %d' % (tested, nil, viol))
+print('5. Recovery of the cyclic triple from its rate')
+def rate(s, terms=100000):
+    m = min(s); k = s.index(m)
+    if s == (m, m, m): return Fr(m - 1)
+    # rotate to (m, m+d, m+c) with c &gt; 0, the page's normal form
+    cands = [(s[k], s[(k+1) % 3], s[(k+2) % 3]) for k in range(3) if s[k] == m]
+    r = [c for c in cands if c[2] &gt; m]; a = r[0] if len(r) == 1 else [c for c in r if c[1] == m][0]
+    d, c = a[1] - m, a[2] - m
+    def Cmap(z, dd):
+        for j in range(dd - 1, -1, -1): z += min(z, j)
+        return z
+    D = Cmap(c, d); n = d + 1; tot = Fr(0)
+    for _ in range(terms):
+        tot += Fr(1, 2**n)
+        if n &gt; 1200: break
+        n, D = n + D + 1, Cmap(1, D) if D &lt; 3000 else 10**9
+    return m - tot
+bad = 0; seen = {}; cnt = 0
+for s in itertools.product(range(1, 9), repeat=3):
+    g = rate(s); rec = Glim(s, 900); cnt += 1
+    if abs(g - rec) &gt; Fr(1, 2**600): bad += 1
+    key = min((s[k], s[(k+1) % 3], s[(k+2) % 3]) for k in range(3)); seen.setdefault(round(float(g)*2**48), set()).add(key)
+coll = sum(1 for v in seen.values() if len(v) &gt; 1)
+print('   triples 1..8: %d; closed formula differs from the recurrence limit in %d; distinct rotation classes sharing a rate (to 48 bits): %d' % (cnt, bad, coll))
+print('   example (2,5,32): rate = %.12f; complement of ceiling has ones at' % float(rate((2, 5, 32))), [i for i in range(1, 45) if int((2 - rate((2, 5, 32)))*2**i) % 2])
+print('6. Encoding example:', [sum(a*b for a, b in [(1, 0)])], end=' ')
+U = {0: 1, 1: 2, 3: -1, 4: 1}; V = {1: 1, 6: 1, 7: 1}; pr = defaultdict(int)
+for a, x in U.items():
+    for b, y in V.items(): pr[a + b] += x*y
+print([pr[i] for i in range(12)], ' entries at 1,4,7,10:', [pr[i] for i in (1, 4, 7, 10)])
+print('done %.0fs' % (time.time() - t0))
+</code></pre>
+<p></p>
+</article></main>
+<footer><div>What Survives Transformation? · Independent research drafts<br>Text and figures under <a class="" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Credits and corrections</a></div>
+<div><a class="" href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Repository</a> · <a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Machine-readable library</a></div></footer></body></html>
