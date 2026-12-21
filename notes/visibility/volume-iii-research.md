@@ -51,6 +51,10 @@ Use the two devices on pages 1 and 6 of [XXXII](../visibility/paper-xxxii-arithm
 
 The field claim uses independent restarts, Boolean branching and exact comparison. Ordinary samples cannot certify equality uniformly over unknown interior biases. Even exact comparisons do not generally decide whether an arbitrary new parameter enlarges the field in finitely many steps.
 
+## Applied research across the three books
+
+[Applied arithmetic tensor geometry](../applied-atg/) adds three external case studies and two reproducible laboratories. The [number theory notes](../applied-atg/number-theory.md) separate a classroom calculation from its role in a larger argument. The [wire experiment](../applied-atg/triangle.md) tests whether an asymptotic saving survives a finite budget. The [sensor experiment](../applied-atg/sensors.md) compares arithmetic precision with ordinary error. These notes introduce no additional numbered paper.
+
 ## Research to carry forward
 
 | Track | Question to investigate | First check |

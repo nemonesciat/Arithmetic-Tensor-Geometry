@@ -10,6 +10,8 @@ That question follows us from right triangles to tensors, prime numbers and the 
 
 ## Research library
 
+**[Applied arithmetic tensor geometry](notes/applied-atg/)** · Guided readings of RH, abc and the BSD rank theorem, with experiments on shared indices, integer sensing and the limits of tensor comparisons.
+
 | Resource | What you'll find |
 |---|---|
 | [Paper library](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Paper-library) | Browse 32 research drafts by topic, with a guide and PDF for each paper. |

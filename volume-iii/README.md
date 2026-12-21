@@ -39,6 +39,10 @@ Squaring $c$ gives the same reading in both worlds. What should you do next? Ask
 11. **The price of consistency.** Measure the memory needed to keep different descriptions compatible. Recover multiplication from coupled experiments.
 12. **Internal observers.** Return to the two universes. Prove the depth and leaf counts, then ask when even unlimited experiments leave hidden structure.
 
+## Applied workshops
+
+Use [Applied arithmetic tensor geometry](../notes/applied-atg/) throughout the book. In Part 1 price the shared index in the abc decoder. In Part 5 compare the one-shot triangle with its asymptotic rate. In Part 9 design an integer sensor array under two noise models. In Part 12 use the BSD Gram calculation to show why an average can hide a missing direction. Pair the RH prime-count exercise with Volume I, Chapter 43.
+
 ## Workshop on internal observation
 
 Use the [six-paper reading path](../notes/visibility/observation-programme.md) to connect the opening question to arithmetic. Give readers the two devices on page 1 of Paper XXXII. Let them try every pair of symbols before offering a third. Ask what a comparison reveals, what finite samples can certify and which changes to the hidden matrices remain invisible.
