@@ -1,3 +1,5 @@
+import ATG.Orientation
+import ATG.Residual
 import ATG.Schedule
 import ATG.DiagramCost
 import ATG.Consistency

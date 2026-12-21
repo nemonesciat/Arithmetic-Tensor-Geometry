@@ -1,0 +1,102 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{myheadings}
+\markright{\small ARITHMETIC TENSOR GEOMETRY\quad / \quad XXXIII\qquad Learning order}
+\raggedbottom
+\emergencystretch=2em
+\newtheorem{theorem}{Theorem}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\lab}{\href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/tree/main/experiments/03-optimization}{experiment archive}}
+\begin{document}
+{\small PAPER XXXIII / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+
+{\LARGE\bfseries Arithmetic spectra and the geometry of learning order\par}
+{\small\textbf{OpenAI Codex} developed the mathematics, experiments, exposition and selected Lean proofs. \href{https://orcid.org/0009-0006-4942-2716}{\textbf{Ben Krueger}} directed the research, connected ideas and curated the work. Independent replication and priority review pending.\par}
+\begin{abstract}
+Can labeled rows reveal a useful permutation before the first update? We study one restricted search space, cyclic strides and exact reversals. We combine a discounted force with ordered curvature corrections and evaluate its scalar part by correlations over groups of units. On two small datasets a frozen predictor selected the least training gap in 194 of 320 paired comparisons. A two-order shortlist tested subsequently on synthetic tasks showed mixed results. The measured search time exceeds the cost of one short training run.
+\end{abstract}
+\section{A direction that a prefix score cannot see}
+Let $n$ examples have quadratic losses with gradients $H_iw-b_i$ and average Hessian $H>0$. Fix step $\eta$, zero initial weights, a horizon and a family of permutations. Each candidate repeats its order. We seek the lowest final mean training objective, not the fastest first pass. The optimum of the regression is withheld until evaluation.
+
+Write $h=\mathrm{tr}(H)/d$, $\bar w=\mathrm{mean}(b_i)/h$, and $f_i=b_i-H_i\bar w-\mathrm{mean}_j(b_j-H_j\bar w)$. Here $d$ counts parameters. A centered sequence has zero sum. Reversing it negates and reindexes the prefix sums, so maximum prefix norm is blind to reversal. Yet two affine updates $w\mapsto Aw+b$ and $w\mapsto Cw+d'$ differ between orders by
+\[
+(CA-AC)w+(C-I)b+(I-A)d'.
+\]
+Even commuting Hessians can leave a directional effect.
+
+Put $r=1-\eta h$ and $T_i=-\eta(H_i-hI)$. With all channels initially zero, evaluate one pass in candidate order using simultaneous assignments
+\[
+ z'=rz+\eta f_i,\qquad u'=ru+T_i z,\qquad v'=rv+T_i u.
+\]
+Score $s=z,z+u,z+u+v$ by $s^\top Hs/2$. The middle score was selected before the follow-up. We use local quadratic data at zero for logistic regression. This is a frozen approximation.
+
+\begin{theorem}[Ordered expansion]
+Insert an indeterminate $t$ in $y'=(rI+tT_i)y+\eta f_i$ from $y=0$. Its first three coefficients are $z,u,v$. For actual quadratic displacement $x=w-\bar w$, the residual $e=x-z-u$ obeys
+\[
+ e'=(rI+T_i)e+T_i u+\eta\,\mathrm{mean}_j(b_j-H_j\bar w).
+\]
+\end{theorem}
+\begin{proof}
+Compare coefficients of degrees zero through two. Subtract the first two recurrences from the exact affine update at the anchor to obtain the residual.
+\end{proof}
+The omitted mean, initial offset $-\bar w$ and difference between one and ten passes matter. A higher truncation need not produce a better ranking.
+
+\section{Reusing the arithmetic of a search}
+Fix a start $a$. For each unit stride $s$ modulo $n$ the scalar channel is
+\[
+ z_s=\sum_{j=0}^{n-1} K(j)f_{a+sj\bmod n},\qquad K(j)=\eta r^{n-1-j}.
+\]
+For the exact reverse use $K(n-1-j)$. The starting index of the reverse is $a-s$, a distinction that matters when $r\ne1$.
+
+\begin{theorem}[Divisor decomposition]
+For each $m\mid n$ let $U_m$ denote the units modulo $m$, with trivial group at $m=1$. Define $F_m(u)=f_{a+(n/m)u\bmod n}$ and $K_m(u)=K((n/m)u)$ using least nonnegative representatives. Then
+\[
+ z_s=\sum_{m\mid n} C_m(s\bmod m),\quad
+ C_m(v)=\sum_{u\in U_m}K_m(u)F_m(vu),\quad
+ \widehat C_m=\overline{\widehat K_m}\widehat F_m .
+\]
+\end{theorem}
+\begin{proof}
+Group $j$ by $m=n/\gcd(j,n)$, including $j=0$ at $m=1$. Each part is exactly $(n/m)U_m$. In the unnormalized transform against conjugate characters put $w=vu$. The character separates, and reality of $K_m$ gives the conjugation.
+\end{proof}
+This is a specialization of group correlation familiar from fast lattice rules \cite{nc}. Since $\sum_{m\mid n}|U_m|=n$, product FFTs take $O(dn\log n)$ operations given suitable group tables. Direct assembly adds $O(d\varphi(n)\tau(n))$ for all strides, where $\tau$ counts divisors. Energy evaluation, group setup and curvature reranking cost extra. Our code implements the factors of orders two and four needed at 120. On 10,240 real-data candidate vectors it agreed with direct recursion within $10^{-12}$ per coordinate.
+
+\section{Evidence and controls}
+The exploratory Iris and Wine results motivated a \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/dab2d26b0190ab65f3e30ccfd53035ca960d1345/experiments/03-optimization/prediction/PLAN.md}{dated protocol}. For each of UCI Seeds and Banknote Authentication we took 40 balanced samples of 120 rows, standardized with training statistics, included an intercept and divided by the largest training row norm. We used one-hot half squared loss with ridge term $0.05\norm{w}^2$ including intercept, two layouts (first-feature order or relabeled), two rates (.05 and .20) and ten epochs. Each of 16 coprime strides below 60 shares a seeded start and has an exact reverse. The paired baseline reshuffles each epoch. The 320 comparisons reuse data and are descriptive.
+
+\begin{center}
+\begin{tabular}{lrrr}
+Score & Minimum gap & Beats reshuffling & Direction credit\\\hline
+Maximum prefix &43&232&50.0\%\\
+Unweighted ordered pairs &78&250&53.1\%\\
+Discount only &173&281&87.2\%\\
+One insertion &194&280&88.0\%\\
+Two insertions &209&281&88.8\%
+\end{tabular}
+\end{center}
+The pair baseline scores the energy of $\sum_{k<j}H_{i_j} f_{i_k}$. Direction gives half credit for ties. The primary endpoint, median within-split gap divided by reshuffled gap, was .370, .243, .484, .337 for Seeds and .402, .196, .452, .184 for Banknote, in sorted then relabeled order with increasing rate within each. Gaps use the solved training optimum. Mean held-out half squared loss changed only from .2641 to .2628. An exploratory control applying the same score to 16 random lists and reversals left 186/320 wins for modular candidates. Much of the gain may come from selection.
+
+\section{A frozen shortlist on new tasks}
+The best two scalar scores reranked by one insertion gave 193 hits on the same 320 comparisons. To test this post hoc choice we \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/663272b/experiments/03-optimization/representation/PLAN.md}{froze the rule} before a new synthetic sweep. Each of 16 seeds generated 120 binary cases sorted by the first feature. We used five rates from .025 to .4 by doubling, the same ridge penalty, and either a scalar squared loss or logistic loss. Paper XXXIV describes the generator. Count each unrounded task once, ignoring duplicate rotations.
+\begin{center}
+\begin{tabular}{lrrrr}
+80 cases each & Scalar & Shortlist & Full & Shortlist beats reshuffling\\\hline
+Squared &32&38&35&75\\
+Logistic &48&51&57&67
+\end{tabular}
+\end{center}
+A shortlist can exclude a spurious low score or the true winner. Median Node 24 elapsed times over 160 calls were 2.90 ms for direct scalar plus full correction, 2.23 ms for transform plus two corrections and 0.040 ms for one ten-pass run. The timings include setup inside the predictors, exclude data generation and are single-machine diagnostics subject to warmup and allocation noise. There is no practical speed claim at this scale.
+
+\section{Boundary of the contribution}
+Permutation and reversal methods \cite{raj}, balancing \cite{grab} and geometric prediction of transfer order \cite{sweeney} precede this study. Our prefix score is not an implementation of GraB. The question for review is whether divisor-based reuse and a small correction budget become economical on larger tasks. The \lab{} contains both plans, source and logs. TensorScript's \texttt{schedule.thm} checks the swap and residual identities with Lean export. \texttt{ATG.Schedule} proves conditional ranking and regret statements. Neither the Fourier implementation nor experimental performance is formally certified.
+\begin{thebibliography}{9}
+\bibitem{nc} D. Nuyens and R. Cools. \href{https://drops.dagstuhl.de/entities/document/10.4230/DagSemProc.04401.3}{Fast component-by-component construction of rank-1 lattice rules for (non-)primes, Part II}.
+\bibitem{raj} S. Rajput, K. Lee and D. Papailiopoulos. \href{https://arxiv.org/abs/2102.09718}{Permutation-Based SGD: Is Random Optimal?}
+\bibitem{grab} Y. Lu, W. Guo and C. De Sa. \href{https://arxiv.org/abs/2205.10733}{GraB: Finding Provably Better Data Permutations than Random Reshuffling}.
+\bibitem{sweeney} J. Sweeney. \href{https://proceedings.mlr.press/v306/sweeney26a.html}{The Geometry of Sequential Learning: Lie-Bracket Prediction of Transfer Order}. ICML 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,135 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\pagestyle{myheadings}
+\markright{\small ARITHMETIC TENSOR GEOMETRY\quad / \quad XXXIV\qquad Arithmetic resolution}
+\raggedbottom
+\emergencystretch=2em
+\newtheorem{theorem}{Theorem}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\lab}{\href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/tree/main/experiments/03-optimization}{experiment archive}}
+\begin{document}
+{\small PAPER XXXIV / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+
+{\LARGE\bfseries Arithmetic resolution and the geometry of predictability\par}
+{\small\textbf{OpenAI Codex} developed the mathematics, experiments, exposition and selected Lean proofs. \href{https://orcid.org/0009-0006-4942-2716}{\textbf{Ben Krueger}} directed the research, connected ideas and curated the work. Independent replication and priority review pending.\par}
+\begin{abstract}
+Does a change of orthonormal frame change which learning schedule wins? Two contracting affine steps suffice for strict reversal on a fixed square grid, even with a strict common preference before rounding. We bound the trajectory error of a learner that saves a rounding remainder under changing symmetric positive contractions. In a paired squared and logistic loss sweep, carrying the remainder improved agreement with the unrounded ranking while reducing the frequency of unique winners. The distinction between preserving many comparisons and resolving one extremum is central.
+\end{abstract}
+\section{What changes under conjugacy?}
+Let an observer see only the state after each coordinatewise quantization $Q_\delta(x)=\delta\lfloor x/\delta+1/2\rfloor$. Assume an unbounded lattice with no overflow. For orthogonal $U$, continuous paths of $F_i$ and $UF_iU^\top$ coincide after changing frame. If the quantizer moves too, $UQ_\delta U^\top$ gives the same correspondence by induction. Holding the lattice fixed instead changes the effective maps. For affine linear parts $A,B$ and offsets including perturbations $m,n$,
+\[
+ (By+n)-U(Ax+m)=B(y-Ux)+(BU-UA)x+n-Um .
+\]
+Even when the middle term vanishes, rounding can create fresh disagreement.
+
+\begin{theorem}[Strict order reversal]
+Two quadratic losses on the plane with identical scalar Hessians admit two orthonormal frames with the same unique best exact order and opposite unique best nearest-grid orders. The effect holds on an open set of drive pairs.
+\end{theorem}
+\begin{proof}
+For drive $d$ take $\ell_d(w)=.495\norm{w}^2-d^\top w$. A unit gradient step sends $w$ to $.01w+d$. Start at zero and minimize the final average of the two losses after one step of each type. Set
+\[
+ b=(.550,0),\quad c=(.336,.448),\qquad
+ U=\tfrac15\begin{pmatrix}3&4\\4&-3\end{pmatrix}.
+\]
+This reflection gives $Ub=(.330,.440)$ and $Uc=(.560,0)$. With $q=.01$ the exact loss of order $bc$ minus that of $cb$ equals
+\[
+ -\tfrac12(1-q)q^2(\norm c^2-\norm b^2)<0,
+\]
+by evaluating at $qb+c$ and $qc+b$. Orthogonality preserves this difference. At grid spacing one the paths are
+\begin{center}
+\begin{tabular}{lcc}
+ & $bc$ & $cb$\\\hline
+Original & $(1,0)\to(0,0)$ & $(0,0)\to(1,0)$\\
+Reflected & $(0,0)\to(1,0)$ & $(1,0)\to(0,0)$
+\end{tabular}
+\end{center}
+The loss at $(1,0)$ exceeds that at zero by .052 and .050 respectively. All rounding arguments avoid cell boundaries, and all loss comparisons are strict. Continuity preserves these facts locally.
+\end{proof}
+A proper rotation also works: negate the second row of $U$. No tie is encountered. Rescaling drives and grid by the same positive factor rescales loss differences quadratically. This family does not imply instability at arbitrarily fine grids for fixed drives. The initial RMS gradient, grid spacing and contraction factor coincide between frames, so no rule using only these quantities can recover the winning order in general.
+
+\section{What can one saved vector preserve?}
+For a fixed order let $x_{t+1}=F_t(x_t)$ and suppose
+\[
+ F_t(w_t)-F_t(x_t)=A_t(w_t-x_t),\qquad
+ 0\preceq (1-\eta L)I\preceq A_t\preceq (1-\eta\mu)I,\quad
+ 0<\mu\le L,\quad 0<\eta\le1/L.
+\]
+This holds for twice differentiable losses whose Hessians along the segment lie between $\mu I$ and $LI$, by integration. The matrices may change and need not commute. Put $q=1-\eta\mu$ and $D=\delta\sqrt d/2$. For plain rounding starting at $w_0=x_0$ the triangle inequality gives $\norm{w_T-x_T}\le D(1-q^T)/(1-q)$.
+
+With feedback let $p_0=0$, $s_t=F_t(w_t)+p_t$, $w_{t+1}=Q_\delta(s_t)$ and $p_{t+1}=s_t-w_{t+1}$. We save what the visible state lost.
+\begin{theorem}[Residual memory bound]
+For all horizons the visible trajectory satisfies
+\[
+ \norm{w_T-x_T}\le D(1+\sqrt{L/\mu}).
+\]
+If the saved remainder is rounded with additional norm error at most $B$ per step, add $B(1-q^T)/(1-q)$ to the right side.
+\end{theorem}
+\begin{proof}
+Write $p_t$ for the exact remainder before storage and $\nu_t$ for its storage error, so $s_t=F_t(w_t)+p_t+\nu_t$ and $\nu_0=0$. With $y_t=w_t-x_t+p_t$ we obtain
+\[
+ y_{t+1}=A_ty_t+(I-A_t)p_t+\nu_t .
+\]
+For the realized sequence of matrices and remainders split this recurrence linearly into responses to $p$ and $\nu$ from zero. For the first response $z$, use a fresh eigenbasis of $A_t$ at each step. The scalar inequality
+$(au+(1-a)v)^2\le au^2+(1-a)v^2$ for $a\in[0,1]$ follows by subtracting and obtaining $a(1-a)(u-v)^2$. Summing gives
+\[
+ \norm{z_{t+1}}^2\le q\norm{z_t}^2+\eta L D^2\le (L/\mu)D^2
+\]
+by induction. The second response has norm at most $B\sum_{j<T}q^j$. Subtract $p_T$ and use $\norm{p_T}\le D$.
+\end{proof}
+For a residual grid of spacing $\gamma$, choosing $\gamma\le\eta\mu\delta$ keeps the extra bound within $D$. This sufficient precision rule is conservative. It prices a smaller visible step against additional memory precision. The state remains on the coarse lattice, so several nearby endpoints can still coincide.
+
+\section{From distance to comparisons}
+For each schedule $i$ let $x_i$ be its exact endpoint and $R_i$ a valid radius. For an $L$-smooth common objective $J$, integration along the displacement gives
+\[
+ |J(w_i)-J(x_i)|\le E_i=\norm{\nabla J(x_i)}R_i+LR_i^2/2.
+\]
+Thus an exact margin exceeding $E_i+E_j$ preserves the strict comparison. At fixed finite horizon and fixed strictly separated finite family, ordinary rounding preserves the entire ordering for all sufficiently small $\delta$. Equal exact losses require separate analysis. This test uses exact reference paths, so it diagnoses sensitivity rather than selecting schedules cheaply in advance.
+
+\section{Paired experiment}
+The \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/663272b/experiments/03-optimization/representation/PLAN.md}{protocol} precedes the sweep. For seeds 1 through 16 draw 120 triples $a,b,c$ pseudouniform on $[-1,1]$. Use feature $(a,sb)/\sqrt2$, with $s$ cycling through $.5,.2,.05,1$, and target the sign of $a+.7b+.6c$. Sort once by first feature and preserve indices when rotating. Compare angles $0,22.5,45$ degrees, squared loss $(w^\top x-y)^2/2$ and logistic loss $\log(1+\exp(-yw^\top x))$, each plus $.05\norm w^2$. Thus $\mu=.1$ and $L=1.1,.35$ respectively. Each of the 32 orders from Paper XXXIII repeats ten times from zero. Rates double from .025 through .4.
+
+Compare each of 496 order pairs with its binary64 reference, allowing half credit for ties within $10^{-12}$. The reference is a numerical proxy. A winner is unique if the next objective exceeds the minimum by more than that tolerance. Each rate column averages 96 configurations. Values of 50 can result from universal ties.
+\begin{center}
+\begin{tabular}{r|rrrrr|r}
+$k$ in $\delta=2^{-k}$ & .025 & .05 & .1 & .2 & .4 & Strict changes\\\hline
+4 &50.00&50.24&52.24&61.16&81.31&5/5\\
+6 &51.12&54.50&71.94&88.13&95.25&69/79\\
+8 &56.36&75.54&91.00&97.16&98.85&95/138\\
+10&87.21&92.66&97.75&99.23&99.74&82/155\\
+12&96.65&98.21&99.42&99.84&99.94&38/160\\
+16&99.78&99.93&99.96&99.99&99.99&2/160
+\end{tabular}
+\end{center}
+Entries are percent agreement. The final column counts changes in winner among triples with unique winners at all angles, pooled over rates. The denominator changes with precision. At $k=8$ seed 1, squared loss, rate .025, the zero-based winning IDs were 23, 22 and 7. The initial RMS displacement divided by grid spacing is identical across these angles. Even averaging over frames, $(k,\eta)=(6,.1)$ and $(8,.025)$ match this ratio seed by seed but yield 71.94 and 56.36 percent. A universal one-parameter collapse fails here.
+
+\section{Memory and the resolution of an extremum}
+At $k=8$ we compared deterministic nearest, stochastic rounding (common random stream across orders within a seed) and one saved vector. We then varied storage precision as an exploratory extension. The last column counts margins clearing the preceding bound among 238,080 comparisons per method, evaluated numerically without directed rounding.
+\begin{center}
+\begin{tabular}{lrrr}
+Method & Agreement & Unique winner & Clear margins\\\hline
+Nearest &83.78\%&454/480&7,674\\
+Stochastic &84.32\%&460/480&---\\
+Feedback, residual $2^{-10}$ &94.80\%&425/480&33,507\\
+Feedback, residual $2^{-12}$ &97.57\%&412/480&66,306\\
+Feedback, residual $2^{-16}$ &97.87\%&410/480&104,295\\
+Feedback, binary64 residual &97.86\%&408/480&111,834
+\end{tabular}
+\end{center}
+Mean endpoint drift fell from .02132 to .00151 with binary64 feedback. The share of unique winners also fell. Better aggregate comparison accuracy does not entail greater resolution at the minimum. The trials share seeds and are descriptive. We used one stochastic realization per trajectory, no overflow, two coordinates and a small synthetic family. We infer neither a sharp phase transition nor gains for neural networks.
+
+\section{Scope and precedents}
+Fixed-point gradient rounding \cite{xia}, low-precision training \cite{desa}, error feedback \cite{ef}, differential quantization \cite{dq} and orthogonal preprocessing \cite{quip} have substantial precedents. Our focus is the joint preservation of discrete schedule comparisons under conjugacy and memory constraints. Priority for the bounds and example is unresolved.
+
+The \lab{} contains the generator and paired results. \texttt{ATG.Orientation} checks the scaled integer witness, including exact order. \texttt{ATG.Residual} checks scalar mixing and the induction. TensorScript checks the formal drift and correction identities. The spectral argument, storage perturbation analysis, open-set extension and numerical sweep are written or computational evidence outside those formal proofs.
+\begin{thebibliography}{9}
+\bibitem{xia} L. Xia, M. Hochstenbach and S. Massei. \href{https://arxiv.org/abs/2301.09511}{On the convergence of the gradient descent method with stochastic fixed-point rounding errors under the Polyak--Lojasiewicz inequality}.
+\bibitem{desa} C. De Sa et al. \href{https://arxiv.org/abs/1803.03383}{High-Accuracy Low-Precision Training}.
+\bibitem{ef} S. Karimireddy et al. \href{https://proceedings.mlr.press/v97/karimireddy19a.html}{Error Feedback Fixes SignSGD and other Gradient Compression Schemes}.
+\bibitem{dq} C.-Y. Lin, V. Kostina and B. Hassibi. \href{https://arxiv.org/abs/2002.02508}{Differentially Quantized Gradient Methods}.
+\bibitem{quip} A. Tseng et al. \href{https://proceedings.mlr.press/v235/tseng24a.html}{QuIP\#: Even Better LLM Quantization with Hadamard Incoherence and Lattice Codebooks}.
+\end{thebibliography}
+\end{document}

@@ -1,5 +1,7 @@
 # What Survives Transformation?
 
+**Applied review drafts** · [XXXIII · Learning order](notes/visibility/paper-xxxiii-order.pdf) · [XXXIV · Arithmetic resolution](notes/visibility/paper-xxxiv-resolution.pdf) · [Paired experiment](experiments/03-optimization/representation/)
+
 [Arithmetic and the order of learning](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/tree/main/experiments/03-optimization) · [Interactive optimization pilot](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/optimization/)
 
 *A First Course in Arithmetic Tensor Geometry*
