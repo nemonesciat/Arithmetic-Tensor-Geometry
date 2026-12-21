@@ -37,7 +37,8 @@
     "XXXV": "A state is updated in a chosen coordinate frame and then rounded to the nearest integer in each coordinate, with ties upward. Exact intermediate operations are assumed unless an error budget is stated. A recurrent state belongs to a cycle.",
     "XXXVI": "Use a fixed integer grid and round after every affine update. Frame entries must have terminating expansions in base b. Frame height is the least common denominator of the entries. The number of axes in a local block is independent of the dimension of the grid of sites.",
     "XXXVII": "A predictive record stores enough of the history to answer specified future questions. An exact internal update must compute the next record from the present record and the action alone.",
-    "XXXVIII": "A massless scalar wave travels in ordinary spacetime and along internal paths between two junctions, each with an open lead. Field values agree at each junction and outward derivatives sum to zero. A dark mode vanishes on both leads. A resonant path contains an integer number of half waves. The even and odd path amplitudes must sum to zero separately."
+    "XXXVIII": "A massless scalar wave travels in ordinary spacetime and along internal paths between two junctions, each with an open lead. Field values agree at each junction and outward derivatives sum to zero. A dark mode vanishes on both leads. A resonant path contains an integer number of half waves. The even and odd path amplitudes must sum to zero separately.",
+    "XXXIX": "A field on the infinite line takes values on a sphere. The potential vanishes to fourth order at both poles, so small tangent waves have no mass term. The field connects opposite poles, with no wall fixing the location."
   },
   "description": {
     "i-theorem-1": "Iterate a three-variable integer quadratic and divide the least prime exponent in its coefficients at step n by 2ⁿ. The constructed limits are Liouville numbers. Intersecting integer countdown orbits give rational affine relations, while pairwise disjoint orbits give algebraic independence.",
@@ -309,7 +310,13 @@
     "XXXVIII-12": "On a line with three equally dispersive channels, the least energy barrier for reversing the pulse winding is mg²N³/32 at every momentum. The bit is protected by a majority of the total charge N.",
     "XXXVIII-13": "A heavier third channel can make switching between opposite currents energetically accessible. The least barrier equals a one-dimensional optimization over how much charge visits the third channel.",
     "XXXVIII-14": "A field constrained to translate rigidly pays for the spatial derivatives of its record. Four orthogonal scalar records in a fixed interval can each cost 7.5 basic units, while supporting every normalized superposition costs 16.",
-    "XXXVIII-15": "For a positive relativistic dispersion branch, rest frequency fixes inverse energy curvature. On distinct parallel paths this converts a minimum length theorem into an arithmetic bound on the inertia of one hidden excitation."
+    "XXXVIII-15": "For a positive relativistic dispersion branch, rest frequency fixes inverse energy curvature. On distinct parallel paths this converts a minimum length theorem into an arithmetic bound on the inertia of one hidden excitation.",
+    "XXXIX-1": "An exact moving transition in a nonlinear sphere field has positive rest energy and inertia despite a massless vacuum linearization. Its mass is πμ/2 in units with wave speed one.",
+    "XXXIX-2": "A sphere-valued transition has a preferred angular response π/μ. Below this value squeezing the field costs energy asymptotic to two divided by the response. Above it, faint tails can carry the surplus.",
+    "XXXIX-3": "A moving field transition can fit under an angular response cap by Lorentz contraction alone. At rest, an angular charge can spread over wide tails at arbitrarily little added energy.",
+    "XXXIX-4": "Translational mass misses the entire angular factor of a rotationally symmetric metric. The angular responses to calibrated positive cosine weights determine it uniquely. A finite set cannot recover every smooth factor.",
+    "XXXIX-5": "With a single smoothly tuned control, differences between high angular harmonics shrink exponentially in measurement amplitude. A probe matching the harmonic keeps constant contrast by increasing its own spatial frequency.",
+    "XXXIX-6": "In a three-channel pulse model, bounding spatial variance forces a positive cost for reversing a stored winding even slightly beyond the momentum at which unrestricted switching loses its barrier."
   },
   "specific": {
     "xvii-theorem-5": [
@@ -426,6 +433,24 @@
     ],
     "XXXVIII-15": [
       "The excitation energy is ℏ times angular frequency, p denotes momentum and c the propagation speed. A hidden mode vanishes on the two open leads. Require d independent modes after f deletions at the original first hidden frequency on total length L. For h = d + f, Cₕ is one plus the sum of the first h odd primes for h ≤ 2 and seven plus the sum of the first h − 1 odd primes otherwise."
+    ],
+    "XXXIX-1": [
+      "The polar angle θ connects north and south at opposite ends of the infinite line. The round sphere has unit radius and the potential is μ² sin⁴(θ)/2. E denotes energy, P momentum, X the center and μ a supplied positive interaction scale."
+    ],
+    "XXXIX-2": [
+      "Use the unit sphere with potential μ² sin⁴(θ)/2. The response w is the integral of sin²(θ) along the line. It measures the squared norm of a common rotation, not diameter. The profile must join the two poles."
+    ],
+    "XXXIX-3": [
+      "For potential μ² sin⁴(θ)/2 the free transition has mass M = πμ/2 and angular response I₀ = π/μ. I integrates sin²(θ) along the line. B caps that response, P denotes momentum and e(w) is the least static energy at response w, as an infimum. Charge is the integral of angular speed weighted by sin²(θ)."
+    ],
+    "XXXIX-4": [
+      "The internal metric in meridian arclength θ has angular coefficient sin²(θ) f(cos θ) with smooth positive f equal to one at the poles. A probe w divides the quartic potential by w². I is the kinetic coefficient of an infinitesimal common rotation and μ is the interaction scale."
+    ],
+    "XXXIX-5": [
+      "Let Tₙ(cos θ) = cos(nθ). The normalized response is the average of the unknown metric factor f times probe weight w over θ from zero to π. The positive Poisson weight is (1−r²)/(1−2r cos θ+r²). The b coefficients are those of f in the Chebyshev basis."
+    ],
+    "XXXIX-6": [
+      "Two opposite windings have kinetic mass m, focusing g and an auxiliary channel of mass m₀ = m(1+α), focusing g/√(1+α) and offset J. At total charge N and momentum P use C = mg²N³/24, j = JN, K = αP²/(2mN), K* = 3C+j and require αK* = 3C. Paths preserve N and P with nonnegative mixed quartic energy zero on pure states. R bounds the root mean square radius about the moving center."
     ]
   }
 }

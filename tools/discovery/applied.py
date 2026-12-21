@@ -63,7 +63,15 @@ papers = [
    'Can momentum remove the protection of a record?',
    'Does carrying more shapes increase inertia?',
    'When does an internal frequency determine mass?'],
-  {i:'Transport' for i in (1,2,3,4,5,8,9,11,12,13)})]
+  {i:'Transport' for i in (1,2,3,4,5,8,9,11,12,13)}),
+ ('XXXIX','inertia','The geometry of persistence and the cost of motion',
+  ['Can massless waves coexist with a massive localized object?',
+   'What does it cost to compress the angular response?',
+   'When does motion release a width constraint?',
+   'Can inertial measurements reconstruct an internal metric?',
+   'How many digits does a geometric probe need?',
+   'Does a finite radius protect a moving record?'],
+  {i:'Inertia' for i in (1,2,3,4,6)})]
 paths = set()
 def save(path, text):
     path.parent.mkdir(exist_ok=True,parents=True)
@@ -82,7 +90,7 @@ def page(path,title,body):
 <main><h1>{e(title)}</h1>{body}</main><hr>Independent review drafts · Mathematics and selected formalizations by OpenAI Codex · Research direction and curation by Ben Krueger</body></html>
 ''')
 
-index = '''<p>Search 51 statements across Papers XXXIII–XXXVIII. These drafts extend the original 32-paper benchmark. Each entry includes the source statement and links to the argument in context.</p>
+index = '''<p>Search 57 statements across Papers XXXIII–XXXIX. These drafts extend the original 32-paper benchmark. Each entry includes the source statement and links to the argument in context.</p>
 <label for="query">Filter by paper, title or statement</label><input id="query" type="search" placeholder="Try rank, rounding or XXXIV"><p id="count" aria-live="polite"></p>'''
 for num,slug,title,names,lean in papers:
     stem = 'notes/visibility/paper-'+num.lower()+'-'+slug
@@ -138,6 +146,8 @@ for num,slug,title,names,lean in papers:
                          11:'Lean checks scalar boost identities. Field solutions and energy infima are written proofs.',
                          12:'Lean checks cubic splitting, the half-charge contradiction and barrier constants. Path lifting is a written proof.',
                          13:'Lean checks the simplex decomposition and threshold polynomial bound. The continuum minimax theorem is a written proof.'}[i]
+            if num=='XXXIX':
+                scope = 'Lean checks ' + {1:'square completion and a conditional mass shell identity',2:'the scalar dual cancellation',3:'the moving square identity',4:'paired probe subtraction',6:'the contact identity and a conditional radius inequality'}[i] + ' over rationals. The continuum proof remains written.'
         records.append(dict(id=f'{num}-{i}',url=base+path,paper=num,title=title,heading=name,
           statement_tex=statement.strip(),source=repo+stem+'.tex',pdf=repo+stem+'.pdf',
           source_sha256_lf=hashlib.sha256(source.encode()).hexdigest(),related_lean=link,scope=scope))
@@ -167,6 +177,8 @@ for num,slug,title,names,lean in papers:
             body += f'<h2>Replication</h2><a href="{repo}experiments/06-transport/transport.py">Exact search</a> · <a href="{repo}experiments/06-transport/results.json">Minima</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Internal-transport-and-effective-mass">Research guide</a> · <a href="https://github.com/nemonesciat/TensorScript/blob/main/examples/realization.thm">TensorScript</a>'
             if i==3:
                 body += (root/'tools/discovery/transport.html').read_text('utf8')
+        if num=='XXXIX':
+            body += f'<h2>Replication</h2><a href="{repo}experiments/07-inertia/inertia.py">Python checks</a> · <a href="{repo}experiments/07-inertia/results.json">Results</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/The-geometry-of-persistence-and-the-cost-of-motion">Research guide</a>'
         page(path,key+' · '+name,body)
     index += '</ol></section>'
 page('applied/','Arithmetic, learning and finite dynamics',index+'''<script>
@@ -183,9 +195,9 @@ for d in ('','papers','results','data','optimization','explore'):
         paths.add(base+'optimization/')
         if 'rel="canonical"' not in s:
             s=s.replace('<title>',f'<link rel="canonical" href="{base}optimization/"><script type="application/ld+json">{{"@context":"https://schema.org","@type":"WebPage","name":"Learning order"}}</script><title>',1)
-    s=re.sub(r'Applied papers XXXIII–XXXVI{0,3} · \d+ theorem statements', f'Applied papers XXXIII–XXXVIII · {len(records)} theorem statements',s)
+    s=re.sub(r'Applied papers XXXIII–XXX(?:VI{0,3}|IX) · \d+ theorem statements', f'Applied papers XXXIII–XXXIX · {len(records)} theorem statements',s)
     if home not in s:
-        s=re.sub(r'<main[^>]*>',lambda m:m[0]+f'<p><a href="{home}">Applied papers XXXIII–XXXVIII · {len(records)} theorem statements and proof links</a></p>',s,count=1)
+        s=re.sub(r'<main[^>]*>',lambda m:m[0]+f'<p><a href="{home}">Applied papers XXXIII–XXXIX · {len(records)} theorem statements and proof links</a></p>',s,count=1)
     assert home in s
     save(p,s)
 p=out/'sitemap.xml'
@@ -193,10 +205,10 @@ s=p.read_text('utf8')
 save(p,s.replace('</urlset>',''.join(f'<url><loc>{u}</loc></url>\n' for u in sorted(paths) if u not in s)+'</urlset>'))
 p=out/'llms.txt'
 s=p.read_text('utf8')
-s=re.sub(r'Papers XXXIII–XXXVI{0,3}\]', 'Papers XXXIII–XXXVIII]', s)
+s=re.sub(r'Papers XXXIII–XXX(?:VI{0,3}|IX)\]', 'Papers XXXIII–XXXIX]', s)
 save(p,s)
 if home not in s:
-    save(p,s+f'\n## Applied supplement\n\n- [Papers XXXIII–XXXVIII]({home})\n- [Theorem statements and proof scope]({data})\n')
+    save(p,s+f'\n## Applied supplement\n\n- [Papers XXXIII–XXXIX]({home})\n- [Theorem statements and proof scope]({data})\n')
 
 runpy.run_path(str(Path(__file__).with_name('contextualize.py')))
 runpy.run_path(str(Path(__file__).with_name('synthesis.py')))

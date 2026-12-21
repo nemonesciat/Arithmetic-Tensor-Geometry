@@ -879,5 +879,107 @@
     "context": [
       "The excitation energy is ℏ times angular frequency, p denotes momentum and c the propagation speed. A hidden mode vanishes on the two open leads. Require d independent modes after f deletions at the original first hidden frequency on total length L. For h = d + f, Cₕ is one plus the sum of the first h odd primes for h ≤ 2 and seven plus the sum of the first h − 1 odd primes otherwise."
     ]
+  },
+  {
+    "id": "XXXIX-1",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxix-1/",
+    "paper": "XXXIX",
+    "title": "The geometry of persistence and the cost of motion",
+    "heading": "Can massless waves coexist with a massive localized object?",
+    "statement_tex": "[A massive transition between massless vacua]\nThe least static energy is $M=\\pi\\mu/2$, attained by a constant azimuth and $\\theta=\\pi/2+\\arctan(\\mu(x-X))$. Its boosts have $E^2-P^2=M^2$ and translational inertia $M$. The squared norm of its infinitesimal azimuthal rotation is $I_0=\\pi/\\mu$.",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxix-inertia.tex",
+    "pdf": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxix-inertia.pdf",
+    "source_sha256_lf": "5e525ed190062c3f1be2de6cdfd7e5c2a6f8db19c368b41bb3748dbdb8621d74",
+    "related_lean": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/Inertia.lean",
+    "scope": "Lean checks square completion and a conditional mass shell identity over rationals. The continuum proof remains written.",
+    "description": "An exact moving transition in a nonlinear sphere field has positive rest energy and inertia despite a massless vacuum linearization. Its mass is πμ/2 in units with wave speed one.",
+    "context": [
+      "The polar angle θ connects north and south at opposite ends of the infinite line. The round sphere has unit radius and the potential is μ² sin⁴(θ)/2. E denotes energy, P momentum, X the center and μ a supplied positive interaction scale."
+    ]
+  },
+  {
+    "id": "XXXIX-2",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxix-2/",
+    "paper": "XXXIX",
+    "title": "The geometry of persistence and the cost of motion",
+    "heading": "What does it cost to compress the angular response?",
+    "statement_tex": "[Exact width price]\nAt fixed response $I=w>0$ the static energy infimum is\n\\[\n e(w)=\n \\begin{cases}\n \\mu(\\cot t+t),\\qquad t=\\mu w/2,&0<w<\\pi/\\mu,\\\\\n \\pi\\mu/2,&w\\ge\\pi/\\mu .\n \\end{cases}\n\\]\nIt is attained exactly for $w\\le I_0$. Thus at small width $e(w)\\sim 2/w$.",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxix-inertia.tex",
+    "pdf": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxix-inertia.pdf",
+    "source_sha256_lf": "5e525ed190062c3f1be2de6cdfd7e5c2a6f8db19c368b41bb3748dbdb8621d74",
+    "related_lean": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/Inertia.lean",
+    "scope": "Lean checks the scalar dual cancellation over rationals. The continuum proof remains written.",
+    "description": "A sphere-valued transition has a preferred angular response π/μ. Below this value squeezing the field costs energy asymptotic to two divided by the response. Above it, faint tails can carry the surplus.",
+    "context": [
+      "Use the unit sphere with potential μ² sin⁴(θ)/2. The response w is the integral of sin²(θ) along the line. It measures the squared norm of a common rotation, not diameter. The profile must join the two poles."
+    ]
+  },
+  {
+    "id": "XXXIX-3",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxix-3/",
+    "paper": "XXXIX",
+    "title": "The geometry of persistence and the cost of motion",
+    "heading": "When does motion release a width constraint?",
+    "statement_tex": "[Moving constraint and charge loss]\nFor $0<B<I_0$ the energy infimum at momentum $P$ with $I\\le B$ is\n\\[\n \\sup_{|v|<1}\\{vP+s\\,e(B/s)\\},\\qquad s=\\sqrt{1-v^2}.\n\\]\nIt equals $\\sqrt{M^2+P^2}$ precisely for $|P|\\ge M\\sqrt{(I_0/B)^2-1}$.\nSeparately, at zero momentum and fixed azimuthal charge $Q=\\int\\sin^2\\theta\\,\\phi_t\\,dx$ the infimum at $I=w$ is $e(w)+Q^2/(2w)$. Without a width constraint it is $M$ and is unattained for $Q\\ne0$.",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxix-inertia.tex",
+    "pdf": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxix-inertia.pdf",
+    "source_sha256_lf": "5e525ed190062c3f1be2de6cdfd7e5c2a6f8db19c368b41bb3748dbdb8621d74",
+    "related_lean": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/Inertia.lean",
+    "scope": "Lean checks the moving square identity over rationals. The continuum proof remains written.",
+    "description": "A moving field transition can fit under an angular response cap by Lorentz contraction alone. At rest, an angular charge can spread over wide tails at arbitrarily little added energy.",
+    "context": [
+      "For potential μ² sin⁴(θ)/2 the free transition has mass M = πμ/2 and angular response I₀ = π/μ. I integrates sin²(θ) along the line. B caps that response, P denotes momentum and e(w) is the least static energy at response w, as an infimum. Charge is the integral of angular speed weighted by sin²(θ)."
+    ]
+  },
+  {
+    "id": "XXXIX-4",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxix-4/",
+    "paper": "XXXIX",
+    "title": "The geometry of persistence and the cost of motion",
+    "heading": "Can inertial measurements reconstruct an internal metric?",
+    "statement_tex": "[Blind translation and calibrated angular recovery]\nAll translational rest masses are independent of $f$. The normalized infinitesimal angular inertias\n\\[\n R(w)=\\mu I_w/\\pi=\\frac1\\pi\\int_0^\\pi f(\\cos\\theta)w(\\cos\\theta)\\,d\\theta\n\\]\ndetermine $f$ using only $w=1$ and $w=1\\pm\\epsilon T_k$ for $k\\ge1$, $0<\\epsilon<1$, where $T_k(\\cos\\theta)=\\cos(k\\theta)$. No finite collection of fixed probes suffices on the smooth class.",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxix-inertia.tex",
+    "pdf": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxix-inertia.pdf",
+    "source_sha256_lf": "5e525ed190062c3f1be2de6cdfd7e5c2a6f8db19c368b41bb3748dbdb8621d74",
+    "related_lean": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/Inertia.lean",
+    "scope": "Lean checks paired probe subtraction over rationals. The continuum proof remains written.",
+    "description": "Translational mass misses the entire angular factor of a rotationally symmetric metric. The angular responses to calibrated positive cosine weights determine it uniquely. A finite set cannot recover every smooth factor.",
+    "context": [
+      "The internal metric in meridian arclength θ has angular coefficient sin²(θ) f(cos θ) with smooth positive f equal to one at the poles. A probe w divides the quartic potential by w². I is the kinetic coefficient of an infinitesimal common rotation and μ is the interaction scale."
+    ]
+  },
+  {
+    "id": "XXXIX-5",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxix-5/",
+    "paper": "XXXIX",
+    "title": "The geometry of persistence and the cost of motion",
+    "heading": "How many digits does a geometric probe need?",
+    "statement_tex": "[Exact and finite precision tests]\nFor $0\\le r\\le\\rho<1$, $R(w_r)=\\sum_{k\\ge0}b_k r^k$. If $f$ has degree at most $d$ with rational Chebyshev coefficients, $d+1$ distinct rational settings and exact readings recover them by rational operations. For $n\\ge1$ and $0<\\delta<1/2$ the metrics\n\\[\n f_\\pm=1\\pm\\delta(T_n-T_{n+2})\n\\]\nhave identical unweighted inertia and all translational masses. Under the single control their reading separation is $2\\delta r^n(1-r^2)$. Under the single direct probe $1+\\epsilon T_n$ it is $\\epsilon\\delta$.",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxix-inertia.tex",
+    "pdf": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxix-inertia.pdf",
+    "source_sha256_lf": "5e525ed190062c3f1be2de6cdfd7e5c2a6f8db19c368b41bb3748dbdb8621d74",
+    "related_lean": null,
+    "scope": "Written proof. No formal coverage claimed here.",
+    "description": "With a single smoothly tuned control, differences between high angular harmonics shrink exponentially in measurement amplitude. A probe matching the harmonic keeps constant contrast by increasing its own spatial frequency.",
+    "context": [
+      "Let Tₙ(cos θ) = cos(nθ). The normalized response is the average of the unknown metric factor f times probe weight w over θ from zero to π. The positive Poisson weight is (1−r²)/(1−2r cos θ+r²). The b coefficients are those of f in the Chebyshev basis."
+    ]
+  },
+  {
+    "id": "XXXIX-6",
+    "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxix-6/",
+    "paper": "XXXIX",
+    "title": "The geometry of persistence and the cost of motion",
+    "heading": "Does a finite radius protect a moving record?",
+    "statement_tex": "[Persistence beyond the free threshold]\nSuppose the variance of the total density divided by $N$ is at most $R^2$ throughout the path. Define\n\\[\n A=\\frac{N}{16m_0 R^2},\\qquad z_*=\\min\\{1/4,A/(52C)\\}.\n\\]\nFor $0\\le K-K_*\\le\\min\\{Az_*/4,C/4\\}$ every admissible path has peak excess at least $\\min\\{Az_*^2/4,C/8\\}>0$.",
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxix-inertia.tex",
+    "pdf": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxix-inertia.pdf",
+    "source_sha256_lf": "5e525ed190062c3f1be2de6cdfd7e5c2a6f8db19c368b41bb3748dbdb8621d74",
+    "related_lean": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/Inertia.lean",
+    "scope": "Lean checks the contact identity and a conditional radius inequality over rationals. The continuum proof remains written.",
+    "description": "In a three-channel pulse model, bounding spatial variance forces a positive cost for reversing a stored winding even slightly beyond the momentum at which unrestricted switching loses its barrier.",
+    "context": [
+      "Two opposite windings have kinetic mass m, focusing g and an auxiliary channel of mass m₀ = m(1+α), focusing g/√(1+α) and offset J. At total charge N and momentum P use C = mg²N³/24, j = JN, K = αP²/(2mN), K* = 3C+j and require αK* = 3C. Paths preserve N and P with nonnegative mixed quartic energy zero on pure states. R bounds the root mean square radius about the moving center."
+    ]
   }
 ]

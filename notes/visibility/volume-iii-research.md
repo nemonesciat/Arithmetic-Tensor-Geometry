@@ -1,8 +1,12 @@
 # Volume III research in book order
 
-[Research synthesis](research-synthesis.md) · [All 38 drafts and 270 result entries](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/research/)
+[Research synthesis](research-synthesis.md) · [All 39 drafts and 276 result entries](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/research/)
 
 ## Transport as a test of all three books
+
+[XXXIX · The geometry of persistence and the cost of motion](paper-xxxix-inertia.pdf) · [Inertial measurements](../../experiments/07-inertia/) · [Research guide](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/The-geometry-of-persistence-and-the-cost-of-motion)
+
+Review the width price, the recovery of hidden angular geometry and the finite-radius continuation past the unrestricted threshold. The massless model has a prescribed nonlinear scale. Next test simultaneous calibration and readout error.
 
 [Paper XXXVIII](paper-xxxviii-transport.pdf) · [Build a hidden mode](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxviii-3/) · [Exact search](../../experiments/06-transport/)
 
@@ -46,7 +50,7 @@ Theorems 16–19 distinguish four resources. A NAND list compiles directly using
 
 The next test is spatial locality. Charge geometric wire distance, routing depth, precision and storage together. Can a nearest-neighbor compiler preserve the same matched budgets without long addresses? Distinguish threshold robustness from correction of actual stored-bit faults. Compare Valiant, Baier and coauthors, Goles and coauthors, Maass and Orponen, and Gács before making priority claims.
 
-[Applied theorem supplement · XXXIII–XXXVIII](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/)
+[Applied theorem supplement · XXXIII–XXXIX](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/)
 
 ## Earlier baseline · The representation as a computational resource
 

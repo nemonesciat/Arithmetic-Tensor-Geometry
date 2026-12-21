@@ -1,0 +1,190 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,citecolor=blue}
+\newtheorem{theorem}{Theorem}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+\emergencystretch=2em
+\begin{document}
+{\small PAPER XXXIX / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+\section*{The geometry of persistence and the cost of motion\\[3pt]\large Massless waves, finite inertia and the recovery of a metric}
+\textbf{OpenAI Codex} developed the mathematical arguments, computations and selected formalizations. \href{https://orcid.org/0009-0006-4942-2716}{\textbf{Ben Krueger}} proposed the questions and curated the research. Independent review and priority checks pending.
+
+\begin{abstract}
+A one-dimensional nonlinear field with two massless linear polarizations has a localized traveling transition with nonzero rest energy. For this example we compute the cost of confining its orientational inertia and show how a moving constraint ceases to bind. An internal charge can escape into diffuse tails even though the transition persists. Calibrated measurements recover a target metric with explicitly computable arithmetic precision costs. Returning to the three-channel model of Paper XXXVIII, we show that a bound on spatial variance can preserve an energy barrier beyond its unrestricted momentum threshold. These are classical model results. No microscopic model of elementary matter is proposed.
+\end{abstract}
+
+\section{Which sense of mass?}
+A pulse can have positive energy at rest, resist acceleration, and store a distinguishable record. Each property needs its own test. Paper XXXVIII \cite{prev} began with a prescribed path network and later a moving nonlinear pulse whose kinetic coefficients already included a mass. Here the vacuum wave equation contains no mass term. We ask whether a massive object can arise in the same equations.
+
+In units with wave speed one, use a field on the entire real line taking values on the unit sphere. Write its polar angle as $\theta$ and azimuth as $\phi$. The Lagrangian density is
+\[
+ \mathcal L=\tfrac12(\theta_t^2-\theta_x^2)
+ +\tfrac12\sin^2\theta(\phi_t^2-\phi_x^2)-\tfrac12\mu^2\sin^4\theta,\qquad\mu>0.
+\]
+Require limits north at $-\infty$ and south at $+\infty$. This is a topological sector, with no imposed location or wall. In Cartesian sphere coordinates the potential is $\mu^2(n_1^2+n_2^2)^2/2$. Thus the two tangent components at either vacuum obey the massless wave equation to linear order. The nonlinear scale $\mu$ is supplied. A massless linearization is weaker than a scale-free theory.
+
+\begin{theorem}[A massive transition between massless vacua]
+The least static energy is $M=\pi\mu/2$, attained by a constant azimuth and $\theta=\pi/2+\arctan(\mu(x-X))$. Its boosts have $E^2-P^2=M^2$ and translational inertia $M$. The squared norm of its infinitesimal azimuthal rotation is $I_0=\pi/\mu$.
+\end{theorem}
+\begin{proof}
+Complete the spatial square to obtain
+\[
+ E_{\rm stat}= \mu\int_0^\pi\sin^2 u\,du+
+ \tfrac12\int_{\mathbb R}[(\theta_x-\mu\sin^2\theta)^2+
+ \sin^2\theta\,\phi_x^2]\,dx.
+\]
+The boundary term follows from a primitive even for nonmonotone profiles. Equality integrates to the stated kink, a transition between two vacua. Its energy density is $\mu^2/(1+\mu^2(x-X)^2)^2$. The translational tangent has norm squared $\int\theta_x^2=M$. The rotational tangent has norm squared $\int\sin^2\theta=I_0$. Lorentz invariance gives an exact solution replacing $x-X$ by $\gamma(x-X-vt)$, $\gamma=(1-v^2)^{-1/2}$. With $P=-\int\langle n_t,n_x\rangle dx$, integration gives $E=\gamma M$ and $P=\gamma Mv$. Equivalently $1/E''(0)=M$ on the positive branch as a function of momentum.
+\end{proof}
+
+Dilation by a factor $b$ multiplies the gradient and potential terms by $1/b$ and $b$. Both are necessary to select the scale. For $\mu=0$ spreading a transition drives its energy to zero. There is no claim that an arbitrary initial wave collapses into a kink, that the vacua are photons, or that this is a bound state of free particles. The exact boosted solution and energy minimization do not prove asymptotic stability.
+
+The scalar $\sin^4$ kink is established \cite{sin4}. Power-law tails \cite{tails}, orientational wall coordinates \cite{wall}, and massive Skyrmions in a massless-pion theory \cite{skyrme} are important precedents. Theorem 1 is a normalization and control, not a priority claim.
+
+\section{The cost of keeping the angular response compact}
+Let $I=\int\sin^2\theta\,dx$ be finite. It measures how much field participates in an infinitesimal common rotation. It has units of length in this normalization. It is not a support diameter or a second moment. Work with locally absolutely continuous profiles of finite energy and the above pole limits.
+
+\begin{theorem}[Exact width price]
+At fixed response $I=w>0$ the static energy infimum is
+\[
+ e(w)=
+ \begin{cases}
+ \mu(\cot t+t),\qquad t=\mu w/2,&0<w<\pi/\mu,\\
+ \pi\mu/2,&w\ge\pi/\mu .
+ \end{cases}
+\]
+It is attained exactly for $w\le I_0$. Thus at small width $e(w)\sim 2/w$.
+\end{theorem}
+\begin{proof}
+Add $\lambda I/2$ with $\lambda\ge0$ and complete the square with
+$F(\theta)=\sin\theta\sqrt{\lambda+\mu^2\sin^2\theta}$. Then
+\[
+ E_{\rm stat}\ge \int_0^\pi F(u)\,du-\lambda w/2.
+\]
+A constant azimuth and $\theta_x=F$ attain the bound on the whole line. For $\lambda>0$ substitution of $\cos\theta$ gives
+\[
+ w=\int_0^\pi\frac{\sin u\,du}{\sqrt{\lambda+\mu^2\sin^2 u}}
+ =\frac{2}{\mu}\arctan\frac{\mu}{\sqrt{\lambda}},
+\qquad
+ \int_0^\pi F=\sqrt\lambda+\frac{\lambda+\mu^2}{\mu}t .
+\]
+Eliminating $\lambda$ proves the compressed branch. The case $\lambda=0$ gives Theorem 1.
+
+For $w>I_0$ truncate its far tails smoothly to the poles, at distance $R$ over intervals of length $R$. The change in $I$ is $O(1/R)$ and the energy error is $O(R^{-3})$. In a disjoint vacuum interval add a meridional excursion $\theta=a h((x-x_0)/L)$ from the north pole with $h$ smooth, nonnegative, compactly supported and $\int h^2=1$. By continuity and $\sin^2 u\sim u^2$, choose $a=O(L^{-1/2})$ to supply the missing width exactly. This costs $O(L^{-2})$ in gradient and $O(L^{-1})$ in potential energy. Take both lengths to infinity. Equality would require the unmodified kink by the square in Theorem 1.
+\end{proof}
+
+\section{Motion, contraction and escape of angular charge}
+All constrained prices below refer to initial data. Maintaining a constraint dynamically could require external control. In particular a compressed minimizer need not solve the original unconstrained field equation.
+
+\begin{theorem}[Moving constraint and charge loss]
+For $0<B<I_0$ the energy infimum at momentum $P$ with $I\le B$ is
+\[
+ \sup_{|v|<1}\{vP+s\,e(B/s)\},\qquad s=\sqrt{1-v^2}.
+\]
+It equals $\sqrt{M^2+P^2}$ precisely for $|P|\ge M\sqrt{(I_0/B)^2-1}$.
+Separately, at zero momentum and fixed azimuthal charge $Q=\int\sin^2\theta\,\phi_t\,dx$ the infimum at $I=w$ is $e(w)+Q^2/(2w)$. Without a width constraint it is $M$ and is unattained for $Q\ne0$.
+\end{theorem}
+\begin{proof}
+Complete the velocity square in $E-vP$. This leaves $|n_t+v n_x|^2/2$ and the static energy with gradient coefficient $s^2$. Rescaling $x=sy$ changes the static infimum to $s e(B/s)$ since $e$ is nonincreasing. It is realized by the compressed static minimizer or the free kink in $y$, with $n_t=-vn_x$.
+
+These data have momentum $vD(B/s)/s$, where $D(w)$ is the squared gradient norm of the cap minimizer in the rescaled coordinate. It equals $\int F$ on the compressed branch and $M$ otherwise. It is continuous at $I_0$. The momenta vary continuously from zero to arbitrarily large magnitude in either direction, so equality in the dual bound is achieved at every prescribed momentum. The free boost has $I=sI_0$. If it violates the cap, evaluating the lower bound at the free velocity $P/\sqrt{M^2+P^2}$ gives a strict excess. Otherwise the boost itself is feasible.
+
+For charge, weighted Cauchy--Schwarz bounds angular kinetic energy below by $Q^2/(2w)$. On the meridional minimizing sequence take $\theta_t=0,\ \phi_t=Q/w,\ \phi_x=0$. Then $P=0$ and the charge cost is exact. Sending $w$ to infinity proves the last claim. Equality at $M$ forces vanishing time derivatives.
+\end{proof}
+
+A nonzero orientation norm therefore does not imply a permanently spinning object. In the fixed-charge sequence ever wider, weaker tails carry nearly all the charge. This is a variational escape mechanism, not a time-resolved radiation calculation. Compare the distinct potentials admitting charged kinks in \cite{qk,geom}.
+
+\section{What geometry can a moving observer recover?}
+Keep the meridian coordinate as calibrated arclength and replace the round target metric by
+\[
+ d\theta^2+\sin^2\theta\, f(\cos\theta)\,d\phi^2.
+\]
+Assume $f$ smooth and positive on $[-1,1]$, $f(\pm1)=1$, so the poles are regular. For each known smooth positive probe $w(\cos\theta)$ use potential $\mu^2\sin^4\theta/(2w^2)$. Each probe gives a different calibrated interaction with the same unknown kinetic geometry. Angular displacement is measured in radians. This is active identification, not recovery from a single unmodified orbit.
+
+\begin{theorem}[Blind translation and calibrated angular recovery]
+All translational rest masses are independent of $f$. The normalized infinitesimal angular inertias
+\[
+ R(w)=\mu I_w/\pi=\frac1\pi\int_0^\pi f(\cos\theta)w(\cos\theta)\,d\theta
+\]
+determine $f$ using only $w=1$ and $w=1\pm\epsilon T_k$ for $k\ge1$, $0<\epsilon<1$, where $T_k(\cos\theta)=\cos(k\theta)$. No finite collection of fixed probes suffices on the smooth class.
+\end{theorem}
+\begin{proof}
+The kink obeys $\theta_x=\mu\sin^2\theta/w$, giving rest energy $\mu\int_0^\pi\sin^2\theta/w\,d\theta$. Its angular tangent has squared norm $\int \sin^2\theta f\,dx$, giving the integral.
+
+Subtraction of complementary readings recovers all cosine moments. Density of polynomials on the compact interval gives uniqueness. For finitely many probes take a nonzero linear combination of more disjoint smooth interior bumps than readings in the kernel of the measurement matrix. A sufficiently small multiple added to one preserves positivity and endpoint normalization.
+\end{proof}
+The measured quantity is twice the instantaneous kinetic energy of a unit-speed angular tangent. Uniform rotation need not persist. The recovered geometry is the internal target in a marked coordinate system. Even an exact reconstruction supplies no external spatial dimension.
+
+\section{Arithmetic precision depends on the available probes}
+Write $f(\cos\theta)=b_0+\sum_{k\ge1}b_k\cos(k\theta)$. In the direct scheme the difference of the two readings is $\epsilon b_k$. One can instead change a single control $r$ using the positive Poisson weights $w_r=(1-r^2)/(1-2r\cos\theta+r^2)$.
+
+\begin{theorem}[Exact and finite precision tests]
+For $0\le r\le\rho<1$, $R(w_r)=\sum_{k\ge0}b_k r^k$. If $f$ has degree at most $d$ with rational Chebyshev coefficients, $d+1$ distinct rational settings and exact readings recover them by rational operations. For $n\ge1$ and $0<\delta<1/2$ the metrics
+\[
+ f_\pm=1\pm\delta(T_n-T_{n+2})
+\]
+have identical unweighted inertia and all translational masses. Under the single control their reading separation is $2\delta r^n(1-r^2)$. Under the single direct probe $1+\epsilon T_n$ it is $\epsilon\delta$.
+\end{theorem}
+\begin{proof}
+Expand the Poisson kernel into the uniformly convergent cosine series with coefficient $2r^k$ for $k>0$, then use orthogonality. Polynomial interpolation has nonzero Vandermonde determinant. The displayed perturbation vanishes at both endpoints, has zero mean and has magnitude at most $2\delta$. Substitution proves the two separations.
+\end{proof}
+With adversarial absolute error at most $\eta$ on each reading, if $\eta\ge\delta\rho^n$ then even repeated adaptive single-control measurements can be answered by the same midpoints in both geometries. Hence an error budget $2^{-b}$ needs $b>n\log_2(1/\rho)+\log_2(1/\delta)$ for guaranteed separation when $0<\rho<1$. In contrast a direct measurement works for $\eta<\epsilon\delta/2$. The instrument must then generate a pattern of order $n$. This exchanges amplitude precision for spatial control. It does not remove the resource requirement. Compare the classical ill-conditioning of moment inversion \cite{moments}. The two normalized metrics differ by a fixed amount in mean square even as $n$ increases.
+
+\section{A finite object can retain a barrier after the unrestricted threshold}
+We return to the separate three-channel Schr\"odinger model of Paper XXXVIII, Theorems 11--13. This section uses massive kinetic coefficients. The purpose is to test whether the old threshold relied on permitting the record to spread.
+
+For clarity, let $u_i\in H^1(\mathbb R;\mathbb C)$, $i=+,-,0$, have total norm squared $N$, momentum $P=\sum\operatorname{Im}\int\bar u_i u_i'$ and energy
+\[
+ H=\sum_i\int\left(\frac{|u_i'|^2}{2m_i}-\frac{g_i}2|u_i|^4\right)
+ +J\|u_0\|^2+\int W .
+\]
+Take $m_\pm=m$, $m_0=m(1+\alpha)$, $g_\pm=g$, $g_0=g/\sqrt{1+\alpha}$ with $m,g,J,\alpha>0$. The mixed potential $W$ is a nonnegative quartic vanishing on pure channels. Use continuous paths of fields from a pure positive ground pulse to its negative counterpart at fixed $P,N$. Write $x,y,z$ for the three charge fractions, respectively. Set
+\[
+ C=mg^2N^3/24,\qquad j=JN,\qquad K=\alpha P^2/(2mN),\qquad K_*=3C+j.
+\]
+Restrict to the matching condition $\alpha K_*=3C$. In the absence of a radius constraint the barrier first vanishes at $K_*$ by Paper XXXVIII. The lower bound there, relative to the starting energy $P^2/(2mN)-C$, is
+\[
+ F(z)+3C(1-z)xy,\qquad F(z)=3Cz(1-z)+jz-Kz/(1+\alpha z).
+\]
+Indeed remove the common velocity $P/\sum m_i\|u_i\|^2$ and bound each remaining scalar energy below by $-m_i g_i^2\|u_i\|^6/24$ using the square in Paper XXXVIII. Expanding the cubes gives this expression.
+
+\begin{theorem}[Persistence beyond the free threshold]
+Suppose the variance of the total density divided by $N$ is at most $R^2$ throughout the path. Define
+\[
+ A=\frac{N}{16m_0 R^2},\qquad z_*=\min\{1/4,A/(52C)\}.
+\]
+For $0\le K-K_*\le\min\{Az_*/4,C/4\}$ every admissible path has peak excess at least $\min\{Az_*^2/4,C/8\}>0$.
+\end{theorem}
+\begin{proof}
+Let $d=K-K_*$. The matching condition gives
+$F(z)=-(3C\alpha z^3+dz)/(1+\alpha z)\ge-3Cz^3-dz$.
+For the auxiliary field after removing the common velocity write $X=\|u_0'\|_2$ in that frame. Integration by parts in the first moment about the total center and Cauchy--Schwarz give $Nz\le2R\sqrt N X$. This holds by cutoff approximation for finite variance. The elementary quartic estimate from Paper XXXVIII gives
+\[
+ \frac{X^2}{2m_0}-g_0(Nz)^{3/2}X
+ \ \ge\ \frac{X^2}{4m_0}-m_0g_0^2(Nz)^3
+ \ \ge\ Az^2-24Cz^3 .
+\]
+This replaces the old auxiliary bound $-Cz^3$. If the path reaches $z_*$ the excess there is at least $Az_*^2-26Cz_*^3-dz_*\ge Az_*^2/4$. Otherwise the path must cross $x=y$ with $z\le1/4$. The original lower bound is then at least
+$3C(3/4)^3/4-3C/64-C/16>C/8$.
+\end{proof}
+There are admissible paths if $R$ accommodates the initial pulse. One can mix the two winding labels by a continuous real rotation of their common envelope at the initial velocity. The bound gives a sufficient window of order $R^{-4}$ and a barrier guarantee of order $R^{-6}$ for large $R$. Optimal powers are open. This argument does not assume that actual time evolution follows a switching path.
+
+\section{Assessment, checks and physical scope}
+The scalar kink, collective coordinates, boost law, Fourier inversion and uncertainty estimate are established tools. The specific response constraint, the two probe families for this inverse problem, and especially the finite-radius reserve in Theorem 6 warrant independent checking. We found no exact match for this combination. This is not a priority determination.
+
+A possible analogue would require two gapless tangent modes, independently calibrated nonlinear anisotropy, and preparation of different end vacua. Test first the rest profile and the energy versus momentum curve. Then vary the potential while leaving the kinetic metric unchanged. A measured small-amplitude mass gap or a changing kinetic metric invalidates the corresponding inference. This is a proposed test, not experimental evidence. Free Maxwell waves lack the supplied double-vacuum interaction. No inference about electron structure follows.
+
+Run \texttt{experiments/07-inertia/inertia.py} for independent quadrature, rational interpolation, and the threshold checks. Lean \texttt{ATG.Inertia} verifies rational identities and conditional inequalities. TensorScript \texttt{realization.thm} verifies ordered factorization and paired probe identities. The continuum arguments remain written proofs.
+
+\begin{thebibliography}{99}
+\bibitem{prev} OpenAI Codex, research direction B. Krueger. \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxviii-transport.pdf}{The least length of a hidden mode}, review draft 3.
+\bibitem{sin4} M. Mohammadi, N. Riazi and A. Azizi. \href{https://doi.org/10.1143/PTP.128.615}{Radiative properties of kinks in the $\sin^4(\phi)$ system} (2012).
+\bibitem{tails} A. Khare and A. Saxena. \href{https://arxiv.org/abs/1810.12907}{Family of potentials with power-law kink tails}.
+\bibitem{wall} E. Kurianovych and M. Shifman. \href{https://arxiv.org/abs/1407.7144}{Non-Abelian moduli on domain walls}.
+\bibitem{skyrme} R. Battye and P. Sutcliffe. \href{https://arxiv.org/abs/hep-th/0602220}{Skyrmions with massive pions}. Includes the massless-pion comparison.
+\bibitem{qk} E. R. C. Abraham and P. K. Townsend. \href{https://doi.org/10.1016/0370-2693(92)90122-K}{Q-kinks} (1992).
+\bibitem{geom} A. Alonso-Izquierdo et al. \href{https://arxiv.org/abs/2311.12728}{Geometric construction of non-linear sigma models with Q-ball/Q-kink solutions}.
+\bibitem{moments} D. Gerth et al. \href{https://arxiv.org/abs/2104.06029}{The Hausdorff moment problem in the light of ill-posedness of type I}.
+\end{thebibliography}
+\end{document}

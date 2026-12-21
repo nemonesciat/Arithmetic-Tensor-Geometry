@@ -1,4 +1,4 @@
-"""Build a 38-paper reading route without modifying the original benchmark."""
+"""Build a 39-paper reading route without modifying the original benchmark."""
 from pathlib import Path
 from html import escape as esc
 import json,re
@@ -34,9 +34,9 @@ routes=[
  'The value of adaptivity depends on the question. At cap three a binary biquadratic divisibility profile needs 17 adaptive probes or 36 fixed ones. For exact recovery of an unrestricted real linear map from partial views, adapting the views gives no worst-case saving. A separate obstacle arises when different laws agree on every allowed experiment.',
  ['vi-theorem-4','xx-theorem-3','xxiii-theorem-1','xxxii-theorem-2']),
 ('Applications','What does it cost to keep a useful record?',
- 'XXXIII XXXIV XXXV XXXVI XXXVII XXXVIII',
- 'Rounding can change the preferred training order or turn a contraction into a finite machine. Communication adds deadlines. A record also has to survive the next transformation if the original input is no longer available. This last requirement connects the consistency problem of Paper XXIV to the predictive experiment in XXXVII. In XXXVIII, count what can oscillate inside a network while both exits remain silent. A separate field-driven lattice binds a pair without walls and permits two readings that cancel residual vibration. Moving pulses distinguish inertia from the energy barrier against a change of internal record.',
- ['XXXIV-1','XXXV-1','XXXVI-5','xxiv-theorem-1','XXXVII-4','XXXVIII-3','XXXVIII-8','XXXVIII-9','XXXVIII-13'])]
+ 'XXXIII XXXIV XXXV XXXVI XXXVII XXXVIII XXXIX',
+ 'Rounding can change the preferred training order or turn a contraction into a finite machine. Communication adds deadlines. A record also has to survive the next transformation if the original input is no longer available. This last requirement connects the consistency problem of Paper XXIV to the predictive experiment in XXXVII. In XXXVIII, count what can oscillate inside a network while both exits remain silent. A separate field-driven lattice binds a pair without walls and permits two readings that cancel residual vibration. Moving pulses distinguish inertia from the energy barrier against a change of internal record. In XXXIX, a massive transition coexists with massless vacuum waves. Angular probes recover an internal metric that translation alone cannot see.',
+ ['XXXIV-1','XXXV-1','XXXVI-5','xxiv-theorem-1','XXXVII-4','XXXVIII-3','XXXVIII-8','XXXVIII-9','XXXVIII-13','XXXIX-4','XXXIX-6'])]
 questions=[
 ('Indispensable concepts','Can we identify what every minimum set of generators has in common? On the sign cube, compare the bases (a, b) and (a, ab). They recover the same answers but use different primitive features.'),
 ('Size and computation','Hold the bit budget fixed. Compare linear and multiplicative readers on the same questions and count operations as well as stored labels. Two signs generate three orthogonal parity features, yet linear readout of all three needs three coordinates.'),
@@ -51,7 +51,7 @@ total=len(results)
 intro=f'{len(papers)} review drafts · {len(original)} original catalogue entries · {len(supp)} applied statements'
 coverage=f'Of {total} entries, {sum(bool(r["lean"]) for r in original)} original records point to Lean declarations and {sum(bool(r["related_lean"]) for r in supp)} applied statements point to related Lean modules. These links cover selected steps. The count includes lemmas, propositions and proposals. It cannot be read as a count of fully formalized theorems.'
 title='What can a system afford to remember?'
-links=[('First hidden mass',base+'applied/xxxviii-3/'),('Rotation experiment',base+'applied/xxxvii-4/'),('Five-tick exchange',base+'applied/xxxvi-5/'),('Exact checks and training data',repo+'tree/main/experiments/05-prediction/'),('Lean scope',raw+'lean/ATG/Predictive.lean'),('Research wiki',repo+'wiki/Minimum-predictive-geometry'),('Causal states','https://arxiv.org/abs/cond-mat/9907176'),('Predictive representations','https://proceedings.neurips.cc/paper_files/paper/2001/hash/1e4d36177d71bbb3558e43af9577d70e-Abstract.html')]
+links=[('Massless waves',base+'applied/xxxix-1/'),('First hidden mass',base+'applied/xxxviii-3/'),('Rotation experiment',base+'applied/xxxvii-4/'),('Five-tick exchange',base+'applied/xxxvi-5/'),('Exact checks and training data',repo+'tree/main/experiments/05-prediction/'),('Lean scope',raw+'lean/ATG/Predictive.lean'),('Research wiki',repo+'wiki/Minimum-predictive-geometry'),('Causal states','https://arxiv.org/abs/cond-mat/9907176'),('Predictive representations','https://proceedings.neurips.cc/paper_files/paper/2001/hash/1e4d36177d71bbb3558e43af9577d70e-Abstract.html')]
 records=[]
 seen=[]
 for book,question,ids,text,featured in routes:
