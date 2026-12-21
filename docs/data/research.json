@@ -1,0 +1,1409 @@
+{
+  "title": "What can a system afford to remember?",
+  "status": "37 review drafts · 219 original catalogue entries · 36 applied statements",
+  "scope": "Of 255 entries, 83 original records point to Lean declarations and 27 applied statements point to related Lean modules. These links cover selected steps. The count includes lemmas, propositions and proposals. It cannot be read as a count of fully formalized theorems.",
+  "sections": [
+    {
+      "topic": "Generation",
+      "question": "Which complexity comes from the rule?",
+      "summary": "A three-variable quadratic with integer coefficients can generate a Liouville number from the divisibility of its iterates. To test a claim of emergence, first list what was supplied in the rule, seed and readout. The construction gives specific limits. Whether an integer seed in a regular integral quadratic can generate an algebraic irrational rate remains a separate question.",
+      "papers": [
+        {
+          "id": "III",
+          "title": "Moving prices in arithmetic tensor powers",
+          "pdf": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/iii/paper.pdf",
+          "results": [
+            {
+              "id": "iii-theorem-a",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iii-theorem-a/"
+            },
+            {
+              "id": "iii-theorem-b",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iii-theorem-b/"
+            },
+            {
+              "id": "iii-theorem-c",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iii-theorem-c/"
+            },
+            {
+              "id": "iii-proposition-line-142",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iii-proposition-line-142/"
+            },
+            {
+              "id": "iii-proposition-line-174",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iii-proposition-line-174/"
+            },
+            {
+              "id": "iii-proposed-bound",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iii-proposed-bound/"
+            },
+            {
+              "id": "iii-recovery-lemma",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iii-recovery-lemma/"
+            }
+          ]
+        },
+        {
+          "id": "VIII",
+          "title": "Realizing multilinear operations by projection and transcendental growth by deletion",
+          "pdf": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/viii/paper.pdf",
+          "results": [
+            {
+              "id": "viii-theorem-1",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/viii-theorem-1/"
+            },
+            {
+              "id": "viii-proposition-2",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/viii-proposition-2/"
+            },
+            {
+              "id": "viii-lemma-3",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/viii-lemma-3/"
+            },
+            {
+              "id": "viii-theorem-4",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/viii-theorem-4/"
+            }
+          ]
+        },
+        {
+          "id": "IX",
+          "title": "How many inputs reveal a group law?",
+          "pdf": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/ix/paper.pdf",
+          "results": [
+            {
+              "id": "ix-theorem-1",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/ix-theorem-1/"
+            },
+            {
+              "id": "ix-lemma-2",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/ix-lemma-2/"
+            },
+            {
+              "id": "ix-lemma-3",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/ix-lemma-3/"
+            },
+            {
+              "id": "ix-proposition-4",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/ix-proposition-4/"
+            }
+          ]
+        },
+        {
+          "id": "I",
+          "title": "Transcendental coefficient growth in ternary quadratic iteration",
+          "pdf": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/i/paper.pdf",
+          "results": [
+            {
+              "id": "i-theorem-1",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/i-theorem-1/"
+            },
+            {
+              "id": "i-lemma-1",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/i-lemma-1/"
+            },
+            {
+              "id": "i-lemma-2",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/i-lemma-2/"
+            },
+            {
+              "id": "i-corollary-1",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/i-corollary-1/"
+            },
+            {
+              "id": "i-theorem-2",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/i-theorem-2/"
+            },
+            {
+              "id": "i-corollary-2",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/i-corollary-2/"
+            }
+          ]
+        },
+        {
+          "id": "II",
+          "title": "Critical geometry and finite tests for arithmetic growth",
+          "pdf": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/ii/paper.pdf",
+          "results": [
+            {
+              "id": "ii-theorem-1",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/ii-theorem-1/"
+            },
+            {
+              "id": "ii-proposition-1",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/ii-proposition-1/"
+            },
+            {
+              "id": "ii-proposition-2",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/ii-proposition-2/"
+            },
+            {
+              "id": "ii-proposition-3",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/ii-proposition-3/"
+            },
+            {
+              "id": "ii-proposition-4",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/ii-proposition-4/"
+            },
+            {
+              "id": "ii-proposition-5",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/ii-proposition-5/"
+            },
+            {
+              "id": "ii-proposition-6",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/ii-proposition-6/"
+            },
+            {
+              "id": "ii-proposition-7",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/ii-proposition-7/"
+            },
+            {
+              "id": "ii-proposition-8",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/ii-proposition-8/"
+            },
+            {
+              "id": "ii-proposition-9",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/ii-proposition-9/"
+            },
+            {
+              "id": "ii-proposed-theorem",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/ii-proposed-theorem/"
+            },
+            {
+              "id": "ii-proposition-10",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/ii-proposition-10/"
+            }
+          ]
+        },
+        {
+          "id": "X",
+          "title": "Open and exceptional regions of arithmetic growth",
+          "pdf": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/x/paper.pdf",
+          "results": [
+            {
+              "id": "x-theorem-1",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/x-theorem-1/"
+            },
+            {
+              "id": "x-lemma-2",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/x-lemma-2/"
+            },
+            {
+              "id": "x-proposition-3",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/x-proposition-3/"
+            },
+            {
+              "id": "x-theorem-4",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/x-theorem-4/"
+            },
+            {
+              "id": "x-theorem-5",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/x-theorem-5/"
+            },
+            {
+              "id": "x-proposition-6",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/x-proposition-6/"
+            },
+            {
+              "id": "x-theorem-7",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/x-theorem-7/"
+            },
+            {
+              "id": "x-theorem-8",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/x-theorem-8/"
+            },
+            {
+              "id": "x-proposition-9",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/x-proposition-9/"
+            },
+            {
+              "id": "x-proposition-10",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/x-proposition-10/"
+            },
+            {
+              "id": "x-theorem-11",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/x-theorem-11/"
+            },
+            {
+              "id": "x-theorem-12",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/x-theorem-12/"
+            },
+            {
+              "id": "x-theorem-13",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/x-theorem-13/"
+            },
+            {
+              "id": "x-theorem-14",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/x-theorem-14/"
+            },
+            {
+              "id": "x-theorem-15",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/x-theorem-15/"
+            },
+            {
+              "id": "x-theorem-16",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/x-theorem-16/"
+            },
+            {
+              "id": "x-theorem-17",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/x-theorem-17/"
+            },
+            {
+              "id": "x-theorem-18",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/x-theorem-18/"
+            }
+          ]
+        },
+        {
+          "id": "XVIII",
+          "title": "The cost of an arithmetic invariant",
+          "pdf": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xviii/paper.pdf",
+          "results": [
+            {
+              "id": "xviii-theorem-1",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xviii-theorem-1/"
+            },
+            {
+              "id": "xviii-theorem-2",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xviii-theorem-2/"
+            },
+            {
+              "id": "xviii-theorem-3",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xviii-theorem-3/"
+            },
+            {
+              "id": "xviii-theorem-4",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xviii-theorem-4/"
+            },
+            {
+              "id": "xviii-theorem-5",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xviii-theorem-5/"
+            },
+            {
+              "id": "xviii-theorem-6",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xviii-theorem-6/"
+            },
+            {
+              "id": "xviii-theorem-7",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xviii-theorem-7/"
+            },
+            {
+              "id": "xviii-theorem-8",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xviii-theorem-8/"
+            },
+            {
+              "id": "xviii-theorem-9",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xviii-theorem-9/"
+            },
+            {
+              "id": "xviii-theorem-10",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xviii-theorem-10/"
+            }
+          ]
+        },
+        {
+          "id": "XIX",
+          "title": "What does a change of basis cost?",
+          "pdf": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xix/paper.pdf",
+          "results": [
+            {
+              "id": "xix-theorem-1",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xix-theorem-1/"
+            },
+            {
+              "id": "xix-theorem-2",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xix-theorem-2/"
+            },
+            {
+              "id": "xix-theorem-3",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xix-theorem-3/"
+            },
+            {
+              "id": "xix-representation-theorem",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xix-representation-theorem/"
+            },
+            {
+              "id": "xix-theorem-4",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xix-theorem-4/"
+            }
+          ]
+        }
+      ],
+      "featured": [
+        {
+          "id": "i-theorem-1",
+          "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/i-theorem-1/",
+          "description": "Iterate a three-variable integer quadratic and divide the least prime exponent in its coefficients at step n by 2ⁿ. The constructed limits are Liouville numbers. Intersecting integer countdown orbits give rational affine relations, while pairwise disjoint orbits give algebraic independence."
+        },
+        {
+          "id": "xvii-theorem-5",
+          "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xvii-theorem-5/",
+          "description": "Suppose normalized prime divisibility along an integer orbit tends to an algebraic irrational. Then the first repeated block of m consecutive divisibility increments starts later than any fixed multiple of m for all sufficiently large m."
+        }
+      ]
+    },
+    {
+      "topic": "Evolution",
+      "question": "What survives when outputs become inputs?",
+      "summary": "Paper XI keeps the static tensor orbit fixed while changing the feedback. The number of distinguishable growth rates can then follow four different laws. Paper XVII gives a conditional restriction on one possible rate. A lower bound on the memory it would need does not produce an example.",
+      "papers": [
+        {
+          "id": "XI",
+          "title": "One tensor orbit, four arithmetic growth laws",
+          "pdf": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xi/paper.pdf",
+          "results": [
+            {
+              "id": "xi-theorem-1",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xi-theorem-1/"
+            },
+            {
+              "id": "xi-proposition-2",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xi-proposition-2/"
+            },
+            {
+              "id": "xi-theorem-3",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xi-theorem-3/"
+            },
+            {
+              "id": "xi-proposition-4",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xi-proposition-4/"
+            },
+            {
+              "id": "xi-proposition-5",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xi-proposition-5/"
+            }
+          ]
+        },
+        {
+          "id": "XII",
+          "title": "Comparing tensor powers under embeddings that preserve iteration",
+          "pdf": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xii/paper.pdf",
+          "results": [
+            {
+              "id": "xii-proposition-1",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xii-proposition-1/"
+            },
+            {
+              "id": "xii-theorem-2",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xii-theorem-2/"
+            },
+            {
+              "id": "xii-theorem-3",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xii-theorem-3/"
+            },
+            {
+              "id": "xii-theorem-4",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xii-theorem-4/"
+            },
+            {
+              "id": "xii-theorem-5",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xii-theorem-5/"
+            }
+          ]
+        },
+        {
+          "id": "XIII",
+          "title": "Transcendental lattice growth with a fixed kernel in a changing tensor",
+          "pdf": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xiii/paper.pdf",
+          "results": [
+            {
+              "id": "xiii-theorem-1",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xiii-theorem-1/"
+            },
+            {
+              "id": "xiii-theorem-2",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xiii-theorem-2/"
+            },
+            {
+              "id": "xiii-theorem-3",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xiii-theorem-3/"
+            },
+            {
+              "id": "xiii-theorem-4",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xiii-theorem-4/"
+            },
+            {
+              "id": "xiii-theorem-5",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xiii-theorem-5/"
+            }
+          ]
+        },
+        {
+          "id": "XIV",
+          "title": "A solenoid with two-way feedback from an integral homogeneous map",
+          "pdf": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xiv/paper.pdf",
+          "results": [
+            {
+              "id": "xiv-theorem-1",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xiv-theorem-1/"
+            },
+            {
+              "id": "xiv-theorem-2",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xiv-theorem-2/"
+            },
+            {
+              "id": "xiv-theorem-3",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xiv-theorem-3/"
+            }
+          ]
+        },
+        {
+          "id": "XV",
+          "title": "Memory and learning in fractal tensor dynamics",
+          "pdf": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xv/paper.pdf",
+          "results": [
+            {
+              "id": "xv-theorem-1",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xv-theorem-1/"
+            }
+          ]
+        },
+        {
+          "id": "XVI",
+          "title": "When removable couplings leave arithmetic memory",
+          "pdf": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xvi/paper.pdf",
+          "results": [
+            {
+              "id": "xvi-theorem-1",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xvi-theorem-1/"
+            },
+            {
+              "id": "xvi-theorem-2",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xvi-theorem-2/"
+            },
+            {
+              "id": "xvi-theorem-3",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xvi-theorem-3/"
+            },
+            {
+              "id": "xvi-theorem-4",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xvi-theorem-4/"
+            },
+            {
+              "id": "xvi-theorem-5",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xvi-theorem-5/"
+            },
+            {
+              "id": "xvi-theorem-6",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xvi-theorem-6/"
+            },
+            {
+              "id": "xvi-theorem-7",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xvi-theorem-7/"
+            },
+            {
+              "id": "xvi-theorem-8",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xvi-theorem-8/"
+            }
+          ]
+        },
+        {
+          "id": "XVII",
+          "title": "The Geometry of Arithmetic Memory and the Emergence of Invariants",
+          "pdf": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xvii/paper.pdf",
+          "results": [
+            {
+              "id": "xvii-theorem-1",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xvii-theorem-1/"
+            },
+            {
+              "id": "xvii-theorem-2",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xvii-theorem-2/"
+            },
+            {
+              "id": "xvii-theorem-3",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xvii-theorem-3/"
+            },
+            {
+              "id": "xvii-recurrence-lemma",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xvii-recurrence-lemma/"
+            },
+            {
+              "id": "xvii-theorem-4",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xvii-theorem-4/"
+            },
+            {
+              "id": "xvii-theorem-5",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xvii-theorem-5/"
+            },
+            {
+              "id": "xvii-theorem-6",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xvii-theorem-6/"
+            }
+          ]
+        },
+        {
+          "id": "IV",
+          "title": "Transcendental arithmetic growth in integer spin systems",
+          "pdf": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/iv/paper.pdf",
+          "results": [
+            {
+              "id": "iv-theorem-a",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iv-theorem-a/"
+            },
+            {
+              "id": "iv-theorem-b",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iv-theorem-b/"
+            },
+            {
+              "id": "iv-lemma-1",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iv-lemma-1/"
+            },
+            {
+              "id": "iv-theorem-c",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iv-theorem-c/"
+            },
+            {
+              "id": "iv-proposition-1",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iv-proposition-1/"
+            },
+            {
+              "id": "iv-theorem-d",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iv-theorem-d/"
+            },
+            {
+              "id": "iv-theorem-e",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iv-theorem-e/"
+            },
+            {
+              "id": "iv-proposition-2",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iv-proposition-2/"
+            },
+            {
+              "id": "iv-proposition-3",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iv-proposition-3/"
+            },
+            {
+              "id": "iv-theorem-f",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iv-theorem-f/"
+            },
+            {
+              "id": "iv-theorem-g",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iv-theorem-g/"
+            },
+            {
+              "id": "iv-proposition-4",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iv-proposition-4/"
+            },
+            {
+              "id": "iv-theorem-h",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iv-theorem-h/"
+            },
+            {
+              "id": "iv-theorem-i",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iv-theorem-i/"
+            },
+            {
+              "id": "iv-theorem-j",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iv-theorem-j/"
+            },
+            {
+              "id": "iv-theorem-k",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/iv-theorem-k/"
+            }
+          ]
+        }
+      ],
+      "featured": [
+        {
+          "id": "xi-theorem-1",
+          "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xi-theorem-1/",
+          "description": "Changing how a tensor feeds outputs into the next step permits different growth laws for distinguishable outputs within one static tensor orbit. Standard rank and capacity data fail to distinguish them."
+        },
+        {
+          "id": "xvi-theorem-1",
+          "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xvi-theorem-1/",
+          "description": "For a coupled prime-adic update, the valuation of the input and of its coupling term determines how many memory states can be distinguished at a given precision."
+        }
+      ]
+    },
+    {
+      "topic": "Observation",
+      "question": "Which measurements identify a law?",
+      "summary": "The value of adaptivity depends on the question. At cap three a binary biquadratic divisibility profile needs 17 adaptive probes or 36 fixed ones. For exact recovery of an unrestricted real linear map from partial views, adapting the views gives no worst-case saving. A separate obstacle arises when different laws agree on every allowed experiment.",
+      "papers": [
+        {
+          "id": "V",
+          "title": "Pure tensor probes and the cost of a reference",
+          "pdf": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/v/paper.pdf",
+          "results": [
+            {
+              "id": "v-theorem-1",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/v-theorem-1/"
+            },
+            {
+              "id": "v-theorem-2",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/v-theorem-2/"
+            }
+          ]
+        },
+        {
+          "id": "XX",
+          "title": "The geometry of observation",
+          "pdf": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xx/paper.pdf",
+          "results": [
+            {
+              "id": "xx-theorem-1",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xx-theorem-1/"
+            },
+            {
+              "id": "xx-theorem-2",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xx-theorem-2/"
+            },
+            {
+              "id": "xx-theorem-3",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xx-theorem-3/"
+            },
+            {
+              "id": "xx-theorem-4",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xx-theorem-4/"
+            },
+            {
+              "id": "xx-theorem-5",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xx-theorem-5/"
+            },
+            {
+              "id": "xx-theorem-6",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xx-theorem-6/"
+            },
+            {
+              "id": "xx-theorem-7",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xx-theorem-7/"
+            },
+            {
+              "id": "xx-theorem-8",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xx-theorem-8/"
+            }
+          ]
+        },
+        {
+          "id": "VI",
+          "title": "Sharp dyadic probes for binary biquadratic forms",
+          "pdf": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/vi/paper.pdf",
+          "results": [
+            {
+              "id": "vi-theorem-1",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/vi-theorem-1/"
+            },
+            {
+              "id": "vi-lemma-2",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/vi-lemma-2/"
+            },
+            {
+              "id": "vi-theorem-3",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/vi-theorem-3/"
+            },
+            {
+              "id": "vi-theorem-4",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/vi-theorem-4/"
+            },
+            {
+              "id": "vi-lemma-5",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/vi-lemma-5/"
+            },
+            {
+              "id": "vi-lemma-6",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/vi-lemma-6/"
+            },
+            {
+              "id": "vi-theorem-7",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/vi-theorem-7/"
+            },
+            {
+              "id": "vi-theorem-8",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/vi-theorem-8/"
+            },
+            {
+              "id": "vi-theorem-9",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/vi-theorem-9/"
+            },
+            {
+              "id": "vi-lemma-10",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/vi-lemma-10/"
+            },
+            {
+              "id": "vi-theorem-11",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/vi-theorem-11/"
+            }
+          ]
+        },
+        {
+          "id": "VII",
+          "title": "Singular quartics and the cost of learning",
+          "pdf": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/vii/paper.pdf",
+          "results": [
+            {
+              "id": "vii-theorem-1",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/vii-theorem-1/"
+            },
+            {
+              "id": "vii-theorem-2",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/vii-theorem-2/"
+            },
+            {
+              "id": "vii-lemma-3",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/vii-lemma-3/"
+            }
+          ]
+        },
+        {
+          "id": "XXI",
+          "title": "Which invariants can we compute?",
+          "pdf": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxi/paper.pdf",
+          "results": [
+            {
+              "id": "xxi-theorem-1",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxi-theorem-1/"
+            },
+            {
+              "id": "xxi-theorem-2",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxi-theorem-2/"
+            },
+            {
+              "id": "xxi-theorem-3",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxi-theorem-3/"
+            },
+            {
+              "id": "xxi-theorem-4",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxi-theorem-4/"
+            },
+            {
+              "id": "xxi-theorem-5",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxi-theorem-5/"
+            },
+            {
+              "id": "xxi-proposition-line-181",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxi-proposition-line-181/"
+            },
+            {
+              "id": "xxi-theorem-6",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxi-theorem-6/"
+            },
+            {
+              "id": "xxi-theorem-7",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxi-theorem-7/"
+            },
+            {
+              "id": "xxi-theorem-8",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxi-theorem-8/"
+            }
+          ]
+        },
+        {
+          "id": "XXII",
+          "title": "The geometry beyond an orbit",
+          "pdf": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxii/paper.pdf",
+          "results": [
+            {
+              "id": "xxii-theorem-1",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxii-theorem-1/"
+            },
+            {
+              "id": "xxii-theorem-2",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxii-theorem-2/"
+            },
+            {
+              "id": "xxii-theorem-3",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxii-theorem-3/"
+            },
+            {
+              "id": "xxii-theorem-4",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxii-theorem-4/"
+            },
+            {
+              "id": "xxii-theorem-5",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxii-theorem-5/"
+            },
+            {
+              "id": "xxii-theorem-6",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxii-theorem-6/"
+            },
+            {
+              "id": "xxii-theorem-7",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxii-theorem-7/"
+            },
+            {
+              "id": "xxii-theorem-8",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxii-theorem-8/"
+            }
+          ]
+        },
+        {
+          "id": "XXIII",
+          "title": "Can internal observers tell two worlds apart?",
+          "pdf": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxiii/paper.pdf",
+          "results": [
+            {
+              "id": "xxiii-theorem-1",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiii-theorem-1/"
+            },
+            {
+              "id": "xxiii-theorem-2",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiii-theorem-2/"
+            },
+            {
+              "id": "xxiii-theorem-3",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiii-theorem-3/"
+            },
+            {
+              "id": "xxiii-theorem-4",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiii-theorem-4/"
+            },
+            {
+              "id": "xxiii-theorem-5",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiii-theorem-5/"
+            },
+            {
+              "id": "xxiii-theorem-6",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiii-theorem-6/"
+            },
+            {
+              "id": "xxiii-theorem-7",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiii-theorem-7/"
+            },
+            {
+              "id": "xxiii-theorem-8",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiii-theorem-8/"
+            },
+            {
+              "id": "xxiii-theorem-9",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiii-theorem-9/"
+            },
+            {
+              "id": "xxiii-theorem-10",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiii-theorem-10/"
+            },
+            {
+              "id": "xxiii-theorem-11",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiii-theorem-11/"
+            }
+          ]
+        },
+        {
+          "id": "XXIV",
+          "title": "The cost of making a diagram commute",
+          "pdf": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxiv/paper.pdf",
+          "results": [
+            {
+              "id": "xxiv-theorem-1",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiv-theorem-1/"
+            },
+            {
+              "id": "xxiv-theorem-2",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiv-theorem-2/"
+            },
+            {
+              "id": "xxiv-theorem-3",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiv-theorem-3/"
+            },
+            {
+              "id": "xxiv-theorem-4",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiv-theorem-4/"
+            },
+            {
+              "id": "xxiv-theorem-5",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiv-theorem-5/"
+            },
+            {
+              "id": "xxiv-theorem-6",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiv-theorem-6/"
+            },
+            {
+              "id": "xxiv-theorem-7",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiv-theorem-7/"
+            },
+            {
+              "id": "xxiv-theorem-8",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiv-theorem-8/"
+            },
+            {
+              "id": "xxiv-theorem-9",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiv-theorem-9/"
+            },
+            {
+              "id": "xxiv-theorem-10",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiv-theorem-10/"
+            },
+            {
+              "id": "xxiv-theorem-11",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiv-theorem-11/"
+            },
+            {
+              "id": "xxiv-theorem-12",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiv-theorem-12/"
+            }
+          ]
+        },
+        {
+          "id": "XXV",
+          "title": "Can consistency costs recover multiplication?",
+          "pdf": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxv/paper.pdf",
+          "results": [
+            {
+              "id": "xxv-theorem-1",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxv-theorem-1/"
+            },
+            {
+              "id": "xxv-theorem-2",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxv-theorem-2/"
+            },
+            {
+              "id": "xxv-theorem-3",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxv-theorem-3/"
+            },
+            {
+              "id": "xxv-theorem-4",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxv-theorem-4/"
+            }
+          ]
+        },
+        {
+          "id": "XXVI",
+          "title": "Can a system discover its own consistency cost?",
+          "pdf": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxvi/paper.pdf",
+          "results": [
+            {
+              "id": "xxvi-theorem-1",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxvi-theorem-1/"
+            },
+            {
+              "id": "xxvi-theorem-2",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxvi-theorem-2/"
+            },
+            {
+              "id": "xxvi-theorem-3",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxvi-theorem-3/"
+            },
+            {
+              "id": "xxvi-theorem-4",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxvi-theorem-4/"
+            },
+            {
+              "id": "xxvi-theorem-5",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxvi-theorem-5/"
+            },
+            {
+              "id": "xxvi-theorem-6",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxvi-theorem-6/"
+            }
+          ]
+        },
+        {
+          "id": "XXVII",
+          "title": "What geometry must every observer simulate?",
+          "pdf": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxvii/paper.pdf",
+          "results": [
+            {
+              "id": "xxvii-theorem-1",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxvii-theorem-1/"
+            },
+            {
+              "id": "xxvii-theorem-2",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxvii-theorem-2/"
+            },
+            {
+              "id": "xxvii-theorem-3",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxvii-theorem-3/"
+            },
+            {
+              "id": "xxvii-theorem-4",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxvii-theorem-4/"
+            }
+          ]
+        },
+        {
+          "id": "XXVIII",
+          "title": "Can an observer recover the geometry of its world?",
+          "pdf": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxviii/paper.pdf",
+          "results": [
+            {
+              "id": "xxviii-theorem-1",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxviii-theorem-1/"
+            },
+            {
+              "id": "xxviii-theorem-2",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxviii-theorem-2/"
+            },
+            {
+              "id": "xxviii-theorem-3",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxviii-theorem-3/"
+            },
+            {
+              "id": "xxviii-theorem-4",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxviii-theorem-4/"
+            }
+          ]
+        },
+        {
+          "id": "XXIX",
+          "title": "Can an observer learn the dimension of its world?",
+          "pdf": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxix/paper.pdf",
+          "results": [
+            {
+              "id": "xxix-theorem-1",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxix-theorem-1/"
+            },
+            {
+              "id": "xxix-theorem-2",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxix-theorem-2/"
+            },
+            {
+              "id": "xxix-theorem-3",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxix-theorem-3/"
+            },
+            {
+              "id": "xxix-theorem-4",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxix-theorem-4/"
+            },
+            {
+              "id": "xxix-theorem-5",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxix-theorem-5/"
+            }
+          ]
+        },
+        {
+          "id": "XXX",
+          "title": "Dimension from within",
+          "pdf": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxx/paper.pdf",
+          "results": [
+            {
+              "id": "xxx-theorem-1",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxx-theorem-1/"
+            },
+            {
+              "id": "xxx-theorem-2",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxx-theorem-2/"
+            },
+            {
+              "id": "xxx-theorem-3",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxx-theorem-3/"
+            },
+            {
+              "id": "xxx-theorem-4",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxx-theorem-4/"
+            },
+            {
+              "id": "xxx-theorem-5",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxx-theorem-5/"
+            }
+          ]
+        },
+        {
+          "id": "XXXI",
+          "title": "Can exchange laws determine geometry and arithmetic?",
+          "pdf": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxxi/paper.pdf",
+          "results": [
+            {
+              "id": "xxxi-theorem-1",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxxi-theorem-1/"
+            },
+            {
+              "id": "xxxi-theorem-2",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxxi-theorem-2/"
+            },
+            {
+              "id": "xxxi-theorem-3",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxxi-theorem-3/"
+            },
+            {
+              "id": "xxxi-theorem-4",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxxi-theorem-4/"
+            },
+            {
+              "id": "xxxi-theorem-5",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxxi-theorem-5/"
+            },
+            {
+              "id": "xxxi-theorem-6",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxxi-theorem-6/"
+            }
+          ]
+        },
+        {
+          "id": "XXXII",
+          "title": "Can an observer construct arithmetic from exchange laws?",
+          "pdf": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxxii/paper.pdf",
+          "results": [
+            {
+              "id": "xxxii-theorem-1",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxxii-theorem-1/"
+            },
+            {
+              "id": "xxxii-theorem-2",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxxii-theorem-2/"
+            },
+            {
+              "id": "xxxii-theorem-3",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxxii-theorem-3/"
+            },
+            {
+              "id": "xxxii-theorem-4",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxxii-theorem-4/"
+            },
+            {
+              "id": "xxxii-theorem-5",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxxii-theorem-5/"
+            }
+          ]
+        }
+      ],
+      "featured": [
+        {
+          "id": "vi-theorem-4",
+          "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/vi-theorem-4/",
+          "description": "If each test may depend on earlier answers, learning a binary biquadratic divisibility profile at cap H costs exactly 8H−7 tests for H at least two. At cap three this is 17 instead of 36 fixed tests."
+        },
+        {
+          "id": "xx-theorem-3",
+          "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xx-theorem-3/",
+          "description": "Choosing each projection after seeing earlier measurements cannot reduce the worst-case number of views required to reconstruct an unrestricted linear map exactly."
+        },
+        {
+          "id": "xxiii-theorem-1",
+          "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiii-theorem-1/",
+          "description": "Two distinct integral algebra structures give the same public observation histories to observers using the allowed local operations, even with finitely many parallel tensor copies."
+        },
+        {
+          "id": "xxxii-theorem-2",
+          "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxxii-theorem-2/",
+          "description": "For a process of finite prediction rank r, probabilities of words through length 2r−1 generate the entire observable field. A known rank bound permits reconstruction of a finite linear predictor."
+        }
+      ]
+    },
+    {
+      "topic": "Applications",
+      "question": "What does it cost to keep a useful record?",
+      "summary": "Rounding can change the preferred training order or turn a contraction into a finite machine. Communication adds deadlines. A record also has to survive the next transformation if the original input is no longer available. This last requirement connects the consistency problem of Paper XXIV to the predictive experiment in XXXVII.",
+      "papers": [
+        {
+          "id": "XXXIII",
+          "title": "Arithmetic spectra and the geometry of learning order",
+          "pdf": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxiii-order.pdf",
+          "results": [
+            {
+              "id": "XXXIII-1",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxiii-1/"
+            },
+            {
+              "id": "XXXIII-2",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxiii-2/"
+            }
+          ]
+        },
+        {
+          "id": "XXXIV",
+          "title": "Arithmetic resolution and the geometry of predictability",
+          "pdf": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxiv-resolution.pdf",
+          "results": [
+            {
+              "id": "XXXIV-1",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxiv-1/"
+            },
+            {
+              "id": "XXXIV-2",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxiv-2/"
+            }
+          ]
+        },
+        {
+          "id": "XXXV",
+          "title": "The arithmetic dynamics of representation",
+          "pdf": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxv-realizations.pdf",
+          "results": [
+            {
+              "id": "XXXV-1",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxv-1/"
+            },
+            {
+              "id": "XXXV-2",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxv-2/"
+            },
+            {
+              "id": "XXXV-3",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxv-3/"
+            },
+            {
+              "id": "XXXV-4",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxv-4/"
+            },
+            {
+              "id": "XXXV-5",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxv-5/"
+            },
+            {
+              "id": "XXXV-6",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxv-6/"
+            },
+            {
+              "id": "XXXV-7",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxv-7/"
+            },
+            {
+              "id": "XXXV-8",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxv-8/"
+            },
+            {
+              "id": "XXXV-9",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxv-9/"
+            },
+            {
+              "id": "XXXV-10",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxv-10/"
+            },
+            {
+              "id": "XXXV-11",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxv-11/"
+            },
+            {
+              "id": "XXXV-12",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxv-12/"
+            },
+            {
+              "id": "XXXV-13",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxv-13/"
+            },
+            {
+              "id": "XXXV-14",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxv-14/"
+            },
+            {
+              "id": "XXXV-15",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxv-15/"
+            },
+            {
+              "id": "XXXV-16",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxv-16/"
+            },
+            {
+              "id": "XXXV-17",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxv-17/"
+            },
+            {
+              "id": "XXXV-18",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxv-18/"
+            },
+            {
+              "id": "XXXV-19",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxv-19/"
+            },
+            {
+              "id": "XXXV-20",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxv-20/"
+            },
+            {
+              "id": "XXXV-21",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxv-21/"
+            }
+          ]
+        },
+        {
+          "id": "XXXVI",
+          "title": "Radix, orthogonal frames and the loss of arithmetic memory",
+          "pdf": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxvi-radix.pdf",
+          "results": [
+            {
+              "id": "XXXVI-1",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvi-1/"
+            },
+            {
+              "id": "XXXVI-2",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvi-2/"
+            },
+            {
+              "id": "XXXVI-3",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvi-3/"
+            },
+            {
+              "id": "XXXVI-4",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvi-4/"
+            },
+            {
+              "id": "XXXVI-5",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvi-5/"
+            },
+            {
+              "id": "XXXVI-6",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvi-6/"
+            },
+            {
+              "id": "XXXVI-7",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvi-7/"
+            }
+          ]
+        },
+        {
+          "id": "XXXVII",
+          "title": "What must two predictors agree on? Minimal states and the cost of updating them",
+          "pdf": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xxxvii-prediction.pdf",
+          "results": [
+            {
+              "id": "XXXVII-1",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvii-1/"
+            },
+            {
+              "id": "XXXVII-2",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvii-2/"
+            },
+            {
+              "id": "XXXVII-3",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvii-3/"
+            },
+            {
+              "id": "XXXVII-4",
+              "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvii-4/"
+            }
+          ]
+        }
+      ],
+      "featured": [
+        {
+          "id": "XXXIV-1",
+          "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxiv-1/",
+          "description": "Two planar quadratic losses can favor the same order in exact arithmetic yet reverse their preferred rounded order when the coordinate axes rotate. Small changes in the driving terms preserve this reversal."
+        },
+        {
+          "id": "XXXV-1",
+          "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxv-1/",
+          "description": "Every finite deterministic transition table can run on integer states under nearest rounding of a rational affine contraction. Without rounding, all starting states coalesce after two steps."
+        },
+        {
+          "id": "XXXVI-5",
+          "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvi-5/",
+          "description": "On a line, a sequence of integer divisions decides whether one tick beyond travel time suffices. Nine labels per edge can carry four decimal messages in five ticks, yet five messages cannot arrive in six ticks even though enough complete transcripts exist."
+        },
+        {
+          "id": "xxiv-theorem-1",
+          "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiv-theorem-1/",
+          "description": "Readers sharing an evolving record must agree on a partition that remains valid after updates. Merely distinguishing states with conflicting future predictions can require fewer labels."
+        },
+        {
+          "id": "XXXVII-4",
+          "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvii-4/",
+          "description": "If a record predicts one parity well but loses information about other parities reached by the allowed transformations, its internal updates must sometimes fail. With cyclic shifts, one perfectly readable bit and at most 1% update errors require at least 91.92% of the original bit count."
+        }
+      ]
+    }
+  ],
+  "open_questions": [
+    [
+      "Indispensable concepts",
+      "Can we identify what every minimum set of generators has in common? On the sign cube, compare the bases (a, b) and (a, ab). They recover the same answers but use different primitive features."
+    ],
+    [
+      "Size and computation",
+      "Hold the bit budget fixed. Compare linear and multiplicative readers on the same questions and count operations as well as stored labels. Two signs generate three orthogonal parity features, yet linear readout of all three needs three coordinates."
+    ],
+    [
+      "Compression over time",
+      "Replace uniform masks with one random bit flip per tick. Measure how the prediction error and the probability of a wrong record change with the number of ticks. The uniform-action proof does not settle the local case."
+    ],
+    [
+      "When geometry is forced",
+      "Test whether fixing a cost for both the encoder and decoder rules out shears. Use unequal singular values as a diagnostic, and compare with a free inverse in the decoder."
+    ],
+    [
+      "Independent discovery",
+      "Train predictors on disjoint observations and test their agreement on withheld interventions. Shared response classes would support a task-relative claim. Stronger claims about intelligence or inevitable mathematical discovery need additional evidence."
+    ]
+  ]
+}

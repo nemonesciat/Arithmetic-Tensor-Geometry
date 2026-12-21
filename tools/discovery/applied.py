@@ -167,3 +167,4 @@ if home not in s:
     save(p,s+f'\n## Applied supplement\n\n- [Papers XXXIII–XXXVII]({home})\n- [Theorem statements and proof scope]({data})\n')
 
 runpy.run_path(str(Path(__file__).with_name('contextualize.py')))
+runpy.run_path(str(Path(__file__).with_name('synthesis.py')))

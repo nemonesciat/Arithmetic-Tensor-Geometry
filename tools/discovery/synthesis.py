@@ -1,0 +1,119 @@
+"""Build a 37-paper reading route without modifying the original benchmark."""
+from pathlib import Path
+from html import escape as esc
+import json,re
+root=Path(__file__).resolve().parents[2]
+out=root/'docs'
+def read(name):
+    return json.loads((out/'data'/f'{name}.json').read_text('utf8'))
+def save(path,s):
+    path.parent.mkdir(parents=True,exist_ok=True)
+    path.write_text(s.rstrip()+'\n','utf8',newline='\n')
+
+base=read('manifest')['site']
+url=base+'research/'
+repo='https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/'
+raw=repo+'blob/main/'
+original=read('theorems')
+supp=read('applied')
+results={r['id']:r for r in original+supp}
+papers={p['id']:(p['title'],p['pdf']) for p in read('papers')}
+for r in supp:
+    papers[r['paper']]=(r['title'],r['pdf'])
+routes=[
+('Generation','Which complexity comes from the rule?',
+ 'III VIII IX I II X XVIII XIX',
+ 'A three-variable quadratic with integer coefficients can generate a Liouville number from the divisibility of its iterates. To test a claim of emergence, first list what was supplied in the rule, seed and readout. The construction gives specific limits. Whether an integer seed in a regular integral quadratic can generate an algebraic irrational rate remains a separate question.',
+ ['i-theorem-1','xvii-theorem-5']),
+('Evolution','What survives when outputs become inputs?',
+ 'XI XII XIII XIV XV XVI XVII IV',
+ 'Paper XI keeps the static tensor orbit fixed while changing the feedback. The number of distinguishable growth rates can then follow four different laws. Paper XVII gives a conditional restriction on one possible rate. A lower bound on the memory it would need does not produce an example.',
+ ['xi-theorem-1','xvi-theorem-1']),
+('Observation','Which measurements identify a law?',
+ 'V XX VI VII XXI XXII XXIII XXIV XXV XXVI XXVII XXVIII XXIX XXX XXXI XXXII',
+ 'The value of adaptivity depends on the question. At cap three a binary biquadratic divisibility profile needs 17 adaptive probes or 36 fixed ones. For exact recovery of an unrestricted real linear map from partial views, adapting the views gives no worst-case saving. A separate obstacle arises when different laws agree on every allowed experiment.',
+ ['vi-theorem-4','xx-theorem-3','xxiii-theorem-1','xxxii-theorem-2']),
+('Applications','What does it cost to keep a useful record?',
+ 'XXXIII XXXIV XXXV XXXVI XXXVII',
+ 'Rounding can change the preferred training order or turn a contraction into a finite machine. Communication adds deadlines. A record also has to survive the next transformation if the original input is no longer available. This last requirement connects the consistency problem of Paper XXIV to the predictive experiment in XXXVII.',
+ ['XXXIV-1','XXXV-1','XXXVI-5','xxiv-theorem-1','XXXVII-4'])]
+questions=[
+('Indispensable concepts','Can we identify what every minimum set of generators has in common? On the sign cube, compare the bases (a, b) and (a, ab). They recover the same answers but use different primitive features.'),
+('Size and computation','Hold the bit budget fixed. Compare linear and multiplicative readers on the same questions and count operations as well as stored labels. Two signs generate three orthogonal parity features, yet linear readout of all three needs three coordinates.'),
+('Compression over time','Replace uniform masks with one random bit flip per tick. Measure how the prediction error and the probability of a wrong record change with the number of ticks. The uniform-action proof does not settle the local case.'),
+('When geometry is forced','Test whether fixing a cost for both the encoder and decoder rules out shears. Use unequal singular values as a diagnostic, and compare with a free inverse in the decoder.'),
+('Independent discovery','Train predictors on disjoint observations and test their agreement on withheld interventions. Shared response classes would support a task-relative claim. Stronger claims about intelligence or inevitable mathematical discovery need additional evidence.')]
+example='Three fair independent bits arrive. You may keep one bit, then someone asks for a uniformly chosen coordinate. Store the majority and answer with it. You succeed in 18 of 24 cases. But 100 and 010 both have majority zero. Flipping the first bit sends them to 000 and 110, with opposite majorities. The old majority and the instruction cannot determine the new majority.'
+conclusion='When every flip and cyclic shift must update the stored label exactly, even two bits cannot beat chance on individual coordinates. One bit still tracks total parity perfectly. The question and the permitted changes jointly determine what a small memory can preserve.'
+pilot='All 4,140 partitions of the eight states were checked. In a separate pilot, 40 linear predictors retained every answer under compensated rotation before rounding. Keeping only signs changed the best recoverable score across rotations for 19 of 20 width-three networks and 5 of 20 width-six networks. Width and storage changed together. This tests a finite example, not convergence of large models.'
+priority='I would ask reviewers to examine the paired-mask bound in XXXVII and the one-extra-tick criterion in XXXVI first. Both have short finite examples and proofs with clear assumptions. Paper I remains the priority for a deeper arithmetic review. The minimum response quotient itself has classical precedents in causal states and predictive state representations. Priority for the newer bounds remains open.'
+total=len(results)
+intro=f'{len(papers)} review drafts · {len(original)} original catalogue entries · {len(supp)} applied statements'
+coverage=f'Of {total} entries, {sum(bool(r["lean"]) for r in original)} original records point to Lean declarations and {sum(bool(r["related_lean"]) for r in supp)} applied statements point to related Lean modules. These links cover selected steps. The count includes lemmas, propositions and proposals. It cannot be read as a count of fully formalized theorems.'
+title='What can a system afford to remember?'
+links=[('Rotation experiment',base+'applied/xxxvii-4/'),('Five-tick exchange',base+'applied/xxxvi-5/'),('Exact checks and training data',repo+'tree/main/experiments/05-prediction/'),('Lean scope',raw+'lean/ATG/Predictive.lean'),('Research wiki',repo+'wiki/Minimum-predictive-geometry'),('Causal states','https://arxiv.org/abs/cond-mat/9907176'),('Predictive representations','https://proceedings.neurips.cc/paper_files/paper/2001/hash/1e4d36177d71bbb3558e43af9577d70e-Abstract.html')]
+records=[]
+seen=[]
+for book,question,ids,text,featured in routes:
+    section=dict(topic=book,question=question,summary=text,papers=[],featured=[dict(id=i,url=results[i]['url'],description=results[i]['description']) for i in featured])
+    for i in ids.split():
+        seen.append(i)
+        parts=[r for r in results.values() if r['paper']==i]
+        assert parts
+        section['papers'].append(dict(id=i,title=papers[i][0],pdf=papers[i][1],results=[dict(id=r['id'],url=r['url']) for r in parts]))
+    records.append(section)
+assert sorted(seen)==sorted(papers) and total==len(original)+len(supp)
+save(out/'data/research.json',json.dumps(dict(title=title,status=intro,scope=coverage,sections=records,open_questions=questions),ensure_ascii=False,indent=2))
+md=['# '+title,intro,'[All papers and result links]('+url+') · [Machine-readable guide]('+base+'data/research.json)',coverage,'## One bit, two jobs',example,conclusion,pilot,' · '.join(f'[{s}]({u})' for s,u in links)]
+def link(s,u):
+    return f'<a href="{esc(u)}">{esc(s)}</a>'
+h=[f'<nav>{link("ATG",base)} / {link("Original results",base+"results/")} / {link("Applied results",base+"applied/")} / {link("JSON",base+"data/research.json")}</nav><main><small>{intro}</small><h1>{title}</h1>',
+'<p class="lead">A good answer today can be a poor memory for tomorrow. Which distinctions must survive the next operation?</p>',
+'<nav>'+' · '.join(link(r['topic'],'#'+r['topic'].lower()) for r in records)+' · '+link('Open questions','#open')+'</nav>',
+'<section><h2>One bit, two jobs</h2><p>'+example+'</p><p class="call">'+conclusion+'</p><p>'+pilot+'</p><p>'+' · '.join(link(*pair) for pair in links)+'</p></section>']
+for r in records:
+    head=r['topic']+' · '+r['question']
+    md+=['## '+head,r['summary']]
+    h+=[f'<section id="{r["topic"].lower()}"><small>{r["topic"]}</small><h2>{r["question"]}</h2><p>{r["summary"]}</p>']
+    for f in r['featured']:
+        t=results[f['id']]
+        label=t['paper']+' · '+(t.get('label') or 'Theorem '+t['id'].split('-')[-1])
+        md.append(f'[{label}]({f["url"]}) — '+f['description'])
+        h.append('<p>'+link(label,f['url'])+' — '+esc(f['description'])+'</p>')
+    h.append(f'<details><summary>Browse {len(r["papers"])} papers and their results</summary>')
+    for p in r['papers']:
+        h.append('<h3>'+link(p['id']+' · '+p['title'],p['pdf'])+'</h3><ul>')
+        for f in p['results']:
+            t=results[f['id']]
+            h.append('<li>'+link(t.get('heading') or t.get('summary') or t['id'],f['url'])+'</li>')
+        h.append('</ul>')
+    h.append('</details></section>')
+md+=['## What needs review',priority,'## Five questions for the next experiments']
+h+=['<section id="open"><h2>What needs review</h2><p>'+priority+'</p><p>'+coverage+'</p><h2>Five questions for the next experiments</h2>']
+for name,q in questions:
+    md+=['**'+name+'** — '+q]
+    h.append('<p><b>'+name+'</b> — '+q+'</p>')
+credit='OpenAI Codex developed the mathematical arguments, code and selected formalizations under Ben Krueger’s research direction and curation. See individual credits for additional contributions and review.'
+md.append(credit)
+h.append('</section></main><footer>'+credit+' '+link('Original paper credits',base+'review/')+'</footer>')
+save(root/'notes/visibility/research-synthesis.md','\n\n'.join(md))
+css="""body{margin:auto;padding:4vw;max-width:800px;background:#faf9f4;color:#16342f;font:17px/1.6 system-ui}a{color:#075f57;text-underline-offset:3px}h1,h2,.lead{font:normal clamp(2.2rem,6vw,4rem)/1.1 Georgia}h2{font-size:2rem;margin:.5em 0}.lead{font-size:1.45rem;line-height:1.4}section,nav,footer{margin:2rem 0;padding:1.4rem 0;border-top:1px solid #b4c7bc}.call,details{background:#eaf1ed;padding:1rem;border-left:4px solid #08564a}summary{cursor:pointer;font-weight:bold}small,footer{font-size:.9rem}li{margin:.5rem 0}"""
+schema=json.dumps({'@context':'https://schema.org','@type':'CollectionPage','url':url,'name':title})
+save(out/'research/index.html',f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title} · ATG</title><link rel="canonical" href="{url}"><meta name="description" content="A guide to tensor iteration, arithmetic memory and observation with experiments, proof coverage and open questions.">
+<script type="application/ld+json">{schema}</script><style>{css}</style></head><body>'''+'\n'.join(h)+'</body></html>')
+for d in ('','papers','results','data','lean','applied','explore'):
+    p=out/d/'index.html'
+    s=re.sub('<!-- synthesis -->.*?<!-- /synthesis -->','',p.read_text('utf8'),flags=re.S)
+    banner='<!-- synthesis --><p>'+link(f'Research guide · All {len(papers)} papers, {total} results and five open questions',url)+'</p><!-- /synthesis -->'
+    s=re.sub('<main[^>]*>',lambda m:m[0]+banner,s,count=1)
+    assert banner in s
+    save(p,s)
+p=out/'sitemap.xml'
+s=p.read_text('utf8')
+if url not in s:
+    save(p,s.replace('</urlset>',f'<url><loc>{url}</loc></url>\n</urlset>'))
+p=out/'llms.txt'
+s=p.read_text('utf8')
+if url not in s:
+    save(p,s+'\n## Research guide\n\n- [All papers by theme]('+url+')\n- [Paper and result map]('+base+'data/research.json)')

@@ -1,5 +1,13 @@
 # Volume III research in book order
 
+[Research synthesis](research-synthesis.md) · [All 37 drafts and 255 result entries](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/research/)
+
+## Where the three books meet
+
+Use the three-bit world twice. In Generation, build all seven nonconstant parity signs from three independent signs. In Evolution, demand that a record update after an arbitrary mask and cyclic shift. In Observation, ask first for total parity and then for one random coordinate. A single bit answers the first perfectly. Under exact updates even two bits cannot beat chance on the second. This is a finite example of the distinction between describing and maintaining a law. Compare XXIV, XXVII and XXXVII.
+
+**Review order.** Check the uniform-mask pairing and entropy hypotheses in XXXVII, the causal converse in XXXVI and the arithmetic independence argument in I. For the next pilot hold total bit count fixed as width varies. Reserve unseen interventions for evaluation. The linear antipodal holdout in XXXVII tests coordinate freedom only. The five questions and their proposed controls are in the synthesis.
+
 ## A record that must evolve
 
 [XXXVII draft 1](paper-xxxvii-prediction.pdf) · [Code and data](../../experiments/05-prediction/) · [Explore the rotation experiment](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvii-4/)

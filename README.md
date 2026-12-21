@@ -1,5 +1,10 @@
 # What Survives Transformation?
 
+[All 37 drafts and 255 result entries](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/research/) · [Research synthesis](notes/visibility/research-synthesis.md) · [Machine-readable map](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/research.json)
+
+<details>
+<summary>Applied papers and interactive experiments · XXXIII–XXXVII</summary>
+
 [XXXVII · What must two predictors agree on?](notes/visibility/paper-xxxvii-prediction.pdf) · [Explore the rotation experiment](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvii-4/) · [Code and data](experiments/05-prediction/)
 
 [Applied theorem supplement · XXXIII–XXXVII](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/) · [Frame programs](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/How-many-bits-are-in-a-frame)
@@ -11,6 +16,8 @@
 **Applied review drafts** · [XXXIII · Learning order](notes/visibility/paper-xxxiii-order.pdf) · [XXXIV · Arithmetic resolution](notes/visibility/paper-xxxiv-resolution.pdf) · [Paired experiment](experiments/03-optimization/representation/)
 
 [Arithmetic and the order of learning](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/tree/main/experiments/03-optimization) · [Interactive optimization pilot](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/optimization/)
+
+</details>
 
 *A First Course in Arithmetic Tensor Geometry*
 
@@ -38,7 +45,7 @@ Each paper has a PDF, an editorial abstract, a TeX source archive and a BibTeX e
 
 | Resource | What you'll find |
 |---|---|
-| [Paper library](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Paper-library) | Browse 32 research drafts by topic, with a guide and PDF for each paper. |
+| [Paper library](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Paper-library) | Browse the original 32 drafts and five applied drafts by topic, with a guide and PDF for each paper. |
 | [Theorem catalogue](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Theorem-catalogue) | Find a result by question and jump to its exact statement in the manuscript. |
 | [Lean proof index](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Lean-proof-index) | Find the Lean modules associated with each paper and inspect individual declarations. |
 

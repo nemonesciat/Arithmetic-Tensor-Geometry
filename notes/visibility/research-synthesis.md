@@ -1,0 +1,77 @@
+# What can a system afford to remember?
+
+37 review drafts · 219 original catalogue entries · 36 applied statements
+
+[All papers and result links](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/research/) · [Machine-readable guide](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/research.json)
+
+Of 255 entries, 83 original records point to Lean declarations and 27 applied statements point to related Lean modules. These links cover selected steps. The count includes lemmas, propositions and proposals. It cannot be read as a count of fully formalized theorems.
+
+## One bit, two jobs
+
+Three fair independent bits arrive. You may keep one bit, then someone asks for a uniformly chosen coordinate. Store the majority and answer with it. You succeed in 18 of 24 cases. But 100 and 010 both have majority zero. Flipping the first bit sends them to 000 and 110, with opposite majorities. The old majority and the instruction cannot determine the new majority.
+
+When every flip and cyclic shift must update the stored label exactly, even two bits cannot beat chance on individual coordinates. One bit still tracks total parity perfectly. The question and the permitted changes jointly determine what a small memory can preserve.
+
+All 4,140 partitions of the eight states were checked. In a separate pilot, 40 linear predictors retained every answer under compensated rotation before rounding. Keeping only signs changed the best recoverable score across rotations for 19 of 20 width-three networks and 5 of 20 width-six networks. Width and storage changed together. This tests a finite example, not convergence of large models.
+
+[Rotation experiment](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvii-4/) · [Five-tick exchange](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvi-5/) · [Exact checks and training data](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/tree/main/experiments/05-prediction/) · [Lean scope](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/Predictive.lean) · [Research wiki](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Minimum-predictive-geometry) · [Causal states](https://arxiv.org/abs/cond-mat/9907176) · [Predictive representations](https://proceedings.neurips.cc/paper_files/paper/2001/hash/1e4d36177d71bbb3558e43af9577d70e-Abstract.html)
+
+## Generation · Which complexity comes from the rule?
+
+A three-variable quadratic with integer coefficients can generate a Liouville number from the divisibility of its iterates. To test a claim of emergence, first list what was supplied in the rule, seed and readout. The construction gives specific limits. Whether an integer seed in a regular integral quadratic can generate an algebraic irrational rate remains a separate question.
+
+[I · Theorem 1](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/i-theorem-1/) — Iterate a three-variable integer quadratic and divide the least prime exponent in its coefficients at step n by 2ⁿ. The constructed limits are Liouville numbers. Intersecting integer countdown orbits give rational affine relations, while pairwise disjoint orbits give algebraic independence.
+
+[XVII · Theorem 5](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xvii-theorem-5/) — Suppose normalized prime divisibility along an integer orbit tends to an algebraic irrational. Then the first repeated block of m consecutive divisibility increments starts later than any fixed multiple of m for all sufficiently large m.
+
+## Evolution · What survives when outputs become inputs?
+
+Paper XI keeps the static tensor orbit fixed while changing the feedback. The number of distinguishable growth rates can then follow four different laws. Paper XVII gives a conditional restriction on one possible rate. A lower bound on the memory it would need does not produce an example.
+
+[XI · Theorem 1](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xi-theorem-1/) — Changing how a tensor feeds outputs into the next step permits different growth laws for distinguishable outputs within one static tensor orbit. Standard rank and capacity data fail to distinguish them.
+
+[XVI · Theorem 1](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xvi-theorem-1/) — For a coupled prime-adic update, the valuation of the input and of its coupling term determines how many memory states can be distinguished at a given precision.
+
+## Observation · Which measurements identify a law?
+
+The value of adaptivity depends on the question. At cap three a binary biquadratic divisibility profile needs 17 adaptive probes or 36 fixed ones. For exact recovery of an unrestricted real linear map from partial views, adapting the views gives no worst-case saving. A separate obstacle arises when different laws agree on every allowed experiment.
+
+[VI · Theorem 4](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/vi-theorem-4/) — If each test may depend on earlier answers, learning a binary biquadratic divisibility profile at cap H costs exactly 8H−7 tests for H at least two. At cap three this is 17 instead of 36 fixed tests.
+
+[XX · Theorem 3](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xx-theorem-3/) — Choosing each projection after seeing earlier measurements cannot reduce the worst-case number of views required to reconstruct an unrestricted linear map exactly.
+
+[XXIII · Theorem 1](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiii-theorem-1/) — Two distinct integral algebra structures give the same public observation histories to observers using the allowed local operations, even with finitely many parallel tensor copies.
+
+[XXXII · Theorem 2](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxxii-theorem-2/) — For a process of finite prediction rank r, probabilities of words through length 2r−1 generate the entire observable field. A known rank bound permits reconstruction of a finite linear predictor.
+
+## Applications · What does it cost to keep a useful record?
+
+Rounding can change the preferred training order or turn a contraction into a finite machine. Communication adds deadlines. A record also has to survive the next transformation if the original input is no longer available. This last requirement connects the consistency problem of Paper XXIV to the predictive experiment in XXXVII.
+
+[XXXIV · Theorem 1](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxiv-1/) — Two planar quadratic losses can favor the same order in exact arithmetic yet reverse their preferred rounded order when the coordinate axes rotate. Small changes in the driving terms preserve this reversal.
+
+[XXXV · Theorem 1](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxv-1/) — Every finite deterministic transition table can run on integer states under nearest rounding of a rational affine contraction. Without rounding, all starting states coalesce after two steps.
+
+[XXXVI · Theorem 5](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvi-5/) — On a line, a sequence of integer divisions decides whether one tick beyond travel time suffices. Nine labels per edge can carry four decimal messages in five ticks, yet five messages cannot arrive in six ticks even though enough complete transcripts exist.
+
+[XXIV · Theorem 1](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiv-theorem-1/) — Readers sharing an evolving record must agree on a partition that remains valid after updates. Merely distinguishing states with conflicting future predictions can require fewer labels.
+
+[XXXVII · Theorem 4](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvii-4/) — If a record predicts one parity well but loses information about other parities reached by the allowed transformations, its internal updates must sometimes fail. With cyclic shifts, one perfectly readable bit and at most 1% update errors require at least 91.92% of the original bit count.
+
+## What needs review
+
+I would ask reviewers to examine the paired-mask bound in XXXVII and the one-extra-tick criterion in XXXVI first. Both have short finite examples and proofs with clear assumptions. Paper I remains the priority for a deeper arithmetic review. The minimum response quotient itself has classical precedents in causal states and predictive state representations. Priority for the newer bounds remains open.
+
+## Five questions for the next experiments
+
+**Indispensable concepts** — Can we identify what every minimum set of generators has in common? On the sign cube, compare the bases (a, b) and (a, ab). They recover the same answers but use different primitive features.
+
+**Size and computation** — Hold the bit budget fixed. Compare linear and multiplicative readers on the same questions and count operations as well as stored labels. Two signs generate three orthogonal parity features, yet linear readout of all three needs three coordinates.
+
+**Compression over time** — Replace uniform masks with one random bit flip per tick. Measure how the prediction error and the probability of a wrong record change with the number of ticks. The uniform-action proof does not settle the local case.
+
+**When geometry is forced** — Test whether fixing a cost for both the encoder and decoder rules out shears. Use unequal singular values as a diagnostic, and compare with a free inverse in the decoder.
+
+**Independent discovery** — Train predictors on disjoint observations and test their agreement on withheld interventions. Shared response classes would support a task-relative claim. Stronger claims about intelligence or inevitable mathematical discovery need additional evidence.
+
+OpenAI Codex developed the mathematical arguments, code and selected formalizations under Ben Krueger’s research direction and curation. See individual credits for additional contributions and review.

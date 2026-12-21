@@ -106,3 +106,12 @@ for name,folder in [('theorems','results'),('applied','applied')]:
             assert data('results/'+slug)==item
 assert standalone==set(json.loads(Path(__file__).with_name('context.json').read_text('utf8'))['description'])
 print('Reading guides verified on both indexes and all',len(standalone),'pages.')
+
+guide=data('research')
+rows=[p for section in guide['sections'] for p in section['papers']]
+all_entries=list(results.values())+data('applied')
+expected={(r['paper'],r['id'],r['url']) for r in all_entries}
+actual=[(p['id'],r['id'],r['url']) for p in rows for r in p['results']]
+assert sorted(actual)==sorted(expected) and len(actual)==len(all_entries)
+assert len(rows)==len({p['id'] for p in rows})
+print(f"Research guide covers {len(rows)} papers and {len(actual)} entries exactly once.")

@@ -1,5 +1,7 @@
 # Research site and archival preparation
 
+The final stage of `applied.py` runs `synthesis.py`. Edit its reading routes and review notes there, regenerate, and validate. Each paper belongs to one route. Featured results can connect routes. The outputs are `docs/research/`, `docs/data/research.json` and `notes/visibility/research-synthesis.md`. Copy the Markdown to `Research-synthesis.md` in the separate wiki checkout when updating that guide. The original 32-paper benchmark stays fixed.
+
 Run `python tools/discovery/applied.py` after editing the applied papers or the reading guides in `context.json`. This also runs `contextualize.py` on the frozen library. Each stable result ID needs one standalone description. An entry in `specific` overrides the paper-level setup. The guide is separate from manuscript excerpts and evidence. Run `python tools/discovery/validate.py` after regeneration.
 
 [Public site](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/) · [JSON manifest](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/manifest.json) · [Correction tracker](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/issues)
