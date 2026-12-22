@@ -1,0 +1,160 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue}
+\newtheorem{theorem}{Theorem}
+\newcommand{\N}{\mathbb N}
+\newcommand{\RCA}{\mathsf{RCA}_0}
+\newcommand{\WKL}{\mathsf{WKL}_0}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+\emergencystretch=2em
+\begin{document}
+{\small PAPER XLVII / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+\section*{A moving observer and the cost of missing data\\Catalan numbers in history reconstruction}
+\href{https://orcid.org/0009-0006-4942-2716}{Ben Krueger} proposed the question and directed the investigation. OpenAI Codex developed the arguments, code and text. Independent review pending.
+
+\begin{abstract}
+A sensor spends two ticks at each site of a one-sided additive cellular automaton modulo $m\ge2$. It reports a symbol or a marked erasure at every tick. For each fixed periodic erasure pattern we obtain a computable selector with bounded lookahead. Allowing the erasures to vary, even at density zero, makes the finite-to-global principle equivalent over $\RCA$ to weak K\"onig's lemma. With $O(\log N)$ erasures through $N$ sites only finitely many seeds fit, all computable relative to the record. For even $m$ any computable unbounded nondecreasing multiplier of that logarithm permits examples without a computable seed. In the binary case a fixed finite-state sensor can choose its skips using earlier readings. A Catalan convolution gives both the recovery bound and the arithmetic isolation used in the reversal.
+\end{abstract}
+
+\section{Which object is being classified?}
+Fix $R=\mathbb Z/m\mathbb Z$. A seed $x$ on sites $j\ge0$ evolves by $F=I+S$, where $(Sx)_j=x_{j-1}$ with zero left boundary. The tensor $\mathbf 1\{c=a+b\}$ describes every local update. At time $t$ a sensor reads site $\lfloor t/2\rfloor$. The record is an infinite stream over $R\cup\{*\}$ with $*$ marking a missing value. Set
+\[
+ y_j=(F^{2j}x)_j,\qquad z_j=(F^{2j+1}x)_j .
+\]
+The instrument never changes its trajectory. Its erasure pattern may be fixed or part of the input. Let $E(N)$ count missing entries among the first $N$ pairs. Finite consistency means every finite prefix fits some seed. A selector outputs one compatible seed for each consistent input.
+
+Paper XLVI varied the times of sparse observations. Here we fix the clock and ask what missing data can do. We distinguish the existence principle, the uniform search problem and the complexity of an individual solution. A logical classification refers to a law, an observation convention and a class of records together. The same local tensor will occur on both sides of our results.
+
+\section{The trace of the scanner}
+The even trace is a computably invertible triangular change of variables. At site $j$ the current seed bit or residue enters with coefficient one, and the remaining terms use only earlier sites. For $C_n=\binom{2n}{n}/(n+1)$ computed over the integers, we have
+\[
+ z_j=\sum_{i=0}^j C_{j-i}y_i .
+\]
+To see this let $H_t(u)=\sum_{j\ge0}(F^{2j+t}x)_j u^j$. The update gives
+$H_{t+1}=H_t+uH_{t+2}$. With $H_0$ prescribed the solution is unique, by induction first on degree and then on $t$. The Catalan series $C=1+uC^2$ gives $H_t=C^tH_0$. This calculation takes place over any commutative ring. It explains why the arithmetic of the same counting sequence enters all moduli. Compare the binomial and Catalan transformations in \cite{barry}.
+
+\begin{theorem}
+For each fixed periodic mask of retained entries, a computable selector exists with bounded lookahead in sites. The result also holds for a fixed eventually periodic mask.
+\end{theorem}
+\begin{proof}
+Group one period of pairs into a block. The map from blocks of $y$ to retained outputs is a causal linear convolution, since shifting by a whole period preserves the mask. For the zero output let $K_n$ be the possible first input blocks of solutions through $n$ blocks. These are decreasing subsets of a finite set, so choose $d\ge1$ after stabilization.
+
+For any finitely consistent output, take a first block from a solution through $d$ blocks. For any $n\ge d$ compare to a solution through $n$. The first-block difference belongs to $K_d=K_n$. Add a homogeneous solution through $n$ with that difference. Thus the chosen first block allows arbitrarily long extensions. Subtract its contribution and shift one block. The residual problem is again finitely consistent with the same convolution. Iterate, breaking ties by finite enumeration, then invert the even trace. This uses at most $d$ blocks including the current one. The same stabilization argument first chooses the whole transient prefix if present, after which the periodic argument applies.
+\end{proof}
+
+The proof supplies a finite constant for each fixed mask and modulus. It does not give a uniform stopping test for the last strict drop. It applies to a finite-state clock without external input, since its output is eventually periodic. The memory used for the convolution need not be bounded.
+
+\section{A logarithmic bound from an old determinant}
+\begin{theorem}
+Suppose $E(2^n)\le Bn+C$ for all $n\ge0$, with nonnegative integer $B,C$. There are at most $m^B$ compatible seeds. Every such seed is computable relative to the record, individually.
+\end{theorem}
+\begin{proof}
+If two complete traces coincide on pairs $L,\ldots,2L-1$, their $y$ differences on $0,\ldots,L-1$ vanish too. Indeed, after subtracting the known block, the equations for $z$ on that block have matrix
+\[
+ (C_{1+i+j})_{0\le i,j<L}
+\]
+on the earlier differences in reverse order. Its determinant is one, a classical Catalan Hankel identity \cite{kratt}. For completeness let $P_{ik}$ count nonnegative up/down walks from height zero to $2k+1$ in $2i+1$ steps. Splitting a Dyck path after $2i+1$ steps gives this matrix as $PP^{\mathsf T}$. The matrix $P$ is lower triangular with diagonal one. In particular the inverse works over $R$ even for composite $m$.
+
+Infinitely many blocks $[2^j,2^{j+1})$ have at most $B$ erased entries, since otherwise the total eventually grows at least as $(B+1)n-O(1)$. Every earlier seed prefix among actual realizations is determined by the filled block, hence takes at most $m^B$ values. More than $m^B$ seeds would already separate at a common finite length.
+
+Each seed in a finite solution set has an isolating finite prefix. Hardcode that prefix. Above it, enumerate levels of the finite-branching tree of fitting seed words until all surviving words agree on the next digit. Failure to agree forever would give a second path by compactness. Repeat. This is nonuniform in the record.
+\end{proof}
+
+In particular $E(N)=o(\log N)$ forces uniqueness if consistent. The proof does not identify a uniform procedure for selecting an isolated path when several are possible.
+
+\section{An arithmetic addressing calculation}
+Fix a prime power $q=p^a$ exactly dividing $m$. Use data positions $d_i=p^{B_i}$ where the $B_i$ are strictly increasing odd multiples of $a$. For a target $B=B_i$ take an even multiple $K$ of $a$ larger than $B$ and read the odd trace at
+\[
+ J=p^K-1+p^B .
+\]
+\begin{theorem}
+The coefficient $C_{J-d_i}$ is a unit modulo $q$. Every other data position $p^A\le J$ has $C_{J-p^A}=0\bmod q$.
+\end{theorem}
+\begin{proof}
+Write $N=p^K+p^B-p^A$. No available exponent is $K$ and $J<p^{K+1}$. By Kummer's carry formula \cite{gran}, $v_p(C_{N-1})$ counts carries in doubling $N-1$ in base $p$, less $v_p(N)$. At $A=B$ the $K$ carries cancel the denominator exactly.
+
+For odd $p$ and $A<B$, the bottom $A$ digits of $N-1$ are $p-1$, the next digit is $p-2$, then come $p-1$ digits up to position $B-1$ (positions numbered from zero). The carry persists through position $B-1$ and stops at $B$. The isolated top digit one generates none. The valuation is $B-A$. For $B<A$ the bottom $B$ digits carry and the carry stops at $B$. A second run at positions $A$ through $K-1$ gives valuation $K-A$ after subtraction. Both quantities are at least $a$.
+
+For $p=2$, $v_2(C_{N-1})$ is the binary digit sum of $N$ minus one, by the same carry formula. The two differences of powers give respectively $B-A$ and $K-A$ again.
+\end{proof}
+
+\section{Almost complete records}
+\begin{theorem}
+For each fixed $m\ge2$, the principle that every finitely consistent scanner record with $E(N)=o(N)$ has a seed is equivalent over $\RCA$ to weak K\"onig's lemma. With records given as streams, producing a seed on this promise has Weihrauch degree WKL.
+\end{theorem}
+\begin{proof}
+For the upper bound, take the tree of finite seed words fitting the corresponding initial segment of pairs. Membership is a finite simulation, truncation preserves all earlier readings and finite consistency gives nodes at every level. A fixed finite alphabet can be coded in binary blocks. A path yields a seed.
+
+For the converse use the standard separation formulation of weak K\"onig's lemma \cite{dhs}. Two injections have disjoint ranges. We must output bits equal to one on the first range and zero on the second. Choose $p^a\Vert m$, put $b=m/p$ and take $B_i=a(2i+1)$. Erase the even readings at the data positions and prescribe all other even readings to be zero. Intended data values are $0$ or $b$, distinct modulo $q=p^a$.
+
+At stage $s$ visit $i=\nu_2(s+1)$, so each index is visited unboundedly often. Choose $K$ the least even multiple of $a$ above $B_i$ and all earlier choices of $K$. This gives strictly increasing addresses $J$, with $p^K\le J<p^{K+1}$. If $i$ has appeared by stage $s$ in either range, request its corresponding bit $v$ by prescribing
+\[
+ z_J=C_{p^K-1} b v\pmod m .
+\]
+Otherwise leave this address erased. At all other odd readings, erase exactly those positions $j$ with some $d_i\le j$ for which $p\nmid C_{j-d_i}$. Set the rest to zero. An address always belongs to this potential erasure set.
+
+Any finite list of requests is consistent. Place $bv$ at each requested data position and zero elsewhere. The off-target coefficients vanish modulo $p$ by Theorem 3, hence vanish modulo $m$ after multiplication by $b$. This also checks the prescribed zeros. Conversely, for \emph{any} fitting seed the stronger isolation modulo $p^a$ forces the requested $y_{d_i}$ to equal $bv$ modulo $q$. This step does not assume that unrequested data were chosen from the intended two values. Testing equality to $b$ modulo $q$ now gives a separator.
+
+For the density estimate the number of nonzero Catalan residues modulo $p$ below $p^r$ is at most
+\[
+ (r+1)\left(\frac{p+1}{2}\right)^r\quad(p\text{ odd}),\qquad r+1\quad(p=2).
+\]
+Indeed for odd $p$ a nonzero $C_n$ requires exactly $v_p(n+1)$ carries in doubling $n$. Its trailing digits $p-1$ already account for those carries. Every remaining digit is at most $(p-1)/2$. For two use the digit sum formula. There are at most $r+1$ data positions in this range. Taking the union of the translated supports and the data sites gives density zero, also between consecutive powers. For fixed modulus the stage search up to a given site is bounded by that site plus one. The digit counts, exponential bounds and finite-prefix construction use finite arithmetic in $\RCA$.
+
+For the uniform lower bound take a sequence of binary streams with at most one one each. On each visit inspect the first $s+1$ digits of stream $i$ and, if a one occurs, request the opposite parity to its position. Extracting the data bits solves parallel LLPO, equivalent to WKL \cite[Theorem 8.2]{bg}. The tree construction gives the other direction.
+\end{proof}
+
+\begin{theorem}
+For even $m$ and every computable nondecreasing unbounded positive integer function $h$, some computable finitely consistent record with
+\[
+ E(N)=O\big((1+\log N)h(N)\big)
+\]
+has no computable compatible seed. It can also have density-zero erasures. In contrast, even at $E(N)\le \lfloor\log_2 N\rfloor+2$ for $N\ge1$, no continuous selector exists on the whole promised class.
+\end{theorem}
+\begin{proof}
+Use $p=2$ and space the increasing odd multiples $B_i$ of $a$ so that $h(2^{B_i})\ge i+1$. There are at most $h(N)$ data sites below $N$ and each costs one even erasure and at most $1+\lfloor\log_2 N\rfloor$ odd erasures, since the odd Catalan numbers have indices $2^k-1$. The previous density estimate still applies. At stage $s$ run program $i$ on input $i$ for $s$ steps. If it halts with a bit, request its opposite. A computable seed would give a computable total sequence of extracted bits contradicting its own program index.
+
+For the second assertion erase $y_0$, prescribe all later $y$ to be zero and erase exactly the odd-channel entries at $2^k-1$, setting the others to zero. Both $y_0=0$ and $y_0=m/2$ work. Restoring a single arbitrarily late erased odd-channel entry to the value for either choice distinguishes the choices. Even if that coefficient is a nonunit modulo $m$, it is a unit modulo the full two-power dividing $m$. Thus the two continuations force disjoint residue classes there. A continuous decision for $x_0=y_0$ at the original record cannot accommodate both. The number of erased indices $2^k-1<N$ is $\lfloor\log_2 N\rfloor+1$.
+\end{proof}
+
+
+\section{A sensor that decides from its own readings}
+\begin{theorem}
+For $m=2$ one fixed deterministic finite-state sensor on the same trajectory, deciding what to keep solely from its past retained readings and a periodic clock, suffices for the weak K\"onig's lemma reversal and the uniform WKL lower bound. The hard records have density-zero erasures and may satisfy the bound of Theorem 5 for any given $h$.
+\end{theorem}
+\begin{proof}
+Group sites in fours starting at $j=0,4,8,\ldots$. At each block use two flags $A,B$ initially zero. If $A=1$, skip $y_j,z_j,z_{j+1}$. If $B=1$, skip $z_{j+3}$. Keep every other reading. Set the next flags to $y_{j+1},y_{j+2}$, which are always retained. Thus the sensor can decide before each tick without looking at the symbol it might discard.
+
+Use data positions $d_i=2^{B_i}$ with increasing even exponents at least two. Choose the addressing exponents $K$ odd, strictly increasing and larger than the targeted exponent. The isolation proof needs only distinct exponents in the binary case. Each address $J=2^K-1+d_i$ is three modulo four. For each block prescribe the following flags by filling the preceding block's two control readings. Set $A=1$ exactly at data sites $j$. Set $B=1$ when $j+3$ lies in the union of the sets $d_i+\{2^r-1:r\ge0\}$ but is not an address with a current request. Neither flag is needed in the initial block. All decisions are computable from the input by finite searches.
+
+Let $u$ be the even sequence consisting of these control bits and zeros elsewhere. Its support is disjoint from the data. Prescribe $u$ at all retained even sites. On retained odd sites prescribe $(C*u)_l$, adding the requested bit at each requested address $l$. Indeed a data bit can alter an odd reading only at offsets $0,1,3,7,15,\ldots$. Offsets zero and one are covered by $A$. All others end at sites three modulo four and are covered by $B$ except for the desired isolated requests. Subtracting the known control contribution therefore recovers exactly the separation construction. Any consistent finite collection of requests can be realized by filling the data accordingly and inverting the even trace. Conversely every compatible seed must obey each request.
+
+The extra skips cost at most three per data site in addition to the translated supports. The upper bound still follows from the binary tree since the controller can be simulated on each finite prefix. For the slower loss bounds space the even exponents as in Theorem 5. The clock and decision rule are independent of these choices.
+\end{proof}
+
+This removes external skip commands. The control bits are part of the measured values and can be chosen through the seed. This distinction matters if one further requires a simple specified seed or a controller with no information channel reserved for instructions.
+
+\section{Interpretation and tests}
+The result at logarithmic cost concerns individual computability. The failure of a common selector is compatible with a finite list of individually computable histories. Above that scale the assertion is existential over masks. No single excess erasure count forces hardness. Our sensor is autonomous in its motion. The sparse erasures and recorded values in the reversal carry information from the instance. The construction does not attribute that information to the unobserved dynamics.
+
+Related work treats automatic sequences in linear cellular automata \cite{ry}, erasure decoding for convolutional codes \cite{trs} and the logical strength of infinite constraint systems \cite{patey}. The series calculation, classical determinants, carry counts and separation principles are ingredients. We seek review of their combination for this scanner, especially the erasure threshold. Priority remains open. For odd $p$ the upper construction uses at most $O((1+\log N)^2N^{\log_p((p+1)/2)})$ erasures. Is the exponent necessary for odd moduli? Can feedback achieve the same effect without reserved control positions?
+
+\clearpage
+\section*{Reproducibility and limits}
+Run \texttt{python notes/visibility/moving\_probe.py}. Direct evolution checks the trace formula on 53,922 seeds modulo $2,3,4,6,8,9,12$. Additional checks test 59 isolating rows modulo prime powers and 4,096 integer entries of the Hankel factorization. The feedback test constructs seeds for all 16 assignments to four data sites in a 580-site window. It runs the update directly and checks that the retained traces differ from the control trace only at the expected requests. These finite tests do not certify the infinite statements.
+
+From \texttt{lean} run \texttt{lake env lean ATG/MovingProbe.lean}. The standalone module proves the natural-number trace recurrence and convolution, finite stabilization and its conditional transfer, and the dyadic counting step assuming block injectivity. The generating series identification, Hankel proof, arithmetic isolation and logical classifications are manuscript proofs. The stabilization proof uses classical reasoning. Its Lean axiom list does not measure the reverse-mathematical strength of the scanner.
+
+\begin{thebibliography}{9}\small
+\bibitem{barry} P. Barry, \href{https://arxiv.org/abs/1912.01124}{A note on Riordan arrays with Catalan halves}.
+\bibitem{kratt} C. Krattenthaler, \href{https://arxiv.org/abs/0709.3044}{Determinants of (generalised) Catalan numbers}.
+\bibitem{gran} A. Granville, \href{https://www.sas.rochester.edu/mth/sites/doug-ravenel/otherpapers/granville.pdf}{Binomial coefficients modulo prime powers}.
+\bibitem{dhs} F. G. Dorais, J. L. Hirst and P. Shafer, \href{https://math.hawaii.edu/home/jla/170-534-1-PB.pdf}{Reverse mathematics, trichotomy, and dichotomy}, p. 10.
+\bibitem{bg} V. Brattka and G. Gherardi, \href{https://arxiv.org/abs/0905.4679}{Weihrauch degrees, omniscience principles and weak computability}.
+\bibitem{ry} E. Rowland and R. Yassawi, \href{https://arxiv.org/abs/1209.6008}{A characterization of $p$-automatic sequences as columns of linear cellular automata}.
+\bibitem{trs} V. Tom\'as, J. Rosenthal and R. Smarandache, \href{https://arxiv.org/abs/1006.3156}{Decoding of convolutional codes over the erasure channel}.
+\bibitem{patey} L. Patey, \href{https://ludovicpatey.com/media/research/dichotomy-extended.pdf}{The complexity of satisfaction problems in reverse mathematics}.
+\end{thebibliography}
+\end{document}

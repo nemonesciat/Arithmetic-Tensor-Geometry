@@ -1,5 +1,9 @@
 # Volume III research programme · From measurement to reliable records
 
+[Paper XLVII · A moving observer and the cost of missing data](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Paper-XLVII-A-moving-observer-and-the-cost-of-missing-data) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xlvii-probe.pdf) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/MovingProbe.lean) · [Experiment](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/moving_probe.py)
+
+Review draft. One sensor visits each site twice. Catalan numbers govern how many missing measurements can leave a history computationally inaccessible.
+
 [Paper XLVI · One reading or two?](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Paper-XLVI-One-reading-or-two) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xlvi-pascal.pdf) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/PascalWitness.lean) · [Experiment](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/pascal_witness.py)
 
 Review draft. Under the same binary evolution, an observer can verify every finite prefix of a record yet have no algorithm for constructing one compatible infinite history.
