@@ -1,20 +1,33 @@
 # What Survives Transformation?
 
+## Four results for review
+
+[Adaptive divisibility tests](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/vi-theorem-4/) · [Maintaining a shared bit](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiv-theorem-2/) · [One extra tick on a path](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvi-5/) · [Prediction and update errors](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvii-4/)
+
+The 43 drafts contain 304 entries, including lemmas and consequences. Selected checks by a contributing AI and partial Lean proofs are documented. Independent specialist review and priority checks remain open.
+
+[Volume III research programme and review questions](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Volume-III-research-programme) · [Status by paper](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/research/)
+
 [All 43 drafts and 304 result entries](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/research/) · [Research synthesis](notes/visibility/research-synthesis.md) · [Machine-readable map](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/research.json)
+
+<details>
+<summary>Recent drafts and research links</summary>
 
 [XLIII · Calibrating edge precisions from alternate paths](notes/visibility/paper-xliii-calibration.pdf) · [Convergence](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xliii-1/) · [Lean lemmas](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/ObserverCalibration.lean)
 
 [XLII · Can persistence select a geometry?](notes/visibility/paper-xlii-geometry.pdf) · [Internal readers](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xlii-5/) · [Claude’s subgroup argument and extensions](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xlii-6/) · [Collaborator assessment through XLI](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Third-party-assessment-21-December-2026)
 
-[XLI · Can a persistent record select its own size?](notes/visibility/paper-xli-scale.pdf) · [Optimal geometry](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xli-3/) · [Internal reader](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xli-4/)
+[XLI · Radius optimization for cyclic phase codes under prescribed tension](notes/visibility/paper-xli-scale.pdf) · [Optimal geometry](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xli-3/) · [Internal reader](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xli-4/)
 
-[XL · The inertia of information](notes/visibility/paper-xl-support.pdf) · [Cost of protecting a record](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xl-7/) · [Research programme](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Paper-XL-The-inertia-of-information)
+[XL · Coding costs for oscillator registers with fixed or writable supports](notes/visibility/paper-xl-support.pdf) · [Cost of protecting a record](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xl-7/) · [Research programme](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Paper-XL-The-inertia-of-information)
 
-[The inertia of information](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxviii-16/) · [Learning the metric and the law](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxix-9/)
+[Readout for rigid profiles](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxviii-16/) · [Learning the metric and the law](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxix-9/)
 
-[XXXIX · The geometry of persistence and the cost of motion](notes/visibility/paper-xxxix-inertia.pdf) · [Inertial measurements](experiments/07-inertia/) · [Research guide](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/The-geometry-of-persistence-and-the-cost-of-motion)
+[XXXIX · Traveling transitions and metric recovery in a nonlinear field model](notes/visibility/paper-xxxix-inertia.pdf) · [Inertial measurements](experiments/07-inertia/) · [Research guide](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/The-geometry-of-persistence-and-the-cost-of-motion)
 
-[XXXVIII · The least length of a hidden mode](notes/visibility/paper-xxxviii-transport.pdf) · [Build a hidden mode](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxviii-3/) · [Exact search](experiments/06-transport/)
+[XXXVIII · Hidden modes on metric graphs and readout bounds for rigid profiles](notes/visibility/paper-xxxviii-transport.pdf) · [Build a hidden mode](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxviii-3/) · [Exact search](experiments/06-transport/)
+
+</details>
 
 <details>
 <summary>Applied papers and interactive experiments · XXXIII–XLIII</summary>
@@ -98,7 +111,7 @@ The papers are drafts for review. Some Lean proofs cover individual steps of a l
 - [XXVI · Can a system discover its own consistency cost?](notes/visibility/paper-xxvi-internal-cost.pdf)
 - [XXVII · What geometry must every observer simulate?](notes/visibility/paper-xxvii-observation.pdf)
 - [XXVIII · Can an observer recover the geometry of its world?](notes/visibility/paper-xxviii-geometry.pdf)
-- [XXIX · Can an observer learn the dimension of its world?](notes/visibility/paper-xxix-dimension.pdf)
+- [XXIX · Inferring coordinate count from finite prime-power maps](notes/visibility/paper-xxix-dimension.pdf)
 - [XXX · Dimension from within](notes/visibility/paper-xxx-exchange.pdf)
 - [XXXI · Can exchange laws determine geometry and arithmetic?](notes/visibility/paper-xxxi-reconstruction.pdf)
 - [XXXII · Can an observer construct arithmetic from exchange laws?](notes/visibility/paper-xxxii-arithmetic.pdf)

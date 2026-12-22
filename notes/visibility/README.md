@@ -28,7 +28,7 @@ Pages 2–3 recover a graph, its smallest probability field and a history metric
 
 A finite routing tensor receives independent uniform inputs. Pages 4–6 separate exact realization of the maximum-entropy path measure from approximation. Page 7 classifies the dimensions shared by three prime scales. Pages 8–9 treat an evolving example and conditions for interpreting path counts spatially.
 
-## Paper XXIX · Can an observer learn the dimension of its world?
+## Paper XXIX · Inferring coordinate count from finite prime-power maps
 
 [Review draft](paper-xxix-dimension.pdf) · [Source](paper-xxix-dimension.tex) · [Lean](../../lean/ATG/InternalDimension.lean) · [Checks](internal_dimension.py)
 

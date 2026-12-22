@@ -1,5 +1,13 @@
 # Volume III research in book order
 
+## Four results for review
+
+[Adaptive divisibility tests](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/vi-theorem-4/) · [Maintaining a shared bit](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiv-theorem-2/) · [One extra tick on a path](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvi-5/) · [Prediction and update errors](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvii-4/)
+
+The 43 drafts contain 304 entries, including lemmas and consequences. Selected checks by a contributing AI and partial Lean proofs are documented. Independent specialist review and priority checks remain open.
+
+[Volume III research programme and review questions](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Volume-III-research-programme) · [Status by paper](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/research/)
+
 [Research synthesis](research-synthesis.md) · [All 43 drafts and 304 result entries](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/research/)
 
 [XLIII · Calibrating edge precisions from alternate paths](paper-xliii-calibration.pdf) · [Convergence](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xliii-1/) · [Lean lemmas](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/ObserverCalibration.lean)
@@ -8,9 +16,9 @@ The observer uses every alternate path to set future measurement precision. Rela
 
 [XLII · Can persistence select a geometry?](paper-xlii-geometry.pdf) · [Internal readers](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xlii-5/) · [Claude’s subgroup argument and extensions](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xlii-6/) · [Collaborator assessment through XLI](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Third-party-assessment-21-December-2026)
 
-[XLI · Can a persistent record select its own size?](paper-xli-scale.pdf) · [Optimal geometry](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xli-3/) · [Internal reader](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xli-4/)
+[XLI · Radius optimization for cyclic phase codes under prescribed tension](paper-xli-scale.pdf) · [Optimal geometry](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xli-3/) · [Internal reader](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xli-4/)
 
-[XL · The inertia of information](paper-xl-support.pdf) · [Cost of protecting a record](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xl-7/) · [Research programme](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Paper-XL-The-inertia-of-information)
+[XL · Coding costs for oscillator registers with fixed or writable supports](paper-xl-support.pdf) · [Cost of protecting a record](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xl-7/) · [Research programme](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Paper-XL-The-inertia-of-information)
 
 ## Distinguishable positions and recoverable comparisons
 
@@ -26,9 +34,9 @@ A common translation misses an arbitrarily large library stored in relative moti
 
 ## Transport as a test of all three books
 
-[The inertia of information](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxviii-16/) · [Learning the metric and the law](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxix-9/)
+[Readout for rigid profiles](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxviii-16/) · [Learning the metric and the law](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxix-9/)
 
-[XXXIX · The geometry of persistence and the cost of motion](paper-xxxix-inertia.pdf) · [Inertial measurements](../../experiments/07-inertia/) · [Research guide](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/The-geometry-of-persistence-and-the-cost-of-motion)
+[XXXIX · Traveling transitions and metric recovery in a nonlinear field model](paper-xxxix-inertia.pdf) · [Inertial measurements](../../experiments/07-inertia/) · [Research guide](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/The-geometry-of-persistence-and-the-cost-of-motion)
 
 Review the width price, the recovery of hidden angular geometry and the finite-radius continuation past the unrestricted threshold. The massless model has a prescribed nonlinear scale. Next test simultaneous calibration and readout error.
 

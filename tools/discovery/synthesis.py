@@ -20,6 +20,18 @@ results={r['id']:r for r in original+supp}
 papers={p['id']:(p['title'],p['pdf']) for p in read('papers')}
 for r in supp:
     papers[r['paper']]=(r['title'],r['pdf'])
+def review_status(i):
+    earlier = {'I':'31 and 33','II':'33','III':'33','IV':'34','V':'35','VI':'35'}
+    if i in earlier:
+        evidence = 'Earlier draft feedback in project issues '+earlier[i]+'.'
+    elif i in ('XL','XLI'):
+        evidence = 'Claude reports reading an earlier draft in full and testing selected claims.'
+    elif i in ('XX','XXIV','XXXV','XXXVI','XXXVII','XXXVIII'):
+        evidence = 'Claude reports selected checks on an earlier draft.'
+    else:
+        evidence = 'No claim of a full second reading in this guide.'
+    return 'Review draft. '+evidence+' Independent specialist review pending.'
+
 routes=[
 ('Generation','Which complexity comes from the rule?',
  'III VIII IX I II X XVIII XIX',
@@ -51,7 +63,7 @@ total=len(results)
 intro=f'{len(papers)} review drafts · {len(original)} original catalogue entries · {len(supp)} applied statements'
 coverage=f'Of {total} entries, {sum(bool(r["lean"]) for r in original)} original records point to Lean declarations and {sum(bool(r["related_lean"]) for r in supp)} applied statements point to related Lean modules. These links cover selected steps. The count includes lemmas, propositions and proposals. It cannot be read as a count of fully formalized theorems.'
 title='What can a system afford to remember?'
-links=[('Calibrating a network',base+'applied/xliii-1/'),('Geometry after damage',base+'applied/xlii-1/'),('Scale selection',base+'applied/xli-3/'),('Inertia of information',base+'applied/xl-3/'),('Massless waves',base+'applied/xxxix-1/'),('First hidden mass',base+'applied/xxxviii-3/'),('Rotation experiment',base+'applied/xxxvii-4/'),('Five-tick exchange',base+'applied/xxxvi-5/'),('Exact checks and training data',repo+'tree/main/experiments/05-prediction/'),('Lean scope',raw+'lean/ATG/Predictive.lean'),('Research wiki',repo+'wiki/Minimum-predictive-geometry'),('Causal states','https://arxiv.org/abs/cond-mat/9907176'),('Predictive representations','https://proceedings.neurips.cc/paper_files/paper/2001/hash/1e4d36177d71bbb3558e43af9577d70e-Abstract.html')]
+links=[('Calibrating a network',base+'applied/xliii-1/'),('Geometry after damage',base+'applied/xlii-1/'),('Scale selection',base+'applied/xli-3/'),('Oscillator coding costs',base+'applied/xl-3/'),('Traveling transitions',base+'applied/xxxix-1/'),('Hidden graph modes',base+'applied/xxxviii-3/'),('Rotation experiment',base+'applied/xxxvii-4/'),('Five-tick exchange',base+'applied/xxxvi-5/'),('Exact checks and training data',repo+'tree/main/experiments/05-prediction/'),('Lean scope',raw+'lean/ATG/Predictive.lean'),('Research wiki',repo+'wiki/Minimum-predictive-geometry'),('Causal states','https://arxiv.org/abs/cond-mat/9907176'),('Predictive representations','https://proceedings.neurips.cc/paper_files/paper/2001/hash/1e4d36177d71bbb3558e43af9577d70e-Abstract.html')]
 records=[]
 seen=[]
 for book,question,ids,text,featured in routes:
@@ -60,7 +72,7 @@ for book,question,ids,text,featured in routes:
         seen.append(i)
         parts=[r for r in results.values() if r['paper']==i]
         assert parts
-        section['papers'].append(dict(id=i,title=papers[i][0],pdf=papers[i][1],results=[dict(id=r['id'],url=r['url']) for r in parts]))
+        section['papers'].append(dict(id=i,review_status=review_status(i),title=papers[i][0],pdf=papers[i][1],results=[dict(id=r['id'],url=r['url']) for r in parts]))
     records.append(section)
 assert sorted(seen)==sorted(papers) and total==len(original)+len(supp)
 save(out/'data/research.json',json.dumps(dict(title=title,status=intro,scope=coverage,sections=records,open_questions=questions),ensure_ascii=False,indent=2))
@@ -71,6 +83,7 @@ h=[f'<nav>{link("ATG",base)} / {link("Original results",base+"results/")} / {lin
 '<p class="lead">A good answer today can be a poor memory for tomorrow. Which distinctions must survive the next operation?</p>',
 '<nav>'+' · '.join(link(r['topic'],'#'+r['topic'].lower()) for r in records)+' · '+link('Open questions','#open')+'</nav>',
 '<section><h2>One bit, two jobs</h2><p>'+example+'</p><p class="call">'+conclusion+'</p><p>'+pilot+'</p><p>'+' · '.join(link(*pair) for pair in links)+'</p></section>']
+h.append('<p>'+link('Review questions and programme','https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Volume-III-research-programme')+' · '+link('Scope of the collaborator checks',repo+'wiki/Third-party-assessment-21-December-2026')+'</p>')
 for r in records:
     head=r['topic']+' · '+r['question']
     md+=['## '+head,r['summary']]
@@ -82,7 +95,8 @@ for r in records:
         h.append('<p>'+link(label,f['url'])+' · '+link('Paper PDF',papers[t['paper']][1])+' — '+esc(f['description'])+'</p>')
     h.append(f'<details><summary>Browse {len(r["papers"])} papers and their results</summary>')
     for p in r['papers']:
-        h.append('<h3>'+link(p['id']+' · '+p['title'],p['pdf'])+'</h3><ul>')
+        md.append('**'+p['id']+'** · '+p['review_status'])
+        h.append('<h3>'+link(p['id']+' · '+p['title'],p['pdf'])+'</h3><p>'+esc(p['review_status'])+'</p><ul>')
         for f in p['results']:
             t=results[f['id']]
             h.append('<li>'+link(t.get('heading') or t.get('summary') or t['id'],f['url'])+' · '+link('Paper '+p['id']+' PDF',p['pdf'])+'</li>')
@@ -105,7 +119,10 @@ save(out/'research/index.html',f'''<!doctype html><html lang="en"><head><meta ch
 for d in ('','papers','results','data','lean','applied','explore'):
     p=out/d/'index.html'
     s=re.sub('<!-- synthesis -->.*?<!-- /synthesis -->','',p.read_text('utf8'),flags=re.S)
-    banner='<!-- synthesis --><p>'+link(f'Research guide · All {len(papers)} papers, {total} results and five open questions',url)+'</p><!-- /synthesis -->'
+    banner='<!-- synthesis --><p>'+link(f'Research guide · All {len(papers)} drafts, {total} entries and five open questions',url)+'</p><!-- /synthesis -->'
+    if not d:
+        picks = [('Adaptive divisibility tests','vi-theorem-4'),('Maintaining a shared bit','xxiv-theorem-2'),('One extra tick on a path','XXXVI-5'),('Prediction and update errors','XXXVII-4')]
+        banner=banner.replace('<!-- /synthesis -->','<section><h2>Four results for review</h2><p>'+' · '.join(link(label,results[key]['url']) for label,key in picks)+'</p><p>The catalogue includes lemmas and consequences. Independent specialist review is pending. '+link('Programme and review questions','https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Volume-III-research-programme')+'</p></section><!-- /synthesis -->')
     s=re.sub('<main[^>]*>',lambda m:m[0]+banner,s,count=1)
     assert banner in s
     save(p,s)

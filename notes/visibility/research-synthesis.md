@@ -14,7 +14,7 @@ When every flip and cyclic shift must update the stored label exactly, even two 
 
 All 4,140 partitions of the eight states were checked. In a separate pilot, 40 linear predictors retained every answer under compensated rotation before rounding. Keeping only signs changed the best recoverable score across rotations for 19 of 20 width-three networks and 5 of 20 width-six networks. Width and storage changed together. This tests a finite example, not convergence of large models.
 
-[Calibrating a network](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xliii-1/) · [Geometry after damage](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xlii-1/) · [Scale selection](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xli-3/) · [Inertia of information](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xl-3/) · [Massless waves](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxix-1/) · [First hidden mass](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxviii-3/) · [Rotation experiment](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvii-4/) · [Five-tick exchange](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvi-5/) · [Exact checks and training data](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/tree/main/experiments/05-prediction/) · [Lean scope](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/Predictive.lean) · [Research wiki](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Minimum-predictive-geometry) · [Causal states](https://arxiv.org/abs/cond-mat/9907176) · [Predictive representations](https://proceedings.neurips.cc/paper_files/paper/2001/hash/1e4d36177d71bbb3558e43af9577d70e-Abstract.html)
+[Calibrating a network](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xliii-1/) · [Geometry after damage](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xlii-1/) · [Scale selection](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xli-3/) · [Oscillator coding costs](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xl-3/) · [Traveling transitions](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxix-1/) · [Hidden graph modes](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxviii-3/) · [Rotation experiment](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvii-4/) · [Five-tick exchange](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvi-5/) · [Exact checks and training data](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/tree/main/experiments/05-prediction/) · [Lean scope](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/Predictive.lean) · [Research wiki](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Minimum-predictive-geometry) · [Causal states](https://arxiv.org/abs/cond-mat/9907176) · [Predictive representations](https://proceedings.neurips.cc/paper_files/paper/2001/hash/1e4d36177d71bbb3558e43af9577d70e-Abstract.html)
 
 ## Generation · Which complexity comes from the rule?
 
@@ -24,6 +24,22 @@ A three-variable quadratic with integer coefficients can generate a Liouville nu
 
 [XVII · Theorem 5](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xvii-theorem-5/) — Suppose normalized prime divisibility along an integer orbit tends to an algebraic irrational. Then the first repeated block of m consecutive divisibility increments starts later than any fixed multiple of m for all sufficiently large m.
 
+**III** · Review draft. Earlier draft feedback in project issues 33. Independent specialist review pending.
+
+**VIII** · Review draft. No claim of a full second reading in this guide. Independent specialist review pending.
+
+**IX** · Review draft. No claim of a full second reading in this guide. Independent specialist review pending.
+
+**I** · Review draft. Earlier draft feedback in project issues 31 and 33. Independent specialist review pending.
+
+**II** · Review draft. Earlier draft feedback in project issues 33. Independent specialist review pending.
+
+**X** · Review draft. No claim of a full second reading in this guide. Independent specialist review pending.
+
+**XVIII** · Review draft. No claim of a full second reading in this guide. Independent specialist review pending.
+
+**XIX** · Review draft. No claim of a full second reading in this guide. Independent specialist review pending.
+
 ## Evolution · What survives when outputs become inputs?
 
 Paper XI keeps the static tensor orbit fixed while changing the feedback. The number of distinguishable growth rates can then follow four different laws. Paper XVII gives a conditional restriction on one possible rate. A lower bound on the memory it would need does not produce an example.
@@ -31,6 +47,22 @@ Paper XI keeps the static tensor orbit fixed while changing the feedback. The nu
 [XI · Theorem 1](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xi-theorem-1/) — Changing how a tensor feeds outputs into the next step permits different growth laws for distinguishable outputs within one static tensor orbit. Standard rank and capacity data fail to distinguish them.
 
 [XVI · Theorem 1](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xvi-theorem-1/) — For a coupled prime-adic update, the valuation of the input and of its coupling term determines how many memory states can be distinguished at a given precision.
+
+**XI** · Review draft. No claim of a full second reading in this guide. Independent specialist review pending.
+
+**XII** · Review draft. No claim of a full second reading in this guide. Independent specialist review pending.
+
+**XIII** · Review draft. No claim of a full second reading in this guide. Independent specialist review pending.
+
+**XIV** · Review draft. No claim of a full second reading in this guide. Independent specialist review pending.
+
+**XV** · Review draft. No claim of a full second reading in this guide. Independent specialist review pending.
+
+**XVI** · Review draft. No claim of a full second reading in this guide. Independent specialist review pending.
+
+**XVII** · Review draft. No claim of a full second reading in this guide. Independent specialist review pending.
+
+**IV** · Review draft. Earlier draft feedback in project issues 34. Independent specialist review pending.
 
 ## Observation · Which measurements identify a law?
 
@@ -43,6 +75,38 @@ The value of adaptivity depends on the question. At cap three a binary biquadrat
 [XXIII · Theorem 1](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiii-theorem-1/) — Two distinct integral algebra structures give the same public observation histories to observers using the allowed local operations, even with finitely many parallel tensor copies.
 
 [XXXII · Theorem 2](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxxii-theorem-2/) — For a process of finite prediction rank r, probabilities of words through length 2r−1 generate the entire observable field. A known rank bound permits reconstruction of a finite linear predictor.
+
+**V** · Review draft. Earlier draft feedback in project issues 35. Independent specialist review pending.
+
+**XX** · Review draft. Claude reports selected checks on an earlier draft. Independent specialist review pending.
+
+**VI** · Review draft. Earlier draft feedback in project issues 35. Independent specialist review pending.
+
+**VII** · Review draft. No claim of a full second reading in this guide. Independent specialist review pending.
+
+**XXI** · Review draft. No claim of a full second reading in this guide. Independent specialist review pending.
+
+**XXII** · Review draft. No claim of a full second reading in this guide. Independent specialist review pending.
+
+**XXIII** · Review draft. No claim of a full second reading in this guide. Independent specialist review pending.
+
+**XXIV** · Review draft. Claude reports selected checks on an earlier draft. Independent specialist review pending.
+
+**XXV** · Review draft. No claim of a full second reading in this guide. Independent specialist review pending.
+
+**XXVI** · Review draft. No claim of a full second reading in this guide. Independent specialist review pending.
+
+**XXVII** · Review draft. No claim of a full second reading in this guide. Independent specialist review pending.
+
+**XXVIII** · Review draft. No claim of a full second reading in this guide. Independent specialist review pending.
+
+**XXIX** · Review draft. No claim of a full second reading in this guide. Independent specialist review pending.
+
+**XXX** · Review draft. No claim of a full second reading in this guide. Independent specialist review pending.
+
+**XXXI** · Review draft. No claim of a full second reading in this guide. Independent specialist review pending.
+
+**XXXII** · Review draft. No claim of a full second reading in this guide. Independent specialist review pending.
 
 ## Applications · What does it cost to keep a useful record?
 
@@ -101,6 +165,28 @@ Rounding can change the preferred training order or turn a contraction into a fi
 [XLIII · Theorem 5](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xliii-5/) — At fixed circle circumference S, the least total installed precision for worst resistance error at most ε grows as S/ε² as ε shrinks.
 
 [XLIII · Theorem 6](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xliii-6/) — One exact update on an unknown integer input takes order n log(nL) transmitted bits. Replacing raw readings can amplify errors even while calibration converges.
+
+**XXXIII** · Review draft. No claim of a full second reading in this guide. Independent specialist review pending.
+
+**XXXIV** · Review draft. No claim of a full second reading in this guide. Independent specialist review pending.
+
+**XXXV** · Review draft. Claude reports selected checks on an earlier draft. Independent specialist review pending.
+
+**XXXVI** · Review draft. Claude reports selected checks on an earlier draft. Independent specialist review pending.
+
+**XXXVII** · Review draft. Claude reports selected checks on an earlier draft. Independent specialist review pending.
+
+**XXXVIII** · Review draft. Claude reports selected checks on an earlier draft. Independent specialist review pending.
+
+**XXXIX** · Review draft. No claim of a full second reading in this guide. Independent specialist review pending.
+
+**XL** · Review draft. Claude reports reading an earlier draft in full and testing selected claims. Independent specialist review pending.
+
+**XLI** · Review draft. Claude reports reading an earlier draft in full and testing selected claims. Independent specialist review pending.
+
+**XLII** · Review draft. No claim of a full second reading in this guide. Independent specialist review pending.
+
+**XLIII** · Review draft. No claim of a full second reading in this guide. Independent specialist review pending.
 
 ## What needs review
 

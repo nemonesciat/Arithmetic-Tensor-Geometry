@@ -1,0 +1,54 @@
+# Volume III research programme · From measurement to reliable records
+
+The working question is **which distinctions survive a specified transformation, and what resources let a reader recover them?** The arithmetic core concerns integral maps, valuations and changes of representation. Finite learning, coding and network design are related applications. A shared question alone does not make a result in one area a theorem in the others.
+
+## Four results for outside review
+
+Each entry gives a task, a claim and a way to challenge it. These are review drafts. The 304 catalogue entries across 43 papers include lemmas, examples and consequences. They have different proof and review histories.
+
+### 1. Adaptive divisibility tests · VI
+
+Evaluate an integral form quadratic in each of two variable pairs. Report the exponent of two in the value, capped at H, assigning H to zero. The goal is to predict every allowed answer. At H = 3 a fixed list needs 36 probes. Choosing each next probe after seeing the earlier answers needs only 17. The claimed adaptive depth is 8H − 7 for H ≥ 2.
+
+[Fixed lists](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/vi-theorem-1/) · [Adaptive proof](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/vi-theorem-4/). Ask a query complexity reader to check the lower bound against trees that choose different probes on every branch. Reproducing the cap-three count alone leaves the general lower bound open to scrutiny.
+
+### 2. A prediction bit that costs more to maintain · XXIV
+
+Two readers see different parts of a cyclic state with 3n positions. One common bit suffices for future predictions. Requiring a common update consistent with both views raises the minimum alphabet to twice the least prime factor of n, for n ≥ 2. For n = 5 the distinction is between two labels and ten. The example depends on the private views and permitted updates.
+
+[Clock construction](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiv-theorem-2/). Ask an automata theorist to check that the lower bound covers every allowed partition and compare with minimization under partial observation.
+
+### 3. One extra tick on a path · XXXVI
+
+Place an independent m-valued symbol at each source on one half of a path of 2ℓ sites. Each directed link can carry one q-valued symbol per tick. Can the symbols reach their corresponding destinations on the other half by tick ℓ + 1? Start with r = 1. Repeat ℓ times, setting a = floor(q/r) and then r = ceil(m/a). A zero a fails immediately. Otherwise the criterion is r ≤ q at the end.
+
+[Exact criterion](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvi-5/). Ask a network coding reader to attack necessity with arbitrary deterministic recoding and feedback. The model excludes advance knowledge of other messages.
+
+### 4. Readable bits and update errors · XXXVII
+
+A short record predicts selected bits of a uniformly sampled binary string. It must also update when coordinates move. On three bits, the majority bit answers a random coordinate query correctly three quarters of the time. With one bit and exact updates under both binary translations and cyclic shifts, the best score is one half. The quantitative result bounds update error below by a product of predictive bias and distortion under its stated sampling law.
+
+[Finite example](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvii-3/) · [Error bound](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvii-4/). Ask a property testing reader to check the quantifiers on queries, transitions and error. Compare the [companion argument](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Persistence-forces-a-homogeneous-geometry) separately.
+
+## What the later models establish
+
+* **XXIX** infers the number of coordinates in a promised family of finite prime-power state spaces. Multiple factorizations can fit identical observations. Inferring a physical dimension would require a separate observation model.
+* **XXXVIII–XXXIX** study specified graph spectra, profile libraries and a nonlinear field equation. The conclusions depend on the chosen operator, energy and admissible motions. They do not establish a mechanism for the origin of matter.
+* **XL–XLI** assume support prices, failure laws or tension. The first question is which term fixes a unit. In XLI changing the ratio of the two cost coefficients changes the optimizing radius. No universal mass per bit follows.
+* **XLII–XLIII** study noisy comparisons. A positive calibration equilibrium on a two-vertex-connected graph fixes relative weights up to scale. The rule presupposes available instruments and gains. Updating precision for fresh measurements and recycling the same noisy readings are distinct processes.
+
+## Next research cycle
+
+1. **Arithmetic.** Start with VI. Isolate the adaptive lower bound, reproduce the cap-three experiment independently and list exactly which lemmas remain outside Lean. Keep [Paper I](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/i/) on a separate Diophantine review track.
+2. **Learning and communication.** Compare XXIV and XXXVII using the same distinction between answering and updating. Use XXXVI to test what changes when transmission is local and time is limited. A general transfer theorem remains open.
+3. **Reliability.** Hold the graph and gains fixed. Compare fresh independent readings with reused readings while tracking the full covariance and the cost of repairs. Measure reconstruction error against known differences. A vanishing loop discrepancy alone cannot certify accuracy because a biased set of site values can also give perfectly consistent differences.
+
+Before promoting a claim, record the exact version, assumptions, strongest counterexample attempted, nearest previous result, scope of formal checks and remaining objections. Prefer revising an existing draft when the model and main claim are unchanged.
+
+## Review ledger
+
+The [assessment by Claude Opus 5.6](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Third-party-assessment-21-December-2026) informed this selection and the changes in terminology. Claude is a contributor. Its reported checks concern earlier versions through XLI. No independent specialist sign-off is recorded here. Priority remains open.
+
+Track the original [ternary paper](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/issues/31), [split drafts](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/issues/33), [IV](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/issues/34) and [V–VI](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/issues/35) against current source lines before closing any requests. XL Theorem 3 still needs a check of the uniform square-root estimate. XLIII needs a comparison with existing parallel algorithms for spanning-tree marginals.
+
+[Paper-by-paper status](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/research/) · [Machine-readable guide](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/research.json)

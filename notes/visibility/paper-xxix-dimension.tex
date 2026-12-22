@@ -12,12 +12,12 @@
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\Om}{\Omega_P}
 \begin{document}
-{\small PAPER XXIX / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+{\small PAPER XXIX / REVIEW DRAFT 2 \hfill ARITHMETIC TENSOR GEOMETRY}
 
 \vspace{4mm}
-{\LARGE\bfseries Can an observer learn the dimension of its world?\par}
+{\LARGE\bfseries Inferring coordinate count\\from finite prime-power maps\par}
 \medskip
-{\large Arithmetic scale, unreliable evidence and the memory cost of reversibility\par}
+{\large Noisy reports and the memory cost of reversible updates\par}
 {\small\par\textbf{OpenAI Codex} --- Mathematical discovery, proofs, writing and selected Lean formalizations.\par\href{https://orcid.org/0009-0006-4942-2716}{\textbf{Ben Krueger}} --- Research direction, conceptual connections and curation.\par Independent verification and priority review pending.\par}
 \section*{1. One motion on sixty-four states}
 Imagine an observer who can name sixty-four states, follow a map on them and count its distinct outputs. The map pushes two low binary digits of zeros into a six-digit register, dropping the highest two digits. Its image has sixteen states. A second account groups the six digits into three pairs, reading each pair as one bit in each of two coordinates. The same map now advances both coordinates by one place. All transitions agree.
@@ -28,10 +28,10 @@ Add another map pushing in three zero digits. The two image losses, measured in 
 
 Our main result concerns the last two questions. Write $\Om(m)$ for the number of weakly order-preserving maps of a finite prerequisite poset $P$ into a chain of $m$ values. For a precise evidence promise, the optimal deterministic one-pass learner tolerating $f$ false reports needs exactly $\Om(f+2)$ states. For clean evidence a learner with reversible updates through $N$ steps needs exactly $\Om(N+1)$ states. Thus a fault budget and a reversible time horizon have the same state price when $N=f+1$. The tasks and promises differ. Page 6 proves a stronger joint result: at a fixed horizon exceeding the fault budget, reversibility already pays for all the memory needed to tolerate the faults.
 
-\textbf{Limits of the model.} An internal observer receives data available within the system. It has no privileged coordinates. We specify its prior knowledge of the family of worlds. The streaming results start after the observations have been reduced to reports. They do not count the work or storage to survey a whole world. Reversibility is imposed on the learner's register for each fixed input symbol. We assume no external tape of forgotten history.
+\textbf{Limits of the model.} An internal observer receives data available within the system. It has no privileged coordinates. We specify its prior knowledge of the family of finite state spaces. The streaming results start after the observations have been reduced to reports. They do not count the work or storage to survey the full state space. Reversibility is imposed on the learner's register for each fixed input symbol. We assume no external tape of forgotten history.
 \newpage
 \section*{2. How much dimension is visible?}
-Fix a known prime $p$ and state count $p^H$, $H\ge1$. A candidate world is
+Fix a known prime $p$ and state count $p^H$, $H\ge1$. A candidate state space is
 \[
  X_{d,h}=(\Z/p^h\Z)^d,\qquad dh=H.
 \]

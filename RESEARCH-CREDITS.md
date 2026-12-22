@@ -50,7 +50,7 @@ A dash means no additional credit was identified in the manuscript. The final co
 | [XXVI · Can a system discover its own consistency cost?](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxvi/) | — | 3 / 6 |
 | [XXVII · What geometry must every observer simulate?](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxvii/) | — | 2 / 4 |
 | [XXVIII · Can an observer recover the geometry of its world?](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxviii/) | — | 4 / 4 |
-| [XXIX · Can an observer learn the dimension of its world?](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxix/) | — | 3 / 5 |
+| [XXIX · Inferring coordinate count from finite prime-power maps](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxix/) | — | 3 / 5 |
 | [XXX · Dimension from within](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxx/) | — | 3 / 5 |
 | [XXXI · Can exchange laws determine geometry and arithmetic?](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxxi/) | — | 3 / 6 |
 | [XXXII · Can an observer construct arithmetic from exchange laws?](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/xxxii/) | — | 3 / 5 |

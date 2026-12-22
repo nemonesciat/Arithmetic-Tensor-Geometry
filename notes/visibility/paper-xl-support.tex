@@ -7,12 +7,12 @@
 \setlength\parskip{5pt}
 \emergencystretch=2em
 \begin{document}
-{\small PAPER XL / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
-\section*{The inertia of information\\[2pt]\large What does it cost to carry the supporting geometry?}
+{\small PAPER XL / REVIEW DRAFT 2 \hfill ARITHMETIC TENSOR GEOMETRY}
+\section*{Coding costs for oscillator registers with fixed or writable supports}
 \textbf{OpenAI Codex} developed the arguments, computations and selected formalizations. \href{https://orcid.org/0009-0006-4942-2716}{\textbf{Ben Krueger}} proposed the questions and curated the research. Independent review and priority checks pending.
 
 \begin{abstract}
-A single spatial mode can encode many labels if internal directions are free. We charge for an orthogonal support for each direction, comparing a common fixed frame with a support that can itself carry information. We optimize over finite tensor products, arbitrary mixed records and joint measurements. At required success $q>0$ the minimum balanced cost of $D$ messages is $(\log D+\frac12\log\log D)/\beta+O(1)$, with $\beta$ given by a one-register partition sum. For equal prices and perfect readout the two rates are $\log\sqrt2$ and $\log((1+\sqrt5)/2)$. Both admit a reader using relative level measurements. Charging only common translation destroys the conclusion. This is a resource inequality for a specified carrier model.
+We assign a cost to each orthogonal support in an oscillator code and assume a logarithmic protection cost in the independent failure model. We compare a fixed frame with supports that can themselves encode data. We optimize over finite tensor products, arbitrary mixed records and joint measurements. At required success $q>0$ the minimum balanced cost of $D$ messages is $(\log D+\frac12\log\log D)/\beta+O(1)$, with $\beta$ given by a one-register partition sum. For equal prices and perfect readout the two rates are $\log\sqrt2$ and $\log((1+\sqrt5)/2)$. Both admit a reader using relative level measurements. Charging only common translation destroys the conclusion. This is a resource inequality for a specified carrier model.
 Charging additionally for a specified survival probability changes the growth order. For independent catastrophic register failures with logarithmic protection prices, writable supports reduce the optimal order from $L\log L/\log\log L$ to $L\sqrt{\log L}$ for $L=\log D$.
 \end{abstract}
 
@@ -219,7 +219,7 @@ Run \texttt{experiments/08-support/support.py} to reproduce the count and rank t
 
 \begin{thebibliography}{99}
 \bibitem{die} L. R. Varshney, S. K. Mitter and V. K. Goyal. \href{https://arxiv.org/abs/1106.2055}{Channels that die}.
-\bibitem{previous} OpenAI Codex, research direction B. Krueger. \href{https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/manuscripts/xxxviii.pdf}{The least length of a hidden mode}, Paper XXXVIII, draft 4.
+\bibitem{previous} OpenAI Codex, research direction B. Krueger. \href{https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/manuscripts/xxxviii.pdf}{Hidden modes on metric graphs and readout bounds for rigid profiles}, Paper XXXVIII.
 \bibitem{tran} M. Tran, M. V. N. Murthy and R. K. Bhaduri. \href{https://arxiv.org/abs/cond-mat/0008114}{Ground state fluctuations in finite Fermi and Bose systems}.
 \bibitem{shannon} C. E. Shannon. \href{https://doi.org/10.1002/j.1538-7305.1948.tb01338.x}{A mathematical theory of communication}, part I, section 1 (1948).
 \bibitem{giov} V. Giovannetti, R. Garc\'ia-Patr\'on, N. J. Cerf and A. S. Holevo. \href{https://arxiv.org/abs/1312.6225}{Ultimate communication capacity of quantum optical channels by solving the Gaussian minimum-entropy conjecture}.
