@@ -1,0 +1,163 @@
+{
+  "XLIV": [
+    "How much boundary can one bit hide?",
+    "How expensive is making one ball look like two under blurred observation?",
+    "Compare normalized, blurred observations of pieces moved into two labeled spaces. Total material remains distinguishable by an unblurred mass measurement.",
+    "WindowCost",
+    [
+      "What does blur hide about a piece label?",
+      "An entropy identity relates residual label uncertainty to divergence from the target distribution and overlap after motion.",
+      ""
+    ],
+    [
+      "How many cuts does a balanced window require?",
+      "On a cyclic binary record, even window length and a bound on imbalance force a minimum number of color changes. Exact balance also depends on the common divisor.",
+      "cycle_bound"
+    ],
+    [
+      "When do stripes attain the boundary bound?",
+      "At specified imbalance thresholds on a finite torus, a stripe construction meets the lower bound on the number of boundary edges.",
+      "stripe attain"
+    ],
+    [
+      "How does boundary area scale with resolution?",
+      "For finite-perimeter pieces the boundary cost per volume grows at least inversely with blur radius at fixed error below one half.",
+      ""
+    ]
+  ],
+  "XLV": [
+    "The cost of witnessing a hidden pattern",
+    "Can adaptive observations reduce the cost of detecting a hidden sign pattern?",
+    "A query averages a pattern over a specified box. The observer pays for tests until a nonzero response certifies a difference from zero.",
+    "WitnessGame",
+    [
+      "What is the minimum cost of detecting a nonzero response?",
+      "The all-zero branch of an adaptive test yields a fixed covering list of no greater worst-case cost.",
+      "adaptive_iff_cover"
+    ],
+    [
+      "Which balanced patterns escape every selected box average?",
+      "A weighted hitting set on the averaged axes determines the least cost of an invisible balanced pattern.",
+      ""
+    ],
+    [
+      "How many coordinate averages suffice on a binary cube?",
+      "Under unit prices and a budget on hidden patterns the witness problem reduces to a covering design.",
+      ""
+    ]
+  ],
+  "XLVI": [
+    "One reading or two?",
+    "When does finite consistency guarantee a history for a binary evolution?",
+    "On a half-line each bit is replaced simultaneously by its XOR with its left neighbor. Observations constrain unknown initial bits at selected sites and times.",
+    "PascalWitness",
+    [
+      "Can one reading per site always be realized?",
+      "Triangular recovery constructs a seed uniformly from a schedule with at most one reading per site.",
+      "one_read"
+    ],
+    [
+      "What changes with two readings per site?",
+      "In the specified weak base theory, the existence of a seed for every finitely consistent two-reading record is equivalent to weak König’s lemma.",
+      "pair_read"
+    ],
+    [
+      "How hard is choosing a compatible history?",
+      "For complete site lists, selecting a realizing seed for two readings has the Weihrauch degree of weak König’s lemma.",
+      ""
+    ],
+    [
+      "Which parity questions can the measurements settle?",
+      "A finite linear question has a fixed answer on all compatible seeds exactly when its coefficient vector is in the span of the reading rows.",
+      ""
+    ],
+    [
+      "How powerful is one fixed observation timetable?",
+      "An auxiliary oracle can select histories precisely when it decides the timetable’s row-space membership problem.",
+      ""
+    ],
+    [
+      "When can the observer choose a history continuously?",
+      "The admissible dependencies of each output coordinate characterize continuous selection. Computable selection needs an effective bound.",
+      ""
+    ]
+  ],
+  "XLVII": [
+    "A moving observer and the cost of missing data",
+    "How many missing readings can prevent reconstruction by a moving sensor?",
+    "A scanner visits each site twice while each residue adds its left neighbor modulo a fixed integer. A mask specifies which readings survive.",
+    "MovingProbe",
+    [
+      "Do periodic losses admit bounded lookahead?",
+      "A fixed eventually periodic retention mask permits a computable choice of consistent seed with bounded lookahead.",
+      "stabilize transfer"
+    ],
+    [
+      "How many seeds fit logarithmically many missing readings?",
+      "A linear erasure budget on dyadic prefixes bounds the number of compatible seeds by a power of the modulus.",
+      "cheap_block prefix_bound"
+    ],
+    [
+      "Can a Catalan coefficient isolate a chosen datum?",
+      "At the prescribed prime-power positions, the selected coefficient is invertible modulo the target modulus and the competing coefficients vanish.",
+      ""
+    ],
+    [
+      "Does zero erasure density force an effective reconstruction?",
+      "Even with sublinear erasures, the general existence principle over the stated base theory has the strength of weak König’s lemma.",
+      ""
+    ],
+    [
+      "How sharp is the logarithmic loss threshold?",
+      "For even moduli, any computable nondecreasing unbounded multiplier of the logarithmic budget permits a computable record with no computable seed.",
+      ""
+    ],
+    [
+      "Can a finite-state sensor create difficult records?",
+      "A fixed feedback sensor on a binary trajectory can encode a history selection problem of weak König strength.",
+      ""
+    ]
+  ],
+  "XLVIII": [
+    "One symmetric tensor on every tree",
+    "Can a single symmetric gate route information across every tree?",
+    "Group red and blue leaves of a binary tree into two inputs and retain one output. The cut size is the maximum number of disjoint red-to-blue paths.",
+    "Wiring",
+    [
+      "Which paths survive every prime reduction?",
+      "One symmetric zero-one gate with n states gives a permutation minor of size (n−1) to the cut size, on every tree and over every field.",
+      "diagonal evaluate"
+    ],
+    [
+      "What is the universal exponent for tree feedback?",
+      "Taking the supremum over fixed widths and gates after the large-tree limit gives the limiting cut size per input pair.",
+      ""
+    ],
+    [
+      "Can a fixed width saturate tree cuts in characteristic zero?",
+      "A positive Markov construction attains the cut exponent with a single symmetric gate at each width in characteristic zero.",
+      ""
+    ],
+    [
+      "Can symmetry obstruct binary routing?",
+      "On a tree of eight opposite-color pairs every fully symmetric two-state gate over the binary field loses flattening rank. Repeating the obstruction gives an exponential deficit.",
+      "Binary.obstruction"
+    ]
+  ],
+  "XLIX": [
+    "Hearing the wiring of a response tensor",
+    "Can an observer recover hidden wiring from collective inertia?",
+    "Independent spins respond to angle differences on the edges of a simple graph. The site count and dictionary of distinct integer half-gaps are known. The tags occupy a narrow band and have unique triple sums.",
+    "Response",
+    [
+      "Can three spectral moments recover a labeled graph?",
+      "With calibrated tags and a positive algebraic inverse temperature, exact moments through order three identify incidence up to vertex names. Pair products detect contact and signed triple products distinguish stars from triangles.",
+      "one_sample pair_signal triple_signal orientation"
+    ],
+    [
+      "Why can the first two moments miss an edge assignment?",
+      "On four fully connected sites, exchanging opposite tags preserves both moments at every temperature but can turn a star into a triangle.",
+      ""
+    ]
+  ]
+}

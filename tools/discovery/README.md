@@ -1,5 +1,30 @@
 # Research site and archival preparation
 
+## Unified library for Papers I–XLIX
+
+Use [the search page](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/) or download [library.json](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/library.json). The manifest's library field gives the checksum, counts and Lean revision. Legacy datasets remain available for reproducible benchmarks.
+
+From a checkout of main with Python 3.10+ and Lean installed via elan, run the following after updating the legacy snapshots. Commit the Lean sources and manuscript changes first so source links resolve. The library builder also updates a sibling wiki checkout. Keep the PDF copies for XXXIII–XLIX in docs/manuscripts synchronized with the manuscripts.
+
+~~~sh
+cd lean
+lake exe cache get
+lake build ATG
+lake env lean ../tools/discovery/Export.lean
+lake env lean ../tools/discovery/Reuse.lean
+cd ..
+python tools/discovery/library.py ../wiki-ix
+python tools/discovery/validate.py
+python tools/discovery/query.py search adaptive divisibility
+python tools/discovery/query.py show vi-theorem-4
+python tools/discovery/query.py lean ATG.ProbeGame.integer_adaptive
+python tools/discovery/query.py deps ATG.Response.modal_sum
+~~~
+
+The generator uses pinned original paper records, applied records and guides49.json. The export reads public ranged declarations of selected kinds, including some generated names. The graph keeps direct type and term references between indexed names. Lean imports supply dependencies outside this graph. Editorial links describe evidence scope separately. Never infer full formalization from a module association or an individual step. Recheck the formal type and manuscript hypotheses before use.
+
+## Earlier discovery stages
+
 The final stage of `applied.py` runs `synthesis.py`. Edit its reading routes and review notes there, regenerate, and validate. Each paper belongs to one route. Featured results can connect routes. The outputs are `docs/research/`, `docs/data/research.json` and `notes/visibility/research-synthesis.md`. Copy the Markdown to `Research-synthesis.md` in the separate wiki checkout when updating that guide. The original 32-paper benchmark stays fixed.
 
 Run `python tools/discovery/applied.py` after editing the applied papers or the reading guides in `context.json`. This also runs `contextualize.py` on the frozen library. Each stable result ID needs one standalone description. An entry in `specific` overrides the paper-level setup. The guide is separate from manuscript excerpts and evidence. Run `python tools/discovery/validate.py` after regeneration.

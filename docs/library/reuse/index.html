@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reuse a Lean result · Arithmetic Tensor Geometry</title><link rel="canonical" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/reuse/">
+<meta name="description" content="Check assumptions and combine two lemmas in a new proof."><link rel="stylesheet" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/style.css">
+<link rel="alternate" type="application/json" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/library.json">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Reuse a Lean result", "description": "Check assumptions and combine two lemmas in a new proof.", "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/reuse/"}</script>
+<style>pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem;background:#edf3ed;border-left:3px solid var(--green);font-size: .95rem}section.entry{border-top:1px solid var(--rule);padding-top:1.45rem}.entry h2{margin-top:.45em;font-size:1.8rem;overflow-wrap:anywhere}.entry details{margin:1rem 0}summary{color:var(--green);cursor:pointer}.entry:target{border-color:var(--rust)}.row strong,.row .tag{overflow-wrap:anywhere}.row strong small{font-family:system-ui;line-height:1.5}.entry{overflow-wrap:anywhere}.tools input,.tools select{max-width:100%}.tools label{font-size:.9rem}.row .tag{text-transform:none}.rail{margin-bottom:2.3rem}</style></head>
+<body><a class="skip" href="#main">Skip to results</a><header><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/" class="brand"><img width="34" height="34" alt="" src="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/mark.svg">Arithmetic Tensor Geometry</a><nav><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/">Questions</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/">Papers</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/">Results</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/">Lean</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/wiki/">Wiki</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/">Data</a><a class="" href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/">Review</a></nav></header><main id="main">
+<p class="rail"><a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/">All 49 papers</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/lean/">Lean modules</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/reuse/">Reuse guide</a> · <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/library.json">JSON catalogue</a></p>
+<div class="kicker">Reproducibility · leanprover/lean4:v4.24.0</div><h1>Reuse a Lean result</h1>
+<p class="lead">Can each mode have a different choice of origin without changing the total response?</p>
+<p>Start with <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/xlix/">Paper XLIX</a>. Use <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/lean/Response/#ATG.Response.frame">ATG.Response.frame</a> to remove each constant shift, then apply <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/lean/Response/#ATG.Response.modal_sum">ATG.Response.modal_sum</a>. The second step requires the squared differences across each edge to sum to two. The proof keeps this hypothesis explicit.</p>
+<pre><code>import ATG.Response
+
+open ATG.Response
+
+-- Shifting each mode by its own constant preserves the weighted sum.
+example {E V J : Type} [Fintype E] [Fintype J]
+    (w : E → ℝ) (a b : E → V) (u : J → V → ℝ) (c : J → ℝ)
+    (h : ∀ i, ∑ j, (u j (a i) - u j (b i)) ^ 2 = 2) :
+    ∑ j, response w a b (fun x =&gt; u j x + c j) = 2 * ∑ i, w i := by
+  simp_rw [frame]
+  exact modal_sum w a b u h</code></pre><h2>Check it independently</h2>
+<p>With Git and Lean’s elan installed, save the example above as Example.lean inside the checkout’s lean directory before running the final line. This revision pins the Lean sources. The discovery tools live on main.</p><pre><code>git clone https://github.com/nemonesciat/Arithmetic-Tensor-Geometry.git atg
+cd atg
+git checkout --detach ba0b43446de195b5c7712ca38794e75f5b654d67
+cd lean
+lake exe cache get
+lake build ATG.Response
+lake env lean Example.lean</code></pre>
+<h2>Find the next lemma</h2>
+<p>Use the <a href="https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/library.json">unified JSON</a> or run these Python 3 commands from a current checkout of main. <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/tools/discovery/query.py">Download query.py</a> and use --file library.json to work offline.</p><pre><code>python tools/discovery/query.py search adaptive divisibility
+python tools/discovery/query.py show vi-theorem-4
+python tools/discovery/query.py show ATG.Response.modal_sum
+python tools/discovery/query.py deps ATG.Response.modal_sum
+python tools/discovery/query.py lean ATG.Response.modal_sum</code></pre>
+<p>Look up a paper by Roman numeral, a result by ID, a module by its import name and a declaration by its fully qualified name. Join results.declarations to declarations, then inspect type, check, axioms and used_by. The deps command follows type_dependencies and term_dependencies transitively within the indexed set. Generated helpers, private names and external libraries can hide further dependencies. Import the module to get them. Types are printed for reading and may abbreviate generated expressions. Use #check in Lean for the authoritative type.</p>
+<p>Named steps can prove part of a result. Related modules provide context only. Check the hypotheses in the Lean type before reuse. Manuscript only means there is no indexed link. A Lean check establishes the stated formal type under the reported axioms. The match with the mathematical claim still needs review.</p></main><footer>Research drafts · Verify assumptions and coverage. <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry">Source repository</a></footer></body></html>

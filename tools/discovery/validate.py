@@ -22,7 +22,7 @@ for filename in sorted(pages):
     assert 'class="katex-error"' not in s
     assert f'rel="canonical" href="{site}{filename[:-10]}"' in s
     json.loads(re.search('<script type="application/ld\\+json">(.*?)</script>',s)[1])
-    anchors[filename]=set(re.findall(r' id="([^"]+)"',s))
+    anchors[filename]=set(map(unescape,re.findall(r' id="([^"]+)"',s)))
     for target in re.findall(r' (?:href|src)="([^"]+)"',s):
         target=unescape(target)
         assert not re.match(r'(?i)(javascript|file|data):',target)
@@ -136,3 +136,28 @@ for d in decls.values():
     for key in d['results']:
         assert 'href="'+direct[results[key]['paper']]+'"' in section
 print('Direct paper links verified for result pages and mapped declarations.')
+
+# The unified catalogue supplements the versioned benchmark snapshots.
+lib=data('library')
+assert manifest['library']['sha256']==hashlib.sha256((root/'data/library.json').read_bytes()).hexdigest()
+assert lib['counts']=={k:len(lib[k]) for k in ['papers','results','modules','declarations']}
+assert len(lib['papers'])==49 and len(lib['results'])==329
+assert sorted(i for p in lib['papers'].values() for i in p['results'])==sorted(lib['results'])
+assert sorted(n for m in lib['modules'].values() for n in m['declarations'])==sorted(lib['declarations'])
+for group in ('papers','results','modules','declarations'):
+    for key,x in lib[group].items():
+        page,_,fragment=x['url'].removeprefix(site).partition('#')
+        assert page+'index.html' in pages and (not fragment or fragment in anchors[page+'index.html']),key
+for key,r in lib['results'].items():
+    assert r['description'] and r['statement_tex'] and r['source']
+    assert key in lib['papers'][r['paper']]['results']
+    for n in r['declarations']:
+        assert key in lib['declarations'][n]['results']
+for n,x in lib['declarations'].items():
+    assert 'sorryAx' not in x['axioms'] and x['type'] and lib['lean_revision'] in x['source']
+    assert x['check'].startswith('import '+x['module']+'\n#check '+n+'\n')
+    for dep in x['term_dependencies']+x['type_dependencies']:
+        assert n in lib['declarations'][dep]['used_by']
+assert 'ATG.ProbeGame.integer_adaptive' in lib['results']['vi-theorem-4']['declarations']
+assert 'ATG.Response.modal_sum' in lib['declarations']['ATG.Response.response']['used_by']
+print('Unified library verified',lib['counts'])
