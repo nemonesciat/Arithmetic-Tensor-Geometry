@@ -80,7 +80,7 @@ The value of adaptivity depends on the question. At cap three a binary biquadrat
 
 **XX** · Review draft. Claude reports selected checks on an earlier draft. Independent specialist review pending.
 
-**VI** · Review draft. Earlier draft feedback in project issues 35. For the nine-coordinate residue model, Lean proves the exact nine-question optimum at caps one and two and the upper bound 8H − 7 for every H ≥ 2. It derives the matching lower bound from a two-question family certificate. Constructing that certificate for the actual probes at higher caps remains open in Lean. Independent specialist review pending.
+**VI** · Review draft. Earlier draft feedback in project issues 35. Lean proves Theorem 4 over integer coefficients and arbitrary integer inputs. The minimum worst-case depth is nine at cap one and 8H − 7 for H ≥ 2. At cap three, 17 calls suffice and 16 cannot suffice. This proof covers adaptive learning. The fixed-list optima and profile counts have separate evidence. Independent specialist review pending.
 
 **VII** · Review draft. No claim of a full second reading in this guide. Independent specialist review pending.
 

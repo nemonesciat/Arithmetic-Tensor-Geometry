@@ -8226,5 +8226,18 @@
     "results": [
       "ix-lemma-3"
     ]
+  },
+  {
+    "id": "ProbeInteger:integer_adaptive",
+    "module": "ProbeInteger",
+    "name": "integer_adaptive",
+    "kind": "theorem",
+    "private": false,
+    "line": 126,
+    "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/980e42345cc9ce5a23782be7fe9ed80ced6092b1/lean/ATG/ProbeInteger.lean#L126",
+    "signature_excerpt": "theorem integer_adaptive (u : 1 ≤ h) :\n    IsLeast {n | strategy h n (fun _ => True)} (if h = 1 then 9 else 8*h-7)",
+    "results": [
+      "vi-theorem-4"
+    ]
   }
 ]

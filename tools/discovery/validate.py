@@ -45,7 +45,7 @@ for k,v in manifest['datasets'].items():
     assert v['sha256']==hashlib.sha256((root/'data'/(k+'.json')).read_bytes()).hexdigest()
 results={r['id']:r for r in data('theorems')}
 decls={d['id']:d for d in data('lean')}
-assert len(results)==219 and len(decls)==729
+assert len(results)==219 and len(decls)==730 and 'ProbeInteger:integer_adaptive' in decls
 papers=data('papers')
 credits={c['id']:c for c in data('credits')}
 assert len(credits)==len(papers)==32

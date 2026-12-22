@@ -7,17 +7,21 @@
   "summary": "Adaptive depth is 8H − 7 from cap two",
   "excerpt_tex": "\\begin{theorem}\\label{adaptive}\nFor binary biquadratic forms,\n\\[\n D(1)=9,\\qquad D(H)=9+8(H-2)=8H-7\\quad(H\\ge2).\n\\]\nIn particular 17 adaptive questions suffice at cap three and 16 cannot\nsuffice. The number 17 measures calls, not bits in the resulting record.\n\\end{theorem}",
   "excerpt_type": "statement environment",
-  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/311dea777a1bdda228d6e13443236c4ee90dbf9f/notes/ternary-growth/paper-vi-probes.tex#L199-L207",
+  "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/980e42345cc9ce5a23782be7fe9ed80ced6092b1/notes/ternary-growth/paper-vi-probes.tex#L199-L207",
   "catalogue_source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/notes/ternary-growth/paper-vi-probes.tex#L200-L207",
   "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/vi-theorem-4/",
   "paper_url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/vi/",
   "lean": [
     {
+      "id": "ProbeInteger:integer_adaptive",
+      "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/980e42345cc9ce5a23782be7fe9ed80ced6092b1/lean/ATG/ProbeInteger.lean#L126"
+    },
+    {
       "id": "Adaptive:matching",
       "source": "https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/00c8ff7cfc4d8f261fed747874965cd26d43cc8a/lean/ATG/Adaptive.lean#L30"
     }
   ],
-  "evidence_note": "matching",
+  "evidence_note": "Lean proves Theorem 4 over integer coefficients and arbitrary integer inputs. The minimum worst-case depth is nine at cap one and 8H − 7 for H ≥ 2. At cap three, 17 calls suffice and 16 cannot suffice. This proof covers adaptive learning. The fixed-list optima and profile counts have separate evidence.",
   "contributions": [
     {
       "name": "OpenAI Codex",
@@ -33,7 +37,7 @@
       "role": "reviewed draft 1 and parts of draft 2. See the manuscript for scope and exclusions"
     }
   ],
-  "status": "Manuscript statement",
+  "status": "Formalized in Lean",
   "keywords": [
     "Biquadratic forms",
     "adaptive queries",

@@ -1,10 +1,10 @@
 # Four proof reviews
 
-This is an internal review of four selected claims. Each revised paper contains a proof note. The finite checks and the Lean module test different parts of the argument. The clock optimum is formalized in its finite model. Independent specialist review remains pending.
+This is an internal review of four selected claims. Each revised paper contains a proof note. The finite checks and the Lean module test different parts of the argument. The adaptive theorem is formalized over the integers. The clock optimum is formalized in its finite model. Independent specialist review remains pending.
 
 [Lean source](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/ReviewBounds.lean) · [Finite checks](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/review_checks.py) · [Programme](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Volume-III-research-programme)
 
-## VI · Adaptive dyadic probes · Draft 6
+## VI · Adaptive dyadic probes · Draft 7
 
 [Theorem 4](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/vi-theorem-4/) · [PDF](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/vi/paper.pdf)
 
@@ -12,13 +12,19 @@ Claude Opus identified the higher-cap fibre argument as a gap in the checks. The
 
 * **Lean** checks `pivot_kernel`, `lift_kernel` and `fibre_bound` separately. The new finite test checks the rank of all six possible branch differences taken together for every pattern, pivot and local residue choice (6,912 cases). The written proof uses only two suitable differences.
 * **Depth** follows from a weight of twice the surviving family size while two families are active, and once its size after committing to one. No legal adversary step loses more than half. Lean checks `budget` and `adaptive_lower` for this abstract trace. With two initial calls, the result is at least 8H − 7. The upper strategy reproduced worst transcripts of 9, 17, 25, 33 and 41 at caps two through six.
-For the nine-coordinate residue model, Lean proves the exact nine-question optimum at caps one and two and the upper bound 8H − 7 for every H ≥ 2. It derives the matching lower bound from a two-question family certificate. Constructing that certificate for the actual probes at higher caps remains open in Lean.
+Lean proves Theorem 4 over integer coefficients and arbitrary integer inputs. The minimum worst-case depth is nine at cap one and 8H − 7 for H ≥ 2. At cap three, 17 calls suffice and 16 cannot suffice. This proof covers adaptive learning. The fixed-list optima and profile counts have separate evidence.
+
+[Full adaptive proof in Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/980e42345cc9ce5a23782be7fe9ed80ced6092b1/lean/ATG/ProbeInteger.lean#L126) · [Theorem and reproduction](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/ProbeInteger/) · [pdfLaTeX sources](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/vi/source.zip)
 
 **Why the upper bound works.** Fix one entry by odd rescaling. For H ≥ 2 multiply each surviving table by M = 2^(H−2) and count the distinct scaled tables, say B. Each answer profile occurs at least B times because replacing X by X + M(Y − X) preserves every answer when X and Y have the same nine initial readings. The scaled table and eight base-M digits recover the normalized table. Hence at most B times M⁸ candidates survive, and halving the population 8(H−2) times suffices. The proof includes a zero pivot.
 
 [Decision trees](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/ProbeGame.lean) · [Small caps](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/ProbeGrid.lean) · [Upper bound and conditional optimum](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/ProbeCover.lean)
 
-In Lean, `adaptive_of_start` requires an answer to the first query chosen before seeing the second. For every second query one needs a common branch containing two parallel families with disjoint profiles and at most four representatives per profile in each family. The residue model also leaves the equivalence with the original integer formulation to the manuscript.
+**How the lower bound closes.** The first answer is fixed before the second question arrives. Two marked patterns survive both answers. Each family has eight free entries of prescribed parity, and distinct patterns have disjoint profiles. For two tables with one profile, their difference vanishes at every root of the first. Start with differences killed by four. A correction in a column with odd derivative gains a bit of precision. After the first correction all further changes are multiples of four, invisible to the difference. Moving the other input by two gives two equations on the doubled marked entries. The pivot forces both unknown doubles to zero. Induction on the order of the difference reduces the general case to this one. Only two top bits can vary, so a leaf holds at most four tables.
+
+[Root lifting and fibres](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/ProbeLift.lean) · [Adversary families](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/ProbeFamilies.lean)
+
+The last step transfers whole strategies in both directions. Every residue table comes from integer coefficients and every residue query has an integer lift. The result counts queries, with no bound on the computation between them.
 
 [Issue 35](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/issues/35) requests 6–8 concern this paper. Theorem 1 now requires every separating list to meet all 36 cells. Theorems 4 and 8 give the adaptive count and the fixed cap-four minimum of 108, ruling out 144. The explanation of the unique odd entry follows from cardinal evaluation modulo two. The remaining requests concern Paper V. This review leaves the joint issue open.
 
@@ -56,4 +62,4 @@ The independent one-bit test covers 256 labelled encoders and confirms the score
 
 ## Reproduction and limits
 
-Run `python notes/visibility/review_checks.py` from the repository root with assertions enabled. Run `lake build` from `lean` using its pinned toolchain. The new module is imported by the library. All four comparisons are targeted literature checks, not exhaustive searches. The next priority is building the two families required by `Start` in VI.
+Run `python notes/visibility/review_checks.py` from the repository root with assertions enabled. Run `lake build` from `lean` using its pinned toolchain. The new module is imported by the library. All four comparisons are targeted literature checks, not exhaustive searches. The remaining VI formalization targets include the fixed-list lower bounds and exact counts.

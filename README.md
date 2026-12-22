@@ -90,7 +90,7 @@ The papers are drafts for review. Some Lean proofs cover individual steps of a l
 - [III · Moving prices in arithmetic tensor powers](notes/ternary-growth/paper-iii-prices.pdf)
 - [IV · Transcendental arithmetic growth in integer spin systems](notes/ternary-growth/paper-iv-spin.pdf)
 - [V · Pure tensor probes and the cost of a reference](notes/ternary-growth/paper-v-memory.pdf)
-- [VI · Sharp dyadic probes for binary biquadratic forms](notes/ternary-growth/paper-vi-probes.pdf)
+- [VI · Sharp dyadic probes for binary biquadratic forms](notes/ternary-growth/paper-vi-probes.pdf) · [Theorem 4 proved in Lean](lean/ATG/ProbeInteger.lean#L126)
 - [VII · Singular quartics and the cost of learning](notes/ternary-growth/paper-vii-singular.pdf)
 - [VIII · Realizing multilinear operations by projection and transcendental growth by deletion](notes/group-tensors/paper-viii-projection.pdf)
 - [IX · How many inputs reveal a group law?](notes/group-tensors/paper-ix-words.pdf)

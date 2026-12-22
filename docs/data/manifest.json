@@ -12,7 +12,7 @@
       "description": "Research wiki, mathematical questions, TensorScript and Tensor Space in one index",
       "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/directory.json",
       "count": 862,
-      "sha256": "b0fc25fc14085018ce97e03b979b769d7368818a18455070a480c1918bcb99f4"
+      "sha256": "e9ad0e35ba858758b4fd39b0c7082754bb81d979b5d0f749322a63e9bc2c2139"
     },
     "tool-embeddings": {
       "description": "MiniLM vectors of TensorScript and Tensor Space entry titles and summaries",
@@ -24,7 +24,7 @@
       "description": "96 questions with statement sources, Lean links and semantic neighbours",
       "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/questions.json",
       "count": 96,
-      "sha256": "0a35c503b27f62359365ffa98f9d3e136ecaaaf4f5e55a942be054cf00f11acb"
+      "sha256": "c51d185cd87fa07a6d8b8f54193e46091b053c460ff2e540b78a681916795970"
     },
     "benchmark": {
       "description": "32 separate retrieval probes with keyword and semantic ranks",
@@ -48,31 +48,31 @@
       "description": "Contributions by paper, with statement sources and linked Lean steps",
       "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/credits.json",
       "count": 32,
-      "sha256": "6e4903290ee729cb6582c49654b1a486f1e8348b9a469cd77bc9259590ff7ade"
+      "sha256": "1cad1179165f6e4e98fc7f5dafb4b44875d0811378fb20d30ca1c7bd9f383d46"
     },
     "papers": {
       "description": "Paper metadata, abstracts, keywords, checksums and result IDs",
       "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/papers.json",
       "count": 32,
-      "sha256": "fd2e1efd70bfada160f4dcb598e6fce0143375c54cdd36834cd51a2381fce368"
+      "sha256": "144e853be10de2b299970c009262119a71bfcd06d51b78a325a3f8a4d16b10dc"
     },
     "theorems": {
       "description": "All statement records with TeX excerpts, scope notes and stable URLs",
       "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/theorems.json",
       "count": 219,
-      "sha256": "98fd251bccf7b6b3cb940955121eb59c500cb9c23fe44f9bdb931b1a55b93a59"
+      "sha256": "bfcdbc42482bdac6f69d656cd6622012df453f5cc2cea1bcd7b33a4a9105b41a"
     },
     "lean": {
       "description": "Lean declaration locations, signature excerpts and reverse links",
       "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/lean.json",
-      "count": 729,
-      "sha256": "dd866c82f178d92620b5ef62ba9f396a7de482716290e35d43aa2f36dbb5797d"
+      "count": 730,
+      "sha256": "998028cd34f3b47f74f868ea6331e6956ce0ea8b239c33c4fab7afdf844dbf2d"
     },
     "proof-dependencies": {
       "description": "Manually mapped supporting steps, not a complete proof graph",
       "url": "https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/proof-dependencies.json",
-      "count": 105,
-      "sha256": "7976f8867f0c428686f0a40a0f97d5a9c395029e59e4aefd668cc0fbfe03b6dd"
+      "count": 106,
+      "sha256": "a2deb5ff70d047786d3668223df529fd568cfb4c6fbd69cb9dcdd40cee719de2"
     },
     "definitions": {
       "description": "Entries extracted from the Volume III glossary",
@@ -101,7 +101,7 @@
   },
   "editorial_revisions": {
     "XXIX": "Draft 2 updates title and terminology. Earlier snapshot source links retain the original revision.",
-    "VI": "Draft 6 updates formal proof coverage at 311dea777a1bdda228d6e13443236c4ee90dbf9f. Statement locators are unchanged.",
+    "VI": "Draft 7. Theorem 4 proved over the integers at 980e42345cc9ce5a23782be7fe9ed80ced6092b1. The source archive was compiled with pdfLaTeX.",
     "XXIV": "Draft 4 updates formal proof coverage at 311dea777a1bdda228d6e13443236c4ee90dbf9f. Statement locators are unchanged."
   }
 }
