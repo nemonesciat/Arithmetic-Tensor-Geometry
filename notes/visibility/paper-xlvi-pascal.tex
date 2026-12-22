@@ -1,0 +1,144 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue}
+\newtheorem{theorem}{Theorem}
+\newcommand{\N}{\mathbb N}
+\newcommand{\RCA}{\mathsf{RCA}_0}
+\newcommand{\WKL}{\mathsf{WKL}_0}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+\emergencystretch=2em
+\begin{document}
+{\small PAPER XLVI / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+\section*{One reading or two?\\Compactness for a fixed binary evolution}
+\href{https://orcid.org/0009-0006-4942-2716}{Ben Krueger} proposed the question and directed the investigation. OpenAI Codex developed the arguments, code and text. Independent review pending.
+
+\begin{abstract}
+On the half-line each cell adds its left neighbour modulo two at each tick. A record lists time and value pairs by site, with all readings at site $j$ made by time $2j$. With at most one reading per site every record has a uniformly computable realizing seed relative to the record. With at most two, the assertion that every finitely consistent record has a realization is equivalent over $\RCA$ to weak K\"onig's lemma. The corresponding search problem has Weihrauch degree WKL. This holds even for two readings at each of a fixed sparse sequence of sites, allowing one of two choices for the earlier time. We also characterize the cost of deciding when a record is complete in a different, stream representation.
+\end{abstract}
+
+\section{From a finite check to a single history}
+A designer claims all observations came from one seed. An observer can challenge any finite part of the record. Passing every challenge, producing a seed and producing it by a uniform algorithm are different requirements. We measure how many local readings per site suffice to distinguish them.
+
+Let $x\in\{0,1\}^{\N}$ be a seed, extended by zero to negative sites. Put
+\[
+ (Fx)_j=x_j\oplus x_{j-1},\qquad j\ge0.
+\]
+Here $\oplus$ is addition in $\mathbb F_2$. The same local tensor
+$T_{abc}=\mathbf 1\{c=a\oplus b\}$ constrains every space-time cell. A reading $(j,t,b)$ requires $(F^t x)_j=b$. A record supplies a complete finite list at each site, possibly empty. Times and values are part of the input. A seed realizes the record if it satisfies all readings. Finite consistency means that every finite subrecord has a realization, equivalently that each first $n$ sites admit a fitting $n$-bit seed. Indeed information travels only to the right. This finite test is linear algebra over $\mathbb F_2$.
+
+The problem is to construct \emph{some} compatible seed. The actual historical seed may be unidentifiable. All hardness assertions concern a class of inputs. The extra reading adds a constraint and can only shrink the solution set of a particular instance.
+
+\section{The two algebraic facts}
+Let $S$ be the right shift with zero boundary. Then $F=I+S$. First,
+\[
+ (F^t x)_j=x_j\oplus L_{j,t}(x_0,\ldots,x_{j-1})
+\]
+for a computable linear form, since the diagonal coefficient stays one. Second, for $D=2^a$, repeated squaring in characteristic two gives $F^D=I+S^D$. In particular if $0\le m<D$ and $j=m+D$ then
+\[
+ (F^D x)_j=x_j\oplus x_m,\qquad (F^{2D}x)_j=x_j.
+\]
+Thus two readings at the same site can determine a distant bit without knowing the local bit. For instance the readings at site seven at times four and eight determine $x_3$ by their XOR.
+
+\begin{theorem}
+With at most one reading per site a uniform procedure realizes every record. Its totality is provable in $\RCA$.
+\end{theorem}
+\begin{proof}
+In increasing order of $j$ choose zero if the list is empty. For $(t,b)$ set $x_j=b\oplus L_{j,t}(x_{<j})$. No later decision can alter this reading. A finite table of the first $n$ sites suffices for the first $n$ output bits. This is a finite recursion relative to the input. No time bound is needed when the lists are supplied complete.
+\end{proof}
+
+\section{Two readings and weak K\"onig's lemma}
+Weak K\"onig's lemma asserts that an infinite binary tree has a path. The base theory $\RCA$ supports recursive constructions. Adding this compactness principle gives $\WKL$. We use its standard equivalent formulation that disjoint ranges of injections can be separated by a set \cite{dhs}.
+
+\begin{theorem}
+Over $\RCA$ the following is equivalent to weak K\"onig's lemma. Every finitely consistent record with at most two readings per site, all at times $t\le2j$, has a realizing seed. The reversal already holds with exactly two readings on the fixed sites below and none elsewhere.
+\end{theorem}
+\begin{proof}
+For the upper bound take the tree of finite binary words satisfying the lists at sites below their length. Membership is decidable relative to the input by finite simulation. The tree is prefix closed and has a node at every length. A path is a realization.
+
+For the reversal, at stage $s\ge0$ put
+\[
+ i_s=\nu_2(s+1),\qquad m_s=3i_s,\qquad D_s=4^{s+1},\qquad j_s=D_s+m_s .
+\]
+Every $i$ occurs unboundedly often as $i_s$. Also $m_s\le3s<D_s$, so the sites increase strictly. Write $D,m,j$ for this stage. We implement a request for $x_m=0$, a request for $x_m=1$, or no request. The later observation always sets $(F^{2D}x)_j=0$.
+\[
+\begin{array}{c|cc|l}
+\text{request}&\text{earlier time}&\text{value}&\text{effect given }x_j=0\\\hline
+ b\in\{0,1\}&D&b&x_m=b\\
+ \text{none}&D/2&0&x_{m+D/2}=0
+\end{array}
+\]
+All times are at most $2j$. The data sites $m$ are zero modulo three, the auxiliary sites $j$ are one modulo three, and the unused-request sites $m+D/2$ are two modulo three. This follows from $D=4^{s+1}$. Thus assigning all nondata sites zero always meets the auxiliary requirements. Exactly the requested data conditions remain.
+
+Given injections $u,v$ with disjoint ranges, request one if $i_s$ has appeared in $u(0),\ldots,u(s)$, zero if it has appeared in the corresponding list for $v$, and nothing otherwise. The record is computable relative to the injections. At site $j$ only stages $s\le j$ need checking. Every finite prefix is satisfiable by the finite requests made there, since no data bit receives contrary requirements. Any realizing seed gives the separating set $\{i:x_{3i}=1\}$. Every enumerated value is visited again after its enumeration. These bounded checks, the finite seed construction and extraction of the separator use only recursive comprehension and elementary induction.
+\end{proof}
+
+\paragraph{Which part of the record varies?}
+The earlier time encodes whether a request is present. Equivalently, with fixed potential times $D,2D$ and optional readings, omit the earlier reading for no request. Section 5 shows why a single computable mandatory timetable independent of the instance cannot suffice.
+
+\begin{theorem}
+In the representation by complete site lists, producing a realizing seed for finitely consistent two-reading records is Weihrauch-equivalent to WKL. There are computable records with no computable realizing seed.
+\end{theorem}
+\begin{proof}
+The tree above gives a uniform reduction to finding a path. Conversely, take countably many binary streams, each with at most one one. For each stream the task is to choose a parity containing no one. This is parallel LLPO, equivalent to WKL \cite[Theorem 8.2]{bg}. At stage $s$ inspect the first $s+1$ entries of stream $i_s$. If a one is seen, request the opposite parity as its data bit. Otherwise make no request. Reading off $x_{3i}$ solves all tasks.
+
+For a concrete obstruction enumerate two disjoint sets by running program $i$ on input $i$. If it halts with bit $b$, request $1-b$ at its data position on every sufficiently late visit. Use only $s$ simulation steps at stage $s$. Any computable realizing seed would give a total bit program $i\mapsto x_{3i}$, contradicting the request at its own index. Classical compactness still supplies a seed. The record and every individual finite check are computable.
+\end{proof}
+
+\section{What can a finite observer certify?}
+Fix a consistent record. Write a reading as $a\cdot x=b$ with $a$ a finitely supported binary row. Consider any finitely supported linear question $c\cdot x$.
+\begin{theorem}
+The question has the same answer on every realizing seed if and only if $c$ is a finite sum of reading rows. The least number of readings determining it equals the least number of rows in such a sum.
+\end{theorem}
+\begin{proof}
+Sum the corresponding values to obtain a certificate. Conversely if no finite span contains $c$, every finite subsystem permits either value by finite linear algebra. Apply binary compactness separately with each value appended. For a fixed finite subrecord the same argument needs only finite linear algebra. Minimizing proves the cost statement, including the empty sum for $c=0$.
+\end{proof}
+
+Thus in a computable record every individually forced bit can be recovered by searching finite row spans, with termination promised only for forced bits. In particular a unique realizing seed is computable. The example without computable solutions requires freedom of completion. Its difficulty lies in choosing a whole coherent sequence. It does not conceal a uniquely determined uncomputable sequence in these finite equations.
+
+
+\section{A fixed instrument has a different strength}
+Now fix a computable sequence of mandatory finite binary rows $a_j$, such as the observations from one fixed computable timetable. Only the right sides vary. Write $V$ for the set of finite binary rows in their span, coded by natural numbers. A uniform selector is an oracle algorithm sending any finitely consistent right side $b$ to a compatible seed, bit by bit.
+
+\begin{theorem}
+An auxiliary oracle computes such a selector if and only if it decides membership in $V$. In particular no single fixed computable timetable of mandatory readings gives the preceding reversal over $\RCA$ merely by varying the observed bits.
+\end{theorem}
+\begin{proof}
+Given membership, extend the functional $a_j\mapsto b_j$ one unit vector at a time. Finite consistency makes it well defined. To decide if $e_i$ lies in the span enlarged by the previous unit vectors, try their finitely many sums $u$ and test $e_i+u\in V$. If none works assign zero freely. Otherwise search the original rows for a finite expression for $e_i+u$. It gives the required value using $b$ and previous assignments. The values on the unit vectors give a solution.
+
+Conversely, to test a finite row $c$, run the selector on zero right sides for the finitely many output bits in its support. Collect the finite set of rows whose values it queries. If $c$ belongs to their span, answer yes. Otherwise choose a vector $y$ annihilating these rows with $c\cdot y=1$, by finite linear algebra. The right sides generated by $y$ and by zero lead to identical computations on the requested output bits. Were $c$ in $V$, those outputs would have to give different parities. Thus the negative answer is correct.
+
+Membership in $V$ is computably enumerable, hence decidable with the halting set $0'$. The model with standard natural numbers and sets computable in $0'$ satisfies $\RCA$ and the fixed-row principle by the first algorithm. It fails weak K\"onig's lemma by the diagonal example above relativized to $0'$ (the tree of fitting words for its variable timetable is computable in $0'$ and has no path there).
+\end{proof}
+
+Every computably enumerable degree already occurs for a fixed computable two-reading timetable. Given an enumeration of $C$, use the sparse sites of Theorem 2, choosing earlier time $D$ exactly when $i_s$ has appeared by stage $s$, and $D/2$ otherwise. The span is generated by the unit rows at all auxiliary sites, at data positions $3i$ for $i\in C$, and at the unused-request sites for inactive stages. This follows by adding each pair of rows. The three groups are disjoint modulo three. The last group is decidable by bounded search since $D_s/2$ grows unboundedly with $s$. Hence membership in this span has precisely the degree of $C$. The classification concerns one procedure handling all consistent values. It need not describe the difficulty of any particular value sequence.
+
+\section{What does a deadline buy?}
+Change the input convention. A decidable set of optional slots $(k,i)$ with $i<2^k$ permits a blank or a bit read at site $i$ and time $2^k$. Each slot can be queried separately. Consistency says all filled slots at each site agree, since such a reading equals $x_i$. No complete site list is supplied. Let $A_i$ be the set of permitted $k$ at $i$. A selector assigns a compatible seed to every consistent record.
+
+\begin{theorem}
+A continuous selector in the product topology exists precisely when every $A_i$ is finite. A computable selector exists precisely when there is a computable strict upper bound $d(i)$ on each $A_i$. For finite $A_i$ the exact worst-case number of slot queries to return bit $i$ is $|A_i|$ when the finite list is known.
+\end{theorem}
+\begin{proof}
+On the all-blank record a finite set of inspected slots determining the answer at $i$ must contain every allowed slot there. Otherwise fill an uninspected slot with the opposite bit. Continuity into a discrete bit supplies such a finite neighbourhood. A terminating oracle algorithm on blanks gives a computable bound by recording its queries. Conversely scan the permitted slots below a bound and output zero if all are blank. Finite lists give continuity coordinate by coordinate. The same argument gives the exact cost.
+\end{proof}
+
+For finite fibres the least oracle strength for a uniform selector is the degree of the last-slot function $\ell(i)=\max(\{0\}\cup\{k+1:k\in A_i\})$. Any bound computes $\ell$ by finite search. Its strict lower cut is computably enumerable. Conversely for any computably enumerable set $C$ permit a single slot at $k=i+s+1$ if $i$ first enters $C$ at stage $s$. Slot membership is decidable and $\ell$ has precisely the degree of $C$. This concerns uniform selection over records. For example, filling every permitted slot with zero has the computable zero solution regardless of that degree. A one-slot schedule with no effective deadline is therefore different from Theorem 1.
+
+\section{Comparison and checks}
+Additive cellular prediction \cite{moore}, observability \cite{obs}, reverse mathematics of constraint satisfaction \cite{patey}, separating classes \cite{sep} and tiling realizations of effectively closed sets \cite{jv} supply context. Binary compactness, separation, the degree of parallel LLPO, triangular elimination and the shift identity are established ingredients. The candidate for independent review is the one versus two threshold under this particular fixed evolution, sparse placement and linear deadline. The deadline analysis isolates a representation assumption. We make no priority claim. The impossibility example uses computable input scheduling to encode delayed evidence. It is no demonstration of an autonomous computation from a simple seed. Neither infinite-game determinacy nor the full axiom of choice is needed for the classical compactness argument.
+
+\paragraph{Verification.}
+Run \texttt{python notes/visibility/pascal\_witness.py}. Direct evolution checks 65,835 one-reading tables on five sites, 45,056 paired identities on twelve sites, and 135 compatible five-stage request strings. From \texttt{lean} run \texttt{lake env lean ATG/PascalWitness.lean}. The file proves the one-reading construction on complete tables, the paired identity and the finite inspection and bounded scan lemmas. Printed dependencies for the audited declarations are \texttt{propext} and \texttt{Quot.sound}. The reverse mathematics, computability classifications and span argument are manuscript proofs. The audit concerns this Lean implementation and does not certify a reversal over $\RCA$.
+
+\begin{thebibliography}{9}\small
+\bibitem{dhs} F. G. Dorais, J. L. Hirst and P. Shafer, \href{https://math.hawaii.edu/home/jla/170-534-1-PB.pdf}{Reverse mathematics, trichotomy, and dichotomy}, 2012, p. 10.
+\bibitem{bg} V. Brattka and G. Gherardi, \href{https://arxiv.org/abs/0905.4679}{Weihrauch degrees, omniscience principles and weak computability}.
+\bibitem{moore} C. Moore, \href{https://arxiv.org/abs/adap-org/9701001}{Quasi-linear cellular automata}.
+\bibitem{obs} S. El Yacoubi et al., \href{https://content.wolfram.com/sites/13/2021/09/30-3-7.pdf}{Some control and observation issues in cellular automata}.
+\bibitem{patey} L. Patey, \href{https://ludovicpatey.com/media/research/dichotomy-extended.pdf}{The complexity of satisfaction problems in reverse mathematics}.
+\bibitem{sep} P. Cholak, R. Downey, N. Greenberg and D. Turetsky, \href{https://arxiv.org/abs/2008.10127}{Realizing computably enumerable degrees in separating classes}.
+\bibitem{jv} E. Jeandel and P. Vanier, \href{https://arxiv.org/abs/1102.1189}{Pi01 sets and tilings}.
+\end{thebibliography}
+\end{document}
