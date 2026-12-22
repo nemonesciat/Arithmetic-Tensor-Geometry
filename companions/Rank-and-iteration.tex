@@ -1,0 +1,123 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,xcolor,graphicx}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea]{hyperref}
+\definecolor{sea}{HTML}{00665E}
+\definecolor{ink}{HTML}{17374A}
+\definecolor{rust}{HTML}{AC492B}
+\pagestyle{plain}
+\setlength\parindent{0pt}\setlength\parskip{7pt}
+\newcommand{\lesson}[2]{{\small\color{rust}\bfseries #1}\par{\huge\bfseries\color{ink}#2}\par}
+\newcommand{\lead}[1]{\textbf{\color{sea}#1}\enspace}
+\newcommand{\ar}{\widetilde R}
+\newcommand{\src}[2]{\href{https://hexagonmath.org/pdf/2612.05793v1\#page=#1}{#2}}
+\begin{document}
+\lesson{01 \quad AFTER VOLUME I, CHAPTER 6}{What counts as another copy?}
+Imagine a machine with two inputs and one output, each a list of $n$ field elements. It computes a bilinear map $F$. One simple instruction multiplies a linear reading of the first input by a linear reading of the second and sends that scalar along a fixed output vector. The fewest such instructions whose sum gives $F$ is its tensor rank $R(T)$.
+
+\lead{Parallel copies.} Take $j$ copies and group their first inputs together, their second inputs together and their outputs together. Each of the three spaces now has dimension $n^j$. On pure inputs this operation returns the tensor product of the $j$ answers. It extends by bilinearity to arbitrary grouped inputs. Its cost per copy, measured multiplicatively, tends to
+\[
+ \ar(T)=\lim_{j\to\infty} R(T^{\boxtimes j})^{1/j}.
+\]
+Indeed two decompositions can be multiplied, so the logarithms are subadditive for nonzero $T$. The zero case is immediate.
+
+\lead{How expensive can it get?} Coordinatewise multiplication has rank $n$ even asymptotically. The $n$ coordinate instructions suffice, and all $n$ outputs must be spanned. Both arguments persist with $n^j$ coordinates. A general map can always use $n^2$ instructions, one per pair of coordinates. Where between these examples is the worst asymptotic exponent?
+\begin{center}
+\setlength\fboxsep{10pt}\colorbox{sea!8}{\parbox{.89\linewidth}{
+\lead{Sharp universal exponent [1,2].} Over every field $K$,
+\[
+ \sup_{n\ge2,\ 0\ne T\in(K^n)^{\otimes3}}\log_n\ar_K(T)
+ =2/\sqrt3=1.1547005\ldots
+\]
+For every $\epsilon>0$ and every sufficiently large side $n$, some tensor beats $n^{2/\sqrt3-\epsilon}$. Exact equality at any finite side $n\ge2$ remains open in [1].}}
+\end{center}
+The upper bound concerns the limit. It gives no such bound on the number of instructions for one copy. Even the worst limiting exponent need not describe a particular family such as matrix multiplication.
+
+\lead{Change one wire.} Keep the two groups of inputs. Now feed the answers into further copies of $F$ until one output remains. The output space has shrunk from dimension $n^j$ to $n$. On page 3 we will see exactly what this does to the worst exponent.
+\newpage
+\lesson{02 \quad AFTER VOLUME II, CHAPTER 11}{Where the square root comes from}
+\lead{Proof guide to [1], Sections 2--7.} Strassen's spectrum recovers asymptotic rank as the largest spectral value $\phi(T)$. Each such value respects restrictions, adds on direct sums and multiplies on independent products. In the spectral geometry used in [1,2], a link between two positions has a distance price. The common diagonal has rate $\delta$, normalized here to one. Supplying the three legs from one auxiliary point $o$ costs at most the sum of the three link prices. Thus for equal sides,
+\[
+ \log_n\phi(T)\le L=\rho_1+\rho_2+\rho_3,\qquad \rho_i=d(o,a_i).
+\]
+Choose a minimizing hub. Passing to its tangent cone cannot raise the diagonal rate. First variation balances the three directions when all radii are positive.
+
+\begin{center}
+\begin{minipage}{.32\linewidth}\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(136,118)
+\color{sea}\linethickness{1.1pt}
+\qbezier(68,42)(68,73)(68,104)
+\qbezier(68,42)(41,26.5)(14,11)
+\qbezier(68,42)(95,26.5)(122,11)
+\color{rust}\qbezier(14,11)(68,11)(122,11)
+\qbezier(14,11)(41,57.5)(68,104)
+\qbezier(122,11)(95,57.5)(68,104)
+\put(68,42){\circle*{4}}\put(73,44){$o$}
+\put(74,79){$\rho_1$}\put(25,30){$\rho_2$}\put(99,30){$\rho_3$}
+\end{picture}
+\end{minipage}
+\begin{minipage}{.62\linewidth}
+\lead{The difficult step.} Theorem 2.2 gives a planar comparison with the same radii and balanced unit directions, here $120^\circ$ apart. Half the red perimeter is at most one. The drawing represents the comparison triangle. The original spectral space may be curved. A hub on a vertex requires the separate sector argument in Section 2.
+\end{minipage}
+\end{center}
+For adjacent radii $x,y$ the red edge satisfies
+\[
+ x^2+xy+y^2-\tfrac34(x+y)^2=\tfrac14(x-y)^2\ge0.
+\]
+Sum the three square-root bounds and divide by two. We get $1\ge\sqrt3 L/2$. Taking the largest spectral value proves the upper bound. Equal radii saturate the planar step. Realizing the lower bound by tensors takes the separate construction in [2].
+
+\lead{Why the comparison holds.} Section 3 uses polynomial multiplication and filtrations by vanishing order to prove convexity of upper level sets for the gain from one extra marked point in inverse radius variables. Sections 4--6 transfer this constraint to Gaussian projections in a tangent space and use overlapping arcs to rule out a deficient comparison there. Section 7 returns to the original rays. At a hypothetical interior worst contact, the circle test gives two perturbations with larger gain whose midpoint violates that convexity. Boundary weights require a separate limiting argument. This is the substantive input behind the elementary square above.
+\newpage
+\lesson{03 \quad BRIDGE TO VOLUME III}{A sharp exponent for one feedback rule}
+Fix $V=K^n$, $n\ge2$, and $F:V\times V\to V$ bilinear. Start with $m=2^h$ pairs. Compute $F(x_i,y_i)$ at the bottom and use the same $F$ to merge neighboring answers in a balanced tree. For example,
+\[
+ T_2(x_1\otimes x_2,y_1\otimes y_2)=F(F(x_1,y_1),F(x_2,y_2)).
+\]
+Group all $x$ legs, all $y$ legs and the root. The resulting bilinear map $T_m$ has format $n^m\times n^m\times n$. Write $A_m,B_m$ for its first two matrix flattening ranks. Put $\ell(q)=\log_n\max(1,q)$ so an extinct tree has exponent zero.
+
+\lead{Proposition.} Along these powers of two, the following limits exist and agree:
+\[
+ \gamma(F)=\lim_m\frac{\ell(R(T_m))}{m}
+ =\lim_m\frac{\ell(\ar(T_m))}{m}
+ =\lim_m\frac{\ell(A_m)}{m}
+ =\lim_m\frac{\ell(B_m)}{m}\in[0,1].
+\]
+The maximum is one per input pair, or one half per individual leaf.
+
+\lead{Proof.} Merge the outputs of two copies of $T_m$ by the linear map $V\otimes V\to V$ induced by $F$. Each flattening rank is at most its previous square, as is ordinary rank. Hence the normalized logarithms of these three quantities decrease weakly and are bounded below. For each $m$,
+\[
+ \max(A_m,B_m)\le\ar(T_m)\le R(T_m)\le n\min(A_m,B_m).
+\]
+Matrix ranks multiply on independent powers, giving the first inequality. For the last, expand in a basis of the smaller input support and a basis of the output. Each pair of basis indices leaves one vector on the remaining leg. The normalized gap is at most $1/m$. Finally $A_m\le n^m$. This proves all assertions except attainment.
+
+\lead{An extremizer and a collapse.} Let $F(x,y)=(\sum_i x_i y_i)e_1$. Since $F(e_1,e_1)=e_1$, the root is $e_1$ times the product of the $m$ pairings. Its coefficient matrix is the identity of size $n^m$. Swap coordinates 1 and 2 on the second input alone. Every independent power retains its rank, yet the new rule sends $(e_1,e_1)$ to zero. The entire tree vanishes at the first merge.
+
+\lead{Try it.} Keep just the first $r$ terms in the original pairing, $1\le r\le n$. The matrix is now a tensor power of a rank-$r$ projection. Thus $\gamma=\log_n r$. Which changes of basis preserve the feedback wire? Try $F'(x,y)=S F(S^{-1}x,S^{-1}y)$ and cancel the inverse pairs along every internal edge.
+\newpage
+\lesson{04 \quad RESEARCH WORKSHOP}{What the rectangular theorem adds}
+For format bounded by $n^a,n^b,n^c$, with $a\ge b\ge c\ge0$, [1, Theorem 1.2] gives the sharp universal upper exponent for asymptotic rank. If $a\ge b+c$, use $b+c$. Otherwise draw a triangle with these logarithmic side lengths. Use its smallest enclosing disk's diameter. This is $a$ for a right or obtuse triangle and $abc/(2\,\mathrm{area})$ for an acute one.
+
+\lead{Why a disk?} In the triangle case write the oriented edges as $d_iw_i=p_i-p_{i-1}$ for unit $w_i$ and vertices $p_i$ measured from the disk center. The weighted hub has planar comparison points $x_i=\rho_iw_i$ with perimeter at most two. Cyclic summation gives
+\[
+ \sum_i d_i\rho_i=\sum_i p_i\cdot(x_i-x_{i+1})
+ \le \max_i |p_i|\sum_i |x_i-x_{i+1}|\le 2\max_i |p_i|.
+\]
+For a right triangle with sides $5,4,3$, a single full largest flattening certifies the answer $n^5$. The acute case needs all three sides.
+
+\lead{Apply it before taking the limit.} Our triangle has sides $m,m,1$ and altitude $\sqrt{m^2-1/4}$ above the short base. Thus
+\[
+ \frac{\ell(\ar(T_m))}{m}\le (1-1/(4m^2))^{-1/2}.
+\]
+\begin{center}
+\begin{tabular}{lrrrr}
+\hline
+Independent pairs $m$ & 1 & 2 & 4 & 8\\ \hline
+Expansion bound $1+1/m$ & 2.0000 & 1.5000 & 1.2500 & 1.1250\\
+Disk bound (rounded) & 1.1547 & 1.0328 & 1.0079 & 1.0020\\ \hline
+\end{tabular}
+\end{center}
+The excess bound drops quadratically. Sharpness for unrestricted formats leaves open which bounds a repeated gate can attain. With a single seed reused at every leaf, the observable changes again. After $t$ iterations of $z\mapsto F(z,z)$ there are at most $\binom{2^t+n-1}{n-1}$ monomials per coordinate. The logarithm of this support bound per leaf tends to zero at fixed $n$. This says nothing about coefficient heights or divisibility.
+
+{\small\lead{Reading.} [1] J. Alman, A. Conner, M. Micha\l ek and V. Vassilevska Williams, \src{1}{The sharp universal exponent for asymptotic tensor rank}, v1, especially \src{3}{Theorems 1.1--1.2} and \src{8}{Section 2}. [2] J. Alman, M. Micha\l ek and V. Vassilevska Williams, \href{https://hexagonmath.org/pdf/2611.01211v1}{earlier lower and upper bounds}, v1. See the \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Rank-under-feedback}{research notes} for related work. Pages 3--4 are an elementary project application, with no priority claim. Written by OpenAI Codex under Ben Krueger's direction. CC BY 4.0.}
+\end{document}

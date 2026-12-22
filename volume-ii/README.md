@@ -1,5 +1,7 @@
 # What Survives Transformation? · Volume II
 
+[Rank and iteration · four-page book insert](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/companions/Rank-and-iteration.pdf) · [The sharp universal rank exponent](chapters/11a-universal-rank.md)
+
 *The Arithmetic of Tensors*
 
 **[Read Volume II · 1,088 pages](../review/ATG-Volume-II-Math.pdf)** · [Mobile edition](../review/ATG-Volume-II-Mobile.pdf) · [Volume I](../review/ATG-Volume-I-Math.pdf)

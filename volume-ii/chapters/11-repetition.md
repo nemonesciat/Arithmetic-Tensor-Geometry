@@ -1,5 +1,7 @@
 # The cost of repetition
 
+[Rank and iteration · four-page book insert](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/companions/Rank-and-iteration.pdf) · [The sharp universal rank exponent](11a-universal-rank.md)
+
 ## A saving of one
 
 Imagine that making two copies of something separately costs 1505. Making them together costs 1504. Is that enough of a saving to matter?

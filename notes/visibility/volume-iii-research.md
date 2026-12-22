@@ -164,3 +164,9 @@ The field claim uses independent restarts, Boolean branching and exact compariso
 **Writing handoff.** Begin with the two multiplication laws in the outline. Record the allowed inputs, reuse of intermediate products and cost of each multiplication. Keep the solution for Part 12. Use the printing devices as a second example where uninterrupted depth matters even with unlimited independent restarts.
 
 **Review handoff.** For each result headed into the book, record the source statement, the assumptions readers must know, the strongest verified Lean declaration and the step still requiring a written argument. An executable example checks that example. The 32 manuscripts remain review drafts.
+
+## Rank under feedback
+
+[Workshop](../../volume-iii/Rank-under-feedback.md) · [Rank and iteration · four-page book insert](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/companions/Rank-and-iteration.pdf)
+
+Compare the four output laws in XI and the simulation rules in XII with a balanced tree. The log rank per independent input pair tends to the same limit as either input flattening. A prime can destroy the tree while preserving the input pairing. Test how late a first loss can occur. Treat tied seeds, independent blocks and arithmetic valuations as distinct experiments.

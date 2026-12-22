@@ -1,5 +1,7 @@
 # Volume III — The Geometry of Mathematical Information
 
+[Rank and iteration · four-page book insert](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/companions/Rank-and-iteration.pdf) · [Rank under feedback](Rank-under-feedback.md)
+
 *What Survives Transformation? · Working outline · 12 parts, roughly 96 chapters*
 
 **Can the inhabitants of a mathematical world discover its laws using only the experiments their world permits?**

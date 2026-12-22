@@ -1,5 +1,7 @@
 # What Survives Transformation? · Interactive companions
 
+[Rank and iteration · four-page book insert](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/companions/Rank-and-iteration.pdf) · [Source](Rank-and-iteration.tex)
+
 These optional experiments are organized by volume. The books remain complete on their own. Their PDF builds require nothing from this folder.
 
 ## Visual proofs

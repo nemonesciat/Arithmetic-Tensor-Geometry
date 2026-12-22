@@ -154,3 +154,7 @@ These manuscripts in the [OpenAI mathematics repository](https://github.com/open
 | 14 Dec 2026 | The Erdős–Mollin–Walsh conjecture and gaps in powerful progressions | A product formula for measurements on frequency intervals gives a height bound. Two cases are finished by a computer search over pairs of lattices. Chapters 7 and 9 introduce short vectors in a lattice. |
 
 Chapter 5 ends with two uses of the product formula on the projective line. The fourth manuscript is the natural next reading from there.
+
+## Universal asymptotic rank
+
+[Alman, Michałek and Vassilevska Williams](https://hexagonmath.org/pdf/2611.01211v1) establish the matching lower bound. [Alman, Conner, Michałek and Vassilevska Williams](https://hexagonmath.org/pdf/2612.05793v1) give the sharp upper bound and rectangular formula. [Chapter 11 supplement](chapters/11a-universal-rank.md) · [Further reading](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/From-independent-copies-to-observable-histories)

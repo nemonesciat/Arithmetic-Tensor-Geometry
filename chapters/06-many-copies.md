@@ -1,5 +1,7 @@
 # The cost of many copies
 
+[Rank and iteration · four-page book insert](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/companions/Rank-and-iteration.pdf) · [What counts as a copy?](06a-rank-and-iteration.md)
+
 ## Can seven become six?
 
 On our triangle the three wires AB, AC and BC have lengths 4, 3 and 5. One shared bit costs 7. The two shortest edges suffice, and any cheaper choice leaves a site isolated. How much do we save by sharing many bits together?
