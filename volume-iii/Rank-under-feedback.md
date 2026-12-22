@@ -1,5 +1,7 @@
 # Rank under feedback
 
+[One symmetric tensor on every tree · Paper XLVIII](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Paper-XLVIII-One-symmetric-tensor-on-every-tree) · The number of disjoint paths determines the supremal rank exponent for trees when the fixed gate width can be chosen freely. At binary width over the two-element field, symmetry can force exponential loss.
+
 **Project proposition with proof.** Fix the wiring, the independent inputs and the cost before asking for a universal exponent. Here one particular wiring gives a sharp answer over every field. This is a research exercise, with no priority claim or Lean certification.
 
 ## The protocol

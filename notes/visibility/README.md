@@ -1,5 +1,7 @@
 # Generation, evolution and observation
 
+[Paper XLVIII · One symmetric tensor on every tree](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Paper-XLVIII-One-symmetric-tensor-on-every-tree) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xlviii-wiring.pdf) · [TeX](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xlviii-wiring.tex) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/Wiring.lean) · [Exact enumeration](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/wiring_check.py)
+
 [Applied theorem supplement · XXXIII–XXXVI](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/) · [Frame programs](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/How-many-bits-are-in-a-frame)
 
 [XXXVI · Radix, orthogonal frames and the loss of arithmetic memory](paper-xxxvi-radix.pdf) · [Interactive radix calculation](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvi-1/)

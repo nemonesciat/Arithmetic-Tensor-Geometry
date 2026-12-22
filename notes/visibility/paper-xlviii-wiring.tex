@@ -1,0 +1,146 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\F}{\mathbb F}
+\newcommand{\rk}{\mathrm{rank}}
+\newcommand{\ar}{\widetilde R}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+\emergencystretch=2em
+\begin{document}
+{\small PAPER XLVIII / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+\section*{One symmetric tensor on every tree\\Cut density and a binary obstruction}
+\href{https://orcid.org/0009-0006-4942-2716}{Ben Krueger} posed the question and directed the investigation. OpenAI Codex developed the proofs, code and exposition. Independent review and priority assessment pending.
+
+\begin{abstract}
+How many independent directions can pass through a tree when every vertex must apply the same rule? For every $n\ge2$ we give one symmetric zero-one tensor of side $n$ whose contraction on every trivalent tree contains an identity minor of order $(n-1)^c$ across every leaf split of cut size $c$. The same minor works over every field. With a single output and a growing number of inputs, the supremal normalized rank exponent over fixed widths and fixed gates equals the limiting cut density. At fixed width the field matters. A tree of eight input pairs forces a rank loss for every fully symmetric two-state gate over $\F_2$. Repetition makes the deficit exponential. We distinguish this obstruction from established tree rank formulas, which already imply exact saturation in characteristic zero.
+\end{abstract}
+
+\section{Three different questions}
+Two parties supply $m$ independent inputs each. An ordered full binary tree combines them using one bilinear gate $F:K^n\times K^n\to K^n$. The output edge ends at a distinguished leaf called the root. Each internal vertex now has degree three. We index all legs in the standard basis and contract internal edges by the identity pairing. Full symmetry means invariance of the coefficient array under all permutations of its three indices, including the output. This is stronger than commutativity.
+
+Group all $X$ inputs together and all $Y$ inputs together. The contracted tensor $T$ has format $n^m\times n^m\times n$. We ask for its rank under arbitrary linear maps on these blocks. The price of constructing a block from raw leaves is outside this model. Ordinary rank $R$ counts simple summands. Asymptotic rank $\ar$ is the limit of the $j$th root of the rank of $j$ independent Kronecker copies of this entire contracted tensor. Varying the underlying tree is a separate limit.
+
+Let $c$ be the fewest edges disconnecting all $X$ leaves from all $Y$ leaves, with the root free. Pendant edges are eligible. By edge Menger, $c$ is the maximum number of edge-disjoint paths from $X$ to $Y$. These paths are vertex-disjoint since two paths sharing an internal vertex would require four distinct incident edges. Equivalently one colors the root freely and pays one for each change of color along an edge, minimizing over internal colors too.
+
+Three optimizations should be distinguished. One can adapt the tensor at each vertex, choose one tensor for an entire tree, or choose one tensor for a whole sequence of different trees. We study the last, with no bound on the choice of a fixed finite width unless explicitly stated.
+
+\section{An integral minor uniform in the tree}
+\begin{theorem}\label{th:tree}
+For every $n\ge2$ there is one fully symmetric integral tensor $D_n$ with entries zero or one, such that on every tree above the root-zero slice contains a permutation submatrix of order $(n-1)^c$ with determinant $\pm1$. Over every field its contraction satisfies
+\[
+ (n-1)^c\le A\le\ar(T)\le R(T)\le n^{c+1},
+\]
+where $A$ denotes the $X$ versus $(Y,\mathrm{root})$ flattening rank. The upper bounds apply to all gates, even when they vary by vertex. With the root fixed to a basis value, slice rank as a matrix is at most $n^c$.
+\end{theorem}
+\begin{proof}
+Label an edge by a blank $0$ or by one of $n-1$ colors. The nonzero entries of $D_n$ are exactly $000$ and all permutations of $0ii$ for $i\ne0$. In a rooted evaluation, a blank passes the other input along, two equal colors close to a blank, and two unequal colors give the zero vector. A blank is a basis vector, distinct from the zero vector.
+
+Choose a maximum path family. Fix the root and every unused leaf to blank. Vary the colors at the $c$ selected leaves on each side independently, always using nonblank colors. An admissible labeling has even nonblank degree at each internal vertex. The set of nonblank edges is uniquely determined by its boundary. Indeed, the symmetric difference of two candidates would be a forest with every degree even. A nonempty finite forest with an edge has a vertex of degree one. The chosen paths already realize the required parity, so their union is exactly the nonblank support.
+
+Each path carries a constant color. Thus there is exactly one admissible labeling when paired endpoints agree and none otherwise. Indexing columns by the matching order gives the identity matrix over the integers. Specialization preserves its rank. Flattening ranks multiply on independent products and bound ordinary rank from below, hence also bound $\ar$ from below.
+
+For the upper bound fix a root index and expand over labels of a minimum cut. Each component then has variables of at most one side. Every cut assignment contributes an outer product, including any scalar factors. Sum over at most $n^c$ assignments and then restore the $n$ root coordinates.
+\end{proof}
+
+\begin{proposition}\label{th:rate}
+For a sequence of trees with $m\to\infty$ and $c_m/m\to d$, and $Q$ any of $A,\ar,R$,
+\[
+ \sup_{n\ge2}\ \sup_{F\ \mathrm{fully\ symmetric}}
+ \limsup_m\frac{\log_n\max(1,Q(T_m(F)))}{m}=d.
+\]
+The same equality holds with a lower limit. If the densities oscillate, upper and lower limits give their respective densities.
+\end{proposition}
+\begin{proof}
+At each fixed width the gate in Theorem~\ref{th:tree} gives the lower bound $(c_m/m)\log_n(n-1)$. Every gate gives at most $(c_m+1)/m$. Take the indicated limit first and then use $\log_n(n-1)\to1$.
+\end{proof}
+
+\subsection*{Examples at fixed density}
+A cherry is an internal vertex adjacent to two input leaves. If every cherry is an opposite-color pair and all inputs are in such pairs, then $c=m$ regardless of the tree joining the pairs. If all $X$ leaves form a single subtree and all $Y$ leaves form its sibling, then $c=1$. For $k<m$ opposite-color pairs joined to a separated remainder, $c=k+1$ by disjoint paths and the cut consisting of one edge per pair and the edge to the remaining $X$ subtree. This realizes every limiting density in $[0,1]$.
+
+\section{Exact saturation in characteristic zero}
+Snyman, Fox and Bryant \cite[Theorem 1]{sfb} compute the flattening rank on a tree for positive nonsingular Markov transitions and a positive root law. For disjoint observation sets the exponent is the minimum vertex separator size. This gives a particularly useful benchmark here.
+
+\begin{proposition}
+In characteristic zero there is, for every $n\ge2$, a single fully symmetric integral gate with $A\ge n^c$ on every tree. Consequently the fixed-width supremum in Proposition~\ref{th:rate} equals $d$.
+\end{proposition}
+\begin{proof}
+Let $M=I+J$ with $J$ all ones. Use $\sum_i M_{i,*}^{\otimes3}$ at each vertex. Expanding the hidden vertex labels gives edge weights $MM^\top$ internally and $M$ on pendant edges. Sum out the output leaf. Each matrix has positive entries, constant row sum and nonzero determinant. Dividing each by its row sum and giving a chosen internal vertex the uniform distribution changes the whole array by a nonzero scalar. Symmetry permits orienting the tree away from that vertex. The cited theorem applies to the resulting leaf distribution. The vertex separator number is $c$ by the path description above. Summing out the output is a restriction, so $A\ge n^c$. The resulting nonzero integral minor remains nonzero in every characteristic-zero field.
+\end{proof}
+This deduction uses positivity over the reals before transferring by integer minors. It gives no guarantee that the same minor survives every reduction. Theorem~\ref{th:tree} spends one extra label to guarantee a unit minor.
+
+\section{Eight pairs over the binary field}
+Write $P$ for an opposite-color cherry and $(U,V)$ for a merge. Consider
+\[
+ A_2=(P,P),\qquad B_3=(P,A_2),\qquad G=(A_2,(B_3,B_3)).
+\]
+All eight paths through the cherries are disjoint. Thus $c=8$. Identify the gate by its four entries $t_0t_1t_2t_3$ indexed by Hamming weight. These exhaust the fully symmetric arrays of side two over $\F_2$.
+
+\begin{theorem}\label{th:binary}
+Each such gate has first flattening rank at most $255$ on $G$. For any tree joining $k$ independent copies of $G$ using that gate,
+\[
+ R(T_{8k})\le 2\cdot255^k,\qquad
+ \limsup_{k\to\infty}\frac{\log_2\max(1,R(T_{8k}))}{8k}
+ \le \frac{\log_2 255}{8}<1 .
+\]
+\end{theorem}
+\begin{proof}
+A row is a vector of root answers over all choices of the second inputs. Row indices are words in left-to-right cherry order. It suffices to exhibit a dependence in one rooted subtree. Indeed a zero linear combination stays zero on fixing every outside row and column, by linearity along the unique path to the root.
+
+Exchange basis labels simultaneously on all legs to reverse a four-bit gate word. This operation permutes all external labels and cancels internally. The following table therefore suffices. Each listed set of distinct rows sums to zero.
+\begin{center}
+\begin{tabular}{lll}
+Gate & Subtree & Rows\\ \hline
+$0000,0001$ & $P$ & $0$\\
+$0010,0011$ & $G$ & $00000000$\\
+$0101,0110,1011$ & $A_2$ & $01,10$\\
+$0111$ & $B_3$ & $100,101,110,111$\\
+$1001$ & $A_2$ & $01$\\
+$1111$ & $P$ & $0,1$
+\end{tabular}
+\end{center}
+For verification set $u=e_0$, $v=e_1$, $w=u+v$. With $0010$ or $0011$, fixing the first cherry input to $u$ forces its output into the line of $v$. In case $0010$ the next pair of cherries gives the line of $u$, each triple gives the line of $v$, and the final product is a multiple of $u u=0$. In case $0011$ a pair gives the line of $w$, a triple the line of $u$, and the two triples multiply to zero. For $0101,0110,1011$ the multiplication is commutative and associative (check $(uu)v=u(uv)$ and $(uv)v=u(vv)$), so the indicated rows agree. For $0111$, the four-row sum substitutes $(v,w,w)$ for the three first inputs. Here $w$ times any input lies in the line of $u$, and $v$ times any input lies in the line of $w$. Since $uu=v$ and $wv=0$, the sum vanishes. The other entries follow directly from the gate definition.
+
+The $k$ first flattenings multiply under independent product. Joining their output legs is a linear restriction. Expanding along a basis of the resulting first support and the two output coordinates proves the rank bound.
+\end{proof}
+
+\subsection*{A check and a sharper computational bound}
+Direct binary elimination gives the first flattening ranks in lexicographic gate order
+\[
+ 0,1,128,128,128,2,2,145,1,2,2,2,128,2,145,0 .
+\]
+Thus the executable calculation sharpens $255$ to $145$. To reproduce it, evaluate every assignment of eight row and eight column bits at the leaves. Pack the two output coordinates for each column into consecutive bits of a row. Repeatedly XOR a previously stored row with the same leading bit until the result is zero or has a new leading bit. The number of new leading bits is the rank.
+
+The check also generates unordered full binary shapes on the cherries by recursively joining every size split and dropping reversed duplicates. Among the $1,1,2,3,6,11,23$ shapes for two through eight pairs respectively, the numbers failing full first rank for every symmetric binary gate are $0,0,0,0,0,0,2$. This minimality check concerns paired cherries only. On $G$, 48 of the 256 unrestricted binary gates have full first rank. For instance the dot product times $u$ multiplies the successive scalar answers since $F(u,u)=u$. Its first rank is $2^m$ on every paired shape. It is commutative but lacks full three-leg symmetry.
+
+\subsection*{A comb and a failure of convergence}
+For $0010$ join cherries one at a time from the left. Each cherry supplies the two coefficient matrices
+\[
+ M_u=\begin{pmatrix}0&0\\0&1\end{pmatrix},\qquad
+ M_v=\begin{pmatrix}0&1\\1&0\end{pmatrix}.
+\]
+Reversing columns on each pair makes the first strictly lower triangular and the second the identity. Expand a root slice over the intermediate cherry labels. The sole contribution to the diagonal comes from all $v$ labels. Their comb product alternates between $v$ and $u$ since $vv=u$ and $uv=v$. Choosing the corresponding root slice gives a unit triangular matrix for every $m$. Thus the same symmetric gate attains exponent one along combs. Alternate combs and joined copies of $G$ at increasing multiples of eight. Cut density is constantly one, but the normalized log ranks do not converge. This also applies to asymptotic rank by the same flattening lower and ordinary rank upper bounds.
+\section{Scope and prior work}
+The cut upper bound and path routing with individually chosen tensors are classical quantum max-flow/min-cut arguments \cite{cui}. Hastings \cite{hastings} studies identical tensors and proves asymptotic saturation as the dimension grows for a fixed network. Tree flattenings and monochromatic cuts also occur in hierarchical tensor formats \cite{buc}. Our zero-or-two occupied edges are familiar from loop models \cite{loop}. Acyclicity converts this local condition into uniqueness for a prescribed boundary. The exact characteristic-zero result above is an application of \cite{sfb}.
+
+The proposed contributions for review are the simultaneous integral minor, its uniform-in-tree quantifiers, and the explicit fixed-width binary separation with the same cut density. We found no identical statement in the sources checked. We claim no new general max-flow theorem. In particular, for each fixed tree our lower bound divided by the cut capacity is $(1-1/n)^c$, which may decay with tree size. Its logarithm per pair is the controlled quantity.
+
+For comparison, independent repetition retains a separate output per gate. The universal asymptotic exponent $2/\sqrt3$ for unrestricted three-leg tensors \cite{sharp} concerns this different output budget. For a forest with $b$ free output leaves, the very same cut expansion gives $R\le n^{c+b}$ and the blank-output minor still gives $(n-1)^c$. Hence the density law extends to $b=o(m)$. Linear output growth leaves a gap in this argument. For graphs with cycles even-degree differences of supports need no longer vanish. Tying inputs to a single variable changes the object to a polynomial. None of these cases is classified by the single-root proof.
+
+\section{Evidence and next questions}
+\href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/Wiring.lean}{Wiring.lean} checks evaluation of recursively supplied path plans and the finite row obstruction by kernel reduction. At a closing vertex the two pending paths are assigned row and column labels respectively. Path direction can be chosen separately at each closure by swapping the two branches, since the gate is symmetric. The construction of the plan from a graph, the rank arguments, the limits and the Markov deduction are manuscript proofs. The value 145 and the enumeration of shapes are separate \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/wiring_check.py}{Python checks}.
+
+At a fixed finite field and width, which sequences lose a positive fraction of the cut exponent under full symmetry? Is one spare label necessary to obtain simultaneous unit minors for larger alphabets? Can a bound on independent cycles control the rank loss when support is no longer unique?
+
+\begin{thebibliography}{9}
+\bibitem{cui} S. X. Cui, M. H. Freedman, O. Sattath, R. Stong and G. Minton. \href{https://arxiv.org/abs/1508.04644}{Quantum Max-flow/Min-cut}.
+\bibitem{hastings} M. B. Hastings. \href{https://arxiv.org/abs/1603.03717}{The Asymptotics of Quantum Max-Flow Min-Cut}.
+\bibitem{buc} W. Buczy\'nska. \href{https://arxiv.org/abs/1802.00222}{The Hackbusch conjecture on tensor formats, part two}.
+\bibitem{sfb} J. Snyman, C. Fox and D. Bryant. \href{https://arxiv.org/abs/2111.14961}{Parsimony and the rank of a flattening matrix}, Theorem 1.
+\bibitem{loop} G. Borot, J. Bouttier and E. Guitter. \href{https://arxiv.org/abs/1106.0153}{A recursive approach to the $O(n)$ model on random maps via nested loops}.
+\bibitem{sharp} J. Alman, A. Conner, M. Micha\l ek and V. Vassilevska Williams. \href{https://hexagonmath.org/pdf/2612.05793v1}{The sharp universal exponent for asymptotic tensor rank}, v1.
+\end{thebibliography}
+\end{document}

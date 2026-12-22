@@ -1,5 +1,7 @@
 # Lean proofs for Arithmetic Tensor Geometry
 
+[ATG.Wiring](ATG/Wiring.lean) · Paper XLVIII. Lean checks the evaluation of a supplied routing plan and an exhaustive row dependence for symmetric binary gates. The reduction from graph cuts, rank bounds and limits are manuscript arguments. The extremal matrix rank 145 is checked separately in Python.
+
 [ATG.Transport](ATG/Transport.lean) · Run `lake build ATG.Transport` for the port, parity, deletion and scale lemmas. The spectral calculation and prime minimization are on paper.
 
 [ATG.Predictive](ATG/Predictive.lean) · Run `lake build ATG.Predictive` for response separation, translation collisions, a conditional hidden flip and the paired mask count. Group averaging, entropy and network experiments are outside these proofs.

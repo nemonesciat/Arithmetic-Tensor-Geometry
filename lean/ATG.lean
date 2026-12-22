@@ -1,3 +1,4 @@
+import ATG.Wiring
 import ATG.MovingProbe
 import ATG.PascalWitness
 import ATG.WitnessGame
