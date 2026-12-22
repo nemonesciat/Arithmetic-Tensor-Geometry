@@ -80,7 +80,7 @@ The value of adaptivity depends on the question. At cap three a binary biquadrat
 
 **XX** · Review draft. Claude reports selected checks on an earlier draft. Independent specialist review pending.
 
-**VI** · Review draft. Earlier draft feedback in project issues 35. Selected proof steps checked in ATG.ReviewBounds. The complete theorem remains a written proof. Independent specialist review pending.
+**VI** · Review draft. Earlier draft feedback in project issues 35. For the nine-coordinate residue model, Lean proves the exact nine-question optimum at caps one and two and the upper bound 8H − 7 for every H ≥ 2. It derives the matching lower bound from a two-question family certificate. Constructing that certificate for the actual probes at higher caps remains open in Lean. Independent specialist review pending.
 
 **VII** · Review draft. No claim of a full second reading in this guide. Independent specialist review pending.
 
@@ -90,7 +90,7 @@ The value of adaptivity depends on the question. At cap three a binary biquadrat
 
 **XXIII** · Review draft. No claim of a full second reading in this guide. Independent specialist review pending.
 
-**XXIV** · Review draft. Claude reports selected checks on an earlier draft. Selected proof steps checked in ATG.ReviewBounds. The complete theorem remains a written proof. Independent specialist review pending.
+**XXIV** · Review draft. Claude reports selected checks on an earlier draft. Lean proves the minimum common clock alphabet is twice the least prime factor of n for every n ≥ 2, including the reduction from both readers and the attaining code. Independent specialist review pending.
 
 **XXV** · Review draft. No claim of a full second reading in this guide. Independent specialist review pending.
 
@@ -172,9 +172,9 @@ Rounding can change the preferred training order or turn a contraction into a fi
 
 **XXXV** · Review draft. Claude reports selected checks on an earlier draft. Independent specialist review pending.
 
-**XXXVI** · Review draft. Claude reports selected checks on an earlier draft. Selected proof steps checked in ATG.ReviewBounds. The complete theorem remains a written proof. Independent specialist review pending.
+**XXXVI** · Review draft. Claude reports selected checks on an earlier draft. Lean rules out every causal encoder for five decimal inputs with six base-nine ticks and a one-tick deadline. Reduction from the physical path and the general routing construction remain written. Independent specialist review pending.
 
-**XXXVII** · Review draft. Claude reports selected checks on an earlier draft. Selected proof steps checked in ATG.ReviewBounds. The complete theorem remains a written proof. Independent specialist review pending.
+**XXXVII** · Review draft. Claude reports selected checks on an earlier draft. Lean sums the costs of disjoint matched pairs and bounds the orbit bias under explicit matching, score and reindexing hypotheses. Constructing the matching and deriving the entropy bound remain written. Independent specialist review pending.
 
 **XXXVIII** · Review draft. Claude reports selected checks on an earlier draft. Independent specialist review pending.
 

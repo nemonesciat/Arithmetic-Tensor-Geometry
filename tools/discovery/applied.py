@@ -156,13 +156,13 @@ for num,slug,title,names,lean in papers:
             if num=='XXXVI' and i>=3:
                 scope = {3:'Lean checks counting given an injective transcript. The network reduction is a written proof.',
                          4:'Lean checks the scaled norm, odd overlap and pulse bounds. Optimality and routing are written proofs.',
-                         5:'Lean checks digit splitting, disjoint row and fibre counts and the six-tick contradiction. The causal reduction and routing protocol remain written proofs.',
+                         5:'Lean rules out every causal encoder for five decimal inputs with six base-nine ticks and a one-tick deadline. Reduction from the physical path and the general routing construction remain written.',
                          7:'Lean checks the rounding counterexample. The categorical argument is a written proof.'}[i]
             if num=='XXXVII':
                 scope = {1:'Lean checks response separation and a scalar gap lemma. The quotient and profile metric argument are written proofs.',
                          2:'Lean checks the translation collision equivalence. The subspace optimization is a written proof.',
                          3:'Lean checks the conditional hidden flip argument. The transitivity and counting steps are written proofs.',
-                         4:'Lean checks paired counts and orbit averaging given local bounds and a reindexing property. The matching construction and entropy bound are written proofs.'}[i]
+                         4:'Lean sums the costs of disjoint matched pairs and bounds the orbit bias under explicit matching, score and reindexing hypotheses. Constructing the matching and deriving the entropy bound remain written.'}[i]
             if num=='XXXVIII':
                 scope = {1:'Lean checks integer port cancellation. The spectral and dispersion arguments are written proofs.',
                          2:'Lean checks sharp deletion arithmetic and selected parity implications. The full gcd argument is written.',
@@ -201,7 +201,7 @@ for num,slug,title,names,lean in papers:
         if num=='XXXV' and i>=20 or (num=='XXXVI' and i<=2):
             body += f'<h2>Reproduce the examples</h2><p><a href="{repo}experiments/04-realizations/mesh.py">Routing and fault tests</a> · <a href="{repo}experiments/04-realizations/radix.py">Exact radix witnesses</a> · <a href="https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Space-faults-and-radix">Research guide</a></p>'
         if (num,i) in [('XXXVI',5),('XXXVII',4)]:
-            body += f'<p><a href="{repo}lean/ATG/ReviewBounds.lean">Review lemmas in Lean</a></p>'
+            body += f'<p><a href="{repo}lean/ATG/ReviewBounds.lean">Review lemmas in Lean</a> · <a href="{repo}lean/ATG/Protocols.lean">Protocol proofs</a></p>'
         if num=='XXXVI' and i==1:
             body += (root/'tools/discovery/radix.html').read_text('utf8')
         if num=='XXXVI' and i>=3:

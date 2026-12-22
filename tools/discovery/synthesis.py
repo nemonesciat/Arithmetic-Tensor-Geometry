@@ -31,7 +31,7 @@ def review_status(i):
     else:
         evidence = 'No claim of a full second reading in this guide.'
     if i in ('VI','XXIV','XXXVI','XXXVII'):
-        evidence += ' Selected proof steps checked in ATG.ReviewBounds. The complete theorem remains a written proof.'
+        evidence += ' ' + {'VI': 'For the nine-coordinate residue model, Lean proves the exact nine-question optimum at caps one and two and the upper bound 8H − 7 for every H ≥ 2. It derives the matching lower bound from a two-question family certificate. Constructing that certificate for the actual probes at higher caps remains open in Lean.', 'XXIV': 'Lean proves the minimum common clock alphabet is twice the least prime factor of n for every n ≥ 2, including the reduction from both readers and the attaining code.', 'XXXVI': 'Lean rules out every causal encoder for five decimal inputs with six base-nine ticks and a one-tick deadline. Reduction from the physical path and the general routing construction remain written.', 'XXXVII': 'Lean sums the costs of disjoint matched pairs and bounds the orbit bias under explicit matching, score and reindexing hypotheses. Constructing the matching and deriving the entropy bound remain written.'}[i]
     return 'Review draft. '+evidence+' Independent specialist review pending.'
 
 routes=[
