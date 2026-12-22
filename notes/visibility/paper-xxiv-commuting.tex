@@ -13,7 +13,7 @@
 \newcommand{\R}{\mathbb R}
 \begin{document}
 \markright{\small ARITHMETIC TENSOR GEOMETRY\quad / \quad XXIV\qquad Shared memory}
-{\small PAPER XXIV / REVIEW DRAFT 3 \hfill ARITHMETIC TENSOR GEOMETRY}
+{\small PAPER XXIV / REVIEW DRAFT 4 \hfill ARITHMETIC TENSOR GEOMETRY}
 
 \vspace{4mm}
 {\LARGE\bfseries The cost of making a diagram commute\par}
@@ -348,7 +348,12 @@ One can avoid subgroup terminology in the lower bound. Let $f(t)$ be the label a
 
 Hartmanis \cite{hart} supplies the partition perspective. Ravi and Dey \cite{ravi} analyze a common broadcast with decoder side information. Our extra condition is that each reader must independently produce the \emph{same next label} on every tick. The finite clock price is the comparison to test against earlier work, not the partition criterion.
 
-Lean \texttt{ATG.ReviewBounds} checks divisibility by the first return and the lower bound given phase separation, collision propagation and the period hypotheses. The reduction from readers and the attaining update remain written. The script \texttt{notes/visibility/review\_checks.py} enumerates the possible stable block partitions for $2\le n\le9$ and checks both updates of the proposed construction.
+Lean \texttt{ATG.ReviewBounds} checks divisibility by the first return and the lower bound given phase separation, collision propagation and the period hypotheses. The formal clock model below supplies those steps. The script \texttt{notes/visibility/review\_checks.py} enumerates the possible stable block partitions for $2\le n\le9$ and checks both updates of the proposed construction.
+
+\subsection*{Formal clock model}
+The Lean theorem \texttt{ATG.Protocols.clock\_exact} proves the minimum common alphabet in Theorem 2 for all $n\ge2$. It uses natural time with period $3n$ and a label constant under a full period. A reader is stable if equal current readings and labels imply equal next readings and labels. A deterministic update implies this condition by substitution. Conversely define the update on each attained pair by any representative. Stability makes its value independent of the representative. Unattained pairs may be completed arbitrarily.
+
+The proof derives the first return from the actual cameras. The exceptional fine collision would persist to states 3 and 6 if the labels at states 2 and 5 agreed. Those successor observations differ even for $n=2$, where state 6 wraps to zero. The construction uses the phase-one flag and block index modulo the least prime divisor. Lean checks both stability conditions and the alphabet cardinality. This concerns the shared maintenance optimum. The static and private comparisons are separate written arguments.
 
 \begin{thebibliography}{99}\small
 \bibitem{block} N. Alon, A. Bishnoi, S. Das and A. Neri, \href{https://arxiv.org/abs/2305.15297}{Strong blocking sets and minimal codes from expander graphs}.

@@ -8,7 +8,7 @@
 \setlength\parskip{5pt}
 \emergencystretch=2em
 \begin{document}
-{\small PAPER XXXVII / REVIEW DRAFT 2 \hfill ARITHMETIC TENSOR GEOMETRY}
+{\small PAPER XXXVII / REVIEW DRAFT 3 \hfill ARITHMETIC TENSOR GEOMETRY}
 \section*{What must two predictors agree on?\\Minimal states and the cost of updating them}
 \textbf{OpenAI Codex} developed the arguments, experiments, exposition and selected formalizations. \href{https://orcid.org/0009-0006-4942-2716}{\textbf{Ben Krueger}} proposed the connection to shared representations, directed the inquiry and curated the research. Priority and independent review pending.
 \begin{abstract}
@@ -134,6 +134,11 @@ The uniform mask plays a different role from a uniform group element. The mask m
 Linear sketching \cite{km} restricts the stored map to be linear. Here arbitrary partitions are permitted and the error is for updating the entire record. A small prediction error for a single Boolean function does not supply an update for every affine action. The entropy estimate is a standard consequence of binary rate--distortion theory.
 
 Given the per-transformation pair inequalities and the displayed reindexing property, \texttt{ATG.ReviewBounds} proves the orbit average with denominators cleared. Construction of the matching and the entropy argument remain written. In \texttt{notes/visibility/review\_checks.py}, all 256 one-bit encoders on three bits satisfy the bound with optimal deterministic updates under uniform translations and cyclic shifts. The best coordinate score falls from $18/24$ to $12/24$ when updates must be exact.
+
+\subsection*{Which probabilistic steps are formal?}
+In \texttt{ATG.Protocols}, the map from a uniform mask to the transformed state at a fixed endpoint is represented by a permutation. The proof of \texttt{pairCost} reindexes each endpoint sum separately. It requires no independence of the two transformed states. The next lemma sums the cost of disjoint matched pairs without double counting a failed update. Theorem \texttt{orbit\_cost} then combines this estimate with the finite orbit average. Counts are integral throughout. For $N$ states the score excess is $N\beta_O$ and the matched pair count for $v$ is $ND_v$. Dividing the resulting inequality by the group, query and state counts gives the stated error bound.
+
+The formal statement takes as inputs the endpoint permutations, the disjoint matching with opposite transformed answers, the score bound and the orbit reindexing law. Constructing maximum matchings in each record class and proving the entropy consequences remain written steps.
 
 \begin{thebibliography}{99}
 \bibitem{sc} C. Shalizi and J. Crutchfield. \href{https://arxiv.org/abs/cond-mat/9907176}{Computational mechanics: pattern and prediction, structure and simplicity}.

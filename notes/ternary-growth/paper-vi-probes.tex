@@ -14,7 +14,7 @@
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \begin{document}
-{\small PAPER VI / REVIEW DRAFT 5 \hfill ARITHMETIC TENSOR GEOMETRY}
+{\small PAPER VI / REVIEW DRAFT 6 \hfill ARITHMETIC TENSOR GEOMETRY}
 
 \vspace{5mm}
 {\LARGE\bfseries Sharp dyadic probes for binary biquadratic forms\par}
@@ -635,7 +635,7 @@ depth calculation. The script \texttt{replay-adaptive.mjs} uses the
 Tensor Space evaluator to verify the 17 calls and count all 65,536
 normalized arrays for the displayed mask with pivot $A$. It finds
 16,384 profiles with four representatives each.
-The adaptive decision-tree theorem is a written proof. The minimum
+The full adaptive argument is given here. Formal coverage is detailed below. The minimum
 fixed grid size above cap four remains open here.
 
 Run \texttt{python learning.py} for the six child pairs and for
@@ -655,7 +655,20 @@ Here is a way to audit the passage from cap three to arbitrary caps in Lemma~\re
 
 There is also a useful accounting invariant. With $N$ arrays in a surviving family and $t$ further probes along the adversary history, assign weight $2N$ while paired and $N$ after committing. Each step retains at least half the weight, including the transition between these regimes. A terminal weight is at most four. This yields $2\cdot2^{8(H-1)}\le4\cdot2^t$ after the first two calls.
 
-The new Lean module \texttt{ATG.ReviewBounds} checks the binary pivot argument, kernel lifting, the four-element upper bound given the sample constraints, and the weight bound for the abstract histories. Producing the matrix from roots, proving all legal strategies admit such histories, and the matching upper strategy remain written arguments. The independent script \texttt{notes/visibility/review\_checks.py} tests all $36\cdot3\cdot2^6$ pattern, pivot and branch choices modulo four. This finite check addresses the binary reduction only.
+The new Lean module \texttt{ATG.ReviewBounds} checks the binary pivot argument, kernel lifting, the four-element upper bound given the sample constraints, and the weight bound for the abstract histories. The matrix construction from roots remains a written argument. The tree reduction is formalized below. The independent script \texttt{notes/visibility/review\_checks.py} tests all $36\cdot3\cdot2^6$ pattern, pivot and branch choices modulo four. This finite check addresses the binary reduction only.
+
+\subsection*{A second proof of the adaptive upper bound}
+Here is an alternative argument that works also when the entire table is even. Fix $H\ge2$, put $M=2^{H-2}$ and work over $\mathbb Z/(4M)$. Ask the nine sample queries. Fix the top left entry to $2^d$, where $d$ is its reported cost. This includes zero at $d=H$. Multiplying all entries by one odd unit achieves the normalization and preserves every answer. Let $S$ contain all normalized tables with the given nine answers. It is closed under $X-Y+Z$ because each specified cost is a congruence.
+
+Write $B=|\{MY:Y\in S\}|$. Every profile in $S$ has at least $B$ representatives. Indeed, for $X,Y\in S$ take
+\[
+                        X+M(Y-X).
+\]
+These tables belong to $S$ by repeated affine closure. For an arbitrary input let $x,y$ be the evaluations of $X,Y$. The cap-two theorem gives equal capped costs for $x,y$ because the nine readings agree at cap two. If $x$ is odd, then $y-x$ is even, so the modified evaluation is odd. If $x$ is even, then $x$ and $y$ agree modulo four, so $M(y-x)$ vanishes modulo $4M$. The map from $MY$ to the modified table is a translation and hence injective.
+
+Conversely, one can recover $X$ from $MX$ and eight integers in $\{0,\ldots,M-1\}$. The first datum recovers every entry modulo four. For each nonpivot entry store its least nonnegative representative divided by four, rounded down. The pivot is fixed. Therefore $|S|\le BM^8$. Every nonempty history preserves the full profile classes it meets. A separating query cuts every branch to at most half by Lemma~\ref{half}. After at most $8(H-2)$ more calls the survivors must have just one profile. This argument does not require any nonzero sample at the pivot.
+
+\textbf{Formal status.} The Lean game uses arbitrary adaptive trees, capped answers in a residue ring and the nine sample coordinates. Theorems \texttt{one\_exact} and \texttt{two\_exact} in \texttt{ATG.ProbeGrid} prove both small-cap optima. The lemmas \texttt{half}, \texttt{paired} and \texttt{tree\_lower} in \texttt{ATG.ProbeGame} derive a lower bound from a certificate for the first two questions. This includes repetitions and early stopping. Theorem \texttt{adaptive\_upper} in \texttt{ATG.ProbeCover} proves the upper bound in this model for every $H\ge 2$. The remaining lower-bound task is to build the two families from the actual polynomial evaluations and prove their profile fibres have size at most four. The integral change of coordinates and passage to residue representatives are described in Section 1.
 
 \begin{thebibliography}{9}\small
 \bibitem{nowak} R. D. Nowak, \href{https://arxiv.org/abs/0910.4397}{The geometry of generalized binary search}.
