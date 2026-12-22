@@ -1,5 +1,9 @@
 # Volume III research programme · From measurement to reliable records
 
+[Determinacy and axiomatics programme](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Determinacy-and-axiomatics-in-arithmetic-tensor-geometry) · [Paper XLV · The cost of witnessing a hidden pattern](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Paper-XLV-The-cost-of-witnessing-a-hidden-pattern) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xlv-witness.pdf) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/WitnessGame.lean)
+
+Review draft. One setting can verify a disclosed signal that may take exponentially many settings to find. The instrument returns a whole field.
+
 **Paper XLIV · [What it costs to make one ball look like two](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Paper-XLIV-What-it-costs-to-make-one-ball-look-like-two)** · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xliv-windows.pdf) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/WindowCost.lean) · [Experiments](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/window_cost.py)
 
 Review supplement to the I–XLIII catalogue. A noisy observer can mistake one partitioned ball for two in a sampling experiment. The draft measures the boundary this requires while conserving volume. Lean covers the exact cycle bound and construction.

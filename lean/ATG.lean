@@ -1,3 +1,4 @@
+import ATG.WitnessGame
 import ATG.WindowCost
 import ATG.ProbeInteger
 import ATG.Protocols
