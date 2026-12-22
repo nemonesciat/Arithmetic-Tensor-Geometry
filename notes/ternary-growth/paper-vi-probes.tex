@@ -14,13 +14,13 @@
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \begin{document}
-{\small PAPER VI / REVIEW DRAFT 6 \hfill ARITHMETIC TENSOR GEOMETRY}
+{\small PAPER VI / REVIEW DRAFT 7 \hfill ARITHMETIC TENSOR GEOMETRY}
 
 \vspace{5mm}
 {\LARGE\bfseries Sharp dyadic probes for binary biquadratic forms\par}
 \medskip
-{\small\par\textbf{OpenAI Codex} --- Mathematical discovery, proofs, writing and selected Lean formalizations.\par\href{https://orcid.org/0009-0006-4942-2716}{\textbf{Ben Krueger}} --- Research direction, conceptual connections and curation.\par Claude reviewed draft 1 and parts of draft 2. See the manuscript for scope and exclusions.\par}{\small Independent review pending.
-No priority claim. Selected lemmas checked in Lean.}
+{\small\par\href{https://orcid.org/0009-0006-4942-2716}{\textbf{Ben Krueger}} --- Research direction, conceptual connections and curation.\par\textbf{AI disclosure.} OpenAI Codex developed the mathematical arguments, wrote the manuscript and produced the Lean proofs. Claude reviewed draft 1 and parts of draft 2.\par Independent specialist review pending.
+Theorem~\ref{adaptive} is formalized in Lean. No priority claim.}
 
 \textbf{Abstract.}
 For a form of bidegree $(2,2)$ on two pairs of integer variables, how many
@@ -33,7 +33,7 @@ enumerating all $8^9$ coefficient arrays. Thus 36 fixed questions can
 yield a record requiring only 22 bits. For adaptive queries we prove a
 sharp worst-case bound of $8H-7$ for every cap $H\ge2$. A common
 subgroup adversary and a family with four arrays per profile give the
-lower bound. At cap three the minimum drops from 36 to 17. Fixed lists
+lower bound. Lean verifies the adaptive optimum over the integers. At cap three the minimum drops from 36 to 17. Fixed lists
 require at least $36\cdot 2^{H-3}$ calls at every cap $H\ge3$.
 We obtain the exact fixed minimum 108 at cap four. Over any prime,
 smooth zeros with independent evaluation rows give a sharp cost
@@ -655,7 +655,7 @@ Here is a way to audit the passage from cap three to arbitrary caps in Lemma~\re
 
 There is also a useful accounting invariant. With $N$ arrays in a surviving family and $t$ further probes along the adversary history, assign weight $2N$ while paired and $N$ after committing. Each step retains at least half the weight, including the transition between these regimes. A terminal weight is at most four. This yields $2\cdot2^{8(H-1)}\le4\cdot2^t$ after the first two calls.
 
-The new Lean module \texttt{ATG.ReviewBounds} checks the binary pivot argument, kernel lifting, the four-element upper bound given the sample constraints, and the weight bound for the abstract histories. The matrix construction from roots remains a written argument. The tree reduction is formalized below. The independent script \texttt{notes/visibility/review\_checks.py} tests all $36\cdot3\cdot2^6$ pattern, pivot and branch choices modulo four. This finite check addresses the binary reduction only.
+The new Lean module \texttt{ATG.ReviewBounds} checks the binary pivot argument, kernel lifting, the four-element upper bound given the sample constraints, and the weight bound for the abstract histories. The complete proof below uses a direct alternative to the matrix argument. The independent script \texttt{notes/visibility/review\_checks.py} tests all $36\cdot3\cdot2^6$ pattern, pivot and branch choices modulo four. This finite check addresses the binary reduction only.
 
 \subsection*{A second proof of the adaptive upper bound}
 Here is an alternative argument that works also when the entire table is even. Fix $H\ge2$, put $M=2^{H-2}$ and work over $\mathbb Z/(4M)$. Ask the nine sample queries. Fix the top left entry to $2^d$, where $d$ is its reported cost. This includes zero at $d=H$. Multiplying all entries by one odd unit achieves the normalization and preserves every answer. Let $S$ contain all normalized tables with the given nine answers. It is closed under $X-Y+Z$ because each specified cost is a congruence.
@@ -668,7 +668,58 @@ These tables belong to $S$ by repeated affine closure. For an arbitrary input le
 
 Conversely, one can recover $X$ from $MX$ and eight integers in $\{0,\ldots,M-1\}$. The first datum recovers every entry modulo four. For each nonpivot entry store its least nonnegative representative divided by four, rounded down. The pivot is fixed. Therefore $|S|\le BM^8$. Every nonempty history preserves the full profile classes it meets. A separating query cuts every branch to at most half by Lemma~\ref{half}. After at most $8(H-2)$ more calls the survivors must have just one profile. This argument does not require any nonzero sample at the pivot.
 
-\textbf{Formal status.} The Lean game uses arbitrary adaptive trees, capped answers in a residue ring and the nine sample coordinates. Theorems \texttt{one\_exact} and \texttt{two\_exact} in \texttt{ATG.ProbeGrid} prove both small-cap optima. The lemmas \texttt{half}, \texttt{paired} and \texttt{tree\_lower} in \texttt{ATG.ProbeGame} derive a lower bound from a certificate for the first two questions. This includes repetitions and early stopping. Theorem \texttt{adaptive\_upper} in \texttt{ATG.ProbeCover} proves the upper bound in this model for every $H\ge 2$. The remaining lower-bound task is to build the two families from the actual polynomial evaluations and prove their profile fibres have size at most four. The integral change of coordinates and passage to residue representatives are described in Section 1.
+\subsection*{The adaptive theorem in Lean}
+The formal proof uses the following alternative to the divided matrix.
+Work modulo $2^H$, $H\ge2$. Orient the pattern so every column has
+one mark. Let $X$ be a sample table and $D$ the difference from another
+table in its profile and family. Every root of $X$ is a root of $D$.
+We need only that implication and zero difference at the pivot.
+
+First suppose $4D=0$. Write $C_j$ and $R_i$ for column and row sums.
+In an even cell $(i,j)$, moving in the first slot by an even $t$ changes
+the evaluation of any table $T$ by $t v$ with $v\equiv C_j(T)\pmod 2$.
+Indeed the three cardinal derivatives are odd, and the other slot
+selects column $j$ modulo two. For $T=D$ the change is exactly
+$t C_j(D)$, since each coefficient error is a multiple of $2t$.
+The transposed statement holds in the other slot.
+
+At a point in this cell with value $x$ for $X$, take $t=-x$.
+Since $C_j(X)$ is odd, the new value $x(1-v)$ gains at least one
+power of two. Repeat until it vanishes. After the first move all
+increments are divisible by four and leave the evaluation of $D$
+unchanged. Thus at the starting point the value of $D$ was $x C_j(D)$.
+At the sample itself this gives $D_{ij}=X_{ij} C_j(D)$, hence
+$2D_{ij}=0$. Moving the second slot by two and subtracting gives
+\[
+  2R_i(D)=2R_i(X) C_j(D).
+\]
+In cells $(0,2)$ and $(1,0)$ these equations give
+$2D_A+2D_B=0$ and $2D_C=2D_A$. The pivot forces all three doubled
+differences to vanish. Now $2C_j(D)=0$ everywhere, so each even
+entry of $D$ is zero.
+
+For general $D$ induct on $n$ with $2^n D=0$, starting from the
+trivial case $n=0$. Apply the preceding induction stage to $2D$,
+which has the same root implication and zero pivot. This gives $4D=0$
+and the argument above finishes the step. Taking $n=H$ gives the
+required bound of four tables in a fibre.
+
+\paragraph{Scope and reproduction.}
+The declaration \texttt{ATG.ProbeGame.integer\_adaptive} states the
+least worst-case depth for all integer coefficient arrays and all
+integer questions, including zero inputs. At a leaf every compatible
+array must give the same answer to every question. The proof transfers
+both ways between these trees and residue trees by surjectivity of the
+sample and query maps. It permits early stopping and repeated questions.
+The modules \texttt{ProbeLift} and \texttt{ProbeFamilies} prove the
+fibre bound and supply the two families after the first two questions.
+The first answer is chosen before the second question is known.
+\texttt{ProbeCover} supplies the upper bound and \texttt{ProbeGrid}
+handles cap one. Run \texttt{lake build ATG.ProbeInteger} from the
+\href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/tree/main/lean}{Lean project}
+with its pinned toolchain. The file prints the theorem's axioms.
+This verification covers Theorem~\ref{adaptive}. The fixed-list
+optima and profile counts have separate evidence.
 
 \begin{thebibliography}{9}\small
 \bibitem{nowak} R. D. Nowak, \href{https://arxiv.org/abs/0910.4397}{The geometry of generalized binary search}.

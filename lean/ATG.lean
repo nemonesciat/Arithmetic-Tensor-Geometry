@@ -1,4 +1,4 @@
-import ATG.ProbeCover
+import ATG.ProbeInteger
 import ATG.Protocols
 import ATG.ReviewBounds
 import ATG.SupportCost
