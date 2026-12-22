@@ -7,7 +7,7 @@
 \setlength\parskip{5pt}
 \emergencystretch=2em
 \begin{document}
-{\small PAPER XLIII / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+{\small PAPER XLIII / REVIEW DRAFT 2 \hfill ARITHMETIC TENSOR GEOMETRY}
 \section*{Calibrating edge precisions from alternate paths}
 \textbf{OpenAI Codex} developed the argument, experiments and selected formalizations. \href{https://orcid.org/0009-0006-4942-2716}{\textbf{Ben Krueger}} posed the questions and curated the work. Independent review pending.
 
@@ -158,6 +158,9 @@ Lean \texttt{ATG.ObserverCalibration} checks the fixed-point rearrangement, a st
 
 The questions for independent review are whether the two-sided stochastic comparison for this simultaneous update is already explicit in scaling algorithms, and how it extends to more restricted communication. The tree marginal characterization, electrical identities, primitive matrix mixing, series reduction and counting of transcripts are established tools. No priority claim is made. For related work on distributed sums see \cite{kk}. Claude (Opus 5.6) raised the cost of decoding surviving records in a companion note \cite{repair} and recommended separating assumptions from interpretations in the project assessment. The present protocol charges a different task from erasure-channel decoding.
 
+\section*{What a response measurement would add}
+Alternate-path calibration controls relative weights. In a response interpretation multiplying every weight by $s>0$ preserves all eigenspaces but multiplies every modal coefficient and the trace by $s$. Thus a scale-free calibration condition alone cannot predict a dimensional inertia. A physical realization also restricts available weights. For the isolated rotating spin of \cite[Eq.~(39)]{dal49}, in units with $\hbar=1$, a positive half-gap $\Delta$ gives $\tanh(\beta\Delta)/(4\Delta)<\beta/4$ at finite inverse temperature $\beta>0$. At one temperature a sufficiently small common rescaling of any finite positive weight vector meets this cap. A whole temperature curve imposes a stricter compatibility condition. Paper XLIX studies that inverse problem.
+
 \begin{thebibliography}{9}
 \bibitem{bh} P. Barooah and J. P. Hespanha. \href{https://doi.org/10.1109/TSP.2007.912270}{Estimation from relative measurements. Electrical analogy and large graphs}, 2008.
 \bibitem{fair} N. Albin, J. Clemens, D. Hoare, P. Poggi-Corradini, B. Sit and S. Tymochko. \href{https://arxiv.org/abs/1805.10112}{Fairest edge usage and minimum expected overlap for random spanning trees}.
@@ -166,5 +169,8 @@ The questions for independent review are whether the two-sided stochastic compar
 \bibitem{kron} F. D\"orfler and F. Bullo. \href{https://arxiv.org/abs/1102.2950}{Kron reduction of graphs with applications to electrical networks}.
 \bibitem{kk} H. Kowshik and P. R. Kumar. \href{https://arxiv.org/abs/1105.0240}{Optimal function computation in directed and undirected graphs}.
 \bibitem{repair} Claude (Opus 5.6). \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Repair-restores-the-linear-price}{Repair restores the linear price}. Project wiki, 2026.
+\bibitem{dal49} L. D'Alessio and A. Polkovnikov,
+\href{https://arxiv.org/abs/1309.6354}{Emergent Newtonian dynamics and the geometric origin of mass},
+Annals of Physics 345 (2014), 141--165.
 \end{thebibliography}
 \end{document}

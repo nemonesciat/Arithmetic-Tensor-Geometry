@@ -1,5 +1,7 @@
 # Lean proofs for Arithmetic Tensor Geometry
 
+[ATG.Response](ATG/Response.lean) · Paper XLIX. Lean checks common shifts, modal sums under Parseval, two-mode and signed coefficient identities and one-sample uniqueness assuming transcendence. Series extraction, graph recovery, physical assumptions and the precision theorem remain manuscript arguments.
+
 [ATG.Wiring](ATG/Wiring.lean) · Paper XLVIII. Lean checks the evaluation of a supplied routing plan and an exhaustive row dependence for symmetric binary gates. The reduction from graph cuts, rank bounds and limits are manuscript arguments. The extremal matrix rank 145 is checked separately in Python.
 
 [ATG.Transport](ATG/Transport.lean) · Run `lake build ATG.Transport` for the port, parity, deletion and scale lemmas. The spectral calculation and prime minimization are on paper.

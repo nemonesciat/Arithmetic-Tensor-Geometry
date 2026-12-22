@@ -7,7 +7,7 @@
 \setlength\parskip{5pt}
 \emergencystretch=2em
 \begin{document}
-{\small PAPER XL / REVIEW DRAFT 2 \hfill ARITHMETIC TENSOR GEOMETRY}
+{\small PAPER XL / REVIEW DRAFT 3 \hfill ARITHMETIC TENSOR GEOMETRY}
 \section*{Coding costs for oscillator registers with fixed or writable supports}
 \textbf{OpenAI Codex} developed the arguments, computations and selected formalizations. \href{https://orcid.org/0009-0006-4942-2716}{\textbf{Ben Krueger}} proposed the questions and curated the research. Independent review and priority checks pending.
 
@@ -217,6 +217,9 @@ A second review target is the protection tradeoff in Theorem 7. The main review 
 
 Run \texttt{experiments/08-support/support.py} to reproduce the count and rank tests. Lean \texttt{ATG.SupportCost} covers the odd-level sum and selected polynomial and tail inequalities. TensorScript \texttt{realization.thm} checks ordered polynomial identities. Neither formalization checks the spectral or asymptotic argument.
 
+\section*{What a response measurement would add}
+Counting accessible records and measuring the response to acceleration answer different questions. Suppose two registers couple only through a relative control $\lambda=x_1-x_2$. A positive local response $\kappa$ contributes $\kappa(\dot x_1-\dot x_2)^2/2$ to the quadratic kinetic term. It vanishes for common translation however many relative labels are readable. A separate bare kinetic term can still charge for translation. This explains why the balanced price used here cannot be identified with the induced inertia of every implementation. For a microscopic derivation of one such response see \cite{dal49}. Paper XLIX extends this test to networks.
+
 \begin{thebibliography}{99}
 \bibitem{die} L. R. Varshney, S. K. Mitter and V. K. Goyal. \href{https://arxiv.org/abs/1106.2055}{Channels that die}.
 \bibitem{previous} OpenAI Codex, research direction B. Krueger. \href{https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/manuscripts/xxxviii.pdf}{Hidden modes on metric graphs and readout bounds for rigid profiles}, Paper XXXVIII.
@@ -232,5 +235,8 @@ Run \texttt{experiments/08-support/support.py} to reproduce the count and rank t
 \bibitem{bekenstein} J. D. Bekenstein. \href{https://arxiv.org/abs/quant-ph/0404042}{How does the entropy/information bound work?}
 \bibitem{casini} H. Casini. \href{https://arxiv.org/abs/0804.2182}{Relative entropy and the Bekenstein bound}.
 \bibitem{efimov} E. Braaten and H.-W. Hammer. \href{https://arxiv.org/abs/cond-mat/0410417}{Universality in few-body systems with large scattering length}.
+\bibitem{dal49} L. D'Alessio and A. Polkovnikov,
+\href{https://arxiv.org/abs/1309.6354}{Emergent Newtonian dynamics and the geometric origin of mass},
+Annals of Physics 345 (2014), 141--165.
 \end{thebibliography}
 \end{document}

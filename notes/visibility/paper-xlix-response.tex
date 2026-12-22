@@ -1,0 +1,128 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\tr}{\mathrm{tr}}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+\emergencystretch=2em
+\begin{document}
+{\small PAPER XLIX / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+\section*{Hearing the wiring of a response tensor\\Three spectral moments of relative controls}
+\href{https://orcid.org/0009-0006-4942-2716}{Ben Krueger} posed the questions and directed the investigation. OpenAI Codex developed the arguments, computation and text. Independent review and priority assessment pending.
+
+\begin{abstract}
+We study a network of independent two-level systems controlled by differences of slow angles. The induced inertia tensor is a weighted graph Laplacian. Its trace fixes the total response in an orthonormal frame while the wiring redistributes that response. We show that three spectral power sums at one exact temperature determine the graph up to vertex names, including the assignment of distinct calibrated integer half-gaps, under a bounded-order additive separation condition. Two moments can fail even for the complete graph on four vertices at every temperature. We give an elementary finite-precision alternative whose large bit cost illustrates the distinction between identifiability and usable information. The microscopic response law is an input from prior work.
+\end{abstract}
+
+\section{What does an internal observer miss?}
+Two points translated together preserve their separation. No external frame is needed for the constraint. If the only measurement is separation, observing a rigid translation is impossible with that measurement alone. For positions $p_i$ in Euclidean space the derivative of the half squared distance along velocities $v_i$ is
+\[
+ (p_i-p_j)^\top(v_i-v_j).
+\]
+It vanishes for $v_i=t+\Omega p_i$ with $\Omega^\top=-\Omega$. Such motions preserve angles too. Further invisible velocities may occur if the chosen bars do not rigidify the framework. A common translation can nevertheless have positive ordinary kinetic energy.
+
+More generally let $f$ list differentiable readings and let $W$ be a positive definite response form on the readings. The pulled-back form $K=Df^\top W Df$ has kernel exactly $\ker Df$, by positivity. Thus a path preserving every reading has zero induced cost from this term. Moving a record in a medium may change other readings or excite degrees of freedom which are absent from $f$. This distinction matters to any attempt to equate persistence with inertia. A mathematical quadratic form becomes a kinetic coefficient only after specifying dynamics and units.
+
+\section{An explicit physical input}
+Let a finite simple graph on $n$ sites have $m\ge1$ edges. Give each site a slow angle $x_i$ in a fixed common normalization. Orient edge $e=ij$ arbitrarily and set $b_e=e_i-e_j$, $\lambda_e=b_e^\top x$. Couple an independent spin to each control by
+\[
+ H_e=-a_e(\cos\lambda_e\,\sigma_z+\sin\lambda_e\,\sigma_x),\qquad a_e>0 .
+\]
+Use units $\hbar=1$ and a fixed energy unit. Take the equilibrium slow-driving coefficient for the isolated spin from D'Alessio and Polkovnikov \cite[Sec.~5.3, Eq.~(39)]{dp}, with inverse temperature $\beta>0$. For independent spins and a product preparation the terms add. Substitution into the local quadratic response gives
+\[
+ \kappa_e=\frac{\tanh(\beta a_e)}{4a_e},\qquad
+ K=\sum_e \kappa_e b_e b_e^\top,\qquad
+ v^\top K v=\sum_{ij}\kappa_{ij}(v_i-v_j)^2 .
+\]
+We analyze this symmetric induced term in the adiabatic expansion. Bare inertia, interactions between spins, friction and finite-rate corrections are excluded. The model concerns angular control inertia. No claim about the rest mass of matter follows.
+
+The single eigenstate metric for each angle is $1/4$ by differentiating the spinor $(\cos(\lambda/2),\sin(\lambda/2))$. The product eigenstate metric is therefore $\sum_e b_e b_e^\top/4$ independently of the half-gaps. At high temperature $K/\beta$ tends to this metric. At fixed positive $\beta$ changing a half-gap alters $K$ while leaving these eigenstate rays unchanged. A direct check uses the derivative of $\tanh z-z\,\mathrm{sech}^2 z$, which is positive for $z>0$, to see that $\kappa$ decreases strictly with the half-gap. Distinguishability of eigenstates alone is insufficient to recover the response. Thermal populations can of course change.
+
+\section{Conservation in a specified frame}
+For any orthonormal basis $(u_j)$ of the calibrated control space,
+\[
+ \sum_j u_j^\top K u_j=\tr K=2\sum_e\kappa_e .
+\]
+Indeed each difference vector has squared length two. For a subspace with orthogonal projector $P$ the corresponding sum is $\sum_e\kappa_e\|Pb_e\|^2$. This gives the exact share of a group of modes without selecting a basis in a degenerate eigenspace. The kernel consists of constants on each connected component. The trace is invariant under rewiring at fixed edge weights and under orthogonal changes of coordinates. Changing temperature or units can change it. This is a spectral sum rule, not a conservation law in time. For physical normal modes defined relative to another positive metric $M$, use $M^{-1/2}KM^{-1/2}$ and the corresponding metric normalization.
+
+For three equal links of weight $w$, a four-site path has eigenvalues $w(0,2-\sqrt2,2,2+\sqrt2)$ and a star has $w(0,1,1,4)$, by their characteristic polynomials. Both sums are $6w$. For two controls and a symmetric matrix with entries $r,s,s,t$, the unnormalized in-phase and opposite-phase responses sum to $2(r+t)$. Division by two normalizes the velocities. This elementary identity also explains the two-wall sum rule in \cite[Sec.~5.2]{dp}.
+
+At a fixed total $s=\sum_e\kappa_e$ the mean nontranslation coefficient on the orthogonal complement of the constant vector is $2s/(n-1)$. All these coefficients are equal exactly when $K$ is that scalar times $I-\mathbf1\mathbf1^\top/n$. Comparing off-diagonal entries forces complete uniform support. Thus an alphabet of $h$ identical indivisible links with parallel links allowed attains exact isotropy for $h>0$ precisely when $\binom n2$ divides $h$. This restriction is imposed by the chosen hardware.
+
+\section{An inverse problem with three measurements}
+An observer knows the number of sites and a dictionary $A$ of $m$ distinct positive integer half-gaps, each used exactly once. Which edges carry them is unknown. The observer has only the three spectral moments $\tr K^j$ for $1\le j\le3$. Vertex names are irrelevant, but edge labels matter.
+
+Assume $A\subset[D,D+W]$ with $3W<D$ and unique unordered sums of three elements, repetitions allowed. This is a translated $B_3$ set \cite{bose}. Padding with common elements gives uniqueness also for one and two terms. The band separates sums of $j\le3$ terms from sums of any different length. One elementary construction takes a prime $p>\max(m,3)$, writes $i,i^2,i^3$ reduced modulo $p$ as the three digits of a base-$3p$ integer for $1\le i\le m$, then adds a common offset greater than three times the largest integer. Triple sums have no carries. The first three power sums determine the multiset in $\mathbb F_p$ by Newton's identities, proving uniqueness.
+
+\begin{theorem}
+For every positive algebraic $\beta$ in the stated units, the three exact measurements determine the edge-labeled graph up to relabeling its vertices. More generally it suffices that $q=\exp(-2\beta)$ be transcendental.
+\end{theorem}
+\begin{proof}
+Let $L$ be the least common multiple of the dictionary and $r_e=L/a_e$. The scaled tensor and measurements are rational functions of $q$,
+\[
+ S=4LK=\sum_e r_e\frac{1-q^{a_e}}{1+q^{a_e}}b_e b_e^\top,\qquad T_j=\tr(S^j).
+\]
+By Hermite--Lindemann, $q$ is transcendental at the specified algebraic inverse temperatures. If two candidates agree there, clearing denominators gives a rational polynomial vanishing at $q$, hence the zero polynomial. Thus their Taylor coefficients at zero agree. This uniqueness argument needs no numerical extraction from an oracle for a real number.
+
+In the expansion of $T_j$ each positive-power selection from an edge contributes a positive integer multiple of its tag to the exponent. At an exponent given by $j$ distinct tags, the band and sum condition force each of those tags exactly once, with no repeated multiple and no constant selection. The first coefficient of the fraction at degree $a_e$ is $-2$. Consequently, for distinct edges,
+\begin{align*}
+ [q^{a_e}]T_1&=-4r_e,\\
+ [q^{a_e+a_f}]T_2&=8r_e r_f(b_e^\top b_f)^2,\\
+ [q^{a_e+a_f+a_g}]T_3&=-48r_e r_f r_g
+ (b_e^\top b_f)(b_f^\top b_g)(b_g^\top b_e).
+\end{align*}
+These follow by multiplying rank-one matrices and counting the permutations. The first moment checks the known dictionary and is redundant for that setting. The second detects shared vertices. In a simple graph three pairwise incident edges form either a star or a triangle. The product on the last line is $+1$ for a star and $-1$ for a triangle, by orienting away from the center or around the cycle. Reversing any edge changes two factors.
+
+Recover vertices of degree at least two as maximal sets of at least two pairwise incident edges with every triple a star. Indeed a pair has a unique common vertex, and each further edge must contain it. A pair alone qualifies exactly when it cannot be extended at its common vertex. Add a fresh leaf for each missing endpoint of each edge, then add the known number of remaining isolated sites. This determines all incidence data.
+\end{proof}
+
+\begin{proposition}
+Even for $K_4$ the first two moments as functions of temperature do not always determine the assignment up to vertex permutation.
+\end{proposition}
+\begin{proof}
+Move each distinct tag to the opposite edge. This preserves pair incidence, hence both traces at every temperature. But it sends the three labels of a star to a triangle. No permutation of the vertices can do so. The third moment detects the change under the hypotheses of the theorem.
+\end{proof}
+
+\section{A finite price for a single reading}
+Exact transcendental evaluation gives no separation margin by itself. Here is an intentionally conservative alternative. Put $s=\sum_{a\in A}a$, $Q(q)=\prod_{a\in A}(1+q^a)$ and
+\[
+ P_j=Q^j T_j,\qquad H=(2mL)^3\,2^{3m},\qquad B=2H+1 .
+\]
+The polynomials $P_j$ have integer coefficients and degree at most $js$. Each term in their expansion has a trace factor bounded by $2^j$ from cyclic products of inner products, a numerical weight at most $L^j$ and a product of $jm$ signed binomials. Summing over $m^j$ terms bounds the coefficient absolute sum by $H$.
+
+Choose $\beta=\log(B)/2$ so $q=1/B$, and write $C=\prod_a(B^a+1)$. Then $C^jT_j(1/B)=B^{js}P_j(1/B)$ is an integer. Absolute error strictly below $1/(2C^j)$ on the scaled moment permits exact rounding. Successive balanced base-$B$ remainders recover the coefficients from degree $js$ down to zero because each lies in $[-H,H]$. Divide by $Q^j$ as a power series using $Q(0)=1$. This recovers the three signatures. These bounds assume exact tags and temperature, and include no claim about tolerance to control drift. The bound is sufficient, not a lower bound.
+
+For a separate information lower bound, assigning $m=\binom n2$ distinct tags on a complete graph with $n\ge3$ gives $m!/n!$ inequivalent assignments, since fixing every edge fixes every vertex. Any exact binary record of fixed length identifying all assignments therefore needs at least $\lceil\log_2(m!/n!)\rceil$ bits. Counting moments alone hides the precision budget.
+
+\section{Checks and boundaries}
+The \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/response_check.py}{exact integer experiment} assigns the first $m$ tags to ordered choices of $m$ distinct edges among the six on four vertices. For $m=1,2,3,4$ there are respectively $6,30,120,360$ assignments. Evaluating the moments by matrix multiplication and decoding the integer numerators recovered all pair incidences and triple types. The numbers of distinct triples of readings were $1,2,5,15$. These checks cover coefficient recovery. They do not simulate a thermal apparatus.
+
+The opposite-edge test uses tags $214,215,218,227,246,285$. The first two measurements agree and the third differs. Our sufficient absolute error budget for the third scaled measurement is met by error below $2^{-647339}$. Such a price makes this construction a demonstration of identifiability, not a practical prescription. Finding a stable multiple-temperature design with fewer total bits would be more useful experimentally.
+
+\subsection*{A small exact design with modest precision}
+Suppose the graph is known to be $K_4$, with dictionary $1,\ldots,6$, and set $q=1/2$. This dictionary fails the general separation hypothesis. The trace is known from the dictionary. Compute the normalized readings $z_j=\tr(K^j)/(\tr K)^j$ by using rational weights $(2^a-1)/(a(2^a+1))$, which cancel the common scale. All $720$ assignments were enumerated. The $30$ orbits under vertex permutations give $15$ distinct $z_2$ values but $30$ distinct $z_3$ values. The minimum separation in the third reading alone is
+\[
+ \frac{222583831705521}{14156019303793922662}>2^{-16}.
+\]
+Consequently rounding the third normalized moment to the nearest multiple of $2^{-16}$ suffices for exact identification by lookup. This is a sufficient resolution on the final reading, assuming exact inputs until rounding. It is neither a minimal bit count nor a claim about instrument noise. The untagged trace sum rule and this tagged inverse experiment ask different questions.
+
+The accompanying \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/Response.lean}{Lean module} verifies frame-shift invariance, the modal sum assuming Parseval on each difference, the two-mode identity, local polynomial factors, orientation invariance and injectivity of a common-denominator sample under a transcendence hypothesis. The physical input, series extraction, graph reconstruction and precision bound are manuscript arguments.
+
+\section{Prior work and interpretation}
+The slow-response law and the relation to geometric tensors are established in \cite{dp,review}. The weighted Laplacian and its trace belong to standard spectral graph theory \cite{boyd}. In inverse spectral geometry, Gutkin and Smilansky \cite{gutkin} recover connectivity and lengths from a metric graph spectrum under noncommensurability and other assumptions. Our observer receives three scalar moments of a finite matrix, with commensurate half-gaps deliberately separated up to order three. The arithmetic coding uses classical additive uniqueness \cite{bose}. The proposed contribution for review is the combination of this control law, the labeled inverse theorem, the two-moment obstruction and a precision accounting. Neither the trace identity nor the microscopic response is claimed as new.
+
+The theorem can also use a transcendental $q$ in $(0,1)$ from a separate arithmetic construction. The injectivity step uses only transcendence. Membership in the ring of algebraic periods would be a different question. No conjecture about periods enters the proof.
+
+Paper XLVIII measures rank after contraction. Here wiring governs a quadratic form on velocities. Neither cost determines the other without a map relating their variables and resources. An immediate counterexample to a universal mass per stored distinction is to vary one gap at fixed eigenstate geometry. A more promising question is which observations and time scales suffice to reconstruct a response under constrained changes of coordinates.
+
+\begin{thebibliography}{9}
+\bibitem{dp} L. D'Alessio and A. Polkovnikov. \href{https://arxiv.org/abs/1309.6354}{Emergent Newtonian dynamics and the geometric origin of mass}. Annals of Physics 345 (2014), 141--165.
+\bibitem{review} M. Kolodrubetz, D. Sels, P. Mehta and A. Polkovnikov. \href{https://arxiv.org/abs/1602.01062}{Geometry and non-adiabatic response in quantum and classical systems}.
+\bibitem{boyd} S. Boyd. \href{https://web.stanford.edu/~boyd/papers/cvx_opt_graph_lapl_eigs.html}{Convex optimization of graph Laplacian eigenvalues}.
+\bibitem{gutkin} B. Gutkin and U. Smilansky. \href{https://arxiv.org/abs/nlin/0105020}{Can one hear the shape of a graph?}
+\bibitem{bose} M. B. Nathanson. \href{https://arxiv.org/abs/2104.12711}{The Bose--Chowla argument for Sidon sets}.
+\end{thebibliography}
+\end{document}

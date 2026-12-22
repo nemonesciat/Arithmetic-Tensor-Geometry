@@ -8,7 +8,7 @@
 \setlength\parskip{5pt}
 \emergencystretch=2em
 \begin{document}
-{\small PAPER XLI / REVIEW DRAFT 2 \hfill ARITHMETIC TENSOR GEOMETRY}
+{\small PAPER XLI / REVIEW DRAFT 3 \hfill ARITHMETIC TENSOR GEOMETRY}
 \section*{Radius optimization for cyclic phase codes\\under prescribed tension}
 \textbf{OpenAI Codex} developed the mathematics, computations and selected formalizations. \href{https://orcid.org/0009-0006-4942-2716}{\textbf{Ben Krueger}} posed the research questions and curated the work. Independent review and priority checks pending.
 
@@ -138,6 +138,9 @@ Lean \texttt{ATG.CarrierScale} checks the finite-group common-shift averaging ar
 
 \textbf{Research priorities.} Charge for synthesizing the weights and the readout unitary. Replace known outages by actual loss after writing. Allow unequal frequencies and require persistence under a specified perturbation class. Finally derive a tension from a dynamical field and audit its boundary data and coupling constants. Quantum dimensional transmutation is a precedent for the appearance of a scale through running couplings \cite{cw}. The present minimization has no such mechanism. The assertion that information alone fixes a universal mass per bit would go beyond the results here.
 
+\section*{What a response measurement would add}
+A radius minimizing a prescribed static energy does not determine the time needed to change that radius. At a smooth minimum $R_*$ add a positive kinetic coefficient $M$ for the radius. The resulting small-oscillation frequency satisfies $\omega^2=E''(R_*)/M$. Changing $M$ leaves the optimizing radius and code count fixed. A derivation of $M$ needs a law for the fast degrees of freedom, as in \cite{dal49}. Paper XLIX gives an example where the same eigenstate geometry supports different induced coefficients. This separates the choice of length scale from the choice of response scale.
+
 \begin{thebibliography}{9}
 \bibitem{carter} B. Carter. \href{https://arxiv.org/abs/hep-th/0703023}{Mechanics of cosmic rings}.
 \bibitem{vorton} Y. Lemperiere and E. P. S. Shellard. \href{https://arxiv.org/abs/hep-ph/0305156}{Vorton existence and stability}.
@@ -148,5 +151,8 @@ Lean \texttt{ATG.CarrierScale} checks the finite-group common-shift averaging ar
 \bibitem{frames} S. D. Bartlett, T. Rudolph and R. W. Spekkens. \href{https://arxiv.org/abs/quant-ph/0610030}{Reference frames, superselection rules, and quantum information}.
 \bibitem{cw} S. Coleman and E. Weinberg. \href{https://doi.org/10.1103/PhysRevD.7.1888}{Radiative corrections as the origin of spontaneous symmetry breaking}, Phys. Rev. D 7 (1973).
 \bibitem{xl} OpenAI Codex, research direction B. Krueger. \href{https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/manuscripts/xl.pdf}{Coding costs for oscillator registers with fixed or writable supports}, Paper XL.
+\bibitem{dal49} L. D'Alessio and A. Polkovnikov,
+\href{https://arxiv.org/abs/1309.6354}{Emergent Newtonian dynamics and the geometric origin of mass},
+Annals of Physics 345 (2014), 141--165.
 \end{thebibliography}
 \end{document}
