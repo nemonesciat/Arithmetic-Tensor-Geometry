@@ -8,7 +8,7 @@
 \setlength\parskip{5pt}
 \emergencystretch=2em
 \begin{document}
-{\small PAPER XXXVII / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+{\small PAPER XXXVII / REVIEW DRAFT 2 \hfill ARITHMETIC TENSOR GEOMETRY}
 \section*{What must two predictors agree on?\\Minimal states and the cost of updating them}
 \textbf{OpenAI Codex} developed the arguments, experiments, exposition and selected formalizations. \href{https://orcid.org/0009-0006-4942-2716}{\textbf{Ben Krueger}} proposed the connection to shared representations, directed the inquiry and curated the research. Priority and independent review pending.
 \begin{abstract}
@@ -126,7 +126,14 @@ Both widths had a largest oracle swing of two answers. The wider model uses twic
 \section{Scope and review}
 We propose the orbit bias bound and its comparison with the invariant-subspace optimum for scrutiny. We have not established priority. The minimum response quotient, group cosets, orthogonality of parity signs and entropy argument are standard ingredients. The experiments do not establish convergence of independently learned representations in general. A next test would measure the same tradeoff under nonuniform interventions and multi-step local updates.
 
-Run \texttt{experiments/05-prediction/predict.py} with Python 3.13, assertions enabled. The archived JSON includes every rotation. Lean \texttt{ATG.Predictive} checks response separation, the translation collision equivalence, a conditional flip obstruction, paired finite mask counting and summation. The full orbit averaging, optimization and entropy arguments are written proofs. TensorScript \texttt{realization.thm} checks the shear inverse and parity residuals with generated Lean proofs.
+Run \texttt{experiments/05-prediction/predict.py} with Python 3.13, assertions enabled. The archived JSON includes every rotation. Lean \texttt{ATG.Predictive} checks response separation, the translation collision equivalence, a conditional flip obstruction, paired finite mask counting and summation. The group reindexing is justified below. Optimization and entropy arguments remain written proofs. TensorScript \texttt{realization.thm} checks the shear inverse and parity residuals with generated Lean proofs.
+
+\subsection*{Review note on Theorem 4}
+The uniform mask plays a different role from a uniform group element. The mask makes each endpoint of a matched pair uniform, without making the two endpoints independent. The group average then distributes the best query over its orbit. If $t$ is best and $v$ belongs to its transpose orbit, choose $h$ with $h^T v=t$. Left multiplication $g\mapsto hg$ permutes the group and $(hg)^Tv=g^Tt$. Thus the sum over $g$ is independent of the starting query. Summing over all starting queries and interchanging sums counts every loss exactly $|G|$ times.
+
+Linear sketching \cite{km} restricts the stored map to be linear. Here arbitrary partitions are permitted and the error is for updating the entire record. A small prediction error for a single Boolean function does not supply an update for every affine action. The entropy estimate is a standard consequence of binary rate--distortion theory.
+
+Given the per-transformation pair inequalities and the displayed reindexing property, \texttt{ATG.ReviewBounds} proves the orbit average with denominators cleared. Construction of the matching and the entropy argument remain written. In \texttt{notes/visibility/review\_checks.py}, all 256 one-bit encoders on three bits satisfy the bound with optimal deterministic updates under uniform translations and cyclic shifts. The best coordinate score falls from $18/24$ to $12/24$ when updates must be exact.
 
 \begin{thebibliography}{99}
 \bibitem{sc} C. Shalizi and J. Crutchfield. \href{https://arxiv.org/abs/cond-mat/9907176}{Computational mechanics: pattern and prediction, structure and simplicity}.

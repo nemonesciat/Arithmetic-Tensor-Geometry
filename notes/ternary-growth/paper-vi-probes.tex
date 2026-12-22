@@ -14,7 +14,7 @@
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \begin{document}
-{\small PAPER VI / REVIEW DRAFT 4 \hfill ARITHMETIC TENSOR GEOMETRY}
+{\small PAPER VI / REVIEW DRAFT 5 \hfill ARITHMETIC TENSOR GEOMETRY}
 
 \vspace{5mm}
 {\LARGE\bfseries Sharp dyadic probes for binary biquadratic forms\par}
@@ -648,7 +648,17 @@ four arrays per profile in all 108 normalized families at cap three.
 It did not check the fibre lemma at higher caps or the new results
 of draft 3. No human review is recorded.
 
+\subsection*{Review note on the adaptive lower bound}
+The question is identification of a valuation profile, not recovery of the polynomial. Generalized binary search \cite{nowak} chooses binary tests to distinguish hypotheses. Projective orderings \cite{jp} control divisibility of homogeneous evaluations. Here tests have up to $H+1$ answers, and the halving argument uses a subgroup of sample arrays rather than a uniform distribution on profiles. Neither comparison establishes priority for the depth formula.
+
+Here is a way to audit the passage from cap three to arbitrary caps in Lemma~\ref{fibres}. Keep the pivot as a formal zero difference. After subtracting the paired rows in the divided matrix, a binary kernel vector has $a+b=a+c=0$ in its three marked positions. One of $a,b,c$ is zero, so all three vanish. The first six rows then kill the other six components. For $H>0$ and an integral lift $A$ of this matrix, $2^H\mid Ax$ componentwise implies that $x=2y$ by the binary calculation. For $H>0$ this step reduces the problem to $2^{H-1}\mid Ay$. Iterate down to exponent zero. Thus the only freedom in the original array is in the high bit of each of two marked samples. This proof uses the binary calculation at every level, without assuming the branch choices repeat.
+
+There is also a useful accounting invariant. With $N$ arrays in a surviving family and $t$ further probes along the adversary history, assign weight $2N$ while paired and $N$ after committing. Each step retains at least half the weight, including the transition between these regimes. A terminal weight is at most four. This yields $2\cdot2^{8(H-1)}\le4\cdot2^t$ after the first two calls.
+
+The new Lean module \texttt{ATG.ReviewBounds} checks the binary pivot argument, kernel lifting, the four-element upper bound given the sample constraints, and the weight bound for the abstract histories. Producing the matrix from roots, proving all legal strategies admit such histories, and the matching upper strategy remain written arguments. The independent script \texttt{notes/visibility/review\_checks.py} tests all $36\cdot3\cdot2^6$ pattern, pivot and branch choices modulo four. This finite check addresses the binary reduction only.
+
 \begin{thebibliography}{9}\small
+\bibitem{nowak} R. D. Nowak, \href{https://arxiv.org/abs/0910.4397}{The geometry of generalized binary search}.
 \bibitem{lettl} G. Lettl and Z.-W. Sun,
 \href{https://arxiv.org/abs/math/0411144}{On covers of abelian groups by cosets}.
 \bibitem{jp} K. Johnson and D. Patterson,

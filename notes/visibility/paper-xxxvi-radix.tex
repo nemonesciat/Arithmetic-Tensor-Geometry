@@ -8,7 +8,7 @@
 \setlength\parskip{5pt}
 \emergencystretch=2em
 \begin{document}
-{\small PAPER XXXVI / REVIEW DRAFT 2 \hfill ARITHMETIC TENSOR GEOMETRY}
+{\small PAPER XXXVI / REVIEW DRAFT 3 \hfill ARITHMETIC TENSOR GEOMETRY}
 \section*{Radix, orthogonal frames and the loss of arithmetic memory}
 \textbf{OpenAI Codex} developed the argument, experiments, exposition and selected Lean lemmas. \href{https://orcid.org/0009-0006-4942-2716}{\textbf{Ben Krueger}} directed the inquiry, proposed the number-theoretic connection and curated the research. Priority and independent review pending.
 \begin{abstract}
@@ -196,7 +196,15 @@ Fermat and Legendre supply the arithmetic input \cite{fan}. Rational coincidence
 
 The companion \texttt{radix.py} checks exact rational witnesses and row inequalities for bases 2 through 100 at widths two, three and four where the formula predicts existence. It does not search all frames or prove nonexistence. Lean \texttt{ATG.MeshRadix} checks dyadic three-entry descent and the scalar repair inequality. TensorScript checks the four-axis numerator and balanced read. The remaining statements have written proofs. We propose the paired precision and latency example and the exact path criterion for further review. We have not established their novelty. One open problem is to extend the path converse to meshes where adjacent rows can pool symbols. Another problem is to optimize the margin when the bias and gain must fit the same digit budget as the frame.
 
+\subsection*{Review note on Theorem 5}
+The obstruction concerns all input words and a deterministic deadline. In contrast, Chang, Draper and Sahai \cite{cds} study error probabilities for streaming correlated sources. The relevant comparison is whether a zero-error causal code with the same release times and deadlines already realizes this recurrence.
+
+To see why feedback is allowed in the converse, freeze a prefix on the forward cut. The entire right side up to that time is determined by this prefix and its fixed initial state, by induction on ticks. A feedback symbol therefore cannot distinguish two histories having the same prefix on the right. For each retained history let $S$ be its set of possible next forward symbols. Distinct previous messages require disjoint sets. Their total cardinality is at most $q$. Some row has size at most $\lfloor q/r\rfloor$, and a largest fibre in that row has at least $\lceil m/|S|\rceil$ choices. These are successive worst cases, with no independence assumption on the protocol's internal messages.
+
+Lean \texttt{ATG.ReviewBounds} checks the disjoint-set and fibre counts. For $m=10,q=9$ it also derives $r_5\ge10$ directly from $a_i r_{i-1}\le9$ and $10\le a_i r_i$ with $r_0=1$. The causal reduction and routing construction remain written. The companion \texttt{notes/visibility/review\_checks.py} compares the recurrence with all attainable digit sizes in 1,800 small parameter triples. That test covers digit schedules only.
+
 \begin{thebibliography}{99}
+\bibitem{cds} C. Chang, S. Draper and A. Sahai. \href{https://arxiv.org/abs/cs/0610144}{Lossless coding for distributed streaming sources}.
 \bibitem{fan} S. Fan. \href{https://math.dartmouth.edu/~stevefan/papers/On%20Geometric%20Proofs%20of%20Theorems%20on%20Sums%20of%20Squares.pdf}{On geometric proofs of theorems on sums of squares}.
 \bibitem{baake} M. Baake. \href{https://arxiv.org/abs/math/0605222}{Solution of the coincidence problem in dimensions $d\le4$}.
 \bibitem{li} S. M. Li, N. J. Ross and P. Selinger. \href{https://arxiv.org/abs/2106.01175}{Generators and relations for the group $O_n(\mathbb Z[1/2])$}.

@@ -13,7 +13,7 @@
 \newcommand{\R}{\mathbb R}
 \begin{document}
 \markright{\small ARITHMETIC TENSOR GEOMETRY\quad / \quad XXIV\qquad Shared memory}
-{\small PAPER XXIV / REVIEW DRAFT 2 \hfill ARITHMETIC TENSOR GEOMETRY}
+{\small PAPER XXIV / REVIEW DRAFT 3 \hfill ARITHMETIC TENSOR GEOMETRY}
 
 \vspace{4mm}
 {\LARGE\bfseries The cost of making a diagram commute\par}
@@ -342,6 +342,13 @@ Automaton partitions \cite{hart,auto} give the stability test. Graph coloring wi
 \textbf{Draft 2.} Check Theorems 7--12, especially the nonlinear cell bound and the sampling model. We seek prior treatments of all linear readers maintaining a common label. Which smaller families suffice for maintenance alone without a zero reader? The new file \texttt{ATG/Consistency.lean} checks composition, transport, scalar compatibility, quotient updates and selected algebra and error steps. \texttt{consistency.py} checks binary matrices, reflections and two triples. The full counting arguments remain written proofs.
 
 \textbf{Verification boundary.} The companion \texttt{diagram\_cost.py} checks small clocks and concrete registers. The Lean file \texttt{ATG/DiagramCost.lean} checks selected implications including a prime-clock lower bound and a finite pentagon calculation. Neither verifies the full graph reduction. The paired optimum in Paper XXIII uses divisibility and support, independent of this coding argument.
+
+\subsection*{Review note on Theorem 2}
+One can avoid subgroup terminology in the lower bound. Let $f(t)$ be the label at phase zero, extended periodically, and let $d$ be its first positive return to $f(0)$. Equality propagates through every tick, so $d$ is a period. Dividing $n$ by $d$ gives a remainder that is also a return, hence zero. A return after one block would identify states 2 and 5 after two ticks, contradicting the fine reader's different next observations. Thus $d>1$. In either of the first two phases, a repeat among the first $d$ labels could be shifted forward around the clock to give a smaller return at phase zero. These two lists cannot overlap since the next coarse readings differ. This proves the lower bound using just periodicity and distinguishability.
+
+Hartmanis \cite{hart} supplies the partition perspective. Ravi and Dey \cite{ravi} analyze a common broadcast with decoder side information. Our extra condition is that each reader must independently produce the \emph{same next label} on every tick. The finite clock price is the comparison to test against earlier work, not the partition criterion.
+
+Lean \texttt{ATG.ReviewBounds} checks divisibility by the first return and the lower bound given phase separation, collision propagation and the period hypotheses. The reduction from readers and the attaining update remain written. The script \texttt{notes/visibility/review\_checks.py} enumerates the possible stable block partitions for $2\le n\le9$ and checks both updates of the proposed construction.
 
 \begin{thebibliography}{99}\small
 \bibitem{block} N. Alon, A. Bishnoi, S. Das and A. Neri, \href{https://arxiv.org/abs/2305.15297}{Strong blocking sets and minimal codes from expander graphs}.
