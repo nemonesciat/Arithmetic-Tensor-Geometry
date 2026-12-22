@@ -1,0 +1,284 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue}
+\newtheorem{theorem}{Theorem}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Per}{\mathrm{Per}}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+\emergencystretch=2em
+\begin{document}
+{\small PAPER XLIV / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+\section*{How much boundary can one bit hide?\\Sliding windows and two apparent copies}
+\href{https://orcid.org/0009-0006-4942-2716}{Ben Krueger} proposed the question and directed the investigation. OpenAI Codex developed the arguments, code and text. Independent review pending.
+
+\begin{abstract}
+A uniform source is partitioned and moved into two labelled spaces. An observer sees the label and a noisy position. Can this law imitate a fair choice of two uniform copies? For a sliding box of side $r$ on the $d$-dimensional $n$-torus, set $g=\gcd(n,r)$. Exact imitation is possible precisely for even $g$. It requires at least one bit of unresolved branch information and exactly $2n^d/g$ interfaces at minimum. Minimizers have striped output masks. At $n=kr+2$ a tolerance $1/n$ can reduce the cost by an unbounded factor. For the Euclidean unit ball the required perimeter at fixed nontrivial tolerance has order inverse resolution. These are tests of probability laws with conserved total mass.
+\end{abstract}
+
+\section{What is being approximated?}
+The Banach--Tarski theorem concerns exact set partitions and rigid motions \cite{bt}. Measurable pieces cannot double a ball of positive finite volume. Even in approximation, if one unit of material occupies a subset of two unit copies without overlap, the missing volume is one. At the other extreme, density alone can make omissions hard to see. Dougherty and Foreman obtained strong topological variants using open sets \cite{df}. Measurable equidecomposition at equal measure is a different question \cite{gmp}.
+
+We test a specific intermediate observation. One uniformly sampled particle is moved. Compare its noisy destination with tossing a fair coin and sampling uniformly from the corresponding copy. Both experiments have total probability one. A device that measures absolute mass would immediately distinguish one ball from two. The model concerns the cost of hiding the difference from the specified observer. No physical multiplication is asserted.
+
+Let $G=(\Z/n\Z)^d$, $N=n^d$, $d\ge1$, $n\ge2$, $1\le r\le n$. The source $X$ is uniform on $G$. A finite branch $J=J(X)$ selects a translation $t_j$ and output label $b_j\in\{0,1\}$. Require $x\mapsto(b_j,x+t_j)$ to be injective. Write $A_b$ for the occupied sites in copy $b$ and $F_b=1_{A_b}$. Thus $|A_0|+|A_1|=N$. The observer adds independent uniform noise $U$ in an $r$-box of consecutive residues along each axis. Set
+\[
+ p_b(y)=\E F_b(y-U),\qquad
+ \delta=\frac1{2N}\sum_{b,y}|p_b(y)-1/2|.
+\]
+This is total variation distance from the uniform law on the labelled target. With equal priors the best success probability in the two-experiment guessing game is $(1+\delta)/2$, by choosing the more likely law at each observation.
+Charge the output interface
+\[
+ C=\frac12\sum_{b=0}^1\sum_{i=1}^d\sum_{x\in G}|F_b(x+e_i)-F_b(x)|.
+\]
+We count forward edges with multiplicity, including when $n=2$. For complementary masks this is the cut count in one copy. Source branch boundaries, program length and output interfaces are distinct costs.
+
+\section{One bit and its location}
+\begin{theorem}
+Let $Z=X+U$ and $W=(b_J,X+t_J+U)$. In bits,
+\[
+ H(J\mid Z)=1-D_{\rm KL}(\mathcal L(W)\Vert {\rm Unif})+H(J\mid W).
+\]
+Any guess of $J$ given $Z$ succeeds with probability at most $1/2+\delta$, and $H(J\mid Z)\ge1-2\delta$. At exact balance one bit is attainable whenever a balanced complementary mask exists.
+\end{theorem}
+\begin{proof}
+Given $J$, the variables $Z,W$ determine one another, so their joint entropies with $J$ agree. Now $H(Z)=\log_2 N$ and the uniform reference gives the identity. For a deterministic guess $j(z)$ put $s_j(z)=\Prob(J=j\mid Z=z)$. Each branch contributes $s_j(z)/N$ to the target at $(b_j,z+t_j)$. At any target site the sum of positive excesses of the contributing $s_j$ over $1/2$ is at most the positive excess of their sum. Summing gives
+\[
+ \frac1N\sum_z s_{j(z)}(z)\le\frac12+
+ \frac1N\sum_{b,y}(p_b(y)-1/2)_+=\frac12+\delta.
+\]
+Randomization cannot improve a best guess. For a probability vector with largest atom $a$, entropy is at least $2(1-a)$. For $a\ge1/2$ group the other atoms and use the chord of binary entropy. For $a\le1/2$ use $-\log_2 a\ge2(1-a)$. Average this inequality, a standard entropy--error estimate \cite{fm}. For complementary masks use only the two label branches and zero translations. The label is then the entire branch.
+\end{proof}
+
+This is a lower bound on unresolved information per draw. A deterministic stripe program can be short. Nothing here requires a new independent bit at every finer scale. An external message enabling zero-error recovery of $J$ given $Z$ must have conditional entropy at least $H(J\mid Z)$ by the chain rule.
+
+\section{Arithmetic of exact balance}
+\begin{theorem}
+For even $r$ every assignment obeys
+\[
+                     C\ge \frac{2N}{r}(1-2\delta).
+\]
+For any $r$, exact balance is possible if and only if $g=\gcd(n,r)$ is even. In that case $\min_{\delta=0} C=2N/g$. Each minimizing output mask consists of parallel slabs of width $g/2$, alternating along a coordinate axis. The axes of the two masks need not agree.
+\end{theorem}
+\begin{proof}
+On the disjoint pair of grids choose a uniform site $(b,x)$ and let $F=F_b(x)$. For even $r$ center the box, independently randomizing each endpoint tie so each coordinate shift $V_i$ has probabilities $1/r$ in the interior and $1/(2r)$ at $\pm r/2$. Its mean absolute displacement is $r/4$. This is a mixture of translates of the original window, so the averaged absolute deviation of the smoothed mask from $1/2$ is at most $\delta$. Hence
+\[
+ \tfrac12-\delta\le\Prob(F_b(x)\ne F_b(x+V))
+ \le\sum_i\E|V_i|\frac{\sum_{b,x}|F_b(x+e_i)-F_b(x)|}{2N}
+ =\frac{r C}{4N}.
+\]
+The upper bound counts all crossings on a coordinate path. Conditional on the shift, each starting site along it is uniform.
+
+The box average is a tensor product of cyclic averaging operators. At frequency $a$ the one-dimensional multiplier is
+$r^{-1}\sum_{j=0}^{r-1}\exp(2\pi i aj/n)$. Its zeros are precisely the nontrivial characters with $n\mid ar$, equivalently $n\mid ag$. Products therefore have exactly the same zero set at widths $r$ and $g$. Applying this to $F_b-1/2$ proves equivalence of exact balance. An odd $g$ makes half of $g^d$ impossible. For even $g$ use the first inequality at $g$ and take complementary stripes with period $g$ and equal half-periods. Every sliding $g$-box meets both colours equally.
+
+At equality for the $g$-box no supported coordinate path can cross twice, since the expected crossing count equals the probability of different endpoints. This holds for every order of coordinates. In particular two perpendicular cut edges cannot meet, since signed unit steps in both directions have positive probability. If one edge is cut, shifting it one transverse step preserves both endpoint colours and gives another cut. Propagation fills a hyperplane of parallel cuts. A cut in a second direction would meet that hyperplane. Each mask thus depends on one coordinate. Subtracting consecutive window sums gives period $g$. Each period must have at least two transitions and equality forces exactly two. Balance fixes both run lengths.
+\end{proof}
+
+
+\section{The price of the last fraction of accuracy}
+\begin{theorem}
+For even $r$ and any integer $0\le k\le n/r$, the least cost at
+$\delta\le 1/2-kr/(2n)$ is $2kn^{d-1}$. In particular, if
+$n=kr+2$ and $r\ge4$, the ratio of the optimum at zero error to the optimum at tolerance $1/n$ is $n/(2k)$.
+\end{theorem}
+\begin{proof}
+The path inequality gives the lower bound. Use complementary masks.
+Along one coordinate place $k$ black runs of length $r/2$ separated by
+white gaps of length at least $r/2$, putting any leftover length into
+one gap. Use an empty black mask at $k=0$. No length-$r$ window contains
+more than $r/2$ black sites. Absolute deviation therefore averages to
+$1/2$ minus the black fraction. Counting transitions proves attainment.
+In the special case $\gcd(n,r)=2$, exact balance forces alternating unit slabs.
+\end{proof}
+
+For $n=100$ the one-dimensional predictions are
+\[
+\begin{array}{c|rrrr}
+r&8&10&12&14\\ \hline
+g&4&10&4&2\\
+\text{exact cuts}&50&20&50&100\\
+\text{cuts at the last constructed tolerance}&24&20&16&14\\
+\text{tolerance}&.02&0&.02&.01
+\end{array}
+\]
+For $r=14$, seven black runs of length seven and seven white gaps
+(six of length seven and one of length nine) realize the last column.
+An observer choosing between the two experiments with equal prior wins
+only $50.5\%$ of the time. Yet the exact interface costs over seven times as much.
+Taking both $k$ and $r$ to infinity makes $r/n$ and $1/n$ vanish while
+the ratio diverges. This is a comparison at specific tolerances, not a classification of all intermediate optima.
+
+At unit physical side length the normalized edge cost is $C/n^{d-1}$.
+When $r\mid n$ is even, the exact minimum is $2/\varepsilon$ for
+$\varepsilon=r/n$. A single bit can thus require an increasingly fine
+boundary even when a single modular comparison computes the label.
+
+\section{The Euclidean ball}
+Let $B$ be the closed unit ball in $\mathbb R^3$, of volume $V$.
+Move finitely many measurable pieces by rigid motions into two labelled
+copies of $B$, disjointly up to null sets. Use uniform independent noise
+$U$ in the radius-$\varepsilon$ ball, $0<\varepsilon\le1$, with density $K$.
+Compare the noisy observation with the same noise applied to a uniform
+choice of copy and position. Put $q=1_B*K$, $p_b=1_{A_b}*K$ and
+\[
+ \delta=\frac{1}{2V}\sum_b\int_{\mathbb R^3}|p_b-q/2|,\qquad
+ P=\Per(A_0)+\Per(A_1).
+\]
+Here $P$ counts the full perimeter in ambient space, including the outer shell.
+\begin{theorem}
+The following bounds hold for finite-perimeter outputs:
+\[
+ \frac{P}{V}\ge \frac{8(1-2\delta)}{3\varepsilon},\qquad
+ H(J\mid X+U)\ge 1-2\delta-3\log_2(1+\varepsilon).
+\]
+For every fixed $0<\eta<1/2$ the minimum in the sense of infimum
+of $P/V$ subject to $\delta\le\eta$ is $\Theta_\eta(1/\varepsilon)$.
+Two branches suffice for the upper estimate. No measurable assignment
+achieves $\delta=0$ at any positive radius.
+\end{theorem}
+\begin{proof}
+Test the noisy laws on the occupied target region itself. Its reference
+probability is at most $1/2$ since $q\le1$. Thus at least $1/2-\delta$
+of the original mass exits its own mask under the displacement. For a set
+$A$ of finite perimeter, the loss under translation by $u$ is bounded by
+$\tfrac12\int_{\partial^* A}|u\cdot\nu|\,d\mathcal H^2$. This follows
+by integrating a directional derivative of a smooth approximation to
+$1_A$ and passing to the limit, or by the covariogram estimate \cite{gal}.
+A fixed component of $U$ has mean absolute value $3\varepsilon/8$ by
+slicing the ball into disks. Sum the losses to get the first inequality.
+
+Use base-two differential entropy for positions and counting measure
+for the labels. Conditional on a branch the noisy source and destination
+have equal entropy by isotropy and invariance of volume. Consequently
+$H(J\mid X+U)$ is at least the entropy of the noisy destination minus
+that of the noisy source. The latter is at most $\log_2(V(1+\varepsilon)^3)$
+by support. The former is
+\[
+ \log_2 V + V^{-1}\sum_b\int -p_b\log_2 p_b .
+\]
+On $[0,1]$, $-t\log_2 t\ge t-2(t-1/2)_+$ by concavity on either
+side of $1/2$. Since $q\le1$, the sum of the integrals of
+$(p_b-1/2)_+$ is at most $V\delta$. This gives the second inequality.
+
+For the construction take alternating slabs of width $s$ in $B$
+and retain positions, routing the two colours to different labels.
+Write $f=1_{A_0}-1_{A_1}$. Translating by $s$ along their normal
+reverses the sign except at the outer shell. With $\tau$ that translation,
+\[
+ 2\|f*K\|_1\le \|f+\tau f\|_1+\|f\|_1\|K-\tau K\|_1
+ \le 2\pi s + V\,\frac{3s}{2\varepsilon}.
+\]
+The last estimates follow by slicing unit and noise balls along lines.
+Since $\delta=\|f*K\|_1/(2V)$, taking $s=\eta\varepsilon$ suffices.
+At most $2/s+1$ interior cuts of area at most $\pi$ contribute twice
+in addition to the outer sphere. This proves the claimed order.
+
+Finally, exact equality would give $(1_{A_0}-1_B/2)*K=0$.
+The Fourier transform of $K$ is nonzero near the origin. The other
+factor has real analytic transform by compact support. Vanishing
+on an open set forces it to vanish everywhere, contradicting the
+indicator values by Fourier uniqueness.
+\end{proof}
+
+For any fixed measurable partition the approximate identity theorem
+gives $\delta\to1/2$ as $\varepsilon\to0$. The designs achieving
+small error must change with resolution. For instance take
+$\eta=\sqrt{\varepsilon}$. Then the two-branch construction and the
+entropy bound squeeze the residual information to one bit. The
+perimeter estimate at fixed tolerance does not claim a sharp joint
+rate in both parameters.
+
+
+\section{What the calculation assumes}
+The elementary consistency requirement suggested by these examples is
+that a paid observation retain its outcome probabilities under a change
+of representation. More precisely, let $P,Q$ be two experiments on
+the same space, and let the permitted tests be measurable functions
+into $[0,1]$. If each target test $t$ pulls back through a channel $K$
+to an allowed source test $Kt$, then
+\[
+ \sup_t |(PK)t-(QK)t|\le\sup_s|Ps-Qs|.
+\]
+Indeed each left-hand difference occurs on the right. This is a
+restricted form of data processing. The substantive input is the
+choice of tests at each budget. With all tests at once this does not
+predict the arithmetic dependence on the window. Here a box-average
+tensor erases exactly particular characters. The cost of a representation
+that hides the label depends on those erasures.
+
+For a finite guessing game, randomizing a guess cannot improve on the
+best action at each observation. Such a game requires no axiom of
+determinacy. The infinite-game principle AD entails regularity of sets
+of reals \cite{ad}, excluding the classical volume paradox. The
+finite bounds and the measurable estimates here apply also in ordinary
+classical mathematics. They give no argument for preferring one
+foundation. A possible extension is a game where an observer buys
+translations and window sizes sequentially. One should distinguish
+observing fresh draws from repeatedly observing one latent point.
+
+\paragraph{Prior work and review target.}
+Local weight constraints are studied in coding theory \cite{wang}.
+Mixing scales based on local averages, transport and weak convergence
+are established subjects \cite{seis,zhou}. We use total variation after
+a specified convolution. The entropy identities, character calculation,
+translation estimate and the one-dimensional periodicity argument are
+standard tools. We seek comparisons for the sharp multidimensional
+interface minimum with its equality cases, and the unbounded ratio at
+vanishing tolerance for this particular observer. The Euclidean
+estimates give a comparison model. We make no claim to have resolved
+a question about the complexity of constructing nonmeasurable sets.
+No priority is claimed.
+
+\clearpage
+\section*{Reproducibility and review}
+
+Run \texttt{python notes/visibility/window\_cost.py} with assertions
+enabled. It enumerates 90,112 cycle mask--width pairs for $2\le n\le12$
+and 263,712 square pairs for $2\le n\le4$, checking the inequality at
+even widths, exact minima and the number $dg$ of minimizing single
+masks when feasible. These checks use complementary outputs.
+In \texttt{ATG.WindowCost}, \texttt{cycle\_bound} treats a binary periodic assignment on one cycle. It proves the parity obstruction and the sharp necessary cut inequality. The theorem \texttt{attain} verifies the stripe count and balance for a common even period. Higher dimensions, noise and the ball estimates are written proofs.
+
+For a direct check of the formal part, from the repository's
+\texttt{lean} directory run \texttt{lake env lean ATG/WindowCost.lean}.
+The file imports only \texttt{Init}. Both printed axiom lists consist of
+\texttt{propext} and \texttt{Quot.sound}. No choice principle enters those two proofs.
+
+\paragraph{An observer with two window widths.}
+A natural follow-up is to demand exact balance at widths $r$ and $s$.
+In one dimension a mask then has period $h=\gcd(n,r,s)$ by the
+same subtraction argument. A period must have equal counts, so even
+$h$ is necessary and sufficient and the minimum is $2n/h$.
+In two dimensions take $n=12$, $r=4$, $s=6$. A product of sign
+stripes of periods four and six on separate axes has mean zero on
+both boxes, although its mean on some side-two boxes is one.
+Convert signs to colours by mapping $-1$ to zero. This shows why the
+common-period reduction fails. What is the least interface compatible
+with both observations?
+
+\begin{thebibliography}{9}\small
+\bibitem{bt} S. Banach and A. Tarski,
+\href{https://doi.org/10.4064/fm-6-1-244-277}{Sur la d\'ecomposition des ensembles de points en parties respectivement congruentes}, 1924.
+\bibitem{df} R. Dougherty and M. Foreman,
+\href{https://pmc.ncbi.nlm.nih.gov/articles/PMC50414/}{Banach--Tarski paradox using pieces with the property of Baire}, 1992.
+\bibitem{gmp} L. Grabowski, A. M\'ath\'e and O. Pikhurko,
+\href{https://arxiv.org/abs/1601.02958}{Measurable equidecompositions for group actions with an expansion property}.
+\bibitem{fm} M. Feder and N. Merhav,
+\href{https://www.eng.tau.ac.il/~meir/articles/16\%20Relations\%20Between\%20Entropy\%20and\%20Error\%20Probability.pdf}{Relations between entropy and error probability}, 1994.
+\bibitem{gal} B. Galerne,
+\href{https://www.ias-iss.org/ojs/IAS/article/view/22}{Computation of the perimeter of measurable sets via their covariogram}, 2011.
+\bibitem{ad} J. Mycielski and S. \'Swierczkowski,
+\href{https://doi.org/10.4064/fm-54-1-67-71}{On the Lebesgue measurability and the axiom of determinateness}, 1964.
+\bibitem{wang} C. Wang, Z. Lu, Z. Lan, G. Ge and Y. Zhang,
+\href{https://arxiv.org/abs/2201.12238}{Coding schemes for locally balanced constraints}.
+\bibitem{seis} C. Seis,
+\href{https://arxiv.org/abs/1309.0556}{Maximal mixing by incompressible fluid flows}.
+\bibitem{zhou} B. Zhou,
+\href{https://arxiv.org/abs/2210.10932}{A note on equivalences between various mixing scales}.
+\end{thebibliography}
+\end{document}
