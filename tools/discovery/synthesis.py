@@ -30,6 +30,8 @@ def review_status(i):
         evidence = 'Claude reports selected checks on an earlier draft.'
     else:
         evidence = 'No claim of a full second reading in this guide.'
+    if i in ('VI','XXIV','XXXVI','XXXVII'):
+        evidence += ' Selected proof steps checked in ATG.ReviewBounds. The complete theorem remains a written proof.'
     return 'Review draft. '+evidence+' Independent specialist review pending.'
 
 routes=[
@@ -83,6 +85,7 @@ h=[f'<nav>{link("ATG",base)} / {link("Original results",base+"results/")} / {lin
 '<p class="lead">A good answer today can be a poor memory for tomorrow. Which distinctions must survive the next operation?</p>',
 '<nav>'+' · '.join(link(r['topic'],'#'+r['topic'].lower()) for r in records)+' · '+link('Open questions','#open')+'</nav>',
 '<section><h2>One bit, two jobs</h2><p>'+example+'</p><p class="call">'+conclusion+'</p><p>'+pilot+'</p><p>'+' · '.join(link(*pair) for pair in links)+'</p></section>']
+h.append('<p>'+link('Four proof reviews and literature comparisons',repo+'wiki/Four-proof-reviews')+' · '+link('Lean checks',raw+'lean/ATG/ReviewBounds.lean')+'</p>')
 h.append('<p>'+link('Review questions and programme','https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Volume-III-research-programme')+' · '+link('Scope of the collaborator checks',repo+'wiki/Third-party-assessment-21-December-2026')+'</p>')
 for r in records:
     head=r['topic']+' · '+r['question']

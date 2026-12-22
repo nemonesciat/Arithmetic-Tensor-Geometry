@@ -80,7 +80,7 @@ The value of adaptivity depends on the question. At cap three a binary biquadrat
 
 **XX** · Review draft. Claude reports selected checks on an earlier draft. Independent specialist review pending.
 
-**VI** · Review draft. Earlier draft feedback in project issues 35. Independent specialist review pending.
+**VI** · Review draft. Earlier draft feedback in project issues 35. Selected proof steps checked in ATG.ReviewBounds. The complete theorem remains a written proof. Independent specialist review pending.
 
 **VII** · Review draft. No claim of a full second reading in this guide. Independent specialist review pending.
 
@@ -90,7 +90,7 @@ The value of adaptivity depends on the question. At cap three a binary biquadrat
 
 **XXIII** · Review draft. No claim of a full second reading in this guide. Independent specialist review pending.
 
-**XXIV** · Review draft. Claude reports selected checks on an earlier draft. Independent specialist review pending.
+**XXIV** · Review draft. Claude reports selected checks on an earlier draft. Selected proof steps checked in ATG.ReviewBounds. The complete theorem remains a written proof. Independent specialist review pending.
 
 **XXV** · Review draft. No claim of a full second reading in this guide. Independent specialist review pending.
 
@@ -172,9 +172,9 @@ Rounding can change the preferred training order or turn a contraction into a fi
 
 **XXXV** · Review draft. Claude reports selected checks on an earlier draft. Independent specialist review pending.
 
-**XXXVI** · Review draft. Claude reports selected checks on an earlier draft. Independent specialist review pending.
+**XXXVI** · Review draft. Claude reports selected checks on an earlier draft. Selected proof steps checked in ATG.ReviewBounds. The complete theorem remains a written proof. Independent specialist review pending.
 
-**XXXVII** · Review draft. Claude reports selected checks on an earlier draft. Independent specialist review pending.
+**XXXVII** · Review draft. Claude reports selected checks on an earlier draft. Selected proof steps checked in ATG.ReviewBounds. The complete theorem remains a written proof. Independent specialist review pending.
 
 **XXXVIII** · Review draft. Claude reports selected checks on an earlier draft. Independent specialist review pending.
 

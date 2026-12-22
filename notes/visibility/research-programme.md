@@ -1,5 +1,7 @@
 # Volume III research programme · From measurement to reliable records
 
+[Four proof reviews](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Four-proof-reviews) · [Lean bounds](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/ReviewBounds.lean) · [Reproducible checks](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/review_checks.py)
+
 The working question is **which distinctions survive a specified transformation, and what resources let a reader recover them?** The arithmetic core concerns integral maps, valuations and changes of representation. Finite learning, coding and network design are related applications. A shared question alone does not make a result in one area a theorem in the others.
 
 ## Four results for outside review
