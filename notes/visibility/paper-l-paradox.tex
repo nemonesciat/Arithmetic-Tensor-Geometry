@@ -1,0 +1,156 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\AC}{\mathrm{AC}}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+\emergencystretch=2em
+\begin{document}
+{\small PAPER L / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+\section*{Paradoxical wiring and information conservation\\The price of answering on time}
+\href{https://orcid.org/0009-0006-4942-2716}{Ben Krueger} proposed the questions about index sharing, choice and games and directed the investigation. OpenAI Codex developed the arguments, experiments, formal proof steps and text. Independent review and priority assessment pending.
+
+\begin{abstract}
+A receiver acquires side information while requesting progressively finer observations of one fixed input. For nested homomorphic observations of a finite abelian group we give an exact zero-error transcript count. For graph differences at mixed precision it reduces to counting unpinned vertices minus unpinned components at each digit. With $H$ deadlines and peak standalone cost $B$ digits, the largest cumulative cost is $\sum_{j=1}^H\lfloor B/j\rfloor$, attained on a star. We separate this temporal effect from the spatial boundary in the Ornstein--Weiss example and from the choice needed to lift compatible differences on arbitrary disconnected graphs. Over ZF the latter property for mixed dyadic precision is equivalent to choice for pairs.
+\end{abstract}
+
+\section{Three bills for the same readings}
+Imagine four leaves attached to a known central vertex. A sender holds four four-bit leaf labels. The receiver wants their differences from the center, starting at the low bit. Before each round some labels become fully known for free. Suppose the numbers still unknown are $4,2,1,1$. At the four deadlines the standalone costs are $4,4,3,4$ bits. Keeping every deadline costs eight bits in total. No encoding sent in advance can do better. The labels that become free later were expensive when the answer first came due.
+
+We measure three different resources. A spatial window can read inputs outside it. A deadline can force transmission before a free observation arrives. Finally, on an infinite domain a consistent family of outputs can require a selection principle to produce one input. We give separate tests for each. Multistage refinement with improving side information has an extensive rate-distortion theory \cite{td}. Here the objects are exact finite transcript alphabets for a fixed input space. The candidate contribution for review is the combined exact deadline formula and extremal comparison in Sections 2--3. The background results and elementary reductions below carry no claim of priority.
+
+\section{The observation game}
+Fix a finite abelian group $G$. Nature fixes $x\in G$. At deadline $j=1,\ldots,H$ the receiver knows $S_jx$ and must return $F_jx$ exactly. The maps are known homomorphisms. Write $K_j=\ker S_j$, $D_j=\ker F_j$, $D_0=G$. Both chains decrease by inclusion, allowing equality. Thus later side information recovers all earlier side information, and later demands refine earlier ones.
+
+The sender sees $x$ from the outset. It sends a deterministic message at each round, and the receiver remembers every message. All schedules are public and fixed independently of $x$. Count distinct complete transcripts, including timing. An alphabet of $N$ possibilities has cost $\log_q N$ in base $q$. A fixed length code for a single message needs the ceiling in whole digits. We allow all information to be sent immediately. The standalone or snapshot cost at round $j$ is the cost of solving only that round with the side information then available.
+
+\begin{theorem}[Exact transcript count]
+The least number of complete transcripts is
+\[
+ N=\prod_{j=1}^H [K_j\cap D_{j-1}:K_j\cap D_j].
+\]
+Each factor can be sent at its deadline. The same optimum holds for one broadcast at time zero. At round $j$ alone the minimum is $[K_j:K_j\cap D_j]$.
+\end{theorem}
+\begin{proof}
+Set $A_j=K_j\cap D_{j-1}$ and $B_j=K_j\cap D_j$. Given $S_jx$ and the previous answer, the possible inputs form a translate of $A_j$. Both parties use the first representative in a fixed enumeration of $G$ for this translate. The sender transmits the class of the difference from that representative in $A_j/B_j$. This fixes the current answer. Additional earlier messages can be ignored. Combining the messages in advance works because the sender can simulate the receiver.
+
+For the converse take one transversal $T_j$ of $B_j$ in $A_j$ and test the inputs $\sum_j t_j$ for all tuples $t_j\in T_j$. At the first differing slot $j$ the two sums have identical side information at $j$, since all subsequent differences lie in $K_j$. Their answers differ since the later differences lie in $D_j$ and the current difference does not. In particular the sums are distinct and require distinct complete transcripts. The single-round formula follows by resetting the preceding kernel to $G$.
+\end{proof}
+
+\paragraph{What composition means.}
+For a fixed horizon, more generally take a finite set of worlds with two equivalence relations per round, equality of side information and equality of answers. A map from game $A$ to game $B$ sends worlds to worlds, preserves side equality and preserves answer \emph{inequality} at each round. Identities and composites have these properties. Any code for $B$ pulls back to a code for $A$ because the side value in $A$ determines the side value in $B$ on the image and the recovered answer in $B$ then determines the required one in $A$. Thus minimum cost is monotone. This is a category of reductions, with the numerical cost valued in an ordered set. It does not assign a unique geometry to a price.
+
+Equivalently, put an edge between worlds that agree on side information but disagree on a demand at some common deadline. A complete transcript colors this conflict graph. Conversely a proper color sent at time zero suffices, by decoding within each side class. This is the classical zero-error viewpoint \cite{wit,app}. The proof above exhibits a clique matching the coloring. On independent parallel products of the homomorphic games the indices multiply, so costs add exactly. For games without nested information concatenating colors gives an upper bound. Parallel products here use independent input spaces. Copying one index twice is a different operation.
+
+\begin{theorem}[Nested games and composition]
+For any finite nonempty world set, nested side partitions and cumulative answer partitions give exactly the class of nonempty cographs as the horizon varies. The minimum transcript count equals the maximum clique size and multiplies under independent parallel play with a common clock.
+\end{theorem}
+\begin{proof}
+Begin in the full world set. At each round split every remaining cell by the new side value. Different children have no cross-conflicts since previous answers agree and later side information keeps these children separated. Within each child split by the new answer. Distinct answer classes conflict completely at this round. Continue within each resulting cell. The final cells have no edges. This constructs a cograph by disjoint unions and complete joins \cite{clb}. Conversely present a cograph by a binary tree of unions and joins. In parallel at each depth refine the side partition at union nodes and the answer partition at join nodes, retaining all previous values and recording a dummy symbol where there is no refinement. The first split of two leaves decides their adjacency exactly.
+
+Both clique size and chromatic number take the maximum at a union and sum at a join, starting at one. For two games take a largest clique in each. For distinct pairs in their Cartesian product, use the earliest witnessing deadline in a differing coordinate. The other coordinate either coincides or has a witness no earlier, so its side values still agree. Thus the product is a clique. Concatenating colors supplies the reverse bound. Independent inputs, a common clock and retention of side information matter here.
+\end{proof}
+
+In particular we may evaluate a finite game by alternating maxima and sums, without first building a conflict matrix. This gives a precise sense in which an economy assigns a value to a game. It forgets which branches had to be distinguished. The homomorphic formula above computes this same value by symmetry.
+
+\section{Arithmetic differences and a sharp deadline penalty}
+Let $V$ be a nonempty finite vertex set, $q\ge2$ an integer and $G=(\Z/q^H\Z)^V$. Give every oriented edge $e=uv$ a cap $h_e$ between zero and $H$. Its reading at round $j$ is $x_v-x_u$ modulo $q^{\min(j,h_e)}$. The tensor is a signed incidence matrix followed by coordinate reductions. At round $j$ the receiver knows the full labels on a nested increasing set $P_j$ of pinned vertices. Write $G_t$ for the undirected graph on \emph{all} vertices retaining edges of cap at least $t$. Let $u_t(P)$ count components of $G_t$ disjoint from $P$, including isolated unpinned vertices. Put
+\[
+ r_t(P)=|V|-|P|-u_t(P).
+\]
+
+\begin{theorem}[Digit and component formula]
+The cumulative optimal cost and the standalone cost at round $j$, in base $q$ digits, are respectively
+\[
+ C=\sum_{t=1}^H r_t(P_t),\qquad s_j=\sum_{t=1}^j r_t(P_j).
+\]
+\end{theorem}
+\begin{proof}
+In $K_t\cap D_{t-1}$ differences on each active component vanish modulo $q^{t-1}$. Hence the new constraints require equality of digit $t$ on that component, counting digits from the low end. Pinned digits are zero in the kernel. Every assignment of the unpinned digits separately is possible before imposing the new constraint, by taking multiples of $q^{t-1}$. All assignments have equal fiber sizes since adding such multiples permutes the possibilities. Afterwards there is one free digit per unpinned component. The index is $q^{r_t(P_t)}$. For a single deadline hold the pins fixed at $P_j$ through all earlier rounds and telescope the indices.
+\end{proof}
+
+For a direct encoder choose one root in every active component, pinned when possible. Send digit $t$ of each unpinned nonroot's difference from that root. The lower digits of the difference are available from earlier edge readings along a path. A pinned root makes differences to other pins known. Subtract these reconstructed residues to obtain every required edge. Taking the digit \emph{after} subtraction accounts for borrowing. The proof works for composite bases. Its kernel conditions are graph splines over a quotient ring \cite{splines}.
+
+\begin{theorem}[Sharp peak versus cumulative cost]
+For fixed positive horizon $H$ and nonnegative integer peak budget $B$,
+\[
+ \max_{\max_j s_j\le B} C
+ =\sum_{j=1}^H\left\lfloor B/j\right\rfloor .
+\]
+Stars with a known center suffice. If $B>0$ is divisible by $1,\ldots,H$, the optimum ratio to $B$ is the harmonic number $\sum_{j=1}^H 1/j$.
+\end{theorem}
+\begin{proof}
+For fixed pins, deleting edges can only increase the count of unpinned components or leave it unchanged. Thus $s_j\ge j r_j(P_j)$. Sum the integer upper bounds. For equality use $B$ leaves, all caps $H$, and leave just the first $\lfloor B/j\rfloor$ leaves unknown at time $j$. These sets shrink, and the two costs at round $j$ are $\lfloor B/j\rfloor$ additional digits and $j\lfloor B/j\rfloor$ standalone digits. A single pinned vertex handles $B=0$.
+\end{proof}
+
+The comparison is with fresh standalone reconstructions. If pins never change, $C=s_H$. In a different model with separate receivers who cannot retain one another's side values, if pins can be lost, the nested-kernel argument can fail. For example two independent bits $a,b$ with successive side values $a,b$ and demands $b,(a,b)$ need only one broadcast $a\oplus b$, whereas charging separately for the two successive innovations would charge twice.
+
+\section{What a window borrows}
+For a finite window $W$ with one $q$-ary input per vertex let $U$ contain $W$ and every input used by its output $Y_W$. In this section $H_q$ denotes Shannon entropy with base $q$ logs. The chain rule and deterministic processing give the elementary budget
+\[
+ H_q(Y_W)\le H_q(X_W)+H_q(X_{U\setminus W}\mid X_W)
+ \le H_q(X_W)+|U\setminus W|.
+\]
+For a fixed finite stencil on a group, right F{\o}lner windows have $|U\setminus W|/|W|\to0$. Thus no positive density premium survives along such windows. For any geometry the number of attainable joint outputs is at most the number of attainable assignments on the full input footprint. This monotone survives deterministic postprocessing with no new inputs. It depends on the chosen footprint. For a chain of devices one must pull back the final window through every stage, counting shared sources once.
+
+\begin{proposition}[The finite account of the Ornstein--Weiss map]
+On the free group with generators $a,b$, read $x_{ga}-x_g$ and $x_{gb}-x_g$ at each $g$ in a nonempty finite $W$, using independent uniform labels in $\Z/q\Z$. Let $U=W\cup Wa\cup Wb$ and let $k$ be the number of components of the selected undirected edge graph on $U$. Then
+\[
+ |U\setminus W|=|W|+k,\qquad H_q(Y_W)=2|W|.
+\]
+Given $X_W$, the exact extra one-way cost to recover $Y_W$ is $|W|+k$ digits.
+\end{proposition}
+\begin{proof}
+The $2|W|$ edges are distinct and lie in a tree. The resulting forest has $|U|=2|W|+k$. Every edge assignment has exactly $q^k$ lifts by integrating from one root per component. Hence the uniform input gives uniform joint output. Given the inside labels each outside vertex can be recovered from an incident reading with inside tail. Every outside assignment is possible and sending it suffices.
+\end{proof}
+
+The result is the familiar free-group example \cite{ow,gs} with explicit finite accounting. The output has more entropy per requested site while the full input has $k$ more digits than the output. The map on the whole tree has a section with the identity vertex fixed to zero, defined by finite paths. No choice of orbit representatives is involved. This is distinct from a paradoxical decomposition as studied in \cite{amen}. We claim no universal factor entropy theorem for arbitrary group actions.
+
+\section{Where a selection axiom enters}
+Work in ZF. Each undirected edge has a positive integer cap or cap $\infty$, with antisymmetric prescribed differences on its two directions. At level $t$ retain edges of cap at least $t$ and reduce their prescriptions modulo $2^t$. Assume that every finite closed walk at each level has sum zero there. A lift labels vertices in $\Z_2$ (coherent residues at all finite levels) satisfying every prescription up to its cap. Allow arbitrary vertex sets. The statement $\AC(2)$ means every indexed family of two-element sets admits a choice function.
+
+\begin{theorem}[Mixed dyadic lifting]
+Over ZF, the assertion that every such compatible system has a lift is equivalent to $\AC(2)$. On a well-orderable vertex set the lift exists in ZF.
+\end{theorem}
+\begin{proof}
+Use disjoint tagged copies of any family of unordered pairs, with one edge per pair, cap one, and difference one modulo two in both directions. Every lift picks the unique even endpoint of each pair.
+
+Conversely, on a single component at level $t$, a solution modulo $2^{t-1}$ on that component has exactly two extensions modulo $2^t$ if it respects the retained edges at the previous precision. Indeed fix one vertex for this existence proof and take either refinement of its value. Path integration gives a unique assignment because every closed walk sums to zero. Reduction agrees on the component by uniqueness from the chosen vertex. The proof of the two-element property needs no simultaneous roots.
+
+Form the set of \emph{all} triples of a level, a component there, and a compatible lower assignment there. Apply $\AC(2)$ once to their pairs of extensions. Starting with the zero residue modulo one, recurse on the natural numbers. Components may split, and the restriction of the preceding solution is always eligible. The union of the chosen assignments at each level gives the required coherent residues. On well-ordered vertices take the least root in each component and the smaller refinement there instead.
+\end{proof}
+
+The reverse implication uses finite caps. It says nothing by itself about necessity when every cap is infinite. Binary graph coloring already exhibits the underlying choice mechanism \cite{herrlich}. We make no novelty claim for this equivalence. Replacing two by any prime $p$ gives sufficiency of choice for $p$-element sets by the extension argument. The even-endpoint converse is special to two.
+
+\paragraph{A concrete distinction under determinacy.}
+On the circle connect $x$ to $x+\alpha$ for irrational $\alpha$, prescribing opposite parity. The components are bi-infinite paths and every finite test passes. A coloring would produce a set $A$ translated to its complement by $\alpha$, invariant under $2\alpha$. If measurable it would have measure $1/2$, impossible since an irrational rotation is ergodic (all nonconstant Fourier coefficients of an invariant indicator vanish). Under determinacy with dependent choice, sets of reals are Lebesgue measurable \cite{ad}, so there is no such coloring. In ZFC there is one by choosing a root on each orbit. This obstruction concerns simultaneous lifting, even though a chosen orbit is easy to color. The rooted free-group computation above persists in either setting. No implication from deterministic execution to game determinacy is intended.
+
+\section{Checks, scope and open questions}
+\texttt{paradox\_check.py} exhausts all $3^3$ assignments of caps $0,1,2$ on a triangle and $3^3$ assignments of pin arrival times $1,2,$ or never. Each of 729 games has 64 inputs. The script checks decoding by message prefixes and constructs an equally large conflicting family by varying only the unpinned nonroot digits at each round. For two such worlds, at their first differing digit, pinned labels agree even at all higher digits by pin nesting. A changed nonroot digit is detected along a path to its unchanged root. This verifies both sides without assuming linearity of competitors.
+\[
+\begin{array}{c|rrrrr}
+\text{digits}&0&1&2&3&4\\\hline
+\text{games}&65&180&255&180&49
+\end{array}
+\]
+The module \texttt{ATG.Paradox} checks the abstract first-difference injection, the integer envelope and star inequalities, forest arithmetic and the unique zero endpoint. The graph arguments, categorical claims and ZF analysis are manuscript proofs. A Lean proof using classical infrastructure would not by itself establish a result over ZF.
+
+The game changes once the observer chooses probes based on past messages or different observers have incomparable information. Determine the sharp peak penalty for adaptive schedules with a stated cost for the observer's choices. For odd primes, identify the choice strength of lifting cyclic difference data, where the extension sets have extra translation structure. For noise, replace exact answers by a specified error tolerance and ask when the product law survives.
+
+\begin{thebibliography}{99}
+\bibitem{wit} H. S. Witsenhausen, The zero-error side information problem and chromatic numbers, IEEE Trans. Inform. Theory 22 (1976), 592--593.
+\bibitem{app} R. Appuswamy, M. Franceschetti, N. Karamchandani and K. Zeger, Network coding for computing: cut-set bounds, \href{https://arxiv.org/abs/0912.2820}{arXiv:0912.2820}. We use the equivalence-class viewpoint only.
+\bibitem{clb} D. G. Corneil, H. Lerchs and L. Stewart Burlingham, Complement reducible graphs, Discrete Applied Mathematics 3 (1981), 163--174.
+\bibitem{td} C. Tian and S. Diggavi, On multistage successive refinement for Wyner--Ziv source coding with degraded side informations, \href{https://arxiv.org/abs/cs/0605001}{arXiv:cs/0605001}.
+\bibitem{splines} M. Philbin, L. Swift, A. Tammaro and D. Williams, Splines over integer quotient rings, \href{https://arxiv.org/abs/1706.00105}{arXiv:1706.00105}.
+\bibitem{ow} D. Ornstein and B. Weiss, Entropy and isomorphism theorems for actions of amenable groups, J. Analyse Math. 48 (1987), 1--141.
+\bibitem{gs} D. Gaboriau and B. Seward, Cost, $\ell^2$-Betti numbers and the sofic entropy of some algebraic actions, \href{https://arxiv.org/abs/1509.02482}{arXiv:1509.02482}.
+\bibitem{amen} T. Ceccherini-Silberstein, R. Grigorchuk and P. de la Harpe, Amenability and paradoxical decompositions for pseudogroups and for discrete metric spaces, \href{https://arxiv.org/abs/1603.04212}{arXiv:1603.04212}.
+\bibitem{herrlich} H. Herrlich, \emph{Axiom of Choice}, Lecture Notes in Mathematics 1876, Springer (2006), Chapter 4, especially pp. 113--116.
+\bibitem{ad} J. Mycielski and S. \'Swierczkowski, On the Lebesgue measurability and the axiom of determinateness, Fund. Math. 54 (1964), 67--71.
+\end{thebibliography}
+\end{document}
