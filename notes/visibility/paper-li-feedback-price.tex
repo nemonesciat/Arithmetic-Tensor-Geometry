@@ -1,0 +1,214 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=23mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,linkcolor=blue,citecolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+\emergencystretch=2em
+\begin{document}
+{\small PAPER LI / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+\section*{The information economy of learning\\When feedback routes shape the weights}
+\href{https://orcid.org/0009-0006-4942-2716}{Ben Krueger} posed the research questions and directed the study. OpenAI Codex developed the proofs, simulations, analysis and text. Independent review and priority assessment pending.
+
+\begin{abstract}
+When does the cost of returning updates leave a visible pattern in a trained network? We compare six codecs at equal bit budgets and reverse the price of two banks of trainable connections in a small digit classifier. With dynamic routing, the reversal shifts one bank's share of absolute input weight by 53.54 percentage points under magnitude selection. With error feedback the shift falls to 1.06 points although the share of nonzero updates still shifts by 38.46 points. A common-gradient replay isolates the effect of retaining unpaid updates. For a related finite scheduling problem we characterize exactly which demands fit a sequence of one-hop and two-hop frames. The measurements concern parameter updates on a prescribed network and a single small dataset.
+\end{abstract}
+
+\section{What the experiment can identify}
+The geometry of a channel constrains a learning system in several ways. It can determine which links are installed, which links receive updates, and which weights remain nonzero. These are different observations. A silent link might simply have its correction stored at the sender. We ask whether changing feedback prices alone changes the three observations in matched runs.
+
+A trainer has a synchronized model replica and local examples, computes the full backward pass and sends quantized parameter corrections to an updater. The trainer also applies the decoded message. The simulated scarce channel is the return link to the parameters. No example, scale, norm, mask or index is secretly sent alongside a frame. The initial state, policy, randomization protocol, clock and codebooks are agreed in advance. Data access, forward computation, gradient acquisition, storage and scoring are local. They are real resources outside the bit constraint. Our design tests a communication model, with no claim to equal energy or end-to-end hardware cost. Layer-to-layer error transport with no replica is a different experiment.
+
+\paragraph{Precedents.}
+Baldi and Sadowski \cite{baldi} formalized the learning channel. Sparse backpropagation, compression with residual memory, and budgets across training already have substantial literature \cite{meprop,ef,sahu,li}. Clune, Mouret and Lipson \cite{clune} studied how connection costs can favor modularity. SNIP and RigL \cite{snip,rigl} study initialization-based pruning and dynamic sparse training. We claim no priority for those ideas. Our question is narrower. After a price reversal, how much of the change in communication survives in the final parameters, with and without residual memory?
+
+\section{Six policies on one return wire}
+We use the 1,797 examples in scikit-learn's digits data \cite{digits}, with pixels divided by 16. Each of seeds 0 through 11 produces a stratified split of 1,347 training and 450 test examples. Test examples are not used to select the updates. Splits overlap. These are paired sensitivity runs, not twelve independent datasets. The protocol was written locally before the main run. A framing assertion caught an odd-nibble issue in the separate structural test, corrected before completing the trials. There was no external preregistration.
+
+The network has 64 inputs, 32 tanh units and 10 softmax outputs, without biases. The two matrices $W,V$ have $n=2368$ entries in total. Initial entries are independent normal draws with standard deviations $1/8$ and $1/\sqrt{32}$ respectively. For each paired run we use the same initial weights and 200 minibatches of 64 examples drawn with replacement. Write $g$ for the minibatch mean cross-entropy gradient, $\eta=0.2$ and $d=1/512$. The receiver subtracts a vector $u$. Nearest rounding uses ties to even. All local arithmetic uses float64.
+
+At budget $b\in\{2,4\}$ the frame contains exactly $2368b$ bits. A dense frame has one $b$-bit field per weight in a public order. A sparse frame has $148b$ packets of 12 address bits and four value bits each. Unused codewords and zero corrections still cost bits. A more efficient joint index code could change the ranking. We actually pack and decode the frames. Define $Q(z)$ as $z$ rounded to the nearest multiple of $d$ and clipped to $[-7d,7d]$.
+\begin{description}
+\item[A. Uniform.] Apply $Q(\eta g)$ densely at four bits. At two bits round to the nearest of $-4d,0,4d$ with a fourth reserved code.
+\item[B. Magnitude.] Send $Q(\eta g_i)$ on the largest $|g_i|$.
+\item[C. Random.] Use the same quantizer on a uniform subset without replacement.
+\item[D. Error feedback.] Start $r=0$. Rank by $|g_i+r_i|$, send $Q(\eta(g_i+r_i))$ and set $r\gets r+g-u/\eta$, with zeros for absent updates.
+\item[E. Curvature.] Rank by $G_i(\eta g_i)$ where $G_i(z)=g_i z-h_i z^2/2$. Send as in B.
+\item[F. Grid and forecast.] Rank by $G_i(u_i)+\tfrac12[m_i u_i-h_i u_i^2/2]_+$ using the candidate $u_i=Q(\eta g_i)$ and $m\gets0.9m+0.1g$ starting at zero. Drop the bonus on the last step. This is a one-step persistence heuristic. It does not solve a future allocation problem.
+\end{description}
+Rank ties use increasing flattened index. D and F each store one extra float64 vector (18,944 bytes). E and F compute the diagonal generalized Gauss--Newton terms. For a sample with input $x$, hidden activation $a$ and output probabilities $p$, the entries before batch averaging are
+\[
+ h_{W_{ij}}=x_i^2(1-a_j^2)^2
+ \left[\sum_k p_k V_{jk}^2-\left(\sum_k p_k V_{jk}\right)^2\right],
+ \qquad h_{V_{jk}}=a_j^2p_k(1-p_k).
+\]
+These follow from the softmax loss Hessian $\mathrm{diag}(p)-pp^\top$ and the logit Jacobian.
+
+\begin{proposition}[A scalar payment test]
+For a positive correction $u$ the diagonal predicted decrease is positive exactly when $hu<2g$. Increasing $u$ by $d$ changes the prediction by $d(g-hu-hd/2)$. For a two-coordinate quadratic with mixed Hessian entry $a$, the joint decrease differs from the sum of the scalar decreases by $-auv$.
+\end{proposition}
+\begin{proof}
+Expand the quadratic at the proposed corrections $u,v$. In one coordinate the gain factors as $u(2g-hu)/2$. Subtraction gives the increment. The cross term in half the quadratic form is $auv$.
+\end{proof}
+These are elementary identities. Sorting the scalar gains is exact for fixed packets and an additive objective. In a coupled network even the sign can fail. For $g_1=g_2=3/4$, $h_1=h_2=a=1$, $u=v=1$, both scalar gains are $1/4$ but their joint gain is $-1/2$.
+
+\begin{center}
+\begin{tabular}{crrrrr}
+\toprule
+Policy & Bits/step & Accuracy (\%, SD) & Log loss & Changed/step & CPU s\\
+\midrule
+A &4736&93.33 (1.14)&.392&157&.085\\
+B &4736&93.46 (1.01)&.365&296&.090\\
+C &4736&81.98 (2.03)&1.358&150&.068\\
+D &4736&95.06 (.89)&.250&296&.096\\
+E &4736&93.41 (1.00)&.365&296&.113\\
+F &4736&93.76 (.89)&.334&296&.116\\
+\midrule
+A &9472&94.96 (.85)&.254&907&.079\\
+B &9472&94.50 (.70)&.287&591&.098\\
+C &9472&89.33 (2.08)&.813&287&.079\\
+D &9472&95.04 (.82)&.250&592&.099\\
+E &9472&94.48 (.71)&.287&591&.128\\
+F &9472&94.72 (.68)&.265&590&.109\\
+\bottomrule
+\end{tabular}
+\end{center}
+Entries are means over seeds. Accuracy includes the sample standard deviation. CPU is process time per 200-step training loop including scoring and coding, excluding setup and testing. These short single-thread timings are descriptive. The two totals are 947,200 and 1,894,400 bits per run. No policy adjusts its frame size between steps.
+
+D leads on mean accuracy at both budgets, effectively tied with dense A at the higher budget. F minus B averages $+0.296$ and $+0.222$ percentage points (paired SD $0.371,0.268$). F minus E averages $+0.352$ and $+0.241$ points (SD $0.348,0.306$). The experiment does not isolate the contribution of each term of F. We see little advantage from the continuous curvature score alone.
+
+\section{The price reversal}
+For the structural tests reset $W$ to zero, keep the seeded random $V$, and split the hidden units into two banks of 16. All 2,048 input links are candidates. Only their feedback prices differ. A cheap link uses one hop and a dear link two. Reverse the prices with all inputs to the trial held fixed. This compares two routes for the same labeled units. Units are exchangeable in the model, so this intervention does not identify different semantic modules.
+
+\begin{proposition}[One fixed return layout]
+Let $a_i$ and $z_i$ denote scores sorted in decreasing order within the cheap and dear banks. For a full layout of $M$ slot units, the best sum of individual scores at $j$ dear links is
+\[
+ L(j)=\sum_{i\le M-2j}a_i+\sum_{i\le j}z_i.
+\]
+Over feasible adjacent counts, its increments are nonincreasing. The next dear link improves the total exactly when $z_{j+1}>a_{M-2j}+a_{M-2j-1}$.
+\end{proposition}
+\begin{proof}
+Exchange any omitted higher score for a lower selected one within a bank. Now subtract the two prefix sums. The entering dear score weakly decreases and both displaced cheap scores weakly increase.
+\end{proof}
+
+\paragraph{Planned fixed layout.}
+Score each input link once on the first batch by $G_i(Q(\eta g_i))$. Maximize $L$ for $M=512$ and freeze this mask. Every round send four bits per installed link in public order and four per output weight. Use 2,048 bits for a one-time mask on a unit-cost setup channel and reserve four bit-hops per round for padding or idle time. Total cost per training run is $2048+200(4\cdot512+4\cdot320+4)=668448$ bit-hops. The first batch also supplies the first training step. Compare to uniformly random masks with the identical two bank counts.
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Layout & Slots & Nonzero at end & Left slots (\%) & Accuracy (\%)\\
+\midrule
+Selected, left cheap &369.7&368.7&61.27&91.56\\
+Selected, right cheap &380.5&379.4&34.80&91.87\\
+Random, left cheap &369.7&286.4&61.27&89.35\\
+Random, right cheap &380.5&291.7&34.80&89.15\\
+\bottomrule
+\end{tabular}
+\end{center}
+The selected left share shifts by 26.47 percentage points (paired SD 7.31), positive in all twelve pairs. Selection beats random masks by 2.20 and 2.72 points respectively. Random masks include inactive pixels and match slot counts only. This comparison cannot isolate curvature from the benefit of avoiding dead inputs.
+
+\paragraph{Exploratory dynamic layout.}
+After the planned runs we removed the fixed mask. Each round all input links compete again. Use the same prefix optimizer with $M=256$ and scores $|g_i|$ or $|g_i+r_i|$, paying 16 bits per input packet per hop. Send all 320 output corrections at four bits each with no residual on that layer. The total is $200(4096+1280)=1075200$ bit-hops. The two structural budgets and the six-policy budgets are separate comparisons. No timing or energy comparison between them is intended.
+
+For training, count nonzero corrections on $W$ as traffic. For final support count entries of $W$ that are nonzero. For weight share take the sum of absolute values in the left bank divided by $\|W\|_1$ (entrywise). These observables are basis dependent. A large norm does not establish functional necessity.
+
+\begin{center}
+\begin{tabular}{llrrr}
+\toprule
+Policy & Measure & Left cheap & Right cheap & Paired shift (SD)\\
+\midrule
+Magnitude & Traffic &85.86&10.21&75.65 (1.68)\\
+& Support &64.14&32.51&31.63 (1.81)\\
+& Absolute weight &74.20&20.66&53.54 (2.05)\\
+& Accuracy &93.81&93.65&0.17 (0.58)\\
+\midrule
+Residual & Traffic &67.56&29.10&38.46 (0.28)\\
+& Support &50.60&49.23&1.37 (0.39)\\
+& Absolute weight &49.65&48.58&1.06 (0.09)\\
+& Accuracy &95.07&95.11&$-0.04$ (0.26)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Values are percentages, shifts in percentage points calculated before rounding. Every seed shifted traffic, support and weight toward the cheaper bank in both policies. Retaining residuals greatly reduced the final weight imbalance while preserving a substantial difference in traffic.
+
+\paragraph{Does the split matter for prediction?}
+In a further exploratory check we reran all 48 dynamic trials, matched their unablated accuracies and traffic, support and absolute-weight shares to within $10^{-10}$, and switched off one hidden bank at a time without retraining. The model has no biases, so zeroing the corresponding columns of $W$ removes that bank's contribution. With both prices tried on every seed we obtain
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Routing & Cheap bank alone & Dear bank alone & Paired gap (SD)\\
+\midrule
+Magnitude &90.51&64.07&26.44 (4.71)\\
+With residuals &88.57&87.94&0.64 (0.53)\\
+\bottomrule
+\end{tabular}
+\end{center}
+For each seed average the cheap-minus-dear accuracy differences across the two price assignments, then summarize those twelve contrasts. All twelve averages were positive under each policy. Averaging the two orientations cancels a fixed left-versus-right advantage. This measures standalone predictive ability on the given test split. Nonlinear accuracy is not additive across banks. We did not retrain after removal or estimate performance at equalized logit scales.
+
+\section{Memory and a common input stream}
+\begin{proposition}[Residual accounting]
+For desired corrections $d_t$, delivered corrections $u_t$ and stored errors $e_{t+1}=e_t+d_t-u_t$, starting at zero,
+\[
+ \sum_{t<T}u_t=\sum_{t<T}d_t-e_T .
+\]
+For two routes fed the same stream, the norm of their difference in cumulative delivery is at most the sum of the terminal error norms. If both errors are sublinear in $T$, their average deliveries agree asymptotically.
+\end{proposition}
+\begin{proof}
+Sum the recursion, subtract the two identities and apply the triangle inequality. Divide by $T$ for the last assertion.
+\end{proof}
+This standard error-feedback identity \cite{ef,ef21} uses $e=\eta r$ in our notation. It neither bounds the errors nor assumes that different training trajectories produce the same gradients. It does not imply agreement of exact supports.
+
+\paragraph{Replay control.}
+We therefore generated one stream per seed using dense unquantized SGD from the same zero input matrix, and replayed those gradients through both price assignments and both dynamic codecs without letting decoded updates affect the stream. The left weight shift was 45.44 points without residuals and 0.22 with them. The traffic shifts were 66.98 and 38.81 points respectively. Relative $\ell^1$ error in cumulative input corrections, normalized by the norm of the dense cumulative input correction for each seed, averaged 56.4\% and 56.2\% without residuals versus 1.41\% and 1.40\% with them (left cheap and right cheap). The replay checks the accounting identity numerically. It gives no independent classification score.
+
+\section{Can the channel ever clear its debt?}
+Consider a separate scheduling question motivated by the codec. Each coordinate may receive at most one packet per frame. A frame has $2m$ units. Cheap coordinates $C$ consume one unit and dear coordinates $D$ consume two. Given integer demands $n_i$ in packets over $T\ge1$ frames, allow idle slots and assume all demands are known initially. This model omits deadlines within the block.
+
+\begin{theorem}[Two route lengths]
+There exists a schedule delivering every demand exactly if and only if
+\[
+ 0\le n_i\le T,\qquad \sum_{i\in C}n_i+2N\le 2mT,\qquad N=\sum_{i\in D} n_i,
+\]
+and, for each odd subset $S\subseteq C$,
+\[
+ \sum_{i\in S} n_i+N\le T\left(m+\frac{|S|-1}{2}\right).
+\]
+It suffices to test the largest demands at each odd cardinality.
+\end{theorem}
+\begin{proof}
+In one frame write $a$ for the selected count from $S$ and $b$ for the entire dear count. Adding $a\le |S|$ to $a+2b\le2m$ and rounding down proves the odd cut. The remaining necessities are immediate.
+
+For sufficiency distribute the dear packets in consecutive cyclic order over frames, keeping each coordinate's copies consecutive in that order. No coordinate repeats in a frame since $n_i\le T$. Write $N=jT+r$ with $0\le r<T$. Exactly $r$ frames have $j+1$ dear packets, the others $j$. When $r=0$ each frame has $k=2(m-j)$ cheap slots. Otherwise $k\ge2$ and $r$ frames have $k-2$ cheap slots.
+
+For capacities $c_t$ on the cheap side, an integral assignment exists exactly when every subset of $s$ cheap coordinates has total demand at most $\sum_t\min(s,c_t)$. Indeed, connect the source to each coordinate with capacity $n_i$, every coordinate to every frame with capacity one and frames to the sink with capacity $c_t$. Minimizing a cut over the frame vertices for a fixed source-side subset gives precisely this test, and integral flow suffices \cite{gale}.
+
+With uniform capacities the test follows from the individual and total bounds. For $r>0$ the same holds when $s\le k-2$ or $s\ge k$. At $s=k-1$ the available capacity is $T(k-1)-r$, exactly the odd cut after subtracting $N$. This completes the construction. For fixed cardinality the largest sum gives the strongest cut.
+\end{proof}
+
+At capacity two over two frames, one cheap coordinate requiring two packets and one dear coordinate requiring one pass the total volume test. They cannot fit because the cheap coordinate must appear in both frames. The singleton odd cut detects this. Exhaustive enumeration for one to four cheap and one to three dear coordinates, $m=1,2,3$ and $T=1,\ldots,4$ checked 463,680 demand vectors. The individual and volume tests alone admitted 8,692 infeasible cases. The full test agreed in every case.
+
+For repeated constant rational demands in packet units, clear denominators to obtain a block and repeat its schedule. This bounds cumulative discrepancies for a service model with carryover and unused slots. A violated cut forces linear aggregate deficit on its coordinates by summation. This observation does not certify stability of our greedy neural optimizer with signed, clipped, changing gradients. The proof is a specialization of classical flow and knapsack reasoning. We make no priority claim for the scheduling inequalities.
+
+\section{Scope and reproduction}
+The most informative pilot result is the separation of traffic and accumulated weights under a price reversal with memory. A prescribed tariff and a designed solver impose the incentives. None of these experiments discovers the number of layers, a new neuron type, or a biological architecture. Test the effect next with inactive pixels excluded from random controls, independent datasets, alternative quantizers, explicit charges for residual storage, and interventions on individual units.
+
+Scripts live beside the paper (NumPy 2.1.3, scikit-learn 1.6.1). Run \texttt{feedback\_price.py}, \texttt{feedback\_summary.py}, \texttt{feedback\_routing.py}, \texttt{feedback\_ablation.py} and \texttt{feedback\_cuts.py} in order. The CSV files record individual runs. Reproduction overwrites the tables, including machine-dependent timing. The Lean module \texttt{ATG.FeedbackPrice} checks scalar identities, layout arithmetic, the residual identity, odd-cut necessity and the middle capacity calculation. The full flow proof and empirical claims are outside Lean.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{baldi} P. Baldi and P. Sadowski, A theory of local learning, the learning channel, and the optimality of backpropagation, \href{https://arxiv.org/abs/1506.06472}{arXiv:1506.06472}.
+\bibitem{meprop} X. Sun, X. Ren, S. Ma and H. Wang, meProp: sparsified back propagation for accelerated deep learning with reduced overfitting, \href{https://arxiv.org/abs/1706.06197}{arXiv:1706.06197}.
+\bibitem{ef} S. P. Karimireddy, Q. Rebjock, S. U. Stich and M. Jaggi, Error feedback fixes SignSGD and other gradient compression schemes, \href{https://arxiv.org/abs/1901.09847}{arXiv:1901.09847}.
+\bibitem{ef21} P. Richt\'arik, I. Sokolov and I. Fatkhullin, EF21: a new, simpler, theoretically better, and practically faster error feedback, \href{https://arxiv.org/abs/2106.05203}{arXiv:2106.05203}.
+\bibitem{sahu} A. T. Sahu et al., Rethinking gradient sparsification as total error minimization, \href{https://arxiv.org/abs/2108.00951}{arXiv:2108.00951}.
+\bibitem{li} P. Li and M. Khalil, Beyond uniform compression: budgeted transmission allocation for extreme federated learning, \href{https://arxiv.org/abs/2609.39646}{arXiv:2609.39646}.
+\bibitem{clune} J. Clune, J.-B. Mouret and H. Lipson, The evolutionary origins of modularity, \href{https://arxiv.org/abs/1207.2743}{arXiv:1207.2743}.
+\bibitem{snip} N. Lee, T. Ajanthan and P. H. S. Torr, SNIP: single-shot network pruning based on connection sensitivity, \href{https://arxiv.org/abs/1810.02340}{arXiv:1810.02340}.
+\bibitem{rigl} U. Evci et al., Rigging the lottery: making all tickets winners, \href{https://arxiv.org/abs/1911.11134}{arXiv:1911.11134}.
+\bibitem{gale} D. Gale, A theorem on flows in networks, Pacific J. Math. 7 (1957), 1073--1082.
+\bibitem{digits} E. Alpaydin and C. Kaynak, Optical recognition of handwritten digits, UCI Machine Learning Repository, \href{https://doi.org/10.24432/C50P49}{doi:10.24432/C50P49}. We use the subset packaged with scikit-learn.
+\end{thebibliography}
+\end{document}

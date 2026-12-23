@@ -1,0 +1,9 @@
+# Paper LI pilot protocol
+
+Fixed before the main run. No test-set tuning. Primary endpoint is final test accuracy. Report test log loss, actual payload, nonzero updates and process CPU seconds. Pair twelve stratified splits and initializations, seeds 0 through 11. Use the scikit-learn digits data, divide pixels by 16, reserve 25 percent for test, and take 200 batches of 64 training examples with replacement. One bias-free 64–32–10 tanh network per trial. Float64 parameters and arithmetic.
+
+Compare A dense uniform, B largest magnitude, C random, D residual feedback, E continuous diagonal curvature score and F quantized score with a one-round moving-gradient forecast. Budgets 4736 and 9472 bits per round. Sparse packets have a 12-bit address and a four-bit value. Charge all bits including zero updates. Deterministic fixed scale and public clock. Compare F against B and E by paired differences, report all policies. Time is measured separately. Equalization concerns the return wire, not total compute or energy.
+
+Separate structural intervention. With a zero input matrix, rank candidate links on the first training batch, select a fixed mask by exact maximization of the additive scores under a bit-hop cap, and reverse the relative tariffs on the two halves of hidden units. Compare share on the left, number of nonzero weights, and test accuracy. Repeat with uniformly random links at exactly the selected counts per bank as a control. No comparison of absolute budgets across the two experiments. See feedback_price.py for constants, random streams, packing and tie handling.
+
+Before the first completed run, a framing assertion caught half-byte padding in the mask experiment. Reserve four bit-hops in every structural round, used as byte padding or as an idle slot. No policy or model parameter was changed.
