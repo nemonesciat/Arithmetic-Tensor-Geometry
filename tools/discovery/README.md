@@ -1,10 +1,10 @@
 # Research site and archival preparation
 
-## Unified library for Papers I–L
+## Unified library for Papers I–LI
 
 Use [the search page](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/) or download [library.json](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/library.json). The manifest's library field gives the checksum, counts and Lean revision. Legacy datasets remain available for reproducible benchmarks.
 
-From a checkout of main with Python 3.10+ and Lean installed via elan, run the following after updating the legacy snapshots. Commit the Lean sources and manuscript changes first so source links resolve. The library builder also updates a sibling wiki checkout. Keep the PDF copies for XXXIII–L in docs/manuscripts synchronized with the manuscripts.
+From a checkout of main with Python 3.10+ and Lean installed via elan, run the following after updating the legacy snapshots. Commit the Lean sources and manuscript changes first so source links resolve. The library builder also updates a sibling wiki checkout. Keep the PDF copies for XXXIII–LI in docs/manuscripts synchronized with the manuscripts.
 
 ~~~sh
 cd lean

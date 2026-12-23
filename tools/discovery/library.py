@@ -32,7 +32,7 @@ def roman(i):
         s+=c*(i//n)
         i%=n
     return s
-keys=[roman(i) for i in range(1,51)]
+keys=[roman(i) for i in range(1,52)]
 wiki={}
 for k in keys:
     p,=W.glob('Paper-'+k+'-*.md')
@@ -150,7 +150,7 @@ for r in results.values():
     if r['scope']=='—':r['scope']=''
     r['questions']=questions[r['id']]
 print('Coverage',len(papers),len(results),len(modules),len(decl))
-assert len(papers)==50 and len(results)==335
+assert len(papers)==51 and len(results)==339
 def a(url,label):return f'<a href="{esc(url)}">{esc(label)}</a>'
 def links(pairs):return ' · '.join(a(*item) for item in pairs)
 def row(target,key,title,description):
@@ -168,7 +168,7 @@ def page(path,title,desc,body):
 <script type="application/ld+json">{ld}</script>
 <style>pre{{white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem;background:#edf3ed;border-left:3px solid var(--green);font-size: .95rem}}section.entry{{border-top:1px solid var(--rule);padding-top:1.45rem}}.entry h2{{margin-top:.45em;font-size:1.8rem;overflow-wrap:anywhere}}.entry details{{margin:1rem 0}}summary{{color:var(--green);cursor:pointer}}.entry:target{{border-color:var(--rust)}}.row strong,.row .tag{{overflow-wrap:anywhere}}.row strong small{{font-family:system-ui;line-height:1.5}}.entry{{overflow-wrap:anywhere}}.tools input,.tools select{{max-width:100%}}.tools label{{font-size:.9rem}}.row .tag{{text-transform:none}}.rail{{margin-bottom:2.3rem}}</style></head>
 <body><a class="skip" href="#main">Skip to results</a><header>{header}</header><main id="main">
-<p class="rail">{links([(root,'All 50 papers'),(root+'lean/','Lean modules'),(root+'reuse/','Reuse guide'),(base+'data/library.json','JSON catalogue')])}</p>
+<p class="rail">{links([(root,'All 51 papers'),(root+'lean/','Lean modules'),(root+'reuse/','Reuse guide'),(base+'data/library.json','JSON catalogue')])}</p>
 {body}</main><footer>Research drafts · Verify assumptions and coverage. {a(gh,'Source repository')}</footer></body></html>
 ''')
 def named(ns):
@@ -239,7 +239,7 @@ manifest['library']=dict(url=base+'data/library.json',schema=lib['schema'],count
     sha256=sha(D/'data/library.json'),guide=root+'reuse/',lean_revision=pin)
 save(D/'data/manifest.json',dump(manifest))
 save(D/'library/search.js',read(T/'library.js'))
-summary=f"50 papers · {len(results)} results · {len(decl):,} Lean declarations"
+summary=f"51 papers · {len(results)} results · {len(decl):,} Lean declarations"
 opts=''.join(f'<option value="{k}">Paper {k}</option>' for k in keys)
 rows=''.join(row(p['url'],'Paper '+k,p['title'],p['overview']) for k,p in papers.items())
 payload=json.dumps(index,ensure_ascii=False,separators=(',',':')).replace('<',r'\u003c')
@@ -288,7 +288,7 @@ def banner(path,url,label):
     assert n,path
     if path==D/'index.html':
         s=s.replace('All 43 drafts','Papers I–XLIII').replace(base+'results/">Browse results',root+'?kind=Result">Browse results').replace(base+'papers/">Read the papers',root+'">Read the papers')
-        stats=[(root,50,'Papers'),(root+'?kind=Result',len(results),'Result entries'),(root+'?kind=Lean',len(decl),'Lean declarations'),(root+'lean/',len(modules),'Lean modules')]
+        stats=[(root,51,'Papers'),(root+'?kind=Result',len(results),'Result entries'),(root+'?kind=Lean',len(decl),'Lean declarations'),(root+'lean/',len(modules),'Lean modules')]
         s=re.sub('<div class="totals">.*?</div>','<div class="totals">'+''.join(f'<a href="{url}"><b>{n}</b>{label}</a>' for url,n,label in stats)+'</div>',s,flags=re.S)
     save(path,s)
 for folder in ('','papers','results','data','lean','research','applied','questions','wiki','benchmark','explore'):
@@ -309,7 +309,7 @@ def intro(path,text):
 guide=gh+'/wiki/Reusing-the-library'
 notice=f'**[Search the complete library]({root})** · {summary}\n\n[How to reuse a proof]({guide}) · [Lean modules]({root}lean/) · [Machine-readable catalogue]({base}data/library.json)'
 intro(B/'README.md',notice)
-intro(D/'llms.txt',notice+f'\n\nUse library.json for all 50 papers. Older datasets below cover separate snapshots. Join results by ID to qualified Lean names through declarations. Read the formal type and evidence scope before applying any result. [Offline query tool]({gh}/blob/main/tools/discovery/query.py)')
+intro(D/'llms.txt',notice+f'\n\nUse library.json for all 51 papers. Older datasets below cover separate snapshots. Join results by ID to qualified Lean names through declarations. Read the formal type and evidence scope before applying any result. [Offline query tool]({gh}/blob/main/tools/discovery/query.py)')
 for file in ('Home','Paper-library','Theorem-catalogue','Lean-proof-index','Lean-modules-and-what-they-check','Volume-III-research-programme','From-independent-copies-to-observable-histories'):
     if (W/(file+'.md')).exists():intro(W/(file+'.md'),notice)
 side=W/'_Sidebar.md'
@@ -345,7 +345,7 @@ Use [query.py]({gh}/blob/main/tools/discovery/query.py) in a checkout of main or
 
 The JSON maps papers to results and results to declarations. Each declaration gives a pinned source, readable type, axiom list, import and check commands, direct references in its type and term, and reverse links in used_by. The graph covers indexed names only. Use Lean to verify an application. The paper links describe the intended mathematics and are curated separately from this graph.
 
-## All 50 papers
+## All 51 papers
 
 | Paper and results | Entries | Related Lean modules |
 | --- | ---: | --- |

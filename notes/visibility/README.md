@@ -1,5 +1,9 @@
 # Generation, evolution and observation
 
+[Paper LI · The information economy of learning](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Paper-LI-The-information-economy-of-learning) · [PDF](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/manuscripts/li.pdf) · [Protocol](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/feedback_protocol.md)
+
+In a digit classifier, retaining unsent corrections sharply reduced the effect of feedback prices on which hidden units learned the task. The study includes six equal-budget codecs and a paired routing experiment.
+
 [Paper L · Paradoxical wiring and information conservation](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Paper-L-Paradoxical-wiring-and-information-conservation) · [PDF](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/manuscripts/l.pdf) · [Experiment](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paradox_check.py)
 
 A changing observer may pay more to meet a sequence of deadlines than to reconstruct any one snapshot. The timing of free observations determines the gap.

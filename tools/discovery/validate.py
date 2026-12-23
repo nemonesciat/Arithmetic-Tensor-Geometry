@@ -141,7 +141,7 @@ print('Direct paper links verified for result pages and mapped declarations.')
 lib=data('library')
 assert manifest['library']['sha256']==hashlib.sha256((root/'data/library.json').read_bytes()).hexdigest()
 assert lib['counts']=={k:len(lib[k]) for k in ['papers','results','modules','declarations']}
-assert len(lib['papers'])==50 and len(lib['results'])==335
+assert len(lib['papers'])==51 and len(lib['results'])==339
 assert sorted(i for p in lib['papers'].values() for i in p['results'])==sorted(lib['results'])
 assert sorted(n for m in lib['modules'].values() for n in m['declarations'])==sorted(lib['declarations'])
 for group in ('papers','results','modules','declarations'):
