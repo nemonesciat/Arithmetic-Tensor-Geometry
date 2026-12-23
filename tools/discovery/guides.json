@@ -159,5 +159,41 @@
       "On four fully connected sites, exchanging opposite tags preserves both moments at every temperature but can turn a star into a triangle.",
       ""
     ]
+  ],
+  "L": [
+    "Paradoxical wiring and information conservation",
+    "How much does it cost to answer on time when the observer learns more each round?",
+    "One sender knows a fixed input. The receiver gains side information at public deadlines and must give progressively finer exact answers. On a four-leaf star, no deadline alone costs more than four bits, yet satisfying all four costs eight.",
+    "Paradox",
+    [
+      "How many complete messages are necessary?",
+      "For homomorphisms on a finite abelian group with nested side and answer kernels, multiply the numbers of new answer classes at each round given current side information and the previous answer. This is exact even for one advance broadcast.",
+      "triangular"
+    ],
+    [
+      "When do two communication costs add?",
+      "On a finite nonempty world set with retained observations and cumulative demands, conflicts form a cograph. Minimum message count equals maximum clique size and multiplies under independent parallel play with a shared clock.",
+      ""
+    ],
+    [
+      "What does one more digit of a graph difference cost?",
+      "Keep edges that still require the next digit. Count vertices whose labels are unknown and subtract the number of connected components with no known vertex, including isolated unknowns. Sum these costs for nested disclosures. This works for every integer base at least two.",
+      ""
+    ],
+    [
+      "How large is the penalty for meeting every deadline?",
+      "With H rounds of mixed-precision edge differences and nested full-label disclosures, if each standalone demand costs at most B digits, the sharp total is the sum of floor(B/j) over j from 1 through H. A star with a disclosed center attains it.",
+      "envelope star_peak star_nested"
+    ],
+    [
+      "Where does the free tree get two outputs per vertex?",
+      "For n sites on the rank-two free group, the two outgoing differences per site are jointly uniform for independent uniform labels. The finite forest with k components uses n+k external labels. Given the inside labels, every external digit is necessary and sufficient.",
+      "boundary"
+    ],
+    [
+      "How much choice is needed for a simultaneous lift?",
+      "Over ZF, lifting all cycle-compatible dyadic graph differences with arbitrary mixed precision caps is equivalent to choice for pairs. A well-ordered vertex set needs no choice axiom. Lean checks only the unique even-endpoint step.",
+      "pickZero"
+    ]
   ]
 }

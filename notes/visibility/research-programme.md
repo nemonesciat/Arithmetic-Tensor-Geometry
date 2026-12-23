@@ -1,5 +1,9 @@
 # Volume III research programme · From measurement to reliable records
 
+[Paper L · Paradoxical wiring and information conservation](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Paper-L-Paradoxical-wiring-and-information-conservation) · [PDF](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/manuscripts/l.pdf) · [Experiment](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paradox_check.py)
+
+A changing observer may pay more to meet a sequence of deadlines than to reconstruct any one snapshot. The timing of free observations determines the gap.
+
 [Paper XLVII · A moving observer and the cost of missing data](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Paper-XLVII-A-moving-observer-and-the-cost-of-missing-data) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xlvii-probe.pdf) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/MovingProbe.lean) · [Experiment](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/moving_probe.py)
 
 Review draft. One sensor visits each site twice. Catalan numbers govern how many missing measurements can leave a history computationally inaccessible.

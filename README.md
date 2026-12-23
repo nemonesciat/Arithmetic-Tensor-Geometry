@@ -1,10 +1,14 @@
 # What Survives Transformation?
 
 <!-- library -->
-**[Search the complete library](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/)** · 49 papers · 329 results · 1,541 Lean declarations
+**[Search the complete library](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/)** · 50 papers · 335 results · 1,547 Lean declarations
 
 [How to reuse a proof](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Reusing-the-library) · [Lean modules](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/lean/) · [Machine-readable catalogue](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/library.json)
 <!-- /library -->
+
+[Paper L · Paradoxical wiring and information conservation](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Paper-L-Paradoxical-wiring-and-information-conservation) · [PDF](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/manuscripts/l.pdf) · [Experiment](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paradox_check.py)
+
+A changing observer may pay more to meet a sequence of deadlines than to reconstruct any one snapshot. The timing of free observations determines the gap.
 
 [Paper XLIX · Hearing the wiring of a response tensor](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Paper-XLIX-Hearing-the-wiring-of-a-response-tensor) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xlix-response.pdf) · [TeX](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xlix-response.tex) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/Response.lean) · [Exact experiment](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/response_check.py)
 

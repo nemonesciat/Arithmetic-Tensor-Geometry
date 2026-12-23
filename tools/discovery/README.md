@@ -1,10 +1,10 @@
 # Research site and archival preparation
 
-## Unified library for Papers I–XLIX
+## Unified library for Papers I–L
 
 Use [the search page](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/) or download [library.json](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/library.json). The manifest's library field gives the checksum, counts and Lean revision. Legacy datasets remain available for reproducible benchmarks.
 
-From a checkout of main with Python 3.10+ and Lean installed via elan, run the following after updating the legacy snapshots. Commit the Lean sources and manuscript changes first so source links resolve. The library builder also updates a sibling wiki checkout. Keep the PDF copies for XXXIII–XLIX in docs/manuscripts synchronized with the manuscripts.
+From a checkout of main with Python 3.10+ and Lean installed via elan, run the following after updating the legacy snapshots. Commit the Lean sources and manuscript changes first so source links resolve. The library builder also updates a sibling wiki checkout. Keep the PDF copies for XXXIII–L in docs/manuscripts synchronized with the manuscripts.
 
 ~~~sh
 cd lean
@@ -21,7 +21,7 @@ python tools/discovery/query.py lean ATG.ProbeGame.integer_adaptive
 python tools/discovery/query.py deps ATG.Response.modal_sum
 ~~~
 
-The generator uses pinned original paper records, applied records and guides49.json. The export reads public ranged declarations of selected kinds, including some generated names. The graph keeps direct type and term references between indexed names. Lean imports supply dependencies outside this graph. Editorial links describe evidence scope separately. Never infer full formalization from a module association or an individual step. Recheck the formal type and manuscript hypotheses before use.
+The generator uses pinned original paper records, applied records and guides.json. The export reads public ranged declarations of selected kinds, including some generated names. The graph keeps direct type and term references between indexed names. Lean imports supply dependencies outside this graph. Editorial links describe evidence scope separately. Never infer full formalization from a module association or an individual step. Recheck the formal type and manuscript hypotheses before use.
 
 ## Earlier discovery stages
 
