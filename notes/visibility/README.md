@@ -1,5 +1,7 @@
 # Generation, evolution and observation
 
+[Volume III reading map](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/research/volume-iii/) · [Research in book order](volume-iii-research.md) · [Workshop and proposed controls](feedback-workshop.md)
+
 [Paper LI · The information economy of learning](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Paper-LI-The-information-economy-of-learning) · [PDF](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/manuscripts/li.pdf) · [Protocol](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/feedback_protocol.md)
 
 In a digit classifier, retaining unsent corrections sharply reduced the effect of feedback prices on which hidden units learned the task. The study includes six equal-budget codecs and a paired routing experiment.

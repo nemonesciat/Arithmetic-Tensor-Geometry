@@ -1,0 +1,185 @@
+# Volume III · The geometry of mathematical information
+
+**Can the inhabitants of a mathematical world discover its laws using only the experiments their world permits?**
+
+Begin with two worlds whose instruments give the same reading. Learn how a tensor generates a record, how feedback changes that record and how an observer can test what remains. The closing experiment asks whether a system can afford to correct its own errors.
+
+[Book outline](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/tree/main/volume-iii) · [Search all papers](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/) · [Reading order · JSON](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/volume-iii.json) · [Review priorities](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Volume-III-research-programme)
+
+The core readings follow the original sequence. The extensions place later work beside the question it helps to answer. Each paper has one primary place on this map. The workshop revisits papers across parts. Follow a title for its PDF, assumptions and proof coverage.
+
+## 1 · Generation
+
+**What does a short rule produce?**
+
+### 1 · The economy of transformation
+
+Give two inputs the same label. Compare paying for two independent choices with paying for one shared choice. Which count survives when the wiring changes?
+
+- Core · III · [Moving prices in arithmetic tensor powers](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/iii/)
+
+- Extension · XLVIII · [One symmetric tensor on every tree](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/xlviii/)
+
+### 2 · Tensors as generative objects
+
+Project a multiplication table, erase the labels and try to recover the law from products of increasing length.
+
+- Core · VIII · [Realizing multilinear operations by projection and transcendental growth by deletion](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/viii/)
+- Core · IX · [How many inputs reveal a group law?](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/ix/)
+
+### 3 · Arithmetic emergence
+
+Iterate a quadratic map. Record the smallest coefficient valuation at each depth. Which features of the critical curve justify an extrapolation?
+
+- Core · I · [Transcendental coefficient growth in ternary quadratic iteration](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/i/)
+- Core · II · [Critical geometry and finite tests for arithmetic growth](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/ii/)
+
+### 4 · The origin of complexity
+
+Move a parameter from a rule into its starting lattice. Compare the preparation cost and the choice of arithmetic representation.
+
+- Core · X · [Open and exceptional regions of arithmetic growth](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/x/)
+- Core · XVIII · [The cost of an arithmetic invariant](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/xviii/)
+- Core · XIX · [What does a change of basis cost?](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/xix/)
+
+- Extension · XXXV · [The arithmetic dynamics of representation](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/xxxv/)
+
+## 2 · Evolution
+
+**What survives the next operation?**
+
+### 5 · Tensor dynamics
+
+Feed the outputs back into the inputs. Try interchanging two operations. Which comparisons of the original maps still predict the next step?
+
+- Core · XI · [One tensor orbit, four arithmetic growth laws](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/xi/)
+- Core · XII · [Comparing tensor powers under embeddings that preserve iteration](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/xii/)
+
+- Extension · XXXIII · [Arithmetic spectra and the geometry of learning order](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/xxxiii/)
+
+### 6 · Changing tensors and fractal memory
+
+Keep a copy of each unsent correction. Replay the same gradients over two routes and compare what the weights remember.
+
+- Core · XIII · [Transcendental lattice growth with a fixed kernel in a changing tensor](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/xiii/)
+- Core · XIV · [A solenoid with two-way feedback from an integral homogeneous map](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/xiv/)
+- Core · XV · [Memory and learning in fractal tensor dynamics](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/xv/)
+
+- Extension · LI · [The information economy of learning](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/li/)
+
+### 7 · The arithmetic of memory
+
+Round a small correction once, then round the running remainder at every step. Find the first point where the histories diverge.
+
+- Core · XVI · [When removable couplings leave arithmetic memory](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/xvi/)
+- Core · XVII · [The Geometry of Arithmetic Memory and the Emergence of Invariants](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/xvii/)
+
+- Extension · XXXIV · [Arithmetic resolution and the geometry of predictability](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/xxxiv/)
+
+### 8 · Renormalization and changes of scale
+
+Merge the outcomes of a spin experiment. Compare the cost of reading a single bit with the cost of maintaining the system that carries it.
+
+- Core · IV · [Transcendental arithmetic growth in integer spin systems](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/iv/)
+
+- Extension · XXXVIII · [Hidden modes on metric graphs and readout bounds for rigid profiles](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/xxxviii/)
+- Extension · XXXIX · [Traveling transitions and metric recovery in a nonlinear field model](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/xxxix/)
+- Extension · XL · [Coding costs for oscillator registers with fixed or writable supports](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/xl/)
+- Extension · XLI · [Radius optimization for cyclic phase codes under prescribed tension](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/xli/)
+
+## 3 · Observation
+
+**Which experiments can a system perform on itself?**
+
+### 9 · The geometry of measurement
+
+Compare nine and twelve views. Then ask whether two different edge assignments can agree on the first two spectral moments.
+
+- Core · V · [Pure tensor probes and the cost of a reference](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/v/)
+- Core · XX · [The geometry of observation](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/xx/)
+
+- Extension · XXXVI · [Radix, orthogonal frames and the loss of arithmetic memory](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/xxxvi/)
+- Extension · XLIX · [Hearing the wiring of a response tensor](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/xlix/)
+
+### 10 · The geometry of learning
+
+Give the observer a choice of questions and then impose deadlines. Separate the number of queries from the work of answering them and the number of bits sent.
+
+- Core · VI · [Sharp dyadic probes for binary biquadratic forms](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/vi/)
+- Core · VII · [Singular quartics and the cost of learning](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/vii/)
+- Core · XXI · [Which invariants can we compute?](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/xxi/)
+
+- Extension · XXXVII · [What must two predictors agree on? Minimal states and the cost of updating them](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/xxxvii/)
+- Extension · XLV · [The cost of witnessing a hidden pattern](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/xlv/)
+- Extension · L · [Paradoxical wiring and information conservation](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/l/)
+
+### 11 · The price of consistency
+
+Make two descriptions agree now. Apply the next update through both descriptions and measure what it costs to keep them compatible.
+
+- Core · XXIV · [The cost of making a diagram commute](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/xxiv/)
+- Core · XXV · [Can consistency costs recover multiplication?](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/xxv/)
+
+- Extension · XLII · [Can persistence select a geometry?](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/xlii/)
+- Extension · XLIII · [Calibrating edge precisions from alternate paths](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/xliii/)
+
+### 12 · Internal observers
+
+Return to the two universes. Which experiments distinguish them? Which complete histories can be reconstructed from local observations?
+
+- Core · XXII · [The geometry beyond an orbit](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/xxii/)
+- Core · XXIII · [Can internal observers tell two worlds apart?](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/xxiii/)
+- Core · XXVI · [Can a system discover its own consistency cost?](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/xxvi/)
+- Core · XXVII · [What geometry must every observer simulate?](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/xxvii/)
+- Core · XXVIII · [Can an observer recover the geometry of its world?](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/xxviii/)
+- Core · XXIX · [Inferring coordinate count from finite prime-power maps](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/xxix/)
+- Core · XXX · [Dimension from within](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/xxx/)
+- Core · XXXI · [Can exchange laws determine geometry and arithmetic?](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/xxxi/)
+- Core · XXXII · [Can an observer construct arithmetic from exchange laws?](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/xxxii/)
+
+- Extension · XLIV · [How much boundary can one bit hide?](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/xliv/)
+- Extension · XLVI · [One reading or two?](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/xlvi/)
+- Extension · XLVII · [A moving observer and the cost of missing data](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/xlvii/)
+
+## Workshop · Can memory pay for a slower route?
+
+1. Set a deadline. A star has a known center and four leaves with four-bit labels. Request one more low bit of every difference each round. The number of unknown leaves falls through 4, 2, 1, 1 as full labels arrive for free. The standalone costs are 4, 4, 3, 4 bits. Meeting every deadline costs 4 + 2 + 1 + 1 = 8 bits. Identify the answers that cannot wait.
+
+[Paper L · Sharp deadline bound](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/l/#L-4) · [Check the finite games](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paradox_check.py)
+
+2. Allow a delay. Send four corrections of one quarter through a link that carries integers. Round to the nearest integer with ties to even. Rounding each correction alone sends four zeros. Adding the previous unsent remainder before rounding sends 0, 0, 1, 0. The remainders are one quarter, one half, minus one quarter and zero. The final sum is correct. Three intermediate sums are wrong.
+
+Now round the stored remainder to the same integer grid after each step. The state returns to zero every time. Where did the missing unit go? A record can repair a limited channel only if the record itself preserves the distinctions needed to make the repair.
+
+[Paper LI · Residual accounting](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/li/#LI-3) · [Which packets fit?](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/li/#LI-4) · [Lean steps](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/lean/FeedbackPrice/)
+
+3. Reverse the prices. In a small digit classifier the sender pays twice as much to update one half of the hidden units. Swap the cheap and expensive halves. Compare the two price assignments on the same starting weights and minibatches.
+
+| Paired change, percentage points | Magnitude ranking | With residual memory |
+| --- | ---: | ---: |
+| Left share of nonzero corrections | 75.65 | 38.46 |
+| Left share of absolute input weights | 53.54 | 1.06 |
+| Same weight measure on replayed gradients | 45.44 | 0.22 |
+| Accuracy gap, cheap half alone minus dear half alone | 26.44 | 0.64 |
+
+The first three rows subtract right-cheap from left-cheap. The last row averages the within-run accuracy gap over both assignments. The replay fixes the gradient stream. The bank removal test measures predictions without retraining. The different questions need different controls.
+
+Evidence boundary. These exploratory measurements use twelve paired seeds on one dataset with a fixed 64–32–10 network. Feedback traffic remained uneven while the imbalance in predictive ability nearly disappeared. The sender retained a local record without paying for its storage. No general law of architectural emergence follows.
+
+[Workshop notes](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Memory-and-the-price-of-feedback) · [Pilot and trial tables](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Paper-LI-The-information-economy-of-learning) · [Protocol](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/feedback_protocol.md) · [Replay](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/feedback_routing.py) · [Bank removal](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/feedback_ablation.py)
+
+## Next experiments
+
+First, put a budget on the remainder. Keep the gradient stream and channel fixed. Compare no memory, full precision and finite formats. Count metadata and report storage in bits separately from bit-hops sent. Measure the final discrepancy and the largest missed intermediate correction before retraining.
+
+Then vary retention time and route prices separately. Compare a fixed mask, a mask that can change at a charge, and unrestricted routing. Repeat on another dataset and test whether either bank can still perform the task alone.
+
+Finally return to foundations. A different question arises when local tests always pass. Can one choose a globally consistent assignment? In Paper L the mixed dyadic lifting problem on arbitrary graphs is equivalent over ZF to choice for pairs. The rooted tree calculation needs no simultaneous choice. This distinction is separate from the cost of a finite code.
+
+[Mixed dyadic lifting](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/l/#L-6) · [Local records and global histories](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/xlvi/) · [Editorial notes](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/volume-iii-research.md) · [Earlier synthesis · I–XLIII](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/research/)
+
+## How to read the evidence
+
+This is a guide to review drafts, not a completed volume. A linked Lean declaration may establish one step. The manuscript states the scope and assumptions. The trial tables describe finite measurements. The proposed experiments above are open work.
+
+[Check a formal result](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/reuse/) · [Review notes](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Four-proof-reviews)

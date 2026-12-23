@@ -1,5 +1,19 @@
 # Volume III research in book order
 
+[Volume III reading map](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/research/volume-iii/) assigns all 51 drafts to parts of the working outline. The earlier tables below preserve the original reading choices.
+
+## Thread across the three books
+
+**Generation.** Give one wire two consumers. When can both requests use the same answer? Start with independent copies and the tree calculation in XLVIII.
+
+**Evolution.** Let the sender retain a correction. Track the requested, delivered and discarded totals separately. LI makes this a concrete test of the arithmetic of memory in XVI–XVII.
+
+**Observation.** Give the recipients different deadlines. L shows why the largest snapshot can understate the cost of the history. Return to the opening puzzle with two possible hidden histories that send the same messages.
+
+**Writing order.** Keep the two-universe puzzle first. Introduce the four-message example before the experiments. Save the distinction between finite solvability and global choice for the last part. See [Memory and the price of feedback](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Memory-and-the-price-of-feedback).
+
+## Earlier research by topic
+
 [Paper XLIX · Hearing the wiring of a response tensor](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Paper-XLIX-Hearing-the-wiring-of-a-response-tensor) · Relative controls redistribute a fixed total response across modes. For a simple graph with calibrated integer half-gaps satisfying additive separation, spectral moments through order three recover the edge assignment at one exact temperature under the stated arithmetic hypotheses.
 
 [One symmetric tensor on every tree · Paper XLVIII](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Paper-XLVIII-One-symmetric-tensor-on-every-tree) · The number of disjoint paths determines the supremal rank exponent for trees when the fixed gate width can be chosen freely. At binary width over the two-element field, symmetry can force exponential loss.
@@ -8,11 +22,11 @@
 
 [Adaptive divisibility tests](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/vi-theorem-4/) · [Maintaining a shared bit](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiv-theorem-2/) · [One extra tick on a path](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvi-5/) · [Prediction and update errors](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvii-4/)
 
-The 43 drafts contain 304 entries, including lemmas and consequences. Selected checks by a contributing AI and partial Lean proofs are documented. Independent specialist review and priority checks remain open.
+The earlier I–XLIII synthesis covers 304 entries, including lemmas and consequences. Selected checks by a contributing AI and partial Lean proofs are documented. Independent specialist review and priority checks remain open.
 
 [Volume III research programme and review questions](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Volume-III-research-programme) · [Status by paper](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/research/)
 
-[Research synthesis](research-synthesis.md) · [All 43 drafts and 304 result entries](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/research/)
+[Research synthesis](research-synthesis.md) · [Earlier synthesis · 43 drafts and 304 entries](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/research/)
 
 [XLIII · Calibrating edge precisions from alternate paths](paper-xliii-calibration.pdf) · [Convergence](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xliii-1/) · [Lean lemmas](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/ObserverCalibration.lean)
 

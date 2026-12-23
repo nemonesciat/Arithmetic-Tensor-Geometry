@@ -103,3 +103,7 @@ python tools/discovery/semantic.py --find "How do I contract the curvature tenso
 ~~~
 
 The second command ranks tool titles and summaries locally. A similarity score suggests a reading path. It does not certify a calculation.
+
+## Volume III reading order
+
+The library build finishes with the reading map. To refresh just this guide against the current catalogue, run `python tools/discovery/volume.py ../wiki-ix` from the repository, then `python tools/discovery/validate.py`. Edit the part assignments in volume.py. Every paper must have exactly one primary home. The guide writes matching book and wiki Markdown, a Pages collection and data/volume-iii.json. Join core and extension IDs to library.json papers and workshop IDs to results. The I–XLIII synthesis remains a historical snapshot.

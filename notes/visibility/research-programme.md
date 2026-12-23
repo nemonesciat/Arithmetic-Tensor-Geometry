@@ -1,5 +1,13 @@
 # Volume III research programme · From measurement to reliable records
 
+[Volume III reading map](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/research/volume-iii/) · [Memory and the price of feedback](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Memory-and-the-price-of-feedback)
+
+## Working priority · How long can a correction wait?
+
+Hold the requested updates fixed and vary the precision of the stored remainder. Track the largest discrepancy before each deadline as well as the terminal discrepancy. Next repeat with training enabled. A disagreement between replay and training would locate a question about feedback that an accounting identity cannot settle. Keep storage, transmitted bit-hops and prediction error in separate columns.
+
+## Research record
+
 [Paper LI · The information economy of learning](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Paper-LI-The-information-economy-of-learning) · [PDF](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/manuscripts/li.pdf) · [Protocol](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/feedback_protocol.md)
 
 In a digit classifier, retaining unsent corrections sharply reduced the effect of feedback prices on which hidden units learned the task. The study includes six equal-budget codecs and a paired routing experiment.
@@ -36,7 +44,7 @@ The working question is **which distinctions survive a specified transformation,
 
 ## Four results for outside review
 
-Each entry gives a task, a claim and a way to challenge it. These are review drafts. The 304 catalogue entries across 43 papers include lemmas, examples and consequences. They have different proof and review histories.
+Each entry gives a task, a claim and a way to challenge it. These are review drafts. The 304 entries in the earlier 43-paper catalogue include lemmas, examples and consequences. They have different proof and review histories.
 
 ### 1. Adaptive divisibility tests · VI
 
@@ -69,7 +77,7 @@ A short record predicts selected bits of a uniformly sampled binary string. It m
 * **XL–XLI** assume support prices, failure laws or tension. The first question is which term fixes a unit. In XLI changing the ratio of the two cost coefficients changes the optimizing radius. No universal mass per bit follows.
 * **XLII–XLIII** study noisy comparisons. A positive calibration equilibrium on a two-vertex-connected graph fixes relative weights up to scale. The rule presupposes available instruments and gains. Updating precision for fresh measurements and recycling the same noisy readings are distinct processes.
 
-## Next research cycle
+## Earlier review agenda · I–XLIII
 
 1. **Arithmetic.** Start with VI. Isolate the adaptive lower bound, reproduce the cap-three experiment independently and list exactly which lemmas remain outside Lean. Keep [Paper I](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/papers/i/) on a separate Diophantine review track.
 2. **Learning and communication.** Compare XXIV and XXXVII using the same distinction between answering and updating. Use XXXVI to test what changes when transmission is local and time is limited. A general transfer theorem remains open.

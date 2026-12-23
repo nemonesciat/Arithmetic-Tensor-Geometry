@@ -354,3 +354,6 @@ for k,p in papers.items():
     mods=', '.join('['+mod[4:]+']('+modules[mod]['url']+')' for mod in p['modules'])
     wiki_body+=f'| [{k} · {p["title"].replace("|","&#124;")}]({p["url"]}) | {len(p["results"])} | {mods or "No module mapped"} |\n'
 save(W/'Reusing-the-library.md',wiki_body)
+
+# Render the current book order after refreshing library records.
+subprocess.run([sys.executable, str(T/'volume.py'), str(W)], check=True)

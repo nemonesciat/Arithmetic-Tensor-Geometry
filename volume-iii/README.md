@@ -6,7 +6,7 @@
 
 **Can the inhabitants of a mathematical world discover its laws using only the experiments their world permits?**
 
-[Research map for all 12 parts](../notes/visibility/volume-iii-research.md) · [Manuscripts and sources](../notes/ternary-growth/README.md#standalone-manuscripts-for-review)
+[Reading map for all 12 parts](Research-map.md) · [Editorial notes](../notes/visibility/volume-iii-research.md) · [Manuscripts and sources](../notes/ternary-growth/README.md#standalone-manuscripts-for-review)
 
 ## Opening puzzle · Two universes
 
@@ -40,6 +40,12 @@ Squaring $c$ gives the same reading in both worlds. What should you do next? Ask
 10. **The geometry of learning.** Compare fixed and adaptive questions, then distinguish prediction from efficient computation.
 11. **The price of consistency.** Measure the memory needed to keep different descriptions compatible. Recover multiplication from coupled experiments.
 12. **Internal observers.** Return to the two universes. Prove the depth and leaf counts, then ask when even unlimited experiments leave hidden structure.
+
+## Workshop on delayed feedback
+
+After Parts 6 and 7, ask the reader to transmit four quarter-unit updates through an integer channel. Stop the exercise after step two and ask which observations would expose an error even if the final total were exact. Return in Part 10 to impose deadlines. In Parts 11 and 12 let the observer see only the transmitted messages. Can the observer tell a sequence of small requests discarded by rounding from a sequence of zeros?
+
+[Worked calculation](../notes/visibility/feedback-workshop.md) · [Compare the pilot measurements](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/research/volume-iii/#lab)
 
 ## Applied workshops
 

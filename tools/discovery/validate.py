@@ -161,3 +161,15 @@ for n,x in lib['declarations'].items():
 assert 'ATG.ProbeGame.integer_adaptive' in lib['results']['vi-theorem-4']['declarations']
 assert 'ATG.Response.modal_sum' in lib['declarations']['ATG.Response.response']['used_by']
 print('Unified library verified',lib['counts'])
+
+guide=data('volume-iii')
+parts=guide['parts']
+assert [x['part'] for x in parts]==list(range(1,13))
+ids=[i for x in parts for i in x['core']+x['extensions']]
+assert sorted(ids)==sorted(lib['papers'])
+assert all(i in lib['results'] for i in guide['workshop'])
+assert data('manifest')['volume_iii']['sha256']==hashlib.sha256((root/'data/volume-iii.json').read_bytes()).hexdigest()
+page=(root/'research/volume-iii/index.html').read_text('utf8')
+book=(root.parent/'volume-iii/Research-map.md').read_text('utf8')
+assert all(lib['papers'][i]['url'] in page and lib['papers'][i]['url'] in book for i in ids)
+print('Volume III checked', len(parts), 'parts and',len(ids),'papers')
