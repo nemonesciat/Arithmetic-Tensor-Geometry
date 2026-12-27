@@ -1,3 +1,4 @@
+import ATG.Revision
 import ATG.Maintenance
 import ATG.InstrumentCost
 import ATG.ThinkingCost
@@ -141,3 +142,10 @@ import ATG.CyclicRecovery
 #print axioms ATG.Maintenance.suffix_price
 #print axioms ATG.Maintenance.wrong_sheet
 #print axioms ATG.Maintenance.advice_iff
+
+#print axioms ATG.Revision.offset
+#print axioms ATG.Revision.affine_fibre
+#print axioms ATG.Revision.separation
+#print axioms ATG.Revision.causal_price
+#print axioms ATG.Revision.learning_bill
+#print axioms ATG.Revision.overhead

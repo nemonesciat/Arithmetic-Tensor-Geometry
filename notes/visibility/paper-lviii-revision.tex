@@ -1,0 +1,174 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,hyperref}
+\definecolor{pine}{HTML}{08655E}
+\hypersetup{colorlinks=true,urlcolor=pine,linkcolor=pine,citecolor=pine,pdftitle={The price of revising a protected class}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\cost}{\operatorname{cost}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\emergencystretch=2em
+\raggedbottom
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\OPT}{\mathrm{OPT}}
+\newcommand{\dd}{d_{\mathrm H}}
+\begin{document}
+{\small\color{pine} PAPER LVIII / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+\section*{\LARGE The price of revising a protected class}
+{\large Changing complexes, late information and the cost of a mistake}
+
+Two instruments read the same pair of disagreeing bits. One copies the left bit to $N$ sites, the other copies the right bit. Before copying, either explanation $01$ or $10$ is legitimate. Afterwards the array must be all zero. A single bit of advance information selects the right explanation. Without it, a deterministic observer can be forced to rewrite all $N$ sites.
+
+We realize this example on changing cell complexes in every degree $q\ge2$. The two maps are homotopic. They agree on all cohomology groups but differ on explanations of a nonzero measurement. We give an exact formula for this difference, identify which distance measures protection and derive the write cost of learning which map comes next.
+
+\section{Protection under a schedule}
+Work over $\F_2$ in finite based cochain complexes. At stage $t$ write $D_t$ for the degree-$q$ differential, $Z_t=\ker D_t$, $B_t$ for the preceding image and $H_t=Z_t/B_t$. Define the class weight
+\[
+ w_t(h)=\min_{[z]=h}\wt(z),\qquad d_t=\min_{h\ne0}w_t(h).
+\]
+Here weight counts changed cells. An empty minimum is infinite. The quotient weight is subadditive by adding representatives.
+
+A known schedule of cochain maps transports states forward. Let $P_t:H_t\to H_T$ be the induced transport from stage $t$ to the end, with $P_T=1$. A silent change at stage $t$ is an additive error in $Z_t$, so the measured value $D_t x$ is unchanged. For now errors and deliberate edits have identical permissions. Only the cells toggled by these edits are charged.
+
+\begin{theorem}[Targeted and untargeted changes]\label{schedule}
+The minimum total price of introducing a specified terminal discrepancy $h$ is also the price of undoing it with the same schedule of allowed edits. It is
+\[
+ W(h)=\min_{\sum_t P_t u_t=h}\sum_t w_t(u_t).
+\]
+The cheapest nonzero terminal change costs
+$\min_{t,u:\,P_tu\ne0} w_t(u)$.
+\end{theorem}
+\begin{proof}
+Linearity transports the sum of edits to the indicated class. Choose minimum representatives for the converse. Addition is its own inverse. A nonzero sum has a nonzero summand, and one such summand suffices for an unspecified change.
+\end{proof}
+{\small\color{pine} Ben Krueger directed the inquiry and curates the project. OpenAI Codex developed the arguments, manuscript and Lean fragments. Review draft, priority open.}
+\newpage
+\section{What protection does and does not buy}
+Theorem~\ref{schedule} compares two interventions planned over the same time window. A repair chosen after an error is diagnosed may have fewer opportunities. For edits allowed only at the end, the minimum correction is exactly $w_T(h)$. Earlier cheap representatives might no longer be available. Conversely, a privileged reset operation outside the error model can lower the price of correction.
+
+\textbf{A fixed-space counterexample to a stronger claim.} Take two independent repetition blocks of lengths 3 and $N>3$ with adjacent differences measured along each path. The minimum silent nonzero error costs three. Undoing a flip of the second block costs $N$. The smallest class weight prices the easiest target. It cannot price every target. Nor does it measure the cost of correcting a detected single-cell error, which can be toggled back for one write.
+
+\textbf{Scope.} This is a minimum adversarial weight. No noise distribution, probability of failure, lifetime, decoding radius or peak energy barrier is inferred. For instance a sequence of single flips sweeping along a path can reverse an entire repetition block while violating only one adjacency at a time. Such intermediate changes are detectable. This distinction also matters in the literature on topological memory \cite{dk,bt}.
+
+\section{When the transport is revealed late}
+Let $C,E$ be the source and target complexes. Write $D$ for the source differential in degree $q$. At the first request store $x$ with $Dx=s$, paying $\wt(x)$ from zero. Then a map $F_i:C\to E$ is applied before any further intervention. The observer learns $i$ and must return the transported state to the zero class in $H^q(E)$, paying for the changed target cells. Assume $F_i^{q+1}s=0$, so every transported state is closed. The menu is known in advance. All $F_i$ induce the same map $L$ on degree-$q$ cohomology.
+
+Fix one lift $a$ of $s$. Write $b_i=[F_i^q a]$ and let
+\[
+ c_a(u)=\min_{z\in Z_C,\,[z]=u}\wt(a+z).
+\]
+\begin{theorem}[Cost on a measurement fibre]\label{fibre}
+The optimal deterministic worst-case write cost is
+\[
+ V=\min_{u\in H^q(C)}\left(c_a(u)+\max_i w_E(b_i+Lu)\right).
+\]
+With advance knowledge of the map the worst-case optimum exchanges the maximum and the minimum. The offsets $b_i+b_j$ are independent of the chosen lift.
+\end{theorem}
+\begin{proof}
+Every lift is $a+z$. Its transported class is $b_i+L[z]$. Target closure costs exactly the weight of this class. Minimize over representatives, then over the permitted choices. Changing $a$ translates every offset by the same element of the image of $L$.
+\end{proof}
+\newpage
+\section{A separation invisible on cohomology}
+If $F_i+F_j=D_E K+K D_C$ is a cochain homotopy identity, then
+\[
+ b_i+b_j=[K s].
+\]
+Indeed the other term is a target coboundary. The right side is closed by the hypotheses on $s$. On cocycles the offset vanishes. On a measurement fibre it can force a correction of at least $w_E([K s])/2$ on one branch by subadditivity. The next example forces the entire weight.
+
+\begin{theorem}[Two homotopic futures]\label{example}
+For every $q\ge2$ and $N\ge3$ there are two homotopic cellular maps giving identical induced maps in every degree with advance cost 1 and deterministic late cost $1+N$. The target cosystole is $N$, whereas the two-stage minimum silent error persisting to the target costs 2.
+\end{theorem}
+\begin{proof}
+Give a sphere $S^q$ the boundary cell structure of a simplex. Use product cells on
+\[
+ X=S^q\times[0,1],\qquad Y=S^q\times C_N,
+\]
+where the interval has one edge and $C_N$ is a circle of $N$ edges. The cellular maps $f_i:Y\to X$ send $(p,t)$ to $(p,i)$ for $i=0,1$. Sliding along the interval gives a homotopy. Transport cochains by pullback $F_i=f_i^*$, so the direction on data is $X$ to $Y$.
+
+In both spaces $H^q$ has dimension one by the field product formula \cite{hat}. A nonzero class evaluates to one on every sphere slice since the slices are homologous generators. They use disjoint top cells. Putting a one on one chosen sphere face in every slice and zero elsewhere attains this bound. Every top prism sees that face twice or not at all. The two cosystoles are 2 and $N$. Both transports preserve the nonzero class.
+
+Let $a_i$ consist of that single face on slice $i$ of $X$. Then $a_0+a_1$ represents the generator. The two measurements $Da_i$ coincide and are nonzero because the chosen face occurs in the boundary of its prism. Call their value $s$. Every lift has weight at least one and differs from $a_0$ by a cocycle. Its two slice evaluations are opposite. Pullback repeats the selected slice on every target slice and vanishes on mixed cells, since their images have lower dimension. In particular $F_i^{q+1}s=0$. One branch therefore has zero class and the other the generator for every possible lift.
+
+With advance information choose $a_{1-i}$ and pay one. Otherwise choose either single face and pay at most $1+N$, which the opposite branch forces. Theorem~\ref{schedule} gives $\min(2,N)=2$ for a silent error.
+\end{proof}
+
+Even if the observer can change its mind immediately \emph{before} transport, switching between the two lifts costs two writes. Timing alone changes the price of the same revision.
+\newpage
+\section{How expensive is the geometry?}
+
+\textbf{A six-slice example.} Write a pair of bits for the two source slice evaluations. The two one-face choices have the following outcomes. Each string gives the six target slice evaluations before correction.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Source & Copy left & Copy right & Worst total writes\\
+\midrule
+$10$ & \texttt{111111} & \texttt{000000} & 7\\
+$01$ & \texttt{000000} & \texttt{111111} & 7\\
+\bottomrule
+\end{tabular}
+\end{center}
+The geometry has changed from an interval of slices to a circle. In degree $q$ both groups are one-dimensional. In degree one a new circle class appears. Both alternatives have the same source, target and induced maps. Their two-point menu is harder than a menu repeating just the left map, despite identical induced data. Knowledge of the induced maps alone cannot resolve the choice.
+
+\begin{theorem}[Bounded copying]\label{copy}
+In Theorem~\ref{fibre}, let $\lambda$ be the largest column weight among the degree-$q$ transport matrices. For positive advance cost $A$ we have $V/A\le1+\lambda$. Theorem~\ref{example} attains equality.
+\end{theorem}
+\begin{proof}
+Take a lightest lift of weight $m$. Every advance strategy pays at least $m$. Its image has weight at most $\lambda m$ by the union of contributing column supports. Erasing the entire image is a permissible repair. Thus $V\le(1+\lambda)m$. In the example a selected face has $N$ copies and no column has more.
+\end{proof}
+
+\textbf{Charging for construction.} The example treats copying as an external operation. Suppose an installation fee $I$ is paid once and the same apparatus runs $K$ times with a fixed routing fee $R$ each time, independent of the selected data. For fresh arbitrary branches chosen separately each round, the ratio of total worst-case costs is
+\[
+ \frac{I+K(R+1+N)}{I+K(R+1)}
+ =1+\frac{N}{1+R+I/K}.
+\]
+If $R\ge N$, this is below two. A one-time fee alone is amortized away. A value-dependent fee, a compressed pointer standing for the array or a restriction to local movement changes the model. The construction does not imply that an actual apparatus obtains unlimited copying for free.
+
+\textbf{Relation to Paper LVII.} The earlier factor-two theorem concerns a fixed complex with additive updates and a final reset. Here a map acts before the reset. It can magnify a small earlier commitment. The new ratio compares policies inside this different protocol.
+
+\newpage
+\section{Learning which map comes next}
+Repeat Theorem~\ref{example} for $T$ rounds with fresh zero arrays. The observer retains its learning history. Before choosing the first lift it sees a context $p$. An unknown fixed binary function $f$ in a known nonempty class $\mathcal H$ selects branch $i=f(p)$. Contexts may be adversarial. After transport the observer gets the branch label. No forecast oracle is supplied. We charge writes to the geometric state only.
+
+\begin{theorem}[Mistakes priced in cells]\label{learn}
+The optimal worst-case total for deterministic realizable online learning is
+\[
+ T+N\min\{T,\operatorname{Ldim}(\mathcal H)\}.
+\]
+\end{theorem}
+\begin{proof}
+A lift predicts the unique branch with zero terminal class. Each error costs at least $N$ extra writes. Conversely either prediction is realized by a single face with exactly that loss. This transfers the ordinary mistake game in both directions, including for a policy using auxiliary memory.
+
+Recall that Littlestone dimension is the greatest complete binary context-tree depth for which every label path is realized by some hypothesis, possibly infinite. Such a tree forces a mistake at each visited node by following the label opposite the deterministic prediction. The resulting path is consistent with a single fixed hypothesis. For the upper bound predict the label leaving the larger dimension among hypotheses still consistent with the past, ignoring empty branches. A mistake strictly reduces finite dimension, since two children of the original dimension would extend the tree by one level. The trivial bound is $T$ \cite{lit,film}.
+\end{proof}
+
+\textbf{Example.} For the two constant rules, one wrong prediction is possible and the first label determines all later choices. At $N=100$ over 1,000 rounds the worst bill is 1,100 writes. Unrestricted labels on 1,000 distinct contexts instead allow 101,000. The same protection distance multiplies very different learning costs.
+
+\textbf{Evidence.} In \texttt{ATG.Revision}, Lean checks offset independence given the projected homotopy equation, additivity on a fibre, a separation inequality, the binary minimax transfer given lower and sharp loss witnesses, addition of mistake costs and the common-overhead estimate. The geometric realization, schedule and learning theorems are manuscript arguments. The accompanying exact checker builds the $q=2$ product matrices over $\F_2$, enumerates source lifts and checks the slice certificates for several circle sizes. It does not verify the general proof.
+
+\textbf{Open question.} If the observer pays to acquire feedback and to implement its prediction rule, when is it cheaper to learn than to delay commitment? This requires a model of information access and computation beyond the write metric.
+\newpage
+\section{Prior work and the boundary of the claim}
+
+\textbf{Time-dependent protection.} Topological memory distinguishes observable defects from invisible changes of class \cite{dk}. Bravyi and Terhal study energy barriers in local stabilizer models \cite{bt}. Spacetime codes encode the fault history of a circuit \cite{dp}. Fu and Gottesman define distance for dynamical codes \cite{fg}. Pesah and collaborators analyze transformations of spacetime codes \cite{pesah}, and Egger and Marvian study Floquet distance using a static subsystem description \cite{egger}. These works make clear that a distance for an entire process has substantial precedent. Theorem~\ref{schedule} gives elementary accounting for the restricted case of silent edits at each stage, without a measurement circuit or a probabilistic noise model.
+
+\textbf{Persistence and homotopy.} Zigzag persistence handles changing spaces and maps in either direction \cite{zig}. We use directed cochain transport, with no inverse to a noninvertible arrow assumed. Homotopy invariance and the chain homotopy identity are standard \cite{hat}. Our observation is that an explanation of $s\ne0$ lies outside the cocycle space. The induced map and the offset of its action on this fibre play different roles. An assertion about the insufficiency of ordinary induced maps does not extend to richer data retaining the chain maps.
+
+\textbf{Learning.} The mistake theorem is classical \cite{lit,film}. The contribution proposed for review is the sharp realization of the binary loss by two homotopic transports, with the exact column-weight bound and the resulting conversion of mistakes into writes. We have not established priority. Although realized in every higher degree, the hard choice is one binary distinction. There is no separation of the learning power of different degrees here.
+
+\begingroup\small
+\begin{thebibliography}{10}\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{dk} E. Dennis, A. Kitaev, A. Landahl and J. Preskill. \href{https://arxiv.org/abs/quant-ph/0110143}{Topological quantum memory}.
+\bibitem{bt} S. Bravyi and B. Terhal. \href{https://arxiv.org/abs/0810.1983}{A no-go theorem for a two-dimensional self-correcting quantum memory based on stabilizer codes}.
+\bibitem{dp} N. Delfosse and A. Paetznick. \href{https://arxiv.org/abs/2304.05943}{Spacetime codes of Clifford circuits}.
+\bibitem{fg} E. X. Fu and D. Gottesman. \href{https://arxiv.org/abs/2403.04163}{Error correction in dynamical codes}.
+\bibitem{pesah} A. Pesah, A. K. Daniel, I. Tzitrin and M. Vasmer. \href{https://arxiv.org/abs/2509.09603}{Fault-tolerant transformations of spacetime codes}.
+\bibitem{egger} E. Egger and M. Marvian. \href{https://arxiv.org/abs/2611.33337}{Using a static spacetime subsystem code to calculate Floquet code distance}.
+\bibitem{zig} G. Carlsson and V. de Silva. \href{https://arxiv.org/abs/0812.0197}{Zigzag persistence}.
+\bibitem{hat} A. Hatcher. \href{https://pi.math.cornell.edu/~hatcher/AT/AT.pdf}{Algebraic Topology}, homotopy invariance, cellular chains and products.
+\bibitem{lit} N. Littlestone. Learning quickly when irrelevant attributes abound: A new linear-threshold algorithm. Machine Learning 2 (1988), 285--318.
+\bibitem{film} Y. Filmus, S. Hanneke, I. Mehalel and S. Moran. \href{https://arxiv.org/abs/2302.13849}{Optimal prediction using expert advice and randomized Littlestone dimension}.
+\end{thebibliography}
+\endgroup
+\end{document}

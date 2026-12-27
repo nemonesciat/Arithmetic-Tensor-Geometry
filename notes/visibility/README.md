@@ -1,5 +1,9 @@
 # Generation, evolution and observation
 
+[Paper LVIII · The price of revising a protected class](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/The-price-of-revision) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lviii-revision.pdf) · [TeX](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lviii-revision.tex) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/Revision.lean) · [Finite checks](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/check_revision.py)
+
+Homotopic transports can have different effects on explanations of a nonzero measurement. Lean checks offset, additivity, separation, minimax transfer, loss accounting and overhead lemmas. The geometric construction remains a manuscript argument.
+
 [Paper LVII · Maintaining a lift when observations change](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Maintaining-knowledge) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lvii-maintenance.pdf) · [TeX](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lvii-maintenance.tex) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/Maintenance.lean) · [Finite checks](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/check_maintenance.py)
 
 A closed history can require more writes than locally optimal maintenance. Lean checks the reset estimate, binary slice identities and conditional advice reduction. The general cochain construction remains a manuscript argument.

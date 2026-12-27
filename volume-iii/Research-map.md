@@ -252,6 +252,19 @@ Open with a stored explanation of a changing signal. Two possible explanations a
 
 Close with a change of model. On a genuinely changing complex we need maps relating the old and new state spaces and prices for moving between representations. The paper changes observations on a fixed complex. Its six checked Lean fragments do not yet certify the whole geometric argument.
 
+## What makes a belief hard to revise?
+
+[Paper LVIII · The price of revising a protected class](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/The-price-of-revision) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lviii-revision.pdf) · [TeX](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lviii-revision.tex) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/Revision.lean) · [Finite checks](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/check_revision.py)
+
+Start with two disagreeing bits. An instrument repeats one of them N times. A single bit of advance information lets the observer arrange that all copies are zero. If the choice is revealed only after copying, a deterministic observer can be forced to undo N writes.
+
+1. **Protect and repair.** With the same permissions, the cost to introduce and undo a given silent class agrees. Distinguish it from the cheapest nonzero class, from a detected typo and from a physical energy barrier. Compare an intervention before copying with one after it.
+2. **Change the complex.** Thicken the two bits into sphere slices and replace the interval between them by a circle of N slices. The two pullbacks agree on cohomology. On the fibre of explanations of a nonzero measurement, their difference is an offset. Use page 3 to explain where the offset comes from.
+3. **Price the instrument.** Compare the maximum column weight with the price of writing the target. A shared installation fee is amortized. A per-run copying charge is paid repeatedly. Keep controller memory and physical time separate.
+4. **Learn the map.** One mistake costs N extra cell writes. Compare a fixed unknown branch with an arbitrary new branch each round. The optimal realizable deterministic mistake count is classical. Ask whether delaying commitment or buying feedback is cheaper.
+
+This is a review draft. The full construction remains a manuscript proof. Next study a local evolution with bounded copying and costly feedback. Does a large revision price survive when intervention is permitted after every small change?
+
 ## How to read the evidence
 
 This is a guide to review drafts, not a completed volume. A linked Lean declaration may establish one step. The manuscript states the scope and assumptions. The trial tables describe finite measurements. The proposed experiments above are open work.
