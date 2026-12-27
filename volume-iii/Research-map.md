@@ -223,6 +223,10 @@ Use this after the discussion of compatible observations and before the feedback
 
 ## What the observer must compute
 
+[Who pays for a cheap answer?](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/instrument-cost.md) · [Agent card](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/observer-guide.md)
+
+Compare all edge differences on a star. With no branching each edge requires a gate. Test the center once and the outputs become copies or complements. Count paths, gates, output writes and shared code separately. In a forest the largest number of components obtainable by deleting at most floor(log₂ L) vertices determines the exact work price with L leaves. Then add a triangle and distinguish a redundant constraint from a redundant output.
+
 [Paper LVI · What does an observer pay to think?](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/When-thinking-costs) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lvi-thinking.pdf) · [TeX](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lvi-thinking.tex) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/ThinkingCost.lean)
 
 Give two observers the same cycle of n binary edge labels. One receives all the labels in one bundle. The other receives the parity and the last n−1 labels. Each can reconstruct the other's data. Ask which observer can tell immediately whether the labels come from vertex differences. The first needs n−1 two-input gates or tests in the worst case. The second needs none. Moving a sum into the instrument moves the work outside the observer's budget.

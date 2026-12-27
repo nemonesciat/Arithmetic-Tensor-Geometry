@@ -1,5 +1,7 @@
 # Synthetic arithmetic cohomology
 
+**Before opening the PDF.** Start with the [triangle and the observer](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Who-pays-for-a-cheap-answer). Then read pages 2, 4 and 6. Ask what fails to glue, what survives comparison and what still needs a normalization. The graph example is a separate elementary model.
+
 [Read the eight-page guide](Synthetic-arithmetic-cohomology.pdf) · [Plain text](text.txt) · [Full reading note](../../notes/applied-atg/synthetic-arithmetic-cohomology.md)
 
 Begin with the difference between a zero’s order and its leading coefficient. Work through the triangle and the two-axis formula before following the comparison maps back to BSD. Each page links to a passage in OpenAI’s [25 December 2026 release](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/history.md#december-25-2026). This is a reading companion to the external manuscripts. We have not independently replayed their formalization.

@@ -1,5 +1,7 @@
 # Lean proofs for Arithmetic Tensor Geometry
 
+[Who pays for a cheap answer?](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/instrument-cost.md) · [Agent card](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/observer-guide.md) · Follow-up to LVI. InstrumentCost checks three lemmas. The forest theorem is a manuscript result.
+
 [Paper LVI · What does an observer pay to think?](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/When-thinking-costs) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lvi-thinking.pdf) · [TeX](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lvi-thinking.tex) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/ThinkingCost.lean)
 
 The new draft charges for combining readings and branching. Lean checks the register certificate and task comparison in ATG.ThinkingCost. The cactus repair and arithmetic prices are manuscript results.

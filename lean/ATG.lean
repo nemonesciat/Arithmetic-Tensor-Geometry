@@ -1,3 +1,4 @@
+import ATG.InstrumentCost
 import ATG.ThinkingCost
 import ATG.InformationCohomology
 import ATG.ObstructionCost
@@ -128,3 +129,7 @@ import ATG.CyclicRecovery
 
 #print axioms ATG.ThinkingCost.certificate
 #print axioms ATG.ThinkingCost.dominates
+
+#print axioms ATG.InstrumentCost.split_impossible
+#print axioms ATG.InstrumentCost.component_bound
+#print axioms ATG.InstrumentCost.large_leaf
