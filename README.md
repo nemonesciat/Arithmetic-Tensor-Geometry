@@ -1,12 +1,16 @@
 # What Survives Transformation?
 
 <!-- library -->
-**[Search the complete library](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/)** · 51 papers · 339 results · 1,558 Lean declarations
+**[Search the complete library](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/)** · 52 papers · 344 results · 1,569 Lean declarations
 
 [How to reuse a proof](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Reusing-the-library) · [Lean modules](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/lean/) · [Machine-readable catalogue](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/library.json)
 <!-- /library -->
 
 [Volume III reading map](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/research/volume-iii/) · [Book outline](volume-iii/) · [Feedback workshop](notes/visibility/feedback-workshop.md)
+
+[Paper LII · The memory of a witness](notes/visibility/paper-lii-witness.pdf) · [Informational determinacy](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Informational-determinacy) · [Lean steps](lean/ATG/WitnessMemory.lean)
+
+Two tasks can admit exactly the same finite outputs while requiring different memory for infinite success. The draft separates selecting a witness from retaining it after the request disappears.
 
 [Paper LI · The information economy of learning](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Paper-LI-The-information-economy-of-learning) · [PDF](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/manuscripts/li.pdf) · [Protocol](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/feedback_protocol.md)
 

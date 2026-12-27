@@ -41,7 +41,7 @@ books=[
 ('The geometry of measurement','V XX','XXXVI XLIX','Compare nine and twelve views. Then ask whether two different edge assignments can agree on the first two spectral moments.'),
 ('The geometry of learning','VI VII XXI','XXXVII XLV L','Give the observer a choice of questions and then impose deadlines. Separate the number of queries from the work of answering them and the number of bits sent.'),
 ('The price of consistency','XXIV XXV','XLII XLIII','Make two descriptions agree now. Apply the next update through both descriptions and measure what it costs to keep them compatible.'),
-('Internal observers','XXII XXIII XXVI XXVII XXVIII XXIX XXX XXXI XXXII','XLIV XLVI XLVII','Return to the two universes. Which experiments distinguish them? Which complete histories can be reconstructed from local observations?')])]
+('Internal observers','XXII XXIII XXVI XXVII XXVIII XXIX XXX XXXI XXXII','XLIV XLVI XLVII LII','Return to the two universes. Which experiments distinguish them? Which complete histories can be reconstructed from local observations?')])]
 parts=[]
 for book,question,rows in books:
     for title,core,app,task in rows:

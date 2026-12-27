@@ -221,5 +221,36 @@
       "For T frames with even capacity 2m and at most one packet per coordinate per frame, cap each coordinate at T and total weighted demand at 2mT. For every odd set S of cheap coordinates, its demand plus all expensive demand must be at most T times (m + floor(|S|/2)). Together these tests are sufficient. Lean covers arithmetic steps only.",
       "odd_cut split_capacity"
     ]
+  ],
+  "LII": [
+    "The memory of a witness",
+    "Can every finite test agree while infinite witnesses require different memory?",
+    "A prompt specifies a nonempty set of binary streams. Fill an array by diagonals so each row eventually matches the corresponding bit of one allowed stream. Every admitted run must succeed. Work in ZF with dependent choice, adding determinacy only where specified.",
+    "WitnessMemory",
+    [
+      "Can identical finite observations hide disjoint targets?",
+      "Every finite array assignment extends to any specified label by filling the remaining cells with the row bits. Distinct labels cannot both be eventual values. Lean checks these row arguments.",
+      "unique_tail extend finite_blind"
+    ],
+    [
+      "How much memory suffices with the prompt visible?",
+      "Across all nonempty sets of streams, well-orderable private memory suffices exactly when the reals can be well-ordered. Under AD a state set contained in Cantor space suffices exactly when uncountable. Lean only extracts a selector from an already decoded output.",
+      "extract"
+    ],
+    [
+      "What must cross the cut after prompt erasure?",
+      "A robust protocol exists precisely when the retained state set maps onto Cantor space. Singleton demands cannot share a state. Lean checks separation and the fixed decoder condition with explicit premises.",
+      "separation erased_iff"
+    ],
+    [
+      "Can a finite cost curve determine infinite cost?",
+      "If k bits are requested directly before a deadline and infinitely many positions remain reserved for eventual coding, the depth test requires exactly 2^k erased states. Dropping eventual agreement preserves all finite tests.",
+      ""
+    ],
+    [
+      "Which requests need a well-orderable hitting set?",
+      "With well-orderable memory and a restricted family of prompts, visible success is equivalent to the existence of a selector. Erased success is equivalent to the existence of a well-orderable hitting set. Under AD this means a countable hitting set.",
+      ""
+    ]
   ]
 }

@@ -1,5 +1,7 @@
 # Volume III — The Geometry of Mathematical Information
 
+[Paper LII and informational determinacy](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Informational-determinacy) · Compare a visible request with the same request after erasure. Which observations certify that a witness survives indefinitely?
+
 [Synthetic arithmetic cohomology and strong BSD](../notes/applied-atg/synthetic-arithmetic-cohomology.md) · External case study for Volume III. Which measurements recover rank, which recover ratios and which fix an absolute scale?
 
 [Rank and iteration · four-page book insert](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/companions/Rank-and-iteration.pdf) · [Rank under feedback](Rank-under-feedback.md)

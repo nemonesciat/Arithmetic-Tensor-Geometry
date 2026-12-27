@@ -140,6 +140,7 @@ Return to the two universes. Which experiments distinguish them? Which complete 
 - Extension · XLIV · [How much boundary can one bit hide?](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/xliv/)
 - Extension · XLVI · [One reading or two?](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/xlvi/)
 - Extension · XLVII · [A moving observer and the cost of missing data](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/xlvii/)
+- Extension · LII · [The memory of a witness](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/lii/)
 
 ## Workshop · Can memory pay for a slower route?
 

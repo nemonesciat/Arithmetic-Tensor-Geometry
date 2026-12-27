@@ -1,5 +1,7 @@
 # Volume III research in book order
 
+[Paper LII and informational determinacy](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Informational-determinacy) · Compare a visible request with the same request after erasure. Which observations certify that a witness survives indefinitely?
+
 [Synthetic arithmetic cohomology and strong BSD](../applied-atg/synthetic-arithmetic-cohomology.md) · External case study for Volume III. Which measurements recover rank, which recover ratios and which fix an absolute scale?
 
 [Volume III reading map](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/research/volume-iii/) assigns all 51 drafts to parts of the working outline. The earlier tables below preserve the original reading choices.
