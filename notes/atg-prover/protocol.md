@@ -1,6 +1,6 @@
 # ATG-Prover · proposed matched-budget study
 
-**Design only. No runs or trained model.** [Theory draft](paper-liii.md) · [Project wiki](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/ATG-Prover)
+**Design only. No runs or trained model.** [Theory draft 2](paper-liii.md) · [Project wiki](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/ATG-Prover)
 
 ## Question
 
@@ -35,3 +35,13 @@ Primary endpoint is the paired difference in family-macro top-one citation hit r
 - K. Yang et al., [LeanDojo](https://arxiv.org/abs/2306.15626). Premise accessibility, retrieval and evaluation on novel premises.
 - X. Zhu et al., [Enhancing Neural Theorem Proving via High-Quality Data Selection and Verifier Feedback](https://proceedings.mlr.press/v306/zhu26u.html). Data selection in an Isabelle setting.
 - M. Dereziński, M. K. Warmuth and D. Hsu, [Leveraged volume sampling for linear regression](https://arxiv.org/abs/1802.06749). Related geometric sampling, with assumptions different from greedy selection for logistic ranking.
+
+## Separate follow-up question from draft 2
+
+The ranker study above is not a test of minimum LoRA rank. Distinguish three predictions before any future runs.
+
+1. **Identification.** Count sufficient comparisons for a specified class of consistent premise preferences. Historical citations can violate the class assumptions.
+2. **Interpolation.** For an untied frozen-feature output head, specify base and positive target probabilities on the same vocabulary. Record protected contexts. The Section 8 projection separates an irreducible error floor from the squared singular-value tail at each rank. This is an in-sample optimum in centered log space. Do not count it as a held-out prediction.
+3. **Transfer.** A future study could compare teaching count, hidden dimension and residual spectrum as predictors of the smallest successful adapter on disjoint proof families. Compute predictors only on the permitted training partition. Fix layers, precision, total adapter parameters, decoding budget, acceptance threshold and allowed regression on older tasks before evaluation. Include a no-edit baseline. Report a failed rank search as unresolved. A successful adapter witnesses sufficiency only.
+
+No model access, training or measurements are part of this draft revision.
