@@ -1,0 +1,109 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=24mm]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue,citecolor=blue}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\C}{2^{\mathbb N}}
+\newcommand{\W}{\mathrm{WO}}
+\setlength\parindent{0pt}
+\setlength\parskip{5pt}
+\emergencystretch=2em
+\begin{document}
+{\small PAPER LII / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+\section*{The memory of a witness\\Identical finite tests and different selection laws}
+\href{https://orcid.org/0009-0006-4942-2716}{Ben Krueger} directed the inquiry. OpenAI Codex developed the arguments, text and Lean lemmas. Independent review and priority assessment pending.
+
+\textbf{Abstract.} We encode every nonempty set of binary streams as an allowed set of output streams. Every finite word extends to a correct output for every prompt. If the prompt stays visible, robust generation with well-orderable private states is equivalent to well-orderability of the reals. If the prompt disappears before output, the exact requirement is a surjection from the retained states onto the reals. These laws survive adjoining any prescribed schedule of directly visible bits, even though the schedule alone fixes every finite communication cost. We work in ZF with dependent choice (DC) and state extra hypotheses explicitly.
+
+\section{Which information crosses the cut?}
+Put $C=\C$. For each nonempty $B\subseteq C$, a requester presents $B$ once. A respondent emits bits forever. Fix an enumeration of $\mathbb N^2$ by increasing sum of coordinates, breaking ties by first coordinate. Read the stream as an array $a$ and require
+\[
+ a\in A_B\quad\Longleftrightarrow\quad
+ \exists x\in B\ \forall i\ \exists k\ \forall j\ge k\quad a(i,j)=x(i).
+\]
+Each row eventually records one bit. The eventual label is unique. With $B=\{0^\omega\}$ the all-ones output fails, although every finite part of it passes.
+
+\begin{proposition}[Finite tests]
+Every finite partial assignment extends to an element of every $A_B$. Nevertheless $A_B\cap A_D=A_{B\cap D}$, with $A_\varnothing=\varnothing$.
+\end{proposition}
+\begin{proof}
+For a single $B$, take any $x\in B$ and fill unassigned entries in row $i$ by $x(i)$. For the intersection, two proposed eventual values agree beyond the larger of their two thresholds in each row.
+\end{proof}
+
+A depth-$n$ test accepts a word if some valid output extends it. A different extension may certify each depth. All prefix trees here are full. A path through such a tree belongs to the closure of the target, which may be strictly larger. For a nonempty closed target the leftmost viable branch works uniformly in ZF, since at each step one can ask set-theoretically whether the zero child has an extension. No algorithm for that question is assumed.
+
+\newpage
+\section{Visible prompts and the role of choice}
+At initialization the encoder admits a nonempty subset of a fixed nonempty state set $Y$. At each subsequent turn a total relation on the visible history and current state permits a nonempty set of pairs (output bit, next state). Every permitted infinite run must succeed. DC ensures a continuation from each reachable state. The transition table, clock and output history are free. In the visible model the transition also reads $B$ each turn. This is a restricted use of the internal-state strategies of Taranovsky and Goldberg \cite{tar,gold}. We assume no global determinacy principle for these strategies.
+
+\begin{theorem}[Visible prompt]
+A winning visible protocol with well-orderable $Y$ exists exactly when $C$ is well-orderable. In that case one private state suffices. Under AD, for nonempty $Y\subseteq C$, a winning protocol exists exactly when $Y$ is uncountable.
+\end{theorem}
+\begin{proof}
+Fix a well-order of $Y$ and use the least initial state and least allowed bit-state pair at each turn in lexicographic order. Recursion yields a single output for every $B$. Its unique eventual label selects an element of $B$. A selector on all nonempty subsets of $C$ well-orders $C$ by repeatedly removing the selected element. The process must exhaust $C$ before its Hartogs ordinal, which cannot inject into $C$. Conversely use the least $x\in B$ in a fixed well-order and recompute its required bit on each turn.
+
+AD precludes well-ordering $C$ and gives the perfect set property \cite{det}. For the former implication, a well-order would allow enumeration of all strategies in the binary game by the initial ordinal of $C$. Against each strategy choose a fresh compatible losing play, possible because the opponent has $|C|$ possible streams and fewer than $|C|$ plays have been assigned. This defines an undetermined payoff. For the latter application, any uncountable $Y\subseteq C$ contains a copy of $C$. Allow initially all codes of elements of $B$ in that copy, keep the code and emit the corresponding row bits. Every choice succeeds. Extend unused transitions arbitrarily by a fixed bit and unchanged state.
+\end{proof}
+
+The distinction is already present for the original task of outputting a member of $B$. The array encoding makes it invisible to \emph{every} finite-output test. Only the perfect-set conclusion uses the restriction to real-coded memory. A non-well-orderable set in an arbitrary model of ZF need not admit this argument.
+
+\textbf{Accounting.} One private state does not make a well-order free to implement. Its entire description and the operation of consulting it reside in the rule. A countably infinite state set cannot perform that role under AD even given unrestricted rules. Determinacy here concerns a class of games with countable moves. The initial prompt ranges over a much larger set.
+
+\newpage
+\section{Erasure and an exact communication law}
+After initialization erase $B$ completely. Only the chosen state crosses the cut. No output, timing signal, auxiliary history or shared variable carries the prompt across it. The subsequent transition still sees its own output history.
+
+\begin{theorem}[Erased prompt]
+For arbitrary nonempty $Y$, a robust erased protocol exists if and only if there is a surjection $Y\to C$. This statement requires no AD.
+\end{theorem}
+\begin{proof}
+Let $S_x$ be the nonempty set of states permitted after prompt $\{x\}$. If $y\in S_x\cap S_z$, any continuation from $y$ has to code both labels. DC provides one such continuation, and Proposition 1 gives $x=z$. Map a used state to its unique singleton label and all remaining states to $0^\omega$. This defines a surjection without selecting a representative from each $S_x$. Conversely given a surjection $d$, allow all states in $d^{-1}(B)$ and emit the constant rows of $d(y)$.
+\end{proof}
+
+The direction of the map matters in ZF. A deterministic initializer for singleton requests gives an injection $C\to Y$. Splitting a given surjection would need a section. Our protocol never asks for one. Even in ZFC, visible one-state success coexists with an erased lower bound of continuum many states.
+
+\begin{theorem}[Prescribed finite costs]
+Fix any infinite set of hidden positions in the output and use these positions in increasing order for the array. At the other positions print successive bits of the \emph{same} label $x\in B$. If the first $n$ positions contain $k(n)$ direct bits, the least number of erased states for the depth-$n$ test is exactly $2^{k(n)}$. Theorems 2 and 3 hold unchanged for the infinite task.
+\end{theorem}
+\begin{proof}
+Singleton labels with distinct direct prefixes require disjoint sets of initial states, since a shared continuation would give identical direct bits. All $2^{k(n)}$ prefixes occur. Conversely admit precisely the prefixes represented in $B$, retain one and print it at the direct positions. Put zeros in all other tested positions. For each admitted prefix a witnessing label exists, and the finitely many zeros remain fixed while one fills later row entries with that label. The infinite proofs still recover the label from the hidden subsequence and can print direct bits from any chosen code.
+\end{proof}
+
+For comparison, remove the eventual agreement requirement and leave the hidden positions free. If only $k$ positions are direct, this easier task has the identical finite cost curve and needs just $2^k$ states forever. Thus even a complete bounded curve of finite optima does not decide the infinite cost. The encoding uses a scalar output per turn. No bound is asserted for the size of its rule.
+
+\newpage
+\section{Which principle does a task measure?}
+\begin{proposition}[Restricted requests]
+Restrict the array task to a nonempty family $\mathcal F$ of nonempty subsets of $C$. Visible success with some well-orderable memory is equivalent to a choice function on $\mathcal F$. Erased success with some well-orderable memory is equivalent to a well-orderable subset of $C$ meeting every member of $\mathcal F$. Under AD the latter condition is equivalent to a countable hitting set.
+\end{proposition}
+\begin{proof}
+The visible proof of Theorem 2 uses only the specified requests. Conversely recompute a given selector each turn. After erasure fix the least continuation rule as in that proof. Each used initial state now yields a single label independently of the request. The image is well-orderable by least preimages and meets every request. Given a well-ordered hitting set, initialize to its least member in the request and retain it. Under AD an uncountable well-orderable set of reals would contain a well-orderable copy of $C$ by the perfect set property.
+\end{proof}
+
+\textbf{A separation without arbitrary requests.} For the family of all singletons, the visible selector is unique in ZF. Erased well-orderable success still requires $\W(C)$. Thus a high communication requirement alone cannot diagnose failure of a selection axiom. Conversely, restricting to any fixed finite collection of prompts admits simultaneous witnesses in ZF.
+
+\textbf{Composition.} For independent prompts $B,D$ requiring two witnesses, the same singleton argument characterizes erased success by a surjection onto $C^2$. Interleaving bits identifies $C^2$ with $C$ in ZF. At finite depth the direct prefixes instead require $2^{k_1+k_2}$ states by the same disjointness and prefix construction. In series, surjective decoders compose. For a chain of relations, every intermediate state must have a continuation and every admitted continuation must be safe. In Boolean tensor notation, a forbidden pair $(b,z)$ requires
+$\bigvee_y E(b,y)\wedge R(y,z)=0$,
+where $E$ is the initial relation and $R$ the relation of possible complete outputs. The disjunction is existential quantification. This calculation assumes no bounded implementation of either relation.
+
+\textbf{Research boundary.} These are elementary reductions, with no priority claim. Taranovsky's all-branches rule and Goldberg's selection example are prior work. Graph-game memory \cite{mem} and effective closed choice \cite{choice} charge different resources. The proposed contribution is the matched schedule comparison under two visibility conventions. A next test is to charge the information needed to implement the transition relation. None of these results derives AD, full AC, or a consistency theorem.
+
+\newpage
+\section{Audit and research directions}
+\textbf{Three independent changes of model.} Removing access to the prompt forces a communication cut. Requiring a computable rule changes the meaning of access to a set. Requiring the rule to work on every nonempty subset of $C$ changes a family-specific selection problem into a well-ordering problem. Vary one at a time. In particular a representation by a finite string or a real cannot name every subset of $C$, by Cantor's theorem.
+
+\textbf{Closed control.} For closed targets and a fixed finite erased budget $m\ge1$, if depth-$n$ words from a list of size $m$ hit every target's prefix tree at level $n$ for each $n$, a list of $m$ complete streams hits every target. Indeed the good ordered tuples form a prefix-closed finitely branching tree (pad with repeats). Recursively take the least child with arbitrarily long extensions. For each target, at least one coordinate hits its tree at unbounded depths by finite pigeonhole, hence at every depth by truncation. Closedness finishes the proof. This argument works in ZF for actual trees and makes no computable selection claim. Theorem 4 pinpoints where one loses this conclusion for dense targets.
+
+\textbf{Formal scope.} The companion \texttt{ATG.WitnessMemory} proves pointwise uniqueness of eventual labels, extension past any bounded column, the finite blindness implication, extraction given a decoded function, the coverage criterion for a fixed decoder, relational separation with explicit liveness and safety, and serial composition. The formal grid uses a common column bound covering any finite test. The proofs of the strategy reductions, exact schedule costs, compactness and set-theoretic conclusions are manuscript arguments. Lean's ambient type theory is not a model of ZF built here.
+
+\textbf{Relation to the series.} Papers XLV--XLVII study probes, compatibility and reconstruction. Here even a coherent stream passing all tests may fail. A useful follow-up would classify which presentations of nonclosed targets permit a bounded-state lifting theorem under an explicit restriction on the rule.
+
+\begin{thebibliography}{9}\small
+\bibitem{tar} D. Taranovsky, \href{https://mathoverflow.net/questions/480783}{A version of determinacy for all sets}, MathOverflow, 2024, revised 2025.
+\bibitem{gold} Berkeley Inner Model Theory Group, G. Goldberg (current manuscript), \href{https://math.berkeley.edu/~goldberg/Papers/DetCon.pdf}{Determinacy beyond the continuum}, 26 December 2026, Sections 1--4.
+\bibitem{det} A. S. Kechris, \emph{Classical Descriptive Set Theory}, Springer, 1995, Section 21. See also the \href{https://sites.math.rutgers.edu/~jch258/assets/Determinacy\%20Introduction\%20Slides\%20\%28Compressed\%29.pdf}{Rutgers notes on perfect set games}.
+\bibitem{mem} A. Casares and P. Ohlmann, \href{https://lmcs.episciences.org/15411}{Characterising memory in infinite games}, Logical Methods in Computer Science.
+\bibitem{choice} V. Brattka, M. de Brecht and A. Pauly, \href{https://arxiv.org/abs/1002.2800}{Closed choice and a uniform low basis theorem}, Annals of Pure and Applied Logic, 2012.
+\end{thebibliography}
+\end{document}

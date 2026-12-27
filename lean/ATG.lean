@@ -1,3 +1,4 @@
+import ATG.WitnessMemory
 import ATG.FeedbackPrice
 import ATG.Paradox
 import ATG.Response
