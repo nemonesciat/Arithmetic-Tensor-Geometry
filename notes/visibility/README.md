@@ -1,5 +1,9 @@
 # Generation, evolution and observation
 
+[Paper LIX · Local growth and the cost of late information](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Local-growth-and-late-information) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lix-local.pdf) · [TeX](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lix-local.tex) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/LocalRevision.lean) · [Finite checks](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/check_local.py)
+
+Local growth can raise the cost of a wrong commitment even with repeated intervention. Lean checks the switching game given a price floor, an abstract path lemma, composition arithmetic and a disclosure recurrence. The general geometric argument remains a manuscript proof.
+
 [Paper LVIII · The price of revising a protected class](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/The-price-of-revision) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lviii-revision.pdf) · [TeX](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lviii-revision.tex) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/Revision.lean) · [Finite checks](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/check_revision.py)
 
 Homotopic transports can have different effects on explanations of a nonzero measurement. Lean checks offset, additivity, separation, minimax transfer, loss accounting and overhead lemmas. The geometric construction remains a manuscript argument.

@@ -265,6 +265,19 @@ Start with two disagreeing bits. An instrument repeats one of them N times. A si
 
 This is a review draft. The full construction remains a manuscript proof. Next study a local evolution with bounded copying and costly feedback. Does a large revision price survive when intervention is permitted after every small change?
 
+## When is it worth correcting an earlier decision?
+
+[Paper LIX · Local growth and the cost of late information](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Local-growth-and-late-information) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lix-local.pdf) · [TeX](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lix-local.tex) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/LocalRevision.lean) · [Finite checks](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/check_local.py)
+
+Start with two neighboring sites required to disagree. Grow the two arms one site at a time, then delete one arm. A learner knows which arm will survive only when both have length k. If the surviving arm is one, compare switching all 2k cells now with clearing N survivors later. Any intervening switch costs at least the cheaper of these. Ask what changes when growth is charged. The large ratio disappears while the additive gap remains.
+
+1. **Current state.** Identical measurements can hide different orientations. With five writes left at k = 3 and N = 10, only one orientation can reach the target. Past decisions matter through the stored state.
+2. **Composition.** Retain cochains modulo coboundaries with the minimum weight of each coset. The fibre over zero gives ordinary cohomology. On other fibres a linear block carries the measurement into the cohomology coordinate. Compare two paths with identical diagonal maps before introducing the section-independent difference. The block itself depends on the chosen sections.
+3. **Learning.** Compare a constant unknown label with a stream allowing one positive. With a fee for early disclosure these have different prices despite identical worst-case mistake counts. History matters through the remaining possible continuations, even after the array resets.
+4. **Limits.** Ordinary measurements alone need not distinguish all quotient states. Local transport is compatible with global edits in this construction. Requiring local, continuously valid edits would change the game.
+
+Use pages 1–2 for the elementary argument, pages 3–5 for the cochain formulation and page 6 for learning. Seven Lean lemmas and finite checks support the review draft. The full geometric proof remains in the manuscript.
+
 ## How to read the evidence
 
 This is a guide to review drafts, not a completed volume. A linked Lean declaration may establish one step. The manuscript states the scope and assumptions. The trial tables describe finite measurements. The proposed experiments above are open work.

@@ -1,3 +1,4 @@
+import ATG.LocalRevision
 import ATG.Revision
 import ATG.Maintenance
 import ATG.InstrumentCost
@@ -149,3 +150,11 @@ import ATG.CyclicRecovery
 #print axioms ATG.Revision.causal_price
 #print axioms ATG.Revision.learning_bill
 #print axioms ATG.Revision.overhead
+
+#print axioms ATG.LocalRevision.keep
+#print axioms ATG.LocalRevision.repair_iff
+#print axioms ATG.LocalRevision.local_threshold
+#print axioms ATG.LocalRevision.both_futures
+#print axioms ATG.LocalRevision.exact_bill
+#print axioms ATG.LocalRevision.composition
+#print axioms ATG.LocalRevision.onePositive_value

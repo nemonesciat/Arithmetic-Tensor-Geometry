@@ -1,0 +1,168 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,hyperref}
+\definecolor{pine}{HTML}{08655E}
+\hypersetup{colorlinks=true,urlcolor=pine,linkcolor=pine,citecolor=pine,pdftitle={Local growth and the cost of late information}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\cost}{\operatorname{cost}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\emergencystretch=2em
+\raggedbottom
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\OPT}{\mathrm{OPT}}
+\newcommand{\dd}{d_{\mathrm H}}
+\begin{document}
+{\small\color{pine} PAPER LIX / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+\section*{\LARGE Local growth and the cost of late information}
+{\large Exact revision prices and the transport of nonzero measurement fibres}
+
+Two adjacent sites must disagree. One bit will eventually be retained and the other discarded. Maintaining copies on a growing path makes the time of learning which bit survives consequential. Even with a chance to intervene after every local step, the cost of correcting a wrong commitment can grow linearly in the final path length.
+
+We derive an exact price, exhibit its dependence on the accounting rules, and give a cochain description that retains the relevant information under composition. Our learning application charges for seeing a label early. All claims concern finite deterministic systems.
+
+\section{A path with two arms}
+Start with a left and a right site joined by an edge. From zero, write either $01$ or $10$, paying one. The required edge differences over $\F_2$ are one across the central edge and zero elsewhere. Thus each arm is constant and the arms disagree.
+
+Grow each arm to length $N\ge2$ by alternating left and right extensions. Each extension appends one endpoint copying its immediate neighbor. Then remove the sites of one arm, one outer endpoint at a time. The other arm survives intact. Transport on deletion is restriction. The required differences are inherited throughout. The terminal array must be zero.
+
+\begin{center}
+\begin{tabular}{@{}lcl@{}}
+\toprule
+Stage & Example with $N=4$ & Allowed intervention\\
+\midrule
+Initial commitment & \texttt{0|1} & Choose either orientation\\
+Equal lengths two & \texttt{00|11} & Switch for four writes\\
+Equal lengths four & \texttt{0000|1111} & Switch for eight writes\\
+Left deletion underway & \texttt{00|1111} & Switch for six writes\\
+Right arm survives & \texttt{1111} & Clear for four writes\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+An intervention may replace the array by any admissible one at Hamming cost. Interventions are permitted after every elementary transport, including unequal lengths, and after disclosure. Only the state at the end of an intervention must be admissible. Transport is initially free. A copy affects at most two output coordinates per input, counting the retained original. Edits may be global. Locality is a property of the transport.
+
+{\small\color{pine} Ben Krueger directed the inquiry and curates the project. OpenAI Codex developed the mathematical arguments, manuscript and Lean fragments. Independent review pending.}
+\newpage
+\section{The disclosure threshold}
+
+After the commitment, disclose the surviving arm at the first time both lengths are $k$, where $1\le k\le N$. For $k=1$ this occurs immediately after the initial choice. Nothing before disclosure depends on the survivor. The schedule and $k$ are known.
+
+\begin{theorem}[Local revision]\label{local}
+The minimum worst-case number of writes is
+\[
+ \boxed{\quad 1+P(N,k),\qquad P(N,k)=\min(2k,N).\quad}
+\]
+Disclosure before commitment costs one write in total.
+\end{theorem}
+\begin{proof}
+Up to disclosure both histories are identical to the observer. Whatever edits preceded disclosure, one arm is one. A worst-case input retains that arm. For a deterministic policy that input can be fixed in advance.
+
+Every intermediate nonempty path is connected. Two distinct states with the same differences are complements. Hence changing orientation costs exactly the current path length. Transport alone preserves the bit on the surviving arm. At least one switch is required, including a terminal clearance as a switch. From disclosure onwards the lengths rise from $2k$ to $2N$, then fall to $N$. The cheapest switch costs $\min(2k,N)$, and the initial commitment cost at least one.
+
+For equality do nothing before disclosure. If the surviving bit is one, either switch immediately or wait for the terminal clearance, whichever is cheaper. If it is zero, no edit is required. Advance disclosure permits putting zero on the surviving side initially.
+\end{proof}
+
+\textbf{History and present state.} Fix the same measurements, survivor and future schedule at disclosure. A correct commitment requires zero further writes. The opposite commitment needs $P(N,k)$. With remaining budget below $P(N,k)$ only one history admits successful closure. This is dependence on retained state. Histories reaching the same full state with the same remaining budget have identical options in this model.
+
+\textbf{When is it rational to keep a wrong orientation?} For $2k>N$, an immediate switch is strictly more costly than waiting. The sharp equality is a change of optimal timing. If failure to clear is instead permitted at penalty $p\ge0$, the minimum excess cost on a wrong branch becomes $\min(p,2k,N)$. For $p<P(N,k)$ an optimizer leaves the mismatch. This conclusion follows from the specified loss.
+
+\textbf{Accounting boundary.} At $k=N$ the excess is $N$. There are $2N-2$ appends and $N$ deletions. If each costs one independently of data, advance and late totals become $3N-1$ and $4N-1$. Their ratio tends to $4/3$. The additive gap survives while the unbounded ratio disappears.
+\newpage
+\section{Realization in higher degree}
+Take $q\ge2$. Replace a path $P$ by the product of a fixed cellular $q$-sphere and $P$. One may take the boundary of a simplex for the sphere. Store binary $q$-cochains and measure their coboundary. As in Paper LVIII \cite{prev}, the evaluation of a cochain on a sphere slice is one bit.
+
+For each path vertex put its bit on the same chosen top face of that sphere slice and zero on every other $q$-cell. Call this the designated representative. Its coboundary on the prism over the chosen face is the corresponding edge difference. It vanishes on the other top prisms. Prescribe that measurement, allowing \emph{all} lifts. Require the terminal class to be zero.
+
+An append pulls back along the map from the extended path to the old path collapsing the new edge to its old endpoint. A deletion pulls back along inclusion of the shorter path. Take products with the sphere identity. Both transports preserve designated representatives. The append copies the terminal slice and puts zero on the new mixed cells. No input coordinate has more than two descendants in a step. For fixed sphere, the change affects a bounded number of cells near one end.
+
+\begin{theorem}[All lifts]\label{higher}
+Theorem~\ref{local} holds for these complexes in degree $q$, even when the observer can edit mixed cells. Throughout the evolution $H^q$ is one-dimensional and every transport induces the identity in slice coordinates.
+\end{theorem}
+\begin{proof}
+Evaluating the prescribed measurement on the prism over the full sphere fundamental cycle gives the difference of the two end evaluations. Thus every lift has an admissible bit pattern. Since a path is contractible, one slice generates degree-$q$ homology and detects the unique nonzero cohomology class \cite{hat}. All slices are homologous, and pullback copies or restricts their evaluations.
+
+Two lifts of one measurement differ by a cocycle. If their orientation differs, that cocycle evaluates to one on each slice. The slices have disjoint top cells, forcing at least one write on each, regardless of mixed cells. A terminal zero class requires zero slice evaluation. This projects every strategy to the lower bound on the path. The designated representatives realize the matching upper bound.
+\end{proof}
+
+\textbf{What ordinary cohomology misses.} Identify the final paths by their natural order. The two composite transports agree on degree-$q$ cohomology. They also both send the initial measurement to zero. Yet they carry the same nonclosed initial lift to opposite classes. The distinction already occurs for paths. Raising the degree realizes it on genuine higher cochains without claiming that higher degrees are harder.
+\newpage
+\section{Transport on all measurement fibres}
+
+Let $C$ be a finite based binary cochain complex. Write $D$ for its degree-$q$ differential, $B$ for the preceding image and $H=\ker D/B$. Retain the quotient
+\[
+ Q=C^q/B,\qquad \nu([x])=\min_{b\in B}\wt(x+b),\qquad
+ 0\longrightarrow H\longrightarrow Q\xrightarrow{D} S=\operatorname{im}D
+ \longrightarrow0 .
+\]
+The fibre above a measurement is a translate of $H$. The weight $\nu$ defines a translation-invariant distance. Cochain maps induce composable maps on these sequences, though they need not preserve distance.
+
+\begin{theorem}[Exact write accounting]\label{bill}
+Give a finite sequence of cochain transports $F_t$, a fixed starting cochain $x_0$ and prescribed quotient states $u_t\in Q_t$, starting at $u_0=[x_0]$. The minimum total writes after transports is
+\[
+ \sum_{t=1}^T \nu_t(u_t+\overline F_t u_{t-1}).
+\]
+The same reduction preserves optimal deterministic worst-case costs on finite decision trees whose requests, signals, transport choices and acceptance depend only on quotient histories and external data.
+\end{theorem}
+\begin{proof}
+Every edit projects to the indicated difference, giving the lower bound. From any current representative, add a lightest representative of the required difference after transport. The result projects to $u_t$. This works separately at each node without knowledge of future choices. Conversely a quotient policy with free private memory may simulate the raw policy and project each decision, never paying more. The environment must not test hidden representatives or depend on the physical writes. Initial writing is included by adding a step from zero.
+\end{proof}
+
+\textbf{What information is necessary?} For labelled one-step tests allowing an arbitrary starting quotient state $u$ and a prescribed endpoint $v$, the cost matrix is $\nu'(v+\overline F u)$. Its unique zero in each row identifies $\overline F u$. The row at zero recovers $\nu'$. Thus these tests recover the transported quotient map and target weight. This necessity uses the ability to name quotient states. It need not hold when only measurements can be requested.
+
+\textbf{Computational limit.} The theorem prices writes, not finding the lightest representative. A representative-specific penalty, local-only edit rules, intermediate consistency checks within a batch or charged simulation memory can invalidate the reduction.
+\newpage
+\section{How much information does the induced map omit?}
+
+Choose a linear section $j:S\to Q$ of the measurement map and write a state as $(h,s)$ using $h+j(s)$. Use primed symbols at the target. A transport acts by
+\[
+ \overline F(h,s)=(L_F h+\theta_F s,\ P_F s),\qquad
+ \theta_F=\overline F j-j'P_F ,
+\]
+where $L_F$ acts on cohomology and $P_F$ on measurements. Direct substitution gives
+\[
+ \theta_{GF}=L_G\theta_F+\theta_G P_F.
+\]
+Replacing $j$ by $j+a$ and $j'$ by $j'+a'$ changes $\theta_F$ by $L_F a-a'P_F$. Thus the block alone depends on choices. The difference for two paths with equal diagonal maps is independent of sections. In the path example the difference sends the central disagreement to the final generator.
+
+\begin{theorem}[Number of possible off-diagonal blocks]\label{count}
+For unrestricted linear cochain maps between fixed finite binary complexes fix a realizable pair $(L_F,P_F)$ and the two sections. If $\dim S=r$ and $\dim H'=h$, exactly $2^{rh}$ different quotient maps occur, even within the cochain homotopy class of a single realization.
+\end{theorem}
+\begin{proof}
+Only the linear map $S\to H'$ remains to specify. Given any desired change $A$ of this block, lift $A$ linearly to target cocycles, then extend the lift from $S$ to all source $(q+1)$-cochains by choosing a complement. Call this degree-lowering map $K$, zero in all other degrees. Replace $F$ by $F+D'K+KD$, with differentials indexed by degree. The term $D'K$ vanishes. In degree $q$ the change is $KD$, which vanishes on cocycles, preserves the output measurement and adds exactly $A$ to the block. The new map is cochain homotopic to $F$. Counting binary matrices gives the result.
+\end{proof}
+
+By Theorem~\ref{bill}, distinguishing these possibilities for arbitrary labelled endpoint tests needs $rh$ bits in a fixed-length description once diagonal maps, bases, sections and weights are supplied. The matrix achieves that bound. This is an elementary linear count. It does not claim that every such block arises from a continuous map, from a local transport or for free under a gate budget.
+
+\textbf{Relation to protection.} In the sphere example, the minimum weight of a nonzero class is exactly the current slice count. The adjustment cost is the smallest such weight still accessible after disclosure. The block describes which branch requires adjustment. The weight describes its price. Keeping either alone loses part of the decision problem.
+\newpage
+\section{Learning with paid disclosure}
+Repeat independent reset episodes with fixed $N,k$. A learner sees a context and can buy the correct survivor before commitment for fee $c\ge0$. Otherwise it learns the label at length $k$. It always receives the label. Keep free memory across episodes. Put $P=\min(2k,N)$.
+
+After subtracting the compulsory one write per episode, this is binary prediction with mistake loss $P$ and abstention cost $c$. Indeed a policy that declines the fee predicts the arm carrying zero immediately before disclosure. A wrong prediction forces at least $P$ additional writes. Conversely either prediction can be realized at the first step with no extra cost until disclosure, and the cheapest repair attains the loss. A purchased answer avoids the mistake.
+
+\begin{theorem}[Equal mistake bounds, different disclosure prices]
+Use $T\ge1$ distinct contexts in a fixed order and deterministic policies. For the two constant label sequences, optimal worst excess is $\min(P,c)$. For the class consisting of the all-zero sequence and all sequences with one positive, it is $\min(P,Tc)$. Both classes have optimal worst mistake count one without purchases.
+\end{theorem}
+\begin{proof}
+For constants, the first answer determines the rest. Either buy it or risk one error. For the second class buy every label or always predict zero. Conversely follow the all-zero sequence until the first unpurchased label. If all are purchased, the bill is $Tc$. Otherwise the opposite of the prediction is feasible at that position, with zeros afterwards. This fixes a valid worst-case sequence and costs at least $P$. The same argument gives the mistake counts.
+\end{proof}
+
+\textbf{Example.} Take $N=100,k=50,T=20,c=10$. Constants cost 10 extra. A possible isolated positive costs 100 extra in the worst case. After observing a positive, all remaining predictions are free of risk. After ten zeros the remaining worst excess is still 100. These histories have different remaining possibilities even though the geometric apparatus has reset.
+
+\textbf{Prior work and evidence.} Switching costs and prediction with abstentions are established models \cite{bls,zhang}. Chain-level information beyond homology is well established \cite{zig,zhou}, as is changing code geometry \cite{vuillot}. The candidate contribution is the particular local construction with sharp disclosure price and its quotient accounting. Priority is open. Lean checks the switching game given the price floor, an abstract fixed-transition path lemma, the composition identity and the one-positive recurrence. The geometric realization, general quotient argument and block count remain manuscript proofs.
+
+\begingroup\footnotesize
+\begin{thebibliography}{9}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{prev} ATG project. \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lviii-revision.pdf}{Paper LVIII}, review draft.
+\bibitem{hat} A. Hatcher. \href{https://pi.math.cornell.edu/~hatcher/AT/AT.pdf}{Algebraic Topology}, cellular chains and homotopy invariance.
+\bibitem{bls} A. Borodin, N. Linial and M. Saks. \href{https://doi.org/10.1145/146585.146588}{An optimal on-line algorithm for metrical task systems}.
+\bibitem{zhang} C. Zhang and K. Chaudhuri. \href{https://proceedings.mlr.press/v49/zhang16a.html}{The extended Littlestone's dimension for learning with mistakes and abstentions}.
+\bibitem{zig} G. Carlsson and V. de Silva. \href{https://arxiv.org/abs/0812.0197}{Zigzag persistence}.
+\bibitem{zhou} F. M\'emoli and L. Zhou. \href{https://arxiv.org/abs/2208.11770}{Ephemeral persistence features and the stability of filtered chain complexes}.
+\bibitem{vuillot} C. Vuillot et al. \href{https://arxiv.org/abs/1810.10037}{Code deformation and lattice surgery are gauge fixing}.
+\end{thebibliography}
+\endgroup
+\end{document}
