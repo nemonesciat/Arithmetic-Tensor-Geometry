@@ -1,5 +1,7 @@
 # Lean proofs for Arithmetic Tensor Geometry
 
+[ATG.ObstructionCost](ATG/ObstructionCost.lean) · [Paper LIV](../notes/visibility/paper-liv-obstruction.pdf). Run `lake build ATG.ObstructionCost`. The transcript lemma, binary completion radius and minimax count game are checked. The passage to graphs, larger alphabets, randomized testers and strips remains on paper.
+
 [ATG.Response](ATG/Response.lean) · Paper XLIX. Lean checks common shifts, modal sums under Parseval, two-mode and signed coefficient identities and one-sample uniqueness assuming transcendence. Series extraction, graph recovery, physical assumptions and the precision theorem remain manuscript arguments.
 
 [ATG.Wiring](ATG/Wiring.lean) · Paper XLVIII. Lean checks the evaluation of a supplied routing plan and an exhaustive row dependence for symmetric binary gates. The reduction from graph cuts, rank bounds and limits are manuscript arguments. The extremal matrix rank 145 is checked separately in Python.

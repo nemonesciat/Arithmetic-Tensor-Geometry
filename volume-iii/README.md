@@ -1,5 +1,7 @@
 # Volume III — The Geometry of Mathematical Information
 
+[Paper LIV · Reading and repairing an invisible obstruction](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Reading-and-repairing-obstructions) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-liv-obstruction.pdf) · [TeX](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-liv-obstruction.tex) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/ObstructionCost.lean) · Review draft on the cost of detecting and correcting globally inconsistent observations.
+
 [Paper LII and informational determinacy](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Informational-determinacy) · Compare a visible request with the same request after erasure. Which observations certify that a witness survives indefinitely?
 
 [Eight-page illustrated guide](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/companions/synthetic-arithmetic-cohomology/Synthetic-arithmetic-cohomology.pdf) · [Text and source](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/companions/synthetic-arithmetic-cohomology/README.md) · [Cohomology as a compatibility test](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Cohomology-as-a-compatibility-test) · [Hearing zeros through arithmetic cohomology](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Hearing-zeros-through-arithmetic-cohomology)

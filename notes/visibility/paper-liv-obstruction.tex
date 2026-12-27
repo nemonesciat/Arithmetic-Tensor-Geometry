@@ -1,0 +1,183 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,hyperref}
+\definecolor{pine}{HTML}{08655E}
+\hypersetup{colorlinks=true,urlcolor=pine,linkcolor=pine,citecolor=pine,pdftitle={Reading and repairing an invisible obstruction}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\F}{\mathbb F}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\emergencystretch=2em
+\raggedbottom
+\begin{document}
+{\small\color{pine} PAPER LIV / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+\section*{\LARGE Reading and repairing an invisible obstruction}
+{\large Two budgets for reconstructing vertex values from differences}
+
+An instrument reports differences along the edges of a network. Each small square passes its consistency check. How many readings must we buy to find a global inconsistency? If we must choose edits before seeing the remaining readings, how close can we bring the network to consistency?
+
+\textbf{Result.} Consider $m$ internally disjoint paths joining two terminals. Edge differences lie in a finite abelian group of order $q\ge2$. A read budget buys at most $k$ complete paths. After the readings we may add offsets to at most $r$ edges. We prove that the smallest guaranteed remaining edit distance to a global potential is
+\[
+ \boxed{\,m-\max\{\ceil{m/q},\ \min(k,\ceil{k/q}+r)\}\, .}
+\]
+The formula survives adaptive queries and unequal read prices. It extends to a strip complex with genuine face checks. A separate sampling law gives the exact one-sided detection probability for equal path prices.
+
+\subsection*{A small example}
+Eight routes link the same two terminals. Each route contains three edges. A binary label records whether the endpoint bits should agree or differ. The sum along a route is taken modulo two. If the sums differ, two routes already witness a contradiction. With six complete routes read, three sums can be zero and three one. Two edits can make five of those six agree. The unread pair can both oppose the five, leaving three more edits necessary.
+
+\begin{center}
+\begin{tabular}{lcccc}
+\toprule
+Complete paths read & 4 & 6 & 7 & 8\\
+\midrule
+Edge reads at unit price &12&18&21&24\\
+Worst residual with two edits &4&3&2&2\\
+Worst residual with unlimited edits &4&2&1&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Six complete paths already suffice to \emph{detect} every input at distance at least three. If all six agree, at most two can disagree. Reaching distance at most two with two edits takes seven paths. The distinction is between discovering a defect and choosing an action that works on every completion of the observations.
+
+\textbf{Scope.} This is ordinary cellular cohomology with finite coefficients. The synthetic arithmetic cohomology reading project motivated the question. No arithmetic comparison theorem is assumed. Our proposed contribution is the joint read and edit calculation in this model. Priority is open.
+
+{\small \href{https://orcid.org/0009-0006-4942-2716}{Ben Krueger} directed the inquiry and curated the project. OpenAI Codex developed the arguments, exposition and Lean proofs. Independent review pending.}
+\newpage
+\section{The obstruction and the observer}
+Let $X$ be a finite cell complex with oriented edges $E$ and coefficient group $G$. Reversing an edge negates its label. Write $Z=\ker d^1$ for the edge labels whose signed sum around every face is zero and $B=\operatorname{im}d^0$ for labels $x_{uv}=f(v)-f(u)$. Telescoping gives $B\subset Z$. Thus $H^1=Z/B$ records the obstruction to a global assignment. For positive edit prices $w_e$ define
+\[
+ \|[x]\|_w=\min_{b\in B}\sum_{e:x_e\ne b_e}w_e .
+\]
+This is well-defined by translation. It is the least cost of adding a cochain to make $x$ exact. Indeed every successful offset is $b-x$ for some $b\in B$. We charge support, with arbitrary group increments permitted.
+
+A read reveals one edge label and costs $c_e>0$. Repeated reads give no new information. For a read set $S$ write $\pi_S$ for restriction and set
+\[
+ K_S=\{[x]\in H^1:\pi_Sx\in\pi_SB\},\qquad
+ R(S)=\max_{\alpha\in K_S}\|\alpha\|_w .
+\]
+These are the invisible subgroup and its largest repair cost. Subtracting a suitable exact cochain shows that every invisible class has a representative zero on $S$.
+
+\begin{theorem}[Deterministic detection]\label{det}
+For $d>0$, distinguish exact labels from closed labels with repair cost at least $d$, allowing either answer in the gap. The minimum worst-case read cost is
+\[
+ \min_{S:R(S)<d}\ \sum_{e\in S}c_e .
+\]
+\end{theorem}
+\begin{proof}
+Read such an $S$ and accept exactly when the restriction extends to an exact cochain. For necessity follow a correct adaptive tree on the zero input. If its read set hides a class of cost at least $d$, the representative vanishing there follows exactly the same branches to acceptance. This violates correctness.
+\end{proof}
+
+In the binary case an individual certificate can be cheaper. In a graph with unit prices the shortest cycle of odd label sum is a minimum rejecting witness. A forest always extends, and if all cycles of the observed graph have zero sum, summing along paths from a root in each component supplies a potential. For general $G$, replace odd sum by nonzero sum.
+
+\textbf{The repair game.} From now on edits cost one per edge. After its last query a deterministic observer outputs a fixed closed offset supported on at most $r$ edges. All observations precede the edit. Loss is distance to $B$ after the edit, with no charge for the observer's internal computation. Blind overwriting of unread labels, further feedback, and free evaluation of whole paths are excluded. The distinction matters even if all inputs are closed.
+
+\textbf{A general expression for a fixed read set.} A realizable transcript determines a coset $u+K_S$ of possible classes. Indeed differences of completions vanish on $S$, and each element of $K_S$ has such a representative. Thus its optimal conditional loss is
+\[
+ \min_{\|\beta\|_1\le r}\ \max_{\alpha\in u+K_S}\|\alpha+\beta\|_1 .
+\]
+Every allowed class of offsets has a representative within budget. The norm is subadditive by taking sums of representatives. Two possible classes at mutual distance $R(S)$ retain that separation under any common offset, so the loss is at least $R(S)/2$. This argument does not identify the best center of the coset.
+\newpage
+\section{The exact budget law}
+Take $m\ge2$ paths of positive length with disjoint interiors and disjoint edges between two terminals. Orient each toward the second terminal. Let $C_i$ be the sum of read prices along path $i$. Sort the prices as $C_{(1)}\le\cdots\le C_{(m)}$. For a hard read budget $b$ put
+\[
+ k=\max\{j\le m:\textstyle\sum_{i=1}^j C_{(i)}\le b\},\qquad h=\ceil{m/q}.
+\]
+Let $s_i$ be the sum of the labels on path $i$. All sums must equal the potential difference of the terminals. Conversely, when they agree we can propagate a potential along each path. One edit can change a chosen sum arbitrarily. Consequently
+\[
+ H^1\simeq G^m/\operatorname{diag}G,\qquad
+ \|[x]\|_1=m-\max_{a\in G}\#\{i:s_i=a\}.
+\]
+The isomorphism uses surjectivity of the path-sum map. The same quotient with the same distance occurs for every subdivision. Its observation cost changes with the subdivision.
+
+\begin{lemma}[Completions]\label{comp}
+Given $j$ fixed sums with maximum multiplicity $M$ (zero for the empty list), the smallest possible final maximum multiplicity is $\max(h,M)$.
+\end{lemma}
+\begin{proof}
+Both lower bounds are necessary. Give each symbol capacity $\max(h,M)$. No existing bin overflows and total spare capacity is at least $m-j$. Fill the remaining slots in any order respecting capacity.
+\end{proof}
+
+\begin{theorem}[Joint read and edit cost]\label{joint}
+The minimax loss is $V=m-\max(h,\min(k,\ceil{k/q}+r))$. In particular, for $0\le t<m-h$, loss at most $t$ is achievable exactly when
+\[
+ k\ge m-t\qquad\text{and}\qquad r\ge m-t-\ceil{k/q}.
+\]
+\end{theorem}
+\begin{proof}
+Read the $k$ cheapest paths. At least $\ceil{k/q}$ sums agree. Move up to $r$ other observed sums to that value. Even without these moves some symbol must occur at least $h$ times overall. This proves the guarantee, including $k=0$.
+
+Against an adaptive strategy, return zero until the last unread edge of a path. On each completion choose its sum by cycling through the $q$ symbols. If the strategy stops after $j\le k$ complete paths, no symbol among them appears more than $\ceil{j/q}$ times. Its chosen offset raises that bound by at most $r$, with a cap of $j$. Every other path retains a free edge, so its sum \emph{after} the fixed offset can still be prescribed arbitrarily. Lemma~\ref{comp} gives a completion with maximum multiplicity at most $\max(h,\min(j,\ceil{j/q}+r))$. This is nondecreasing in $j$. The resulting input realizes the transcript, proving the lower bound. Solving for $V\le t$ gives the two inequalities.
+\end{proof}
+
+\textbf{What changes with the arithmetic?} With eight routes, six read and two edits, the worst residual is three for binary labels. For labels in $\mathbb Z/3$ it is four. Three possible sums can be distributed as $2+2+2$ on the observed routes. Two edits yield a largest count of four, and the unseen routes can avoid that symbol. The proof uses only the order of the group, so changing between the cyclic group of order four and the Klein four-group makes no difference here.
+
+\newpage
+\section{Detection under a hard read budget}
+After $j$ paths are complete, an accepted transcript has all their sums equal. Every incomplete path has one free edge. By Lemma~\ref{comp}, the largest hidden distance is $m-\max(h,j)$. Thus for $1\le d\le m-h$ the exact deterministic price is the sum of the cheapest $m-d+1$ path prices. Testing only for a nonzero obstruction requires all paths. Testing a fixed far promise can cost less.
+
+\begin{theorem}[One-sided sampling]\label{sample}
+Suppose each complete path costs $C$, the graph is as above, and the tester must always accept exact inputs. Let $k=\min(m,\lfloor b/C\rfloor)\ge1$, $1\le d\le m-h$, $L=m-d$, $a=\lfloor m/L\rfloor$, $s=m-aL$. Among randomized testers with budget $b$ on every run, the optimal worst-case rejection probability on inputs at distance at least $d$ is
+\[
+  1-\frac{a\binom Lk+\binom sk}{\binom mk},
+\]
+where undersized bins contribute zero. With no complete path the probability is zero.
+\end{theorem}
+\begin{proof}
+Sample $k$ distinct paths uniformly and reject when sums disagree. For multiplicities $n_i$ its miss probability is $\sum_i\binom{n_i}k/\binom mk$. The far promise says $n_i\le L$. Moving one item from a positive smaller bin to a larger bin below capacity cannot decrease the numerator, by Pascal's identity. Hence the worst packing consists of $a$ full bins and remainder $s$, feasible since $qL\ge m$.
+
+For the converse randomly permute that packed list among paths. Conditional on each path sum, choose its edge labels uniformly and independently across paths. Every proper subset of its edges is uniform independently of the sum, since one remaining edge can complete any partial assignment with the same number of choices. Equivalently generate uniform labels until a path completes, draw its sum from the remaining urn, and set its last label accordingly. This deferred construction gives the same law even for adaptive reads.
+
+Fix the coins of a one-sided tester (there are finitely many exact inputs, so simultaneous correctness holds almost surely). It cannot reject if all completed sums agree, since the transcript then has an exact extension. Extend its virtual sequence of drawn sums to $k$ without replacement even if it stops early. Whenever these $k$ agree, the tester accepts. Averaging over coins and inputs gives the claimed worst-case bound.
+\end{proof}
+
+\textbf{Example.} For eight binary paths and $d=3$, the hardest populations split $5+3$. Three sampled paths detect with probability $1-(10+1)/56=45/56$. Six guarantee detection. This law addresses detection only. Randomized correction is a different game.
+
+\textbf{Relation to testing theory.} The absence of an adaptive advantage for linear testing has strong precedents \cite[Theorem 3.3]{bhr}. Here the elementary urn argument supplies the exact finite success curve under our path prices and one-sided convention.
+\newpage
+\section{Adding nonvacuous local checks}
+A graph has no face equations. To give the local consistency promise content, take its product with a chain of $s\ge2$ rows, putting a square over each edge between consecutive rows. Orient horizontal edges as before and vertical edges upwards. Require zero circulation on every square. Use unit edge read and edit prices. Let $k$ count the cheapest complete paths affordable in a single row.
+
+\begin{theorem}[Strip law]\label{strip}
+The minimum guaranteed remaining edit distance under budget $b$ and a closed offset on at most $r$ edges is
+\[
+ s\,V(m,q,k,\lfloor r/s\rfloor),
+\]
+where $V(m,q,k,r)$ denotes the value in Theorem~\ref{joint}. Here the offset as a whole must be closed.
+\end{theorem}
+\begin{proof}
+Write $x_j$ for the horizontal cochain in row $j$ and $v_j$ for the vertical labels to the next row. The face equations are $x_{j+1}-x_j=d^0v_j$. Hence every row has the same obstruction. If one row is exact, propagate a potential up and down the vertical edges. The face equations make it correct on every horizontal edge.
+
+Repairing a class of graph distance $D$ costs at least $D$ horizontal changes per row. Repeating one optimal horizontal correction on every row with zero vertical change realizes cost $sD$. More generally any closed offset of cost at most $r$ induces the same class on every row, with an ordinary representative of weight at most $\lfloor r/s\rfloor$ by choosing its cheapest row.
+
+Read one row and repeat the graph strategy's corrections on all rows for the upper bound. For the lower bound restrict inputs to identical rows and zero vertical labels. A graph observer can simulate any strip strategy by caching horizontal answers and answering vertical queries for free. It returns the cheapest row of the offset. Its loss is exactly the strip loss divided by $s$. Theorem~\ref{joint} now applies.
+\end{proof}
+
+\textbf{What the geometry changes.} Subdivision lengthens the observation without changing the unit repair norm. Replication with faces multiplies that norm, yet testing distance at least $sd$ costs exactly as much as testing distance $d$ on one row, by the same simulation. For example take the eight binary paths of page 1 with three rows. Eighteen queries detect distance nine. With those same queries and six edits the minimax residual is nine. Twenty-one queries reduce the guaranteed residual to six.
+
+\textbf{Tensor formulation.} At each edge put the constraint array $T(a,b,g)={\bf1}_{b-a=g}$. Identify repeated vertex indices, multiply the entries and sum over all vertex labels. For a connected graph the contraction is $q$ on exact readings and zero otherwise, because one root value determines the rest. The cost here concerns access to fixed edge indices and support of offsets. The scalar contraction alone forgets both costs.
+\newpage
+\section{Prior work and verification}
+Graph synchronization and its cohomological interpretation are established \cite{gao}. In the binary graph case our repair norm is the frustration index \cite{aref}. Testing balance in signed graphs has its own oracle models \cite{aa}. Here the network is known and a query reveals a label at a chosen edge. We do not charge for solving the resulting finite optimization problem.
+
+Coboundary expansion relates local test failures to distance from coboundaries \cite{kl}. Cosystolic expansion distinguishes proximity to cocycles from the size of a nontrivial cohomology class \cite{ek}. We start inside the cocycles, where every face test passes. In general settings such as contextuality a particular cohomological obstruction may be incomplete \cite{amb}. Here completeness follows from the additive potential equation itself.
+
+Local reconstruction can provide oracle access to an implicitly corrected object \cite{cgr}. Our rule is different. A single transcript must produce a bounded-support additive correction valid against arbitrary completions. The observer gets no new information while applying it. A result for overwrites or online repair need not have the same cost.
+
+\textbf{Claim boundary.} The parallel-path quotient reduces to a repetition constraint. The hidden-class test, distance formula and sampling ingredients are elementary or standard. We did not locate the precise joint minimax formula with the strip extension in the sources below. This is a limited comparison, not a priority determination. A natural next problem is to characterize when shared edges allow adaptive repair to outperform all fixed read sets.
+
+\textbf{Lean scope.} In \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/ObstructionCost.lean}{ATG.ObstructionCost}, \texttt{must\_separate} verifies the transcript argument. For binary counts, $x$ observed ones may become any $y$ within $r$ of $x$ in $[0,k]$. The final count $z$ ranges from $y$ to $y+m-k$. The declarations \texttt{radius\_exact}, \texttt{hidden\_iff}, \texttt{exact\_budget} and \texttt{budget\_frontier} verify the count statements, including both minimax bounds. The graph reduction, general alphabet, sampling, strip and contraction arguments are manuscript proofs.
+
+\begingroup\small
+\begin{thebibliography}{8}\setlength{\itemsep}{1pt}
+\bibitem{gao} T. Gao, J. Brodzki and S. Mukherjee. \href{https://arxiv.org/abs/1610.09051}{The geometry of synchronization problems and learning group actions}.
+\bibitem{aref} S. Aref, A. J. Mason and M. C. Wilson. \href{https://arxiv.org/abs/1611.09030}{A modelling and computational study of the frustration index in signed networks}.
+\bibitem{aa} F. Adriaens and S. Apers. \href{https://arxiv.org/abs/2102.07587}{Testing properties of signed graphs}.
+\bibitem{bhr} E. Ben-Sasson, P. Harsha and S. Raskhodnikova. \href{https://cs-people.bu.edu/sofya/pubs/BHR2005.pdf}{Some 3CNF properties are hard to test}. SIAM J. Comput. 35 (2005).
+\bibitem{kl} T. Kaufman and A. Lubotzky. \href{https://arxiv.org/abs/1312.2367}{High dimensional expanders and property testing}.
+\bibitem{ek} S. Evra and T. Kaufman. \href{https://arxiv.org/abs/1510.00839}{Bounded degree cosystolic expanders of every dimension}.
+\bibitem{amb} S. Abramsky, S. Mansfield and R. S. Barbosa. \href{https://arxiv.org/abs/1111.3620}{The cohomology of non-locality and contextuality}.
+\bibitem{cgr} A. Campagna, A. Guo and R. Rubinfeld. \href{https://arxiv.org/abs/1208.2956}{Local reconstructors and tolerant testers for connectivity and diameter}.
+\end{thebibliography}
+\endgroup
+\end{document}

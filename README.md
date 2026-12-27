@@ -6,6 +6,8 @@
 [How to reuse a proof](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Reusing-the-library) · [Lean modules](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/lean/) · [Machine-readable catalogue](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/library.json)
 <!-- /library -->
 
+[Paper LIV · Reading and repairing an invisible obstruction](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Reading-and-repairing-obstructions) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-liv-obstruction.pdf) · [TeX](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-liv-obstruction.tex) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/ObstructionCost.lean) · Review draft outside the indexed collection. Lean checks a transcript lemma and the binary minimax count game.
+
 [Synthetic arithmetic cohomology · eight illustrated pages](companions/synthetic-arithmetic-cohomology/Synthetic-arithmetic-cohomology.pdf) · [Reading guide](notes/applied-atg/synthetic-arithmetic-cohomology.md)
 
 [Volume III reading map](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/research/volume-iii/) · [Book outline](volume-iii/) · [Feedback workshop](notes/visibility/feedback-workshop.md)

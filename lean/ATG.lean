@@ -1,3 +1,4 @@
+import ATG.ObstructionCost
 import ATG.WitnessMemory
 import ATG.FeedbackPrice
 import ATG.Paradox
@@ -105,3 +106,7 @@ import ATG.CyclicRecovery
 #print axioms ATG.lower_of_windows
 #print axioms ATG.tally_target
 #print axioms ATG.tally_source
+
+#print axioms ATG.ObstructionCost.exact_budget
+#print axioms ATG.ObstructionCost.hidden_iff
+#print axioms ATG.ObstructionCost.must_separate

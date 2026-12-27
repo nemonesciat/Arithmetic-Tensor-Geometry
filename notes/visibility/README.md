@@ -1,5 +1,7 @@
 # Generation, evolution and observation
 
+[Paper LIV · Reading and repairing an invisible obstruction](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Reading-and-repairing-obstructions) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-liv-obstruction.pdf) · [TeX](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-liv-obstruction.tex) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/ObstructionCost.lean) · Review draft on the cost of detecting and correcting globally inconsistent observations.
+
 [Volume III reading map](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/research/volume-iii/) · [Research in book order](volume-iii-research.md) · [Workshop and proposed controls](feedback-workshop.md)
 
 [Paper LI · The information economy of learning](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Paper-LI-The-information-economy-of-learning) · [PDF](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/manuscripts/li.pdf) · [Protocol](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/feedback_protocol.md)

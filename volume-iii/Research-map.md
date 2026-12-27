@@ -189,6 +189,20 @@ External reading guide. The formalization is reported by OpenAI. We have not rep
 
 [Worked examples](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Synthetic-arithmetic-cohomology) · [Research note](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/applied-atg/synthetic-arithmetic-cohomology.md) · [External Lean scope](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/docs/387.md)
 
+## Reading and repairing obstructions
+
+[Paper LIV · Reading and repairing an invisible obstruction](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Reading-and-repairing-obstructions) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-liv-obstruction.pdf) · [TeX](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-liv-obstruction.tex) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/ObstructionCost.lean)
+
+**Volume III · From observation to intervention.** A local consistency test asks whether all the differences around a square sum to zero. A global reconstruction asks whether every difference comes from a single assignment of vertex values. On a network with holes, these questions can have different answers even when every square passes.
+
+Start with eight parallel routes of three edges each. Read the binary edge differences. With 18 reads we can test whether the input is exact or requires at least three edits, under this promise. With two additive edits we need 21 reads to guarantee a remaining distance at most two on arbitrary input. An edit must be fixed before seeing the unread labels.
+
+**Two changes to make on the board.** Subdivide each edge. This raises the cost of reading complete routes while leaving minimum edit distance unchanged. Then copy the whole network into three rows and join corresponding edges by squares. Among inputs satisfying the face checks, the repair distance triples. The queries needed to detect the correspondingly tripled distance threshold stay the same. These operations separate access to a class from the cost of changing it.
+
+Use this after the discussion of compatible observations and before the feedback workshop. Relate the decision tree to Paper VI and the observation budget to Paper XX. The new quantity is the worst remaining distance after one action chosen for all possible completions. Ask next whether a shared edge can make adaptive repair strictly cheaper than any fixed set of observations.
+
+**Evidence.** The binary count game and a transcript lemma are checked in Lean. The network reductions, general alphabet, randomized sampling and strip theorem are manuscript results. This is ordinary cellular cohomology. The synthetic arithmetic reading provided motivation. No priority claim is made.
+
 ## How to read the evidence
 
 This is a guide to review drafts, not a completed volume. A linked Lean declaration may establish one step. The manuscript states the scope and assumptions. The trial tables describe finite measurements. The proposed experiments above are open work.
