@@ -1,3 +1,4 @@
+import ATG.Maintenance
 import ATG.InstrumentCost
 import ATG.ThinkingCost
 import ATG.InformationCohomology
@@ -133,3 +134,10 @@ import ATG.CyclicRecovery
 #print axioms ATG.InstrumentCost.split_impossible
 #print axioms ATG.InstrumentCost.component_bound
 #print axioms ATG.InstrumentCost.large_leaf
+
+#print axioms ATG.Maintenance.path_bound
+#print axioms ATG.Maintenance.reset_bound
+#print axioms ATG.Maintenance.ring_kernel
+#print axioms ATG.Maintenance.suffix_price
+#print axioms ATG.Maintenance.wrong_sheet
+#print axioms ATG.Maintenance.advice_iff

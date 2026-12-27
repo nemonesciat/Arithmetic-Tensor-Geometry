@@ -239,6 +239,19 @@ Develop three steps in order.
 
 Review draft outside the 52-paper index. Lean checks the register certificate and task domination criterion. The arithmetic, graph and installation results are manuscript arguments. Next ask whether shared edges permit unbounded adaptive savings with ordinary Hamming error, and what changes if instruments themselves must be built from charged gates.
 
+## When the observations come back
+
+[Paper LVII · Maintaining a lift when observations change](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Maintaining-knowledge) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lvii-maintenance.pdf) · [TeX](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lvii-maintenance.tex) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/Maintenance.lean) · [Finite checks](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/check_maintenance.py)
+
+Open with a stored explanation of a changing signal. Two possible explanations agree on every measurement at the moment of choice. After the signal returns to its original value, must the explanation return to the same class? Compare the same stream under both contracts.
+
+1. **Maintenance.** Display the ten cells in Paper LVII, page 3. Following the locally cheapest update costs ten writes. Closing a wrong initial choice costs eighteen. Identify the first step where the correct continuation becomes visible.
+2. **Supporting geometry.** Use a sphere crossed with a subdivided circle. The abstract cohomology stays fixed while the smallest number of cells carrying a nonzero class grows. Show explicitly that changing the price per cell can change this conclusion.
+3. **Higher cohomology.** A measurement is a coboundary in degree q+1. The difference of two lifts is a cocycle in degree q. Distinguish a class of accumulated changes from an obstruction to realizing any single measurement. The minimum correction follows by adding costs over possible classes, with a terminal sum constraint.
+4. **Design.** Ask students to choose one forecast bit for three systems. Majority achieves 38 worst-case writes versus 46 for a bit dedicated to one system. The oracle sees the future. Its implementation and decoding cost remain outside this calculation.
+
+Close with a change of model. On a genuinely changing complex we need maps relating the old and new state spaces and prices for moving between representations. The paper changes observations on a fixed complex. Its six checked Lean fragments do not yet certify the whole geometric argument.
+
 ## How to read the evidence
 
 This is a guide to review drafts, not a completed volume. A linked Lean declaration may establish one step. The manuscript states the scope and assumptions. The trial tables describe finite measurements. The proposed experiments above are open work.

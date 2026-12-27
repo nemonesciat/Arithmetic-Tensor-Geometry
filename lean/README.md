@@ -1,5 +1,9 @@
 # Lean proofs for Arithmetic Tensor Geometry
 
+[Paper LVII · Maintaining a lift when observations change](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Maintaining-knowledge) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lvii-maintenance.pdf) · [TeX](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lvii-maintenance.tex) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/Maintenance.lean) · [Finite checks](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/check_maintenance.py)
+
+A closed history can require more writes than locally optimal maintenance. Lean checks the reset estimate, binary slice identities and conditional advice reduction. The general cochain construction remains a manuscript argument.
+
 [Who pays for a cheap answer?](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/instrument-cost.md) · [Agent card](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/observer-guide.md) · Follow-up to LVI. InstrumentCost checks three lemmas. The forest theorem is a manuscript result.
 
 [Paper LVI · What does an observer pay to think?](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/When-thinking-costs) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lvi-thinking.pdf) · [TeX](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lvi-thinking.tex) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/ThinkingCost.lean)

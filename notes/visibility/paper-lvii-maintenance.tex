@@ -1,0 +1,166 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,hyperref}
+\definecolor{pine}{HTML}{08655E}
+\hypersetup{colorlinks=true,urlcolor=pine,linkcolor=pine,citecolor=pine,pdftitle={Maintaining a lift when observations change}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\cost}{\operatorname{cost}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\emergencystretch=2em
+\raggedbottom
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\OPT}{\mathrm{OPT}}
+\newcommand{\dd}{d_{\mathrm H}}
+\begin{document}
+{\small\color{pine} PAPER LVII / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+\section*{\LARGE Maintaining a lift when observations change}
+{\large Cosystoles, closed histories and the value of a forecast}
+
+An observer stores a configuration that explains the current measurements. Several explanations may agree with every measurement. When the measurements return to their starting values, must the observer recover the same internal information? The answer changes the price of following the data.
+
+\textbf{Results.} Without a terminal condition, minimizing each change separately is optimal. With a prescribed return up to coboundaries, a deterministic observer can always stay within twice the minimum total writes. The factor is sharp in the limit. In any finite binary complex with shortest nontrivial degree-$q$ cocycle of even weight $d\ge4$, we construct two continuations of the same observation with a penalty of exactly $d-2$ for the wrong initial choice on the optimal pair of strategies. For several copies, a forecast budget gives an exact covering-radius formula. The statements concern writes to a prescribed representation.
+
+\section{A moving inverse problem}
+Fix a finite based cochain complex over $\F_2$. At degree $q$ write
+\[
+ C^{q-1}\xrightarrow{\partial} C^q\xrightarrow{D} C^{q+1},
+ \qquad B=\operatorname{im}\partial,\quad Z=\ker D,\quad H^q=Z/B.
+\]
+Use Hamming weight in the given cell basis. Start with $x_0=0$. At each time $t$ the observer receives $y_t\in\operatorname{im}D$ and must immediately store $x_t$ with $Dx_t=y_t$. It pays $\wt(x_t+x_{t-1})$, the number of changed cells. A closed input has $y_0=y_T=0$. The last request is marked. Require $x_T\in B$ for a \emph{closed lift}. Only the terminal equivalence is free. Changing a stored representative during the run costs writes, even for a coboundary.
+
+We count neither observation, search, auxiliary memory nor computation. An encoded pointer cannot stand in for the materialized array. A causal policy sees the past and current request. The offline optimum knows the entire stream. Unless stated otherwise the policies are deterministic, with no additive slack in comparisons.
+
+\textbf{Interpretation.} The obstruction to solving a single consistent request has already been excluded. What can persist is a difference between solutions, one degree lower than the measurements. On returning to zero, this difference can be a nonzero cohomology class.
+
+\smallskip
+{\small\color{pine} Ben Krueger directed the inquiry and curates the project. OpenAI Codex developed the mathematics, manuscript and Lean fragments. Independent review pending.}
+\newpage
+\section{The exact residual cost}
+Set $s_t=y_t+y_{t-1}$. Choose any minimum-weight $a_t$ with $Da_t=s_t$. Let $w_t=\wt(a_t)$ and $W=\sum_t w_t$. For a closed stream the sum of these chosen increments is a cocycle. Write $h=[\sum_t a_t]$.
+
+\begin{theorem}[Return price]\label{return}
+Without a terminal condition the optimum is $W$, achievable causally. With closure the offline optimum is
+\[
+ \OPT=W+\min_{\sum_t h_t=h}\sum_t p_t(h_t),\qquad
+ p_t(u)=\min_{\substack{z\in Z\\ [z]=u}}
+       \big(\wt(a_t+z)-w_t\big).
+\]
+A causal policy achieves total cost at most $2\OPT$.
+\end{theorem}
+\begin{proof}
+Every admissible increment has the form $a_t+z_t$ with $z_t\in Z$. Conversely any such list gives a lift by partial sums. The costs are independent until closure imposes the single class equation. Minimizing first inside each class gives the formula. Every surcharge is nonnegative. Different tied choices of $a_t$ can change $h$ and the individual tables but leave the minimum total unchanged.
+
+For the causal bound take shortest increments through the penultimate observation. At the marked last request set the state to zero. This last move costs at most the entire prefix cost by the triangle inequality. Every feasible policy pays at least the sum of prefix minima.
+\end{proof}
+
+\textbf{How to calculate it.} Start a table at zero cost for class zero and infinity elsewhere. At time $t$ replace the entry for $v$ by the minimum over $u$ of the old entry at $v+u$ plus $p_t(u)$. Read the final entry at $h$. With the surcharge tables given, this takes $O(T|H^q|^2)$ comparisons and additions and $O(|H^q|)$ working entries for the value. Constructing the tables may dominate the computation. The recurrence is ordinary dynamic programming.
+
+\textbf{A limit to the interpretation.} If $H^q=0$, the return surcharge vanishes for every closed stream. The base cost $W$ can still be large. Conversely $h\ne0$ need not cost anything extra when a different tied minimum cancels the class. The class belongs to a choice of lifts. It is not a canonical invariant of the observations alone.
+
+\textbf{Two clocks.} Without an announced final request the policy above need not know when to reset. If closure is required at every visit to zero, apply the same proof separately between consecutive visits. Subtract the previous terminal coboundary to identify each segment with a zero-start problem.
+\newpage
+\section{A sharp ambiguity in any degree}
+Assume the degree-$q$ cosystole
+\[
+ d=\min\{\wt(z):z\in Z\setminus B\}=2m,\qquad m\ge2
+\]
+is finite. Split a minimizing cocycle $z=A+B'$ into disjoint halves of weight $m$. Both have the same measurement $s=DA=DB'$. Use the following two histories. Their first request is identical. Choose one half $U$ and successively erase its cells in a publicly fixed order.
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Time & Measurement & Offline state\\
+\midrule
+0 & $0$ & $0$\\
+1 & $s$ & $U$\\
+$1+j$, $1\le j\le m$ & $D(U+e_1+\cdots+e_j)$ & $U+e_1+\cdots+e_j$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $e_1,\ldots,e_m$ enumerate the unit vectors of $U$. Each $De_i$ is nonzero. Otherwise $e_i$ would be an exact cocycle by minimality of $d$, and removing it would shorten $z$ in its class. The same argument excludes a nonempty cocycle supported on any proper subset of $\operatorname{supp}z$.
+
+\begin{theorem}[Price of choosing the wrong lift]\label{split}
+Each history has offline price $d$. The optimal causal worst-case price on the pair is $2d-2$. If the terminal class is unrestricted, both cost $d$ even online.
+\end{theorem}
+\begin{proof}
+For any first state $x$ with $Dx=s$, both $x+A$ and $x+B'$ are cocycles. If $\wt(x)<m$, both have weight less than $d$ and are exact, contradicting their nonexact sum. Thus the prefix costs at least $m$. Each suffix step costs at least one, giving the offline claim by the table.
+
+At most one choice of $U$ gives $[x+U]=0$. On a wrong continuation write the actual suffix increments as $e_j+c_j$, $c_j\in Z$. Closure forces $[\sum_j c_j]=[x+U]\ne0$. At least one $c_j$ is nonexact. That step costs at least $d-1$ instead of one. Thus total cost is at least $d+(d-2)$.
+
+For equality start at $A$. The two possible first suffix signals are distinct, since the sum of two different cells of $z$ cannot be a cocycle. If the choice was wrong use $e_1+z$ instead of $e_1$, paying $d-1$. Follow the unit moves thereafter. The state ends at zero. Without closure just take unit moves throughout.
+\end{proof}
+
+\textbf{Ten-cell example.} Each row shows the stored bits on the support of $z$. Suppose the first suffix request erases cell 6 from the right half. Both initial rows give exactly the same observation.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Initial choice & First state & After erasing cell 6 & Writes in this step\\
+\midrule
+Correct & \texttt{0000011111} & \texttt{0000001111} & 1\\
+Wrong, corrected immediately & \texttt{1111100000} & \texttt{0000001111} & 9\\
+\bottomrule
+\end{tabular}
+\end{center}
+The initial five writes and final four are identical in number. Total cost jumps from 10 to 18. Delaying the correction cannot improve the lower bound.
+\newpage
+\section{How much is one forecast bit worth?}
+Run $r\ge1$ independent copies of the construction in parallel with additive write cost. All first requests arrive together before any erasure is seen. The choice of halves is a word $u\in\F_2^r$. A trusted encoder knowing $u$ sends one of at most $2^b$ messages before the first state is chosen, using a fixed $b$-bit channel. Define
+\[
+ R(r,b)=\min_{\substack{C\subseteq\F_2^r\\1\le |C|\le 2^b}}
+           \max_{u\in\F_2^r}\min_{v\in C}\dd(u,v).
+\]
+\begin{theorem}[Forecast price]\label{code}
+The exact minimum worst-case number of writes with this channel is
+\[
+ \boxed{\quad rd+(d-2)R(r,b).\quad}
+\]
+\end{theorem}
+\begin{proof}
+Each message fixes the entire first state. In each component predict the unique half compatible with that state modulo exact cochains, if one exists. Otherwise predict either. Every mismatch forces the surcharge of Theorem~\ref{split}, even if subsequent decisions use all components. Thus the messages give at most $2^b$ prediction words and their covering radius gives the lower bound.
+
+Conversely share a minimizing codebook. Send a nearest word's index, store its halves and correct each mismatch upon the first erasure as in Theorem~\ref{split}. Costs add exactly.
+\end{proof}
+
+\textbf{A small architecture decision.} For three copies and $d=10$ the following table is exact. A dedicated bit names one component's choice. A shared bit may depend on all three.
+
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Bits & Radius & Shared writes & Dedicated writes\\
+\midrule
+0 & 3 & 54 & 54\\
+1 & 1 & 38 & 46\\
+2 & 1 & 38 & 38\\
+3 & 0 & 30 & 30\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two centers $000,111$ cover the cube to radius one by majority. Fewer than eight centers cannot give radius zero. Dedicated advice leaves $3-b$ guesses exposed to simultaneous reversal.
+
+If installed capacity costs $a$ per bit once, transmission costs $c$ per bit per run, and there are $K$ independent adversarial runs with fresh messages and reset state, minimize $ab+K(cb+rd+(d-2)R(r,b))$ over integer $0\le b\le r$. In this example set $p=a/K+c$. Three bits win for $p<4$, one for $4<p<16$, and none for $p>16$, with ties at the endpoints. Prices are nonnegative. The encoder, codebook and decoding logic are unpriced. This is a channel design calculation, not a general hardware lower bound.
+\newpage
+\section{Higher-dimensional realization and relation to prior work}
+
+\textbf{A fixed topology with growing penalty.} Take $q\ge2$, a fixed cellular $q$-sphere (for instance the boundary of a simplex), and a circle divided into $d=2m$ edges. Give $X=S^q\times S^1$ the product cell structure. With binary coefficients, $H^q(X)$ has dimension one by the field K\"unneth formula \cite{hat}. The sphere slices are homologous and generate $H_q$. A nontrivial cocycle must evaluate to one on each slice. The slices use disjoint $q$-cells, so its weight is at least $d$.
+
+Choose one top cell of the sphere. Put a one on its copy in every vertex slice and zeros elsewhere. Every top prism sees either two ones or none in its boundary. This is a cocycle attaining the bound. Restricting it to half the slices gives the initial ambiguous state. Even for $q=2$ this realizes the construction with face values and measurements on three-cells. The proof of Theorem~\ref{split} allows the observer to use \emph{all} cells, including mixed cells.
+
+The optimal deterministic ratio on the pair is $2-2/d$. Thus the constant two in Theorem~\ref{return} is sharp across complexes. Neither dimension nor the abstract cohomology group fixes the price. Refining the circle increases the number of unit-cost cells. A different normalization can change the conclusion.
+
+\textbf{Limits and priority.} Cofilling inequalities already price primitives of coboundaries \cite{dkw}. Homologically distinct corrections with the same observable boundary are fundamental in topological memory \cite{dk}. Online movement among feasible sets has a long history \cite{fl}. The forecast problem reduces to string guessing with unknown history \cite{guess}. Covering codes and the dynamic program are established tools. Our candidate contribution is the general split of a minimum cocycle into a closed tracking instance with exact mismatch cost and its advice formula. No independent priority claim is made. The realized hard family has a one-dimensional mechanism across slices. It establishes no separation between cohomological degrees, and the measurements vary on a fixed complex.
+
+\textbf{Verification.} In \texttt{ATG.Maintenance}, Lean checks the path inequality, reset estimate conditional on a prefix lower bound, binary adjacent-difference identity, complemented-move accounting and odd-flip lower bound in the slice model, and the abstract two-direction advice reduction given mismatch bounds. The cochain construction, product-space argument and full minimax theorems remain manuscript proofs.
+
+\begingroup\small
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{hat} A. Hatcher. \href{https://pi.math.cornell.edu/~hatcher/AT/AT.pdf}{Algebraic Topology}, cellular chains and products.
+\bibitem{dkw} D. Dotterrer, T. Kaufman and U. Wagner. \href{https://doi.org/10.4230/LIPIcs.SoCG.2016.35}{On expansion and topological overlap}. SoCG, 2016.
+\bibitem{dk} E. Dennis, A. Kitaev, A. Landahl and J. Preskill. \href{https://arxiv.org/abs/quant-ph/0110143}{Topological quantum memory}. J. Math. Phys. 43, 2002.
+\bibitem{fl} J. Friedman and N. Linial. \href{https://doi.org/10.1007/BF02189324}{On convex body chasing}. Discrete Comput. Geom. 9, 1993.
+\bibitem{guess} H.-J. B\"ockenhauer, J. Hromkovi\v c, D. Komm, S. Krug, J. Smula and A. Sprock. \href{https://www.sciencedirect.com/science/article/pii/S0304397514004307}{The string guessing problem as a method to prove lower bounds on the advice complexity}. Theor. Comput. Sci. 554, 2014.
+\end{thebibliography}
+\endgroup
+\end{document}
