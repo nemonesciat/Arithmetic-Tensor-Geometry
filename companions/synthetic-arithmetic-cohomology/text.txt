@@ -1,0 +1,103 @@
+Synthetic arithmetic cohomology
+The target   /   Number-field BSD, Theorem 1.1|https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-Birch-and-Swinnerton-Dyer-conjecture-for-abelian-varieties-over-number-fields-December-25-2026/build/main.tex#L155-L191
+#What survives at a zero?
+Take a function that vanishes at 1. Write t = s − 1. The order r counts how many factors of t we can divide out before the value at the center becomes nonzero. That surviving value is the leading coefficient.
+=L(1 + t) = c tʳ + higher powers       c = L⁽ʳ⁾(1) / r!
+*
+#Two questions about rational points
+An elliptic curve has a rule for adding points. An abelian variety A generalizes this geometry to higher dimensions. Over a number field K, a finite extension of the rationals, the group A(K) consists of a finite torsion part and r independent integer directions. This r is its rank.
+The L-function L(A/K, s) assembles arithmetic information prime by prime. The Birch and Swinnerton-Dyer conjecture (BSD) predicts that the order at 1 equals r. Its stronger formula predicts c from periods, heights and finite groups. The two graphs above have equal order, yet dividing by t² reveals different limiting values.
+#How to read this guide
+Pages 2–4 build a way to measure relations. Pages 5–6 explain what finite arithmetic observations can certify. Pages 7–8 recover scale and sign. Each footer opens a source passage.
+~An introduction to OpenAI’s 25 December 2026 manuscripts, family 387. The results are reported from the authors’ texts. We have not independently checked their full proofs or replayed the Lean development. Ben Krueger curated this guide. OpenAI Codex wrote the exposition and calculations.
+
+What cohomology remembers
+The construction   /   Part I, arithmetic sections and length|https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/build/main.tex#L248-L358
+#Can three differences come from three values?
+Give vertices A, B, C rational values a, b, c. Record the changes on the oriented edges A to B, B to C and C to A. The resulting linear map d sends vertex values to edge readings.
+=d(a, b, c) = (b − a, c − b, a − c)
+*
+The changes sum to zero around any closed trip. Conversely, for readings (x, y, z) summing to zero, assign (0, x, x + y). This reconstructs every edge. Adding one constant to all three values changes no reading.
+#Two different kinds of missing information
+In the two-term complex of vertex and edge data, H⁰ = ker d consists of the invisible constant shifts. H¹ is all edge data modulo the readings d can produce. The sum x + y + z identifies this quotient with one copy of the rationals. It measures the obstruction to reconstruction.
+=Hʲ = ker(next map) / image(previous map)
+For example, (2, 3, −5) comes from (0, 2, 5). Changing the final reading to −4 leaves a total of one. No shift of the starting value can repair the mismatch.
+In a longer complex each consecutive pair of maps composes to zero, so every image lies inside the next kernel. Cohomology records what passes the next test and still cannot be produced by the previous step.
+~Here both groups have dimension one. Their alternating sum is zero. Compare a single identity map, whose two groups both vanish. An Euler characteristic can hide a pair of equally large contributions.
+
+From a curve to arithmetic axes
+The geometric model   /   Part I, comparison with a product of curves|https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/build/main.tex#L390-L447
+#Two ways to impose one condition per axis
+On a smooth projective curve C of genus g over a finite field, choose two rational points. On C × C allow poles of orders at most a and b along the corresponding vertical and horizontal fibers. A section is a function obeying those allowances. Now require a zero along the diagonal, where the two arguments agree.
+*
+Before the extra condition, the Euler characteristic is (a + 1 − g)(b + 1 − g). Restricting to the diagonal puts both pole allowances on one curve. Riemann–Roch gives a + b + 1 − g there. Subtracting yields
+=χ(diagonal condition) = (a − g)(b − g) − g.
+Requiring zeros on a vertical and a horizontal fiber instead reduces each allowance by one and gives (a − g)(b − g). For g = 2, a = 5, b = 4 the answers are 4 and 6. The pair relation matters even with identical counts on each axis.
+#Why “synthetic”?
+Part I builds charts and restriction maps to imitate an arithmetic product of curves. A twist D assigns each axis a pole bound and each pair signed multiplicities along translated diagonals. Relaxing D gives maps of section complexes. These maps retain how the allowed solutions change.
+~With n axes, the cohomology objects occupy degrees 0 through n in a rational linear tensor category. An additive real length ℓ replaces dimension. The alternating sum of lengths is χ. Only H⁰ measures sections directly.
+=χ = ℓ(H⁰) − ℓ(H¹) + ℓ(H²)     for two axes
+
+Hearing a zero as a frequency
+The spectral calculation   /   Part I, two-axis Riemann–Roch|https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/build/main.tex#L438-L531
+#Make the background disappear
+In the zeta example take a smooth compactly supported nonnegative profile p of vanishing along translated diagonals. Its transform is P(s) = ∫ p(t) exp(st) dt over the real line. The two axes charge different amounts for the same profile. Their adjusted widths are a − P(0) and b − P(1).
+=χ = (a − P(0))(b − P(1)) − ½ Σ |P(ρ)|²
+The sum runs over nontrivial zeta zeros ρ with multiplicity. Set a = P(0). A separate vanishing theorem kills H⁰ and H², so the positive sum ½ Σ |P(ρ)|² is exactly the length of H¹. The Euler formula alone would not isolate that group.
+#Shift the test, then measure again
+Replace p(t) by p(t) + exp(−u/2) p(t − u) and reset a. Substituting t = v + u in the new integral multiplies P(s) by 1 + exp(u(s − ½)). At a zero ρ = ½ + iγ, half the squared modulus of this multiplier is 1 + cos(uγ).
+*
+A zero contributes |P(ρ)|² times the wave above. A test with P(ρ) = 0 misses it. Varying tests and shifts reveals frequencies across a family of measurements. The observed length adds all contributions.
+For a single zero with |P(ρ)| = 3, the contribution is 18 at uγ = 0, falls to 9 at π/2 and vanishes at π. Its return to 18 at 2π reveals a period of 2π/|γ| for nonzero γ.
+~The source invokes the Riemann hypothesis here. The calculation illustrates recovery under that input. It does not prove the hypothesis. The zeta zeros in this example are distinct from the BSD central zero on page 1.
+
+Why the maps matter
+The comparison theorem   /   Part II, localization and coefficients|https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-II-Comparison-to-Galois-cohomology-December-25-2026/build/main.tex#L345-L384
+#The same sizes can allow different solutions
+Let a global parameter x give two local readings. Accept pairs whose second coordinate is zero. The two maps below have identical input dimension, output dimension and rank. Their images sit differently relative to the condition.
+*
+For x ↦ (x, 0) every input passes. For x ↦ (x, x) only zero passes. Knowing the rank of a map cannot tell us where its image meets a specified subspace. We need the map and the local condition in the same coordinates.
+#What the arithmetic comparison recovers
+Galois cohomology records how arithmetic data transform under symmetries of field extensions. Localization restricts a global class to each chosen completion of the field. Over the rationals those completions include the real numbers and the p-adic numbers, which measure agreement modulo powers of p.
+Part II uses Laurent expansions of synthetic sections with finite coefficients to recover global-to-local maps. The resulting diagram is identified up to derived isomorphism. One can replace complexes by equivalent ones while retaining the relationships among maps. The identification need not be unique.
+#A precision limit in the theorem
+With r active axes, the direct compact comparison is an isomorphism below degree r and only injective in degree r, missing classes there for nonzero coefficients. The all-degree reconstruction with two axes uses auxiliary coefficients and a cyclotomic layer for each coefficient prime.
+~A Selmer group selects global classes satisfying prescribed local conditions. For the next calculation the comparison must also identify the classes of the particular points we propose as generators.
+
+A finite certificate for spanning
+The finite test   /   Part II, introduction and Selmer comparison|https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-II-Comparison-to-Galois-cohomology-December-25-2026/build/main.tex#L144-L163
+#How could one plateau certify infinitely many points?
+Let H be generated by a proposed list of rational points. Put M = A(K)/H. Its free rank d counts missing independent directions. For one prime p let Qₘ count the pᵐ-Selmer classes remaining after quotienting by the Kummer images of the list. The Kummer map records the obstruction to dividing a point by pᵐ over K.
+=Qₘ = |M / pᵐM| × |Sha(A/K)[pᵐ]|
+A torsor is a space that looks like the group after a choice of origin, but may have no rational origin. Here Sha consists of torsor classes trivial at every completion. Brackets select classes killed by pᵐ. The equality follows from the Kummer exact sequence after removing the proposed point classes.
+*
+#Why equality forces d = 0
+Each free direction multiplies the first count by p per step. For a finite torsion group T the count |T / pᵐT| equals the size of the kernel of multiplication by pᵐ, which cannot shrink. The Sha factor cannot shrink either. Consequently
+=Qₘ₊₁ / Qₘ ≥ pᵈ.
+If consecutive counts are equal, then pᵈ ≤ 1. The list spans after allowing rational coefficients. The first row shows why integral generation is stronger. The second attains the lower bound at every step but never plateaus.
+~Conversely, when d = 0 and Sha is finite, both finite contributions eventually stabilize. A rising step alone is inconclusive. Producing exact Selmer data is an additional arithmetic task.
+
+From heights to relative volume
+The relative theorem   /   Part III, common realization and heights|https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-III-Periods-heights-and-regulators-December-25-2026/build/main.tex#L280-L368
+#A determinant measures the price of a basis
+The height pairing measures arithmetic size bilinearly on independent points of A and its dual. Its absolute determinant on free bases is the regulator R. For an elliptic curve we may identify the dual with the curve. In rank two, consider the illustrative pairing below.
+*
+Doubling the first point multiplies the first row and the first column by two. The determinant quadruples because we passed to a subgroup of index two on both sides. An integral basis change of determinant ±1 would leave the regulator unchanged.
+#Why compare two products?
+Part III uses loops and paths to rational points on extensions by split tori. Integrating along them records periods and heights. The same choices supply a rational basis for the integral Selmer calculation. This common basis makes the determinants comparable.
+For the conductor-389 curve E, the source uses twists F₀ and F₁ by −2 and −1. The products E × F₀ and F₁ × F₁ have ranks 2 + 0 and 1 + 1. They become isomorphic over an algebraic closure, although every rational homomorphism between them is zero.
+An isogeny is a surjective homomorphism with finite kernel. “Geometrically” allows a change to an algebraic closure before finding that map.
+~For geometrically isogenous products over the rationals of equal rank the theorem compares the difference of normalized log determinants to the log ratio of predicted BSD volumes. Convergence is in planar density. In shrinking disks the fraction with error above any fixed tolerance tends to zero. A common additive constant is still invisible.
+
+Fixing the scale and the sign
+The final step   /   Number-field BSD, leading term and continuation|https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-Birch-and-Swinnerton-Dyer-conjecture-for-abelian-varieties-over-number-fields-December-25-2026/build/main.tex#L122-L191
+#A ratio leaves a freedom
+Readings X/Y = 2 and Y/Z = 3 leave (X, Y, Z) = (6a, 3a, a) for any a > 0. Even perfect ratios cannot identify a. In Part IV the analogous uncertainty in log scale occurs per Galois orbit of simple geometric isogeny classes.
+Part IV constructs one comparison realizing Lie coordinates at all places. This permits the product formula on a single determinant. Independent local coordinate choices would give unrelated factors. Here is the elementary cancellation for rescaling a differential by 12 over the rationals.
+*
+The product equals one. This checks the units. The substantive theorem identifies the remaining discrepancy with a quantity that must vanish by this cancellation. Part IV obtains the modulus. The number-field paper uses Frobenius trace cancellation to continue an Euler logarithm real for real s > 1. Positivity from the right fixes the sign.
+#The leading coefficient in the source
+=c = Ω R |Sha| (∏ cᵥ) / (T T′)
+Ω combines archimedean periods, finite differential sizes and the field discriminant factor. The cᵥ count residue-field points of finite-place component groups. T and T′ count torsion on A and its dual. R is one in rank zero. With the earlier finiteness input for Sha, these give the predicted positive value.
+For an elliptic curve T = T′. In rank zero c is simply L(1). In rank two it is half the second derivative.
+~The quotient L(s)/(s − 1)ʳ is reported holomorphic and nowhere zero on the union of Re s > 1 and a disk about 1. Global meromorphic continuation and a general functional equation remain open in that account.

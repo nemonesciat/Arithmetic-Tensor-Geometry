@@ -6,6 +6,8 @@
 [How to reuse a proof](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Reusing-the-library) · [Lean modules](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/lean/) · [Machine-readable catalogue](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/library.json)
 <!-- /library -->
 
+[Synthetic arithmetic cohomology · eight illustrated pages](companions/synthetic-arithmetic-cohomology/Synthetic-arithmetic-cohomology.pdf) · [Reading guide](notes/applied-atg/synthetic-arithmetic-cohomology.md)
+
 [Volume III reading map](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/research/volume-iii/) · [Book outline](volume-iii/) · [Feedback workshop](notes/visibility/feedback-workshop.md)
 
 [Paper LII · The memory of a witness](notes/visibility/paper-lii-witness.pdf) · [Informational determinacy](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Informational-determinacy) · [Lean steps](lean/ATG/WitnessMemory.lean)

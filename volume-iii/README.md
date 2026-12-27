@@ -2,6 +2,8 @@
 
 [Paper LII and informational determinacy](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Informational-determinacy) · Compare a visible request with the same request after erasure. Which observations certify that a witness survives indefinitely?
 
+[Eight-page illustrated guide](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/companions/synthetic-arithmetic-cohomology/Synthetic-arithmetic-cohomology.pdf) · [Text and source](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/companions/synthetic-arithmetic-cohomology/README.md) · [Cohomology as a compatibility test](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Cohomology-as-a-compatibility-test) · [Hearing zeros through arithmetic cohomology](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Hearing-zeros-through-arithmetic-cohomology)
+
 [Synthetic arithmetic cohomology and strong BSD](../notes/applied-atg/synthetic-arithmetic-cohomology.md) · External case study for Volume III. Which measurements recover rank, which recover ratios and which fix an absolute scale?
 
 [Rank and iteration · four-page book insert](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/companions/Rank-and-iteration.pdf) · [Rank under feedback](Rank-under-feedback.md)

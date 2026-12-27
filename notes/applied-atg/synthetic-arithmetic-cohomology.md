@@ -2,6 +2,21 @@
 
 **External reading guide · OpenAI, 25 December 2026 · Family 387.** [Release history](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/history.md#december-25-2026) · [Theorem 1.1](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-Birch-and-Swinnerton-Dyer-conjecture-for-abelian-varieties-over-number-fields-December-25-2026/build/main.tex#L155-L191) · [Lean scope](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/docs/387.md). This guide follows selected statements and proof passages. It records the authors' claims and gives two elementary calculations. It does not certify the proof.
 
+[Eight-page illustrated guide](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/companions/synthetic-arithmetic-cohomology/Synthetic-arithmetic-cohomology.pdf) · [Text and source](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/companions/synthetic-arithmetic-cohomology/README.md) · [Cohomology as a compatibility test](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Cohomology-as-a-compatibility-test) · [Hearing zeros through arithmetic cohomology](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Hearing-zeros-through-arithmetic-cohomology)
+
+**Start with one observation.** A triangle with edge differences 2, 3 and −4 cannot arise from a consistent assignment of vertex values. Page 2 explains why. For the arithmetic construction begin on page 3. Pages 4 and 6 give two different answers to the question of what finite measurements can determine.
+
+## How the argument is divided
+
+| Step | What the source reports | What still needs attention |
+|---|---|---|
+| [Part I](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-I-Construction-and-Riemann-Roch-December-25-2026/build/main.tex#L336-L358) | Charts and restrictions define a complex for each twist. Its cohomology has additive real length. | A two-axis Euler characteristic isolates one group only with a separate vanishing result. |
+| [Part II](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-II-Comparison-to-Galois-cohomology-December-25-2026/build/main.tex#L345-L384) | Auxiliary coefficients recover the localization diagram up to derived isomorphism. | Direct evaluation at the number of active axes is injective but misses classes for nonzero coefficients. |
+| [Part III](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-III-Periods-heights-and-regulators-December-25-2026/build/main.tex#L280-L298) | Common bases allow comparison of determinants for geometrically isogenous products over the rationals of equal rank. | Relative volumes still allow a common multiplier. |
+| [Part IV](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Synthetic-arithmetic-cohomology-IV-L-functions-of-abelian-varieties-December-25-2026/build/main.tex#L340-L352) | An all-place comparison fixes the modulus on each constructed branch. | The sign and the choice of a single branch require further input. |
+| [Number-field BSD](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/The-Birch-and-Swinnerton-Dyer-conjecture-for-abelian-varieties-over-number-fields-December-25-2026/README.md) | Frobenius trace cancellation supplies an Euler logarithm real to the right of 1, giving positivity and the specified continuation. | This does not give global continuation. |
+| [Artin twists](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/preprints/Artin-twists-and-the-equivariant-Birch-and-Swinnerton-Dyer-conjecture-December-25-2026/README.md) | The order records representation multiplicity. The authors give the modulus and recover the coefficient for rational-valued characters. | A general arithmetic phase formula remains open in the cited release. |
+
 ## What the rank leaves undetermined
 
 Near $s=1$, put $t=s-1$. Both $3t^2$ and $17t^2$ vanish to order two. A rank theorem can distinguish either from $t^3$. To tell the first two apart one needs the **scale** of the first surviving term. In rank two this is half the second derivative.

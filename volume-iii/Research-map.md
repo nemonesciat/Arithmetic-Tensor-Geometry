@@ -181,6 +181,8 @@ Finally return to foundations. A different question arises when local tests alwa
 
 ## Synthetic arithmetic cohomology and strong BSD
 
+[Eight-page illustrated guide](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/companions/synthetic-arithmetic-cohomology/Synthetic-arithmetic-cohomology.pdf) · [Text and source](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/companions/synthetic-arithmetic-cohomology/README.md) · [Cohomology as a compatibility test](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Cohomology-as-a-compatibility-test) · [Hearing zeros through arithmetic cohomology](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Hearing-zeros-through-arithmetic-cohomology)
+
 Both 3t² and 17t² vanish to order two. What measurement distinguishes their scales? The 25 December 2026 OpenAI manuscripts give a leading coefficient formula for abelian varieties over number fields. Follow the comparison from local point classes to global volumes, then test when two equal Selmer counts certify rational spanning.
 
 External reading guide. The formalization is reported by OpenAI. We have not replayed it locally.

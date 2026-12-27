@@ -1,5 +1,7 @@
 # Applied arithmetic tensor geometry
 
+[Eight-page illustrated guide](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/companions/synthetic-arithmetic-cohomology/Synthetic-arithmetic-cohomology.pdf) · [Text and source](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/companions/synthetic-arithmetic-cohomology/README.md) · [Cohomology as a compatibility test](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Cohomology-as-a-compatibility-test) · [Hearing zeros through arithmetic cohomology](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Hearing-zeros-through-arithmetic-cohomology)
+
 [Synthetic arithmetic cohomology and strong BSD](synthetic-arithmetic-cohomology.md) · External case study for Volume III. Which measurements recover rank, which recover ratios and which fix an absolute scale?
 
 [Volume III research](../visibility/volume-iii-research.md) · [Book outline](../../volume-iii/README.md) · [Wiki guide](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Applied-arithmetic-tensor-geometry)
