@@ -119,3 +119,8 @@ import ATG.CyclicRecovery
 #print axioms ATG.InformationCohomology.fixed_fails
 #print axioms ATG.InformationCohomology.no_plane
 #print axioms ATG.InformationCohomology.fixed_list
+#print axioms ATG.InformationCohomology.Selector.trivial_period
+#print axioms ATG.InformationCohomology.Selector.three_level
+#print axioms ATG.InformationCohomology.Refinement.barrier
+#print axioms ATG.InformationCohomology.Refinement.branch_price
+#print axioms ATG.InformationCohomology.even_coordinate

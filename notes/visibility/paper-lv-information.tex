@@ -12,7 +12,7 @@
 \emergencystretch=2em
 \raggedbottom
 \begin{document}
-{\small\color{pine} PAPER LV / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+{\small\color{pine} PAPER LV / REVIEW DRAFT 2 \hfill ARITHMETIC TENSOR GEOMETRY}
 \section*{\LARGE When does adaptive observation improve\\cohomological repair?}
 {\large A finite model of informational cohomology}
 
@@ -42,6 +42,8 @@ A network reports binary differences between pairs of vertices. A repair adds a 
 \textbf{The example.} Spend at most two units on edits. The goal is to leave at most one further unit of work before all readings come from a vertex assignment. Read $a,b,c,d$. If $a=b$, read $v$. Otherwise read $u$. We prove that five adaptive reads suffice, four cannot, and every fixed plan needs six. A cell complex with duplicate edges and face equations realizes the same separation with unit prices. Subdivision makes the absolute saving arbitrarily large.
 
 \textbf{The principle.} In each degree we retain the cohomology group, a cost for changing its classes, and the subgroups invisible to each set of observations. These data determine the entire deterministic minimax repair problem. When the acceptable residual classes form a subgroup, the adaptive advantage vanishes. This includes exact reconstruction and congruence to prescribed precision.
+
+\textbf{Revision 2.} Sections 5--7 give a finite classification when presentations may vary, an unbounded price ratio for linear bit readings, and different visibility of isomorphic groups on the same space in degrees one and two.
 
 \textbf{Scope.} We study finite abelian cochains, exact homomorphic readings, hard budgets and worst-case loss. The term in the subtitle names the following additional data on ordinary cohomology. We make no claim of a new cohomology theory satisfying the Eilenberg--Steenrod axioms.
 
@@ -177,6 +179,100 @@ Indeed each unprimed transcript coset maps inside a unique primed coset at the s
 \textbf{Why bundles matter.} Checking only singleton subgroups is insufficient. Three zero probes and the three edge probes on a binary triangle have identical singleton invisible subgroups. The former never reveal the loop class. The latter do when combined. Their joint invisible subgroups differ.
 
 \newpage
+\section{Which error sets admit any adaptive advantage?}
+Hold the finite abelian group $H$, actions $A$ and tolerated errors $T$ fixed. We ask an existence question over \emph{all} finite abelian presentations $Z/B\simeq H$, all finite menus of homomorphisms on $Z$ and all positive prices. One purchase can return a tuple. The group $B$ of exact inputs can vary. For a prescribed menu use Theorem~\ref{bell} instead.
+
+Call a coset $D=x+K$ \emph{safe} if $D+a\subseteq T$ for some $a\in A$. Call $K$ \emph{uniform} if every coset of $K$ is safe, possibly with different actions. The following finite test uses only $H,A,T$. Work from small cosets to large ones.
+\begin{enumerate}
+\item Mark $x+K$ if it is safe and $K$ is not uniform.
+\item Also mark $x+K$ if some proper subgroup $L<K$ has every $L$-coset inside $x+K$ marked.
+\end{enumerate}
+No search over probe alphabets, costs or cochain presentations is required.
+
+\begin{theorem}[Classification under free choice of presentation]\label{classify}
+The adaptive price is strictly smaller than the fixed price in some such system if and only if $H$ is marked. Both prices may be required to be finite.
+\end{theorem}
+\begin{proof}
+Suppose a winning tree costs at most $b$ and no fixed plan at that price works. Pass to its coset tree by Theorem~\ref{bell}. At any leaf with query set $S$, the current coset is safe, but $K_S$ cannot be uniform since otherwise $S$ itself works. Suppress steps which do not shrink the coset, retaining a successful continuation. All other steps split a coset into every coset of one proper subgroup. Induction marks the root.
+
+Conversely, take a tree witnessing the marks, stopping at rule 1 whenever used as a leaf. Write $D_v=x_v+K_v$ for each node. At an internal node $v$ the intended question is the quotient $h\bmod L_v$, where the children correspond to the $L_v$-cosets in $D_v$. A leaf cannot be the root, since a safe $H$ is uniform. Every node has nonuniform subgroup. Indeed uniformity passes to smaller subgroups, whereas all leaves are nonuniform.
+
+We must prevent a fixed plan from combining inexpensive questions from different branches or jumping directly to a late question. The next construction realizes that constraint using ordinary simultaneous homomorphisms. No rule about when an instrument can be used is imposed.
+
+\textbf{Presentation.} Put $Q_v=H/L_v$. For every internal node $v$ and each strict ancestor $u$ introduce a separate free coordinate $z_{v,u}\in Q_v$. Take $Z$ to be $H$ times these coordinates and $B$ the product of the auxiliary factors. This is the cohomology of the inclusion $B\hookrightarrow Z$ followed by zero. If a quotient norm $\nu$ is prescribed, use the sum of $\nu$ and discrete norms on the auxiliary factors. Its quotient cost remains $\nu$.
+\newpage
+\textbf{Readings.} The probe at $u$ returns every $z_{v,u}$ for internal descendants $v$, together with
+\[
+ h\bmod L_u+\sum_{w\text{ strict ancestor of }u}z_{u,w}.
+\]
+All maps are homomorphisms. If $u$ and all its ancestors are read, subtraction gives $h\bmod L_u$. Conversely a purchased sum missing an ancestor supplies no further restriction on $h$. For any candidate consistent with the completed quotients, solve that sum for one still free coordinate. This coordinate appears in no other sum and its own direct reading is absent. The equations can therefore be solved simultaneously. Unpurchased sums impose no condition.
+
+\textbf{Prices.} Let $D$ be the largest number of questions on a branch. Give each internal node at depth $j$, starting with zero, price $2^{D-1-j}$. A branch costs at most $b=2^D-1$. A fixed list at that price cannot complete two incomparable nodes. At their first divergence at depth $j$ it would pay
+\[
+ \sum_{i<j}2^{D-1-i}+2\cdot 2^{D-1-j}=2^D.
+\]
+Thus its completed nodes form a chain. Its invisible subgroup is $H$ if none are completed, or the deepest completed quotient kernel $L_u$ otherwise. The kernels along the chain are nested. Each possible kernel is nonuniform, so no such list works. An adaptive observer reads along the tree and uses its leaf action. Buying all probes permits a fixed observer to reproduce that strategy, hence the fixed price is finite.
+\end{proof}
+
+\textbf{How to read the test.} A safe cell is useful to an adaptive observer precisely because other translates might be hard. Rule 1 singles out that asymmetry. Rule 2 asks whether it can be exploited in every eventuality. An unmarked root gives a dual certificate. Take the unmarked cells. Any safe one has a uniform subgroup, and every proper parallel split of an unmarked cell retains an unmarked child.
+
+\textbf{Small groups and unrestricted actions.} In a group of order $p^2$, for prime $p$, the root cannot be marked. If any point is unsafe, its containing cells are unmarked. Otherwise the trivial subgroup is uniform, and each prime-order child of the root could be marked only by rule 1. All parallel children cannot pass rule 1 together. Thus even a nonsubgroup tolerance on the binary plane cannot give a gap. Also, if $A=H$, safety is translation invariant for every subgroup and there are no initial marks.
+
+The pair $(A,T)$ matters. To classify a tolerance alone under existential choice of actions, run the test over nonempty subsets $A$ of $H$. If $A$ and $T$ must be balls of specified radii in a specified metric, use those very sets. The realization above may use many auxiliary coordinates. It gives no characterization restricted to scalar probes or a particular graph.
+
+\newpage
+\section{An unbounded ratio with one bit per read}
+We now dispense with auxiliary coordinates, unequal prices and tuple readings. Let $d\ge2$, $E=\F_2^d$, $m=2^d-1$ and
+\[
+ H=E\oplus\F_2^{E\setminus\{0\}},\qquad h=(i,y),\qquad g=(0,\mathbf 1).
+\]
+Buy any linear functional $H\to\F_2$ for one unit. Think of $i$ as the address of one of $m$ bits. At address zero either action is allowed. Set
+\[
+ T=\{(i,y):i=0\ \text{or}\ y_i=0\},\qquad A=\{0,g\}.
+\]
+Both are balls of a single translation-invariant metric. Assign length zero to zero, one to $g$, two to the rest of $T$ and three elsewhere. The only potentially troublesome sum of nonzero elements has lengths one and one. Those elements coincide and cancel. At nonzero address the unique winning action is $y_i g$.
+
+\begin{theorem}[Exact binary read prices]\label{address}
+With edit radius one and tolerance two, the adaptive price is $d+1$ and the fixed price is $d+2^d-1$, even with every linear bit probe available.
+\end{theorem}
+\begin{proof}
+Read the address, then the selected bit if necessary. Conversely, a fixed list with kernel containing $(b,w)$ must permit a common answer for every pair $(i,y)$ and $(i+b,y+w)$. If $b=0$ and $w\ne0$, select a changed bit. If $b\ne0$, choose $i$ outside $\{0,b\}$. Set $y_i=0$ and $y_{i+b}=1+w_{i+b}$. The two required actions disagree. Thus a fixed transcript must be injective. Reading all coordinates attains the lower bound.
+
+Suppose an adaptive tree has depth at most $d$. Every nonempty leaf is an affine subspace of dimension at least $m$. Let its projection onto addresses have dimension $k$ and contain $s$ nonzero addresses. The data direction space in each fiber is the same, and its vectors must vanish in all $s$ selected positions because the action is fixed throughout the leaf. Hence the leaf dimension is at most $k+m-s$.
+
+A leaf missing address zero has $s=2^k>k$, impossible. A leaf meeting both zero and another address has $s=2^k-1\le k$, forcing $k=1$. Each such leaf reaches only one nonzero address and consumes at least $2^{m-1}$ inputs at address zero. At most two disjoint leaves can do so, yet $m\ge3$ nonzero addresses must be covered.
+\end{proof}
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+Address bits & Data bits & Adaptive & Fixed & Fixed / adaptive\\\midrule
+2&3&3&5&1.67\\
+5&31&6&36&6\\
+10&1023&11&1033&93.91\\
+\bottomrule
+\end{tabular}
+\end{center}
+This is an addressing construction. The metric was chosen to encode the decision task. The result prices readings alone, with no charge for specifying that metric or implementing a dense linear probe. It does not establish an unbounded ratio for ordinary support costs on graphs.
+
+\newpage
+\section{A distinction between degrees one and two}
+A degree shift reproduces an old game. Here a fixed coefficient ring and a restriction on the instruments give a distinction that cannot be reproduced in degree one. Work with ordinary finite cellular cochains over $R=\mathbb Z/4$. Only homomorphisms from the \emph{entire cochain group} to $\F_2$, restricted to cocycles, may be read. Thus a reading depends only on the parity of the cell coordinates. This extension requirement is essential.
+
+\begin{theorem}[Visibility of classes killed by two]\label{torsion}
+In degree one every class killed by two has a representative invisible to all these readings simultaneously. In degree two there are connected finite complexes with $H^2\simeq\F_2^n$ for which the allowed readings realize every linear bit of the class. In particular the two prices of Theorem~\ref{address} occur in degree two in this model.
+\end{theorem}
+\begin{proof}
+If $x$ is a one-cocycle and $2[x]=0$, write $2x=d f$ for a vertex function $f$. The parity of $f$ is constant along edges. Subtract the corresponding constant zero or one on each component. Now $f=2u$ coordinatewise, so $2(x-du)=0$. Every value of $x-du$ is therefore even. Every homomorphism of the ambient cochain group to $\F_2$ kills this representative.
+
+For degree two take a wedge of $n$ real projective planes with their usual one-cell-per-degree structures and common vertex. Each two-cell attaches by a degree-two map. The last differential $C^1\to C^2$ is $2I_n$, so the quotient $R^n/2R^n$ is exactly the parity vector. All of its linear bits extend to ambient probes. Put $n=d+m$ and use the length of Theorem~\ref{address} on the quotient.
+\end{proof}
+
+\textbf{An explicit cochain price.} For a nonzero cochain $x$ of nonzero parity class use its class length. Give a nonzero even cochain length two, and zero length zero. This is symmetric because parity ignores signs. A sum with length-one summands has even parity and costs at most two. All other pairs of nonzero summands have combined cost at least three. Thus these prices satisfy the triangle inequality and induce the required quotient length.
+
+\textbf{Same space, different visibility.} On this very wedge $H^1=\ker(2I_n)\simeq\F_2^n$ as well. Put the same abstract metric and actions on that group. Every input then has identical readings in degree one, so the address task is impossible there. In degree two it has finite price. The contrast already appears for a single plane and a single bit of exact reconstruction.
+
+This is the elementary coefficient-reduction phenomenon behind the cellular calculation \cite{hatcher}. With arbitrary maps defined on cocycles alone, the map $2R\to\F_2$ taking $2$ to $1$ is available. It cannot extend to $R$. Consequently the contrast is relative to the instruments, not an absolute ordering of cohomological degrees.
+\newpage
 \section{Relation to earlier work and verification}
 Paper LIV \cite{liv} derived a two-budget law on parallel paths. This note asks what extra data replace path multiplicities in a general complex. The obstruction group and the cost of a class do not encode which classes survive a particular purchase of information.
 
@@ -184,11 +280,11 @@ Paper LIV \cite{liv} derived a two-budget law on parallel paths. This note asks 
 
 The recursion here is a finite worst-case form of decision region determination \cite{drd}. In that terminology each available offset defines a region $T-a$. Our description compresses the possible inputs to projected kernel cosets. Work on information-based complexity compares adaptive and fixed recovery for linear problems on convex sets \cite{knu}. That setting has different assumptions from finite additive correction. The linear property testing reductions of \cite{bhr} concern acceptance rather than a choice of corrective action. The prime-power example uses the familiar treatment of precision by subgroups, related to precision lattices in \cite{crv}.
 
-\textbf{What is proposed for review.} We present the small adaptive separation, its unit-cost realization and its relation to subgroup targets as a combined example. The coset recursion, simulation argument and degree shift use elementary methods. We have not established priority or minimality of the example. Is there a strict gap on a simple graph with unit prices and no face promise? Can one characterize the target sets for which branching never helps across all linear probe menus?
+The address function is standard \cite{sanyal}, as are parity decision trees \cite{zhang}. Our variant leaves address zero unconstrained to realize nested cost balls. The affine leaf argument handles this exception. The address idea and the cellular computation are established ingredients. We propose the coset marking criterion with its realization, the six-edge separation and the combined repair examples for review. Priority remains open.
 
-\textbf{Lean coverage.} The module \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/InformationCohomology.lean}{ATG.InformationCohomology} checks the binary kernel equations, edit budgets and realizability, the adaptive action table, all six fixed-plan witnesses and the plane exclusion. The abstract lemma \texttt{fixed\_list} checks the zero-path transfer assuming the difference and action compatibility laws. Extracting the graph decision bounds from these facts, the group and precision interpretations, Bellman recursion, simulations and cellular lifts are manuscript proofs. No full formalization is claimed.
+\textbf{Lean coverage.} The module \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/InformationCohomology.lean}{ATG.InformationCohomology} checks the binary kernel equations, edit budgets and realizability, the adaptive action table, all six fixed-plan witnesses and the plane exclusion. The abstract lemma \texttt{fixed\_list} checks the zero-path transfer assuming the difference and action compatibility laws. Extracting the graph decision bounds from these facts, the group and precision interpretations, Bellman recursion, simulations and cellular lifts are manuscript proofs. Revision 2 adds the address translation obstruction, a numerical triangle bound, a marking barrier lemma, a price inequality and the even-coordinate implication. The classification, exact depth, cardinality and cellular arguments remain on paper.
 
-\begingroup\small
+\begingroup\footnotesize
 \begin{thebibliography}{8}\setlength{\itemsep}{1pt}
 \bibitem{liv} B. Krueger (curator) and OpenAI Codex. \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-liv-obstruction.pdf}{Reading and repairing an invisible obstruction}. ATG Paper LIV, review draft.
 \bibitem{gao} T. Gao, J. Brodzki and S. Mukherjee. \href{https://arxiv.org/abs/1610.09051}{The geometry of synchronization problems and learning group actions}.
@@ -198,6 +294,9 @@ The recursion here is a finite worst-case form of decision region determination 
 \bibitem{knu} D. Krieg, E. Novak and M. Ullrich. \href{https://arxiv.org/abs/2406.07108}{On the power of adaption and randomization}.
 \bibitem{bhr} E. Ben-Sasson, P. Harsha and S. Raskhodnikova. \href{https://cs-people.bu.edu/sofya/pubs/BHR2005.pdf}{Some 3CNF properties are hard to test}. SIAM J. Comput. 35 (2005).
 \bibitem{crv} X. Caruso, D. Roe and T. Vaccon. \href{https://arxiv.org/abs/1402.7142}{Tracking $p$-adic precision}.
+\bibitem{sanyal} S. Sanyal. \href{https://arxiv.org/abs/1407.3500}{Sub-linear upper bounds on Fourier dimension of Boolean functions in terms of Fourier sparsity}.
+\bibitem{zhang} Z. Zhang and Y. Shi. \href{https://arxiv.org/abs/1004.0436}{On the parity complexity measures of Boolean functions}.
+\bibitem{hatcher} A. Hatcher. \href{https://pi.math.cornell.edu/~hatcher/AT/AT.pdf}{Algebraic Topology}, Chapters 2 and 3, cellular homology and cohomology.
 \end{thebibliography}
 \endgroup
 \end{document}

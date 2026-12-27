@@ -107,4 +107,103 @@ theorem fixed_list (p : X → I → A) (zero : X) (diff : X → X → X)
   have eq := replay p zero (diff x y) t (fun i hi => read_diff x y i (same i hi))
   exact transfer x y (run p zero t) _ (win zero) (eq.symm ▸ win (diff x y)) (win x)
 
+
+/- Revision 2. The selector and the linear-transcript obstruction.
+   A vector indexed by every address has a dummy zero bit at address zero. -/
+namespace Selector
+
+abbrev Addr (d : Nat) := BitVec d
+variable {d : Nat}
+def Valid (y : Addr d → Bool) : Prop := y 0 = false
+
+def succeeds (i : Addr d) (y : Addr d → Bool) (a : Bool) : Prop :=
+  i = 0 ∨ y i = a
+
+theorem selected_read (i : Addr d) (y : Addr d → Bool) :
+    succeeds i y (y i) := Or.inr rfl
+
+theorem unique_answer (i : Addr d) (hi : i ≠ 0) (y : Addr d → Bool) (a : Bool)
+    (h : succeeds i y a) : y i = a := h.resolve_left hi
+
+/- Any common translation in a successful fixed transcript kernel must
+   vanish. The room hypothesis holds for d >= 2. -/
+theorem trivial_period (b : Addr d) (w : Addr d → Bool) (hw : Valid w)
+    (room : ∀ z : Addr d, z ≠ 0 → ∃ i : Addr d, i ≠ 0 ∧ i ≠ z)
+    (shared : ∀ (i : Addr d) (y : Addr d → Bool), Valid y →
+      ∃ a, succeeds i y a ∧ succeeds (i ^^^ b) (fun j => y j ^^ w j) a) :
+    b = 0 ∧ ∀ j, w j = false := by
+  have hb : b = 0 := by
+    by_cases hn : b = 0
+    · exact hn
+    exfalso
+    obtain ⟨i, hi, hib⟩ := room b hn
+    let j := i ^^^ b
+    have hj : j ≠ 0 := by
+      intro e
+      apply hib
+      change i ^^^ b = 0 at e
+      simpa [BitVec.xor_assoc] using congrArg (fun x : Addr d => x ^^^ b) e
+    have hji : j ≠ i := by
+      intro e
+      change i ^^^ b = i at e
+      apply hn
+      simpa [← BitVec.xor_assoc] using congrArg (fun x : Addr d => i ^^^ x) e
+    let y := fun k : Addr d => if k = j then !(w j) else false
+    obtain ⟨a, ha, ha'⟩ := shared i y (by exact if_neg (Ne.symm hj))
+    have h1 := unique_answer i hi y a ha
+    have h2 : (y j ^^ w j) = a := unique_answer j hj _ a ha'
+    simp [y, Ne.symm hji] at h1
+    rw [h1] at h2
+    simp [y] at h2
+  refine ⟨hb, ?_⟩
+  intro j
+  by_cases hj : j = 0
+  · exact hj.symm ▸ (show w 0 = false from hw)
+  obtain ⟨a, ha, ha'⟩ := shared j (fun _ => false) rfl
+  have hf : false = a := unique_answer j hj _ a ha
+  simp only [hb, show j ^^^ (0 : Addr d) = j by simp] at ha'
+  simpa [← hf] using unique_answer j hj _ a ha'
+
+/- Only the length-one pair can threaten the triangle inequality for
+   this three-level cost once zero distances have been excluded. -/
+theorem three_level (l r s : Nat) (hl : 1 ≤ l) (hr : 1 ≤ r) (hs : s ≤ 3)
+    (cancel : l = 1 → r = 1 → s = 0) : s ≤ l+r := by
+  by_cases a : l = 1
+  · by_cases b : r = 1
+    · rw [cancel a b]; omega
+    · omega
+  · omega
+
+end Selector
+
+/- A parallel refinement tree in an abstract family of cells. "uniform"
+   means every translate of this cell is correctable. -/
+namespace Refinement
+variable {Cell : Type}
+inductive Mark (good uniform : Cell → Prop)
+    (split : Cell → (Cell → Prop) → Prop) : Cell → Prop where
+  | stop (x) : good x → ¬ uniform x → Mark good uniform split x
+  | branch (x) (kids) : split x kids →
+      (∀ y, kids y → Mark good uniform split y) → Mark good uniform split x
+
+theorem barrier {good uniform : Cell → Prop}
+    {split : Cell → (Cell → Prop) → Prop} (blocked : Cell → Prop)
+    (leaf : ∀ x, blocked x → good x → uniform x)
+    (step : ∀ x kids, blocked x → split x kids → ∃ y, kids y ∧ blocked y)
+    (x : Cell) (tree : Mark good uniform split x) : ¬ blocked x := by
+  induction tree with
+  | stop x hg hn => exact fun hx => hn (leaf x hx hg)
+  | branch x kids hs _ ih =>
+    intro hx
+    obtain ⟨y, hy, hby⟩ := step x kids hx hs
+    exact ih y hy hby
+
+theorem branch_price (paid w tail : Nat) (cheap : tail < w) :
+    paid + w + tail < paid + w + w := by omega
+end Refinement
+
+/- A mod-four coordinate killed by doubling has zero reduction mod two. -/
+theorem even_coordinate (x : Fin 4) (hx : (2*x.val)%4 = 0) :
+    x.val%2 = 0 := by omega
+
 end ATG.InformationCohomology
