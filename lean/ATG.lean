@@ -1,3 +1,4 @@
+import ATG.InformationCohomology
 import ATG.ObstructionCost
 import ATG.WitnessMemory
 import ATG.FeedbackPrice
@@ -110,3 +111,11 @@ import ATG.CyclicRecovery
 #print axioms ATG.ObstructionCost.exact_budget
 #print axioms ATG.ObstructionCost.hidden_iff
 #print axioms ATG.ObstructionCost.must_separate
+
+#print axioms ATG.InformationCohomology.graph_kernel
+#print axioms ATG.InformationCohomology.prices
+#print axioms ATG.InformationCohomology.realize
+#print axioms ATG.InformationCohomology.five_reads
+#print axioms ATG.InformationCohomology.fixed_fails
+#print axioms ATG.InformationCohomology.no_plane
+#print axioms ATG.InformationCohomology.fixed_list

@@ -1,5 +1,7 @@
 # Lean proofs for Arithmetic Tensor Geometry
 
+[ATG.InformationCohomology](ATG/InformationCohomology.lean) · [Paper LV](../notes/visibility/paper-lv-information.pdf). Run `lake build ATG.InformationCohomology`. The six-edge arithmetic and abstract fixed-list lemma are checked. The full decision reductions, subgroup application, simulation and cellular lifts are on paper.
+
 [ATG.ObstructionCost](ATG/ObstructionCost.lean) · [Paper LIV](../notes/visibility/paper-liv-obstruction.pdf). Run `lake build ATG.ObstructionCost`. The transcript lemma, binary completion radius and minimax count game are checked. The passage to graphs, larger alphabets, randomized testers and strips remains on paper.
 
 [ATG.Response](ATG/Response.lean) · Paper XLIX. Lean checks common shifts, modal sums under Parseval, two-mode and signed coefficient identities and one-sample uniqueness assuming transcendence. Series extraction, graph recovery, physical assumptions and the precision theorem remain manuscript arguments.

@@ -1,0 +1,203 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,hyperref}
+\definecolor{pine}{HTML}{08655E}
+\hypersetup{colorlinks=true,urlcolor=pine,linkcolor=pine,citecolor=pine,pdftitle={When does adaptive observation improve cohomological repair?}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\cost}{\operatorname{cost}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\emergencystretch=2em
+\raggedbottom
+\begin{document}
+{\small\color{pine} PAPER LV / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+\section*{\LARGE When does adaptive observation improve\\cohomological repair?}
+{\large A finite model of informational cohomology}
+
+A network reports binary differences between pairs of vertices. A repair adds a fixed pattern of edge changes after the last observation. Asking which edge to read next can save a measurement, even though every measurement is linear and the network is known. The saving depends on what counts as a successful repair.
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(330,125)
+\color{pine}
+\linethickness{1pt}
+\put(45,17){\line(1,0){240}}
+\qbezier(45,17)(72,82)(165,108)
+\qbezier(45,17)(113,42)(165,108)
+\qbezier(285,17)(260,88)(165,108)
+\qbezier(285,17)(225,62.5)(165,108)
+\qbezier(285,17)(185,38)(165,108)
+\put(45,17){\circle*{5}}\put(165,108){\circle*{5}}\put(285,17){\circle*{5}}
+\color{black}
+\put(30,12){$A$}\put(292,12){$B$}\put(161,115){$C$}
+\put(76,76){$a$}\put(112,40){$b$}\put(241,80){$c$}
+\put(187,43){$d$}\put(221,71){$u$}\put(162,4){$v$}
+\end{picture}
+
+{\small Read each edge for one unit. Editing $a,b,u$ costs one each. Editing $c,d,v$ costs two each.}
+\end{center}
+
+\textbf{The example.} Spend at most two units on edits. The goal is to leave at most one further unit of work before all readings come from a vertex assignment. Read $a,b,c,d$. If $a=b$, read $v$. Otherwise read $u$. We prove that five adaptive reads suffice, four cannot, and every fixed plan needs six. A cell complex with duplicate edges and face equations realizes the same separation with unit prices. Subdivision makes the absolute saving arbitrarily large.
+
+\textbf{The principle.} In each degree we retain the cohomology group, a cost for changing its classes, and the subgroups invisible to each set of observations. These data determine the entire deterministic minimax repair problem. When the acceptable residual classes form a subgroup, the adaptive advantage vanishes. This includes exact reconstruction and congruence to prescribed precision.
+
+\textbf{Scope.} We study finite abelian cochains, exact homomorphic readings, hard budgets and worst-case loss. The term in the subtitle names the following additional data on ordinary cohomology. We make no claim of a new cohomology theory satisfying the Eilenberg--Steenrod axioms.
+
+{\small \href{https://orcid.org/0009-0006-4942-2716}{Ben Krueger} directed and curated the project. OpenAI Codex developed the mathematics, exposition and Lean proofs. Independent review and priority assessment pending.}
+
+\newpage
+\section{What an observation leaves undetermined}
+Let $C^\bullet$ be a cochain complex of finite abelian groups. In any one degree write $Z=\ker d$, $B=\operatorname{im}d_{\rm prev}$, $H=Z/B$, with quotient map $\pi$. The input is an arbitrary $x\in Z$. A finite menu $I$ offers homomorphisms $p_i:Z\to Y_i$ at positive costs $c_i$. A query reveals $p_i(x)$. For a set $S$ of purchased readings define
+\[
+ N_S=\bigcap_{i\in S}\ker p_i,\qquad K_S=\pi(N_S),\qquad c(S)=\sum_{i\in S}c_i .
+\]
+A representative can be invisible even if another representative of the same class is visible. In particular, always take the intersection \emph{before} projection. On a triangle no single edge reveals the loop parity, yet the three together determine it. Here all $K_{\{i\}}=H$ while $K_I=0$.
+
+For a symmetric subadditive cost $w$ on $Z$, zero only at zero, let $\nu(h)=\min_{\pi z=h}w(z)$. This is a translation-invariant distance from zero by addition of representatives. For edit budget $r$, the available offsets in $H$ are $A=\{h:\nu(h)\le r\}$. Any one such offset can be implemented without knowing $x$. We also allow an arbitrary nonempty fixed set $A\subset H$. No overwrite or access to a hidden input is implicit in an offset.
+
+\begin{theorem}[Sufficient data for the decision tree]\label{bell}
+The data $(H,\nu,A,(K_S)_{S\subseteq I},(c_i)_{i\in I})$ determine the minimum worst-case residual cost at every read budget $b$. For a current coset $D$ of $K_S$, put
+\[
+ L(D)=\min_{a\in A}\max_{h\in D}\nu(h+a).
+\]
+The optimal value is $V(\varnothing,H,b)$, where $V(S,D,b)$ is the lesser of $L(D)$ and
+\[
+ \min_{\substack{i\notin S\\c_i\le b}}
+ \ \max_{\substack{D'\subseteq D\\D'\text{ a coset of }K_{S\cup\{i\}}}}
+ V(S\cup\{i\},D',b-c_i).
+\]
+An empty minimum is infinite. The fixed-plan optimum is
+$\min_{c(S)\le b}\max_{D\in H/K_S}L(D)$.
+\end{theorem}
+\begin{proof}
+Each feasible transcript has fiber $x+N_S$, with image $D=\pi x+K_S$. The next reading partitions this fiber into cosets of $N_{S\cup\{i\}}$. Their images cover $D$ and are cosets of the smaller invisible subgroup. Therefore every displayed child occurs. Different raw answers may produce the same child. Induction on the number of unasked queries shows that such repetitions have the same continuation value. At a leaf the best common action costs $L(D)$. Every first decision is either stopping or one of the displayed choices. For a fixed set all its cosets occur.
+\end{proof}
+This conclusion is deterministic. It does not reconstruct a prior distribution on answers. To implement the optimal policy one must still know how raw answers identify cosets.
+
+\newpage
+\section{When branching is unnecessary}
+For a tolerance set $T\subseteq H$, success means $h+a\in T$. A fixed list $S$ works if and only if each coset of $K_S$ is contained in some translate $T-a$ with $a\in A$. Thus a fixed observation problem is a covering problem with a separate choice of action on each cell.
+
+\begin{theorem}[Subgroup target]\label{sub}
+If $T$ is a subgroup, an adaptive strategy can succeed at budget $b$ if and only if
+\[
+ T-A=H \quad\text{and}\quad \exists S,\quad c(S)\le b,\quad K_S\subseteq T .
+\]
+A fixed list achieves the same budget.
+\end{theorem}
+\begin{proof}
+Every class must be correctable even with full information. Follow any successful tree on input zero. All of $K_S$ at this leaf must be carried into $T$ by the same offset. Subtract the corrected zero to obtain $K_S\subseteq T$. Conversely, choose one correcting offset for one representative of each coset of $K_S$. Adding an element of $K_S$ preserves membership in $T$, so the same offset works for that entire coset.
+\end{proof}
+
+\textbf{An independent sufficient condition.} Even for an arbitrary target, if some affordable $K_{S_*}$ is contained in every affordable $K_S$, the fixed plan $S_*$ matches the adaptive optimum. Each of its cosets lies in the coset of some reachable leaf containing one of its points. Use that leaf's action. In particular a nested family of invisible subgroups gives no advantage. Incomparable subgroups and a nonsubgroup target are necessary for a strict gain, but their presence alone does not guarantee one.
+
+\subsection*{Precision over a prime-power ring}
+Consider a cycle of $n$ edges over $R=\mathbb Z/p^N\mathbb Z$. The oriented sum identifies $H^1$ with $R$ by telescoping and propagation from one root. Read edge $i$ modulo $p^{j_i}$ at cost $c_i(j_i)$, nondecreasing with $c_i(0)=0$. If a reading is refined, pay only the price difference. Then
+\[
+ K_{\mathbf j}=\sum_i p^{j_i}R=p^{\min_i j_i}R.
+\]
+The requested residual lies in $p^tR$, $1\le t\le N$. With arbitrary single-edge increments the exact price is $\sum_i c_i(t)$. One edge measured to fewer digits can hide an arbitrary multiple of its precision. Reading extra digits on another edge cannot compensate. For example, with unrestricted increments, five edges, $p=2$, $N\ge3$ and a charge of one per digit, congruence modulo eight costs fifteen digit reads.
+
+If allowed offsets form $p^sR$ with $s>0$, no read budget succeeds on all inputs since $p^tR-p^sR$ is proper. More generally Theorem~\ref{sub} applies to any subgroup of tolerated errors. In particular the balls about zero of a translation-invariant ultrametric are subgroups by the strong triangle inequality. This precision example concerns finite rings and makes no inference about analytic arithmetic cohomology.
+
+\newpage
+\section{A strict adaptive advantage}
+Use the graph on the first page. Addition is binary. An integer from 0 to 15 denotes its four-bit expansion with exclusive-or addition $\oplus$. Each edge contributes the following column when its label is one.
+\begin{center}
+\begin{tabular}{c|rrrrrr}
+Edge &$u$&$v$&$a$&$b$&$c$&$d$\\\hline
+Column &1&2&4&6&8&11\\
+Edit price &1&2&1&1&2&2
+\end{tabular}
+\end{center}
+The sum has bits, from low to high,
+\[
+ U=u+d,\quad V=v+b+d,\quad P=a+b,\quad Q=c+d.
+\]
+The kernel is $a=b,\ c=d=u,\ v=b+d$, precisely the gradients. Columns $1,2,4,8$ give surjectivity. Thus this is a coordinate model of $H^1$. Listing the single edits and pairs of cheap edits gives the residual ball and action ball
+\[
+ T=\{0,1,4,6\},\qquad A=\{0,1,2,4,5,6,7,8,11\}.
+\]
+\begin{theorem}[Six edges]\label{six}
+At edit budget two and residual tolerance one, the adaptive and fixed read prices are respectively five and six.
+\end{theorem}
+\begin{proof}
+Read $a,b,c,d$ and compute $P,Q$. For $P=0$ read $v$ and let $J=V$. For $P=1$ read $u$ and let $J=U$. Use the following offsets.
+\begin{center}
+\begin{tabular}{c|cccc|c}
+ &$(Q,J)=(0,0)$&$(0,1)$&$(1,0)$&$(1,1)$&possible residuals\\\hline
+$P=0$ &0&2&8&11&$0,1$\\
+$P=1$ &0&1&8&11&$4,6$
+\end{tabular}
+\end{center}
+Substitution gives the final column. For example, when $P=1$ and $Q=J=1$ the two possible labels are $13$ and $15$. Adding $11$ gives $6$ and $4$. The unknown $V$ changes which cheap edge remains to be fixed, but the tolerance allows either.
+
+At any leaf after at most four reads two distinct columns remain unread. They are independent over $\F_2$, so their choices give a translate of a four-point plane. Its four elements sum to zero, whereas the four elements of $T$ sum to 3. Translation cannot change the sum. No action works on that leaf.
+
+For a fixed plan omitting a column $g$, take the witness $x$ below. Both $x$ and $x\oplus g$ occur on the same transcript by flipping only that edge. A common correction would require $x\in A+(T\cap(T+g))$.
+\begin{center}
+\begin{tabular}{c|rrrrrr}
+$g$&1&2&4&6&8&11\\\hline
+$T\cap(T+g)$&$\{0,1\}$&$\{4,6\}$&$\{0,4\}$&$\{0,6\}$&$\varnothing$&$\varnothing$\\
+$x$&12&8&9&9&0&0
+\end{tabular}
+\end{center}
+In each column adding either listed intersection element to $x$ misses $A$. Six reads suffice by the adaptive rule with both final labels available.
+\end{proof}
+Here $T$ contains two potential directions of uncertainty. The first readings tell the observer which direction can safely remain unresolved.
+
+\newpage
+\section{Changing the geometry without losing the decision problem}
+\begin{theorem}[Unit prices and higher degrees]\label{unit}
+The five versus six gap occurs with unit read and edit prices and genuine local consistency equations. It also occurs for relative cellular cochains in every degree $j\ge1$.
+\end{theorem}
+\begin{proof}
+Duplicate each price-two edge. Fill the digon between each original and its copy with a face. Its binary circulation equation forces equality of the two labels. The same equation holds for every permitted closed edit. Restriction to the original graph therefore identifies the cocycles, identifies the gradients and preserves the edit cost. Querying either copy gives the same information. A strategy on the larger complex can be simulated by caching the original answer, and a graph strategy uses one copy. Thus neither optimum changes.
+
+For $j>1$ take the product of this complex $X$ with a $(j-1)$-cube $D$, relative to $X\times\partial D$, with the product cell structure. Only products with the single interior cell of $D$ survive. Their relative cellular differential is exactly the differential on $X$ with degrees shifted by $j-1$. Each label, query and edit has one corresponding cell. This gives the same game in degree $j$.
+\end{proof}
+\textbf{Arbitrarily large savings.} Subdivide each edge of the unit-price model into a path of length $\ell\ge2$ and keep each face along its subdivided boundary. The two prices become exactly $5\ell$ and $6\ell$. The resulting one-skeleton is simple.
+
+To prove this, sum along each path. The face equations concern these sums alone. A zero-sum pattern on every path is a gradient with old vertices set to zero, by propagation along the interiors. Every closed change of path sums lifts at equal cost by acting once per changed path. Conversely projection never increases cost. For the upper bounds read entire paths. For the lower bounds simulate a subdivided strategy by returning zero until a path's last edge is queried, then reading its original label. This is consistent with a fixed completion for each run. At most $\lfloor b/\ell\rfloor$ original queries are needed, and fixed read sets give fixed sets of completed paths. Thus both lower bounds scale. At $\ell=2$ the face equations are square checks.
+
+The higher-degree lift is a degree shift. The simple one-skeleton still carries a face promise.
+
+\subsection*{Comparison of two presentations}
+A useful map of observation systems must control both what can be read and what can be changed. Suppose $\phi:H\to H'$ is a group isomorphism. Suppose each primed probe $i$ can be replaced by a fixed bundle $F_i$ of unprimed probes such that
+\[
+ c(F_i)\le\lambda c'_i,\quad
+ \phi(K_{\bigcup_{i\in S}F_i})\subseteq K'_S\quad\text{for every }S.
+\]
+Suppose further that $\nu(\phi^{-1}h')\le\mu\nu'(h')$ and $\phi^{-1}A'\subseteq A$. Then the unprimed optimum at budget $\lambda b$ is at most $\mu$ times the primed optimum at $b$.
+
+Indeed each unprimed transcript coset maps inside a unique primed coset at the simulated node. On refinement the containing cosets are nested, so they follow a branch of the coset strategy of Theorem~\ref{bell}. Pull back its final offset. Duplicate queries are paid once. Bundle substitution composes by union, with multiplicative price and loss bounds. Identity bundles give identity maps. Mutual simulation with unit factors gives equal optimal values, even if raw answers differ.
+
+\textbf{Why bundles matter.} Checking only singleton subgroups is insufficient. Three zero probes and the three edge probes on a binary triangle have identical singleton invisible subgroups. The former never reveal the loop class. The latter do when combined. Their joint invisible subgroups differ.
+
+\newpage
+\section{Relation to earlier work and verification}
+Paper LIV \cite{liv} derived a two-budget law on parallel paths. This note asks what extra data replace path multiplicities in a general complex. The obstruction group and the cost of a class do not encode which classes survive a particular purchase of information.
+
+\textbf{Prior work.} Graph synchronization has a cohomological description \cite{gao}. Coboundary testing and cosystolic expansion quantify related local-to-global problems \cite{kl,first}. We restrict the inputs to cocycles, where testing the defining face equations alone never detects a global obstruction. Our query menu need not consist of those equations.
+
+The recursion here is a finite worst-case form of decision region determination \cite{drd}. In that terminology each available offset defines a region $T-a$. Our description compresses the possible inputs to projected kernel cosets. Work on information-based complexity compares adaptive and fixed recovery for linear problems on convex sets \cite{knu}. That setting has different assumptions from finite additive correction. The linear property testing reductions of \cite{bhr} concern acceptance rather than a choice of corrective action. The prime-power example uses the familiar treatment of precision by subgroups, related to precision lattices in \cite{crv}.
+
+\textbf{What is proposed for review.} We present the small adaptive separation, its unit-cost realization and its relation to subgroup targets as a combined example. The coset recursion, simulation argument and degree shift use elementary methods. We have not established priority or minimality of the example. Is there a strict gap on a simple graph with unit prices and no face promise? Can one characterize the target sets for which branching never helps across all linear probe menus?
+
+\textbf{Lean coverage.} The module \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/InformationCohomology.lean}{ATG.InformationCohomology} checks the binary kernel equations, edit budgets and realizability, the adaptive action table, all six fixed-plan witnesses and the plane exclusion. The abstract lemma \texttt{fixed\_list} checks the zero-path transfer assuming the difference and action compatibility laws. Extracting the graph decision bounds from these facts, the group and precision interpretations, Bellman recursion, simulations and cellular lifts are manuscript proofs. No full formalization is claimed.
+
+\begingroup\small
+\begin{thebibliography}{8}\setlength{\itemsep}{1pt}
+\bibitem{liv} B. Krueger (curator) and OpenAI Codex. \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-liv-obstruction.pdf}{Reading and repairing an invisible obstruction}. ATG Paper LIV, review draft.
+\bibitem{gao} T. Gao, J. Brodzki and S. Mukherjee. \href{https://arxiv.org/abs/1610.09051}{The geometry of synchronization problems and learning group actions}.
+\bibitem{kl} T. Kaufman and A. Lubotzky. \href{https://arxiv.org/abs/1312.2367}{High dimensional expanders and property testing}.
+\bibitem{first} U. A. First and T. Kaufman. \href{https://arxiv.org/abs/2403.19388}{Cosystolic expansion of sheaves on posets with applications to good 2-query locally testable codes and lifted codes}.
+\bibitem{drd} S. Javdani, Y. Chen, A. Karbasi, A. Krause, D. Bagnell and S. Srinivasa. \href{https://proceedings.mlr.press/v33/javdani14.html}{Near optimal Bayesian active learning for decision making}. AISTATS, 2014.
+\bibitem{knu} D. Krieg, E. Novak and M. Ullrich. \href{https://arxiv.org/abs/2406.07108}{On the power of adaption and randomization}.
+\bibitem{bhr} E. Ben-Sasson, P. Harsha and S. Raskhodnikova. \href{https://cs-people.bu.edu/sofya/pubs/BHR2005.pdf}{Some 3CNF properties are hard to test}. SIAM J. Comput. 35 (2005).
+\bibitem{crv} X. Caruso, D. Roe and T. Vaccon. \href{https://arxiv.org/abs/1402.7142}{Tracking $p$-adic precision}.
+\end{thebibliography}
+\endgroup
+\end{document}

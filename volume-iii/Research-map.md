@@ -203,6 +203,18 @@ Use this after the discussion of compatible observations and before the feedback
 
 **Evidence.** The binary count game and a transcript lemma are checked in Lean. The network reductions, general alphabet, randomized sampling and strip theorem are manuscript results. This is ordinary cellular cohomology. The synthetic arithmetic reading provided motivation. No priority claim is made.
 
+## Informational cohomology
+
+[Paper LV · Informational cohomology](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Informational-cohomology) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lv-information.pdf) · [TeX](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lv-information.tex) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/InformationCohomology.lean)
+
+**Volume III · Which question can we afford to leave unanswered?** Place this case immediately after Paper LIV. The earlier parallel paths admit an optimal fixed plan. On six edges, however, four readings tell us which fifth reading is needed for a bounded correction. Every fixed plan needs six. Let the reader choose the edge before revealing the first four bits, then compare with the adaptive table on page 4.
+
+**The general construction.** Retain the cohomology group, the least cost of changing each class, the available actions and the subgroup still invisible after each set of purchased observations. A transcript leaves a coset. A single decision must work for that whole coset. Refining a coset and paying for a correction are different operations. Paper LV gives the minimax recursion and conditions for transferring a strategy between two representations.
+
+**Change the meaning of success.** With subgroup tolerances, the path followed on zero already gives an optimal fixed list. Show this first for congruence modulo a prime power. Then contrast a one-edit tolerance, where adding two acceptable errors can leave the acceptable set. Both phenomena can occur over binary coefficients. The distinction belongs to the observation and repair problem.
+
+**Extensions and limits.** A cellular construction with square checks gives a 10 versus 12 comparison at unit prices. A relative degree shift transports it to all positive degrees. Seek a genuinely higher-dimensional example and test whether fixed versus adaptive prices can have an unbounded ratio. Subdivision alone enlarges the difference while preserving the ratio. Lean checks the local finite certificates and a conditional transfer lemma. The general reductions remain manuscript proofs.
+
 ## How to read the evidence
 
 This is a guide to review drafts, not a completed volume. A linked Lean declaration may establish one step. The manuscript states the scope and assumptions. The trial tables describe finite measurements. The proposed experiments above are open work.
