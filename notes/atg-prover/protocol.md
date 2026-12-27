@@ -1,6 +1,6 @@
 # ATG-Prover · proposed matched-budget study
 
-**Design only. No runs or trained model.** [Theory draft 2](paper-liii.md) · [Project wiki](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/ATG-Prover)
+**Design only. No runs or trained model.** [Theory draft 3](paper-liii.md) · [Project wiki](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/ATG-Prover)
 
 ## Question
 
@@ -45,3 +45,9 @@ The ranker study above is not a test of minimum LoRA rank. Distinguish three pre
 3. **Transfer.** A future study could compare teaching count, hidden dimension and residual spectrum as predictors of the smallest successful adapter on disjoint proof families. Compute predictors only on the permitted training partition. Fix layers, precision, total adapter parameters, decoding budget, acceptance threshold and allowed regression on older tasks before evaluation. Include a no-edit baseline. Report a failed rank search as unresolved. A successful adapter witnesses sufficiency only.
 
 No model access, training or measurements are part of this draft revision.
+
+## Proposed multilayer control from Section 9
+
+For a future study, distinguish an exact constructed control from a model prediction. In the control keep the same batch, output changes, depth and entry limits while varying the partition of the hidden coordinates. Theorem 8 supplies both an error floor and a constructive edit at every rank budget. Optimization failures above that floor are not capacity lower bounds.
+
+For a real language model, predeclare a mathematical capability, decoding budget, retained skills, editable matrices and rank allocations. Report the cost of any pretraining measurements separately from the fine-tuning budget. Use only training-side features to forecast the smallest sufficient cap. Compare residual singular values, activation dimension and a routing-sensitive predictor. Record whether the claimed routing structure is guaranteed under every permitted edit or is merely a heuristic. Do not substitute a mask rank for block sizes or infer the batch's answer from the evaluation split. Hold out whole theory families. No model measurements or runs have been made.

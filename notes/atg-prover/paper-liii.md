@@ -1,14 +1,14 @@
 # From the smallest lesson to minimum adapter rank
 
-**Paper LIII · ATG-Prover · theory draft 2 for review**
+**Paper LIII · ATG-Prover · theory draft 3 for review**
 
 Ben Krueger proposed the research direction and the question of transfer. OpenAI Codex developed the reductions and wrote the note. No training results, priority claim or Lean formalization accompany this draft.
 
 ## Abstract
 
-How many examples identify a policy, and how many independent directions must a model change to implement it? We give exact counts for a threshold model of premise ranking. Identical minimum teaching inputs can accompany every possible update rank. For a fixed linear layer the missing quantity is the rank of the required output changes, subject to compatibility with protected inputs. For scalar lessons on an identity block we characterize which finite weighted measurements optimally expose low-rank errors. We then derive a centered log-probability criterion for a frozen language-model head. No claim about the rank needed for general mathematical reasoning follows without a link to that behavior.
+How many examples identify a policy, and how many independent directions must a model change to implement it? We give exact counts for a threshold model of premise ranking. Identical minimum teaching inputs can accompany every possible update rank. For a fixed linear layer the missing quantity is the rank of the required output changes, subject to compatibility with protected inputs. For scalar lessons on an identity block we characterize which finite weighted measurements optimally expose low-rank errors. We then derive a centered log-probability criterion for a frozen language-model head. For a multilayer family with one stable ReLU mask we obtain a sharp approximation curve from the sizes of its routing blocks. Even the rank of the mask and all observed input-output pairs together can miss the minimum adapter rank.
 
-**Reading guide.** Sections 1–4 treat identification. Sections 5–7 treat implementation and measurement. Section 8 gives the next-token calculation. Section 9 separates prior results and the proposed extension.
+**Reading guide.** Sections 1–4 treat identification. Sections 5–7 treat implementation and measurement. Section 8 gives the next-token calculation. Section 9 treats multilayer prediction. Section 10 separates prior results and proposed extensions.
 
 ## 1. What a demonstration can identify
 
@@ -213,13 +213,91 @@ Indeed a protected centered edit factors through $\Pi$, so its predictions have 
 
 A proof demonstration gives selected tokens, not these distributions. One-hot targets even violate strict positivity. Smoothing or using a teacher's logits introduces an additional choice. A tied embedding, updates inside attention, quantization or changed earlier layers also alter the model. A successful rank in a training run supplies an upper bound for its particular criterion. Failure to optimize supplies no general lower bound.
 
-## 9. Literature, scope and status
+## 9. A multilayer prediction before optimization
+
+A training example usually specifies a task at the output, leaving the intermediate corrections unknown. Fix the base network, a finite batch of inputs, the target outputs, the permitted update sites and the loss tolerance. We ask for the least **per-matrix rank cap** permitting a solution on this batch, independent of the optimizer. This is a representability question. Scores on unseen proofs are a separate question.
+
+### 9.1 A general feasibility test with unknown intermediate states
+
+**Proposition 7 (shared weights on a finite computation).** Consider a finite acyclic computation of fixed operations and editable linear maps. A reused weight has one shared update. Assign candidate values to the intermediate states, respecting the input, output and fixed operations. At site $j$ concatenate all inputs to the same weight into $X_j$, and all proposed outputs of that weight minus $W_jX_j$ into $D_j$. Include any protected directions as additional columns with zero changes. A rank budget $r_j$ is feasible exactly when there is such an assignment satisfying, for every weight,
+
+$$
+\ker X_j\subseteq\ker D_j,\qquad \operatorname{rank}D_j\le r_j.
+$$
+
+**Proof.** An actual forward pass supplies the assignment. Conversely build each update by Proposition 3 on the concatenated columns. Induction in computation order reproduces every assigned state. $\square$
+
+The least common rank is therefore the minimum over compatible assignments of the largest local residual rank, or infinity if none exists. This removes factor matrices from the question but can leave a difficult nonlinear search. Freezing every hidden state at its *old* value generally excludes valid edits. For a transformer this statement can include fixed attention and normalization operations on prescribed token sequences. It supplies no efficient general inference procedure.
+
+### 9.2 A bound from activation patterns
+
+Let $H_0$ be the input batch and $H_j=\phi_j(W_jH_{j-1})$ with entrywise activations and fixed biases suppressed. Use primes for the edited network. For each entry let $M_j$ be the scalar secant slope of the activation between old and new preactivation, choosing any valid common slope at unchanged entries. Then
+
+$$
+H'_j-H_j=M_j\odot\left(W_j(H'_{j-1}-H_{j-1})+E_jH'_{j-1}\right).
+$$
+
+If $\operatorname{rank}M_j\le h_j$ for all allowed edits, then
+
+$$
+\operatorname{rank}(H'_L-H_L)\le
+\sum_{j=1}^L r_j\prod_{i=j}^L h_i.
+$$
+
+Indeed the entrywise product of two rank-one matrices has rank at most one. Expand each argument as a sum of rank-one terms and iterate the resulting inequality. With identity activations every $h_i$ may be one. For a ReLU whose signs provably stay fixed, the old binary mask supplies $M_j$. A sufficient condition is a preactivation perturbation bound strictly below every absolute preactivation. With sign changes the old mask alone is insufficient. Softmax across tokens is not entrywise.
+
+If the right side is $s$, the sum of squared singular values of the requested output change beyond $s$ lower bounds squared Frobenius error. This bound is useful before training only if the $h_i$ can themselves be bounded beforehand. The next family allows a sharper exact calculation.
+
+### 9.3 One nonlinear layer and a chain of linear edits
+
+Partition $n$ coordinates into blocks of positive sizes $b_1,\ldots,b_g$. Let $J_b$ be the all-ones matrix and put $A_i=I_{b_i}+J_{b_i}$, $H=\operatorname{diag}(A_i)$. Take the input batch $I_n$. Use $L\ge2$ separately editable square layers. The first weight has diagonal blocks $A_i$ and every off-block entry equal to $-1$. Follow it by ReLU. The second weight is $H^{-1}$ and every remaining weight is identity, with no further nonlinearities. For every partition the initial output is $I_n$.
+
+Require each update $E_j$ to have rank at most $r_j$ and **each entry** of each update to have absolute value at most $1/2$. This is a bound on the product of the LoRA factors, not an operator-norm bound. The first ReLU mask stays fixed. Ask for output $I_n+D$ with $D=\operatorname{diag}(\delta_1,\ldots,\delta_n)$ and $|\delta_a|\le1/4$.
+
+**Theorem 8 (block sizes and the rank budget).** In each block discard the $r_1$ largest absolute requested changes, or all if there are fewer. Pool the remainder and discard its $s=\sum_{j=2}^L r_j$ largest magnitudes. The **exact minimum squared Frobenius error** is the sum of squares still left. In particular, for a common nonzero change $\delta$ it is
+
+$$
+\delta^2\max\left(0,n-\sum_i\min(b_i,r_1)-s\right).
+$$
+
+With uniform cap $r$, the smallest rank for exact fit is the least nonnegative integer satisfying
+
+$$
+\sum_i\min(b_i,r)+(L-1)r\ \ge\ n.
+$$
+
+**Lower bound.** The edited first output is $H+F$ with $F$ the block diagonal part of $E_1$. Each block has rank at most $r_1$. Applying the original second weight gives $I_n+B$ where $B=H^{-1}F$ is block diagonal with the same block rank limits. The extra term $E_2(H+F)$ has rank at most $r_2$. Every later identity layer adds $E_j H'_{j-1}$ of rank at most $r_j$. Thus the total update is $B+C$ with $\operatorname{rank} C\le s$, even with interactions among edits.
+
+For each block, $\sigma_\ell(D_i-B_i)\ge\sigma_{\ell+r_1}(D_i)$, padding by zeros. Indeed adding $B_i$ to a best rank-$(\ell-1)$ operator-norm approximation of $D_i-B_i$ gives a rank-at-most-$(\ell-1+r_1)$ approximation of $D_i$ with that same error. Pooling and sorting preserves this coordinatewise lower bound. The best rank-$s$ correction to $D-B$ can remove only its largest $s$ singular values in squared Frobenius loss. This proves the claimed lower bound.
+
+**Attainment.** In block $i$ let $S_i$ select the first discarded coordinates by columns of the identity and let $\Delta_i$ be the diagonal of their desired changes. Form $U_i=A_i S_i\Delta_i$ and $V_i=S_i$, padding both with zero columns to width $r_1$. Stack the $U_i$ vertically into $U$ and the $V_i$ vertically into $V$. Set $E_1=UV^\top$. Its rank is at most $r_1$ regardless of the number of blocks. Each entry is either zero or a single entry of some $A_i$ times a change, hence bounded by $1/2$. The mask deletes the off-block products. Left multiplication by $H^{-1}$ now gives precisely the first selected diagonal corrections.
+
+Divide the globally discarded coordinates into disjoint sets of sizes at most $r_j$ for $j\ge2$. Let $T_j$ be the requested diagonal correction on the corresponding set and zero elsewhere. Set $E_2=T_2H^{-1}$ and $E_j=T_j$ for $j>2$. These obey the entry bound since $A_i^{-1}=I_{b_i}-J_{b_i}/(b_i+1)$. Multiplication creates no unwanted products because the selected diagonal supports are disjoint. Only the unselected changes remain as errors. $\square$
+
+### 9.4 What a rank count misses
+
+For $n=12$, $L=2$ and identical nonzero diagonal changes, compare these hand calculations. The requested output changes all have rank twelve.
+
+| Block sizes | Least common rank | Reason |
+|---|---:|---|
+| 12 | 6 | Two layers supply at most $2r$ directions. |
+| 10, 1, 1 | 5 | For $1\le r\le10$ the capacity is $2r+2$. |
+| 4, 4, 4 | 3 | For $r\le4$ it is $4r$. |
+| Twelve singletons | 1 | One shared first-layer direction suffices. |
+
+The middle two activation masks both have rank three. Their block sizes make the difference. For $g$ equal blocks the formula simplifies to $\lceil n/(g+L-1)\rceil$. At the extremes the same observed task can require rank one or $\lceil n/L\rceil$. These are different frozen weights with the same input-output behavior **on the specified batch**. The comparison does not assert global functional equivalence. The masks store routing information in the base network and the teacher knows this routing in advance.
+
+This identifies a concrete obstacle to predicting rank from a mathematical curriculum. A shared correction can be reused wherever the frozen model already separates the relevant contexts. Analogy to attention is a hypothesis. An empirical attention heat map is not a certified ReLU partition.
+
+## 10. Literature, scope and status
 
 **Identification.** Goldman and Kearns formalized target-dependent teaching. Liu, Zhu and Ohannessian studied its dependence on the learner. Brânzei, Paparas and Recker study ordered search in rounds. Section 2 also specializes test cover. The fraction counts and hyperplane observation are elementary.
 
 **Adapter geometry.** Hu et al. introduce low-rank adaptation. Zeng and Lee give expressivity results for networks. GeLoRA uses intrinsic dimensions of hidden representations for allocation. Zhang et al. study data-dependent conditioning and sufficient overparameterization for optimization. AlphaEdit uses the null space of preserved knowledge. These works address related questions with different objectives. Section 8 combines elementary linear interpolation with the softmax shift ambiguity familiar from Yang et al.
 
 **Certificate geometry.** The scalar count in Section 6 follows established affine rank theory. The numerical constant in Theorem 5 already occurs in Skorski, Theorem 1, equation (4), for mean squared length distortion. For aligned spherical probes and $E=A^\top A$, our loss is exactly that distortion. We make no priority claim for the value, projection construction or fourth-moment designs. The narrower candidate for scrutiny is the finite teacher's optimization over arbitrary unit bilinear pairs against arbitrary nonsymmetric edits, including the necessity of alignment and moment matching for every intermediate rank. The literature check did not establish priority for this combination.
+
+**Multilayer placement.** Zeng and Lee study adapting networks to other networks, including depth versus rank tradeoffs. Paischer et al. use activation variance for initialization and allocation. Conangla Planes gives task-dependent attention bounds under explicit assumptions. Barazandeh studies how factor norm constraints affect spectral and distributional questions. The constraints, losses and quantifiers matter. The block proof uses standard rank inequalities and low-rank approximation. The specific result to scrutinize is the matching construction for unequal stable blocks, separately editable layers and nonuniform diagonal changes in Theorem 8. We have not established novelty. It is an exact finite-batch calculation for a constructed family with a single nonlinear stage.
 
 **Evidence.** This is a theory draft. No neural training, empirical rank estimation, independent review or Lean formalization of these results has been performed. The [companion protocol](protocol.md) distinguishes premise retrieval, output-head interpolation and proof generation. Their endpoints are different.
 
@@ -241,3 +319,6 @@ A proof demonstration gives selected tokens, not these distributions. One-hot ta
 - C. de Seguins Pazzis, [Large affine spaces of matrices with rank bounded below](https://arxiv.org/abs/1102.4027).
 - M. Skorski, [Random Embeddings with Optimal Accuracy](https://arxiv.org/abs/2101.00029), Theorem 1.
 - A. Elzenaar and S. Waldron, [Putatively optimal projective spherical designs with little apparent symmetry](https://arxiv.org/abs/2405.19353), for context on finite moment designs.
+- F. Paischer et al., [Parameter Efficient Fine-tuning via Explained Variance Adaptation](https://arxiv.org/abs/2410.07170).
+- G. Conangla Planes, [How Much Rank Does LoRA Need? Rank-Error Bounds for Transformer Attention](https://arxiv.org/abs/2608.26052).
+- B. Barazandeh, [What Does the Rank Buy? A Spectral and Distributional Analysis of Low-Rank Adaptation](https://arxiv.org/abs/2609.32002).
