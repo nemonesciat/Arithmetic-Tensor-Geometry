@@ -221,6 +221,20 @@ Use this after the discussion of compatible observations and before the feedback
 
 **Proof scope.** The new Lean lemmas cover the address translation obstruction, numerical length inequality, marking barrier, price inequality and even-coordinate fact. The classification, exact depth and topological reductions are manuscript arguments.
 
+## What the observer must compute
+
+[Paper LVI · What does an observer pay to think?](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/When-thinking-costs) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lvi-thinking.pdf) · [TeX](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lvi-thinking.tex) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/ThinkingCost.lean)
+
+Give two observers the same cycle of n binary edge labels. One receives all the labels in one bundle. The other receives the parity and the last n−1 labels. Each can reconstruct the other's data. Ask which observer can tell immediately whether the labels come from vertex differences. The first needs n−1 two-input gates or tests in the worst case. The second needs none. Moving a sum into the instrument moves the work outside the observer's budget.
+
+Develop three steps in order.
+
+1. **Trace a decision backwards.** Each charged binary gate or one-register test adds at most one necessary source. For one additive answer modulo M, minimize the bundle prices plus the cost of combining a spanning set of scalar readings. Prime powers share physical probes.
+2. **Trace just the positive decisions.** On a cactus with m cycles, k edits and tolerance m−k, an all-odd input forces exactly k edits. Their locations alone force the mask. The k shortest cycles give simultaneous optimal read and work counts.
+3. **Change the accounting boundary.** In the address task, reading one selected bit is cheap even after testing all address bits. Installing every probe the program can call is expensive. Compare observers by the smallest attainable class–answer relations for each budget. Keep joint answers in the comparison.
+
+Review draft outside the 52-paper index. Lean checks the register certificate and task domination criterion. The arithmetic, graph and installation results are manuscript arguments. Next ask whether shared edges permit unbounded adaptive savings with ordinary Hamming error, and what changes if instruments themselves must be built from charged gates.
+
 ## How to read the evidence
 
 This is a guide to review drafts, not a completed volume. A linked Lean declaration may establish one step. The manuscript states the scope and assumptions. The trial tables describe finite measurements. The proposed experiments above are open work.

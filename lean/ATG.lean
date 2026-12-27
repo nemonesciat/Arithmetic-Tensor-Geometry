@@ -1,3 +1,4 @@
+import ATG.ThinkingCost
 import ATG.InformationCohomology
 import ATG.ObstructionCost
 import ATG.WitnessMemory
@@ -124,3 +125,6 @@ import ATG.CyclicRecovery
 #print axioms ATG.InformationCohomology.Refinement.barrier
 #print axioms ATG.InformationCohomology.Refinement.branch_price
 #print axioms ATG.InformationCohomology.even_coordinate
+
+#print axioms ATG.ThinkingCost.certificate
+#print axioms ATG.ThinkingCost.dominates

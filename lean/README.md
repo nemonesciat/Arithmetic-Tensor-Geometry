@@ -1,5 +1,9 @@
 # Lean proofs for Arithmetic Tensor Geometry
 
+[Paper LVI · What does an observer pay to think?](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/When-thinking-costs) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lvi-thinking.pdf) · [TeX](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lvi-thinking.tex) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/ThinkingCost.lean)
+
+The new draft charges for combining readings and branching. Lean checks the register certificate and task comparison in ATG.ThinkingCost. The cactus repair and arithmetic prices are manuscript results.
+
 [ATG.InformationCohomology](ATG/InformationCohomology.lean) · [Paper LV](../notes/visibility/paper-lv-information.pdf). Run `lake build ATG.InformationCohomology`. The six-edge arithmetic and abstract fixed-list lemma are checked. Revision 2 checks Selector.trivial_period, Selector.three_level, Refinement.barrier, Refinement.branch_price and even_coordinate. The full classification, decision bounds and cellular arguments remain on paper.
 
 [ATG.ObstructionCost](ATG/ObstructionCost.lean) · [Paper LIV](../notes/visibility/paper-liv-obstruction.pdf). Run `lake build ATG.ObstructionCost`. The transcript lemma, binary completion radius and minimax count game are checked. The passage to graphs, larger alphabets, randomized testers and strips remains on paper.

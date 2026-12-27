@@ -1,0 +1,138 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,hyperref}
+\definecolor{pine}{HTML}{08655E}
+\hypersetup{colorlinks=true,urlcolor=pine,linkcolor=pine,citecolor=pine,pdftitle={What does an observer pay to think?}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\cost}{\operatorname{cost}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\emergencystretch=2em
+\raggedbottom
+\begin{document}
+{\small\color{pine} PAPER LVI / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+\section*{\LARGE What does an observer pay to think?}
+{\large Joint prices for measurement, computation and installed probes}
+
+A device returns a thousand bits at once. To check their parity one can pay for 999 binary additions, or ask the maker to expose the parity on a wire. Both devices might determine exactly the same facts. They impose different costs on the observer.
+
+We give a simultaneous read and work bound for one additive answer, extend it to a multi-output repair problem on cactus graphs, and distinguish the price of a run from that of installing all its possible observations. A separate comparison theorem identifies what must agree for two observers to solve the same tasks under all budgets. The observer is deterministic and must succeed on every input.
+
+\section{The observer and the trace}
+A finite menu contains labelled bundles. Buying bundle $i$ once at price $c_i>0$ exposes a fixed list of scalar readings. A program may cache them. It may copy wires, supply constants and apply fixed unary maps for free. One unit of work buys either a scalar function of two available scalars or a test of one scalar that selects a continuation according to its value. A read names a literal bundle. Selecting a name or output as a function of data requires charged instructions. Output wires have fixed positions. Programs are finite and may be unrolled. We charge neither compilation nor the description of a gate. These conventions matter even for parity.
+
+\begin{lemma}[Trace certificate]\label{trace}
+On a run using $t$ units of work, select $k$ output positions. There are at most $k+t$ scalar readings from purchased bundles such that agreement on these readings forces the same control path and the same selected outputs.
+\end{lemma}
+\begin{proof}
+Walk backwards through the executed instructions. Start with the selected wires. At each test add its argument, even if both continuations would give the same result. Replace a needed gate output by its two inputs. Each operation increases the number of needed wires by at most one. A copy or unary map costs no increase. At a read retain each needed coordinate as a source, and discard constants. Replaying forward, all marked test values agree, so the program buys the same bundles and produces the marked outputs. Repeated sources count only once.
+\end{proof}
+
+The $k$ term accounts for direct access. Returning an entire already exposed vector costs zero work. When only some outputs matter, charging the full vector can destroy a lower bound. Section 3 uses precisely this distinction.
+
+\smallskip
+{\small\color{pine} Ben Krueger directed the inquiry and curates the project. OpenAI Codex developed the mathematical arguments, manuscript and Lean proofs. Independent review pending.}
+\newpage
+\section{One additive answer}
+Let $R=\mathbb Z/M\mathbb Z$, $M\ge2$. Inputs form a finite abelian group $Z$ killed by $M$, with a quotient $\pi:Z\to H$. Each scalar reading $p_j:Z\to R$ is additive. The required output is a nonzero additive $F=f\circ\pi:Z\to R$. Coordinates are labelled by their owning bundle. Write $C(J)$ for the total price of the distinct owners of $J$.
+
+\begin{theorem}[Joint frontier]\label{front}
+A program can spend at most $b$ on reads and $t$ on work on every input exactly when some set $J$ satisfies
+\[
+ F\in\operatorname{span}_R\{p_j:j\in J\},\qquad C(J)\le b,\qquad |J|-1\le t.
+\]
+In particular the minimum worst-case price at work rate $\lambda\ge0$ is
+\[
+ \min_{J\text{ spanning }F}\bigl[C(J)+\lambda(|J|-1)\bigr],
+\]
+with empty minimum $+\infty$. Fixed purchases suffice.
+\end{theorem}
+\begin{proof}
+Apply Lemma~\ref{trace} at zero to the single output. Its certificate $J$ forces $F$ to vanish on $\ker P_J$, where $P_J=(p_j)_{j\in J}$. Thus $F$ factors through a homomorphism $\phi$ from $U=P_J(Z)\subset R^J$ to $R$.
+
+For clarity we give the finite character extension argument \cite{conrad}. Adjoin a vector $v$ outside $U$ and let $n$ be its order modulo $U$. Then $n\mid M$ and $(M/n)\phi(nv)=0$, so $\phi(nv)$ is a multiple of $n$ in $R$. Choose $a$ with $na=\phi(nv)$. Set $\phi(u+sv)=\phi(u)+sa$ for integers $s$. Two presentations differ by a multiple of the relation $nv\in U$, so the extension is well defined. Iterate to reach $R^J$. Evaluating on the standard basis gives the required coefficients.
+
+Conversely buy those owners, scale the wires and add them with $|J|-1$ gates. The same zero run bounds the weighted cost directly, even if the worst read and work counts occur on different inputs.
+\end{proof}
+
+\textbf{Geometric reading.} Over $\F_2$, take $Z=\ker\delta^q$ in a finite cell complex, $H=H^q$, and evaluate on a cycle $y$ representing a nonzero class. Use one coordinate per cell with individual price $c_e$. Two cycles agree on all cocycles exactly when their difference belongs to $(\ker\delta^q)^\perp=\operatorname{im}\partial_{q+1}$. The price is therefore
+\[
+ \min_{z\in y+\operatorname{im}\partial_{q+1}}
+ \sum_{e\in\operatorname{supp}z}(c_e+\lambda)-\lambda .
+\]
+This reduces online pricing to weighted homology localization \cite{chen,borr}. Finding the best representative offline may itself be expensive.
+\newpage
+\section{An ordinary network with a tight repair budget}
+
+Let a finite simple connected cactus have $m$ simple cycles of lengths $L_1\le\cdots\le L_m$. Different cycles share no edge. An input labels every edge by a bit. One unit buys one edge reading. Output an edge mask with at most $k$ ones. After adding this mask modulo two, at most $m-k$ further edge flips may be needed to make the labels differences of vertex bits. Take $1\le k\le m$.
+
+Indeed, deleting one edge per cycle leaves a tree. Integrating along it gives vertex bits, and each deleted edge agrees exactly when its cycle has even parity. An odd cycle needs a flip and one flip suffices. Thus the distance to a gradient is the number of odd cycles.
+
+\begin{theorem}[Cactus repair]\label{cactus}
+Put $S_k=\sum_{i=1}^k L_i$. Every successful observer has a single run costing at least $S_k$ reads and $S_k-k$ work. One fixed observer attains both bounds simultaneously.
+\end{theorem}
+\begin{proof}
+Choose an input on which every cycle is odd. To remove at least $k$ defects with $k$ flips the mask must have exactly one flip on each of $k$ distinct cycles and none elsewhere.
+
+Trace back only the $k$ output positions carrying a one. Agreement on the resulting certificate forces all these ones. The mask budget precludes any additional one, hence forces the whole mask. If an edge in any selected cycle were absent from the certificate, toggle its input bit. This leaves the mask unchanged but makes that cycle even before repair and odd afterwards. The other $m-k$ untreated cycles remain odd. This violates the tolerance.
+
+Consequently the certificate contains all the edges of the selected cycles, at least $S_k$ distinct readings. Lemma~\ref{trace} gives $k+t\ge S_k$. For equality read the $k$ shortest cycles and use $L_i-1$ XOR gates on each. Send its parity to one designated edge and zero elsewhere. Only untreated cycles can remain odd.
+\end{proof}
+
+\textbf{Example.} Three cycles of lengths $3,4,8$ joined by bridges can tolerate one remaining defect with two edits. The cheapest plan reads seven edges and spends five gates. The bridges never enter the calculation.
+
+\textbf{Boundary.} The tight mask budget forces the untraced zeros. With spare flips this proof no longer fixes them. Shared edges can also let one flip repair several cycles. We leave open whether ordinary unweighted simple graphs with individual edge reads and Hamming repair admit an unbounded adaptive advantage. The following separation uses a designed tolerance.
+\newpage
+\section{Arithmetic and the cost of a controller}
+\textbf{Sharing across primes.} For $M=\prod_a p_a^{e_a}$, a support spans $F$ exactly when its reductions span the corresponding target for every prime power. Necessity follows by reduction. For sufficiency pad each local coefficient vector with zeros on the union of the supports and combine coordinatewise by the Chinese remainder theorem. Thus one optimizes the price of the union jointly. Local minima alone need not specify that union.
+
+For $Z=R=\mathbb Z/6$, let $F(x)=x$. Offer $3x$ and $4x$ at one unit each and $x$ at four units. Each cheap reading vanishes in one component. Together they sum to $x$. The price is $\min(2+\lambda,4)$, so at $\lambda=2$ a direct instrument ties the pair. The prime decomposition is fixed while the preferred instrument changes.
+
+\textbf{An access obstruction.} Take a circle with a two-cell attached by a map of degree $p$ for prime $p$. With coefficients $R=\mathbb Z/p^e$, $e\ge2$, the cochain differential in degree one is multiplication by $p$. Thus $H^1=p^{e-1}R$ and $H^2=R/pR$ \cite{hatcher}. Give each degree only the ambient reading $x\mapsto p^{e-1}x$. It vanishes on every degree-one cocycle but identifies every degree-two class. No amount of work can recover the nonzero inclusion $H^1\hookrightarrow R$ from this reading. The abstract groups are isomorphic.
+
+\begin{theorem}[Running versus installing]\label{addr}
+For every fixed work rate $\lambda\ge0$ the ratio of fixed to adaptive optimum can grow without bound. On the same family, if installing each distinct literal probe costs $\sigma>0$, the ratio over $K$ independent runs is at most $1+K(1+\lambda)/\sigma$.
+\end{theorem}
+\begin{proof}
+Use the address task of Paper LV \cite{lv,sanyal}. For $d\ge2$ set $m=2^d-1$, $N=d+m$. An input $(i,y)$ consists of $d$ address bits and $m$ data bits indexed by nonzero addresses. Either answer is valid at zero, otherwise return $y_i$. Equivalently the answer toggles all data bits or none so the addressed bit ends at zero. Any linear bit costs one read. Test the address bits in order, then return the named bit or a constant. This costs at most $d+1+\lambda d$.
+
+Every fixed list must have rank $N$. A nonzero kernel shift $(0,w)$ changes an addressed bit somewhere. For a shift $(b,w)$ with $b\ne0$, choose $i$ outside $\{0,b\}$ and set $y_i=0$, $y_{i+b}=1+w_{i+b}$ over $\F_2$. The two indistinguishable inputs demand opposite answers. This proves the first claim since fixed reads cost at least $N$.
+
+The union of all probes installed in an adaptive program also has rank $N$, by identical replay on a kernel pair. It costs at least $\sigma N$. Installing the coordinates, reading all and using the same tests costs at most $\sigma N+K(N+\lambda d)$ with fresh inputs and reset registers. Divide to obtain the bound. This counts named probes, not code length or random access by computed index.
+\end{proof}
+\newpage
+\section{What determines the whole economy?}
+Fix a finite class set $H$, finite named outputs $Y$ and a budget vector. For each affordable deterministic program $P$ retain the relation
+\[
+ D_P=\{(\pi x,P(x)):x\in Z\}\subseteq H\times Y .
+\]
+Different representatives of one class can yield different answers. A task accepts a relation $G$ of class and answer pairs. Success means $D_P\subseteq G$.
+
+\begin{theorem}[Comparison]\label{comp}
+Observer B solves every task that A solves exactly when each affordable $P$ of A admits an affordable $Q$ of B with $D_Q\subseteq D_P$. Equivalence is equality of the families of inclusion-minimal relations at every budget and output type.
+\end{theorem}
+\begin{proof}
+Use $D_P$ itself as a task. Conversely compose inclusions. Since there are only finitely many relations, each attainable relation contains a minimal attainable one. Mutual domination therefore identifies both minimal families.
+\end{proof}
+This is a deterministic order test in the spirit of Blackwell \cite{black}. It allows arbitrary class tasks. It gives neither an efficient enumeration nor a simulation preserving hidden correlations with later experiments.
+
+\textbf{Two incomplete summaries.} On an $n$-cycle compare one unit bundle of edge labels $x$ with the invertible bundle $(\sum x_i,x_2,\ldots,x_n)$ over $\F_2$. Both have identical residual uncertainty before and after purchase. Parity costs $n-1$ work in the first and zero in the second by Theorem~\ref{front}. Conversely on $\F_2^2$ offer $x,y,x+y$ individually for one each. Add a unit bundle $(x,y)$ to the second menu. All scalar linear prices agree, yet simultaneous recovery costs two reads versus one, since one bit cannot identify four states.
+
+\textbf{Scope and evidence.} Costly reasoning and probe complexity have established literatures \cite{hp,pd}. Our proposed contribution is the joint frontier under these conventions, the tight cactus application and the two charges on the same selector. Priority remains open. In \texttt{ATG.ThinkingCost}, \texttt{certificate} proves the output agreement bound for register plans with initial sources, gates and tests. \texttt{dominates} proves the relation criterion. Read scheduling, selected-output tracing, algebra, graph arguments and price applications are manuscript proofs.
+
+\begingroup\footnotesize
+\begin{thebibliography}{9}\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}
+\bibitem{conrad} K. Conrad. \href{https://kconrad.math.uconn.edu/blurbs/grouptheory/charthyshort.pdf}{Characters of finite abelian groups}.
+\bibitem{chen} C. Chen and D. Freedman. \href{https://doi.org/10.1137/1.9781611973075.129}{Hardness results for homology localization}.
+\bibitem{borr} G. Borradaile, E. W. Chambers, K. Fox and A. Nayyeri. \href{https://arxiv.org/abs/1607.05112}{Minimum cycle and homology bases of surface embedded graphs}.
+\bibitem{hatcher} A. Hatcher. \href{https://pi.math.cornell.edu/~hatcher/AT/AT.pdf}{Algebraic Topology}, cellular cohomology.
+\bibitem{lv} ATG project. \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lv-information.pdf}{Paper LV}, review draft, Theorem 6.
+\bibitem{sanyal} S. Sanyal. \href{https://arxiv.org/abs/1407.3500}{Sub-linear upper bounds on Fourier dimension of Boolean functions in terms of Fourier sparsity}.
+\bibitem{black} D. Blackwell. \href{https://doi.org/10.1214/aoms/1177729032}{Equivalent comparisons of experiments}.
+\bibitem{hp} J. Y. Halpern and R. Pass. \href{https://arxiv.org/abs/1106.2657}{I don't want to think about it now: Decision theory with costly computation}.
+\bibitem{pd} M. P\v{a}tra\c{s}cu and E. D. Demaine. \href{https://arxiv.org/abs/cs/0502041}{Logarithmic lower bounds in the cell-probe model}.
+\end{thebibliography}
+\endgroup
+\end{document}

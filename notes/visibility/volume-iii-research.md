@@ -1,5 +1,9 @@
 # Volume III research in book order
 
+[Paper LVI · What does an observer pay to think?](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/When-thinking-costs) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lvi-thinking.pdf) · [TeX](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lvi-thinking.tex) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/ThinkingCost.lean)
+
+The new draft charges for combining readings and branching. Lean checks the register certificate and task comparison in ATG.ThinkingCost. The cactus repair and arithmetic prices are manuscript results.
+
 [Paper LV · Informational cohomology](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Informational-cohomology) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lv-information.pdf) · [TeX](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lv-information.tex) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/InformationCohomology.lean)
 
 **Volume III · Which question can we afford to leave unanswered?** Place this case immediately after Paper LIV. The earlier parallel paths admit an optimal fixed plan. On six edges, however, four readings tell us which fifth reading is needed for a bounded correction. Every fixed plan needs six. Let the reader choose the edge before revealing the first four bits, then compare with the adaptive table on page 4.
