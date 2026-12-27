@@ -57,7 +57,7 @@ The [residue-field decoder](https://github.com/openai/math/blob/25d68c071b4859f8
 | $m$ independent rational points modulo torsion | All $c_j$ for $0\le j<m$ vanish |
 | All $c_j$ for $0\le j<m$ vanish | There are $m$ independent rational points modulo torsion |
 
-For example, if $c_0=c_1=0$ and $c_2\ne0$, the second direction gives two points and the first rules out three independent ones. This logical calculation assumes both directions. It gives no leading coefficient formula over the rationals.
+For example, if $c_0=c_1=0$ and $c_2\ne0$, the second direction gives two points and the first rules out three independent ones. This logical calculation assumes both directions. The rank calculation alone leaves the leading coefficient undetermined. The [25 December follow-up](synthetic-arithmetic-cohomology.md) treats the separate leading coefficient formula over number fields and the new comparison machinery.
 
 **Why a mean can mislead.** Choose a sign vector uniformly from $(1,1)$ and $(1,-1)$. Each outer product has rank one. Their mean is the identity of rank two. A full-rank average cannot certify even one full-rank realization.
 

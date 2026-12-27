@@ -1,5 +1,7 @@
 # Volume III research in book order
 
+[Synthetic arithmetic cohomology and strong BSD](../applied-atg/synthetic-arithmetic-cohomology.md) · External case study for Volume III. Which measurements recover rank, which recover ratios and which fix an absolute scale?
+
 [Volume III reading map](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/research/volume-iii/) assigns all 51 drafts to parts of the working outline. The earlier tables below preserve the original reading choices.
 
 ## Thread across the three books

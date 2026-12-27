@@ -178,6 +178,14 @@ Finally return to foundations. A different question arises when local tests alwa
 
 [Mixed dyadic lifting](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/l/#L-6) · [Local records and global histories](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/xlvi/) · [Editorial notes](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/volume-iii-research.md) · [Earlier synthesis · I–XLIII](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/research/)
 
+## Synthetic arithmetic cohomology and strong BSD
+
+Both 3t² and 17t² vanish to order two. What measurement distinguishes their scales? The 25 December 2026 OpenAI manuscripts give a leading coefficient formula for abelian varieties over number fields. Follow the comparison from local point classes to global volumes, then test when two equal Selmer counts certify rational spanning.
+
+External reading guide. The formalization is reported by OpenAI. We have not replayed it locally.
+
+[Worked examples](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Synthetic-arithmetic-cohomology) · [Research note](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/applied-atg/synthetic-arithmetic-cohomology.md) · [External Lean scope](https://github.com/openai/math/blob/0364b3e06d1c3b91010358658966a9ae79491f15/lean/docs/387.md)
+
 ## How to read the evidence
 
 This is a guide to review drafts, not a completed volume. A linked Lean declaration may establish one step. The manuscript states the scope and assumptions. The trial tables describe finite measurements. The proposed experiments above are open work.

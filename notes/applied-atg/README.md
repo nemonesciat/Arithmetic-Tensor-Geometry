@@ -1,5 +1,7 @@
 # Applied arithmetic tensor geometry
 
+[Synthetic arithmetic cohomology and strong BSD](synthetic-arithmetic-cohomology.md) · External case study for Volume III. Which measurements recover rank, which recover ratios and which fix an absolute scale?
+
 [Volume III research](../visibility/volume-iii-research.md) · [Book outline](../../volume-iii/README.md) · [Wiki guide](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Applied-arithmetic-tensor-geometry)
 
 **When does translating a problem into tensors buy a theorem?** A useful translation turns a disputed possibility into a specific transformation, proves a bound respected by the allowed maps, and transfers the answer back with the error terms intact. A numerical encoding alone does none of these things.
