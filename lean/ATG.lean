@@ -1,5 +1,6 @@
 import ATG.LinkTensor
 import ATG.RestrictionCost
+import ATG.CircuitPrice
 import ATG.Forbidden
 import ATG.LocalGap
 import ATG.GaloisCapacity
@@ -234,3 +235,12 @@ import ATG.CyclicRecovery
 #print axioms ATG.RestrictionCost.minimum
 #print axioms ATG.RestrictionCost.example_gap
 #print axioms ATG.RestrictionCost.common
+#print axioms ATG.CircuitPrice.one
+#print axioms ATG.CircuitPrice.bound
+#print axioms ATG.CircuitPrice.tight
+#print axioms ATG.CircuitPrice.leaf
+#print axioms ATG.CircuitPrice.reachSize
+#print axioms ATG.CircuitPrice.prune
+#print axioms ATG.CircuitPrice.split_bijection
+#print axioms ATG.CircuitPrice.pivot_product
+#print axioms ATG.CircuitPrice.clique_threshold
