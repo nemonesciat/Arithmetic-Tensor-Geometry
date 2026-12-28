@@ -1,3 +1,4 @@
+import ATG.DimensionSearch
 import ATG.ObservationOrder
 import ATG.FrobeniusFlags
 import ATG.LocalBarrier
@@ -181,3 +182,10 @@ import ATG.CyclicRecovery
 #print axioms ATG.ObservationOrder.visible
 #print axioms ATG.ObservationOrder.align
 #print axioms ATG.ObservationOrder.commonFrame
+
+#print axioms ATG.DimensionSearch.minimumPath
+#print axioms ATG.DimensionSearch.chartBound
+#print axioms ATG.DimensionSearch.dimension_injective
+#print axioms ATG.DimensionSearch.discarded
+#print axioms ATG.DimensionSearch.increment
+#print axioms ATG.DimensionSearch.price_step

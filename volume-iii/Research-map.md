@@ -1,5 +1,17 @@
 # Volume III · The geometry of mathematical information
 
+### Reading dimension from cyclic actions
+
+[Paper LXIII · Reading p-adic dimension from action cost](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Reading-p-adic-dimension-from-action-cost) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxiii-dimension.pdf) · [Typst](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxiii-dimension.typ) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/DimensionSearch.lean) · [Exact checks](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/check_dimension.py) · Review draft outside the indexed collection.
+
+Teach this after LXII. Keep the size of a single question distinct from the number of questions. A transitive abelian action has a kernel that individual probes can reveal. Draw 28 candidates for the binary rank-three, precision-two experiment. One primitive direction selects a normalized chart of 16 rows when its image is a unit. A generic ternary code could index all 28 candidates with four letters. The affine coset cover forces five permitted probes.
+
+For the arithmetic plate, label the two axes by the degree-nine quotients at conductors 19 and 37. Overlay the five probe directions of §6, and show only the cycle lengths as replies. The learner knows the ambient quotient. Prime height and computation are unpriced. Link to the dual projective point search and punctured coset-cover theorems in the bibliography.
+
+For the depth plate, put precision h on the horizontal axis and subgroup depth n on the vertical axis. In each cell plot the increment in normalized reference cost divided by p−1. Use the central extension in §4 with p=3 and s=1. The third direction survives through h=n+1. Compare its abelianization as a separate two-dimensional group, where the extra cyclic factor disappears on taking powers. This pair agrees at every precision at depth zero. Use continuous H¹ and the connecting map into H² to derive the breakpoint before introducing analytic dimension. Do not identify it with all second cohomology.
+
+Review targets include the one-query gap for mixed lengths without a reference, the general transitive degree problem, and a height-weighted price for acquiring arithmetic probes. Lean covers the adversary, conditional chart bound and scalar cost identities. The geometric and cohomological inputs remain in the manuscript.
+
 ### Order of a joint observation
 
 [Paper LXII · How many transformations must be observed together?](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Observation-order-and-hidden-trace) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxii-order.pdf) · [Typst](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxii-order.typ) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/ObservationOrder.lean) · [Exact checks](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/check_order.py)

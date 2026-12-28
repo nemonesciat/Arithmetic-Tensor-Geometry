@@ -1,5 +1,7 @@
 # Volume III — The Geometry of Mathematical Information
 
+[Paper LXIII · Reading p-adic dimension from action cost](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Reading-p-adic-dimension-from-action-cost) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxiii-dimension.pdf) · [Typst](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxiii-dimension.typ) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/DimensionSearch.lean) · [Exact checks](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/check_dimension.py) · Review draft outside the indexed collection.
+
 [Paper LXII · How many transformations must be observed together?](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Observation-order-and-hidden-trace) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxii-order.pdf) · [Typst](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxii-order.typ) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/ObservationOrder.lean) · [Exact checks](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/check_order.py)
 
 [Primes, Galois groups and tensor transformations](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Primes-Galois-groups-and-tensor-transformations) · Review draft outside the indexed collection.
