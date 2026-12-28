@@ -1,6 +1,6 @@
 # Arithmetic Tensor Geometry • 16-page paired edition
 
-The [36-page master abridgment](master/README.md) extends the paired edition through Volume III and research drafts I–LXX.
+The [56-page master guide](master/README.md) extends the paired edition through Volume III and research drafts I–LXX.
 
 [Updated 16-page guide](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/compact/ATG-16.pdf) · [Original edition](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/compact/ATG-16-original.pdf)
 

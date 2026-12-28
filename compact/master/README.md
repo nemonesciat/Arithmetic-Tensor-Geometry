@@ -1,23 +1,28 @@
-# What Survives Transformation? · Master abridgment
+# What Survives Transformation? · Master guide
 
-[36-page PDF](ATG-Master.pdf) · [Searchable text](ATG-Master.txt) · [Index of research drafts](Sources.csv)
+[Illustrated PDF](ATG-Master.pdf) · [Searchable text](ATG-Master.txt) · [Alphabetical index](Index.tsv) · [Project papers](Sources.csv) · [External references](External-sources.csv)
 
 Ben Krueger directed and curated the project. OpenAI Codex developed the exposition and calculations.
 
-| Pages | Contents |
+The revised edition comprises an unnumbered cover and 56 numbered pages. The cover links to six sections. Printed page 14, for example, is the fifteenth page of the PDF. The text edition uses the same 112 topic numbers and Typst notation for mathematics.
+
+| Printed pages | Contents |
 | --- | --- |
-| 1–16 | Selected arguments from Volumes I and II, revised from the [paired edition](../README.md) |
-| 17–21 | The twenty chapters of [Volume III](../../volume-iii/README.md), in order |
-| 22–23 | First jets, stable charts, the complex of lower twists and the normalization of a leading term |
-| 24–32 | Research drafts I–LXX, with a link at each Roman numeral |
-| 33–36 | Glossary of terms, definitions and equations, with references to the exposition |
+| 1–2 | Orientation and mathematical dependencies |
+| 3–20 | Volumes I and II, expanded from the [paired edition](../README.md) |
+| 21–30 | The twenty chapters of [Volume III](../../volume-iii/README.md), in order |
+| 31–34 | Arithmetic bounds, local witnesses, first jets, stable charts, lower twists and leading coefficients |
+| 35–43 | Project papers I–LXX |
+| 44 | Joint records and compatible corrections |
+| 45–52 | Definitions and equations |
+| 53–56 | Notation, alphabetical index and sources |
 
 ## Questions for independent review
 
-1. Which definitions or hypotheses are missing at the transition from the paired edition to Volume III? In particular, examine the distinction between the arithmetic base, the classical shtuka and the arithmetic constructions.
-2. Compare the argument on page 22 with [§10.16](../../volume-iii/chapters/10.tex). Is the choice of a single frame for all indices explicit throughout the calculation?
-3. Compare pages 22–23 with [§§16.17–20](../../volume-iii/chapters/16.tex). Identify any step for which the passage from finite complexes to charts or the subsequent cohomological comparison requires further justification.
-4. Where does compression obscure the distinction between a general result, a conditional argument and a finite computation? The linked manuscripts supply the precise hypotheses. Formal verification covers selected steps.
-5. Do the definitions and equations on pages 33–36 preserve the hypotheses and conventions of the corresponding passages?
+1. On page 14, compare the upper bound with [Theorem 1.1 of the December preprint](https://hexagonmath.org/pdf/2612.05793v1#page=3) and the quantifiers in the lower bound with [Theorem 1.1(2) of the November preprint](https://hexagonmath.org/pdf/2611.01211v1#page=1). Does the distinction between a supremum and its attainment remain clear in the matrix multiplication example?
+2. Check the calculations and diagrams on pages 3–4, 9 and 19 at normal reading size. Are the specified inputs, signs, coordinates and transformations legible and consistent with the text?
+3. On pages 15–19 and 29, distinguish each worked calculation from any result attributed to an external manuscript. Check the precise use of the critical-line hypothesis on page 29. The Beal formalization is reported from the authors’ scope note and was not replayed for this edition.
+4. On pages 31–34, compare the arguments with [§10.16](../../volume-iii/chapters/10.tex), [§§16.17–20](../../volume-iii/chapters/16.tex) and [§§18.4–7](../../volume-iii/chapters/18.tex). Identify any hypotheses lost in compression, especially those on frames, transition maps and local witnesses.
+5. Which definitions, cross-references or source locators remain insufficient for a reader using the printed edition alone?
 
-For each finding, cite the master page and topic number, the relevant source passage and a proposed correction. The text edition retains the PDF numbering and uses Typst notation for mathematics.
+For each finding, give the printed page, topic number, relevant source passage and proposed correction. Distinguish a mathematical error from an omitted justification, a question of attribution or a typographical defect.
