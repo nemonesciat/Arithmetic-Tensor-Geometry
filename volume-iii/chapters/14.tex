@@ -101,7 +101,18 @@ For a growing square $[-T,T]^2$ the two counts are
 \]
 Each divided by $4T^2$ tends to one. A leading term which retains the volume may discard the position of the first nonzero point. Arithmetic section lengths will involve another normalization, logarithmic in the number of points.
 
-\fsec{160}{14.8}{The count at a finite scale}
+\fsec{1045}{14.8}{A lattice with a changed frame}
+Let $L\subset\RR^2$ have basis $(2,0),(0,3)$. The second basis vector may be replaced by its sum with the first. The new matrix of columns has determinant six and the inverse basis change subtracts the first column from the second.
+\fplate{\begin{center}\includegraphics[width=.74\linewidth,trim=17 180 17 60,clip]{plates/shape-plate.pdf}\end{center}\capline{A26}{A unimodular shear in the domain. The last direction is held fixed. The first two columns still generate the rectangular lattice.}}
+For the bound $|x|,|y|\le R$ the number of points of $L$ is
+\[
+          (2\lfloor R/2\rfloor+1)(2\lfloor R/3\rfloor+1).
+\]
+Using the sheared basis gives the inequalities $|2a+2b|\le R$, $|3b|\le R$. For each fixed $b$ the range of $a$ is translated by an integer, preserving its cardinality. This verifies equality of the counts at every radius.
+
+Now replace $L$ by $\Z\oplus6\Z$. The covolume remains six. At $R=2$ the original count is three and the new count is five. At large radii each count is $4R^2/6+O(R+1)$ by direct expansion. The common leading term is insensitive to the discrepancy at the first few radii. In logarithmic growth calculations even the constant factor in this leading term may disappear.
+
+\fsec{160}{14.9}{The count at a finite scale}
 Take a prime $p$, real $A$ and $s\ge0$. Write $B=A[\infty]-s[p]$ in logarithmic units. At integral scale $N>0$ put
 \[
       r_N=\lceil Ns/\log p\rceil,\qquad
@@ -133,7 +144,7 @@ The intervals are rescaled to the same width. The larger spacing at the third st
 
 At alternate steps the interval and the spacing both double. The unchanging count at one of these steps gives no indication of the long-run rate.
 
-\fsec{161}{14.9}{The limiting length}
+\fsec{161}{14.10}{The limiting length}
 The elementary estimate $Ns\le r_N\log p<Ns+\log p$ gives
 \[
             p^{-1}e^{N(A-s)}<T_N\le e^{N(A-s)} .
@@ -153,7 +164,18 @@ Taking logarithms, dividing by $N$ and passing to the limit proves
 \end{tikzpicture}\end{center}}
 Here $w=A-s$. Each finite-place rounding error is bounded independently of $N$. For any fixed finite collection of places their total is bounded by the sum of their logarithmic weights. The same argument gives $w(B)_+$ for every finitely supported family of rational-place bounds.
 
-\fsec{162}{14.10}{The boundary of growth}
+\fsec{1046}{14.11}{Several finite restrictions}
+Take a finite set of primes $P$. Put a lower bound $r_p(N)=\lceil Ns_p/\log p\rceil$ on the valuation at $p\in P$, require integrality elsewhere and impose $|x|\le e^{NA}$. The allowable lattice is $d_N\Z$ with $d_N=\prod_{p\in P}p^{r_p(N)}$. Indeed $x/d_N$ has nonnegative valuation at every finite prime and must be an integer.
+
+With $w=A-\sum s_p$ and $K=\prod_{p\in P}p$ one obtains
+\[
+       K^{-1}e^{Nw}< e^{NA}/d_N\le e^{Nw}
+\]
+for nonempty $P$, and equality with $e^{Nw}$ for $P$ empty. Thus the normalized logarithm of the count tends to $w_+$. More precisely for $w>0$ the error in the unnormalized logarithm from $Nw$ lies between $-\log K$ and $\log3$ once $e^{Nw}\ge K$.
+
+At the boundary $w=0$ every rounding error is nonnegative. The count reaches three precisely when every exponent before rounding is integral. With $s_2=(\log2)/2$ and $s_3=(\log3)/3$ this occurs exactly at multiples of six. The two finite places remain visible in the schedule of exceptional scales, even though their combined normalized count is zero.
+
+\fsec{162}{14.12}{The boundary of growth}
 Take $A=s>0$. Then $T_N\le1$. Equality holds precisely when $Ns/\log p$ is integral. Thus the count is three at those scales and one at every other scale.
 
 For $s=\tfrac12\log p$ both counts occur infinitely often. For $s=\sqrt2\log p$ the count is always one. For $s=\log p$ it is always three. The normalized logarithm tends to zero in all three cases.
@@ -165,7 +187,16 @@ In the synthetic theory the length of the degree-zero section object for this bo
 
 A finite set of bounded sections, its generator count and the limiting length are three distinct pieces of information. In particular the vanishing of the last cannot be used to infer the absence of individual nonzero integers at finite scale.
 
-\fsec{163}{14.11}{Two sorts of symmetry}
+\fsec{1047}{14.13}{The loss of addition at a finite scale}
+At zero bound the rational numbers integral everywhere finite and of absolute value at most one are $-1,0,1$. This set is symmetric under negation. It fails to be an additive subgroup since $1+1=2$ exceeds the bound. A partial addition on the set would have to specify its domain. The group it generates inside $\Q$ is $\Z$, of infinite cardinality.
+
+Two distinct operations are available when bounds vary. For finite places the ultrametric inequality preserves a common bound under addition. At the real place a common radius $R$ may have to be increased to $2R$. On multiplying two rational numbers the local bounds multiply, hence logarithmic bounds add. In particular multiplication gives a map of sets
+\[
+                S(NB)\times S(NC)\longrightarrow S(N(B+C)).
+\]
+It need have neither uniqueness of factorization into bounded elements nor surjectivity. For instance with integral finite conditions and real radius two on each factor, the integer three belongs to the target of radius four and has no such factorization. A tensor product law for section objects requires more structure than this map of sets.
+
+\fsec{163}{14.14}{Two sorts of symmetry}
 A unimodular change of integral basis preserves the entire lattice. To preserve the lengths of vectors in a fixed Euclidean metric it must also be an isometry. These two conditions can be examined separately even in a plane.
 \fplate{\oplate{units}
 \capline{51}{The two shears are inverse integral changes of coordinates. The first sends the second basis vector to $(2,1,0)$, of Euclidean length $\sqrt5$.}}
@@ -173,7 +204,7 @@ If a basis is changed passively, its Gram matrix must also be changed. For $v=Uv
 
 The rational scalar of the product formula changes every local coordinate at once. A separate arbitrary change at each place need not arise from a rational scalar. This distinction between simultaneous and independent changes is one of the reasons to retain the maps as well as the numbers in arithmetic comparison.
 
-\fsec{164}{14.12}{Several variables and one bound}
+\fsec{164}{14.15}{Several variables and one bound}
 Let $A,B>0$ and consider pairs of integers with $|x|\le e^{NA}$ and $|y|\le e^{NB}$. Their number is the product of the individual counts. Consequently its normalized logarithm tends to $A+B$.
 
 By contrast the tensor product of two objects of respective multiplicative lengths $A,B$ has length $AB$. The choice of objects is decisive. A pair of sections is an element of a Cartesian product. A section with two independent indices may require a sum of many products.
@@ -188,7 +219,7 @@ Its normalized dimension tends to $AB$ after division by $N^2$. The new scale re
 
 The earlier count of rational sections proves a one-axis formula. It supplies no tensor category by itself. The passage to several arithmetic axes requires a construction that specifies how the indices, the local restrictions and their sizes are combined.
 
-\fsec{165}{14.13}{A finite filtration}
+\fsec{165}{14.16}{A finite filtration}
 Fix an integer $r\ge1$. In the group $M=\Z/p^r\Z$ consider
 \[
                    M\supset pM\supset\cdots\supset p^rM=0 .
@@ -203,7 +234,7 @@ This is the amount deducted by the finite condition in the interval calculation 
 
 There is no general multiplicativity of this $\lambda$ under tensor products. For instance $(\Z/p\Z)\otimes(\Z/p\Z)$ is again $\Z/p\Z$. Its length is $\log p$. Additivity on exact sequences and multiplicativity on tensor products are separate requirements.
 
-\fsec{166}{14.14}{Optional investigations}
+\fsec{166}{14.17}{Optional investigations}
 \hypertarget{work14}{}
 \task{1}{A negative exponent.} Compute the count for $B=(\log3)[2]$ with zero real bound at scales one and two.
 \sub{Solution}
@@ -217,4 +248,16 @@ A rational unit at every finite prime has numerator and denominator of absolute 
 \sub{Solution}
 Each block of three gives $1,1,3$. The mean is $5/3$ and the limiting length is zero.
 
-\task{4}{Optional Tensor Space study.} Replace the entry two in the shear by $n$. Calculate the Gram matrix and the lengths of its two planar basis vectors. Compare the determinant and the trace as $n$ varies.
+\task{4}{A critical count with two clocks.} Let $s_2=(\log2)/4$, $s_3=(\log3)/6$ and $A=s_2+s_3$. Compute the mean of the counts through $12k$ scales and the normalized logarithmic limit. Repeat after increasing $A$ by $\log2$.
+\sub{Solution}
+Both rounding errors vanish precisely at multiples of twelve. The first mean is $(11+3)/12=7/6$ and the logarithmic limit is zero. After the increase the effective radius lies between $2^N/6$ and $2^N$, so the mean tends to infinity and the logarithmic limit is $\log2$. At scale $N$ the exact radius is $2^N2^{N/4-\lceil N/4\rceil}3^{N/6-\lceil N/6\rceil}$. Inserting it in $1+2\lfloor T_N\rfloor$ gives the finite mean by summation.
+
+\task{5}{A count on two intersecting lattices.} At finite places impose integrality. For the first system require in addition divisibility by $2^N$, and for the second divisibility by $3^N$. In both systems use real radius $4^N$. Calculate the normalized logarithmic lengths of the two sets and of their intersection. Then determine the size of the image under addition of the Cartesian product of the two bounded sets.
+\sub{Solution}
+The separate counts are $1+2\cdot2^N$ and $1+2\lfloor(4/3)^N\rfloor$. The lengths are $\log2$ and $\log(4/3)$. Simultaneous divisibility requires a multiple of $6^N$. Since $6^N>4^N$ for $N>0$, the intersection is $\{0\}$ and has length zero.
+
+Suppose two pairs give the same sum. The difference of their first entries equals the opposite difference of their second entries. It is divisible by $6^N$ and bounded in absolute value by $2\cdot4^N$. For $N\ge2$ the latter is strictly smaller than $6^N$. Thus addition is injective on the bounded product from that scale onward. Its image size is the product of the two counts and its logarithmic length is $\log(8/3)$.
+
+Without the real bounds the sum of the two lattices is $\Z$ by coprimality. Inside the enlarged interval of radius $2\cdot4^N$ all integers have logarithmic count tending after normalization to $\log4$. Bounded decompositions account for a strictly smaller exponent. Adding lattices before imposing the bounds changes the problem.
+
+\task{6}{Optional Tensor Space study.} Replace the entry two in the shear by $n$. Calculate the Gram matrix and the lengths of its two planar basis vectors. Compare the determinant and the trace as $n$ varies.

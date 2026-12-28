@@ -1,4 +1,4 @@
-\fchapter{OBSERVATION}{17}{Riemann--Roch and comparison}
+\fchapter{OBSERVATION}{17}{Arithmetic Riemann--Roch}
 \setlength{\parskip}{2.5pt}\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
 \fsec{195}{17.1}{The alternating length}
 For a twist $D$ on $n$ axes write
@@ -35,7 +35,19 @@ The decay assumptions of Chapter Sixteen make repeated integration by parts poss
 
 For real $\lambda$ the energy of $\lambda p$ is $\lambda^2\mathcal E(p)$. A profile has zero energy exactly when every sampled transform vanishes. Such a profile is called null. Vanishing of the two masses alone gives no such conclusion.
 
-\fsec{197}{17.3}{Finite labels and allowances}
+\fsec{1058}{17.3}{Polarization of the energy}
+For real profiles $p,q$ let $P,Q$ denote their transforms. With the convergence hypotheses of the preceding section, termwise expansion gives
+\[
+ \mathcal E(p+q)-\mathcal E(p)-\mathcal E(q)
+                 =\sum_\rho\operatorname{Re}(P(\rho)\overline{Q(\rho)}).
+\]
+The mixed series converges absolutely by $2|PQ|\le |P|^2+|Q|^2$. Taking half the right hand side defines a symmetric real bilinear form. Its radical consists precisely of the null profiles. Indeed a null profile has every sample zero, and an element of the radical pairs to zero with itself.
+
+Two profiles with identical samples may therefore be exchanged in the energy. Their masses require separate attention. The adjusted widths involve evaluations at $0$ and $1$, while the energy samples the interior spectral parameters. In particular the expression for the characteristic requires both kinds of data.
+
+For illustration one can annihilate the two masses without imposing any individual interior zero. Take $g(t)=e^{-t^2}$ and $p=g''+g'$. Integrating twice gives $P(s)=s(s-1)G(s)$, where $G(s)=\sqrt\pi e^{s^2/4}$. All boundary terms vanish by Gaussian decay. Then $P(0)=P(1)=0$, whereas $P(s)\ne0$ for $0<\operatorname{Re}s<1$. This signed profile leaves both widths unchanged and contributes positive energy.
+
+\fsec{197}{17.4}{Finite labels and allowances}
 For a finite Galois group $G$ and a unitary irreducible representation $\pi$, the corresponding sampled transform is a matrix
 \[
  T_{\pi,\gamma}(p)=
@@ -49,7 +61,16 @@ The collection of spectral data, called a packet in the construction, is additiv
 
 A twist is wide if these choices can be made on all edges with the total allowance at each vertex at most its adjusted width. This explains why a statement requiring sufficiently large widths can depend on the profiles. Adding one of the cancelling constituents changes the packet while enlarging the allowed twist.
 
-\fsec{198}{17.4}{Two arithmetic axes}
+\fsec{1059}{17.5}{Two finite labels}
+Let $G=\{1,\tau\}$ with $\tau^2=1$, and write $p(t,1)=a(t)+b(t)$ and $p(t,\tau)=a(t)-b(t)$. The two representations are the trivial and sign characters. Inserting the two values into the averaging formula gives
+\[
+                 T_+(s)=A(s),\qquad T_-(s)=B(s).
+\]
+The factors of two cancel with the order of the group. A profile with opposite values on the two labels consequently has zero average at every time and may still contribute in the sign representation. Its samples must be taken on the spectrum prescribed for that representation.
+
+There is also a linear algebra distinction between total mass and the cost of an allowance. Suppose two edge allowances use amounts $(a,b)$ at vertices $1,2$ and $(c,d)$ at $2,3$. For these choices the three tests are $a\le w_1$, $b+c\le w_2$, $d\le w_3$. If $b=c=2$ and $w_2=3$ each edge separately fits there and the pair fails. This excludes the specified choices only. Failure of width would require ruling out all admissible choices of disjoint effective profiles.
+
+\fsec{198}{17.6}{Two arithmetic axes}
 For a twist with real pole widths $a,b$ and signed profile $-p$, the two-axis theorem of the first synthetic manuscript gives
 \[
  \boxed{\displaystyle
@@ -70,7 +91,14 @@ These are additional vanishing statements. They do not follow from the alternati
 
 For the rectangle of widths $3,-2$ the energy is zero and the only surviving length is six in degree one. This is the arithmetic counterpart of the two Laurent ranges on the projective lines.
 
-\fsec{199}{17.5}{A normalized translate}
+\fsec{1060}{17.7}{A variation with one width fixed}
+Fix $p$, put $E=\mathcal E(p)$ and choose the pole widths so that the adjusted pair is $(x,-2)$. The formula reads $\chi=-2x-E$. For $x\ge0$ the vanishing assertion places all the cohomology in degree one. Thus $\ell H^1=2x+E$ throughout this half-line. At $x=0$ the length is $E$ and the mass subtraction has isolated the quadratic term.
+
+On the other side of zero the same polynomial for $\chi$ continues to hold. For $x<0$ both widths are negative, but the theorem for sufficiently negative widths cannot be invoked merely from their signs. In particular with the second width held at $-2$ the two-variable bound may never have been met.
+
+For a rectangle one can calculate directly. The two one-axis complexes have lengths of cohomology $x_+,(-x)_+$ and $0,2$. Under the external product description and exact tensor law the surviving lengths are $2x_+$ in degree one and $2(-x)_+$ in degree two. The characteristic is again $-2x$. In the presence of an interaction the separation into two such factors is precisely what is unavailable.
+
+\fsec{199}{17.8}{A normalized translate}
 Take $a=P(0)$, so that the first adjusted width vanishes. Then $\ell H^1_{\AR}(D)=\mathcal E(p)$ independently of $b$. For a real parameter $u$ replace $p$ by
 \[
              p(t)+e^{-u/2}p(t-u)
@@ -89,14 +117,27 @@ to the resulting length.
 \end{tikzpicture}\end{center}}
 The drawing shows a single normalized term of frequency $\pi/2$. At zero displacement the amplitude has doubled and its square has quadrupled. At displacement two the two terms cancel. The illustration assigns no such ordinate to an actual zeta zero.
 
-\fsec{200}{17.6}{What a sample determines}
+\fsec{1061}{17.9}{Translation and the two mass terms}
+For $q_u(t)=e^{-u/2}p(t-u)$ the substitution $v=t-u$ gives
+\[
+       Q_u(0)=e^{-u/2}P(0),\qquad Q_u(1)=e^{u/2}P(1).
+\]
+At a critical-line sample the multiplier has absolute value one. Thus the energy of $q_u$ alone is constant in $u$ while its contributions to the widths vary. For $p+q_u$ the pole width on the first axis must be $(1+e^{-u/2})P(0)$ to keep that adjusted width zero.
+
+With this choice write $L(u)$ for the length in degree one. Then $L(0)=4\mathcal E(p)$, since at zero the two profiles coincide. Also
+\[
+ L(0)-L(u)=\sum_\rho |P(\rho)|^2(1-\cos(\gamma u))\ge0.
+\]
+Equality requires $\gamma u\in2\pi\Z$ for every nonzero sample. A single term with $\gamma\ne0$ has its first positive minimum at $\pi/|\gamma|$. The entire sum need have no common minimum of this kind. The separation of its frequencies is an inverse problem even when the formula for the length is given.
+
+\fsec{200}{17.10}{What a sample determines}
 For a finite sum $f(u)=c+\sum_j a_j\cos(\gamma_j u)$ with distinct positive frequencies, the mean of $f(u)e^{-i\lambda u}$ on $[-T,T]$ tends to $a_j/2$ at $\lambda=\gamma_j$. Indeed the mean of $e^{i\beta u}$ is $\sin(T\beta)/(T\beta)$ for $\beta\ne0$, and one for $\beta=0$. An absolutely summable series permits the same argument by first bounding the tail uniformly.
 
 \fplate{\oplate{signal}
 \capline{58}{At the three integer samples $0,1,2$ the columns are the constant, $\cos(\pi u/2)$ and $\cos(\pi u)$. The weights $1,2,1$ give the samples $4,0,0$.}}
 At integer arguments the frequencies $\gamma$ and $\gamma+2\pi$ agree. Even full knowledge of this discrete sequence leaves an ambiguity. A profile with transform zero at a frequency also removes that frequency from the measurement. Recovering multiplicities requires control of both the sampling set and the weights.
 
-\fsec{201}{17.7}{A forest of comparisons}
+\fsec{201}{17.11}{A forest of comparisons}
 Form a graph with the axes as vertices and an edge $ij$ when $\mathcal E(p_{ij})\ne0$. Put $c_{ij}=\sqrt{\mathcal E(p_{ij})}$ and form the symmetric matrix with diagonal $w_i$ and entries $c_{ij}$ off the diagonal. The synthetic Riemann--Roch theorem asserts for a forest that
 \[
                               \chi(D)=\det M_D .
@@ -113,7 +154,20 @@ This expansion is an elementary consequence of the forest hypothesis.
 
 At a leaf $i$ with neighbour $j$ every matching either leaves $i$ alone or uses $ij$. The determinant is $w_i$ times the minor deleting $i$, less $c_{ij}^2$ times the minor deleting both. The widths in these minors are retained from the original matrix. Recomputing them after dropping a profile would change the recurrence.
 
-\fsec{202}{17.8}{The path and the triangle}
+\fsec{1062}{17.12}{Elimination at a leaf}
+For a tree choose a leaf $v$ with neighbour $u$. In the determinant expansion the row of $v$ uses either its diagonal or the entry at $u$. In the second case the cycle containing $v$ must return immediately, since a longer permutation cycle would supply a cycle in the tree. Removing the occupied vertices gives
+\[
+           F(T)=w_v F(T-v)-c_{uv}^2 F(T-\{u,v\}).
+\]
+For the empty graph $F=1$ and for disjoint components the values multiply. This argument involves no division by a width, so it applies even when an adjusted width vanishes.
+
+For a path with all widths two and all edge weights one the successive values from the empty graph are $1,2,3,4,5,\ldots$. The recurrence has constant first difference one. Thus the value for $n$ vertices is $n+1$.
+\fplate{\begin{center}\includegraphics[width=.74\linewidth,trim=17 180 17 60,clip]{plates/path-plate.pdf}\end{center}\capline{A31}{On three vertices the path matrix sends $(1,-1,1)$ to $(1,0,1)$. The two endpoint contributions cancel the middle diagonal term.}}
+Closing the path changes the first and last rows.
+\fplate{\begin{center}\includegraphics[width=.74\linewidth,trim=17 180 17 60,clip]{plates/triangle-plate.pdf}\end{center}\capline{A32}{The extra edge changes the two endpoint values to $2$. The resulting matrix is $I+\mathbf1\mathbf1^{\mathsf T}$ with $\mathbf1=(1,1,1)^{\mathsf T}$.}}
+Its eigenvalues are $4,1,1$, so the determinant is again four. The new matching term $-2$ and the two directed cycles of total weight $2$ cancel. Even equality of the two numerical determinants in this example leaves the arithmetic assertion for a cycle undetermined.
+
+\fsec{202}{17.13}{The path and the triangle}
 For a path on three vertices the formula gives
 \[
              w_1w_2w_3-c_{12}^2w_3-c_{23}^2w_1.
@@ -135,77 +189,6 @@ The first arises from a matching. The second arises from the two orientations of
 
 For a simple cycle with fixed profiles the manuscript establishes independence of the residual correction from the poles and leaves its value open even for a triangle. The coefficient two from the determinant cannot be assigned to the arithmetic correction on the strength of this computation.
 
-\fsec{203}{17.9}{Finite coefficients}
-A rational vector space tensored over $\Z$ with a finite group is zero. Indeed if $ma=0$, then $v\otimes a=(v/m)\otimes ma=0$. This prevents the direct use of the scalar section object for finite coefficients.
-
-The second synthetic manuscript attaches to a positive rectangle $D$ a sheaf of Boolean algebras $\mathcal B_D$ with a common subalgebra $\mathcal B_0$. Positivity here requires nonzero section objects on every factor. A label with values in a finite abelian group $M$ is a partition of the unit into parts indexed by $M$. For partitions $(U_a),(V_b)$ the sum has parts
-\[
-                   W_c=\bigvee_{a+b=c}(U_a\wedge V_b).
-\]
-The common refinement gives exactly one sum label on each part. The sheaf $W_D(M)$ uses the quotient by labels whose parts all belong to the common subalgebra.
-
-\sub{Transport of a value}
-Suppose $M=\Z/3\Z$ and the label change acts by negation. Two displayed values equal to $1$ give a difference $1-(-1)=2$ after transporting the second value into the first frame. An equality of numerals on different axes need not mean agreement under the prescribed comparison.
-
-The Boolean algebras and their exact change of coefficients are inputs of the source. The finite partition calculation explains how addition is possible despite the vanishing of the ordinary tensor product.
-
-\fsec{204}{17.10}{Compact comparison}
-Let $k$ be a number field and $S$ a finite set of rational places containing $2,\infty$ and the primes ramified in $k$. Let $G_{k,S}$ be the Galois group unramified outside the places over $S$, and $M$ a finite continuous module of order supported on primes in $S$. Choose prolongations at $w\mid S$. Continuous global cochains restrict to the sum of local cochains, using ordinary cochains also at real places.
-\[
- C_c=\operatorname{fib}\left(C^\bullet(G_{k,S},M)\to
-                   \bigoplus_{w\mid S}C^\bullet(G_{k_w},M)\right).
-\]
-For a map $f:C\to D$ the fibre in degree $i$ consists of $(x,y)\in C^i\oplus D^{i-1}$ with differential $(dx,fx-dy)$. A cycle includes witnesses to local triviality.
-
-For a positive rectangle on $n$ distinct axes choose $1\le r\le n$ active axes. On their simplex the arithmetic construction uses alternating restrictions on labelled diagonals. It forms a fibre from sections allowing poles over $S$ to the sum of local Laurent complexes. Write $R_c^j$ for its cohomology.
-
-The compact comparison theorem of manuscript II gives
-\[
-               W_D(H_c^j(k,S;M))\longrightarrow R_c^j(k,S;M).
-\]
-For $0\le j<r$ this is an isomorphism. At $j=r$ it is injective and for $M\ne0$ fails to be onto. The degree boundary is part of the assertion.
-
-\fsec{205}{17.11}{A test for rational spanning}
-Let $A/k$ be an abelian variety, $P$ the subgroup generated by a proposed list of rational points and $M=A(k)/P$. Take a prime $p$. The Kummer exact sequence gives, after quotienting the $p^m$ Selmer group by the classes of the list, a finite group $Q_m$ fitting into
-\[
- 0\to M/p^mM\to Q_m\to
-            \mathrm{Sha}(A/k)[p^m]\to0 .
-\]
-Here $\mathrm{Sha}$ denotes the kernel of localization on the first Galois cohomology of $A$. We use this sequence and finite generation of $A(k)$ as background.
-
-Write $M\simeq\Z^d\oplus T$ with $T$ finite. The free part contributes $p^{md}$ to the order. The orders of $T/p^mT$ and of the indicated torsion subgroup of $\mathrm{Sha}$ cannot decrease. Hence
-\[
-                    \#Q_{m+1}/\#Q_m\ge p^d .
-\]
-Equality of consecutive orders forces $d=0$, which is rational spanning. It does not prove generation of the integral group. Conversely, for $d=0$ and finite $p$-primary part of $\mathrm{Sha}$, both remaining orders eventually stabilize.
-
-This numerical implication, used in manuscript II, requires no estimate of the eventual stabilization level. The construction of the Selmer groups and the finiteness input for the converse are separate arithmetic matters.
-
-\fsec{206}{17.12}{Heights and a regulator}
-Given a nondegenerate real pairing between two free lattices of equal rank, its matrix $H$ in integral bases has absolute determinant $R=|\det H|$. Basis changes replace $H$ by $U^tHV$ with $U,V$ unimodular. Thus $R$ is independent of the bases.
-\fplate{\oplate{pairing}
-\capline{59}{A shear on the second lattice changes the columns of the pairing. Both displayed pairing matrices have determinant three. Symmetry of the array need not survive independent basis choices.}}
-For an abelian variety the regulator uses the canonical height pairing on the free parts for $A$ and its dual. At rank zero the empty determinant is one. Replacing one basis by independent points spanning a subgroup of index $m$ multiplies the determinant by $m$. If both sides are changed by finite-index inclusions the two indices multiply.
-
-A certificate of rational spanning alone therefore leaves an index to be determined before a height determinant can be read as the regulator.
-
-\fsec{207}{17.13}{The first surviving coefficient}
-Write a local branch at the centre in the form
-\[
-                  L(A/K,1+t)=t^r u(t),\qquad u(0)\ne0 .
-\]
-The order $r$ is unchanged by multiplying the function by any nonzero constant. For a holomorphic branch the first coefficient is $u(0)=L^{(r)}(A/K,1)/r!$. In the normalization of the cited papers the arithmetic expression is
-\[
- \mathcal B(A/K)=\frac{\Omega_K(A)R_K(A)\,
-       \#\mathrm{Sha}(A/K)\prod_{v\nmid\infty} c_v(A)}
-       {\#A(K)_{\rm tors}\,\#A^\vee(K)_{\rm tors}} .
-\]
-Here $\Omega_K$ includes the period, finite differential factors and discriminant normalization. The $c_v$ are the finite component factors.
-
-Manuscript III obtains a relative central volume formula for lists over $\Q$ with geometrically isogenous products and equal rational ranks, using its specified common realization. A ratio leaves a common scalar free. Manuscript IV states the absolute comparison $|u(0)|=\mathcal B(A/K)$ on its branches. The separate number-field manuscript supplies the continuation and positive choice on the real side in its leading-coefficient theorem.
-
-These are statements of the cited works. The elementary role of the last condition can be seen directly. If $t^{-r}L(1+t)>0$ for small positive $t$ and its limit is nonzero, the limit is positive. Its modulus then determines it uniquely.
-
 \fsec{208}{17.14}{Optional investigations}
 \hypertarget{work17}{}
 \task{1}{A path of four vertices.} Expand the forest determinant for a path of four vertices with all widths $w$ and all edge energies $e$.
@@ -216,8 +199,6 @@ There are three single edges and one matching of size two. The polynomial is $w^
 \sub{Solution}
 Use $\cos(2\pi j-jh\gamma)=\cos(jh\gamma)$. On a real interval equality forces equality of the squared frequencies by the differential equation for cosine. Nonnegative frequencies are then equal.
 
-\task{3}{A premature inference.} Suppose $M=\Z/8\Z$, $p=2$, and the last term of the Kummer sequence is trivial. When does the order stabilize?
+\task{3}{An internal vertex of a tree.} A star has centre of width $x$ and three leaves of widths $a,b,c$. The corresponding edge energies are $A,B,C$. Compute the characteristic under the forest theorem. Determine its dependence on $x$ when one leaf has zero width.
 \sub{Solution}
-For $m=1,2,3,4$ the orders are $2,4,8,8$. Growth through the third level was compatible with rational spanning from the beginning.
-
-\task{4}{Optional Tensor Space study.} In the pairing plate replace the shear by a diagonal map of index two. Compute the new determinant. Apply the same inclusion on the first side and compare the two changes.
+Every matching contains at most one edge. The characteristic is $xabc-Abc-Bac-Cab$. For $a=0$ this becomes $-Abc$, independent of $x$. Dividing first by $a$ would have lost this case. If two leaves have zero width every term vanishes, with no implication of separate vanishing for all cohomology objects.

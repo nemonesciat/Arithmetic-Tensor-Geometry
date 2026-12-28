@@ -1,0 +1,211 @@
+\fchapter{OBSERVATION}{20}{The recovery of mathematical information}
+\setlength{\parskip}{3.7pt}\setlength{\abovedisplayskip}{8pt}\setlength{\belowdisplayskip}{8pt}
+\fsec{209}{20.1}{Recovery from an observation}
+Let $X$ be a set of possible states. An observation is a map $f:X\to Y$. A second quantity $g:X\to Z$ can be recovered from the observation if there is a function $h:f(X)\to Z$ such that $g=h f$.
+
+This is equivalent to the condition
+\[
+              f(x)=f(x')\quad\Longrightarrow\quad g(x)=g(x').
+\]
+Necessity follows by applying $h$. For sufficiency define $h(y)$ by choosing an $x$ over $y$ and taking $g(x)$. The implication gives independence of the choice. It also gives uniqueness of $h$ on the image.
+
+For homomorphisms of abelian groups the criterion becomes $\ker f\subseteq\ker g$. The induced $h$ is automatically additive since sums of lifts lift sums. Extension to all of $Y$ is another matter. For $f:\Z\to\Z$ given by doubling and $g=1_\Z$, recovery on $2\Z$ is division by two. There is no homomorphism on $\Z$ extending it.
+
+\sub{The original dials}
+For $f=D_1$ the common turn is invisible. The difference $c-a$ is recovered by adding the first two readings. The value of $a$ cannot be recovered. The distinction depends on the specified quantity as well as the instrument.
+
+\fsec{210}{20.2}{Ratios on a connected graph}
+Let nonzero numbers $x_v$ be assigned to vertices, with ratios $x_w/x_v$ along oriented edges. Multiplying every value by a common scalar preserves the observations. Conversely if two assignments have the same ratios, their pointwise quotients agree at the ends of every edge. On a connected graph this quotient is constant.
+
+\par\penalty-300\noindent For positive values take logarithms. In the triangle put the first logarithm equal to $t$ and the two successive differences equal to $r,s$. Then the logarithms are $(t,t+r,t+r+s)$.
+\fplate{\oplate{ratio}
+\capline{60}{The first matrix takes cyclic differences. The second forms the three values from $(t,r,s)$. The zero first column of the product records the loss of the common origin.}}
+The last difference $-r-s$ checks consistency around the cycle. It supplies no further information about $t$. For arbitrary nonzero values the corresponding consistency test is that the oriented product around every cycle be one, using reciprocal ratios on reversed edges.
+
+\fsec{211}{20.3}{An absolute value at one vertex}
+Replace the last difference by the first value, and place this absolute reading first. The map of logarithms becomes
+\[
+                 (a,b,c)\longmapsto(a,b-a,c-b).
+\]
+Its inverse is successive summation. Both maps preserve the integral lattice.
+\fplate{\oplate{anchor}
+\capline{61}{The matrix retaining the first value is a left inverse to the summation matrix. The formerly invisible direction now contributes the first coordinate of the product.}}
+For positive multiplicative data the analogue is knowledge of $x_1$ and the two ratios $x_2/x_1,x_3/x_2$. Over the reals, knowing only $|x_1|$ still permits simultaneous negation. Over the complex numbers it permits multiplication by any scalar on the unit circle.
+
+The residual symmetry depends on the restriction of the additional observation to the old fibres. A quantity constant on each old fibre supplies no further separation there.
+
+\fsec{212}{20.4}{An invariant with two preimages}
+For a nonzero scalar $z$ consider the observation $u=z+z^{-1}$. Multiplication by $z$ gives
+\[
+                      z^2-uz+1=0.
+\]
+The roots have product one. Over a field containing both roots, a generic value therefore has precisely two preimages. They coincide exactly when $z^2=1$.
+
+For $u=5/2$ over $\Q$ the values are $2$ and $1/2$. Both have the same sum with their inverses. The sign of $v_2(z)$ distinguishes them. The absolute value of that valuation would preserve the ambiguity.
+
+\sub{A second observation}
+The quantity $v=z-z^{-1}$ satisfies $v^2=u^2-4$. In characteristic different from two the pair $(u,v)$ gives $z=(u+v)/2$. Retaining only $v^2$ contributes nothing beyond $u$. In characteristic two the two linear observations coincide.
+
+The map on the two coordinates $(z,z^{-1})$ is represented by the same integral matrix with determinant $-2$ which separated the invariant and alternating lines in Chapter Twelve. Over a field of odd characteristic the inverse involves division by two. Over the integers an admissible pair must have the same parity in its two coordinates.
+
+\fsec{213}{20.5}{Recovery and the size of a tensor}
+For a tensor $T\in V\otimes W$ over a field, evaluation on a covector in $V^*$ gives a vector in $W$. The image of this map has dimension equal to the matrix rank of $T$. If
+\[
+                     T=\sum_{j=1}^r v_j\otimes w_j ,
+\]
+every answer lies in the span of the $w_j$. Conversely a basis of the image supplies a representation with that many terms by taking the coordinate functionals of the map. This is the flattening argument of Part I.
+
+Suppose instead that only covectors in a subspace $U\subset V^*$ may be used. The invisible tensors form $U^\perp\otimes W$ for finite-dimensional $V$. Choose a basis of $V^*$ beginning with a basis of $U$ and expand in the dual basis of $V$. Precisely the coefficients paired with the remaining covectors can vary freely.
+
+\sub{A small example}
+Take $V=W=k^3$ and observe the first two rows. The identity matrix and $\operatorname{diag}(1,1,0)$ agree on the permitted tests. Their ranks are three and two. The rank of the observed part gives a lower bound on the full rank. Equality would require additional evidence about the last row.
+
+Thus the cost of representing an object and the cost of answering a chosen collection of questions about it can differ even for matrices.
+
+\fsec{214}{20.6}{A finite observation group}
+Let $d=m-1>0$ and reduce the three readings modulo $q>1$. The changes of basis of Chapter Eleven remain invertible. In the last coordinate the problem is
+\[
+                         da=s\pmod q .
+\]
+Put $g=\gcd(d,q)$. A solution exists exactly when $g\mid s$. If this holds, division by $g$ gives a unique residue modulo $q/g$, hence $g$ possible residues modulo $q$. Each determines the remaining two settings from the first two differences.
+
+For $m=5$ and $q=12$, a recovered residue of $a$ modulo three leaves four possible settings of the first dial. Adding three to all three dials traverses the fibre. Modulo five there is no ambiguity.
+
+\sub{Counting states}
+There are $q^3$ possible settings and $q^3/g$ attainable reading triples. Any supplementary label giving complete recovery must assume at least $g$ values on each fibre. This is attained by choosing the representative $a_0$ in $[0,q/g)$ and recording $(a-a_0)/(q/g)$ modulo $g$, using integer representatives.
+
+The additional label is available only to an observer with access to the settings or an independent measurement. No function of the old readings can provide it when $g>1$.
+
+\fsec{215}{20.7}{Integral reports}
+For actual integers, rather than residues, the three reported values $(r,s,t)$ for multiplier $m$ must have sum divisible by $d=m-1>0$. The required test is a single linear functional modulo $d$.
+\fplate{\oplate{checksum}
+\capline{62}{Weighting the last input by two before summing changes the test to $r+s+2t$. For modulus two the last input has disappeared. The other two coefficients are unchanged.}}
+For the ordinary unweighted test every coordinate matters whenever $d>1$. If an algorithm reads individual coordinates of a report and skips one on the all-zero input, changing that unread entry to one produces the same transcript and the opposite answer. An exact deterministic algorithm therefore requires three reads in the worst case. Three suffice.
+
+This bound presupposes access to individual entries. If the sum has been maintained in advance it may be available with one read. The work of maintaining it belongs to the history of the instrument.
+
+\fsec{1074}{20.8}{The information supplied by an edit}
+Suppose the initial report is either $(1,0,0)$ or $(0,1,0)$. The sums agree. A disclosed increment of $-1$ in the first coordinate produces sum zero in both cases. An assignment of zero to that coordinate produces sums zero and one. If the assignment also discloses the old value, subtraction gives the increment, and the two input messages in this last experiment are different.
+
+Two reports can occupy the same state of a deterministic observer only if every common admissible continuation gives the same answers. Conversely, for a fixed collection of messages valid at every report, equivalence under all future tests suffices as a state description. Indeed appending one message preserves equivalence, since any subsequent continuation could have been prefixed by that message in the original test. The empty continuation supplies the current answer.
+
+The minimum-state calculation below can thus be made in two steps. First specify the messages, including which values are disclosed. Then determine which pairs can be separated by a common continuation. For assignments carrying a truthful old value some messages are admissible at only one of two reports. Such a message cannot be used as a common continuation.
+
+\fsec{216}{20.9}{A changing report}
+Fix $d>1$. A report $x=(r,s,t)$ is stored elsewhere. At installation the observer may read each initial entry. Later it receives a stream of edits $(i,\delta)$, meaning that entry $i$ has increased by the known integer $\delta$. Between edits a request may ask whether the current report is attainable for multiplier $d+1$.
+
+The persistent state
+\[
+                         \sigma=r+s+t\bmod d
+\]
+is sufficient. Installation takes three reads. On each edit replace $\sigma$ by $\sigma+\delta\bmod d$. A request tests $\sigma=0$. The position $i$ has disappeared from the update because the three coefficients are equal.
+
+\sub{One history}
+For $d=5$ begin with $(2,-1,4)$. The successive edits below have different positions but affect the same residue.
+\[
+\begin{array}{c|c|c|c}
+ \text{edit}&\text{report}&\sigma&\text{attainable}\\ \hline
+ \text{initial}&(2,-1,4)&0&\text{yes}\\
+ (1,3)&(5,-1,4)&3&\text{no}\\
+ (2,-2)&(5,-3,4)&1&\text{no}\\
+ (3,4)&(5,-3,8)&0&\text{yes}
+\end{array}
+\]
+The observer can answer without storing any of the displayed triples after installation. Recovery of the settings, if requested, would require more information.
+
+\fsec{217}{20.10}{A lower bound on memory}
+Suppose the observer is deterministic, receives the edits just described and has no access to the stored report after installation. It must answer exactly after any finite history. Its state includes all persistent information available for future decisions.
+
+Consider the $d$ initial reports $(j,0,0)$ for $0\le j<d$. If two, with residues $j\ne k$, produced the same state, append the identical edit $(1,-j)$ to both. The first report now has sum zero and the second has sum $k-j$, nonzero modulo $d$. A request must distinguish them. Equal states followed by identical inputs would give the same answer, a contradiction.
+
+Thus at least $d$ states are necessary. The residue construction achieves this bound. In fixed-length binary storage the minimum is
+\[
+                         \lceil\log_2 d\rceil\ \text{bits}.
+\]
+
+There are only two possible immediate answers. For $d>2$ storing the current answer alone cannot meet the requirement. The additional distinctions between states are made necessary by future edits. This explains how a binary observation can require a storage space with arbitrarily many elements.
+
+\fplate{\begin{center}\begin{tikzpicture}[thick]
+\node(a)at(0,1.8){$j$};\node(b)at(0,0){$k$};
+\node(c)at(4,1.8){$0$};\node(d)at(4,0){$k-j$};
+\draw[->,sea](a)--node[above]{$-j$}(c);
+\draw[->,sea](b)--node[above]{$-j$}(d);
+\draw[->,fire](c)--(7,1.8)node[right]{yes};
+\draw[->,fire](d)--(7,0)node[right]{no};
+\draw[dashed](2,-.4)--(2,2.5);
+\end{tikzpicture}\end{center}}
+The proof also applies if an arbitrary common history of zero edits is inserted before the distinguishing edit. Postponing the request does not diminish the lower bound.
+
+\fsec{218}{20.11}{A late disclosure}
+Suppose now that the multiplier is withheld until the time of a request. A finite nonempty set $\mathcal D$ of possible positive moduli is known in advance. After any sequence of edits the observer must answer the request for whichever $d\in\mathcal D$ is disclosed. Put
+\[
+                  L=\operatorname{lcm}_{d\in\mathcal D}d.
+\]
+The sum modulo $L$ permits reduction modulo every allowed $d$, so $L$ states suffice.
+
+For necessity take $0\le j<k<L$. Since $L$ does not divide $k-j$, some allowed $d$ fails to divide this difference. Start from the two reports with sums $j,k$, append the edit $-j$ to the same coordinate and disclose this $d$. The answers differ. Every two of the $L$ initial residues must therefore give distinct states.
+
+\sub{Shared prime powers}
+For $\mathcal D=\{4,6,9\}$ the required number is $36$. Three independently stored residues would have $216$ formal combinations. Only $36$ occur because their reductions at the common primes must agree.
+\[
+                  \log L=\sum_p\max_{d\in\mathcal D}v_p(d)\log p .
+\]
+The same maximum occurred in the intersection of lattices in Chapter Fourteen. Here it gives the exact logarithmic cost of retaining a sufficient observation until the modulus is known.
+
+\fsec{219}{20.12}{The form of an edit}
+Replace an additive edit by an assignment $(i,z)$ which overwrites coordinate $i$ with $z$ without disclosing its previous value. The sum alone no longer has a prescribed increment. Indeed $(1,0,0)$ and $(0,1,0)$ have the same sum. Replacing the first entry by zero distinguishes them at every modulus greater than one.
+
+For a fixed $d>1$ there are now exactly $d^3$ necessary and sufficient states in the same model. Retaining the three residues gives the upper bound. For the lower bound take any two distinct triples modulo $d$, differing in coordinate $i$. Overwrite the other two coordinates by common values whose sum is the negative of the first triple's $i$th coordinate. The resulting first sum is zero and the other is nonzero modulo $d$.
+
+The same proof for a late disclosure gives $L^3$ states. Choose a differing coordinate modulo $L$, then a modulus detecting its difference. Two common assignments produce the separation.
+
+\sub{A change in access}
+If the previous value accompanies the assignment, subtracting it from the new value restores an additive edit. Access to one old coordinate has reduced the necessary state from three residues to one. The mathematical predicate has remained unchanged throughout.
+
+\fsec{1075}{20.13}{A subgroup of permitted increments}
+Let the modulus be $d>1$ and permit only additive edits divisible by $k>0$. Write $g=\gcd(k,d)$. The residues attainable as changes in the sum form $H=g\Z/d\Z$, since an integral combination of $k,d$ equals $g$. It has $d/g$ elements.
+\fplate{\begin{center}\includegraphics[width=.74\linewidth,trim=17 180 17 60,clip]{plates/edits-plate.pdf}\end{center}\capline{A36}{For even increments the summation row has each coefficient equal to two. Its image modulo $d$ is generated by two.}}
+A sum outside $H$ can never become zero. All such reports may be placed in a single rejecting state when $g>1$. Inside $H$ every residue has an admissible inverse increment. Appending this increment separates it from every other residue and from the rejecting state. Thus the exact minimum is
+\[
+                  d/g+\begin{cases}0&g=1,\\1&g>1.\end{cases}
+\]
+For $k=2$ an odd modulus retains every distinction. For $d=10$ the five even sums remain distinct while all odd sums merge. For $d\mid k$ only the immediate answer is needed.
+
+The result also explains the dependence on installation. If the initial report is promised to have sum in $H$, the rejecting state outside $H$ is unreachable. The minimum drops to $d/g$. The message alphabet has stayed fixed, while the set of admissible initial reports has changed.
+
+\fsec{220}{20.14}{The cost of repair}
+Consider additive edits with a stored residue modulo $L>1$. Distinguish the number of initial coordinate reads, the number of state writes and the number of tests. Arithmetic on one residue and reading an edit are taken as unit operations here. For $u$ edits and $v$ requests the procedure uses three initial reads, at most $u$ subsequent writes and $v$ tests. Edits divisible by $L$ require no change of state.
+
+Suppose at a known instant the stored residue is erased. No log of past edits is available, but the three current coordinates may be read again. Three reads reconstruct the state. On the zero report any skipped coordinate could be one instead. Choosing a permitted modulus greater than one then changes the immediate answer. Thus three reads are required in the worst case for complete repair.
+
+\sub{An undetected error}
+If a stored residue can be altered arbitrarily without notice, the old sufficiency proof no longer applies. Each value is a valid state for some history. From the corrupted value alone an observer cannot decide whether an error occurred. A second independent copy permits detection of a single unequal change. Given two unequal copies and no other evidence, either one could be correct.
+
+The cost statements are for exact deterministic observation under the access rules just specified. They concern persistent states and reads. They make no claim about bit complexity for operations on unrestricted integers.
+
+\fsec{221}{20.15}{The sum of the readings}
+Return to the three lamps. In the coordinates of the first page the sum of the readings is
+\[
+             (b-a)+(c-b)+(ma-c)=(m-1)a .
+\]
+\fplate{\oplate{return}
+\capline{63}{The first row adds the readings of the instrument with multiplier three. Two columns vanish by cancellation. The remaining entry is the index of the integral image.}}
+For $m=1$ a common elevation may be assigned freely and the sum is identically zero. For $m=3$ a realizable report determines the elevation uniquely. In exchange, an arbitrary integral report need no longer be realizable.
+
+There are thus two ways in which the survey may be incomplete. An origin may be wanting, or the readings themselves may admit no origin. The first deficiency belongs to the settings and the second to the readings. Between the two stands the same homomorphism with which we began.
+
+\fsec{222}{20.16}{Optional investigations}
+\hypertarget{work20}{}
+\task{1}{A restricted future.} Let $d=6$ and allow only even additive edits after installation. Determine the minimum number of states for the divisibility test.
+\sub{Solution}
+The three odd residues can never become zero and form one state. The three even residues are pairwise distinguishable by an even edit taking one to zero. Each is distinguished from the odd state in the same way. Four states suffice and are necessary.
+
+\task{2}{A weighted report.} For $d=12$ and additive edits test $4r+6s+8t=0\bmod12$. Determine the minimum number of states.
+\sub{Solution}
+The attainable residues form the subgroup of even residues, of size six, since $6-4=2$. Any residue can be cancelled by a sequence of edits giving its negative. Distinct residues are therefore distinguishable. Six states suffice by maintaining the weighted sum.
+
+\task{3}{A final experiment.} For moduli $8,12,18$ compare additive edits with undisclosed overwrites. Include installation and repair in the accounting.
+\sub{Solution}
+The least common multiple is $72$. Additive edits require $72$ states and overwrites $72^3$. Installation and a complete reconstruction after a known erasure each require three reads in the worst case. A request can be answered from the retained state alone.
+
+\task{4}{Optional Tensor Space study.} Start from the plate for the sum of the readings. Change the multiplier to one, three and five. For each product determine the invisible directions over $\Q$ and after reduction modulo two. Finally recover the two separate obstructions of the opening square.

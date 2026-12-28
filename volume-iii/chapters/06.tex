@@ -46,7 +46,7 @@ The projective line $\mathbb P^1_k$ consists of two affine charts, with coordina
 \[
                   \deg D=\sum_P n_P[\kappa(P):k].
 \]
-The residue-field degrees count the conjugate points implicit in one closed point. For $k=\F_q$ this is precisely the orbit count on page~\pageref{r52}.
+For separable residue extensions the residue-field degrees count the conjugate points implicit in one closed point. For $k=\F_q$ this is precisely the orbit count on page~\pageref{r52}.
 
 The divisor of a nonzero rational function records its orders,
 \[
@@ -68,7 +68,18 @@ It has degree zero on the projective line. Indeed, factor the numerator and deno
 
 Every divisor of degree zero on this line is principal, meaning that it is the divisor of a function. For each finite point take the corresponding monic polynomial raised to its prescribed exponent. The product has exactly the desired finite orders. Its order at infinity is forced by the degree. This last argument depends on the geometry of the projective line.
 
-\fsec{60}{6.4}{Completion and finite precision}
+\fsec{1016}{6.4}{Degree and geometric multiplicity}
+Let $k=\F_p(s)$, where $s$ is an indeterminate. The polynomial $t^p-s$ is irreducible over $k$. To see this, use the monic factorization criterion over the unique factorization ring $\F_p[s]$ (Gauss's lemma). A nontrivial monic factorization would reduce modulo $s$ to a factorization of $t^p$. Both constant terms would then be divisible by $s$, contrary to their product $-s$.
+
+The closed point has residue field of dimension $p$ over $k$, with basis $1,t,\ldots,t^{p-1}$. Over an algebraic closure choose $\alpha^p=s$. The same algebra becomes
+\[
+             \bar k[t]/((t-\alpha)^p).
+\]
+It has one point. Its filtration by powers of $t-\alpha$ has $p$ successive one-dimensional quotients. The degree has survived extension in the sum of the lengths.
+
+Over a finite field the Frobenius is bijective. If an irreducible nonconstant polynomial had zero derivative, all its exponents would be divisible by $p$, and extracting roots of its coefficients would express it as a $p$th power. Otherwise the derivative has smaller degree and is relatively prime to the polynomial. This proves separability in the case used for the curve.
+
+\fsec{60}{6.5}{Completion and finite precision}
 The successive quotients of a discrete valuation ring $\mathcal O$ by $\pi,\pi^2,\ldots$ form a sequence with reduction maps. An element of its completion is a compatible family
 \[
  (a_1,a_2,\ldots),\qquad a_m\in\mathcal O/\pi^m,\qquad
@@ -90,7 +101,7 @@ Each entry becomes one after multiplication by three and reduction at the indica
 
 A formal neighbourhood retains every level together with its reduction maps. At a fixed level multiplication discards terms of sufficiently high order. Passage to the whole formal neighbourhood requires compatibility at all levels. This distinction will recur in the comparison of formal power maps.
 
-\fsec{61}{6.5}{Elementary modifications}
+\fsec{61}{6.6}{Elementary modifications}
 Let $\mathcal O$ be a discrete valuation ring with fraction field $K$, residue field $k$ and uniformizer $\pi$. A lattice in $K^d$ is now the $\mathcal O$-span of a $K$-basis. Reduction sends a lattice $L$ to the $k$-space $L/\pi L$.
 
 For a hyperplane $H\subset L/\pi L$ let $L_H$ be its inverse image. Then
@@ -113,7 +124,7 @@ respectively. All three contain $2L$, and the intersection of any two is $2L$. T
 
 The word \emph{modification} also has a geometric meaning. On a curve a bundle is changed at a point by replacing the permitted local sections there with a sublattice. Away from the point, $\pi$ is locally invertible on a sufficiently small punctured neighbourhood. On that overlap the old and the new choices of lattice give identical sections.
 
-\fsec{62}{6.6}{Determinant and relative position}
+\fsec{62}{6.7}{Determinant and relative position}
 Two lattices $L,L'$ in $K^d$ admit a basis $e_i$ of $L$ and integers $a_i$ such that $L'$ has basis $\pi^{a_i}e_i$. For completeness, write generators of $L'$ as columns in a basis of $L$. Multiplying by a large common power of $\pi$ first makes all entries integral.
 
 Choose an entry of least valuation and bring it to the upper left by permutations. It divides every entry. Integral row and column operations clear its column and row, and multiplication by a unit removes its unit factor. Repetition on the remaining block gives diagonal form. Removing the common power permits negative exponents.
@@ -130,7 +141,7 @@ For a residue field of order $q$, counting these successive quotients gives $|L/
 
 This proves uniqueness of the ordered list of exponents for an inclusion. A common scaling reduces the general case to that one.
 
-\fsec{63}{6.7}{Two successive modifications}
+\fsec{63}{6.8}{Two successive modifications}
 Let $D=\operatorname{diag}(1,1,2)$ and $E=\operatorname{diag}(1,2,1)$. Both maps give sublattices of index two. Their composites $D^2$ and $DE$ have determinant four. The first composite repeats a condition in one direction, whereas the second modifies two directions.
 \fplate{\plate{flags}
 \capline{22}{The product $DE$. Each of the last two coordinates acquires a single factor of two. The middle row of the earlier product $D^2$ on page~\pageref{r48} would have remained unchanged.}}
@@ -146,7 +157,14 @@ For a diagonal matrix the products $e_i\wedge e_j$, $i<j$, have multipliers equa
 
 The top exterior power gives the determinant. Lower exterior powers retain more of the distribution among directions. In a tensor product of two lattices the exponents instead add in every pair of directions, since $\pi^a e_i\otimes\pi^b f_j=\pi^{a+b}(e_i\otimes f_j)$.
 
-\clearpage\fsec{64}{6.8}{Finite orders and the real place}
+\fsec{1017}{6.9}{Two modifications of one lattice}
+Let $L=\Z_2^3$ and require the first coordinate to be even. In the resulting lattice use the frame $2e_1,e_2,e_3$. Requiring the second coordinate of this frame to be even gives $L'=\langle2e_1,2e_2,e_3\rangle$.
+\fplate{\begin{center}\includegraphics[width=.74\linewidth,trim=17 180 17 60,clip]{plates/local-plate.pdf}\end{center}\capline{A12}{Successive restrictions on distinct coordinates. The quotient has two independent directions of order two.}}
+Instead require the first coordinate in the intermediate frame to be even. In the original lattice it must then be divisible by four.
+\fplate{\begin{center}\includegraphics[width=.74\linewidth,trim=17 180 17 60,clip]{plates/double-plate.pdf}\end{center}\capline{A13}{Successive restrictions on one coordinate. The class of $e_1$ now has order four.}}
+In both cases the valuation of the determinant is two. Reduction of the inclusion modulo two gives respective ranks one and two. To check the difference without choosing coordinates, multiply the quotient by two. The first quotient dies and the second leaves a subgroup of order two. Thus two successive simple changes may be distinguished even when their support and total order are prescribed.
+
+\fsec{64}{6.10}{Finite orders and the real place}
 For a positive integer $m$ the additive group $\Z/m\Z$ has $m$ elements. Its contributions at the primes are measured by $v_p(m)$. Taking logarithms gives the equality
 \[
                   \log m=\sum_p v_p(m)\log p .
@@ -169,7 +187,7 @@ For $\|e\|_\infty=1/2$ and $s=6e$, the finite contribution is $\log2+\log3$ and 
 
 The degree-zero relation for functions on the projective line and the product formula for rational numbers each express a balance among local contributions. At the real place the datum used here is a norm. It has no residue field of the kind used at a closed point of the line. This difference is essential when a construction involves every place.
 
-\fsec{65}{6.9}{Optional investigations}
+\fsec{65}{6.11}{Optional investigations}
 \hypertarget{work6}{}
 \task{1}{A divisor with a quadratic point.}
 Over $\mathbb R$ compute the divisor of $(t^2+1)/(t-1)^2$ on the projective line.
@@ -177,7 +195,7 @@ Over $\mathbb R$ compute the divisor of $(t^2+1)/(t-1)^2$ on the projective line
 \sub{Calculation}
 The polynomial $t^2+1$ defines one point $P$ of degree two. The divisor is $[P]-2[1]$ with no term at infinity. After extending the field to $\mathbb C$ it becomes $[i]+[-i]-2[1]$. The total degree remains zero.
 
-\clearpage\task{2}{Successive quotients.}
+\task{2}{Successive quotients.}
 An inclusion of lattices has quotient $M$ killed by $\pi^3$. The dimensions of its three successive layers are $4,2,1$. Determine its positive exponents.
 
 \sub{Solution}
@@ -189,5 +207,17 @@ In $\Z_{(3)}^2$ impose $a+b=0$ on the residue vectors. Find a basis of the modif
 \sub{Solution}
 The vectors $(1,-1)$ and $(0,3)$ belong to the lattice. Every admissible vector is $a(1,-1)+((a+b)/3)(0,3)$. The coefficients are integral at three, and the basis determinant is three.
 
-\task{4}{Optional Tensor Space study.}
+\task{4}{A third modification.} A lattice in $\Z_2^2$ has frame $4e_1,e_2$. Inside it impose one relation modulo two on the coordinates $(a,b)$ in that frame. Classify the three resulting quotients of the original lattice.
+\sub{Solution}
+For $a=0\bmod2$ the frame becomes $8e_1,e_2$, giving a cyclic group of order eight. For $b=0\bmod2$ the orders are four and two. For $a+b=0\bmod2$ the columns $(4,1),(0,2)$ have determinant eight and one entry a unit. The relation $4e_1+e_2=0$ eliminates $e_2$ and leaves $8e_1=0$. Thus the last quotient is cyclic, although neither coordinate condition was imposed separately.
+
+\task{5}{Counting intermediate lattices.} Let $L=\Z_p^2$. A sublattice $M$ is obtained by two successive modifications of index $p$. How many different intermediate lattices $N$ can occur between $M$ and $L$ if $L/M$ is cyclic? How many if $M=pL$? Count the number of distinct possible final lattices as well as the number of chains.
+\sub{Solution}
+An intermediate lattice is the inverse image of a subgroup of order $p$ in $L/M$. A cyclic group of order $p^2$ has a unique such subgroup. In the second case the subgroup is a line in $\F_p^2$, giving $(p^2-1)/(p-1)=p+1$ choices.
+
+For the count of chains, every first modification contains $pL$ and is determined by a line in $L/pL$. Each resulting $N$ is again free of rank two. For example lift a basis of $L/pL$ beginning with the chosen line. The lifts form a basis since their determinant is a unit. Multiplying the second lift by $p$ gives a basis of $N$ together with the first. There are consequently $(p+1)^2$ chains.
+
+A noncyclic quotient of order $p^2$ is killed by $p$, forcing $pL\subseteq M$ and hence $M=pL$ by equality of indices. This one endpoint accounts for $p+1$ chains. Every remaining chain has its own cyclic endpoint. There are therefore $p(p+1)+1$ distinct final lattices. For $p=2$ the nine chains end at seven lattices. Remembering the final inclusion can lose the intermediate choice.
+
+\task{6}{Optional Tensor Space study.}
 In the schematic for Figure 22 replace the second matrix by the first. The last entry of the resulting product is four. The same determinant occurs in both examples. The three pairwise products of the diagonal entries distinguish their second exterior powers without a change of basis.

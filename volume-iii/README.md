@@ -2,7 +2,9 @@
 
 **[Review edition](../review/ATG-Volume-III-Math.pdf) · [Mobile edition](../review/ATG-Volume-III-Mobile.pdf) · [Critical reading and questions for reviewers](Critical-reading.md)**
 
-The integrated draft has 18 chapters in three parts, Generation, Evolution and Observation. Both PDFs have 153 pages including preliminary matter. Cite the new section numbers, for example III §12.3. The [page map](Page-Map.csv) connects the 215 teaching units of the original layout to the new section starts. The [chapter text](chapters/) is supplied for searching and line-specific review. The PDFs contain the rendered plates, reading notes and source links. No specialist software is required.
+The expanded review contains 20 chapters in three parts, Generation, Evolution and Observation. Both editions have 191 pages including preliminary matter. Begin with the [independent reading brief](Critical-reading.md), [Chapter Ten](chapters/10.tex) and [Chapter Sixteen](chapters/16.tex). The [page map](Page-Map.csv) gives all 291 section starts. The [concordance](Concordance.csv) translates references from the earlier 153-page edition. Cite the current section and printed page.
+
+The [chapter text](chapters/) supports line-specific review. Both PDFs include the figures and source notes. The [optional Tensor Space labs](Tensor-Space-Labs.zip) include 36 additional plates. No software is required for the course.
 
 ## Related research drafts
 

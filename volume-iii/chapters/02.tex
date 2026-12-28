@@ -206,7 +206,16 @@ The coordinates of $u_\alpha$, $v_{\alpha\beta}$ and $w_\beta$ give $L_{i\alpha}
 
 The spaces $U_0$ and $W_0$ are determined by $T$. The choice of a basis in either space remains arbitrary.
 
-\fsec{16}{2.8}{Change of basis on an edge}
+\fsec{1006}{2.8}{An edge as an intermediate space}
+Over a field let a matrix $M$ be transmitted through a space of dimension $r$. In coordinates this means $M=AB$ where $B$ has $r$ rows and $A$ has $r$ columns. Every output belongs to the span of those columns. Conversely a basis of the image gives $A$, and the coordinates in this basis of the images of the input vectors give $B$. Thus the smallest dimension is the rank.
+
+Take $M(x,y,z)=(2x+3y,3y,0)$. Its first two nonzero columns are independent over $\Q$. In the factorization below the last intermediate coordinate is identically zero and may be deleted.
+\fplate{\begin{center}\includegraphics[width=.74\linewidth,trim=17 180 17 60,clip]{plates/couple-plate.pdf}\end{center}\capline{A4}{The two active directions carry $2x$ and $3y$. The shear adds the second to the first.}}
+Over $\Z$ the same two directions suffice. The image in the plane, however, consists of the pairs $(u,v)$ with $3\mid v$ and $2\mid u-v$. Subtracting the second coordinate from the first shows that its index is six. The number of directions and the index thus describe distinct properties even for a single edge.
+
+For a path, the bases on successive cuts must also fit together. The nesting of the column spaces used in the preceding construction provides this compatibility. A cut separating a vertex of a triangle crosses two edges. A basis of their product space need have no decomposition into bases on the two edges. This is where the path argument ceases to apply.
+
+\fsec{16}{2.9}{Change of basis on an edge}
 \noindent For fixed $j$ write $M_j=(M_{\alpha j\beta})_{\alpha,\beta}$. Equation (2.1) identifies the corresponding slice of $T$ with $LM_jR^{\mathsf T}$. If $S$ is an invertible $r$ by $r$ matrix, the substitutions
 \[
                   L'=LS,\qquad M'_j=S^{-1}M_j
@@ -231,7 +240,7 @@ The identity $LS\,S^{-1}M_j=LM_j$ explains the agreement.
 
 Thus the support of the middle tensor depends on the choice of basis. The dimensions in Proposition 2.1 are intrinsic to the prescribed separation of the factors.
 
-\fsec{17}{2.9}{An integral example}
+\fsec{17}{2.10}{An integral example}
 \noindent The matrix $S$ in the preceding discussion has determinant one. Both $S$ and its inverse have integral entries. The matrix
 \[
  D_3=\begin{pmatrix}-1&1&0\\0&-1&1\\3&0&-1\end{pmatrix}
@@ -257,7 +266,7 @@ In characteristic two the relation $d_0+d_1+d_2=0$ is precisely the common trans
 \sub{The role of the path}
 Each edge considered here is the sole connection between the two parts it separates. After the addition of an edge joining $A$ to $C$, removal of a single edge leaves all three vertices connected. A separation then meets two indices, and the same matrix argument bounds the product of their dimensions.
 
-\fsec{18}{2.10}{The triangular network}
+\fsec{18}{2.11}{The triangular network}
 One further edge closes the path of Figure 3. In drawing this edge we leave the three external spaces unchanged. We alter the manner in which a dependence among their coordinates can be expressed.
 
 \fplate{\begin{center}
@@ -290,7 +299,20 @@ At $A$ the columns of the first flattening belong to the image of $P$. If the ta
 \]
 For $n=4$ the choice $r=s=t=2$ gives equality throughout. A realization would require all three local maps to be invertible, a condition whose consequences may be examined one vertex at a time.
 
-\fsec{19}{2.11}{A contraction at one vertex}
+\fsec{1007}{2.12}{The pencil of two slices}
+Let $e_0,e_1,e_2$ be a basis over a field and put $T=\sum_{i=0}^2e_i\otimes e_i\otimes e_i$. Evaluation of $e^0$ on the first factor leaves $e_0\otimes e_0$. In the remaining two frames the coefficient at $(i,j)$ is $\delta_{i0}\delta_{j0}$.
+\fplate{\begin{center}\includegraphics[width=.74\linewidth,trim=17 180 17 60,clip]{plates/slice-plate.pdf}\end{center}\capline{A5}{The retained coefficient is the single entry in the upper left corner. Identity on the left displays the slice without a further change of frame.}}
+Evaluation of $e^0+z e^1$ gives instead
+\[
+       M(z)=\begin{pmatrix}1&0&0\\0&z&0\\0&0&0\end{pmatrix}.
+\]
+For $z\ne0$ the first two columns are independent. At $z=0$ one of them disappears. The rank of a sum of slices must be calculated after the addition.
+\fplate{\begin{center}\includegraphics[width=.74\linewidth,trim=17 180 17 60,clip]{plates/pair-plate.pdf}\end{center}\capline{A6}{The value $z=-1$. In characteristic two both displayed nonzero entries become one and the rank remains two.}}
+For comparison take two terms $e_0\otimes e_0\otimes e_0+e_1\otimes e_0\otimes e_1$. Both coordinate slices again have rank one. Every combination now has image in the same line. The first flattening has rank two in both this example and the two-term diagonal tensor.
+
+Under invertible changes of frame on the last two factors every slice is multiplied on the left and right by invertible matrices. An invertible change on the first factor permutes the full set of covectors bijectively. Hence the set of ranks attained by nonzero covectors is intrinsic, although the rank attached to a particular coordinate may change.
+
+\fsec{19}{2.13}{A contraction at one vertex}
 Consider first a tensor in $U\otimes V\otimes W$. A linear function $\lambda$ on $U$ assigns a scalar to the first factor of each simple summand. The result of this contraction is an element of $V\otimes W$, represented in bases by a matrix. As $\lambda$ varies, these matrices constitute a linear space of \emph{slices}.
 
 For $\Delta_4$ the matrix is diagonal with entries $\lambda(e_h)$. In particular the coordinate function selecting $e_0$ gives a matrix of rank one.
@@ -324,7 +346,7 @@ Ordering rows and columns by $00,01,10,11$ gives the two matrices below. The lef
 
 The repetition of $H$ records the edge $BC$ which the linear function at $A$ cannot reach. It persists even when that function is an arbitrary linear combination of the four coordinate functions.
 
-\fsec{20}{2.12}{An obstruction to realization}
+\fsec{20}{2.14}{An obstruction to realization}
 \textbf{Proposition 2.2.} Over any field, three binary edges on a triangle cannot realize $\Delta_4$ by local linear maps.
 
 \sub{Proof}
@@ -347,7 +369,7 @@ Four wires suffice. Two parallel wires on each edge of a path supply a four-valu
 
 The conclusion concerns this exact model with three vertices. In particular, the argument using invertibility would require further justification if an approximation to the target were admitted.
 
-\fsec{21}{2.13}{Independent and repeated labels}
+\fsec{21}{2.15}{Independent and repeated labels}
 Two occurrences of a summation index may refer to the same choice. When two tensors are multiplied, however, the choices in the two sums are initially independent. The distinction is visible in the simplest example,
 \[
        2\Delta_2\qquad\hbox{and}\qquad \Delta_2\otimes\Delta_2 .
@@ -380,7 +402,7 @@ Imposing $b=a$ before summation would retain only the terms with labels $00$ and
 
 In general $q$ independent copies of $\Delta_n$ give $\Delta_{n^q}$ after grouping. Repetition of one common choice across all copies gives only $n$ terms. A permutation of factors alone cannot effect this identification.
 
-\fsec{22}{2.14}{The arithmetic of edge dimensions}
+\fsec{22}{2.16}{The arithmetic of edge dimensions}
 Let $w(q)$ be the least number of binary wires on three vertices required to realize $\Delta_{2^q}$ over a fixed field. Local linear maps are unrestricted, and their evaluation carries no wire cost. The result on page~\pageref{r20} states that $w(2)=4$.
 
 Each vertex must be incident to at least $q$ wires. Since every wire has two ends, while a path construction uses $q$ wires on each of two edges, we obtain
@@ -410,7 +432,7 @@ The bounds above place the limit in $[3/2,2]$. The first two cases alone do not 
 
 For independent labels of sizes $r,s$ the identity $\log_2(rs)=\log_2 r+\log_2 s$ expresses the additivity of the chosen cost. It assigns no cost to evaluation of a local multiplication.
 
-\clearpage\fsec{23}{2.15}{Activities on shared indices}
+\fsec{23}{2.17}{Activities on shared indices}
 \hypertarget{work2}{}
 \noindent The first three investigations use the printed figures and formulas.
 
@@ -436,7 +458,23 @@ The left tensor becomes $\operatorname{diag}(2,1,1)$. The middle coefficient $M'
 \task{3}{Higher dimensions.}
 Can three edges of dimension $d>1$ realize $\Delta_{d^2}$? The local maps would all be invertible. Every slice at the first vertex would have rank divisible by $d$, since it consists of $d$ identical blocks up to invertible transformations. A rank-one slice of the target excludes such a realization.
 
-\task{4}{Optional Tensor Space laboratory.}
+\task{4}{A pencil in characteristic two.} Over $\F_2$ take the diagonal slices $A=\operatorname{diag}(1,0,1)$ and $B=\operatorname{diag}(0,1,1)$. Determine all nonzero slice ranks. Extend to $\F_4$ and repeat. Which part of the test by slices is independent of the ground field?
+\sub{Solution}
+The nonzero pairs of coefficients over $\F_2$ are $(1,0),(0,1),(1,1)$. Each gives exactly two nonzero diagonal entries in $(a,b,a+b)$. Over $\F_4$ take $a,b$ distinct and nonzero. Then $a+b\ne0$ and the rank is three. Rank two still occurs and rank one is impossible since any two zero entries force $a=b=0$. The rank of a fixed matrix survives extension by the minor test. Extension enlarges the set of available covectors.
+
+\task{5}{Simultaneous slices on a path.} A path has two-dimensional outer spaces and a middle space with three distinguished coordinate functions. In the left and right output bases the three slices of the required tensor are
+\[
+ M_1=\begin{pmatrix}1&0\\0&0\end{pmatrix},\qquad
+ M_2=\begin{pmatrix}0&1\\0&0\end{pmatrix},\qquad
+ M_3=\begin{pmatrix}0&0\\1&0\end{pmatrix}.
+\]
+Each individual slice fits on indices of size one. Determine the two least simultaneous edge dimensions. Find a change of the middle frame in which one slice alone certifies both answers. Repeat after omitting the last slice.
+\sub{Solution}
+For a path realization $M_i=L A_i R^{\mathsf T}$ the columns of all three matrices belong to $\im L$, and their rows, regarded as columns, belong to $\im R$. The first and third matrices require the two coordinate columns. The first and second require the two coordinate rows. Both dimensions are at least two. Taking $L=R=I$ and $A_i=M_i$ realizes the tensor.
+
+Keep the first two covectors and replace the third by the sum of the second and third. This is an invertible operation over every field. The new third slice interchanges the two coordinate directions and has rank two. Hence both factors in any realization have rank at least two. After omission of $M_3$, the common column space is a line and the rows still span the plane. Taking $L=e_1$, $R=I$ and $A_1,A_2$ the two coordinate rows achieves dimensions one and two. The rank of each member of the original list had concealed this asymmetry.
+
+\task{6}{Optional Tensor Space laboratory.}
 The two supplied schematics reproduce Figures 4 and 6. In the first, replace $x$ by $(1,4,2)$ and $y$ by $(3,2,7)$. Determine the left vector required in the second schematic before comparing the two arrays of contributions.
 
 \sub{Comparison}

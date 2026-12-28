@@ -66,7 +66,16 @@ One proof expands the two sides. Another partitions $mn$ elements into $n$ class
 
 At level $h^3$ the determinant of $J_n$ is $n^3$. The constant term is fixed, the first-order quotient acquires $n$ and the second-order quotient $n^2$. The off-diagonal entry explains why the action on a filtered module can contain more information than the actions on its successive quotients.
 
-\fsec{89}{9.4}{Iteration in a formal neighbourhood}
+\fsec{1024}{9.4}{Composition to order two}
+Write functions modulo $h^3$ as columns in the basis $1,h,h^2$. Substitution of $q^n-1$ for $h$ has matrix
+\[
+ T_n=\begin{pmatrix}1&0&0\\0&n&0\\0&\binom n2&n^2\end{pmatrix}.
+\]
+In $T_mT_n$ the lower middle entry is $n\binom m2+m^2\binom n2=\binom{mn}2$. This is the second-order part of the composition law.
+\fplate{\begin{center}\includegraphics[width=.74\linewidth,trim=17 180 17 60,clip]{plates/contact-plate.pdf}\end{center}\capline{A17}{Substitution for three followed by substitution for two gives the coefficient $15$ of $h^2$ in $(1+h)^6-1$.}}
+The linear coefficient records only the multiplier. At $p=2$ the linear coefficient of $\psi_2(h)$ vanishes after reduction, while the quadratic coefficient is one. Thus the substitution on the closed fibre can be nonconstant when its tangent map is zero.
+
+\fsec{89}{9.5}{Iteration in a formal neighbourhood}
 Since $\psi_2^m=\psi_{2^m}$, the image of $h$ after $m$ substitutions is
 \[
               2^m h+\binom{2^m}{2}h^2\pmod{h^3}.
@@ -83,7 +92,7 @@ For $n=p$ prime the reduction modulo $p$ is even easier to describe before takin
 
 At the same prime, the induced map on the direct sum of the successive quotients has rank one. For $d\ge p$ the two ranks differ. An element whose leading component has disappeared may have moved to a higher order in the filtration.
 
-\fsec{90}{9.5}{The divisor of the power map}
+\fsec{90}{9.6}{The divisor of the power map}
 The inverse image of the identity under the $n$th power map is defined by $q^n-1=0$. It contains the identity itself. Removing its factor $q-1$ gives
 \[
        [n]_q=1+q+\cdots+q^{n-1},\qquad
@@ -104,7 +113,12 @@ The homomorphism $q\mapsto q^n$ has exponent $n$. The induced map on the tangent
 
 For $n=2$ the two equations are $h=0$ and $h+2=0$. Before completion these are $q=1$ and $q=-1$ on the multiplicative group. Their intersection has coordinate ring $\Ftwo$. After formal completion along $h=0$ the second equation must be interpreted with care. Substitution of $-2$ for $h$ in an arbitrary series is convergent in $\Z_2$, and need not give an ordinary integer. Only the part of the second section visible in this neighbourhood remains.
 
-\fsec{91}{9.6}{Cyclotomic branches}
+\fsec{1025}{9.7}{Division on the first three coefficients}
+Multiplication by $[2]_q=2+h$ modulo $h^3$ sends $(a,b,c)$ to $(2a,a+2b,b+2c)$. The image lattice has index eight. Substitution $h=-2$ defines a homomorphism from $\Z[h]/(h^3)$ to $\Z/8$, since $(-2)^3=-8$. It kills the image and is onto. Equality of indices identifies the quotient with $\Z/8$.
+\fplate{\begin{center}\includegraphics[width=.74\linewidth,trim=17 180 17 60,clip]{plates/divide-plate.pdf}\end{center}\capline{A18}{The output $(2,-1,3)$ gives $2+2+12=16$, zero modulo eight.}}
+In general the quotient by $2+h$ and $h^N$ is $\Z/2^N$ by the same substitution. The reduction of $[2]_q$ at $h=0$ has therefore retained only the first of a sequence of congruences. Taking higher neighbourhoods of the identity refines the division problem even though the multiplier on the section is unchanged.
+
+\fsec{91}{9.8}{Cyclotomic branches}
 For $q$ an indeterminate, the monic polynomial $\Phi_d(q)$ whose complex roots have exact order $d$ is the $d$th cyclotomic polynomial. Partitioning the roots of unity by their orders gives
 \[
                 q^n-1=\prod_{d\mid n}\Phi_d(q).
@@ -124,7 +138,7 @@ In $[n]_1=n$ the prime-power divisors $d>1$ already contribute $\prod_{p\mid n}p
 
 This calculation explains why prime powers appear separately in the formal neighbourhood. The single power map contains factors supported at different primes, together with factors that disappear on completion along the identity.
 
-\fsec{92}{9.7}{Intersections of two branches}
+\fsec{92}{9.9}{Intersections of two branches}
 Consider the two polynomials $\Phi_2(q)=1+q$ and $\Phi_4(q)=1+q^2$. At $q=-1$ the second takes the value two. In the formal coordinate their common quotient is
 \[
            \Z[[h]]/(2+h,2+2h+h^2)\simeq\Ftwo .
@@ -150,7 +164,7 @@ Its length is $p^{a-1}(p-1)$. The larger exponent $b$ no longer occurs in the an
 
 At a different prime $\ell$, the series $\Phi_{p^a}(1+h)$ has constant term a unit in $\Z_\ell$ and is invertible in $\Z_\ell[[h]]$. This is a local assertion in the completed ring at $\ell$.
 
-\fsec{93}{9.8}{A change of coordinate over the rationals}
+\fsec{93}{9.10}{A change of coordinate over the rationals}
 In $\Q[[h]]$ there is a coordinate in which every power substitution is linear. Put
 \[
                    z=\log(1+h)=h-\frac{h^2}2+\frac{h^3}3-\cdots .
@@ -165,7 +179,7 @@ There is no integral series $z=h+ah^2+\cdots$ which linearizes even $\psi_2$. Co
 
 There is a second subtlety in using rational coefficients. A series in $\Z[[h]]\otimes_\Z\Q$ has a single common denominator for all its coefficients. The logarithm has none. The ring $\Q[[h]]$ is obtained by allowing rational coefficients at every level and then completing. Completion and inversion of all integers cannot be interchanged here without examining the resulting ring.
 
-\fsec{94}{9.9}{A system of rank-one comparisons}
+\fsec{94}{9.11}{A system of rank-one comparisons}
 The identity $(q^m)^n=q^{mn}$ gives, after removing the common factor $q-1$,
 \[
                      [mn]_q=[m]_q\,\psi_m([n]_q).
@@ -184,7 +198,7 @@ On specialization at $h=0$ the comparison is multiplication by $n$. Thus every p
 
 The family also has a direct interpretation. The ideal $(h)$ is free of rank one as an $R$-module. In its basis $h$ the substitution $h\mapsto h[n]_q$ is precisely $F_n$. The extra factor in the comparison measures the change in the ideal of the identity under pullback.
 
-\clearpage\fsec{95}{9.10}{Optional investigations}
+\fsec{95}{9.12}{Optional investigations}
 \hypertarget{work9}{}
 \task{1}{An intersection at three.}
 Find the length of the intersection of the branches of orders nine and twenty-seven in the formal neighbourhood.
@@ -204,5 +218,9 @@ In $\F_p[h]/(h^{d+1})$, determine how many substitutions $\psi_p$ are necessary 
 \sub{Solution}
 The image of $h$ after $m$ steps is $h^{p^m}$. Thus the least nonnegative $m$ has $p^m>d$. For $p=2$ and $d=8$ three steps retain $h^8$ and the fourth kills it.
 
-\task{4}{Optional Tensor Space study.}
+\task{4}{Failure of an integral logarithm.} Seek $f(h)=h+ah^2+bh^3$ with $f(\psi_2(h))=2f(h)$ modulo $h^4$. Determine $a,b$ over $\Q$ and the primes obstructing this coordinate through order three.
+\sub{Solution}
+Since $\psi_2(h)=2h+h^2$, the quadratic equation is $1+4a=2a$ and the cubic equation is $4a+8b=2b$. Thus $a=-1/2$ and $b=1/3$. The leading coefficient is one, so the coordinate has a compositional inverse over $\Z[1/6]$ through this order. The forced coefficients preclude such a normalized coordinate over $\Z_2$ or $\Z_3$.
+
+\task{5}{Optional Tensor Space study.}
 Compare Figures 33 and 37. Both products contain the coefficient fifteen, but the coefficient of $h^2$ in the image of $1$ differs. Substitution fixes $1$ exactly. Multiplication by $[6]_q$ sends $1$ to $6+15h+20h^2$ at the given precision. The first column distinguishes the two actions.

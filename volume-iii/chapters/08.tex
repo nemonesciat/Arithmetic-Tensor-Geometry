@@ -46,7 +46,29 @@ For a bundle with transition matrices $g_{ij}$ the pullback bundle $\sigma^*E$ i
 
 With $K=\F_{q^d}$, the action on $K(t)$ fixes $t$ and raises coefficients to the $q$th power. Its $d$th iterate is the identity. The sequence of pullbacks then returns to the original coefficient field with its original identification.
 
-\fsec{78}{8.3}{Graphs and legs}
+\fsec{1020}{8.3}{Inverse images of a graph}
+Let $A=\F_2[u,t]$. For an ideal $I$ and a ring map $\rho:A\to B$, extension of the quotient gives
+\[
+            B\otimes_{A,\rho}(A/I)\simeq B/B\rho(I).
+\]
+The forward map sends $b\otimes\bar a$ to $b\rho(a)$ modulo the indicated ideal. Its inverse takes $\bar b$ to $b\otimes1$, since every $b\rho(i)\otimes1=b\otimes\bar i$ is zero. This proves the inverse-image rule for equations, including their multiplicities.
+
+Apply it to $I=(t-u)$. Under coefficient Frobenius the quotient is $\F_2[u,t]/(t-u^2)$, free of rank one over $\F_2[u]$. Under absolute Frobenius the quotient has equation $t^2-u^2=0$, monic of degree two in $t$. Division gives a free basis $1,t$. At $u=0$ the two fibres therefore have the same point and lengths one and two.
+\[
+\begin{array}{c|ccc}
+ &t&u&\text{equation at }u=0\\\hline
+ 1_X\times F_S&t&u^2&t=0\\
+ F_X\times F_S&t^2&u^2&t^2=0
+\end{array}
+\]
+The class of $t$ on the second fibre gives a direct test. It can be sent to $\eps$ in $\F_2[\eps]/(\eps^2)$, whereas every map from the first quotient must send $t$ to zero.
+
+\fsec{1021}{8.4}{Frobenius on a truncated coordinate}
+Consider the three coefficients of a function on $\F_2[t]/(t^3)$. Squaring sends $a+bt+ct^2$ to $a+bt^2$. The induced matrix has columns $e_1,e_3,0$. Its square retains only the constant.
+\fplate{\begin{center}\includegraphics[width=.74\linewidth,trim=17 180 17 60,clip]{plates/frob-plate.pdf}\end{center}\capline{A15}{The input column $(1,2,3)$ represents $1+t^2$ after reduction. The output reduces to $1$. The entries of the contraction are to be read modulo two.}}
+On the same ring, regarded as the coordinate of the curve with constant parameters in $\F_2$, coefficient Frobenius is the identity. Both operations are the identity on the residue field. Their actions on a finite neighbourhood separate them even when every visible point is fixed.
+
+\fsec{78}{8.5}{Graphs and legs}
 A morphism $x:S\to X$ over $\F_q$ gives a graph $\Gamma_x\subset X_S$ by $s\mapsto(x(s),s)$. In a finite coordinate chart a point $a$ depending on the parameter has graph $t-a=0$. The function $t-a$ is a non-zero-divisor even over rings with zero divisors, since it is monic in $t$.
 
 An effective Cartier divisor is a closed subscheme locally cut out by one non-zero-divisor, with local equations differing by units. The graphs of sections of a smooth relative curve have this property. In our example the equation above gives it directly. The graph at infinity is described by $s=1/t=0$ in the other chart.
@@ -67,7 +89,7 @@ has determinant one yet changes the lattice in two directions. This is why speci
 
 Two legs can coincide. The open set $U$ records only their union. Keeping the sections separately in the data allows a family in which they approach the same point to retain its labelling. Bounds on the allowed modifications require additional conditions.
 
-\fsec{79}{8.4}{The definition of a shtuka}
+\fsec{79}{8.6}{The definition of a shtuka}
 In this chapter we use the vector-bundle definition over a curve, with one simultaneous comparison and no imposed bounds. Other conventions may reverse the comparison or resolve it into successive modifications.
 
 \sub{Definition 8.1}
@@ -87,11 +109,11 @@ Here the legs and $U$ are as on page~\pageref{r78}. A morphism $f:E\to E'$ with 
 \end{center}
 \capline{29}{The comparison square on the complement of the legs. The vertical maps extend to the entire product, whereas the horizontal isomorphisms are required only on $U$.}}
 
-In a frame, a section with column $v$ is taken to $C\,\sigma(v)$. A change of frame replaces $C$ by $S^{-1}C\sigma(S)$. These are exactly the matrices of Chapter Five, now subject to the requirement that their local expressions agree on chart intersections.
+In a frame, a section with column $v$ is taken to $C\,\sigma(v)$. A change of frame by $P$ replaces $C$ by $P^{-1}C\sigma(P)$. These are exactly the matrices of Chapter Five, now subject to the requirement that their local expressions agree on chart intersections.
 
 The case $S=\spc\F_q$ deserves attention. Here $F_S$ is the identity. The comparison is an automorphism away from the legs and may still give a genuine modification at each of them. The simplest examples already occur over this base.
 
-\fsec{80}{8.5}{A line with two legs}
+\fsec{80}{8.7}{A line with two legs}
 Take $X=\PP^1$, let $K$ be an extension of $\F_q$, and choose distinct $a,b\in K$. On the trivial line over $X_K$ multiplication by
 \[
                          c(t)=\frac{t-a}{t-b}
@@ -120,7 +142,19 @@ Writing $L_P$ for the standard local lattice in the target, the image lattices a
 
 For $K=\F_q$, an isomorphism of the trivial line on the whole projective line is multiplication by a nonzero constant. Such an isomorphism leaves $c(t)$ unchanged. A rational function serving as a change of frame only on the open curve has a different status. The distinction between these two domains prevents the modification from disappearing under a choice of coordinates.
 
-\fsec{81}{8.6}{A moving leg}
+\fsec{1022}{8.8}{The comparison in the two frames}
+Over a field take distinct finite $a,b$. Equip $\mathcal O(n)$ with its two frames. Partial Frobenius fixes $t^n$, so a comparison on the overlap must satisfy $C_Ut^n=t^n C_V$. The expressions
+\[
+           C_U=\frac{t-a}{t-b},\qquad
+           C_V=\frac{1-as}{1-bs}
+\]
+agree after $s=t^{-1}$. Their inverses are obtained by interchanging $a,b$. On the complement of the two graphs each expression and its inverse are regular wherever its frame is used. At $s=0$ both have value one. If $b=0$ the denominator in the second expression is one, as the missing point $t=0$ lies outside that chart.
+
+In the local ring at $a$ the denominator is a unit. The image of the source lattice has quotient of length one there. At $b$ the inverse has such a quotient. Thus the orders in the direction from source to target are $+1,-1$. They sum to zero, as required of a rational function on this projective line.
+
+For the moving comparison $t-u$ with second leg at infinity, $C_V=s^{-1}(1-us)$ and $C_V^{-1}=s/(1-us)$. Along $s=0$ the factor $1-us$ restricts to one. Along the other graph $t-u$ is itself the equation. These verifications work over the entire parameter ring.
+
+\fsec{81}{8.9}{A moving leg}
 On $S=\spc\F_q[u]$ let $a=u$ and let the other leg be infinity. The comparison $t-u$ on the trivial line is a unit on the complement of the two graphs. At infinity it is $s^{-1}(1-us)$, with pole of order one. The next comparison obtained by pullback has coefficient $t-u^q$.
 
 The composite from $(\sigma^2)^*E$ to $E$ has coefficient
@@ -146,7 +180,14 @@ The return comparison is defined over $\Ftwo$. Its two simple zeros on the exten
 \end{center}
 \capline{31}{Three successive coefficient frames. The third repeats the first. The intermediate zero occurs in the composite even though the coefficients have returned to their initial field of definition.}}
 
-\fsec{82}{8.7}{Iteration of the comparison}
+\fsec{1023}{8.10}{Two sections which meet}
+Evaluation of $f(t)=a+bt+ct^2$ at $1$ and $-1$ gives rows $(1,1,1)$ and $(1,-1,1)$. A simpler pair of sections for a two-parameter test is obtained by restricting a linear form $ax+by+cz$ to $(1,1,0)$ and $(1,0,1)$.
+\fplate{\begin{center}\includegraphics[width=.74\linewidth,trim=17 180 17 60,clip]{plates/moving-plate.pdf}\end{center}\capline{A16}{The two restrictions give $a+b$ and $a+c$. Their difference detects $b-c$.}}
+For $u,u^2$ on the affine line the rows on $1,t$ are $(1,u),(1,u^2)$. Their determinant $u^2-u$ vanishes at $0,1$. Away from these parameters two prescribed values determine a unique linear polynomial. Over the whole parameter ring the pair $(r,s)$ occurs precisely if $s-r$ is divisible by $u^2-u$.
+
+There is a different extension of the data across the collision. Prescribe $r$ and the divided difference $b=(s-r)/(u^2-u)$. The polynomial $r+b(t-u)$ remains defined there. Modulo $(t-u)^2$ its linear coefficient is still $b$. Thus a pair of coinciding evaluations and restriction to the doubled graph retain different amounts of information.
+
+\fsec{82}{8.11}{Iteration of the comparison}
 Over $\F_{q^d}$, write $C(t)$ for the matrix of the generic comparison in a rational frame. Its $m$th iterate is the product
 \[
               C^{(m)}=C\,\sigma(C)\cdots\sigma^{m-1}(C).
@@ -171,7 +212,7 @@ In a rational frame with generator multiplied by $t-a$, the one-step coefficient
 
 The example distinguishes the generic semilinear map, its return map and the lattices with respect to which the comparisons are measured. All three enter the geometry of the shtuka.
 
-\fsec{83}{8.8}{Tensor products and prescribed tensors}
+\fsec{83}{8.12}{Tensor products and prescribed tensors}
 Let $(E,\Phi)$ and $(E',\Phi')$ be shtukas over the same base. On the complement of the union of the legs, the natural identification of the pullback of a tensor product gives the comparison $\Phi\otimes\Phi'$. On lines with coefficients $c,c'$ the coefficient is $cc'$. Thus their orders add.
 
 For rank $r$ and $s$ with local exponents $a_i,b_j$, the tensor product has local exponents $a_i+b_j$. Indeed the integral changes of basis on either side of a diagonal form remain invertible after taking their tensor products. Consequently the determinant order of the product is
@@ -190,7 +231,7 @@ The direct sum of that line and its dual has comparison $\operatorname{diag}(c,c
 
 One may specify a group of admissible frame changes by requiring that they preserve a family of tensors. The examples explain the origin of this restriction. A general theory of shtukas for group schemes also requires the corresponding theory of torsors, which we do not assume here.
 
-\fsec{84}{8.9}{Relative position in a family}
+\fsec{84}{8.13}{Relative position in a family}
 Consider the following comparison at a leg with local parameter $z$. The coefficient $u$ varies in a field $K$.
 \[
                  C_u=\begin{pmatrix}z&u\\0&z\end{pmatrix}.
@@ -206,7 +247,7 @@ The same order issue occurs when the frames at successive modifications differ. 
 
 Only the sum of the exponents in the composite is forced by the two determinant orders. The intermediate frame determines how the modified directions meet.
 
-\clearpage\fsec{85}{8.10}{Optional investigations}
+\fsec{85}{8.14}{Optional investigations}
 \hypertarget{work8}{}
 \task{1}{A collision of two legs.}
 Consider $(t-a)/(t-b)$ on a fibre for which $a=b$. Describe the resulting rational comparison and its modification.
@@ -226,5 +267,9 @@ For an invertible two by two matrix $M$ compute $M^{\mathsf T}JM$ with $J=\left(
 \sub{Solution}
 Multiplying the matrices gives $(\det M)J$. The comparison $\operatorname{diag}(c,c^{-1})$ has determinant one and hence preserves the alternating form in every characteristic.
 
-\task{4}{Optional Tensor Space study.}
+\task{4}{Cancellation on a moving family.} On the trivial line use $(t-u)/(t-u^q)$ over $\F_q[u]$. Compute the product of the first $m$ transported comparisons. Specialize at a parameter of degree $d$ over $\F_q$. When is the resulting rational function one? What happens to its divisor on those fibres?
+\sub{Solution}
+The intermediate factors cancel to leave $(t-u)/(t-u^{q^m})$. Equality with one is equivalent to $u^{q^m}=u$, or $d\mid m$ at the chosen point. The zero and pole then coincide and their divisor difference vanishes. This statement about the rational function on a fibre does not remove the marked graphs from the original family.
+
+\task{5}{Optional Tensor Space study.}
 For Figure 32 compare $PD$ and $DP$ on the first basis vector. The results are $2e_2$ and $3e_2$. Acting on $e_3$ would miss the distinction. The two products have equal determinant and are conjugate by $P$. Their difference is observable when the input and output coordinates are fixed.

@@ -54,7 +54,14 @@ In an abelian category equipped with a nonnegative additive size, the objects of
 
 This explains one step in the use of limiting categories in the manuscript. To obtain actual limits simultaneously one must specify a system of families and compatible normalizations. For example, in the rank ultralimit of the source one fixes an ultrafilter, takes families of uniformly bounded length and uses the ultralimit of their lengths. Additivity passes to that limit. One then divides by the Serre subcategory of limiting length zero. In tensor degree $k$ the model of normalized vector spaces uses $N^k$ in the denominator.
 
-\fsec{185}{16.5}{Cells and pole bounds}
+\fsec{1051}{16.5}{Dimensions at two scales}
+Let $V_N,W_N$ have dimensions $\lfloor3N/2\rfloor,\lfloor2N/3\rfloor$. The normalized dimensions tend to $3/2,2/3$. For a tensor product of these two families, division by $N$ would give unbounded dimensions. Division by $N^2$ gives limit one. At the finite scale the tensor basis consists of pairs of indices.
+\fplate{\begin{center}\includegraphics[width=.74\linewidth,trim=17 180 17 60,clip]{plates/rect-plate.pdf}\end{center}\capline{A27}{Three paired scalar products on a diagonal give $3,4,3$. The display selects matching indices. An unrestricted tensor product retains every pair.}}
+For maps of these spaces of ranks $r_N,s_N$, choose bases adapted to kernel and image. A tensor basis vector survives precisely when both factors belong to their respective complements of the kernels. Thus the rank of the tensor map is $r_Ns_N$. The calculation of the limiting rank requires a normalization for each direction.
+
+This model supplies real numbers and examples of multiplicativity. It has made no assignment of a common target to two different systems of bounds. In particular there is as yet no meaning to an intersection between two independently chosen spaces of the same limiting dimension.
+
+\fsec{185}{16.6}{Cells and pole bounds}
 At a number field level take a finite totally imaginary Galois extension $F/\Q$ with group $G$. A place cell above a place $v$ of $F$ consists of the places of $\overline{\Q}$ above $v$. Its mass is
 \[
                   [F_v:\Q_{v_0}]/[F:\Q],
@@ -68,7 +75,7 @@ For $F=\Q(i)$ the two places over five each have mass $1/2$. A uniform coefficie
 
 A bound at a rational place in Chapter Fourteen corresponds to the same coefficient on every cell over that place. Refinement leaves the width unchanged.
 
-\fsec{186}{16.6}{Sections and drops}
+\fsec{186}{16.7}{Sections and drops}
 Write $S_B=\Gamma_{\AR}(B)$ on one axis. The simultaneous section theorem assigns functorial inclusions for increases of $B$. In any common enlargement it gives
 \[
        \ell(S_B)=w(B)_+,\qquad S_B\cap S_C=S_{B\wedge C},
@@ -87,7 +94,28 @@ Take $w(B)=5/2$ and two disjoint drops of masses $1$ and $2$. Their separate quo
 
 It is possible to describe all these changes inside one ambient object. That is the force of requiring the simultaneous system.
 
-\fsec{187}{16.7}{Conditions on a pair}
+\fsec{1052}{16.8}{Four objects at width zero}
+Use the zero pole $B=0$ on one rational axis. The following four lines involve three different mathematical settings.
+\[
+\begin{array}{ll}
+\text{bounded rational numbers}& S(NB)=\{-1,0,1\}\\
+\text{limiting length}&\lim N^{-1}\log\#S(NB)=0\\
+\text{section object}& S_B=\Gamma_{\AR}(B)\simeq0\\
+\text{maps from the unit}&\Hom_{\mathcal C}(\mathbf1,S_B)=0 .
+\end{array}
+\]
+The first equality follows by reducing a rational number to lowest terms. The second is the limit of $(\log3)/N$. The third uses two inputs, the one-axis length formula and faithfulness of length on objects. The fourth follows from the universal property of the zero object. Its morphism space is the zero vector space, having a single element.
+
+No bijection could identify the first set with the last. Nor does a choice of the distinguished rational number $1$ provide a nonzero map in the last line. At positive width the length is a real number, such as $\log2$. A finite-dimensional rational vector space of maps would have integral dimension. The theorem assigning the length has a different assertion to make.
+
+\sub{Equal lengths in a common enlargement}
+Let $B,C$ be effective bounds of positive width $c$ supported on different places. Each object has length $c$. Within $S_{B+C}$ their intersection is $S_0=0$ by the minimum law. The sum has length $2c$, equal to the ambient length. Faithfulness applied to the quotient proves that the sum is the whole object. The natural map
+\[
+                    S_B\oplus S_C\longrightarrow S_{B+C}
+\]
+is thus an isomorphism. This conclusion uses both the inclusions and their intersection. Equal lengths of unrelated objects would supply neither map.
+
+\fsec{187}{16.9}{Conditions on a pair}
 The source calls a signed profile on a pair of axes a \emph{seam}. In relative coordinates
 \[
                     t=t_i-t_j,\qquad g=g_i g_j^{-1}
@@ -107,7 +135,7 @@ Thus imposing vanishing by a nonnegative profile $p$ is written with the signed 
 
 A rectangle has all pair entries zero. The degree-zero section object of a rectangle is the tensor product of the one-axis section objects. Its length is the product of their positive widths.
 
-\fsec{188}{16.8}{Translation of a condition}
+\fsec{188}{16.10}{Translation of a condition}
 Suppress the finite labels. For a nonnegative smooth function $p$ of compact support put $p_u(t)=p(t-u)$. Substitution gives
 \[
             \mu(p_u)=\mu(p),\qquad \nu(p_u)=e^u\nu(p).
@@ -127,7 +155,7 @@ On the left are the level lines $t_i-t_j=0,u$. On the right a smooth profile has
 
 For the normalized translate $q_u=e^{-u/2}p_u$, the masses change by reciprocal factors $e^{-u/2},e^{u/2}$. Their product is fixed. The same normalization will make translation act by a complex number of absolute value one on each critical-line frequency.
 
-\fsec{189}{16.9}{Charts on one axis}
+\fsec{189}{16.11}{Charts on one axis}
 Choose two distinct rational places $\mathrm L,\mathrm R$. In the chart construction a singleton permits arbitrary further increases at the indicated place. For a diagram $X$ of twists with increase maps, write $P_L,P_R$ for unit uniform place bounds. In ordinary single-object notation the first chart is
 \[
                  X_L(D)=\varinjlim_{a\ge0}X(D+aP_L).
@@ -142,7 +170,20 @@ A chart sheaf has invertible increases on the places already allowed, and enlarg
 \]
 by the difference of the two restrictions. The analogy with $\Z[1/2]$ and $\Z[1/3]$ concerns the permission of larger denominators. Here the diagram depends on the entire twist.
 
-\fsec{190}{16.10}{The chart complex}
+\fsec{1053}{16.12}{A finite model of the overlap}
+Let $W=\Q^3$ with basis $e_1,e_2,e_3$. For subspaces $U,V$ the complex $U\oplus V\to W$, $(u,v)\mapsto u-v$, has kernel the diagonal copy of $U\cap V$ and cokernel $W/(U+V)$. Take $U=\langle e_1,e_2\rangle$ and $V=\langle e_2,e_3\rangle$. Its matrix is
+\[
+ \begin{pmatrix}1&0&0&0\\0&1&-1&0\\0&0&0&-1\end{pmatrix}.
+\]
+The kernel is generated by $(0,1,1,0)$ and every target vector occurs.
+\fplate{\begin{center}\includegraphics[width=.74\linewidth,trim=17 180 17 60,clip]{plates/planes-plate.pdf}\end{center}\capline{A28}{The coordinate projections commute. Their product retains precisely the common direction $e_2$.}}
+Replace $V$ by $U$. The image loses $e_3$, and the diagonal kernel gains $e_1$.
+\fplate{\begin{center}\includegraphics[width=.74\linewidth,trim=17 180 17 60,clip]{plates/equal-plate.pdf}\end{center}\capline{A29}{The second projection now has the same image as the first. The product retains a plane.}}
+In the two cases the dimensions $(h^0,h^1)$ are $(1,0)$ and $(2,1)$. Both give characteristic $4-3=1$. Even the ranks of the two separate restrictions are identical. The relative position of their images is additional information.
+
+The projection computation has used commuting idempotents. In general $PQ$ need have no such interpretation. On $\Q^2$ take $P(x,y)=(x,0)$ and $Q(x,y)=(x,x)$. Their images meet in zero, yet $PQ=P$. The difference map computes the intersection without the commutativity assumption.
+
+\fsec{190}{16.13}{The chart complex}
 A chart $c$ chooses $L,R$ or $LR$ on each axis. Give it degree $\sum_i(|c_i|-1)$, the number of double entries. For a chart sheaf $Y$ put
 \[
              \check C^q(Y;D)=
@@ -153,7 +194,7 @@ Each singleton can be enlarged to a double entry. Take the difference in that di
 \capline{56}{A coordinate projection followed by exchange transports the two retained labels. In a chart complex the exchange of two directions also uses the sign of Chapter Twelve on their common top term.}}
 There are $\binom nq2^{n-q}$ summands in degree $q$ for $n$ axes. For two axes the numbers are $4,4,1$. These are counts of chart positions. Their objects need not have equal length, and the localized terms need not have finite length at all.
 
-\fsec{191}{16.11}{Two axes in coordinates}
+\fsec{191}{16.14}{Two axes in coordinates}
 Write $*$ for $LR$ and use right minus left in each direction. The four degree-zero entries are $a_{LL},a_{RL},a_{LR},a_{RR}$. In degree one write $u_L,u_R$ for the entries with a star first and $v_L,v_R$ for those with a star second. With restrictions to the appropriate chart understood,
 \[
 \begin{array}{ll}
@@ -182,7 +223,18 @@ If all chart objects are one vector space and all arrows identities, choose $a_{
 
 The argument used unrestricted choices of primitives. It fails when the entries must come from smaller subobjects of sections. This is the source of the quotient in degree one.
 
-\fsec{192}{16.12}{A finite calculation}
+\fsec{1054}{16.15}{The nine positions of a constant diagram}
+Take the one-axis complex $K=[k^2\to k]$ with difference $(a,b)\mapsto b-a$. In degree zero use the vectors $(1,1),(0,1)$. The first gives a constant summand $k$ in degree zero and the other maps by the identity onto degree one. Denote the latter two-term summand by $J$.
+
+For two axes the constant chart complex is $K\otimes K$. In the original coordinates it has dimensions $4,4,1$. In the new coordinates it is
+\[
+          k\ \oplus\ J\ \oplus\ J\ \oplus\ (J\otimes J).
+\]
+The last term has successive matrices $(1,1)^{\mathsf T}$ and $(-1,1)$. Its kernel in the middle is exactly the incoming line, and the outgoing map is onto. Thus all positive cohomology vanishes and the sole global section direction has the same value at all four corners.
+
+There is an instructive variation. Replace the uppermost term by zero, leaving the first differential unchanged. The square still has a complex, but degree one now has dimension $4-3=1$ in cohomology. The lost compatibility equation matters even though the vertex and edge data have remained the same. Merely prescribing local objects is insufficient to specify their chart complex.
+
+\fsec{192}{16.16}{A finite calculation}
 On one axis take disjoint increases $L,R$ of equal width $T>|w|$ at different places, with $w=w(B)$. The finite comparison theorem of the manuscript permits the two-term calculation at sufficiently large increases, using sections at the enlarged twists. Choose $T$ sufficiently large throughout.
 \[
       S_{B+L}\oplus S_{B+R}\longrightarrow S_{B+L+R}.
@@ -197,8 +249,19 @@ For $w=-3$ and sufficiently large $T$ the two source objects meet in zero and th
 
 The finite comparison requires the disjoint-increment property proved in the construction. A dimension count alone could not identify this complex with the arithmetic object.
 
-\fsec{193}{16.13}{From sections to arbitrary twists}
-The source first realizes sections for sufficiently enlarged twists satisfying a spectral vanishing condition on every pair. These are termed wide null twists. Nullity is defined by the energy in Chapter Seventeen. Width alone does not impose it.
+\fsec{1055}{16.17}{Independence of the auxiliary size}
+Write $C_T$ for the finite complex in the preceding calculation. For $T'\ge T$ sufficiently large take the same two places and increase both bounds. This gives a map $C_T\to C_{T'}$. The degree-zero identification on kernels is the identity of $S_B$. In degree one equality of lengths by itself would leave open whether the map was an isomorphism.
+
+Put $U_T=S_{B+L_T}$, $V_T=S_{B+R_T}$, $W_T=S_{B+L_T+R_T}$. In $W_{T'}$ one has $U_{T'}\cap W_T=U_T$ by the minimum law. Similarly $V_{T'}\cap W_T=V_T$. To control sums, first observe that $W_T+U_{T'}$ has length
+\[
+          (w+2T)+(w+T')-(w+T)=w+T+T'.
+\]
+It lies in $S_{B+L_{T'}+R_T}$ of this same length, so it equals that object. Its intersection with $V_{T'}$ is $V_T$. Adding $V_{T'}$ gives length $w+2T'$, hence exhausts $W_{T'}$.
+
+It follows that $W_T\to W_{T'}/(U_{T'}+V_{T'})$ is onto. The induced map on the cokernels is therefore onto, and their equal finite lengths force its kernel to vanish. This proves stability for these increases once the section and minimum laws are supplied. Identification of a stable finite model with the localized construction still uses the comparison of the manuscript.
+
+\fsec{193}{16.18}{From sections to arbitrary twists}
+The simultaneous section theorem and the finite diagram comparison of manuscript I are used here. The source first realizes sections for sufficiently enlarged twists satisfying a spectral vanishing condition on every pair. These are termed wide null twists. For the energy defining nullity and the two disjoint allowances defining width see pages~\pageref{r196}--\pageref{r197}. Width alone does not impose it.
 
 For a wide two-axis twist the construction chooses two separated enlargements cancelling the spectral data. Within a common larger object $W$ let the resulting subobjects be $U,V$. The required intersection is the kernel of
 \[
@@ -209,7 +272,30 @@ Separation requires disjoint effective null majorants. The proof of independence
 \capline{57}{A projection after an exchange loses the second input coordinate. Intersections of kernels depend on the actual maps to the quotients, even when all target sizes have been specified.}}
 The proof also extends the diagram from below. A chain of $k$ increases among null twists below $D$ contributes the complex at its initial vertex in bar degree $-k$. Alternating deletion, using the first increase on deleting the initial vertex, combines with the internal differential signed by $(-1)^k$. Two lower twists need not admit a common null upper bound below $D$. Exactness of filtered unions is therefore unavailable here.
 
-\clearpage\fsec{194}{16.14}{Optional investigations}
+\fsec{1056}{16.19}{Alternating deletion on a chain}
+Consider first three ordered indices $0<1<2$ with a constant one-dimensional diagram. There are three vertices, three strict pairs $01,12,02$, and one strict triple. In degrees $-2,-1,0$ the differentials are
+\[
+    1\longmapsto(1,1,-1),\qquad
+    B=\begin{pmatrix}-1&0&-1\\1&-1&0\\0&1&1\end{pmatrix}.
+\]
+The boundary of $012$ is $12-02+01$. Direct multiplication gives $B(1,1,-1)^{\mathsf T}=0$.
+\fplate{\begin{center}\includegraphics[width=.74\linewidth,trim=17 180 17 60,clip]{plates/bar-plate.pdf}\end{center}\capline{A30}{Summation annihilates every column of $B$. The cokernel is the single copy of the constant value.}}
+For a nonconstant diagram with arrows $f_{ij}$ the contribution of $x\in X_0$ on $012$ is $f_{01}x$ on $12$, $-x$ on $02$ and $x$ on $01$. At vertex two the next differential gives $f_{12}f_{01}x-f_{02}x=0$. At the other vertices the two terms cancel directly. Thus the equality of two composites is used in the proof that the differential squares to zero.
+
+If the objects themselves are complexes, deletion lowers chain length from $k$ to $k-1$. The signs $(-1)^k$ and $(-1)^{k-1}$ on the two internal differentials cancel in the mixed terms because increase maps commute with the differential. This accounts for the sign in the total complex.
+
+\fsec{1057}{16.20}{An obstruction to taking a union}
+Take a diagram $U\leftarrow A\to V$ with no other nonidentity arrows. The ordinary colimit is the quotient of $U\oplus V$ by the elements $(f(a),-g(a))$. The complex retaining the relations has
+\[
+                     A\xrightarrow{(f,-g)}U\oplus V
+\]
+in degrees $-1,0$. Its additional group is $\ker f\cap\ker g$. For instance if $A=k$ and $U=V=0$ the ordinary colimit vanishes while the earlier group is $k$.
+
+This example may also be obtained from alternating deletion. The unreduced complex has two copies of $A$ on the arrows and $A\oplus U\oplus V$ on the vertices. Its map sends $(x,y)$ to $(-x-y,f(x),g(y))$. Eliminating the first coordinate leaves $y=-x$ and the displayed two-term map. The removed pair is contractible.
+
+The example concerns general diagrams. In particular its arrows to zero are unlike the inclusions of positive section objects. Its purpose is to isolate the reason a proof of exactness for a filtered union cannot be applied solely from the existence of lower indices. The theorem constructing the arithmetic complexes supplies further properties of its specific diagrams.
+
+\fsec{194}{16.21}{Optional investigations}
 \hypertarget{work16}{}
 \task{1}{Two meanings of size.} For a rectangle of widths $3$ and $-2$ find the length of the degree-zero object. Compare with the Euler characteristic obtained by multiplying the one-axis characteristics.
 \sub{Solution}
@@ -223,4 +309,8 @@ The generating polynomial is $(2+x)^3=8+12x+6x^2+x^3$. The one-axis constant com
 \sub{Solution}
 Their minimum is zero. The intersection has length zero and hence is zero. The gap is $2a$.
 
-\task{4}{Optional Tensor Space study.} Reverse the order of projection and permutation in the maps plate. Identify the missing input coordinate in each case. Calculate the dimension of the sum of the two kernels and their intersection.
+\task{4}{A test of the minimum law.} Let $P,Q$ be disjoint effective bounds of widths four and three. Put $B=P-Q$, $C=Q-P$ and compare both section objects inside $S_{P+Q}$. Find the length of their sum and its cokernel. Repeat for $B=P,C=Q$.
+\sub{Solution}
+The first widths are $1,-1$. Their minimum is $-P-Q$, of negative width. Thus the intersection is zero, the sum has length one and the cokernel has length six. In the second case the minimum is zero and the sum has length seven, exhausting the ambient object. Both pairs have the same pointwise maximum. The maximum need not give the sum of the images.
+
+\task{5}{Optional Tensor Space study.} Reverse the order of projection and permutation in the maps plate. Identify the missing input coordinate in each case. Calculate the dimension of the sum of the two kernels and their intersection.

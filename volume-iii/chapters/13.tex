@@ -104,7 +104,16 @@ Cover the circle by the complements of $1$ and $-1$. On the first take the argum
 \]
 The difference of the two entries represents a generator up to sign. A change of argument on either connected chart adds the same integer on both components. The obstruction survives exactly this freedom of choice.
 
-\fsec{146}{13.8}{Resolutions of sheaves}
+\fsec{1041}{13.8}{The difference of two local lifts}
+On a two-open cover write the differential as the first restriction less the second, both expressed in the first frame. For a surjection of sheaves $E\to G$ with kernel $F$, suppose a global section $g$ of $G$ has lifts $e_U,e_V$ on the chosen opens. Then
+\[
+                       e_U|_{UV}-e_V|_{UV}
+\]
+maps to zero and hence is a section of $F$ on the overlap. Changing either lift adds a difference of local $F$-sections. The resulting class in the overlap quotient is zero precisely when one may subtract such a pair and glue the corrected lifts.
+
+If the quotient of the overlap computes $H^1(F)$, this is the connecting homomorphism on $g$, with the indicated sign. The existence of lifts on the chosen opens was an assumption here. For a surjective sheaf map one has local lifts after suitable refinement. Surjectivity of every map on sections of a fixed open is a stronger assertion.
+
+\fsec{146}{13.9}{Resolutions of sheaves}
 For a short exact sequence the functor $\Gamma(X,-)$ preserves kernels. Indeed a section whose image vanishes belongs locally to the kernel and these local sections agree by injectivity. The circle example shows why further groups are required at the other end.
 
 An injective object $J$ has the following extension property. Every map $A\to J$ extends along every inclusion $A\hookrightarrow B$. In the category of sheaves of abelian groups every object admits an embedding into an injective object. We use this existence theorem here.
@@ -117,7 +126,7 @@ The complex $\Gamma(X,J^\bullet)$ represents $R\Gamma(X,F)$. Its $i$th cohomolog
 
 The direction of the resolution has changed since Chapter Twelve. A free module permits lifts through a surjection. An injective sheaf permits extensions across an injection. The first property was appropriate to a right exact tensor functor, the second to a left exact section functor.
 
-\fsec{147}{13.9}{Independence and comparison}
+\fsec{147}{13.10}{Independence and comparison}
 A map $F\to G$ extends to a map between injective resolutions. In degree zero extend $F\to G\to J_G^0$ across $F\subset J_F^0$. Passing to cokernels gives the map to be extended at the next step. Repetition constructs all degrees.
 
 If two extensions agree on $F$, their difference in degree zero factors through the image of $J_F^0\to J_F^1$. Extend the factored map to $J_F^1\to J_G^0$ by injectivity. Subtract the corresponding homotopy and proceed in the next degree. This proves homotopy uniqueness by the same induction as for free resolutions.
@@ -127,7 +136,7 @@ For a finite cover on whose nonempty finite intersections $F$ has zero higher co
 
 We use the acyclic-cover theorem and the vanishing theorem for quasi-coherent sheaves on affine schemes in this form. On a separated scheme the intersections of affine opens are affine, so a finite affine cover suffices for these sheaves.
 
-\fsec{148}{13.10}{The Laurent calculation}
+\fsec{148}{13.11}{The Laurent calculation}
 On $\PP^1_k$ use $t$ and $t^{-1}$ as in Chapter Seven. Trivialize $\OO(d)$ so that the second chart contributes $t^dk[t^{-1}]$ on the overlap. The complex of the two charts has differential
 \[
           k[t]\oplus k[t^{-1}]\longrightarrow k[t,t^{-1}],
@@ -148,7 +157,14 @@ In particular
 \]
 where $h^i$ denotes dimension over $k$. All higher groups vanish since the complex has only two terms.
 
-\fsec{149}{13.11}{Addition of a point}
+\fsec{1042}{13.12}{Principal parts in a finite window}
+For $\mathcal O(-2)$ retain the Laurent coefficients in orders $-2,-1,0$. Corrections from the chart at infinity can change the first, and corrections from the finite chart can change the last. The possible corrections therefore span the first and third directions.
+\fplate{\begin{center}\includegraphics[width=.74\linewidth,trim=17 180 17 60,clip]{plates/boundary-plate.pdf}\end{center}\capline{A24}{The diagonal projection displays the removable part of $2t^{-2}+3t^{-1}+5$. Subtraction leaves the middle coefficient.}}
+All powers outside this window also belong to a permitted range. Hence truncation to the window induces an isomorphism on the quotient. The functional selecting the middle coordinate kills every correction and takes value one on $t^{-1}$.
+\fplate{\begin{center}\includegraphics[width=.74\linewidth,trim=17 180 17 60,clip]{plates/residue-plate.pdf}\end{center}\capline{A25}{The middle coefficient written as a single output. Over characteristic three the particular class displayed becomes zero.}}
+For $\mathcal O(-d)$ with $d\ge2$ the window of missing powers is $1-d,\ldots,-1$. A Laurent polynomial is a finite sum, so subtraction of both allowed tails is legitimate. This finiteness is important. Replacing the overlap ring by arbitrary doubly infinite expressions would require specifying multiplication and convergence anew.
+
+\fsec{149}{13.13}{Addition of a point}
 Let $P$ be infinity and identify $\OO(d)$ with functions having divisor at least $-dP$. Increasing the bound from $d-1$ to $d$ permits one extra Laurent coefficient at $P$. In the parameter $u=t^{-1}$ the quotient is the coefficient of $u^{-d}$. Thus
 \[
  0\to\OO(d-1)\to\OO(d)\to k_P\to0 ,
@@ -163,19 +179,50 @@ A lift of $1$ on the chart of infinity is $u=t^{-1}$. Take zero on the other cha
 
 For any $d$, alternating dimensions in the long exact sequence give $\chi(d)-\chi(d-1)=1$, since $k_P$ has no higher cohomology. With $\chi(0)=1$ we obtain $\chi(d)=d+1$ in both directions. This second proof identifies the unit increment with a local coefficient.
 
-\fsec{150}{13.12}{The residue pairing}
+\fsec{150}{13.14}{The residue pairing}
 Let $d\ge0$. Multiply a section of $\OO(d)$ by a Laurent representative of a class in $H^1(\OO(-d-2))$. Take the coefficient of $t^{-1}$. A polynomial added to the representative contributes no negative power. A term of degree at most $-d-2$ still has degree at most $-2$ after multiplication. The pairing is well defined.
 \fplate{\oplate{residue}
 \capline{47}{For $d=2$ order the sections as $1,t,t^2$ and the classes as $t^{-3},t^{-2},t^{-1}$. The matrix of the pairing reverses the order. Its own inverse gives the dual basis.}}
 In general each $t^i$ has exactly one partner $t^{-1-i}$, with pairing one. This proves perfection. The exponent $-2$ in the twist is also the order of the differential $dt=-u^{-2}du$ at infinity. The coefficient just extracted is the residue at zero of the product times $dt$.
 
-\fsec{151}{13.13}{Extensions and transition matrices}
+\fsec{151}{13.15}{Extensions and transition matrices}
 An extension $0\to F\to E\to G\to0$ of vector bundles splits on sufficiently small trivializing opens. Two local splittings differ by a map $G\to F$. Their differences give a one-cocycle with values in $\mathcal Hom(G,F)$. A zero class permits correction of the splittings to a global one.
 \fplate{\oplate{split}
 \capline{48}{With three successive one-dimensional quotients the two elementary changes of splitting have a product term in position $(1,3)$. It factors through the middle quotient.}}
 For $F=\OO(-2)$ and $G=\OO$ a nonzero multiple of $t^{-1}$ on the overlap gives a nonsplit extension. Indeed one glues $F\oplus G$ by the upper triangular change adding this map to the local splitting, in a common overlap frame. A global splitting would express $t^{-1}$ as the difference of the two allowed Laurent ranges. The missing power of Chapter Seven prevents it.
 
-\fsec{152}{13.14}{Optional investigations}
+\fsec{1043}{13.16}{Cohomology of the middle bundle}
+Let $E_\lambda$ have transition $G_{\lambda t^{-1}}$ from Chapter Seven. Projection onto the second coordinate and inclusion into the first give a sequence
+\[
+             0\to\mathcal O(-2)\to E_\lambda\to\mathcal O\to0 .
+\]
+It is exact on each chart, since there the maps are coordinate maps. Lift $1$ by the second basis vector on both charts. In the first frame the difference of the two lifts is
+\[
+ \binom01-\begin{pmatrix}t^{-2}&\lambda t^{-1}\\0&1\end{pmatrix}
+              \binom01=\binom{-\lambda t^{-1}}0 .
+\]
+Thus the connecting map is multiplication by $-\lambda$ when $[t^{-1}]$ is the chosen basis. The affine cover computes the cohomology of these bundles. Since $H^0(\mathcal O(-2))=H^1(\mathcal O)=0$, exactness leaves
+\[
+       0\to H^0(E_\lambda)\to k\xrightarrow{-\lambda} k
+                           \to H^1(E_\lambda)\to0 .
+\]
+For $\lambda=0$ both groups have dimension one. For $\lambda\ne0$ both vanish. The Euler characteristic is zero in either case. Here the entire variation of two cohomology groups is carried by a single off-diagonal Laurent coefficient.
+
+\fsec{1044}{13.17}{An explicit frame after twisting}
+A further check is possible for $\lambda=1$. Tensor the transition by $t$ to obtain
+\[
+                  H=\begin{pmatrix}t^{-1}&1\\0&t\end{pmatrix}.
+\]
+The columns of the following two matrices give sections because $A_U=HA_V$,
+\[
+      A_U=\begin{pmatrix}1&0\\ t&1\end{pmatrix},
+      \qquad A_V=\begin{pmatrix}0&-1\\1&t^{-1}\end{pmatrix}.
+\]
+Each determinant is one. Both matrices and their inverses are regular on their respective charts. The sections consequently form a global frame of $E_1(1)$. Untwisting gives $E_1\simeq\mathcal O(-1)\oplus\mathcal O(-1)$. Both Laurent calculations for $\mathcal O(-1)$ give zero, in agreement with the connecting map.
+
+For $\lambda\ne0$ conjugation by the constant diagonal matrix with entries $\lambda,1$ changes $G_{t^{-1}}$ into $G_{\lambda t^{-1}}$. All nonzero parameters therefore give isomorphic middle bundles. This operation changes the frame of the subline. An isomorphism of extensions required to induce the identity on each end would preserve the connecting map, hence preserve $\lambda$. The object being classified depends on the maps retained with it.
+
+\fsec{152}{13.18}{Optional investigations}
 \hypertarget{work13}{}
 \task{1}{Two denominators.} Does the cover calculation work with $D(6)$ and $D(10)$? Determine the union and the ring of its functions.
 \sub{Solution}
@@ -189,4 +236,8 @@ The powers $1,t,\ldots,t^d$ realize the first $\min(r,d+1)$ coefficients indepen
 \sub{Solution}
 Multiply the two argument lifts by $m$. The difference on the two components becomes $(0,-m)$, giving $m$ times the original class.
 
-\task{4}{Optional Tensor Space study.} Change the order of just one basis in the residue plate. Compute the resulting matrix, then determine the change of basis on the other side which restores the original pairing.
+\task{4}{An extension with two missing coefficients.} Replace the subline by $\mathcal O(-3)$ and take $w=at^{-2}+bt^{-1}$. Compute the two cohomology dimensions of the middle bundle. For which parameters does $t^{-1}$ survive in its first cohomology?
+\sub{Solution}
+The connecting map $k\to k^2$ sends $1$ to $(-a,-b)$ in the indicated order. Its kernel and cokernel have dimensions $(1,2)$ for $a=b=0$ and $(0,1)$ otherwise. The class of $t^{-1}$ dies precisely when $(0,1)$ lies in the span of $(a,b)$, that is, when $a=0$ and $b\ne0$. Thus knowing both dimensions need not decide whether a prescribed class survives.
+
+\task{5}{Optional Tensor Space study.} Change the order of just one basis in the residue plate. Compute the resulting matrix, then determine the change of basis on the other side which restores the original pairing.

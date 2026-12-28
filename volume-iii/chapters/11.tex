@@ -106,7 +106,16 @@ Set $\delta[c]=[a]$. A different lift of $c$ is $b+i(u)$ and changes $a$ by $du$
 \sub{The lifting criterion}
 If $a=du$, the element $b-i(u)$ is a cycle over $c$. Conversely a cycle over $c$ gives $a=0$. Thus $\delta[c]$ is precisely the obstruction to lifting $c$ to a cycle. It lies one degree higher because the defect of the chosen lift is its differential.
 
-\fsec{118}{11.8}{The long exact sequence}
+\fsec{1034}{11.8}{A lift and its ambiguity}
+Let $0\to A\xrightarrow{i}B\xrightarrow{q}C\to0$ be exact in each degree. The connecting map assigns a class in $H^{n+1}(A)$ to a class in $H^n(C)$. Three choices occur in the construction, and their effects can be followed separately.
+
+Choose a cycle $c$ and a lift $b$. Since $q(db)=0$, write $db=i(a)$. There is no choice of $a$ once $b$ is fixed, by injectivity. Now $i(da)=d^2b=0$, so $a$ is a cycle. A second lift $b+i(u)$ changes it by $du$. Finally if $c$ is replaced by $c+dv$, lift $v$ to $w$ and take $b+dw$. Its differential is unchanged. This proves independence at the level of classes.
+
+A vanishing connecting class means $a=du$. The corrected lift $b-i(u)$ is then closed. Conversely a closed lift gives $a=0$. Thus a question about finding a solution of two simultaneous equations in $B$ has been reduced to testing a single class in $A$.
+
+For an integer example take $B=[\Z\xrightarrow{6}\Z]$, $A=B$ with $i=4$ and $C=B/4B$. The element $2$ modulo four is closed. Its lift $2$ has differential $12$, which must be divided by four to give $3$. Another lift $6$ has differential $36$ and gives $9$. The two answers differ by six, as they must in $\Z/6$. The nonzero class of $3$ has order two. Its order agrees with that of the original cycle even though the ambient groups have orders four and six.
+
+\fsec{118}{11.9}{The long exact sequence}
 For each integer $n$ the maps just constructed fit into the sequence
 \[
  H^n(A)\xrightarrow{i_*}H^n(B)\xrightarrow{p_*}H^n(C)
@@ -122,7 +131,7 @@ If $a$ is closed and $i(a)=db$, then $p(b)$ is closed and $\delta[p(b)]=[a]$. Co
 
 Repeating the display in both directions gives the long exact cohomology sequence. Its usefulness is particularly apparent when one of the complexes is acyclic. For example, if $B$ is acyclic then every connecting map $H^n(C)\to H^{n+1}(A)$ is an isomorphism. The two vanishing neighbours give respectively injectivity and surjectivity.
 
-\fsec{119}{11.9}{The silent turn}
+\fsec{119}{11.10}{The silent turn}
 Let $C$ denote the integral complex of $D_3$. Its terms are free, so multiplication by two is injective in each degree. The quotient complex $\bar C$ is the measurement over $\Ftwo$.
 \[
                   0\to C\xrightarrow{2}C\to\bar C\to0 .
@@ -142,7 +151,24 @@ The last group is cyclic of order two. Thus the nonzero silent turn and the obst
 
 The division by two in the calculation is forced by the first map in the short exact sequence. Reducing $D_3x$ immediately would have given zero and discarded the quotient which represents the obstruction.
 
-\fsec{120}{11.10}{A change of coefficients}
+\fsec{1035}{11.11}{Silent turns at all precisions}
+For the instrument $D_m$ take $m-1=p^e u$ with $u$ prime to $p$. The adapted coordinates reduce the silent turns modulo $p^n$ to the solutions $p^ea=0$ in $\Z/p^n$. They form the subgroup
+\[
+              p^{\max(n-e,0)}\Z/p^n\Z .
+\]
+There are $p^{\min(n,e)}$ such turns. For $e=2,p=2$ the successive groups of possible common settings begin as follows.
+\[
+\begin{array}{c|l|l}
+n&\text{settings modulo }2^n&\text{image at level }n-1\\\hline
+1&0,1&0\\
+2&0,1,2,3&0,1\\
+3&0,2,4,6&0,2\\
+4&0,4,8,12&0,4
+\end{array}
+\]
+The orders stabilize after two steps. The reduction maps between successive groups of order four fail to be onto. At any fixed level $n$ the image from level $n+e$ is zero, since all common settings there are divisible by $p^n$. A compatible family of silent turns is therefore zero at every level. This is the integral injectivity of multiplication by $m-1$ over $\Z_p$ seen through finite observations.
+
+\fsec{120}{11.12}{A change of coefficients}
 Let $C$ have free abelian terms and let $p$ be prime. Write $M[p]=\{x\in M:px=0\}$. The same long exact sequence gives
 \[
  0\to H^n(C)/pH^n(C)\to H^n(C/pC)
@@ -157,7 +183,7 @@ In fact the common unit turn lifts to a silent turn modulo four. There is no suc
 
 For every odd prime both instruments are invertible after reduction. This follows already from the last entry in their integral diagonal forms.
 
-\fsec{121}{11.11}{Homotopies}
+\fsec{121}{11.13}{Homotopies}
 Two cochain maps $f,g:C\to D$ are homotopic if there are maps $h^i:C^i\to D^{i-1}$ such that
 \[
                          f-g=d_Dh+hd_C.
@@ -170,7 +196,7 @@ A complex is contractible if its identity is homotopic to zero. For $[M\xrightar
 \capline{42}{Projection onto the first two coordinates is idempotent. In the diagonal form of the instrument it projects onto the two contractible summands in each degree.}}
 Extending the two contracting maps by zero on the last summand gives $dh+hd=\operatorname{diag}(1,1,0)$. Projection onto the last summand followed by inclusion is consequently homotopic to the identity.
 
-\fsec{122}{11.12}{Comparison by a cone}
+\fsec{122}{11.14}{Comparison by a cone}
 A quasi-isomorphism is a cochain map inducing an isomorphism in every cohomological degree. There is a single complex testing this condition. For $f:C\to D$ put
 \[
  K^n=D^n\oplus C^{n+1},\qquad
@@ -191,7 +217,24 @@ Thus $f$ is a quasi-isomorphism exactly when its cone is acyclic.
 
 For multiplication by $m\ne0$ between two copies of $\Z$ in degree zero, the cone has terms in degrees $-1,0$. Its sole nonzero possible cohomology is $\Z/m\Z$ in degree zero. The shift is essential to this indexing.
 
-\fsec{123}{11.13}{A common integral parameter}
+\fsec{1036}{11.15}{A fibre and its witnesses}
+Let $f:C\to D$ be a cochain map. The fibre convention used later is
+\[
+ F^n=C^n\oplus D^{n-1},\qquad
+ \partial(x,y)=(d_Cx,fx-d_Dy).
+\]
+Indeed $\partial^2$ has last component $fd_Cx-d_Dfx=0$. In the cone convention of the preceding section the change $(x,y)\mapsto(-y,x)$ identifies this complex with the cone shifted down in cochain degree by writing $F^n\simeq\operatorname{Cone}(f)^{n-1}$ with differential negated.
+
+A class of $C$ mapping to zero in $H^n(D)$ admits some $y$ with $fx=d_Dy$. Any two such witnesses differ by a cycle in $D^{n-1}$. Adding a boundary $\partial(u,v)$ changes the first representative by $d_Cu$ and the witness by $fu-d_Dv$. In particular a closed $u$ changes only the witness. These observations give
+\[
+ 0\to\cok H^{n-1}(f)\to H^n(F)\to\ker H^n(f)\to0 .
+\]
+For injectivity on the left, $(0,y)=\partial(u,v)$ implies $d_Cu=0$ and $[y]=[fu]$. For exactness in the middle a boundary in the first coordinate may be subtracted together with its prescribed second coordinate.
+
+Consider $C^1=\Z$, $D^0=D^1=\Z$, with $d_D=1$ and $f^1=1$, all other terms zero. A cycle is a pair $(x,y)$ with $x=y$. It represents a unique integer $x$. In the display the first two entries are $y,x$ and the last is an auxiliary zero.
+\fplate{\begin{center}\includegraphics[width=.74\linewidth,trim=17 180 17 60,clip]{plates/cone-plate.pdf}\end{center}\capline{A21}{The first row computes $x-y$. The integer $2$ has witness $2$, although its image class in $H^1(D)$ is zero.}}
+
+\fsec{123}{11.16}{A common integral parameter}
 After the two projections of this chapter the measurements are $2x$ and $4x$. A proposed pair $(u,v)$ from the same parameter satisfies $4u-2v=0$. Conversely this equation says $v=2u$, leaving the parity of $u$ undetermined. Consider
 \[
  \Z\xrightarrow{(2,4)}\Z^2\xrightarrow{(4,-2)}\Z.
@@ -205,7 +248,7 @@ There are two different occurrences of parity. The class in degree one is repres
 
 The calculation on page~\pageref{r104} arose from the endomorphisms $F=3$ and $G=5$ of a single group. Subtracting the identity gives precisely the two multipliers here. The next chapter derives the entire three-term complex from the two separate measurement complexes and determines the sign in its last arrow.
 
-\fsec{124}{11.14}{Optional investigations}
+\fsec{124}{11.17}{Optional investigations}
 \hypertarget{work11}{}
 \task{1}{A missing face.} Reverse the orientation of one side in the triangle. Determine both differentials and the cohomology.
 \sub{Solution}
@@ -219,4 +262,20 @@ The sum coordinate gives $p^{e-1}$ modulo $p^e$. This has order $p$. Any lift mu
 \sub{Solution}
 At the last term a contraction would give a right inverse to reduction modulo two. Such a homomorphism was excluded above.
 
-\task{4}{Optional Tensor Space study.} Replace three by five in the readings plate. Apply the row operation $L$ and compare the two projections onto the contractible part. Which entries of the calculation depend on the multiplier?
+\task{4}{A local trivialization with a residual choice.} Let $C,D$ be concentrated in degree zero, $C^0=\Z$ and $D^0=\Z^2$, and use $f(n)=(2n,4n)$. Compute the fibre groups. Which part is detected by the functional $(a,b)\mapsto b-2a$?
+\sub{Solution}
+The fibre has differential $f$ from degree zero to degree one, with zero kernel. Coordinates $(a,b-2a)$ identify the image with the even multiples of the first basis vector. Thus $H^1=\Z/2\oplus\Z$. The functional detects the free summand. The witness $(1,2)$ is invisible to it yet represents a class of order two, since twice this pair comes from a single global integer.
+
+\task{5}{The order of a lifting obstruction.} Let $B=[\Z\xrightarrow{18}\Z]$ and reduce by $12$. List the cycles of degree zero after reduction and their connecting images in $\Z/18$. Which cycles lift to closed elements modulo $36$? Give a criterion for lifting a fixed residue further to an arbitrary multiple $12s$.
+\sub{Solution}
+The equation $18a=0\bmod12$ says $a$ is even. The six residues are $a=2j$ for $0\le j<6$. Differentiation and division by twelve give $3j$ modulo eighteen. These are exactly the classes killed by twelve in $\Z/18$.
+
+A lift modulo $36$ must have even first coordinate since $36\mid18a$ is equivalent to $2\mid a$. Every listed residue therefore lifts, even though only zero has an integral closed lift. For a general multiple write the lift as $2j+12t$. The condition is
+\[
+              12s\mid 18(2j+12t)
+        \quad\Longleftrightarrow\quad
+              3j+18t\equiv0\pmod s .
+\]
+There is a solution exactly when $\gcd(18,s)$ divides $3j$. Necessity follows by divisibility and sufficiency by a Bézout identity. Taking $s=18$ leaves only $j=0$. Thus in this example a single sufficiently high precision already detects every obstruction to integral closed lifting. The threshold depends on the differential.
+
+\task{6}{Optional Tensor Space study.} Replace three by five in the readings plate. Apply the row operation $L$ and compare the two projections onto the contractible part. Which entries of the calculation depend on the multiplier?

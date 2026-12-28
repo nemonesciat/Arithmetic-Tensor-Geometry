@@ -56,7 +56,46 @@ Evaluation of a linear function on a vector pairs an element of $X^*$ with an el
 
 The sum of the readings is itself a contraction, this time with the linear function $s=(1,1,1)$ on $Y$. The identity $sD=(2,0,0)$ expresses the divisibility condition in terms of the map alone.
 
-\fsec{3}{1.3}{Invariance and equivariance}
+\fsec{1001}{1.3}{A map of rank one}
+Let $X$ have basis $e_1,e_2$ and let $Y$ have basis $f_1,f_2,f_3$. A linear function $\lambda$ on $X$ is determined by the two integers $\lambda(e_1),\lambda(e_2)$. Indeed, additivity, applied also to negatives, gives
+\[
+ \lambda(ae_1+be_2)=a\lambda(e_1)+b\lambda(e_2).
+\]
+Conversely every pair defines a function in this way. This proves that the coordinate functions $e^1,e^2$ form a basis of the dual. The superscript distinguishes a function from a vector on which it can be evaluated.
+
+Fix $y=f_2-2f_3$ and $\lambda=2e^1-e^2$. The map $x\mapsto\lambda(x)y$ takes $e_1$ to $2y$ and $e_2$ to $-y$. Thus
+\[
+ \begin{pmatrix}0\\1\\-2\end{pmatrix}
+ \begin{pmatrix}2&-1\end{pmatrix}
+ =\begin{pmatrix}0&0\\2&-1\\-4&2\end{pmatrix}.
+\]
+Every column lies on the line through $y$. In this example the integral image contains $y$ itself. Replacing $\lambda$ by $2\lambda$ preserves the rational line and leaves only the even multiples of $y$.
+
+\sub{The relations on symbols}
+Form all finite integral sums of symbols $y\otimes\lambda$, imposing additivity in each argument. Thus $(y+y')\otimes\lambda$ may everywhere be replaced by $y\otimes\lambda+y'\otimes\lambda$, and likewise in the second argument. This construction is the tensor product over $\Z$. Multiplication by an integer may be transferred between arguments by repeated addition. Over a commutative ring $R$ one imposes linearity over $R$ in each argument.
+
+Any bilinear prescription on pairs now defines a linear map out of the tensor product. Apply the prescription to each symbol and add. The relations preserve the answer by bilinearity, and the values on the symbols force uniqueness. This is the universal property. It applies in particular to the prescription $(y,\lambda)\mapsto(x\mapsto\lambda(x)y)$.
+
+\fsec{1002}{1.4}{Resolution into columns}
+For a free module $X$ with finite basis define, for each map $A:X\to Y$,
+\[
+       c(A)=\sum_j A(e_j)\otimes e^j .
+\]
+The map represented by this sum sends $x$ to $\sum_j e^j(x)A(e_j)=A(x)$. In the opposite order a symbol $y\otimes\lambda$ gives
+\[
+ \sum_j\lambda(e_j)y\otimes e^j
+        =y\otimes\left(\sum_j\lambda(e_j)e^j\right)
+        =y\otimes\lambda.
+\]
+The two operations are inverse on all sums. In particular $c(A)$ is independent of the basis, for it is the unique inverse image of $A$ under evaluation.
+
+Returning to the dials, put $P_j=e_j\otimes e^j$. Each $P_j$ retains a single coordinate, and $\sum P_j=1_X$. Thus $D=\sum DP_j$.
+\fplate{\begin{center}\includegraphics[width=.74\linewidth,trim=17 180 17 60,clip]{plates/column-plate.pdf}\end{center}\capline{A1}{Multiplication on the right by $P_1$ retains the first column. The corresponding summand is $(-f_1+3f_3)\otimes e^1$.}}
+There is a second useful contraction. The function $s=f^1+f^2+f^3$ on the readings has value $2$ on the first column of $D$ and zero on the other two.
+\fplate{\begin{center}\includegraphics[width=.74\linewidth,trim=17 180 17 60,clip]{plates/sum-plate.pdf}\end{center}\capline{A2}{Composition on the left gives $sD=2e^1$. Here and below a single row or column in a square array is extended by zeros.}}
+The equality $sD=2e^1$ expresses divisibility directly in the dual module. Reducing the equality modulo two gives a relation on the readings. Lifting this relation back to $\Z$ requires the factor two.
+
+\fsec{3}{1.5}{Invariance and equivariance}
 \noindent The two measurements of the preceding discussion belong to a single family. For an integer $m$ put
 \[
  D_m(a,b,c)=(b-a,c-b,ma-c).
@@ -89,8 +128,28 @@ For example, take $m=3$, $x=(1,0,0)$ and $z=(0,1,0)$. The entry in position $(3,
 
 The distinction admits a simple geometric description. Regard the pairs $(i,j)$ as points of a square lattice. Interchange is reflection in the diagonal. Each point on the diagonal is fixed, while the points off it occur in pairs, one on either side. A symmetric array assigns equal values to the two members of each pair.
 
-\fsec{4}{1.4}{The cohomology of a measurement}
-\noindent A change of origin on the three dials alters the readings by an element of $D_m\Z^3$. Two records $y,y'$ can therefore be reconciled by such a change precisely when $y-y'\in D_m\Z^3$. The possible discrepancies, up to changes of origin, form the quotient group $\Z^3/D_m\Z^3$.
+\fsec{1003}{1.6}{The two classes of reports}
+Let $L$ be the set of reports of the modified instrument with multiplier three. Addition of settings adds the corresponding reports, and negating a setting negates its report. Thus $L$ is a subgroup of $\Z^3$. For a triple $z$ its translate $z+L$ comprises all reports differing from $z$ by a member of $L$.
+
+For example the unattainable report $(2,3,0)$ differs from $(1,0,0)$ by $(1,3,0)$. This last triple has sum four and comes from $(2,3,6)$. The same subtraction works for every triple of odd sum. Writing $f_1=(1,0,0)$ gives a disjoint union
+\[
+       \Z^3=L\ \sqcup\ (f_1+L).
+\]
+Two odd reports add to an even one. In particular $2f_1=D(1,3,3)$, and addition of classes has the table
+\[
+\begin{array}{c|cc}
+ +&L&f_1+L\\\hline
+ L&L&f_1+L\\
+ f_1+L&f_1+L&L
+\end{array}
+\]
+Changing a representative adds an element of $L$ to the sum and hence leaves its class unchanged. This verifies the operation in the quotient. The map from classes to remainders, $z+L\mapsto s(z)\bmod 2$, is a bijection preserving addition.
+
+\sub{The choice of a representative}
+Although the odd class is distinguished, it has no preferred representative in the lattice. In fact there is no additive choice. Such a choice would take the odd class to an integral vector $v$ satisfying $2v=0$, whence $v=0$. The obstruction to choosing representatives additively persists even in this smallest nontrivial quotient.
+
+\fsec{4}{1.7}{The cohomology of a measurement}
+\noindent Independent changes of the three settings alter the readings by an element of $D_m\Z^3$. Two records $y,y'$ can therefore be reconciled by such a change precisely when $y-y'\in D_m\Z^3$. A common turn by $t$ alone gives $(0,0,(m-1)t)$ and could never give $D_m(0,1,0)=(1,-1,0)$. The possible discrepancies, up to independent changes of settings, form the quotient group $\Z^3/D_m\Z^3$.
 
 \sub{A complex in two degrees}
 Place the settings in degree zero and the readings in degree one.
@@ -115,7 +174,18 @@ The equations $D_mx=0$ give $a=b=c$ and $(m-1)a=0$. To compute $H^1$, send $(u,v
 \]
 For $m=1$ the obstruction is the sum itself. For $m=3$ it is the residue of the sum modulo two. For $m=2$ every integral record has a unique integral antecedent.
 
-\fsec{5}{1.5}{Reduction modulo a prime}
+\fsec{1004}{1.8}{Coordinates adapted to the readings}
+Take as independent variables $a$, $u=b-a$ and $v=c-b$. In the old frame their three unit vectors are $(1,1,1)$, $(0,1,1)$ and $(0,0,1)$. The new first vector is precisely a simultaneous turn of the dials.
+\fplate{\begin{center}\includegraphics[width=.74\linewidth,trim=17 180 17 60,clip]{plates/basis-plate.pdf}\end{center}\capline{A3}{Columns of the measurement in the new input frame. Only the last reading changes under a simultaneous turn.}}
+On the output use $(u,v,s)$ with $s=u+v+w$. Both substitutions have integral inverses. The entire measurement in the two frames is
+\[
+ (a,u,v)\longmapsto(u,v,(m-1)a).
+\]
+For $m=1$ the last coordinate vanishes and $a$ is free. For $m=0$ it determines $a$ without division. For $m=-1$ it determines $a$ by division by $-2$. The two choices $m=-1,3$ consequently give precisely the same lattice of reports. They assign opposite values to the initial setting for every fixed report in this lattice.
+
+The calculation also proves the completeness of the sum as a test. Every additive observation of the report which vanishes on all measurements factors uniquely through the last coordinate modulo $(m-1)\Z$. Indeed the first two coordinate vectors in the new frame are measurements, and the only remaining relation is $(m-1)$ times the third. For $m=1$ the quotient by the zero subgroup retains the entire integer.
+
+\fsec{5}{1.9}{Reduction modulo a prime}
 \noindent Suppose that each dial has $p$ equally spaced positions, with the last followed again by the first. For prime $p$ the settings may be regarded as elements of the field $\F_p=\Z/p\Z$. The equations defining $D_3$ retain their form. Their solutions depend on the characteristic of the field.
 \fplate{\begin{center}
 \begin{tikzpicture}[x=1cm,y=1cm]
@@ -144,7 +214,14 @@ The vector $(0,0,1)$ has odd sum. Its class in $H^1$ is consequently nonzero, al
 
 More generally, for $m\ne1$ the integral kernel of $D_m$ is zero. A diagonal line appears in the kernel over $\F_p$ precisely at the primes dividing $m-1$. For $m=7$ these are the primes two and three.
 
-\fsec{6}{1.6}{The spectrum of the integers}
+\fsec{1005}{1.10}{The prime ideal of a reduction}
+An ideal $I$ of a commutative ring $R$ is an additive subgroup closed under multiplication by every element of $R$. Thus multiplication of classes in $R/I$ is well defined. A proper ideal is prime if $ab\in I$ implies $a\in I$ or $b\in I$. Equivalently the quotient has no zero divisors.
+
+Every nonzero ideal of $\Z$ contains a least positive integer $n$. Division with remainder of any member by $n$ leaves a member between $0$ and $n-1$, necessarily zero. Hence the ideal is $(n)$. If $n=rs$ with $1<r,s<n$, the classes of $r,s$ witness the failure of primality. If $n$ is prime, every nonzero class has an inverse by the Euclidean algorithm. Finally $(0)$ is prime since a product of nonzero integers is nonzero.
+
+A fraction field allows division by every nonzero member of a domain. At $(0)$ this operation gives the rational settings of the opening problem. At $(2)$ reduction has already produced a field. The same two integral changes of frame are valid in either field, since their inverses still have entries there. In the first field the map $a\mapsto 2a$ is invertible. In the second it is zero. The exceptional point may therefore be located before any choice of settings has been made.
+
+\fsec{6}{1.11}{The spectrum of the integers}
 \noindent The maps $D_3$ and $D_5$ have the same rank over every prime field. Nevertheless $(0,0,2)$ belongs to the integral image of $D_3$ alone. The sum of the readings for $D_5$ must be divisible by four. The ranks over fields detect the exceptional prime, but lose its multiplicity.
 
 \sub{Points and residue fields}
@@ -171,7 +248,7 @@ For affine schemes the product over a base is described by the tensor product of
 \]
 Indeed $a\otimes b=ab\otimes1$. The product is again $\spc\Z$, and the two projections coincide. On a curve over a field the two projections from its square allow two points to vary independently. The construction above gives no such freedom.
 
-\fsec{7}{1.7}{Optional problems}
+\fsec{7}{1.12}{Optional problems}
 \hypertarget{work1}{}
 \noindent Throughout the following problems $D_m(a,b,c)=(b-a,c-b,ma-c)$. The settings and readings are integral unless another coefficient ring is specified.
 
@@ -197,7 +274,7 @@ Let $x,z\in\Q^3$. Given the nonzero tensor $D_3x\otimes D_3z$, determine all pai
 \task{6}{Cost of a parity test.}
 A circuit over $\F_2$ computes $u+v+w$ using gates that add two inputs. Constants and wires are free. Determine the minimum number of gates, first for the three given inputs and then with $u+v$ also supplied. Account separately for the formation of this additional input.
 
-\clearpage\fsec{8}{1.8}{Solutions}
+\fsec{8}{1.13}{Solutions}
 \task{1}{Minimal corrections.}
 The original sum is odd. Each change of a single coordinate by one makes it even, so the minimum cost is one. Applying the inverse formula on page~\pageref{r2} gives the following settings.
 \[

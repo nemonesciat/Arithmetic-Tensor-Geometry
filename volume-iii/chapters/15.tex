@@ -61,7 +61,14 @@ For $a,b\ge1$ multiplication by $\Delta$ is injective on forms of bidegree $(a-1
 
 For $a=b=2$ the kernel has four basis elements $x_i y_j\Delta$. On the affine chart one example is $t^2-s^2=(t-s)(t+s)$. In characteristic two this particular section has a double zero along the diagonal.
 
-\fsec{172}{15.6}{The order of contact}
+\fsec{1048}{15.6}{Every coefficient on the diagonal}
+In affine coordinates the sections of $\mathcal O(a,b)$ for $a,b\ge0$ have basis $x^iy^j$, $0\le i\le a$, $0\le j\le b$. Restriction sends a coefficient array $(c_{ij})$ to the sums along $i+j=m$. For $a=b=2$ the numbers of entries along the successive lines are $1,2,3,2,1$. Every sum can be prescribed independently by choosing one position on each line. The kernel has dimension four.
+
+For any $a,b$ one can take $i=\min(m,a)$ and $j=m-i$ for $0\le m\le a+b$. This gives surjectivity. The kernel has dimension $(a+1)(b+1)-(a+b+1)=ab$. For $a,b\ge1$ multiplication by $x-y$ gives an injection of the rectangle of bidegrees at most $(a-1,b-1)$ into the kernel. Its dimension is $ab$, proving equality. In homogeneous frames the multiplier is the alternating equation, up to sign.
+
+A second restriction of the quotient by $x-y$ gives the next coefficient along the diagonal. For $a=b=2$ its three independent values leave just the one-dimensional space spanned by $(x-y)^2$. The dimensions $5,3,1$ exhaust the original nine coefficients. The filtration and its dimensions are intrinsic, while the representatives chosen along the lines of constant sum depend on coordinates.
+
+\fsec{172}{15.7}{The order of contact}
 The subscheme cut out by $\Delta^r$ remembers the first $r$ coefficients in a normal coordinate. Locally put $h=t-s$. Substitution gives
 \[
     F(s,s+h)=F_0(s)+F_1(s)h+F_2(s)h^2+\cdots .
@@ -81,13 +88,13 @@ Modulo $h^2$ the class of $h$ generates the conormal line. On changing both coor
 \]
 This is the transition of the differential $ds$. It recovers the identification of the conormal line with $\OO_{\PP^1}(-2)$.
 
-\fsec{173}{15.7}{A change of frame on one axis}
+\fsec{173}{15.8}{A change of frame on one axis}
 Let $U$ be an invertible two by two matrix. Replacing $x$ by $U^tx$ changes the equation to $x^tUJy$. Its zero scheme is a graph, since for each projective $x$ there is precisely one projective $y$ proportional to $U^tx$.
 \fplate{\oplate{conic}
 \capline{54}{The upper block of $U$ is the shear with first row $(1,1)$. Only its first two columns contribute to the product with the extended $J$. The resulting form is $-x_0y_0+x_0y_1-x_1y_0$.}}
 If the same matrix $A$ acts on both column variables, $A^tJA=(\det A)J$. This follows by multiplying the four entries, or by regarding $\Delta$ as the determinant of the two columns. The diagonal is invariant under a simultaneous change of coordinates. Its chosen equation is multiplied by the determinant.
 
-\fsec{174}{15.8}{Graphs of power maps}
+\fsec{174}{15.9}{Graphs of power maps}
 Over $\F_q$ the map $[x_0:x_1]\mapsto[x_0^q:x_1^q]$ has graph
 \[
                      x_0^qy_1-x_1^qy_0=0 .
@@ -105,7 +112,7 @@ The sketches indicate the equations $t=s$ and $t=s^2$ in a coordinate chart. Ove
 
 For a parameter Frobenius in a shtuka, the power is taken on the parameter. Keeping the two axes labelled is essential to identifying which graph has been pulled back.
 
-\fsec{175}{15.9}{The cohomology of a rectangle}
+\fsec{175}{15.10}{The cohomology of a rectangle}
 Cover each projective line by its two standard charts. Resolving the chart agreement first in one coordinate and then in the other gives a double complex. All products of the indicated charts and their overlaps are affine. The affine-cover theorem applied successively computes the cohomology of the product.
 
 For $\OO(a,b)$ each chart term is a tensor product of the corresponding one-variable modules. The differential is the signed differential of Chapter Twelve. The vector-space calculation there applies also to these possibly infinite-dimensional terms, by choosing complements. Thus
@@ -117,7 +124,16 @@ In particular $\chi(\OO(a,b))=(a+1)(b+1)$ for all integers $a,b$.
 
 For $(a,b)=(2,-3)$ only degree one occurs. It has dimension $3\cdot2=6$. For $(-4,-3)$ only degree two occurs and again the dimension is six. A tensor of the two missing Laurent powers is a typical representative in the last degree. Its survival is governed independently by the missing range on each axis.
 
-\fsec{176}{15.10}{An Euler characteristic}
+\fsec{1049}{15.11}{A rectangle with one negative side}
+Take the product line bundle $\mathcal O(2,-3)$. On the first factor sections have basis $1,x,x^2$, and there is no first cohomology. On the second the missing powers are $y^{-2},y^{-1}$ and there are no global sections. The product complex over the field therefore gives six classes in degree one,
+\[
+          x^i y^{-j},\qquad 0\le i\le2,\quad 1\le j\le2 .
+\]
+Each class is represented on the overlap in the second direction by a section global in the first. A relation would express a combination of the two missing powers as a difference of permitted tails, separately for each coefficient of $x$. Thus the representatives are independent. There is no cohomology in degrees zero or two.
+
+The Euler characteristic is $-6=(2+1)(-3+1)$. On replacing the two degrees by $-4,1$ the same product occurs, with the role of the overlap reversed. With degrees $-4,-3$ both factors contribute in degree one and the six classes occur in degree two. These three calculations provide a sign convention for the later formula on arithmetic rectangles.
+
+\fsec{176}{15.12}{An Euler characteristic}
 Applying the long exact sequence to restriction along $\Delta$ and taking alternating dimensions gives
 \[
 \begin{aligned}
@@ -150,7 +166,7 @@ The two classes can be represented by $1$ and $s$ in the first factor, each mult
 
 The numerical result $ab=-2$ now has a geometric explanation. Each linear form along the diagonal has local extensions, while a global extension of the prescribed bidegree must be zero. The negative sign counts the degree in which these failures occur.
 
-\fsec{177}{15.11}{A curve of positive genus}
+\fsec{177}{15.13}{A curve of positive genus}
 Let $C$ be a smooth projective geometrically connected curve over $k$ with a rational point $P$ and genus $g=\dim H^1(C,\OO_C)$. Write $V=P\times C$, $H=C\times P$. The degree formula on a curve gives $\chi(\OO_C(aP))=a+1-g$. For this divisor it follows by adding or subtracting $P$ one step at a time, starting at $\chi(\OO_C)=1-g$.
 
 On $C\times C$ use the product formula for external line bundles and then restrict to $\Delta$. The restricted bundle has degree $a+b$. Consequently
@@ -166,7 +182,7 @@ Replacing $\Delta$ by $V+H$ instead gives $(a-g)(b-g)$. Both effective divisors 
 
 When $g=1$ and $a=b=1$, subtraction of the two fibres leaves the trivial bundle with Euler characteristic zero. Subtraction of the diagonal gives $-1$. The equation of bidegree $(1,1)$ on the projective line cannot be carried over unchanged to this curve.
 
-\fsec{178}{15.12}{A triangle of diagonals}
+\fsec{178}{15.14}{A triangle of diagonals}
 On the product of three affine lines write $h_{ij}=t_j-t_i$. The three pairwise diagonals satisfy
 \[
                       h_{13}=h_{12}+h_{23}.
@@ -184,7 +200,14 @@ For a tree on $n$ vertices choose a root. Its coordinate and the $n-1$ oriented 
 
 Vanishing on the common intersection differs from vanishing on every individual diagonal. For the intersection the ideal is $(h_{12},h_{23})$. For the union it is generated by $h_{12}h_{23}h_{13}$, since the three linear polynomials are pairwise nonassociate primes. Dependence of linear equations does not remove a factor from this product.
 
-\fsec{179}{15.13}{A simultaneous restriction}
+\fsec{1050}{15.15}{The excess equation}
+In the affine threefold with coordinates $x,y,z$ put $f=x-y$, $g=y-z$ and $h=z-x$. Then $f+g+h=0$. In coordinates $f,g,z$ the first two equations are independent variables, and the third vanishes identically on their intersection. The common quotient is $k[z]$.
+
+The dependence is also visible before taking the quotient. In the Koszul complex, the exterior algebra on three symbols with differential sending the symbols to $f,g,h$ and extended by the signed product rule, replace the last symbol by the sum of all three. Its differential becomes zero. The first two symbols form the ordinary two-equation complex. To check exactness in its middle, $af+bg=0$ implies $f\mid b$ by reduction modulo $f$. Thus $(a,b)=c(-g,f)$, the boundary from the top exterior power. The top kernel is zero because the ring is a domain.
+
+Tensoring with the last, zero, differential therefore leaves a copy of $k[z]$ in homological degree zero and a second in degree one. The latter records a redundant equation. In this paragraph the Koszul differential lowers exterior degree. The calculation concerns the ordinary affine diagonal. It gives no value for a possible correction to an arithmetic characteristic on a cycle.
+
+\fsec{179}{15.16}{A simultaneous restriction}
 Consider the space of polynomials of degree at most two on a line. Two evaluations at $a,b$ have matrix
 \[
        E=\begin{pmatrix}1&a&a^2\\1&b&b^2\end{pmatrix}.
@@ -198,7 +221,7 @@ For integral $a,b$ the division may require a denominator. On linear polynomials
 
 The case $a=-1,b=1$ reproduces the index two of the evaluation algebra in Part I. The derivative on the coincident fibre retains a direction which separate values have lost.
 
-\fsec{180}{15.14}{Optional investigations}
+\fsec{180}{15.17}{Optional investigations}
 \hypertarget{work15}{}
 \task{1}{A second neighbourhood.} Determine the dimension of the space of forms of bidegree $(4,3)$ vanishing twice on the diagonal. How many conditions have been imposed?
 \sub{Solution}
@@ -212,4 +235,8 @@ Use $x_0^qx_1-x_1^qx_0$. The two monomials are distinct. Testing on rational poi
 \sub{Solution}
 One needs $a_{13}=a_{12}+a_{23}$. When this holds $t_1$ is free and determines the two remaining coordinates. The discrepancy is the signed sum of Chapter Eleven.
 
-\task{4}{Optional Tensor Space study.} Compare the alternating and fibre plates under invertible left and right shears. Check which matrix ranks and which identities for the squares survive independent changes of frame.
+\task{4}{A third restriction.} In bidegree $(3,2)$ determine the dimensions lost by successive restriction to the diagonal, division by its equation and restriction again. For which powers of its equation are nonzero sections still possible?
+\sub{Solution}
+The first restriction has dimension six and leaves a kernel of dimension $2\cdot3=6$. Division gives the rectangle $(2,1)$ with restriction of dimension four. The remaining rectangle $(1,0)$ has restriction of dimension two and zero kernel. The dimensions $6,4,2$ sum to twelve. The square of the equation occurs, while its cube would require negative degree in the second variable.
+
+\task{5}{Optional Tensor Space study.} Compare the alternating and fibre plates under invertible left and right shears. Check which matrix ranks and which identities for the squares survive independent changes of frame.

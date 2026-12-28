@@ -1,6 +1,6 @@
 # Current textbook editions
 
-**Volume III · The Geometry of Mathematical Information** · [Review PDF](ATG-Volume-III-Math.pdf) · [Mobile PDF](ATG-Volume-III-Mobile.pdf) · [Critical reading and review questions](../volume-iii/Critical-reading.md) · [Page map](../volume-iii/Page-Map.csv)
+**Volume III · The Geometry of Mathematical Information** · Expanded review, 20 chapters and 191 pages · [Review PDF](ATG-Volume-III-Math.pdf) · [Mobile PDF](ATG-Volume-III-Mobile.pdf) · [Critical reading and review questions](../volume-iii/Critical-reading.md) · [Page map](../volume-iii/Page-Map.csv)
 
 The following build notes and the combined page map apply to Volumes I and II.
 

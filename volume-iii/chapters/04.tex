@@ -21,7 +21,14 @@ extending both. Agreement on $B$ gives balancing. Multiplicativity follows from 
 
 This property specifies exactly the independence permitted to the two arguments. They may be assigned separately in $C$, subject to their original algebraic relations and to agreement on every scalar from the base.
 
-\fsec{34}{4.2}{The square of the affine line}
+\fsec{1011}{4.2}{Balancing over the base}
+Consider $A=\Z[t]$ twice. In $A\otimes_\Z A$ there is a bilinear test $f\otimes g\mapsto f(0)g(1)$. It takes different values on $t\otimes1$ and $1\otimes t$. Over $A$ itself the balancing relation identifies these elements. The same test then fails to descend. Indeed multiplication $A\otimes_A A\to A$ has inverse $a\mapsto a\otimes1$ since $a\otimes b=ab\otimes1$.
+
+More generally, for commutative $R$-algebras $A,B$, a ring map $A\otimes_R B\to C$ gives two maps to $C$ agreeing on $R$. Conversely two such maps $\alpha,\beta$ give $a\otimes b\mapsto\alpha(a)\beta(b)$. Agreement ensures balancing, commutativity ensures multiplicativity, and every simple tensor is a product of the two distinguished images. These constructions are inverse.
+
+For $A=B=\Z$ there is already a unique unital homomorphism to any commutative ring. It sends $n$ to $n\cdot1$. There is no further freedom in a pair of such maps. Nor can a field map unitally into $\Z$. Positive characteristic would force $p\cdot1=0$, and characteristic zero would provide an inverse to $2$. Every field itself contains a prime field. The absence of a ground field here is a property of the arithmetic scheme. A theory with independent arithmetic axes must specify the extra data by which those axes are distinguished.
+
+\fsec{34}{4.3}{The square of the affine line}
 Take $R=S=B[t]$. Write $x=t\otimes1$ and $y=1\otimes t$. The two inclusions of $B[t]$ give an isomorphism
 \[
        B[t]\otimes_B B[t]\simeq B[x,y],
@@ -48,7 +55,7 @@ For the polynomial algebra this is the substitution $x=y=t$. Its kernel consists
 \end{center}}
 \noindent In particular $(y^m-x^m)/(y-x)$ denotes the polynomial $\sum_{h=0}^{m-1}y^{m-1-h}x^h$ for $m\ge1$. Its value on the diagonal is $mt^{m-1}$. The quotient retains information about variation which disappears upon direct substitution.
 
-\fsec{35}{4.3}{Points of an affine scheme}
+\fsec{35}{4.4}{Points of an affine scheme}
 For a field $k$, evaluation at $a\in k$ sends $k[t]$ onto $k$, with kernel $(t-a)$. Its kernel describes the point by the equations satisfied there. The same description extends to points whose coordinates require a larger field.
 
 An ideal is an additive subgroup closed under multiplication by arbitrary ring elements. It is proper if it omits $1$, and maximal if it is contained in no larger proper ideal. An ideal $\mathfrak p$ is prime if it is proper and $fg\in\mathfrak p$ implies $f\in\mathfrak p$ or $g\in\mathfrak p$. Equivalently $R/\mathfrak p$ is an integral domain. Its field of fractions is denoted by $\kappa(\mathfrak p)$. The composite
@@ -69,7 +76,7 @@ A ring map $R\to S$ induces a map $\spc S\to\spc R$ by inverse image of prime id
 \sub{An example over the rationals}
 The ideal $(t^2+1)$ of $\Q[t]$ is maximal, since the polynomial is irreducible and the quotient is the field $\Q(\sqrt{-1})$. It determines one closed point over $\Q$. Over $\mathbb C$ the equation has two distinct roots. The field over which points are considered is thus part of their description.
 
-\fsec{36}{4.4}{Localization at a point}
+\fsec{36}{4.5}{Localization at a point}
 A rational function need not have a value everywhere. Near a point $a$ of the affine line, a fraction $f(t)/g(t)$ with $g(a)\ne0$ has a well-defined value. It is the possibility of such a presentation that matters. The fraction $(t^2-1)/(t-1)$, initially written with a vanishing denominator at $1$, has the polynomial representative $t+1$.
 
 For a prime $\mathfrak p$ of $R$ the elements outside $\mathfrak p$ are closed under multiplication. Inverting them gives the \emph{local ring}
@@ -85,7 +92,7 @@ The ring $\Z_{(2)}$ consists of fractions with odd denominator. Both $2$ and $4$
 
 For an element $f$ the open set $D(f)=\spc R\setminus V((f))$ consists of the points at which $f$ is invertible locally. Its ring of regular functions is the localization $R[1/f]$. These basic open sets and the compatible restrictions of their functions give the affine scheme its local algebra. In the examples below we shall work directly with their rings.
 
-\fsec{37}{4.5}{Arithmetic fibres}
+\fsec{37}{4.6}{Arithmetic fibres}
 The structure map $B\to R$ gives a map $\spc R\to\spc B$. The fibre over a point $\mathfrak p$ of the base is obtained by giving the scalars their values in the residue field,
 \[
             \spc\bigl(R\otimes_B\kappa(\mathfrak p)\bigr).
@@ -112,7 +119,7 @@ The lines identify the two choices across the fibres. Their horizontal placement
 
 At every odd prime the fibre algebra is $\F_p\times\F_p$ by evaluation. At two it is $\Ftwo[\eps]/(\eps^2)$. Both algebras have dimension two over their respective fields. Their numbers of prime ideals differ.
 
-\fsec{38}{4.6}{A point with a nilpotent element}
+\fsec{38}{4.7}{A point with a nilpotent element}
 If $b^m=0$ in a ring, then $b$ belongs to every prime ideal. Indeed its image in an integral domain must vanish. In the algebra $D=k[\eps]/(\eps^2)$ every prime therefore contains $\eps$, and the quotient by $(\eps)$ is the field $k$. There is just one prime ideal.
 
 The two elements $a$ and $a+b\eps$ of $D$ agree at this point. They need not agree as elements of the ring. The coefficient $b$ has a geometric interpretation which can already be obtained on the affine line.
@@ -137,7 +144,7 @@ Multiplication of two first-order expansions gives
 \]
 The coefficient of $\eps$ is the product rule for differentiation. The same bilinear map required three scalar products on page~\pageref{r30}. Thus the algebra that describes the coincidence of the two sections also supplies the elementary calculus of a first-order displacement.
 
-\fsec{39}{4.7}{The ideal of the diagonal}
+\fsec{39}{4.8}{The ideal of the diagonal}
 The equality of two labels in Chapter Two was expressed by an indicator function. For the coordinate algebra $R=k^n$ the connection with multiplication can be stated exactly. Let $e_i$ be the function equal to one at $i$ and zero elsewhere. The functions $e_i\otimes e_j$ form the coordinate basis on ordered pairs. Multiplication sends them to
 \[
                  e_i e_j=\delta_{ij}e_i.
@@ -160,7 +167,18 @@ The multiplication map is onto, so $C/I\simeq R$. Geometrically it defines the d
 
 For $R=B[t]$ this distinction is visible in the successive quotients by $(y-x)$ and $(y-x)^2$. With $h=y-x$, the latter quotient is $B[x,h]/(h^2)$. Every class has a unique expression $a(x)+b(x)h$. Its restriction to the diagonal forgets precisely the second term.
 
-\fsec{40}{4.8}{Relative differentials}
+\fsec{1012}{4.9}{The first difference of a polynomial}
+In $k[x,y]$ put $h=y-x$. Division by the monic polynomial $y-x$ leaves remainder $f(x,x)$ for a polynomial $f(x,y)$. Thus the ideal $I$ of the diagonal is generated by $h$. For a polynomial $g$ in one variable write
+\[
+ g(y)-g(x)\equiv h\,Dg(x)\pmod {h^2}.
+\]
+The coefficient is unique since $k[x,h]/(h^2)$ has basis $1,h$ over $k[x]$. Expanding $(x+h)^n$ gives $D(x^n)=nx^{n-1}$. In a product the term containing both differences belongs to $I^2$, so that $D(fg)=fDg+gDf$.
+
+Now impose $x^2=1$ and $y^2=1$. In the first neighbourhood the second equation becomes $2xh=0$. Since $x$ is a unit, the relation is $2h=0$. Over the integers the surviving coefficient belongs to $\Z[x]/(x^2-1,2)$. Over a field of odd characteristic it vanishes. Over a field of characteristic two the whole coefficient ring remains.
+
+In particular a vanishing derivative may record arithmetic information. In characteristic $p$, $y^p-x^p=h^p$ first appears in order $p$. Passing to $I/I^2$ loses this term, although it can be read in $I^p/I^{p+1}$.
+
+\fsec{40}{4.10}{Relative differentials}
 The quotient $I/I^2$ is naturally an $R$-module. Indeed two lifts in $C$ of an element of $R=C/I$ differ by an element of $I$, and their actions on $I$ differ by a term in $I^2$. Write
 \[
        \Omega_{R/B}=I/I^2,\qquad
@@ -184,7 +202,7 @@ It suffices to check the formula on simple tensors, where it is the rule for $\p
 \sub{A polynomial coordinate}
 For $R=B[t]$ the computation on page~\pageref{r39} gives $\Omega_{R/B}=R\,dt$, free of rank one. Reducing $f(y)-f(x)$ modulo $(y-x)^2$ yields $df=f'(t)\,dt$. In contrast, the finite coordinate algebra $k^n$ has zero module of differentials over $k$, since its diagonal ideal equals its square.
 
-\fsec{41}{4.9}{Differentials of the two sections}
+\fsec{41}{4.11}{Differentials of the two sections}
 For $A=\Z[t]/(t^2-1)$, the ring of the relative square is
 \[
             A\otimes_{\Z} A\simeq\Z[x,y]/(x^2-1,y^2-1).
@@ -206,7 +224,7 @@ Over $\Ftwo$ the difference $h$ has square zero even before the quotient by $I^2
 
 This calculation exhibits the arithmetic content of the word \emph{relative}. The coordinate $\theta$ may vary over the fixed base $\Z$. If $A$ itself is taken as base, balancing identifies its two occurrences and every such difference vanishes.
 
-\fsec{42}{4.10}{The arithmetic base}
+\fsec{42}{4.12}{The arithmetic base}
 The affine line over a field and the spectrum of the integers both have a generic point and closed points. Their ordinary products behave differently. For a field $k$, the two maps
 \[
   k[t]\ \rightrightarrows\ k[t]\otimes_k k[t]
@@ -228,7 +246,7 @@ For a curve over a finite field one may form its square, its diagonal and the gr
 
 The elementary example of the two sections will still be useful. It separates three questions that otherwise easily coincide in a drawing. One concerns the points of a fibre, a second its ring of functions, and a third the relations between two copies of that ring over the base.
 
-\fsec{43}{4.11}{Comparison of the integral maps}
+\fsec{43}{4.13}{Comparison of the integral maps}
 The sum of the three readings on the first page was twice the initial setting. The sum of the two evaluations on page~\pageref{r28} was twice the constant coefficient. The resemblance can be made exact by changes of integral coordinates.
 
 For the measurement $D_3$ use the input coordinates $(u,v,a)=(b-a,c-b,a)$ and the output coordinates $(u,v,u+v+w)$. Both changes are invertible over $\Z$. Inverting the first gives $b=a+u$, $c=a+u+v$, and inverting the second requires only subtraction. In these coordinates the map is
@@ -254,7 +272,7 @@ The comparison is one of abelian groups. The multiplication of polynomials confe
 
 It is in this sense that the choice of structure enters a question of invariance. A change of coordinates sufficient to identify two linear measurements may leave entirely undetermined the products, or the permitted local operations, from which they arose.
 
-\fsec{44}{4.12}{Activities on arithmetic fibres}
+\fsec{44}{4.14}{Activities on arithmetic fibres}
 \hypertarget{work4}{}
 \task{1}{The two copies of a coordinate.}
 Let $R=k[t]$ and take the base $B=k[t^2]\subseteq R$. Describe $R\otimes_B R$ and compute $\Omega_{R/B}$. Compare with the two choices $B=k$ and $B=R$.
@@ -277,3 +295,7 @@ Subtracting the two equations in the relative square and putting $y=x+h$ gives $
 Its image has index $m^2$. Indeed the first column reduces the first coordinate to a unique residue in $0,\ldots,m-1$. The second then reduces the remaining coordinate to the same range, with uniqueness following from the first coordinate and then the second. The group has order $m^2$.
 
 By comparison, evaluation at $0$ and $m$ has image of index $m$ by the calculation on page~\pageref{r32}. The example $m=2$ becomes the algebra of the preceding chapter after translation of the coordinate by one.
+
+\task{3}{The same tangent direction at two points.} Let $k$ have characteristic two. Determine the lifts of a root $a$ of $t^2-1$ in $k$ to $k[h]/(h^2)$. Which lift to $k[h]/(h^3)$? Repeat for $t^2-t$.
+\sub{Solution}
+For the first polynomial $a=1$ and $(1+bh+ch^2)^2-1=b^2h^2$ modulo $h^3$. Every $b$ occurs at order one, but only $b=0$ lifts to the next order, where $c$ is free. For the second polynomial $a$ is zero or one. The linear term is $-b$, forcing $b=0$, and the quadratic term $b^2-c$ then forces $c=0$. A first-order lift alone need not continue.

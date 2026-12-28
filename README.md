@@ -216,7 +216,7 @@ The papers are drafts for review. Some Lean proofs cover individual steps of a l
 | --- | ---: | --- |
 | **[Volume I · First Course](review/ATG-Volume-I-Math.pdf)** | 617 | [Chapters 1–44 and workshops](#volume-i--nine-parts-nine-skills) |
 | **[Volume II · The Arithmetic of Tensors](review/ATG-Volume-II-Math.pdf)** | 1,088 | [Chapters 1–97 and workshops](volume-ii/README.md) |
-| **[Volume III · The Geometry of Mathematical Information](review/ATG-Volume-III-Math.pdf)** | 153 | [Chapters 1–18 and review brief](volume-iii/Critical-reading.md) |
+| **[Volume III · The Geometry of Mathematical Information](review/ATG-Volume-III-Math.pdf)** | 191 | [Chapters 1–20 and review brief](volume-iii/Critical-reading.md) |
 
 **Mobile editions** · **[Volume I](review/ATG-Volume-I-Mobile.pdf)** · [Download PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/raw/refs/heads/main/review/ATG-Volume-I-Mobile.pdf)  |  **[Volume II](review/ATG-Volume-II-Mobile.pdf)** · [Download PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/raw/refs/heads/main/review/ATG-Volume-II-Mobile.pdf)  |  **[Volume III](review/ATG-Volume-III-Mobile.pdf)**
 

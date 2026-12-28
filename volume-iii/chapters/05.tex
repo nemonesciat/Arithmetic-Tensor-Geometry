@@ -28,7 +28,21 @@ In particular $U^m e_3=e_3+me_2+\binom m2e_1$. The ellipsoids in the figure beco
 
 By contrast $U\otimes U$ acts on nine coordinates. On $e_3\otimes e_3$ it gives $(e_3+e_2)\otimes(e_3+e_2)$. No intermediate index has been summed between the two copies. The distinction will recur when a comparison of bundles is iterated or applied to their tensor product.
 
-\fsec{50}{5.3}{Frobenius in characteristic p}
+\fsec{1013}{5.3}{The image after two observations}
+Identify the frame of the readings with that of the settings. Only after this identification is a second application of the instrument defined. The observation of $(a,b,c)$ now begins with $(b-a,c-b,3a-c)$ and continues with
+\[
+               (a-2b+c,\ 3a+b-2c,\ -6a+3b+c).
+\]
+\fplate{\begin{center}\includegraphics[width=.74\linewidth,trim=17 180 17 60,clip]{plates/iterate-plate.pdf}\end{center}\capline{A10}{The contracted label is a first reading used as a new setting. The determinant of the product is four.}}
+For a report $(u,v,w)$ of this second instrument put $s=u+v+w$. A first inversion requires $s$ even and gives the intermediate vector $(s/2,s/2+u,s/2+u+v)$. Its sum must again be even. The two conditions together reduce to
+\[
+                 3s+2v\equiv0\pmod4.
+\]
+Reduction of this congruence modulo two recovers the first condition. Conversely the congruence permits both inversions. Since the coefficient of $w$ is a unit modulo four, every residue occurs. Thus the second quotient is cyclic of order four. Its order alone would have allowed a pair of independent binary obstructions.
+
+Taking two independent copies of $D$ on a direct sum gives precisely that latter pair. On a tensor product one instead measures each factor of a simple tensor and extends linearly. These three operations have respective input ranks three, six and nine. Their common use of two copies leaves the operation to be specified.
+
+\fsec{50}{5.4}{Frobenius in characteristic p}
 Let $p$ be prime. In a commutative ring of characteristic $p$ the binomial coefficients $\binom pi$ vanish for $0<i<p$. Indeed $p$ divides the numerator of the integer coefficient and is prime to the factorials in its denominator. Thus
 \[
             (a+b)^p=a^p+b^p,\qquad (ab)^p=a^pb^p .
@@ -47,7 +61,7 @@ A ring is \emph{reduced} when it has no nonzero nilpotents. In characteristic $p
 \sub{The underlying points}
 For any prime ideal $\mathfrak p$, $a^p\in\mathfrak p$ if and only if $a\in\mathfrak p$. Consequently the continuous map on the spectrum induced by absolute Frobenius fixes every point. On the ring of functions it may have a substantial effect. Even on the reduced ring $\F_p[t]$, it misses $t$, since the exponents of a $p$th power are divisible by $p$.
 
-\fsec{51}{5.4}{Conjugate points}
+\fsec{51}{5.5}{Conjugate points}
 Let $k=\Ftwo[u]/(u^2+u+1)$, and write $\omega$ for the class of $u$. The polynomial has no root in $\Ftwo$, hence is irreducible. The four elements of the field are $0,1,\omega,\omega+1$. Squaring interchanges the last two, since
 \[
                   \omega^2=\omega+1,\qquad(\omega+1)^2=\omega .
@@ -69,7 +83,7 @@ More generally, for a finite field $\F_q$ with $q=p^r$, the automorphism of its 
 
 On the line over $\F_q$ the polynomial map $t\mapsto t^q$ acts on geometric values by $a\mapsto a^q$. The source of each action matters. An endomorphism of a ring, the induced map of its spectrum and an automorphism of a field of values are three related operations.
 
-\fsec{52}{5.5}{Closed points and their degrees}
+\fsec{52}{5.6}{Closed points and their degrees}
 Let $f$ be a monic irreducible polynomial of degree $d$ over $\F_q$, and let $a$ be a root. The field $\F_q(a)$ has $q^d$ elements, since $1,a,\ldots,a^{d-1}$ form a basis. Its nonzero multiplicative group has order $q^d-1$, whence $a^{q^d}=a$.
 
 If the orbit of $a$ under $q$th powering has length $s$, the polynomial
@@ -89,7 +103,7 @@ If $N_d$ denotes the number of degree $d$ closed points on the affine line, coun
 \]
 For $q=2$ and $m=3$ this gives $8=2+3N_3$. There are two cubic orbits.
 
-\fsec{53}{5.6}{Semilinear comparison}
+\fsec{53}{5.7}{Semilinear comparison}
 Let $\sigma$ be an automorphism of a field $K$. A map $F:V\to V$ is $\sigma$-semilinear if it is additive and $F(av)=\sigma(a)F(v)$. In a basis it has the form
 \[
                   F(v)=C\,\sigma(v),
@@ -112,7 +126,24 @@ Writing $v=S v'$ in the old basis gives
 \]
 The right factor is evaluated after applying $\sigma$. In the matrix for an iterate the intermediate factors cancel in pairs, leaving $S^{-1}$ on the left and $\sigma^m(S)$ on the right. This accounts for the return to ordinary conjugation after a complete orbit.
 
-\fsec{54}{5.7}{Scalar extension and tensor symmetry}
+\fsec{1014}{5.8}{Extension along a homomorphism}
+Let $\rho:A\to B$ be a homomorphism of commutative rings, and let $M$ be an $A$-module. In $B\otimes_{A,\rho}M$ the relation
+\[
+                 b\otimes am=b\rho(a)\otimes m
+\]
+specifies the action of the old coefficients. For $M=Ae$ the assignment $b\otimes ae\mapsto b\rho(a)$ has inverse $b\mapsto b\otimes e$. The same argument applied to each summand gives a basis $1\otimes e_j$ whenever the $e_j$ form a basis.
+
+For example take $A=k[u]$, $B=k[v]$ and $\rho(u)=v^2$. Multiplication by $u-1$ on the original line induces multiplication by $v^2-1$ on the new one. In characteristic two the new multiplier has a double zero at $v=1$. A basis survives extension freely. Conditions imposed by maps between free modules can acquire multiplicity.
+
+\sub{Linearization}
+An additive map $F:M\to N$ into a $B$-module with $F(am)=\rho(a)F(m)$ extends uniquely to the $B$-linear map
+\[
+       \widetilde F:B\otimes_{A,\rho}M\to N,\qquad
+                         b\otimes m\mapsto bF(m).
+\]
+The displayed relation proves that the formula descends. Conversely restriction to $1\otimes m$ recovers the original map. In particular, invertibility of the linearized map need imply no surjectivity on old sections. For $A=B=\F_2[u]$ and $F=\rho$ the squaring map, the linearization takes a basis to a basis, although $u$ is no square in $A$.
+
+\fsec{54}{5.9}{Scalar extension and tensor symmetry}
 There is a linear description of semilinearity which also makes sense when $\sigma$ is an endomorphism of a commutative ring $R$. For an $R$-module $M$ put
 \[
           \sigma^*M=R\otimes_{R,\sigma}M,\qquad
@@ -135,7 +166,16 @@ For the field in the preceding example $F(x)=\omega x^2$ is semilinear. It fails
 
 A choice of tensors which must be preserved thus restricts the admissible comparison maps. This restriction will be imposed on local descriptions of a bundle as well as on a single module.
 
-\fsec{55}{5.8}{A common frame for several actions}
+\fsec{1015}{5.10}{Transport of a frame}
+On a free module over $\F_3[u]$ put $\sigma(u)=u^3$. Write $U(z)=I+zE_{12}$ and $C=\operatorname{diag}(1,2,1)$. If the old coordinates are $U(u)v$ the coefficient in the new frame is
+\[
+ U(-u)CU(u^3)=C+(u^3-2u)E_{12}.
+\]
+Indeed the right change is acted upon by $\sigma$ before multiplication. The left change converts the resulting coordinates back to the new frame.
+\fplate{\begin{center}\includegraphics[width=.74\linewidth,trim=17 180 17 60,clip]{plates/frame-plate.pdf}\end{center}\capline{A11}{The first stage at $u=1$, with entries displayed as integers before reduction. The second column has acquired a first component.}}
+Ordinary conjugation would produce $u-2u$ in the upper corner. The discrepancy $u^3-u$ vanishes at all three elements of $\F_3$. Hence even a complete check at rational points of this affine line would miss the error. At the class of $u$ in $\F_3[u]/(u^2+1)$ the discrepancy is $-2u\ne0$.
+
+\fsec{55}{5.11}{A common frame for several actions}
 Each of the following pairs acts on a three-dimensional space over a field of characteristic different from two. Let $P_i$ be diagonal with a single $-1$ in position $i$ and $1$ in the other two positions. Compare the pairs
 \[
                         (P_1,P_1),\qquad(P_1,P_2).
@@ -151,7 +191,7 @@ The distinction occurs also in the multiplication of consecutive semilinear matr
 
 For a semilinear map the inverse required between two stages is the inverse in the transported frame. The expression $\sigma(S)\sigma(S^{-1})$ is the identity. An untransported inverse may give a different product. When the base has more than one chart, agreement of such changes on overlaps is the condition that turns local matrices into one geometric map.
 
-\clearpage\fsec{56}{5.9}{Optional investigations}
+\fsec{56}{5.12}{Optional investigations}
 \hypertarget{work5}{}
 \task{1}{Iteration in finite characteristic.}
 Determine the order of the matrix $U=1+N$ on page~\pageref{r49} over $\F_p$, where $N^2\ne0$ and $N^3=0$.
@@ -171,5 +211,9 @@ With $K=\mathbb F_4$, $\sigma(x)=x^2$ and $C=1+\omega E_{12}$, compute the squar
 \sub{Solution}
 The matrix of the square is $C\sigma(C)=1+(\omega+\omega^2)E_{12}=1+E_{12}$. Ordinary matrix squaring gives $C^2=1$. This example separates the two operations even though $\sigma^2=1$.
 
-\task{4}{Optional Tensor Space study.}
+\task{4}{A change of frame which disappears on points.} Let $\sigma(u)=u^q$ on $\F_q[u]$. For the semilinear operator with coefficient $I_2$ make the change of frame $P=I+uE_{12}$. Determine where its new coefficient is the identity. Test also the point $u=a+\eps$ for $a\in\F_q$ and $\eps^2=0$.
+\sub{Solution}
+The coefficient is $P^{-1}\sigma(P)=I+(u^q-u)E_{12}$. The polynomial has the $q$ field elements as its distinct roots, since its derivative is $-1$. At the indicated thickened point its value is $-\eps$. The equality on the rational points does not extend to their first neighbourhoods.
+
+\task{5}{Optional Tensor Space study.}
 The plates for iteration and for the three-cycle use the same number of stages. Compare the successive matrices rather than their projected outlines. The third power of the permutation matrix is the identity. The $(1,3)$ entry of the third power of $U$ is three. Reducing that entry alone modulo three would not justify equality of the matrices. The other entries must be checked as well.
