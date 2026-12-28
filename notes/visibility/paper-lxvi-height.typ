@@ -82,7 +82,7 @@ The first two answers recover the first two bits. The third then recovers the la
 #pagebreak()
 = 5. What the product formula can certify
 For a nonzero rational $z$ with the usual normalizations,
-$ ln abs(z)_infinity = sum_p v_p(z) ln p. $
+$ ln abs(z)_infinity = sum_p v_p (z) ln p. $
 For an integer difference $z=a-b!=0$, the finite terms are nonnegative. If $a,b$ agree modulo $p^(e_p)$ at finitely many primes, the product formula gives
 $ sum_p e_p ln p <= ln abs(a-b). $
 The Archimedean separation bounds the weight of their local agreements. For two positive discriminants at most $H$, the right side is strictly smaller than $ln H$.
