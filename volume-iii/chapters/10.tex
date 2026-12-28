@@ -131,7 +131,7 @@ Set $I=(\xi)$ and $A_2=A/I^2$. Reduction and multiplication give an exact sequen
 The first map sends the class of $a$ to the class of $\xi a$. A change of lift alters the product by a multiple of $\xi^2$. Cancellation of $\xi$ proves injectivity. The kernel of reduction is its image, and its square is zero.
 
 Both end terms identify with $\OO_C$ via $\theta$. To describe a given $z$ modulo $I^2$ one may first specify $\theta(z)=c$, choose a lift $\tilde c$, and record $\theta((z-\tilde c)/\xi)$. Changing $\tilde c$ to $\tilde c+\xi b$ subtracts $\theta(b)$ from the second answer. Thus even the description by two coordinates has required a choice. The sequence supplies no preferred ring section of reduction.
-\fplate{\begin{center}\includegraphics[width=.74\linewidth,trim=17 180 17 60,clip]{plates/layers-plate.pdf}\end{center}\capline{A19}{The split polynomial example $k[x]/(x^3)$. Multiplication by $x$ takes $(2,3,5)$ to $(0,2,3)$. The successive quotients at the leg obey the same shift law.}}
+\fplate{\begin{center}\includegraphics[width=.74\linewidth,trim=17 180 17 60,clip]{plates/layers-plate.pdf}\end{center}\capline{A19}{The split polynomial example $k[x]/(x^3)$. Multiplication by $x$ takes $(2,3,5)$ to $(0,2,3)$. The shift on successive quotients also occurs at the leg. A splitting into coordinates was used only in this polynomial example.}}
 For all $j\ge0$, multiplication by $\xi^j$ identifies $A/I$ with $I^j/I^{j+1}$. Replacing $\xi$ by $u\xi$ changes the identification by $\theta(u)^j$. Consequently the normal coefficient transforms by a power of the change of generator. This is the same dependence on a local equation as for successive orders of contact on the curve.
 
 \fsec{1031}{10.9}{Completion in the leg direction}
@@ -143,8 +143,51 @@ There are two operations of completion in this discussion. Witt expansions conve
 Reduction of the first ring modulo $\xi$ gives $C$, since $\OO_C[1/p]=C$. Concretely a compatible sequence zero in the first quotient is divisible by $\xi$. Divide its term of order $n+1$ by $\xi$ modulo $\xi^n$. Regularity makes the result independent of representatives and the quotients agree. This proves the kernel assertion directly.
 
 An element with nonzero residue has an inverse. Lift the inverse of the residue and multiply. The error belongs to $(\xi)$ and the geometric series in the error converges. A nonzero element has a first nonvanishing order by separatedness. Repeated division therefore writes it as $\xi^a u$ with $u$ a unit. After inverting $\xi$ the integer $a$ may be negative.
-\fplate{\begin{center}\includegraphics[width=.74\linewidth,trim=17 180 17 60,clip]{plates/window-plate.pdf}\end{center}\capline{A20}{Truncation in the split example after multiplication by $x$ keeps only the coefficient in order one. The analogous reduction at the leg is modulo $\xi^2$.}}
+\fplate{\begin{center}\includegraphics[width=.74\linewidth,trim=17 180 17 60,clip]{plates/window-plate.pdf}\end{center}\capline{A20}{Truncation in the split example after multiplication by $x$ keeps only the coefficient in order one. At the leg reduction modulo $\xi^2$ retains a class in a quotient ring. Extracting its linear coefficient requires a lift.}}
 In $B_{\mathrm{dR}}^+$ the element $p$ is a unit. In $A$ it was the parameter used to construct the lift. Inverting $p$ alone leaves the divisor, whereas inverting $\xi$ removes it.
+
+\sub{The two topologies}
+There is a useful test of the change of topology. In $A$ the sequence $p^n$ tends to zero for the topology used in the Witt expansion. In $B_{\rm dR}^+$ its image consists of units. No term even belongs to the first neighbourhood $(\xi)$ of zero in the $\xi$-adic topology. In the other direction, the powers $\xi^n$ tend to zero for this latter topology, whereas their residues $\varpi^n$ in $A/p$ are all nonzero. Thus neither sequence can serve in place of the other.
+
+\fplate{\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,thick]
+\node (a) at (0,0) {$A$};
+\node (b) at (3.45,0) {$A[1/p]$};
+\node (c) at (7.35,0) {$B_{\rm dR}^+$};
+\node (d) at (11,0) {$B_{\rm dR}$};
+\node (e) at (0,-1.9) {$\OO_C$};
+\node (f) at (3.45,-1.9) {$C$};
+\node (g) at (7.35,-1.9) {$C$};
+\node (h) at (11,-1.9) {$0$};
+\draw[->,sea] (a)--node[above]{\small invert $p$}(b);
+\draw[->,sea] (b)--node[above]{\small complete at $\xi$}(c);
+\draw[->,sea] (c)--node[above]{\small invert $\xi$}(d);
+\draw[->,fire] (a)--node[left]{$\theta$}(e);
+\draw[->,fire] (b)--node[left]{$\theta$}(f);
+\draw[->,fire] (c)--node[left]{$\theta$}(g);
+\draw[->,fire] (d)--(h);
+\draw[->,sea] (e)--node[below]{\small invert $p$}(f);
+\draw[->,sea] (f)--node[below]{\small identity}(g);
+\draw[->,sea] (g)--(h);
+\end{tikzpicture}
+\end{center}
+\capline{10.1}{The lower row is obtained by taking the quotient by $(\xi)$ at each stage. In the last ring this ideal contains one. The last vertical arrow is the zero quotient.}}
+
+On the middle two terms the equality below the completion arrow extends to every finite order. An element of the completion determines its residue modulo $\xi^r$ by taking the $r$th term of its compatible sequence. Every residue occurs, by lifting it once to $A[1/p]$. If that term vanishes, the term of order $n+r$ is divisible by $\xi^r$ and its quotient is unique modulo $\xi^n$. The quotients are compatible. Hence
+\[
+ A[1/p]/(\xi^r)\ \xrightarrow{\ \sim\ }\ B_{\rm dR}^+/(\xi^r)
+ \qquad(r\ge1).
+\]
+Completion retains all the finite neighbourhoods together with the maps from one to the next.
+
+\sub{The local ring of a leg}
+For the chosen untilt $C$ let $x_C$ denote its characteristic-zero point in the analytic space $Y$ of the \emph{Berkeley Lectures}. At this point the analytic identification used in the sequel is
+\[
+                    \widehat{\mathcal O}_{Y,x_C}\simeq B_{\rm dR}^+(C).
+\]
+We take this identification from Scholze and Weinstein, Definition 12.4.3 and the discussion there. The calculation of $\ker\theta$ gave a regular equation in a ring. The analytic assertion identifies the completion along that equation with the completed local ring of a specified point. Here $Y$ pertains to the geometric parameter $\operatorname{Spa}(C^\flat,\OO_{C^\flat})$. The construction for general parameter spaces will enter in the definition below.
+
+For a free module of rank $r$ near the point, restriction to the $n$th neighbourhood gives $(B_{\rm dR}^+/\xi^n)^r$ in a frame. Taking compatible coordinates gives $(B_{\rm dR}^+)^r$. A change of frame regular and invertible at the point acts by an invertible matrix over this ring. A meromorphic comparison may instead require the fraction field. The two integral frames then determine two lattices in the same vector space. Their relative position is precisely the information lost if both lattices are replaced at once by their common span.
 
 \fsec{99}{10.10}{A mixed-characteristic shtuka}
 Let $S$ be a perfectoid space in characteristic $p$. Denote the mixed-characteristic space of the \emph{Berkeley Lectures} by
@@ -259,24 +302,74 @@ Take the direct sum of the line $[s]_q$ and the trivial line. On its symmetric s
 The symmetric square is the quotient of the tensor square identifying $x\otimes y$ with $y\otimes x$. The calculation uses this quotient directly. An averaging operator dividing by two would not be available over the integers. The determinant of the specialized symmetric square is $s^3$, in agreement with the three weights $2,1,0$.
 
 \fsec{103}{10.16}{An obstruction in the first neighbourhood}
-A change of frame $S$ in an effective system gives $C'_s=S^{-1}C_s\psi_s(S)$. At $h=0$ this is ordinary conjugation. One order further, the derivative of the substitution contributes a factor of $s$.
-
-For a line write $C_s=a_s+b_s h$ modulo $h^2$, and choose $S=1+uh$ with $u\in\Z$. Since $S^{-1}=1-uh$ at this order, the transformed coefficient is
+For a line the first neighbourhood of the section $h=0$ is described by $\Z[h]/(h^2)$. In a frame extending the given frame on the section, write
 \[
-                  b'_s=b_s+(s-1)a_su .
+             C_s\equiv a_s+b_sh\pmod{h^2},\qquad s\ge1 .
 \]
-The multiplier $a_s$ alone therefore does not specify the first-order comparison. For a fixed $s$ the residue of $b_s$ modulo $(s-1)a_s$ is unchanged by these framed transformations.
+The pair of coefficients is called the first jet of $C_s$. The frame belongs to the line itself. A change of frame must consequently be made once for the entire family.
 
-\sub{The ideal of the identity}
-For $C_s=[s]_q$ we have $a_s=s$ and $b_s=s(s-1)/2$. At $s=2$ the linear coefficient is odd and its change is even. No integral frame congruent to one at the section removes the linear coefficient. Over $\Q$ the single choice $u=-1/2$ removes it simultaneously for every $s$.
-
-The rational calculation extends formally. In $\Q[[h]]$ the ratio $S=\log(1+h)/h$ is a unit with constant term one. The relation $\psi_s(h)=h[s]_q$ gives
+Every unit equal to one at the section has the form $S\equiv1+uh\bmod h^2$ for some $u\in\Z$, and each such $u$ occurs. Since $\psi_s(h)\equiv sh\bmod h^2$, the rule $C'_s=S^{-1}C_s\psi_s(S)$ gives
 \[
-                 S^{-1}[s]_q\psi_s(S)=s .
+            a'_s=a_s,\qquad b'_s=b_s+(s-1)a_su .
 \]
-The first-order obstruction already precludes this normalization over $\Z[[h]]$. It recovers the same factor of two which prevented an integral logarithmic coordinate on page~\pageref{r93}.
+For a single $s>1$ there is therefore an invariant in $\Z/((s-1)a_s)\Z$. The composition law imposes a relation among these invariants.
 
-The obstruction just computed is a statement about framed changes of a particular comparison system. It can be expressed as a quotient of abelian groups at first order. We have made no identification of that quotient with a global arithmetic cohomology theory.
+\sub{Proposition 10.1 \quad First jets of effective lines}
+Let $(C_s)_{s\ge1}$ be an effective line system over $\Z[[h]]$ in the sense of Definition 10.2. Write $(C_2)=((2+h)^{k_2})$. There is a single integral change of frame, equal to one on the section, in which
+\[
+              C'_s\equiv a_s\left(1+\frac{k_2}{2}(s-1)h\right)
+                        \pmod {h^2}\qquad(s\ge1).
+\]
+In particular two such systems with the same specialization have equivalent first jets under a framed change. All the linear coefficients can be made zero simultaneously if and only if $k_2$ is even. No finite-support hypothesis is required.
+
+\sub{Proof}
+Specialization of the composition law gives $a_{st}=a_sa_t$ and $a_1=1$. At a prime $p$ the determinant of a line comparison is the comparison itself. The determinant ideal condition of Definition 10.2 gives $C_p=[p]_q^{k_p}U_p$ for a unit $U_p$. Indeed equality of the two nonzero principal ideals in the domain $\Z[[h]]$ makes their generators associates. Thus $a_p=\pm p^{k_p}$. By factorization every $a_s$ is nonzero.
+
+Temporarily work in $\Q$ and put $d_s=b_s/a_s$. Multiplication to first order gives
+\[
+\begin{aligned}
+ a_{st}+b_{st}h
+   &\equiv(a_s+b_sh)(a_t+s b_th)\pmod {h^2},\\
+ d_{st}&=d_s+s d_t .
+\end{aligned}
+\]
+Interchanging $s,t$ leaves the left side unchanged. Subtraction yields
+\[
+           (s-1)d_t=(t-1)d_s,\qquad d_s=(s-1)d_2 .
+\]
+The second equality follows by taking $t=2$. It includes $s=1$, for which $C_1=1$. Thus there is only one rational number to normalize.
+
+Write $U_2=u_0+u_1h+\cdots$ with $u_0=\pm1$. In $\Q[h]/(h^2)$ the factorization at two becomes
+\[
+ C_2\equiv 2^{k_2}u_0
+          \left(1+\left(\frac{k_2}{2}+\frac{u_1}{u_0}\right)h\right).
+\]
+Hence $d_2=k_2/2+u_1/u_0$. The second summand is an integer. Choose $u=-u_1/u_0$. The series $1+uh$ is a unit in $\Z[[h]]$ and the change above replaces $d_s$ by $d_s+(s-1)u$. This proves the asserted formula. Its coefficients are integral also by inspection. If $s$ is odd, $s-1$ is even. If $s$ is even and $k_2>0$, then $a_2$ divides $a_s$ and is even. For $k_2=0$ the linear term vanishes.
+
+The specialization determines $k_2$ through $|a_2|=2^{k_2}$. Two systems with the same specialization therefore reach the same first jets. Composing the first change with the inverse of the second gives a framed equivalence modulo $h^2$. Finally a framed change adds an integer to $d_2$. Its class in $\Q/\Z$ vanishes exactly when $k_2$ is even. In that case $u=-d_2$ kills all $d_s$ by the relation already proved. If $k_2$ is odd, even $d_2$ cannot be killed. \hfill$\square$
+
+\sub{The obstruction and the choice of representative}
+For $s>1$ multiplication by $(s-1)a_s$ identifies the class of $d_2$ in $\Q/\Z$ with the residue of $b_s$ in the following precise sense. The injection
+\[
+ \Z/((s-1)a_s)\Z\longrightarrow\Q/\Z,\qquad
+     [b]\longmapsto\left[\frac{b}{(s-1)a_s}\right]
+\]
+takes $[b_s]$ to $[d_2]$. Thus every individual residue has order two when $k_2$ is odd, and every residue vanishes when it is even. The proposition determines the orbit of the family of coefficients. It leaves the representative dependent on a frame.
+
+For the ideal of the identity $C_s=[s]_q$, the first coefficients are $s$ and $s(s-1)/2$. The class at two is represented by $1/2$. The tensor square has comparison $[s]_q^2$ and $d_s=s-1$. The frame $1-h$ removes its entire first-order term. At two this can be checked directly,
+\[
+          (1+h)(4+4h)(1-2h)\equiv4\pmod {h^2}.
+\]
+Here the substitution in the last factor is essential. More generally normalized first coefficients add under tensor product of lines, since the linear coefficient of a product is $a_sb'_s+b_sa'_s$ in the notation of two factors. The obstruction classes therefore add in $\Q/\Z$.
+
+\sub{The extent of the normalization}
+Over $\Q[[h]]$ the unit $S=\log(1+h)/h$ with constant term one satisfies
+\[
+                 S^{-1}[s]_q\psi_s(S)=s ,
+\]
+by $\psi_s(h)=h[s]_q$ and $\log((1+h)^s)=s\log(1+h)$. Its first coefficient is $-1/2$. The constant family $s$ satisfies the cocycle formally but fails the integral determinant condition at two. Evaluation at $h=-2$ makes sense in $\Z_2$ by convergence. It kills $2+h$ and sends the constant $2$ to a nonzero element. The two principal ideals are different.
+
+In the tensor square even the vanishing first obstruction does not give an integral normalization to every order. At two the same evaluation separates $(2+h)^2$ from $4$. An integral change of frame multiplies the comparison by a unit and preserves its ideal. Thus the distinction between first-order equivalence and equivalence of complete systems already occurs among tensor powers of one line.
 
 \fsec{104}{10.17}{Sections fixed by a comparison}
 For an additive endomorphism $F$ of an abelian group $M$, the equation $F(x)=x$ is the kernel condition in the two-term complex
@@ -355,5 +448,34 @@ On $e_i\otimes f_j$ one adds the corresponding exponents. In lexicographic order
 
 An integral source change preserves the image lattice. A target change carries both lattices and their intersection isomorphically onto the new ones, preserving the lengths and both denominator bounds. On the determinant line the total order is zero. Indeed $2\operatorname{ord}\det A+2\operatorname{ord}\det B=2-2=0$. The identity comparison in rank four has the same determinant with both lengths zero. This example takes place after completion at one leg and requires no global existence assertion.
 
-\task{6}{Optional Tensor Space study.}
-Compare Figures 36 and 38 at $n=6$. Let $P$ reverse the order of the basis. Verify that \[ P\operatorname{diag}(36,6,1)P^{-1}=\operatorname{diag}(1,6,36). \] This agreement of two specialized matrices alone gives no comparison of their integral formal systems.
+\task{6}{The next coefficient.} For the square of the ideal of the identity try to remove both nonconstant coefficients of $C_2=(2+h)^2$ modulo $h^3$ by a frame $S=1+uh+vh^2$. Which primes divide the denominator of the required quadratic coefficient?
+\sub{Solution}
+The equation is $(2+h)^2\psi_2(S)=4S\bmod h^3$. Since $\psi_2(h)=2h+h^2$, the linear equation is $4+8u=4u$, hence $u=-1$. The quadratic equation is $1+12u+16v=4v$, or $12v=11$. Both two and three divide the denominator. Even for the single comparison at two the change to constant coefficients fails at the second order over $\Z$.
+
+\reserve{158pt}
+\task{7}{A simultaneous frame through order two.} Let $m$ be a positive integer. On the $m$th tensor power of the ideal of the identity the comparisons are $C_s=[s]_q^m$. Determine all $m$ for which a single frame $S\equiv1\bmod h$ over $\Z[[h]]$ gives
+\[
+                  S^{-1}C_s\psi_s(S)\equiv s^m\pmod {h^3}
+                          \qquad\text{for every }s\ge1 .
+\]
+Is it sufficient to impose just the comparison at two?
+
+\sub{Solution}
+Over $\Q[[h]]$ the logarithmic frame following Proposition 10.1 gives a solution by taking the $m$th power,
+\[
+ S_m=\left(\frac{\log(1+h)}h\right)^m
+     \equiv 1-\frac m2 h+
+              \left(\frac m3+\frac{m(m-1)}8\right)h^2\pmod {h^3}.
+\]
+To see that these two coefficients are forced, take another rational solution $S$ for the comparison at two alone. The quotient $V=S/S_m$ satisfies $\psi_2(V)=V$ modulo $h^3$, since the common constant multiplier $2^m$ is invertible over $\Q$. Write $V=1+ah+bh^2$ at this precision. Then
+\[
+                1+2ah+(a+4b)h^2\equiv1+ah+bh^2\pmod {h^3}.
+\]
+It follows successively that $a=b=0$. Consequently the test at two already determines the unique rational jet for all the comparisons.
+
+For the first coefficient to be integral, $m$ must be even. The second is $m(3m+5)/24$. For even $m$ the factor $3m+5$ is odd, and for every $m$ it is prime to three. Hence divisibility of the numerator by $24$ requires $8\mid m$ and $3\mid m$. Conversely if $24\mid m$, both coefficients are integers. The truncated polynomial itself has constant term one and so is an integral unit. Since all substitutions preserve $(h^3)$, this unit suffices for every $s$ to the stated order.
+
+The least positive exponent has thus changed from two at first order to twenty-four at second order. No positive exponent gives a constant integral system to every order, by evaluation at $h=-2$ in the comparison at two.
+
+\task{8}{Optional Tensor Space study.}
+In Figures 36 and 38 take $n=6$. Reverse the three basis vectors to carry the diagonal $(36,6,1)$ to $(1,6,36)$. Which coefficients of the formal comparisons have been lost in this specialization?

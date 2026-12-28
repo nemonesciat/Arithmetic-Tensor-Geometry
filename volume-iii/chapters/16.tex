@@ -16,6 +16,13 @@ There are three different uses of the word section in the following calculation.
 
 The simplest instance of this distinction is the pair of evaluations at the end of Chapter Fifteen. Knowledge of each individual rank gave no means of deciding whether the two conditions coincided.
 
+\sub{The order of construction}
+On a curve the open sets and the sheaf were given before the section spaces were calculated. Here one begins with a partially specified system of sections. Two operations on this system will occur repeatedly. One increases bounds at particular places until every prescribed finite order of pole is admitted. The other assembles the information available at twists lying below a given twist. Their indexing sets have different properties.
+
+We shall first work on a single axis. All increases there are changes of pole bounds, and the restrictions can be followed to the limit. On two axes an increase can also change a condition relating the two coordinates. A bound on the separate coordinates is then insufficient to describe the available comparisons. The distinction already appears in the order relation on the twists.
+
+In the calculations below the section objects, their increase maps and their intersection law are supplied together. A numerical model will be used to explain the consequences of these data. The existence of the simultaneous system, including its tensor compatibilities, is the external assertion.
+
 \fsec{182}{16.2}{Additive length}
 An abelian category has abelian groups of morphisms, finite direct sums, kernels and cokernels, with the canonical map from coimage to image an isomorphism. Here coimage means the quotient of the source by the kernel. Exactness has its usual interpretation by kernels and images.
 
@@ -94,6 +101,19 @@ Take $w(B)=5/2$ and two disjoint drops of masses $1$ and $2$. Their separate quo
 
 It is possible to describe all these changes inside one ambient object. That is the force of requiring the simultaneous system.
 
+\sub{The map of two restrictions}
+The deficiency of the joint rank can be calculated as an object. In an abelian category let $U,V$ be subobjects of $W$. The two residue maps fit into the exact sequence
+\[
+ 0\longrightarrow U\cap V\longrightarrow W
+ \xrightarrow{q} W/U\oplus W/V
+ \xrightarrow{\delta} W/(U+V)\longrightarrow0 .
+\]
+Here $q$ is simultaneous reduction. For $\delta$ take the difference of the two further quotient maps, second minus first. The kernel of $q$ is the intersection by its universal property. To identify the cokernel, a morphism out of the direct sum killing $q$ gives two morphisms out of $W$ whose sum is zero. The second therefore kills both $V$ and $U$, and factors uniquely through $W/(U+V)$. Conversely any such factorization gives the required pair of opposite maps. This proves exactness without choosing representatives.
+
+In vector spaces the last arrow tests whether prescribed residues $\bar x,\bar y$ arise from a common vector. If $y-x=u+v$ with $u\in U$, $v\in V$, then $x+u=y-v$ gives that vector. All solutions differ by a vector in $U\cap V$. The ambiguity of the solution and the obstruction to its existence occupy opposite ends of the sequence.
+
+For the two disjoint drops of widths one and two from a pole of width $5/2$, put $W=S_B$ and let $U,V$ be the sections after the respective drops. Their lengths are $3/2$ and $1/2$. Their intersection has length zero because the combined drop leaves width $-1/2$. Thus $q$ is monic. The target has length three, so the residue conditions still have a compatibility object of length $1/2$. The calculation of the joint rank has now identified both the arrow and its cokernel.
+
 \fsec{1052}{16.8}{Four objects at width zero}
 Use the zero pole $B=0$ on one rational axis. The following four lines involve three different mathematical settings.
 \[
@@ -170,6 +190,53 @@ A chart sheaf has invertible increases on the places already allowed, and enlarg
 \]
 by the difference of the two restrictions. The analogy with $\Z[1/2]$ and $\Z[1/3]$ concerns the permission of larger denominators. Here the diagram depends on the entire twist.
 
+\sub{A directed family of denominators}
+To describe this localization explicitly, take two ordinary prime numbers $2,3$ and the subgroups
+\[
+ M_{a,b}=2^{-a}3^{-b}\Z\subset\Q,\qquad a,b\in\Z_{\ge0}.
+\]
+The order on pairs is coordinatewise. The inclusions $M_{a,b}\subset M_{a',b'}$ for larger pairs are the transition maps. In the integral coordinate of each cyclic group the map multiplies by $2^{a'-a}3^{b'-b}$. In the ambient rational line the same map is inclusion. Both descriptions preserve the represented rational number.
+
+The two singleton unions are $\Z[1/2]$ and $\Z[1/3]$. The union over pairs is $\Z[1/6]$. To see that the diagonal pairs suffice, take $T=\max(a,b)$. Then
+\[
+              \frac{m}{2^a3^b}
+             =\frac{2^{T-a}3^{T-b}m}{6^T}.
+\]
+For instance $5/12=15/36$. A finite list of such fractions can be represented at one common stage. An equality of fractions can likewise be tested after passing to a common denominator.
+
+\fplate{\begin{center}
+\begin{tikzpicture}[x=1.04cm,y=.80cm,thick]
+\foreach \i in {0,1,2,3}{
+\foreach \j in {0,1,2,3}{
+\node[circle,fill=sea,inner sep=1.45pt] (m\i\j) at (\i,\j) {};}}
+\foreach \i in {0,1,2}{
+\pgfmathtruncatemacro{\nexti}{\i+1}
+\foreach \j in {0,1,2,3}{
+\draw[->,sea!55] (m\i\j)--(m\nexti\j);
+\draw[->,sea!55] (m\j\i)--(m\j\nexti);}}
+\draw[->,fire,very thick] (m00)--(m11);
+\draw[->,fire,very thick] (m11)--(m22);
+\draw[->,fire,very thick] (m22)--(m33);
+\node[left] at (m00) {$M_{0,0}$};
+\node[right] at (m33) {$M_{3,3}$};
+\node[below] at (1.5,-.28) {\small Increasing two bounds};
+\node (p) at (6.4,0) {$D-P$};
+\node (q) at (9.6,0) {$D-Q$};
+\node (d) at (8,2.6) {$D$};
+\draw[->,sea] (p)--node[left]{$+P$}(d);
+\draw[->,sea] (q)--node[right]{$+Q$}(d);
+\draw[fire,very thick] (7.72,2.17)--(8.28,3.03);
+\node[below] at (8,-.28) {\small Restricting to null twists};
+\end{tikzpicture}
+\end{center}
+\capline{16.1}{In the grid every pair is dominated by a diagonal pair. On the right the only possible common upper bound below $D$ is $D$ itself. The stroke marks its exclusion when its packet is nonzero. The latter diagram will recur on page~\pageref{r193}.}}
+
+In this example the difference map from the two singleton groups onto the double group is surjective. For $m/6^T$ choose integers $r,s$ with $2^Tr+3^Ts=1$. Then
+\[
+              \frac{m}{6^T}=\frac{mr}{3^T}-\frac{-ms}{2^T}.
+\]
+The kernel is the diagonal copy of $\Z$, since an element of both singleton groups has no prime in its reduced denominator. This last surjectivity uses the arithmetic of the two groups. Cofinality alone says which terms suffice to form their limits.
+
 \fsec{1053}{16.12}{A finite model of the overlap}
 Let $W=\Q^3$ with basis $e_1,e_2,e_3$. For subspaces $U,V$ the complex $U\oplus V\to W$, $(u,v)\mapsto u-v$, has kernel the diagonal copy of $U\cap V$ and cokernel $W/(U+V)$. Take $U=\langle e_1,e_2\rangle$ and $V=\langle e_2,e_3\rangle$. Its matrix is
 \[
@@ -235,22 +302,58 @@ The last term has successive matrices $(1,1)^{\mathsf T}$ and $(-1,1)$. Its kern
 There is an instructive variation. Replace the uppermost term by zero, leaving the first differential unchanged. The square still has a complex, but degree one now has dimension $4-3=1$ in cohomology. The lost compatibility equation matters even though the vertex and edge data have remained the same. Merely prescribing local objects is insufficient to specify their chart complex.
 
 \fsec{192}{16.16}{A finite calculation}
-On one axis take disjoint increases $L,R$ of equal width $T>|w|$ at different places, with $w=w(B)$. The finite comparison theorem of the manuscript permits the two-term calculation at sufficiently large increases, using sections at the enlarged twists. Choose $T$ sufficiently large throughout.
+Fix a pole $B$ of width $w$. Let $P_L,P_R$ be unit bounds at distinct places. Put $L_T=TP_L$ and $R_T=TP_R$ for $T\ge0$. For the moment use only the section diagram and form
 \[
-      S_{B+L}\oplus S_{B+R}\longrightarrow S_{B+L+R}.
+ \begin{aligned}
+ U_T&=S_{B+L_T},\qquad V_T=S_{B+R_T},\qquad
+ W_T=S_{B+L_T+R_T},\\
+ C_T&=\bigl[\,U_T\oplus V_T\xrightarrow{\ (-i_T,j_T)\ }W_T\,\bigr].
+ \end{aligned}
 \]
-The kernel is the intersection $S_B$. The two source lengths are $w+T$ and the target length is $w+2T$. The length of the cokernel is therefore
+Here the notation for the differential means $(u,v)\mapsto j_T(v)-i_T(u)$, with $i_T,j_T$ the supplied inclusions. Degrees are zero and one. Disjointness gives $(B+L_T)\wedge(B+R_T)=B$. The minimum law identifies the kernel with $S_B$ by its two increase maps. The image is the sum of the two subobjects. Hence
 \[
-          (w+2T)-2(w+T)+w_+=(-w)_+ .
+ H^0(C_T)\simeq S_B,\qquad H^1(C_T)\simeq W_T/(U_T+V_T).
 \]
-Thus $\ell H^0=w_+$, $\ell H^1=(-w)_+$ and $\chi=w$. The arbitrary allowance has disappeared.
 
-For $w=-3$ and sufficiently large $T$ the two source objects meet in zero and their images leave length three uncovered. For $w=3$ the target is exhausted and the common part has length three. Faithfulness of length turns the zero numerical lengths into vanishing assertions.
+\sub{Dependence on the bound}
+No largeness assumption has yet been made. Additivity applied first to the kernel and then to the image gives
+\[
+      \ell H^1(C_T)=(w+2T)_+-2(w+T)_++w_+ .
+\]
+For $w\ge0$ this expression vanishes for every $T$. For $w=-b<0$ it is
+\[
+ \ell H^1(C_T)=
+ \begin{cases}
+    0&0\le T\le b/2,\\
+    2T-b&b/2\le T\le b,\\
+    b&T\ge b .
+ \end{cases}
+\]
+In the middle interval the double enlargement has acquired sections, while neither single enlargement has any. The entire target then survives in the quotient. Beyond the second threshold both singleton terms grow, each at half the rate of growth of the target.
 
-The finite comparison requires the disjoint-increment property proved in the construction. A dimension count alone could not identify this complex with the arithmetic object.
+\fplate{\begin{center}
+\begin{tikzpicture}[x=1.36cm,y=.79cm,thick]
+\draw[->] (-.1,0)--(6.8,0) node[right]{$T$};
+\draw[->] (0,-.15)--(0,3.9) node[above]{$\ell H^1(C_T)$};
+\draw[densely dashed,sea] (1.5,0)--(1.5,3.4) (3,0)--(3,3) (0,3)--(3,3);
+\draw[fire,very thick] (0,0)--(1.5,0)--(3,3)--(6.4,3);
+\node[below] at (0,0) {$0$};
+\node[below] at (1.5,0) {$3/2$};
+\node[below] at (3,0) {$3$};
+\node[left] at (0,3) {$3$};
+\node[above] at (4.8,3) {\small constant length};
+\foreach \x/\y in {1.5/0,2/1,2.5/2,3/3,4/3,5/3,6/3}
+{\fill[sea] (\x,\y) circle (1.8pt);}
+\end{tikzpicture}
+\end{center}
+\capline{16.2}{For $w=-3$ the first positive values occur just above $T=3/2$. The graph alone gives no information about the maps between the objects of length three.}}
+
+For example at $w=-3$ the finite calculation for $T=2$ gives length one. At $T=4$ the two source lengths are one each, the target length is five and the quotient has length three. A computation made at the first nonzero target would underestimate the eventual group.
+
+For $T\ge\max(0,-w)$ the lengths in degrees zero and one are $w_+$ and $(-w)_+$. Their difference is $w$. To pass from this numerical assertion to the cohomology of the charts one must first follow the transition maps.
 
 \fsec{1055}{16.17}{Independence of the auxiliary size}
-Write $C_T$ for the finite complex in the preceding calculation. For $T'\ge T$ sufficiently large take the same two places and increase both bounds. This gives a map $C_T\to C_{T'}$. The degree-zero identification on kernels is the identity of $S_B$. In degree one equality of lengths by itself would leave open whether the map was an isomorphism.
+Write $C_T$ for the finite complex in the preceding calculation. For $T'\ge T\ge\max(0,-w)$ take the same two places and increase both bounds. This gives a map $C_T\to C_{T'}$. The degree-zero identification on kernels is the identity of $S_B$. In degree one equality of lengths by itself would leave open whether the map was an isomorphism.
 
 Put $U_T=S_{B+L_T}$, $V_T=S_{B+R_T}$, $W_T=S_{B+L_T+R_T}$. In $W_{T'}$ one has $U_{T'}\cap W_T=U_T$ by the minimum law. Similarly $V_{T'}\cap W_T=V_T$. To control sums, first observe that $W_T+U_{T'}$ has length
 \[
@@ -258,22 +361,146 @@ Put $U_T=S_{B+L_T}$, $V_T=S_{B+R_T}$, $W_T=S_{B+L_T+R_T}$. In $W_{T'}$ one has $
 \]
 It lies in $S_{B+L_{T'}+R_T}$ of this same length, so it equals that object. Its intersection with $V_{T'}$ is $V_T$. Adding $V_{T'}$ gives length $w+2T'$, hence exhausts $W_{T'}$.
 
-It follows that $W_T\to W_{T'}/(U_{T'}+V_{T'})$ is onto. The induced map on the cokernels is therefore onto, and their equal finite lengths force its kernel to vanish. This proves stability for these increases once the section and minimum laws are supplied. Identification of a stable finite model with the localized construction still uses the comparison of the manuscript.
+It follows that $W_T\to W_{T'}/(U_{T'}+V_{T'})$ is onto. The induced map on the cokernels is therefore onto, and their equal finite lengths force its kernel to vanish. This proves stability for these increases once the section and minimum laws are supplied. We can now compare the stable complex with the charts.
+
+\sub{The map to the localized complex}
+Place the section objects in the filtered enlargement of their abelian category, as in manuscript I. We use that the original category embeds fully faithfully and exactly and that filtered colimits in the enlargement are exact. In ordinary modules the latter assertion has a direct interpretation. A representative of an element which becomes zero in a filtered colimit becomes zero at some later stage. For a compatible family of short exact sequences, a representative mapping to zero can therefore be moved to a stage at which it lifts from the kernel. Surjectivity follows by lifting a representative at its own stage. This describes the argument for modules. Exactness in the enlargement is the categorical input.
+
+Write $Y_L,Y_R,Y_{LR}$ for the localizations at $B$ of the section diagram. The canonical maps into the colimits give a commutative square for every $T$.
+\fplate{\begin{center}
+\begin{tikzpicture}[thick]
+\node (u) at (0,0) {$U_T\oplus V_T$};
+\node (w) at (6,0) {$W_T$};
+\node (y) at (0,-1.9) {$Y_L\oplus Y_R$};
+\node (z) at (6,-1.9) {$Y_{LR}$};
+\draw[->,sea] (u)--node[above]{$(-i_T,j_T)$}(w);
+\draw[->,sea] (y)--node[below]{$(-r_L,r_R)$}(z);
+\draw[->,fire] (u)--node[left]{$\iota_L\oplus\iota_R$}(y);
+\draw[->,fire] (w)--node[right]{$\iota_{LR}$}(z);
+\end{tikzpicture}
+\end{center}
+\capline{16.3}{The vertical maps define a cochain map. On $U_T$ both routes are the negative of the increase to the double chart. On $V_T$ both have positive sign.}}
+
+\sub{Proposition 16.1 \quad The stable one-axis complex}
+For $T\ge\max(0,-w)$ the indicated map from $C_T$ to the two-term complex of localized sections is a quasi-isomorphism. Its cohomology objects lie in the image of the original category and have lengths $w_+$ and $(-w)_+$.
+
+\sub{Proof}
+The singleton terms give $Y_L$ and $Y_R$ by definition. In the double chart the indexing pairs $(a,b)$ allow independent increases at the two places. The diagonal pairs $(T,T)$ are cofinal, for $T\ge\max(a,b)$ dominates the given pair, and any two such choices admit a larger one. To see the universal property, a compatible family of maps from diagonal terms extends to the term at $(a,b)$ by first increasing to any such $(T,T)$. Passage to a common larger term proves independence of the choice. Hence $\varinjlim W_T=Y_{LR}$. The diagram identifies the termwise colimit of $C_T$ with the chart complex, including its differential.
+
+For a directed family of complexes, apply exactness of the filtered colimit to the two sequences
+\[
+\begin{aligned}
+ 0&\to Z_T^i\to C_T^i\to B_T^{i+1}\to0,\\
+ 0&\to B_T^i\to Z_T^i\to H^i(C_T)\to0,
+\end{aligned}
+\]
+where $Z_T^i$ and $B_T^i$ are cycles and boundaries. The first sequence identifies the limiting cycles and images, the second their quotient. Thus the canonical map
+\[
+             \varinjlim_T H^i(C_T)\longrightarrow
+                    H^i\bigl(\varinjlim_T C_T\bigr)
+\]
+is an isomorphism. In degree zero the increase maps are the identity under the diagonal identification with $S_B$. In degree one the preceding sum calculation proves that the transition maps are isomorphisms throughout the stated range, including its endpoint where one of the lengths can be zero. Restriction to this cofinal range does not change either colimit. Each term in the range therefore maps isomorphically on cohomology to the chart complex. \hfill$\square$
+
+\sub{Comparison with the arithmetic diagram}
+There remains a separate identification. Suppose $R(D)$ is the arithmetic diagram of complexes and let $\Gamma(D)=H^0R(D)$. The Chinese remainder rule used here says that for disjoint pole increases on one axis the augmented square is acyclic. In the notation of finite complexes the augmentation is
+\[
+ R(D)\longrightarrow
+ \operatorname{Tot}\bigl[\,R(D+L)\oplus R(D+R)
+                      \longrightarrow R(D+L+R)\,\bigr].
+\]
+Its two components are the increase maps. Their restrictions to the last term agree by functoriality. Acyclicity of the augmented square says exactly that this arrow is a quasi-isomorphism. It is a condition on the complex-valued diagram. For the diagram of sections alone the analogous assertion at $w=-3$ would contradict the cokernel just computed.
+
+To make the distinction explicit, take two disjoint increases of width four at $w=-3$. On one axis sufficiently enlarged twists are wide, and the one-axis wide condition is nonnegative width. All three enlarged twists here have positive width. The concentration theorem puts their arithmetic complexes in cohomological degree zero up to quasi-isomorphism. The initial twist has negative width. Replacing only the three enlarged complexes by their sections leaves a cokernel of length three. The augmentation identifies that cokernel with $H^1R(D)$.
+
+There is a natural way to make these replacements without a choice of representatives for cohomology classes. For a complex $K$ with cohomology concentrated in degree zero let $\tau_{\le0}K$ retain the negative terms and replace degree zero by $\ker d^0$, with all higher terms zero. The arrows
+\[
+             K\ \longleftarrow\ \tau_{\le0}K\
+                       \longrightarrow\ H^0(K)[0]
+\]
+are inclusion and quotient. Both induce isomorphisms on cohomology. Both commute with cochain maps. For the finite chart diagram their totalizations remain quasi-isomorphisms by filtration in chart degree. In one direction this also follows from the long exact sequence for a two-column complex.
+
+The chart representation of manuscript I uses this argument after localization. Wide twists are cofinal on each chart. The disjoint-increment rule first compares $R(D)$ with the localized diagram of complexes. Concentration and truncation then compare the latter with the chart complex of $\Gamma$. This is the natural zigzag of the chart representation proposition of manuscript I, following its finite \v{C}ech comparison. Under these inputs Proposition 16.1 computes the arithmetic groups on one axis. No length has been assigned to an infinite chart term in this deduction.
+
+\sub{An increase which crosses the boundary}
+There is a further consequence for maps, even when both bounds change sign. Take $B\le B'$ on one axis and use common sufficiently large increases at two places. The comparison square of finite complexes gives inclusions on the terms. In degree zero the resulting map is $S_B\to S_{B'}$. In degree one the inclusion of targets still has to be followed by passage to quotients.
+
+Suppose for simplicity that $B'=B+P$ with $P$ effective and disjoint from the two auxiliary places. Write $e=w(P)$. All enlarged widths are positive. The quotient complex of the two finite models has lengths $2e$ and $e$ in degrees zero and one. Its differential is onto. Indeed, in $S_{B'+L_T+R_T}$ the sum of $S_{B+L_T+R_T}$ and $S_{B'+L_T}$ has length
+\[
+                  (w+2T)+(w+e+T)-(w+T)=w+e+2T
+\]
+by the minimum law. The sum is the whole target. Even the first source quotient therefore surjects onto the target quotient. Exactness gives a single cohomology object $J$ of length $e$ in degree zero for the quotient complex. The long exact sequence reads
+\[
+ 0\to S_B\to S_{B'}\to J\to H^1(B)\to H^1(B')\to0 ,
+\]
+where $H^1$ denotes the one-axis chart group. This is the analogue of adding an effective divisor on a curve.
+
+When $w=-3$ and $e=5$, the first section object is zero and the last obstruction object is zero. The remaining sequence has lengths $2,5,3$. Of the five units of increase, three account for the disappearance of a first cohomology object and two for the appearance of sections. The characteristic changes by five. The two separate changes follow from the exact sequence.
 
 \fsec{193}{16.18}{From sections to arbitrary twists}
-The simultaneous section theorem and the finite diagram comparison of manuscript I are used here. The source first realizes sections for sufficiently enlarged twists satisfying a spectral vanishing condition on every pair. These are termed wide null twists. For the energy defining nullity and the two disjoint allowances defining width see pages~\pageref{r196}--\pageref{r197}. Width alone does not impose it.
+On one axis a pole could always be increased far enough to reach a region of concentration. With two axes there is a second datum. A seam has a collection of spectral values, called its packet. The transform defining these values is given on pages~\pageref{r196}--\pageref{r197}. For the present argument only additivity and the zero packet are needed. Write $\alpha(P)$ for the packet of a seam $P$. A twist is null if every seam has zero packet. Adding a pole to one axis changes none of these packets.
 
-For a wide two-axis twist the construction chooses two separated enlargements cancelling the spectral data. Within a common larger object $W$ let the resulting subobjects be $U,V$. The required intersection is the kernel of
+\sub{An allowance}
+Fix a pair of axes and a packet $\alpha$. Choose two disjoint effective seams $S_1,S_2$, each admitting a decomposition
 \[
-                       W\to W/U\oplus W/V .
+             S_i=P_i+Q_i,\qquad
+             \alpha(P_i)=\alpha,\qquad\alpha(Q_i)=-\alpha ,
 \]
-Separation requires disjoint effective null majorants. The proof of independence uses the special increase maps of the construction.
-\fplate{\oplate{maps}
-\capline{57}{A projection after an exchange loses the second input coordinate. Intersections of kernels depend on the actual maps to the quotients, even when all target sizes have been specified.}}
-The proof also extends the diagram from below. A chain of $k$ increases among null twists below $D$ contributes the complex at its initial vertex in bar degree $-k$. Alternating deletion, using the first increase on deleting the initial vertex, combines with the internal differential signed by $(-1)^k$. Two lower twists need not admit a common null upper bound below $D$. Exactness of filtered unions is therefore unavailable here.
+with all four constituents effective. Each $S_i$ is null. The two seams together form a switch pair in the terminology of manuscript I. They give \emph{one} allowance, the ordered pair
+\[
+                \bigl(\mu(S_1+S_2),\nu(S_1+S_2)\bigr).
+\]
+The first entry is charged to the first axis and the second to the second axis. A twist is wide if the switch pairs can be chosen so that at each axis the sum of the entries charged there is at most its adjusted width. A null packet allows the zero switch pair. Thus a null twist is wide precisely when its adjusted widths are all nonnegative. No amount of increase in the poles can make a nonzero packet vanish.
+
+The two ways of passing through one switch are worth distinguishing. Starting at a twist of packet $\alpha$, adding $Q_i$ gives packet zero, and adding $P_i$ afterwards restores $\alpha$. In the opposite order the intermediate packet is $2\alpha$. Both routes lead to the same final twist. It is the intermediate twist in the first route at which the sections for null data can be used.
+
+\fplate{\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,thick]
+\node (a) at (0,0) {$D$};
+\node (b) at (4,1.05) {$D+Q_i$};
+\node (c) at (4,-1.05) {$D+P_i$};
+\node (d) at (8,0) {$D+S_i$};
+\draw[->,sea] (a)--node[above]{$Q_i$}(b);
+\draw[->,sea] (b)--node[above]{$P_i$}(d);
+\draw[->,fire] (a)--node[below]{$P_i$}(c);
+\draw[->,fire] (c)--node[below]{$Q_i$}(d);
+\node[left] at (-.45,0) {$\alpha$};
+\node[above,sea] at (4,1.34) {$0$};
+\node[below,fire] at (4,-1.34) {$2\alpha$};
+\node[right] at (9.05,0) {$\alpha$};
+\end{tikzpicture}
+\end{center}
+\capline{16.4}{The outer labels are packets. The arrows are increases of twists. Equality of the two end packets permits a nontrivial change in the intermediate packet.}}
+
+\sub{A preview of the intersection}
+For a wide twist $D$ on two axes, the choices $D+Q_1,D+Q_2$ have zero packet and remain wide. The two cancelling constituents are separated, since $Q_i\le S_i$ and the $S_i$ are disjoint effective null majorants. The section formula will represent the sections at $D$ by the intersection of the two enlarged section objects in a common wide null enlargement. For each choice the enlargement is above $D$. The construction which justifies the formula first considers a different collection of twists, those lying below $D$.
+
+\sub{The lower twists}
+Let $\mathcal N_D$ consist of the null twists $V\le D$, ordered by increase. For the two-axis twist just considered, assume $\alpha\ne0$ and take the disjoint constituents $P_1,P_2$ above. Then
+\[
+       D-P_1,\ D-P_2\ \in\mathcal N_D,\qquad
+       \max(D-P_1,D-P_2)=D .
+\]
+The last equality holds pointwise because at every position at least one of the disjoint seams vanishes. A common upper bound of these two twists below $D$ would be forced to equal $D$. This is excluded by $\alpha\ne0$. The right half of the diagram on page~\pageref{r189} now has its promised interpretation.
+
+In the grid of denominators a finite list of representatives could be moved to a single stage. Here even a pair may fail this test. Passing to an ordinary colimit still identifies representatives connected by the arrows of the diagram. It need not retain the relations among the different ways of making these identifications.
 
 \fsec{1056}{16.19}{Alternating deletion on a chain}
-Consider first three ordered indices $0<1<2$ with a constant one-dimensional diagram. There are three vertices, three strict pairs $01,12,02$, and one strict triple. In degrees $-2,-1,0$ the differentials are
+Let $R_0(V)$ denote the complex on null twists supplied by the chart construction. To extend to $D$, manuscript I uses the bar complex over $\mathcal N_D$. Its summand for a chain of length $k$ is a copy of the complex at the \emph{initial} vertex, shifted so that an element of internal degree $j$ has total degree $j-k$. In formulas,
+\[
+ L(D)^n=\bigoplus_{k\ge0}\quad
+  \bigoplus_{\substack{V_0\le\cdots\le V_k\le D\\ V_i\ {\rm null}}}
+                R_0^{n+k}(V_0).
+\]
+The direct sum specifies finite support in the chain indices for the module description. A face deletes one vertex. On deleting $V_0$ the coefficient must move to $V_1$ by the increase map. On every other deletion it remains at the same vertex. The faces have signs $+,-,+,\ldots$ in order. The internal differential has the additional sign $(-1)^k$.
+
+For an increase $D\le D'$ every indexing chain for $D$ is still a chain for $D'$. Inclusion of the corresponding summands commutes with both differentials. The construction has thus specified maps between the new complexes as well as the objects themselves.
+
+\sub{A chain with repeated vertices}
+The source permits weak inequalities. For a one-step chain $V\le V$ the two faces cancel. This by itself could appear to create an extra cycle. The three faces of $V\le V\le V$ on the same coefficient have sum $1-1+1=1$ on the repeated edge. Thus this edge is already a boundary for coefficients in degree zero. In the finite examples below we use the normalized complex, in which chains with repetitions are divided out. This is the usual normalization of a simplicial abelian group. For the degree $-1$ calculations it suffices to observe directly that a repeated triangle has boundary supported on repeated edges, and each repeated edge is killed as above.
+
+\sub{Three comparable indices}
+
+Consider three ordered indices $0<1<2$ with a constant one-dimensional diagram. There are three vertices, three strict pairs $01,12,02$, and one strict triple. In degrees $-2,-1,0$ the differentials are
 \[
     1\longmapsto(1,1,-1),\qquad
     B=\begin{pmatrix}-1&0&-1\\1&-1&0\\0&1&1\end{pmatrix}.
@@ -293,7 +520,68 @@ in degrees $-1,0$. Its additional group is $\ker f\cap\ker g$. For instance if $
 
 This example may also be obtained from alternating deletion. The unreduced complex has two copies of $A$ on the arrows and $A\oplus U\oplus V$ on the vertices. Its map sends $(x,y)$ to $(-x-y,f(x),g(y))$. Eliminating the first coordinate leaves $y=-x$ and the displayed two-term map. The removed pair is contractible.
 
-The example concerns general diagrams. In particular its arrows to zero are unlike the inclusions of positive section objects. Its purpose is to isolate the reason a proof of exactness for a filtered union cannot be applied solely from the existence of lower indices. The theorem constructing the arithmetic complexes supplies further properties of its specific diagrams.
+In this example both maps out of $A$ erase the coefficient. A different source of negative cohomology is possible even if all the maps are injective.
+
+\sub{Four inclusions}
+A second example separates failure of injectivity from failure of filteredness. Take two lower indices $a,b$ and two upper indices $c,d$. Each lower index is below both upper indices. There are no further strict comparisons. Place a copy of the field $k$ in degree zero at each vertex and the identity on every arrow.
+
+\fplate{\begin{center}
+\begin{tikzpicture}[thick]
+\node (a) at (0,0) {$a$};
+\node (b) at (3,0) {$b$};
+\node (c) at (0,2) {$c$};
+\node (d) at (3,2) {$d$};
+\draw[->,sea] (a)--node[left]{$+1$}(c);
+\draw[->,sea] (b)--node[right]{$+1$}(d);
+\draw[->,fire] (a)--node[below right,pos=.68]{$-1$}(d);
+\draw[->,fire] (b)--node[below left,pos=.68]{$-1$}(c);
+\node at (8,1) {$\displaystyle
+\begin{array}{c|rrrr}
+ &ac&ad&bc&bd\\\hline
+ a&-1&-1&0&0\\
+ b&0&0&-1&-1\\
+ c&1&0&1&0\\
+ d&0&1&0&1
+\end{array}$};
+\end{tikzpicture}
+\end{center}
+\capline{16.5}{The labels on the arrows are the coefficients of a chain. All four structure maps are identities. The crossing of the two diagonals is not a vertex.}}
+
+The boundary of $ij$ is $j-i$. Writing a chain in the order of the four columns, cancellation at $a$ gives the first two coefficients as $x,-x$. At $c$ the third must be $-x$, and at $b$ the fourth is $x$. The remaining equation at $d$ is automatic. Thus
+\[
+                        ac-ad-bc+bd
+\]
+generates the kernel. There are no strict two-step chains. The class survives in degree $-1$, even though each arrow is an isomorphism. The boundary matrix has rank three, so its cokernel is one-dimensional as well. Summation on the vertex coordinates identifies this cokernel with $k$.
+
+For a diagram of vector spaces in degree zero the ordinary colimit takes the direct sum of the vertex spaces and imposes the relations supplied by edges. It is precisely the cokernel just computed. The negative group measures a relation among those relations which is unaccounted for by triangles. In particular this example and the constant diagram on a single point have identical ordinary colimits.
+
+\sub{An upper endpoint}
+Adjoin an index $e$ above all four vertices, extending the constant diagram. The new triangular chain
+\[
+                 ace-ade-bce+bde
+\]
+has boundary $ac-ad-bc+bd$. Each of the four edges terminating at $e$ occurs twice with opposite signs. The earlier cycle has become a boundary.
+
+The same cancellation gives a general calculation when the indexing set has a greatest element $E$. Augment the bar complex to the value at $E$ by the structure maps on the vertices. For a chain of length $k$ append $E$ with sign $(-1)^{k+1}$, retaining the original coefficient. On the augmentation term insert the vertex $E$. Deleting the appended vertex gives the original chain. Deleting any earlier vertex cancels with appending $E$ after that deletion. At the initial vertex the two terms use the same increase map. This is a contracting homotopy of the augmented complex. For complexes of coefficients the two internal terms cancel since appending changes the parity of $k$.
+
+When $D$ itself is null, $D$ is the greatest member of $\mathcal N_D$. The augmentation consequently identifies $L(D)$ with $R_0(D)$ up to quasi-isomorphism. When $D$ is not null the proposed final vertex $D$ is unavailable. The example with four indices explains why the absence of negative cohomology for the particular arithmetic extension requires a theorem. It gives no prediction of negative arithmetic cohomology.
+
+\sub{The finite intersection recovered}
+Return to a wide twist on two axes with the two cancelling constituents $Q_1,Q_2$. The section formula of manuscript I, in the subsection \emph{A finite intersection of projectives}, uses a wide null twist $E$ above $D+Q_1+Q_2$. The availability of this common enlargement belongs to the construction. The sum $D+Q_1+Q_2$ itself has packet $-\alpha$, so it cannot generally serve as $E$.
+
+Write $W$ for the realized section object at $E$, and $U,V$ for the images in $W$ of the sections at $D+Q_1,D+Q_2$. In the realized category the formula identifies
+\[
+                H^0L(D)\simeq
+                \ker\bigl(W\longrightarrow W/U\oplus W/V\bigr).
+\]
+The simultaneous section theorem supplies the monomorphisms. The separated-increase property gives the intersection of their images as the sections at $D$. Once these facts are granted, the kernel description follows from the exact sequence on page~\pageref{r186}. The arithmetic content lies in the identification of the intersection with $H^0L(D)$ and its compatibility with the choices and increase maps. The manuscript establishes the formula after constructing the extension from below.
+
+\fplate{\oplate{maps}
+\capline{57}{A projection after an exchange loses the second input coordinate. The simultaneous kernel depends on the actual quotient maps, even when all the target sizes are given.}}
+
+To compute the kernel explicitly in the plane example take $W=k^3$, $U=\langle e_1,e_2\rangle$, $V=\langle e_2,e_3\rangle$. In the two quotient frames the arrow sends $(x,y,z)$ to $(z,x)$. The surviving vector is $e_2$. Replacing $V$ by $U$ gives $(z,z)$, so the kernel gains a dimension and the two residues must agree. These are exactly the two alternatives encountered in the difference complex of page~\pageref{r1053}. In one presentation the intersection is a diagonal in $U\oplus V$, in the other a kernel inside $W$. The canonical identification sends $(u,u)$ to $u$.
+
+For several axes one chooses one of the two cancelling constituents on every pair in every possible combination. Each choice gives a wide null twist. The finite intersection ranges over all these choices inside a common enlargement. The comparison for separated increases can be iterated there. Its scope is the section formula on wide twists. Higher cohomology at arbitrary twists still requires the complexes and comparison theorems, even when the alternating length happens to be known.
 
 \fsec{194}{16.21}{Optional investigations}
 \hypertarget{work16}{}
@@ -313,4 +601,28 @@ Their minimum is zero. The intersection has length zero and hence is zero. The g
 \sub{Solution}
 The first widths are $1,-1$. Their minimum is $-P-Q$, of negative width. Thus the intersection is zero, the sum has length one and the cokernel has length six. In the second case the minimum is zero and the sum has length seven, exhausting the ambient object. Both pairs have the same pointwise maximum. The maximum need not give the sum of the images.
 
-\task{5}{Optional Tensor Space study.} Reverse the order of projection and permutation in the maps plate. Identify the missing input coordinate in each case. Calculate the dimension of the sum of the two kernels and their intersection.
+\task{5}{Unequal bounds.} Let $w(B)=-4$ and increase the two auxiliary places by $s,t\ge0$ independently. Determine the length of the finite cokernel. Does allowing $s$ to increase without bound while $t=2$ recover the stable cohomology?
+\sub{Solution}
+The intersection is $S_B=0$. The answer is $(s+t-4)_+-(s-4)_+-(t-4)_+$. For $s\ge4$ and $t=2$ it is two. For $s,t\ge4$ it is four. The pairs $(s,2)$ are never cofinal among all pairs. The failure is visible in the cokernel itself.
+
+\task{6}{A variable arrow on the four indices.} In the four-inclusion example let the map $b\to d$ be multiplication by a nonzero scalar $\lambda$, leaving the other maps unchanged. Determine both groups. When is the diagram isomorphic to the constant diagram?
+\sub{Solution}
+The last column is now $(0,-1,0,\lambda)^{\mathsf T}$. Cancellation at $a,c,b$ again gives $(x,-x,-x,x)$. At $d$ the equation is $(\lambda-1)x=0$. For $\lambda\ne1$ the square matrix is invertible and both groups vanish. For $\lambda=1$ both have dimension one. Since an isomorphism of diagrams induces an isomorphism of complexes, only $\lambda=1$ permits the constant diagram. Thus even an arrangement of isomorphisms can retain a scalar around an undirected circuit.
+
+\task{7}{An unchanged dimension and a vanishing map.} Let $W=k^3$ be the first three coordinate directions of $W'=k^4$. Take
+\[
+ U=\langle e_1\rangle,\quad V=\langle e_2\rangle,\qquad
+ U'=\langle e_1,e_3\rangle,\quad V'=\langle e_2\rangle .
+\]
+Use the difference complexes for $(U,V;W)$ and $(U',V';W')$. All three vertical maps are inclusions. Compute the maps on cohomology. Which intersection identity in the proof of Proposition 16.1 fails? Change one generator of $U'$ so that both induced maps become isomorphisms.
+
+\sub{Solution}
+Both intersections $U\cap V$ and $U'\cap V'$ vanish. The degree-zero map is therefore an isomorphism. In degree one the quotient of $W$ has basis $[e_3]$ and the quotient of $W'$ has basis $[e_4]$. The first basis vector maps to zero because $e_3$ belongs to $U'$. Indeed
+\[
+                W\cap U'=U'\supsetneq U,\qquad W+U'=W .
+\]
+Thus the larger first source acquires a vector already in the old target and eliminates its remaining class. The new direction $e_4$ of the target gives a different class, invisible at the earlier stage. The map between the two one-dimensional groups is zero.
+
+Replace $e_3$ in $U'$ by $e_4$. Now $W\cap U'=U$ and $W+U'=W'$. The two degree-one groups have the common basis $[e_3]$ under inclusion. In this second diagram every dimension of a term and every dimension of a cohomology group agrees with its counterpart in the first diagram. The transition on the quotient has changed. This is precisely the use of the minimum law in the stability proof.
+
+\task{8}{Optional Tensor Space study.} Reverse the order of projection and permutation in the maps plate. Identify the missing input coordinate in each case. Calculate the dimension of the sum of the two kernels and their intersection.

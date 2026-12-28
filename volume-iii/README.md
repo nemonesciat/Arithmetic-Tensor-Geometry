@@ -2,7 +2,7 @@
 
 **[Review edition](../review/ATG-Volume-III-Math.pdf) · [Mobile edition](../review/ATG-Volume-III-Mobile.pdf) · [Critical reading and questions for reviewers](Critical-reading.md)**
 
-The expanded review contains 20 chapters in three parts, Generation, Evolution and Observation. Both editions have 191 pages including preliminary matter. Begin with the [independent reading brief](Critical-reading.md), [Chapter Ten](chapters/10.tex) and [Chapter Sixteen](chapters/16.tex). The [page map](Page-Map.csv) gives all 291 section starts. The [concordance](Concordance.csv) translates references from the earlier 153-page edition. Cite the current section and printed page.
+The expanded review contains 20 chapters in three parts, Generation, Evolution and Observation. Both revised editions have 203 pages including preliminary matter. Proposition 10.1 on printed page 96 treats simultaneous first jets. Proposition 16.1 on page 161 compares the finite and localized complexes. Begin with the [independent reading brief](Critical-reading.md), [Chapter Ten](chapters/10.tex) and [Chapter Sixteen](chapters/16.tex). The [page map](Page-Map.csv) gives all 291 section starts. The [concordance](Concordance.csv) translates references from the earlier 153-page edition. Cite the current section and printed page.
 
 The [chapter text](chapters/) supports line-specific review. Both PDFs include the figures and source notes. The [optional Tensor Space labs](Tensor-Space-Labs.zip) include 36 additional plates. No software is required for the course.
 

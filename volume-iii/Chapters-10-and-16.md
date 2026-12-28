@@ -1,6 +1,6 @@
 # Chapters Ten and Sixteen · Editorial reading
 
-These notes concern the [expanded edition](../review/ATG-Volume-III-Math.pdf). They record proposed revisions. The PDFs and [chapter text](chapters/) preserve the version being reviewed.
+These notes concern the [previous 191-page edition](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/90a80424a37717d895c8ae00ed8606989a0430fc/review/ATG-Volume-III-Math.pdf). The [203-page revision](../review/ATG-Volume-III-Math.pdf) incorporates the proposed changes. Page references below retain their original meaning.
 
 ## Chapter Ten · Shtukas over the integers
 
