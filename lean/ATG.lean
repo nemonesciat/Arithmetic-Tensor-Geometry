@@ -1,3 +1,4 @@
+import ATG.LinkTensor
 import ATG.Forbidden
 import ATG.LocalGap
 import ATG.GaloisCapacity
@@ -225,3 +226,6 @@ import ATG.CyclicRecovery
 
 #print axioms ATG.Forbidden.from_singletons
 #print axioms ATG.Forbidden.reconstruction
+
+#print axioms ATG.LinkTensor.unique_word
+#print axioms ATG.LinkTensor.fourth

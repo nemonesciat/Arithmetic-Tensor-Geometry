@@ -1,6 +1,12 @@
 # Volume III · The geometry of mathematical information
 
 
+### Reading one more prime
+
+[Paper LXX · Which linking tables can primes realize?](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Which-linking-tables-can-primes-realize) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxx-linking.pdf) · [Typst](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxx-linking.typ) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/LinkTensor.lean) · [Checks](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/check_linking.py) · [Results](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/linking-check.txt) · Review draft outside the indexed collection.
+
+Part III, Observation. Start with an empty shorter record. Draw the six orderings of a,b,c around a fixed output q and color the four entries of 101011. Derive one shuffle relation by interleaving subsequences. Build the two free coordinates by bracketing. Then separate the axes into three pairs of labels and read a binary cube on eight different supports. Show the field tower and its finite quotient on separate lines. Distinguish the cost of learning a table from the size of its least prime witness. End by hiding the place above q and asking why conjugacy survives even though infinitely many primes become indistinguishable.
+
 ### From forbidden words to hidden laws
 
 [Paper LXIX · What forbidden observations determine](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/What-forbidden-observations-determine) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxix-forbidden.pdf) · [Typst](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxix-forbidden.typ) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/Forbidden.lean) · [Checks](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/check_forbidden.py) · [Results](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/forbidden-check.txt) · Review draft outside the indexed collection.
