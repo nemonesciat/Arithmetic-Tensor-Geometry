@@ -1,4 +1,5 @@
 import ATG.LinkTensor
+import ATG.RestrictionCost
 import ATG.Forbidden
 import ATG.LocalGap
 import ATG.GaloisCapacity
@@ -229,3 +230,7 @@ import ATG.CyclicRecovery
 
 #print axioms ATG.LinkTensor.unique_word
 #print axioms ATG.LinkTensor.fourth
+#print axioms ATG.RestrictionCost.branches
+#print axioms ATG.RestrictionCost.minimum
+#print axioms ATG.RestrictionCost.example_gap
+#print axioms ATG.RestrictionCost.common
