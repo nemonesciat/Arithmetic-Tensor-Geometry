@@ -1,0 +1,204 @@
+{
+  "version": 1,
+  "h": {
+    "condition": "h",
+    "concepts": {
+      "eligible": 32,
+      "top": 8,
+      "median_advantage": -0.000429511631087065,
+      "mean_options": 4.0
+    },
+    "correct": 16,
+    "errors": 16,
+    "independent_controls": 16,
+    "server_sign_matches": 64,
+    "rank_curve": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8
+    ],
+    "ratio": 112.62367682269885,
+    "summary": {
+      "single": {
+        "groups": 16,
+        "b_needed": 16,
+        "b_fixed": 0,
+        "b_harmed": 0,
+        "control_losses": 5,
+        "control_trials": 256,
+        "max_control_drift": 1.1871635290387796e-15
+      },
+      "family": {
+        "groups": 4,
+        "b_needed": 16,
+        "b_fixed": 2,
+        "b_harmed": 0,
+        "control_losses": 6,
+        "control_trials": 64,
+        "max_control_drift": 1.507427924863914e-15
+      },
+      "all": {
+        "groups": 1,
+        "b_needed": 16,
+        "b_fixed": 9,
+        "b_harmed": 0,
+        "control_losses": 11,
+        "control_trials": 16,
+        "max_control_drift": 1.7425343680222655e-15
+      }
+    },
+    "joint": {
+      "scope": "all",
+      "targets": [
+        1,
+        2,
+        5,
+        6,
+        9,
+        10,
+        13,
+        14,
+        16,
+        19,
+        21,
+        22,
+        25,
+        26,
+        29,
+        30
+      ],
+      "cost8": 24.556974225295733,
+      "cost9": 0.21804450820723315,
+      "b_needed": 16,
+      "b_fixed": 9,
+      "b_harmed": 0,
+      "control_losses": 11,
+      "control_trials": 16,
+      "other_a_fixed": 0,
+      "rank_of_residuals": 16,
+      "max_abs_protected": 1.7425343680222655e-15
+    }
+  },
+  "e": {
+    "condition": "e",
+    "concepts": {
+      "eligible": 24,
+      "top": 8,
+      "median_advantage": 0.005214113104196283,
+      "mean_options": 3.75
+    },
+    "correct": 23,
+    "errors": 9,
+    "independent_controls": 20,
+    "server_sign_matches": 60,
+    "rank_curve": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8,
+      8
+    ],
+    "ratio": 72.57029221579307,
+    "summary": {
+      "single": {
+        "groups": 9,
+        "b_needed": 2,
+        "b_fixed": 1,
+        "b_harmed": 0,
+        "control_losses": 20,
+        "control_trials": 198,
+        "max_control_drift": 7.084167028972458e-16
+      },
+      "family": {
+        "groups": 3,
+        "b_needed": 2,
+        "b_fixed": 1,
+        "b_harmed": 0,
+        "control_losses": 4,
+        "control_trials": 66,
+        "max_control_drift": 9.554643195052008e-16
+      },
+      "all": {
+        "groups": 1,
+        "b_needed": 2,
+        "b_fixed": 1,
+        "b_harmed": 1,
+        "control_losses": 0,
+        "control_trials": 22,
+        "max_control_drift": 1.845546454181235e-15
+      }
+    },
+    "joint": {
+      "scope": "all",
+      "targets": [
+        0,
+        3,
+        4,
+        7,
+        9,
+        10,
+        13,
+        14,
+        19
+      ],
+      "cost8": 7.971489030582684,
+      "cost9": 0.10984507278651819,
+      "b_needed": 2,
+      "b_fixed": 1,
+      "b_harmed": 1,
+      "control_losses": 0,
+      "control_trials": 22,
+      "other_a_fixed": 0,
+      "rank_of_residuals": 9,
+      "max_abs_protected": 1.845546454181235e-15
+    }
+  },
+  "combined": {
+    "protected": 39,
+    "protected_dimension": 36,
+    "targets": 25,
+    "residual_rank": 25,
+    "required_replacement_rank": 10,
+    "isolated_increment_rank": 2,
+    "contrast_residual_eigenvalues": [
+      1.9996149851722789,
+      1.9998475743605997
+    ],
+    "squared_output_error": {
+      "8": 74.59219854719615,
+      "9": 10.197283128254037,
+      "10": 0.0
+    }
+  }
+}

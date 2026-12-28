@@ -1,5 +1,7 @@
 # From the smallest lesson to minimum adapter rank
 
+[Research companion · When must a low-rank adapter grow?](adaptive-laboratory.md) · [Exact calculator](rank_plan.py)
+
 **Paper LIII · ATG-Prover · theory draft 3 for review**
 
 Ben Krueger proposed the research direction and the question of transfer. OpenAI Codex developed the reductions and wrote the note. No training results, priority claim or Lean formalization accompany this draft.
