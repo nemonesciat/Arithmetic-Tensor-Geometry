@@ -1,3 +1,4 @@
+import ATG.LocalGap
 import ATG.GaloisCapacity
 import ATG.Ramification
 import ATG.HeightPrice
@@ -217,3 +218,6 @@ import ATG.CyclicRecovery
 #print axioms ATG.GaloisCapacity.factor
 #print axioms ATG.GaloisCapacity.tilt
 #print axioms ATG.GaloisCapacity.example_four
+
+#print axioms ATG.LocalGap.cardinal
+#print axioms ATG.LocalGap.joint_card

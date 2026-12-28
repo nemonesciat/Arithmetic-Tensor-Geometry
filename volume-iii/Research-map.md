@@ -1,6 +1,16 @@
 # Volume III · The geometry of mathematical information
 
 
+### The cost of global compatibility
+
+[Paper LXVIII · The cost of global compatibility](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/The-cost-of-global-compatibility) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxviii-gap.pdf) · [Typst](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxviii-gap.typ) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/LocalGap.lean) · [Enumeration](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/check_local_gap.py) · [Results](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/local-gap.txt) · Review draft outside the indexed collection.
+
+Part III, Observation. Start with 17 and 41. The off-diagonal Legendre bits are one. The four supported square classes 1, 17, 41 and 697 give all four local pairs at each place, yet just four of sixteen joint pairs. Draw two crossed wires for y₁ = x₂ and y₂ = x₁. The quotient counts failed extension conditions. The kernel counts unseen differences between witnesses. Explain the Hilbert pairing and cite Chinburg–Zhang before the capacity interpretation.
+
+Turn the two wires into six. Mask the unit bit on every ramified wire. Compare extra factors 29 and 61 and count the surviving projections. Introduce the erasure channel through the identity for optimal decoding success. Distinguish the ordinary rate thresholds 1/2 and 2/3 from the full rate threshold 1. LXVIII selects large probes and prices only the auxiliary factor. LXVII uses a different budget. Do not conflate their limits.
+
+Research ledger. Pursue small fixed primes with a genuine price for the probes, compatibility for unrestricted nonabelian lifts, and the rate under a common auxiliary factor. Treat the odd-character and dihedral examples as marked or restricted. The sparse sequence proof and the cohomological interpretation await independent review.
+
 ### A Galois partition function for discovery
 
 [Paper LXVII · A Galois partition function for discovery](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/A-Galois-partition-function-for-discovery) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxvii-galois.pdf) · [Typst](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxvii-galois.typ) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/GaloisCapacity.lean) · [Enumeration](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/check_galois.py) · [Results](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/galois-check.txt) · Review draft outside the indexed collection.
