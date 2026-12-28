@@ -1,0 +1,203 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=23mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor,hyperref}
+\definecolor{pine}{HTML}{08655E}
+\hypersetup{colorlinks=true,urlcolor=pine,linkcolor=pine,citecolor=pine,pdftitle={Temporary defects and local transport on trees}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\cost}{\operatorname{cost}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\emergencystretch=2em
+\raggedbottom
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\OPT}{\mathrm{OPT}}
+\newcommand{\dd}{d_{\mathrm H}}
+\newcommand{\cw}{\operatorname{cw}}
+\begin{document}
+{\small\color{pine} PAPER LX / REVIEW DRAFT 1 \hfill ARITHMETIC TENSOR GEOMETRY}
+\section*{\LARGE Temporary defects and local transport on trees}
+{\large One-cell repair, cutwidth and the realizability of measurement offsets}
+
+A path of a thousand equal bits can be inverted one bit at a time with at most one disagreeing pair of neighbors. On a star of the same size the switch requires 500 simultaneous disagreements. Both store a single common bit and both require a thousand writes. What accounts for the disparity?
+
+We combine a classical graph layout result with a realization question from Paper LIX \cite{prev}. For a sphere over a finite tree we count exactly which linear combinations of site values a continuous map can broadcast within a specified radius. We then bound the least possible peak defect count among trees supporting every such broadcast. We distinguish the spatial extent of a map from the complexity of implementing it.
+
+\section{A local repair problem}
+Let $G=(V,E)$ be a finite connected simple graph with at least two vertices. Measure edge differences modulo two. Given a fixed admissible initial assignment, switch to its complement while keeping the same target differences. Flip one vertex per step. Measure the number of wrong edges after every flip. A flip may be repeated.
+
+Relative to the initial assignment write $A$ for the vertices changed an odd number of times. The defect count is
+\[
+ f(A)=|\{uv\in E:|\{u,v\}\cap A|=1\}|.
+\]
+The goal is to pass from $\varnothing$ to $V$ while minimizing the largest value of $f$. The cutwidth $\cw(G)$ minimizes the largest prefix cut over all linear orders of the vertices.
+
+\begin{theorem}[Classical monotonicity applied to repair]\label{cut}
+The minimum peak defect count is $\cw(G)$, even if repeated flips are allowed. At this threshold exactly $|V|$ writes suffice and fewer are impossible.
+\end{theorem}
+
+This is an instance of known monotonicity in graph searching and cutwidth, including the formulation by Drakopoulos, Ozdaglar and Tsitsiklis \cite{bs,dot}. We include the proof to specify the move convention and connect it to the Lean development.
+
+\textbf{Timing.} Geometry is held fixed during a switch. All intermediate defects count. The switch is a single repair episode, with no limit on its duration. Interleaving a partially completed switch with changes of graph would give another problem.
+
+{\small\color{pine} Ben Krueger directed the inquiry and curates the project. OpenAI Codex developed this manuscript and the Lean proofs. Independent review pending.}
+\newpage
+\section{Why repeated flips do not lower the threshold}
+
+\begin{proof}[Proof of Theorem~\ref{cut}]
+The cut function is submodular:
+\[
+ f(A\cap B)+f(A\cup B)\le f(A)+f(B).
+\]
+Check this on one edge by assigning its endpoints to the four regions of the two sets and sum over edges. Fix a peak budget $b$. Call a set reachable by insertions alone under this budget growing.
+
+First let $U$ be growing and $S\subseteq U$. Choose $M$ minimizing $f$ among $S\subseteq M\subseteq U$. Intersect every prefix $A$ of a growing path to $U$ with $M$. Since $M\subseteq A\cup M\subseteq U$,
+\[
+ f(A\cap M)\le f(A)+f(M)-f(A\cup M)\le f(A).
+\]
+Omitting repetitions gives a growing path to $M$, and $f(M)\le f(S)$.
+
+For each state $S$ of an arbitrary feasible path we maintain a growing superset $U$ with $f(U)\le f(S)$. Start at the empty set. If the next state $S'$ is contained in $U$, apply the preceding construction to $[S',U]$. This includes every deletion. Otherwise $S'=S\cup\{v\}$ for $v\notin U$. Submodularity gives
+\[
+ f(U\cup\{v\})\le f(U)+f(S')-f(S)\le f(S').
+\]
+Thus we can append $v$. At the end only $V$ can contain $V$. The resulting growing path gives a linear order after repetitions are removed. Conversely every linear order gives a feasible path at its prefix peak. Each vertex must change at least once.
+\end{proof}
+
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Graph on $n$ sites & Minimum writes & Minimum peak\\
+\midrule
+Path & $n$ & 1\\
+Cycle ($n\ge3$) & $n$ & 2\\
+Star & $n$ & $\lceil(n-1)/2\rceil$\\
+Complete graph & $n$ & $\lfloor n^2/4\rfloor$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Sweep the path or cycle from one vertex. On a star, split the leaves as evenly as possible around the center in the order. On a complete graph the cut at size $j$ is $j(n-j)$.
+
+
+\begin{center}
+\setlength{\unitlength}{1mm}
+\begin{picture}(154,38)
+\put(0,34){\small\textbf{Path}\quad one failed edge}
+\put(89,34){\small\textbf{Star}\quad four failed edges}
+\linethickness{0.35mm}
+\put(3,17){\line(1,0){64}}
+{\color{red!75!black}\linethickness{0.8mm}\put(27,17){\line(1,0){8}}}
+\multiput(3,17)(8,0){4}{\color{pine}\circle*{3.6}}
+\multiput(35,17)(8,0){5}{\color{black}\circle*{3.8}}
+\multiput(35,17)(8,0){5}{\color{white}\circle*{3.4}}
+\put(117,17){\line(1,0){13}}
+\put(117,17){\line(1,1){9}}
+\put(117,17){\line(1,-1){9}}
+\put(117,17){\line(0,-1){13}}
+{\color{red!75!black}\linethickness{0.8mm}
+\put(117,17){\line(-1,0){13}}
+\put(117,17){\line(-1,1){9}}
+\put(117,17){\line(-1,-1){9}}
+\put(117,17){\line(0,1){13}}}
+{\color{pine}\put(104,17){\circle*{3.6}}\put(108,26){\circle*{3.6}}\put(108,8){\circle*{3.6}}\put(117,30){\circle*{3.6}}}
+\put(117,17){\color{black}\circle*{3.8}}
+\put(117,17){\color{white}\circle*{3.4}}
+\put(130,17){\color{black}\circle*{3.8}}
+\put(130,17){\color{white}\circle*{3.4}}
+\put(126,26){\color{black}\circle*{3.8}}
+\put(126,26){\color{white}\circle*{3.4}}
+\put(126,8){\color{black}\circle*{3.8}}
+\put(126,8){\color{white}\circle*{3.4}}
+\put(117,4){\color{black}\circle*{3.8}}
+\put(117,4){\color{white}\circle*{3.4}}
+\put(0,3){\footnotesize Filled sites have flipped. Red edges fail their checks.}
+\end{picture}
+\end{center}
+\textbf{Return to Paper LIX.} For a frozen intervention on a path of length at least two in sites, zero tolerance forbids any change of orientation. A budget of one wrong edge recovers every coordinated switch at the same total number of writes. Thus the earlier excess price $\min(2k,N)$ survives under this timing convention.
+\newpage
+\section{What must a reduced description remember?}
+
+Take finite binary cochains with differential $D$ in degree $q$ and previous image $B$. One move flips a single coordinate. Let $Q=C^q/B$ and $\nu([x])=\min_{b\in B}\wt(x+b)$. Fix the desired measurement $s$ and count defects by $e(u)=\wt(Du+s)$ in the measurement basis. This is well defined on $Q$.
+
+\begin{theorem}[Unit moves on the quotient]\label{quot}
+Join distinct $u,v$ when $\nu(u+v)=1$. From any representative of a prescribed starting class, a target class is reachable with peak at most $b$ precisely when the classes are connected in the subgraph on $e\le b$. At this budget their graph distance is the minimum number of flips.
+\end{theorem}
+\begin{proof}
+A flip projects to an edge or a repetition. Every quotient edge has a one-coordinate witness for its difference, applicable from every representative. The measurement is unchanged by adding a coboundary. Thus the projected and lifted paths preserve the defect budget and a shortest path needs no repetitions.
+\end{proof}
+
+For peak-only tests between valid endpoints, the nested component partitions as $b$ increases are a complete description. Each partition is recovered by asking all pairwise reachability questions at that budget. Equivalently, the minimum peak is a pseudoultrametric on valid states by concatenation. Identifying zero-distance pairs makes it an ultrametric. This claim does not include the number of writes or a requirement to reach a particular raw representative.
+
+\textbf{Higher degree.} Put $X=S^q\times T$, $q\ge2$, for a finite tree $T$. Use the CW structure with one vertex and one $q$-cell on the sphere, and the ordinary tree cells. The $q$-cells correspond to vertices of $T$, the $(q+1)$-cells to edges. The previous coboundary is zero, including for $q=2$ since the sphere attaching map is constant. The differential $D$ is exactly the edge-difference map. Thus Theorem~\ref{cut} applies verbatim in degree $q$. Here $H^q$ is the line of constant assignments and $S=\operatorname{im}D$ is the whole edge space.
+
+For a triangulated sphere instead, evaluate the moving cochain on each full sphere slice. A single cell flip affects at most one evaluation. A disagreeing edge of the projected path requires an odd number of failed top prisms over that edge, by summing their boundaries. Hence the same lower bound holds for a switch between the two classes. Flipping one fixed top face per slice in optimal order attains it, with one failed prism per disagreeing edge. The map classification on the next page uses the stated minimal sphere cells.
+\newpage
+\section{Which offsets have geometric representatives?}
+
+On $X=S^q\times T$ consider cellular self-maps $f$ with identity action on $H^q$ and zero action on $S$. Require that $f(S^q\times\{v\})$ lie over the closed tree ball $B_R(v)$ for every vertex $v$ (unit edges, integral $R\ge0$). This bounds the spatial reach of the map on slices. It assigns no gate cost to a map within its ball. Put
+\[
+ C_R=\bigcap_{v\in V} B_R(v)\cap V,\qquad c=|C_R|.
+\]
+
+\begin{theorem}[Local realization]\label{real}
+The degree-$q$ pullbacks on $Q$ are exactly
+\[
+ x\longmapsto {\bf 1}\sum_{u\in A} x_u,\qquad A\subseteq C_R,\quad |A|\text{ odd}.
+\]
+There are zero if $c=0$, and $2^{c-1}$ otherwise. All the listed actions have cellular representatives homotopic to the identity.
+\end{theorem}
+\begin{proof}
+Zero output differences force all rows of the pullback to agree. Constants must be preserved, so the common binary row has odd weight. A cell outside a slice's permitted ball has zero coefficient in the image of that slice. This proves necessity.
+
+For sufficiency let $K$ be the subtree spanned by the chosen vertices. Tree balls contain the unique paths between their points, so $K$ lies inside every permitted ball. Inside $S^q\times K$, take a based map $g:S^q\to S^q\times K$ formed as follows. Pinch the domain to a wedge of $|A|$ spheres. Send each summand to the corresponding slice sphere with degree $+1$ or $-1$, using paths in the basepoint tree to give them a common base vertex. Choose the signs to sum to one. This map lies in the $q$-skeleton and is cellular for the two-cell sphere structure. Its cellular top chain has the prescribed signed coefficients: the connecting paths contribute no $q$-cells \cite{hat}.
+
+Set $f(p,t)=g(p)$. The basepoint tree goes to a vertex, and the full image lies in the $q$-skeleton. This gives a cellular map with the required locality. Reducing the signed row modulo two gives the prescribed parity. Projection onto the sphere has degree one on a slice. Since $T$ is contractible, this implies $f$ is homotopic to the identity. Finally fix a pivot in $C_R$. Every assignment on the other $c-1$ sites fixes its parity bit uniquely.
+\end{proof}
+
+In degree zero on the tree alone a cellular map sends each vertex to one vertex. The common row can only be a coordinate selection, giving $c$ choices. The higher sphere permits sums through degree and pinching. This comparison depends on the chosen cells and operation model.
+\newpage
+\section{A tradeoff between reach and repair}
+
+In the notation of Paper LIX choose a linear section of $D$ to write an input as $(h,s)$ with $h$ its constant coordinate and $s$ its differences. A common odd row acts by $(h,s)\mapsto(h+\theta s,0)$. Distinct rows give distinct $\theta$ since they agree on constants. There are $2^{n-1}$ algebraic choices on $n$ vertices. By Theorem~\ref{real} all are available at reach $R$ exactly when $\operatorname{diam}(T)\le R$.
+
+\begin{theorem}[Repair price of full realization]\label{trade}
+Fix an integer $R\ge2$ and put $a=\lfloor R/2\rfloor$. Among $n$-vertex trees supporting every algebraic offset at reach $R$, the least possible peak repair defect is
+\[
+ \Theta_R\big(n^{1/a}\big).
+\]
+More generally a tree of peak $w$ has $c\le 2\sum_{j=0}^{a}(2w)^j$ eligible sites, even if full realization fails.
+\end{theorem}
+\begin{proof}
+In an optimal layout the edges incident to any vertex split across the cuts just before and just after it. Thus the maximum degree is at most $2w$. The eligible sites form a subtree when nonempty, since tree balls are convex. Its diameter is at most $R$: each eligible vertex is within $R$ of every vertex. The midpoint of a longest path gives one or two center vertices from which every vertex is at distance at most $a$ from at least one center. Indeed a longer branch would produce a longer path to one endpoint. Counting by distance gives the stated bound. Full realization requires $c=n$.
+
+For the converse take the first $n$ vertices in breadth-first order of a rooted $b$-ary tree of height $a$, where $b=\lceil n^{1/a}\rceil$. There is enough room and diameter is at most $2a$. In a depth-first preorder layout every crossing edge leads to an unvisited child of an active ancestor or of the current vertex. There are at most $a$ such nonleaf vertices, each with at most $b$ children. The peak is at most $ab$.
+\end{proof}
+
+\textbf{Nine sites.} At reach two, a star supports all 256 offsets and needs four temporary defects. A nine-site path needs only one defect but admits no such broadcast at reach two. At reach four its unique center allows one choice. At reach eight every choice is available.
+
+\textbf{Bounded degree.} The matching construction allows growing degree. With fixed maximum degree and fixed reach the eligible set is bounded independently of $n$. Thus an unbounded sequence of fully expressive trees requires increasing reach or degree. This is a restriction on one map. Several local steps can have greater combined reach.
+\newpage
+\section{Scope, checks and related results}
+
+\textbf{Local repair and timing.} Paper LIX charged a coordinated switch by the number of changed sites. Here one-site moves expose the defects during that switch. On a path, one defect suffices. On a star a low enough tolerance makes a switch impossible regardless of the available write budget. For a fixed graph, if the alternative is to accept a mismatch for a fee, compare the fee to the shortest feasible repair path, treating disconnection as infinite cost. There is no claim about physical energy or a stochastic failure rate.
+
+\textbf{Prior work.} Graph searching and epidemic control supply the monotonicity precedent \cite{bs,dot}. The peak of violated checks along a local path is related to the barrier viewpoint in topological memory \cite{bt}. Binary linear syndromes, coset weights, connected components of sublevel graphs and sphere degree are standard. Earlier work on filtered complexes explains more generally how passing to homology can discard useful information \cite{zhou}. We use no new homotopy invariant. Homotopic maps can differ on nonclosed cochains.
+
+\textbf{Candidate contribution.} We propose for review the radius-restricted realization theorem for the specified product cells and its joint interpretation with the cutwidth estimate. The degree and diameter estimates themselves are elementary. We have not established priority for this combination or for the separate graph asymptotic.
+
+\textbf{Verification.} In \texttt{ATG.LocalBarrier}, Lean proves the submodular path argument, submodularity for an edge list, the resulting cut monotonicity implication and the pivot count. The interpretation as a layout, quotient reduction, geometric construction and asymptotic theorem are manuscript proofs. The companion checker enumerates all 94 unlabelled trees of orders two through nine. It compares unrestricted one-bit reachability with prefix optimization and checks the binary support counts at all integer radii from zero to $n-1$. It does not test continuity or replace the general proof.
+
+\textbf{Next problem.} Require that both the transport and the repair be implemented by nearest-neighbor instructions on a bounded-degree complex. The present radius condition bounds where data can come from, while allowing arbitrary work inside the ball. An implementation theorem would also need a time bound and a rule for auxiliary storage.
+
+\begingroup\small
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{prev} ATG project. \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lix-local.pdf}{Paper LIX. Local growth and the cost of late information}. Review draft.
+\bibitem{bs} D. Bienstock and P. Seymour. \href{https://sites.cs.ucsb.edu/~suri/cs231/Rlist/seymour.pdf}{Monotonicity in graph searching}. Journal of Algorithms 12 (1991), 239--245.
+\bibitem{dot} K. Drakopoulos, A. Ozdaglar and J. N. Tsitsiklis. \href{https://www.mit.edu/~jnt/Papers/J160-17-kd-epidemic-lower-bounds.pdf}{When is a network epidemic hard to eliminate?} Mathematics of Operations Research 42 (2017), Section 3.2.
+\bibitem{hat} A. Hatcher. \href{https://pi.math.cornell.edu/~hatcher/AT/AT.pdf}{Algebraic Topology}, cellular homology, changes of basepoint and addition in homotopy groups.
+\bibitem{bt} S. Bravyi and B. Terhal. \href{https://arxiv.org/abs/0810.1983}{A no-go theorem for a two-dimensional self-correcting quantum memory based on stabilizer codes}.
+\bibitem{zhou} F. M\'emoli and L. Zhou. \href{https://arxiv.org/abs/2208.11770}{Ephemeral persistence features and the stability of filtered chain complexes}.
+\end{thebibliography}
+\endgroup
+\end{document}

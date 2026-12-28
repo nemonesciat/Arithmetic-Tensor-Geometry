@@ -1,5 +1,9 @@
 # Lean proofs for Arithmetic Tensor Geometry
 
+[Paper LX · Temporary defects and local transport on trees](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Temporary-defects-and-local-transport) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lx-barrier.pdf) · [TeX](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lx-barrier.tex) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/LocalBarrier.lean) · [Finite checks](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/check_barrier.py)
+
+One-site repair exposes intermediate failed checks. Lean checks the submodular path argument, the edge-list specialization and the pivot count. The geometric realization and tradeoff remain manuscript results.
+
 [Paper LIX · Local growth and the cost of late information](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Local-growth-and-late-information) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lix-local.pdf) · [TeX](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lix-local.tex) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/LocalRevision.lean) · [Finite checks](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/check_local.py)
 
 Local growth can raise the cost of a wrong commitment even with repeated intervention. Lean checks the switching game given a price floor, an abstract path lemma, composition arithmetic and a disclosure recurrence. The general geometric argument remains a manuscript proof.

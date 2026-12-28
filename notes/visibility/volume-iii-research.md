@@ -1,5 +1,18 @@
 # Volume III research in book order
 
+## How many checks may fail during a repair?
+
+[Paper LX · Temporary defects and local transport on trees](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Temporary-defects-and-local-transport) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lx-barrier.pdf) · [TeX](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lx-barrier.tex) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/LocalBarrier.lean) · [Finite checks](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/check_barrier.py)
+
+Show two nine-site drawings with four flipped vertices (Paper LX, page 2). A path needs one failed edge at the moving boundary. A star needs four at the center switch. Both require nine writes. Keep the distinction between total writes and simultaneous defects visible throughout.
+
+1. Count the crossing edges of the flipped set. An order of the sites gives a prefix layout. The submodularity argument explains why backtracking cannot improve the peak. Connect this to Paper LIX by allowing the path to pause while the observer edits.
+2. In the weighted quotient of Paper LIX, join classes at distance one. At defect budget b retain states with at most b failed checks. Connectivity answers feasibility, shortest paths count writes. For feasibility alone the nested partitions of valid endpoints suffice.
+3. Compare maps of a tree with maps of a sphere over a tree. To broadcast a parity to all sites within radius R, every selected vertex must lie in every R-ball. Use the sphere pinch construction to realize every odd subset of that intersection. The minimal cell structure and slice locality are part of the statement.
+4. Return to the nine-site examples. Radius two gives the star all 256 offsets and the path none. For fixed R ≥ 2, full realization on n-vertex trees requires optimal peak order n^(1/floor(R/2)). This concerns one spatially restricted map. Several rounds of nearest-neighbor computation remain a separate question.
+
+The graph monotonicity result is classical. The proposed combination with geometric realization is under review. Lean checks the submodular path proof, cut specialization and counting step. The topological argument is a manuscript proof.
+
 ## When is it worth correcting an earlier decision?
 
 [Paper LIX · Local growth and the cost of late information](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Local-growth-and-late-information) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lix-local.pdf) · [TeX](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lix-local.tex) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/LocalRevision.lean) · [Finite checks](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/check_local.py)

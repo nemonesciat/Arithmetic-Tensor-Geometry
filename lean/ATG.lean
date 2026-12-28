@@ -1,3 +1,4 @@
+import ATG.LocalBarrier
 import ATG.LocalRevision
 import ATG.Revision
 import ATG.Maintenance
@@ -158,3 +159,12 @@ import ATG.CyclicRecovery
 #print axioms ATG.LocalRevision.exact_bill
 #print axioms ATG.LocalRevision.composition
 #print axioms ATG.LocalRevision.onePositive_value
+
+#print axioms ATG.LocalBarrier.trim
+#print axioms ATG.LocalBarrier.shrink
+#print axioms ATG.LocalBarrier.envelope
+#print axioms ATG.LocalBarrier.monotone
+#print axioms ATG.LocalBarrier.edge_submod
+#print axioms ATG.LocalBarrier.cut_submod
+#print axioms ATG.LocalBarrier.cut_monotone
+#print axioms ATG.LocalBarrier.odd_count
