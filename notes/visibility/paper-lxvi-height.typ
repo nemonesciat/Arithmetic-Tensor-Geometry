@@ -7,9 +7,9 @@
 = The discriminant price of cheap discovery
 #text(size:13pt)[Prime budgets for families of real quadratic fields]
 
-#boxnote[*Abstract.* In a known family of $n=2^k$ distinct real quadratic fields, pay $ln p$ to observe splitting at a prime unramified throughout the family. We minimize the largest field discriminant subject to a worst-case discovery budget. The binary price floor forces all $k$-bit signatures at the first $k$ primes. Even bounded additive slack forces the largest discriminant to grow at least as $n ln k$. We give a quantitative slack bound, a nested tower construction and exact minima through $k=14$.]
+#boxnote[*Abstract.* In a known family of $n=2^k$ distinct real quadratic fields, pay $ln p$ to observe splitting at a prime unramified throughout the family. We minimize the largest field discriminant subject to a worst-case discovery budget. The binary price floor forces all $k$-bit signatures at the first $k$ primes. Even bounded additive slack forces the largest discriminant to grow at least as $n ln k$. We give a quantitative slack bound, a nested tower construction and exact minima through $k=14$. Sections 7–10 allow ramification as an answer. We prove a weighted bound and nested optimal families, then give a conditional capacity formula.]
 
-== 1. Two resources
+== 1. Two resources in the binary model
 Let $p_j$ be the $j$th prime and $P_k=product_(j=1)^k p_j$. Label each field by its positive fundamental discriminant $D>1$. At $p$ we observe its quadratic character, split $(+1)$ or inert $(-1)$. A prime dividing any candidate discriminant is unavailable even after eliminating candidates. Logarithms are natural unless otherwise indicated.
 
 For a family $S$, write $H(S)=max_(D in S) D$. This measures the size of the largest arithmetic presentation. Its logarithm measures description length up to a change of base and rounding. Neither quantity counts construction time or the discriminant of the compositum. Let $A(S)$ be minimum worst-case path cost over exact deterministic adaptive trees and $F(S)$ the minimum fixed list cost. Repeated questions can be deleted.
@@ -121,3 +121,78 @@ The product formula, sign prescriptions, binary counting and sieve estimates are
 6. P. X. Gallagher, #link("https://www.impan.pl/en/publishing-house/journals-and-series/acta-arithmetica/all/18/0/97714/a-larger-sieve")[A larger sieve], Acta Arithmetica 18 (1971).
 
 Ben Krueger directed the inquiry and curates the project. OpenAI Codex developed arguments, text, Lean and checks. Independent review pending.]
+#pagebreak()
+= 7. Let ramification be an answer
+Now every prime is available and gives exactly one symbol S, I or R (split, inert or ramified). Keep the same prices and positive fundamental discriminants. Write $P_0=1$. Remove repeated tests on each path. Let $C$ bound the log price of every path, $H$ bound the discriminants, and put
+$ k=max {j : ln P_j <= C}, quad r=max {j : P_j <= H}. $
+
+#boxnote[*Theorem 5 (transcript bounds).* Any adaptive identification of $n$ fields satisfies
+$ n <= sum_(j=0)^min(k,r) binom(k,j) 2^(k-j). $
+For every real $s>=0$ there is also a weighted bound
+$ n H^(-s) <= sum_(D in S) D^(-s) <= product_(i=1)^k (2+p_i^(-s)). $]
+
+*Counting proof.* A path has at most $k$ tests. The product of primes returning R divides its discriminant, so there are at most $r$ such answers. Transcripts are prefix-free because the previous answers determine the next question or the decision to stop. Pad every transcript to length $k$ with S. The displayed sum counts all possible padded strings by their R positions. Abstractly the bound is exact by taking all these strings. Arithmetic attainment at a specified height is a separate issue.
+
+*Weighted proof.* Start with mass one. At a query $p$, divide incoming mass among S, I, R in proportions $1,1,p^(-s)$. Unused branches may lose mass. At a leaf the numerator is the product of $p^(-s)$ over ramified replies, at least $D^(-s)$. Its denominator is at most the displayed product since the factors decrease with prime size. Sum over leaves. $square$
+
+*Beyond quadratic fields.* The proof needs a finite deterministic test tree, a price bound, and a multiplicative charge on replies whose path product is bounded by a label budget. Normalize the inverse $s$th powers of those charges at each node. The same inequality holds with the largest path product of these normalizers on the right. This is a weighted prefix-code argument. Without a justified charge bound there is no general conservation claim.
+
+*Example.* Three questions can distinguish 27 unrestricted words. With at most one R per path the limit is $8+12=20$. The Lean development proves the equivalent recurrence and constructs abstract extremizers.
+#pagebreak()
+= 8. Cheapest discovery now forces a primorial
+For $3^k$ fields the price floor is $ln P_k$. The full-tree proof of Theorem 1 works with three branches. Equality requires every ternary word on the first $k$ primes and suffices by a fixed list. Let $T_k$ be the least possible maximum discriminant at this price.
+
+#boxnote[*Theorem 6.* For $k>=1$, with absolute implied constant,
+$ P_k p_(k+1)/2 <= T_k <= O(P_k p_k^2). $
+Thus $ln T_k=ln P_k + O(ln p_k)$. The minima at every level can be attained by a single nested sequence of families.]
+
+*Lower bound.* Put $Q=P_k/2$. Consider the two words ramified at every odd test and unramified at two. Their odd discriminants are $Q t$, with $t$ coprime to $P_k$ by squarefreeness. At most one has $t=1$. The other needs $t>=p_(k+1)$. Requiring all primes ramified would give a weaker lower bound.
+
+*Upper bound.* Let $a$ multiply the odd primes marked R and $b=Q/a$. Seek an odd squarefree radicand $a t$. At two prescribe $a t$ modulo eight to be 1, 5 or 3 for S, I or R respectively. At each prime dividing $b$ prescribe a nonzero residue for $t$ giving the desired sign after multiplication by $a$. CRT fixes a progression $t=t_0+8b j$ with $1<=t_0<=8b$.
+
+We must avoid factors of $a$ in $t$. For each such prime one residue of $j$ is forbidden. CRT translates these to avoiding a single shift modulo every prime dividing $a$. A block of $O(p_k^2)$ consecutive indices suffices by the Jacobsthal bound for the full primorial [7,8], which also suffices for its divisors. Removing square factors from $t$ preserves the class modulo eight and every required sign, and leaves $a$ intact. The discriminant is at most $4a t=O(P_k p_k^2)$.
+
+Only the all-split word risks radicand one. For it choose a nonsquare among $1+8Q j$ for $j=1,2,3$. Otherwise these together with 1 would be four distinct squares in arithmetic progression [9]. Strip square factors as before.
+
+*Slack.* For $3^k$ candidates, even a price strictly below $ln P_(k+1)$ forces $H>=P_k$. Every path still has length at most $k$, so saturation forces an all-R path of length $k$. Its distinct primes divide the corresponding discriminant. They need not be the first $k$ primes.
+
+*Persistence.* Select the least discriminant for each word. Its next symbol extends the word, and no smaller representative of that extension can exist. The families are nested, and so are their composita. The binary obstruction in Section 4 has disappeared.
+#pagebreak()
+= 9. How much of the third answer can we use?
+Section 7 bounds the number of labels even if the observer chooses later primes adaptively. There is a conditional matching result at exponential scale. Write $N(k,H)$ for the largest identifiable family with price at most $ln P_k$ and discriminants at most $H$.
+
+#boxnote[*Theorem 7 (conditional on GRH for Dirichlet L-functions).* Fix $0<alpha<=1$ and let $H=P_k^alpha$. With $x=min(alpha,1/3)$,
+$ lim_(k->infinity) (ln N(k,H))/k = -x ln x-(1-x)ln(1-x)+(1-x)ln 2. $
+The upper bound is unconditional. Fixed tests attain the conditional rate.]
+
+*Upper bound.* The prime number theorem gives $ln P_k ∼ k ln k$, so $r/k -> alpha$ in Section 7. Stirling’s formula gives the displayed exponent for terms at proportion $x$ of R replies. This function increases up to $1/3$ and decreases thereafter, by differentiation. Taking the largest admissible term changes the log sum by at most $ln(k+1)$.
+
+*Lower bound under GRH.* Fix $0<beta<alpha$. Realize each word with at most $floor(beta k)$ ramified positions as in Section 8, replacing $t$ by a prime $q$ coprime to $8Q$. Prescribe its exact odd class modulo eight and its quadratic signs at unramified odd tests. Leave the remaining odd unit coordinates free. By CRT this is one coset in the unit group modulo $8Q$ of index at most $4 dot 2^(k-1)$. The least-prime-in-a-coset bound of Lamzouri, Li and Soundararajan [10, Theorem 1.4] gives $ln q=O(k)$ uniformly for large $k$.
+
+The distinct prime factor $q$ ensures a nontrivial squarefree radicand. Since $a<=p_k^(beta k)$, the resulting discriminant satisfies
+$ ln D <= ln 4+beta k ln p_k + O(k) <= alpha ln P_k $
+eventually. One field per such word and the first $k$ primes give the same sum with cutoff $floor(beta k)$. Let $beta$ increase to $alpha$. $square$
+
+*Two thresholds.* A third of the primorial log height already permits the full exponential rate $ln 3$ conditionally. Exact coverage of every word requires more than the primorial itself unconditionally. Equal exponential rates can conceal missing exceptional words. The endpoint $alpha=0$ is excluded.
+#pagebreak()
+= 10. Computation and evidence
+Each positive squarefree radicand has the form $a t$ or $2a t$, where $a$ specifies the odd R positions and $t$ is positive, odd and coprime to $Q$. For each support scan these multipliers in increasing order, ignoring square radicands. A nonsquare with a repeated factor in $t$ cannot improve a minimum since removing that square gives the same signature earlier. Convert $d$ to $D=d$ for $d equiv 1 mod 4$ and $4d$ otherwise. Once all words for a support occur and the next $a t$ exceeds the largest recorded minimum, the support is complete.
+
+#align(center)[#table(columns:5,inset:(x:7pt,y:5pt),stroke:none,fill:(x,y)=>if y==0 {rgb("#c9e7e2")} else {rgb("#edf6f3")},
+[$k$],[Fields],[$P_k$],[$T_k$],[Last word],
+[2],[9],[6],[73],[SS],
+[4],[81],[210],[1365],[IRRR],
+[6],[729],[30030],[380380],[RSRRRR],
+[8],[6561],[9699690],[140645505],[SRRRRRRR],
+[10],[59049],[6469693230],[139098404445],[IRRRRRRRRR])]
+
+At ten tests the odd ramification product is 3234846615. Multiplication by 43 gives the final discriminant. The all-ramified minimum is only 12939386460. Compare columns within this model. The binary table uses different family sizes. For a matched comparison take just the two discriminants 5 and 8. At two their replies are I and R. This cheapest pair costs no extra height once R is allowed, unlike the binary minimum of 17.
+
+*Checks.* Run #raw("check_ternary.py") for #raw("ternary.csv"). The companion #raw("verify_ternary.py") regenerates the witnesses, checks fundamental discriminants and residues separately, and searches smaller multiples of the required ramification product for the final word. #raw("ATG.Ramification") checks the abstract capacity recursion, its attainment, both endpoints and a rational path-mass bound. The real-weight specialization and arithmetic proofs remain on paper. The proposed synthesis concerns the height bounds, nested minima and rate comparison. Priority is open.
+
+== Further references
+#text(size:9.6pt)[
+7. H. Iwaniec, #link("https://www.impan.pl/en/publishing-house/journals-and-series/acta-arithmetica/all/19/1/97719/on-the-error-term-in-the-linear-sieve")[On the error term in the linear sieve].
+8. W. Banks, K. Ford and T. Tao, #link("https://arxiv.org/abs/1908.08613")[Large prime gaps and probabilistic models], discussion of Jacobsthal’s function.
+9. A. van der Poorten, #link("https://arxiv.org/abs/0712.3850")[Fermat’s Four Squares Theorem].
+10. Y. Lamzouri, X. Li and K. Soundararajan, #link("https://arxiv.org/abs/1309.3595")[Conditional bounds for the least quadratic non-residue and related problems].]

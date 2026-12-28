@@ -3,13 +3,21 @@
 
 ### Cheap questions can require larger discriminants
 
-[Paper LXVI · The discriminant price of cheap discovery](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/The-discriminant-price-of-cheap-discovery) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxvi-height.pdf) · [Typst](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxvi-height.typ) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/HeightPrice.lean) · [Exact check](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/check_height.py) · [Data](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/height.csv) · Review draft outside the indexed collection.
+[Paper LXVI · The discriminant price of cheap discovery](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/The-discriminant-price-of-cheap-discovery) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxvi-height.pdf) · [Typst](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxvi-height.typ) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/HeightPrice.lean) · [Exact check](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/check_height.py) · [Data](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/height.csv) · [Ternary Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/Ramification.lean) · [Ternary data](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/ternary.csv) · Review draft outside the indexed collection.
 
 Open with discriminants 5 and 8. Replace 8 by 17 to make the cheapest prime both available and decisive. Draw three horizontal scales for 256 labels ending at 849, 3137 and 53881. Separate the price of having enough fields, the price of avoiding ramification and the price of covering every word. The full binary tree explains why adaptivity cannot improve the absolute floor.
 
 Pair the interval threshold M > 2R with 13 and 17 modulo 5. They have equal splitting signs and unequal residues. Then put eight labels in two groups of four at five. Each group has two residue boxes. Count forced collisions and apply the product formula to the Vandermonde product. Credit Gallagher. Treat maximum discriminant, its bit length and runtime separately.
 
-For the tower diagram, retain 5 and successively introduce factors 13, 17, 73. Show tests 2, 3, 7 and the triangular sign matrix in Section 4. Research priorities are a height bound for nested constructions, a matching bound for the sign coverage threshold, and a comparison with protocols that allow ramification or update eligibility at each branch. None is settled here.
+For the tower diagram, retain 5 and successively introduce factors 13, 17, 73. Show tests 2, 3, 7 and the triangular sign matrix in Section 4. Research priorities are a height bound for nested constructions, a matching bound for the sign coverage threshold, and a comparison with protocols that update eligibility at each branch.
+
+### When ramification itself speaks
+
+Draw two depth-three trees. The unrestricted tree contains 27 words. Strike the seven with two or more R replies to leave 20. A prime producing R divides the discriminant. Convert this divisibility into a path budget and normalize the three branch weights 1, 1, p^(-s). Compare binary exclusion with ternary retention of discriminants 5 and 8.
+
+For full ternary coverage on the first k primes with product P, log maximum height equals log P up to O(log p_k). Draw a minimum in each signature box. Subdivision leaves that minimum in one child, explaining why keeping old fields costs nothing extra at these levels. This does not apply to an arbitrary pre-existing collection.
+
+Finish with a distinction between exponential rate and exact coverage. Under Dirichlet GRH, the limiting rate at height P^alpha for positive alpha reaches log 3 at alpha = 1/3. The upper bound alone is unconditional. Refer to LXVI Sections 7–10, [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/Ramification.lean) and [ternary checks](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/ternary.csv). Next investigate unconditional rates, the gap between the first and second power of p_k in the height premium, and branch-dependent eligibility.
 
 ### A point, a reply and a price
 

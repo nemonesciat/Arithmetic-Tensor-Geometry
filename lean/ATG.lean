@@ -1,3 +1,4 @@
+import ATG.Ramification
 import ATG.HeightPrice
 import ATG.Discovery
 import ATG.PrimePrice
@@ -205,3 +206,9 @@ import ATG.CyclicRecovery
 #print axioms ATG.HeightPrice.saturation
 #print axioms ATG.HeightPrice.interval
 #print axioms ATG.HeightPrice.swap_loss
+
+#print axioms ATG.Ramification.capacity
+#print axioms ATG.Ramification.attainable
+#print axioms ATG.Ramification.binary
+#print axioms ATG.Ramification.ternary
+#print axioms ATG.Ramification.conservation
