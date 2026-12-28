@@ -1,0 +1,72 @@
+{
+  "format": "tensor-space.figure/1",
+  "mode": "components",
+  "selected": "C",
+  "data": {
+    "contributions": [
+      [
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        -2,
+        2,
+        0,
+        -1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ]
+    ],
+    "output": [
+      0,
+      2,
+      0,
+      -1,
+      1,
+      0,
+      0,
+      0,
+      1
+    ]
+  },
+  "title": "One output from three slices",
+  "caption": "Each lower tile multiplies one column of the left matrix by the matching row of the right. Sum corresponding cells to recover the output. Darker cells have larger magnitude.",
+  "evidence": "Numerical illustration   /   t = 0",
+  "width": 900,
+  "height": 573,
+  "options": {
+    "node": "C",
+    "view": "components",
+    "style": "color",
+    "title": "One output from three slices",
+    "number": 1,
+    "link": ""
+  },
+  "input": {
+    "format": "tensor-space.schematic/1",
+    "source": "A = matrix(1,2,0,0,1,0,0,0,1)\nB = matrix(2,0,0,-1,1,0,0,0,1)\nC[i,k] = A[i,j] B[j,k]",
+    "t": 0,
+    "layout": {}
+  }
+}

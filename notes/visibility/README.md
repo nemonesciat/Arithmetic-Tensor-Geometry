@@ -1,5 +1,9 @@
 # Generation, evolution and observation
 
+[Paper LXI · What Frobenius cycles forget](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Frobenius-and-global-tensor-geometry) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxi-frobenius.pdf) · [Typst](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxi-frobenius.typ) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/FrobeniusFlags.lean) · [Exact checks](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/check_flags.py)
+
+A calibrated pair distinguishes point and line actions. The comparison bound assumes independent uniform flags and a preset schedule. See the wiki for the scope of the Lean checks.
+
 [Paper LX · Temporary defects and local transport on trees](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Temporary-defects-and-local-transport) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lx-barrier.pdf) · [TeX](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lx-barrier.tex) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/LocalBarrier.lean) · [Finite checks](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/check_barrier.py)
 
 One-site repair exposes intermediate failed checks. Lean checks the submodular path argument, the edge-list specialization and the pivot count. The geometric realization and tradeoff remain manuscript results.

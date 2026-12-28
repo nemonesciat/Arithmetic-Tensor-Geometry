@@ -1,3 +1,4 @@
+import ATG.FrobeniusFlags
 import ATG.LocalBarrier
 import ATG.LocalRevision
 import ATG.Revision
@@ -168,3 +169,9 @@ import ATG.CyclicRecovery
 #print axioms ATG.LocalBarrier.cut_submod
 #print axioms ATG.LocalBarrier.cut_monotone
 #print axioms ATG.LocalBarrier.odd_count
+
+#print axioms ATG.FrobeniusFlags.partners
+#print axioms ATG.FrobeniusFlags.separates
+#print axioms ATG.FrobeniusFlags.transport
+#print axioms ATG.FrobeniusFlags.fixed_power
+#print axioms ATG.FrobeniusFlags.deletion_bound

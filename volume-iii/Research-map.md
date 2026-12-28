@@ -1,5 +1,13 @@
 # Volume III · The geometry of mathematical information
 
+### Local observations and a common frame
+
+[Paper LXI · What Frobenius cycles forget](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Frobenius-and-global-tensor-geometry) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxi-frobenius.pdf) · [Typst](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxi-frobenius.typ) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/FrobeniusFlags.lean) · [Exact checks](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/check_flags.py) · [Updated 16-page guide](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/compact/ATG-16.pdf) · [Original edition](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/compact/ATG-16-original.pdf)
+
+Begin with the two roots of x² + 1 modulo 5 and the conjugate pair over the quadratic extension at 3. Separate absolute Frobenius on functions, arithmetic Frobenius on geometric values and the conjugacy class of an unramified prime. Draw the seven-point plane twice with the same coordinates. Highlight z = 0 and the two distinct shear centers. On the dual drawing replace each center with its pencil. Have the reader count 3 versus 1 before introducing the multiplication tensor.
+
+Teach the distinction between a separate relabeling at every prime and one relabeling for all actions. Derive the nonabelian H¹ restriction map and the index 24 calculation. Return to Paper LX for a different cost, the number of simultaneously failed constraints. Neither index nor defect count equals the number of comparisons. The deletion estimate belongs in the observation chapter with a sampling assumption. Keep the calibrated-pair experiment separate from the arithmetic input. Open problem for the workshop — what ramified decomposition groups, or other intrinsically available data, can supply the missing alignment?
+
 **Can the inhabitants of a mathematical world discover its laws using only the experiments their world permits?**
 
 Begin with two worlds whose instruments give the same reading. Learn how a tensor generates a record, how feedback changes that record and how an observer can test what remains. The closing experiment asks whether a system can afford to correct its own errors.
