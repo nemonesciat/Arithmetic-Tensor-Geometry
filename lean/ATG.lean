@@ -2,6 +2,7 @@ import ATG.LinkTensor
 import ATG.RestrictionCost
 import ATG.CircuitPrice
 import ATG.SelectionCost
+import ATG.AccessCost
 import ATG.Forbidden
 import ATG.LocalGap
 import ATG.GaloisCapacity
@@ -254,3 +255,9 @@ import ATG.CyclicRecovery
 #print axioms ATG.SelectionCost.tail
 #print axioms ATG.SelectionCost.pick_ok
 #print axioms ATG.SelectionCost.search_menu
+#print axioms ATG.AccessCost.parity_pullback
+#print axioms ATG.AccessCost.path_boundary
+#print axioms ATG.AccessCost.closed_cut
+#print axioms ATG.AccessCost.packet
+#print axioms ATG.AccessCost.histogram
+#print axioms ATG.AccessCost.line_tail

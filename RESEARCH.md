@@ -14,7 +14,7 @@ The [master guide](compact/master/ATG-Master.pdf) surveys Papers I–LXX on page
 | XXXIII–XLIII | [Learning, dynamics and measurement](#learning-dynamics-and-measurement) |
 | XLIV–LIII | [Witnesses, networks and computation](#witnesses-networks-and-computation) |
 | LIV–LX | [Obstructions and transport](#obstructions-and-transport) |
-| LXI–LXXIII | [Primes, transformations and circuit cost](#primes-transformations-and-circuit-cost) |
+| LXI–LXXIV | [Primes, transformations and circuit cost](#primes-transformations-and-circuit-cost) |
 
 [Reading guides and experiments](#reading-guides-and-experiments) · [Four proofs for review](#four-results-for-review)
 
@@ -137,6 +137,7 @@ The [master guide](compact/master/ATG-Master.pdf) surveys Papers I–LXX on page
 | LXXI | [The price of one global permutation](notes/visibility/paper-lxxi-restriction.pdf) | [Typst](notes/visibility/paper-lxxi-restriction.typ) · [Wiki](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/The-price-of-one-global-permutation) · [Lean arithmetic](lean/ATG/RestrictionCost.lean) · [Calculator](notes/visibility/restriction_cost.py) |
 | LXXII | [Which nonlinear gates can we afford to omit?](notes/visibility/paper-lxxii-circuits.pdf) | [Typst](notes/visibility/paper-lxxii-circuits.typ) · [Wiki](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/The-geometry-of-nonlinear-circuit-cost) · [Lean](lean/ATG/CircuitPrice.lean) · [Exact checker](notes/visibility/check_lxxii.py) |
 | LXXIII | [The geometry of selection](notes/visibility/paper-lxxiii-selection.pdf) | [Typst](notes/visibility/paper-lxxiii-selection.typ) · [Wiki](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/The-geometry-of-selection) · [Lean](lean/ATG/SelectionCost.lean) · [Exact checker](notes/visibility/check_lxxiii.py) |
+| LXXIV | [The cost of accessible existence](notes/visibility/paper-lxxiv-access.pdf) | [Typst](notes/visibility/paper-lxxiv-access.typ) · [Wiki](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Accessible-existence) · [Lean](lean/ATG/AccessCost.lean) · [Exact checker](notes/visibility/check_lxxiv.py) |
 
 [Back to contents](#research-papers)
 
