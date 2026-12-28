@@ -1,6 +1,16 @@
 # Volume III · The geometry of mathematical information
 
 
+### Cheap questions can require larger discriminants
+
+[Paper LXVI · The discriminant price of cheap discovery](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/The-discriminant-price-of-cheap-discovery) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxvi-height.pdf) · [Typst](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxvi-height.typ) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/HeightPrice.lean) · [Exact check](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/check_height.py) · [Data](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/height.csv) · Review draft outside the indexed collection.
+
+Open with discriminants 5 and 8. Replace 8 by 17 to make the cheapest prime both available and decisive. Draw three horizontal scales for 256 labels ending at 849, 3137 and 53881. Separate the price of having enough fields, the price of avoiding ramification and the price of covering every word. The full binary tree explains why adaptivity cannot improve the absolute floor.
+
+Pair the interval threshold M > 2R with 13 and 17 modulo 5. They have equal splitting signs and unequal residues. Then put eight labels in two groups of four at five. Each group has two residue boxes. Count forced collisions and apply the product formula to the Vandermonde product. Credit Gallagher. Treat maximum discriminant, its bit length and runtime separately.
+
+For the tower diagram, retain 5 and successively introduce factors 13, 17, 73. Show tests 2, 3, 7 and the triangular sign matrix in Section 4. Research priorities are a height bound for nested constructions, a matching bound for the sign coverage threshold, and a comparison with protocols that allow ramification or update eligibility at each branch. None is settled here.
+
 ### A point, a reply and a price
 
 [Paper LXV · What determines the price of discovery?](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/What-determines-the-price-of-discovery) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxv-discovery.pdf) · [Typst](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxv-discovery.typ) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/Discovery.lean) · [Exact check](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/check_discovery.py) · Review draft outside the indexed collection.

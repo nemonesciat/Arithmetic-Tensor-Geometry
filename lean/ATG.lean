@@ -1,3 +1,4 @@
+import ATG.HeightPrice
 import ATG.Discovery
 import ATG.PrimePrice
 import ATG.DimensionSearch
@@ -200,3 +201,7 @@ import ATG.CyclicRecovery
 #print axioms ATG.Discovery.path_bounds
 #print axioms ATG.Discovery.preserve_optimum
 #print axioms ATG.Discovery.required_cut
+
+#print axioms ATG.HeightPrice.saturation
+#print axioms ATG.HeightPrice.interval
+#print axioms ATG.HeightPrice.swap_loss
