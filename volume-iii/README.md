@@ -1,5 +1,9 @@
 # Volume III — The Geometry of Mathematical Information
 
+[Paper LXII · How many transformations must be observed together?](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Observation-order-and-hidden-trace) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxii-order.pdf) · [Typst](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxii-order.typ) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/ObservationOrder.lean) · [Exact checks](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/check_order.py)
+
+[Primes, Galois groups and tensor transformations](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Primes-Galois-groups-and-tensor-transformations) · Review draft outside the indexed collection.
+
 [Paper LX · Temporary defects and local transport on trees](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Temporary-defects-and-local-transport) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lx-barrier.pdf) · [TeX](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lx-barrier.tex) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/LocalBarrier.lean) · [Finite checks](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/check_barrier.py)
 
 One-site repair exposes intermediate failed checks. Lean checks the submodular path argument, the edge-list specialization and the pivot count. The geometric realization and tradeoff remain manuscript results.

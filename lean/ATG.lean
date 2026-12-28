@@ -1,3 +1,4 @@
+import ATG.ObservationOrder
 import ATG.FrobeniusFlags
 import ATG.LocalBarrier
 import ATG.LocalRevision
@@ -175,3 +176,8 @@ import ATG.CyclicRecovery
 #print axioms ATG.FrobeniusFlags.transport
 #print axioms ATG.FrobeniusFlags.fixed_power
 #print axioms ATG.FrobeniusFlags.deletion_bound
+
+#print axioms ATG.ObservationOrder.hidden
+#print axioms ATG.ObservationOrder.visible
+#print axioms ATG.ObservationOrder.align
+#print axioms ATG.ObservationOrder.commonFrame

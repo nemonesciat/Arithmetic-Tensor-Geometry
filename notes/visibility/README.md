@@ -1,5 +1,9 @@
 # Generation, evolution and observation
 
+[Paper LXII · How many transformations must be observed together?](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Observation-order-and-hidden-trace) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxii-order.pdf) · [Typst](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxii-order.typ) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/ObservationOrder.lean) · [Exact checks](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/check_order.py)
+
+[Primes, Galois groups and tensor transformations](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Primes-Galois-groups-and-tensor-transformations) · Review draft outside the indexed collection.
+
 [Paper LXI · What Frobenius cycles forget](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Frobenius-and-global-tensor-geometry) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxi-frobenius.pdf) · [Typst](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxi-frobenius.typ) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/FrobeniusFlags.lean) · [Exact checks](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/check_flags.py)
 
 A calibrated pair distinguishes point and line actions. The comparison bound assumes independent uniform flags and a preset schedule. See the wiki for the scope of the Lean checks.

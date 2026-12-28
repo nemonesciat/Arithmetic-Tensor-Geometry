@@ -6,6 +6,10 @@
 [How to reuse a proof](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Reusing-the-library) · [Lean modules](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/lean/) · [Machine-readable catalogue](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/library.json)
 <!-- /library -->
 
+[Paper LXII · How many transformations must be observed together?](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Observation-order-and-hidden-trace) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxii-order.pdf) · [Typst](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxii-order.typ) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/ObservationOrder.lean) · [Exact checks](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/check_order.py)
+
+[Primes, Galois groups and tensor transformations](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Primes-Galois-groups-and-tensor-transformations) · Review draft outside the indexed collection.
+
 [Updated 16-page guide](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/compact/ATG-16.pdf) · [Original edition](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/compact/ATG-16-original.pdf) · [Source and diagrams](compact/)
 
 [Paper LXI · What Frobenius cycles forget](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Frobenius-and-global-tensor-geometry) · [Review draft](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxi-frobenius.pdf) · Outside the indexed collection.

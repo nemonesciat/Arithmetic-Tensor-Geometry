@@ -1,5 +1,17 @@
 # Volume III · The geometry of mathematical information
 
+### Order of a joint observation
+
+[Paper LXII · How many transformations must be observed together?](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Observation-order-and-hidden-trace) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxii-order.pdf) · [Typst](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxii-order.typ) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/ObservationOrder.lean) · [Exact checks](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/check_order.py)
+
+[Primes, Galois groups and tensor transformations](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Primes-Galois-groups-and-tensor-transformations) · Review draft outside the indexed collection.
+
+Start with the three square roots of 5, 41 and 821. Draw a sheet for each choice of signs and color the three commuting flips attached to 23, 19 and 31. The eight sign sheets describe the common splitting field. The two 30-label actions are separate constructions made from cosets of its subgroups. Build those next. Ask students to count fixed labels at orders one, two and three. In Tensor Space keep the same sheet labels for all three transformations and highlight the intersection of their fixed masks.
+
+Move to the trace slices in §2. On a three-by-three upper triangle, shade row one and show how adding (1,1,0) preserves two readings. Then display the third independent input. Explain the trace pairing and the rank of a separating functional in §3 before comparing the two label budgets in §6. The lower bound applies to the first unequal mark over finite p-groups, including actions with multiple orbits. The model-relative optimum uses a single orbit. Ask whether the gap in the linear term can be closed.
+
+End with §7. Use the finite quotients of the p-adic integers and then the products of independent binary groups. Bounded simultaneous arity and bounded total query count are separate questions. Keep Galois descent of forms distinct from ordinary scalar extension. The Lean bridge covers the common bijection, commutation and full-basis obstruction. The arithmetic realization, minima and profinite result are manuscript proofs.
+
 ### Local observations and a common frame
 
 [Paper LXI · What Frobenius cycles forget](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Frobenius-and-global-tensor-geometry) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxi-frobenius.pdf) · [Typst](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxi-frobenius.typ) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/FrobeniusFlags.lean) · [Exact checks](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/check_flags.py) · [Updated 16-page guide](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/compact/ATG-16.pdf) · [Original edition](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/compact/ATG-16-original.pdf)
