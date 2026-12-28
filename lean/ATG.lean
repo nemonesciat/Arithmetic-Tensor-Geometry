@@ -3,6 +3,7 @@ import ATG.RestrictionCost
 import ATG.CircuitPrice
 import ATG.SelectionCost
 import ATG.AccessCost
+import ATG.BoundedTests
 import ATG.Forbidden
 import ATG.LocalGap
 import ATG.GaloisCapacity
@@ -261,3 +262,14 @@ import ATG.CyclicRecovery
 #print axioms ATG.AccessCost.packet
 #print axioms ATG.AccessCost.histogram
 #print axioms ATG.AccessCost.line_tail
+#print axioms ATG.BoundedTests.must_hit
+#print axioms ATG.BoundedTests.packing
+#print axioms ATG.BoundedTests.aggregate
+#print axioms ATG.BoundedTests.telescope
+#print axioms ATG.BoundedTests.amplification
+#print axioms ATG.BoundedTests.first_detection
+#print axioms ATG.BoundedTests.toggle
+#print axioms ATG.BoundedTests.complements
+#print axioms ATG.BoundedTests.ray_bound
+#print axioms ATG.BoundedTests.adjacency_gap
+#print axioms ATG.BoundedTests.discard
