@@ -14,7 +14,7 @@ The [master guide](compact/master/ATG-Master.pdf) surveys Papers I–LXX on page
 | XXXIII–XLIII | [Learning, dynamics and measurement](#learning-dynamics-and-measurement) |
 | XLIV–LIII | [Witnesses, networks and computation](#witnesses-networks-and-computation) |
 | LIV–LX | [Obstructions and transport](#obstructions-and-transport) |
-| LXI–LXXV | [Primes, transformations and circuit cost](#primes-transformations-and-circuit-cost) |
+| LXI–LXXVI | [Primes, transformations and circuit cost](#primes-transformations-and-circuit-cost) |
 
 [Reading guides and experiments](#reading-guides-and-experiments) · [Four proofs for review](#four-results-for-review)
 
@@ -139,12 +139,15 @@ The [master guide](compact/master/ATG-Master.pdf) surveys Papers I–LXX on page
 | LXXIII | [The geometry of selection](notes/visibility/paper-lxxiii-selection.pdf) | [Typst](notes/visibility/paper-lxxiii-selection.typ) · [Wiki](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/The-geometry-of-selection) · [Lean](lean/ATG/SelectionCost.lean) · [Exact checker](notes/visibility/check_lxxiii.py) |
 | LXXIV | [The cost of accessible existence](notes/visibility/paper-lxxiv-access.pdf) | [Typst](notes/visibility/paper-lxxiv-access.typ) · [Wiki](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Accessible-existence) · [Lean](lean/ATG/AccessCost.lean) · [Exact checker](notes/visibility/check_lxxiv.py) |
 | LXXV | [Bounded tests and the price of a limit](notes/visibility/paper-lxxv-bounded.pdf) | [Typst](notes/visibility/paper-lxxv-bounded.typ) · [Wiki](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Bounded-tests-and-the-price-of-a-limit) · [Lean](lean/ATG/BoundedTests.lean) · [Exact checker](notes/visibility/check_lxxv.py) |
+| LXXVI | [Joint conjugacy and the number of excursion legs](notes/visibility/paper-lxxvi-joint.pdf) | [Typst](notes/visibility/paper-lxxvi-joint.typ) · [Wiki](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Joint-invariants-and-excursion-legs) · [Review](notes/visibility/review-lxxvi.md) · [Exact checker](notes/visibility/check_lxxvi.py) |
 
 [Back to contents](#research-papers)
 
 ## Reading guides and experiments
 
 ### Arithmetic and tensor geometry
+
+- [Langlands program](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Langlands-program) · [Function fields](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Liu-and-global-transfer) · [Number fields](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Langlands-over-number-fields)
 
 - [Rank and iteration · four-page book insert](companions/Rank-and-iteration.pdf) · [Volume I](chapters/06a-rank-and-iteration.md) · [Volume II](volume-ii/chapters/11a-universal-rank.md) · [Volume III workshop](volume-iii/Rank-under-feedback.md)
 - [Synthetic arithmetic cohomology · eight illustrated pages](companions/synthetic-arithmetic-cohomology/Synthetic-arithmetic-cohomology.pdf) · [Reading guide](notes/applied-atg/synthetic-arithmetic-cohomology.md)
