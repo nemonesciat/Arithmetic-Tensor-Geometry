@@ -1,0 +1,225 @@
+\fchapter{GENERATION}{1}{An elementary measurement problem}
+\setlength{\parskip}{4.8pt}\setlength{\abovedisplayskip}{9pt}\setlength{\belowdisplayskip}{9pt}
+\fsec{1}{1.1}{Differences at three stations}
+\noindent The difference in elevation of two points may be determined without reference to sea level. A whole survey may be carried out in this way. However closely the network of observations covers the country, the assignment of a height to any one point still requires a choice of origin.
+
+Consider three lamps arranged at the vertices of a triangle. Each bears a dial whose setting is an integer, positive, negative or zero. Denote the settings by $a,b,c$ in cyclic order, beginning at the lower left. Along each oriented edge we record the setting at its end less the setting at its beginning.
+\fplate{\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,thick]
+\foreach \u/\v/\w/\dx in {2/4/7/0,5/7/10/7}{
+\begin{scope}[shift={(\dx,0)}]
+\foreach \x/\y/\n/\t in {0/0/a/\u,4/0/b/\v,2/2.3/c/\w}
+\node[circle,fill=mist,draw=sea,minimum size=9mm] (\n) at (\x,\y) {$\t$};
+\draw[->] (a) -- node[below] {$+2$} (b);
+\draw[->] (b) -- node[right=4pt] {$+3$} (c);
+\draw[->] (c) -- node[left=4pt] {$-5$} (a);
+\end{scope}}
+\end{tikzpicture}
+\end{center}}
+\noindent Both triangles give the readings $(2,3,-5)$. Indeed the first two differences determine $b=a+2$ and $c=a+5$, where $a$ is arbitrary. The last difference is already determined, since
+\[
+                 (b-a)+(c-b)+(a-c)=0 .
+\]
+The freedom to choose a common level is accompanied here by a relation among the observations.
+
+\sub{A change of measurement}
+Suppose that the last reading is replaced by $3a-c$. The sum of the three readings is now $2a$. In the left-hand triangle the readings are $(2,3,-1)$, from which we recover $a=2$, $b=4$ and $c=7$. In the right-hand triangle the last reading is $5$.
+
+There remains a restriction of a different kind. The triple $(2,3,0)$, for example, would require $a=5/2$. Over the rational numbers this would occasion no difficulty. Over the integers the question of existence has become a question of divisibility.
+
+\fsec{2}{1.2}{Tensor contraction}
+\noindent Let $u,v,w$ be the successive readings of the modified instrument. Summing the equations and then solving for the settings gives
+\[
+ a=\frac{u+v+w}{2},\qquad b=a+u,\qquad c=a+u+v.
+\]
+If the sum is even these expressions are integers, and substitution gives $3a-c=2a-u-v=w$. Conversely, the sum of the readings at any integral setting is even. Thus the admissible triples are precisely those of even sum, and each determines a unique setting.
+
+\sub{The tensor of a linear map}
+Let $X$ and $Y$ be copies of $\Z^3$ representing the settings and the readings respectively. With $x=(a,b,c)^{\mathsf T}$ and $y=(u,v,w)^{\mathsf T}$, the measurement $y=Dx$ has the coordinate expression
+\[
+ D=\begin{pmatrix}-1&1&0\\0&-1&1\\3&0&-1\end{pmatrix},
+ \qquad y_i=\sum_{j=1}^3 D_{ij}x_j .
+\]
+\noindent\begin{minipage}[c]{.51\linewidth}
+\includegraphics[width=\linewidth,trim=70 114 70 54,clip]{readings.pdf}
+\end{minipage}\hfill
+\begin{minipage}[c]{.455\linewidth}
+\tagline{FIGURE 1\quad / \quad CONTRACTION}\par
+\small The joined ends denote summation over $j$. The free index $i$ specifies a reading. For $i=3$ the sum is $3x_1-x_3$.
+\end{minipage}\par
+\vspace{8pt}
+\noindent The dual module $X^*=\operatorname{Hom}_{\Z}(X,\Z)$ has as a basis the three coordinate functions $e^j(x)=x_j$. In terms of these functions and the standard basis $f_i$ of $Y$, the tensor of $D$ is
+\[
+             \sum_{i,j}D_{ij}\,f_i\otimes e^j\ \in Y\otimes_{\Z}X^* .
+\]
+Evaluation of a linear function on a vector pairs an element of $X^*$ with an element of $X$. Applying this pairing to the tensor above and the vector $x$ is the operation of \emph{contraction}. The resulting vector is $Dx$.
+
+The sum of the readings is itself a contraction, this time with the linear function $s=(1,1,1)$ on $Y$. The identity $sD=(2,0,0)$ expresses the divisibility condition in terms of the map alone.
+
+\fsec{3}{1.3}{Invariance and equivariance}
+\noindent The two measurements of the preceding discussion belong to a single family. For an integer $m$ put
+\[
+ D_m(a,b,c)=(b-a,c-b,ma-c).
+\]
+The original measurement is $D_1$ and the modified measurement is $D_3$. Writing $\mathbf{1}=(1,1,1)$, we have
+\[
+ D_m(x+t\mathbf{1})=D_mx+(0,0,(m-1)t).
+\]
+Thus $D_1$ is \emph{invariant} under every common translation of the settings. For $m\ne1$ the only such translation preserving the readings over $\Z$ is the identity.
+
+\sub{Interchange of tensor factors}
+Consider two copies of the same instrument, with settings $x$ and $z$. The array of pairwise products of their readings is the tensor $D_mx\otimes D_mz$. Interchanging the two instruments transposes this array.
+
+Let $\tau_X$ denote the linear map taking $x\otimes z$ to $z\otimes x$, and define $\tau_Y$ similarly. The relation between the two interchanges is expressed by the following commutative diagram.
+\fplate{\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,thick]
+\node (a) at (0,0) {$x\otimes z$};
+\node (b) at (6,0) {$z\otimes x$};
+\node (c) at (0,-2) {$D_mx\otimes D_mz$};
+\node (d) at (6,-2) {$D_mz\otimes D_mx$};
+\draw[->,sea] (a)--node[above]{$\tau_X$}(b);
+\draw[->,sea] (c)--node[below]{$\tau_Y$}(d);
+\draw[->] (a)--node[left]{$D_m\otimes D_m$}(c);
+\draw[->] (b)--node[right]{$D_m\otimes D_m$}(d);
+\end{tikzpicture}
+\end{center}}
+\noindent Both compositions send $x\otimes z$ to $D_mz\otimes D_mx$. Since simple tensors generate $X\otimes_{\Z}X$, the compositions agree everywhere. This compatibility of the two actions is called \emph{equivariance}.
+
+For example, take $m=3$, $x=(1,0,0)$ and $z=(0,1,0)$. The entry in position $(3,1)$ is initially $3\cdot1=3$. After interchange it is $0\cdot(-1)=0$, the former entry in position $(1,3)$. The entries on the main diagonal, in contrast, are individually invariant under transposition.
+
+The distinction admits a simple geometric description. Regard the pairs $(i,j)$ as points of a square lattice. Interchange is reflection in the diagonal. Each point on the diagonal is fixed, while the points off it occur in pairs, one on either side. A symmetric array assigns equal values to the two members of each pair.
+
+\fsec{4}{1.4}{The cohomology of a measurement}
+\noindent A change of origin on the three dials alters the readings by an element of $D_m\Z^3$. Two records $y,y'$ can therefore be reconciled by such a change precisely when $y-y'\in D_m\Z^3$. The possible discrepancies, up to changes of origin, form the quotient group $\Z^3/D_m\Z^3$.
+
+\sub{A complex in two degrees}
+Place the settings in degree zero and the readings in degree one.
+\[
+ 0\longrightarrow \underbrace{\Z^3}_{C^0}
+ \xrightarrow{\ D_m\ }\underbrace{\Z^3}_{C^1}\longrightarrow 0 .
+\]
+A sequence of abelian groups and homomorphisms in which every two successive maps have zero composite is a \emph{cochain complex}. In degree $i$ the image of the preceding map lies in the kernel of the following one. The quotient of this kernel by that image is the \emph{cohomology group} $H^i$. In the present case
+\[
+ H^0=\ker D_m,\qquad H^1=\Z^3/D_m\Z^3 .
+\]
+A record $y$ arises from some setting precisely when its class in $H^1$ vanishes. If $x$ is one such setting, the full set of solutions is the translate $x+H^0$.
+
+\sub{Calculation of the groups}
+The equations $D_mx=0$ give $a=b=c$ and $(m-1)a=0$. To compute $H^1$, send $(u,v,w)$ to the class of its sum in $\Z/(m-1)\Z$. This map is onto, since $(0,0,w)$ represents the class of $w$. Its kernel is the image of $D_m$. Indeed, every image has sum $(m-1)a$, and if the sum has this form, $b=a+u$ and $c=b+v$ complete a solution. Hence
+\[
+\begin{array}{c|cc}
+ & H^0 & H^1\\ \hline
+ m=1 & \Z(1,1,1)&\Z\\
+ m\ne1&0&\Z/(m-1)\Z .
+\end{array}
+\]
+For $m=1$ the obstruction is the sum itself. For $m=3$ it is the residue of the sum modulo two. For $m=2$ every integral record has a unique integral antecedent.
+
+\fsec{5}{1.5}{Reduction modulo a prime}
+\noindent Suppose that each dial has $p$ equally spaced positions, with the last followed again by the first. For prime $p$ the settings may be regarded as elements of the field $\F_p=\Z/p\Z$. The equations defining $D_3$ retain their form. Their solutions depend on the characteristic of the field.
+\fplate{\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \p/\d in {2/0,3/4.3,5/8.6}{
+\begin{scope}[shift={(\d,0)}]
+\draw[sea,thick] (0,0) circle (.92);
+\foreach \i in {1,...,\p}{
+\pgfmathtruncatemacro{\k}{\i-1}
+\node[circle,inner sep=2pt,fill=white] at ({90-360*\k/\p}:.92) {$\k$};}
+\draw[fire,very thick,->] (0,0) -- ({90-720/\p}:.66);
+\fill[fire] (0,0) circle (1.3pt);
+\node at (0,-1.53) {$2\equiv\pgfmathparse{int(mod(2,\p))}\pgfmathresult\pmod{\p}$};
+\end{scope}}
+\end{tikzpicture}
+\end{center}}
+\noindent For $D_3$ a simultaneous advance of one position adds two to the last reading. The arrows indicate this increment on dials of two, three and five positions. On the first dial the two steps constitute a complete revolution.
+
+At an odd prime, division by two is possible and the formula on page~\pageref{r2} gives a unique solution for every triple. In characteristic two the maps $D_3$ and $D_1$ coincide. Exactly four of the eight records occur, each with two antecedents. For instance, $(0,1,1)$ is the image of both $(0,0,1)$ and $(1,1,0)$.
+
+\sub{Reduction and the kernel}
+Over the integers the kernel of $D_3$ is zero. Its reduction modulo two is therefore zero. The kernel of the reduced map, on the other hand, is the line spanned by $(1,1,1)$. The origin of this line can be seen in an identity over the integers,
+\[
+               D_3(1,1,1)=2(0,0,1).
+\]
+The vector $(0,0,1)$ has odd sum. Its class in $H^1$ is consequently nonzero, although twice the class is zero. Such a class is called a \emph{torsion element} of order two. Upon reduction, the common translation $(1,1,1)$ therefore lies in the kernel.
+
+More generally, for $m\ne1$ the integral kernel of $D_m$ is zero. A diagonal line appears in the kernel over $\F_p$ precisely at the primes dividing $m-1$. For $m=7$ these are the primes two and three.
+
+\fsec{6}{1.6}{The spectrum of the integers}
+\noindent The maps $D_3$ and $D_5$ have the same rank over every prime field. Nevertheless $(0,0,2)$ belongs to the integral image of $D_3$ alone. The sum of the readings for $D_5$ must be divisible by four. The ranks over fields detect the exceptional prime, but lose its multiplicity.
+
+\sub{Points and residue fields}
+The points of the \emph{spectrum} $\spc R$ of a commutative ring are its prime ideals. The residue field at a prime ideal $\mathfrak p$ is the fraction field of $R/\mathfrak p$. In $\Z$ the prime ideals are $(0)$ and the ideals $(p)$ generated by positive primes. The point $(0)$ has residue field $\Q$ and is called the \emph{generic point}.
+\fplate{\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\node (q) at (0,0) {$ (0)\quad\Q$};
+\foreach \p/\x in {2/-4.5,3/-1.5,5/1.5,7/4.5}{
+\node (p) at (\x,-1.5) {$ (\p)\quad\F_{\p}$};
+\draw[->,sea] (q) -- (p);
+}
+\node[fire] at (-4.5,-2.1) {\small rank two};
+\node at (1.5,-2.1) {\small rank three at every odd prime};
+\end{tikzpicture}
+\end{center}}
+\noindent The arrows indicate specialization, corresponding to the inclusions $(0)\subset(p)$. The ranks shown are those of $D_3$. Its first two rows remain independent over every field and its determinant is two. Each matrix is obtained directly from the integral one. A field homomorphism $\Q\to\F_p$ would have to send the invertible element $p$ to zero.
+
+\sub{The absence of a common base field}
+Every field contains a prime field. A different question arises for $\spc\Z$. To regard it as a scheme over a field $k$ would require a unital homomorphism $k\to\Z$. In positive characteristic some prime would vanish in $\Z$. In characteristic zero the image of $1/2$ would be an integer inverse of two. Neither is possible.
+
+For affine schemes the product over a base is described by the tensor product of their rings over the base ring. Taking two copies of $\spc\Z$ over $\spc\Z$ itself gives
+\[
+ \Z\otimes_{\Z}\Z\simeq\Z,\qquad a\otimes b\longmapsto ab .
+\]
+Indeed $a\otimes b=ab\otimes1$. The product is again $\spc\Z$, and the two projections coincide. On a curve over a field the two projections from its square allow two points to vary independently. The construction above gives no such freedom.
+
+\fsec{7}{1.7}{Optional problems}
+\hypertarget{work1}{}
+\noindent Throughout the following problems $D_m(a,b,c)=(b-a,c-b,ma-c)$. The settings and readings are integral unless another coefficient ring is specified.
+
+\task{1}{Minimal corrections.}
+An observed record for $D_3$ is $(2,3,0)$. A correction of one unit in one coordinate has cost one. Determine all corrections of least total cost and the settings corresponding to the corrected records. Which corrections are consistent with the additional observation $a=2$?
+
+\task{2}{Linear tests modulo two.}
+Determine all triples $\alpha,\beta,\gamma\in\F_2$ for which
+\[
+               \alpha u+\beta v+\gamma w=0\pmod 2
+\]
+on the integral image of $D_3$. Can membership in the integral image of $D_5$ be decided from the three residues modulo two, even if the test is allowed to be nonlinear?
+
+\task{3}{The boundary of a triangle.}
+Adjoin to the complex for $D_1$ a copy of $\Z$ in degree two, with differential $s(u,v,w)=u+v+w$ from degree one. Verify the complex condition and compute its cohomology. Explain why $(2,3,-4)$ no longer represents a class in degree one. Can the same differential be used with $D_3$?
+
+\task{4}{The exponent of a prime.}
+Suppose $m=1+2^r$ with $r\ge1$ unknown. For each chosen $k\ge1$ one may determine whether a common translation by one preserves the readings modulo $2^k$. Describe the answers as $k$ increases. If $1\le r\le16$, find the least number of observations sufficient in the worst case when each choice of $k$ may depend on the preceding answers.
+
+\task{5}{Factorization of an observed tensor.}
+Let $x,z\in\Q^3$. Given the nonzero tensor $D_3x\otimes D_3z$, determine all pairs yielding the same tensor. Discuss separately the restriction $x=z$ and the case of the zero tensor.
+
+\task{6}{Cost of a parity test.}
+A circuit over $\F_2$ computes $u+v+w$ using gates that add two inputs. Constants and wires are free. Determine the minimum number of gates, first for the three given inputs and then with $u+v$ also supplied. Account separately for the formation of this additional input.
+
+\clearpage\fsec{8}{1.8}{Solutions}
+\task{1}{Minimal corrections.}
+The original sum is odd. Each change of a single coordinate by one makes it even, so the minimum cost is one. Applying the inverse formula on page~\pageref{r2} gives the following settings.
+\[
+\begin{array}{c|ccc}
+ \text{coordinate altered}&u&v&w\\\hline
+ -1 &(2,3,6)&(2,4,6)&(2,4,7)\\
+ +1 &(3,6,9)&(3,5,9)&(3,5,8)
+\end{array}
+\]
+The condition $a=2$ selects the first row and leaves all three possibilities within that row.
+
+\task{2}{Linear tests modulo two.}
+The settings $(0,1,0)$ and $(0,0,1)$ imply $\alpha-\beta=0$ and $\beta-\gamma=0$. Thus all three coefficients agree. Both constant choices suffice by the parity criterion. For $D_5$ the records $(0,0,2)$ and $(0,0,0)$ have identical residues, although only the latter belongs to the image.
+
+\task{3}{The boundary of a triangle.}
+Since $sD_1=0$, the augmented sequence is a complex. The kernel of $D_1$ is the diagonal copy of $\Z$, its image is $\ker s$, and $s$ is onto. The groups in order are $\Z,0,0$. The given record has sum one and hence fails to lie in $\ker s$. For $D_3$ the composite is $2a$, which need not vanish.
+
+\task{4}{The exponent of a prime.}
+A translation preserves the readings precisely when $2^k$ divides $2^r$, that is, when $k\le r$. The choice $k=9$ divides the sixteen possibilities equally. Three further bisections determine $r$. Fewer than four binary observations distinguish at most eight cases, even with adaptive choices.
+
+\task{5}{Factorization.}
+Put $y=D_3x$ and $v=D_3z$. Any nonzero column of the array spans the line through $y$. A second factorization therefore has first factor $\lambda y$ for some $\lambda\in\Q^\times$. Comparison of a nonzero row forces the second factor to be $\lambda^{-1}v$. Since $D_3$ is invertible over $\Q$, all pairs are $(\lambda x,\lambda^{-1}z)$. Equal factors require $\lambda^2=1$. For the zero tensor at least one vector vanishes and the other is arbitrary.
+
+\task{6}{Cost of a parity test.}
+One gate depends on at most two original inputs. Two gates suffice, forming $u+v$ and then adding $w$. If the partial sum is supplied, only the second gate is needed. The first accounts for the cost of preparing the partial sum.

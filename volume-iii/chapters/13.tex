@@ -1,0 +1,192 @@
+\fchapter{OBSERVATION}{13}{Local sections and global classes}
+\fsec{139}{13.1}{Sections on an open set}
+The coordinate $t$ on the affine line has a pole at infinity. On the other chart of $\PP^1$ the coordinate $u=1/t$ is regular at infinity and has a pole at zero. The change of chart is made on the open set where both functions are regular. There is a small economy in assigning to every open set its own group of functions.
+
+A presheaf $F$ of abelian groups on a space $X$ assigns a group $F(U)$ to each open $U$ and a restriction $s\mapsto s|_V$ for $V\subseteq U$. Restriction to the same set is the identity, and successive restrictions agree with direct restriction. We write $\Gamma(U,F)=F(U)$.
+
+For example, continuous real functions on an open subset of the real line restrict by retaining their values on the smaller set. Bounded continuous functions restrict in the same way. The two presheaves have different gluing properties. The restrictions of $x\mapsto x$ to $(-n,n)$ are bounded for every positive integer $n$. They agree on every common interval. There is no bounded function on their union having these restrictions.
+
+For a ring $A$ and an $A$-module $M$, the associated sheaf on $\spc A$ has
+\[
+                   \widetilde M(D(f))=M_f.
+\]
+Here $D(f)$ consists of primes not containing $f$. On passing to $D(fg)$ a fraction $m/f^r$ can be written $(g^rm)/(fg)^r$. Further restriction multiplies numerator and denominator by corresponding powers of the new factor.
+
+In the case $A=\Z$, the section $1/6$ on $D(6)$ extends to neither $D(2)$ nor $D(3)$. A function on an intersection has greater freedom than a function on either of the two original sets.
+
+\fsec{140}{13.2}{Agreement and existence}
+A presheaf is a sheaf if sections on any open covering which agree on every pairwise intersection are the restrictions of a unique section on the union. For two open sets this says that
+\[
+ 0\to F(U\cup V)\to F(U)\oplus F(V)
+                 \xrightarrow{r_U-r_V}F(U\cap V)
+\]
+is exact at the first two displayed groups after zero. No surjectivity at the right is required.
+
+\fplate{\oplate{restrict}
+\capline{46}{On a space of three isolated points, take $U=\{1,2\}$ and $V=\{2,3\}$. After extension by zero the two coordinate restrictions are projections. Their product retains the common coordinate.}}
+For sections $(a,b)$ and $(c,d)$ the agreement condition is $b=c$. The glued section is $(a,b,d)$. Extension by zero was used to draw the matrices. An arbitrary sheaf need not admit extension by zero of sections on an open subset.
+
+\fsec{141}{13.3}{The arithmetic cover}
+The two opens $D(2),D(3)$ cover $\spc\Z$ since no prime contains both integers. Their intersection is $D(6)$. For the structure sheaf the diagram is
+\[
+ 0\to\Z\to\Z[1/2]\oplus\Z[1/3]\to\Z[1/6]\to0,
+\]
+with last map $(x,y)\mapsto x-y$. The kernel is the diagonal copy of $\Z$, since a reduced denominator dividing both a power of two and a power of three is one.
+
+For surjectivity choose integers $u,v$ such that $3^s u+2^r v=1$. Then
+\[
+             \frac{m}{2^r3^s}=\frac{mu}{2^r}
+                                      -\frac{-mv}{3^s}.
+\]
+In particular $1/6=1/2-1/3$. The function which failed to extend to either chart is a difference of two functions which do extend.
+
+\sub{A nonunique decomposition}
+Replacing $(u,v)$ by $(u+2^rk,v-3^sk)$ adds the same integer $mk$ to both fractions in the pair. More generally any two decompositions differ by a global section. This is the exactness assertion at the middle term, now read as a description of all solutions to a prescribed difference.
+
+\fsec{142}{13.4}{Germs}
+A germ at $x$ is represented by a section on some neighbourhood of $x$. Two representatives define the same germ if their restrictions agree on a smaller neighbourhood. Their group is the stalk
+\[
+                     F_x=\varinjlim_{x\in U} F(U).
+\]
+The notation denotes the direct limit under restriction as the neighbourhoods shrink. To add representatives, restrict both to their intersection. Equalities between finitely many germs can likewise be realized in a common neighbourhood.
+
+For the structure sheaf of $\spc\Z$ at $(p)$ the permitted denominators are precisely the integers prime to $p$. Thus the stalk is $\Z_{(p)}$. At the generic point all nonzero denominators are allowed and the stalk is $\Q$.
+
+\sub{Detection of equality}
+If two sections on $U$ have equal germs everywhere, each point has a neighbourhood on which they agree. These neighbourhoods cover $U$ and uniqueness of gluing proves equality. On the other hand a family of arbitrary germs need not arise from a section. The value $1$ at the generic point and $0$ at every closed point cannot be the germs of an integer.
+
+The distinction will recur in arithmetic diagrams. A limit permits local representatives. Their joint realization requires a compatibility condition.
+
+\fsec{143}{13.5}{Exactness at a point}
+A sequence of sheaves of abelian groups is exact when its sequence of stalks is exact at every point. A morphism $F\to G$ is therefore surjective as a sheaf map when each section of $G$ has lifts locally around every point. The lifts need not agree on overlaps.
+
+Consider the sheaves of continuous real functions and continuous circle-valued functions on the circle, the second with multiplication. There is a short exact sequence
+\[
+ 0\to\underline{\Z}\to\mathcal C_{\RR}
+       \xrightarrow{f\mapsto\exp(2\pi i f)}\mathcal C_{S^1}\to1 .
+\]
+The kernel is the sheaf of locally constant integral functions. Every value has an arc on which an argument can be chosen, giving local lifts.
+
+The identity function on the circle has no global lift. Indeed, if $f$ lifted it, then $f(e^{2\pi it})-t$ would be integer valued and continuous for $0\le t\le1$, hence constant. Evaluating at the endpoints gives a contradiction.
+
+This example locates the failure of surjectivity of global sections. On overlaps the local lifts differ by integers. The manner in which these integers fit together determines the obstruction.
+
+\fsec{144}{13.6}{The alternating differential}
+Order the members of a finite cover $(U_i)$. Put $U_{i_0\ldots i_q}=\bigcap_r U_{i_r}$ and form the group
+\[
+ \check C^q(F)=\bigoplus_{i_0<\cdots<i_q}F(U_{i_0\ldots i_q}).
+\]
+The component of $dc$ on $q+2$ indices is obtained by omitting each index in turn, restricting to the common intersection and adding with alternating signs. In low degrees
+\[
+ (ds)_{ij}=s_j-s_i,\qquad
+ (dc)_{ijk}=c_{jk}-c_{ik}+c_{ij},
+\]
+with restrictions understood. Reversing the orientation of the single overlap gives the earlier convention $s_i-s_j$.
+
+Each omission of two indices occurs in both orders. Omitting the earlier index first reduces the position of the later one by one. The two signs are opposite. Thus $d^2=0$.
+
+Degree zero consists of the chart sections. Its cycles are exactly the families which glue. A degree-one cycle prescribes differences respecting the triangle relation. A boundary is a family of differences obtained from actual choices on the charts. This quotient is the first \v Cech cohomology of the cover.
+
+The triangle of Chapter Eleven occurs when the nonempty intersections have precisely the incidence pattern of its sides and face and the restriction maps are identities.
+
+\fsec{145}{13.7}{A lifting class}
+Given $0\to F\to G\to H\to0$ and $s\in H(X)$, choose local lifts $t_i$ over an open covering. On an overlap the difference $t_j-t_i$ lies in $F$. On a triple overlap
+\[
+            (t_k-t_j)-(t_k-t_i)+(t_j-t_i)=0.
+\]
+Changing the lifts by $u_i\in F(U_i)$ adds the boundary $du$. If the class vanishes, subtract a family $u_i$ with $du=dt$. The resulting lifts agree and glue. Conversely a global lift gives zero differences.
+
+\sub{The two arcs}
+Cover the circle by the complements of $1$ and $-1$. On the first take the argument divided by $2\pi$ in $(0,1)$ and on the second in $(-1/2,1/2)$. The intersection has two components. On the upper arc the difference is zero and on the lower arc it is $-1$, in the order second minus first.
+\[
+          \check H^1(\underline{\Z})=
+          \Z^2/\Z(1,1)\simeq\Z .
+\]
+The difference of the two entries represents a generator up to sign. A change of argument on either connected chart adds the same integer on both components. The obstruction survives exactly this freedom of choice.
+
+\fsec{146}{13.8}{Resolutions of sheaves}
+For a short exact sequence the functor $\Gamma(X,-)$ preserves kernels. Indeed a section whose image vanishes belongs locally to the kernel and these local sections agree by injectivity. The circle example shows why further groups are required at the other end.
+
+An injective object $J$ has the following extension property. Every map $A\to J$ extends along every inclusion $A\hookrightarrow B$. In the category of sheaves of abelian groups every object admits an embedding into an injective object. We use this existence theorem here.
+
+Embed $F$ in $J^0$, embed the cokernel in $J^1$ and continue. This gives an exact sequence of sheaves
+\[
+         0\to F\to J^0\to J^1\to J^2\to\cdots .
+\]
+The complex $\Gamma(X,J^\bullet)$ represents $R\Gamma(X,F)$. Its $i$th cohomology is denoted $H^i(X,F)$. Left exactness identifies $H^0$ with $F(X)$.
+
+The direction of the resolution has changed since Chapter Twelve. A free module permits lifts through a surjection. An injective sheaf permits extensions across an injection. The first property was appropriate to a right exact tensor functor, the second to a left exact section functor.
+
+\fsec{147}{13.9}{Independence and comparison}
+A map $F\to G$ extends to a map between injective resolutions. In degree zero extend $F\to G\to J_G^0$ across $F\subset J_F^0$. Passing to cokernels gives the map to be extended at the next step. Repetition constructs all degrees.
+
+If two extensions agree on $F$, their difference in degree zero factors through the image of $J_F^0\to J_F^1$. Extend the factored map to $J_F^1\to J_G^0$ by injectivity. Subtract the corresponding homotopy and proceed in the next degree. This proves homotopy uniqueness by the same induction as for free resolutions.
+
+\sub{An acyclic cover}
+For a finite cover on whose nonempty finite intersections $F$ has zero higher cohomology, the \v Cech complex computes $H^*(X,F)$. One proof resolves $F$ and forms the double complex of chart sections of the resolution. Computing first in the resolution direction leaves only its zero row by acyclicity. Computing first in the cover direction leaves global sections of the resolution, by \v Cech acyclicity of injectives.
+
+We use the acyclic-cover theorem and the vanishing theorem for quasi-coherent sheaves on affine schemes in this form. On a separated scheme the intersections of affine opens are affine, so a finite affine cover suffices for these sheaves.
+
+\fsec{148}{13.10}{The Laurent calculation}
+On $\PP^1_k$ use $t$ and $t^{-1}$ as in Chapter Seven. Trivialize $\OO(d)$ so that the second chart contributes $t^dk[t^{-1}]$ on the overlap. The complex of the two charts has differential
+\[
+          k[t]\oplus k[t^{-1}]\longrightarrow k[t,t^{-1}],
+                 \qquad (f,g)\longmapsto f-t^dg .
+\]
+Its kernel has basis indexed by $0\le i\le d$. Its cokernel has basis indexed by $d<i<0$. These assertions follow by inspecting the coefficients of each monomial separately.
+\fplate{\begin{center}\begin{tikzpicture}[thick]
+\foreach \n in {-5,...,3}{\node[below]at(\n,0){$\n$};\draw[ink](\n,0)circle(2.2pt);}
+\draw[fire,very thick](-5,.48)--(-4,.48)node[above]{$i\le-4$};
+\draw[sea,very thick](0,.48)--(3,.48)node[midway,above]{$i\ge0$};
+\foreach \n in {-3,-2,-1}{\fill[fire](\n,0)circle(2.5pt);}
+\end{tikzpicture}\end{center}}
+For $d=-4$ the three missing powers are the classes of $t^{-3},t^{-2},t^{-1}$. The signs in the difference map have no effect on their absence.
+
+In particular
+\[
+ h^0(d)=\max(d+1,0),\qquad h^1(d)=\max(-d-1,0),
+\]
+where $h^i$ denotes dimension over $k$. All higher groups vanish since the complex has only two terms.
+
+\fsec{149}{13.11}{Addition of a point}
+Let $P$ be infinity and identify $\OO(d)$ with functions having divisor at least $-dP$. Increasing the bound from $d-1$ to $d$ permits one extra Laurent coefficient at $P$. In the parameter $u=t^{-1}$ the quotient is the coefficient of $u^{-d}$. Thus
+\[
+ 0\to\OO(d-1)\to\OO(d)\to k_P\to0 ,
+\]
+where $k_P$ is the sheaf with value $k$ on opens containing $P$ and zero elsewhere. The coefficient description gives local surjectivity even when no global section has that coefficient.
+
+At $d=-1$ both cohomology groups of $\OO(-1)$ vanish. The connecting map gives
+\[
+                 k\xrightarrow{\sim}H^1(\PP^1,\OO(-2)).
+\]
+A lift of $1$ on the chart of infinity is $u=t^{-1}$. Take zero on the other chart. Their difference gives the missing Laurent power, up to orientation.
+
+For any $d$, alternating dimensions in the long exact sequence give $\chi(d)-\chi(d-1)=1$, since $k_P$ has no higher cohomology. With $\chi(0)=1$ we obtain $\chi(d)=d+1$ in both directions. This second proof identifies the unit increment with a local coefficient.
+
+\fsec{150}{13.12}{The residue pairing}
+Let $d\ge0$. Multiply a section of $\OO(d)$ by a Laurent representative of a class in $H^1(\OO(-d-2))$. Take the coefficient of $t^{-1}$. A polynomial added to the representative contributes no negative power. A term of degree at most $-d-2$ still has degree at most $-2$ after multiplication. The pairing is well defined.
+\fplate{\oplate{residue}
+\capline{47}{For $d=2$ order the sections as $1,t,t^2$ and the classes as $t^{-3},t^{-2},t^{-1}$. The matrix of the pairing reverses the order. Its own inverse gives the dual basis.}}
+In general each $t^i$ has exactly one partner $t^{-1-i}$, with pairing one. This proves perfection. The exponent $-2$ in the twist is also the order of the differential $dt=-u^{-2}du$ at infinity. The coefficient just extracted is the residue at zero of the product times $dt$.
+
+\fsec{151}{13.13}{Extensions and transition matrices}
+An extension $0\to F\to E\to G\to0$ of vector bundles splits on sufficiently small trivializing opens. Two local splittings differ by a map $G\to F$. Their differences give a one-cocycle with values in $\mathcal Hom(G,F)$. A zero class permits correction of the splittings to a global one.
+\fplate{\oplate{split}
+\capline{48}{With three successive one-dimensional quotients the two elementary changes of splitting have a product term in position $(1,3)$. It factors through the middle quotient.}}
+For $F=\OO(-2)$ and $G=\OO$ a nonzero multiple of $t^{-1}$ on the overlap gives a nonsplit extension. Indeed one glues $F\oplus G$ by the upper triangular change adding this map to the local splitting, in a common overlap frame. A global splitting would express $t^{-1}$ as the difference of the two allowed Laurent ranges. The missing power of Chapter Seven prevents it.
+
+\fsec{152}{13.14}{Optional investigations}
+\hypertarget{work13}{}
+\task{1}{Two denominators.} Does the cover calculation work with $D(6)$ and $D(10)$? Determine the union and the ring of its functions.
+\sub{Solution}
+Both opens omit $(2)$ and no other prime is omitted by both. The union is $D(2)$. The intersection of the two rings inside $\Q$ is $\Z[1/2]$, as is also seen from reduced denominators.
+
+\task{2}{A prescribed jet.} For $r>0$ prescribe the first $r$ Taylor coefficients at zero of a section of $\OO(d)$, $d\ge0$. Find the dimension of the obstruction space.
+\sub{Solution}
+The powers $1,t,\ldots,t^d$ realize the first $\min(r,d+1)$ coefficients independently. The deficit is $\max(0,r-d-1)$. This equals $h^1(d-r)$, as predicted by the kernel sheaf $\OO(d)(-r[0])$.
+
+\task{3}{A winding number.} Compute the lifting class for the function $z\mapsto z^m$ on the circle.
+\sub{Solution}
+Multiply the two argument lifts by $m$. The difference on the two components becomes $(0,-m)$, giving $m$ times the original class.
+
+\task{4}{Optional Tensor Space study.} Change the order of just one basis in the residue plate. Compute the resulting matrix, then determine the change of basis on the other side which restores the original pairing.

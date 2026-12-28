@@ -1,0 +1,220 @@
+\fchapter{OBSERVATION}{14}{The arithmetic axis}
+\fsec{153}{14.1}{A divisor of an integer}
+The rational number $12/5$ has two zeros counted with multiplicity at the prime two, a simple zero at three and a simple pole at five. On the arithmetic line the resulting finite divisor is
+\[
+                   2[2]+[3]-[5].
+\]
+The prime labels have unequal weights. If the weight at $p$ is $\log p$, the weighted sum is $\log(12/5)$. Its negative is supplied by the real place.
+
+For $x\in\Q^\times$ normalize $|x|_p=p^{-v_p(x)}$ and let $|x|_\infty$ be the ordinary absolute value. Unique factorization gives
+\[
+ \sum_{p}v_p(x)\log p=\log|x|_\infty,\qquad
+                 \prod_{v}|x|_v=1.
+\]
+Only finitely many factors differ from one. Equivalently the arithmetic principal divisor with coefficients $-\log|x|_v$ has degree zero when coefficients are already expressed in logarithmic units.
+
+A closed point of degree $d$ over $\F_q$ has residue field of size $q^d$. Its logarithmic weight is $d\log q$. The residue field of $(p)$ has size $p$. This gives the weight $\log p$ without choosing a finite field common to the different primes.
+
+\fsec{154}{14.2}{Bounds at all places}
+Let $B=(B_v)_v$ be a family of real numbers with finite support, indexed by the rational places. In this chapter put
+\[
+ S(B)=\{x\in\Q: |x|_v\le e^{B_v}\text{ for all }v\},
+                 \qquad w(B)=\sum_v B_v .
+\]
+These are bounds in logarithmic units. The zero section always belongs to $S(B)$. The finite conditions alone say
+\[
+ v_p(x)\ge r_p=\left\lceil -B_p/\log p\right\rceil
+             \quad (x\ne0).
+\]
+Consequently the finite conditions cut out the fractional lattice $a\Z$, where $a=\prod_p p^{r_p}>0$. The real condition intersects it with a closed interval.
+
+For $B_2=-\log 2$, $B_3=\log 3$ and $B_\infty=\log 2$, all other entries zero, the lattice is $(2/3)\Z$. The sections are $0,\pm2/3,\pm4/3,\pm2$.
+
+This finite set is generally not a group under addition. For example the sum of the section $2$ with itself exceeds the real bound. We shall distinguish the count of such a set from an additive cohomology object throughout.
+
+\fsec{155}{14.3}{Independent finite conditions}
+Divisibility by two and divisibility by three together require divisibility by six. In three coordinates impose the conditions only on the first. The two sublattices of $\Z^3$ have indices two and three. Their intersection has index six.
+\fplate{\oplate{lattice}
+\capline{49}{The diagonal maps carrying the standard lattice to the two sublattices have a product carrying it to the intersection. Coprimality is used in the identification of the image.}}
+For two and four the product has index eight and the intersection index four. In one coordinate the correct exponent at $p$ is the maximum of the two required valuations, whereas composition adds them.
+
+In the notation of bounds the simultaneous condition is $S(B)\cap S(C)=S(\min(B,C))$, with the minimum taken separately at each place. The reversal from maximum to minimum comes from the minus sign in $|x|_p=p^{-v_p(x)}$.
+
+\fsec{156}{14.4}{A change of unit}
+For $u\in\Q^\times$ let $B'_v=B_v+\log|u|_v$. Multiplication by $u$ is a bijection $S(B)\to S(B')$. The product formula gives $w(B')=w(B)$, and the same construction at scale $N$ uses $u^N$.
+
+For $u=12$, the real interval expands by twelve. The finite-place radii at two and three decrease by factors four and three. The lattice spacing expands by twelve. The number of points inside the interval remains unchanged.
+\fplate{\begin{center}\begin{tikzpicture}[thick]
+\foreach \y/\a/\b in {1.55/1/3,0/12/36}{
+\draw[sea,|-|](-4,\y)--(4,\y);
+\foreach \j in {-3,...,3}{\fill[fire](1.18*\j,\y)circle(2.6pt);}
+\node[above]at(1.18,\y){$\a$};\node[above]at(-3.54,\y){$-\b$};\node[above]at(3.54,\y){$\b$};}
+\end{tikzpicture}\end{center}}
+The two rows have been drawn in their own units. In the first row take radius $10/3$ and spacing one, in the second radius $40$ and spacing twelve. Both contain seven points.
+
+For a change of trivialization of a rational line the local coordinates change by the same rational scalar. The computation proves the independence of the total width from that choice.
+
+\fsec{157}{14.5}{A metrized line}
+Let $L$ be a free abelian group of rank one and equip $L_\RR=L\otimes\RR$ with a norm. For a generator $e$ define
+\[
+                    \widehat{\deg} L=-\log\|e\|.
+\]
+The only other generator is $-e$, of equal norm. For $x=ue$ a nonzero rational vector put $\|x\|_p=|u|_p$ and $\|x\|_\infty=|u|_\infty\|e\|$. Then
+\[
+               -\sum_v\log\|x\|_v=-\log\|e\|.
+\]
+The formula permits a generator over $\Q$ where an integral generator would have been inconvenient.
+
+Equip a tensor product of two such lines with the product norm on simple tensors. Since $e\otimes f$ is a generator,
+\[
+          \widehat{\deg}(L\otimes M)
+               =\widehat{\deg}L+\widehat{\deg}M .
+\]
+The dual norm gives the opposite degree. For the sublattice $mL$ with $m\ge1$ and the induced norm, the generator $me$ gives degree $\widehat{\deg}L-\log m$. The degree lost by passage to the sublattice is the logarithm of the index.
+
+Already in rank one there are two operations on sizes. A tensor product multiplies norms and adds degrees. This distinction will matter again for lengths of section objects.
+
+\fsec{158}{14.6}{The determinant line}
+For a Euclidean lattice $L$ of rank $r$ its top exterior power is a metrized line. If $e_i$ is an integral basis and $G_{ij}=\langle e_i,e_j\rangle$, the norm of $e_1\wedge\cdots\wedge e_r$ is $\sqrt{\det G}$. This number is the covolume.
+\fplate{\oplate{metric}
+\capline{50}{The columns of the right matrix give $e_1,e_1+e_2,e_3$ in an orthonormal frame. Multiplication by its transpose forms the Gram matrix. An off-diagonal inner product appears while the volume remains one.}}
+For an integral basis change $U$, the new Gram matrix is $U^tGU$, whose determinant is $(\det U)^2\det G=\det G$. For a full sublattice this same calculation multiplies the volume by its index. Thus $-\log\operatorname{covol}(L)$ satisfies the same index law as the degree of a line.
+
+\fsec{159}{14.7}{Shape and volume}
+The covolume of a lattice alone seldom determines its count of short vectors. In $\RR^2$ consider
+\[
+       L=\Z^2,\qquad M=2\Z\oplus\tfrac12\Z .
+\]
+Both covolumes are one. The closed disc of radius $3/4$ contains only zero from $L$ and three points from $M$.
+\fplate{\begin{center}\begin{tikzpicture}[scale=1.05]
+\foreach \x/\a/\b in {0/1/1,5.4/2/.5}{
+\begin{scope}[shift={(\x,0)}]
+\filldraw[fill=mist,draw=sea,thick](0,0)circle(.75);
+\foreach \i in {-2,...,2}{\foreach \j in {-3,...,3}{\pgfmathtruncatemacro{\ok}{abs(\i*\a)<=2 && abs(\j*\b)<=1.6}
+\ifnum\ok=1\fill[ink](\a*\i,\b*\j)circle(1.8pt);\fi}}
+\fill[fire](0,0)circle(2.3pt);\end{scope}}
+\end{tikzpicture}\end{center}}
+For a growing square $[-T,T]^2$ the two counts are
+\[
+       (2\lfloor T\rfloor+1)^2,\quad
+       (2\lfloor T/2\rfloor+1)(2\lfloor2T\rfloor+1).
+\]
+Each divided by $4T^2$ tends to one. A leading term which retains the volume may discard the position of the first nonzero point. Arithmetic section lengths will involve another normalization, logarithmic in the number of points.
+
+\fsec{160}{14.8}{The count at a finite scale}
+Take a prime $p$, real $A$ and $s\ge0$. Write $B=A[\infty]-s[p]$ in logarithmic units. At integral scale $N>0$ put
+\[
+      r_N=\lceil Ns/\log p\rceil,\qquad
+      T_N=e^{NA}/p^{r_N}.
+\]
+The finite conditions require an integer multiple of $p^{r_N}$. The allowed multiples have coefficient between $-T_N$ and $T_N$. Thus
+\[
+                   \# S(NB)=1+2\lfloor T_N\rfloor .
+\]
+
+\sub{A sequence with a rounding term}
+For $p=2$, $A=\log2$, $s=\tfrac12\log2$, the radius is $2^N$ while the spacing is $2^{\lceil N/2\rceil}$. Hence $T_N=2^{\lfloor N/2\rfloor}$.
+\[
+\begin{array}{c|rrrrrr}
+ N&1&2&3&4&5&6\\ \hline
+ 2^{r_N}&2&2&4&4&8&8\\
+ T_N&1&2&2&4&4&8\\
+ \# S(NB)&3&5&5&9&9&17
+\end{array}
+\]
+\fplate{\begin{center}\begin{tikzpicture}[thick,x=.51cm,y=.8cm]
+\foreach \y/\n/\r in {2/2/2,1/3/2,0/4/4}{
+\node[left]at(-8.7,\y){$N=\n$};
+\draw[sea,|-|](-8,\y)--(8,\y);
+\foreach \j in {-\r,...,\r}{\fill[fire]({8*\j/\r},\y)circle(2.2pt);}
+}
+\end{tikzpicture}\end{center}}
+The intervals are rescaled to the same width. The larger spacing at the third step offsets the larger radius exactly.
+
+At alternate steps the interval and the spacing both double. The unchanging count at one of these steps gives no indication of the long-run rate.
+
+\fsec{161}{14.9}{The limiting length}
+The elementary estimate $Ns\le r_N\log p<Ns+\log p$ gives
+\[
+            p^{-1}e^{N(A-s)}<T_N\le e^{N(A-s)} .
+\]
+If $A-s<0$, only zero survives for all sufficiently large $N$. At equality there are at most three points. For $A-s>0$ eventually $T_N\ge1$, and
+\[
+           T_N\le 1+2\lfloor T_N\rfloor\le3T_N .
+\]
+Taking logarithms, dividing by $N$ and passing to the limit proves
+\[
+        \lim_{N\to\infty}N^{-1}\log\#S(NB)=\max(A-s,0).
+\]
+\fplate{\begin{center}\begin{tikzpicture}[thick]
+\draw[->](-3.6,0)--(4,0)node[right]{$w$};\draw[->](0,-.35)--(0,2.35);
+\draw[sea,very thick](-3.3,0)--(0,0)--(3.3,2.05)node[above]{$w_+$};
+\node[below left]at(0,0){$0$};
+\end{tikzpicture}\end{center}}
+Here $w=A-s$. Each finite-place rounding error is bounded independently of $N$. For any fixed finite collection of places their total is bounded by the sum of their logarithmic weights. The same argument gives $w(B)_+$ for every finitely supported family of rational-place bounds.
+
+\fsec{162}{14.10}{The boundary of growth}
+Take $A=s>0$. Then $T_N\le1$. Equality holds precisely when $Ns/\log p$ is integral. Thus the count is three at those scales and one at every other scale.
+
+For $s=\tfrac12\log p$ both counts occur infinitely often. For $s=\sqrt2\log p$ the count is always one. For $s=\log p$ it is always three. The normalized logarithm tends to zero in all three cases.
+
+\sub{The zero divisor}
+At $B=0$ the sections are $-1,0,1$ at every scale. In the absolute cohomology of Connes and Consani the one-axis degree-zero example admits sums with the stipulated bound on the sum of absolute values. The element $1$ generates this set with coefficients $0,\pm1$. The dimension in that convention is one.
+
+In the synthetic theory the length of the degree-zero section object for this bound is zero. The respective rules for measuring sections lead to different answers even before higher cohomology enters. The comparison is recorded explicitly in the introduction of the first synthetic manuscript.
+
+A finite set of bounded sections, its generator count and the limiting length are three distinct pieces of information. In particular the vanishing of the last cannot be used to infer the absence of individual nonzero integers at finite scale.
+
+\fsec{163}{14.11}{Two sorts of symmetry}
+A unimodular change of integral basis preserves the entire lattice. To preserve the lengths of vectors in a fixed Euclidean metric it must also be an isometry. These two conditions can be examined separately even in a plane.
+\fplate{\oplate{units}
+\capline{51}{The two shears are inverse integral changes of coordinates. The first sends the second basis vector to $(2,1,0)$, of Euclidean length $\sqrt5$.}}
+If a basis is changed passively, its Gram matrix must also be changed. For $v=Uv'$ we have $v^tGv=(v')^tU^tGUv'$. Counting vectors using the old matrix on the new coordinates would describe a different norm on the labelled lattice.
+
+The rational scalar of the product formula changes every local coordinate at once. A separate arbitrary change at each place need not arise from a rational scalar. This distinction between simultaneous and independent changes is one of the reasons to retain the maps as well as the numbers in arithmetic comparison.
+
+\fsec{164}{14.12}{Several variables and one bound}
+Let $A,B>0$ and consider pairs of integers with $|x|\le e^{NA}$ and $|y|\le e^{NB}$. Their number is the product of the individual counts. Consequently its normalized logarithm tends to $A+B$.
+
+By contrast the tensor product of two objects of respective multiplicative lengths $A,B$ has length $AB$. The choice of objects is decisive. A pair of sections is an element of a Cartesian product. A section with two independent indices may require a sum of many products.
+
+\sub{A finite-dimensional calculation}
+Take vector spaces of dimensions $\lfloor NA\rfloor$ and $\lfloor NB\rfloor$. The direct sum has dimension asymptotic to $N(A+B)$. The tensor product has dimension
+\[
+             \lfloor NA\rfloor\lfloor NB\rfloor
+                         =N^2AB+O(N).
+\]
+Its normalized dimension tends to $AB$ after division by $N^2$. The new scale reflects the two freely varying basis indices.
+
+The earlier count of rational sections proves a one-axis formula. It supplies no tensor category by itself. The passage to several arithmetic axes requires a construction that specifies how the indices, the local restrictions and their sizes are combined.
+
+\fsec{165}{14.13}{A finite filtration}
+Fix an integer $r\ge1$. In the group $M=\Z/p^r\Z$ consider
+\[
+                   M\supset pM\supset\cdots\supset p^rM=0 .
+\]
+Each successive quotient has order $p$. For a finite abelian group define $\lambda(M)=\log\#M$. An exact sequence $0\to A\to B\to C\to0$ partitions $B$ into $\#C$ fibres of size $\#A$. Hence $\lambda(B)=\lambda(A)+\lambda(C)$. The filtration gives $\lambda(M)=r\log p$.
+
+For $r=\lceil Ns/\log p\rceil$ we obtain
+\[
+            \lim_{N\to\infty}\frac{\lambda(M)}{N}=s.
+\]
+This is the amount deducted by the finite condition in the interval calculation while the remaining width is positive. The quotient counts the residue classes removed by requiring one specified class. The bounded interval determines how many representatives remain available.
+
+There is no general multiplicativity of this $\lambda$ under tensor products. For instance $(\Z/p\Z)\otimes(\Z/p\Z)$ is again $\Z/p\Z$. Its length is $\log p$. Additivity on exact sequences and multiplicativity on tensor products are separate requirements.
+
+\fsec{166}{14.14}{Optional investigations}
+\hypertarget{work14}{}
+\task{1}{A negative exponent.} Compute the count for $B=(\log3)[2]$ with zero real bound at scales one and two.
+\sub{Solution}
+The exponents are $\lceil-\log_2 3\rceil=-1$ and $\lceil-2\log_2 3\rceil=-3$. The spacings are $1/2$ and $1/8$. The counts in $[-1,1]$ are five and seventeen.
+
+\task{2}{A change at one place.} Keep the finite bounds fixed and increase only the real bound by $\log 12$. Can this be the change of unit of a rational line?
+\sub{Solution}
+A rational unit at every finite prime has numerator and denominator of absolute value one in reduced form. Its real absolute value is one. Equivalently the width would have changed by $\log12$.
+
+\task{3}{A critical sequence.} Take $s=A=(2/3)\log5$ at the prime five. Find the ordinary mean of the counts through scale $3k$ and the normalized logarithmic limit.
+\sub{Solution}
+Each block of three gives $1,1,3$. The mean is $5/3$ and the limiting length is zero.
+
+\task{4}{Optional Tensor Space study.} Replace the entry two in the shear by $n$. Calculate the Gram matrix and the lengths of its two planar basis vectors. Compare the determinant and the trace as $n$ varies.

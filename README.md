@@ -48,7 +48,7 @@
 
 [Synthetic arithmetic cohomology · eight illustrated pages](companions/synthetic-arithmetic-cohomology/Synthetic-arithmetic-cohomology.pdf) · [Reading guide](notes/applied-atg/synthetic-arithmetic-cohomology.md)
 
-[Volume III reading map](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/research/volume-iii/) · [Book outline](volume-iii/) · [Feedback workshop](notes/visibility/feedback-workshop.md)
+[Volume III reading map](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/research/volume-iii/) · [Volume III review](volume-iii/) · [Feedback workshop](notes/visibility/feedback-workshop.md)
 
 [Paper LII · The memory of a witness](notes/visibility/paper-lii-witness.pdf) · [Informational determinacy](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Informational-determinacy) · [Lean steps](lean/ATG/WitnessMemory.lean)
 
@@ -204,7 +204,7 @@ The papers are drafts for review. Some Lean proofs cover individual steps of a l
 
 </details>
 
-**[Volume III outline · The Geometry of Mathematical Information](volume-iii/README.md)** follows three questions through generation, evolution and observation. [Find the papers for each part](notes/visibility/volume-iii-research.md).
+**[Volume III review draft · The Geometry of Mathematical Information](volume-iii/README.md)** follows three questions through generation, evolution and observation. [Find the papers for each part](notes/visibility/volume-iii-research.md).
 
 **[Volume III research programme](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Generation-evolution-and-observation)** asks what a rule can generate, how it evolves and what an observer can recover. [Run the examples](notes/visibility/).
 
@@ -216,8 +216,9 @@ The papers are drafts for review. Some Lean proofs cover individual steps of a l
 | --- | ---: | --- |
 | **[Volume I · First Course](review/ATG-Volume-I-Math.pdf)** | 617 | [Chapters 1–44 and workshops](#volume-i--nine-parts-nine-skills) |
 | **[Volume II · The Arithmetic of Tensors](review/ATG-Volume-II-Math.pdf)** | 1,088 | [Chapters 1–97 and workshops](volume-ii/README.md) |
+| **[Volume III · The Geometry of Mathematical Information](review/ATG-Volume-III-Math.pdf)** | 153 | [Chapters 1–18 and review brief](volume-iii/Critical-reading.md) |
 
-**Mobile editions** · **[Volume I](review/ATG-Volume-I-Mobile.pdf)** · [Download PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/raw/refs/heads/main/review/ATG-Volume-I-Mobile.pdf)  |  **[Volume II](review/ATG-Volume-II-Mobile.pdf)** · [Download PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/raw/refs/heads/main/review/ATG-Volume-II-Mobile.pdf)
+**Mobile editions** · **[Volume I](review/ATG-Volume-I-Mobile.pdf)** · [Download PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/raw/refs/heads/main/review/ATG-Volume-I-Mobile.pdf)  |  **[Volume II](review/ATG-Volume-II-Mobile.pdf)** · [Download PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/raw/refs/heads/main/review/ATG-Volume-II-Mobile.pdf)  |  **[Volume III](review/ATG-Volume-III-Mobile.pdf)**
 
 The mobile PDFs trim the side margins for portrait screens. Both formats have the same text, diagrams and page numbers.
 

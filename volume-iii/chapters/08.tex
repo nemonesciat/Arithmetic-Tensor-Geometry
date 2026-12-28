@@ -1,0 +1,230 @@
+\fchapter{EVOLUTION}{8}{Shtukas over a curve}
+\fsec{76}{8.1}{A curve over a finite field}
+Let $X$ be a smooth projective geometrically connected curve over $\F_q$. Its rational functions form a field $\F_q(X)$ of transcendence degree one. In our principal example $X=\PP^1$ and this field is $\F_q(t)$. The local ring at every closed point of a smooth curve is a discrete valuation ring. For the projective line these rings were described explicitly in Chapter Six.
+
+A vector bundle of rank $r$ on $X$ has a generic fibre, a vector space of dimension $r$ over the function field. A local frame near a closed point $P$ gives a lattice over $\OO_{X,P}$ in this space. Another regular frame gives the same lattice. A rational change of basis, on the other hand, can alter it at the zeros and poles of its entries or its determinant.
+
+\sub{Variation of the coefficients}
+In order to allow the points of modification to vary we introduce a parameter scheme $S$ over $\F_q$. A family of bundles is a bundle on
+\[
+                    X_S=X\times_{\F_q}S .
+\]
+If $S=\spc K$ for a field extension $K/\F_q$, this construction merely allows the coefficients to belong to $K$. If $S=\spc\F_q[u]$ and $X$ is the projective line, the finite chart has coordinate ring $\F_q[t,u]$.
+
+The two letters have different functions. The letter $t$ denotes the coordinate along the curve, while $u$ varies with the member of the family. In the equation $t=u$ one point on each curve is distinguished. Its locus in the whole family is a copy of the parameter space.
+
+Frobenius can now be applied to the parameters alone. The possibility of leaving the curve coordinate unchanged is fundamental to the definition that follows.
+
+\fsec{77}{8.2}{Partial Frobenius}
+Write $F_S$ for the $q$th power Frobenius of $S$. It fixes the scalars in $\F_q$, and hence
+\[
+           \sigma=1_X\times F_S:X_S\longrightarrow X_S
+\]
+is defined over $\F_q$. On the affine chart of the preceding discussion its pullback on functions sends $f(t,u)$ to $f(t,u^q)$. In particular
+\[
+ \sigma^*(t-u)=t-u^q,\qquad
+ (t-u)^q=t^q-u^q .
+\]
+The second formula would result from applying Frobenius to both variables. The two divisors differ even in multiplicity.
+\fplate{\begin{center}
+\begin{tikzpicture}[thick]
+\foreach \x/\s in {0/{t-u},4/{t-u^q},8/{(t-u)^q}}{
+\begin{scope}[shift={(\x,0)}]
+\draw[->] (0,0)--(2.7,0)node[right]{$u$};
+\draw[->] (0,0)--(0,2.6)node[above]{$t$};
+\ifdim\x pt=4pt
+\draw[fire,line width=1.4pt] (0,0).. controls (1.65,0) and (1.85,.3)..(2.35,2.35);
+\else
+\ifdim\x pt=8pt\draw[fire,line width=4pt] (0,0)--(2.35,2.35);\fi
+\draw[sea] (0,0)--(2.35,2.35);\fi
+\node at (1.2,-.56){$\s$};\end{scope}}
+\end{tikzpicture}
+\end{center}
+\capline{28}{Three graph equations in the product chart. The thickened diagonal represents multiplicity $q$. The sketches distinguish equations and are not plots of finite-field values.}}
+
+For a bundle with transition matrices $g_{ij}$ the pullback bundle $\sigma^*E$ is described on the inverse image cover by the matrices $\sigma^*g_{ij}$. Thus the scalar extension on page~\pageref{r54} is performed on each chart.
+
+With $K=\F_{q^d}$, the action on $K(t)$ fixes $t$ and raises coefficients to the $q$th power. Its $d$th iterate is the identity. The sequence of pullbacks then returns to the original coefficient field with its original identification.
+
+\fsec{78}{8.3}{Graphs and legs}
+A morphism $x:S\to X$ over $\F_q$ gives a graph $\Gamma_x\subset X_S$ by $s\mapsto(x(s),s)$. In a finite coordinate chart a point $a$ depending on the parameter has graph $t-a=0$. The function $t-a$ is a non-zero-divisor even over rings with zero divisors, since it is monic in $t$.
+
+An effective Cartier divisor is a closed subscheme locally cut out by one non-zero-divisor, with local equations differing by units. The graphs of sections of a smooth relative curve have this property. In our example the equation above gives it directly. The graph at infinity is described by $s=1/t=0$ in the other chart.
+
+\sub{Comparison outside the graphs}
+For sections $x_1,\ldots,x_m$ put
+\[
+             D=\sum_{\nu=1}^{m}\Gamma_{x_\nu},\qquad
+             U=X_S\setminus |D| .
+\]
+A leg is a specified section at which modification is permitted. On a field-valued fibre a meromorphic comparison of two bundles at a leg can be written in local bases as an invertible matrix over the fraction field of the local ring.
+
+If the relative exponents of this matrix are $a_1,\ldots,a_r$, the order of its determinant is their sum. For example
+\[
+              \begin{pmatrix}\pi&0\\0&\pi^{-1}\end{pmatrix}
+\]
+has determinant one yet changes the lattice in two directions. This is why specifying only the divisor of a determinant would give incomplete information about the modification.
+
+Two legs can coincide. The open set $U$ records only their union. Keeping the sections separately in the data allows a family in which they approach the same point to retain its labelling. Bounds on the allowed modifications require additional conditions.
+
+\fsec{79}{8.4}{The definition of a shtuka}
+In this chapter we use the vector-bundle definition over a curve, with one simultaneous comparison and no imposed bounds. Other conventions may reverse the comparison or resolve it into successive modifications.
+
+\sub{Definition 8.1}
+A shtuka of rank $r$ over $S$ with legs $x_1,\ldots,x_m$ consists of a rank $r$ vector bundle $E$ on $X_S$ together with an isomorphism
+\[
+                \Phi:(\sigma^*E)|_U\xrightarrow{\ \sim\ } E|_U ,
+               \qquad \sigma=1_X\times F_S .
+\]
+Here the legs and $U$ are as on page~\pageref{r78}. A morphism $f:E\to E'$ with the same legs satisfies $f\Phi=\Phi'\sigma^* f$ on $U$.
+\fplate{\begin{center}
+\begin{tikzpicture}[thick]
+\node (a) at (0,0) {$\sigma^*E$};\node(b)at(5,0){$E$};
+\node(c)at(0,-1.9){$\sigma^*E'$};\node(d)at(5,-1.9){$E'$};
+\draw[->,sea] (a)--node[above]{$\Phi$}(b) (c)--node[below]{$\Phi'$}(d);
+\draw[->] (a)--node[left]{$\sigma^* f$}(c) (b)--node[right]{$f$}(d);
+\end{tikzpicture}
+\end{center}
+\capline{29}{The comparison square on the complement of the legs. The vertical maps extend to the entire product, whereas the horizontal isomorphisms are required only on $U$.}}
+
+In a frame, a section with column $v$ is taken to $C\,\sigma(v)$. A change of frame replaces $C$ by $S^{-1}C\sigma(S)$. These are exactly the matrices of Chapter Five, now subject to the requirement that their local expressions agree on chart intersections.
+
+The case $S=\spc\F_q$ deserves attention. Here $F_S$ is the identity. The comparison is an automorphism away from the legs and may still give a genuine modification at each of them. The simplest examples already occur over this base.
+
+\fsec{80}{8.5}{A line with two legs}
+Take $X=\PP^1$, let $K$ be an extension of $\F_q$, and choose distinct $a,b\in K$. On the trivial line over $X_K$ multiplication by
+\[
+                         c(t)=\frac{t-a}{t-b}
+\]
+defines a comparison from its Frobenius pullback to itself off the two indicated points. In the coordinate $s=1/t$ this function is $(1-as)/(1-bs)$, a unit at infinity with value one.
+
+At $a$ the numerator is a uniformizer and the denominator is a unit. At $b$ the roles are reversed. Consequently
+\[
+                   \operatorname{div}(c)=[a]-[b].
+\]
+Writing $L_P$ for the standard local lattice in the target, the image lattices at the two legs are $\pi_a L_a$ and $\pi_b^{-1} L_b$.
+\fplate{\begin{center}
+\begin{tikzpicture}[thick,x=1cm,y=.84cm]
+\foreach \x/\p/\i in {0/a/1,5/b/-1}{
+\begin{scope}[shift={(\x,0)}]
+\foreach \j in {-1,0,1}{\draw[ink!35] (0,\j)--(3,\j);}
+\draw[sea,line width=1.5pt] (0,0)--(3,0);
+\draw[fire,line width=1.5pt] (0,\i)--(3,\i);
+\draw[->] (1.5,0)--(1.5,\i);
+\node at (1.5,-1.6){$P=\p$};
+\node[above,fire] at (1.5,1.2){$v_{\p}(c)=\i$};
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+\capline{30}{The ordinate is the exponent of the uniformizer. Increasing it by one makes the lattice smaller. The two changes have opposite degrees.}}
+
+For $K=\F_q$, an isomorphism of the trivial line on the whole projective line is multiplication by a nonzero constant. Such an isomorphism leaves $c(t)$ unchanged. A rational function serving as a change of frame only on the open curve has a different status. The distinction between these two domains prevents the modification from disappearing under a choice of coordinates.
+
+\fsec{81}{8.6}{A moving leg}
+On $S=\spc\F_q[u]$ let $a=u$ and let the other leg be infinity. The comparison $t-u$ on the trivial line is a unit on the complement of the two graphs. At infinity it is $s^{-1}(1-us)$, with pole of order one. The next comparison obtained by pullback has coefficient $t-u^q$.
+
+The composite from $(\sigma^2)^*E$ to $E$ has coefficient
+\[
+                       (t-u)(t-u^q).
+\]
+On a geometric fibre with $u=a$ its two finite zeros are $a$ and $a^q$, counted with multiplicity. They coincide when $a\in\F_q$.
+
+\sub{A conjugate pair}
+Let $q=2$ and $a=\omega\in\mathbb F_4$ as on page~\pageref{r51}. Then
+\[
+       (t-\omega)(t-\omega^2)=t^2+t+1 .
+\]
+The return comparison is defined over $\Ftwo$. Its two simple zeros on the extended line constitute one closed point of degree two on the original line. Its pole at infinity has order two.
+
+\fplate{\begin{center}
+\begin{tikzpicture}[x=1.05cm,y=1cm,thick]
+\foreach \x/\lab in {0/{\omega},4/{\omega^2},8/{\omega}}{
+\draw[sea] (\x,0)--(\x,2.35);\fill[fire] (\x,1.25)circle(3pt)node[right]{$\lab$};
+\fill[ink] (\x,2.35)circle(2pt)node[above]{$\infty$};}
+\draw[->,fire] (.9,1.25)--node[above]{$F$}(3.82,1.25) (5,1.25)--node[above]{$F$}(7.82,1.25);
+\end{tikzpicture}
+\end{center}
+\capline{31}{Three successive coefficient frames. The third repeats the first. The intermediate zero occurs in the composite even though the coefficients have returned to their initial field of definition.}}
+
+\fsec{82}{8.7}{Iteration of the comparison}
+Over $\F_{q^d}$, write $C(t)$ for the matrix of the generic comparison in a rational frame. Its $m$th iterate is the product
+\[
+              C^{(m)}=C\,\sigma(C)\cdots\sigma^{m-1}(C).
+\]
+Each pulled-back factor has its own locus of modification. The product is an isomorphism wherever all factors are isomorphisms. Cancellations may enlarge this domain.
+
+For a line with finite legs $a,b$ the coefficient after $d$ steps is
+\[
+        \frac{\prod_{i=0}^{d-1}(t-a^{q^i})}
+             {\prod_{i=0}^{d-1}(t-b^{q^i})}.
+\]
+Both polynomials have coefficients in $\F_q$. If the orbit of $a$ has length $s$, its minimal polynomial appears to the power $d/s$ in the numerator.
+
+\sub{Cancellation in a complete orbit}
+Take $b=a^q$ with $a\notin\F_q$. The coefficient of the first comparison has a zero and a pole. The product after $m$ steps telescopes to
+\[
+                  \frac{t-a}{t-a^{q^m}} .
+\]
+After $d$ steps it is one. An observer given only the composite sees no divisor. The individual modification at the first step remains present in the original data.
+
+In a rational frame with generator multiplied by $t-a$, the one-step coefficient becomes one, since $\sigma(t-a)=t-a^q$. That generator has a zero at $a$ and a pole at infinity. It does not generate the original line bundle on the whole curve.
+
+The example distinguishes the generic semilinear map, its return map and the lattices with respect to which the comparisons are measured. All three enter the geometry of the shtuka.
+
+\fsec{83}{8.8}{Tensor products and prescribed tensors}
+Let $(E,\Phi)$ and $(E',\Phi')$ be shtukas over the same base. On the complement of the union of the legs, the natural identification of the pullback of a tensor product gives the comparison $\Phi\otimes\Phi'$. On lines with coefficients $c,c'$ the coefficient is $cc'$. Thus their orders add.
+
+For rank $r$ and $s$ with local exponents $a_i,b_j$, the tensor product has local exponents $a_i+b_j$. Indeed the integral changes of basis on either side of a diagonal form remain invertible after taking their tensor products. Consequently the determinant order of the product is
+\[
+                       s\sum_i a_i+r\sum_j b_j .
+\]
+
+\sub{A multiplication tensor}
+Suppose a bundle also has multiplication $\mu:E\otimes E\to E$. Compatibility on the open set requires
+\[
+           \Phi\,\sigma^*\mu=\mu(\Phi\otimes\Phi).
+\]
+A scalar comparison $c$ on the trivial algebra line must satisfy $c=c^2$. Since it is invertible there, $c=1$. Thus the two-legged line on page~\pageref{r80} with $a\ne b$ cannot carry this multiplication as a preserved tensor.
+
+The direct sum of that line and its dual has comparison $\operatorname{diag}(c,c^{-1})$. It preserves the pairing of the two summands. At each leg both lattices change, although their product is unchanged. This is an example in which a modification compatible with one tensor is forbidden by another.
+
+One may specify a group of admissible frame changes by requiring that they preserve a family of tensors. The examples explain the origin of this restriction. A general theory of shtukas for group schemes also requires the corresponding theory of torsors, which we do not assume here.
+
+\fsec{84}{8.9}{Relative position in a family}
+Consider the following comparison at a leg with local parameter $z$. The coefficient $u$ varies in a field $K$.
+\[
+                 C_u=\begin{pmatrix}z&u\\0&z\end{pmatrix}.
+\]
+Its determinant is $z^2$ on every fibre. When $u=0$ the relative exponents are $(1,1)$. For $u\ne0$ the unit entry can be used as the first pivot, giving $(0,2)$. This family is realized on the trivial rank-two bundle on the projective line by taking $z=t$ and allowing the legs zero and infinity.
+
+\sub{Transport of the elementary directions}
+To illustrate the matrix calculation in ordinary integral coordinates, let $P$ interchange the first two basis vectors and fix the third, and let $D=\operatorname{diag}(2,3,1)$.
+\fplate{\plate{swap}
+\capline{32}{The product $PD$. The multiplier two follows the first input to the second output. Multiplying in the opposite order would exchange the two off-diagonal coefficients.}}
+
+The same order issue occurs when the frames at successive modifications differ. In a product of two local comparisons one cannot generally add two sorted lists of exponents term by term. For example, composing $\operatorname{diag}(z,1)$ with itself gives exponents $(0,2)$, whereas composing it with $\operatorname{diag}(1,z)$ gives $(1,1)$. Each individual map has exponents $(0,1)$.
+
+Only the sum of the exponents in the composite is forced by the two determinant orders. The intermediate frame determines how the modified directions meet.
+
+\clearpage\fsec{85}{8.10}{Optional investigations}
+\hypertarget{work8}{}
+\task{1}{A collision of two legs.}
+Consider $(t-a)/(t-b)$ on a fibre for which $a=b$. Describe the resulting rational comparison and its modification.
+
+\sub{Solution}
+The rational function is one and extends to the entire curve. Both orders are zero. Retaining the two marked sections in the family records more data than the divisor of this particular comparison.
+
+\task{2}{A cubic orbit.}
+Let $a$ be a root of $t^3+t+1$ over $\Ftwo$. Compute the third comparison of the one-legged finite zero $t-a$, with pole at infinity. Then replace the initial coefficient by $(t-a)/(t-a^2)$.
+
+\sub{Solution}
+The first product is $(t-a)(t-a^2)(t-a^4)=t^3+t+1$, with pole of order three at infinity. The second product telescopes to $(t-a)/(t-a^8)=1$.
+
+\task{3}{A preserved form.}
+For an invertible two by two matrix $M$ compute $M^{\mathsf T}JM$ with $J=\left(\begin{smallmatrix}0&1\\-1&0\end{smallmatrix}\right)$. Apply the result to the comparison of a line and its dual.
+
+\sub{Solution}
+Multiplying the matrices gives $(\det M)J$. The comparison $\operatorname{diag}(c,c^{-1})$ has determinant one and hence preserves the alternating form in every characteristic.
+
+\task{4}{Optional Tensor Space study.}
+For Figure 32 compare $PD$ and $DP$ on the first basis vector. The results are $2e_2$ and $3e_2$. Acting on $e_3$ would miss the distinction. The two products have equal determinant and are conjugate by $P$. Their difference is observable when the input and output coordinates are fixed.

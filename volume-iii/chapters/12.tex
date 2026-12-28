@@ -1,0 +1,209 @@
+\fchapter{OBSERVATION}{12}{Tensor products of complexes}
+\setlength{\parskip}{2.5pt}\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\fsec{125}{12.1}{The square of two measurements}
+Place $K(a)=[\Z\xrightarrow{a}\Z]$ in degrees zero and one. In the tensor product of $K(a)$ and $K(b)$ each choice of a term from either factor gives a copy of $\Z\otimes\Z=\Z$. Arrange these four groups by their two degrees.
+\fplate{\begin{center}\begin{tikzpicture}[thick]
+\foreach \x/\y/\n in {0/0/A,5/0/B,0/2.7/C,5/2.7/D}{\node (\n) at (\x,\y) {$\Z$};}
+\draw[->,sea](A)--node[below]{$a$}(B);\draw[->,sea](C)--node[above]{$a$}(D);
+\draw[->,fire](A)--node[left]{$b$}(C);\draw[->,fire](B)--node[right]{$-b$}(D);
+\draw[densely dashed](.45,2.46)--(4.55,.24);
+\end{tikzpicture}\end{center}}
+The two routes from the lower left to the upper right have respective products $-ba$ and $ab$. Their sum is zero. The dotted line joins terms of the same total degree.
+
+Read the bottom right term first in degree one. The resulting complex is
+\[
+             \Z\xrightarrow{(a,b)}\Z^2
+                    \xrightarrow{(-b,a)}\Z .
+\]
+Reversing the generator at the last corner gives the sign convention of Chapter Eleven. The minus sign on one edge is essential. A square with all four positive multipliers would give $2ab$ in place of zero.
+
+\fsec{126}{12.2}{Total degree}
+For cochain complexes $C,D$ of abelian groups put
+\[
+ (C\otimes D)^n=\bigoplus_{i+j=n}C^i\otimes_\Z D^j.
+\]
+An element of one degree is called homogeneous. On homogeneous factors of degrees $i,j$ set
+\[
+ d(x\otimes y)=dx\otimes y+(-1)^i x\otimes dy.
+\]
+The two terms of $d^2$ involving one differential in each factor have coefficients $(-1)^{i+1}$ and $(-1)^i$. The remaining terms contain $d_C^2$ or $d_D^2$. Thus $d^2=0$.
+\fplate{\oplate{square}
+\capline{43}{The two products in the upper left entry are $8$ and $-8$. The column and row have been extended by zeros. The last generator has the orientation used on page~\pageref{r104}.}}
+The intermediate index now records which of the two degrees has increased. Contraction over this index is the addition of the contributions of the two routes.
+
+\fsec{127}{12.3}{The common divisor}
+Let $a,b>0$, $g=\gcd(a,b)$, and write $a=ga'$, $b=gb'$. The equation $bu=av$ gives $u=a't$ and $v=b't$ for a unique integer $t$, by coprimality. The image from degree zero corresponds to $t\in g\Z$. In degree two the possible defects form $a\Z+b\Z=g\Z$. Consequently
+\[
+ H^0=0,\qquad H^1\simeq\Z/g\Z,\qquad H^2\simeq\Z/g\Z.
+\]
+\fplate{\oplate{gcd}
+\capline{44}{For $a=6,b=10$ the first row expresses $2=2\cdot6-10$, and the second expresses the primitive relation. The upper two by two block has determinant one.}}
+In the new middle coordinates the first arrow is $(2,0)$ and the last is, up to orientation, $(0,2)$. This calculation separates the two occurrences of the common divisor without passing to a field.
+
+\fsec{128}{12.4}{Interchanging the factors}
+The ordinary flip of tensors interchanges the two directions of the square. For complexes the corner in bidegree $(1,1)$ changes orientation. The appropriate map is
+\[
+             \tau(x\otimes y)=(-1)^{ij}y\otimes x .
+\]
+In $d\tau$ the coefficient of $dy\otimes x$ is $(-1)^{ij}$. In $\tau d$ it is $(-1)^{i+i(j+1)}$, the same sign. The coefficients of $y\otimes dx$ likewise agree. Since $2ij$ is even, exchanging twice gives the identity.
+\fplate{\oplate{exchange}
+\capline{45}{Two exchanges of the middle summands. The third coordinate is held fixed as a reference. In degree two the separate scalar calculation is $(-1)^2=1$.}}
+For $K(a)\otimes K(a)$ the degree-one cycle $(1,1)$ is fixed. On the last group the interchange acts by negation. These actions remain distinct on cohomology when $a>2$.
+
+\fsec{129}{12.5}{Three directions}
+For three two-term complexes the summands are indexed by subsets of $\{1,2,3\}$. Membership records degree one. On adjoining $j$ to $S$ the sign is $(-1)^{\#\{i\in S:i<j\}}$.
+\fplate{\begin{center}\begin{tikzpicture}[thick,scale=.88]
+\foreach \x/\y/\lab/\n in {0/0/\emptyset/a,4/0/1/b,0/3/2/c,4/3/12/d,1.8/1.1/3/e,5.8/1.1/13/f,1.8/4.1/23/g,5.8/4.1/123/h}{\node[fill=mist,inner sep=3pt](\n)at(\x,\y){$\lab$};}
+\foreach \a/\b in {a/b,a/c,a/e,c/d,e/f,e/g,g/h,d/h}{\draw[->,sea](\a)--(\b);}
+\foreach \a/\b in {b/d,b/f,c/g,f/h}{\draw[->,fire,dashed](\a)--(\b);}
+\end{tikzpicture}\end{center}}
+Solid arrows have positive sign, broken arrows negative sign. The numerical factor on an edge is the multiplier belonging to its new index. For example $13\to123$ adjoins $2$, and only $1$ precedes it.
+
+Each face has an odd number of negative edges. Of two newly adjoined indices exactly one precedes the other, so reversing their order changes the product of signs. The terms gathered by degree have ranks $1,3,3,1$. For $r$ directions the corresponding ranks are $\binom ri$.
+
+\fsec{130}{12.6}{Removal of a summand}
+The integral measurements each had two identity summands. To justify their removal before forming the square we must check what happens to a contraction after tensoring.
+
+Suppose $dh+hd=1$ on $C$. Define $H(x\otimes y)=hx\otimes y$. If $x$ has degree $i$, the terms involving $dy$ in $dH+Hd$ carry the signs $(-1)^{i-1}$ and $(-1)^i$. They cancel, leaving
+\[
+             (dH+Hd)(x\otimes y)=(dh+hd)x\otimes y.
+\]
+Thus $C\otimes D$ is contractible. The graded flip gives the result for a contractible second factor as well.
+
+\sub{The original instruments}
+Distributing the tensor product of the two three-summand measurements gives nine complexes. Eight have an identity factor and the remaining one is $K(2)\otimes K(4)$. The ranks before contraction are $9,18,9$ and those afterwards are $1,2,1$. Both give the same cohomology.
+
+There is a distinction between this calculation and applying $D_3\otimes D_5$ to a tensor of two settings. That map changes both factors at once. The differential of the total complex changes one at a time. Its square vanishes through the signed addition of the two possible orders.
+
+\fsec{131}{12.7}{Failure of exactness}
+For any abelian group $M$ the natural map
+\[
+   M\otimes\Z/a\Z\longrightarrow M/aM,\qquad
+               x\otimes\bar r\longmapsto rx\bmod aM
+\]
+is an isomorphism. Its inverse sends $\bar x$ to $x\otimes\bar1$. Both formulas respect the indicated residues by bilinearity.
+
+Tensor the exact sequence
+\[
+      0\to\Z\xrightarrow{a}\Z\to\Z/a\Z\to0
+\]
+with $M$. The resulting sequence is exact from the second copy of $M$ onwards, but its first arrow $M\xrightarrow{a}M$ may have kernel $M[a]$. For $M=\Z/a\Z$ that kernel is all of $M$.
+
+\sub{Flat modules}
+A module is flat if tensoring with it preserves short exact sequences. Free modules are flat because tensoring with a free module gives a direct sum of copies of the sequence. A direct summand of a flat module is flat, as kernels and images decompose over a direct sum.
+
+For a general module, tensoring preserves cokernels. Indeed bilinear maps out of $B\times M$ vanishing on the image of $A\times M$ factor uniquely through $(B/\im A)\times M$. This universal property identifies the quotient after tensoring.
+
+\fsec{132}{12.8}{A free resolution}
+A free resolution of $A$ is an exact augmented sequence
+\[
+ \cdots\to P^{-2}\to P^{-1}\to P^0\to A\to0
+\]
+with each $P^i$ free. Choose a generating set of $A$, map a free group onto it and repeat on the kernel. Omitting the augmentation gives a complex with $H^0=A$ and zero cohomology elsewhere.
+
+For $a>0$ the resolution of $\Z/a\Z$ requires just one relation. Placing its free terms in degrees $-1,0$ gives
+\[
+                  P=[\Z\xrightarrow{a}\Z].
+\]
+The shift from our earlier measurement convention places the quotient in degree zero.
+
+\sub{The first derived group}
+Define $\Tor_i^\Z(A,M)=H^{-i}(P\otimes M)$ for $i\ge0$, regarding $M$ as concentrated in degree zero. With the resolution above,
+\[
+ \Tor_0^\Z(\Z/a\Z,M)=M/aM,\qquad
+ \Tor_1^\Z(\Z/a\Z,M)=M[a].
+\]
+For $M=\Z/b\Z$ the second group is generated by the residue of $b/g$ with $g=\gcd(a,b)$. Its order is $g$. The first group is also cyclic of order $g$, now generated by the image of one.
+
+\fsec{133}{12.9}{Independence of the resolution}
+Suppose $P\to A$ and $Q\to B$ are free resolutions. Any homomorphism $u:A\to B$ lifts to a map of resolutions. In degree zero lift the prescribed image of each basis vector through $Q^0\to B$. In degree $-1$ the required images under the differential land in the kernel of this augmentation. Exactness supplies preimages in $Q^{-1}$.
+
+Inductively the element to be lifted is $f^{i+1}d_Px$ for each basis vector $x$ in degree $i$. Its differential is zero because the previously constructed square commutes. Exactness again gives a lift.
+
+\sub{Uniqueness up to homotopy}
+For two lifts $f,g$, the difference in degree zero lands in the augmentation kernel. Lift it through $d_Q$ to define $h^0$. Having defined $h^{i+1}$, lift
+\[
+                 (f^i-g^i)-h^{i+1}d_P^i
+\]
+through $d_Q^{i-1}$. Applying $d_Q^i$ gives zero by the preceding homotopy identity. This constructs $f-g=dh+hd$.
+
+Lifting the identity between two resolutions in both directions now gives mutually inverse maps up to homotopy. Tensoring these homotopies with $M$ preserves their identities. The resulting cohomology groups are therefore identified independently of the lifts.
+
+\fsec{134}{12.10}{The derived tensor product}
+For modules $A,B$ with a free resolution $P\to A$, the complex $P\otimes B$ represents $A\otimes^{\mathbf L}B$. The bold letter records the replacement of a factor by a resolution. A derived object is considered up to the formal inversion of quasi-isomorphisms.
+
+For two finite free resolutions $P,Q$ the maps
+\[
+    P\otimes B\longleftarrow P\otimes Q
+                 \longrightarrow A\otimes Q
+\]
+are quasi-isomorphisms. To see this for the first arrow, filter its cone by the degree in $P$, retaining columns of degree at least $r$. Each successive quotient is a shifted copy of $P^r$ tensored with the acyclic cone of $Q\to B$, up to a choice of signs. It is acyclic by freeness. Repeated use of the long exact sequence gives the assertion. The second arrow follows by exchange.
+
+\sub{A computation in two degrees}
+For $A=\Z/2\Z$ and $B=\Z/4\Z$ one representative is
+\[
+             \Z/4\Z\xrightarrow{2}\Z/4\Z .
+\]
+The classes are the kernel $\{0,2\}$ and the quotient by $\{0,2\}$. The former occupies degree $-1$, the latter degree zero. Shifting the two resolutions to the measurement convention moves both answers up two degrees.
+
+\fsec{135}{12.11}{The formula over a field}
+Let $C,D$ be bounded complexes of finite-dimensional vector spaces over $k$. A pair of cycles gives a cycle in the tensor product. Changing either by a boundary changes the result by a boundary, with the sign of the other degree accounted for. Thus there is a natural map
+\[
+ \bigoplus_{i+j=n} H^i(C)\otimes_k H^j(D)
+                  \longrightarrow H^n(C\otimes_k D).
+\]
+Choose complements $Z^i=B^i\oplus U^i$ and $C^i=Z^i\oplus V^i$. The differential restricts to an isomorphism $V^i\to B^{i+1}$. Its kernel is zero by the choice of complement, and its image is the entire boundary space.
+
+Consequently $C$ is a direct sum of a complex with zero differential on the $U^i$ and contractible pairs. The same holds for $D$. Tensoring and discarding contractible summands proves that the displayed map is an isomorphism. Although the proof chose complements, the map itself involved no choices.
+
+For example the unfilled triangle has one-dimensional groups in degrees zero and one. The tensor square over $k$ has dimensions $1,2,1$. The middle terms distinguish going round the first triangle from going round the second.
+
+\fsec{136}{12.12}{The integral formula}
+For bounded complexes of finitely generated free abelian groups the integral K\"unneth formula is a natural short exact sequence
+\[
+\begin{aligned}
+ 0\to&\bigoplus_{i+j=n}H^i(C)\otimes H^j(D)\\
+ \to &H^n(C\otimes D)\\
+ \to &\bigoplus_{i+j=n+1}\Tor_1^\Z(H^i(C),H^j(D))\to0 .
+\end{aligned}
+\]
+Here is a derivation. Regard the cycles $Z(C)$ as a complex with zero differential. The quotient $C/Z(C)$ has terms $B^{i+1}(C)$ and zero differential. Tensor this short exact sequence with $D$. Its long exact sequence has connecting maps induced, on each summand, by
+\[
+       B^i(C)\otimes H^j(D)\to Z^i(C)\otimes H^j(D).
+\]
+Indeed a lift of a boundary has that boundary as its differential. The groups $B^i,Z^i$ are free as subgroups of finite free abelian groups, so they commute with taking cohomology under tensor product.
+
+The cokernel and kernel of this inclusion after tensoring are respectively the ordinary tensor product and the first derived group for $H^i(C)$, by its free presentation. Exactness places the kernel one total degree earlier. This accounts for $n+1$ in the last line.
+
+\fsec{137}{12.13}{Alternating tensors}
+For a free module $V$ the exterior square is obtained from $V\otimes V$ by killing every $x\otimes x$. Expanding $(x+y)\otimes(x+y)$ gives $x\wedge y=-y\wedge x$. The symmetric square instead imposes $x\otimes y=y\otimes x$.
+
+When two is invertible, the endomorphisms
+\[
+                \frac{1+\tau}{2},\qquad\frac{1-\tau}{2}
+\]
+are complementary projectors. On the lattice generated by $e_1\otimes e_2$ and $e_2\otimes e_1$, the invariant and anti-invariant generators are the columns of
+\[
+                    \begin{pmatrix}1&1\\1&-1\end{pmatrix}.
+\]
+The absolute determinant is two. Thus the two integral lines together miss an entire residue class in the original lattice.
+
+In a complex a generator $x$ of odd degree satisfies $\tau(x\otimes x)=-x\otimes x$ for the graded exchange. In the quotient by graded symmetry this imposes $2(x\otimes x)=0$. Over $\Z$ it does not imply $x\otimes x=0$. For a single free odd generator the quotient in that degree is exactly $\Z/2\Z$.
+
+The orientation of the square and the arithmetic of the prime two have entered the same calculation.
+
+\fsec{138}{12.14}{Optional investigations}
+\hypertarget{work12}{}
+\task{1}{A common prime.} Compute the cohomology of $K(12)\otimes K(18)$ and exhibit a generator in degree one. Describe its reductions modulo two and three.
+\sub{Solution}
+The two groups in positive degrees are cyclic of order six. The cycle $(2,3)$ reduces to $(0,1)$ and $(2,0)$ respectively. In both reductions all differentials vanish, so these remain nonzero classes.
+
+\task{2}{Three factors.} Determine the cohomology of $K(2)^{\otimes3}$ by changing the basis in the first square.
+\sub{Solution}
+In degree one choose $(1,1),(0,1)$. The square separates into a copy of $K(2)$ in degrees zero and one and another, up to sign, in degrees one and two. Tensoring each with $K(2)$ gives respectively one, two and one copies of $\Z/2\Z$ in degrees one, two and three. Degree zero vanishes.
+
+\task{3}{An odd exchange.} For which $a>0$ is exchange the identity on both nonzero possible groups of the tensor square of $K(a)$?
+\sub{Solution}
+Negation on $\Z/a\Z$ is the identity precisely when $a$ divides two. This includes the zero group at $a=1$.
+
+\task{4}{Optional Tensor Space study.} In the square plate replace the negative entry by its absolute value. Compare the resulting product over the integers and after reduction modulo two. Use the common divisor plate to compare the images of $(6,10)$ and its primitive generator $(3,5)$.

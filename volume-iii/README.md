@@ -1,5 +1,11 @@
 # Volume III — The Geometry of Mathematical Information
 
+**[Review edition](../review/ATG-Volume-III-Math.pdf) · [Mobile edition](../review/ATG-Volume-III-Mobile.pdf) · [Critical reading and questions for reviewers](Critical-reading.md)**
+
+The integrated draft has 18 chapters in three parts, Generation, Evolution and Observation. Both PDFs have 153 pages including preliminary matter. Cite the new section numbers, for example III §12.3. The [page map](Page-Map.csv) connects the 215 teaching units of the original layout to the new section starts. The [chapter text](chapters/) is supplied for searching and line-specific review. The PDFs contain the rendered plates, reading notes and source links. No specialist software is required.
+
+## Related research drafts
+
 [Paper LXIV · The price of a distinguishing set of primes](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/The-price-of-a-distinguishing-set-of-primes) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxiv-prime-price.pdf) · [Typst](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxiv-prime-price.typ) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/PrimePrice.lean) · [Prime optimizer](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/check_prime_cost.py) · [Mixed checks](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/check_mixed.py) · Review draft outside the indexed collection.
 
 [Paper LXIII · Reading p-adic dimension from action cost](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Reading-p-adic-dimension-from-action-cost) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxiii-dimension.pdf) · [Typst](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxiii-dimension.typ) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/DimensionSearch.lean) · [Exact checks](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/check_dimension.py) · Review draft outside the indexed collection.
@@ -40,7 +46,9 @@ The new draft charges for combining readings and branching. Lean checks the regi
 
 [Rank and iteration · four-page book insert](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/companions/Rank-and-iteration.pdf) · [Rank under feedback](Rank-under-feedback.md)
 
-*What Survives Transformation? · Working outline · 12 parts, roughly 96 chapters*
+## Earlier research outline
+
+The twelve-part plan below predates the integrated course. It remains a source of possible workshops and extensions. Its numbering is independent of the current contents.
 
 **Can the inhabitants of a mathematical world discover its laws using only the experiments their world permits?**
 
@@ -97,6 +105,6 @@ Use the [six-paper reading path](../notes/visibility/observation-programme.md) t
 
 Begin with a question and a hand calculation. Draw the geometry, prove the result, show where it fails, and finish with a workshop. Use Tensor Space for visual experiments and TensorScript for replayable calculations. Distinguish established results, research drafts, exact Lean statements and open questions.
 
-**First writing task.** Draft Chapter 1, *Two universes*, as a pencil-and-paper investigation. Save the general proof for Part 12, drawing on [Paper XXVI](../notes/visibility/paper-xxvi-internal-cost.pdf).
+**Earlier proposal.** The two-universe investigation was intended to lead to a general proof drawing on [Paper XXVI](../notes/visibility/paper-xxvi-internal-cost.pdf).
 
 [Paper library](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Paper-library) · [Theorem catalogue](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Theorem-catalogue) · [Lean proof index](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Lean-proof-index)

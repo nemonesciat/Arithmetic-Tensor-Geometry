@@ -1,0 +1,246 @@
+\fchapter{GENERATION}{3}{Structure constants and multiplication}
+\fsec{24}{3.1}{The table of a product}
+The diagonal tensor has appeared in two capacities. Its nonzero entries describe agreement among three labels. Upon contraction with two vectors, the same coefficients give the multiplication of corresponding coordinates. To regard this latter operation as a law of composition, we must specify which space receives the product.
+
+Let $A$ be a finite-dimensional vector space over a field $K$. A bilinear multiplication on $A$ is equivalently a linear map
+\[
+                    \mu:A\otimes_K A\longrightarrow A .
+\]
+The equivalence follows from the defining property of the tensor product. The relations imposed on $x\otimes y$ are precisely those expressing linearity separately in $x$ and $y$. A prescription $x\otimes y\mapsto xy$ respects these relations when the product is bilinear. Conversely a linear map on the tensor product gives such a prescription.
+
+\sub{The multiplication table}
+With a basis $e_1,\ldots,e_n$ there are unique scalars $c^k_{ij}$ such that
+\[
+     e_i e_j=\sum_k c^k_{ij}e_k,\qquad
+     (xy)_k=\sum_{i,j}c^k_{ij}x_i y_j .
+\]
+These scalars are the \emph{structure constants} in the given basis. With the two input factors first, the corresponding tensor is
+\[
+             \sum_{i,j,k} c^k_{ij}\,e^i\otimes e^j\otimes e_k
+                   \ \in A^*\otimes A^*\otimes A .
+\]
+The two dual factors act on the arguments. The remaining factor supplies the value. This distinction is obscured when only a cubical array of numbers is displayed.
+
+For $A=K^n$ with coordinatewise multiplication, $e_i^2=e_i$ and $e_i e_j=0$ for $i\ne j$. The unit is $e_1+\cdots+e_n$. In this basis the array is $\Delta_n$, and the rank calculation of Chapter Two applies without change.
+
+\fsec{25}{3.2}{Identities of a multiplication}
+A multiplication makes $A$ an associative algebra with unit if $(xy)z=x(yz)$ for all $x,y,z$ and there exists an element $1$ with $1x=x1=x$. Each side of the associativity identity is trilinear. It suffices, therefore, to compare its values on triples of basis vectors. The coefficient of $e_{\ell}$ gives
+\[
+             \sum_h c^h_{ij}c^\ell_{hk}
+                  =\sum_h c^h_{jk}c^\ell_{ih}.
+\]
+\fplate{\begin{center}
+\begin{tikzpicture}[thick,x=.93cm,y=.78cm]
+\foreach \d/\a/\b/\c in {0/0/2/4,7/4/2/0}{
+\begin{scope}[shift={(\d,0)}]
+\foreach \x/\t in {0/i,2/j,4/k}{\node at (\x,2.6) {$\t$};}
+\pgfmathsetmacro{\m}{(\a+\b)/2}
+\draw[sea] (\a,2.28)--(\m,1.35)--(\b,2.28) (\c,2.28)--(\c,1.15)--(2,0) (2,0)--(2,-.72) node[below]{$\ell$};
+\draw[fire] (\m,1.35)--node[midway,fill=white,inner sep=1pt]{$h$}(2,0);
+\foreach \x/\y in {\m/1.35,2/0}{\node[circle,draw=sea,fill=mist,inner sep=3pt] at (\x,\y) {$\mu$};}
+\end{scope}}
+\node at (5.5,.7) {$=$};
+\end{tikzpicture}
+\end{center}
+\noindent\tagline{FIGURE 9 \quad / \quad ASSOCIATIVITY}\quad
+The internal index labels the intermediate product. The external indices occur in the same order on both sides.}
+
+\sub{Interchange of the inputs}
+Commutativity is a different identity, $\mu\circ\tau_A=\mu$, or $c^k_{ij}=c^k_{ji}$. The interchange $\tau_A$ is available on the tensor square of every vector space. Its compatibility with a particular multiplication requires proof.
+
+For example, let $E_{ij}$ denote the matrix with a single one in position $(i,j)$. Matrix multiplication satisfies $E_{ij}E_{kl}=\delta_{jk}E_{il}$. Thus in two dimensions
+\[
+        E_{12}E_{21}=E_{11},\qquad E_{21}E_{12}=E_{22}.
+\]
+Associativity follows by applying the same rule twice. Both groupings of $E_{ij}E_{kl}E_{mn}$ give $\delta_{jk}\delta_{lm}E_{in}$. No interchange of the outer factors is involved.
+
+\fsec{26}{3.3}{The triangle and the trace}
+The three edges of Figure 7 admit another interpretation. Give each edge $n$ labels. Assign a scalar at each vertex to every local pair, writing the three arrays in cyclic order as $X_{\gamma\alpha}$, $Y_{\alpha\beta}$ and $Z_{\beta\gamma}$. Contraction of the three vertices gives
+\[
+ \sum_{\gamma,\alpha,\beta}
+ X_{\gamma\alpha}Y_{\alpha\beta}Z_{\beta\gamma}
+       =\sum_{\gamma,\beta}(XY)_{\gamma\beta}Z_{\beta\gamma}
+       =\tr(XYZ).
+\]
+The trace is the sum of the diagonal entries. Closing the last pair of indices performs precisely this sum.
+
+\fplate{\begin{center}
+\includegraphics[width=.99\linewidth,trim=16 185 16 61,clip]{trace-product.pdf}
+\end{center}
+\noindent\tagline{FIGURE 10 \quad / \quad MATRIX MULTIPLICATION}\quad
+The three summands in the lower row are outer products of a column of $X$ and the corresponding row of $Y$. Their sum is $P=XY$.}
+
+With $Z=\operatorname{diag}(1,2,1)$ the diagonal of $PZ$ is $(7,2,1)$ and the trace is ten. Cyclic relabelling of the summation indices preserves the scalar,
+\[
+                 \tr(XYZ)=\tr(YZX)=\tr(ZXY).
+\]
+Reversal need not preserve it. For the matrices of Figure 10 the diagonal of $YX$ is $(1,7,1)$, giving $\tr(YXZ)=16$.
+
+\sub{Recovery of the product}
+The pairing $(P,Z)\mapsto\tr(PZ)$ is nondegenerate over any field. Indeed $\tr(PE_{ji})=P_{ij}$. Consequently the trilinear form on the triangle determines every entry of the product $XY$. In this way the tensor of three independent edges also describes the bilinear map of matrix multiplication.
+
+\fsec{27}{3.4}{Coordinates of a product}
+Let the columns of an invertible matrix $S$ be the new basis vectors expressed in the old basis. If $x,y$ are columns of coordinates in the new basis, their product in these coordinates is
+\[
+             \mu'(x,y)=S^{-1}\mu(Sx,Sy).
+\]
+Thus the structure constants transform according to
+\[
+ (c')^k_{ij}=\sum_{a,b,d}(S^{-1})_{kd}\,c^d_{ab}\,S_{ai}S_{bj}.
+\]
+All three changes arise from one choice of basis on $A$. In a question of tensor rank the three factors may instead be changed independently by invertible maps. Such maps carry simple tensors to simple tensors, and application of the inverses gives equality of ranks.
+
+\sub{A two-dimensional algebra}
+In the coordinate algebra $K^2$ consider the two elements $u=(1,1)$ and $v=(1,-1)$. Their products are
+\[
+\begin{array}{c|cc}
+       &u&v\\\hline
+ u&u&v\\
+ v&v&u
+\end{array}
+\qquad
+ S=\begin{pmatrix}1&1\\1&-1\end{pmatrix}.
+\]
+When $2$ is invertible, $S^{-1}=\tfrac12 S$. The product written in this basis becomes
+\[
+       (a,b)(c,d)=(ac+bd,ad+bc).
+\]
+For example, $(2,3)(4,1)=(11,14)$. In the original coordinates the factors are $(5,-1)$ and $(5,3)$. Their coordinatewise product $(25,-3)$ is indeed $S(11,14)^{\mathsf T}$ in column notation.
+
+All the coefficients in the multiplication table are integers. Its derivation as a change of basis used division by two. This difference is significant. The table defines a multiplication over the integers, even though $u,v$ fail to constitute an integral basis of $\Z^2$.
+
+\fsec{28}{3.5}{Evaluation at two points}
+Let $B$ denote a commutative ring with identity. Identify two polynomials whenever their difference is a multiple of $t^2-1$. In the resulting quotient ring
+\[
+                 A_B=B[t]/(t^2-1)
+\]
+write $\theta$ for the class of $t$. Division by the monic polynomial $t^2-1$ leaves a unique remainder $a+bt$. Thus $A_B$ is free over $B$ with basis $1,\theta$, and $\theta^2=1$. Multiplying two such remainders recovers the table on page~\pageref{r27}.
+
+Evaluation at $1$ and $-1$ defines a ring homomorphism
+\[
+    E:A_B\longrightarrow B\times B,\qquad
+    a+b\theta\longmapsto(a+b,a-b).
+\]
+The map is well defined because $t^2-1$ vanishes at both arguments. For $B=\Z$ its image consists of the pairs $(u,v)$ of equal parity. Indeed, over $\Q$ the inverse formulas are $a=(u+v)/2$, $b=(u-v)/2$.
+\fplate{\begin{center}
+\begin{tikzpicture}[x=.64cm,y=.57cm]
+\foreach \i in {-3,...,3}{\foreach \j in {-3,...,3}{
+\pgfmathtruncatemacro{\r}{mod(abs(\i-\j),2)}
+\ifnum\r=0\fill[sea] (\i,\j) circle (2.4pt);\else\draw[sea!45] (\i,\j) circle (1.9pt);\fi}}
+\draw[fire,thick,->] (0,0)--(1,1)node[above right,fill=white,inner sep=1pt]{$(1,1)$};
+\draw[fire,thick,->] (0,0)--(1,-1)node[below right,fill=white,inner sep=1pt]{$(1,-1)$};
+\node[anchor=west,text width=5.3cm] at (4.2,0) {\small\tagline{FIGURE 11}\par The filled points are generated by $(1,1)$ and $(1,-1)$. Translation by $(1,0)$ interchanges the two classes of lattice points.};
+\end{tikzpicture}
+\end{center}}
+\noindent The parity of $u-v$ identifies the quotient of $\Z^2$ by the image with $\Z/2\Z$. More precisely, there is an exact sequence of abelian groups
+\[
+       0\longrightarrow A_{\Z}\xrightarrow{E}\Z^2
+          \xrightarrow{\ u-v\bmod 2\ }\Z/2\Z\longrightarrow0 .
+\]
+Exactness means that the image at each stage equals the kernel of the following map. The last arrow is additive. For example $(1,0)$ and $(0,1)$ each map to one, although their product maps to zero.
+
+\fsec{29}{3.6}{The number of scalar products}
+For a bilinear map over a field $K$, an expression
+\[
+           \mu(x,y)=\sum_{h=1}^{r} f_h(x)g_h(y)w_h
+\]
+with linear functions $f_h,g_h$ and fixed vectors $w_h$ is precisely a decomposition of its tensor into simple tensors. In this model the only operations charged are products of a linear function of the first input with a linear function of the second. Linear combinations and multiplication by fixed scalars are free.
+
+\sub{Two evaluation products}
+If $2$ is invertible in $K$, the product in $A_K$ can be computed from
+\[
+          p=(a+b)(c+d),\qquad q=(a-b)(c-d).
+\]
+Its two coordinates are $(p+q)/2$ and $(p-q)/2$. At least two products are necessary. Indeed $\mu(1,y)=y$, so the output vectors $w_h$ must span the two-dimensional algebra. Thus the rank is exactly two.
+
+\sub{An integral formula}
+Without dividing by two we may instead form
+\[
+           p=ac,\qquad q=bd,\qquad r=(a+b)(c+d).
+\]
+The coordinates are $p+q$ and $r-p-q$. This formula holds over every commutative ring. For the example on page~\pageref{r27} it gives $p=8$, $q=3$, $r=25$.
+
+A lower bound over a field can also constrain an integral formula. If a decomposition has integral coefficients throughout, reducing every coefficient modulo a prime gives a decomposition of the reduced tensor with at most as many terms. A term may disappear in this process.
+
+It remains to examine characteristic two, where the two evaluations coincide. Failure of the formulas involving division by two does not in itself exclude a different construction with two products. The obstruction must apply to every decomposition of the tensor.
+
+\fsec{30}{3.7}{A repeated root}
+Over a field $K$ of characteristic two, $t^2-1=(t-1)^2$. The element $\eps=\theta-1$ of $A_K$ is nonzero and has square zero. Such an element is called \emph{nilpotent}. In the basis $1,\eps$ the multiplication is
+\[
+             (a+b\eps)(c+d\eps)=ac+(ad+bc)\eps .
+\]
+The algebra $K[\eps]/(\eps^2)$ is called the algebra of dual numbers. Evaluation retains $a$ and loses $b$. Nevertheless $b$ enters the product whenever $c$ is nonzero.
+
+\sub{Proposition 3.1}
+Over any field the multiplication tensor of the dual numbers has rank three.
+
+\sub{Proof}
+The displayed formula uses the three products $ac,ad,bc$. Suppose that two products suffice. For fixed $x=a+b\eps$ let $L_x$ denote the matrix of multiplication by $x$. Then
+\[
+ L_x=\begin{pmatrix}a&0\\b&a\end{pmatrix}
+      =f_1(x)w_1g_1+f_2(x)w_2g_2 ,
+\]
+where $g_i$ is written as a row. The map $x\mapsto L_x$ is injective since $L_x(1)=x$. Its image is therefore a plane. The two matrices $w_1g_1,w_2g_2$ must span that plane and both have rank one.
+
+But $\det L_x=a^2$. The nonzero singular matrices of the plane are precisely the nonzero multiples of $L_{\eps}$. A single line cannot contain two independent matrices. This contradiction proves the assertion. \hfill$\square$
+
+Consequently the multiplication tensor of $A_{\Z}$ requires three products in an integral bilinear decomposition. The upper bound was constructed on page~\pageref{r29}, and reduction modulo two proves the matching lower bound. Allowing rational coefficients reduces the minimum to two.
+
+\fsec{31}{3.8}{Two singular directions}
+The proof on page~\pageref{r30} has a geometric interpretation. A nonzero pair $(a,b)$ determines a direction $[a:b]$ in a plane over a field, two pairs determining the same direction when one is a nonzero multiple of the other. These directions form the projective line.
+
+In the basis $1,\theta$ multiplication by $a+b\theta$ has matrix and determinant
+\[
+          L_{a+b\theta}=\begin{pmatrix}a&b\\b&a\end{pmatrix},
+          \qquad \det L_{a+b\theta}=(a-b)(a+b).
+\]
+Thus the directions of singular multiplication are $[1:1]$ and $[1:-1]$. They coincide in characteristic two, where the determinant retains a repeated factor.
+\fplate{\begin{center}
+\begin{tikzpicture}[thick,x=.92cm,y=.88cm]
+\foreach \d in {0,6.5}{
+\begin{scope}[shift={(\d,0)}]
+\draw[->,ink!60] (-1.9,0)--(1.9,0) node[right] {$a$};
+\draw[->,ink!60] (0,-1.35)--(0,1.5) node[above] {$b$};
+\ifdim\d pt=0pt
+\draw[fire] (-1.3,1.3)--(1.3,-1.3);
+\node at (0,-1.85){$a^2-b^2$};
+\else
+\draw[fire,line width=3pt] (-1.3,-1.3)--(1.3,1.3);
+\node at (0,-1.85){$(a-b)^2$};
+\fi
+\draw[sea] (-1.3,-1.3)--(1.3,1.3);
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+\noindent\tagline{FIGURE 12 \quad / \quad FACTORS OF THE DETERMINANT}\quad
+The lines represent linear factors, with the double stroke indicating multiplicity. The right diagram is schematic and carries no real metric.}
+
+For the coordinate algebra $K^2$, multiplication matrices in the standard basis are diagonal. Their two coordinate directions already give two independent rank-one matrices. The repeated direction in the dual numbers prevents the analogous decomposition.
+
+The integer two has now entered in three closely related ways. It is the difference of the two evaluation points, the absolute determinant of the evaluation matrix and the index of its image lattice. The geometry of the two points after reduction requires a description that retains their multiplicity.
+
+\fsec{32}{3.9}{Activities on multiplication}
+\hypertarget{work3}{}
+\task{1}{A product from its trace.}
+With the matrices of Figure 10, determine $\tr(XYE_{21})$ and $\tr(XYE_{12})$. Compare the corresponding values after interchanging $X$ and $Y$.
+
+\sub{Calculation}
+The two traces are the entries $(1,2)$ and $(2,1)$ of $XY$, namely two and three. The reverse product has upper left block
+\[
+                       \begin{pmatrix}1&2\\3&7\end{pmatrix}.
+\]
+The two off-diagonal readings agree although the products differ. The additional test $E_{11}$ gives seven and one respectively.
+
+\task{2}{A change of the two points.}
+For a positive integer $m$ consider $\Z[t]/(t(t-m))$. Determine the image of evaluation at $0,m$, and the multiplication rank over $\F_p$.
+
+\sub{Solution}
+The evaluation of $a+bt$ is $(a,a+mb)$. The image consists precisely of pairs congruent modulo $m$. If $p$ does not divide $m$, evaluation over $\F_p$ is invertible and the rank is two. Otherwise $t^2=0$ in the reduced algebra and Proposition 3.1 gives rank three.
+
+\task{3}{Optional Tensor Space laboratory.}
+The schematic accompanying Figure 10 evaluates the trace of $XYZ$. Replace $Z$ by the diagonal matrix with entries $u,v,w$. Compare the two orders $XYZ$ and $YXZ$.
+
+\sub{Comparison}
+The respective traces are $7u+v+w$ and $u+7v+w$. For rational entries their equality is equivalent to $u=v$. In particular, $Z=I$ cannot distinguish the two orders. More generally, the identity $\tr(XY)=\tr(YX)$ follows from the equality of the two sums after interchanging their dummy indices.
+
+These tests distinguish an identity valid for all arguments from a coincidence confined to a particular family of observations.

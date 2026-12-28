@@ -1,0 +1,223 @@
+\fchapter{OBSERVATION}{17}{Riemann--Roch and comparison}
+\setlength{\parskip}{2.5pt}\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\fsec{195}{17.1}{The alternating length}
+For a twist $D$ on $n$ axes write
+\[
+ H^j_{\AR}(D)=H^j(R\Gamma_{\AR}(\mathfrak Z_I,D)),
+ \qquad \Gamma_{\AR}(D)=H^0_{\AR}(D).
+\]
+The first synthetic manuscript constructs complexes functorial for pointwise increases. Its theorem gives finite models for finite diagrams up to natural quasi-isomorphisms. The cohomology objects belong to the section category and vanish outside $0\le j\le n$. Define
+\[
+             \chi(D)=\sum_{j=0}^n(-1)^j\ell H^j_{\AR}(D).
+\]
+
+For a bounded finite model $C$ there are two exact sequences in each degree,
+\[
+ 0\to Z^i\to C^i\to B^{i+1}\to0,\qquad
+ 0\to B^i\to Z^i\to H^i\to0.
+\]
+Adding their length identities with alternating signs cancels every boundary twice. Hence $\chi(D)=\sum_i(-1)^i\ell C^i$. This reasoning requires finite lengths. It would be invalid to subtract two infinite lengths of localized charts.
+
+A short exact sequence of such complexes gives additivity of the characteristic. The same conclusion follows from a finite long exact sequence of cohomology objects. In particular, it is often possible to calculate a change in $\chi$ from the sections removed by a restriction.
+
+\fsec{196}{17.2}{A spectral quadratic form}
+For a real signed profile independent of the finite labels put
+\[
+              P(s)=\int_{\RR}e^{st}p(t)\,dt .
+\]
+The two masses are $P(0)$ and $P(1)$. The third quantity entering the formula of the manuscript is
+\[
+             \mathcal E(p)=\tfrac12\sum_\rho |P(\rho)|^2,
+\]
+where the nontrivial zeros of the Riemann zeta function are counted with multiplicity. We use the critical-line input of the cited work when writing $\rho=1/2+i\gamma$. The transform at such a point is the Fourier integral of $e^{t/2}p(t)$ with the positive sign convention.
+
+The decay assumptions of Chapter Sixteen make repeated integration by parts possible. For $\gamma\ne0$ each integration supplies a factor $1/(i\gamma)$ in absolute value up to sign, and the differentiated function remains integrable. The resulting rapid decay together with the classical zero-counting bound $O(T\log T)$ up to height $T\ge2$ gives absolute convergence.
+
+For real $\lambda$ the energy of $\lambda p$ is $\lambda^2\mathcal E(p)$. A profile has zero energy exactly when every sampled transform vanishes. Such a profile is called null. Vanishing of the two masses alone gives no such conclusion.
+
+\fsec{197}{17.3}{Finite labels and allowances}
+For a finite Galois group $G$ and a unitary irreducible representation $\pi$, the corresponding sampled transform is a matrix
+\[
+ T_{\pi,\gamma}(p)=
+ \frac1{|G|}\sum_{g\in G}\int_{\RR}
+ e^{(1/2+i\gamma)t}p(t,g)\pi(g)^{-1}\,dt .
+\]
+Use the ordinates of the zeros of the completed Artin function of $\pi$, with their orders, in the convention of the source. The energy is half the sum over $\pi,\gamma$ of $\operatorname{tr}(TT^*)$. This trace is the sum of the squared absolute values of the matrix entries. For a profile constant in $g$, averaging projects onto invariant vectors and only the trivial representation contributes.
+
+\sub{The width hypothesis}
+The collection of spectral data, called a packet in the construction, is additive. To allow a packet $\alpha$ on an edge the manuscript uses two disjoint effective profiles, each decomposed into effective parts of packets $\alpha$ and $-\alpha$. Each entire profile is null. The two masses of their sum give an allowance at the endpoints.
+
+A twist is wide if these choices can be made on all edges with the total allowance at each vertex at most its adjusted width. This explains why a statement requiring sufficiently large widths can depend on the profiles. Adding one of the cancelling constituents changes the packet while enlarging the allowed twist.
+
+\fsec{198}{17.4}{Two arithmetic axes}
+For a twist with real pole widths $a,b$ and signed profile $-p$, the two-axis theorem of the first synthetic manuscript gives
+\[
+ \boxed{\displaystyle
+ \chi(D)=(a-P(0))(b-P(1))-\mathcal E(p)}
+\]
+in the absence of nontrivial finite labels. With labels use the two masses and the full energy. The adjusted widths will be denoted by $w_1,w_2$.
+
+For example take $p(t)=c\exp(-t^2)$ with $c>0$. Completing the square in the real integral gives $P(s)=c\sqrt{\pi}\exp(s^2/4)$ for real $s$, and analytic continuation gives the same formula for complex $s$. Thus the deductions are $c\sqrt\pi$ and $c\sqrt\pi e^{1/4}$. A zero at $1/2+i\gamma$ contributes $\tfrac12 c^2\pi e^{1/8-\gamma^2/2}$ to the energy.
+
+The geometric computation of Chapter Fifteen gave $(a-g)(b-g)-g$ for a single diagonal on the product of two curves. Here the deductions from the two widths are generally unequal, and the final correction depends on all the sampled transforms. The ordinary curve calculation motivates the form of the expression. Its arithmetic validity is the external theorem.
+
+\sub{Separation by degree}
+For fixed profile and both widths sufficiently large only degree zero can occur. For both sufficiently negative only degree two can occur. If $w_1w_2\le0$, only degree one can occur and
+\[
+                 \ell H^1_{\AR}(D)=\mathcal E(p)-w_1w_2.
+\]
+These are additional vanishing statements. They do not follow from the alternating length alone.
+
+For the rectangle of widths $3,-2$ the energy is zero and the only surviving length is six in degree one. This is the arithmetic counterpart of the two Laurent ranges on the projective lines.
+
+\fsec{199}{17.5}{A normalized translate}
+Take $a=P(0)$, so that the first adjusted width vanishes. Then $\ell H^1_{\AR}(D)=\mathcal E(p)$ independently of $b$. For a real parameter $u$ replace $p$ by
+\[
+             p(t)+e^{-u/2}p(t-u)
+\]
+and adjust $a$ again to the new first mass. The new transform is $(1+e^{(s-1/2)u})P(s)$. At $1/2+i\gamma$ a single occurrence of the zero contributes
+\[
+                |P(\rho)|^2(1+\cos(\gamma u))
+\]
+to the resulting length.
+\fplate{\begin{center}\begin{tikzpicture}[thick]
+\draw[->](-4.3,0)--(4.4,0)node[right]{$u$};
+\draw[->](0,-.2)--(0,2.5);
+\draw[sea,domain=-4:4,samples=100]plot(\x,{1+cos(90*\x)});
+\draw[fire,dashed](-4,1)--(4,1);
+\foreach \x in {-2,0,2}{\fill[fire](\x,{1+cos(90*\x)})circle(2pt);}
+\end{tikzpicture}\end{center}}
+The drawing shows a single normalized term of frequency $\pi/2$. At zero displacement the amplitude has doubled and its square has quadrupled. At displacement two the two terms cancel. The illustration assigns no such ordinate to an actual zeta zero.
+
+\fsec{200}{17.6}{What a sample determines}
+For a finite sum $f(u)=c+\sum_j a_j\cos(\gamma_j u)$ with distinct positive frequencies, the mean of $f(u)e^{-i\lambda u}$ on $[-T,T]$ tends to $a_j/2$ at $\lambda=\gamma_j$. Indeed the mean of $e^{i\beta u}$ is $\sin(T\beta)/(T\beta)$ for $\beta\ne0$, and one for $\beta=0$. An absolutely summable series permits the same argument by first bounding the tail uniformly.
+
+\fplate{\oplate{signal}
+\capline{58}{At the three integer samples $0,1,2$ the columns are the constant, $\cos(\pi u/2)$ and $\cos(\pi u)$. The weights $1,2,1$ give the samples $4,0,0$.}}
+At integer arguments the frequencies $\gamma$ and $\gamma+2\pi$ agree. Even full knowledge of this discrete sequence leaves an ambiguity. A profile with transform zero at a frequency also removes that frequency from the measurement. Recovering multiplicities requires control of both the sampling set and the weights.
+
+\fsec{201}{17.7}{A forest of comparisons}
+Form a graph with the axes as vertices and an edge $ij$ when $\mathcal E(p_{ij})\ne0$. Put $c_{ij}=\sqrt{\mathcal E(p_{ij})}$ and form the symmetric matrix with diagonal $w_i$ and entries $c_{ij}$ off the diagonal. The synthetic Riemann--Roch theorem asserts for a forest that
+\[
+                              \chi(D)=\det M_D .
+\]
+The complexes themselves are defined also for graphs with cycles.
+
+In a nonzero term of the determinant expansion a cycle of length at least three in the permutation would require a cycle in the graph. Only fixed points and transpositions remain. The transpositions form a matching $A$, a set of edges sharing no endpoint. Thus
+\[
+ \det M_D=\sum_A(-1)^{|A|}
+       \prod_{ij\in A}c_{ij}^2
+       \prod_{i\ \mathrm{unmatched}}w_i .
+\]
+This expansion is an elementary consequence of the forest hypothesis.
+
+At a leaf $i$ with neighbour $j$ every matching either leaves $i$ alone or uses $ij$. The determinant is $w_i$ times the minor deleting $i$, less $c_{ij}^2$ times the minor deleting both. The widths in these minors are retained from the original matrix. Recomputing them after dropping a profile would change the recurrence.
+
+\fsec{202}{17.8}{The path and the triangle}
+For a path on three vertices the formula gives
+\[
+             w_1w_2w_3-c_{12}^2w_3-c_{23}^2w_1.
+\]
+At $w=(3,4,5)$ and $c_{12}=1,c_{23}=2$ its value is $43$. These are numerical inputs to the determinant calculation.
+\fplate{\begin{center}\begin{tikzpicture}[thick]
+\foreach \x in {0,5.6}{
+\begin{scope}[shift={(\x,0)}]
+\node(a)at(0,0){$w_1$};\node(b)at(2,2.1){$w_2$};\node(c)at(4,0){$w_3$};
+\draw[sea](a)--node[left]{$c_{12}$}(b)--node[right]{$c_{23}$}(c);
+\ifdim\x pt>0pt\draw[fire](a)--node[below]{$c_{13}$}(c);\fi
+\end{scope}}
+\end{tikzpicture}\end{center}}
+Upon adding the third edge the determinant acquires the further terms
+\[
+                  -c_{13}^2w_2+2c_{12}c_{23}c_{13}.
+\]
+The first arises from a matching. The second arises from the two orientations of the cycle. The determinant calculation remains valid as matrix algebra. The identification of this determinant with $\chi(D)$ was made under the forest hypothesis.
+
+For a simple cycle with fixed profiles the manuscript establishes independence of the residual correction from the poles and leaves its value open even for a triangle. The coefficient two from the determinant cannot be assigned to the arithmetic correction on the strength of this computation.
+
+\fsec{203}{17.9}{Finite coefficients}
+A rational vector space tensored over $\Z$ with a finite group is zero. Indeed if $ma=0$, then $v\otimes a=(v/m)\otimes ma=0$. This prevents the direct use of the scalar section object for finite coefficients.
+
+The second synthetic manuscript attaches to a positive rectangle $D$ a sheaf of Boolean algebras $\mathcal B_D$ with a common subalgebra $\mathcal B_0$. Positivity here requires nonzero section objects on every factor. A label with values in a finite abelian group $M$ is a partition of the unit into parts indexed by $M$. For partitions $(U_a),(V_b)$ the sum has parts
+\[
+                   W_c=\bigvee_{a+b=c}(U_a\wedge V_b).
+\]
+The common refinement gives exactly one sum label on each part. The sheaf $W_D(M)$ uses the quotient by labels whose parts all belong to the common subalgebra.
+
+\sub{Transport of a value}
+Suppose $M=\Z/3\Z$ and the label change acts by negation. Two displayed values equal to $1$ give a difference $1-(-1)=2$ after transporting the second value into the first frame. An equality of numerals on different axes need not mean agreement under the prescribed comparison.
+
+The Boolean algebras and their exact change of coefficients are inputs of the source. The finite partition calculation explains how addition is possible despite the vanishing of the ordinary tensor product.
+
+\fsec{204}{17.10}{Compact comparison}
+Let $k$ be a number field and $S$ a finite set of rational places containing $2,\infty$ and the primes ramified in $k$. Let $G_{k,S}$ be the Galois group unramified outside the places over $S$, and $M$ a finite continuous module of order supported on primes in $S$. Choose prolongations at $w\mid S$. Continuous global cochains restrict to the sum of local cochains, using ordinary cochains also at real places.
+\[
+ C_c=\operatorname{fib}\left(C^\bullet(G_{k,S},M)\to
+                   \bigoplus_{w\mid S}C^\bullet(G_{k_w},M)\right).
+\]
+For a map $f:C\to D$ the fibre in degree $i$ consists of $(x,y)\in C^i\oplus D^{i-1}$ with differential $(dx,fx-dy)$. A cycle includes witnesses to local triviality.
+
+For a positive rectangle on $n$ distinct axes choose $1\le r\le n$ active axes. On their simplex the arithmetic construction uses alternating restrictions on labelled diagonals. It forms a fibre from sections allowing poles over $S$ to the sum of local Laurent complexes. Write $R_c^j$ for its cohomology.
+
+The compact comparison theorem of manuscript II gives
+\[
+               W_D(H_c^j(k,S;M))\longrightarrow R_c^j(k,S;M).
+\]
+For $0\le j<r$ this is an isomorphism. At $j=r$ it is injective and for $M\ne0$ fails to be onto. The degree boundary is part of the assertion.
+
+\fsec{205}{17.11}{A test for rational spanning}
+Let $A/k$ be an abelian variety, $P$ the subgroup generated by a proposed list of rational points and $M=A(k)/P$. Take a prime $p$. The Kummer exact sequence gives, after quotienting the $p^m$ Selmer group by the classes of the list, a finite group $Q_m$ fitting into
+\[
+ 0\to M/p^mM\to Q_m\to
+            \mathrm{Sha}(A/k)[p^m]\to0 .
+\]
+Here $\mathrm{Sha}$ denotes the kernel of localization on the first Galois cohomology of $A$. We use this sequence and finite generation of $A(k)$ as background.
+
+Write $M\simeq\Z^d\oplus T$ with $T$ finite. The free part contributes $p^{md}$ to the order. The orders of $T/p^mT$ and of the indicated torsion subgroup of $\mathrm{Sha}$ cannot decrease. Hence
+\[
+                    \#Q_{m+1}/\#Q_m\ge p^d .
+\]
+Equality of consecutive orders forces $d=0$, which is rational spanning. It does not prove generation of the integral group. Conversely, for $d=0$ and finite $p$-primary part of $\mathrm{Sha}$, both remaining orders eventually stabilize.
+
+This numerical implication, used in manuscript II, requires no estimate of the eventual stabilization level. The construction of the Selmer groups and the finiteness input for the converse are separate arithmetic matters.
+
+\fsec{206}{17.12}{Heights and a regulator}
+Given a nondegenerate real pairing between two free lattices of equal rank, its matrix $H$ in integral bases has absolute determinant $R=|\det H|$. Basis changes replace $H$ by $U^tHV$ with $U,V$ unimodular. Thus $R$ is independent of the bases.
+\fplate{\oplate{pairing}
+\capline{59}{A shear on the second lattice changes the columns of the pairing. Both displayed pairing matrices have determinant three. Symmetry of the array need not survive independent basis choices.}}
+For an abelian variety the regulator uses the canonical height pairing on the free parts for $A$ and its dual. At rank zero the empty determinant is one. Replacing one basis by independent points spanning a subgroup of index $m$ multiplies the determinant by $m$. If both sides are changed by finite-index inclusions the two indices multiply.
+
+A certificate of rational spanning alone therefore leaves an index to be determined before a height determinant can be read as the regulator.
+
+\fsec{207}{17.13}{The first surviving coefficient}
+Write a local branch at the centre in the form
+\[
+                  L(A/K,1+t)=t^r u(t),\qquad u(0)\ne0 .
+\]
+The order $r$ is unchanged by multiplying the function by any nonzero constant. For a holomorphic branch the first coefficient is $u(0)=L^{(r)}(A/K,1)/r!$. In the normalization of the cited papers the arithmetic expression is
+\[
+ \mathcal B(A/K)=\frac{\Omega_K(A)R_K(A)\,
+       \#\mathrm{Sha}(A/K)\prod_{v\nmid\infty} c_v(A)}
+       {\#A(K)_{\rm tors}\,\#A^\vee(K)_{\rm tors}} .
+\]
+Here $\Omega_K$ includes the period, finite differential factors and discriminant normalization. The $c_v$ are the finite component factors.
+
+Manuscript III obtains a relative central volume formula for lists over $\Q$ with geometrically isogenous products and equal rational ranks, using its specified common realization. A ratio leaves a common scalar free. Manuscript IV states the absolute comparison $|u(0)|=\mathcal B(A/K)$ on its branches. The separate number-field manuscript supplies the continuation and positive choice on the real side in its leading-coefficient theorem.
+
+These are statements of the cited works. The elementary role of the last condition can be seen directly. If $t^{-r}L(1+t)>0$ for small positive $t$ and its limit is nonzero, the limit is positive. Its modulus then determines it uniquely.
+
+\fsec{208}{17.14}{Optional investigations}
+\hypertarget{work17}{}
+\task{1}{A path of four vertices.} Expand the forest determinant for a path of four vertices with all widths $w$ and all edge energies $e$.
+\sub{Solution}
+There are three single edges and one matching of size two. The polynomial is $w^4-3ew^2+e^2$. The leaf recurrence gives the same result from $w(w^3-2ew)-e(w^2-e)$.
+
+\task{2}{Two frequencies.} On the grid $u=jh$ with $h>0$ show that $\gamma$ and $2\pi/h-\gamma$ have identical cosine samples. What changes if the full continuous function is given?
+\sub{Solution}
+Use $\cos(2\pi j-jh\gamma)=\cos(jh\gamma)$. On a real interval equality forces equality of the squared frequencies by the differential equation for cosine. Nonnegative frequencies are then equal.
+
+\task{3}{A premature inference.} Suppose $M=\Z/8\Z$, $p=2$, and the last term of the Kummer sequence is trivial. When does the order stabilize?
+\sub{Solution}
+For $m=1,2,3,4$ the orders are $2,4,8,8$. Growth through the third level was compatible with rational spanning from the beginning.
+
+\task{4}{Optional Tensor Space study.} In the pairing plate replace the shear by a diagonal map of index two. Compute the new determinant. Apply the same inclusion on the first side and compare the two changes.

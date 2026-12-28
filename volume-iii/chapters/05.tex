@@ -1,0 +1,175 @@
+\fchapter{EVOLUTION}{5}{Iteration and the Frobenius}
+\setlength{\parskip}{4.8pt}\setlength{\abovedisplayskip}{9pt}\setlength{\belowdisplayskip}{9pt}
+\fsec{48}{5.1}{The successive images of a lattice}
+In Part I the map of the three dials acquired the diagonal form $\operatorname{diag}(1,1,2)$. There is a small difficulty in speaking of its second iterate. A reading and a setting had different meanings, and the choice of coordinates on one of the two spaces had been independent of the choice on the other.
+
+Suppose that the output of a linear map $D:X\to Y$ is returned to the input by an identification $J:Y\to X$. The endomorphism to be iterated is then $JD$. In the coordinates of page~\pageref{r43} we may choose $J$ so that this endomorphism is $T=\operatorname{diag}(1,1,2)$. Its successive images are
+\[
+      T^m\Z^3=\Z e_1+\Z e_2+2^m\Z e_3.
+\]
+\fplate{\motion{index}
+\capline{15}{Successive images of the unit sphere under $T$. Each matrix gives the entire transformation from the initial stage. The determinants are also the indices of the corresponding integral images.}}
+
+The projection on the first two coordinates is unchanged. Along the third direction each step doubles the spacing, and there are $2^m$ classes modulo the image after $m$ steps.
+
+For the original matrix $D_3$ returned to itself by the identity in the original coordinates, the trace is $-3$. The trace of $T$ is $4$. These endomorphisms cannot be conjugate over $\Q$, although their underlying measurements are equivalent by independent changes of bases. The return map has become part of the data.
+
+\fsec{49}{5.2}{Composition and tensor powers}
+The operations $T^m$ and $T^{\otimes m}$ are both formed from $m$ copies of $T$. In the first, each intermediate value is used as the argument of the following map. In the second, the arguments are independent. Even their domains have different dimensions when $T$ acts on a space of dimension greater than one and $m>1$.
+
+Let $N$ have ones immediately above the diagonal of a three by three matrix and zeros elsewhere. Since $N^3=0$, the endomorphism $U=1+N$ satisfies
+\[
+                U^m=1+mN+\binom m2N^2 .
+\]
+\fplate{\motion{iteration}
+\capline{16}{The upper right entry counts the choices of two stages at which an index can pass successively from the third coordinate to the second and from the second to the first. The first basis vector is fixed.}}
+
+In particular $U^m e_3=e_3+me_2+\binom m2e_1$. The ellipsoids in the figure become increasingly elongated, yet every matrix has determinant one and preserves the entire integer lattice. Euclidean distortion and index measure distinct properties of the same transformation.
+
+By contrast $U\otimes U$ acts on nine coordinates. On $e_3\otimes e_3$ it gives $(e_3+e_2)\otimes(e_3+e_2)$. No intermediate index has been summed between the two copies. The distinction will recur when a comparison of bundles is iterated or applied to their tensor product.
+
+\fsec{50}{5.3}{Frobenius in characteristic p}
+Let $p$ be prime. In a commutative ring of characteristic $p$ the binomial coefficients $\binom pi$ vanish for $0<i<p$. Indeed $p$ divides the numerator of the integer coefficient and is prime to the factorials in its denominator. Thus
+\[
+            (a+b)^p=a^p+b^p,\qquad (ab)^p=a^pb^p .
+\]
+The map $F:a\mapsto a^p$ is a ring endomorphism, called the \emph{absolute Frobenius}. Its $r$th iterate raises elements to the power $p^r$.
+
+\sub{A fibre of the evaluation algebra}
+For $D=\Ftwo[\eps]/(\eps^2)$ the endomorphism is
+\[
+                      a+b\eps\longmapsto a .
+\]
+In the basis $1,\eps$ its matrix is $\operatorname{diag}(1,0)$. Its kernel is the line spanned by $\eps$. The first application removes this line, and the subsequent applications leave the image fixed.
+
+A ring is \emph{reduced} when it has no nonzero nilpotents. In characteristic $p$ this is equivalent to injectivity of Frobenius. One implication follows from $x^p=0$. For the other, a nilpotent element is killed by some $p^r$th power, and an iterate of an injection is injective.
+
+\sub{The underlying points}
+For any prime ideal $\mathfrak p$, $a^p\in\mathfrak p$ if and only if $a\in\mathfrak p$. Consequently the continuous map on the spectrum induced by absolute Frobenius fixes every point. On the ring of functions it may have a substantial effect. Even on the reduced ring $\F_p[t]$, it misses $t$, since the exponents of a $p$th power are divisible by $p$.
+
+\fsec{51}{5.4}{Conjugate points}
+Let $k=\Ftwo[u]/(u^2+u+1)$, and write $\omega$ for the class of $u$. The polynomial has no root in $\Ftwo$, hence is irreducible. The four elements of the field are $0,1,\omega,\omega+1$. Squaring interchanges the last two, since
+\[
+                  \omega^2=\omega+1,\qquad(\omega+1)^2=\omega .
+\]
+\fplate{\begin{center}
+\begin{tikzpicture}[thick]
+\foreach \a/\x in {0/0,1/2}{\node[draw=sea,circle,fill=mist] at (\x,0) {$\a$};\draw[->,sea] (\x-.24,.19) .. controls +(-.55,1.18) and +(.55,1.18) .. (\x+.24,.19);}
+\node[draw=sea,fill=mist,circle] (a) at (4.6,0) {$\omega$};
+\node[draw=sea,fill=mist,rounded corners] (b) at (8,0) {$\omega+1$};
+\draw[->,fire] (a) to[bend left=32]node[above]{$F$}(b);
+\draw[->,fire] (b) to[bend left=32]node[below]{$F$}(a);
+\end{tikzpicture}
+\end{center}
+\capline{17}{The two rational values and the conjugate pair in $\mathbb F_4$. The permutation is on values in an extension field.}}
+
+There is one closed point of $\spc\Ftwo[t]$ defined by $t^2+t+1$. Evaluation at either conjugate gives the same prime kernel. The two homomorphisms into $k$ differ by an automorphism of their target.
+
+More generally, for a finite field $\F_q$ with $q=p^r$, the automorphism of its algebraic closure sending $a$ to $a^q$ is the \emph{arithmetic Frobenius} in the convention used here. Its inverse is geometric Frobenius. The distinction is invisible on an orbit of length two.
+
+On the line over $\F_q$ the polynomial map $t\mapsto t^q$ acts on geometric values by $a\mapsto a^q$. The source of each action matters. An endomorphism of a ring, the induced map of its spectrum and an automorphism of a field of values are three related operations.
+
+\fsec{52}{5.5}{Closed points and their degrees}
+Let $f$ be a monic irreducible polynomial of degree $d$ over $\F_q$, and let $a$ be a root. The field $\F_q(a)$ has $q^d$ elements, since $1,a,\ldots,a^{d-1}$ form a basis. Its nonzero multiplicative group has order $q^d-1$, whence $a^{q^d}=a$.
+
+If the orbit of $a$ under $q$th powering has length $s$, the polynomial
+\[
+                  \prod_{i=0}^{s-1}(t-a^{q^i})
+\]
+has coefficients fixed by $q$th powering. They belong to $\F_q$, the full set of roots of $x^q-x$. The minimal polynomial divides this product. Thus $d\le s$, and the preceding paragraph gives $s\le d$. The degree of the closed point is precisely the length of the orbit.
+
+\fplate{\motion{orbit}
+\capline{18}{A three-cycle on the basis vectors. The successive images of $e_1$ are $e_2,e_3,e_1$. The permutation is represented over the reals solely to display the order of the three labels.}}
+
+For example $t^3+t+1$ has no root in $\Ftwo$ and has degree three. Its roots are $a,a^2,a^4$, with $a^8=a$. The two conventions for Frobenius give opposite cyclic orders.
+
+If $N_d$ denotes the number of degree $d$ closed points on the affine line, counting values fixed by the $m$th power of arithmetic Frobenius gives
+\[
+                         q^m=\sum_{d\mid m} dN_d .
+\]
+For $q=2$ and $m=3$ this gives $8=2+3N_3$. There are two cubic orbits.
+
+\fsec{53}{5.6}{Semilinear comparison}
+Let $\sigma$ be an automorphism of a field $K$. A map $F:V\to V$ is $\sigma$-semilinear if it is additive and $F(av)=\sigma(a)F(v)$. In a basis it has the form
+\[
+                  F(v)=C\,\sigma(v),
+\]
+where $\sigma$ acts on the coordinates. The columns of $C$ are the images of the basis vectors. Composition gives
+\[
+      F^m(v)=C\,\sigma(C)\cdots\sigma^{m-1}(C)\,\sigma^m(v).
+\]
+If $\sigma^m=1$, this is an ordinary linear endomorphism. Its matrix need not equal $C^m$.
+
+\sub{A line over the field of four elements}
+Take $\sigma(x)=x^2$ and $F(x)=\omega x^2$. The second iterate is multiplication by $\omega\omega^2=1$, since $\omega^3=1$. In contrast, multiplication by $\omega$ twice gives multiplication by $\omega^2$.
+
+A fixed vector satisfies $x=\omega x^2$. The two solutions are $0$ and $\omega^2$. They constitute a line over $\Ftwo$ inside a line over $\mathbb F_4$. Relative to the basis vector $\omega^2$ the map is simply squaring the coefficient.
+
+\sub{A change of frame}
+Writing $v=S v'$ in the old basis gives
+\[
+                         C'=S^{-1}C\,\sigma(S).
+\]
+The right factor is evaluated after applying $\sigma$. In the matrix for an iterate the intermediate factors cancel in pairs, leaving $S^{-1}$ on the left and $\sigma^m(S)$ on the right. This accounts for the return to ordinary conjugation after a complete orbit.
+
+\fsec{54}{5.7}{Scalar extension and tensor symmetry}
+There is a linear description of semilinearity which also makes sense when $\sigma$ is an endomorphism of a commutative ring $R$. For an $R$-module $M$ put
+\[
+          \sigma^*M=R\otimes_{R,\sigma}M,\qquad
+          b\otimes ax=b\sigma(a)\otimes x .
+\]
+An additive map $F$ with $F(ax)=\sigma(a)F(x)$ gives an $R$-linear map $\Phi:\sigma^*M\to M$ by $b\otimes x\mapsto bF(x)$. Conversely $F(x)=\Phi(1\otimes x)$. The displayed relation proves that these constructions are inverse.
+
+\sub{Two comparisons}
+Suppose $F$ and $G$ act on $M$ and $N$ with the same scalar endomorphism. Then
+\[
+             x\otimes y\longmapsto F(x)\otimes G(y)
+\]
+is well defined on $M\otimes_R N$. Moving $a$ from one factor to the other moves the same scalar $\sigma(a)$ after applying the maps. The result is again $\sigma$-semilinear.
+
+On two copies of one module the interchange of factors commutes with this operation. If the module has a bilinear product $\mu$, compatibility with multiplication is the further condition
+\[
+                F(\mu(x,y))=\mu(F(x),F(y)).
+\]
+For the field in the preceding example $F(x)=\omega x^2$ is semilinear. It fails this identity already at $x=y=1$, where the two sides are $\omega$ and $\omega^2$.
+
+A choice of tensors which must be preserved thus restricts the admissible comparison maps. This restriction will be imposed on local descriptions of a bundle as well as on a single module.
+
+\fsec{55}{5.8}{A common frame for several actions}
+Each of the following pairs acts on a three-dimensional space over a field of characteristic different from two. Let $P_i$ be diagonal with a single $-1$ in position $i$ and $1$ in the other two positions. Compare the pairs
+\[
+                        (P_1,P_1),\qquad(P_1,P_2).
+\]
+Either entry separately in the first pair is conjugate to the corresponding entry in the second. A permutation of coordinates suffices. A single change of basis for the pair would have to carry equal operators to unequal operators, which is impossible.
+
+\sub{The fixed subspaces}
+In the first pair the common fixed subspace has dimension two. In the second it is the third coordinate line. The dimension is independent of a simultaneous change of basis, and is lost if the two identifications are made separately.
+
+The distinction occurs also in the multiplication of consecutive semilinear matrices. For ordinary coefficients put $C=I+E_{12}$ and $D=I-E_{12}$. Then $CD=I$ because $E_{12}^2=0$.
+\fplate{\plate{twist}
+\capline{19}{Two inverse changes of frame. The contribution to entry $(1,2)$ from the first contracted index cancels the contribution from the second.}}
+
+For a semilinear map the inverse required between two stages is the inverse in the transported frame. The expression $\sigma(S)\sigma(S^{-1})$ is the identity. An untransported inverse may give a different product. When the base has more than one chart, agreement of such changes on overlaps is the condition that turns local matrices into one geometric map.
+
+\clearpage\fsec{56}{5.9}{Optional investigations}
+\hypertarget{work5}{}
+\task{1}{Iteration in finite characteristic.}
+Determine the order of the matrix $U=1+N$ on page~\pageref{r49} over $\F_p$, where $N^2\ne0$ and $N^3=0$.
+
+\sub{Solution}
+For odd $p$, $U^p=1+N^p=1$ and $U\ne1$. Its order is $p$. For $p=2$ one has $U^2=1+N^2\ne1$ but $U^4=1$. The second superdiagonal therefore distinguishes the two cases.
+
+\task{2}{The fixed points of an iterate.}
+Count the monic irreducible polynomials of degree four over $\Ftwo$ by separating the orbits of the sixteen elements of $\mathbb F_{16}$.
+
+\sub{Solution}
+There are two fixed values and one orbit of length two, the latter consisting of the roots of $t^2+t+1$. The other twelve values have period four. Thus there are three irreducible quartics.
+
+\task{3}{A semilinear shear.}
+With $K=\mathbb F_4$, $\sigma(x)=x^2$ and $C=1+\omega E_{12}$, compute the square of $v\mapsto C\sigma(v)$.
+
+\sub{Solution}
+The matrix of the square is $C\sigma(C)=1+(\omega+\omega^2)E_{12}=1+E_{12}$. Ordinary matrix squaring gives $C^2=1$. This example separates the two operations even though $\sigma^2=1$.
+
+\task{4}{Optional Tensor Space study.}
+The plates for iteration and for the three-cycle use the same number of stages. Compare the successive matrices rather than their projected outlines. The third power of the permutation matrix is the identity. The $(1,3)$ entry of the third power of $U$ is three. Reducing that entry alone modulo three would not justify equality of the matrices. The other entries must be checked as well.

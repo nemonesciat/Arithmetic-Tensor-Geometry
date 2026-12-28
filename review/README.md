@@ -1,5 +1,11 @@
 # Current textbook editions
 
+**Volume III · The Geometry of Mathematical Information** · [Review PDF](ATG-Volume-III-Math.pdf) · [Mobile PDF](ATG-Volume-III-Mobile.pdf) · [Critical reading and review questions](../volume-iii/Critical-reading.md) · [Page map](../volume-iii/Page-Map.csv)
+
+The following build notes and the combined page map apply to Volumes I and II.
+
+## Volumes I and II
+
 **[Volume I · First Course](ATG-Volume-I-Math.pdf)** · **[Volume II · The Arithmetic of Tensors](ATG-Volume-II-Math.pdf)**
 
 **Mobile editions** · **[Volume I](ATG-Volume-I-Mobile.pdf)** · [Download PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/raw/refs/heads/main/review/ATG-Volume-I-Mobile.pdf)  |  **[Volume II](ATG-Volume-II-Mobile.pdf)** · [Download PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/raw/refs/heads/main/review/ATG-Volume-II-Mobile.pdf)

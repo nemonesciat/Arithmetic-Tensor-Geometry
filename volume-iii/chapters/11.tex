@@ -1,0 +1,222 @@
+\fchapter{OBSERVATION}{11}{Complexes and obstruction}
+\fsec{111}{11.1}{The two measurements}
+In the first chapter three integers were assigned to the settings of an instrument, and three further integers to its readings. The distinction between these two copies of $\Z^3$ was of some importance. A change of settings which left every reading unaltered belonged to the kernel of the measurement. A prescribed set of readings which could not be obtained from any settings determined a nonzero element of its cokernel.
+
+These two groups occupied successive degrees of a complex. There was at the time little occasion to consider a third degree.
+
+Suppose now that two such instruments are given, with respective multipliers three and five. Each separately admits a particularly simple description in suitable integral coordinates. Write
+\[
+ r=b-a,\qquad s=c-b,\qquad t=a.
+\]
+The inverse change is $(a,b,c)=(t,t+r,t+r+s)$. The three readings are therefore
+\[
+                 r,\quad s,\quad (m-1)t-r-s.
+\]
+Replacing the last reading by the sum of all three leaves the first two coordinates unchanged and multiplies the last by $m-1$.
+
+For the first instrument the only remaining condition on the last coordinate is divisibility by two. For the second it is divisibility by four. The simultaneous consideration of these conditions introduces a further relation. It is this relation which gives rise to the third degree.
+
+\fsec{112}{11.2}{Integral coordinates}
+Let $R$ carry $(r,s,t)$ to the settings and let $L$ add the first two readings to the third. In matrix notation
+\[
+ R=\begin{pmatrix}0&0&1\\1&0&1\\1&1&1\end{pmatrix},
+ \qquad L=\begin{pmatrix}1&0&0\\0&1&0\\1&1&1\end{pmatrix}.
+\]
+Both determinants are one. The following product precedes the change in the space of readings.
+\fplate{\oplate{readings}
+\capline{40}{The last column of $D_3R$ gives the readings of a common unit turn. Addition of the three rows removes the two negative entries from the last row.}}
+Thus $LD_mR=\operatorname{diag}(1,1,m-1)$. Independent changes on the two sides are legitimate since the source and target have distinct bases. The last entry is determined up to sign by the determinant. The separate unit entries exhibit the part of the measurement which is integrally reversible.
+
+\fsec{113}{11.3}{Complexes of abelian groups}
+A cochain complex $C$ consists of abelian groups $C^i$ and homomorphisms $d^i:C^i\to C^{i+1}$ satisfying
+\[
+                         d^{i+1}d^i=0.
+\]
+The integer $i$ is the degree. All groups omitted at either end of a finite display are understood to be zero. In particular every homomorphism $f:M\to N$ gives a complex, which we usually place in degrees zero and one.
+
+The cycles and boundaries of degree $i$ are respectively
+\[
+ Z^i(C)=\ker d^i,\qquad B^i(C)=\operatorname{im}d^{i-1}.
+\]
+The defining identity is precisely the inclusion $B^i\subseteq Z^i$. The quotient
+\[
+                   H^i(C)=Z^i(C)/B^i(C)
+\]
+is the $i$th cohomology group. Thus a class is represented by an element satisfying an equation. Two solutions represent the same class when their difference is supplied from the preceding degree.
+
+\sub{A change of representative}
+For $C=[\Z\xrightarrow{6}\Z]$ every integer in degree one is a cycle. The integers $-1,5,11$ are representatives of a single class. Its order is six, since $6\mid5k$ if and only if $6\mid k$.
+
+\fsec{114}{11.4}{An oriented triangle}
+Orient the sides of a triangle cyclically. Assign values to vertices, to oriented sides and to the face. The first differential takes differences at the ends of the sides. The second adds the values encountered in traversing the boundary in its chosen orientation.
+\fplate{\oplate{boundary}
+\capline{41}{The first row of the left matrix is the face map. The two zero rows merely permit the product to be drawn in three coordinates. Every vertex occurs with both signs.}}
+For side values $(r,s,t)$ with $r+s+t=0$, one possible assignment at the vertices is $(0,r,r+s)$. All others differ by a constant. The face map is onto since $(1,0,0)$ has sum one. The three cohomology groups are consequently $\Z,0,0$.
+
+Remove the face, retaining all three sides. The first map is unchanged. Every triple of side values is now a cycle and the sum induces an isomorphism $H^1\simeq\Z$. A change in the last group of a complex can alter the group immediately preceding it.
+
+\fsec{115}{11.5}{Exactness}
+A sequence $A\xrightarrow{i}B\xrightarrow{p}C$ is exact at $B$ when $\operatorname{im}i=\ker p$. The assertion comprises two statements. Every element supplied by $A$ is killed by $p$, and every element killed by $p$ is supplied by $A$.
+
+A short exact sequence
+\[
+                0\to A\xrightarrow{i}B\xrightarrow{p}C\to0
+\]
+identifies $A$ with a subgroup of $B$ and identifies $C$ with the corresponding quotient. A splitting is a homomorphism $s:C\to B$ with $ps=1$. In its presence $(a,c)\mapsto i(a)+s(c)$ is an isomorphism. Indeed $b-s(pb)$ belongs to $i(A)$ and has a unique preimage there.
+
+\sub{A nonsplit sequence}
+Consider reduction modulo two in
+\[
+           0\to\Z\xrightarrow{2}\Z\to\Z/2\Z\to0.
+\]
+A lift of the nonzero residue is an odd integer. A homomorphic lift would have to be killed by two. No odd integer has this property.
+
+In a complex the failure of exactness at any one term is measured by its cohomology there. Exactness in all degrees is also called acyclicity.
+
+\fsec{116}{11.6}{Maps of complexes}
+A cochain map $f:C\to D$ is a family of homomorphisms of degree zero satisfying $d_D f=f d_C$. The omitted superscripts are determined by the degree of the argument. The equality implies that cycles go to cycles and boundaries to boundaries. Hence
+\[
+               H^i(f)[x]=[f(x)]
+\]
+is well defined. Composition and identities are preserved. In this sense $H^i$ is a functor.
+
+\fplate{\begin{center}\begin{tikzpicture}[thick]
+\foreach \x/\a in {0/{i-1},3/{i},6/{i+1}}{
+\node (c\x) at (\x,1.8) {$C^{\a}$};\node (d\x) at (\x,0) {$D^{\a}$};
+\draw[->,fire](c\x)--node[right]{$f^{\a}$}(d\x);}
+\foreach \a/\b in {0/3,3/6}{\draw[->,sea](c\a)--node[above]{$d_C$}(c\b);\draw[->,sea](d\a)--node[below]{$d_D$}(d\b);}
+\end{tikzpicture}\end{center}}
+A short exact sequence of complexes is a sequence of cochain maps which is short exact in each degree. The vertical sequences may be split separately without the chosen splittings commuting with the horizontal maps.
+
+For instance include the complex concentrated in degree one with group $\Z$ in $[\Z\xrightarrow{2}\Z]$ by the identity there. The quotient has a single $\Z$ in degree zero. A section in degree zero must be the identity. Its differential in the middle complex is multiplication by two, whereas in the quotient it is zero.
+
+\fsec{117}{11.7}{The connecting homomorphism}
+Suppose $0\to A\xrightarrow{i}B\xrightarrow{p}C\to0$ is short exact. For $c\in Z^n(C)$ choose $b\in B^n$ over $c$. Then $p(db)=dc=0$. There is a unique $a\in A^{n+1}$ with $i(a)=db$. Since $i(da)=d^2b=0$, this $a$ is a cycle.
+\[
+\begin{array}{ccccc}
+ A^n&\longrightarrow&B^n&\longrightarrow&C^n\\
+ &&b&\longmapsto&c\\
+ &&\downarrow d&&\downarrow d\\
+ a&\longmapsto&db&\longmapsto&0\\
+ A^{n+1}&\longrightarrow&B^{n+1}&\longrightarrow&C^{n+1}
+\end{array}
+\]
+Set $\delta[c]=[a]$. A different lift of $c$ is $b+i(u)$ and changes $a$ by $du$. Replacing $c$ by $c+dv$ permits the lift $b+dw$ with $p(w)=v$, leaving $db$ unchanged. Addition of lifts proves additivity.
+
+\sub{The lifting criterion}
+If $a=du$, the element $b-i(u)$ is a cycle over $c$. Conversely a cycle over $c$ gives $a=0$. Thus $\delta[c]$ is precisely the obstruction to lifting $c$ to a cycle. It lies one degree higher because the defect of the chosen lift is its differential.
+
+\fsec{118}{11.8}{The long exact sequence}
+For each integer $n$ the maps just constructed fit into the sequence
+\[
+ H^n(A)\xrightarrow{i_*}H^n(B)\xrightarrow{p_*}H^n(C)
+       \xrightarrow{\delta}H^{n+1}(A)\xrightarrow{i_*}H^{n+1}(B).
+\]
+It is exact at each interior term. Exactness at $H^n(C)$ is the lifting criterion.
+
+\sub{Exactness at the middle complex}
+If $b$ is closed and $p(b)=dv$, lift $v$ to $w$ and write $b-dw=i(a)$. Applying $d$ and using injectivity gives $da=0$. Hence $[b]=i_*[a]$. The reverse inclusion follows from $pi=0$.
+
+\sub{Exactness at the subcomplex}
+If $a$ is closed and $i(a)=db$, then $p(b)$ is closed and $\delta[p(b)]=[a]$. Conversely the very definition of $\delta$ makes its image zero after applying $i_*$.
+
+Repeating the display in both directions gives the long exact cohomology sequence. Its usefulness is particularly apparent when one of the complexes is acyclic. For example, if $B$ is acyclic then every connecting map $H^n(C)\to H^{n+1}(A)$ is an isomorphism. The two vanishing neighbours give respectively injectivity and surjectivity.
+
+\fsec{119}{11.9}{The silent turn}
+Let $C$ denote the integral complex of $D_3$. Its terms are free, so multiplication by two is injective in each degree. The quotient complex $\bar C$ is the measurement over $\Ftwo$.
+\[
+                  0\to C\xrightarrow{2}C\to\bar C\to0 .
+\]
+The constant vector $\bar x=(1,1,1)$ is closed in degree zero of $\bar C$. Choose the same entries in $\Z$. Then
+\[
+                    D_3x=(0,0,2)=2(0,0,1).
+\]
+By the definition of the connecting map, $\delta[\bar x]=[(0,0,1)]$. The sum of the entries is odd. Every integral reading has even sum, so the class is nonzero.
+
+The relevant part of the exact sequence is
+\[
+ 0\to H^0(\bar C)\xrightarrow{\delta}H^1(C)
+                 \xrightarrow{2}H^1(C).
+\]
+The last group is cyclic of order two. Thus the nonzero silent turn and the obstruction to realizing the last unit reading correspond bijectively.
+
+The division by two in the calculation is forced by the first map in the short exact sequence. Reducing $D_3x$ immediately would have given zero and discarded the quotient which represents the obstruction.
+
+\fsec{120}{11.10}{A change of coefficients}
+Let $C$ have free abelian terms and let $p$ be prime. Write $M[p]=\{x\in M:px=0\}$. The same long exact sequence gives
+\[
+ 0\to H^n(C)/pH^n(C)\to H^n(C/pC)
+       \xrightarrow{\delta}H^{n+1}(C)[p]\to0.
+\]
+Indeed the kernel of reduction on $H^n(C)$ is the image of multiplication by $p$, and the image of the connecting map is the kernel of multiplication by $p$ in the next degree.
+
+\sub{The multiplier five}
+For $D_5$ the integral group in degree one is $\Z/4\Z$. Modulo two the common turn again appears. Its connecting image is now the class of $2$ in $\Z/4\Z$, since $4/2=2$. This class is nonzero although its further reduction in $(\Z/4\Z)/2(\Z/4\Z)$ is zero.
+
+In fact the common unit turn lifts to a silent turn modulo four. There is no such lift modulo eight with odd first coordinate, for $4a$ would have to be divisible by eight. The first reduction records the presence of a factor two. Successive lifts distinguish its exponent.
+
+For every odd prime both instruments are invertible after reduction. This follows already from the last entry in their integral diagonal forms.
+
+\fsec{121}{11.11}{Homotopies}
+Two cochain maps $f,g:C\to D$ are homotopic if there are maps $h^i:C^i\to D^{i-1}$ such that
+\[
+                         f-g=d_Dh+hd_C.
+\]
+On a cycle $x$ the right hand side becomes $d_D(hx)$. Homotopic maps therefore induce the same maps on cohomology.
+
+A complex is contractible if its identity is homotopic to zero. For $[M\xrightarrow{1}M]$ take $h^1=1$ and all other components zero. One composite gives the identity in degree zero and the other gives it in degree one.
+
+\fplate{\oplate{project}
+\capline{42}{Projection onto the first two coordinates is idempotent. In the diagonal form of the instrument it projects onto the two contractible summands in each degree.}}
+Extending the two contracting maps by zero on the last summand gives $dh+hd=\operatorname{diag}(1,1,0)$. Projection onto the last summand followed by inclusion is consequently homotopic to the identity.
+
+\fsec{122}{11.12}{Comparison by a cone}
+A quasi-isomorphism is a cochain map inducing an isomorphism in every cohomological degree. There is a single complex testing this condition. For $f:C\to D$ put
+\[
+ K^n=D^n\oplus C^{n+1},\qquad
+ \partial(y,x)=(d_Dy+fx,-d_Cx).
+\]
+The mixed term of $\partial^2$ is $d_Dfx-fd_Cx$, which vanishes. This complex is the cone of $f$.
+
+Write $C[1]^n=C^{n+1}$ with differential $-d_C$. Projection gives a short exact sequence
+\[
+                   0\to D\to K\to C[1]\to0.
+\]
+A closed $x$ lifts to $(0,x)$, whose differential is $(fx,0)$. The connecting homomorphism is therefore $H^{n+1}(f)$. Exactness gives
+\[
+ 0\to\operatorname{coker} H^n(f)\to H^n(K)
+                      \to\ker H^{n+1}(f)\to0.
+\]
+Thus $f$ is a quasi-isomorphism exactly when its cone is acyclic.
+
+For multiplication by $m\ne0$ between two copies of $\Z$ in degree zero, the cone has terms in degrees $-1,0$. Its sole nonzero possible cohomology is $\Z/m\Z$ in degree zero. The shift is essential to this indexing.
+
+\fsec{123}{11.13}{A common integral parameter}
+After the two projections of this chapter the measurements are $2x$ and $4x$. A proposed pair $(u,v)$ from the same parameter satisfies $4u-2v=0$. Conversely this equation says $v=2u$, leaving the parity of $u$ undetermined. Consider
+\[
+ \Z\xrightarrow{(2,4)}\Z^2\xrightarrow{(4,-2)}\Z.
+\]
+The first map is injective. The kernel of the second is generated by $(1,2)$, while the image of the first is generated by twice that vector. The last image is $2\Z$. Thus
+\[
+             H^0=0,\qquad H^1=\Z/2\Z,\qquad H^2=\Z/2\Z .
+\]
+
+There are two different occurrences of parity. The class in degree one is represented by a compatible pair which cannot be realized. The class in degree two is represented by a prescribed value of the defect which cannot occur for any pair at all.
+
+The calculation on page~\pageref{r104} arose from the endomorphisms $F=3$ and $G=5$ of a single group. Subtracting the identity gives precisely the two multipliers here. The next chapter derives the entire three-term complex from the two separate measurement complexes and determines the sign in its last arrow.
+
+\fsec{124}{11.14}{Optional investigations}
+\hypertarget{work11}{}
+\task{1}{A missing face.} Reverse the orientation of one side in the triangle. Determine both differentials and the cohomology.
+\sub{Solution}
+If $S$ changes the sign of the chosen coordinate, the maps become $SD_1$ and $(1,1,1)S$. The change of coordinates $S$ identifies the two complexes since $S^2=1$. The cohomology remains $\Z,0,0$.
+
+\task{2}{A second lift.} For $m=1+p^e$, $e\ge1$, find the connecting image of the common unit turn after reduction modulo $p$. For which $j\ge1$ is there a silent lift modulo $p^j$?
+\sub{Solution}
+The sum coordinate gives $p^{e-1}$ modulo $p^e$. This has order $p$. Any lift must be constant and its common coordinate is a unit at $p$. Thus $j\le e$ is necessary and sufficient.
+
+\task{3}{Exactness without contraction.} Regard the nonsplit short exact sequence of this chapter as a complex of three nonzero terms. Can it be contracted?
+\sub{Solution}
+At the last term a contraction would give a right inverse to reduction modulo two. Such a homomorphism was excluded above.
+
+\task{4}{Optional Tensor Space study.} Replace three by five in the readings plate. Apply the row operation $L$ and compare the two projections onto the contractible part. Which entries of the calculation depend on the multiplier?

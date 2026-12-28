@@ -1,0 +1,193 @@
+\fchapter{EVOLUTION}{6}{Lattices, divisors and modification}
+\setlength{\parskip}{4.8pt}\setlength{\abovedisplayskip}{9pt}\setlength{\belowdisplayskip}{9pt}
+\fsec{57}{6.1}{A change at a single prime}
+The inclusion $2\Z\subset\Z$ has quotient of order two. At every odd prime $p$, multiplication by two is invertible in $\Z_{(p)}$, so the two submodules define the same lattice there. At two their quotient is $\Ftwo$. A change made by one integer can in this sense be confined to a single point of the spectrum.
+
+A lattice in a finite-dimensional rational vector space is the integral span of a rational basis. The ambient space permits several lattices to be compared. In $\Q^2$ put
+\[
+ L=\Z e_1+\Z e_2,\qquad L'=\Z e_1+\Z(2e_2).
+\]
+\fplate{\begin{center}
+\begin{tikzpicture}[x=.85cm,y=.51cm]
+\foreach \i in {-4,...,4}{\foreach \j in {-3,...,3}{
+\ifodd\j\draw[fire] (\i,\j) circle (2.1pt);\else\fill[sea] (\i,\j) circle (2.3pt);\fi}}
+\draw[thick,sea,->] (0,0)--(.91,0);
+\draw[thick,sea,->] (0,0)--(0,1.86);
+\draw[sea,dashed] (1,0)--(1,2)--(0,2);
+\end{tikzpicture}
+\end{center}
+\capline{20}{A fundamental parallelogram for $L'$ has area two in the units of $L$. The open points constitute its other coset in $L$.}}
+
+The quotient tells us the index. To recover the position of the sublattice in $L$ we must also specify which class of vectors is to vanish in the quotient. Here the quotient map is $(a,b)\mapsto b\bmod 2$.
+
+The lattice of equal parity on page~\pageref{r28} also has index two. It is the kernel of $(a,b)\mapsto a-b\bmod 2$. The distinction between these two kernels depends on the identification of the ambient lattice. A change of basis which carries one kernel to the other generally moves the coordinate lines.
+
+\fsec{58}{6.2}{Orders of vanishing}
+For $x\in\Q^\times$ there is a unique integer $v_p(x)$ for which $x=p^{v_p(x)}u$ with $u$ a unit in $\Z_{(p)}$. The integer may be negative. The equalities and inequality
+\[
+ v_p(xy)=v_p(x)+v_p(y),\qquad
+ v_p(x+y)\ge\min(v_p(x),v_p(y))
+\]
+follow by extracting powers of $p$, with $v_p(0)=+\infty$. If the two orders differ, the inequality is an equality. After removal of the smaller power, the remaining sum is a unit plus a multiple of $p$.
+
+For a monic irreducible polynomial $P$ over a field $k$, the same construction in $k(t)$ counts factors of $P$ in a numerator less those in the denominator. At a rational point $a$ we take $P=t-a$.
+
+\sub{The point at infinity}
+Put $s=1/t$. The order at infinity is the order at $s=0$ after substitution. For nonzero polynomials $f,g$,
+\[
+                   v_\infty(f/g)=\deg g-\deg f .
+\]
+For instance $(t-a)^2/(t-b)$, with $a\ne b$, has order two at $a$, order $-1$ at $b$ and order $-1$ at infinity. These three orders sum to zero.
+
+A local ring in which every nonzero element is a unit times a nonnegative power of one fixed nonunit $\pi$, with unique exponent, is a discrete valuation ring in the domain case considered here. The element $\pi$ is called a uniformizer. Its choice is unique only up to a unit. The order assigned to a rational function is independent of this choice.
+
+\fsec{59}{6.3}{Divisors on the projective line}
+The projective line $\mathbb P^1_k$ consists of two affine charts, with coordinates $t$ and $s$, identified by $st=1$ where both are invertible. A divisor is a finite formal sum $D=\sum_P n_P[P]$ over closed points with integer coefficients. Its degree is
+\[
+                  \deg D=\sum_P n_P[\kappa(P):k].
+\]
+The residue-field degrees count the conjugate points implicit in one closed point. For $k=\F_q$ this is precisely the orbit count on page~\pageref{r52}.
+
+The divisor of a nonzero rational function records its orders,
+\[
+                \operatorname{div}(f)=\sum_P v_P(f)[P].
+\]
+It has degree zero on the projective line. Indeed, factor the numerator and denominator into monic irreducibles and a constant. Their degree difference is cancelled by the order at infinity.
+
+\fplate{\begin{center}
+\begin{tikzpicture}[thick,x=1.5cm,y=.8cm]
+\draw[sea] (0,0)--(6,0);
+\foreach \x/\a/\b in {1/a/2,3/b/-1,5/\infty/-1}{
+\fill[sea] (\x,0) circle (2.4pt);
+\draw[->,fire] (\x,0)--(\x,\b);
+\node[below right] at (\x,0) {$\a$};
+\node[right] at (\x,\b) {$\b$};}
+\end{tikzpicture}
+\end{center}
+\capline{21}{The orders of $(t-a)^2/(t-b)$. Vertical displacement represents the integer coefficient of the divisor. The horizontal order is conventional.}}
+
+Every divisor of degree zero on this line is principal, meaning that it is the divisor of a function. For each finite point take the corresponding monic polynomial raised to its prescribed exponent. The product has exactly the desired finite orders. Its order at infinity is forced by the degree. This last argument depends on the geometry of the projective line.
+
+\fsec{60}{6.4}{Completion and finite precision}
+The successive quotients of a discrete valuation ring $\mathcal O$ by $\pi,\pi^2,\ldots$ form a sequence with reduction maps. An element of its completion is a compatible family
+\[
+ (a_1,a_2,\ldots),\qquad a_m\in\mathcal O/\pi^m,\qquad
+                    a_{m+1}\equiv a_m\pmod{\pi^m}.
+\]
+Addition and multiplication are performed at each level. The map from $\mathcal O$ into this inverse limit is injective because a nonzero element has finite order.
+
+Completing $k[t]_{(t)}$ gives $k[[t]]$. The compatible remainders determine the coefficients of a power series one at a time. Completing $\Z_{(p)}$ gives $\Z_p$, the ring of $p$-adic integers. Its fraction field is $\Q_p$.
+
+\sub{An example at two}
+The rational number $1/3$ belongs to $\Z_{(2)}$. Its residues at successive levels are
+\[
+\begin{array}{c|rrrrrr}
+2^m&2&4&8&16&32&64\\\hline
+1/3&1&3&3&11&11&43
+\end{array}
+\]
+Each entry becomes one after multiplication by three and reduction at the indicated level. These integers do not approach $1/3$ in the ordinary absolute value. In the metric given by $|x|_2=2^{-v_2(x)}$ the error at level $m$ is at most $2^{-m}$.
+
+A formal neighbourhood retains every level together with its reduction maps. At a fixed level multiplication discards terms of sufficiently high order. Passage to the whole formal neighbourhood requires compatibility at all levels. This distinction will recur in the comparison of formal power maps.
+
+\fsec{61}{6.5}{Elementary modifications}
+Let $\mathcal O$ be a discrete valuation ring with fraction field $K$, residue field $k$ and uniformizer $\pi$. A lattice in $K^d$ is now the $\mathcal O$-span of a $K$-basis. Reduction sends a lattice $L$ to the $k$-space $L/\pi L$.
+
+For a hyperplane $H\subset L/\pi L$ let $L_H$ be its inverse image. Then
+\[
+           \pi L\subset L_H\subset L,\qquad L/L_H\simeq k .
+\]
+This replacement of $L$ by $L_H$ is an elementary modification. Choosing a basis adapted to $H$ gives
+\[
+           L_H=\mathcal O e_1+\cdots+\mathcal O e_{d-1}
+                         +\mathcal O\pi e_d .
+\]
+Indeed, lifts of a residue basis form a basis of the lattice because the determinant is a unit.
+
+\sub{Three modifications at two}
+For $L=\Z_{(2)}^2$, the three nonzero linear functions on $\Ftwo^2$ have distinct one-dimensional kernels. Their inverse images are the sublattices defined by
+\[
+      a\equiv0,\qquad b\equiv0,\qquad a-b\equiv0\pmod2 ,
+\]
+respectively. All three contain $2L$, and the intersection of any two is $2L$. Two successive conditions at the same prime may therefore remove two different directions.
+
+The word \emph{modification} also has a geometric meaning. On a curve a bundle is changed at a point by replacing the permitted local sections there with a sublattice. Away from the point, $\pi$ is locally invertible on a sufficiently small punctured neighbourhood. On that overlap the old and the new choices of lattice give identical sections.
+
+\fsec{62}{6.6}{Determinant and relative position}
+Two lattices $L,L'$ in $K^d$ admit a basis $e_i$ of $L$ and integers $a_i$ such that $L'$ has basis $\pi^{a_i}e_i$. For completeness, write generators of $L'$ as columns in a basis of $L$. Multiplying by a large common power of $\pi$ first makes all entries integral.
+
+Choose an entry of least valuation and bring it to the upper left by permutations. It divides every entry. Integral row and column operations clear its column and row, and multiplication by a unit removes its unit factor. Repetition on the remaining block gives diagonal form. Removing the common power permits negative exponents.
+
+\sub{Length}
+For $L'\subseteq L$ the quotient is a sum of $\mathcal O/\pi^{a_i}$. The module $\mathcal O/\pi^a$ has a filtration by powers of $\pi$ with $a$ successive quotients isomorphic to $k$. Thus its length is $a$, and
+\[
+     \operatorname{length}_{\mathcal O}(L/L')=\sum_i a_i
+                       =v_\pi(\det M),
+\]
+where the columns of $M$ give a basis of $L'$ in a basis of $L$. Here length counts simple factors. Additivity follows by joining a filtration of a submodule to the lifted filtration of the quotient.
+
+For a residue field of order $q$, counting these successive quotients gives $|L/L'|=q^{\sum a_i}$. The determinant measures the total length. The individual exponents can also be recovered. For each $j>0$ the dimension of $\pi^{j-1}(L/L')/\pi^j(L/L')$ counts the indices with $a_i\ge j$.
+
+This proves uniqueness of the ordered list of exponents for an inclusion. A common scaling reduces the general case to that one.
+
+\fsec{63}{6.7}{Two successive modifications}
+Let $D=\operatorname{diag}(1,1,2)$ and $E=\operatorname{diag}(1,2,1)$. Both maps give sublattices of index two. Their composites $D^2$ and $DE$ have determinant four. The first composite repeats a condition in one direction, whereas the second modifies two directions.
+\fplate{\plate{flags}
+\capline{22}{The product $DE$. Each of the last two coordinates acquires a single factor of two. The middle row of the earlier product $D^2$ on page~\pageref{r48} would have remained unchanged.}}
+
+The respective quotients of $\Z^3$ are $\Z/4\Z$ and $(\Z/2\Z)^2$. Multiplication by two on the former has a nonzero image, whereas on the latter it vanishes.
+
+\sub{The exterior powers}
+A linear map on a free module induces a map on alternating products by
+\[
+       (\wedge^2 M)(u\wedge v)=Mu\wedge Mv .
+\]
+For a diagonal matrix the products $e_i\wedge e_j$, $i<j$, have multipliers equal to the pairwise products of diagonal entries. For $D^2$ these are $1,4,4$, while for $DE$ they are $2,2,4$. Their common divisors are different.
+
+The top exterior power gives the determinant. Lower exterior powers retain more of the distribution among directions. In a tensor product of two lattices the exponents instead add in every pair of directions, since $\pi^a e_i\otimes\pi^b f_j=\pi^{a+b}(e_i\otimes f_j)$.
+
+\clearpage\fsec{64}{6.8}{Finite orders and the real place}
+For a positive integer $m$ the additive group $\Z/m\Z$ has $m$ elements. Its contributions at the primes are measured by $v_p(m)$. Taking logarithms gives the equality
+\[
+                  \log m=\sum_p v_p(m)\log p .
+\]
+It holds for positive rational $m$ as well, by subtraction. With $|x|_p=p^{-v_p(x)}$ and the ordinary absolute value at infinity it becomes the product formula
+\[
+                   |x|_\infty\prod_p |x|_p=1
+                          \qquad (x\in\Q^\times).
+\]
+All but finitely many factors are one.
+
+\sub{A metrized line}
+Let $L$ be a free rank-one $\Z$-module, with a norm on $L\otimes\mathbb R$. A nonzero rational section has the form $s=xe$ in a generator $e$ of $L$. Its finite orders are $v_p(x)$. The expression
+\[
+              \sum_p v_p(x)\log p-\log\|s\|_\infty
+\]
+equals $-\log\|e\|_\infty$ by the product formula. It is independent of the chosen rational section. Changing the generator by a sign also has no effect.
+
+For $\|e\|_\infty=1/2$ and $s=6e$, the finite contribution is $\log2+\log3$ and the real contribution is $-\log3$. The degree in this convention is $\log2$.
+
+The degree-zero relation for functions on the projective line and the product formula for rational numbers each express a balance among local contributions. At the real place the datum used here is a norm. It has no residue field of the kind used at a closed point of the line. This difference is essential when a construction involves every place.
+
+\fsec{65}{6.9}{Optional investigations}
+\hypertarget{work6}{}
+\task{1}{A divisor with a quadratic point.}
+Over $\mathbb R$ compute the divisor of $(t^2+1)/(t-1)^2$ on the projective line.
+
+\sub{Calculation}
+The polynomial $t^2+1$ defines one point $P$ of degree two. The divisor is $[P]-2[1]$ with no term at infinity. After extending the field to $\mathbb C$ it becomes $[i]+[-i]-2[1]$. The total degree remains zero.
+
+\clearpage\task{2}{Successive quotients.}
+An inclusion of lattices has quotient $M$ killed by $\pi^3$. The dimensions of its three successive layers are $4,2,1$. Determine its positive exponents.
+
+\sub{Solution}
+Of the four positive exponents, two are at least two and one is at least three. They are $1,1,2,3$. The length is seven, agreeing with the sum of the dimensions of the layers. Zero exponents cannot be counted without the ambient rank.
+
+\task{3}{A modification with a prescribed kernel.}
+In $\Z_{(3)}^2$ impose $a+b=0$ on the residue vectors. Find a basis of the modified lattice.
+
+\sub{Solution}
+The vectors $(1,-1)$ and $(0,3)$ belong to the lattice. Every admissible vector is $a(1,-1)+((a+b)/3)(0,3)$. The coefficients are integral at three, and the basis determinant is three.
+
+\task{4}{Optional Tensor Space study.}
+In the schematic for Figure 22 replace the second matrix by the first. The last entry of the resulting product is four. The same determinant occurs in both examples. The three pairwise products of the diagonal entries distinguish their second exterior powers without a change of basis.

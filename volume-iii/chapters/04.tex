@@ -1,0 +1,279 @@
+\fchapter{GENERATION}{4}{Two arithmetic variables}
+\fsec{33}{4.1}{The base of a product}
+On a line with coordinate $t$, two points may be assigned coordinates $x$ and $y$. Each coordinate varies independently of the other, while a constant has the same meaning at both points. The distinction between the quantities allowed to vary and those held in common is part of the construction of a product.
+
+Let $B$ be a commutative ring. A commutative $B$-algebra is a commutative ring equipped with a specified homomorphism from $B$. All ring homomorphisms in this chapter preserve the identity. For two such algebras $R,S$, the tensor product $R\otimes_B S$ is generated additively by the symbols $r\otimes s$, subject to additivity in each argument and the balancing relation
+\[
+                    (br)\otimes s=r\otimes(bs),\qquad b\in B .
+\]
+Multiplication is determined by
+\[
+              (r\otimes s)(r'\otimes s')=rr'\otimes ss'.
+\]
+It respects the relations, by distributivity and commutativity. The unit is $1\otimes1$.
+
+\sub{The common scalars}
+The two maps $r\mapsto r\otimes1$ and $s\mapsto1\otimes s$ agree on $B$ by balancing. More precisely, if $f:R\to C$ and $g:S\to C$ are maps of commutative $B$-algebras, there is a unique map
+\[
+      R\otimes_B S\longrightarrow C,\qquad r\otimes s\longmapsto f(r)g(s)
+\]
+extending both. Agreement on $B$ gives balancing. Multiplicativity follows from the formula above, and uniqueness follows by writing $r\otimes s=(r\otimes1)(1\otimes s)$.
+
+This property specifies exactly the independence permitted to the two arguments. They may be assigned separately in $C$, subject to their original algebraic relations and to agreement on every scalar from the base.
+
+\fsec{34}{4.2}{The square of the affine line}
+Take $R=S=B[t]$. Write $x=t\otimes1$ and $y=1\otimes t$. The two inclusions of $B[t]$ give an isomorphism
+\[
+       B[t]\otimes_B B[t]\simeq B[x,y],
+       \qquad f\otimes g\longmapsto f(x)g(y).
+\]
+Indeed the inverse sends $x^iy^j$ to $t^i\otimes t^j$ and extends by linearity. The two compositions fix every monomial and every simple tensor, respectively.
+
+\sub{Multiplication as restriction}
+When the two algebras coincide, the pair of identity maps defines the multiplication homomorphism
+\[
+       \mu:R\otimes_B R\longrightarrow R,\qquad r\otimes s\longmapsto rs .
+\]
+For the polynomial algebra this is the substitution $x=y=t$. Its kernel consists of the multiples of $y-x$. To see this, divide a polynomial in $y$ by the monic polynomial $y-x$, with coefficients in $B[x]$. The remainder is independent of $y$ and equals $F(x,x)$.
+\fplate{\begin{center}
+\begin{tikzpicture}[x=.78cm,y=.7cm,thick]
+\draw[->] (-.4,0)--(4.7,0) node[right]{$x$};
+\draw[->] (0,-.4)--(0,4.4) node[above]{$y$};
+\draw[sea,line width=1.4pt] (0,0)--(4,4) node[right]{$y=x$};
+\draw[fire,->] (2.8,1)--(2.8,2.68);
+\fill[fire] (2.8,1) circle (2.2pt) node[right] {$(a,b)$};
+\fill[sea] (2.8,2.8) circle (2.2pt) node[left] {$(a,a)$};
+\node[anchor=west,text width=5.2cm] at (6.1,2.2) {\small\tagline{FIGURE 13}\par Restriction to the diagonal identifies the second coordinate with the first. The difference $F(a,b)-F(a,a)$ is divisible by $b-a$.};
+\end{tikzpicture}
+\end{center}}
+\noindent In particular $(y^m-x^m)/(y-x)$ denotes the polynomial $\sum_{h=0}^{m-1}y^{m-1-h}x^h$ for $m\ge1$. Its value on the diagonal is $mt^{m-1}$. The quotient retains information about variation which disappears upon direct substitution.
+
+\fsec{35}{4.3}{Points of an affine scheme}
+For a field $k$, evaluation at $a\in k$ sends $k[t]$ onto $k$, with kernel $(t-a)$. Its kernel describes the point by the equations satisfied there. The same description extends to points whose coordinates require a larger field.
+
+An ideal is an additive subgroup closed under multiplication by arbitrary ring elements. It is proper if it omits $1$, and maximal if it is contained in no larger proper ideal. An ideal $\mathfrak p$ is prime if it is proper and $fg\in\mathfrak p$ implies $f\in\mathfrak p$ or $g\in\mathfrak p$. Equivalently $R/\mathfrak p$ is an integral domain. Its field of fractions is denoted by $\kappa(\mathfrak p)$. The composite
+\[
+        R\longrightarrow R/\mathfrak p\longrightarrow\kappa(\mathfrak p)
+\]
+evaluates elements of $R$ at the point $\mathfrak p$. Every homomorphism from $R$ to a field has prime kernel.
+
+\sub{Closed sets}
+The spectrum $\spc R$ carries a topology in which the closed sets are
+\[
+ V(J)=\{\mathfrak p\mid J\subseteq\mathfrak p\}
+\]
+for ideals $J$ of $R$. Arbitrary intersections correspond to sums of ideals. The equality $V(IJ)=V(I)\cup V(J)$ follows from primality. Also $V(0)$ is the whole space and $V(R)$ is empty. The closure of a point $\mathfrak p$ is $V(\mathfrak p)$, which explains the specialization arrows on page~\pageref{r6}.
+
+A ring map $R\to S$ induces a map $\spc S\to\spc R$ by inverse image of prime ideals. The inverse image of $V(J)$ under this map is $V(JS)$, so the induced map is continuous.
+
+\sub{An example over the rationals}
+The ideal $(t^2+1)$ of $\Q[t]$ is maximal, since the polynomial is irreducible and the quotient is the field $\Q(\sqrt{-1})$. It determines one closed point over $\Q$. Over $\mathbb C$ the equation has two distinct roots. The field over which points are considered is thus part of their description.
+
+\fsec{36}{4.4}{Localization at a point}
+A rational function need not have a value everywhere. Near a point $a$ of the affine line, a fraction $f(t)/g(t)$ with $g(a)\ne0$ has a well-defined value. It is the possibility of such a presentation that matters. The fraction $(t^2-1)/(t-1)$, initially written with a vanishing denominator at $1$, has the polynomial representative $t+1$.
+
+For a prime $\mathfrak p$ of $R$ the elements outside $\mathfrak p$ are closed under multiplication. Inverting them gives the \emph{local ring}
+\[
+              R_{\mathfrak p}=\{a/s\mid s\notin\mathfrak p\}.
+\]
+For $\Z$ and $k[t]$ the usual cross multiplication tests equality. For a general ring the precise rule is $a/s=b/t$ when $u(at-bs)=0$ for some $u\notin\mathfrak p$. This allows an element annihilated by a denominator to become zero.
+
+A fraction is a unit exactly when its numerator lies outside $\mathfrak p$. In one direction the inverse is $s/a$. In the other, reduction to $\kappa(\mathfrak p)$ sends the fraction to zero. Thus the nonunits form the unique maximal ideal $\mathfrak pR_{\mathfrak p}$, and the quotient is $\kappa(\mathfrak p)$.
+
+\sub{The integer prime two}
+The ring $\Z_{(2)}$ consists of fractions with odd denominator. Both $2$ and $4$ vanish at its closed point. In the local ring they generate different ideals, since $2/4$ does not belong to the ring. The distinction lost in the ranks on page~\pageref{r6} is still present here.
+
+For an element $f$ the open set $D(f)=\spc R\setminus V((f))$ consists of the points at which $f$ is invertible locally. Its ring of regular functions is the localization $R[1/f]$. These basic open sets and the compatible restrictions of their functions give the affine scheme its local algebra. In the examples below we shall work directly with their rings.
+
+\fsec{37}{4.5}{Arithmetic fibres}
+The structure map $B\to R$ gives a map $\spc R\to\spc B$. The fibre over a point $\mathfrak p$ of the base is obtained by giving the scalars their values in the residue field,
+\[
+            \spc\bigl(R\otimes_B\kappa(\mathfrak p)\bigr).
+\]
+This is the affine case of the fibre product. Its ring records more than the set of points lying above $\mathfrak p$.
+
+For $B=\Z$, tensoring with $\F_p$ gives $R/pR$. The map $r\otimes\bar a\mapsto ar\bmod pR$ has inverse $\bar r\mapsto r\otimes1$. Tensoring with $\Q$ inverts the nonzero integers and gives the generic fibre.
+
+\sub{The two sections}
+Return to $A=\Z[t]/(t^2-1)$. The homomorphisms $E_+,E_-:A\to\Z$ given by $\theta\mapsto1,-1$ compose with $\Z\to A$ to give the identity of $\Z$. In the opposite direction each defines a \emph{section} of the map $\spc A\to\spc\Z$, choosing a point over every point of the base.
+\fplate{\begin{center}
+\begin{tikzpicture}[x=1.84cm,y=1cm,thick]
+\foreach \x/\q in {0/{(0)},1/{(2)},2/{(3)},3/{(5)},4/{(7)}}{
+\draw[ink!27] (\x,0)--(\x,2.45);
+\fill[ink] (\x,0) circle (2pt) node[below] {$\q$};}
+\draw[sea] (0,2.3)--(1,1.7)--(2,2.3)--(4,2.3)node[right]{$E_+$};
+\draw[fire] (0,1.1)--(1,1.7)--(2,1.1)--(4,1.1)node[right]{$E_-$};
+\foreach \x in {0,2,3,4}{\fill[sea] (\x,2.3)circle(2.5pt);\fill[fire] (\x,1.1)circle(2.5pt);}
+\draw[fire,line width=1.3pt] (1,1.7)circle(5pt);\fill[sea] (1,1.7)circle(2.5pt);
+\end{tikzpicture}
+\end{center}
+\noindent\tagline{FIGURE 14 \quad / \quad SECTIONS OVER THE INTEGERS}\quad
+The lines identify the two choices across the fibres. Their horizontal placement is schematic. The double mark at $(2)$ indicates one point whose fibre algebra has dimension two.}
+
+At every odd prime the fibre algebra is $\F_p\times\F_p$ by evaluation. At two it is $\Ftwo[\eps]/(\eps^2)$. Both algebras have dimension two over their respective fields. Their numbers of prime ideals differ.
+
+\fsec{38}{4.6}{A point with a nilpotent element}
+If $b^m=0$ in a ring, then $b$ belongs to every prime ideal. Indeed its image in an integral domain must vanish. In the algebra $D=k[\eps]/(\eps^2)$ every prime therefore contains $\eps$, and the quotient by $(\eps)$ is the field $k$. There is just one prime ideal.
+
+The two elements $a$ and $a+b\eps$ of $D$ agree at this point. They need not agree as elements of the ring. The coefficient $b$ has a geometric interpretation which can already be obtained on the affine line.
+
+\sub{First-order variation}
+For $a,v\in k$ the assignment $t\mapsto a+v\eps$ defines a map $k[t]\to D$. The binomial expansion terminates after the linear term in $\eps$, so
+\[
+             f(a+v\eps)=f(a)+v f'(a)\eps .
+\]
+Here $f'$ is the formal derivative, given on monomials by $(t^m)'=mt^{m-1}$ for $m>0$. The identity is valid in positive characteristic.
+
+For the assignment to descend to $k[t]/(f)$, the two conditions are
+\[
+                      f(a)=0,\qquad v f'(a)=0 .
+\]
+When $f=t^2-1$ and $a=1$, the second condition reads $2v=0$. Over a field of odd characteristic the only permitted variation is zero. In characteristic two every $v$ is permitted.
+
+\sub{The multiplication law}
+Multiplication of two first-order expansions gives
+\[
+       (a+b\eps)(c+d\eps)=ac+(ad+bc)\eps.
+\]
+The coefficient of $\eps$ is the product rule for differentiation. The same bilinear map required three scalar products on page~\pageref{r30}. Thus the algebra that describes the coincidence of the two sections also supplies the elementary calculus of a first-order displacement.
+
+\fsec{39}{4.7}{The ideal of the diagonal}
+The equality of two labels in Chapter Two was expressed by an indicator function. For the coordinate algebra $R=k^n$ the connection with multiplication can be stated exactly. Let $e_i$ be the function equal to one at $i$ and zero elsewhere. The functions $e_i\otimes e_j$ form the coordinate basis on ordered pairs. Multiplication sends them to
+\[
+                 e_i e_j=\delta_{ij}e_i.
+\]
+The kernel is spanned by the off-diagonal functions $e_i\otimes e_j$ with $i\ne j$. Each is idempotent, meaning that its square is itself. Thus the kernel $I$ satisfies $I^2=I$.
+
+\sub{A general description}
+For a commutative $B$-algebra $R$ put $C=R\otimes_B R$ and let $I=\ker(\mu:C\to R)$. Then
+\[
+               I=(1\otimes r-r\otimes1\mid r\in R).
+\]
+Every displayed difference belongs to the kernel. Conversely, if $\sum_i a_i b_i=0$, then
+\[
+ \sum_i a_i\otimes b_i
+   =\sum_i(a_i\otimes1)(1\otimes b_i-b_i\otimes1).
+\]
+The subtracted terms sum to zero. This proves the equality of ideals without any finiteness assumption.
+
+The multiplication map is onto, so $C/I\simeq R$. Geometrically it defines the diagonal inside the product of two copies of $\spc R$ over $\spc B$. The ideal $I^2$ is generated by products of two elements of $I$. Passing from $C/I$ to $C/I^2$ retains terms linear in the differences of the two coordinates.
+
+For $R=B[t]$ this distinction is visible in the successive quotients by $(y-x)$ and $(y-x)^2$. With $h=y-x$, the latter quotient is $B[x,h]/(h^2)$. Every class has a unique expression $a(x)+b(x)h$. Its restriction to the diagonal forgets precisely the second term.
+
+\fsec{40}{4.8}{Relative differentials}
+The quotient $I/I^2$ is naturally an $R$-module. Indeed two lifts in $C$ of an element of $R=C/I$ differ by an element of $I$, and their actions on $I$ differ by a term in $I^2$. Write
+\[
+       \Omega_{R/B}=I/I^2,\qquad
+       dr=[1\otimes r-r\otimes1].
+\]
+The map $d$ is additive and vanishes on $B$ by the balancing relation. Expanding the difference of two products gives
+\[
+                         d(rs)=r\,ds+s\,dr .
+\]
+The omitted term is the product of two differences and vanishes modulo $I^2$. A map with these properties into an $R$-module is called a $B$-derivation.
+
+\sub{The universal property}
+Every $B$-derivation $\partial:R\to M$ has a unique expression $\partial=\phi d$ with $\phi:\Omega_{R/B}\to M$ linear over $R$.
+
+To prove this, define the additive map $F:C\to M$ by $F(a\otimes b)=a\,\partial b$. The prescription is balanced since $\partial$ vanishes on $B$. For $u,v\in C$ the product rule gives
+\[
+                  F(uv)=\mu(u)F(v)+\mu(v)F(u).
+\]
+It suffices to check the formula on simple tensors, where it is the rule for $\partial$ applied to the second factors. Thus $F$ vanishes on $I^2$, and its restriction to $I$ induces an $R$-linear map $\phi$ on $I/I^2$. Since $\partial1=0$, this map sends $dr$ to $\partial r$. Uniqueness follows because the elements $dr$ generate $I/I^2$ as an $R$-module.
+
+\sub{A polynomial coordinate}
+For $R=B[t]$ the computation on page~\pageref{r39} gives $\Omega_{R/B}=R\,dt$, free of rank one. Reducing $f(y)-f(x)$ modulo $(y-x)^2$ yields $df=f'(t)\,dt$. In contrast, the finite coordinate algebra $k^n$ has zero module of differentials over $k$, since its diagonal ideal equals its square.
+
+\fsec{41}{4.9}{Differentials of the two sections}
+For $A=\Z[t]/(t^2-1)$, the ring of the relative square is
+\[
+            A\otimes_{\Z} A\simeq\Z[x,y]/(x^2-1,y^2-1).
+\]
+The isomorphism follows by sending the two classes of $t$ to $x$ and $y$. Both satisfy their respective equations, and these assignments invert the map in the other direction. Put $h=y-x$. Then $I=(h)$ and
+\[
+              0=y^2-x^2=2xh+h^2.
+\]
+In the quotient by $I^2$ the remaining relation is $2xh=0$. As $x^2=1$, this is equivalent to $2h=0$. Conversely these two relations, $h^2=0$ and $2h=0$, imply the original equation for $y=x+h$. There are no further relations. Hence
+\[
+               \Omega_{A/\Z}\simeq (A/2A)\,d\theta .
+\]
+As an abelian group this is a direct sum of two copies of $\Z/2\Z$, since $A$ has integral basis $1,\theta$.
+
+\sub{Comparison with the evaluation lattice}
+On page~\pageref{r28} the quotient $\Z^2/E(A)$ had order two. Here the group of differentials has order four. Both vanish after inverting two, yet the groups measure different properties. The first records which pairs of integers can be prescribed at the two sections. The second records the first-order differences available in the relative square.
+
+Over $\Ftwo$ the difference $h$ has square zero even before the quotient by $I^2$. Every element of the square has a unique expression $a(x)+b(x)h$ with $a,b$ in $\Ftwo[x]/(x^2-1)$. The diagonal ideal is then a free module of rank one over the fibre algebra.
+
+This calculation exhibits the arithmetic content of the word \emph{relative}. The coordinate $\theta$ may vary over the fixed base $\Z$. If $A$ itself is taken as base, balancing identifies its two occurrences and every such difference vanishes.
+
+\fsec{42}{4.10}{The arithmetic base}
+The affine line over a field and the spectrum of the integers both have a generic point and closed points. Their ordinary products behave differently. For a field $k$, the two maps
+\[
+  k[t]\ \rightrightarrows\ k[t]\otimes_k k[t]
+\]
+send $t$ to $x$ and $y$. For the integers, any two unital maps from $\Z$ into the same ring agree, since both send $m$ to $m$ times the identity. In particular
+\[
+             \Z\otimes_{\Z}\Z\simeq\Z,\qquad
+             \Omega_{\Z/\Z}=0 .
+\]
+This is the ring-theoretic reason that the ordinary product on page~\pageref{r6} produced no second arithmetic coordinate.
+
+\sub{The role of the base}
+Every scheme has a unique structure map to $\spc\Z$. On affine pieces this is just the unique homomorphism from $\Z$, and uniqueness makes the maps agree on overlaps. Thus the integers already provide a base for ordinary schemes. The difficulty in comparing $\spc\Z$ with a curve over a finite field is the absence of a ground field over which two copies of the arithmetic base could vary independently.
+
+The algebra $A$ supplied two sections over the integers by adjoining a coordinate. The two sections lie in the space above the base. Their existence leaves the product of the base with itself unchanged.
+
+\sub{An arithmetic comparison}
+For a curve over a finite field one may form its square, its diagonal and the graph of the map raising a coordinate to its $p$th power in characteristic $p$. These constructions specify different relations between two points. A proposed arithmetic analogue has to specify the space on which the relations are defined and the operation replacing the power map.
+
+The elementary example of the two sections will still be useful. It separates three questions that otherwise easily coincide in a drawing. One concerns the points of a fibre, a second its ring of functions, and a third the relations between two copies of that ring over the base.
+
+\fsec{43}{4.11}{Comparison of the integral maps}
+The sum of the three readings on the first page was twice the initial setting. The sum of the two evaluations on page~\pageref{r28} was twice the constant coefficient. The resemblance can be made exact by changes of integral coordinates.
+
+For the measurement $D_3$ use the input coordinates $(u,v,a)=(b-a,c-b,a)$ and the output coordinates $(u,v,u+v+w)$. Both changes are invertible over $\Z$. Inverting the first gives $b=a+u$, $c=a+u+v$, and inverting the second requires only subtraction. In these coordinates the map is
+\[
+               (u,v,a)\longmapsto(u,v,2a).
+\]
+For evaluation write $p=a+b$, $q=a-b$. With $(p,a)$ as input coordinates and $(p,p+q)$ as output coordinates the map becomes $(p,a)\mapsto(p,2a)$. Again both coordinate changes have integral inverses.
+\fplate{\begin{center}
+\begin{tikzpicture}[thick,x=1cm,y=1cm]
+\foreach \y/\a/\b in {0/{D_3}/{1,1,2},-1.2/{E}/{1,2}}{
+\node at (0,\y) {$\a$};
+\draw[->,sea] (.65,\y)--(3,\y);
+\node at (4.4,\y) {$\operatorname{diag}(\b)$};
+\draw[->,sea] (5.85,\y)--(7.85,\y);
+\node[fire] at (8.95,\y) {$\Z/2\Z$};}
+\node[above] at (4.4,.36) {\small Integral form};
+\node[above] at (8.95,.36) {\small Cokernel};
+\end{tikzpicture}
+\end{center}}
+\noindent The two maps differ, up to these choices of bases, by a single identity summand. In each case the last coordinate accounts both for the integral obstruction and for the new kernel direction modulo two.
+
+The comparison is one of abelian groups. The multiplication of polynomials confers further structure on the second example. In the fibre at two the additional direction is represented by $\theta-1$, whose square vanishes. There is no multiplication of dial settings specified by $D_3$ from which such a statement could be deduced.
+
+It is in this sense that the choice of structure enters a question of invariance. A change of coordinates sufficient to identify two linear measurements may leave entirely undetermined the products, or the permitted local operations, from which they arose.
+
+\fsec{44}{4.12}{Activities on arithmetic fibres}
+\hypertarget{work4}{}
+\task{1}{The two copies of a coordinate.}
+Let $R=k[t]$ and take the base $B=k[t^2]\subseteq R$. Describe $R\otimes_B R$ and compute $\Omega_{R/B}$. Compare with the two choices $B=k$ and $B=R$.
+
+\sub{Solution}
+The two values $x,y$ of $t$ must have equal squares. Conversely, equality of squares ensures agreement on all of $B$. Hence the tensor product is $k[x,y]/(y^2-x^2)$. With $h=y-x$ the relation is $2xh+h^2=0$, giving
+\[
+                    \Omega_{R/B}\simeq (R/(2t))\,dt .
+\]
+For $B=k$ the module is free on $dt$, and for $B=R$ it is zero. In characteristic two equality of the squares alone imposes no first-order restriction.
+
+\task{2}{A prescribed separation.}
+For $m\ge1$ put $A_m=\Z[t]/(t(t-m))$. Compute the differentials relative to $\Z$. Determine their order as an abelian group.
+
+\sub{Solution}
+Subtracting the two equations in the relative square and putting $y=x+h$ gives $(2x-m)h+h^2=0$. Thus the module is $A_m/(2t-m)$ times $dt$. On the integral basis $1,t$, multiplication by $2t-m$ has matrix
+\[
+                    \begin{pmatrix}-m&0\\2&m\end{pmatrix}.
+\]
+Its image has index $m^2$. Indeed the first column reduces the first coordinate to a unique residue in $0,\ldots,m-1$. The second then reduces the remaining coordinate to the same range, with uniqueness following from the first coordinate and then the second. The group has order $m^2$.
+
+By comparison, evaluation at $0$ and $m$ has image of index $m$ by the calculation on page~\pageref{r32}. The example $m=2$ becomes the algebra of the preceding chapter after translation of the coordinate by one.

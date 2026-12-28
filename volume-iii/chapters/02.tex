@@ -1,0 +1,443 @@
+\fchapter{GENERATION}{2}{Shared indices}
+\setlength{\parskip}{4.8pt}\setlength{\abovedisplayskip}{9pt}\setlength{\belowdisplayskip}{9pt}
+\fsec{9}{2.1}{A common binary index}
+\noindent Consider three lamps, each admitting two states, denoted by $0$ and $1$. The eight possible configurations correspond to the vertices of the unit cube. A condition on the lamps selects a subset of these vertices.
+
+Two subsets will be of particular interest. The first consists of the entire vertex set. The second consists of the two opposite vertices at which all three coordinates agree. These are the endpoints of a body diagonal of the cube.
+\fplate{\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,thick]
+\foreach \d/\cap in {0/All patterns,6.1/Agreement}{
+\begin{scope}[shift={(\d,0)}]
+\foreach \i in {0,1}{\foreach \j in {0,1}{\foreach \k in {0,1}{
+\coordinate (c\i\j\k) at ({2.5*\i+1.05*\j},{.74*\j+1.65*\k});}}}
+\foreach \i in {0,1}{\foreach \j in {0,1}{
+\draw[sea!55] (c0\i\j)--(c1\i\j) (c\i0\j)--(c\i1\j) (c\i\j0)--(c\i\j1);}}
+\foreach \i in {0,1}{\foreach \j in {0,1}{\foreach \k in {0,1}{
+\filldraw[draw=sea,fill=white] (c\i\j\k) circle (3.3pt);
+\ifdim\d pt=0pt\fill[sea] (c\i\j\k) circle (3.3pt);\fi}}}
+\ifdim\d pt>0pt
+\draw[fire,dashed] (c000)--(c111);
+\foreach \i in {0,1}{\fill[fire] (c\i\i\i) circle (4pt);}
+\fi
+\node[left] at (c000) {\small $000$};
+\node[right] at (c111) {\small $111$};
+\node[below] at (1.75,-.24) {\small\bfseries \cap};
+\end{scope}}
+\end{tikzpicture}
+\end{center}}
+\noindent To a subset $S$ of the vertices we associate its \emph{indicator tensor}, the array whose entry at $(i,j,k)$ is one if the vertex belongs to $S$ and zero otherwise. We write $U$ for the indicator of the full vertex set and $\Delta$ for that of the diagonal pair.
+
+\sub{Product tensors}
+A separate assignment of rational weights to the two states of each lamp gives three vectors $a,b,c\in\Q^2$. Multiplication of the weights at a vertex gives the entry
+\[
+              (a\otimes b\otimes c)_{ijk}=a_i b_j c_k .
+\]
+An array of this form is called a \emph{simple tensor}. Every array is a sum of simple tensors, since a product of three coordinate vectors has a single nonzero entry, equal to one, at the prescribed vertex. Its coefficient may be absorbed into any one of the three factors.
+
+The least number of simple tensors whose sum equals a given tensor is its \emph{tensor rank} over the specified field. In this measure each summand contributes one unit, regardless of the number of its nonzero entries.
+
+For $u=(1,1)$ we have $U=u\otimes u\otimes u$. Thus the entire vertex set has an indicator of rank one. The restriction to the two endpoints of the diagonal introduces a dependence among the three indices.
+
+\fsec{10}{2.2}{Rank of the diagonal tensor}
+\noindent If $\Delta=a\otimes b\otimes c$, its entries at $000$ and $111$ require $a_0b_0c_0=a_1b_1c_1=1$. All six factors are therefore nonzero. The entry $a_0b_1c_0$ at $010$ must then be nonzero, contrary to the definition of $\Delta$. With $e_0=(1,0)$ and $e_1=(0,1)$ we have
+\[
+ \Delta=e_0\otimes e_0\otimes e_0+e_1\otimes e_1\otimes e_1 .
+\]
+It follows that the rank is two. In each summand the same index selects a basis vector in all three factors.
+
+\sub{The general case}
+For $n\ge1$ let the indices range from $0$ to $n-1$. The diagonal tensor $\Delta_n$ has entry one when $i=j=k$ and zero elsewhere. The five marked points in the lattice on the cover constitute the support of $\Delta_5$, that is, the set of its nonzero entries.
+\[
+             \Delta_n=\sum_{h=0}^{n-1}e_h\otimes e_h\otimes e_h .
+\]
+This expression gives an upper bound of $n$ for the rank. The possibility of cancellation among summands makes a lower bound less immediate.
+
+\sub{Flattening}
+Regard the first index as a row index and the ordered pair $(j,k)$ as a column index. This rearrangement of the entries into a matrix is called a \emph{flattening}. For example, the flattening of $\Delta_2$ is
+\[
+\begin{array}{c|cccc}
+ i\backslash(j,k)&\color{sea}00&01&10&\color{sea}11\\ \hline
+ 0&\color{sea}1&0&0&\color{sea}0\\
+ 1&\color{sea}0&0&0&\color{sea}1
+\end{array}
+\]
+The two outer columns form an identity matrix. In general, retain the columns $(j,j)$. For a simple tensor the resulting matrix is the outer product
+\[
+       a\,\begin{pmatrix}b_0c_0&b_1c_1&\cdots&b_{n-1}c_{n-1}\end{pmatrix},
+\]
+where $a$ is a column vector. Its columns lie in the span of $a$. For a sum of $r$ simple tensors the columns consequently lie in a space of dimension at most $r$.
+
+For $\Delta_n$ the retained matrix is the identity. Its $n$ columns are linearly independent, so $r\ge n$. Together with the displayed decomposition this proves $\operatorname{rank}(\Delta_n)=n$. The argument applies over any field.
+
+\fsec{11}{2.3}{Sufficiency of the measurements}
+\noindent A tensor with three indices defines a bilinear map by contraction in two of its factors. For $D=\Delta_3$ and $x,y\in\Q^3$ this map has an especially simple form,
+\[
+ z_i=\sum_{j,k=0}^{2}D_{ijk}\,x_jy_k=x_iy_i .
+\]
+For each fixed $i$ only the term with $j=k=i$ survives. Thus the same tensor that expresses equality of three indices represents coordinatewise multiplication.
+\fplate{\begin{center}
+\includegraphics[width=.84\linewidth,trim=19 110 19 57,clip]{equality-plate.pdf}
+\end{center}
+\noindent\tagline{FIGURE 2 \quad / \quad DOUBLE CONTRACTION}\quad
+The two joined pairs of indices indicate independent summations over $j$ and $k$. The free index $i$ labels the coordinates of the result.}
+
+For example, the vectors $x=(2,3,5)$ and $y=(7,11,13)$ give $z=(14,33,65)$. For the tensor with every entry one, each coordinate would instead be $(2+3+5)(7+11+13)=310$.
+
+\sub{Determination of an unknown tensor}
+The preceding observation distinguishes these two tensors. It does not determine an arbitrary tensor. Indeed, adding $3$ to the entry at $000$ and subtracting $2$ from the entry at $010$ alters only the sum for $i=0$, and the net change is $3\cdot2\cdot7-2\cdot3\cdot7=0$.
+
+For an unknown rational array $T$, each choice $x=e_j$, $y=e_k$ gives the whole column $(T_{ijk})_{i=0}^2$ of its flattening. Nine such observations determine all 27 entries. Conversely, eight fixed pairs of vectors give a linear map from $\Q^{27}$ to $\Q^{24}$. Its kernel has dimension at least three. Hence nine is the least number of fixed pairs sufficient for recovery.
+
+Three simple tensors suffice to represent $\Delta_3$. Yet all nine coordinate tests are needed to certify that an unknown tensor equals it. Any omitted column could be altered independently.
+
+\fsec{12}{2.4}{A tensor on a path}
+\noindent In the expression
+\[
+                   \Delta_n=\sum_{h=0}^{n-1}e_h\otimes e_h\otimes e_h
+\]
+the same letter occurs at three places. There is some latitude in the manner in which this agreement may be obtained. Three points on a line furnish a first example. Equality of the labels at the first two points, together with equality at the last two, implies equality at all three. No direct comparison of the extremes is required.
+
+Let the points be $A,B,C$ in that order. Assign an index $\alpha$ to the edge $AB$ and an index $\beta$ to $BC$. Each is available at its two ends. A further index at each vertex remains free.
+\fplate{\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,thick]
+\foreach \u/\v/\w/\t in {0/A/i/L,4/B/j/M,8/C/k/R}{
+\draw[sea] (\u,.45)--(\u,1.24) node[above] {$\w$};
+\draw[fill=mist,draw=sea] (\u-.68,-.45) rectangle (\u+.68,.45);
+\node at (\u,0) {$\t$};
+\node[below] at (\u,-.58) {$\v$};}
+\draw[fire] (.68,0)--node[above]{$\alpha$}node[below]{\small $r$ values}(3.32,0);
+\draw[fire] (4.68,0)--node[above]{$\beta$}node[below]{\small $s$ values}(7.32,0);
+\end{tikzpicture}
+\end{center}
+\noindent\tagline{FIGURE 3 \quad / \quad THE PATH $A,B,C$}\quad
+The three free ends specify the entry of the resulting tensor. Each internal edge denotes one summation, common to its two incident vertices.}
+
+\sub{Local tensors}
+Over a field $K$, assign to the vertices the arrays $L_{i\alpha}$, $M_{\alpha j\beta}$ and $R_{k\beta}$. Their contraction is
+\[
+ T_{ijk}=\sum_{\alpha=0}^{r-1}\sum_{\beta=0}^{s-1}
+             L_{i\alpha} M_{\alpha j\beta} R_{k\beta}.
+ \tag{2.1}
+\]
+The positive integers $r,s$ are the \emph{edge dimensions}, also called bond dimensions. The summation extends over all $rs$ pairs, including pairs with unequal labels. Any restriction upon these pairs must be expressed in the entries of the local tensors.
+
+We shall allow arbitrary coefficients in $K$ and determine the least dimensions of the two edges. This specifies the resource under consideration. The number of scalar operations used in evaluating the sum is a separate quantity.
+
+\fsec{13}{2.5}{The equality condition}
+\noindent Let all five indices range from $0$ to $n-1$. Write $\delta_{ab}$ for the Kronecker symbol, equal to one for $a=b$ and zero otherwise. Choose
+\[
+ L_{i\alpha}=\delta_{i\alpha},\qquad
+ M_{\alpha j\beta}=\delta_{\alpha j}\delta_{j\beta},\qquad
+ R_{k\beta}=\delta_{k\beta}.
+\]
+The tensors at the ends of the path identify $\alpha$ with $i$ and $\beta$ with $k$. The middle tensor is then evaluated at $(i,j,k)$, giving
+\[
+           T_{ijk}=\delta_{ij}\delta_{jk}=(\Delta_n)_{ijk}.
+\]
+The single index of the original expression for $\Delta_n$ has thus arisen from two independently summed indices.
+
+\sub{Contraction at the two ends}
+For $n=3$ consider again $x=(2,3,5)$ and $y=(7,11,13)$. This time the middle index remains free. For each $j$ the nine products $x_\alpha M_{\alpha j\beta}y_\beta$ may be arranged in a square, with rows indexed by $\alpha$ and columns by $\beta$.
+\fplate{\sheets{local-sheet}
+\noindent\tagline{FIGURE 4 \quad / \quad THREE SLICES OF THE MIDDLE TENSOR}\quad
+The upper squares give the coefficients of $M$ at fixed $j$. In the lower squares each row has been multiplied by the corresponding coordinate of $x$ and each column by that of $y$.}
+
+The sums are $14$, $33$ and $65$. Their agreement with the calculation on page~\pageref{r11} follows from the symmetry of $\Delta_3$ under every permutation of its three factors. For a general tensor the choice of the free index matters.
+
+\fsec{14}{2.6}{Separation by an edge}
+\noindent Removing either edge of a path separates its vertices into two sets. The corresponding division of the free indices gives a flattening of $T$. Its rank places a lower bound on the dimension of the removed edge.
+
+\fplate{\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,thick]
+\foreach \y/\t/\p/\q in {0/1.5/{i\mid jk}/r,-1.7/4.5/{ij\mid k}/s}{
+\begin{scope}[shift={(0,\y)}]
+\draw[sea] (0,0)--(6,0);
+\foreach \x/\a in {0/i,3/j,6/k}{
+\draw[fill=mist,draw=sea] (\x,0) circle (.34);
+\node at (\x,0) {$\a$};}
+\draw[fire,dashed] (\t,-.59)--(\t,.59);
+\node[above,fire] at (\t,.04) {$\q$};
+\node[anchor=west] at (6.95,0) {$\operatorname{rank}T_{\p}\le \q$};
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+\noindent\tagline{FIGURE 5 \quad / \quad THE TWO SEPARATIONS}\quad
+A vertical line marks the edge removed. The indices on opposite sides supply the rows and columns of a matrix.}
+
+\sub{The rank bound}
+For the first separation collect the terms on the right of $AB$ into a single matrix $N$ with entries
+\[
+ N_{\alpha,(j,k)}=\sum_\beta M_{\alpha j\beta}R_{k\beta}.
+\]
+Equation (2.1) becomes the matrix product $T_{i\mid jk}=LN$. Every column is a linear combination of the $r$ columns of $L$. Similarly, with $P_{(i,j),\beta}=\sum_\alpha L_{i\alpha}M_{\alpha j\beta}$, the second flattening is $T_{ij\mid k}=PR^{\mathsf T}$. Its rank is at most $s$.
+
+For the diagonal tensor each flattening contains an identity matrix of order $n$ and has rank $n$. Hence $r\ge n$ and $s\ge n$. The construction on page~\pageref{r13} attains both bounds at once.
+
+In particular, the tensor on the cover requires dimensions at least $(5,5)$ on this path. A choice of $(1,25)$ would allow the same number of pairs of internal indices. It would nevertheless force every column of the first flattening to lie on a single line.
+
+There is a related distinction in the binary case. For $\Delta_2$ the tensor rank is two, the two edge dimensions are both two, and the sum in (2.1) ranges over four pairs. Only two of these pairs survive the equality condition. The size of the summation domain alone gives neither the rank nor the number of nonzero terms.
+
+\fsec{15}{2.7}{The least edge dimensions}
+\noindent Let $U,V,W$ be finite-dimensional vector spaces over a field $K$, with a basis chosen in each. On a path the two flattenings determine the least edge dimensions for every nonzero tensor, whether or not its coefficients express an equality condition.
+
+\sub{Proposition 2.1}
+Let $T\in U\otimes V\otimes W$ be nonzero, and let
+\[
+      r_0=\operatorname{rank} T_{i\mid jk},\qquad
+      s_0=\operatorname{rank} T_{ij\mid k}.
+\]
+A representation of the form (2.1) with edge dimensions $(r,s)$ exists if and only if $r\ge r_0$ and $s\ge s_0$.
+
+\sub{Proof}
+Necessity follows from the two matrix products in the preceding discussion. For sufficiency, hold $j,k$ fixed and allow $i$ to vary. The resulting column is a vector in $U$. Let $U_0$ be the span of all these columns. Define $W_0$ in the same way by fixing $i,j$ and allowing $k$ to vary. Thus
+\[
+                     \dim U_0=r_0,\qquad \dim W_0=s_0.
+\]
+Choose bases of $U_0$ and $W_0$ and extend them to bases of $U$ and $W$. In the first of these bases, all coefficients whose first index refers to a complementary basis vector vanish. Changing the basis of $W$ takes linear combinations of the columns already in $U_0$ and preserves these zeros. In the same manner the last index may be restricted to the basis of $W_0$. We have proved
+\[
+                 T\in U_0\otimes V\otimes W_0 .
+\]
+If the chosen bases of the two smaller spaces are $u_\alpha$ and $w_\beta$, the expansion of $T$ therefore has the form
+\[
+          T=\sum_{\alpha,\beta}u_\alpha\otimes v_{\alpha\beta}
+                    \otimes w_\beta,\qquad v_{\alpha\beta}\in V .
+\]
+The coordinates of $u_\alpha$, $v_{\alpha\beta}$ and $w_\beta$ give $L_{i\alpha}$, $M_{\alpha j\beta}$ and $R_{k\beta}$ respectively. The two dimensions are exactly $r_0,s_0$. Larger dimensions may be obtained by adjoining zero columns and extending the middle tensor by zero. \hfill$\square$
+
+The spaces $U_0$ and $W_0$ are determined by $T$. The choice of a basis in either space remains arbitrary.
+
+\fsec{16}{2.8}{Change of basis on an edge}
+\noindent For fixed $j$ write $M_j=(M_{\alpha j\beta})_{\alpha,\beta}$. Equation (2.1) identifies the corresponding slice of $T$ with $LM_jR^{\mathsf T}$. If $S$ is an invertible $r$ by $r$ matrix, the substitutions
+\[
+                  L'=LS,\qquad M'_j=S^{-1}M_j
+\]
+leave this slice unchanged for every $j$. The two occurrences of an internal index transform by mutually inverse changes of coordinates.
+
+For the diagonal tensor of page~\pageref{r13} take
+\[
+ S=\begin{pmatrix}1&1&0\\0&1&0\\0&0&1\end{pmatrix},
+ \qquad S^{-1}=\begin{pmatrix}1&-1&0\\0&1&0\\0&0&1\end{pmatrix}.
+\]
+Since $L=I$, contraction at the left end now gives $(L')^{\mathsf T}x=(2,5,5)^{\mathsf T}$. The vector at the right end is unchanged.
+\fplate{\sheets{changed-sheet}
+\noindent\tagline{FIGURE 6 \quad / \quad THE SAME CONTRACTION IN A SECOND BASIS}\quad
+The central square in the upper row has acquired an entry $-1$. Its contribution appears immediately below, in the square of weighted terms.}
+
+For $j=1$ the single product $3\cdot11$ of Figure 4 has been resolved into two contributions,
+\[
+                  -2\cdot11+5\cdot11=-22+55=33 .
+\]
+The identity $LS\,S^{-1}M_j=LM_j$ explains the agreement.
+
+Thus the support of the middle tensor depends on the choice of basis. The dimensions in Proposition 2.1 are intrinsic to the prescribed separation of the factors.
+
+\fsec{17}{2.9}{An integral example}
+\noindent The matrix $S$ in the preceding discussion has determinant one. Both $S$ and its inverse have integral entries. The matrix
+\[
+ D_3=\begin{pmatrix}-1&1&0\\0&-1&1\\3&0&-1\end{pmatrix}
+\]
+has determinant two. It is invertible over $\Q$, whereas its columns generate only the sublattice of $\Z^3$ consisting of triples of even sum.
+
+\sub{Reduction of a representation}
+Apply $D_3$ to the first factor of the diagonal tensor. With $d_h=D_3e_h$ for $h=0,1,2$, the resulting integral tensor is
+\[
+                 T=\sum_{h=0}^2 d_h\otimes e_h\otimes e_h .
+\]
+This operation changes the external tensor. There is no compensating inverse at the middle vertex. The nonzero columns of the first flattening are exactly $d_0,d_1,d_2$. The second flattening has columns $d_h\otimes e_h$. These are independent over every prime field, since they are nonzero and occupy disjoint blocks.
+
+Over $\Q$ the least edge dimensions are $(3,3)$. The same is true over the integers in this example. The displayed sum supplies an integral representation, and any smaller integral one would give a smaller rational representation on extending scalars.
+\[
+\begin{array}{c|ccc}
+ \text{coefficient field}&\Q&\F_2&\F_p\ (p\text{ odd})\\ \hline
+ \text{least pair }(r,s)&(3,3)&(2,3)&(3,3)
+\end{array}
+\]
+In characteristic two the relation $d_0+d_1+d_2=0$ is precisely the common translation of the three dials. The first two columns are still independent. Proposition 2.1 now gives the middle entry of the table.
+
+\sub{The role of the path}
+Each edge considered here is the sole connection between the two parts it separates. After the addition of an edge joining $A$ to $C$, removal of a single edge leaves all three vertices connected. A separation then meets two indices, and the same matrix argument bounds the product of their dimensions.
+
+\fsec{18}{2.10}{The triangular network}
+One further edge closes the path of Figure 3. In drawing this edge we leave the three external spaces unchanged. We alter the manner in which a dependence among their coordinates can be expressed.
+
+\fplate{\begin{center}
+\begin{tikzpicture}[thick]
+\coordinate (A) at (0,0);\coordinate (B) at (3,2.1);\coordinate (C) at (6,0);
+\draw[fire] (A)--node[above left]{$\alpha$} node[below right]{$r$}(B)--node[above right]{$\beta$}node[below left]{$s$}(C)--node[below]{$\gamma$}node[above]{$t$}(A);
+\draw[sea] (A)--++(-1.45,0) node[left]{$i$} (B)--++(0,.86)node[above]{$j$} (C)--++(1.45,0)node[right]{$k$};
+\foreach \a in {A,B,C}{\node[draw=sea,fill=mist,circle,minimum size=8mm] at (\a) {$\a$};}
+\draw[dashed] (.94,-.49)--(.94,1.36);
+\end{tikzpicture}
+\end{center}
+\noindent\tagline{FIGURE 7 \quad / \quad A SEPARATION OF THE TRIANGLE}\quad
+The cut isolating $A$ meets the edges labelled $\alpha$ and $\gamma$. The index $\beta$ is summed entirely on the other side.}
+
+Before applying any local maps, the tensor supplied by the three edges is
+\[
+ G_{r,s,t}=\sum_{\alpha,\beta,\gamma}
+ e_{\alpha\gamma}\otimes e_{\beta\alpha}\otimes e_{\beta\gamma}.
+\]
+Here $e_{\alpha\gamma}$ denotes a basis vector labelled by an ordered pair. The three spaces have dimensions $rt,sr,st$. A realization of $T$ consists of linear maps $P,Q,R$ on these spaces such that
+\[
+                  T=(P\otimes Q\otimes R)G_{r,s,t}.
+\]
+When $t=1$ this is precisely the path model. Throughout this discussion the field is fixed and equality is exact.
+
+\sub{Necessary dimensions}
+At $A$ the columns of the first flattening belong to the image of $P$. If the target is $\Delta_n$, their span has dimension $n$. Applying the same argument at the other vertices gives
+\[
+                     rt\ge n,\qquad sr\ge n,\qquad st\ge n .
+\]
+For $n=4$ the choice $r=s=t=2$ gives equality throughout. A realization would require all three local maps to be invertible, a condition whose consequences may be examined one vertex at a time.
+
+\fsec{19}{2.11}{A contraction at one vertex}
+Consider first a tensor in $U\otimes V\otimes W$. A linear function $\lambda$ on $U$ assigns a scalar to the first factor of each simple summand. The result of this contraction is an element of $V\otimes W$, represented in bases by a matrix. As $\lambda$ varies, these matrices constitute a linear space of \emph{slices}.
+
+For $\Delta_4$ the matrix is diagonal with entries $\lambda(e_h)$. In particular the coordinate function selecting $e_0$ gives a matrix of rank one.
+
+\sub{The tensor of three binary edges}
+At $A$ put $\lambda(e_{\alpha\gamma})=h_{\alpha\gamma}$ and let $H$ be the resulting two by two matrix. Contraction of $G_{2,2,2}$ gives
+\[
+       \sum_{\alpha,\beta,\gamma}h_{\alpha\gamma}
+                    e_{\beta\alpha}\otimes e_{\beta\gamma}.
+\]
+Ordering rows and columns by $00,01,10,11$ gives the two matrices below. The left one is the coordinate slice of $\Delta_4$ just described.
+\fplate{\begin{center}
+\begin{tikzpicture}[x=.76cm,y=-.69cm]
+\foreach \x in {0,7.7}{
+\begin{scope}[shift={(\x,0)}]
+\foreach \i in {0,...,3}{\foreach \j in {0,...,3}{
+\ifdim\x pt=0pt
+\ifnum\numexpr\i+\j\relax=0 \fill[sea] (\i,\j) rectangle ++(1,1);\node[white] at (\i+.5,\j+.5) {$1$};
+\else\node at (\i+.5,\j+.5) {$0$};\fi
+\else
+\pgfmathtruncatemacro{\a}{mod(\j,2)}\pgfmathtruncatemacro{\b}{mod(\i,2)}
+\pgfmathtruncatemacro{\same}{int(floor(\i/2)==floor(\j/2))}
+\ifnum\same=1\fill[mist] (\i,\j) rectangle ++(1,1);\node[sea] at (\i+.5,\j+.5) {$h_{\a\b}$};\else\node at (\i+.5,\j+.5) {$0$};\fi
+\fi}}
+\draw[sea!45] (0,0) rectangle (4,4) (0,2)--(4,2) (2,0)--(2,4);
+\end{scope}}
+\node at (2,4.7) {$\rk=1$};\node at (9.7,4.7) {$\rk=2\rk H$};
+\end{tikzpicture}
+\end{center}}
+\noindent The first bit of the row label must equal the first bit of the column label, since both are $\beta$. Each of its two possible values leaves the same matrix $H$ on the remaining indices. Thus every slice on the right has rank zero, two or four.
+
+The repetition of $H$ records the edge $BC$ which the linear function at $A$ cannot reach. It persists even when that function is an arbitrary linear combination of the four coordinate functions.
+
+\fsec{20}{2.12}{An obstruction to realization}
+\textbf{Proposition 2.2.} Over any field, three binary edges on a triangle cannot realize $\Delta_4$ by local linear maps.
+
+\sub{Proof}
+Assume that $(P\otimes Q\otimes R)G_{2,2,2}=\Delta_4$. The image of each local map contains the span of the columns of the corresponding flattening. This span is the entire four-dimensional target space. Each map also has a four-dimensional domain and is consequently invertible.
+
+Contract at the first vertex with the coordinate function $e^0$ selecting the first diagonal entry. On the original tensor this amounts to using the function $e^0P$. The remaining two transformations act on the matrix of the slice by
+\[
+                 H\oplus H\longmapsto Q(H\oplus H)R^{\mathsf T}.
+\]
+Multiplication on the left and right by invertible matrices preserves rank. The resulting rank must be even, whereas the selected slice of $\Delta_4$ has rank one. This proves the assertion. \hfill$\square$
+
+The even integer here is a dimension. The argument applies in characteristic two as well. Multiplication of the target by any nonzero scalar also leaves the obstruction unchanged.
+
+\sub{Binary edge count}
+Suppose that each wire carries one independent binary index, with parallel wires permitted. A bundle of $a$ wires has dimension $2^a$ by grouping their labels. A vertex incident to fewer than two wires cannot supply the four independent columns required there.
+
+If there were only three wires, the sum of the three vertex degrees would be six. Every degree would therefore be two. With distinct endpoints for each wire the only such arrangement on three vertices is the triangle just excluded.
+
+Four wires suffice. Two parallel wires on each edge of a path supply a four-valued label at either side of the middle vertex, where the equality condition of page~\pageref{r13} applies. Thus the minimum is four.
+
+The conclusion concerns this exact model with three vertices. In particular, the argument using invertibility would require further justification if an approximation to the target were admitted.
+
+\fsec{21}{2.13}{Independent and repeated labels}
+Two occurrences of a summation index may refer to the same choice. When two tensors are multiplied, however, the choices in the two sums are initially independent. The distinction is visible in the simplest example,
+\[
+       2\Delta_2\qquad\hbox{and}\qquad \Delta_2\otimes\Delta_2 .
+\]
+Over $\Q$ the first tensor has its two original nonzero entries, now of value two. In the second expression each vertex of one copy may be paired with the corresponding vertex of the other. After this permutation of factors the tensor is
+\[
+ \sum_{a,b\in\{0,1\}}
+       (e_a\otimes e_b)\otimes(e_a\otimes e_b)\otimes(e_a\otimes e_b).
+\]
+In the basis indexed by the pairs $00,01,10,11$ this is $\Delta_4$.
+
+\fplate{\begin{center}
+\begin{tikzpicture}[thick,x=1cm,y=1cm]
+\foreach \x/\l in {0/A,3.4/B,6.8/C}{
+\node at (\x,1.55) {$\l$};
+\draw[sea,fill=mist] (\x-.49,-.35) rectangle (\x+.49,1.12);
+\node at (\x,.78) {$1$};\node at (\x,0) {$0$};
+\node[below] at (\x,-.46) {$e_{10}$};}
+\foreach \x in {0,3.4}{
+\draw[sea] (\x+.49,.78)--++(2.42,0);
+\draw[fire] (\x+.49,0)--++(2.42,0);}
+\node[left,sea] at (-.6,.78) {$a$};\node[left,fire] at (-.6,0) {$b$};
+\end{tikzpicture}
+\end{center}
+\noindent\tagline{FIGURE 8 \quad / \quad GROUPING AT EACH VERTEX}\quad
+The illustrated term has $a=1$ and $b=0$. A single pair labels each of the three resulting basis vectors. There are four possible pairs in the sum.}
+
+\sub{Identification of the choices}
+Imposing $b=a$ before summation would retain only the terms with labels $00$ and $11$. The resulting tensor lies in the same ambient spaces as $\Delta_4$ but has rank two, by the two independent surviving columns. Each site still has four coordinates.
+
+In general $q$ independent copies of $\Delta_n$ give $\Delta_{n^q}$ after grouping. Repetition of one common choice across all copies gives only $n$ terms. A permutation of factors alone cannot effect this identification.
+
+\fsec{22}{2.14}{The arithmetic of edge dimensions}
+Let $w(q)$ be the least number of binary wires on three vertices required to realize $\Delta_{2^q}$ over a fixed field. Local linear maps are unrestricted, and their evaluation carries no wire cost. The result on page~\pageref{r20} states that $w(2)=4$.
+
+Each vertex must be incident to at least $q$ wires. Since every wire has two ends, while a path construction uses $q$ wires on each of two edges, we obtain
+\[
+            \left\lceil\frac{3q}{2}\right\rceil\le w(q)\le 2q .
+\]
+At $q=1$ both bounds are two. At $q=2$ the lower bound is three and fails to be sharp.
+
+\sub{Composition of constructions}
+Two networks may be placed on the same three vertices with their labels kept independent. At each vertex the tensor product of the two local maps acts on the combined labels. Grouping the outputs as on page~\pageref{r21} proves
+\[
+                     w(q+h)\le w(q)+w(h).
+\]
+This is an upper bound obtained from a particular construction. The definition of $w(q+h)$ permits other local maps mixing the labels of the two networks.
+
+\sub{Cost per copy}
+Set $w(0)=0$. For a fixed positive integer $m$ write $q=am+b$, with $0\le b<m$. Repeated composition gives
+\[
+        \frac{w(q)}q\le\frac{am}{q}\frac{w(m)}m+\frac{w(b)}q .
+\]
+There are only finitely many possible remainders. The last term tends to zero, so the upper limit is at most $w(m)/m$ for every $m$. Each quotient is bounded below by their infimum. It follows that
+\[
+             \lim_{q\to\infty}\frac{w(q)}q
+                    =\inf_{m\ge1}\frac{w(m)}m .
+\]
+The bounds above place the limit in $[3/2,2]$. The first two cases alone do not determine its value.
+
+For independent labels of sizes $r,s$ the identity $\log_2(rs)=\log_2 r+\log_2 s$ expresses the additivity of the chosen cost. It assigns no cost to evaluation of a local multiplication.
+
+\clearpage\fsec{23}{2.15}{Activities on shared indices}
+\hypertarget{work2}{}
+\noindent The first three investigations use the printed figures and formulas.
+
+\task{1}{The exceptional prime.}
+For the tensor on page~\pageref{r17}, express $d_2$ in terms of $d_0,d_1$ over $\F_2$. Construct the middle tensor of a representation with edge dimensions $(2,3)$.
+
+\sub{Solution}
+In characteristic two, $d_2=d_0+d_1$. Collecting the terms with common first factor gives
+\[
+\begin{aligned}
+ T={}&d_0\otimes(e_0\otimes e_0+e_2\otimes e_2)\\
+     &+d_1\otimes(e_1\otimes e_1+e_2\otimes e_2).
+\end{aligned}
+\]
+With $L=(d_0\ d_1)$ and $R=I_3$, the two matrices in parentheses are the slices of $M$ at $\alpha=0,1$. Each is written with row index $j$ and column index $\beta$.
+
+\task{2}{Integral changes of coordinates.}
+In the diagonal construction replace $S$ by $\operatorname{diag}(2,1,1)$. Determine which of the new local tensors cease to have integral coefficients.
+
+\sub{Solution}
+The left tensor becomes $\operatorname{diag}(2,1,1)$. The middle coefficient $M'_{000}$ becomes $1/2$ and all other coefficients are unchanged. The external tensor is integral. This particular choice of internal coordinates is available over $\Q$ and over every field of odd characteristic.
+
+\task{3}{Higher dimensions.}
+Can three edges of dimension $d>1$ realize $\Delta_{d^2}$? The local maps would all be invertible. Every slice at the first vertex would have rank divisible by $d$, since it consists of $d$ identical blocks up to invertible transformations. A rank-one slice of the target excludes such a realization.
+
+\task{4}{Optional Tensor Space laboratory.}
+The two supplied schematics reproduce Figures 4 and 6. In the first, replace $x$ by $(1,4,2)$ and $y$ by $(3,2,7)$. Determine the left vector required in the second schematic before comparing the two arrays of contributions.
+
+\sub{Comparison}
+The transformed vector is $S^{\mathsf T}x=(1,5,2)^{\mathsf T}$. Both sums give $(3,8,14)$. In the second schematic the middle entry is $-2+10$. Retaining the original left vector there would give $-2+8=6$, the effect of changing the basis at only one end of an edge.

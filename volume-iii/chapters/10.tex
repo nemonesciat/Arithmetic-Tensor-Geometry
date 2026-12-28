@@ -1,0 +1,217 @@
+\fchapter{EVOLUTION}{10}{Shtukas over the integers}
+\fsec{96}{10.1}{The arithmetic comparison problem}
+On the projective line over a finite field, a point, a graph and a power map could all be described in the same coordinate ring. The parameter space and the curve shared a field of constants. Partial Frobenius acted on the former, and a modification was measured in the local ring of the latter.
+
+For the integers one can separate several parts of this construction. At a fixed prime there is a mixed-characteristic theory in which a geometric replacement for the product carries a Frobenius and leg divisors. On the formal multiplicative group there are simultaneous integral comparisons indexed by the positive integers. Their definitions use different spaces.
+
+\sub{The meaning of the base}
+The notation $\spc\Z$ can enter a comparison in several capacities. It may be the base of an auxiliary space, the section $h=0$ of a formal disc, or the arithmetic curve for which one seeks an analogue of a function-field construction. These roles cannot be exchanged solely on the evidence of the notation.
+
+For example the section $h=0$ has coordinate ring $\Z$. All the substitutions $\psi_n$ fix this section pointwise. On the normal direction the same substitutions act by the distinct integers $n$. Restricting the space before taking the normal direction would have removed the very operation of interest.
+
+\sub{Two definitions}
+We shall first describe the established local definition of Scholze and Weinstein. Its analytic foundations are used as background results, with the geometric point made explicit. We then study the effective systems of the formal-disc model of Le Blanc. The term \emph{global shtuka} in the discussion of that model has the meaning assigned to it in that preprint.
+
+A comparison between the two theories would have to give a construction on objects and maps and prove its compatibility with the specified structures. None of the identifications in the preceding chapters supplies such a comparison.
+
+\fsec{97}{10.2}{The prime and the parameter space}
+The completion of the affine line at the origin over $\F_p$ has coordinate ring $\F_p[[t]]$. The corresponding completion of the integers at $p$ has ring $\Z_p$. Both are complete discrete valuation rings with residue field $\F_p$. Their fraction fields have different characteristics.
+
+An ordinary product of a characteristic-$p$ parameter with $\spc\Z_p$ over the integers immediately loses the mixed characteristic. For an $\F_p$-algebra $B$,
+\[
+                 B\otimes_{\Z}\Z_p\simeq B.
+\]
+Indeed $p$ already acts by zero on $B$, so the second factor may be replaced by $\Z_p/p=\F_p$. This elementary calculation explains part of the need for a different product.
+
+\sub{Perfectoid fields}
+For the example used here a perfectoid field of mixed characteristic is a complete nonarchimedean field $C$ of characteristic zero, with nondiscrete rank-one valuation, residue characteristic $p$, and surjective Frobenius on $\OO_C/p$. Its valuation ring is $\OO_C=\{x:|x|\le1\}$. A complete algebraically closed extension of $\Q_p$ is an example. Roots of $p$ give arbitrarily small positive valuations, and $p$th roots of integral elements remain integral.
+
+The tilt $C^\flat$ has characteristic $p$. Its valuation ring is constructed as
+\[
+              \OO_{C^\flat}=\varprojlim_{x\mapsto x^p}\OO_C/p .
+\]
+An element is a compatible sequence of residues. The inverse limit is a ring since Frobenius in the quotient is a ring homomorphism. The assertion that this is the valuation ring of a perfectoid field with the corresponding value group is a theorem of tilting theory.
+
+The direction of this construction is important. The parameter of the local shtuka may be in characteristic $p$ even when the leg specifies a characteristic-zero field.
+
+\fsec{98}{10.3}{Untilts and a leg divisor}
+An untilt of a perfectoid space $S$ of characteristic $p$ is a perfectoid space $S^\sharp$ together with an identification $(S^\sharp)^\flat\simeq S$. The notation $\operatorname{Spd}\Z_p$ denotes the functor of such untilts up to isomorphism over $\Z_p$. It allows the characteristic-$p$ untilt itself. A leg factoring through $\operatorname{Spd}\Q_p$ specifies characteristic zero.
+
+For a field example take $S=\operatorname{Spa}(C^\flat,\OO_{C^\flat})$. Here $\operatorname{Spa}$ denotes the adic spectrum, whose points are continuous valuations subject to the boundedness specified by the second ring. The given $C$ supplies an untilt and hence a leg.
+
+\sub{The equation at a geometric point}
+Write $A_{\mathrm{inf}}=W(\OO_{C^\flat})$ for the ring of $p$-typical Witt vectors. For a perfect ring of characteristic $p$ this construction supplies a $p$-adically complete lift, with multiplicative representatives $[x]$ and unique expansions $\sum_{i\ge0}p^i[x_i]$. Frobenius carries $[x]$ to $[x^p]$.
+
+The untilt supplies a surjection
+\[
+     \theta:A_{\mathrm{inf}}\longrightarrow\OO_C,\qquad
+     \sum_i p^i[x_i]\longmapsto\sum_i p^i x_i^\sharp .
+\]
+For a compatible sequence $x$, the element $x^\sharp$ is the limit of the $p^m$th powers of integral lifts of its $m$th residues. The map $x\mapsto x^\sharp$ is multiplicative. The Witt addition law is essential to the additivity of $\theta$.
+
+The kernel is principal, generated by a non-zero-divisor $\xi$. These facts are used from the theory cited in the notes. The equation $\xi=0$ supplies the local divisor of the untilt. It plays the role occupied by the equation $t-a=0$ on a curve.
+
+\fsec{99}{10.4}{A mixed-characteristic shtuka}
+Let $S$ be a perfectoid space in characteristic $p$. Denote the mixed-characteristic space of the \emph{Berkeley Lectures} by
+\[
+                     Y_S=S\mathbin{\dot\times}\operatorname{Spa}\Z_p .
+\]
+The dot records the special construction of this analytic space. It carries Frobenius from $S$. Each leg $x_i:S\to\operatorname{Spd}\Z_p$ gives a closed Cartier divisor $\Gamma_{x_i}$ in $Y_S$. The existence of the space and these divisors is part of the analytic theory.
+
+\sub{Definition 10.1 \quad Local theory}
+Put $D=\sum_i\Gamma_{x_i}$ and $U=Y_S\setminus |D|$. A mixed-characteristic shtuka of rank $r$ is a vector bundle $E$ of rank $r$ on $Y_S$ with an isomorphism
+\[
+              \Phi:(\operatorname{Frob}_S^*E)|_U
+                       \xrightarrow{\ \sim\ } E|_U
+\]
+meromorphic along $D$. This is the convention of Scholze and Weinstein, Definition 11.4.1.
+
+Meromorphicity controls the extension across the excluded divisors. In local frames a finite power of a defining equation clears the poles, locally for the comparison and its inverse. On an analytic space invertibility on a punctured neighbourhood by itself would not impose that bound.
+
+\sub{A local calculation}
+In trivializations near one characteristic-zero leg a scalar matrix entry $\xi^a$ with $a\in\Z$ gives a meromorphic line comparison. It is invertible after $\xi$ is inverted. For $a\ge0$ its cokernel in the local model is the quotient by $\xi^a$ and has a filtration with $a$ successive copies of the quotient by $\xi$. Replacing $\xi$ by a unit multiple preserves these ideals.
+
+This calculation describes local relative position. Extending a prescribed local comparison to the entire analytic space is an additional gluing problem. In this definition one prime has been fixed throughout.
+
+\fsec{100}{10.5}{Simultaneous integral comparisons}
+Return to $R=\Z[[h]]$, $q=1+h$, with the endomorphisms $\psi_s$ of Chapter Nine. In this section and the next three, the definition is that of the formal multiplicative model in Le Blanc, \emph{Shtuka I}, Definition 2.2. We work with its ring description.
+
+\sub{Definition 10.2 \quad The formal disc}
+An effective system consists of a finite free $R$-module $M$ and comparisons $\Phi_s:\psi_s^*M\to M$ for every positive integer $s$. In a basis the associated semilinear maps have the form $C_s\psi_s$. The matrices satisfy
+\[
+ C_1=I,\qquad C_{st}=C_s\psi_s(C_t),\qquad
+           (\det C_p)=([p]_q^{\,k_p}),\quad k_p\in\Z_{\ge0}.
+\]
+The last equality is one of principal ideals for each prime $p$. A morphism $B:M\to M'$ satisfies $BC_s=C'_s\psi_s(B)$. An identification of the fibre $M/hM$ with a specified free integral module is a frame at the section.
+
+Write $A_s=C_s(0)$, where zero denotes $h=0$. In the finite-support subcategory there is a finite set of primes $S_0$ with $A_p=I$ for $p\notin S_0$. We keep this further condition explicit.
+
+\sub{Consequences of the definition}
+Since $\psi_s(h)$ has zero constant term, specialization gives $A_{st}=A_s A_t$. The equality $st=ts$ gives $A_sA_t=A_tA_s$. Before specialization the corresponding equation is
+\[
+                    C_s\psi_s(C_t)=C_t\psi_t(C_s).
+\]
+A unit of $R$ has constant coefficient $\pm1$. Hence $|\det A_p|=p^{k_p}$. Over the integers the index of the image of $A_p$ is therefore $p^{k_p}$. Only a determinant condition is obtained in this way. The full operator on the fibre carries additional information.
+
+\fsec{101}{10.6}{The support condition}
+For the ideal of the identity, page~\pageref{r94} gave $C_s=[s]_q$. The composition law holds, and $k_p=1$ at every prime. At $h=0$ the matrix is the scalar $s$. Consequently this effective system lies outside the finite-support subcategory.
+
+A different example places the distinction entirely in the action on a fixed fibre. Fix a prime $\ell$ and let $N=E_{12}$ on $R^2$. Set
+\[
+                       C_s=I+v_\ell(s)N .
+\]
+The entries are constant under every substitution. Since $N^2=0$, multiplication gives
+\[
+     C_s\psi_s(C_t)=I+(v_\ell(s)+v_\ell(t))N=C_{st}.
+\]
+Every determinant is one. For $p\ne\ell$ the specialized matrix is the identity, while $A_\ell=I+N$. This is a finite-support example with all determinant exponents zero.
+
+\sub{Nontrivial action at infinitely many primes}
+Replace $v_\ell(s)$ by the sum of the exponents in the prime factorization of $s$, denoted by $\nu(s)=\sum_p v_p(s)$. Each sum is finite and $\nu(st)=\nu(s)+\nu(t)$. The same proof gives an effective system with determinant one. On the fibre, $A_p=I+N$ for every prime. No finite set $S_0$ meets the additional condition.
+
+These two examples have identical determinant data at every prime. Their difference is still present after any change of frame at the section. Conjugating a nonidentity matrix by an invertible matrix cannot make it the identity.
+
+The line $Re_1$ is fixed by all the matrices, and the quotient has trivial matrix action as well. The off-diagonal coefficient describes how the two pieces have been joined. In this respect the calculation is the arithmetic counterpart of the upper triangular transitions on page~\pageref{r74}.
+
+\fsec{102}{10.7}{Tensor comparisons and determinants}
+For two effective systems with matrices $C_s,D_s$ the tensor product has comparison $C_s\otimes D_s$. The law for composition follows from functoriality of the tensor product and the entrywise action of $\psi_s$. For ranks $r$ and $d$ one obtains
+\[
+      \det(C_p\otimes D_p)=(\det C_p)^d(\det D_p)^r.
+\]
+Indeed $C_p\otimes D_p=(C_p\otimes I_d)(I_r\otimes D_p)$. In the appropriate ordering each factor consists of identical diagonal blocks. Thus
+\[
+        k_p(M\otimes N)=d\,k_p(M)+r\,k_p(N).
+\]
+The identity condition on the fibre persists away from the union of two finite support sets.
+
+\sub{A symmetric square}
+Take the direct sum of the line $[s]_q$ and the trivial line. On its symmetric square the three monomials $x^2,xy,y^2$ have multipliers $[s]_q^2,[s]_q,1$. Specializing at the identity gives $\operatorname{diag}(s^2,s,1)$.
+\fplate{\plate{tensor}
+\capline{38}{The comparisons at two and three on the specialized symmetric square give $\operatorname{diag}(36,6,1)$ at six. The order of coordinates is opposite to the polynomial degree order in Figure 36.}}
+
+The symmetric square is the quotient of the tensor square identifying $x\otimes y$ with $y\otimes x$. The calculation uses this quotient directly. An averaging operator dividing by two would not be available over the integers. The determinant of the specialized symmetric square is $s^3$, in agreement with the three weights $2,1,0$.
+
+\fsec{103}{10.8}{An obstruction in the first neighbourhood}
+A change of frame $S$ in an effective system gives $C'_s=S^{-1}C_s\psi_s(S)$. At $h=0$ this is ordinary conjugation. One order further, the derivative of the substitution contributes a factor of $s$.
+
+For a line write $C_s=a_s+b_s h$ modulo $h^2$, and choose $S=1+uh$ with $u\in\Z$. Since $S^{-1}=1-uh$ at this order, the transformed coefficient is
+\[
+                  b'_s=b_s+(s-1)a_su .
+\]
+The multiplier $a_s$ alone therefore does not specify the first-order comparison. For a fixed $s$ the residue of $b_s$ modulo $(s-1)a_s$ is unchanged by these framed transformations.
+
+\sub{The ideal of the identity}
+For $C_s=[s]_q$ we have $a_s=s$ and $b_s=s(s-1)/2$. At $s=2$ the linear coefficient is odd and its change is even. No integral frame congruent to one at the section removes the linear coefficient. Over $\Q$ the single choice $u=-1/2$ removes it simultaneously for every $s$.
+
+The rational calculation extends formally. In $\Q[[h]]$ the ratio $S=\log(1+h)/h$ is a unit with constant term one. The relation $\psi_s(h)=h[s]_q$ gives
+\[
+                 S^{-1}[s]_q\psi_s(S)=s .
+\]
+The first-order obstruction already precludes this normalization over $\Z[[h]]$. It recovers the same factor of two which prevented an integral logarithmic coordinate on page~\pageref{r93}.
+
+The obstruction just computed is a statement about framed changes of a particular comparison system. It can be expressed as a quotient of abelian groups at first order. We have made no identification of that quotient with a global arithmetic cohomology theory.
+
+\fsec{104}{10.9}{Sections fixed by a comparison}
+For an additive endomorphism $F$ of an abelian group $M$, the equation $F(x)=x$ is the kernel condition in the two-term complex
+\[
+                        M\xrightarrow{\,F-1\,} M .
+\]
+Its cokernel classifies the right sides of $F(x)-x=b$ modulo those attainable by changing $x$. A semilinear comparison gives an additive map, even when $F-1$ is not linear over the coefficient ring.
+
+For $F$ the squaring map of $\mathbb F_4$, both the kernel and the image of $F-1$ are $\Ftwo$. Indeed $(a+b\omega)^2-(a+b\omega)=b$. Thus $F(x)-x=c$ is soluble precisely when the $\omega$ coordinate of $c$ vanishes.
+
+\sub{Two commuting operators}
+If $F$ and $G$ commute on $M$, put $A=F-1$ and $B=G-1$. There is a complex of abelian groups
+\[
+  M\xrightarrow{d^0} M\oplus M\xrightarrow{d^1}M,
+ \qquad d^0x=(Ax,Bx),\quad d^1(u,v)=Bu-Av .
+\]
+The identity $d^1d^0=0$ is commutativity. A pair of proposed increments must first satisfy $Bu=Av$. Its class in $\ker d^1/\operatorname{im}d^0$ is then the obstruction to a common solution.
+
+For $M=\Z$ and $F,G$ multiplication by three and five respectively, closedness says $v=2u$. The image consists of $(2x,4x)$, giving $H^1\simeq\Z/2\Z$. Also $H^0=0$ and $H^2=\Z/2\Z$. These are the specialized comparisons of page~\pageref{r94}.
+
+This elementary complex treats two chosen operators on one group. For a bundle with legs one must specify domains before subtracting a comparison from the identity. In particular a meromorphic map need not preserve the group of regular global sections.
+
+\fsec{105}{10.10}{Several arithmetic variables}
+On $\PP^1_k\times\PP^1_k$ let $[x_0:x_1]$ and $[y_0:y_1]$ be homogeneous coordinates. The diagonal is cut out by
+\[
+                           x_0y_1-x_1y_0=0 .
+\]
+Among forms of bidegree $(1,1)$ those vanishing on the diagonal are its scalar multiples. Substituting $y=x$ as a polynomial identity forces the two square coefficients to vanish and the two cross coefficients to sum to zero. Over a finite field this argument uses the restriction of sections, independently of how many rational points are available.
+
+A form separately linear in the two arguments begins with four coefficients. Requiring one order of vanishing along the diagonal leaves one. Interchange of the factors acts on this line by $-1$, a scalar which becomes one in characteristic two.
+
+\sub{The synthetic construction}
+The first manuscript on synthetic arithmetic cohomology listed in the notes uses a system of charts and restrictions to model a hypothetical product of arithmetic axes. In its notation a nonempty finite index set $I$ specifies the axes. A twist $D$ supplies pole bounds on the individual axes and signed multiplicities along translates of pairwise diagonals. The authors define
+\[
+       H^j_{\rm arith}(\mathfrak Z_I,D)
+           =H^j\bigl(R\Gamma_{\rm arith}(\mathfrak Z_I,D)\bigr).
+\]
+Degree zero gives the arithmetic sections. The paper places the objects in a rational linear abelian tensor category with an additive real length $\ell$, and uses $\sum_j(-1)^j\ell H^j$ for the Euler characteristic.
+
+The four-coefficient calculation above illustrates a restriction along a diagonal. It does not construct the arithmetic charts. In particular neither the two-operator complex of page~\pageref{r104} nor the formal power maps by themselves supply the complex in this definition.
+
+The comparison with page~\pageref{r72} is precise at the level of accounting. An alternating sum can be known before any of the individual terms has been separated. The additional information required to separate them belongs to the next part of the book.
+
+\fsec{106}{10.11}{Optional investigations}
+\hypertarget{work10}{}
+\task{1}{A residue of a jet.}
+For the line $[s]_q$ determine the order of the first-order class for $s>1$ in the quotient of page~\pageref{r103}.
+
+\sub{Solution}
+The modulus is $s(s-1)$, a positive even integer. The class of $s(s-1)/2$ has order two. Allowing one half in the coefficient ring removes the obstruction at every $s$.
+
+\task{2}{Two observations on a common group.}
+Let $M=\Z$ and let $F,G$ be multiplication by $m,n>1$. Compute the cohomology of the complex on page~\pageref{r104}.
+
+\sub{Solution}
+Write $m-1=ga$, $n-1=gb$ with $\gcd(a,b)=1$ and $g>0$. Closedness is $bu=av$, so $(u,v)=k(a,b)$ for an integer $k$. The image consists of the multiples of $g(a,b)$. Thus $H^1=\Z/g\Z$. The image of $d^1$ is $g\Z$ by the integer combination identity for the greatest common divisor. Hence $H^2=\Z/g\Z$ and $H^0=0$.
+
+\task{3}{A double diagonal condition.}
+Can a nonzero section of bidegree $(1,1)$ on the square of the projective line vanish to order two on the diagonal?
+
+\sub{Solution}
+A section vanishing once is a scalar multiple of the determinant on page~\pageref{r105}. On the chart $x_0=y_0=1$ it is a scalar multiple of $y_1-x_1$. No nonzero multiple by a scalar is divisible by its square.
+
+\task{4}{Optional Tensor Space study.}
+Compare Figures 36 and 38 at $n=6$. Let $P$ reverse the order of the basis. Verify that \[ P\operatorname{diag}(36,6,1)P^{-1}=\operatorname{diag}(1,6,36). \] This agreement of two specialized matrices alone gives no comparison of their integral formal systems.

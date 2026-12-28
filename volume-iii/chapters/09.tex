@@ -1,0 +1,208 @@
+\fchapter{EVOLUTION}{9}{Arithmetic deformation and the formal diagonal}
+\fsec{86}{9.1}{A coordinate near the diagonal}
+For the rest of this part the letter $q$ denotes a variable. The size of a finite field will be written explicitly. Let $x,y$ be invertible coordinates on two copies of the multiplicative group over $\Z$. On their product the diagonal is cut out by $y-x$. Since $x$ is a unit we may equally use
+\[
+                      q=y/x,\qquad h=q-1 .
+\]
+In these coordinates the diagonal is $h=0$. Simultaneous multiplication of $x$ and $y$ by the same unit leaves $q$ unchanged.
+
+\sub{The formal neighbourhood}
+The coordinate ring of the product is
+\[
+             \Z[x,x^{-1},h,(1+h)^{-1}].
+\]
+Modulo $h^m$ the inverse of $1+h$ is the alternating sum through degree $m-1$. Taking the inverse limit gives $\Z[x,x^{-1}][[h]]$. The variable $x$ records position along the diagonal. Restricting to $x=1$ leaves the power series ring
+\[
+                            R=\Z[[h]] .
+\]
+It represents the formal neighbourhood of the identity in the multiplicative group. Its addition law in the coordinate $h$ is $h_1+h_2+h_1h_2$, obtained by multiplying $1+h_1$ and $1+h_2$.
+
+The distinction from Chapter Four is important. We have formed the square of a group over $\Z$ and retained a relative coordinate. The ordinary square of $\spc\Z$ over itself is still $\spc\Z$. The formal parameter has entered through the choice of an auxiliary group.
+
+The involution interchanging the two initial factors sends $q$ to $q^{-1}$, hence $h$ to $-h/(1+h)$. To first order the effect is $h\mapsto-h$, the same sign which appeared in taking a difference of two coordinates.
+
+\fsec{87}{9.2}{Commuting power maps}
+For every positive integer $n$, raising both $x$ and $y$ to the $n$th power carries $q$ to $q^n$. On $R$ define the continuous endomorphism
+\[
+           \psi_n(h)=(1+h)^n-1 .
+\]
+Substitution into a power series is well defined because the substituted expression has zero constant coefficient. To determine a coefficient of degree $d$ in the result, only the terms through degree $d$ in the original series are required.
+
+The endomorphisms satisfy $\psi_1=1$ and
+\[
+              \psi_m\psi_n=\psi_{mn}=\psi_n\psi_m .
+\]
+For a prime $p$ the binomial coefficients give
+\[
+             \psi_p(h)\equiv h^p\pmod p .
+\]
+On $\F_p[[h]]$ this is the absolute Frobenius, since the coefficients are fixed by $p$th powering. We say that $\psi_p$ is a \emph{lift of Frobenius} on this ring.
+
+\sub{Linear terms}
+If $J=(h)$, then $\psi_n(J)\subseteq J$. On the rank-one $\Z$-module $J/J^2$ the induced endomorphism is multiplication by $n$. Its dual on the tangent line has the same multiplier. The full formal power map reduces to Frobenius at $p$, while its first derivative at the identity reduces to zero for $n=p$.
+
+There is no contradiction. The higher term $h^p$, discarded in the first neighbourhood, is exactly the term which remains after reduction. On the quotient by $p$ and $h^2$ the generator is killed, just as in the dual numbers of Chapter Five.
+
+This gives a family of commuting arithmetic operations on a single integral ring. Each prime recovers its own Frobenius after passage to its own fibre.
+
+\fsec{88}{9.3}{The second neighbourhood}
+Modulo $h^3$ a function is specified by the three coefficients of $1,h,h^2$. Substitution into $a+bh+ch^2$ gives
+\[
+ a+nbh+\left(\binom n2 b+n^2c\right)h^2 .
+\]
+In the coefficient basis the matrix is therefore
+\[
+          J_n=\begin{pmatrix}1&0&0\\0&n&0\\0&\binom n2&n^2\end{pmatrix}.
+\]
+The distinction between the linear term and the second-order correction can be read directly from the second column.
+\fplate{\plate{jets}
+\capline{33}{The product $J_2J_3=J_6$. In the lower middle entry the two contributions are $3$ and $12$. Their sum is $\binom62=15$.}}
+
+The corresponding general identity is
+\[
+                  n\binom m2+m^2\binom n2=\binom{mn}2 .
+\]
+One proof expands the two sides. Another partitions $mn$ elements into $n$ classes of size $m$. A pair is either contained in one class or has one element in each of two distinct classes. The two terms of a tensor contraction thus count the two possible incidences.
+
+At level $h^3$ the determinant of $J_n$ is $n^3$. The constant term is fixed, the first-order quotient acquires $n$ and the second-order quotient $n^2$. The off-diagonal entry explains why the action on a filtered module can contain more information than the actions on its successive quotients.
+
+\fsec{89}{9.4}{Iteration in a formal neighbourhood}
+Since $\psi_2^m=\psi_{2^m}$, the image of $h$ after $m$ substitutions is
+\[
+              2^m h+\binom{2^m}{2}h^2\pmod{h^3}.
+\]
+The first three nontrivial second coefficients are $1,6,28$. The integral basis $1,h,h^2$ records the quadratic correction at every step.
+\fplate{\motion{dilate}
+\capline{34}{Successive matrices on the quotient by $h^3$. The horizontal scale is common to the four projected ellipsoids. The column for $h$ gives the two coefficients in the displayed expression.}}
+
+The substitutions preserve the filtration by powers of $h$. On $h^jR/h^{j+1}R$ the action is multiplication by $n^j$, since only the leading term of $\psi_n(h)$ contributes in degree $j$. On $R/(h^{d+1})$ it follows that
+\[
+                        \det\psi_n=n^{d(d+1)/2}.
+\]
+For $n=p$ prime the reduction modulo $p$ is even easier to describe before taking this filtration. A monomial $h^j$ is taken to $h^{pj}$ and vanishes at this level if $pj>d$. The image therefore has dimension $1+\lfloor d/p\rfloor$.
+
+At the same prime, the induced map on the direct sum of the successive quotients has rank one. For $d\ge p$ the two ranks differ. An element whose leading component has disappeared may have moved to a higher order in the filtration.
+
+\fsec{90}{9.5}{The divisor of the power map}
+The inverse image of the identity under the $n$th power map is defined by $q^n-1=0$. It contains the identity itself. Removing its factor $q-1$ gives
+\[
+       [n]_q=1+q+\cdots+q^{n-1},\qquad
+       \psi_n(h)=h[n]_q .
+\]
+The bracket denotes a polynomial, so specialization at the identity requires no division there. Expansion gives
+\[
+              [n]_{1+h}=n+\binom n2 h+\binom n3 h^2+\cdots .
+\]
+Thus the restriction to $h=0$ is $n$. In the ring $R$ the intersection of the identity section and the residual equation has coordinate ring
+\[
+                         R/(h,[n]_q)\simeq\Z/n\Z .
+\]
+For $n>0$ its additive group has order $n$. Localizing at a prime $p$ gives length $v_p(n)$.
+
+\sub{A simultaneous interpretation}
+The homomorphism $q\mapsto q^n$ has exponent $n$. The induced map on the tangent line has multiplier $n$. The intersection just calculated has order $n$. These three occurrences have a common source in the factorization of $q^n-1$.
+
+For $n=2$ the two equations are $h=0$ and $h+2=0$. Before completion these are $q=1$ and $q=-1$ on the multiplicative group. Their intersection has coordinate ring $\Ftwo$. After formal completion along $h=0$ the second equation must be interpreted with care. Substitution of $-2$ for $h$ in an arbitrary series is convergent in $\Z_2$, and need not give an ordinary integer. Only the part of the second section visible in this neighbourhood remains.
+
+\fsec{91}{9.6}{Cyclotomic branches}
+For $q$ an indeterminate, the monic polynomial $\Phi_d(q)$ whose complex roots have exact order $d$ is the $d$th cyclotomic polynomial. Partitioning the roots of unity by their orders gives
+\[
+                q^n-1=\prod_{d\mid n}\Phi_d(q).
+\]
+Induction on $n$ shows that these polynomials have integer coefficients. The known factors form a monic integral polynomial, and polynomial division has zero remainder over $\mathbb C$, hence also over $\Z$.
+
+For $p$ prime and $a\ge1$ the successive quotient gives
+\[
+ \Phi_{p^a}(q)=1+q^{p^{a-1}}+\cdots+q^{(p-1)p^{a-1}}.
+\]
+Its value at one is $p$. Its reduction at $q=1+h$ modulo $p$ is $h^{p^{a-1}(p-1)}$, as follows by cancelling the powers of $h$ in the polynomial factorization over $\F_p$.
+
+\sub{Which factors remain near the identity?}
+A series over $\Z$ is invertible exactly when its constant term is $1$ or $-1$. The necessity follows by taking constant terms and the sufficiency by determining the coefficients of the inverse recursively.
+
+In $[n]_1=n$ the prime-power divisors $d>1$ already contribute $\prod_{p\mid n}p^{v_p(n)}=n$. Every remaining cyclotomic value at one is a positive integer. Positivity follows by pairing the nonreal roots with their conjugates, with $-1$ treated separately. Thus each remaining value is one and the corresponding factor becomes a unit in $R$.
+
+This calculation explains why prime powers appear separately in the formal neighbourhood. The single power map contains factors supported at different primes, together with factors that disappear on completion along the identity.
+
+\fsec{92}{9.7}{Intersections of two branches}
+Consider the two polynomials $\Phi_2(q)=1+q$ and $\Phi_4(q)=1+q^2$. At $q=-1$ the second takes the value two. In the formal coordinate their common quotient is
+\[
+           \Z[[h]]/(2+h,2+2h+h^2)\simeq\Ftwo .
+\]
+Indeed the second polynomial differs from two by $h(2+h)$. The two equations therefore generate $(2,h)$.
+
+More generally let $a<b$. Modulo $\Phi_{p^a}(q)$ we have $q^{p^a}=1$, hence $q^{p^{b-1}}=1$. The $p$ terms of $\Phi_{p^b}$ all become one. Consequently
+\[
+ \frac{\Z[[h]]}{(\Phi_{p^a}(1+h),\Phi_{p^b}(1+h))}
+       \simeq \frac{\F_p[[h]]}{(h^{p^{a-1}(p-1)})}.
+\]
+Its length is $p^{a-1}(p-1)$. The larger exponent $b$ no longer occurs in the answer.
+\fplate{\begin{center}
+\begin{tikzpicture}[x=.79cm,y=.7cm,thick]
+\foreach \y/\d/\t in {2/1/2,1/2/4,0/4/8}{
+\node[left] at (-.3,\y){$\Phi_{\t}$};
+\foreach \j in {0,...,3}{
+\ifnum\j<\d\fill[sea] (1.8*\j,\y) rectangle ++(1.64,.72);
+\node[white] at (1.8*\j+.82,\y+.36){$h^{\j}$};\else\draw[sea!25] (1.8*\j,\y)rectangle++(1.64,.72);\fi}}
+\end{tikzpicture}
+\end{center}
+\capline{35}{At the prime two the reductions of the successive branch equations are $h,h^2,h^4$. The surviving monomials count the lengths of their intersections with any later branch at the same prime.}}
+
+At a different prime $\ell$, the series $\Phi_{p^a}(1+h)$ has constant term a unit in $\Z_\ell$ and is invertible in $\Z_\ell[[h]]$. This is a local assertion in the completed ring at $\ell$.
+
+\fsec{93}{9.8}{A change of coordinate over the rationals}
+In $\Q[[h]]$ there is a coordinate in which every power substitution is linear. Put
+\[
+                   z=\log(1+h)=h-\frac{h^2}2+\frac{h^3}3-\cdots .
+\]
+The linear coefficient is one, so a compositional inverse exists, determined recursively. Formal differentiation and the zero constant term give $\psi_n(z)=nz$. The use of characteristic zero is essential in recovering a series from its derivative and constant term.
+
+In the truncated basis $1,z,z^2$ the matrix is $\operatorname{diag}(1,n,n^2)$. The mixed contribution of Figure 33 disappears.
+\fplate{\plate{tangent}
+\capline{36}{Multiplication of the diagonal matrices in logarithmic coordinates for $m=2$ and $n=3$. The diagonal agrees with Figure 33. The entry of value fifteen in that figure depended on the integral coordinate.}}
+
+There is no integral series $z=h+ah^2+\cdots$ which linearizes even $\psi_2$. Comparing terms of degree two in $z(2h+h^2)=2z(h)$ gives $1+4a=2a$, so $a=-1/2$.
+
+There is a second subtlety in using rational coefficients. A series in $\Z[[h]]\otimes_\Z\Q$ has a single common denominator for all its coefficients. The logarithm has none. The ring $\Q[[h]]$ is obtained by allowing rational coefficients at every level and then completing. Completion and inversion of all integers cannot be interchanged here without examining the resulting ring.
+
+\fsec{94}{9.9}{A system of rank-one comparisons}
+The identity $(q^m)^n=q^{mn}$ gives, after removing the common factor $q-1$,
+\[
+                     [mn]_q=[m]_q\,\psi_m([n]_q).
+\]
+On the free rank-one module $R e$ define
+\[
+                  F_n(ae)=[n]_q\,\psi_n(a)e .
+\]
+These maps are semilinear for their respective substitutions, and $F_mF_n=F_{mn}$. The scalar factor is the comparison matrix from $\psi_n^*(Re)$ to $Re$. It becomes a unit off the divisor of $[n]_q$.
+
+For $m=2,n=3$, multiplication by $[2]_q$ and by $\psi_2([3]_q)$ on $R/(h^3)$ gives the following two matrices and their product.
+\fplate{\plate{comparison}
+\capline{37}{The first columns represent the series $2+h$, $3+6h+7h^2$ and $6+15h+20h^2$ modulo $h^3$. Here the matrices represent multiplication by a series. Figure 33 represented substitution.}}
+
+On specialization at $h=0$ the comparison is multiplication by $n$. Thus every prime acts nontrivially on this line at the identity. This observation will distinguish the example from a more restrictive class of global objects in the next chapter.
+
+The family also has a direct interpretation. The ideal $(h)$ is free of rank one as an $R$-module. In its basis $h$ the substitution $h\mapsto h[n]_q$ is precisely $F_n$. The extra factor in the comparison measures the change in the ideal of the identity under pullback.
+
+\clearpage\fsec{95}{9.10}{Optional investigations}
+\hypertarget{work9}{}
+\task{1}{An intersection at three.}
+Find the length of the intersection of the branches of orders nine and twenty-seven in the formal neighbourhood.
+
+\sub{Calculation}
+Modulo $\Phi_9(q)$ we have $q^9=1$, so $\Phi_{27}(q)$ reduces to three. The remaining equation is $h^6$ over $\F_3$. The length is six and the additive group has order $3^6$.
+
+\task{2}{A series and its differential.}
+Let $\eta=dq/q$ in the formal calculus of power series. Determine its transform under a power map and under inversion of $q$.
+
+\sub{Calculation}
+Since $d(q^n)=nq^{n-1}dq$, the first pullback is $n\eta$. The inverse coordinate gives $d(q^{-1})=-q^{-2}dq$, hence the second pullback is $-\eta$. Neither computation requires an integral logarithm.
+
+\task{3}{A bound on precision.}
+In $\F_p[h]/(h^{d+1})$, determine how many substitutions $\psi_p$ are necessary to send every element of $(h)$ to zero.
+
+\sub{Solution}
+The image of $h$ after $m$ steps is $h^{p^m}$. Thus the least nonnegative $m$ has $p^m>d$. For $p=2$ and $d=8$ three steps retain $h^8$ and the fourth kills it.
+
+\task{4}{Optional Tensor Space study.}
+Compare Figures 33 and 37. Both products contain the coefficient fifteen, but the coefficient of $h^2$ in the image of $1$ differs. Substitution fixes $1$ exactly. Multiplication by $[6]_q$ sends $1$ to $6+15h+20h^2$ at the given precision. The first column distinguishes the two actions.
