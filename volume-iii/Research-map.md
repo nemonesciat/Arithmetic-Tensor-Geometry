@@ -1,5 +1,19 @@
 # Volume III · The geometry of mathematical information
 
+
+### A point, a reply and a price
+
+[Paper LXV · What determines the price of discovery?](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/What-determines-the-price-of-discovery) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxv-discovery.pdf) · [Typst](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxv-discovery.typ) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/Discovery.lean) · [Exact check](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/check_discovery.py) · Review draft outside the indexed collection.
+
+Draw the generic point (0) above the closed points 2, 3, 5, … . Put Q at the generic point and F_p at p. Draw the usual completion Q → R in a separate margin. [Spectrum and places](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/The-points-of-Spec-Z-and-the-places-of-Q) supplies the finite-versus-infinite residue example. A countable base can support continuum many simultaneous choices.
+
+Start with the four rows 000, 010, 110, 111 over 2, 3, 5. Cover the last two columns until the first reply. Then replace the rows with 000, 010, 100, 110. The abstract stabilizer arrangement survives while the worst adaptive product falls from 10 to 6. Distinguish possible partitions, first prime prices and protocol. Present the window construction after CRT and Dirichlet. Stress why allowing even one uncontrolled cheap prime could spoil the lower bound.
+
+Research leads to retain alongside LXIV
+- Bound the largest radicand or conductor and estimate the attainable distortion of simultaneous cost profiles.
+- In a single infinite Galois tower, compare successive finite quotients without reassigning primes independently at each depth.
+- Compare near-optimal fixed sets with short adaptive paths under a distribution on fields. The draft proves worst-case results only.
+
 ### The price of a distinguishing set of primes
 
 [Paper LXIV · The price of a distinguishing set of primes](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/The-price-of-a-distinguishing-set-of-primes) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxiv-prime-price.pdf) · [Typst](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxiv-prime-price.typ) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/PrimePrice.lean) · [Prime optimizer](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/check_prime_cost.py) · [Mixed checks](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/check_mixed.py) · Review draft outside the indexed collection.

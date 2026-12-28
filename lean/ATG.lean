@@ -1,3 +1,4 @@
+import ATG.Discovery
 import ATG.PrimePrice
 import ATG.DimensionSearch
 import ATG.ObservationOrder
@@ -195,3 +196,7 @@ import ATG.CyclicRecovery
 #print axioms ATG.PrimePrice.exchange
 #print axioms ATG.PrimePrice.central_difference
 #print axioms ATG.PrimePrice.schedule_check
+
+#print axioms ATG.Discovery.path_bounds
+#print axioms ATG.Discovery.preserve_optimum
+#print axioms ATG.Discovery.required_cut
