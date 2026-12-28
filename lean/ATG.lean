@@ -1,6 +1,7 @@
 import ATG.LinkTensor
 import ATG.RestrictionCost
 import ATG.CircuitPrice
+import ATG.SelectionCost
 import ATG.Forbidden
 import ATG.LocalGap
 import ATG.GaloisCapacity
@@ -244,3 +245,12 @@ import ATG.CyclicRecovery
 #print axioms ATG.CircuitPrice.split_bijection
 #print axioms ATG.CircuitPrice.pivot_product
 #print axioms ATG.CircuitPrice.clique_threshold
+#print axioms ATG.SelectionCost.lower
+#print axioms ATG.SelectionCost.menu_iff
+#print axioms ATG.SelectionCost.changeFrame
+#print axioms ATG.SelectionCost.cycle
+#print axioms ATG.SelectionCost.transfer
+#print axioms ATG.SelectionCost.price
+#print axioms ATG.SelectionCost.tail
+#print axioms ATG.SelectionCost.pick_ok
+#print axioms ATG.SelectionCost.search_menu
