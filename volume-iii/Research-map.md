@@ -1,6 +1,14 @@
 # Volume III · The geometry of mathematical information
 
 
+### A Galois partition function for discovery
+
+[Paper LXVII · A Galois partition function for discovery](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/A-Galois-partition-function-for-discovery) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxvii-galois.pdf) · [Typst](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxvii-galois.typ) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/GaloisCapacity.lean) · [Enumeration](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/check_galois.py) · [Results](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/galois-check.txt) · Review draft outside the indexed collection.
+
+Part III, Observation. Draw the three intermediate quadratic subfields as three labelled branches. At each odd prime show a marked vector or an inertia line with a quotient vector. Then erase coordinate names independently at each prime. Ask whether two primes picked the same branch. Contrast with one global permutation of all names. Use the 3, 5, 7 enumeration as a finite example, leaving the equal completion thresholds as an observation.
+
+Derive the pressure bound by weighting each paid symbol by exp(−ct). Explain why an alphabet count needs a separate realization proof. In the lower construction reserve d primes with an identity matrix of signs so even an all-split test pattern gives full rank. Cite Pomerance–Shparlinski, Lemma 4, explicitly. The new manuscript proof removes GRH for the exponential rate in LXVI. Keep the exact coverage sharpening marked conditional. Next try cyclic odd-degree fields, where eligible ramification depends on the prime, and test where local prescriptions fail globally.
+
 ### Cheap questions can require larger discriminants
 
 [Paper LXVI · The discriminant price of cheap discovery](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/The-discriminant-price-of-cheap-discovery) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxvi-height.pdf) · [Typst](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxvi-height.typ) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/HeightPrice.lean) · [Exact check](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/check_height.py) · [Data](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/height.csv) · [Ternary Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/Ramification.lean) · [Ternary data](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/ternary.csv) · Review draft outside the indexed collection.
@@ -17,7 +25,7 @@ Draw two depth-three trees. The unrestricted tree contains 27 words. Strike the 
 
 For full ternary coverage on the first k primes with product P, log maximum height equals log P up to O(log p_k). Draw a minimum in each signature box. Subdivision leaves that minimum in one child, explaining why keeping old fields costs nothing extra at these levels. This does not apply to an arbitrary pre-existing collection.
 
-Finish with a distinction between exponential rate and exact coverage. Under Dirichlet GRH, the limiting rate at height P^alpha for positive alpha reaches log 3 at alpha = 1/3. The upper bound alone is unconditional. Refer to LXVI Sections 7–10, [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/Ramification.lean) and [ternary checks](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/ternary.csv). Next investigate unconditional rates, the gap between the first and second power of p_k in the height premium, and branch-dependent eligibility.
+Finish with a distinction between exponential rate and exact coverage. Under Dirichlet GRH, the limiting rate at height P^alpha for positive alpha reaches log 3 at alpha = 1/3. The original upper bound is unconditional. LXVII now gives an unconditional manuscript proof of the matching rate. Refer to LXVI Sections 7–10, [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/Ramification.lean) and [ternary checks](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/ternary.csv). Next investigate the gap between the first and second power of p_k in the height premium, and branch-dependent eligibility.
 
 ### A point, a reply and a price
 

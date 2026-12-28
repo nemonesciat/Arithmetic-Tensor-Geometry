@@ -1,3 +1,4 @@
+import ATG.GaloisCapacity
 import ATG.Ramification
 import ATG.HeightPrice
 import ATG.Discovery
@@ -212,3 +213,7 @@ import ATG.CyclicRecovery
 #print axioms ATG.Ramification.binary
 #print axioms ATG.Ramification.ternary
 #print axioms ATG.Ramification.conservation
+
+#print axioms ATG.GaloisCapacity.factor
+#print axioms ATG.GaloisCapacity.tilt
+#print axioms ATG.GaloisCapacity.example_four
