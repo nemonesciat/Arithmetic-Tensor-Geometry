@@ -308,7 +308,15 @@ def intro(path,text):
     save(path,head+'\n\n<!-- library -->\n'+text+'\n<!-- /library -->\n\n'+tail.lstrip('\n'))
 guide=gh+'/wiki/Reusing-the-library'
 notice=f'**[Search the complete library]({root})** · {summary}\n\n[How to reuse a proof]({guide}) · [Lean modules]({root}lean/) · [Machine-readable catalogue]({base}data/library.json)'
-intro(B/'README.md',notice)
+def update_book_notice(path, text):
+    # Keep the catalogue at its editorial position below the course editions.
+    original = read(path)
+    revised, count = re.subn(r'<!-- library -->.*?<!-- /library -->',
+        lambda _: '<!-- library -->\n' + text + '\n<!-- /library -->', original, flags=re.S)
+    if count != 1:
+        raise ValueError('Expected one library block in the book README')
+    save(path, revised)
+update_book_notice(B/'README.md',notice.replace('Search the complete library','Search the indexed collection'))
 intro(D/'llms.txt',notice+f'\n\nUse library.json for all 52 papers. Older datasets below cover separate snapshots. Join results by ID to qualified Lean names through declarations. Read the formal type and evidence scope before applying any result. [Offline query tool]({gh}/blob/main/tools/discovery/query.py)')
 for file in ('Home','Paper-library','Theorem-catalogue','Lean-proof-index','Lean-modules-and-what-they-check','Volume-III-research-programme','From-independent-copies-to-observable-histories'):
     if (W/(file+'.md')).exists():intro(W/(file+'.md'),notice)

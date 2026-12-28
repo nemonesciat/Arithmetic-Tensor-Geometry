@@ -14,6 +14,8 @@ uris=set()
 def read(p):return p.read_text('utf-8-sig')
 def blocks(p):return read(p).split('\n## ')[1:]
 files=sorted((root/'chapters').glob('*.md'))
+# The rank insert is separate from the numbered pages of reader draft 0.55a.
+files.remove(root/'chapters'/'06a-rank-and-iteration.md')
 chapters=[p for p in files if p.stem[2]=='-' and int(p.stem[:2])<=44]
 assert [int(p.stem[:2]) for p in chapters]==list(range(1,45))
 titles={};n=4
@@ -106,6 +108,9 @@ for doc in root.glob('*.md'):
             assert re.fullmatch(r'page=[1-9][0-9]*', anchor), (name, anchor)
             reader = PdfReader(root/name)
             assert int(anchor[5:]) <= len(reader.pages), (name, anchor)
+        elif anchor and name.endswith('.lean'):
+            assert re.fullmatch(r'L[1-9][0-9]*', anchor), (name, anchor)
+            assert int(anchor[1:]) <= len(read(root/name).splitlines()), (name, anchor)
         elif anchor:
             headings=re.findall(r'^#+ (.+)$',read(root/name),re.M)
             assert anchor in [re.sub(r'[^\w -]','',h.lower()).replace(' ','-') for h in headings],(name,anchor)

@@ -1,248 +1,26 @@
 # What Survives Transformation?
 
-**[Master guide · 56 pages](compact/master/ATG-Master.pdf)** · [Review brief](compact/master/README.md) · [Searchable text](compact/master/ATG-Master.txt) · Volumes I–III and research drafts I–LXX
+**Arithmetic Tensor Geometry** · [Books](#read-the-book) · [Master guide](compact/master/ATG-Master.pdf) · [Papers](RESEARCH.md) · [Library](#research-library) · [Review](#review-and-attribution) · [Wiki](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki)
 
-<!-- library -->
-**[Search the complete library](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/)** · 52 papers · 344 results · 1,569 Lean declarations
+![Five fundamental parallelograms on the same square lattice. Each pair of generating vectors has determinant one.](.github/bases.svg)
 
-[How to reuse a proof](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Reusing-the-library) · [Lean modules](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/lean/) · [Machine-readable catalogue](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/library.json)
-<!-- /library -->
+*Five bases of the same lattice. The sides and angles change. Each parallelogram has area one.*
 
-[Paper LXX · Which linking tables can primes realize?](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Which-linking-tables-can-primes-realize) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxx-linking.pdf) · [Typst](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxx-linking.typ) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/LinkTensor.lean) · [Checks](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/check_linking.py) · [Results](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/linking-check.txt) · Review draft outside the indexed collection.
-
-[Paper LXIX · What forbidden observations determine](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/What-forbidden-observations-determine) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxix-forbidden.pdf) · [Typst](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxix-forbidden.typ) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/Forbidden.lean) · [Checks](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/check_forbidden.py) · [Results](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/forbidden-check.txt) · Review draft outside the indexed collection.
-
-[Paper LXVIII · The cost of global compatibility](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/The-cost-of-global-compatibility) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxviii-gap.pdf) · [Typst](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxviii-gap.typ) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/LocalGap.lean) · [Enumeration](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/check_local_gap.py) · [Results](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/local-gap.txt) · Review draft outside the indexed collection.
-
-[Paper LXVII · A Galois partition function for discovery](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/A-Galois-partition-function-for-discovery) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxvii-galois.pdf) · [Typst](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxvii-galois.typ) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/GaloisCapacity.lean) · [Enumeration](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/check_galois.py) · [Results](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/galois-check.txt) · Review draft outside the indexed collection.
-
-[Paper LXVI · The discriminant price of cheap discovery](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/The-discriminant-price-of-cheap-discovery) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxvi-height.pdf) · [Typst](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxvi-height.typ) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/HeightPrice.lean) · [Exact check](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/check_height.py) · [Data](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/height.csv) · [Ternary Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/Ramification.lean) · [Ternary data](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/ternary.csv) · Review draft outside the indexed collection.
-
-[Paper LXV · What determines the price of discovery?](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/What-determines-the-price-of-discovery) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxv-discovery.pdf) · [Typst](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxv-discovery.typ) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/Discovery.lean) · [Exact check](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/check_discovery.py) · Review draft outside the indexed collection.
-
-[Paper LXIV · The price of a distinguishing set of primes](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/The-price-of-a-distinguishing-set-of-primes) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxiv-prime-price.pdf) · [Typst](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxiv-prime-price.typ) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/PrimePrice.lean) · [Prime optimizer](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/check_prime_cost.py) · [Mixed checks](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/check_mixed.py) · Review draft outside the indexed collection.
-
-[Paper LXIII · Reading p-adic dimension from action cost](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Reading-p-adic-dimension-from-action-cost) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxiii-dimension.pdf) · [Typst](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxiii-dimension.typ) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/DimensionSearch.lean) · [Exact checks](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/check_dimension.py) · Review draft outside the indexed collection.
-
-[Paper LXII · How many transformations must be observed together?](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Observation-order-and-hidden-trace) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxii-order.pdf) · [Typst](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxii-order.typ) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/ObservationOrder.lean) · [Exact checks](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/check_order.py)
-
-[Primes, Galois groups and tensor transformations](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Primes-Galois-groups-and-tensor-transformations) · Review draft outside the indexed collection.
-
-[Updated 16-page guide](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/compact/ATG-16.pdf) · [Original edition](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/compact/ATG-16-original.pdf) · [Source and diagrams](compact/)
-
-[Paper LXI · What Frobenius cycles forget](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Frobenius-and-global-tensor-geometry) · [Review draft](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxi-frobenius.pdf) · Outside the indexed collection.
-
-[Paper LX · Temporary defects and local transport on trees](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Temporary-defects-and-local-transport) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lx-barrier.pdf) · [TeX](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lx-barrier.tex) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/LocalBarrier.lean) · [Finite checks](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/check_barrier.py) · Review draft outside the indexed collection. Lean checks cut monotonicity and a counting lemma.
-
-[Paper LIX · Local growth and the cost of late information](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Local-growth-and-late-information) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lix-local.pdf) · [TeX](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lix-local.tex) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/LocalRevision.lean) · [Finite checks](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/check_local.py) · Review draft outside the indexed collection. Seven supporting Lean lemmas.
-
-[Paper LVIII · The price of revising a protected class](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/The-price-of-revision) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lviii-revision.pdf) · [TeX](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lviii-revision.tex) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/Revision.lean) · [Finite checks](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/check_revision.py) · Review draft outside the indexed collection. Six supporting Lean lemmas.
-
-[Paper LVII · Maintaining a lift when observations change](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Maintaining-knowledge) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lvii-maintenance.pdf) · [TeX](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lvii-maintenance.tex) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/Maintenance.lean) · [Finite checks](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/check_maintenance.py) · Review draft outside the indexed collection. Six Lean lemmas support the manuscript.
-
-[Who pays for a cheap answer?](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/instrument-cost.md) · [Agent card](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/observer-guide.md) · Review note on the cost of computing graph differences.
-
-[Paper LVI · What does an observer pay to think?](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/When-thinking-costs) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lvi-thinking.pdf) · [TeX](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lvi-thinking.tex) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/ThinkingCost.lean) · Review draft outside the indexed collection. Lean checks the register certificate and comparison criterion.
-
-[Paper LV · Informational cohomology](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Informational-cohomology) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lv-information.pdf) · [TeX](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lv-information.tex) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/InformationCohomology.lean) · [Which tolerances reward adaptive observation?](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Which-tolerances-reward-adaptive-observation) Revision 2 is outside the indexed collection. Lean covers selected lemmas.
-
-[Paper LIV · Reading and repairing an invisible obstruction](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Reading-and-repairing-obstructions) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-liv-obstruction.pdf) · [TeX](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-liv-obstruction.tex) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/ObstructionCost.lean) · Review draft outside the indexed collection. Lean checks a transcript lemma and the binary minimax count game.
-
-[Synthetic arithmetic cohomology · eight illustrated pages](companions/synthetic-arithmetic-cohomology/Synthetic-arithmetic-cohomology.pdf) · [Reading guide](notes/applied-atg/synthetic-arithmetic-cohomology.md)
-
-[Volume III reading map](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/research/volume-iii/) · [Volume III review](volume-iii/) · [Feedback workshop](notes/visibility/feedback-workshop.md)
-
-[Paper LII · The memory of a witness](notes/visibility/paper-lii-witness.pdf) · [Informational determinacy](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Informational-determinacy) · [Lean steps](lean/ATG/WitnessMemory.lean)
-
-Two tasks can admit exactly the same finite outputs while requiring different memory for infinite success. The draft separates selecting a witness from retaining it after the request disappears.
-
-[Paper LI · The information economy of learning](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Paper-LI-The-information-economy-of-learning) · [PDF](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/manuscripts/li.pdf) · [Protocol](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/feedback_protocol.md)
-
-In a digit classifier, retaining unsent corrections sharply reduced the effect of feedback prices on which hidden units learned the task. The study includes six equal-budget codecs and a paired routing experiment.
-
-[Paper L · Paradoxical wiring and information conservation](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Paper-L-Paradoxical-wiring-and-information-conservation) · [PDF](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/manuscripts/l.pdf) · [Experiment](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paradox_check.py)
-
-A changing observer may pay more to meet a sequence of deadlines than to reconstruct any one snapshot. The timing of free observations determines the gap.
-
-[Paper XLIX · Hearing the wiring of a response tensor](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Paper-XLIX-Hearing-the-wiring-of-a-response-tensor) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xlix-response.pdf) · [TeX](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xlix-response.tex) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/Response.lean) · [Exact experiment](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/response_check.py)
-
-[Paper XLVIII · One symmetric tensor on every tree](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Paper-XLVIII-One-symmetric-tensor-on-every-tree) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xlviii-wiring.pdf) · [TeX](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xlviii-wiring.tex) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/Wiring.lean) · [Exact enumeration](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/wiring_check.py)
-
-[Rank and iteration · four-page book insert](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/companions/Rank-and-iteration.pdf) · [Volume I](chapters/06a-rank-and-iteration.md) · [Volume II](volume-ii/chapters/11a-universal-rank.md) · [Volume III workshop](volume-iii/Rank-under-feedback.md)
-
-[Paper XLVII · A moving observer and the cost of missing data](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Paper-XLVII-A-moving-observer-and-the-cost-of-missing-data) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xlvii-probe.pdf) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/MovingProbe.lean) · [Experiment](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/moving_probe.py)
-
-Review draft. One sensor visits each site twice. Catalan numbers govern how many missing measurements can leave a history computationally inaccessible.
-
-[Paper XLVI · One reading or two?](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Paper-XLVI-One-reading-or-two) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xlvi-pascal.pdf) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/PascalWitness.lean) · [Experiment](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/pascal_witness.py)
-
-Review draft. Under the same binary evolution, an observer can verify every finite prefix of a record yet have no algorithm for constructing one compatible infinite history.
-
-[Determinacy and axiomatics programme](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Determinacy-and-axiomatics-in-arithmetic-tensor-geometry) · [Paper XLV · The cost of witnessing a hidden pattern](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Paper-XLV-The-cost-of-witnessing-a-hidden-pattern) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xlv-witness.pdf) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/WitnessGame.lean)
-
-Review draft. One setting can verify a disclosed signal that may take exponentially many settings to find. The instrument returns a whole field.
-
-**Paper XLIV · [What it costs to make one ball look like two](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Paper-XLIV-What-it-costs-to-make-one-ball-look-like-two)** · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-xliv-windows.pdf) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/WindowCost.lean) · [Experiments](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/window_cost.py)
-
-Review supplement to the I–XLIII catalogue. A noisy observer can mistake one partitioned ball for two in a sampling experiment. The draft measures the boundary this requires while conserving volume. Lean covers the exact cycle bound and construction.
-
-[Four proof reviews](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Four-proof-reviews) · [Lean bounds](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/ReviewBounds.lean) · [Reproducible checks](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/review_checks.py)
-
-## Four results for review
-
-[Adaptive divisibility tests](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/vi-theorem-4/) · [Maintaining a shared bit](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/xxiv-theorem-2/) · [One extra tick on a path](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvi-5/) · [Prediction and update errors](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvii-4/)
-
-The earlier 43 drafts contain 304 entries, including lemmas and consequences. Selected checks by a contributing AI and partial Lean proofs are documented. Independent specialist review and priority checks remain open.
-
-[Volume III research programme and review questions](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Volume-III-research-programme) · [Status by paper](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/research/)
-
-[Papers I–XLIII and 304 result entries](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/research/) · [Research synthesis](notes/visibility/research-synthesis.md) · [Machine-readable map](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/research.json)
-
-<details>
-<summary>Recent drafts and research links</summary>
-
-[XLIII · Calibrating edge precisions from alternate paths](notes/visibility/paper-xliii-calibration.pdf) · [Convergence](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xliii-1/) · [Lean lemmas](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/ObserverCalibration.lean)
-
-[XLII · Can persistence select a geometry?](notes/visibility/paper-xlii-geometry.pdf) · [Internal readers](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xlii-5/) · [Claude’s subgroup argument and extensions](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xlii-6/) · [Collaborator assessment through XLI](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Third-party-assessment-21-December-2026)
-
-[XLI · Radius optimization for cyclic phase codes under prescribed tension](notes/visibility/paper-xli-scale.pdf) · [Optimal geometry](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xli-3/) · [Internal reader](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xli-4/)
-
-[XL · Coding costs for oscillator registers with fixed or writable supports](notes/visibility/paper-xl-support.pdf) · [Cost of protecting a record](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xl-7/) · [Research programme](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Paper-XL-The-inertia-of-information)
-
-[Readout for rigid profiles](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxviii-16/) · [Learning the metric and the law](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxix-9/)
-
-[XXXIX · Traveling transitions and metric recovery in a nonlinear field model](notes/visibility/paper-xxxix-inertia.pdf) · [Inertial measurements](experiments/07-inertia/) · [Research guide](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/The-geometry-of-persistence-and-the-cost-of-motion)
-
-[XXXVIII · Hidden modes on metric graphs and readout bounds for rigid profiles](notes/visibility/paper-xxxviii-transport.pdf) · [Build a hidden mode](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxviii-3/) · [Exact search](experiments/06-transport/)
-
-</details>
-
-<details>
-<summary>Applied papers and interactive experiments · XXXIII–XLIII</summary>
-
-[XXXVII · What must two predictors agree on?](notes/visibility/paper-xxxvii-prediction.pdf) · [Explore the rotation experiment](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvii-4/) · [Code and data](experiments/05-prediction/)
-
-[Applied theorem supplement · XXXIII–XLIII](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/) · [Frame programs](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/How-many-bits-are-in-a-frame)
-
-[XXXVI · Radix, orthogonal frames and the loss of arithmetic memory](notes/visibility/paper-xxxvi-radix.pdf) · [Interactive radix calculation](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvi-1/) · [Try the five-tick exchange](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/applied/xxxvi-5/)
-
-[XXXV · The arithmetic dynamics of representation](notes/visibility/paper-xxxv-realizations.pdf) · [Finite dynamics experiments](experiments/04-realizations/)
-
-**Applied review drafts** · [XXXIII · Learning order](notes/visibility/paper-xxxiii-order.pdf) · [XXXIV · Arithmetic resolution](notes/visibility/paper-xxxiv-resolution.pdf) · [Paired experiment](experiments/03-optimization/representation/)
-
-[Arithmetic and the order of learning](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/tree/main/experiments/03-optimization) · [Interactive optimization pilot](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/optimization/)
-
-</details>
-
-*A First Course in Arithmetic Tensor Geometry*
-
-**[Read the book](#read-the-book)** · [Research library](#research-library) · [Review and contribute](#research-and-review)
-
-[Mathematical questions](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/) · [Discovery benchmark](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/benchmark/) · [Search across projects](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/explore/) · [Tensor Space](https://nemonesciat.github.io/Tensor-Space/explore/) · [TensorScript](https://nemonesciat.github.io/TensorScript/) · [Research wiki](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki)
-
-> Arithmetic Tensor Geometry is an independently curated, openly accessible mathematical research library developed through human-directed artificial intelligence. Its purpose is to discover, preserve and communicate mathematical knowledge in forms that both humans and machines can understand, verify and extend.
-
-**OpenAI Codex** developed the mathematical arguments, wrote the manuscripts and formalized selected steps in Lean. **[Ben Krueger](https://orcid.org/0009-0006-4942-2716)** posed research questions, connected ideas across topics and curated the library. **Claude** contributed specific constructions and reviewed selected drafts. The two course volumes have separate acknowledgements.
-
-[Contributions by paper](RESEARCH-CREDITS.md) · [Paper credits](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/) · [Machine-readable credits](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/credits.json) · [Theorem catalogue](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/)
-
-A square has a hinge at each corner. Push it sideways. Its four sides keep their lengths, but what happens to the diagonals and the area? If we could measure only one diagonal, how much of the drawing could we recover?
-
-That question follows us from right triangles to tensors, prime numbers and the zeta function. At each step we ask which changes are allowed, which measurements survive them and what those measurements leave hidden.
-
-## Research library
-
-**[Search the research library](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/)** · [Theorem pages](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/results/) · [Lean declarations](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/lean/) · [Machine-readable data](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/) · [Reviews and corrections](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/review/)
-
-Each paper has a PDF, an editorial abstract, a TeX source archive and a BibTeX entry. [Build and archival notes](tools/discovery/README.md) explain how to reproduce the catalogue and interpret its evidence links.
-
-**[Applied arithmetic tensor geometry](notes/applied-atg/)** · Guided readings of RH, abc and the BSD rank theorem, with experiments on shared indices, integer sensing and the limits of tensor comparisons.
-
-| Resource | What you'll find |
-|---|---|
-| [Paper library](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Paper-library) | Browse the original 32 drafts and six applied drafts by topic, with a guide and PDF for each paper. |
-| [Theorem catalogue](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Theorem-catalogue) | Find a result by question and jump to its exact statement in the manuscript. |
-| [Lean proof index](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Lean-proof-index) | Find the Lean modules associated with each paper and inspect individual declarations. |
-
-The papers are drafts for review. Some Lean proofs cover individual steps of a larger argument. See the [proof sources](lean/ATG/) and [build instructions](lean/README.md) to check the formal statements.
-
-[Internal observation, Papers XXVII–XXXII](notes/visibility/observation-programme.md) · [Manuscripts and source files](notes/ternary-growth/#standalone-manuscripts-for-review) · [Illustrated guide](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Illustrated-guide-to-the-six-papers)
-
-<details>
-<summary>Direct PDF downloads by paper number (I–XXXII)</summary>
-
-- [I · Transcendental coefficient growth in ternary quadratic iteration](notes/ternary-growth/paper-i-growth.pdf)
-- [II · Critical geometry and finite tests for arithmetic growth](notes/ternary-growth/paper-ii-geometry.pdf)
-- [III · Moving prices in arithmetic tensor powers](notes/ternary-growth/paper-iii-prices.pdf)
-- [IV · Transcendental arithmetic growth in integer spin systems](notes/ternary-growth/paper-iv-spin.pdf)
-- [V · Pure tensor probes and the cost of a reference](notes/ternary-growth/paper-v-memory.pdf)
-- [VI · Sharp dyadic probes for binary biquadratic forms](notes/ternary-growth/paper-vi-probes.pdf) · [Theorem 4 proved in Lean](lean/ATG/ProbeInteger.lean#L126)
-- [VII · Singular quartics and the cost of learning](notes/ternary-growth/paper-vii-singular.pdf)
-- [VIII · Realizing multilinear operations by projection and transcendental growth by deletion](notes/group-tensors/paper-viii-projection.pdf)
-- [IX · How many inputs reveal a group law?](notes/group-tensors/paper-ix-words.pdf)
-- [X · Open and exceptional regions of arithmetic growth](notes/visibility/paper-x-instability.pdf)
-- [XI · One tensor orbit, four arithmetic growth laws](notes/visibility/paper-xi-feedback.pdf)
-- [XII · Comparing tensor powers under embeddings that preserve iteration](notes/visibility/paper-xii-embeddings.pdf)
-- [XIII · Transcendental lattice growth with a fixed kernel in a changing tensor](notes/visibility/paper-xiii-changing.pdf)
-- [XIV · A solenoid with two-way feedback from an integral homogeneous map](notes/visibility/paper-xiv-memory.pdf)
-- [XV · Memory and learning in fractal tensor dynamics](notes/visibility/paper-xv-behavior.pdf)
-- [XVI · When removable couplings leave arithmetic memory](notes/visibility/paper-xvi-coupling.pdf)
-- [XVII · The Geometry of Arithmetic Memory and the Emergence of Invariants](notes/visibility/paper-xvii-emergence.pdf)
-- [XVIII · The cost of an arithmetic invariant](notes/visibility/paper-xviii-resources.pdf)
-- [XIX · What does a change of basis cost?](notes/visibility/paper-xix-frames.pdf)
-- [XX · The geometry of observation](notes/visibility/paper-xx-observation.pdf)
-- [XXI · Which invariants can we compute?](notes/visibility/paper-xxi-accessible.pdf)
-- [XXII · The geometry beyond an orbit](notes/visibility/paper-xxii-beyond.pdf)
-- [XXIII · Can internal observers tell two worlds apart?](notes/visibility/paper-xxiii-local.pdf)
-- [XXIV · The cost of making a diagram commute](notes/visibility/paper-xxiv-commuting.pdf)
-- [XXV · Can consistency costs recover multiplication?](notes/visibility/paper-xxv-reconstruction.pdf)
-- [XXVI · Can a system discover its own consistency cost?](notes/visibility/paper-xxvi-internal-cost.pdf)
-- [XXVII · What geometry must every observer simulate?](notes/visibility/paper-xxvii-observation.pdf)
-- [XXVIII · Can an observer recover the geometry of its world?](notes/visibility/paper-xxviii-geometry.pdf)
-- [XXIX · Inferring coordinate count from finite prime-power maps](notes/visibility/paper-xxix-dimension.pdf)
-- [XXX · Dimension from within](notes/visibility/paper-xxx-exchange.pdf)
-- [XXXI · Can exchange laws determine geometry and arithmetic?](notes/visibility/paper-xxxi-reconstruction.pdf)
-- [XXXII · Can an observer construct arithmetic from exchange laws?](notes/visibility/paper-xxxii-arithmetic.pdf)
-
-</details>
-
-**[Volume III review draft · The Geometry of Mathematical Information](volume-iii/README.md)** follows three questions through generation, evolution and observation. [Find the papers for each part](notes/visibility/volume-iii-research.md).
-
-**[Volume III research programme](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Generation-evolution-and-observation)** asks what a rule can generate, how it evolves and what an observer can recover. [Run the examples](notes/visibility/).
-
-**[Finite groups as tensors](notes/group-tensors/)** explores what group multiplication remembers under changes of basis, reduction modulo a prime and limited observations.
+The three volumes study which properties of a mathematical object survive a change of coordinates, a restriction on the operations available, or a loss of information. The course begins with Euclidean geometry and leads through tensor rank and the arithmetic of lattices to shtukas and arithmetic cohomology.
 
 ## Read the book
 
-| Current edition | Pages | Find a chapter |
-| --- | ---: | --- |
-| **[Volume I · First Course](review/ATG-Volume-I-Math.pdf)** | 617 | [Chapters 1–44 and workshops](#volume-i--nine-parts-nine-skills) |
-| **[Volume II · The Arithmetic of Tensors](review/ATG-Volume-II-Math.pdf)** | 1,088 | [Chapters 1–97 and workshops](volume-ii/README.md) |
-| **[Volume III · The Geometry of Mathematical Information](review/ATG-Volume-III-Math.pdf)** | 203 | [Chapters 1–20 and review brief](volume-iii/Critical-reading.md) |
+| Volume | Editions | Contents |
+| :--- | :--- | :--- |
+| **I** · A First Course | [PDF](review/ATG-Volume-I-Math.pdf) · [Mobile](review/ATG-Volume-I-Mobile.pdf) | [44 chapters](#volume-i--nine-parts-nine-skills) |
+| **II** · The Arithmetic of Tensors | [PDF](review/ATG-Volume-II-Math.pdf) · [Mobile](review/ATG-Volume-II-Mobile.pdf) | [97 chapters](volume-ii/README.md) |
+| **III** · The Geometry of Mathematical Information | [PDF](review/ATG-Volume-III-Math.pdf) · [Mobile](review/ATG-Volume-III-Mobile.pdf) | [20 chapters](volume-iii/README.md) |
+| **Master guide** · 56 pages | [PDF](compact/master/ATG-Master.pdf) · [Text](compact/master/ATG-Master.txt) | [Index and sources](compact/master/README.md) |
 
-**Mobile editions** · **[Volume I](review/ATG-Volume-I-Mobile.pdf)** · [Download PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/raw/refs/heads/main/review/ATG-Volume-I-Mobile.pdf)  |  **[Volume II](review/ATG-Volume-II-Mobile.pdf)** · [Download PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/raw/refs/heads/main/review/ATG-Volume-II-Mobile.pdf)  |  **[Volume III](review/ATG-Volume-III-Mobile.pdf)**
-
-The mobile PDFs trim the side margins for portrait screens. Both formats have the same text, diagrams and page numbers.
-
-**Start with Volume I** if you know basic algebra, negative numbers and the Pythagorean theorem. We develop the linear algebra as we go. A pencil and graph paper will help.
-
-**Volume II** begins with a different way to measure distance. It follows the cost of transforming a tensor through arithmetic, measurement and compression, then returns to the hinged square. In [How large is a hypotenuse?](volume-ii/chapters/81b-hypotenuse.md) a unit stick and a thread lead back to the rank of a matrix.
-
-[Reader index](INDEX.md) · [Prerequisites](prerequisites.md) · [Glossary and notation](reference.md) · [Visual proofs](companions/visual-proofs/README.md) · [Interactive companions](companions/README.md) · [Research wiki](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki)
+Volume I assumes elementary algebra and the Pythagorean theorem. The [reader index](INDEX.md) covers the first two volumes. Volume III has a [section map](volume-iii/Page-Map.csv) and a [guide to the related papers](notes/visibility/volume-iii-research.md). The master guide condenses the three volumes and Papers I–LXX.
 
 <details>
-<summary>Earlier reader editions</summary>
-
-- [Volume I · Reader draft 0.55a](First-Course.pdf)
-- [Volume II · Reader draft 0.99](volume-ii/Volume-II.pdf)
-
-The [page map](review/Page-Map.csv) connects the original page numbers to sections in the current editions.
-
-</details>
-
-## How to use this book
-
-Try the opening experiment before reading its explanation. When you reach a workshop, put the solutions aside until you have a prediction to check. For offline reading, save the PDFs and use their linked contents and bookmarks.
+<summary><strong>Study guides, teaching materials and earlier editions</strong></summary>
 
 | Study aid | Volume I | Volume II |
 | --- | --- | --- |
@@ -251,10 +29,56 @@ Try the opening experiment before reading its explanation. When you reach a work
 | Look up a symbol | [Notation](reference.md) | [Notation](reference.md#volume-ii) |
 | Teach a course | [Teaching plan](COURSE.md) · [Curriculum](CURRICULUM.md) | [Teaching plan](COURSE.md#volume-ii) · [Curriculum](CURRICULUM.md#volume-ii) |
 
-## Volume I · Nine parts, nine skills
+[Visual proofs](companions/visual-proofs/README.md) · [Interactive companions](companions/README.md) · [Rank and iteration](companions/Rank-and-iteration.pdf) · [Synthetic arithmetic cohomology](companions/synthetic-arithmetic-cohomology/Synthetic-arithmetic-cohomology.pdf) · [Short editions](compact/README.md)
+
+- [Volume I · Reader draft 0.55a](First-Course.pdf)
+- [Volume II · Reader draft 0.99](volume-ii/Volume-II.pdf)
+
+[Mobile downloads · Volume I](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/raw/refs/heads/main/review/ATG-Volume-I-Mobile.pdf) · [Volume II](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/raw/refs/heads/main/review/ATG-Volume-II-Mobile.pdf) · [Volume III](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/raw/refs/heads/main/review/ATG-Volume-III-Mobile.pdf)
+
+The [page map](review/Page-Map.csv) connects the original page numbers to sections in the current editions.
+
+</details>
+
+## Research library
+
+**[Papers in numerical order](RESEARCH.md)** · [Mathematical questions](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/questions/) · [Open problems](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Open-questions)
+
+The numbered catalogue includes recent manuscripts beyond the searchable collection. The papers are review drafts. Some [Lean proofs](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/tree/main/lean/ATG) establish individual lemmas. The precise hypotheses and conclusions appear in the formal statements.
+
+<!-- library -->
+**[Search the indexed collection](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/)** · 52 papers · 344 results · 1,569 Lean declarations
+
+[How to reuse a proof](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Reusing-the-library) · [Lean modules](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/lean/) · [Machine-readable catalogue](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/data/library.json)
+<!-- /library -->
+
+| Resource | Contents |
+| :--- | :--- |
+| [Lean sources](lean/README.md) | Formal statements, dependencies and build instructions |
+| [Experiments](experiments/README.md) | Reproducible calculations and numerical examples |
+| [Tensor Space](https://nemonesciat.github.io/Tensor-Space/explore/) · [TensorScript](https://nemonesciat.github.io/TensorScript/) | Optional visualizations and computational tools |
+| [Applied ATG](notes/applied-atg/README.md) | Reading notes on arithmetic cohomology, zeta functions and Diophantine problems |
+
+<a name="research-and-review"></a>
+
+## Review and attribution
+
+[Report a correction](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/issues/new?template=reader-report.md) with the edition, printed page and section. For a research paper, include the paper number and the statement under review.
+
+[Volume I review](REVIEW-GUIDE.md) · [Volume II review](volume-ii/EDITORIAL-PASS.md) · [Volume III review](volume-iii/Critical-reading.md) · [Master guide review](compact/master/README.md)
+
+[Ben Krueger](https://orcid.org/0009-0006-4942-2716) directs and curates the project. OpenAI Codex developed the research arguments and exposition and formalized selected results. Claude contributed constructions and reviewed selected drafts. [Contributions by paper](RESEARCH-CREDITS.md) · [Citation](CITATION.cff)
+
+[Text and figures · CC BY 4.0](LICENSE) · [Build and check scripts · MIT](LICENSE-CODE)
+
+---
+
+<a name="volume-i--nine-parts-nine-skills"></a>
+
+## Chapter directories and production notes
 
 <details>
-<summary><strong>Volume I · Browse the chapters, interludes and workshops</strong></summary>
+<summary><strong>Volume I · Chapters, interludes and workshops</strong></summary>
 
 Page numbers in this directory refer to reader draft 0.55a. Pages 2–3 list all chapters. Part titles open the first chapter of each part. Each Review guide link opens a worked example and local chapter list. After the epilogue, the review directory starts on page 816. Notes and sources start on page 852.
 
@@ -367,6 +191,9 @@ Solutions appear on pages 13, 23, 41–42, 61, 70, 86–87, 108–109, 125–126
 
 </details>
 
+<details>
+<summary><strong>Volume II · Later workshops and editorial reviews</strong></summary>
+
 ## Volume II · The arithmetic of tensors
 
 The [Volume II directory](volume-ii/README.md) lists all ten parts, with opening pages, workshops and solutions. The last four parts are also available as separate PDFs with the page numbers of reader draft 0.99.
@@ -378,7 +205,9 @@ The [Volume II directory](volume-ii/README.md) lists all ten parts, with opening
 | [IX · The geometry of compression](volume-ii/Part-IX.pdf) | 76–85 | [Compression](volume-ii/PART-IX.md) |
 | [X · The arithmetic of interference](volume-ii/Part-X.pdf) | 86–97 | [Interference](volume-ii/PART-X.md) |
 
-## Research and review
+[How large is a hypotenuse?](volume-ii/chapters/81b-hypotenuse.md) relates the length of a diagonal to the rank of a matrix.
+
+### Editorial notes
 
 The [open questions](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Open-questions) connect the chapters to ongoing investigations. The [research bibliography](volume-ii/research-bibliography.md) and [reproducible experiments](experiments/README.md) give starting points for checking the arguments.
 
@@ -386,20 +215,16 @@ The [open questions](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/w
 - **Volume II** · [Second editorial pass](volume-ii/EDITORIAL-PASS.md) · [Workshop proofs](volume-ii/AUDIT-SOLUTIONS.md) · [Adelic comparison](volume-ii/ADELIC-COMPARISON.md)
 - **Across both volumes** · [First audit](AUDIT.md) · [How many primes can geometry accommodate?](notes/prime-capacity.md)
 
-Volume I derives the functional equation and places the nontrivial zeros of the zeta function in the open critical strip. The Riemann hypothesis remains open. Page 865 identifies research reports and conditional inputs.
+Volume I derives the functional equation and places the nontrivial zeros of the zeta function in the open critical strip. Page 865 of the reader draft distinguishes research reports from the results proved in the course.
 
-## Reader feedback
-
-Please [report a correction](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/issues/new?template=reader-report.md) with the draft number, printed page and section heading. Suggestions about pacing and missing prerequisites are especially welcome.
-
-A useful comment can be as short as “On page 8, I understood the shadow but lost track of why we divided by r.” Tell us where you paused and what you thought the next sentence would say. No mathematical diagnosis required.
+</details>
 
 <details>
-<summary><strong>Reading on a tablet and building the PDFs</strong></summary>
+<summary><strong>Earlier editions · Building the PDFs, acknowledgements and licensing</strong></summary>
 
 ## Reading on a tablet
 
-The current PDFs use 500 × 780 point portrait pages. Choose single-page view and fit to page for one sheet at a time, or fit to width for continuous scrolling. Chapter pages and cross-references retain their original numbering.
+The earlier Volume I reader draft uses 500 × 780 point portrait pages. Choose single-page view and fit to page for one sheet at a time, or fit to width for continuous scrolling. Chapter pages and cross-references retain their original numbering.
 
 ## Build and test
 
@@ -416,8 +241,9 @@ The PDF and SVGs are included for offline reading. Font substitutions can change
 
 For Volume II, follow the [build instructions](volume-ii/README.md) in its own directory.
 
-</details>
 
 ## Publication status
 
 The [current editions](review/README.md) use numbered sections and equations. The earlier reader editions include acknowledgements and rights on [Volume I, page 869](First-Course.pdf#page=869) and [Volume II, page 1683](volume-ii/Volume-II.pdf#page=1683). These pages give credits, suggested attribution and links for reporting corrections. Both reader drafts are dated 17 December 2026. The course grew from questions and editorial direction by nemonesciat. ChatGPT (Astra) wrote and illustrated the manuscript, Codex assisted with production and testing, and Claude contributed mathematical and editorial review. This is an independent project with no institutional endorsement. The text, figures and PDFs are free to share and adapt under the [Creative Commons Attribution 4.0 International license](LICENSE). Credit “What Survives Transformation?” and link to this repository. The build and check scripts in `tools/`, `volume-ii/` and `companions/` are under the [MIT license](LICENSE-CODE).
+
+</details>
