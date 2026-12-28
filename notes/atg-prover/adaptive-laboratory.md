@@ -1,5 +1,7 @@
 # When must a low-rank adapter grow?
 
+[Conservation of learning cost](learning-budget.md) · Exact correction costs, feedback selection and a frozen Qwen replay
+
 [Paper LIII](paper-liii.md) · [Exact rank calculator](rank_plan.py) · [Aggregate measurements](adaptive-summary.json) · [Wiki](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Adaptive-Laboratory)
 
 **Research companion for review.** Ben Krueger proposed the questions of preservation, expansion and feedback. OpenAI Codex developed the calculations, software and analysis. The algebra below concerns a fixed linear output layer. The numerical experiment replays saved activations. No adapter was trained, modified or deployed. No novelty or formal verification claim is made.

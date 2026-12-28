@@ -1,5 +1,7 @@
 # From the smallest lesson to minimum adapter rank
 
+[Conservation of learning cost](learning-budget.md) · Exact correction costs, feedback selection and a frozen Qwen replay
+
 [Research companion · When must a low-rank adapter grow?](adaptive-laboratory.md) · [Exact calculator](rank_plan.py)
 
 **Paper LIII · ATG-Prover · theory draft 3 for review**
