@@ -1,5 +1,25 @@
 # Volume III · The geometry of mathematical information
 
+### The price of a distinguishing set of primes
+
+[Paper LXIV · The price of a distinguishing set of primes](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/The-price-of-a-distinguishing-set-of-primes) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxiv-prime-price.pdf) · [Typst](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxiv-prime-price.typ) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/PrimePrice.lean) · [Prime optimizer](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/check_prime_cost.py) · [Mixed checks](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/check_mixed.py) · Review draft outside the indexed collection.
+
+Use the same twelve fields as LXIII §6. Draw four branches of three leaves. Label each leaf by its cheapest primitive prime and each branch by the cheapest truncated test. First circle the two cheapest leaves per branch. Then animate the adaptive search in order A, B, D, C. An early hit can end the search before a later expensive probe. Differentiate the price of one path from the union of its decision tree. The path of largest product can be shorter than the path with most questions.
+
+In the proof plate, restrict to a line and shade a residue class untouched by cheap tests. Inside it apply the punctured coset-cover argument of LXIII. Linnik supplies affordable primes in the constructed family, without a random-prime hypothesis. The arithmetic cost excludes finding primes, the size of the ambient description and the computation of residue degrees. The conductor changes with precision.
+
+### Research ledger after LXIV
+
+| Direction | Evidence and next test |
+|---|---|
+| Nonabelian probes | LXIV §5 recovers a central scale by a conjugacy-invariant pair. Classify which words have observable orders under independent conjugation in class three. |
+| Higher cohomology | Compare the connecting maps in LXIII with the alternating part of the cup cocycle in LXIV. Test whether an extension with trivial alternating part can still be distinguished by power probes. |
+| Weighted prime search | Exact rank-two fixed design and sharp orders in a cyclotomic family. Seek leading constants or a weighted adaptive recurrence on deeper trees with cheap truncated nodes. |
+| Mixed exponents | LXIV §6 resolves arbitrary extra binary length-one factors. Next test odd primes and binary factors of length two, where taking the zero branch can lose more than one digit. |
+| Transitive geometry | Preserve the separate LXII problem of minimum degree with first unequal joint mark at d. Do not transfer the sharp minimum for unrestricted unions to transitive pairs. |
+
+Review priorities include the arithmetic cost model, the reduction from the residue tree to scheduling and independent checks of priority. These are review drafts, with proof coverage itemized in each paper.
+
 ### Reading dimension from cyclic actions
 
 [Paper LXIII · Reading p-adic dimension from action cost](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Reading-p-adic-dimension-from-action-cost) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxiii-dimension.pdf) · [Typst](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxiii-dimension.typ) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/DimensionSearch.lean) · [Exact checks](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/check_dimension.py) · Review draft outside the indexed collection.

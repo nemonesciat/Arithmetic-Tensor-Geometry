@@ -1,3 +1,4 @@
+import ATG.PrimePrice
 import ATG.DimensionSearch
 import ATG.ObservationOrder
 import ATG.FrobeniusFlags
@@ -189,3 +190,8 @@ import ATG.CyclicRecovery
 #print axioms ATG.DimensionSearch.discarded
 #print axioms ATG.DimensionSearch.increment
 #print axioms ATG.DimensionSearch.price_step
+
+#print axioms ATG.PrimePrice.expensive
+#print axioms ATG.PrimePrice.exchange
+#print axioms ATG.PrimePrice.central_difference
+#print axioms ATG.PrimePrice.schedule_check
