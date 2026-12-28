@@ -1,3 +1,4 @@
+import ATG.Forbidden
 import ATG.LocalGap
 import ATG.GaloisCapacity
 import ATG.Ramification
@@ -221,3 +222,6 @@ import ATG.CyclicRecovery
 
 #print axioms ATG.LocalGap.cardinal
 #print axioms ATG.LocalGap.joint_card
+
+#print axioms ATG.Forbidden.from_singletons
+#print axioms ATG.Forbidden.reconstruction

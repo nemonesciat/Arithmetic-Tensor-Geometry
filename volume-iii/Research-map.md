@@ -1,6 +1,16 @@
 # Volume III · The geometry of mathematical information
 
 
+### From forbidden words to hidden laws
+
+[Paper LXIX · What forbidden observations determine](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/What-forbidden-observations-determine) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxix-forbidden.pdf) · [Typst](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxix-forbidden.typ) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/Forbidden.lean) · [Checks](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/check_forbidden.py) · [Results](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/forbidden-check.txt) · Review draft outside the indexed collection.
+
+Part III, Observation. Reverse the LXVIII diagram. Supply the forbidden S/I/R records and hide numerical labels. With no extra offset a single R reveals one column. Add a linear offset space T and shade the erased diagonal. Draw the symmetric completions GAGᵀ. Increasing T can admit more local reports while hiding more laws. Distinguish the price of learning the language from the price of distinguishing laws once it is given.
+
+For a second plate use the triples (17,89,257) and (17,89,409). Both triangles have identical positive edge signs. Put opposite Rédei signs on their faces and show the two square roots in each residue field. A higher operation of arity three lands in degree two. Give the allowed ramification set and local indeterminacy before naming the Massey product. Attribute the classical symbol theory. The simultaneous prescription proof uses a commutator for each pair and a counting lower bound of one bit per new triple in the worst case. No upper estimate is given.
+
+Research ledger. Estimate prime costs for prescribed triple arrays, test ordinary initial segments with a growing outside budget, and identify which fourth-order invariants survive changes of defining system. Keep opaque labels separate from experiments with known arithmetic data. LXIX is a review draft.
+
 ### The cost of global compatibility
 
 [Paper LXVIII · The cost of global compatibility](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/The-cost-of-global-compatibility) · [PDF](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxviii-gap.pdf) · [Typst](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxviii-gap.typ) · [Lean](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/lean/ATG/LocalGap.lean) · [Enumeration](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/check_local_gap.py) · [Results](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/local-gap.txt) · Review draft outside the indexed collection.
