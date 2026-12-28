@@ -1,5 +1,7 @@
 # Arithmetic Tensor Geometry • 16-page paired edition
 
+The [36-page master abridgment](master/README.md) extends the paired edition through Volume III and research drafts I–LXX.
+
 [Updated 16-page guide](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/compact/ATG-16.pdf) · [Original edition](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/compact/ATG-16-original.pdf)
 
 Ben Krueger curated the research questions. OpenAI Codex wrote the abridgment and prepared the layout, worked calculations and figures. This draft follows the supplied ATG-Volume-I-Math.pdf (617 PDF pages) and ATG-Volume-II-Math.pdf (1,088 PDF pages), What Survives Transformation?, and the linked research papers. It compresses selected arguments, and does not claim to prove or independently certify all the cited theorems. The source book and its diagrams are credited to the [Arithmetic Tensor Geometry project](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry), CC BY 4.0. The reused SVGs were selected and scaled from chapters/figures and volume-ii/chapters/figures. See LICENSE. The matrix plates were newly computed with [Tensor Space](https://github.com/nemonesciat/Tensor-Space). The captions and crops are specific to this edition.

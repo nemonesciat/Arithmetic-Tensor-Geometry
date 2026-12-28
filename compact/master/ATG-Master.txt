@@ -1,0 +1,1139 @@
+WHAT SURVIVES TRANSFORMATION?   /   ARITHMETIC TENSOR GEOMETRY
+Ben Krueger, direction and curation · OpenAI Codex, exposition and calculations
+Volumes I–II  1–16   /   Volume III  17–23   /   Research drafts I–LXX  24–32   /   Glossary  33–36
+Abridgment of review material. For hypotheses, proof status and scope consult the cited source. Formal checks apply only to specified steps.
+Equations use Typst notation. Logarithms are natural unless specified.
+
+01  Gram matrices  ·  p. 1
+A vector records a displacement. An inner product turns two displacements into a measurement. Its value on one vector twice is squared length. Those lengths already determine every angle, by polarization over the reals.
+$ 2 chevron.l u,v chevron.r = norm(u+v)^2 - norm(u)^2 - norm(v)^2. $
+
+The Gram matrix
+Let $X$ have the given vectors as columns. The *Gram matrix* $G=X^top X$ lists all pairwise inner products. Rotating or reflecting the configuration replaces $X$ by $Q X$ with $Q^top Q=I$. Every entry of $G$ survives.
+The columns share one coordinate. Their inner product is one.
+The example gives lengths $sqrt(2)$, angle $60 degree$ and squared area $det G=4-1=3$. Subtracting the projection of the second vector onto the first makes the two perpendicular. The base keeps length $sqrt(2)$ and the remaining height is $sqrt(3/2)$.
+
+Determinant and volume
+For any list of real vectors, $a^top G a=norm(X a)^2$. Thus the Gram matrix has exactly the same kernel as $X$. Its determinant vanishes precisely when their spanned parallelepiped has zero volume. Otherwise the volume is $sqrt(det G)$.
+Two lists in the same ambient Euclidean space with identical Gram matrices differ by an orthogonal map. Matching linear combinations preserves lengths, so it defines an isometry of the spans. Extend orthonormal bases to finish.
+
+02  Contraction  ·  p. 1
+The tensor product $u tensor v$ stores every product $u_i v_j$. Taking all pairs of basis vectors gives a basis, so dimensions multiply. A *contraction* pairs one space with its dual. In coordinates, match their labels, multiply and sum.
+$ C_(i k) = sum_j A_(i j) B_(j k), quad C = sum_j "column"_j (A) "row"_j (B). $
+Tensor Space · Each lower panel pairs one column with its matching row.
+
+Cancellation in a contraction
+The first output entry receives $1 dot 2$ through the first channel and $2 dot (-1)$ through the second. Neither contribution vanishes. Their sum does. The second output entry in that row is $1 dot 0+2 dot 1=2$.
+
+Independence of the intermediate basis
+An invertible change $S$ in the intermediate space replaces $A$ by $A S$ and $B$ by $S^(-1) B$. Associativity cancels the two changes. The individual panels can change while the composite stays fixed.
+In a tensor a vector pairs canonically with a covector. Pairing two vectors instead requires extra data, such as the inner product on page 1. The distinction matters as soon as coordinates change.
+
+03  A shared label  ·  p. 2
+A simple tensor factors completely. Tensor rank $R(T)$ counts the fewest simple terms whose sum is $T$. A linear map on each leg sends every simple term to another simple term or zero. Such a *restriction* cannot increase rank.
+Tensor Space · The surviving column times row gives a rank-one matrix.
+
+Rank of the diagonal tensor
+The diagonal $D_q=sum_(i=1)^q e_i tensor e_i tensor e_i$ allows only triples with a common label. Group the last two indices as a single column address. This *flattening* has $q$ independent rows. Each simple term has matrix rank at most one, so $R(D_q)=q$.
+With $u=sum_i e_i$, the table $u tensor u tensor u$ permits every triple and costs just one term. Enforcing agreement is what costs rank.
+
+The reverse construction
+The *subrank* is the largest $q$ for which $T$ restricts to $D_q$. Rank asks how large a diagonal suffices to make $T$. Indeed, sending the three copies of $e_i$ to the three factors of term $i$ produces a rank decomposition.
+These are opposite conversion problems. Every flattening rank lies between subrank and rank. Equality for matrices follows from elimination. Three or more legs leave room for a gap.
+
+04  Strassen’s seven products  ·  p. 2
+A bilinear algorithm first reads one linear form from each input, multiplies the two readings, then sends the product to some outputs with fixed coefficients. Each multiplication contributes a simple tensor. Its other two factors are the readings and its last factor is the output pattern.
+$ mat(a,b;c,d) mat(e,f;g,h) = mat(P,Q;R,S). $
+Strassen’s seven products. A destination can receive a negative contribution.
+
+Recovery of the four entries
+Number the products $m_1$ through $m_7$ in the displayed order. The recombination is
+$ P=m_1+m_4-m_5+m_7, quad Q=m_3+m_5, $
+$ R=m_2+m_4, quad S=m_1-m_2+m_3+m_6. $
+For instance, in $P$ the terms $a h,d e,d h,b h$ cancel, leaving $a e+b g$. The identity uses no commutation of blocks. It therefore works recursively on square blocks as well as on individual numbers.
+
+The asymptotic exponent
+After $k$ levels the side is $2^k$ and the number of leaf products is $7^k$. The recurrence $C(n)=7 C(n/2)+O(n^2)$ gives exponent $log_2 7 approx 2.807$. The recipe proves an upper bound. Optimality for a single two-by-two product requires a separate lower bound.
+
+05  Border rank  ·  p. 3
+Over the reals let $a,b$ be the two basis vectors. Write $W$ for the sum of the three products with one $b$ and two $a$ factors. A difference quotient produces $W$ in the limit from two simple terms.
+$ ((a+t b)^(tensor 3)-(a-t b)^(tensor 3))/(2t)=W+t^2 b^(tensor 3). $
+The extra corner fades quadratically. The three other entries remain one.
+
+Border rank two, exact rank three
+The *border rank* counts the least rank sufficient for arbitrarily accurate approximations. A rank-two flattening excludes border rank one. To exclude exact rank two, inspect the plane of slices along the first leg.
+$ mat(y,x;x,0) quad "has determinant" quad -x^2. $
+Only the line $x=0$ has rank at most one. A two-term decomposition would span this plane with two independent rank-one slices. That is impossible.
+
+Coefficient extraction
+The $n$-fold grouped product of the right side is a polynomial of degree $n$ in $t^2$. Its constant term is the grouped power $W^(⊠ n)$. Interpolation from $n+1$ distinct positive values expresses that term as a linear combination of tensors of rank at most $2^n$.
+$ 2^n <= R(W^(⊠ n)) <= (n+1) 2^n. $
+The lower bound uses the same flattening on each copy. Taking nth roots squeezes the asymptotic rank to two. Here a polynomial overhead turns a limiting identity into an exact bound.
+
+06  Minkowski’s theorem  ·  p. 3
+Let $B$ be an invertible real matrix. Integer combinations of its columns form a lattice $L=B ZZ^d$. Translating the half-open cell $B[0,1)^d$ by these vectors tiles space exactly once. Its volume $V=abs(det B)$ is the covolume of $L$.
+
+Coincidence modulo a lattice
+Reduce a measurable set of volume greater than $V$ into one cell by lattice translations. The integral of the number of arrivals is the original volume. Some address has two arrivals. Their difference is a nonzero lattice vector.
+The difference of two points of the half-body is a midpoint in the original body.
+
+Minkowski’s theorem
+Let $K$ be a convex body symmetric about zero. If its volume exceeds $2^d V$, the half-sized body has volume greater than $V$. Two points $u,v$ in it have a nonzero lattice difference. Since $2u$ and $-2v$ are in $K$, so is their midpoint $u-v$.
+$ K=-K, quad "vol"(K)>2^d V quad ==> quad K ∩ L != {0}. $
+Equivalently, scaling the lattice by a factor $s$ scales its volume by $s^d$. A cube of half-width just above $V^(1/d)$ always contains a nonzero lattice vector. This converts a determinant into a length bound.
+In the unit square lattice a disk of radius $1.2$ has area $1.44 pi>4$. It must contain a nonzero lattice point.
+Strict inequality protects against open boundaries. The open square $(-1,1)^2$ has area exactly four and contains only the origin among integer points. The factor $2^d$ comes from halving every coordinate.
+
+07  Gaussian integers  ·  p. 4
+Multiplication by $a+b i$ acts on the plane by the matrix below. Its columns are perpendicular with equal length. Its determinant is the area of the transformed unit cell and the index of the corresponding integer sublattice.
+$ M=mat(a,-b;b,a), quad M^top M=N(a+b i) I. $
+$ N(a+b i)=det M=a^2+b^2. $
+The cell spanned by $3+2i$ and $-2+3i$ has area 13.
+
+Euclidean division
+To divide Gaussian integers $z$ by $w!=0$, round the two coordinates of $z/w$ to their nearest integers to obtain $q$. The squared rounding distance is at most $1/2$. The remainder $r=z-q w$ therefore satisfies $N(r)<=N(w)/2$. Repeated division terminates and yields a gcd. The Euclidean algorithm implies unique factorization up to units.
+
+Splitting of rational primes
+An odd prime $p$ congruent to three modulo four stays prime in $ZZ[i]$. Otherwise a nontrivial factor would have norm $p$, impossible since squares modulo four are zero or one. For $p equiv 1 "mod" 4$ there is a square root of $-1$ modulo $p$. Factoring $x^2+1$ then forces $p$ to split in the Gaussian integers.
+For 13 the two conjugates $3 ± 2i$ multiply to 13. For 3 the prime stays intact. A positive integer is a sum of two squares exactly when every prime congruent to three modulo four occurs to even exponent. The prime 2 factors as $(1+i)(1-i)$.
+
+08  Fourier inversion  ·  p. 4
+A character converts addition into multiplication of unit complex numbers. On the cyclic group of size $N$ every character has the form $chi_k(j)=omega^(k j)$ with $omega=exp(2 pi i/N)$. A sum of nontrivial character values vanishes. Shifting the summation by one leaves it unchanged and multiplies it by $omega^k != 1$.
+Five characters on five positions. The constant row adds. Each other row cancels.
+
+Recovery of a coordinate
+In the product of one wave with the conjugate of another the frequencies subtract, so only equal frequencies survive summation. Normalizing by $sqrt(N)$ gives an orthonormal basis.
+$ hat(f)(k)=1/sqrt(N) sum_(j=0)^(N-1) f(j) omega^(-j k), quad f(j)=1/sqrt(N) sum_k hat(f)(k) omega^(j k). $
+Substitution gives the identity since the inner sum is $N$ at a match and zero elsewhere. Orthogonality also preserves squared length, $sum_j abs(f(j))^2=sum_k abs(hat(f)(k))^2$.
+
+Factorization of the transform
+On a product of two cyclic groups the characters multiply. The full transform is the tensor product of the two transforms. One may transform rows and then columns. This uses the product structure of the group.
+A cyclic group of order four has an element of order four. A pair of binary labels has none. Both tables have four positions, but their allowable shifts and their characters differ.
+
+09  Poisson summation  ·  p. 5
+A wave $exp(2 pi i chevron.l xi,x chevron.r)$ survives translations by every point of $L$ precisely when $chevron.l xi,ell chevron.r$ is integral for every $ell in L$. Writing $L=B ZZ^d$ gives $B^top xi in ZZ^d$. Thus the allowed frequencies form the *dual lattice* $L^* = B^(-top) ZZ^d$.
+Doubling the lattice spacing halves the frequency spacing.
+
+Periodization
+A Schwartz function $f$ is smooth and decays, with every derivative, faster than every inverse power of distance. Sum its translates over $L$. The resulting periodic function has Fourier coefficients indexed by $L^*$. In the coefficient integral over a cell, translate each summand back. The phases agree across cell boundaries and the cells fill space. The coefficient at $xi$ is $hat(f)(xi)/V$, where
+$ hat(f)(xi)=integral_(RR^d) f(x) exp(-2 pi i chevron.l x,xi chevron.r) dif x. $
+Evaluating the Fourier series at zero gives Poisson summation.
+$ sum_(ell in L) f(ell) = 1/V sum_(xi in L^*) hat(f)(xi). $
+
+Reciprocal covolumes
+The lattice with basis $(2,0),(0,3)$ has covolume six. Its reciprocal lattice has covolume $1/6$. The sixfold increase in the number of frequency samples per unit area accounts for the divisor six.
+Rapid decay of the function and its derivatives justifies the rearrangements. Applying the identity to a sharp boundary requires additional convergence arguments.
+
+10  The theta identity  ·  p. 5
+Let $g(x)=exp(-pi x^2)$. Squaring its integral and using polar coordinates gives $integral_RR g(x) dif x=1$. The differential equation $g'(x)=-2 pi x g(x)$ survives the Fourier transform convention on page 5. Integration by parts gives $hat(g)'(xi)=-2 pi xi hat(g)(xi)$. The initial value is one. Therefore $hat(g)=g$.
+The factor $pi$ makes the unit Gaussian its own Fourier transform.
+
+Dilation and sampling
+For $t>0$, replace $x$ by $sqrt(t)x$. The Fourier transform of $exp(-pi t x^2)$ is $t^(-1/2) exp(-pi xi^2/t)$. Poisson summation on the integer lattice now gives
+$ theta(t)=sum_(n in ZZ) e^(-pi n^2 t)=t^(-1/2) theta(1/t). $
+At $t=4$ the origin dominates. At $t=1/4$ several neighboring samples contribute.
+The full sum at $1/4$ is exactly twice the sum at four. The narrow and broad pictures have the same information after rescaling. The origin contributes one to both lists, which will require a correction when we remove it.
+In $d$ dimensions the Gaussian splits by coordinates. The scale factor is $t^(-d/2)$ and the lattice is replaced by its dual. The exponent counts dimensions through a change of volume.
+
+11  The Mellin transform  ·  p. 6
+The same function admits a multiplicative description by primes and an analytic description by scales. Write $s=sigma+i t$. For $sigma>1$ absolute convergence permits expansion of the product into a sum.
+$ zeta(s)=sum_(n>=1) n^(-s)=product_p (1-p^(-s))^(-1). $
+Every geometric series chooses the exponent of one prime. Unique factorization assigns each integer exactly one term. In particular the convergent product is nonzero here.
+
+Dilation under the Mellin transform
+The Mellin transform integrates against $u^s dif u/u$. Replacing $u$ by $a u$ in the function multiplies the transform by $a^(-s)$ for $a>0$. This plays the role that a phase plays for Fourier translation.
+$ Gamma(z)=integral_0^infinity e^(-u) u^z (dif u)/u, quad ℜ z>0. $
+For $n>=1$ substitute $u=pi n^2 x$. The integral of $e^(-pi n^2 x) x^(s/2)$ against $dif x/x$ becomes $pi^(-s/2) Gamma(s/2)n^(-s)$. Summing the nonzero lattice terms gives
+$ Lambda(s)=pi^(-s/2) Gamma(s/2) zeta(s)=integral_0^infinity (theta(x)-1)/2 x^(s/2) (dif x)/x. $
+The substitution $x mapsto 1/x$ pairs the two halves of the scale axis.
+The subtraction removes the origin. Division by two identifies the equal contributions of positive and negative integers. Both constants survive in the continuation formula.
+
+12  Analytic continuation  ·  p. 6
+Split the last integral at one. In the lower half invert the variable and use the theta transformation. Put $F(x)=(theta(x)-1)/2$. Then $F(1/x)=sqrt(x)F(x)+(sqrt(x)-1)/2$. Integrating the last two powers explicitly gives
+$ Lambda(s) = 1/(s-1)-1/s + integral_1^infinity F(x)(x^(s/2)+x^((1-s)/2)) (dif x)/x. $
+
+Extension of the domain
+On $x>=1$ the function $F$ decays exponentially. On every compact set of complex parameters this decay also dominates each derivative of the integrand in $s$. The integral is entire. The expression agrees with the earlier series in its half-plane and supplies its unique meromorphic continuation.
+$ xi(s)=1/2 s(s-1)Lambda(s), quad xi(s)=xi(1-s). $
+Reflection and complex conjugation permit four zeros away from the middle line.
+
+Symmetry and the location of zeros
+The polynomial $((s-1/2)^2-z^2)((s-1/2)^2-overline(z)^2)$ has both symmetries. Taking $z=1/4+i$ places its four zeros in the strip, away from the middle. Symmetry alone cannot establish the Riemann hypothesis.
+Page 13 returns to this gap. Its new input concerns the total multiplicity that selected primes can force while another part of a tensor remains detectable.
+
+13  Frequency collisions  ·  p. 7
+A finite Dirichlet sum $F(t)=sum_(n<=N) a_n e^(-i t log n)$ places each coefficient at frequency $log n$. Multiplication adds frequencies, and $log m+log n=log(m n)$. Distinct ordered pairs can therefore arrive at the same address.
+Two multiplication tables on different input sets. Repeated products share an address.
+
+Time averages
+Write $M(f)$ for the limit of $1/T integral_0^T f(t) dif t$ as $T$ grows. A nonzero frequency $omega$ contributes an average of magnitude at most $2/(T abs(omega))$. For finite sums only exact coincidences survive in the limit.
+$ M(abs(F)^2)=sum_n abs(a_n)^2, quad M(abs(F)^4)=sum_k abs(sum_(m n=k) a_m a_n)^2. $
+The second formula applies the first to $F^2$. With all coefficients one on the set $1,2,4$, pair counts at the five products are $1,2,3,2,1$. The fourth moment is $19$. With the set $1,2,3$ the counts are $1,2,2,1,2,1$ and the moment is $15$.
+
+Resolution at finite precision
+At time $T$, closely spaced frequencies may still interfere. The bound grows weak when $T abs(log(m/n))$ is small. Extending a calculation from a fixed polynomial to longer and longer sums requires control uniform in the length.
+Unique prime factorization separates individual integers. It also tells us exactly when different histories of multiplication become indistinguishable.
+
+14  Prime-adic distance  ·  p. 7
+For a prime $p$, write a nonzero rational as $x=p^k a/b$ with $a,b$ integers prime to $p$. The valuation $v_p(x)=k$ counts factors upstairs minus factors downstairs. Set $abs(x)_p=p^(-k)$ and $abs(0)_p=0$. Multiplication adds valuations.
+The same rational can be large at one place and small at another. Here the prime is two.
+
+Congruence and distance
+The lower power dividing two summands divides their sum. Consequently
+$ abs(x+y)_p <= max(abs(x)_p,abs(y)_p). $
+If the two sizes differ, equality holds. This strong triangle inequality makes balls nest whenever they intersect and have different radii. On integers, distance at most $p^(-k)$ means agreement modulo $p^k$.
+
+Completion of the rationals
+A Cauchy sequence eventually stabilizes to each requested precision. Completing the rationals gives $QQ_p$. Its closed unit ball $ZZ_p$ can be read as a compatible tower of residues. For instance the partial sums $1+2+4+...+2^(n-1)=2^n-1$ tend to $-1$ in $QQ_2$.
+
+The product formula
+For a rational $x!=0$, include the usual absolute value at infinity. Each prime contributes oppositely to the ordinary size and its own local size.
+$ abs(x)_infinity product_p abs(x)_p=1, quad 12/5 dot 1/4 dot 1/3 dot 5=1. $
+Taking logarithms turns this cancellation into a sum. It is the scalar model for the adelic inequality on page 12.
+
+15  Heights of planes  ·  p. 8
+A rational direction has many coordinate lists. To measure the direction itself, take a nonzero representative $x$ and sum the logarithms of its local lengths. Use Euclidean length at infinity and the maximum coordinate size at a prime.
+$ h([x])=sum_v log norm(x)_v. $
+$ h([c x])-h([x])=sum_v log abs(c)_v=0. $
+A primitive integer list has maximum local size one at every prime. Only the ordinary log length remains. Thus $[6:8]=[3:4]$ has height $log 5$ in this convention. The finite place two removes the redundant factor.
+
+Projected areas of a plane
+Two independent rows span a rational plane. Their exterior product is the list of two-column determinants. Changing the row basis multiplies every minor by the same determinant. The resulting projective direction records the plane.
+Three projections of one plane give the signed minors $1,3,-2$.
+The rows $(1,0,2)$ and $(0,1,3)$ have primitive minor list $(1,3,-2)$. Their spanned area is $sqrt(1+9+4)=sqrt(14)$ by Cauchy–Binet. The normal vector $(-2,-3,1)$ has the same length.
+
+Integral normalization
+In general divide the minor list by its gcd. That gcd is the index of the chosen row lattice in the full integer lattice of the plane. Normalizing strips away a basis-dependent multiplicity.
+For an orthogonal complement the primitive minors agree up to signs and permutation. The two heights coincide even when the dimensions differ.
+
+16  Smith factors  ·  p. 8
+For an integer matrix $M$ of rank $r$, integer row and column changes with integer inverses give a diagonal with positive factors $d_1 mid d_2 mid dots mid d_r$, followed by zeros. The gcd of its $k$-rowed minors is $d_1 dots d_k$. Indeed the changes preserve the ideal of minors in both directions, and the diagonal makes that ideal explicit.
+
+Rank and valuation
+For $M="diag"(1,12)$ the rank modulo two is one. The second channel reappears gradually. Multiplication by 12 modulo $2^k$ has $2^min(k,2)$ preimages of zero and image size $2^max(k-2,0)$.
+Modulus | 2 | 4 | 8
+Second image | 1 | 1 | 2
+Full image | 2 | 4 | 16
+Kernel size | 2 | 4 | 4
+
+Simultaneous bounds at all primes
+Let $D=product_i d_i$. Charge the negative log of the mean local size of the nonzero factors. Arithmetic mean dominates geometric mean. Summing at the primes and using the product formula gives
+$ sum_p log(r/(sum_i abs(d_i)_p)) <= (log D)/r. $
+The gcd $D$ cannot exceed the square root of the sum of squares of the maximal minors. By Cauchy–Binet this is the product of the positive singular values. Their squared sum is the squared Frobenius length, so another mean inequality gives
+$ (log D)/r <= log norm(M)_F - 1/2 log r. $
+
+The fibre at a prime
+On $op("Spec") ZZ$, reduce the free module $ZZ^r$ at the point $(p)$ to get $FF_p^r$. A full-rank square map loses index $abs(det M)$. Its log is $sum_p v_p(det M) log p$. Each factor $p$ adds one layer of $p$ choices.
+
+17  Tensor scaling  ·  p. 9
+Slice a real tensor along a leg into vectors $u_i$. Their Gram matrix $G$ has trace $norm(T)^2$. A determinant-one change on that leg can shrink some slices by growing others. The *capacity* in this convention is the infimum of squared length under independent determinant-one changes on all legs.
+Equal diagonal entries hide the difference between identical and orthogonal slices.
+
+Infinitesimal variation
+Let $A$ be a symmetric matrix of trace zero. The path $exp(t A)$ has determinant one. Differentiating the squared length along that leg at zero gives
+$ frac(d,d t) norm(exp(t A) T)^2 bar.v_(t=0)=2 "tr"(A G). $
+This vanishes for every such $A$ precisely when $G$ is scalar. Otherwise the negative traceless part of $G$ gives a strict descent direction. Balance requires this test on every leg.
+
+Minimality at a stationary point
+In eigenbases for the symmetric generators, the squared norm along simultaneous paths is a sum of nonnegative multiples of exponentials of linear functions of $t$. It is convex. A stationary point minimizes it. Polar decomposition removes the orthogonal parts of the changes without altering length.
+For $M="diag"(2,1/2)$ the squared length is $17/4$. Left multiplication by $"diag"(1/2,2)$ restores the identity with squared length two. The determinant stays one, forcing the sum of squared singular values to be at least two. The minimum is exact.
+
+18  Separating weights  ·  p. 9
+Restrict the allowed changes to diagonal scalings. A coordinate indexed by $j$ acquires a factor $exp(chevron.l w_j,x chevron.r)$, where $w_j$ lists its weights. Keep only coordinates with nonzero coefficients $c_j$. Their squared norm becomes
+$ F(x)=sum_j abs(c_j)^2 exp(2 chevron.l w_j,x chevron.r). $
+The nearest point of the weight hull supplies a separating direction.
+
+Exterior points
+Let $p$ be the nearest point to zero of the convex hull of the weights. Moving from $p$ toward any $w_j$ cannot decrease squared distance at the start. Differentiating gives $chevron.l p,w_j chevron.r >= norm(p)^2$. If $p!=0$, choose $x=-t p$. Every term then decays at least as fast as $exp(-2t norm(p)^2)$.
+
+Interior and boundary points
+If $sum_j q_j w_j=0$ for probabilities $q_j$, apply weighted arithmetic–geometric mean to the positive terms divided by their weights, omitting zero weights. All exponential factors cancel.
+$ F(x)>= product_(j:q_j>0) (abs(c_j)^2/q_j)^(q_j)>0. $
+Thus the same convex hull gives either a way to erase the tensor in the limit or a uniform obstruction. Taking logs of the lower bound reveals the entropy $-sum_j q_j log q_j$.
+The conclusion is exact for the specified diagonal action. Allowing arbitrary changes of basis can change the support itself.
+
+19  Singular values  ·  p. 10
+Flatten a tensor across a partition of its legs. A singular value decomposition gives orthogonal rank-one terms with coefficients $sigma_1>=sigma_2>=dots$. Keeping the first $k$ gives the best rank-at-most-$k$ approximation in squared Frobenius error.
+$ min_(R(B)<=k) norm(M-B)_F^2 = sum_(j>k) sigma_j^2. $
+Stretches three and one contribute nine and one units of squared length.
+
+The error of truncation
+Project onto the column space of a candidate $B$. Its orthogonal complement already incurs the entire error of the lost part of $M$. A $k$-dimensional projection captures at most the top $k$ eigenvalues of $M M^top$ in trace. Projecting onto the corresponding eigenvectors attains the bound.
+
+Concentration in tensor powers
+Normalize squared singular values to probabilities $p_j$. In independent powers, these probabilities multiply. The law of large numbers applied to $-log p_j$ puts nearly all mass on words whose negative log probability per letter is close to
+$ H(p)=-sum_(j:p_j>0) p_j log p_j. $
+For any fixed retained fraction strictly between zero and one the minimum number of words has log size $n H(p)+o(n)$. Typical words give the upper bound. No smaller exponential family captures the required typical mass.
+With stretches three and one, exact rank grows as $2^n$ but the effective rate is about $0.469$ bits per copy. This is a one-cut result. Different cuts need not admit the same compression.
+
+20  Planar networks  ·  p. 10
+At planar sites process local legs jointly. A wire of size $q$ costs its length times $log_2 q$ bits. Across any cut the product of crossing sizes bounds flattening rank.
+
+Three simultaneous cut bounds
+Place a shared bit at the vertices of a right triangle. Each cut isolating one vertex has rank two, so at least one bit crosses it. A single cut sees only one requirement. Weight the three cut inequalities by the numbers at their vertices.
+Vertex weights 1, 2 and 3 add along each edge to give lengths 3, 4 and 5.
+Each edge occurs at its two endpoints. The weighted left side is exactly total cost. The right side is $1+2+3=6$. Sending two copies outward along the short edges costs seven. The gap distinguishes the lower bound from a particular construction.
+
+Geometric scale
+For sides $a,b,c$ opposite the three vertices, the first weight is $(b+c-a)/2$. Cycling gives the others. The triangle inequalities make them nonnegative and their sum is half the perimeter. For planar sites $S$ the corresponding shared-index scale is
+$ W(S)=1/2 "perimeter"("conv" S), quad "price"=W(S) log_2 q. $
+The general rule needs a separate proof.
+
+Variation of a shared bit · LX
+Flip nine equal bits one site at a time. Count disagreeing edges after each step. A path needs one at peak. A star needs four since the center flip exchanges $k$ defects for $8-k$. Flip four leaves first to attain four.
+
+21  The spectrum  ·  p. 11
+An independent product groups corresponding legs. A direct sum puts tensors in disjoint blocks on every leg. A *spectral point* $f$ takes nonnegative values, respects restrictions, adds on direct sums, multiplies on independent products and assigns one to a unit term.
+
+Logarithmic coordinates
+For a positive value write $H=W log_2 f$ at fixed scale $W>0$. A product costs the sum. For a direct sum the cost is a smooth maximum.
+$ H(A ⊕ B)=W log_2 (2^(H(A)/W)+2^(H(B)/W)). $
+Scale $W$ | Costs | Joint cost | Extra over 4
+1 | 4 and 4 | 5 | 1
+2 | 4 and 4 | 6 | 2
+1 | 4 and 1 | 4.170 | 0.170
+For $m$ equal alternatives the surcharge is $W log_2 m$. It can dominate a small gain when the proof must preserve which alternative occurred. This is precisely the accounting problem on page 14.
+
+Recovery of the asymptotic rate
+Write $R_n$ for the rank of the grouped $n$th power of a nonzero tensor. Multiplying decompositions gives $R_(n+m)<=R_n R_m$. Subadditivity gives a limit. Strassen’s asymptotic spectrum theorem, for the usual tensor restriction semiring, identifies it as
+$ tilde(R)(T)=lim_(n->infinity) R_n^(1/n) = max_f f(T). $
+For $n^2$ alternatives and $W=1$, the surcharge per copy is $2(log_2 n)/n$, which vanishes.
+Each $f$ gives the easy lower bound by comparison with a diagonal. The converse, that there are enough measurements, is the duality theorem.
+One measurement can obstruct a conversion. An upper bound through this duality must control every spectral point. The geometry in the right column makes this possible.
+
+22  The exponent 2/√3  ·  p. 11
+For nonzero three-leg tensors of equal side $n>=2$ over any field $K$, the sharp universal exponent for grouped powers is
+$ sup_(n,T) log_n tilde(R)_K(T)=2/sqrt(3) approx 1.1547. $
+
+Equilibrium at the central vertex
+The cost at a central vertex is the sum of its three distances in units of $log n$. At a smooth minimum the three unit directions sum to zero, giving pairwise inner products $-1/2$.
+Three unit rays at 120 degrees have total length 3. The half-perimeter is 3√3/2.
+
+An elementary bound
+For two rays of lengths $x,y$ the tip distance satisfies $d^2=x^2+x y+y^2$. Completing a square gives
+$ d^2-3/4 (x+y)^2=1/4 (x-y)^2 >= 0. $
+Add the three resulting bounds on distances and halve. Writing $P$ for the perimeter gives
+$ P/2 >= sqrt(3)/2 (x+y+z). $
+
+Planar realization
+A spectral geometry can be curved. The paper extends it to admit the hub, passes to tangent directions and bounds the comparison triangle’s half-perimeter by the normalized diagonal rate, one. A hub at a site requires a separate argument. Thus every spectral value has base-$n$ logarithm at most $2/sqrt(3)$.
+For three unit rays the perimeter is $3 sqrt(3)$. Dividing the total ray length by the half-perimeter gives $3/(3 sqrt(3)/2)=2/sqrt(3)$.
+Equal rays saturate the plane inequality. A separate tensor construction gives the matching lower bound.
+
+23  Two kinds of error  ·  p. 12
+The number $2^(-10)$ has small real absolute value and large $2$-adic absolute value. The reciprocal reverses the readings. An approximation can split a discrepancy between both rulers. For example $0=3-4+1$ uses a multiple of four and an ordinary remainder of one.
+
+The norm of the splitting
+Let $Y$ be a product of shared labels in standard bases at a finite set of at least two planar sites. Write $Y=Z+G+L$, where $2^b Z$ is integral, $G$ is entrywise divisible by $2^q$, $b>=0$ and $q>=1$ are integers. Use Frobenius length and binary logs.
+One binary label shared by three sites. Only matching strings contribute to length.
+With $n$ copies a single unit error has relative length $2^(-n/2)$. All entries together determine the budget. Put
+$ t=log_2 (1+3 norm(L)/norm(Y))+b/(b+q). $
+
+The perturbation estimate
+Let $D$ count all entries of $Y$, $R$ be the site diameter and $W$ the hull half-perimeter. For the supremum $P$ of the paper’s admissible complex geometric measurements, when $t<1$,
+$ (1-t)(P(Y)-P(Z)) <= t R log_2 D+W log_2 3. $
+For a unit equilateral triangle, $P(Y)=3n/2$ and $log_2 D=3n$. If both contributions to $t$ vanish, the loss divided by $n$ tends to zero. A subexponential number of construction branches adds only a vanishing log allowance per copy.
+The conclusion bounds the most expensive branch required. It does not say every branch is expensive. The denominator charge belongs to the combined output $Z$.
+
+24  Adelic comparison  ·  p. 12
+Consider a nonzero placed tensor over a totally imaginary number field $K$. At each place $v$ use the local degree divided by the global degree as weight $n_v$. Write $F_v$ for Euclidean coefficient length at infinity and maximum coefficient size at finite places. With natural logarithms the height is $h(T)=sum_v n_v log F_v(T)$.
+
+Simultaneous observations
+For fixed $lambda>0$, the comparison theorem supplies a geometric reading $H$ and a probability law on local readings $P_v$ at each place. All add under independent products. Scaling by $c!=0$ leaves $H$ fixed and shifts $P_v$ by $lambda log abs(c)_v$. The theorem combines two inequalities.
+$ P_v(T)<= H(T)+lambda log F_v(T), $
+$ sum_v n_v (bb(E) P_v(T)-H(T))>=0. $
+The first holds on the support of each law. Define the gap by subtracting the local reading from its upper bound. It is always nonnegative. Summing yields
+$ sum_v n_v bb(E) "gap"_v(T) <= lambda h(T). $
+The required gaps sum to 3 + 4 + 2 = 9. Available height is 8.
+
+Incompatible height bounds
+Suppose a construction forces weighted expected gaps of at least 3, 4 and 2 at different places. A height allowance of eight is impossible. Other gaps cannot repair the excess. The proof must use compatible measurements for all three lower bounds.
+For direct sums on the full set of sites the geometric scale is $W$. The local scale is $W$ at finite places and $W+lambda/2$ at infinity. This is where the Euclidean coefficient norm changes the price of alternatives.
+The local laws are part of the theorem. Optimizing each tensor independently need not yield a common law. Simultaneous adelic comparison coordinates choices across scales under its own hypotheses.
+
+25  Multiple targets  ·  p. 13
+Write a rational point as a primitive pair $[a:b]$. Here use the maximum norm even at infinity, so the logarithmic height is $log max(abs(a),abs(b))$. The height on page 8 differs from this by at most $log sqrt(2)$ for a pair.
+
+Approximation and divisibility
+For a distinct primitive target $[c:d]$ form the determinant $Delta=a d-b c$. At each prime, both primitive pairs have maximum norm one. Their projective distance in that normalization is $abs(Delta)_p$. A small distance is a large valuation.
+Point | Target | Prime | Depth
+$[10:1]$ | $[0:1]$ | 2 | 1
+$[10:1]$ | $[1:1]$ | 3 | 2
+$[10:1]$ | $[0:1]$ | 5 | 1
+For zero the two local charges sum to $log 10$. For one the charge is $log 9$. Together they reach $log 90$. A single $log 10$ ceiling would be false. We switched determinants when we switched targets.
+
+A common upper bound
+Multiplying all the determinants supplies a valid bound but spends height repeatedly. A sharper argument needs to see which targets are selected at which primes. The simultaneous comparison theorem supplies a geometric functional and compatible local laws across positive scales.
+For primitive coordinates the determinant also respects rescaling locally. Replacing $(10,1)$ by $(20,2)$ doubles each determinant. Dividing by the new coordinate norm at two cancels the apparent extra depth.
+The cited projective-line manuscript obtains a bound involving absolute heights and an explicit quadratic form under a balance hypothesis. Its error has no dependence on the degrees of the algebraic points. This uniformity matters when auxiliary points require larger and larger number fields.
+In the Vojta application the local linear combination can change with the prime. The common requirement is a comparison that remains valid after the local tests diverge.
+
+26  Riemann hypothesis  ·  p. 13
+For distinct integers $x_1,dots,x_n$ the Vandermonde determinant is $D=product_(i<j)(x_j-x_i)$. A difference divisible by $p^k$ and no higher power contributes one charge at each level from one through $k$. Thus
+$ v_p(D)=sum_(a>=1) sum_(r " mod " p^a) binom(N_(a,r),2), $
+where $N_(a,r)$ counts inputs in residue class $r$. Count the inputs $0,2,4,6$ at the prime two.
+Modulus | Class sizes | Pairs
+2 | 4 | 6
+4 | 2, 2 | 2
+8 | 1, 1, 1, 1 | 0
+The factor 3 from the difference 6 supplies the remaining prime. All six differences multiply to $768=2^8 dot 3$. In general the total over selected primes is at most $log abs(D)$ when each charge is weighted by $log p$.
+
+Zeros in the critical strip
+The Riemann hypothesis asserts $ℜ s=1/2$ for every zero of $zeta(s)$ in $0<ℜ s<1$. The Dedekind statement treats zeta functions of all number fields. An off-line zero is compatible with the symmetries on page 6. In the cited sketch over the rationals it forces an excess in a sum over primes on selected intervals, with weight $(log p)/p$. The excess may shrink. Raising $D$ to a power merely scales the allowance and every charge together.
+The proof uses planar placement to count a prime with high multiplicity while retaining an independent contribution in another digit. In the sketch, $A$ additional digits force a geometric gain at least $c_0 A$ per integer. The upper estimate from the prime excess makes that gain too small.
+The contradiction depends on the same normalization on both sides. A discarded term of order $A$ could erase the gain. Controlling its coefficient is part of the proof.
+
+27  The abc inequality  ·  p. 14
+For coprime positive integers $a+b=c$, the radical counts each prime divisor once. The classical assertion is that for every $epsilon>0$ a single constant $K_epsilon$ works for all triples.
+$ c<= K_epsilon "rad"(a b c)^(1+epsilon). $
+For $1+8=9$ the radical is six. More generally, large repeated prime powers can make the radical small compared with $c$. The issue is uniform control as the heights grow.
+
+A distinguished tensor factor
+Let $U,C$ be independent vectors with dual basis $u,c$ on their span. The tensor $X_k$ has $C$ in slot $k$ and $U$ elsewhere. The $j$th functional has $c$ in slot $j$ and $u$ elsewhere. A single mismatched factor makes the product zero.
+Reading | $C U U$ | $U C U$ | $U U C$
+$c u u$ | 1 | 0 | 0
+$u c u$ | 0 | 1 | 0
+$u u c$ | 0 | 0 | 1
+Here juxtaposition means tensor product. At $m$ slots the table is the identity. Flatten $sum_k e_k tensor X_k$ between the label and all other factors. Its rank is exactly $m$, so its log rank is $log m$.
+
+Simultaneous bounds
+In the cited proof, hypothetical exceptional triples at widely separated heights permit a transport construction that keeps the extra cost bounded independently of $m$. A residue-field test turns the distinguished position into a shared index. After paying for detection and copying, the gain is still at least a positive multiple of $log m$ up to controlled losses.
+Bounding the branches separately risks the $log m$ surcharge on page 11. The elementary table proves detection. The simultaneous transport estimate is what makes the growing lower bound impossible.
+
+28  Periods  ·  p. 14
+A period pairs an integrand with a geometric path or cycle. Along $u(t)=exp(t z)$ from $1$ to $exp(z)$ the differential $dif u/u$ pulls back to $z dif t$. Its integral is $z$. Adding a positive circuit around zero adds $2 pi i$. A change after continuation around a loop is *monodromy*.
+
+Vanishing and dimension
+Filter the span of $1,x,x^3,x^5$ by subspaces $F^j$ of polynomials vanishing to order at least $j$ at zero. Cap each order at three. A basis adapted to the nested spaces displays every level simultaneously.
+Level $j$ | Surviving orders | $dim F^j$
+1 | 1, 3, 5 | 3
+2 | 3, 5 | 2
+3 | 3, 5 | 2
+The capped orders sum to $0+1+3+3=7$. Counting by levels gives $3+2+2=7$ again. Any independent family has at most $dim F^j$ members in $F^j$. Hence seven is the largest possible total over all bases.
+
+Counting and transcendence
+Schanuel’s assertion says that for $n$ complex numbers independent over $QQ$, the field generated by them and their exponentials has transcendence degree at least $n$ over $QQ$. The logarithm integral puts both lists into a common period problem.
+The cited work connects algebraic relations to bounds on truncated vanishing. Hodge filtrations encode successive subspaces. Adelic comparison supplies arithmetic control across embeddings. The count above explains how a bound on dimensions can constrain every possible basis.
+In this filtration the maximal mean capped order is $7/4$. An arithmetic upper bound strictly below $7/4$ for the same normalized object would exclude the proposed configuration. Both the space and the cap must agree.
+The theory of periods also enters work on odd zeta values. Comparing conjugate filtrations enters the $p$-adic Schanuel and Mumford–Tate arguments. Their actual filtrations require separate geometric input.
+
+29  Beal’s conjecture  ·  p. 15
+Suppose positive integers satisfy $x^i+y^j=z^k$ with $i,j,k>=3$ and no common prime. A prime dividing any two bases divides the third, so the bases are pairwise coprime. Put $A=x^i$, $B=y^j$, $C=z^k$. The point $P=[A:C]$ must approach three different targets at different primes.
+If $p$ divides | Target | Determinant | Depth
+$x$ | $[0:1]$ | $A$ | $i v_p(x)$
+$y$ | $[1:1]$ | $-B$ | $j v_p(y)$
+$z$ | $[1:0]$ | $-C$ | $k v_p(z)$
+
+The elementary bound and its limit
+Since $A,B<C$, the radical satisfies
+$ "rad"(A B C) <= x y z < C^(1/i+1/j+1/k). $
+If the reciprocal sum is strictly below one, the classical abc bound with sufficiently small $epsilon$ would imply an upper bound on $C$ for those fixed exponents. An upper bound alone leaves the small solutions unresolved. At $(3,3,3)$ the reciprocal sum is one and even that argument loses its exponent gap.
+
+The signature (3, 4, 5)
+For instance, the signature $(3,4,5)$ gives $47/60$. With $epsilon=1/5$ the resulting exponent is $47/50$, leaving $C^(3/50)<=K_(1/5)$.
+The Beal manuscript combines absolute spectral height estimates with a product formula for measurements on frequency intervals. The three-target calculation explains why a local bound with only one fixed determinant cannot suffice. The paper rules out the assumed primitive solution. Taking equal exponents gives Fermat’s conclusion after removing a common divisor.
+The authors’ formalization guide distinguishes the Lean proof of Beal’s assertion from the manuscript proof. A formal check of the endpoint does not certify every intermediate method.
+
+30  Birch and Swinnerton-Dyer  ·  p. 15
+For an elliptic curve $E$ over $QQ$ the algebraic rank counts independent rational points modulo torsion. Analytic rank is the order of vanishing of its $L$-function at one. The rank statement equates them. Producing enough independent points is one direction.
+$ "rank" E(QQ) = "ord"_(s=1) L(E,s). $
+
+Rank under averaging
+Let $v$ be uniformly distributed on $(1,1)$ and $(1,-1)$. Each outer product $v v^top$ has diagonal entries one and off-diagonal entries of equal sign within a sample. The off-diagonal entries cancel in the average.
+Observation | Eigenvalues | Rank
+First outer product | 2, 0 | 1
+Second outer product | 2, 0 | 1
+Mean matrix | 1, 1 | 2
+
+Deficiency of rank
+For a random positive semidefinite matrix of rank at most $k$, list its first $k$ eigenvalues including zeros. For $a>0$ set $Z=sum_(i=1)^k (lambda_i-a)^2$. Any rank deficiency contributes at least $a^2$, so
+$ Pr("rank"<k)<= bb(E) Z/a^2. $
+In the sign example, $k=2$ and $a=1$ give $Z=2$ every time. The mean matrix hides the missing direction, whereas the squared error records it.
+The normalized Gram argument in the cited sketch uses $k=4r$ for positive requested rank $r$, and $a=1/4$. A missing direction costs at least $1/16$. An expected squared error at most $C/n$ falls below that threshold for $n>16 C$, forcing a full-rank realization.
+The tensor input lies upstream in companion restriction families. Coupling variations supplies cross terms. Recovering rational points from real directions requires further geometry. Rank equality alone gives no leading coefficient formula.
+
+31  The register test  ·  p. 16
+In the cited Tate argument a geometric obstruction would permit an exchange below a communication lower bound. Model the selector as follows. If $S_j$ adds $j$ modulo five, the desired shift $S_x$ equals $sum_j bold(1)_(j=x) S_j$.
+
+A matrix criterion
+For a nonempty square matrix $A$ let $rho(A)$ be rank divided by dimension. Reduce each of two matrices by row and column operations to an identity block and zeros. Their tensor product retains the product of the two identity sizes. Dimensions likewise multiply.
+$ rho(A tensor B)=rho(A) rho(B). $
+At one factor the four rivals contribute 2 in total. At five factors their total is 1/8. The distinguished term remains 1.
+
+The number of tensor factors
+Suppose the correct branch in each factor has fraction at least $1-eta$ and every rival has fraction at most $1-delta$. For $m$ candidates and $r$ factors, Bernoulli’s inequality and $1-delta<=e^(-delta)$ give
+$ "retained" >= 1-r eta, quad "total rivals" <=(m-1)e^(-r delta). $
+To suppress rivals below $epsilon$, take $r>log((m-1)/epsilon)/delta$. The same choice has to keep $r eta$ small. Ordinary repeated projection can stall because $P^2=P$. Tensoring on distinct factors creates the decay.
+
+Iteration with fixed indices
+Tensor Space · A shear sends $(0,1,0)$ to $(k,1,0)$ after $k$ steps. Rank and volume remain fixed.
+
+32  Prime fibres and gluing  ·  p. 16
+On a fiber of characteristic $p$, Frobenius acts on functions by $a arrow.r a^p$. The binomial cross terms vanish. On geometric root values it can permute solutions while the underlying prime stays fixed.
+
+The roots of $x^2+1$
+Prime | Roots | Action
+2 | 1 (double) | fixed
+3 | $i,-i$ in $FF_9$ | swap
+5 | 2, 3 | fixed
+At three, $i^3=-i$. At five both roots already lie in the prime field. No one power map supplies Frobenius on $ZZ$.
+
+Compatibility of local data
+On a triangle graph prescribe binary edge differences $d_(i j)=x_i+x_j$. Every edge alone is possible. The sum around the loop must vanish, and then choosing $x_1$ determines the rest. The obstruction is the class of $d$ in $H^1$, edge labels modulo vertex differences.
+
+Cycle types and common fixed points · LXI
+On the seven points and seven lines of the Fano plane each linear symmetry gives matching cycle lists. Two shears with the same fixed axis and different centers jointly fix three points but just one line. Comparing them needs a shared labeling.
+Fixed | One shear | Both
+Points | 3 | 3
+Lines | 3 | 1
+Cycle lists for all elements recover a rational permutation representation for a known finite group. The tensor $e_i e_j=delta_(i j)e_i$ also remembers which labels are individual atoms.
+
+33  Integral measurement  ·  p. 17
+Three dials give the report
+$ D_m(a,b,c)=(b-a,c-b,m a-c). $
+Put $u=b-a$, $v=c-b$ and let $s$ be the sum of the readings. The input frame $(a,u,v)$ and output frame $(u,v,s)$ have integral inverses. In these coordinates
+$ (a,u,v) arrow.r (u,v,(m-1)a). $
+The kernel consists of silent settings. The cokernel classifies reports up to arbitrary changes of settings. A common turn alters the last reading alone.
+
+Two classes
+At $m=3$ the image has even sum. Every odd report differs from $(1,0,0)$ by an image. Twice this representative belongs to the image, although the integral kernel is zero. Reduction modulo two creates the common silent turn.
+
+Dual coordinates
+For finite free $X$, the symbol $y tensor f$ acts by $x arrow.r f(x)y$. A map $A:X arrow.r Y$ is recovered from the sum of its columns paired with the dual basis. Evaluating on each basis vector proves the inverse formula.
+In the complex of settings and reports, existence of a setting is measured by $H^1$. Its ambiguity is measured by $H^0$.
+
+34  Cuts and slices  ·  p. 17
+A factorization $M=A B$ through $r$ coordinates implies $"rank"(M)<=r$. A basis of the image gives equality over a field. On a path the successive image spaces nest, so bases on the two cuts can be chosen compatibly.
+
+The triangle
+A binary edge carries one freely shared bit. To transmit the four-term diagonal tensor, every vertex must see two bits. Three wires would therefore form a triangle. Each local map must be invertible since the three flattenings have rank four.
+Contracting a covector at one vertex of this triangle gives two copies of a matrix $H$ in suitable frames. Its rank is even. A coordinate slice of the four-term diagonal has rank one. Thus three binary wires fail. Two wires on each edge of a path suffice.
+
+An extension of scalars
+The pencil with diagonal $(a,b,a+b)$ has rank two for every nonzero binary pair. Over the field of four elements distinct nonzero parameters give rank three. Extension preserves every fixed minor and enlarges the supply of covectors.
+Wire count assumes unrestricted local linear maps. Reusing one label can change the tensor itself.
+
+35  Products and evaluation  ·  p. 17
+The structure tensor records all coefficients of $e_i e_j$. With matrix units the coefficient of the trace of a triple is one precisely when the three successive indices agree around the circuit.
+For fixed $H$ the form $"tr"(H Y Z)$ has rank $d thin "rank"(H)$ in size $d$. Left multiplication acts separately on each column and the trace pairing detects each output entry.
+
+Two roots over the integers
+In $ZZ[t]\/(t^2-1)$ evaluation at $1,-1$ sends $(a,b)$ to $(a+b,a-b)$. Applying the matrix twice doubles both coordinates. Its image consists of pairs of equal parity.
+Field | Evaluation rank | Product rank
+odd | 2 | 2
+binary | 1 | 3
+At two put $h=t-1$. Since $h^2=0$, multiplication retains the cross term $a d+b c$ although evaluation sees only the constant. In the next neighbourhood, modulo $h^3$, the substitutions $h arrow.r h+b h^2$ preserve every successive layer and vary the ring map.
+Index measures an integral image. Multiplication rank counts bilinear products. The two problems share a table of coefficients.
+
+36  The arithmetic base  ·  p. 17
+A map from $A tensor_R B$ to a commutative ring is a pair of maps agreeing on $R$. Agreement is precisely the relation allowing a coefficient to move between factors.
+Over $ZZ$, evaluating one copy of $ZZ[t]$ at zero and the other at one distinguishes the two coordinates. Over $ZZ[t]$ itself they coincide. In particular
+$ ZZ tensor_ZZ ZZ ≃ ZZ. $
+No field maps unitally into the integers. Positive characteristic would annihilate a positive integer. Characteristic zero would supply an inverse to two. Every field itself contains a prime field.
+
+The first difference
+Along the diagonal put $h=y-x$. Division by the monic equation gives the restriction at $h=0$. Modulo $h^2$,
+$ g(y)-g(x) = g'(x)h. $
+Imposing $x^2=y^2=1$ gives $2x h=0$ at first order. The unit $x$ leaves the relation $2h=0$. Over a field of characteristic two a direction survives which all maps to fields kill.
+Independent arithmetic axes require additional structure. The formal coordinate of Chapter Nine and the charts of Chapter Sixteen specify different constructions.
+
+37  Iteration and pullback  ·  p. 18
+After identifying the two frames, the image of $D_3^2$ has the single condition $3s+2v=0$ modulo four. Invert the last step first. The intermediate sum is $3s/2+2u+v$ and must be even. This gives the condition and the first parity test together.
+Two independent copies instead have two binary obstructions. Composition, direct sum and tensor product give different measurements.
+
+Semilinearity
+For $rho:A arrow.r B$ the pullback of $M$ is $B tensor_(A,rho) M$. A semilinear operator extends by $b tensor x arrow.r b F(x)$. In frames its coefficient changes by
+$ C' = P^(-1) C sigma(P). $
+Iteration multiplies $C,sigma(C),sigma^2(C)$ in order. The first coefficient transports the second frame.
+
+Testing a family
+On $FF_q[u]$ with $sigma(u)=u^q$, change the identity coefficient by the shear $I+u E_(12)$. The new upper entry is $u^q-u$. Every rational point misses it. At $u=a+epsilon$ with $epsilon^2=0$ it becomes $-epsilon$ for $a in FF_q$.
+
+38  Orders and modifications  ·  p. 18
+A lattice over a discrete valuation ring has a basis over that ring. In adapted frames an inclusion has powers of a uniformizer on the diagonal. The sum of their orders gives the length of the quotient and the valuation of the determinant.
+
+Two simple changes
+In $ZZ_2^2$ first require the first coordinate to be even. The new frame is $2e_1,e_2$. A second parity condition can act on either direction.
+Final frame | Quotient | Exponent
+$4e_1,e_2$ | $ZZ\/4$ | 4
+$2e_1,2e_2$ | $(ZZ\/2)^2$ | 2
+For index $p^2$ a cyclic quotient permits one intermediate lattice. A quotient plane gives $p+1$, one per line. Hence $(p+1)^2$ chains have $p(p+1)+1$ endpoints.
+
+Geometric degree
+A closed point contributes the degree of its residue field, counting geometric multiplicity. Over $FF_p(s)$ the irreducible equation $t^p-s$ gives one geometric point of length $p$. Over a finite field irreducibles are separable, so the degree counts the Frobenius orbit.
+
+39  Bundles on a line  ·  p. 18
+Transition functions identify local frames and must compose on triple overlaps. A ring homomorphism pulls back the entries and their inverses. Tensor structures descend when the same changes preserve the designated tensors.
+On the projective line use $s=1/t$. The convention for $cal(O)(n)$ is
+$ f_U(t)=t^n f_V(t^(-1)). $
+The common powers in the two ranges give global sections. Missing powers in the Laurent quotient give first cohomology.
+Degree | $h^0$ | $h^1$
+$n>=0$ | $n+1$ | 0
+$-1$ | 0 | 0
+$n<=-2$ | 0 | $-n-1$
+Thus the alternating dimension is always $n+1$. Pulling back by $t=v^m$ multiplies the degree by $m$. Acting solely on coefficients preserves it.
+
+A family of extensions
+For a triangular transition with diagonal $t^(-2),1$ and upper entry $u t^(-1)$, a splitting must remove the missing power. It exists precisely when $u$ vanishes in the parameter ring. A nonzero nilpotent parameter gives a split point and a nonsplit family.
+
+40  Legs on a curve  ·  p. 18
+For a smooth projective curve $X$ over $FF_q$ and parameter scheme $S$, put $sigma=1_X times F_S$. A shtuka consists of a bundle $E$ on the product and a comparison from $sigma^* E$ to $E$ invertible away from the prescribed graphs, with the stated modification bounds.
+
+Two inverse images
+The graph $t=u$ is cut out by a monic polynomial. Pullback applies the ring map to its equation.
+Operation | Equation | Length at zero
+partial | $t-u^q$ | 1
+absolute | $(t-u)^q$ | $q$
+The fibres have the same point at zero. Their rings distinguish the multiplicities.
+
+A rational comparison
+On the two charts the functions
+$ (t-a)/(t-b), quad (1-a s)/(1-b s) $
+agree and have inverse obtained by interchanging $a,b$. For distinct finite legs the orders are $+1,-1$. At infinity the value is one.
+For the moving ratio $(t-u)/(t-u^q)$ the transported product through $m$ steps is $(t-u)/(t-u^(q^m))$. A parameter of degree $d$ gives cancellation exactly when $d$ divides $m$. Marked legs can persist on the family.
+
+41  The formal diagonal  ·  p. 19
+Put $R=ZZ[[h]]$, $q=1+h$. The positive integers act by $psi_n(h)=q^n-1$. Write $c_n=(q^n-1)/h$. Substitution gives
+$ psi_m psi_n = psi_(m n), quad c_(m n)=c_m psi_m(c_n). $
+At $h=0$ every substitution fixes the section, while its normal multiplier is $n$. At a prime $p$ the substitution reduces to Frobenius.
+
+Three coefficients
+The image of $h$ modulo its cube is $n h+binom(n,2)h^2$. Composing two such expressions gives
+$ n binom(m,2)+m^2 binom(n,2)=binom(m n,2). $
+The second coefficient survives at two when the linear term vanishes. Cyclotomic factors of $c_n$ describe the branches of the power divisor.
+
+Division at finite order
+At two, $c_2=2+h$. Sending $h$ to $-2$ identifies the quotient by $c_2$ and $h^N$ with $ZZ\/2^N$. Each additional layer therefore tests one more binary digit. The logarithmic coordinate linearizes the action over $QQ$ and already has denominator two in order two.
+
+42  Two arithmetic settings  ·  p. 19
+Fix a prime and a geometric untilt $C$. Compatible residues of roots of $p$ give $ϖ$ in $B=lim_(x arrow.r x^p) cal(O)_C \/ p$ (inverse limit). The shift inverts Frobenius. The multiplicative lift takes $ϖ$ to $p$.
+In $A=W(B)$ the Witt surjection has kernel generated by $xi=[ϖ]-p$. Reduce a kernel element modulo $p$, divide there by $ϖ$, subtract the corresponding multiple of $xi$ and repeat after division by $p$.
+Ring | Quotient by $xi$
+$A$ | $cal(O)_C$
+$A[1/p]$ | $C$
+$B_"dR"^+$ | $C$
+$B_"dR"$ | 0
+The third ring completes the second at $xi$. It is the completed local ring at the characteristic-zero leg. A mixed-characteristic shtuka has a bundle on the analytic product with meromorphic Frobenius comparison off the legs.
+
+Formal systems
+In Le Blanc’s effective model $C_(s t)=C_s psi_s(C_t)$ and the determinant at $p$ generates $(c_p^(k_p))$. Finite support separately requires identity on the section almost everywhere. The line $C_s=c_s$ fails it. The first jets are treated on page 22.
+
+43  Obstruction and fibre  ·  p. 19
+For an integral cochain complex, $H^i$ consists of cycles modulo boundaries. For a short exact sequence lift a cycle through the quotient, differentiate the lift and take the inverse image in the kernel complex. Another lift changes the answer by a boundary.
+
+The kernel of the measurement
+Modulo two, $(1,1,1)$ is silent for $D_3$. Its integral lift gives $(0,0,2)$. Division by two produces the nontrivial report class. For multiplier five the same turn lifts silently modulo four and fails modulo eight.
+
+A chosen trivialization
+For a map $f:C arrow.r D$, the fibre in degree $i$ has terms $C^i ⊕ D^(i-1)$ and differential
+$ (x,y) arrow.r (d x,f x-d y). $
+A cycle retains the witness $y$. Its class maps onto the kernel of $H^i(f)$, with kernel the cokernel of $H^(i-1)(f)$. Subtracting a boundary changes the witness by a global image and a local boundary.
+For commuting $F,G$ put $A=F-1$, $B=G-1$. A proposed pair $(u,v)$ requires $B u=A v$. Its class modulo $(A x,B x)$ tests simultaneous solvability.
+
+44  Two integral measurements  ·  p. 19
+Place $K(a)=[ZZ arrow.r^a ZZ]$ in degrees zero and one. The tensor differential has sign $(-1)^i$ on the second factor for first degree $i$. The resulting square totals to
+$ ZZ arrow.r^((a,b)) ZZ^2 arrow.r^((-b,a)) ZZ. $
+For positive $a,b$ write $g=gcd(a,b)$. The primitive cycle $(a/g,b/g)$ occurs modulo its $g$-fold multiples. The last image is $g ZZ$. Both surviving groups are cyclic of order $g$.
+
+Six and ten
+The columns $(3,5),(1,2)$ have determinant one. The outgoing row takes them to zero and two. Project the second complex to $ZZ\/10$ in degree one. The first cycle goes to five, killed by six. The terminal unit maps to the nonzero class modulo the image of six.
+Degree | Term | Order
+1 | $"Tor"_1$ | 2
+2 | ordinary tensor | 2
+For bounded free complexes the integral Künneth sequence in degree $n$ has ordinary terms at $i+j=n$ and first derived terms at $i+j=n+1$. A splitting can depend on choices. Exchange negates the top generator.
+
+45  Local lifts and gluing  ·  p. 20
+A sheaf identifies a section with compatible local sections. Surjectivity on stalks permits lifts after refinement. A difference on an overlap may obstruct a global lift. An acyclic cover allows the alternating restriction complex to compute sheaf cohomology.
+
+The middle bundle
+Take an extension of $cal(O)$ by $cal(O)(-2)$ with transition
+$ G=mat(t^(-2),lambda t^(-1);0,1). $
+Lift one by the second frame vector on each chart. The first lift less the second in a common frame gives $-lambda t^(-1)$. The missing coefficient is the connecting map, so
+$ 0 arrow.r H^0(E) arrow.r k arrow.r^(-lambda) k arrow.r H^1(E) arrow.r 0. $
+At zero both dimensions are one. Otherwise both vanish. At $lambda=1$ twisting by degree one gives frames with columns $(1,t),(0,1)$ and $(1,0),(-1,1/t)$ on the two charts. Their determinants are one. Untwisting gives two copies of the degree minus one line.
+Rescaling the subline identifies all nonzero middle bundles. An isomorphism fixing both ends preserves the connecting map and hence the parameter.
+
+46  The arithmetic axis  ·  p. 20
+At each specified finite prime impose valuation at least $r_p=ceil(N s_p/log p)$ and require integrality elsewhere. The lattice of rational numbers has spacing $d=product_p p^(r_p)$. A real bound $exp(N A)$ gives the count
+$ 1+2 floor(exp(N A)/d). $
+Put $w=A-sum_p s_p$. Rounding changes the effective radius by a bounded factor. The logarithm of the count divided by $N$ tends to $max(w,0)$.
+
+The critical width
+At $w=0$ three points survive exactly when all requested valuations before rounding are integers. Otherwise only zero survives. Fractions one half at two and one third at three give simultaneous equality precisely at multiples of six.
+
+Four meanings of size
+At zero pole the bounded rational numbers are $-1,0,1$. The logarithmic length is zero. By the simultaneous section theorem and faithfulness of length the synthetic section object vanishes. Its space of maps from the tensor unit is the zero vector space.
+Finite cardinality, normalized length, an object and its space of morphisms require separate constructions. The bounded set itself need not be closed under addition.
+
+47  Restriction and contact  ·  p. 20
+On two projective lines a form of bidegree $(a,b)$ for nonnegative degrees restricts to the diagonal by summing coefficients of equal total degree. Every output power occurs. The kernel dimension is
+$ (a+1)(b+1)-(a+b+1)=a b. $
+Multiplication by the alternating equation fills this kernel from the rectangle with each degree diminished by one. Repeated division reads successive orders of contact. For $(2,2)$ the three successive dimensions are five, three and one.
+
+Mixed degree
+For $cal(O)(2,-3)$ the powers $1,x,x^2$ on one axis pair with $y^(-2),y^(-1)$ on the overlap of the other. Six classes occur in degree one. The characteristic is minus six.
+
+A redundant equation
+With three coordinates the three cyclic differences sum to zero. In the Koszul complex replace the third generator by the sum of the three. Its differential is zero. Two independent equations leave the diagonal ring, and the redundant equation contributes a second copy one homological degree higher.
+This affine identity alone supplies no value for the synthetic correction on a cycle.
+
+48  Section diagrams  ·  p. 20
+Manuscript I supplies a common rational linear abelian tensor category with faithful additive real length and exact tensor product. Length multiplies on tensors. Increases of bounds give inclusions. In a common enlargement,
+$ S_B inter S_C = S_(min(B,C)). $
+The minimum is pointwise. Two equal lengths alone cannot determine the intersection.
+
+Restrictions on one axis
+At disjoint places increase a bound of width $w$ by $T$ on either side. The difference of the inclusions into the double enlargement has kernel $S_B$. Writing $x_+=max(x,0)$, its cokernel has length
+$ (w+2T)_+ -2(w+T)_+ +w_+. $
+At $w=-3$ this is zero through $3/2$, grows to three at $T=3$, and stays there. The transition maps require a separate proof on page 22.
+
+Several axes
+Each chart chooses left, right or both at each axis. Degree counts double entries. There are $binom(n,j)2^(n-j)$ positions in degree $j$. The sign of each enlargement counts preceding double entries. Two-step enlargements cancel in pairs.
+Length is taken on finite models or cohomology. Infinite localized terms cannot be subtracted.
+
+49  Arithmetic characteristic  ·  p. 21
+For a signed pair entry $-p$ independent of finite labels, write
+$ P(s)=integral exp(s t)p(t) dif t. $
+The adjusted widths are $u=a-P(0)$ and $v=b-P(1)$. Under the spectral inputs of manuscript I,
+$ E=1/2 sum_rho abs(P(rho))^2, quad chi=u v-E. $
+Zeros count with multiplicity. Finite labels require matrix transforms averaged against inverse representations, using their own spectral samples. For $u v<=0$ only degree one can occur and its length is $E-u v$.
+
+Translation
+Add $exp(-h/2)p(t-h)$ to the profile and reset the first adjusted width to zero. At $rho=1/2+i gamma$ the resulting contribution is $abs(P(rho))^2(1+cos(gamma h))$. Sampling on a grid aliases frequencies.
+
+Forests
+For a forest the determinant has adjusted widths on the diagonal and square roots of energies on the edges. At a leaf delete the leaf with factor its width, or delete both endpoints with factor minus their energy. Keep the other adjusted widths fixed.
+The two directed terms of a triangle in the determinant do not establish the arithmetic cycle correction.
+
+50  Finite coefficients  ·  p. 21
+A rational vector space tensored over the integers with a finite group vanishes. Manuscript II uses partitions of the unit with labels in $M$. Add after common refinement and divide by labels from a common Boolean subalgebra. On four atoms with two common blocks the quotient is two within-block differences.
+
+Localization
+Global cochains restrict to the direct sum of local cochains. The compact fibre retains witnesses of local triviality. For an involution acting by negation on $ZZ\/3$, a cocycle with value two has witness two, since $-2 dot 2=2$ modulo three.
+
+The range
+Take a number field and rational places $S$ including two, infinity and the ramified primes. Use a finite continuous module unramified outside $S$ with order supported there, ordinary real cochains, and a positive rectangle on $n$ distinct axes. With $1<=r<=n$ active axes the comparison is
+$ W_D(H_c^j) arrow.r R_c^j. $
+For $0<=j<r$ it is an isomorphism. At $j=r$ it is injective and fails to be onto for nonzero coefficients. Thus the whole degree-two target requires at least three active axes for this identification.
+
+51  Points and regulators  ·  p. 21
+For an abelian variety over $k$, choose $n Q=P$ over an algebraic closure. The Kummer class $g arrow.r g Q-Q$ belongs to the torsion module in degree one. A choice of another division point changes the cocycle by a boundary.
+The Selmer condition requires each restriction to belong to the local Kummer image. The Tate–Shafarevich group measures global torsors trivial at every place.
+
+Spanning
+Let $M=A(k)\/P$ for a proposed subgroup. The quotient Selmer group at $p^m$ has order
+$ abs(M\/p^m M) dot abs("Sha"[p^m]). $
+The ratio of successive orders is at least $p^("rank" M)$. Equality of consecutive orders forces rational spanning. An index prime to $p$ can escape detection.
+
+The leading coefficient
+A height determinant scales by both lattice indices. For a holomorphic branch of order $r$, the leading coefficient is the derivative of order $r$ divided by $r!$. Manuscript III compares specified relative volumes. IV supplies an absolute modulus on its branches. Sign and continuation use further hypotheses.
+A ratio leaves a scalar free. See page 23 for the normalization factors.
+
+52  Future observations  ·  p. 21
+Two reports can share a deterministic state only when every common future experiment gives the same answer. With an unrestricted message alphabet, equivalence under all continuations is itself stable under updates. The quotient is then an exact minimal memory.
+
+The three dials
+Allow every initial triple and no rereading. To test divisibility of the sum by $d>1$, keep its residue. A known additive edit updates it. Distinct residues separate by a common cancelling edit.
+Access after installation | States
+increment disclosed | $d$
+old value disclosed | $d$
+unknown overwrite | $d^3$
+For overwrites retain a differing coordinate and assign the other two to cancel one candidate. A modulus chosen late from a finite set replaces $d$ by its least common multiple.
+
+Restricted increments
+If increments belong to $k ZZ$, let $g=gcd(k,d)$. The $d/g$ residues in the image can each be cancelled. For $g>1$ all other sums merge into one rejecting state. With a promise that the initial sum belongs to the image this last state disappears.
+After complete erasure, three reads are necessary in the worst case. Every skipped coordinate could alter the answer.
+
+53  First jets of effective lines  ·  p. 22
+For a formal line write $C_s=a_s+b_s h$ modulo $h^2$. A frame $1+u h$ acts by
+$ b'_s=b_s+(s-1)a_s u. $
+The same integer $u$ must work at every $s$. The specialization determines the orbit of the whole first jet.
+
+Proof of Proposition 10.1
+Prime determinant ideals give $C_p=c_p^(k_p) U_p$ with $U_p$ a unit. Thus $abs(a_p)=p^(k_p)$, and multiplicativity makes every $a_s$ nonzero. Divide the linear coefficient by the constant, writing $d_s=b_s/a_s$. The cocycle gives
+$ d_(s t)=d_s+s d_t=d_t+t d_s. $
+Putting $t=2$ yields $d_s=(s-1)d_2$. Since $c_2=2+h$ and $U_2(0)=plus.minus 1$,
+$ d_2=k_2/2+U'_2(0)/U_2(0). $
+The second term is integral. Its negative as $u$ gives the common normal form
+$ C'_s equiv a_s (1+(k_2 (s-1))/2 h) mod h^2. $
+The linear term is integral for odd $s$. For even $s$ and positive $k_2$, $a_s$ is even. The obstruction to simultaneous removal is therefore precisely the parity of $k_2$.
+
+Second order for tensor powers
+For $C_s=c_s^m$ the rational frame is $(log(1+h)/h)^m$. Its first coefficients are
+$ 1, quad -m/2, quad (m(3m+5))/24. $
+The quotient of any two normalized solutions is fixed by $psi_2$. Comparing linear and quadratic coefficients forces both to vanish in that quotient. Thus the jet is unique. For even $m$, $3m+5$ is prime to six. Integrality through quadratic order is equivalent to $24 divides m$.
+At all orders evaluation at $h=-2$ in $ZZ_2$ kills $(2+h)^m$ and preserves $2^m$. For $m>0$ no integral frame gives the constant system.
+
+54  The stable chart complex  ·  p. 22
+Let $L_T,R_T$ be uniform increments of width $T$ at distinct places. Write $U_T,V_T,W_T$ for sections after the left, right and double increase of a pole $B$ of width $w$.
+The map $(u,v) arrow.r v-u$ has kernel $S_B$ and cokernel $W_T\/(U_T+V_T)$. For $T>=max(0,-w)$ its lengths in degrees zero and one are $w_+$ and $(-w)_+$.
+
+Proof of Proposition 16.1
+Let $T' >= T$ be in this range. Inside the larger target the minimum law gives $W_T inter U_(T')=U_T$. Thus
+$ ell(W_T+U_(T'))=w+T+T'. $
+This sum lies in the sections after increasing left by $T'$ and right by $T$. Equal lengths imply equality, since length is faithful on the quotient. Its intersection with $V_(T')$ equals $V_T$. Adding $V_(T')$ gives length $w+2T'$, exhausting $W_(T')$.
+Hence the old cokernel maps onto the new. Equal finite lengths make the map invertible. The kernel maps are identities in the common frame $S_B$.
+
+Passage to the charts
+Every pair of bounds $(a,b)$ is dominated by $(T,T)$ for $T>=max(a,b)$. This diagonal subsystem is cofinal. Its termwise colimit is precisely the localized difference complex. In the filtered enlargement exact colimits preserve cycles, boundaries and their quotients. The stable finite complex therefore maps quasi-isomorphically to the charts.
+
+The external input
+Manuscript I uses the disjoint-increment rule for the complex-valued diagram and concentration in degree zero on wide twists. Good truncation compares enlarged complexes with their sections. These are the additional hypotheses for the arithmetic identification.
+At width $-3$ a disjoint increase of five kills three units of obstruction and supplies two units of sections. The long exact sequence separates the two contributions to the change in characteristic.
+
+55  The diagram of lower twists  ·  p. 23
+A seam carries an additive packet of spectral values. A null twist has zero packets. For packet $alpha$ choose disjoint effective null seams $S_i=P_i+Q_i$ for $i=1,2$, with constituent packets $alpha,-alpha$. The two seams together give one allowance
+$ (mu(S_1+S_2),nu(S_1+S_2)). $
+Width requires choices whose total charges at each vertex fit its adjusted width.
+
+Failure of filteredness
+If $D$ has one nonzero packet $alpha$, the lower twists $D-P_1,D-P_2$ are null. Their pointwise maximum is $D$ because the constituents are disjoint. A common upper bound below $D$ would equal $D$, which is excluded.
+For a chain of $k$ increases between null twists below $D$, place the complex at its initial vertex in bar degree $-k$. Delete vertices with alternating signs, applying the first increase on the initial face. Multiply the internal differential by $(-1)^k$. If $D$ itself is null, appending it with sign $(-1)^(k+1)$ contracts the augmented diagram.
+
+A surviving cycle
+Consider lower indices $a,b$, upper indices $c,d$ and all four strict arrows, each the identity on a field. The normalized boundary sends $i j$ to $j-i$. The chain
+$ a c-a d-b c+b d $
+spans its kernel. There is no strict triangle, so this class survives in degree minus one. Adjoining a greatest vertex supplies four triangles whose signed sum fills the cycle.
+
+The section formula
+For wide $D$ on two axes, adding either $Q_i$ gives a wide null enlargement. Manuscript I identifies degree-zero sections with the intersection of their images $U,V$ in a common wide null object $W$. The intersection is the kernel of simultaneous reduction to $W\/U ⊕ W\/V$. The separated-increase theorem supplies the arithmetic identification.
+Negative cohomology in the four-arrow diagram explains the need for a vanishing theorem in the arithmetic construction.
+
+56  Scales of arithmetic evidence  ·  p. 23
+Near the centre write $L(1+t)=t^r u(t)$ with $u(0)!=0$. The order records the first nonvanishing degree. Multiplication by a nonzero constant leaves it fixed. Ratios between objects determine one common scale only after an absolute value is supplied.
+
+Arithmetic normalization
+In the conventions used for the cited abelian varieties over a number field $K$, the proposed comparison uses
+$ (Omega_K R_K abs("Sha") product_(v "finite") c_v)/(abs(A(K)_"tors") abs(A^∨(K)_"tors")). $
+The period factor includes differential and discriminant normalizations. The regulator uses the canonical pairing of the free lattices of the variety and its dual. The component factors are local. The formula requires the finiteness inputs of its source.
+For pairing matrix $H="diag"(2,3)$ the determinant is six. Replacing the second basis by $(2,0),(1,1)$ doubles it. Replacing both bases multiplies it by four. A list spanning rationally can therefore yield twenty-four instead of six.
+
+Scope of the comparison
+Manuscript III treats relative central volumes for specified lists over the rationals with geometrically isogenous products, equal rational ranks and a common realization. IV gives the absolute modulus on its branches. A separate number-field result supplies continuation and the sign on the real side. If $t^(-r)L(1+t)>0$ for small positive $t$ and has nonzero limit, the modulus determines that limit.
+
+Status of the research drafts
+Each Roman numeral links to a project draft. These pages compress mechanisms, hypotheses and examples. The original sources govern the theorem statements. Selected Lean checks cover individual steps. A finite computation supplies evidence only at its tested parameters.
+Ben Krueger directed and curated the project. OpenAI Codex developed the exposition and calculations. The original paired guide occupies pages 1–16. Volume III occupies pages 17–23. Research follows on pages 24–32.
+
+57  Arithmetic growth  ·  p. 24
+For an integral homogeneous map of degree $d$, take the least valuation among coefficients of its iterates. Composition multiplies degrees. Normalizing the accumulated valuation by $d^n$ turns successive contributions into a positional expansion. A finite rule can thereby specify a nonperiodic real number.
+[I] Ternary quadratic iteration with integer coefficients can generate Liouville growth. Long gaps in the contributing indices give exceptional rational approximants. Dependence questions require comparing intersections of the underlying integer orbits.
+
+Finite tails
+The fractional parts of $d^n x$ visit finitely many values for rational $x$. Conversely a repetition at $i<j$ implies $(d^j-d^i)x$ is integral. A dynamical rationality test must therefore control the observed tails.
+[II] The critical geometry of low-degree maps supplies tests through bounded polynomial observations. A formal equivalence with finitely many tails gives an algorithm only when the necessary observations can themselves be bounded or decided.
+[III] Prices attached to directions of a tensor power can change with depth. A minimizing cover at one depth need not remain optimal after the prices move. The relevant limiting threshold depends on which covers are admitted.
+[IV] A binary tree with positive integral spin weights can encode Liouville growth. Merging boundary labels replaces their separate weights by sums. At two the weights one and one combine to a weight of valuation one although both inputs have valuation zero.
+The normalization concerns an arithmetic observable of the iterates. The degree sequence alone gives the denominators and leaves the digits undetermined.
+
+58  Probes and products  ·  p. 24
+An observation specifies a map from admissible inputs to responses. Its fibres are the remaining possibilities after the reading. The cost of identifying a law depends on the available probes and on the information returned by each probe.
+[V] A pure tensor probe contracts against one vector per axis. The zero response tests incidence. A known reference can turn the test into a comparison with a prescribed value. With the test $v_p(x-a)>=k$ the positive fibre is a residue ball.
+[VI] For a binary biquadratic form the answer to a dyadic probe can be capped at a fixed precision. A fixed list must separate all relevant profiles at once. An adaptive tree separates only the profiles remaining at a node.
+[VII] On a tree of singular quartic profiles, complexity depends on the distribution of branches. Root multiplicity alone can leave several distinct costs possible. Depth measures the longest experiment, while the number of nodes measures its installed contingencies.
+
+Multiplication as an instrument
+[VIII] A group multiplication tensor may be restricted on its inputs and projected on its output. Iterating the projected operation inserts the projection between every two products. Associativity of the ambient group does not imply associativity of the restricted rule.
+[IX] Two nonisomorphic groups may agree on lower-arity profiles. The first separating experiment depends on how many inputs can be combined and on whether they share a common labeling.
+In the two algebras with mixed products zero, $a^2=b$, $b^2=c$, the alternatives $c^2=0,a$ agree through two products starting from $a$. With reuse, the third squaring distinguishes them.
+
+59  Arithmetic under feedback  ·  p. 25
+[X] Perturbing the coefficients of an iteration and changing its initial state alter distinct data. A complicated expansion may be supplied by the initial state. To attribute its digits to the recurrence one must control the description and height of that state.
+[XI] A single static tensor orbit can have linear, Fibonacci, Tribonacci and maximal exponential counts of distinguishable dyadic rates under feedback. In the cited binary family the class is determined modulo four. The number of rates and their prevalence under an input distribution are independent questions.
+
+An intertwining equation
+[XII] For a dynamical embedding $j$, require $j F=G j$. Iterating gives $j F^n=G^n j$. A static restriction with different input and output changes can fail this equation already at the second application. Spectral restrictions and catalytic resources must respect the return map.
+[XIII] When state and tensor evolve jointly, a stationary kernel leaves room for changes of the integral image. For instance multiplication by $2^n$ has zero kernel at every stage and lattice index $2^n$.
+[XIV] An expanding angular variable coupled to a memory can transmit small errors repeatedly. A trapping estimate controls the allowed region. A recovery estimate controls whether two memory values can be distinguished there.
+
+Independent pairs
+A binary tree applies the same bilinear gate on $K^n$ to $m$ independent pairs and then to successive pairs of outputs. The three factors collect left inputs, right inputs and the root. If $A,B$ are the two input flattening ranks, then
+$ max(A,B) lt.eq R(T_m) lt.eq n min(A,B). $
+Expand on bases of the smaller input support and the root. Each coefficient is a linear form on the remaining input.
+A first derivative may grow exponentially along one direction while a specified perturbation has zero projection onto that direction. The observed response requires both the expansion and the coupling.
+
+60  Arithmetic costs of iteration  ·  p. 25
+[XV] A parameter shared between the memory update and the expanding motion can excite an unstable direction or cancel its own effect. In the linearized scalar recurrence $x_(n+1)=a x_n+b_n$, one has
+$ x_n=a^n (x_0+sum_(j=0)^(n-1) b_j/a^(j+1)) $
+for nonzero $a$. The coefficient multiplying the expanding solution can vanish in the limit.
+[XVI] Separate changes of frame may split two operators without providing one splitting for both. Switching between the frames inserts a transition matrix at each return. Counting distinguishable states at finite precision detects the accumulated coupling.
+[XVII] A lower bound on the information needed to produce a proposed arithmetic rate can exclude a finite memory model. Such a necessary condition leaves existence of a realizing system open.
+
+Coefficient and observation costs
+[XVIII] Charge coefficient primes, seed height and the observations accessible to the predictor separately. Encoding a sequence into the seed moves its cost out of the update rule. Realizing a growth rate and predicting it from a restricted record give different optimization problems.
+[XIX] A rational frame may reduce one coordinate by introducing a denominator in another. Integral reversible frames preserve the lattice. Over a discrete valuation ring, the valuations of successive determinantal ideals recover the sums of the smallest invariant exponents.
+For the diagonal $(2,4)$ the least entry valuation is one and the determinant valuation is three. For $(1,8)$ they are zero and three. The same index leaves different intermediate divisibility tests.
+
+61  The geometry of a reading  ·  p. 26
+[XX] Multiple views recover a tensor when the common kernel of the measurement maps misses all admissible nonzero differences. For a linear class this reduces to full column rank of the stacked matrix. Periodic and geometric restrictions can prevent a nominal number of views from achieving that rank.
+
+Design with noise
+If $y=A x+e$ and $A$ has full column rank, least squares gives an error bounded in Euclidean norm by
+$ norm(e)/sigma_"min"(A). $
+Two nearly parallel unit rows can be independent and still amplify a transverse perturbation. For rows $(1,0)$ and $(1,h)$, recovering the second coordinate requires division of a difference by $h$. Integral sensor design must account for the cost of making $h$ small or large.
+[XXI] Prediction complexity is relative to the observable. For linear dynamics and reading $c$, the first $r$ outputs are the rows $c,c A,…,c A^(r-1)$ applied to the state. A large hidden state may project to a short recurrence.
+[XXII] Two laws can agree on ordinary internal transcripts yet disagree on perturbations. Expanding the response at a controlled input reveals the first nonzero derivative of their difference. In positive characteristic the coefficient of the first nonzero power is safer than ordinary differentiation.
+[XXIII] A shared marked reference can expose integral structure invisible to unmarked internal readings. Its construction, precision and permitted transformations enter the observation problem.
+A pair of sensors can recover every rational input while missing residue classes integrally. For the two-root evaluation in Chapter Three, inversion divides by two.
+
+62  Common records  ·  p. 26
+[XXIV] Suppose two readers separately maintain summaries $r_1,r_2$. Their joint label is an element of the image of $(r_1,r_2)$. Its cost depends on reachable pairs. A purported compression must preserve both answer maps and descend through every allowed update.
+
+Compatibility of predictions
+On a square of states let a record identify the two diagonally opposite vertices. A horizontal flip preserves this identification only if the remaining pair is also identified. Requiring one update has generated a second relation. Closing all such relations can force two required answers to coincide, ruling out the proposed record.
+[XXV] Ordinary consistency costs may agree for nonisomorphic algebras. Coupling experiments through common arguments changes the information available. A known unit and access to products in a single frame can make the structure constants observable.
+[XXVI] A scalar transcript with no cost oracle supports only lower bounds valid for every compatible realization. Minimize cost on the full fibre of the transcript. To force a larger lower bound one must exclude each cheaper competing realization by an allowed experiment.
+
+An operational criterion
+For a law $F$ and observation $r$, the rule $r(x) arrow.r r(F x)$ is a function exactly when equality of the input readings implies equality after the update. The smallest refinement sufficient for all future readings partitions states by their complete response functions.
+Maintaining a shared parity requires one bit under disclosed flips. A pair of separate observers can each know a present answer without knowing the increment required by the other. The communication protocol determines which information becomes common.
+
+63  Reconstructing a space  ·  p. 27
+[XXVII] For deterministic experiments declare two states equivalent when every future experiment returns the same result. Prefixing an experiment by one allowed operation proves that operations descend to the quotient. Every exact observer distinguishes its classes. A valuation can be probed by translated one-bit membership tests.
+
+Nested partitions
+At level $j$, equality modulo $p^j$ partitions the integers into residue balls. The largest $j$ for which two points share a ball gives the valuation of their difference. The associated distance is $p^(-j)$. Sharing a ball is transitive, giving the strong triangle inequality.
+[XXVIII] Removing the addresses of tests changes the reconstruction problem. A list of block sizes need not specify which blocks at successive levels contain one another. A landmark measures distances from a fixed address. Adaptive landmarks can depend on the cell already identified.
+[XXIX] Reversibility requires each permitted bijection of the states to act by a permutation of the retained classes when inverse operations are also admitted. If two classes merge, reversing the move cannot restore the distinction. Thus the memory needed to track a geometry may exceed the memory for a single dimension estimate.
+
+Finite separation
+For an observer with $M$ distinguishable classes, a binary answer tree of depth $h$ has at most $2^h$ leaves. Hence $h>=ceil(log_2 M)$ if all classes must be identified. This bound says nothing about whether a balanced split exists among the admissible questions.
+An abstract quotient, its metric, and a choice of coordinates on it require successively more information.
+
+64  Exchange and probability  ·  p. 27
+[XXX] Suppose a fixed-length encoding must put $a$ distinguishable labels into $b$ labels per tick. After $r$ independent inputs and $s$ ticks, injectivity requires $a^r<=b^s$. Unrestricted block coding attains the ceiling of $r log_b a$. Intermediate deadlines, causal cuts and local memories can strengthen this inequality.
+
+Exchange rates
+A record can have different effective dimensions at coarse and fine resolutions. To compare two instruments, specify both the tolerated indistinguishability and the number of permitted steps. A rate obtained by concatenating independent blocks assumes that the boundary state can be initialized for the next block.
+[XXXI] For a marked return on a stochastic graph the labels of traversed edges can retain information lost by a return time alone. Multiplying transition probabilities around a closed path cancels reciprocal changes of vertex weights. Exact simulation from a fixed number of uniform $b$-ary inputs gives probabilities with denominator dividing a power of $b$.
+[XXXII] Independent restarts multiply event probabilities. Disjoint alternatives add them. With exact comparison, the field generated by visible probabilities becomes an invariant of the experiment. Recovering a probability to a fixed numerical tolerance does not certify a polynomial identity in that field.
+
+Two scales of access
+A machine with two outcomes may use a biased coin with a transcendental parameter. Its visible alphabet remains binary. The arithmetic field of its exact word probabilities can already contain that parameter when the one-step events are accessible.
+The number of symbols, the field of probabilities and the reversible memory required by updates are independent specifications.
+
+65  Order, rounding and machines  ·  p. 28
+[XXXIII] In the restricted training-order experiment, cyclic strides and reversals change the order of update maps. For affine steps $F_i(x)=A_i x+b_i$, interchanging two steps changes the linear term by a commutator and the translation by
+$ (A_2-I)b_1-(A_1-I)b_2. $
+A discounted force and ordered curvature terms account for different parts of this effect. A predictor on the tested order family requires a separate check before extension to arbitrary schedules.
+[XXXIV] A compensated orthonormal change of frame preserves the unrounded comparison. Rounding to a fixed square grid need not commute with it. Two contracting steps can reverse a strict preference between schedules.
+[XXXV] Every finite self-map can be embedded in nearest-integer iteration of a rational affine contraction whose second exact iterate is constant. If the linear part satisfies $A^2=0$, the exact second iterate is $A b+b$. Rounding errors inserted between steps still travel through $A$.
+[XXXVI] In the specified local block model the first admissible mixing of grid directions is governed by orthogonal matrices over the radix localization beyond signed permutations. Denominators and block size constrain which changes are possible.
+
+Timing
+Four decimal digits admit $10^4$ words. Nine labels over five ticks admit $9^5$ transcripts. The workshop realizes this exchange. A fifth digit fits the aggregate count at six ticks, yet the causal cut of the stated protocol prevents that exchange.
+Counting final words gives an endpoint bound. At each intermediate cut only information already available can be transmitted.
+
+66  Memory and physical profiles  ·  p. 28
+[XXXVII] For three fair bits, store the majority and guess a uniformly requested coordinate. The two constant inputs give six correct answers and the other six give twelve. Accuracy is $18/24$. Yet $100$ and $010$ have the same majority and flipping the first bit separates them.
+Under exact updates for all flips and cyclic shifts, the stated three-bit model permits no advantage over chance on individual coordinates with two stored bits. One bit still tracks total parity exactly. The loss concerns a specified question under a specified action.
+[XXXVIII] A rigid profile library can require spatial spread and collective inertia to meet a worst-label readout condition. In the metric graph example, stationary edge waves vanish at the terminals. Their outgoing derivatives must still balance.
+
+Five parallel paths
+Assign amplitudes $(a,b,c,-b,-a-c)$ to paths containing one through five half waves. The even-path amplitudes sum to zero. The odd-path amplitudes also sum to zero. Both the ordinary and alternating sums therefore vanish. Terminal data can miss a three-parameter family of interior modes.
+[XXXIX] A nonlinear field model with massless linear polarizations supports a localized travelling transition with nonzero rest energy. Linearizing about the background and moving a whole profile are distinct calculations. Confinement of a collective orientation adds an energy cost under the model’s boundary conditions.
+The field examples specify particular equations and costs. They establish no general law identifying information content with physical mass.
+
+67  The cost of a carrier  ·  p. 29
+[XL] In an oscillator code, each occupied direction requires support. Relative motion may store distinctions outside a count of the nominal labels. Under independent failures with per-support probability $p$, the probability that all $m$ supports survive is $(1-p)^m$. Protection prices require a failure model.
+[XLI] With positive prescribed coefficients $a,b$ the energy
+$ E(r)=a r+b/r $
+has minimum $2 sqrt(a b)$ at $r=sqrt(b/a)$. Changing either price changes the selected scale. In the phase-label model the available labels form a modular sumset constrained by mode count and occupation. A persistent pointer must itself be stored.
+[XLII] Noisy relative observations give a graph with edge precisions. For independent additive noise, the information matrix on the complement of constants is a weighted graph Laplacian. Loss of records changes effective resistances. Divisible precision and indivisible installed records lead to different design problems.
+[XLIII] Each edge receives a gain times the precision of its estimate from the other edges. This excludes its own reading. In the finite two-vertex-connected simple graph setting the draft proves convergence of the simultaneous update when a positive fixed point exists.
+
+An elementary check
+Along a two-edge path with independent unit variances, the sum has variance two and precision one half. A second independent path in parallel doubles that precision. Two paths sharing noise cannot be combined by this rule without their covariance.
+A geometry obtained by optimizing an assumed observer cost inherits its choice of admissible comparisons, noise law and units.
+
+68  Boundaries and schedules  ·  p. 29
+[XLIV] A noisy observer receives a label and a position from a partitioned source. Coarse averaging may make the law resemble a fair choice between two apparent copies. Moving a partition preserves total volume. Approximation is priced through the boundary visible at the sampling scale.
+[XLV] For products of cycles with the specified even window divisors, the hiding problem reduces to stripes and a weighted transversal. A witnessing family must detect at least one nonzero local average for every affordable sign pattern.
+
+An exact cancellation
+An alternating sign on an even cycle has zero average on every even consecutive window. Every odd window leaves a signed sum of magnitude one. Paying for one additional site can therefore change identifiability even when the window centre is unchanged.
+[XLVI] On the one-sided binary rule adding the left neighbour, $t$ ticks give the binomial coefficients of $(1+x)^t$ modulo two. With the stated deadline $2j$, one reading per site admits a uniform realizing seed relative to the record. Two readings per site change the strength of the finite-to-global assertion.
+[XLVII] A two-tick moving probe modulo $m$ with a fixed periodic erasure schedule admits a computable selector of bounded lookahead. Variable schedules can encode the compactness problem of weak König’s lemma even at zero erasure density, over the base theory of the draft.
+The existence of compatible seeds for each finite prefix and a rule selecting one infinite seed are logically distinct requirements.
+
+69  Wiring and delayed information  ·  p. 30
+[XLVIII] One symmetric binary-valued tensor of side $n$ on a trivalent tree supplies an identity minor of order $(n-1)^c$ for a leaf split of cut size $c$. Each cut index gives at most $n$ independent labels, so the cut bound is $n^c$. The lower minor works over every field.
+
+Small systems and large powers
+For the triangle, restricting three binary edges cannot give a four-label diagonal. On large tensor powers one can retain compatible triples by arranging labels in progression-free sets. The finite obstruction and an asymptotic rate concern different quantifiers. An approximation must additionally specify how cancellation is priced.
+[XLIX] In the response model, controls enter through edge differences. If $B$ is the incidence matrix and $W$ the diagonal weight matrix, the quadratic response is $B^t W B$. The constant mode costs zero. Each ordinary edge contributes twice its weight to the trace. Reallocating the weights changes the spectrum while preserving the trace at fixed total weight.
+[L] A receiver obtains side information while requesting finer readings of a single fixed input. In the nested homomorphic model the transcript count reflects what earlier messages still resolve at later deadlines. For graph differences, digitwise freedom is counted by unpinned vertices less unpinned components.
+
+One digit
+A free connected component on $v$ vertices gives $v-1$ independent binary differences. Pinning one vertex leaves $v-1$ unknowns but removes the common shift. A later pin can make a previously transmitted difference redundant.
+Peak standalone cost ignores whether one earlier transcript is compatible with all later refinements.
+
+70  Feedback and learning  ·  p. 30
+[LI] In the two-bank experiment reverse which connections are cheap to update while keeping the bit budget fixed. Compare predictions before and after removing a bank. Replaying the same gradient stream isolates the codec response. Retraining allows the gradients themselves to change. These comparisons estimate different effects.
+Four requests of $1/4$ round separately to zero. With the unsent remainder carried forward and ties rounded to even, the successive inputs are $1/4,1/2,3/4,0$. The messages $0,0,1,0$ now sum to one. At every step the cumulative error equals the remainder.
+
+Lifting a finite prescription
+[LII] Every finite word may extend to an admissible infinite output for each prompt. The chosen word can nevertheless restrict the future choices differently for different prompts. Under the draft’s quantifiers in ZF with dependent choice, visible prompts and erased prompts give different requirements on private states. With erased prompts the retained states must admit a surjection onto the reals in the construction.
+[LIII] Let $X$ contain lesson inputs, $Y$ required output changes and $P$ protected inputs. An adapter $D$ must satisfy
+$ D [X thin P]=[Y thin 0]. $
+Existence is equivalent to inclusion of the input kernel in the target kernel for the two displayed blocks. Indeed the rule on the input image is well defined exactly then. Extend by zero on a complement. Its image is the span of the columns of $Y$. This attains the necessary rank lower bound.
+The proof concerns one unrestricted linear layer. A frozen language-model head must respect the image of its logit map modulo constant shifts. A fixed activation mask can impose further routing constraints.
+Minimum teaching examples measure identification of a policy. Minimum update rank measures realization subject to the protected subspace.
+
+71  Observation and repair  ·  p. 31
+[LIV] On $m$ internally disjoint paths joining two terminals, an exact edge difference has the same path sum on every route. One edit can correct one dissenting path. With alphabet a group of size $q$, a budget of $k$ complete reads and $r$ corrections before seeing the hidden entries, the minimax distance remaining is
+$ m-max(ceil(m/q),min(k,ceil(k/q)+r)). $
+The first guarantee comes from the largest class of all sums. The second comes from enlarging a largest observed class using the edits. Partial path sums leave a free final edge. The converse distributes the unseen sums adversarially.
+Paths read | Edits allowed | Distance left
+4 | 2 | 4
+6 | 2 | 3
+7 | 2 | 2
+8 | 2 | 2
+Here $m=8,q=2$. At three reads per path, seven paths cost twenty-one readings. Testing a promised obstruction and committing to a common repair have different success conditions.
+[LV] In the six-edge informational cohomology example, four binary readings determine which fifth to take. Every fixed plan needs six for the stated correction radius. The crucial datum is which actions work on all completions of the transcript.
+[LVI] Charging for internal work changes the optimum. A thousand bits determine their parity, but computing it with binary addition requires 999 gates. A supplied parity wire moves work into the instrument. Adaptive installation charges the union of possible questions. A run pays only along its realized branch.
+For a leaf with possible inputs $F$, one proposed edit must work for each member of $F$. Minimizing after revealing the member would describe a different experiment.
+
+72  Transport of a choice  ·  p. 31
+[LVII] Given a changing observation, a lift is a compatible choice of hidden explanation. At each stage several choices may be equally accurate. The cost of modifying the stored explanation depends on the path through those fibres. In the ten-cell example the closing condition distinguishes a ten-write trajectory from a mistaken commitment requiring eighteen.
+
+Nonzero fibres
+[LVIII] Retain cochains modulo coboundaries with the minimum weight in each coset. Over zero measured differential this gives cohomology. Over a nonzero differential the compatible classes form a torsor. Choosing an origin in each fibre writes transport as a linear action and a measurement-dependent offset. Homotopic maps can agree on cohomology while moving that origin differently.
+[LIX] On a growing path, learning late which arm survives can require changing a number of sites proportional to the final length. The price depends on when writes are allowed. Composing affine transports $(A,b)$ and $(C,d)$ in that order gives $(C A,C b+d)$. Recording just the diagonal maps loses the transported offset.
+
+Temporary inconsistency
+[LX] Flip one binary site at a time between the two constant assignments on a tree. Each intermediate defect is an edge crossing the flipped set. The minimum peak is the cutwidth in this model. Total writes and peak defects separate already on nine sites.
+Tree | Writes | Peak
+path | 9 | 1
+star | 9 | 4
+On a star with eight leaves, if $j$ leaves precede the centre, the switch sees $j$ and $8-j$ crossing edges on its two sides. Balancing gives four. A path admits a traversal with only the moving boundary exposed.
+For a fixed defect budget, retain admissible states and join one-write neighbours. Connectivity tests feasibility. Shortest path length measures writes.
+
+73  Prime observations  ·  p. 32
+[LXI] On the Fano plane, points and lines have matching individual cycle lists. A pair of shears with a common axis and distinct centres fixes three points and one line. A single relabeling for both transformations is stronger than separate conjugacies. In the independent flag model full sample reuse changes the required order from $q^2$ pair tests to $q$ samples. The sampling hypothesis needs separate justification for primes.
+[LXII] For every $d>=2$ the draft constructs transitive actions agreeing up to joint relabeling on each shorter tuple and separated by a $d$-tuple. At binary order three a construction allowing several orbits needs only thirty labels. The displayed transitive register uses 256. Label count, register dimension and tuple length are separate resources.
+[LXIII] For a hidden transitive cyclic quotient on $p^h$ labels of a free register of rank $d>=2$ modulo $p^h$, the deterministic worst-case number of named cycle queries is
+$ 1+(p-1)h(d-1). $
+A full cycle supplies a reference. Increasing depth counts additional liftable characters under the stated hypotheses.
+[LXIV] Price an eligible prime by its logarithm. The price of a branch is the logarithm of its prime product. In a fixed-rank cyclotomic family at fixed $p$, optimal fixed cost has order $h p^h$ and adaptive worst-case cost has order $h^2$.
+[LXV] Independent quadratic fields can realize finite separating binary tests with prescribed positive integral costs up to the stated rescaling and approximation. An abstract symmetry can exchange two families while leaving their named prime costs unequal.
+Cycle type forgets the names of the labels. A joint comparison restores a shared frame. Neither operation specifies which rational primes are cheap.
+
+74  Realizable linking tables  ·  p. 32
+[LXVI] For $2^k$ real quadratic candidates with binary unramified tests, attaining the absolute price floor requires all words on the first $k$ primes. Even bounded additive slack forces a discriminant cost of order at least $2^k ln k$. Permitting ramification changes the alphabet.
+[LXVII] At fixed elementary abelian rank the local partition function predicts an exponential discovery rate under simultaneous logarithmic price and discriminant limits. A uniform realization bound is essential. The later draft removes GRH for the earlier exponential rate. The sharper exact-coverage estimate remains conditional.
+[LXVIII] For the prescribed quadratic square classes the full local record is $(x,M x)$ over the binary field. The residual $y-M x$ detects compatibility. Exactly $2^k$ of $4^k$ pairs lift, a loss of one bit per place. Every individual pair can still occur at each place when the zero-diagonal matrix has no zero row.
+[LXIX] With linear offsets of dimension $t$ containing $e$ coordinate unit vectors, the forbidden-word language admits $2^(t(t+1)/2-e)$ labeled residue matrices in the stated symmetric model. Symmetric forms on the offset space contribute $t(t+1)/2$ bits. Erasing the diagonal loses $e$. Even a recovered zero matrix leaves higher Rédei signs undetermined.
+[LXX] With shorter observations zero, shuffle relations leave $(d-1)!$ free bits per support of $d$ distinct input letters in the linking construction. Anchor one letter first. The remaining orders follow by shuffling. For three inputs only two of six bits are free.
+Across $m$ base labels the count is $binom(m,d)(d-1)!$. Disjoint input alphabets give rectangular binary tensors. Existence of a realizing prime, density in a fixed quotient and the least size of a witness are three separate assertions.
+
+75  Tensor operations  ·  pp. 1–3, 17  ·  p. 33
+*Tensor product.* The space $U tensor V$ is generated by symbols $u tensor v$ subject to bilinearity. A bilinear map on $U times V$ factors uniquely through a linear map on this space. For finite dimensions $m,n$, the products of basis elements form a basis of size $m n$.
+*Duality and contraction.* The dual $V^*$ is the space of linear forms on $V$. Evaluation pairs a form with a vector. On two factors of a larger tensor this pairing is a contraction. In dual bases its coordinate expression is a sum over one common index.
+$ (A B)_(i k)=sum_j A_(i j) B_(j k). $
+*Gram matrix.* For real column vectors $v_i$ assembled in $X$, the matrix $G=X^top X$ records their inner products. The identity $a^top G a=norm(X a)^2$ gives $ker G=ker X$.
+*Simple tensor and rank.* A simple tensor is a product of vectors, one from each factor. The rank $R(T)$ is the least number of simple summands with sum $T$, over the specified field.
+*Flattening.* A partition of the factors into two groups presents $T$ as a linear map from the dual of one group to the other. Every simple summand has matrix rank at most one. Consequently
+$ "rank"(T_(A mid B)) lt.eq R(T). $
+*Restriction.* Applying a linear map to each factor gives a restriction of a tensor. Each simple summand remains simple or vanishes, so rank cannot increase. For a common change of basis all the maps are invertible and the reverse inequality follows as well.
+*Border rank.* Over $CC$ this is the least $r$ for which $T$ belongs to the closure of the tensors of rank at most $r$. A limiting expression can have unbounded coefficients.
+For independent powers the corresponding factors are grouped together. Submultiplicativity gives the asymptotic rank $lim_(n arrow.r infinity) R(T^(tensor n))^(1/n)$.
+
+76  Integral structure  ·  pp. 3–8, 17–19  ·  p. 33
+*Lattice.* A full lattice $L=B ZZ^n$ in $RR^n$ has an invertible basis matrix $B$. Its covolume is $abs(det B)$. Its dual consists of the vectors with integral pairing against every element of $L$.
+$ L^*=(B^top)^(-1) ZZ^n. $
+*Index.* For a subgroup $M subset.eq L$, the index counts cosets. If $M$ is a full sublattice, its covolume equals the index times the covolume of $L$.
+*Smith factors.* Integral changes of basis put an integer matrix $A$ of rank $r$ in diagonal form with positive entries $d_1 ∣ dots.c ∣ d_r$. For $A:ZZ^n arrow.r ZZ^m$ the group of reports modulo attainable reports is
+$ "coker" A ≃ ZZ^(m-r) ⊕ ⨁_(i=1)^r ZZ\/d_i ZZ. $
+*Valuation.* At a prime $p$, write a nonzero rational $x=p^a u/v$ with $p$ dividing neither integer $u,v$. Then $v_p(x)=a$ and $abs(x)_p=p^(-a)$. At zero the valuation is infinite. With the usual real absolute value the product formula reads
+$ abs(x)_infinity product_p abs(x)_p=1 quad (x != 0). $
+*Completion.* The field $QQ_p$ is the completion of $QQ$ in this absolute value. Its valuation ring $ZZ_p$ consists of the elements of absolute value at most one. Reduction modulo $p$ gives the residue field $FF_p$.
+*Local index.* If $A$ is a square integral matrix of nonzero determinant, the order of the $p$-primary part of its cokernel is $p^(v_p(det A))$. This follows by multiplying the prime powers in its Smith factors.
+*Height.* For a rational projective point in primitive integral coordinates, the logarithmic height in the maximum norm is
+$ h([a_0:dots.c:a_n])=log max_i abs(a_i). $
+The two primitive representatives differ by a common sign. This accounts for the independence of the formula from that choice.
+
+77  Schemes and bundles  ·  pp. 17–19  ·  p. 34
+*Spectrum.* The points of $"Spec"(R)$ are the prime ideals of a commutative ring $R$. The basic open set $D(f)$ consists of primes omitting $f$. Its ring of functions is $R[1/f]$.
+*Generic and closed points.* In $"Spec"(ZZ)$ the generic point $(0)$ has residue field $QQ$. The closed point $(p)$ has residue field $FF_p$. The closure of a point consists of the primes containing it.
+*Base.* A scheme over $S$ is equipped with a morphism to $S$. A field base for $"Spec"(ZZ)$ would require a unital map from a field to $ZZ$. Positive characteristic precludes this, and in characteristic zero the image of two would have to be a unit.
+*Fibre product.* Two schemes over the same base have a product relative to that base. On affine schemes the corresponding operation on rings is
+$ "Spec"(A) times_("Spec"(R)) "Spec"(B) $
+$ " " ≃ "Spec"(A tensor_R B). $
+Thus the product of two copies of $"Spec"(ZZ)$ over itself has a single arithmetic coordinate.
+*Pullback.* Along $"Spec"(B) arrow.r "Spec"(A)$ induced by $A arrow.r B$, an $A$-module $M$ gives the $B$-module $B tensor_A M$. Pullback to a point gives the fibre by taking $B$ to be its residue field.
+*Vector bundle.* A locally free sheaf of finite rank has bases on an open cover. In a fixed convention its transition matrices satisfy $G_(i j) G_(j k)=G_(i k)$ on triple intersections. Rank one gives a line bundle.
+*Twist.* On the projective line, the local expressions for a section of $cal(O)(n)$ obey $f_U(t)=t^n f_V(1/t)$. With $x_+=max(x,0)$ the dimensions are
+$ h^0=(n+1)_+, quad h^1=(-n-1)_+. $
+For $n=-2$ the single missing Laurent power is $t^(-1)$. It represents a basis of first cohomology.
+
+78  Frobenius and shtukas  ·  pp. 18, 22  ·  p. 34
+*Frobenius.* In characteristic $p$ the map $x arrow.r x^p$ is a ring endomorphism. For $q=p^f$ its $f$th iterate fixes $FF_q$. On a product $X times_(FF_q) S$, partial Frobenius $sigma=1_X times F_(q,S)$ acts on the parameter.
+*Semilinearity.* A map $F$ additive in vectors is $sigma$-semilinear if $F(a v)=sigma(a)F(v)$. In a basis $F(v)=C sigma(v)$. The substitution $v=P w$ gives
+$ C'=P^(-1) C sigma(P). $
+*Leg and modification.* A morphism $S arrow.r X$ specifies a graph in the product. Along such a graph two bundles may differ while remaining identified on its complement. Locally at a smooth curve point the relative lattice exponents measure this modification.
+*Classical shtuka.* In the single comparison convention a bundle $E$ on the product carries an isomorphism off the legs
+$ phi:sigma^* E bar.v_U arrow.r E bar.v_U, $
+where $U$ is their complement. Bounds prescribe the allowed modifications. A zero and a pole of a rational function give the rank-one example on page 18.
+*Mixed characteristic.* In the analytic construction a characteristic-zero untilt determines a leg. In the geometric setting of page 18 its equation in the Witt ring is $xi=[ϖ]-p$. The quotient by $xi$ recovers $cal(O)_C$.
+*Formal arithmetic system.* In the effective model over $ZZ[[h]]$, substitution acts by $psi_s(h)=(1+h)^s-1$. Comparisons satisfy
+$ C_(s t)=C_s psi_s(C_t). $
+*Effective line.* For each prime $p$ the comparison generates the ideal $(c_p^(k_p))$ with $k_p >= 0$ and $c_p=psi_p(h)/h$. Specialization at $h=0$ gives $abs(C_p(0))=p^(k_p)$.
+For a line the first jet is the class $a_s+b_s h$ modulo $h^2$. A single frame $1+u h$ changes every $b_s$ by $(s-1)a_s u$.
+
+79  Complexes and gluing  ·  pp. 19, 22–23  ·  p. 35
+*Cochain complex.* A sequence of maps $d^i:C^i arrow.r C^(i+1)$ with $d^(i+1)d^i=0$ has cycles $Z^i=ker d^i$ and boundaries $B^i="im" d^(i-1)$. Its cohomology is
+$ H^i(C)=Z^i\/B^i. $
+*Exactness.* At a term of an exact sequence the incoming image equals the outgoing kernel. A complex exact in every degree is acyclic. A cochain map inducing an isomorphism on every cohomology group is a quasi-isomorphism.
+*Connecting homomorphism.* In a short exact sequence $0 arrow.r A arrow.r B arrow.r C arrow.r 0$ of complexes, a cycle $c$ of degree $i$ lifts to $b$ in $B^i$. Its differential comes from a unique cycle $a$ in $A^(i+1)$. The class $[c]$ maps to $[a]$. A change of lift adds a boundary.
+*Homotopy fibre.* For a cochain map $f:A arrow.r B$ the degree $i$ terms are $A^i ⊕ B^(i-1)$, with differential
+$ (x,y) arrow.r (d x,f x-d y). $
+A cycle includes a choice of primitive for the image of $x$.
+*Čech difference.* Two local sections restrict to the overlap. Their difference, expressed in one frame, vanishes precisely when the sections glue. For a two-affine cover with affine intersection and a quasi-coherent sheaf the cokernel computes $H^1$.
+*Filtered colimit.* In a directed system every pair of indices admits a common upper bound. For modules, elements agree in the colimit precisely when their images agree at some later stage. Exactness of filtered colimits permits passage to cohomology.
+*Euler characteristic.* For finite-dimensional cohomology vanishing outside finitely many degrees,
+$ chi(C)=sum_i (-1)^i dim H^i(C). $
+In an abelian category with additive length, finite alternating sums of lengths satisfy the corresponding additivity law.
+
+80  Arithmetic sections  ·  pp. 19–23  ·  p. 35
+*Axis and bound.* In the synthetic construction an axis is an arithmetic coordinate of the section problem. A bound $B$ specifies the allowed growth. The object $S_B$ of sections belongs to the coefficient category of manuscript I. Increasing a bound gives an inclusion.
+*Minimum law.* Within a common enlargement, simultaneous satisfaction of two bounds gives
+$ S_B inter S_C=S_(min(B,C)). $
+The minimum is pointwise. Additive length alone would leave the relative position of the two subobjects undetermined.
+*Chart complex.* Let $U,V$ denote the sections after separate increases at disjoint places, and $W$ those after both increases. The complex in degrees zero and one is
+$ U ⊕ V arrow.r^((u,v) arrow.r u-v) W. $
+Its kernel identifies with $U inter V$ by the diagonal map. Its cokernel is $W\/(U+V)$. If both increases are $T$ and the length law is $w_+$, the latter length is
+$ (w+2T)_+ - 2(w+T)_+ + w_+. $
+*Stability.* A transition is a quasi-isomorphism once both cohomology maps are isomorphisms. For the cokernel in Proposition 16.1 this follows from surjectivity and equality of finite lengths.
+*Profile and energy.* In the two-axis formula of manuscript I the transform of the prescribed profile is
+$ P(s)=integral exp(s t)p(t) dif t. $
+With $u=a-P(0)$ and $v=b-P(1)$, the characteristic under the stated spectral hypotheses is
+$ chi=u v-1/2 sum_rho abs(P(rho))^2. $
+Finite coefficients require a separate construction. Manuscript II uses labelled partitions of the unit and common refinement. Tensoring a rational vector space with a finite abelian group over $ZZ$ gives zero.
+
+81  Arithmetic classes  ·  pp. 21, 23  ·  p. 36
+*Torsion.* For an abelian variety $A$ over a number field $k$, $A[n]$ denotes the kernel of multiplication by a positive integer $n$. A division point of $P in A(k)$ is a geometric point $Q$ with $n Q=P$.
+*Kummer map.* Write $G_k$ for the absolute Galois group. The difference $g Q-Q$ lies in $A[n]$. Its cohomology class is independent of the division point and defines an injection
+$ A(k)\/n A(k) arrow.r H^1(G_k,A[n]). $
+*Selmer group.* The subgroup $"Sel"_n(A\/k)$ consists of classes in this last group whose restrictions at all places $v$ lie in the corresponding local Kummer images.
+*Tate–Shafarevich group.* A torsor class belongs to $"Sha"(A\/k)$ when it is trivial over every completion. Thus
+$ "Sha"(A\/k)=ker(H^1(k,A) arrow.r product_v H^1(k_v,A)). $
+The quotient of the Selmer group by the global Kummer image is $"Sha"(A\/k)[n]$. This assertion requires no finiteness hypothesis on the entire group.
+*Regulator.* For a specified height pairing on free lattices of equal rank, the regulator is the determinant of its matrix in chosen bases, with absolute value when a volume is intended. Passing to sublattices of indices $i,j$ multiplies the absolute determinant by $i j$.
+*Leading coefficient.* If a function $L$ is holomorphic near $s_0$ with order of vanishing $r$, then
+$ lim_(s arrow.r s_0) L(s)\/(s-s_0)^r=L^((r))(s_0)\/r!. $
+The order of vanishing specifies the power of the local parameter. The leading coefficient also depends on its normalization.
+
+82  Recovery  ·  pp. 21, 24–32  ·  p. 36
+*Observation.* A map $f:X arrow.r Y$ partitions possible states into fibres. A quantity $g$ can be recovered exactly from $f$ precisely when it is constant on each fibre. In that case $g=h f$ for a unique $h$ on the image of $f$.
+*Linear recovery.* For linear observations on a vector space the criterion takes the form
+$ ker f subset.eq ker g. $
+The rule $h(f(x))=g(x)$ is then well defined and linear. A linear extension to the whole target of $f$ need not be unique.
+*Future equivalence.* Two states of a deterministic system are equivalent if every admissible continuation produces identical observations. For a common alphabet of total updates this equivalence is preserved by each update. Its classes give the minimal exact states for all future observations.
+*Precision.* For a scalar unbiased reading of variance $v>0$, precision is $1/v$. Independent errors add their variances along a path. For independent estimates of one quantity the inverse-variance weighted mean has precision $sum_i 1/v_i$.
+*Graph Laplacian.* With an oriented incidence matrix $B$ taking vertex values to edge differences and diagonal positive edge weights $W$, the matrix
+$ L=B^top W B $
+has quadratic form $sum_(e=i j) w_e (x_i-x_j)^2$. Its kernel consists of functions constant on each connected component.
+*Joint observation.* Several measurements together induce the common refinement of their fibre partitions. For linear maps the joint kernel is
+$ ker(f_1,dots.c,f_m)=⋂_(i=1)^m ker f_i. $
+In a connected graph the edge differences leave one additive constant undetermined. One vertex value fixes the constant and hence every vertex value.

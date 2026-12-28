@@ -1,5 +1,7 @@
 # What Survives Transformation?
 
+**[Master abridgment · 36 pages](compact/master/ATG-Master.pdf)** · [Review brief](compact/master/README.md) · [Searchable text](compact/master/ATG-Master.txt) · Volumes I–III and research drafts I–LXX
+
 <!-- library -->
 **[Search the complete library](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/)** · 52 papers · 344 results · 1,569 Lean declarations
 
