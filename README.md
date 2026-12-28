@@ -1,14 +1,12 @@
 # What Survives Transformation?
 
-**Arithmetic Tensor Geometry** · [Books](#read-the-book) · [Master guide](compact/master/ATG-Master.pdf) · [Papers](RESEARCH.md) · [Library](#research-library) · [Review](#review-and-attribution) · [Wiki](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki)
+**Arithmetic Tensor Geometry** · [Books](#volumes-and-editions) · [Master guide](compact/master/ATG-Master.pdf) · [Papers](RESEARCH.md) · [Library](#research-library) · [Review](#review-and-attribution) · [Wiki](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki)
 
 ![Five fundamental parallelograms on the same square lattice. Each pair of generating vectors has determinant one.](.github/bases.svg)
 
-*Five bases of the same lattice. The sides and angles change. Each parallelogram has area one.*
+<a name="read-the-book"></a>
 
-The three volumes study which properties of a mathematical object survive a change of coordinates, a restriction on the operations available, or a loss of information. The course begins with Euclidean geometry and leads through tensor rank and the arithmetic of lattices to shtukas and arithmetic cohomology.
-
-## Read the book
+## Volumes and editions
 
 | Volume | Editions | Contents |
 | :--- | :--- | :--- |
