@@ -1,5 +1,7 @@
 # Volume III · The geometry of mathematical information
 
+[CI · What two primes can certify](Frobenius-descent.md) — Frobenius spectra, hidden twists, invariant lines and six exponentials.
+
 [C · Why an inexpensive reference can be costly](Signed-load.md) — signed rectangle loads, threshold counts and the one-point extension.
 
 [Arithmetic freedom and geometric cost](Arithmetic-width.md) — witness span, bounded posets and the two-block threshold argument.

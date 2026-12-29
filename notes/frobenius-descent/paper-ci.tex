@@ -1,0 +1,171 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,xcolor,hyperref}
+\definecolor{sea}{RGB}{0,92,89}
+\definecolor{clay}{RGB}{152,58,24}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea}
+\pagestyle{myheadings}\markright{\small\color{sea}CI\quad FROBENIUS TESTS FOR DESCENT}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\head}[1]{\section*{\color{sea}#1}}
+\newcommand{\Fit}{\mathcal F}
+\newcommand{\w}{\operatorname{width}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\raggedbottom
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathcal R}
+\begin{document}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\Gal}{G_{\mathbb Q}}
+\newcommand{\Tr}{\operatorname{tr}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\e}{\mathrm e}
+{\LARGE\bfseries\color{sea} The price of detecting a continuous twist\par}
+{\large Frobenius tests, tensor degree and marked summands}
+
+Ben Krueger \quad {\small Independent researcher \quad ATG working paper CI}
+
+\textbf{Abstract.} We study exact descent to the absolute Galois group for a real norm twist of an unknown finite permutation representation. At one unramified prime a query returns a symmetric Laurent polynomial in the Frobenius eigenvalues. Charging absolute degree times log prime, we prove a deterministic minimax price of $d\log 6$ in dimension $d$. With separately observable permutation blocks the coefficient is the smallest block size. A supplied fixed line for the untwisted action reduces it to one. The lower bound combines simultaneous cyclic Frobenius classes with scalar symmetry. We distinguish finite certification from pointwise termination, algebraicity and robust testing. The results require no global Langlands conjecture.
+
+\head{1\quad Which part of the action survives?}
+Let $\Gal=\operatorname{Gal}(\overline{\Q}/\Q)$ and $Z_0=\RR\times\Gal$ with quotient $\pi$ to its second factor. For $a\in\RR$ and a continuous finite permutation action $\sigma:\Gal\to S_d$ on $d\ge1$ letters, write
+\[
+ \rho_a(s,g)=\exp(2\pi i a s)\,P_{\sigma(g)},
+\]
+where $P$ denotes a permutation matrix. Descent means $\rho_a=\bar\rho\circ\pi$ for some continuous representation $\bar\rho$. Equivalently $\rho_a$ kills $\ker\pi$, so here descent means $a=0$. The normalization uses turns rather than radians.
+
+At an unramified rational prime $p$ we observe the conjugacy class of
+\[
+ M_p=\rho_a(\log p,\Frob_p)=z_p P_{\sigma(\Frob_p)},
+ \qquad z_p=\exp(2\pi i a\log p).
+\]
+The Frobenius in the finite quotient is defined up to conjugacy. The convention for inversion makes no difference to the permutation cycle types. We assume 2 and 3 unramified throughout. We allow arbitrary ramification elsewhere and no bound on conductor or frequency.
+
+The split group isolates one direction suggested by the log-norm coordinate in \cite{gln}. We supply the finite action promise explicitly. The unknown object may vary over all actions satisfying the promise. Our question concerns detecting descent, a weaker task than reconstructing the action or proving automorphy.
+
+\newpage
+\head{2\quad What is an observation worth?}
+Suppose the action is a direct sum of labelled permutation blocks of known sizes $d_1,\ldots,d_b$ with common twist $a$. The unmarked model has one block of size $d$. Marking permits separate access to the eigenvalue multisets of the specified blocks. There is no common eigenbasis in the observation data.
+
+A query selects one prime $p$ and one Laurent polynomial $F$ symmetric within each block. It returns $F$ evaluated on that prime's eigenvalues, or a ramification flag if any block ramifies. Charge
+\[
+ k\log p,\qquad k=\max\left(1,\max_{\nu\in\operatorname{supp} F}
+ \sum_j|\nu_j|\right)
+\]
+with charge degree one for constants including zero. This counts occurrences of direct and dual eigenvalue variables, so cancellations are normalized before pricing. A trace costs one unit of degree and the top exterior character of a block costs its dimension. Arithmetic on answers and exact comparisons are free. Queries may depend on earlier answers. Only deterministic algorithms are considered. Prices add across calls, and we minimize the supremum over inputs. No query returns a joint matrix product across primes.
+
+\begin{thm}[Price of descent]\label{price}
+For $h=\min_j d_j$ the optimal worst-case price is $h\log6$. It is attained by observing the determinant of a smallest block at 2 and 3. If every query must have degree below $h$, no strategy has finite worst-case price.
+\end{thm}
+
+\textbf{Upper bound.} At prime $p$ the determinant is $\pm z_p^h$. Test whether its square equals 1. A descending input passes. For a nonzero $a$ to pass at $p,q$ would require $2h|a|\log p$ and $2h|a|\log q$ to be positive integers $m,n$. Then $p^n=q^m$, impossible for distinct primes. Thus the two tests decide descent. One prime by itself cannot do so even with a complete matrix, since $a=1/\log p$ gives exactly the untwisted matrix there.
+
+\textbf{Why this price model?} This is the logarithmic prime accounting of \cite{price} augmented with tensor degree. Under a flat fee per complete local class the optimum would instead be $\log 6$, by the same two-prime proof and the one-prime ambiguity. Neither tariff measures bit complexity. A supplied upper bound on frequency or conductor can change the experiment.
+
+\newpage
+\head{3\quad Hiding a twist from low degrees}
+\begin{prop}[Simultaneous cycles]\label{cycles}
+For every finite set $S$ of primes there is an admissible action such that every block at every $p\in S$ is a single cycle of its specified size.
+\end{prop}
+\begin{proof}
+Include 2 and 3 in $S$. For each block size $m$, choose a monic irreducible polynomial of degree $m$ over each $\mathbb F_p$. Such polynomials exist in every positive degree and are separable. Lift their coefficients simultaneously by the Chinese remainder theorem to a monic polynomial in $\Z[X]$. All these primes avoid its discriminant. The Galois action on its roots is unramified there and has cycle type $(m)$ by the Frobenius factorization theorem \cite{conrad}. Take the direct sum. No independence of the splitting fields is needed.
+\end{proof}
+
+\begin{prop}[Scalar blindness]\label{blind}
+On this input every query of degree $k<h$ at $p\in S$ has an answer independent of $a$.
+\end{prop}
+\begin{proof}
+The eigenvalue multiset of an $m$-cycle is the set of all $m$th roots of unity. Multiplication of that block by a primitive $m$th root permutes the entries. Group the terms of $F$ by their signed exponent sum in each block. Each part retains the block symmetries. A part of weight $w$ on this block must vanish at the given multiset unless $m\mid w$, since the permutation also multiplies its value by the primitive root to power $w$. As $|w|\le k<h$, every surviving part has weight zero on every block. It is insensitive to the scalar.
+\end{proof}
+
+\textbf{Adaptive lower bound for Theorem~\ref{price}.} Suppose a correct strategy has finite worst-case cost at most $C$. Every queried prime is at most $\exp C$. Use Proposition~\ref{cycles} on this entire finite set and run the strategy on $a=0$. If queries of degree at least $h$ occur at only one prime $p$, set $a'=1/\log p$. If none occur, choose $p=2$. The new input with the same action gives identical answers at $p$, and Proposition~\ref{blind} handles every other query on this path. Induction on the transcript gives the same decision, a contradiction. Two distinct primes must incur degree at least $h$ each, costing at least $h\log6$.\hfill$\square$
+
+The input is chosen after the budget, before the run. There is no claim of a single number field in which every prime acts cyclically.
+
+\newpage
+\head{4\quad What a marked tensor buys}
+\textbf{A cubic on four primes.} Take $X^3+71X^2+1$. It reduces to $X^3+X^2+1$ at $2,5,7$ and $X^3+2X^2+1$ at 3. Each cubic has no root in its respective field. The Frobenius eigenvalues at these four primes therefore take the form
+\[
+ z_p(1,\omega,\omega^2),\qquad \omega=\exp(2\pi i/3).
+\]
+The trace and the second exterior trace both vanish. The determinant is $z_p^3$. Under a worst-case guarantee over the family, two degree-three probes cost $\log216$.
+
+\textbf{A different observation on the same family.} Every permutation representation fixes the all-ones vector. If the corresponding line is supplied in the realization and the observer can query the restriction, its eigenvalue is $z_p$. Equivalently for its orthogonal projector $P$ one reads $\Tr(PM_p)$. This extra marked operation is not a symmetric polynomial of an unmarked local spectrum alone. Indeed the cubic example has three indistinguishable choices of the scalar at one prime. Knowing that a line exists does not select it.
+
+\begin{center}
+\begin{tabular}{lcc}
+Observation contract & Degree per prime & Minimax cost\\\hline
+Unmarked permutation action & $d$ & $d\log6$\\
+Labelled permutation blocks & $\min d_j$ & $(\min d_j)\log6$\\
+Supplied untwisted fixed line & 1 & $\log6$\\
+Only scalar-invariant observables & --- & impossible
+\end{tabular}
+\end{center}
+The third row follows from the two-prime argument with $z_p=1$. The last follows by varying $a$ with the same action. In particular conjugation on endomorphisms loses the common twist, since the scalar and its inverse cancel. Supplying the projector has an external cost we do not price.
+
+\textbf{Pointwise termination.} Even ordinary traces suffice eventually in the permutation family. Enumerate primes until two nonzero unramified traces appear. Infinitely many primes split completely in the finite splitting field by Chebotarev. A nonzero trace is a positive integer times $z_p$, so test whether both are positive real. For $d>1$ and an unmarked action the lower bound precludes any uniform finite cost using only traces. A finite stopping time on each input and a uniform finite budget are different guarantees.
+
+\newpage
+\head{5\quad Torsion, algebraicity and resolution}
+\begin{prop}[Three-prime transcendence test]\label{six}
+For $a\ne0$, at most two rational primes have algebraic $z_p$. Hence among any three unramified primes at least one determinant of a fixed nonempty block is transcendental.
+\end{prop}
+\begin{proof}
+The three logarithms of distinct primes are rationally independent by unique factorization. The numbers $1$ and $2\pi i a$ are rationally independent by their real and imaginary parts. Apply the classical six exponentials theorem \cite[Theorem 10]{wald} to the two lists. Of the six exponentials three are the primes themselves, so at least one of the other three is transcendental. Multiplying a positive power by a nonzero algebraic number preserves transcendence.
+\end{proof}
+
+This is an application of an existing theorem. It detects a continuous twist in a promised family. It does not identify which of the three values is transcendental, give a numerical algebraicity test, or prove three observations necessary. A four-exponentials statement for the corresponding two-by-two array would imply a two-prime algebraicity criterion. The two-prime torsion argument needs none of this.
+
+\textbf{Several frequencies.} For a direct sum of separately twisted finite-image blocks, even without visible block labels, the full spectra at two distinct primes consist entirely of roots of unity exactly when every frequency vanishes. Each eigenvalue in its own block is its phase times a root of unity. Apply Section 2 separately to each frequency after taking suitable powers. Three all-algebraic spectra work by Proposition~\ref{six}. A determinant alone may lose a pair of opposite frequencies. These statements use exact predicates, with no general oracle for recognizing algebraicity from digits.
+
+\textbf{Precision.} For a block of size $h$ the squared determinant is $\exp(2\pi i b\log p)$ up to conjugation, where $b=2h|a|$. Arbitrarily small nonzero twists approach the descending answers on any fixed finite list. Under the separated promise $0<\tau\le |a|\le T$, put $M=\lceil 2hT\log3+1/2\rceil$. At one of $p=2,3$ the distance of $b\log p$ to the nearest integer is at least
+\[
+ \min\{2h\tau\log2,\ 3^{-M}/\log6\}.
+\]
+Indeed let $m,n$ be the nearest integers respectively. If both are zero use the first bound. Otherwise $3^m,2^n$ are distinct positive integers at most $3^M$. Their logs differ by at least $3^{-M}$ by the mean value theorem. The two rounding errors bound this difference by their maximum times $\log6$. The complex chord distance to 1 is at least four times the distance in turns. The bound can be very small.
+
+\newpage
+\head{6\quad What the global question still requires}
+For a quotient of topological groups $\pi:Z\to G$ with the quotient topology, a continuous representation descends precisely when it is trivial on $N=\ker\pi$. A useful defect for a representation on $V$ is
+\[
+ \dim V-\dim V^N.
+\]
+This is a fixed-space criterion. In degree one and with trivial circle coefficients, continuous characters admit the exact sequence
+\[
+ 0\to H^1(G,U(1))\xrightarrow{\mathrm{inf}}H^1(Z,U(1))
+ \xrightarrow{\mathrm{res}}H^1(N,U(1))^G .
+\]
+Indeed a character trivial on the kernel factors continuously through the quotient. Surjectivity at the right is not asserted. For ratios of two scalar twists the restriction records their frequency difference. This does not classify arbitrary higher-rank representations by scalar cohomology.
+
+\textbf{A limit of finite observation.} Take $K=\prod_{j\ge1}U(1)$ and a sequence of points $k_p$ indexed by primes, each of finite support, with every tail dense. For instance repeat an enumeration of all finite-support rational-angle points in successively longer prefixes. In $K\times\Gal$ use points $(k_p,g_p)$ with arbitrary $g_p$. Every finite test set misses a coordinate $j$. The $j$th coordinate character agrees there with the trivial character, yet fails descent. Even a deterministic adaptive procedure stopping on the trivial input fails on that alternative. Tail density in the compact factor suffices to distinguish continuous characters of that factor from their entire sequence of values. This example is not a model of all Langlands axioms.
+
+\textbf{Reading the proposed global group.} Arthur \cite{arthur} discusses a conjectural automorphic Langlands group. In the recent formal challenge \cite{gln}, the structure named \texttt{Langlands} has a continuous surjection to $\Gal$. The shape clause identifies the kernel with the connected component and describes it by closed normal generation from the infinite place. The splitting clause gives a real log-norm coordinate and a compact factor. The Chebotarev clause compares characters on a cofinite family of places. These are different inputs. A compact connected part could remain invisible to a norm test. We have not shown that the real factor exhausts the connected kernel or that arbitrary parameters satisfy our finite-image promise.
+
+The challenge's theorem targets are specifications. The accompanying independent audit \cite{audit} distinguishes formal checking from mathematical interpretation. No new claim about the validity of the full library is required here.
+
+\newpage
+\head{7\quad From tensor data to a price}
+Geometric Satake \cite{mv} identifies a convolution category with representations of a dual group under the appropriate hypotheses. Neutral Tannakian reconstruction \cite{dm} recovers an affine group scheme from the tensor automorphisms of a fibre functor. These results explain why remembering compatible maps changes what one can recover. Our marked-line comparison prices one specified operation. It does not reconstruct a group from the whole category.
+
+The relevant next experiment is to charge for finding or transporting the projector. Joint observations can encode relative positions lost by separate conjugacy classes. Lafforgue's excursion operators \cite{vla} provide a function-field precedent for joint invariants. Greni\'e \cite{gren} studies finite comparison of Galois representations with different input restrictions and goal. Papanikolas \cite{pap} links a Tannakian Galois group to transcendence degree for suitable function-field motives. Transferring these results to arbitrary complex data would require new hypotheses.
+
+\textbf{Evidence and credit.} Ben Krueger directed and curated the inquiry. OpenAI Codex developed the argument, draft, code and Lean lemmas. The project follows questions raised by Marty Weissman's discussion of \cite{gln}. The six-exponentials step, cyclic reduction and categorical background are classical. The proposed contribution is the minimax statement under the specified tariff and its comparison with marked access. No exhaustive priority claim is made. Lean checks logarithmic resonance, separation of a given transcript under mimicry hypotheses, and the two-place price inequality. The field construction, spectral symmetry and adaptive reduction are manuscript proofs. The script checks finite examples.
+
+\begingroup\small\setlength{\parskip}{0pt}
+\begin{thebibliography}{99}\setlength{\itemsep}{1pt}
+\bibitem{price} B. Krueger, \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/visibility/paper-lxiv-prime-price.pdf}{ATG working paper LXIV}, prime observation prices.
+\bibitem{conrad} K. Conrad, \href{https://kconrad.math.uconn.edu/blurbs/gradnumthy/galois-Q-factor-mod-p.pdf}{Galois groups over $\Q$ and factorizations mod $p$}.
+\bibitem{wald} M. Waldschmidt, \href{https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/SurveyTrdceEllipt2006.pdf}{Elliptic functions and transcendence}, Section on six exponentials.
+\bibitem{arthur} J. Arthur, \href{https://www.claymath.org/library/cw/arthur/pdf/automorphic-langlands-group.pdf}{A note on the automorphic Langlands group}, 2002.
+\bibitem{gln} constantterm, \href{https://github.com/constantterm/gln/blob/2e2c0bfdd88e/Challenge.lean#L20890-L20914}{gln, Challenge.lean}, lines 20135--49, 20890--20914, 21351--56, 37647ff.
+\bibitem{audit} A. V. Sutherland, \href{https://math.mit.edu/~drew/gln/}{Verification files for Lean proofs of Langlands reciprocity for $\mathrm{GL}_n$ and related results}, status snapshot 29 December 2026, 15:31 UTC.
+\bibitem{mv} I. Mirkovi\'c and K. Vilonen, \href{https://arxiv.org/abs/math/0401222}{Geometric Langlands duality and representations of algebraic groups over commutative rings}.
+\bibitem{dm} P. Deligne and J. S. Milne, \href{https://www.jmilne.org/math/xnotes/tc2022.pdf}{Tannakian Categories}.
+\bibitem{vla} V. Lafforgue, \href{https://arxiv.org/abs/1803.03791}{Shtukas for reductive groups and Langlands correspondence for function fields}.
+\bibitem{gren} L. Greni\'e, \href{https://arxiv.org/abs/math/0506053}{Comparison of semi-simplifications of Galois representations}.
+\bibitem{pap} M. A. Papanikolas, \href{https://arxiv.org/abs/math/0506078}{Tannakian duality for Anderson--Drinfeld motives and algebraic independence of Carlitz logarithms}.
+\end{thebibliography}\endgroup
+\end{document}

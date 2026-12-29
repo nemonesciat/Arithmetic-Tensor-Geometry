@@ -1,5 +1,7 @@
 # Research papers
 
+[CI · The price of detecting a continuous twist](notes/frobenius-descent/paper-ci.pdf) · [Evidence and Lean](notes/frobenius-descent/) — a sharp two-prime observation budget for twisted permutation actions.
+
 [C · The cost of adding one reference point](notes/signed-load/paper-c.pdf) · [Evidence and Lean](notes/signed-load/) — a linear extension gap for directed metrics with conserved inventories.
 
 [XCVII–XCIX consolidated · Arithmetic width of directed metrics](notes/arithmetic-width/paper-combined.pdf) · [Evidence, checks and Lean](notes/arithmetic-width/) — sharp inventory costs and a counterexample to chain extremality.

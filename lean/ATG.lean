@@ -22,6 +22,7 @@ import ATG.SimultaneousWidth
 import ATG.OrderWidth
 import ATG.InventoryExchange
 import ATG.SignedLoad
+import ATG.FrobeniusDescent
 import ATG.RestrictionCost
 import ATG.CircuitPrice
 import ATG.SelectionCost
