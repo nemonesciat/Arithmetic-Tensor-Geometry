@@ -1,5 +1,7 @@
 # Volume III · The geometry of mathematical information
 
+[LXXXIX · How a path becomes a reusable proof](Lemma-planning.md) distinguishes the length of a proof, the cost of finding it and the evidence needed to keep a shortcut.
+
 ### Discovering relations
 
 [LXXXVIII](Relation-discovery.md) derives the commutator from shift invariance, then uses five path measurements to repair a small-matrix test.

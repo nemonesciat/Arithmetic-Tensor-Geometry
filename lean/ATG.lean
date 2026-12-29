@@ -9,6 +9,7 @@ import ATG.EvolvingVocabulary
 import ATG.RecursiveVocabulary
 import ATG.DiscoveryGuard
 import ATG.RelationDiscovery
+import ATG.LemmaPlanning
 import ATG.RestrictionCost
 import ATG.CircuitPrice
 import ATG.SelectionCost

@@ -1,5 +1,7 @@
 # Research papers
 
+[LXXXIX · When does a lemma pay for itself?](notes/lemma-planning/paper-lxxxix.pdf) · [Ledgers, implementation and Lean checks](notes/lemma-planning/)
+
 [Course and editions](README.md) · [Search the indexed collection](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/) · [Wiki](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki) · [Lean sources](lean/README.md) · [Contributions](RESEARCH-CREDITS.md)
 
 The title of each paper opens the manuscript. The accompanying links lead to its exposition, source, formal statements or computational checks. The papers are drafts for review. A formalization may cover only a lemma or a special case.
