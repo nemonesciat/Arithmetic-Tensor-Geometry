@@ -1,5 +1,9 @@
 # Volume III · The geometry of mathematical information
 
+### Recursive vocabulary
+
+[LXXXVI](Recursive-vocabulary.md) prices definitions built from earlier definitions and compares their reuse under changing demand.
+
 ### Evolving vocabularies
 
 [LXXXV](Evolving-vocabulary.md) separates safe mergers from predictive retirement and prices repeated search.
