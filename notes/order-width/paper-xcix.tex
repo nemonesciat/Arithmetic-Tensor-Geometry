@@ -1,0 +1,206 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,xcolor,hyperref}
+\definecolor{sea}{RGB}{0,92,89}
+\definecolor{clay}{RGB}{152,58,24}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea}
+\pagestyle{myheadings}\markright{\small\color{sea}ARITHMETIC TENSOR GEOMETRY \quad / \quad XCIX \qquad REVIEW DRAFT}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\head}[1]{\section*{\color{sea}#1}}
+\newcommand{\Fit}{\mathcal F}
+\newcommand{\w}{\operatorname{width}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\raggedbottom
+\begin{document}
+
+{\LARGE\bfseries\color{sea} The arithmetic cost of a total order\par}
+{\large Sharp width, exponent range and common histograms for directed distances}
+
+{\small Ben Krueger, research direction and curation. Mathematical development, proofs, code and manuscript by OpenAI Codex.}
+
+\textbf{Abstract.} Give each forward comparison in a chain price 1 and each backward comparison integer price $D\ge2$. Realize these log prices by directed maximum differences between permutations of a single integer list. On $n\ge3$ points the exact minimum length is $(n-1)(D-1)+3$. Restricting the list to span $D$ replaces 3 by the least $s$ with $\binom{s}{\lfloor s/2\rfloor}\ge n$. Span $D+1$ already attains the unrestricted optimum. We also express the least inventory completing fixed coordinates as a weighted interval problem. The arithmetic interpretation uses the split frames of LXXI and the word reduction of XCVIII.
+
+\head{1\quad One extra level saves a row}
+For four points in increasing order, the numbers on the left are prices. The words on the right realize them. Subtract the destination word from the source word and read the largest difference.
+\[
+\begin{array}{c|cccc}
+ &1&2&3&4\\\hline
+1&0&1&1&1\\
+2&2&0&1&1\\
+3&2&2&0&1\\
+4&2&2&2&0
+\end{array}
+\qquad
+\begin{array}{c|ccc|ccc}
+ &\multicolumn{3}{c|}{\text{cuts}}&\multicolumn{3}{c}{\text{balance}}\\\hline
+1&0&2&1&1&2&3\\
+2&2&1&1&0&2&3\\
+3&2&3&1&0&1&2\\
+4&1&2&3&0&1&2
+\end{array}
+\]
+The cut positions force the expensive comparisons. The last three entries restore the same inventory $\{0,1,1,2,2,3\}$ in every word. Restricting the inventory to three consecutive levels forces seven positions.
+
+\textbf{Notation.} Write $N=n-1$. Let $W_B$ be the least length $r\ge3$ of integer words $w_1,\ldots,w_n$ with one common multiset in $[0,B]$ and
+\[
+ \max_j(w_t(j)-w_s(j))=d(t,s)=
+ \begin{cases}0&t=s,\\1&t<s,\\D&t>s.\end{cases}
+\]
+Set $W=\min_B W_B$. A common shift is free. Span means the largest symbol minus the smallest. This controls the exponent range at the active prime, leaving the auxiliary prime unrestricted. The equal multiset is the conservation hypothesis. No claim is made for arbitrary encodings of an order.
+
+\newpage
+\head{2\quad An endpoint account}
+\begin{thm}[Unrestricted width]
+For $n\ge3$ and $D\ge2$, $W=W_{D+1}=N(D-1)+3$.
+\end{thm}
+
+\textbf{Lower bound.} Even equal word sums suffice. In column $j$ define
+\[
+ q_j=w_n(j)-w_1(j)+1\ge0,\qquad \sum_j q_j=r.
+\]
+Choose a column $p_i$ witnessing a rise of $D$ from $i$ to $i+1$ for each $1\le i\le N$. They are distinct. Two such rises in one column would give a rise of at least $2D-1>D$, since any intervening fall is at most one.
+
+A chosen column can lose at most one before its rise and at most one after. For the first cut the initial loss is impossible. For the last cut the final loss is impossible. Hence
+\[
+ q_{p_i}\ge D-1+\mathbf1_{i=1}+\mathbf1_{i=N}.
+\]
+These charges sum to at least $N(D-1)+2$. Some column witnesses the full endpoint rise and has charge $D+1$. It contributes at least one additional unit whether already chosen or outside this list. This proves the lower bound.
+
+\textbf{Rigidity at equality.} There is exactly one column rising by $D$ between the endpoints. It must serve the first or last cut, as an interior cut would add two units. Every other chosen column attains its minimum charge. Every unchosen column falls by exactly one between the endpoints. These conclusions hold for any choice of adjacent witnesses.
+
+\head{3\quad How to complete prescribed columns}
+Suppose $m$ positions in each word are fixed and satisfy the directed upper bounds. Let $P_x(k)$ count fixed entries at most $k$. For proposed inventory multiplicities $h_k$ write $S(k)=\sum_{j=0}^k h_j$, taking both counts zero below zero and constant beyond $B$. Require $h_k$ at least the largest fixed multiplicity of $k$ in any word.
+
+Append each residual multiset in increasing order. A comparison with bound $a=d(x,y)>0$ succeeds precisely when
+\[
+ \boxed{S(k+a)-S(k)\ \ge\ P_x(k+a)-P_y(k)}
+ \qquad(0\le k,\ k+a\le B).
+\]
+Indeed every residual target entry at most $k$ needs a source entry at most $k+a$. Comparing the counts gives the display. Conversely take $k$ equal to a target entry and read its sorted position. For $k+a>B$ the requirement is automatic. This is the one-dimensional matching argument of XCVIII.
+
+\newpage
+\head{4\quad A construction using two overlapping ranges}
+\textbf{Upper bound for Theorem 1.} Let $u=\lfloor N/2\rfloor$, $v=N-u$. For point $t=1,\ldots,n$ use one position for each cut $i$. For $i\le u$ use the left rule below, and for $i>u$ the right.
+\[
+ f_i(t)=
+ \begin{cases}
+ 1&t<i,\\
+ 0&t=i,\\
+ D&i<t\le n-i,\\
+ D-1&t>n-i
+ \end{cases}
+ \qquad
+ f_i(t)=
+ \begin{cases}
+ 2&t<n-i,\\
+ 1&n-i\le t\le i,\\
+ D+1&t=i+1,\\
+ D&t>i+1.
+ \end{cases}
+\]
+The right rule has $n-i\le i$ because $i>\lfloor(n-1)/2\rfloor$.
+
+Each cut has span $D$ and falls by at most one as $t$ increases. For $x<y$ with $x\le u$ and $y\le n-x$, cut $x$ rises by $D$. Otherwise $y-1>u$ and $x\ge n-(y-1)$, so cut $y-1$ rises by $D$. This witnesses every expensive comparison.
+
+\textbf{The common inventory.} Prescribe the multiplicities
+\[
+\begin{array}{c|ccccc}
+ k&0&1&2,\ldots,D-1&D&D+1\\\hline
+ h_k&1&u+1&N\ \text{each}&v&1 .
+\end{array}
+\]
+The middle range is empty for $D=2$. The total is $N(D-1)+3$. Here is the count needed to check the two smaller interior supplies:
+\[
+\begin{array}{c|cc}
+ &\#\{i:f_i(t)\ge2\}&\#\{i:f_i(t)\ge D\}\\\hline
+ t\le v & (t-1)+(v-t)=v-1 &\le v-1\\
+ t>v &\ge v &(n-t)+(t-u-1)=v
+\end{array}
+\]
+For $t>v$, $n-t\le u$. The two extreme values each occur at most once. Thus the supply contains every fixed list.
+
+For a forward comparison, Section 3 requires $h_k\ge P_x(k)-P_y(k-1)$. At $k=1$ the right side is at most $u+1$, and at $D$ at most $v$ by the counts above. The other levels follow from the supply or the extreme counts. For the reverse bound $D$, sorted tails cannot put 0 opposite $D+1$ since each occurs at most once and the tail length is at least three. A backward rise forces a forward fall somewhere by equal totals, so the forward price is exactly one. This completes Theorem 1. \hfill$\square$
+
+\newpage
+\head{5\quad The price of the last exponent level}
+Write $s(n)=\min\{s:\binom{s}{\lfloor s/2\rfloor}\ge n\}$.
+\begin{thm}[Minimum span]
+$W_D=N(D-1)+s(n)$. Span below $D$ is impossible. Thus for $n\ge4$ the minimum span at optimal width is exactly $D+1$.
+\end{thm}
+\begin{proof}
+With symbols $0,\ldots,D$, a rise of $D$ goes from 0 to $D$. For each column take the rectangle of points at 0 crossed with points at $D$. Every such pair is increasing and these rectangles cover all $x<y$. Reversing the second axis gives a staircase Young diagram of $N$ steps. Each row belongs to at most $h_0$ rectangles and each column to at most $h_D$. Theorem 3 of Felsner and Ueckerdt \cite{fu} gives $n\le\binom{h_0+h_D}{h_0}$, hence $h_0+h_D\ge s(n)$.
+
+For $1\le k<D$, the number of positions with $w_1(j)\le k\le w_n(j)$ is exactly $h_k$. Subtract the count of $w_1>k$ from that of $w_n\ge k$, using $w_1\le w_n+1$. Each of the $N$ distinct adjacent witnesses starts at the first point at most 1 and ends at the last point at least $D-1$. Therefore $h_k\ge N$.
+
+Conversely put $a=\lfloor s(n)/2\rfloor$, $b=s(n)-a$. Partition the strict order into $N$ rectangles with loads $a,b$ as in \cite{fu}. Explicitly split a consecutive block of length at most $\binom{a+b}a$ into two nonempty parts of lengths at most $\binom{a+b-1}{a-1}$ and $\binom{a+b-1}a$. Use their cross rectangle. Recurse on the left with loads $(a-1,b)$ and on the right with $(a,b-1)$. Pascal's identity permits this split until singletons.
+
+For a rectangle write 0 on its left part, $D$ on its right part, 1 before the block and $D-1$ after it. The fixed columns have all required rises and no forward fall exceeding one. Complete to multiplicities $(a,N,\dots,N,b)$. The interior requirements of Section 3 are at most $N$, the extreme requirements follow from the loads, and the reverse bound holds by span. Balance again forces strict forward falls.
+\end{proof}
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(330,119)
+\multiput(28,104)(20,0){5}{\makebox(18,12){}}
+\put(28,104){\makebox(18,12){2}}\put(48,104){\makebox(18,12){3}}\put(68,104){\makebox(18,12){4}}\put(88,104){\makebox(18,12){5}}\put(108,104){\makebox(18,12){6}}
+\put(6,84){\makebox(18,18){1}}\put(6,64){\makebox(18,18){2}}\put(6,44){\makebox(18,18){3}}\put(6,24){\makebox(18,18){4}}\put(6,4){\makebox(18,18){5}}
+\put(28,84){\color{clay!28}\rule{38pt}{18pt}}
+\put(48,64){\color{clay!55}\rule{18pt}{18pt}}
+\put(68,44){\color{sea!30}\rule{58pt}{58pt}}
+\put(88,24){\color{clay!55}\rule{18pt}{18pt}}
+\put(108,4){\color{clay!28}\rule{18pt}{38pt}}
+\put(28,84){\makebox(38,18){A}}\put(48,64){\makebox(18,18){B}}
+\put(68,44){\makebox(58,58){C}}\put(88,24){\makebox(18,18){D}}
+\put(108,4){\makebox(18,38){E}}
+\put(148,20){\parbox[b]{180pt}{\small\textbf{Six points, five cuts.} Cell $(x,y)$ records a required rise from $x$ to $y$. Rectangle C serves all nine pairs across the central split. A, B, D and E serve the two remaining triples. Each row and column meets at most two rectangles.}}
+\end{picture}
+\end{center}
+At $n=6,D=3$ the answer changes from 14 to 13. At $n=100,D=2$ it changes from 108 to 102. These are counts of positions. The coefficient magnitudes and the separate alignment column are other resources.
+
+\newpage
+\head{6\quad A single formulation for the three papers}
+Let $d$ now be any positive off-diagonal integer directed metric, with diameter $D$. Fix a palette $0,\ldots,B$. A list of columns $f_j$ is admissible when $f_j(x)-f_j(y)\le d(x,y)$ for all ordered pairs. It witnesses a pair when equality holds. Take a family $F$ witnessing every distinct ordered pair.
+
+\begin{prop}[Minimum inventory for fixed witnesses]
+On sites $0,\ldots,B$ give singleton $k$ the largest multiplicity of symbol $k$ in any row of $F$. For every distinct $x,y$, $a=d(x,y)$ and $0\le k\le B-a$, also give the interval $[k+1,k+a]$ weight $P_x(k+a)-P_y(k)$. The least completed length is the maximum total weight of disjoint intervals, including singleton options.
+\end{prop}
+\begin{proof}
+The supply must meet each interval demand by Section 3, so disjoint demands add. Let $S(-1)=0$ and $S(j)$ be the best packing through $j$. Then
+\[
+ S(j)=\max\big\{S(j-1),\ \max_{[i,j]}(S(i-1)+\mathrm{weight}([i,j]))\big\}.
+\]
+This is the usual weighted interval recurrence \cite{kt}. Its consecutive differences are nonnegative integers meeting every demand. Sorted completion now works simultaneously, and the fixed witnesses retain equality.
+\end{proof}
+
+Consequently the width at span at most $B$ is the minimum packing value over all such $F$, subject to the floor of three positions. At most $n(n-1)$ witness columns need be retained, by selecting one per ordered pair from an optimum. No feasible witness family means infinite width at that span. For the ordered tables above only backward witnesses are needed since balance forces the other prices. Finding the best family remains a separate optimization.
+
+\textbf{Arithmetic bridge.} For each word form weights $a_i=2^{w(i)}3^{Di}$ and a split tensor $\sum_i a_i v_i\otimes e_i\otimes e_i$, where $v_i$ are the standard basis of $\mathbb Z^{r-1}$ followed by its negative sum. With target weights multiplied by $H=6^D$, the least product of absolute determinants of the three full-rank integral maps is $H^{r-1}2^{d(x,y)}$ \cite{frame,series}. Moving a row downward costs at least $3^D$. Conversely a minimizing excess that is a power of two forces equality of the matched odd valuations by fixed marginals. Sorting within their label blocks gives the word model. Thus the span here is that of the 2-valuations, and the normalization is part of the experiment.
+
+\newpage
+\head{7\quad Tests, priority and remaining questions}
+Each off-diagonal entry of a four-point table can independently be 1 or 2 since the triangle inequalities then hold. The census gives the following counts at each minimum width.
+\[
+\begin{array}{c|rrrrr}
+\text{span cap}&3&4&5&6&7\\\hline
+2&60&932&2250&830&24\\
+3&60&1100&2358&578&0\\
+\text{free}&60&1100&2382&554&0
+\end{array}
+\]
+At span two exactly the 24 labelled strict total orders require seven positions. With free span they are among 554 tables requiring six. The ordered four-point table at width six and span three has two realizations modulo simultaneous position permutations and common translation. Thus the endpoint constraints do not imply uniqueness.
+
+The search sorts the first word and enumerates all adjacent gaps from 0 to 2. A larger gap cannot be crossed in a comparison and can be shortened to 2. All other words permute that list. Bit sets record both directed prices of a pair. Width seven at span two is guaranteed by XCVIII. A second check verifies both constructions and the inventory recurrence for $3\le n\le39$, $2\le D\le9$.
+
+\textbf{Scope and credit.} Unrestricted distance profiles are classical \cite{jk}. The staircase cover theorem is due to Felsner and Ueckerdt \cite{fu,dam}. The candidate contribution is their conversion into an exact fixed-inventory cost and the unrestricted construction with two overlapping ranges. Priority remains open. Lean checks the unrestricted lower bound on words, the single-level identity in inequality form, the cut comparisons and residual arithmetic. The histogram completions and the use of the external covering theorem remain manuscript proofs.
+
+\textbf{What is unresolved?} The order gives a lower bound for the worst geometry. XCVIII gives the upper bound $ND+1$, leaving at most $n-3$ positions for $D\ge2$. Whether an order always attains the worst width is open here. At minimum span it need not be assumed extremal outside the census.
+
+\begingroup\small\setlength{\parskip}{0pt}
+\begin{thebibliography}{9}\setlength{\itemsep}{2pt}
+\bibitem{frame} B. Krueger, \href{https://hexagonmath.org/2612.10966v1}{Minimum determinant products for integral tensor restrictions}, Hexagon 2612.10966v1.
+\bibitem{series} ATG drafts \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/tree/main/notes/reorganization}{XCVII}, Proposition 4 and \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/tree/main/notes/simultaneous-width}{XCVIII}, Theorems 1--2.
+\bibitem{jk} M. Johnson and M. Kambites, \href{https://arxiv.org/abs/1203.2480}{Idempotent tropical matrices and finite metric spaces}, Corollaries 5.5--5.6.
+\bibitem{fu} S. Felsner and T. Ueckerdt, \href{https://arxiv.org/abs/1902.08223}{A note on covering Young diagrams with applications to local dimension of posets}, Theorem 3.
+\bibitem{dam} G. Dam\'asdi et al., \href{https://arxiv.org/abs/2001.06367}{On covering numbers, Young diagrams, and the local dimension of posets}.
+\bibitem{kt} J. Kleinberg and \'E. Tardos, \emph{Algorithm Design}, Section 6.1, weighted interval scheduling.
+\end{thebibliography}\endgroup
+\end{document}

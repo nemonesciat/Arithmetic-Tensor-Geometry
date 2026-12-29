@@ -1,5 +1,7 @@
 # Volume III · The geometry of mathematical information
 
+[XCIX · Why one extra exponent level matters](Order-width.md) — exact widths for orders and the price of a common inventory.
+
 [XCVIII · Why three objects can need seven rows](Simultaneous-width.md) — fixed histograms and simultaneous width.
 
 [XCVII · What survives a change of arrangement?](Reorganization.md) — reversible information, asymmetric prices and simulation.

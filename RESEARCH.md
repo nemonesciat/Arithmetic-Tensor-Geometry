@@ -1,5 +1,7 @@
 # Research papers
 
+[XCIX · The arithmetic cost of a total order](notes/order-width/paper-xcix.pdf) · [Proof scope, census and combined presentation](notes/order-width/)
+
 [XCVIII · How many rows does a distance table need?](notes/simultaneous-width/paper-xcviii.pdf) · [Exact search, Lean scope and priority](notes/simultaneous-width/)
 
 [XCVII · The price of rearranging fixed marginals](notes/reorganization/paper-xcvii.pdf) · [Proof scope and replay](notes/reorganization/)

@@ -19,6 +19,7 @@ import ATG.HallRepair
 import ATG.RepairWidth
 import ATG.Reorganization
 import ATG.SimultaneousWidth
+import ATG.OrderWidth
 import ATG.RestrictionCost
 import ATG.CircuitPrice
 import ATG.SelectionCost
