@@ -12,7 +12,7 @@ n ≥ 3 points cost 1 in increasing order and D ≥ 2 in decreasing order. These
 | D | (n−1)(D−1) + s(n) |
 | D+1 or larger | (n−1)(D−1) + 3 |
 
-Span measures the difference between largest and smallest active exponent. The alignment prime and total storage remain separate costs. The exact worst width over all directed tables lies between (n−1)(D−1)+3 and (n−1)D+1. The interval has length n−3. Orders need not be uniquely worst. General extremality is open.
+Span measures the difference between largest and smallest active exponent. The alignment prime and total storage remain separate costs. The exact worst width over all directed tables lies between (n−1)(D−1)+3 and (n−1)D+1. The interval has length n−3. Orders need not be uniquely worst. The [consolidated paper](../arithmetic-width/) disproves general chain extremality with two incidence blocks. The sharp worst case remains open here.
 
 ## Replay
 

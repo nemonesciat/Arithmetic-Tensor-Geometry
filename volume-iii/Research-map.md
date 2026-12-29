@@ -1,5 +1,7 @@
 # Volume III · The geometry of mathematical information
 
+[Arithmetic freedom and geometric cost](Arithmetic-width.md) — witness span, bounded posets and the two-block threshold argument.
+
 [XCIX · Why one extra exponent level matters](Order-width.md) — exact widths for orders and the price of a common inventory.
 
 [XCVIII · Why three objects can need seven rows](Simultaneous-width.md) — fixed histograms and simultaneous width.

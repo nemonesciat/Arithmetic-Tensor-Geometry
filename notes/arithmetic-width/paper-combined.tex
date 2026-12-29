@@ -1,0 +1,303 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,xcolor,hyperref}
+\definecolor{sea}{RGB}{0,92,89}
+\definecolor{clay}{RGB}{152,58,24}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea}
+\pagestyle{myheadings}\markright{\small\color{sea}ARITHMETIC WIDTH OF DIRECTED METRICS}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\head}[1]{\section*{\color{sea}#1}}
+\newcommand{\Fit}{\mathcal F}
+\newcommand{\w}{\operatorname{width}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\raggedbottom
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathcal R}
+\begin{document}
+{\LARGE\bfseries\color{sea} Arithmetic width of directed metrics\par}
+{\large Common histograms, integral tensor restrictions and the price of order}
+
+{\large Ben Krueger}\par
+{\small Independent researcher. Research direction and curation by the author.\\
+Mathematical development, proofs, code and manuscript by OpenAI Codex.}
+
+\textbf{Abstract.} We minimize the length of integer words with a common multiset realizing a directed metric by maximum coordinate differences. This equals the minimum number of terms in an integral split-frame model with prescribed normalized determinant products. At fixed exponent span we obtain a minimum over tight witnesses of a weighted interval packing value. For bounded posets the minimum-span problem is a weighted rectangle cover of noncomparison in one direction. For a chain on $n\ge3$ points with prices $1,D$ we obtain width $(n-1)(D-1)+3$ for integral $D\ge2$. Restricting span to $D$ replaces 3 by the inverse middle binomial coefficient. Two copies of a projective plane yield diameter-two tables exceeding chain width by an unbounded amount.
+
+\head{1\quad The problem}
+Let $d$ have zero diagonal, positive integral off-diagonal entries and the directed triangle inequality on a finite set $X$ of $n\ge2$ points. Set $D=\max d$. For an integer $B\ge0$, let $W_B(d)$ be the least $r\ge3$ admitting words $w_x$ of length $r$ over $\{0,\ldots,B\}$ with the same multiset of entries and
+\[
+ d(x,y)=\max_j\big(w_x(j)-w_y(j)\big).
+\]
+Use infinity if impossible and put $W(d)=\min_B W_B(d)$. A common translation is free. The floor of three comes from the tensor model. A position is a column of the word table and a term of the tensor.
+
+Without the inventory constraint the distance profiles $w_x(z)=d(x,z)$ work by the triangle inequality, with equality at $z=y$. This is the familiar tropical embedding \cite[Corollaries 5.5--5.6]{jk}. See also \cite{hk} on directed tight spans. On permutations of consecutive symbols the directed statistic is maximum drop after reindexing \cite{drop}. Taking the larger of the two directions gives Chebyshev distance as in permutation coding \cite{fp}. Here we prescribe both directions and optimize over all multiplicities.
+
+The distinction already appears for two points. A loss of $a$ must be balanced by gains. If the reverse price is $b$, each gain is at most $b$. Sections 2--4 show how this accounting changes when many witnesses must coexist.
+
+\newpage
+\head{2\quad From determinant products to words}
+For $r\ge3$ let $v_1,\ldots,v_r$ be the standard basis of $\Z^{r-1}$ followed by its negative sum. For positive integer weights define
+\[
+ T(a)=\sum_i a_i v_i\otimes e_i\otimes e_i.
+\]
+At each point $x$ give the weights $a^x$ the same multiset of valuations at each prime separately. Compare $T(a^x)$ with $T(Ha^y)$ by full-rank integral maps on the three factors, with a common positive scale $H$ for all pairs. Specifically require $(C\otimes A\otimes E)T(a^x)=T(Ha^y)$ and price the triple by $|\det C\det A\det E|$.
+
+\begin{thm}[Arithmetic reduction]\label{transfer}
+The minimum $r$ realizing least prices $H^{r-1}2^{d(x,y)}$ for some $H$, with the 2-valuations of the unscaled weights of span at most $B$, is $W_B(d)$. Two primes and $H=6^D$ suffice whenever finite.
+\end{thm}
+\begin{proof}
+We recall the frame argument of \cite{frame}. Write $a=a^x$, $b=Ha^y$ and the maps as $C,A,E$. Contracting on a variable covector $l$ gives
+\[
+ A\,\mathrm{diag}(a_i l(Cv_i))E^t=\mathrm{diag}(b_j l(v_j)).
+\]
+Over $\mathbb Q$, factor the determinant polynomial into linear forms. The frame lines are distinct, so $Cv_i=k_i v_{\sigma(i)}$. The unique dependence forces all $k_i=k$. Every $r-1$ vectors form an integral basis, hence $C=kU_\sigma$ with $U_\sigma$ unimodular and $k$ a nonzero integer. Choose $l$ vanishing on just $v_{\sigma(i)}$, possible by avoiding finitely many proper subspaces in its annihilator. Right kernels give $E^{-t}e_i$ on the line of $e_{\sigma(i)}$. Left kernels do the same for $A^{-t}$. Thus $A,E$ are monomial with the same permutation. Their column entries give $b_{\sigma(i)}=ka_i\alpha_i\beta_i$.
+
+Conversely $|k|a_i\mid b_{\sigma(i)}$ suffices by taking $k>0$, $\beta_i=1$ and the indicated quotient for $\alpha_i$. Multiplying the column equations gives $|\det A\det E|=H^r/|k|^r$. Thus the price is $H^r/|k|$ because equal marginals give $\prod b_i/\prod a_i=H^r$. Summing valuations gives $|k|\mid H$. Over $\Z_p$ the same argument over $\mathbb Q_p$ gives $v_p(k)\le v_p(H)$. Matching the sorted unscaled valuations permits $k=H$ there. Thus the least local determinant valuation is $(r-1)v_p(H)$. The permutation may depend on $p$.
+
+At the prescribed minimum $H/|k|=2^{d(x,y)}$. Every matched odd valuation of the unscaled weights can only increase, hence agrees by equal totals. Every pair therefore has identical odd-tuple multisets. Sort the odd tuples in one common order and within each tuple sort the 2-valuations. For sorted lists $a',b'$ a bijection satisfying $a'_i\le b'_{\sigma(i)}+u$ implies the identity works. Otherwise a suffix must fit strictly to its right. Thus the maximum difference is at most $d(x,y)$. The maximum $u$ is nonnegative by equality of totals. If $u<d(x,y)$, the sorted match permits $k=H/2^u$, contradicting minimality. Normalize by a common shift.
+
+Conversely take $a_i^x=2^{w_x(i)}3^{Di}$. The identity realizes $k=H/2^{d(x,y)}$. A nonidentity match decreases some index and forces $3^D\mid H/|k|$, more expensive than any desired factor.
+\end{proof}
+
+\newpage
+\head{3\quad An exchange law for every finite table}
+Fix $B\ge D$. A column $f:X\to\{0,\dots,B\}$ is admissible if $f(x)-f(y)\le d(x,y)$ for every ordered pair. A family $F$ of $m$ such columns is tight if each distinct ordered pair attains equality in some column. Let $P_x(k)$ count its entries at $x$ at most $k$.
+
+\begin{thm}[Witness selection and completion]\label{packing}
+Give singleton $k$ weight equal to the largest multiplicity of $k$ in any row of $F$. Also, for $x\ne y$, $a=d(x,y)$ and $0\le k\le B-a$, give $[k+1,k+a]$ weight $P_x(k+a)-P_y(k)$. Let $L_B(F)$ be the maximum total weight of pairwise disjoint integer intervals among these options. Then
+\[
+ \boxed{W_B(d)=\max\{3,\min_F L_B(F)\}},
+\]
+where $F$ ranges over tight families of at most $n(n-1)$ columns.
+\end{thm}
+\begin{proof}
+For proposed multiplicities $h_j$ let $S(k)=\sum_{j\le k}h_j$. The singleton demands permit subtraction of each row from the inventory. In any completion, each residual target entry at most $k$ needs a residual source entry at most $k+a$. Thus
+\[
+ S(k+a)-P_x(k+a)\ge S(k)-P_y(k).
+\]
+Conversely append each residual list in increasing order. At a target position of value $k$, the inequality ensures the corresponding source value is at most $k+a$. Larger thresholds are automatic. The same sorted lists work for all pairs. Tightness preserves the prescribed equalities.
+
+The demands add on disjoint intervals. Conversely set $S(-1)=0$ and take the best packing through $j$ by the classical recurrence \cite{kt}
+\[
+ S(j)=\max\{S(j-1),\max_{[i,j]}(S(i-1)+\mathrm{weight}([i,j]))\}.
+\]
+Its consecutive differences are nonnegative integral supplies meeting all demands. Finally retain one witness per ordered pair from any optimum. Its other positions were a feasible completion. A common zero pads short lists.
+\end{proof}
+
+\textbf{Finiteness.} Complete the distance profiles to one zero and $n-1$ copies of every positive level through $D$. The sorted residual list deletes $n-1$ entries from the positive supply, so any fixed position moves by at most one level across rows. Thus $W_D\le R=\max(3,(n-1)D+1)$. The function $B\mapsto W_B$ is nonincreasing and stabilizes by $B=(R-1)D$: clip successive gaps in the sorted common list to $D$. No compared pair straddled a larger gap. This gives a finite optimization without an efficiency claim.
+\newpage
+
+\newpage
+\head{4\quad Partial orders and rectangle loads}
+Let $P$ be a finite poset with least element $o$, greatest element $t$ and at least three elements. Price $x<y$ at 1 and $x\nleq y$ at $D\ge2$, with zero diagonal. Transitivity gives the triangle inequality. Cover
+$\R=\{(x,y):x\nleq y\}$ by nonempty rectangles $A_j\times B_j$ contained in $\R$. Write $m$ for their number and $\alpha,\beta$ for the maximum numbers touching one row or one column respectively. This uses both global and local biclique counts \cite{pinto}.
+
+\begin{thm}[Bounded posets]\label{poset}
+For this table,
+\[
+ W_D=\min_{\text{covers}}\big((D-1)m+\alpha+\beta\big).
+\]
+If $b$ is the least possible $m$, then $(D-1)b\le W\le W_D\le (D+1)b$. Consequently both widths divided by $D$ tend to $b$ as $D$ grows.
+\end{thm}
+\begin{proof}
+At span $D$ every column attaining a long difference yields the rectangle of its $D$'s crossed with its zeroes. Such columns cover $\R$. Necessarily $h_D\ge\alpha$ and $h_0\ge\beta$. For $1\le k<D$,
+\[
+ h_k=\#\{j:w_o(j)\le k\le w_t(j)\}.
+\]
+Indeed subtract the count of $w_o>k$ from that of $w_t\ge k$ using $w_o\le w_t+1$. Every rectangle column has $w_o\le1$ and $w_t\ge D-1$, so $h_k\ge m$.
+
+Conversely put $D$ on $A_j$, zero on $B_j$, $D-1$ on the rest of the upward closure of $A_j$, and 1 elsewhere. That closure misses $B_j$. On a comparable pair the value can fall by at most one. Use inventory $(\beta,m,\ldots,m,\alpha)$. Each interior singleton pays every unit-step demand of Theorem~\ref{packing} since the fixed lists have length $m$. At the top level the demand is at most the target count of $D$. Long bounds hold by span. All long pairs are tight, and each strict comparison attains 1 by equal totals and the opposite long difference.
+
+At free span each column attaining $D$ still gives a rectangle via its maximum and minimum. Its charge $w_t-w_o+1$ is at least $D-1$. All charges are nonnegative and sum to the length, proving the lower bound. A smallest cover has both loads at most $b$.
+\end{proof}
+
+Here $b$ is exactly the classical 2-dimension \cite{trotter}. Send $x$ to the indices whose upward closures contain it. The rectangles separate every $x\nleq y$. Conversely each coordinate of a Boolean lattice embedding supplies a rectangle of ones against zeroes. The minimum-span rate is thus governed by an established poset invariant.
+
+\newpage
+\head{5\quad Chains at minimum span}
+Set $N=n-1$ and $s(n)=\min\{s:\binom{s}{\lfloor s/2\rfloor}\ge n\}$. For the chain $1<\cdots<n$ the strict nonorder is a staircase. Each adjacent pair requires its own rectangle, since two such pairs in one rectangle would include a forbidden comparison. Thus $m\ge N$.
+
+\begin{thm}[Chain exchange]\label{chain}
+For $n\ge3$ and $D\ge2$,
+\[
+ W_B=\begin{cases}
+ \infty & B<D,\\
+ N(D-1)+s(n)& B=D,\\
+ N(D-1)+3& B\ge D+1 .
+ \end{cases}
+\]
+\end{thm}
+
+\textbf{Staircase proof.} The following load criterion is Theorem 3 of Felsner and Ueckerdt \cite{fu,dam}. We give the lower bound via the skew set-pair argument \cite{frankl}. Let $L_i$ be the rectangle indices containing $i$ on the low side and $H_i$ those containing it on the high side. They meet exactly when the low index precedes the high index, that is $L_i\cap H_j\ne\varnothing$ exactly for $i<j$. Pad to sizes $a=\beta,b=\alpha$ with private symbols.
+
+Assign all symbols distinct rational moment-curve vectors $(1,t,\ldots,t^{a+b-1})$. Any $a+b$ are independent by Vandermonde. Wedge the $a$ vectors for each $L_i$ and pair with the wedge of the $b$ vectors for each $H_j$. Identifying the top exterior power with the scalars gives a triangular matrix with nonzero diagonal. Its rank is $n$, at most $\binom{a+b}a$. Thus $a+b\ge s(n)$.
+
+Conversely choose $a=\lfloor s(n)/2\rfloor$, $b=s(n)-a$. Split a consecutive block of length at most $\binom{a+b}a$ into two nonempty parts of lengths at most $\binom{a+b-1}{a-1}$ and $\binom{a+b-1}a$ unless already a singleton. Use the right part crossed with the left. Recurse on the left with loads $(a-1,b)$ and on the right with $(a,b-1)$. Pascal's identity permits each split and zero remaining capacity on either side forces a singleton. The $N$ splits give the claimed minimum-span price by Theorem~\ref{poset}.
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(330,119)
+\multiput(28,104)(20,0){5}{\makebox(18,12){}}
+\put(28,104){\makebox(18,12){2}}\put(48,104){\makebox(18,12){3}}\put(68,104){\makebox(18,12){4}}\put(88,104){\makebox(18,12){5}}\put(108,104){\makebox(18,12){6}}
+\put(6,84){\makebox(18,18){1}}\put(6,64){\makebox(18,18){2}}\put(6,44){\makebox(18,18){3}}\put(6,24){\makebox(18,18){4}}\put(6,4){\makebox(18,18){5}}
+\put(28,84){\color{clay!28}\rule{38pt}{18pt}}
+\put(48,64){\color{clay!55}\rule{18pt}{18pt}}
+\put(68,44){\color{sea!30}\rule{58pt}{58pt}}
+\put(88,24){\color{clay!55}\rule{18pt}{18pt}}
+\put(108,4){\color{clay!28}\rule{18pt}{38pt}}
+\put(28,84){\makebox(38,18){A}}\put(48,64){\makebox(18,18){B}}
+\put(68,44){\makebox(58,58){C}}\put(88,24){\makebox(18,18){D}}
+\put(108,4){\makebox(18,38){E}}
+\put(148,20){\parbox[b]{180pt}{\small\textbf{Six points, five cuts.} Cell $(x,y)$ records a required rise from $x$ to $y$. Rectangle C serves all nine pairs across the central split. A, B, D and E serve the two remaining triples. Each row and column meets at most two rectangles.}}
+\end{picture}
+\end{center}
+
+\newpage
+\head{6\quad Chains with one extra level}
+\textbf{Lower bound.} Even equal word sums suffice. In column $j$ define
+\[
+ q_j=w_n(j)-w_1(j)+1\ge0,\qquad \sum_j q_j=r.
+\]
+Choose a column $p_i$ witnessing a rise of $D$ from $i$ to $i+1$ for each $1\le i\le N$. They are distinct. Two such rises in one column would give a rise of at least $2D-1>D$, since any intervening fall is at most one.
+
+A chosen column can lose at most one before its rise and at most one after. For the first cut the initial loss is impossible. For the last cut the final loss is impossible. Hence
+\[
+ q_{p_i}\ge D-1+\mathbf1_{i=1}+\mathbf1_{i=N}.
+\]
+These charges sum to at least $N(D-1)+2$. Some column witnesses the full endpoint rise and has charge $D+1$. It contributes at least one additional unit whether already chosen or outside this list. This proves the lower bound.
+
+\textbf{Rigidity at equality.} There is exactly one column rising by $D$ between the endpoints. It must serve the first or last cut, as an interior cut would add two units. Every other chosen column attains its minimum charge. Every unchosen column falls by exactly one between the endpoints. These conclusions hold for any choice of adjacent witnesses.
+
+\textbf{Upper bound.} Let $u=\lfloor N/2\rfloor$, $v=N-u$. For point $t=1,\ldots,n$ use one position for each cut $i$. For $i\le u$ use the left rule below, and for $i>u$ the right.
+\[
+ f_i(t)=
+ \begin{cases}
+ 1&t<i,\\
+ 0&t=i,\\
+ D&i<t\le n-i,\\
+ D-1&t>n-i
+ \end{cases}
+ \qquad
+ f_i(t)=
+ \begin{cases}
+ 2&t<n-i,\\
+ 1&n-i\le t\le i,\\
+ D+1&t=i+1,\\
+ D&t>i+1.
+ \end{cases}
+\]
+
+
+Each cut has span $D$ and falls by at most one as $t$ increases. For $x<y$ with $x\le u$ and $y\le n-x$, cut $x$ rises by $D$. Otherwise $y-1>u$ and $x\ge n-(y-1)$, so cut $y-1$ rises by $D$. This witnesses every expensive comparison.
+
+\textbf{The common inventory.} Prescribe the multiplicities
+\[
+\begin{array}{c|ccccc}
+ k&0&1&2,\ldots,D-1&D&D+1\\\hline
+ h_k&1&u+1&N\ \text{each}&v&1 .
+\end{array}
+\]
+The middle range is empty for $D=2$. The total is $N(D-1)+3$. Here is the count needed to check the two smaller interior supplies:
+\[
+\begin{array}{c|cc}
+ &\#\{i:f_i(t)\ge2\}&\#\{i:f_i(t)\ge D\}\\\hline
+ t\le v & (t-1)+(v-t)=v-1 &\le v-1\\
+ t>v &\ge v &(n-t)+(t-u-1)=v
+\end{array}
+\]
+For $t\le v$ count the $t-1$ earlier left cuts and the $v-t$ right cuts with $i<n-t$. For $t>v$ count the $n-t$ left cuts still at $D$ and the $t-u-1$ earlier right cuts. The two extreme values each occur at most once. Thus $\#(f_i\le1)\le u+1$ and $\#(f_i\ge D)\le v$, as required.
+
+For a forward comparison, Theorem~\ref{packing} requires $h_k\ge P_x(k)-P_y(k-1)$. At $k=1$ the right side is at most $u+1$, and at $D$ at most $v$ by the counts above. The other levels follow from the supply or the extreme counts. For the reverse bound $D$, sorted tails cannot put 0 opposite $D+1$ since each occurs at most once and the tail length is at least three. A backward rise forces a forward fall somewhere by equal totals, so the forward price is exactly one. This completes Theorem~\ref{chain}. \hfill$\square$
+
+\newpage
+\head{7\quad Why a chain need not cost the most}
+Fix a finite projective plane of order $q\ge2$. Write $k=q+1$ and $m=q^2+q+1=k^2-k+1$. There are $m$ points and $m$ lines, each incident with $k$ objects of the other kind. Two distinct points determine one line and dually. For prime powers take the one- and two-dimensional subspaces of $\mathbb F_q^3$.
+
+The bipartite complement of incidence is regular of positive degree, so every subset has at least as many neighbors by edge counting. By Hall's theorem match point $i$ to a nonincident line $L_i$. Use two disjoint copies of this labelled system and one extra point $z$. On these $2m+1$ labels put
+\[
+ d(i,j)=2\quad\text{if $i,j$ belong to the same copy and $i$ lies on $L_j$}.
+\]
+All other off-diagonal prices are 1. This is a directed metric since $2\le1+1$.
+
+\begin{thm}[Two incidence blocks]\label{plane}
+For every such matching,
+\[
+ W=W_2=2m+k+1.
+\]
+If we require only equal row sums, the optimum is $2m+k-1$, again attained at span two. The ordinary width exceeds that of the chain of the same size and diameter by $q-1$.
+\end{thm}
+
+\textbf{Construction.} Make one column for each ordinary label $i$, with 2 at $i$, zero at the $k$ labels $j$ of price 2 from $i$, and 1 elsewhere. Each ordinary word has one 2 and $k$ zeroes. The reference $z$ has only ones. Append $k+1$ columns of ones on ordinary labels, giving $z$ another $k$ zeroes and one 2. The common counts are $(k,2m,1)$. For equal sums alone append just $k-1$ ones on ordinary labels and zeroes at $z$. In either construction precisely the desired ordered pairs attain 2. Distinct words of equal sum must differ positively in both directions, proving all unit prices.
+
+\textbf{A covering lemma.} A rectangle of incidences must be a star (one row or one column), since two points share only one line. Choose either center for a singleton. A cover with fewer than $m+k-1$ stars must use every row center or every column center.
+
+Indeed, suppose point $p$ and line $L$ are both missing as centers. They are nonincident. The $k$ lines through $p$ and $k$ points on $L$ must be centers. Delete all these vertices together with $p,L$. Each remaining point loses exactly the line joining it to $p$, and each remaining line loses exactly its intersection with $L$. The remaining graph is $(k-1)$-regular on $m-k-1$ vertices per side. Counting edges forces at least $m-k-1$ more centers. This gives $2k+m-k-1=m+k-1$.
+
+\newpage
+\head{8\quad Where the two extra positions go}
+\textbf{Lower bound at arbitrary span.} Suppose $r\le 2m+k$. Call a column active if its range is two. Its maxima crossed with its minima give a star in one copy. Every label outside that copy must have the middle value, since an extreme would create a forbidden long pair. The $mk$ incidences per copy require at least $m$ active columns there. Write their counts as $m+s_1,m+s_2$ and let $t$ count the remaining columns. Thus
+\[
+ s_1+s_2+t\le k.
+\]
+In the cheaper copy $s\le\lfloor k/2\rfloor<k-1$. By the covering lemma we can take all rows as centers, reversing all prices and reflecting every entry $v\mapsto B-v$ if necessary. This merely dualizes the planes.
+
+Keep one principal star per row. Each of the $s$ extra stars has at most $k+1$ extreme labels. Since $s(k+1)<m$ for $k\ge3$, some label $x$ is never extreme in the extras. It is high once in the principal stars and low exactly $k$ times, because all its incoming long pairs must be covered there. On the active columns $x$ therefore has sum $k-1$ below $z$. Each remaining column can restore at most one unit. Hence $t\ge k-1$, proving the equal-sum bound.
+
+\textbf{Threshold conservation.} Now $s_1+s_2\le1$. One copy uses exactly $m$ stars. Orient afresh as above. These are full row stars since they cover $mk$ edges with capacity $k$ each. Choose the row $x$ whose star has the largest reference value $c$ in this copy. In the active columns of this copy $x$ exceeds $c$ once and $z$ never does. In the other copy they agree. Common histograms force an inactive column in which $z>c$ and $x\le c$. This spends a unit in the wrong direction, so
+\[
+ k-1=\sum_{\text{inactive }j}(w_x(j)-w_z(j))\le (t-1)-1.
+\]
+Thus $t\ge k+1$, a contradiction. This proves Theorem~\ref{plane}.\hfill$\square$
+
+\begin{center}
+\begin{tabular}{r|rrrr}
+Plane order $q$&2&3&5&7\\\hline
+Labels&15&27&63&115\\
+Chain, free span&17&29&65&117\\
+Incidence, equal sums&16&29&67&121\\
+Incidence, common inventory&18&31&69&123
+\end{tabular}
+\end{center}
+A single sum balance misses the threshold constraint. Increasing the alphabet helps the chain, but no increase helps these incidence tables.
+
+\newpage
+\head{9\quad Scope, comparisons and verification}
+\textbf{Two points.} For prices $a\ge b>0$ the exact answer for every $B\ge a$ is $\max(3,1+\lceil a/b\rceil)$. One column loses $a$ and every compensating column gains at most $b$. Conversely take partial sums $0=s_0<\cdots<s_h=a$ of $h=\lceil a/b\rceil$ increments of size $b$ except possibly the last. Compare $(a,s_0,\ldots,s_{h-1})$ with $(s_0,\ldots,s_h)$ and pad if needed. A chain forces many such balances simultaneously.
+
+\textbf{Interpretation.} The resource $B$ bounds the spread at prime 2. The marking prime in Theorem~\ref{transfer} can itself require spread $(r-1)D$. We do not optimize total height or allow arbitrary tensor formats. The exchange law is an envelope of discrete completion costs. A universal strictly decreasing price would fail even for two points. At $n=8,D=2$ the chain costs 12 at span two and 10 at span three. For incidence blocks the same change saves nothing. The maximum possible width at each size and diameter remains open here.
+
+\textbf{Provenance.} This article consolidates and extends the author's public working drafts \cite{series}. It supersedes their overlapping width arguments. The frame calculation, tropical embedding, interval scheduling, Boolean embedding interpretation and staircase covering criterion have the antecedents indicated above. We propose the common-inventory reduction and its exact tradeoffs, including the two-block separation, for scrutiny. We make no claim of exhaustive priority. Ben Krueger directed the questions and curated the work. OpenAI Codex developed the arguments, wrote the text and produced the code and Lean proofs. Qwen suggested the restriction-index question behind \cite{frame}. Claude reviewed that precursor. Neither role constitutes validation of this article.
+
+\textbf{Verification boundary.} The accompanying \texttt{ArithmeticWidth.lean} uses Lean and Mathlib 4.24.0. It includes the ordered word lower bound, arithmetic and sorting lemmas, poset charge and comparison steps, and the compensation and threshold estimates. The tensor classification, global minimization, cover constructions and projective-plane proof remain manuscript arguments. Run \texttt{python verify.py} with assertions enabled for the finite checks. These include 16 ordered tensor comparisons by divisibility and permutations, 4,236 poset constructions, 592 chain constructions and the four displayed incidence examples. The tests check constructions independently of the general lower bounds.
+
+\textbf{A small census.} With four labels and all twelve prices in $\{1,2\}$, every assignment satisfies the triangle inequality. Excluding lengths three through six by enumeration where necessary and applying the seven-position upper bound at span two gives maximum width seven, attained exactly by the 24 labelled orders. Theorem~\ref{plane} explains why extrapolating order extremality from small cases is unsafe.
+
+\newpage
+\head{10\quad A guide to the dependencies}
+Theorem~\ref{transfer} translates the optimization in both directions. Theorem~\ref{packing} separates choosing columns that witness the prices from completing the common inventory. Theorem~\ref{poset} evaluates the latter cost on rectangle witnesses. The first finite line of Theorem~\ref{chain} uses this evaluation. The second uses an endpoint charge and a different witness construction. Theorem~\ref{plane} tests extremality independently and uses neither the chain construction nor a presumed classification of optimal covers.
+
+\textbf{One frontier for both resources.} For any tight family $F$ let $b(F)$ be the largest entry minus the smallest across the whole family. Translate its minimum to zero and set $\ell(F)=\max(3,L_{b(F)}(F))$. For any length budget $r\ge3$,
+\[
+ \boxed{W_B(d)\le r\quad\Longleftrightarrow\quad
+ \exists F:\ b(F)\le B,\quad \ell(F)\le r.}
+\]
+Here $F$ uses at most $n(n-1)$ positions. Indeed, retain one witness per pair. Clip all entries to the interval occupied by those witnesses and subtract its lower endpoint. This common operation preserves equal inventories, cannot increase positive differences, and retains every required equality. Conversely use the completion in Theorem~\ref{packing}. The pairs $(b(F),\ell(F))$ therefore generate every feasible budget by coordinatewise enlargement. For computing the lower frontier one may restrict to $b(F)\le(R-1)D$ by Section 3.
+
+In particular, \emph{every strict saving requires new witnesses}. If $W_{B'}<W_B$ with $B'>B$, every tight subfamily of every optimum at $B'$ has collective span exceeding $B$. This does not require any individual column to exceed $B$ in range.
+
+\begingroup\small\setlength{\parskip}{0pt}
+\begin{thebibliography}{99}\setlength{\itemsep}{6pt}
+\bibitem{frame} B. Krueger, \href{https://hexagonmath.org/2612.10966v1}{Minimum determinant products for integral tensor restrictions}, Hexagon 2612.10966v1.
+\bibitem{series} ATG drafts \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/tree/main/notes/reorganization}{XCVII}, Proposition 4 and \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/tree/main/notes/simultaneous-width}{XCVIII} and \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/tree/main/notes/order-width}{XCIX}.
+\bibitem{jk} M. Johnson and M. Kambites, \href{https://arxiv.org/abs/1203.2480}{Idempotent tropical matrices and finite metric spaces}, Corollaries 5.5--5.6.
+\bibitem{fu} S. Felsner and T. Ueckerdt, \href{https://arxiv.org/abs/1902.08223}{A note on covering Young diagrams with applications to local dimension of posets}, Theorem 3.
+\bibitem{dam} G. Dam\'asdi et al., \href{https://arxiv.org/abs/2001.06367}{On covering numbers, Young diagrams, and the local dimension of posets}.
+\bibitem{kt} J. Kleinberg and \'E. Tardos, \emph{Algorithm Design}, Section 6.1, weighted interval scheduling.
+\bibitem{hk} H. Hirai and S. Koichi, \href{https://arxiv.org/abs/1004.0415}{On tight spans and tropical polytopes for directed distances}.
+\bibitem{drop} F. Chung, A. Claesson, M. Dukes and R. Graham, \href{https://arxiv.org/abs/0908.2456}{Descent polynomials for permutations with bounded drop size}.
+\bibitem{fp} M.-Z. Shieh and S.-C. Tsai, \href{https://arxiv.org/abs/1102.2799}{Computing the Ball Size of Frequency Permutations under Chebyshev Distance}.
+\bibitem{pinto} T. Pinto, \href{https://arxiv.org/abs/1307.6363}{Biclique Covers and Partitions}.
+\bibitem{trotter} W. T. Trotter, \href{https://doi.org/10.1016/0012-365X(75)90031-X}{Embedding finite posets in cubes}, Discrete Mathematics 12 (1975), 165--172.
+\bibitem{frankl} G. Heged\H us and P. Frankl, \href{https://arxiv.org/abs/2307.14704}{Variations on the Bollob\'as set-pair theorem}. See also P. Frankl, An extremal problem for two families of sets, European J. Combin. 3 (1982), 125--127.
+\end{thebibliography}\endgroup
+\end{document}

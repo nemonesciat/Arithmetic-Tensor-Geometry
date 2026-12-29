@@ -1,5 +1,7 @@
 # Research papers
 
+[XCVII–XCIX consolidated · Arithmetic width of directed metrics](notes/arithmetic-width/paper-combined.pdf) · [Evidence, checks and Lean](notes/arithmetic-width/) — sharp inventory costs and a counterexample to chain extremality.
+
 [XCIX · The arithmetic cost of a total order](notes/order-width/paper-xcix.pdf) · [Proof scope, census and combined presentation](notes/order-width/)
 
 [XCVIII · How many rows does a distance table need?](notes/simultaneous-width/paper-xcviii.pdf) · [Exact search, Lean scope and priority](notes/simultaneous-width/)
