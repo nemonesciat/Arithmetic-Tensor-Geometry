@@ -1,5 +1,7 @@
 # Research papers
 
+[XCVI · How many terms does a repair law need?](notes/repair-width/paper-xcvi.pdf) · [Proof scope, tests and references](notes/repair-width/)
+
 [XCV · The price of repairing a Hall obstruction](notes/hall-repair/paper-xcv.pdf) · [Construction, verification and prior work](notes/hall-repair/)
 
 [XCIV · What does it cost to undo a prime?](notes/prime-loss/paper-xciv.pdf) · [Experiments](notes/prime-loss/) · [Lean completion dataset](notes/prime-loss/dataset/)

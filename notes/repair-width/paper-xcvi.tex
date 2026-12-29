@@ -1,0 +1,204 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,xcolor,hyperref}
+\definecolor{sea}{RGB}{0,92,89}
+\definecolor{clay}{RGB}{152,58,24}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea}
+\pagestyle{myheadings}\markright{\small\color{sea}ARITHMETIC TENSOR GEOMETRY \quad / \quad XCVI \qquad REVIEW DRAFT}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\head}[1]{\section*{\color{sea}#1}}
+\newcommand{\Fit}{\mathcal F}
+\newcommand{\w}{\operatorname{width}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\raggedbottom
+\begin{document}
+{\LARGE\bfseries\color{sea} How many terms does a repair law need?\par}
+{\large Minimum frame width, arithmetic spacing and the cost of shared repairs}
+
+{\small Ben Krueger, research direction and curation. Mathematical development, proofs, code and manuscript by OpenAI Codex.}
+
+\textbf{Abstract.} We minimize the number of terms in a split integral frame while preserving the entire response to primewise relaxation. A law repaired by any one of $d\ge2$ prime steps has exact width $\max(3,\lceil 2\sqrt d\rceil-1)$. Two staircases with order-isomorphic frontiers with $m$ corners on the same arithmetic grid can have widths of orders $\sqrt m$ and $m$. A finite normalization bounds the information in large exponents. We give a counterexample to entropy submodularity and show that determinant-budget feasibility remains NP-complete for cube-free weights.
+
+\head{1\quad The observation that must survive}
+Let $v_1,\ldots,v_r$ be the standard basis of $\mathbb Z^{r-1}$ followed by its negative sum, $r\ge3$. Give $T(a)=\sum_i a_i v_i\otimes e_i\otimes e_i$ positive integral weights. For passage to $T(b)$ by three full-rank integral matrices, LXXI \cite{frame} reduces the possible absolute determinant products to $Q/k$, with $Q=\prod b_i/\prod a_i$, $k$ positive integral and $k a_i\mid b_{\sigma(i)}$ for one permutation $\sigma$.
+
+Fix labelled prime axes $P$ containing the support and write $A_{ip}=\nu_p(a_i)$, $B_{jp}=\nu_p(b_j)$. Prescribe the separate optima
+\[
+ h_p=\max_\sigma\min_i(B_{\sigma(i)p}-A_{ip})\ge0.
+\]
+The experiment asks one yes/no question at each integer point $0\le e\le h$:
+\[
+ e\in\Fit\quad\Longleftrightarrow\quad
+ \exists\sigma\ \forall i,p\quad A_{ip}+h_p\le B_{\sigma(i)p}+e_p .
+\]
+Write $H=\prod p^{h_p}$. A yes corresponds to scale $H/\prod p^{e_p}$. The least extra log index over the separate benchmark $Q/H$ is $\min_{e\in\Fit}\sum e_p\log_2 p$.
+
+\textbf{Definition.} $\w_P(h,\Fit)$ is the least $r\ge3$ realizing these heights and exactly these answers using only $P$, or infinity if none exists. Permuting terms or replacing weights with another presentation giving the same observations cannot change this minimum. The absolute benchmark, an arbitrary decoder and a new choice of axes are outside the definition.
+
+XCV \cite{repair} realizes arbitrary nonempty upward-closed laws on two or more axes. A naive lower bound counts permutations. Each permutation contributes at most one minimal point, so $m$ minimal points imply $m\le r!$. The geometry of a failed matching gives a stronger bound in the first example.
+
+\newpage
+\head{2\quad When any single prime suffices}
+\begin{thm}
+For $d=|P|\ge2$, $h_p=1$, and $\Fit=\{0,1\}^d\setminus\{0\}$,
+\[
+ \w_P(h,\Fit)=\max\{3,\lceil2\sqrt d\rceil-1\}.
+\]
+The construction uses only exponents $0,1,2$.
+\end{thm}
+
+\begin{proof}
+At zero repair the graph has no perfect matching. Hall's theorem gives a row set $S$ with fewer than $|S|$ neighbors. Select $r+1-|S|$ non-neighbor columns $T$. The empty rectangle $S\times T$ meets every permutation. Each of the $d$ singleton repairs must open an edge there. No cell can open under two different singleton repairs because eligibility is coordinatewise and their meet is zero. Thus
+\[
+ d\le |S|\,|T|\le\lfloor(r+1)^2/4\rfloor .
+\]
+The same bound applies to any collection of repairs with pairwise disjoint supports when zero fails.
+
+For the converse take the claimed $r$, $s=\lfloor(r+1)/2\rfloor$, $t=r+1-s$. Choose $S,T$ of sizes $s,t$ on a common index set meeting at a single pivot. Label the rectangle with $d$ primes, each used at least once and confined to a single row. Indeed $s\le d\le st$; give each row one label, distribute the others into free cells and repeat a row label in any blanks.
+
+For each $p$ put $A_{ip}=1$ in its row and zero elsewhere. Put $B_{jp}=1$ in the columns carrying $p$ and two elsewhere. At height one the sole cells blocked by $p$ are its labelled cells. Outside the rectangle every edge is free. Any one opened cell completes a matching: pair the chosen row and column, then match the remaining $s-1$ rows to the outside columns and the remaining $t-1$ columns to the outside rows.
+
+Each prime in isolation permits a matching at height one because there is another label. Height two is impossible since some target exponent is one. This checks calibration as well as the response law.
+\end{proof}
+
+\begin{center}
+\begin{minipage}{.42\linewidth}\centering
+\renewcommand{\arraystretch}{1.35}
+$\begin{array}{c|ccc|cc}
+ &1&2&3&4&5\\\hline
+ 1&\color{clay}2&3&5&*&*\\
+ 2&7&11&13&*&*\\
+ 3&17&19&23&*&*\\\hline
+ 4&*&*&*&*&*\\
+ 5&*&*&*&*&*
+\end{array}$
+\end{minipage}
+\begin{minipage}{.5\linewidth}\small
+\textbf{Nine ways to repair five rows.} A star is already open. A number is the prime that opens the cell. The upper three rows initially have only two destinations. Relaxing 2 opens the top left corner. Four rows could support at most six such choices. Relabel the columns to put the common pivot in standard position.
+\end{minipage}
+\end{center}
+
+\newpage
+\head{3\quad Equal corner counts, different widths}
+Fix two prime axes and a square box of height $H_0$. For $X\subseteq\{0,\ldots,H_0\}$ containing both endpoints, let $U_X$ be the upward closure of $(x,H_0-x)$ for $x\in X$.
+
+\begin{thm}
+Let $m=n^2$, $n\ge2$, and $H_0=(m-1)2^{m-2}$. There exist two such laws with $m$ corners and widths $\Theta(\sqrt m)$ and $\Theta(m)$, respectively. Their minimal corners have the same order pattern.
+\end{thm}
+\begin{proof}
+At a minimal feasible point every positive coordinate is tight on some edge of a witnessing permutation. Otherwise decrease that coordinate by one. Thus every positive $x$ in $X$ occurs as $A_{i1}-(B_{j1}-H_0)$, using axis indices $1,2$. There are at most $r^2$ such differences.
+
+\textbf{Regular spacing.} First work at height $h=n^2-1$. Take $r=2n-1$, with a critical $n$ by $n$ rectangle as on page 2. For active rows $i$ and columns $j$ numbered from zero, write $c=n-1$ and set
+\[
+ A_i=(c+in,c+(n-1-i)n),\qquad
+ B_j=(h+c-j,h+j).
+\]
+Set outside rows to $(0,0)$ and outside columns to $(2h,2h)$. All outside cells pass at zero. Each rectangle cell opens at $(in+j,h-in-j)$. Every cell can be the sole crossing. At either prime the coordinate minimum is zero and some target exponent equals $h$, giving exact calibration. Multiply all exponents by $2^{m-2}$ to obtain the desired square and equally spaced corners.
+
+\textbf{Sparse spacing.} Take $X=\{0,H_0\}\cup\{2^j:0\le j\le m-3\}$. Choose one tight edge per positive value. A cycle in this bipartite graph would give an alternating sum of distinct values equal to zero, since the vertex potentials telescope. Each positive value exceeds the sum of its predecessors, so no cycle exists. A forest on $2r$ vertices has at most $2r-1$ edges. Thus $m-1\le2r-1$.
+
+Conversely $m$ terms suffice for any such $X$. Use one distinguished row $(H_0,H_0)$ and zero elsewhere. For each corner $z$ take a column $(2H_0,2H_0)-z$. Only the distinguished row has constraints, and it can choose any one open column. The endpoints give the two separate optima.
+\end{proof}
+
+The two lists of corners are related by increasing relabellings of their observed coordinate levels. This need not extend to an automorphism of the entire discrete box. In particular the theorem separates arithmetic width from the order type of the frontier alone. Both lists also have short generating rules given $n$.
+
+\begin{center}
+\begin{minipage}{.48\linewidth}
+\centering
+\setlength{\unitlength}{1bp}
+\begin{picture}(168,88)
+\small
+{\color{black!55}
+\multiput(6,12)(86,0){2}{\line(1,0){60}}
+\multiput(6,12)(86,0){2}{\line(0,1){60}}
+\multiput(6,72)(86,0){2}{\line(1,-1){60}}}
+\color{sea}
+\multiput(6,72)(20,-20){4}{\circle*{4}}
+\put(10,0){$0,4,8,12$}
+\color{clay}
+\multiput(92,72)(5,-5){3}{\circle*{4}}
+\put(152,12){\circle*{4}}
+\put(96,0){$0,1,2,12$}
+\end{picture}
+\end{minipage}
+\begin{minipage}{.47\linewidth}\small
+\textbf{Reading the two frontiers.} Each dot generates all points above and to its right. With $m=4$ and $H_0=12$ the dots have the same order but different spacings. The separation of minimum widths is asymptotic; these small diagrams illustrate the encoding.
+\end{minipage}
+\end{center}\newpage
+\head{4\quad How much can large coefficients hide?}
+\begin{prop}[Finite normalization]
+At fixed width $r$ and heights $h$ one may preserve every tested edge and the heights with exponents at prime $p$ bounded above by
+\[
+ M_p=(2r-1)(h_p+1)+h_p .
+\]
+\end{prop}
+\begin{proof}
+Fix $p$, suppress its subscript and sort the distinct potentials among $A_i$ and $C_j=B_j-h$. Translate the minimum to zero, then shorten each successive gap to at most $h+1$. For each ordered pair, differences of absolute value at most $h$ are unchanged. Larger gaps retain sign and absolute value greater than $h$. Hence every test $A_i-C_j\le e$ for $0\le e\le h$ and also the strict test $A_i-C_j\le -1$ survive. These last tests rule out improving the separate optimum. Use the new row potentials as sources and add $h$ to the new column potentials. There are at most $2r-1$ gaps.
+\end{proof}
+
+This operation can change $Q/H$. What it preserves is the complete repair law, including the ratio $D/L$. It also makes the minimum computable by finite search for realizable laws. For nonempty upsets with at least two axes, XCV gives a finite starting upper bound.
+
+\textbf{A counting inequality.} If a family of $K$ distinct laws at fixed $P,h$ all have width at most $r$, then
+\[
+ \log_2 K\le \log_2 r+2r\sum_{p\in P}\log_2(M_p+1).
+\]
+Indeed enumerate the width and the normalized arrays. No distribution on individual laws is required. On the Boolean $d$-cube take the upward closures of all nonempty subfamilies of the middle layer. Writing $N=\binom d{\lfloor d/2\rfloor}$, these give $2^N-1$ distinct laws. Since $M_p+1=4r$, some law needs $\Omega(N/d^2)$ terms (if $r>2^d$ this is immediate, otherwise substitute $\log_2 r\le d$). Arbitrarily high exponents cannot encode every law at small width.
+
+\textbf{What a change of representation costs.} Suppose a fixed decoder receives the normalized frame and a separate fixed-length $b$-bit string. The right side increases by $b$. This bounds the worst-case savings across the family. Allowing an uncharged decoder tailored to each law destroys the bound. These parameters count presentations. They do not measure the entropy of one mathematical object.
+
+\textbf{Where cohomology enters.} An exact signed table $m_{ij}=A_i-C_j$ is a vertex coboundary on the bipartite graph. On the complete graph of row--column pairs, all alternating rectangle sums vanish exactly when such potentials exist. Fixing row and column $o$ gives $m_{ij}=m_{io}+m_{oj}-m_{oo}$. Observations below the threshold floor need only inequalities. Testing rectangle sums on clipped data can falsely reject valid potentials.
+
+\newpage
+\head{5\quad Shared costs and computational limits}
+\textbf{A failed entropy law.} Let $C(S)$ be the minimum log repair price satisfying all requests in $S$ on a common finite box. For upward-closed requests with a common solution, coordinatewise maximum of two repairs proves
+\[
+ \max(C(S),C(T))\le C(S\cup T)\le C(S)+C(T).
+\]
+On the binary axes 2 and 3, let $A$ require the first step, $B$ either step, and $C'$ the second. These are clauses of XCV, with threshold two disabling a coordinate. Then
+\[
+ C(AB)+C(BC')=1+\log_2 3
+ < C(B)+C(ABC')=2+\log_2 3 .
+\]
+Here juxtaposition denotes a set of requests. This violates the submodularity of joint Shannon entropy. The distinction holds even with a fixed common frame size by replacing inactive blocks with unconstrained blocks of the same size and separation.
+
+\begin{thm}
+Deciding $D\le B$ for positive binary weights remains NP-complete when every weight is cube-free and every separate height is zero or one. The hard instances have a global solution.
+\end{thm}
+\begin{proof}
+A permutation and scale certify the bound. The restrictions themselves can be certified by supplying factorizations, verifying primality and sorting valuations. Reduce vertex cover \cite{karp} on $n\ge2$ vertices with at least one edge. Choose $n$ primes in $[a,b]$ with $b^n<a^{n+1}$. This is polynomial by sieving dyadic intervals starting at powers of two $M\ge\max(n,4)$. Partition $[M,2M)$ into $n$ equal subintervals, using the first containing $n$ primes, doubling $M$ on failure. By the prime number theorem $M=O(n^3)$ suffices. For the selected primes $b/a\le1+1/n$ and $(1+1/n)^n<3<a$.
+
+Let $H$ be their product. For each edge with primes $p,q$, use a fresh guard prime $g$ outside the list and the two rows and columns
+\[
+ (gpq,g)\quad\longrightarrow\quad(gHq,gHp).
+\]
+Duplicate a lone edge with a new guard to ensure $r\ge3$. The extra primes can also be sieved in polynomial time. Each guard has height zero by equal total valuations and a blockwise matching. Each vertex prime has height one: within incident blocks pair the heavy source with the column containing its square; elsewhere all target exponents are one. Height two fails on the column of exponent one.
+
+Globally the guard forces both rows into their block. At scale $H/\prod_{p\in R}p$ the heavy row fits exactly when $R$ includes an endpoint. Thus feasible repairs are vertex covers. With $L=Q/H$, the budget $Lb^k$ separates covers of size at most $k$ from size at least $k+1$ for $0\le k\le n$, since $b^k<a^{k+1}$. The weights have polynomial bit length and the full cover works.
+\end{proof}
+This is hardness for optimizing a supplied frame. It gives no lower bound for all algorithms, and no hardness classification for computing minimum width.
+
+\newpage
+\head{6\quad Evidence and scope}
+\textbf{Prior work.} The missing rectangle is the classical Hall obstruction \cite{hall}. Minimal edge sets destroying all perfect matchings have an extensive theory; see Boros, Elbassioni and Gurvich \cite{blocker}. Monnot \cite{monnot} already studied minimum-label perfect matchings. In the reduction here the two choices per edge are deliberately simple. The arithmetic work is to realize them with calibrated valuations, cube-free weights and a product budget. The two-prime construction is related to difference bases \cite{diff}, and the test for exact edge potentials to combinatorial Hodge theory \cite{hodge}. The latter is an elementary gradient test, without a new cohomology theory.
+
+The candidate contributions concern the specific representation class: an exact minimum for independent one-step repairs, a separation between equal-size frontiers, the exponent normalization and the restricted hardness statement. We do not claim priority. No general circuit lower bound follows.
+
+\textbf{Proof boundary.} In Lean 4.24.0 with mathlib, \texttt{ATG.RepairWidth} proves the empty rectangle and capacity bound, its specialization to independent prime steps, routing through any cell of a pivot rectangle, and the response of a supplied row-confined surjective labelling. The module also proves tightness and the rectangle criterion for potentials. The construction of a balanced labelling, calibration, forest count, exponent compression, complexity reduction and entropy example are manuscript arguments. The application to tensor transformations uses the split-frame theorem of LXXI.
+
+\textbf{Checks.} The script \texttt{check.py} constructs integer lists and uses divisibility and augmenting paths. It tests $d=2,\ldots,64$, all 4,675 grid points in six regular staircases, a sparse grid of 169 points, the four shared-cost ratios, 156,462 comparisons under normalization (including the strict calibration test), and 6,484 budgets from all nonempty labelled simple graphs on two through five vertices. These finite checks are supplementary.
+
+\textbf{Open question.} For a set $X$ of allowed positions on a diagonal, a difference cover gives a necessary condition. A single critical rectangle gives a sufficient condition when its two lists of potentials generate exactly $X$ with compatible second coordinates. How much can several interacting rectangles improve on that construction?
+
+\begingroup\small\setlength{\parskip}{0pt}
+\begin{thebibliography}{9}\setlength{\itemsep}{2pt}
+\bibitem{frame} B. Krueger, \href{https://hexagonmath.org/2612.10966v1}{Minimum determinant products for integral tensor restrictions}, Hexagon 2612.10966v1.
+\bibitem{repair} ATG research series, \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/tree/main/notes/hall-repair}{The price of repairing a Hall obstruction}, XCV, review draft.
+\bibitem{hall} P. Hall, On representatives of subsets, J. London Math. Soc. 10 (1935), 26--30.
+\bibitem{blocker} E. Boros, K. Elbassioni and V. Gurvich, \href{https://doi.org/10.1002/jgt.20180}{Transversal hypergraphs to perfect matchings in bipartite graphs}, J. Graph Theory 53 (2006), 209--232.
+\bibitem{monnot} J. Monnot, \href{https://doi.org/10.1016/j.ipl.2005.06.009}{The labeled perfect matching in bipartite graphs}, Inform. Process. Lett. 96 (2005), 81--88.
+\bibitem{diff} A. Bernshteyn and M. Tait, Improved lower bound for difference bases, \href{https://arxiv.org/abs/1901.09411}{arXiv:1901.09411}.
+\bibitem{hodge} X. Jiang, L.-H. Lim, Y. Yao and Y. Ye, Statistical ranking and combinatorial Hodge theory, \href{https://arxiv.org/abs/0811.1067}{arXiv:0811.1067}.
+\bibitem{karp} R. M. Karp, Reducibility among combinatorial problems, Complexity of Computer Computations (1972), 85--103.
+\end{thebibliography}\endgroup
+\end{document}

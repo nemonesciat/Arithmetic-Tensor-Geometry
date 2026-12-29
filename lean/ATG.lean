@@ -16,6 +16,7 @@ import ATG.LocalShadows
 import ATG.ExchangeSpectrum
 import ATG.PrimeLoss
 import ATG.HallRepair
+import ATG.RepairWidth
 import ATG.RestrictionCost
 import ATG.CircuitPrice
 import ATG.SelectionCost

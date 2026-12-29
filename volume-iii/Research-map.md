@@ -1,5 +1,7 @@
 # Volume III · The geometry of mathematical information
 
+[XCVI · What is intrinsic about a minimum?](Repair-width.md) — frame width, entropy and the cost of search.
+
 [XCV · Prime thresholds and Hall repair](Hall-repair.md) — a shared expense, a missing assignment and the geometry of all feasible repairs.
 
 [XCIV · Prime loss and reversible histories](Prime-loss.md) — inverse records, joint kernels and the recovery of ideals.
