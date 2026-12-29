@@ -1,5 +1,7 @@
 # Volume III · The geometry of mathematical information
 
+[XC · How a proof changes the next search](Discovery-geometry.md) — recursive proposal distance, cyclic shortcuts and local complementarity.
+
 [LXXXIX · How a path becomes a reusable proof](Lemma-planning.md) distinguishes the length of a proof, the cost of finding it and the evidence needed to keep a shortcut.
 
 ### Discovering relations

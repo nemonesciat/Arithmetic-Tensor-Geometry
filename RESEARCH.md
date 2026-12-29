@@ -1,5 +1,7 @@
 # Research papers
 
+[XC · How lemmas change the geometry of discovery](notes/discovery-geometry/paper-xc.pdf) · [Ledgers, implementation and Lean checks](notes/discovery-geometry/)
+
 [LXXXIX · When does a lemma pay for itself?](notes/lemma-planning/paper-lxxxix.pdf) · [Ledgers, implementation and Lean checks](notes/lemma-planning/)
 
 [Course and editions](README.md) · [Search the indexed collection](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/) · [Wiki](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki) · [Lean sources](lean/README.md) · [Contributions](RESEARCH-CREDITS.md)
