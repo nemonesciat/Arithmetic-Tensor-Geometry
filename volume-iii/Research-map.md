@@ -1,5 +1,9 @@
 # Volume III · The geometry of mathematical information
 
+### Improving discovery
+
+[LXXXVII](Discovery-guard.md) connects suffix potentials, preserving names and machine-generated proof obligations.
+
 ### Recursive vocabulary
 
 [LXXXVI](Recursive-vocabulary.md) prices definitions built from earlier definitions and compares their reuse under changing demand.

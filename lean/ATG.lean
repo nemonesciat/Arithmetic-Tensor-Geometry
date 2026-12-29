@@ -7,6 +7,7 @@ import ATG.RecursiveDiscovery
 import ATG.OperationInvention
 import ATG.EvolvingVocabulary
 import ATG.RecursiveVocabulary
+import ATG.DiscoveryGuard
 import ATG.RestrictionCost
 import ATG.CircuitPrice
 import ATG.SelectionCost
