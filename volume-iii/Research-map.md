@@ -1,5 +1,9 @@
 # Volume III · The geometry of mathematical information
 
+### Discovery by cancellation
+
+[LXXXII-B](Discovery-engine.md) selects triples with shared corrections, verifies robust witnesses and bounds the number of line experiments.
+
 ### Forecasting discoveries
 
 [LXXXI-B](Discovery-forecast.md) ranks combinations under partial precision and recovers layers through price experiments.
