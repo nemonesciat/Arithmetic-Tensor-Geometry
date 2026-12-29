@@ -1,5 +1,9 @@
 # Volume III · The geometry of mathematical information
 
+### Probability and strategy
+
+[Heavy paths](Heavy-paths.md) · [Paper LXXIX](../notes/heavy-paths/paper-lxxix.pdf) · [Evidence](../notes/heavy-paths/README.md). When can a separate likely record for each opponent be replaced by a single winning rule?
+
 ### Joint observation
 
 [Two lamps and one clock](Synchronization.md) · [Paper LXXVIII](../notes/joint-observation/paper-lxxviii.pdf) · [Evidence](../notes/joint-observation/README.md). Follow the single-sensor lesson with the cost of finding a common start time.

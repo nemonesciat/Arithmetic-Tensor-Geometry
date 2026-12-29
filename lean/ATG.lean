@@ -6,6 +6,7 @@ import ATG.AccessCost
 import ATG.BoundedTests
 import ATG.ObserverDegrees
 import ATG.JointObservation
+import ATG.HeavyPaths
 import ATG.Forbidden
 import ATG.LocalGap
 import ATG.GaloisCapacity
@@ -295,3 +296,10 @@ import ATG.CyclicRecovery
 #print axioms ATG.JointObservation.intertwine
 #print axioms ATG.JointObservation.iterate
 #print axioms ATG.JointObservation.sensor
+#print axioms ATG.HeavyPaths.finiteCut
+#print axioms ATG.HeavyPaths.persist
+#print axioms ATG.HeavyPaths.shrink
+#print axioms ATG.HeavyPaths.stable
+#print axioms ATG.HeavyPaths.extract
+#print axioms ATG.HeavyPaths.dual
+#print axioms ATG.HeavyPaths.dichotomy
