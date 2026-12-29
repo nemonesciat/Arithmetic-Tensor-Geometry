@@ -14,6 +14,7 @@ import ATG.DiscoveryGeometry
 import ATG.ReciprocityPrice
 import ATG.LocalShadows
 import ATG.ExchangeSpectrum
+import ATG.PrimeLoss
 import ATG.RestrictionCost
 import ATG.CircuitPrice
 import ATG.SelectionCost

@@ -1,5 +1,7 @@
 # Volume III · The geometry of mathematical information
 
+[XCIV · Prime loss and reversible histories](Prime-loss.md) — inverse records, joint kernels and the recovery of ideals.
+
 [XCIII · Arithmetic from commuting channels](Exchange-spectrum.md) — winding, prime channels, local rings and the cost of testing.
 
 [XCII · What has to cross an interface?](Local-shadows.md) — signed transport, arithmetic heights and filtration jumps.

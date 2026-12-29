@@ -1,5 +1,7 @@
 # Research papers
 
+[XCIV · What does it cost to undo a prime?](notes/prime-loss/paper-xciv.pdf) · [Experiments](notes/prime-loss/) · [Lean completion dataset](notes/prime-loss/dataset/)
+
 [XCIII · Which exchanges recover the integer spectrum?](notes/exchange-spectrum/paper-xciii.pdf) · [Tests, proof scope and data](notes/exchange-spectrum/)
 
 [XCII · How many signs does a product forget?](notes/local-shadows/paper-xcii.pdf) · [Local minors, reconstruction and filtered dimensions](notes/local-shadows/)
