@@ -6,6 +6,8 @@
 
 ### Probability and strategy
 
+[Separable observers](Observer-charge.md) · [Paper LXXXIII](../notes/observer-charge/paper-lxxxiii.pdf). Countable reachability, elementary subtables and the integer obstruction to a global survivor.
+
 [Countable detection](Cubic-detection.md) · [Paper LXXXII](../notes/cubic-detection/paper-lxxxii.pdf). A cubic encoding, commuting measurements and the gap between conservation and detecting loss.
 
 [Conservation on a quartic form](Quartic-tests.md) · [Paper LXXXI](../notes/quartic-tests/paper-lxxxi.pdf). Recover outcomes without marked axes, then compare countable feasibility with global conservation.

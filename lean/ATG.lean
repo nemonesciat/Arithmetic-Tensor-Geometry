@@ -11,6 +11,7 @@ import ATG.HeavyPaths
 import ATG.ThinBlockers
 import ATG.QuarticTests
 import ATG.CubicDetection
+import ATG.ObserverCharge
 import ATG.Forbidden
 import ATG.LocalGap
 import ATG.GaloisCapacity
@@ -332,3 +333,9 @@ import ATG.CyclicRecovery
 #print axioms ATG.CubicDetection.commute
 #print axioms ATG.CubicDetection.eliminate
 #print axioms ATG.CubicDetection.variation
+#print axioms ATG.ObserverCharge.atom
+#print axioms ATG.ObserverCharge.unique
+#print axioms ATG.ObserverCharge.glue
+#print axioms ATG.ObserverCharge.exact_iff
+#print axioms ATG.ObserverCharge.generator
+#print axioms ATG.ObserverCharge.finite_cover
