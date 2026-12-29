@@ -1,0 +1,157 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,xcolor,hyperref}
+\definecolor{sea}{RGB}{0,92,89}
+\definecolor{clay}{RGB}{152,58,24}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea}
+\pagestyle{myheadings}\markright{\small\color{sea}ARITHMETIC TENSOR GEOMETRY \quad / \quad XCV \qquad REVIEW DRAFT}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\head}[1]{\section*{\color{sea}#1}}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\Fit}{\mathcal F}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\raggedbottom
+\begin{document}
+{\LARGE\bfseries\color{sea} The price of repairing a Hall obstruction\par}
+{\large Which sets of prime valuations admit a single tensor restriction?}
+
+{\small Ben Krueger, research direction and curation. Mathematical development, proofs, computations and manuscript by OpenAI Codex.}
+
+\textbf{Abstract.} A split integral frame gives a family of bipartite graphs indexed by prime valuations. We characterize the graphs' joint feasibility region as the amount of permitted relaxation varies. On any finite box with at least two prime coordinates, every nonempty upward-closed subset occurs, with the prescribed separate optima. Each coordinate is a difference of row and column potentials. The construction uses one block per maximal rejected point. With a variable number of primes the corresponding determinant threshold problem is NP-complete.
+
+\head{1\quad From determinant products to matchings}
+For $r\ge3$ let $v_i$ be the standard basis of $\mathbb Z^{r-1}$ followed by its negative sum. For positive integer weights $a$ write
+\[
+ T(a)=\sum_{i=1}^r a_i v_i\otimes e_i\otimes e_i .
+\]
+The cost of a full-rank integral triple carrying $T(a)$ to $T(b)$ is the product of its three absolute determinants. Write $D$ for the minimum, or infinity when infeasible. We use the frame lemma of \cite{frame}. For a positive common scale $k$, the possible costs are determined by
+\[
+ k a_i\mid b_{\sigma(i)}\quad(1\le i\le r),\qquad
+ \cost=Q/k,\qquad Q=\prod_i b_i/\prod_i a_i .
+\]
+Here $\sigma$ is one permutation. The frame lemma is essential because the original problem permits arbitrary full-rank matrices.
+
+Take a finite set $P$ containing all prime divisors of the weights. Write $A_{ip}=\nu_p(a_i)$ and $B_{jp}=\nu_p(b_j)$. The best separate scale exponents are
+\[
+ h_p=\max_\sigma\min_i(B_{\sigma(i)p}-A_{ip}).
+\]
+A negative $h_p$ rules out a global arrow. Henceforth $h_p\ge0$. Set $H=\prod p^{h_p}$ and $L=Q/H$, the product of the local minima by \cite{frame}. A repair $e$ belongs to the integer box $0\le e\le h$ and lowers the scale to $k=H/\prod p^{e_p}$. Form a graph $G_e$ by drawing $i\to j$ precisely when
+\[
+ A_{ip}+h_p\le B_{jp}+e_p\qquad\text{for every }p\in P.
+\]
+Let $\Fit$ consist of the repairs whose graph has a perfect matching. Each edge has threshold vector $((A_{ip}+h_p-B_{jp})_+)_p$. All coordinates must pass on the \emph{same edge}.
+
+\newpage
+\head{2\quad What the observations determine}
+\begin{prop}
+Write $N_e(S)$ for the neighbors of rows $S$ in $G_e$. Then
+\[
+ \log_2(D/L)=\min_{\substack{0\le e\le h\\ |N_e(S)|\ge |S|\ \forall S}}
+                   \sum_{p\in P} e_p\log_2 p ,
+\]
+where an empty minimum means infinity.
+\end{prop}
+\begin{proof}
+Every feasible scale divides $H$ by the definition of $h_p$. The edge inequalities give the exact divisibility conditions at that scale. Apply Hall's theorem \cite{hall}, then substitute $Q/k$ and divide by $L$.
+\end{proof}
+
+Equivalently, test every rectangle of rows $S$ and columns $J$ with $|S|+|J|=r+1$. Some edge in each rectangle must pass. Indeed a deficient $S$ leaves at least $r+1-|S|$ columns untouched. Conversely an empty such rectangle witnesses deficiency. A failed test gives a concrete obstruction. One coordinate increase can open edges in many rectangles, so charging for each failed test separately can overcount.
+
+\textbf{One matching, two competing choices.} In \cite{frame}, $a=(2,3,1)$ and $b=(6,6,36)$. Here $H=6$, $Q=216$ and $L=36$. At scale six, the first two rows can only use the last column. There are two minimal repairs.
+\begin{center}
+\begin{tabular}{c|c|c|c|c}
+$(e_2,e_3)$ & scale & scaled rows & matching possible & cost\\\hline
+$(0,0)$ &6& $12,18,6$ & no & ---\\
+$(1,0)$ &3& $6,9,3$ & yes & $72$\\
+$(0,1)$ &2& $4,6,2$ & yes & $108$\\
+$(1,1)$ &1& $2,3,1$ & yes & $216$
+\end{tabular}
+\end{center}
+
+\textbf{Why deficiency alone fails.} Fix $p=2,3$, $h=(m,m)$, and choose $1\le t\le m$. Take four rows with weights $(6^t,1,6^t,1)$ and four columns with weights $6^m(3^t,2^t,3^t,2^t)$. At either prime the sorted differences all equal $m$. The individual graphs at $e=0$ are independent of $t$. In their intersection both heavy rows are isolated. At $e_2=t$ both can use the two columns with factor $3^t$; at $e_3=t$ both can use those with factor $2^t$. Below both thresholds neither can move. Thus $D/L=2^t$ despite identical initial graphs and local heights. Even $L=6^{3m}$ is constant for fixed $m$.
+
+\textbf{Units.} For a full-rank triple, its product index counts the cosets in the direct sum of the three factor cokernels. Its base-two logarithm is the maximum entropy of a random coset. The gap is a difference of logarithmic indices. No channel, coding protocol, or time cost follows without further assumptions.
+\newpage
+\head{3\quad Realizing an arbitrary set of repairs}
+Each prime separately gives a threshold graph with nested neighborhoods. Does that simplicity force a simple joint boundary?
+
+\begin{thm}[Realization]
+Fix $d=|P|\ge2$ distinct primes and nonnegative integer heights $h$. For every nonempty upward-closed $U\subseteq\prod_p\{0,\ldots,h_p\}$ there are positive integer weights supported on $P$ with separate optima exactly $h$ and $\Fit=U$. If the complement has $s>0$ maximal elements, $ds$ terms suffice except that we double a two-term instance. For $d=1$ every locally feasible instance admits zero repair.
+\end{thm}
+\begin{proof}
+The one-prime assertion follows from its optimizing permutation. For the entire box take three unit rows and three columns of weight $H$. Otherwise enumerate the maximal excluded points $f^0,\ldots,f^{s-1}$. A repair belongs to $U$ precisely when it escapes every excluded lower box, i.e.
+\[
+ \text{for every }\ell\text{ there exists }p\text{ with } e_p\ge t_{\ell p},
+ \qquad t_{\ell p}=f^\ell_p+1.
+\]
+A threshold $h_p+1$ disables that choice inside the box. The construction works for any list of clauses of this form, including redundant ones.
+
+Use one block of $d$ rows and $d$ columns per clause, indexed within each block by $P$. Mark one row $o$ per block. Set $M=\max_p h_p$, $c_\ell=(2M+2)\ell$, and use the following exponents:
+\[
+ A_{(\ell,i),p}=c_\ell+{\bf1}_{i=o}t_{\ell p},
+ \qquad B_{(\ell,j),p}=c_\ell+h_p+{\bf1}_{j\ne p}t_{\ell p}.
+\]
+Actual weights are products of the prescribed prime powers. If two terms result, repeat the clause with a new block number.
+
+\textbf{Calibration.} At prime $p$ alone send the marked row to any column $j\ne p$ in its own block. Other rows can use every remaining column. This attains $h_p$. Column $p$ of the first block has exponent exactly $h_p$ and all source exponents are nonnegative, so no larger exponent is possible.
+
+\textbf{Separation.} A later row cannot enter an earlier column even at full relaxation. The earlier target exponent is at most $c_\ell+2M+1$, below the next source baseline. A permutation that never decreases the block number preserves it because the sum of block numbers is unchanged.
+
+\textbf{Choice.} Inside a block all unmarked rows can go anywhere. The marked row can go to column $j$ exactly when $e_j\ge t_{\ell j}$, since all other coordinates already pass. Choose any such column and fill the remaining positions freely. This proves both implications.
+\end{proof}
+
+\begin{center}
+\begin{minipage}{.40\linewidth}
+\centering
+\setlength{\unitlength}{1bp}
+\begin{picture}(132,117)
+\small
+\put(19,14){\vector(1,0){103}}\put(19,14){\vector(0,1){97}}
+\put(122,4){$e_2$}\put(2,105){$e_3$}
+\multiput(19,14)(28,0){4}{\color{black!20}\line(0,1){84}}
+\multiput(19,14)(0,28){4}{\color{black!20}\line(1,0){84}}
+\color{clay}
+\multiput(19,14)(28,0){3}{\circle{7}}\multiput(19,42)(28,0){3}{\circle{7}}
+\put(19,70){\circle{7}}
+\color{sea}
+\multiput(19,98)(28,0){4}{\circle*{6}}
+\multiput(47,70)(28,0){3}{\circle*{6}}
+\multiput(103,14)(0,28){2}{\circle*{6}}
+\put(103,14){\circle{12}}
+\end{picture}
+\end{minipage}
+\begin{minipage}{.53\linewidth}\small
+\textbf{Two blocks, one decision.} On the grid $0,\ldots,3$ at both primes, exclude the lower boxes ending at $(2,1)$ and $(0,2)$ (open circles). The minimal filled points $(3,0),(1,2),(0,3)$ cost $8,18,27$ respectively in ratio. The circled optimum uses one coordinate to satisfy both clauses. Charging separately for the two cheapest single-clause repairs would give $8\cdot2=16$.
+\end{minipage}
+\end{center}
+\newpage
+\head{4\quad The price of finding the cheapest repair}
+For fixed $d$, enumeration of at most $\prod_p(h_p+1)$ graphs followed by matching is polynomial in the bit length of the weights if their prime factorizations are supplied. At fixed $r$, enumeration of the $r!$ permutations and evaluation of their feasible gcds work without factoring. Both parameters vary below.
+
+\begin{thm}
+Given positive binary weights and a positive binary bound $B$, deciding whether $D\le B$ is NP-complete, even on globally feasible instances for the hardness direction.
+\end{thm}
+\begin{proof}
+A permutation and a scale certify feasibility and the inequality by integer multiplication and division. The scale is bounded by the largest target.
+
+Reduce from vertex cover \cite{karp} on $n\ge2$ vertices with at least one edge and budget $0\le k\le n$. Assign the first $n$ primes to the vertices and let $q$ be the largest. Take $W=q^{n+1}$ and choose $h_p$ least with $p^{h_p}\ge W$. Then
+\[
+ W\le p^{h_p}<qW,\qquad (qW)^k<W^{k+1}.
+\]
+Use one clause per edge, with thresholds $h_p$ at its endpoints and $h_p+1$ elsewhere. The preceding construction permits a repair precisely when the fully relaxed vertices form a cover. Partial relaxations elsewhere can be reset to zero. In particular the top is feasible. A cover of size at most $k$ costs at most $(qW)^k$ in ratio, whereas any cover of size at least $k+1$ costs at least $W^{k+1}$. Set $B=L(qW)^k$. The first $n$ primes can be sieved in polynomial time ($q=O(n\log n)$). Heights are $O(n\log q)$; the number of blocks, all exponents, the bit lengths of weights, and the bit lengths of the products defining $L$ and $B$ are polynomial. No comparison of rounded logarithms is needed.
+\end{proof}
+
+\textbf{Scope and prior work.} Hall's test is classical. Multiple bottleneck objectives \cite{gkr} and minimizing labels used in bipartite matching \cite{monnot} already encode shared costs. Our candidate contribution is the prescribed repair region under simultaneous row--column differences, with calibrated prime optima, and the resulting hardness for integral frames. Priority remains open. The construction may require exponentially many maximal excluded points.
+
+\textbf{Evidence.} The accompanying Lean module checks Hall's equivalence, separation, calibration and realization given a cofinal excluded list. Conversion to integer tensors uses \cite{frame}. The complexity proof is on paper. Code checks 205 regions on three grids, 250 further instances and 600 permutation comparisons and 346 vertex-cover budgets.
+
+\begingroup\small\setlength{\parskip}{0pt}
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\bibitem{frame} B. Krueger, \href{https://hexagonmath.org/2612.10966v1}{Minimum determinant products for integral tensor restrictions}, Hexagon 2612.10966v1, Lemma 2 and Theorem 3.
+\bibitem{hall} P. Hall, On representatives of subsets, J. London Math. Soc. 10 (1935), 26--30.
+\bibitem{gkr} J. Gorski, K. Klamroth and S. Ruzika, Generalized multiple objective bottleneck problems, Oper. Res. Lett. 40 (2012), 276--281.
+\bibitem{monnot} J. Monnot, The labeled perfect matching in bipartite graphs, Inform. Process. Lett. 96 (2005), 81--88.
+\bibitem{karp} R. M. Karp, Reducibility among combinatorial problems, Complexity of Computer Computations (1972), 85--103.
+\end{thebibliography}\endgroup
+\end{document}

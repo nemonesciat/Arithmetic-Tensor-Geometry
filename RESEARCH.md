@@ -1,5 +1,7 @@
 # Research papers
 
+[XCV · The price of repairing a Hall obstruction](notes/hall-repair/paper-xcv.pdf) · [Construction, verification and prior work](notes/hall-repair/)
+
 [XCIV · What does it cost to undo a prime?](notes/prime-loss/paper-xciv.pdf) · [Experiments](notes/prime-loss/) · [Lean completion dataset](notes/prime-loss/dataset/)
 
 [XCIII · Which exchanges recover the integer spectrum?](notes/exchange-spectrum/paper-xciii.pdf) · [Tests, proof scope and data](notes/exchange-spectrum/)
