@@ -1,5 +1,9 @@
 # Volume III · The geometry of mathematical information
 
+### Discovering relations
+
+[LXXXVIII](Relation-discovery.md) derives the commutator from shift invariance, then uses five path measurements to repair a small-matrix test.
+
 ### Improving discovery
 
 [LXXXVII](Discovery-guard.md) connects suffix potentials, preserving names and machine-generated proof obligations.

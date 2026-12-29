@@ -1,0 +1,14 @@
+space V = 2
+A : V -> V = matrix(1,1,0,1)
+B : V -> V = matrix(1,0,1,1)
+C : V -> V = matrix(1,1,0,1)
+D : V -> V = matrix(1,0,1,1)
+v5 = compose(A,B)
+v6 = compose(B,A)
+v7 = sub(v5,v6)
+v8 = compose(C,D)
+v9 = compose(D,C)
+v10 = sub(v8,v9)
+v11 = compose(v7,v10)
+goal : V -> V = matrix(1,0,0,1)
+assert v11 = goal
