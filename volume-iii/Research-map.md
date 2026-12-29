@@ -1,5 +1,9 @@
 # Volume III · The geometry of mathematical information
 
+### Inventing operations
+
+[LXXXIV-B](Operation-invention.md) separates missing observations from costly search and tests when automatic library growth pays.
+
 ### Derived readings
 
 [LXXXIII-B](Recursive-discovery.md) studies calibration, recursive certificates and the cost of learning a shared error model.
