@@ -1,5 +1,9 @@
 # Volume III · The geometry of mathematical information
 
+### Derived readings
+
+[LXXXIII-B](Recursive-discovery.md) studies calibration, recursive certificates and the cost of learning a shared error model.
+
 ### Discovery by cancellation
 
 [LXXXII-B](Discovery-engine.md) selects triples with shared corrections, verifies robust witnesses and bounds the number of line experiments.
