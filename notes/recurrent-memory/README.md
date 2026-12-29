@@ -4,6 +4,8 @@
 
 [Wiki](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Stabilizers-of-successful-computation) · [Adaptive Laboratory](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki/Adaptive-Laboratory)
 
+[Follow-up experiment: token margins and the boundary of a trace fibre](margins.md)
+
 ## 1. What is preserved?
 
 Consider a calculation whose answer consists of two numbers. For example, the instruction to add 129 and 4 and double the sum gives 133, 266. Compare that trace with 141, 282. The equation between the two reported values survived. The first operation failed. An observation that checks only the doubling identifies these two traces.
