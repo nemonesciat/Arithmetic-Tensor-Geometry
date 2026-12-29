@@ -1,5 +1,9 @@
 # Volume III · The geometry of mathematical information
 
+### Missing faces
+
+[When every pair agrees](Missing-faces.md) · [Paper LXXIX-B](../notes/compatibility-holes/paper-lxxix-b.pdf) · [Checks](../notes/compatibility-holes/README.md). Follow synchronization with a triangular obstruction, the sharp integer weights and a sparse undecidable example.
+
 ### Probability and strategy
 
 [Conservation on a quartic form](Quartic-tests.md) · [Paper LXXXI](../notes/quartic-tests/paper-lxxxi.pdf). Recover outcomes without marked axes, then compare countable feasibility with global conservation.

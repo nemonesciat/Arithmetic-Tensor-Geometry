@@ -6,6 +6,7 @@ import ATG.AccessCost
 import ATG.BoundedTests
 import ATG.ObserverDegrees
 import ATG.JointObservation
+import ATG.CompatibilityHoles
 import ATG.HeavyPaths
 import ATG.ThinBlockers
 import ATG.QuarticTests
@@ -298,6 +299,15 @@ import ATG.CyclicRecovery
 #print axioms ATG.JointObservation.intertwine
 #print axioms ATG.JointObservation.iterate
 #print axioms ATG.JointObservation.sensor
+#print axioms ATG.CompatibilityHoles.flip
+#print axioms ATG.CompatibilityHoles.parity
+#print axioms ATG.CompatibilityHoles.generator
+#print axioms ATG.CompatibilityHoles.eliminate
+#print axioms ATG.CompatibilityHoles.stop
+#print axioms ATG.CompatibilityHoles.persists
+#print axioms ATG.CompatibilityHoles.least
+#print axioms ATG.CompatibilityHoles.oneExtra
+#print axioms ATG.CompatibilityHoles.strictLoss
 #print axioms ATG.HeavyPaths.finiteCut
 #print axioms ATG.HeavyPaths.persist
 #print axioms ATG.HeavyPaths.shrink
