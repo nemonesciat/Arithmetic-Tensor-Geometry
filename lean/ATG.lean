@@ -7,6 +7,7 @@ import ATG.BoundedTests
 import ATG.ObserverDegrees
 import ATG.JointObservation
 import ATG.HeavyPaths
+import ATG.ThinBlockers
 import ATG.Forbidden
 import ATG.LocalGap
 import ATG.GaloisCapacity
@@ -303,3 +304,7 @@ import ATG.CyclicRecovery
 #print axioms ATG.HeavyPaths.extract
 #print axioms ATG.HeavyPaths.dual
 #print axioms ATG.HeavyPaths.dichotomy
+#print axioms ATG.ThinBlockers.siblings
+#print axioms ATG.ThinBlockers.cutoff
+#print axioms ATG.ThinBlockers.cover
+#print axioms ATG.ThinBlockers.priority
