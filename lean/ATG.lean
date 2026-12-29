@@ -1,3 +1,4 @@
+import ATG.PreservationPrice
 import ATG.LinkTensor
 import ATG.KnowledgeValue
 import ATG.RestrictionCost
@@ -340,3 +341,8 @@ import ATG.CyclicRecovery
 #print axioms ATG.ObserverCharge.exact_iff
 #print axioms ATG.ObserverCharge.generator
 #print axioms ATG.ObserverCharge.finite_cover
+#print axioms ATG.PreservationPrice.width
+#print axioms ATG.PreservationPrice.dense_bound
+#print axioms ATG.PreservationPrice.contrast
+#print axioms ATG.PreservationPrice.obstruction
+#print axioms ATG.PreservationPrice.dense_side

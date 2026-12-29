@@ -8,6 +8,10 @@
 
 [When every pair agrees](Missing-faces.md) · [Paper LXXIX-B](../notes/compatibility-holes/paper-lxxix-b.pdf) · [Checks](../notes/compatibility-holes/README.md). Follow synchronization with a triangular obstruction, the sharp integer weights and a sparse undecidable example.
 
+### The price of preserving distinctions
+
+[LXXXIV](Preservation-price.md) compares residue messages with reversible coordinate reads and gives a frozen attention example.
+
 ### Probability and strategy
 
 [Separable observers](Observer-charge.md) · [Paper LXXXIII](../notes/observer-charge/paper-lxxxiii.pdf). Countable reachability, elementary subtables and the integer obstruction to a global survivor.
