@@ -6,6 +6,8 @@
 
 ### Probability and strategy
 
+[Countable detection](Cubic-detection.md) · [Paper LXXXII](../notes/cubic-detection/paper-lxxxii.pdf). A cubic encoding, commuting measurements and the gap between conservation and detecting loss.
+
 [Conservation on a quartic form](Quartic-tests.md) · [Paper LXXXI](../notes/quartic-tests/paper-lxxxi.pdf). Recover outcomes without marked axes, then compare countable feasibility with global conservation.
 
 [Thin blockers](Thin-blockers.md) · [Paper LXXX](../notes/thin-blockers/paper-lxxx.pdf). A signed prefix kernel, finite loads on overlapping tests and an exact intersection criterion equivalent to AD.

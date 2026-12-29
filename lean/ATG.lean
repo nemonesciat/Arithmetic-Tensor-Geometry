@@ -10,6 +10,7 @@ import ATG.CompatibilityHoles
 import ATG.HeavyPaths
 import ATG.ThinBlockers
 import ATG.QuarticTests
+import ATG.CubicDetection
 import ATG.Forbidden
 import ATG.LocalGap
 import ATG.GaloisCapacity
@@ -325,3 +326,9 @@ import ATG.CyclicRecovery
 #print axioms ATG.QuarticTests.localPoint
 #print axioms ATG.QuarticTests.noGlobal
 #print axioms ATG.QuarticTests.splitObstruction
+#print axioms ATG.CubicDetection.recover
+#print axioms ATG.CubicDetection.edgeZero
+#print axioms ATG.CubicDetection.detect_iff
+#print axioms ATG.CubicDetection.commute
+#print axioms ATG.CubicDetection.eliminate
+#print axioms ATG.CubicDetection.variation
