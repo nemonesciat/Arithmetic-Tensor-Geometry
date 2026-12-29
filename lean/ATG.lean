@@ -8,6 +8,7 @@ import ATG.ObserverDegrees
 import ATG.JointObservation
 import ATG.HeavyPaths
 import ATG.ThinBlockers
+import ATG.QuarticTests
 import ATG.Forbidden
 import ATG.LocalGap
 import ATG.GaloisCapacity
@@ -308,3 +309,9 @@ import ATG.CyclicRecovery
 #print axioms ATG.ThinBlockers.cutoff
 #print axioms ATG.ThinBlockers.cover
 #print axioms ATG.ThinBlockers.priority
+#print axioms ATG.QuarticTests.twoParts
+#print axioms ATG.QuarticTests.side
+#print axioms ATG.QuarticTests.residual
+#print axioms ATG.QuarticTests.localPoint
+#print axioms ATG.QuarticTests.noGlobal
+#print axioms ATG.QuarticTests.splitObstruction

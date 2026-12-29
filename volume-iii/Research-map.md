@@ -2,6 +2,8 @@
 
 ### Probability and strategy
 
+[Conservation on a quartic form](Quartic-tests.md) · [Paper LXXXI](../notes/quartic-tests/paper-lxxxi.pdf). Recover outcomes without marked axes, then compare countable feasibility with global conservation.
+
 [Thin blockers](Thin-blockers.md) · [Paper LXXX](../notes/thin-blockers/paper-lxxx.pdf). A signed prefix kernel, finite loads on overlapping tests and an exact intersection criterion equivalent to AD.
 
 [Heavy paths](Heavy-paths.md) · [Paper LXXIX](../notes/heavy-paths/paper-lxxix.pdf) · [Evidence](../notes/heavy-paths/README.md). When can a separate likely record for each opponent be replaced by a single winning rule?
