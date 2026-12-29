@@ -1,5 +1,9 @@
 # Volume III · The geometry of mathematical information
 
+### Evolving vocabularies
+
+[LXXXV](Evolving-vocabulary.md) separates safe mergers from predictive retirement and prices repeated search.
+
 ### Inventing operations
 
 [LXXXIV-B](Operation-invention.md) separates missing observations from costly search and tests when automatic library growth pays.
