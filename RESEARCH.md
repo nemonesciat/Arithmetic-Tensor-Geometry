@@ -1,5 +1,7 @@
 # Research papers
 
+[XCII · How many signs does a product forget?](notes/local-shadows/paper-xcii.pdf) · [Local minors, reconstruction and filtered dimensions](notes/local-shadows/)
+
 [XCI · What does reciprocity preserve?](notes/reciprocity-price/paper-xci.pdf) · [Decision trees, prime experiments and source retrieval](notes/reciprocity-price/)
 
 [XC · How lemmas change the geometry of discovery](notes/discovery-geometry/paper-xc.pdf) · [Ledgers, implementation and Lean checks](notes/discovery-geometry/)

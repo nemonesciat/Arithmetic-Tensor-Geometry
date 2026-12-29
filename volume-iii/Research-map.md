@@ -1,5 +1,7 @@
 # Volume III · The geometry of mathematical information
 
+[XCII · What has to cross an interface?](Local-shadows.md) — signed transport, arithmetic heights and filtration jumps.
+
 [XCI · What a correspondence leaves unpriced](Reciprocity-price.md) — matched local factors, the missing parity prime and the difference between identifying an object and computing an invariant.
 
 [XC · How a proof changes the next search](Discovery-geometry.md) — recursive proposal distance, cyclic shortcuts and local complementarity.
