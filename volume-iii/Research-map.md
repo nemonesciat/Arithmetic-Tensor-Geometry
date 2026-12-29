@@ -1,5 +1,9 @@
 # Volume III · The geometry of mathematical information
 
+### Joint observation
+
+[Two lamps and one clock](Synchronization.md) · [Paper LXXVIII](../notes/joint-observation/paper-lxxviii.pdf) · [Evidence](../notes/joint-observation/README.md). Follow the single-sensor lesson with the cost of finding a common start time.
+
 ### Moving an observer along one orbit
 
 [Teaching note](Observation-degrees.md) · [Paper LXXVI-B](../notes/observer-degrees/paper-lxxvi-b.pdf) · [Evidence and scope](../notes/observer-degrees/README.md). A computable run can have a decidable bit at every specified time and an undecidable language of finite recordings.

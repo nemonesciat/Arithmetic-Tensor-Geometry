@@ -5,6 +5,7 @@ import ATG.SelectionCost
 import ATG.AccessCost
 import ATG.BoundedTests
 import ATG.ObserverDegrees
+import ATG.JointObservation
 import ATG.Forbidden
 import ATG.LocalGap
 import ATG.GaloisCapacity
@@ -285,3 +286,12 @@ import ATG.CyclicRecovery
 #print axioms ATG.ObserverDegrees.common
 #print axioms ATG.ObserverDegrees.stabilizes
 #print axioms ATG.ObserverDegrees.retag
+#print axioms ATG.JointObservation.project
+#print axioms ATG.JointObservation.catalogue
+#print axioms ATG.JointObservation.marker
+#print axioms ATG.JointObservation.hidden
+#print axioms ATG.JointObservation.bounded
+#print axioms ATG.JointObservation.finiteBound
+#print axioms ATG.JointObservation.intertwine
+#print axioms ATG.JointObservation.iterate
+#print axioms ATG.JointObservation.sensor
