@@ -1,5 +1,7 @@
 # Research papers
 
+[C · The cost of adding one reference point](notes/signed-load/paper-c.pdf) · [Evidence and Lean](notes/signed-load/) — a linear extension gap for directed metrics with conserved inventories.
+
 [XCVII–XCIX consolidated · Arithmetic width of directed metrics](notes/arithmetic-width/paper-combined.pdf) · [Evidence, checks and Lean](notes/arithmetic-width/) — sharp inventory costs and a counterexample to chain extremality.
 
 [XCIX · The arithmetic cost of a total order](notes/order-width/paper-xcix.pdf) · [Proof scope, census and combined presentation](notes/order-width/)

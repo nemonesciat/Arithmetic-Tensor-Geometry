@@ -1,0 +1,202 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,xcolor,hyperref}
+\definecolor{sea}{RGB}{0,92,89}
+\definecolor{clay}{RGB}{152,58,24}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea}
+\pagestyle{myheadings}\markright{\small\color{sea}C\quad SIGNED LOADS AND ARITHMETIC WIDTH}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\head}[1]{\section*{\color{sea}#1}}
+\newcommand{\Fit}{\mathcal F}
+\newcommand{\w}{\operatorname{width}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\raggedbottom
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathcal R}
+\begin{document}
+\newcommand{\osc}{\operatorname{osc}}
+{\LARGE\bfseries\color{sea} The cost of adding one reference point\par}
+{\large Signed rectangle loads and arithmetic width of directed metrics}
+
+Ben Krueger \quad {\small Independent researcher \quad ATG working paper C}
+
+\textbf{Abstract.} Represent a finite directed metric by integer words with a common histogram, taking the largest coordinate difference as the directed distance. For diameter-two tables a single new point at unit distance in both directions from every old point can increase the shortest length by a linear amount. For independent off-diagonal prices equal to two with fixed probability $0<p\le 2/7$ and one otherwise, the two lengths are asymptotically $n$ and $(1+p)n$ with high probability, even with unrestricted exponent span. The lower bound already holds for equal sums. We give an exact threshold formula for common histograms, including the cost of distinguishing repeated active signatures, and a stability statement for nearly optimal covers.
+
+\head{1\quad An extension that changes no expensive pair}
+Let $X$ have $n\ge 2$ elements. Assume $d$ has zero diagonal, positive integer distances elsewhere and the directed triangle inequality. Denote by $W_B(d)$ the least $r\ge3$ for which words $w_x\in\{0,\ldots,B\}^r$ have a common multiset and
+\[
+ d(x,y)=\max_j(w_x(j)-w_y(j)).
+\]
+Write $W=\min_B W_B$, and $S$ for the free-span minimum with equal row sums alone. The floor three follows the integral split-frame convention in \cite{atg}. In that model length counts tensor terms, and $2^{d(x,y)}$ is the minimum determinant product divided by its primewise baseline. Our proofs concern words and use no bound on the marking prime.
+
+For prices in $\{1,2\}$ off the diagonal, draw an arrow $x\to y$ for price two. Any loopless digraph works. Adjoin a reference $*$ with no arrows, giving $d^+$. Every old distance is preserved. Even the minimum number of rectangles covering the arrows stays fixed.
+
+\begin{thm}[One-point extension]\label{main}
+For independent ordered arrows of fixed probability $0<p\le2/7$, with probability tending to one as $n\to\infty$,
+\[
+ \begin{array}{rcccl}
+ n-o(n)&\le S(d)&\le W(d)&\le W_2(d)&\le n+o(n),\\
+ (1+p)n-o(n)&\le S(d^+)&\le W(d^+)&\le W_2(d^+)&\le(1+p)n+o(n).
+ \end{array}
+\]
+\end{thm}
+
+Thus at $p=2/7$ the worst width on $N=n+1$ labels is at least $(9/7-o(1))N$. A chain costs $N+2$ at free span \cite{atg}. The earlier two-plane examples exceed that by order $\sqrt N$ along a subsequence. Here the excess has linear order for all sufficiently large sizes. We do not identify the sharp worst coefficient.
+
+\newpage
+\head{2\quad Exact completion by threshold counts}
+First allow arbitrary integer distances. Choose a list of $m$ active columns of range at least two in the alphabet $0,\ldots,B$. Require every difference to be bounded above by its prescribed price and every price at least two to be attained. Write $a_x$ for the active word at $x$, $g_x$ for the number of labels with that same word, and
+\[
+ f_h(x)=\#\{j:a_x(j)\ge h\},\qquad 1\le h\le B.
+\]
+These counts specify the multiset by consecutive subtraction. Any remaining nonconstant column crosses just one threshold, since its range is one.
+
+\begin{thm}[Completion with separation]\label{completion}
+For this active list the minimum completed length is
+\[
+ \max\bigg(3,\ m+\min\sum_{h=1}^B t_h\bigg)
+\]
+where $t_h,U_h$ are nonnegative integers satisfying, for every $x$,
+\[
+ 0\le U_h-f_h(x)\le t_h\quad(\text{all }h),\qquad
+ \prod_{h=1}^B\binom{t_h}{U_h-f_h(x)}\ge g_x.
+\]
+An empty feasible set gives infinity. Minimize also over the active lists to get $W_B$. For distinct active words the extra length before padding is $\sum_h\osc f_h$, where $\osc f=\max f-\min f$.
+\end{thm}
+\begin{proof}
+Discard constant columns. Let $t_h$ count columns with values $h-1,h$. At threshold $h$ the columns crossing higher thresholds contribute a constant across rows. The common count left after removing that contribution is $U_h$. Row $x$ must use the upper value in exactly $U_h-f_h(x)$ of the $t_h$ positions. The number of possible tails is the product displayed. Within a repeated class all tails must be distinct, proving necessity.
+
+Conversely assign distinct such tails within each class independently. All threshold counts agree and the words are distinct. Two distinct words of equal sum differ positively in both directions. This attains each unit price, while the active columns already witness all larger prices. Common constants pad to three. For distinct signatures take $U_h=\max f_h$ and $t_h=\osc f_h$, which are optimal by the two extreme rows.
+\end{proof}
+
+For equal sums the same proof gives a single binomial condition with $f(x)=\sum_j a_x(j)$ and all inactive columns translated to binary columns. In particular distinct signatures cost $\osc f$ extra. This compression forgets the separate thresholds. In the all-unit case one may use a single binary block of length $r$ and weight $\lfloor r/2\rfloor$; the total-weight condition bounds any such family by the same middle binomial.
+
+\newpage
+\head{3\quad Signed loads on the arrow relation}
+Return to prices one and two. An active column has a middle value $c$ and two nonempty extreme sets $A,B'$ at $c+1,c-1$. Its long pairs are exactly the rectangle $A\times B'$. Conversely any cover of the arrows by contained rectangles gives active columns. Repetitions are allowed. Use $H_c(x)$ and $L_c(x)$ for the number of high and low occurrences at center $c$, with missing indices zero. Put $H=\sum H_c$, $L=\sum L_c$.
+
+Relative to the constant middle entries the signed load at threshold $h$ is
+\[
+ f_h(x)-\#\{j:c_j\ge h\}=H_{h-1}(x)-L_h(x).
+\]
+For distinct active signatures the two completion costs are therefore
+\[
+ \boxed{\quad\sum_h\osc(H_{h-1}-L_h)\quad\text{and}\quad\osc(H-L).\quad}
+\]
+They are lower bounds even with repetitions of signatures. The second is at most the first by subadditivity. At span two with a reference, the first becomes $\max H+\max L$ because both loads vanish at the reference. At unrestricted span a unit of high load can cancel low load from the next center. The reference still has zero signed load everywhere.
+
+\textbf{A directed cycle.} For a cycle of length $n\ge3$ each arrow needs its own column. Use one center, one high at its source and one low at its target. Every vertex has one of each. Adding a reference leaves the equal-sum cost at $n$. The common-histogram cost rises from $n$ to $n+2$. Indeed the smallest active center gives a nonzero low load with no high cancellation at its lower threshold. The greatest center gives a nonzero high load at its upper threshold. Two binary columns suffice by Theorem~\ref{completion}.
+
+\begin{center}
+\setlength{\arraycolsep}{7pt}
+\begin{tabular}{c@{\quad}c}
+$\begin{array}{c|ccc|cc}
+ &a\to b&b\to c&c\to a& h=1& h=2\\\hline
+ a&2&1&0&1&1\\
+ b&0&2&1&1&1\\
+ c&1&0&2&1&1\\\hline
+ *&1&1&1&\color{clay}0&\color{clay}2
+ \end{array}$
+&
+\begin{minipage}{.38\linewidth}\small
+The first three positions already have equal sums. The two positions on the right restore the missing zero and two in the reference word. Each final row has counts $(1,3,1)$.
+\end{minipage}
+\end{tabular}
+\end{center}
+\textbf{A general lower bound.} Suppose a cover on the $n$ old vertices has $m$ rectangles $A_j\times B_j$ and there is a reference. Any realization with $t$ inactive columns satisfies
+\[
+ nt\ \ge\ n\osc(H-L)\ \ge\
+ \left|\sum_j(|B_j|-|A_j|)\right|.
+\]
+The first inequality uses equality of sums. The second compares every old vertex to the reference and then sums. A large area can make a rectangle economical for covering while making this signed contribution large. We next show why mixing opposite orientations cannot remove the cost cheaply in a random table.
+
+\newpage
+\head{4\quad A deterministic certificate}
+Take a sequence of loopless digraphs on $n$ vertices with fixed $0<p\le2/7$. Assume the following uniform estimates, also for the transpose.
+\begin{enumerate}
+\item Every in- and out-degree is $pn+o(n)$.
+\item Each pair of subsets $U,V$ has $p|U||V|+o(n^2)$ arrows from $U$ to $V$.
+\item Every contained rectangle with both sides at least two has area at most $2p^2n+o(n)$.
+\end{enumerate}
+For an upper bound use one row star per vertex, high at its center and low on its out-neighbors. Signatures are distinct. For maximum and minimum in-degrees $\Delta,\delta$, Theorem~\ref{completion} gives lengths $n+\Delta-\delta$ without the reference and $n+1+\Delta$ with it. Indeed the high counts are all one before adjoining the reference, then range from zero to one. The low counts are the in-degrees with an additional zero in the latter case.
+
+Without a reference every rectangle covers at most $pn+o(n)$ arrows. Counting the $pn^2+o(n^2)$ arrows proves the first lower bound in Theorem~\ref{main}.
+
+\textbf{With the reference.} Take an equal-sum realization of length $O(n)$; longer ones cannot improve our upper bound. Classify active columns as row stars, column stars or nonstars. Assign a singleton either orientation. Divide all counts by $n$. Let $x,y$ count distinct row and column centers, $u$ count additional stars at repeated centers, $z$ count nonstars and $t$ count inactive columns, all normalized. Reflect all words and transpose if necessary so $1\ge x\ge y\ge0$. Normalized length is $r=x+y+u+z+t$.
+
+The submatrix missing both kinds of center must be covered by nonstars. By estimates 2 and 3,
+\[
+ (1-x)(1-y)\le 2pz+o(1)\le \tfrac47 z+o(1). \tag{M}
+\]
+For the second constraint count the area left to row stars. All column stars together cover at most $py n^2+o(n^2)$ distinct edges, regardless of repetitions. Nonstars cover at most $2p^2zn^2+o(n^2)$. Thus total low occurrences on row stars divided by $n^2$ are at least $p-py-2p^2z-o(1)$. High occurrences on row stars contribute $o(1)$, on column stars at most $p(y+u)+o(1)$ and on nonstars at most $p^2z+o(1)$ since their low side has size at least two. Section 3 now gives
+\[
+ t\ge p-2py-3p^2z-pu-o(1). \tag{I}
+\]
+All error estimates are uniform over the chosen realization.
+
+\newpage
+\head{5\quad The cost of balancing a cover}
+Using (I), then (M), yields
+\begin{align*}
+ r-1-p
+ &\ge x+y-1-2py+(1-3p^2)z+(1-p)u-o(1)\\
+ &\ge xy-\tfrac47y+\tfrac9{49}z+\tfrac57u-o(1).
+\end{align*}
+To control the negative term, use (M) again. We have
+\[
+ xy-\tfrac47y+\tfrac17z
+ \ \ge\ xy-\tfrac47y+\tfrac14(1-x)(1-y)-o(1).
+\]
+The polynomial on the right is affine in $x$ for $y\le x\le1$. At $x=1$ it is $3y/7$; at $x=y$ it is
+\[
+ \frac{5(7y-3)^2+4}{196}.
+\]
+In particular
+\[
+ \boxed{\quad r\ge 1+p+\tfrac2{49}z+\tfrac57u-o(1).\quad}
+\]
+This proves the desired deterministic estimate. The constant $2/7$ is a sufficient density cutoff for these inequalities. We do not assert a transition there.
+
+\begin{prop}[Stability]
+For a sequence satisfying the three estimates, every realization of $d^+$ with equal sums and length $(1+p)n+o(n)$ uses, after a possible reflection for each $n$, $(1-o(1))n$ distinct row centers, $o(n)$ other active columns, and $pn+o(n)$ inactive positions.
+\end{prop}
+\begin{proof}
+The box forces $z,u=o(1)$. The two endpoint bounds force $y=o(1)$ since if $y$ is bounded below by a positive constant then so is the affine interpolation. Equation (M) gives $x=1-o(1)$. Subtraction gives the inactive count.
+\end{proof}
+
+\textbf{Finite arithmetic check.} For the endpoint density, use unnormalized counts $X,Y,Z,T$ and nonnegative error budgets $E,F$. In Lean the scaled premises are
+\[
+ 7(n-X)(n-Y)\le4nZ+E,\qquad
+ 28nY+12nZ+49nT+F\ge14n^2.
+\]
+The conclusion is
+\[
+ 196n(X+Y+Z+T)+35E+4F\ge252n^2+8nZ.
+\]
+For repeated stars include $14n$ per repetition in $F$ and restore their count to the length. The formal check starts from the displayed premises.
+
+\newpage
+\head{6\quad Independent arrows and prior work}
+\textbf{Proof of the random estimates.} Uniform degree concentration follows by Hoeffding's inequality \cite{hoe} and a union bound using deviation $n^{2/3}$. For all subset pairs use deviation $n^{5/3}$ over at most $4^n$ choices. Omitting the diagonal costs at most $n$ in the mean.
+
+Put $K=\lceil C\log n\rceil$ with $C>2/\log(1/p)$. A rectangle with both sides at least $K$ would contain a $K$-square. Its existence has probability at most $n^{2K}p^{K^2}=o(1)$, since a diagonal entry is forbidden. For each smaller side of size $2\le s<K$, the common neighborhood has mean at most $np^s$. Membership indicators across possible neighbors are independent. Hoeffding with deviation $n^{2/3}$ works simultaneously for both orientations and at most $2K n^K$ choices. Hence the area is at most
+\[
+ snp^s+K n^{2/3}\le 2np^2+o(n),
+\]
+since $sp^s$ decreases for $s\ge2$ here. This proves estimate 3 and completes Theorem~\ref{main}.\hfill$\square$
+
+\textbf{What is being counted?} Pourmoradnasseri and Theis \cite{pt} study random Boolean rectangle covering. Pinto \cite{pinto} studies global and local biclique covers. Their quantities motivate the area and load comparisons. The added row and column of zeroes leave the usual rectangle number unchanged. The extra term here arises from requiring the same numerical label on both sides of the incidence accounting and conserving row sums. The directed embedding without the inventory restriction is classical \cite{jk}. The equal-frequency permutation setting of \cite{st} uses a symmetric distance. Our contribution for review is the extension gap, its stability estimate and the separation-sensitive completion formula. Priority is open.
+
+\textbf{Evidence and credit.} Ben Krueger directed and curated the inquiry. OpenAI Codex developed the arguments, manuscript, computations and Lean lemmas. The supplement checks all 64 three-label tables at spans two and three by two methods. The formalization covers threshold bounds and the algebraic certificate, leaving the combinatorial and probabilistic reductions as manuscript arguments.
+
+\begingroup\small\setlength{\parskip}{0pt}
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\bibitem{atg} B. Krueger, \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/tree/main/notes/arithmetic-width}{Arithmetic width of directed metrics}, consolidated working draft XCVII--XCIX, Theorems 1--5.
+\bibitem{pt} M. Pourmoradnasseri and D. O. Theis, \href{https://doi.org/10.37236/5576}{The rectangle covering number of random Boolean matrices}, Electron. J. Combin. 24 (2017), P2.37.
+\bibitem{pinto} T. Pinto, \href{https://arxiv.org/abs/1307.6363}{Biclique covers and partitions}.
+\bibitem{jk} M. Johnson and M. Kambites, \href{https://arxiv.org/abs/1203.2480}{Idempotent tropical matrices and finite metric spaces}.
+\bibitem{st} M.-Z. Shieh and S.-C. Tsai, \href{https://arxiv.org/abs/1102.2799}{Computing the ball size of frequency permutations under Chebyshev distance}.
+\bibitem{hoe} W. Hoeffding, \href{https://doi.org/10.1080/01621459.1963.10500830}{Probability inequalities for sums of bounded random variables}, JASA 58 (1963), 13--30.
+\end{thebibliography}\endgroup
+\end{document}
