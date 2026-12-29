@@ -1,5 +1,9 @@
 # Volume III · The geometry of mathematical information
 
+### Forecasting discoveries
+
+[LXXXI-B](Discovery-forecast.md) ranks combinations under partial precision and recovers layers through price experiments.
+
 ### Pooling knowledge
 
 [LXXX-B](Knowledge-value.md) separates exact completion cost from evidence held in partial arithmetic layers and gives sharp bounds on pooling.
