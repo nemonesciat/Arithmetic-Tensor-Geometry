@@ -126,8 +126,11 @@ The strongest result is the difference between scales on one fixed formulation. 
 
 The propositions are elementary arguments under the stated hypotheses. The measurements come from one frozen model and a constructed arithmetic panel. They are neither a generalization guarantee nor a formal verification of model behavior.
 
-The public code illustrates the method. The arithmetic records, feature arrays and model files remain local. Running the example does not reproduce the empirical measurements.
+[Empirical CSV](results.csv) · [Scale diagram](preservation.svg) · [Audit](audit.py) · [Estimator](estimator.py)
 
-1. In a new directory place [example.py](example.py), [audit.py](audit.py) and [plot.py](plot.py) together. Run them in that order with Python 3.10 or later. The first script writes a synthetic results.csv. The other two calculate repairs, losses and rank concordance and draw the scale diagram using the standard library.
-2. C denotes a correct trace, E the same incorrect trace as at zero and D a different incorrect trace. The eight columns use the scales −0.5, 0, 0.5, 1, 1.25, 1.5, 1.75 and 2. Synthetic scores and decisions are illustrative placeholders.
-3. [estimator.py](estimator.py) gives the NumPy regression and policy used for the measurements, with a caller-supplied feature matrix and training labels. The implementation was checked against the local predictions. No evaluation answers are required to compute the scores.
+![Preservation by edit strength](preservation.svg)
+
+1. Run `python audit.py` and `python plot.py` next to the empirical CSV with Python 3.10 or later. These scripts reproduce the reported counts, rankings and scale diagram using the standard library. The CSV stores outcome codes and scalar measurements. The raw model states, generated strings and runtime logs remain local.
+2. C denotes a correct trace, E the original erroneous trace, and D a different erroneous trace. The columns back, native, half, unit, q5, q6, q7 and double correspond to scales −0.5, 0, 0.5, 1, 1.25, 1.5, 1.75 and 2. The diagram numbers cases from one and the CSV indexes them from zero. The choice column records the action of the frozen policy. Damage scores are given for the initially successful evaluation cases. The risk columns average predictions across the three intermediate strengths. A larger score predicts greater susceptibility.
+3. [estimator.py](estimator.py) gives the NumPy regression and policy with a caller-supplied feature matrix and training labels. Running the estimator requires the original features or an independent replay. Recomputing aggregate outcomes from the CSV does not authenticate the underlying model execution.
+4. For a separate synthetic illustration, copy [example.py](example.py), [audit.py](audit.py) and [plot.py](plot.py) into an empty directory. The example creates a synthetic CSV and refuses to overwrite the empirical one.
