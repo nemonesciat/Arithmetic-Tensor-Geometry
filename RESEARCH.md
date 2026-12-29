@@ -1,5 +1,7 @@
 # Research papers
 
+[XCI · What does reciprocity preserve?](notes/reciprocity-price/paper-xci.pdf) · [Decision trees, prime experiments and source retrieval](notes/reciprocity-price/)
+
 [XC · How lemmas change the geometry of discovery](notes/discovery-geometry/paper-xc.pdf) · [Ledgers, implementation and Lean checks](notes/discovery-geometry/)
 
 [LXXXIX · When does a lemma pay for itself?](notes/lemma-planning/paper-lxxxix.pdf) · [Ledgers, implementation and Lean checks](notes/lemma-planning/)

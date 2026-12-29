@@ -11,6 +11,7 @@ import ATG.DiscoveryGuard
 import ATG.RelationDiscovery
 import ATG.LemmaPlanning
 import ATG.DiscoveryGeometry
+import ATG.ReciprocityPrice
 import ATG.RestrictionCost
 import ATG.CircuitPrice
 import ATG.SelectionCost
