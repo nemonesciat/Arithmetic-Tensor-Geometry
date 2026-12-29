@@ -151,11 +151,35 @@ def rigidity():
     return sorted(out)
 
 
+def field(q):
+    # Polynomial basis with constant digit first, reduced by the listed monic polynomial.
+    if q in (2,3,5,7):
+        return lambda a,b:(a+b)%q, lambda a,b:(a*b)%q
+    p,f={4:(2,[1,1,1]),8:(2,[1,1,0,1]),9:(3,[1,0,1])}[q]
+    n=len(f)-1
+    def digits(a):return [(a//p**i)%p for i in range(n)]
+    def pack(c):return sum((x%p)*p**i for i,x in enumerate(c[:n]))
+    def mul(a,b):
+        c=[0]*(2*n-1)
+        for i,x in enumerate(digits(a)):
+            for j,y in enumerate(digits(b)):c[i+j]+=x*y
+        for i in range(2*n-2,n-1,-1):
+            for j,x in enumerate(f):c[i-n+j]-=x*c[i]
+        return pack(c)
+    add=[[pack([x+y for x,y in zip(digits(a),digits(b))]) for b in range(q)] for a in range(q)]
+    times=[[mul(a,b) for b in range(q)] for a in range(q)]
+    assert all(1 in row for row in times[1:])
+    return lambda a,b:add[a][b],lambda a,b:times[a][b]
+
 def plane(q):
+    add,mul=field(q)
+    def dot(x,y):
+        a,b,c=(mul(i,j) for i,j in zip(x,y))
+        return add(add(a,b),c)
     # Homogeneous representatives, first nonzero coordinate one.
     P=[(1,i,j) for i,j in product(range(q),repeat=2)]+[(0,1,j) for j in range(q)]+[(0,0,1)]
     m,k=len(P),q+1
-    inc=[{j for j,y in enumerate(P) if sum(a*b for a,b in zip(x,y))%q==0} for x in P]
+    inc=[{j for j,y in enumerate(P) if dot(x,y)==0} for x in P]
     assert m==q*q+q+1 and all(len(A)==k for A in inc)
     assert all(len(A&B)==1 for A,B in combinations(inc,2))
     # Match points with nonincident lines, hence no long diagonal.
@@ -191,6 +215,8 @@ def plane(q):
     assert len(set(map(sum,balanced)))==1
     assert all(drop(balanced[i],balanced[j])==d[i][j] for i,j in product(range(M+1),repeat=2))
     ans=dict(points=M+1,width=M+k+1,chain=M+3,equal_sum_width=M+k-1)
+    s=next(i for i in range(2,M+2) if comb(i,i//2)>=M+1)
+    ans.update(chain_span_two=M+s)
     if q==2:ans.update(incidence=[sorted(x) for x in R],words=w)
     return ans
 
@@ -248,5 +274,8 @@ if __name__=='__main__':
         for D in range(2,10):
             test(n,D)
     reps=rigidity()
-    print(json.dumps(dict(planes={q:plane(q) for q in (2,3,5,7)},poset_checks=posets(),tensor_pairs=tensor_test(),census_by_span=stats,ordered_constructions=592,
+    assert max(d.values())==6 and stats[10][6]==554
+    planes={q:plane(q) for q in (2,3,4,5,7,8,9)}
+    assert [q for q,p in planes.items() if p["width"]>p["chain_span_two"]]==[9]
+    print(json.dumps(dict(planes=planes,poset_checks=posets(),tensor_pairs=tensor_test(),census_by_span=stats,ordered_constructions=592,
           four_point_minimum_span_orbits=len(reps),sample=reps[:2]),indent=2))
