@@ -1,0 +1,214 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,xcolor,hyperref}
+\definecolor{sea}{RGB}{0,92,89}
+\definecolor{clay}{RGB}{152,58,24}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea}
+\pagestyle{myheadings}\markright{\small\color{sea}CII\quad TENSOR GENERATORS AND DISCOVERY COST}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\head}[1]{\section*{\color{sea}#1}}
+\newcommand{\Fit}{\mathcal F}
+\newcommand{\w}{\operatorname{width}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\raggedbottom
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathcal R}
+\begin{document}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\G}{\mathbb G_m}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\rep}{\operatorname{Rep}}
+\newcommand{\trdeg}{\operatorname{trdeg}}
+\newcommand{\diag}{\operatorname{diag}}
+{\LARGE\bfseries\color{sea} The price of a tensor generator\par}
+{\large Equivalent presentations, finite symmetry and arithmetic depth}
+
+Ben Krueger \quad {\small Independent researcher \quad ATG working paper CII}
+
+\textbf{Abstract.} We count the signed tensor factors required to distinguish two hidden diagonal subgroups. Two generating triples in the same representation category have equal dimension, the same largest weight and individually faithful restrictions to both candidates. Their optimal costs are $2$ and $k+1$ for arbitrary $k\ge2$. At a prime of bad reduction we give the simultaneous thresholds on tensor degree and length of a truncated local ring. We then price the certification of positive character weights using relations of unequal degrees. A determinant bound gives the exact maximum amplification and an equality criterion. Under total occurrence cost, relations with four inputs and one output attain the best asymptotic rate.
+
+\head{1\quad Which data travel with an equivalence?}
+Work first in the rigid symmetric tensor category $\rep_{\C}(\G)$ of finite-dimensional algebraic representations. Write $[a]$ for the line with action $t\mapsto t^a$. Then
+\[
+ [a]\otimes[b]=[a+b],\qquad [a]^\vee=[-a].
+\]
+A finite list $A=(a_1,\ldots,a_s)$ containing 1 generates the category under tensor products, duals, finite sums and summands. Only its displayed lines have unit cost.
+
+An unknown subgroup $H$ is promised to be one of two specified subgroups of $\G$. A nonzero integer vector $u$ asks whether $[\sum_i u_i a_i]$ restricts trivially to $H$. The response is one bit. We charge $\|u\|_1=\sum_i |u_i|$, counting dual factors too. The observer knows the weights and the promise, has no other access to $H$, and pays the sum of query costs. The optimal deterministic worst-case cost equals the cheapest distinguishing query. Before that query both transcripts agree, and one distinguishing answer suffices.
+
+An equivalence transporting hypotheses, queries, responses and prices preserves decision cost by transporting trees in both directions. More generally, if each $B$-line is a word of length at most $L$ in $A$, substitution gives
+\[
+ \cost_A\le L\,\cost_B .
+\]
+This is the cost of direct expansion without sharing. The next example keeps the category and unknown subgroup problem fixed. Only the lists of unit-price objects change. We never identify the two possible hidden groups with one another.
+
+\newpage
+\head{2\quad A gap with three faithful lines}
+Let $k\ge2$ be integral and set
+\[
+ L=2k,\qquad N=(L+1)^2,\qquad M=N-L.
+\]
+Take the candidates $H=\mu_N,\mu_{N^2}$, the groups of roots of unity of the indicated orders. Compare the two lists
+\[
+ A=(1,2,M),\qquad B=(1,L,M).
+\]
+They even share their first and last objects. All displayed weights are coprime to $N$, so every individual character restricts faithfully to both candidates. The underlying category equivalence can be the identity. It does not preserve these marked lists.
+
+\begin{thm}[Two presentations]\label{gap}
+The minimum costs are $\cost_A=k+1$ and $\cost_B=2$. The shortest direct expansion of $[L]$ from $A$ has length $k$.
+\end{thm}
+\begin{proof}
+A weight $w$ separates exactly when $N\mid w$ and $N^2\nmid w$. For $B$ the pair $L+M=N$ works, and no single factor works. For $A$ take $k$ copies of 2 and one of $M$.
+
+Suppose an $A$-word has length at most $k$. Write $w=s+aM$, where $a$ is the signed count of $M$ and $|s|\le2(k-|a|)$. If $N\mid w$, then $N\mid s-aL$. But
+\[
+ |s-aL|\le 2k+kL<N.
+\]
+Consequently $s=aL$. If $a\ne0$, then $|s|\ge L$ while $|s|\le 2(k-1)<L$. Hence $a=s=0$, and zero cannot distinguish. Finally a shorter expansion of $[L]$ followed by $[M]$ would violate this lower bound.
+\end{proof}
+
+\textbf{Example.} For $k=40$ the lists are $(1,2,6481)$ and $(1,80,6481)$. Both test the same pair $\mu_{6561},\mu_{6561^2}$. One needs 41 factors and the other two. Expanding the latter pair into the former alphabet costs exactly 41. The cost ratio is unbounded even though the abstract categories, output alphabet, maximum input weight and number of available lines agree.
+
+The gap concerns occurrences. If a high power is supplied in binary as one free operation, or if intermediate tensors may be stored and reused, a different optimization results. Section 5 treats one explicit certificate model for such intermediate objects.
+
+\newpage
+\head{3\quad What the prime sees}
+For a ring $R$, let $\mu_n(R)=\{t\in R^\times:t^n=1\}$ as in \cite{stacks}. Now the query is whether the character is trivial on the candidate's \emph{$R$-points}. This differs from testing a morphism of group schemes. Put $2k+1=3^m$ for $m\ge2$, so $N=3^{2m}$, and write
+\[
+ R_r=\F_3[\epsilon]/(\epsilon^r),\qquad r\ge1.
+\]
+Every field of characteristic 3 sees only the identity in both candidates. Their coordinate rings at 3 have distinct nilpotence lengths since $X^N-1=(X-1)^N$.
+
+\begin{thm}[Two necessary budgets]\label{local}
+With one fixed ring $R_r$ available, the task is impossible for $r\le N$. For every $r>N$ the optimal costs remain $k+1$ and 2 respectively. Thus unlimited tensor degree cannot compensate for depth $r\le N$, and unlimited depth cannot reduce either stated cost.
+\end{thm}
+\begin{proof}
+Any root of either order reduces to 1, hence is $1+y$ with $y\in(\epsilon)$. For $r\le N$, Frobenius gives $(1+y)^N=1+y^N=1$. The two point sets agree. For $r>N$, put $j=\lceil r/(3N)\rceil$. Then $jN<r\le 3jN$ (for $r\le3N$ use $j=1$, otherwise $jN<r/3+N$). Thus $1+\epsilon^j$ has order exactly $3N$, since $N$ is a power of 3. Its cube has order $N$ and $3N\mid N^2$.
+
+The smaller set therefore contains an element of order $N$, so any separating weight must be a multiple of $N$. The larger set contains the witness of order $3N$, so $N$ itself distinguishes. The proof of Theorem~\ref{gap} applies.
+\end{proof}
+
+\begin{center}
+\begin{tabular}{r|rrrr}
+$m$&$N$&first usable $r$&cost in $A$&cost in $B$\\\hline
+2&81&82&5&2\\
+3&729&730&14&2\\
+4&6561&6562&41&2\\
+5&59049&59050&122&2
+\end{tabular}
+\end{center}
+The smallest usable ring in this family has log cardinality $(N+1)\log3$. This is a size of the available ring. A symbolic representation of the ring may use far fewer bits.
+
+\newpage
+\head{4\quad From a decision to reconstruction}
+For a hidden closed diagonal subgroup $H\subset(\C^\times)^s$, let
+\[
+ \Lambda_H=\{u\in\Z^s:\ \textstyle\prod_i x_i^{u_i}=1\text{ for all }x\in H\}.
+\]
+An invariant word is exactly a vector in this lattice. The common stabilizer of observed invariant words is the annihilator of their integer span. Thus positive certificates for the entire subgroup require generation over $\Z$. This is the usual character description of diagonalizable groups \cite{torus,dom}. For example $2u$ alone can permit a sign that $u$ excludes. To see necessity in general, a proper sublattice of $\Lambda_H$ leaves a nonzero class in the quotient of $\Z^s$ by the observed span. A homomorphism from that quotient to $\C^\times$ can detect the class by the structure theorem for finitely generated abelian groups. Its values on the generators give an extra stabilizer element.
+
+For a connected torus the rank already determines dimension. If $r$ is the rank of $\Lambda_H$, then
+\[
+ \dim H=s-r=\trdeg_{\C}\C(H).
+\]
+Indeed a basis change puts the saturated lattice in coordinate form. Equivalently, for monomials in algebraically independent variables the transcendence degree of the field they generate is the rank of their exponent vectors. Independent exponent vectors give distinct Laurent monomials for distinct products, and a dependent exponent gives a monomial relation after clearing denominators.
+
+\textbf{The distinction matters.} Every finite candidate on page 2 has dimension zero. The characters take algebraic values on its complex points. The cost gap is unbounded nevertheless. Conversely every positive weight list $w$ below generates a one-dimensional image, whatever the price of certifying its ratios. Transcendence degree detects independent continuous parameters, while the missing finite index can still dominate discovery.
+
+\textbf{The next cost convention.} Suppose $s$ labelled lines have unknown positive integer weights $w_1,\ldots,w_s$ on one torus. An accepted row $a$ is a relation $a\cdot w=0$ of degree $d=\|a\|_1$. We ask for a positive certificate determining the ratios among all the weights. We count each row's occurrences once and allow the same labelled line to be referenced in later rows. Finding the certificate and manufacturing the lines are separate tasks.
+
+For positive integral weights, rank $s-1$ is necessary and sufficient for this ratio problem. With smaller rank perturb $w$ in an independent rational kernel direction by a sufficiently small rational amount and clear denominators. Retain $s-1$ independent rows from any successful certificate.
+
+\newpage
+\head{5\quad How large a ratio can a certificate force?}
+\begin{thm}[Unequal row budgets and equality]\label{mixed}
+Let $A$ be an integral $(s-1)\times s$ matrix of rank $s-1$ with a positive kernel vector $w$. Write $d_i$ for the absolute row sums. Then
+\[
+ \frac{\max w_j}{\min w_j}\le \prod_i (d_i-1).
+\]
+Every list of degrees $d_i\ge2$ attains this bound. If all $d_i\ge3$, equality forces a chain up to permuting columns and permuting and signing rows. In increasing weight order the rows are precisely
+\[
+ (d_i-1)e_i-e_{i+1},\qquad 1\le i<s,
+\]
+where the degrees are relabelled with the rows.
+\end{thm}
+\begin{proof}
+Both signs occur in each row by positivity. Put $k_i=d_i-1$. The positive and negative masses of the row are each at most $k_i$. Pad the shorter side with copies of $e_0=0$ and pair terms. Each row is a sum of at most $k_i$ differences $e_a-e_b$. After deleting a column, each determinant in the multilinear expansion is zero or a unit. Indeed expand along any row with at most one nonzero entry, or if none exists all row sums vanish. This is the incidence proof of Schinzel's inequality \cite{sch}.
+
+The absolute maximal minors are proportional to $w$ by the cofactor identity. Each is at most $\prod_i k_i$ and the smallest is a positive integer. This proves the bound. The displayed chain with $w_1=1$ attains it.
+
+Suppose equality holds and $k_i\ge2$. The largest minor attains the product. Thus in each row one sign has mass $k_i$ and the other mass one. Orient the row as $-e_j+\sum_{\ell=1}^{k_i}e_{a_\ell}$. Expand as the sum of the $k_i$ differences $e_{a_\ell}-e_j$. Every choice of one difference per row gives a nonzero minor, since otherwise the product bound is strict. Each choice therefore gives a tree on the $s$ vertices. A disconnected incidence matrix would have at least two independent component indicators in its kernel.
+
+Choose in each row a positive term of largest weight. Its edge joins a larger weight $w_j$ to a strictly smaller one $w_a$, with $w_j/w_a\le k_i$. On the tree path from minimum to maximum the ratio telescopes. Equality requires all edges on this path, all steps strictly increasing and every factor sharp. Hence all weights are distinct. Equality $w_j=k_i w_a$ now forces all positive terms of that row to use the same vertex $a$. This gives exactly the asserted chain.
+\end{proof}
+
+\newpage
+\head{6\quad Two additive accounts}
+Let $K=\max w_j/\min w_j$ and let $C$ be total relation degree. Taking logarithms in Theorem~\ref{mixed} gives
+\[
+ \log K\le\sum_i\log(d_i-1)\le\frac{\log4}{5} C.
+\]
+Indeed $k^5\le4^{k+1}$ for integers $k\ge1$, with equality only for 4. Check through 4, then use $((k+1)/k)^5\le(5/4)^5<4$. Equality for $K>1$ requires no redundant rows, every degree five and, by Section 5, the chain of quadruplings. This rate depends on charging the output as well as the inputs.
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(320,60)
+\put(0,25){\makebox(40,20){$[1]$}}
+\put(40,35){\color{sea}\vector(1,0){50}}
+\put(90,25){\makebox(40,20){$[4]$}}
+\put(130,35){\color{sea}\vector(1,0){50}}
+\put(180,25){\makebox(40,20){$[16]$}}
+\put(220,35){\color{sea}\vector(1,0){50}}
+\put(270,25){\makebox(40,20){$[64]$}}
+\multiput(40,40)(90,0){3}{\makebox(50,15){\small$\otimes 4$}}
+\put(0,0){\makebox(310,18){\small Three relations of degree five certify the ratio 64 at cost 15.}}
+\end{picture}
+\end{center}
+
+\textbf{The arithmetic account.} On $\Spec\Z$ a positive integer $n$ defines the effective divisor $\sum_p v_p(n)[p]$. Its finite logarithmic degree is
+\[
+ \sum_p v_p(n)\log|\F_p|=\log|\Z/n\Z|=\log n.
+\]
+At $p$ the local quotient $\Z_{(p)}/(n)$ has module length $v_p(n)$. Each composition factor has $p$ elements. Thus $12$ gives two layers at 2 and one at 3. The closed subset alone would forget a layer.
+\begin{center}
+\begin{tabular}{c|ccc}
+&$[2]$&$[3]$&total finite degree\\\hline
+$6$&$\color{sea}\blacksquare$&$\color{clay}\blacksquare$&$\log6$\\
+$12$&$\color{sea}\blacksquare\,\blacksquare$&$\color{clay}\blacksquare$&$2\log2+\log3$\\
+$36$&$\color{sea}\blacksquare\,\blacksquare$&$\color{clay}\blacksquare\,\blacksquare$&$2\log2+2\log3$
+\end{tabular}
+\end{center}
+These squares count local layers, with a different weight in each column. This is no metric between prime ideals. The real absolute value contributes the balancing term $-\log n$ in the degree-zero convention for a completed principal divisor.
+
+\textbf{Why logarithms?} If $f$ on positive integers is nondecreasing and $f(ab)=f(a)+f(b)$, put $j=\lfloor m\log_2 n\rfloor$. Applying $f$ to $2^j\le n^m<2^{j+1}$ gives $jf(2)\le mf(n)\le(j+1)f(2)$. Divide by $m$ and take the limit. Hence $f(n)=f(2)\log_2 n$. Without monotonicity arbitrary prime weights suffice.
+
+For a chain of positive integer multipliers $k_i$, the ratio is the integer $\prod_i k_i$. Regrouping the same prime factors changes the certificate bill $\sum_i(k_i+1)$ while preserving finite degree. Six doublings cost 18 and three quadruplings cost 15. For $N=3^{2m}$ the local divisor length is $2m$, whereas the first detecting ring in Section 3 has length $N+1$. One measures multiplicity in the base and the other detects a power map in the fibre.
+
+\newpage
+\head{7\quad Precedents, verification and limits}
+The tensor category and its fibre functor recover symmetries under the hypotheses of neutral Tannakian duality \cite{dm}. A chosen generating family and its prices are extra data. Character lattices and invariant Laurent monomials are standard \cite{torus,dom}. Theorems~\ref{gap} and \ref{local} isolate one finite decision problem and the change from field-valued to ring-valued observations. Our triples describe the same ambient category with different generators. An equivalence required to preserve the supplied lines and all tariffs could not produce this gap.
+
+For a common row cap $D$, the estimate $(D-1)^{s-1}$ and the extremal geometric progression are already in Freitas, Friedland and Porta \cite[Theorem 1.1]{ffp}. The unequal product bound follows directly from Schinzel's determinant inequality. The additional statements proposed for scrutiny are the matched finite example, its joint depth threshold, and the rigidity of positive certificates with unequal row budgets. Priority remains open.
+
+For appropriate function-field motives Papanikolas \cite{pap} relates a Galois group dimension to a transcendence degree. Our elementary torus calculation concerns monomials. It gives no implication from the number of transcendental parameters to the cost of recognizing torsion. It also does not price translation through geometric Satake or assert a general complexity invariant of an unmarked category.
+
+\textbf{Verification.} The Lean module \texttt{ATG.TensorTariff} proves the exact integer query thresholds, the Frobenius calculation assuming a specified vanishing index, the log-product identity for positive integer lists and the numerical rate bound. The group interpretation, determinant proof and equality classification are manuscript arguments. The companion script checks signed words and finite small matrices. Reversing a row or permuting rows is factored out of that enumeration.
+
+\textbf{Contributions.} Ben Krueger directed and curated the inquiry, including the question about logarithmic length on $\Spec\Z$. OpenAI Codex developed the arguments, draft, formalizations and checks.
+
+\begingroup\small\setlength{\parskip}{0pt}
+\begin{thebibliography}{9}\setlength{\itemsep}{2pt}
+\bibitem{dm} P. Deligne and J. S. Milne, \href{https://www.jmilne.org/math/xnotes/tc2022.pdf}{Tannakian Categories}.
+\bibitem{torus} P. B\"urgisser, M. L. Do\u gan, V. Makam, M. Walter and A. Wigderson, \href{https://arxiv.org/abs/2102.07727}{Polynomial time algorithms in invariant theory for torus actions}, Proposition 4.1.
+\bibitem{dom} M. Domokos, \href{https://arxiv.org/abs/2202.07002}{Separating monomials for diagonalizable actions}.
+\bibitem{stacks} Stacks Project, \href{https://stacks.math.columbia.edu/tag/040M}{Roots of unity}, Tag 040M, and \href{https://stacks.math.columbia.edu/tag/01WQ}{Effective Cartier divisors}, Tag 01WQ.
+\bibitem{sch} S. Akhtari and J. D. Vaaler, \href{https://arxiv.org/abs/1508.01969}{Heights, regulators and Schinzel's determinant inequality}, Theorem 4.1.
+\bibitem{ffp} P. J. Freitas, S. Friedland and G. Porta, \href{https://arxiv.org/abs/1108.4078}{Upper bounds on the magnitude of solutions of certain linear systems with integer coefficients}.
+\bibitem{pap} M. A. Papanikolas, \href{https://arxiv.org/abs/math/0506078}{Tannakian duality for Anderson--Drinfeld motives and algebraic independence of Carlitz logarithms}.
+\end{thebibliography}\endgroup
+\end{document}
