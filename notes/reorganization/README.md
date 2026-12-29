@@ -17,3 +17,5 @@ Run `python -I check.py` with Python 3.10+ and compare standard output with [res
 From the pinned Lean project use `lake build ATG.Reorganization`. The module imports ATG.HallRepair. The five axiom reports have no proof placeholders. This is partial formalization.
 
 The bibliography and scope of the novelty claim are on page 6. Priority remains open. A useful challenge for reviewers is to improve the simultaneous width bound for three or more points.
+
+**Priority update.** [Johnson and Kambites, Corollaries 5.5–5.6](https://arxiv.org/pdf/1203.2480#page=14) already establish the unrestricted directed embedding. The additional constraints here are one common histogram and simultaneous arithmetic implementation. [XCVIII](../simultaneous-width/) proves a width-preserving reduction in both directions, improves the upper bound and compares the claims with permutation codes.

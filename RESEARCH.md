@@ -1,5 +1,7 @@
 # Research papers
 
+[XCVIII · How many rows does a distance table need?](notes/simultaneous-width/paper-xcviii.pdf) · [Exact search, Lean scope and priority](notes/simultaneous-width/)
+
 [XCVII · The price of rearranging fixed marginals](notes/reorganization/paper-xcvii.pdf) · [Proof scope and replay](notes/reorganization/)
 
 [XCVI · How many terms does a repair law need?](notes/repair-width/paper-xcvi.pdf) · [Proof scope, tests and references](notes/repair-width/)

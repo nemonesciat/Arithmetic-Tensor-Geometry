@@ -1,0 +1,171 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,xcolor,hyperref}
+\definecolor{sea}{RGB}{0,92,89}
+\definecolor{clay}{RGB}{152,58,24}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea}
+\pagestyle{myheadings}\markright{\small\color{sea}ARITHMETIC TENSOR GEOMETRY \quad / \quad XCVIII \qquad REVIEW DRAFT}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\head}[1]{\section*{\color{sea}#1}}
+\newcommand{\Fit}{\mathcal F}
+\newcommand{\w}{\operatorname{width}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\raggedbottom
+\begin{document}
+
+{\LARGE\bfseries\color{sea} How many rows does a distance table need?\par}
+{\large Fixed prime marginals, permutations and sharp bounds for simultaneous width}
+
+{\small Ben Krueger, research direction and curation. Mathematical development, proofs, code and manuscript by OpenAI Codex.}
+
+\textbf{Abstract.} We minimize the number of terms of a split integral frame realizing a prescribed table of excess determinant prices. For integer base-two log prices, allowing arbitrarily many primes gives exactly the minimum length of an embedding by permutations of one integer list under directed maximum difference. Two primes suffice at optimum. For $n$ points of diameter $D$ we improve the bound $n(D+1)$ to $(n-1)D+1$ subject to the three-row convention. The new bound is sharp for every three-point diameter. We determine the width of equilateral tables and a family with one hub, and give an exact finite procedure for every table in this class.
+
+\head{1\quad The price of sharing the same three objects}
+Consider the directed distances on the left and a realization on the right. Each word is a rearrangement of the same seven entries.
+\[
+\begin{array}{c|ccc}
+d&x&y&z\\\hline
+x&0&1&1\\
+y&3&0&1\\
+z&3&3&0
+\end{array}
+\qquad
+\begin{array}{c|ccc|cccc}
+ &x&y&z&\multicolumn{4}{c}{\text{completion}}\\\hline
+w_x&0&1&1&2&2&3&3\\
+w_y&3&0&1&1&2&2&3\\
+w_z&3&3&0&1&1&2&2
+\end{array}
+\]
+Subtract the destination word from the source word and read the largest coordinate. For example $w_z-w_y=(0,3,-1,0,-1,0,-1)$ gives $d(z,y)=3$. Each pair alone needs only four terms by XCVII. No six terms can serve the three pairs simultaneously.
+
+\textbf{Definition.} For $n\ge2$ let $d$ be a directed metric on $X$, with zero diagonal, positive integer off-diagonal entries and $d(x,z)\le d(x,y)+d(y,z)$. Write $D=\max d$. Fix finitely many primes. Each point $x$ has a table $A^x$ of $r\ge3$ rows of nonnegative valuations. For each prime $p$, the column multiset must be identical at every point. Define
+\[
+ R(x,y)=\min_{\sigma\in S_r,\ e\in\mathbb N^P}
+ \left\{\prod_{p\in P}p^{e_p}:\ A^x_{ip}\le A^y_{\sigma(i)p}+e_p\ \text{for all }i,p\right\}.
+\]
+The width $W(d)$ is the least $r$ over all such families and prime sets with $R(x,y)=2^{d(x,y)}$. The common permutation couples columns in a comparison. Different comparisons may choose different permutations. We count frame terms, without a bound on coefficient size.
+
+\newpage
+\head{2\quad Removing the primes without changing the width}
+\begin{thm}[Normal form]
+For each $r\ge3$ a realization exists if and only if there are nonnegative integer words $w_x$ of length $r$, all permutations of one list, with
+\[
+ d(x,y)=\max_{1\le i\le r}\big(w_x(i)-w_y(i)\big).
+\]
+Every such width is attainable using only 2 and 3.
+\end{thm}
+\begin{proof}
+Fix a realization. A minimizing product is a power of two. By unique factorization the allowance at every odd prime is zero. Each matched odd column therefore has coordinatewise inequality and equal totals, forcing equality on every matched row. Consequently the full tuples of odd valuations have the same joint multiset at every point.
+
+Use a common ordering of those tuple labels and sort the 2-valuations increasingly within each label block. Concatenate to form $w_x$. Its multiset is fixed. For two sorted lists $a,b$ in one block, a bijection with $a_i\le b_{\sigma(i)}+u$ exists exactly when $a_i\le b_i+u$ throughout. Indeed if this fails at $i$, the suffix starting at $i$ must fit strictly to the right of $i$, which has one fewer place. Thus all the optimal comparisons can use these same sorted positions. A smaller maximum difference would give a cheaper product. The maximum is nonnegative by equality of sums.
+
+Conversely set $A^x_{i2}=w_x(i)$ and $A^x_{i3}=Di$. The identity realizes the prescribed price. Any other permutation sends some row to a smaller index and costs at least $3^D>2^D$.
+\end{proof}
+
+\textbf{Tensor interpretation.} Let $v_i$ be the standard basis of $\mathbb Z^{r-1}$ followed by its negative sum. Set $a_i^x=\prod_p p^{A^x_{ip}}$ and $T(a)=\sum_i a_i v_i\otimes e_i\otimes e_i$. For $H=\prod p^{h_p}$ with $h_p$ at least the range of column $p$, the minimum absolute determinant product of three full-rank integral maps taking $T(a^x)$ to $T(Ha^y)$ equals
+\[
+ H^{r-1}R(x,y).
+\]
+Indeed LXXI \cite{frame} gives products $H^r/k$ with $ka_i^x\mid Ha^y_{\sigma(i)}$. Column sums force $k\mid H$. Substituting $e_p=h_p-\nu_p(k)$ gives precisely the optimization, since one may clip each allowance at the column range. In the two-prime construction $H=6^D$ suffices because the minimizing allowances are $(d(x,y),0)$. The target scale is essential. This is a statement about normalized prices in a prescribed family of tensors of shape $(r-1)\times r\times r$.
+
+\newpage
+\head{3\quad Completing all distance profiles together}
+\begin{thm}[Uniform bound]
+For every table in Section 1,
+\[
+ W(d)\le\max\{3,(n-1)D+1\}.
+\]
+\end{thm}
+\begin{proof}
+Start each word with its row $(d(x,z))_{z\in X}$. By the triangle inequality no directed difference exceeds $d(x,y)$, and the coordinate $z=y$ gives equality. This is the standard distance-profile embedding \cite{jk}. The problem is that these rows may have different histograms.
+
+Take a supply of one zero and $n-1$ copies of every integer from 1 to $D$. Each profile uses precisely the zero and $n-1$ positive entries. Append the unused entries in increasing order. The appended lists all have length $(n-1)(D-1)$.
+
+At position $j$ of an appended list, starting with 1, the value came from some position between $j$ and $j+n-1$ of the ordered positive supply. Since every positive value occupies $n-1$ consecutive places, the two extreme positions differ in value by one. Thus any two completions differ pointwise by at most one, which every distinct pair can afford. The original maxima survive. Pad with a common zero if needed and apply Theorem 1.
+\end{proof}
+
+\textbf{An exact finite procedure.} For each candidate width, sort the first word by a simultaneous coordinate permutation. Subtract its minimum from all entries. In this sorted list replace each consecutive gap greater than $D$ by $D$, relabelling every copy of every value consistently. No two values compared at a common position could straddle such a gap since both directed distances are at most $D$. Consequently every compared difference survives exactly.
+
+There are at most $(D+1)^{r-1}$ gap strings to consider. For each, enumerate permutations for the other $n-1$ words. Reject a partial family as soon as a prescribed directed difference fails. Start at the largest two-point lower bound of XCVII and stop at the first witness. Theorem 2 bounds the last width. This procedure is exact but can require factorial enumeration.
+
+\textbf{Price of equal histograms.} Without the common list, three profile coordinates suffice for any three-point table. The next result shows that imposing the histogram condition can require arbitrarily many coordinates on the same three points. Merely applying an unrestricted dimension bound would miss this dependence on arithmetic size.
+
+\newpage
+\head{4\quad The worst three-point table}
+\begin{thm}[Ordered triple]
+For $x<y<z$ set $d(s,t)=1$ when $s<t$ and $d(s,t)=D$ when $s>t$. Then
+\[
+ W(d)=2D+1.
+\]
+This is the largest width among all triples of diameter $D$.
+\end{thm}
+\begin{proof}
+The specified distances satisfy the triangle inequality since a descending trip must include a descending step. The upper bound is Theorem 2. For $D=1$ the width convention suffices. Suppose $D\ge2$. Write $x,y,z$ also for their realizing words.
+
+A coordinate $k$ satisfies $z_k-x_k=D$. At every coordinate the rise $z_i-x_i$ is at least $-1$. If $r\le2D$, no other coordinate can rise by at least $D-1$. Otherwise two rises sum to at least $2D-1$ while the remaining $r-2$ positions can compensate at most $2D-2$, contradicting equality of totals.
+
+Choose $i,j$ with $y_i-x_i=D$ and $z_j-y_j=D$. Since $z_i\ge y_i-1$ and $y_j\ge x_j-1$, both positions rise by at least $D-1$ from $x$ to $z$. They must both equal $k$, which would give $z_k-x_k=2D$. This contradiction proves the lower bound.
+\end{proof}
+
+\textbf{What the proof uses.} The bound uses only equal sums after sorting. Preserving the full histogram is sufficient to attain it. For $D\ge2$ each pair alone costs $D+1$ rows, so requiring the comparisons to coexist costs precisely $D$ additional rows.
+
+\head{5\quad Equilateral tables}
+\begin{prop}
+If every off-diagonal distance equals $D$, the width is the least $r\ge3$ with $\binom{r}{\lfloor r/2\rfloor}\ge n$.
+\end{prop}
+\begin{proof}
+Associate to $x$ the set of positions at which $w_x$ attains the column maximum over the points. A difference of $D$ from $x$ to $y$ occurs at a position in the first set and outside the second since the entire column has range at most $D$. The sets form an antichain. Apply Sperner's theorem \cite{sperner}. Conversely take distinct subsets of size $\lfloor r/2\rfloor$ and put $D$ on the subset and zero elsewhere. Both directions attain $D$.
+\end{proof}
+Six equidistant points fit in four rows however large $D$ is. A directed triple of the same diameter can require more rows than all six.
+\newpage
+\head{6\quad A common hub and several destinations}
+\begin{thm}[One hub]
+Fix $D\ge2$. Take a hub $b$ and $1\le m\le D+1$ leaves. The hub reaches each leaf at cost 1. All other off-diagonal distances are $D$. Then $W(d)=D+m$.
+\end{thm}
+\begin{proof}
+These distances obey the triangle inequality. Start the hub word with $m$ zeros and end it with $1,\dots,D$. Leaf $i$ changes the $i$th zero to $D$ and replaces the tail by $0,\dots,D-1$. The histograms agree and the directed differences are as stated.
+
+If $r>2D$, the bound already holds. Otherwise mark in each leaf a position where it exceeds the hub by $D$. The counting argument of Theorem 3 shows this is the unique position where its rise reaches $D-1$ or more. For any distinct leaves $x,y$, the difference $x_j-y_j=D$ forces $x_j-b_j\ge D-1$ since $y_j\ge b_j-1$. Thus $j$ is the marked position of $x$, and cannot be the marked position of $y$. There are $m$ distinct marks.
+
+Let $c$ be the largest hub value at a marked position. At that position the corresponding leaf rises from $c$ to $c+D$. For each threshold $c<k\le c+D$, the number of entries at least $k$ stays fixed. Hence another entry crosses down through $k$. It can fall by at most one, so it started exactly at $k$. These $D$ distinct positions lie above all marked hub values, giving $r\ge m+D$.
+\end{proof}
+
+\head{7\quad How close is the general bound?}
+For the total order on $n\ge3$ points priced as in Theorem 3, each consecutive transition has a position rising by $D$. For $D\ge2$ these positions are distinct. Two such rises at the same position with a fall of at most one between them would produce an increase of at least $2D-1>D$.
+
+From first to last, the two outer witness positions therefore rise by at least $D-1$ and the other $n-3$ by at least $D-2$, allowing a fall of one on either side. All remaining positions fall by at most one. Summing gives
+\[
+ (n-1)(D-1)+2\ \le\ W(d)\ \le\ (n-1)D+1 .
+\]
+Thus the leading coefficient in Theorem 2 is sharp for each fixed $n$ as $D$ grows. For $n>3$ this argument leaves at most $n-2$ rows undecided for the worst case. It does not prove that an ordered table is always extremal.
+
+\newpage
+\head{8\quad Computation, evidence and prior work}
+The accompanying program enumerates labelled triples, with no symmetry quotient on point labels. It checks the triangle inequalities, completes each profile as in Theorem 2 and searches the normalized lists of Section 3. At larger widths it sorts the second word within ties of the first, a common position permutation still available after fixing the first word.
+\[
+\begin{array}{c|rrrrr|r}
+ &\multicolumn{5}{c|}{\text{minimum width}}&\\
+D&3&4&5&6&7&\text{total}\\ \hline
+1&1&0&0&0&0&1\\
+2&21&36&6&0&0&63\\
+3&39&255&174&48&6&522
+\end{array}
+\]
+At diameters 2 and 3 the six widest labelled triples are exactly the six total orders. Uniqueness beyond this census remains open here. A separate check constructs 558 hub examples through $D=32$.
+
+\textbf{Lean scope.} In \texttt{ATG.SimultaneousWidth}, \texttt{fixedColumn}, \texttt{sorted} and \texttt{guard} treat the matching steps, \texttt{antichain} the separation step, and \texttt{orderedTriple} and \texttt{star} the two lower bounds on words. The full reduction, completions, enumeration and transfer to tensors are manuscript arguments.
+
+\textbf{Priority.} Johnson and Kambites \cite[Corollaries 5.5--5.6]{jk} already give unrestricted directed embeddings under residuation distance. See also \cite{hk}. Maximum drop \cite{drop} treats one-sided displacement. Frequency permutations \cite{fp} impose common counts with a symmetric Chebyshev distance. The questions here prescribe every ordered distance, allow arbitrary multiplicities and minimize the common word length. We propose the arithmetic equivalence and sharp simultaneous bounds for review. No priority is asserted for unrestricted embedding, the antichain bound itself or general coding with fixed composition.
+
+\begingroup\small\setlength{\parskip}{0pt}
+\begin{thebibliography}{9}\setlength{\itemsep}{2pt}
+\bibitem{frame} B. Krueger, \href{https://hexagonmath.org/2612.10966v1}{Minimum determinant products for integral tensor restrictions}, Hexagon 2612.10966v1. See also \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/tree/main/notes/reorganization}{ATG draft XCVII}, Theorems 2--3.
+\bibitem{jk} M. Johnson and M. Kambites, \href{https://arxiv.org/abs/1203.2480}{Idempotent tropical matrices and finite metric spaces}.
+\bibitem{hk} H. Hirai and S. Koichi, \href{https://arxiv.org/abs/1004.0415}{On tight spans and tropical polytopes for directed distances}.
+\bibitem{drop} F. Chung, A. Claesson, M. Dukes and R. Graham, \href{https://arxiv.org/abs/0908.2456}{Descent polynomials for permutations with bounded drop size}.
+\bibitem{fp} M.-Z. Shieh and S.-C. Tsai, \href{https://arxiv.org/abs/1102.2799}{Computing the ball size of frequency permutations under Chebyshev distance}.
+\bibitem{sperner} E. Sperner, Ein Satz \"uber Untermengen einer endlichen Menge, Math. Z. 27 (1928), 544--548. See also \href{https://arxiv.org/abs/1404.5079}{Balogh, Mycroft and Treglown}.
+\end{thebibliography}\endgroup
+\end{document}
