@@ -1,5 +1,9 @@
 # Volume III · The geometry of mathematical information
 
+### Pooling knowledge
+
+[LXXX-B](Knowledge-value.md) separates exact completion cost from evidence held in partial arithmetic layers and gives sharp bounds on pooling.
+
 ### Missing faces
 
 [When every pair agrees](Missing-faces.md) · [Paper LXXIX-B](../notes/compatibility-holes/paper-lxxix-b.pdf) · [Checks](../notes/compatibility-holes/README.md). Follow synchronization with a triangular obstruction, the sharp integer weights and a sparse undecidable example.

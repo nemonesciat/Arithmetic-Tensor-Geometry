@@ -1,4 +1,5 @@
 import ATG.LinkTensor
+import ATG.KnowledgeValue
 import ATG.RestrictionCost
 import ATG.CircuitPrice
 import ATG.SelectionCost
