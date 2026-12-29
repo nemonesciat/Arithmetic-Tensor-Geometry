@@ -1,5 +1,7 @@
 # Research papers
 
+[XCVII · The price of rearranging fixed marginals](notes/reorganization/paper-xcvii.pdf) · [Proof scope and replay](notes/reorganization/)
+
 [XCVI · How many terms does a repair law need?](notes/repair-width/paper-xcvi.pdf) · [Proof scope, tests and references](notes/repair-width/)
 
 [XCV · The price of repairing a Hall obstruction](notes/hall-repair/paper-xcv.pdf) · [Construction, verification and prior work](notes/hall-repair/)

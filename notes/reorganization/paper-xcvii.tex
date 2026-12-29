@@ -1,0 +1,194 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,xcolor,hyperref}
+\definecolor{sea}{RGB}{0,92,89}
+\definecolor{clay}{RGB}{152,58,24}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea}
+\pagestyle{myheadings}\markright{\small\color{sea}ARITHMETIC TENSOR GEOMETRY \quad / \quad XCVII \qquad REVIEW DRAFT}
+\newtheorem{thm}{Theorem}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\head}[1]{\section*{\color{sea}#1}}
+\newcommand{\Fit}{\mathcal F}
+\newcommand{\w}{\operatorname{width}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\raggedbottom
+\begin{document}
+
+{\LARGE\bfseries\color{sea} The price of rearranging fixed marginals\par}
+{\large Directed distances and minimum width in two-prime tensor frames}
+
+{\small Ben Krueger, research direction and curation. Mathematical development, proofs, code and manuscript by OpenAI Codex.}
+
+\textbf{Abstract.} Hold fixed the multiset of valuations at each prime, and change which valuations occur together. We price a common assignment by its least multiplicative relaxation. For $r$ rows the logarithmic price in one direction is at most $r-1$ times that in the other. We determine the exact minimum width for every pair of positive integral bit prices. More generally, two primes suffice to realize every finite positive integral directed metric in a single family of frames. These prices occur as excess determinant costs after a uniform rescaling. They measure a constraint on assignments, even when all marginal and joint entropies agree.
+
+\head{1\quad An experiment with four rows}
+Choose a row uniformly. Record its exponents at 2 and 3. The table shows two ways of pairing exactly the same lists.
+\[
+\begin{array}{c|rrrr}
+\text{row}&0&1&2&3\\ \hline
+\nu_3\text{ in both}&0&3&6&9\\
+\nu_2\text{ in }A&0&1&2&3\\
+\nu_2\text{ in }B&3&0&1&2\\ \hline
+A_2-B_2&-3&1&1&1
+\end{array}
+\]
+A common row assignment must fit both columns of prime data. Pay $2^u3^v$ to allow every source row to exceed its assigned target by at most $u$ at 2 and $v$ at 3. For $v<3$, no row can move to a smaller row number. A permutation must therefore fix all rows. For $v\ge3$ the price is already at least 27.
+
+Thus $A$ to $B$ costs 2 and $B$ to $A$ costs 8. Each marginal and the joint observation have entropy two bits in either table. Even the mutual information stays at two bits. The reverse price has logarithm three bits. This unit records the base of a logarithm, with no assumption about the length of a message.
+
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(300,82)
+\put(0,68){\small\color{sea}Exponent at 2}
+\put(0,43){\small Table $A$}
+\put(0,7){\small Table $B$}
+\multiput(110,46)(48,0){4}{\circle*{4}}
+\multiput(110,10)(48,0){4}{\circle*{4}}
+\put(107,56){0}\put(155,56){1}\put(203,56){2}\put(251,56){3}
+\put(96,10){3}\put(144,10){0}\put(192,10){1}\put(240,10){2}
+{\color{clay}\linethickness{1pt}\put(110,46){\line(4,-1){144}}}
+{\color{sea}\linethickness{1pt}\multiput(158,46)(48,0){3}{\line(-4,-3){48}}}
+\end{picture}
+
+{\small Lines track equal values at 2. The column at 3 requires vertical matches at low cost.}
+\end{center}
+
+\textbf{What is preserved?} A row in $A$ determines exactly one row with the same label in $B$ and conversely. All distinctions between rows survive. The distribution on pairs changes. Exchanging labels for free in each column independently would make the price one in both directions.
+
+\textbf{Scope.} This is a finite theory of integer assignments. Section 4 identifies the tensor transformations to which the price applies. In particular the table does not assert that an unscaled integral map exists in either direction.
+\newpage
+\head{2\quad Balance and the cost of reversing a change}
+Fix $r\ge3$, a finite set of primes $P$ and nonnegative integer arrays $A,B$ with $r$ rows. In each column require the two multisets to agree. On this family put
+\[
+ A\preceq_e B \iff \exists\sigma\in S_r\quad
+ A_{ip}\le B_{\sigma(i)p}+e_p\quad(\forall i,p),\qquad
+ C(A,B)=\min_{A\preceq_e B}\sum_p e_p\log_2 p ,
+\]
+where $e$ is a nonnegative integer vector. A sufficiently large vector works and the minimum exists by well-ordering the products $\prod p^{e_p}$.
+
+\begin{thm}[Reversal]
+On joint row multisets $C$ is a directed metric. Moreover
+\[
+ C(A,B)\le (r-1)C(B,A).
+\]
+The same bound holds with any fixed strictly positive column prices.
+\end{thm}
+\begin{proof}
+The identity costs zero. At zero cost every inequality is equality by the column sums. Composing assignments adds their allowed errors, giving the triangle inequality. For an assignment from $B$ to $A$ write
+$\delta_{ip}=B_{ip}-A_{\sigma(i)p}$. For every column
+\[
+ \sum_i\delta_{ip}=0,\qquad
+ -\delta_{ip}=\sum_{j\ne i}\delta_{jp}\le(r-1)e_p.
+\]
+Use the inverse assignment and minimize. Only equal column sums are needed for this argument.
+\end{proof}
+
+\begin{thm}[Two observed prices determine a minimum]
+For prescribed $C(A,B)=a\ge b=C(B,A)>0$ in integer bits, the minimum number of rows, allowing any finite prime set, is
+\[
+ r_*=\max\{3,1+\lceil a/b\rceil\}.
+\]
+\end{thm}
+\begin{proof}
+Theorem 1 gives necessity. Write $a$ as a sum of $m=\lceil a/b\rceil$ positive integers at most $b$, the first equal to $b$ (take $b$ repeatedly and a final remainder if needed). Use partial sums $0=s_0<\cdots<s_m=a$. At 2 take
+\[
+ A=(a,s_0,\ldots,s_{m-1}),\qquad B=(s_0,s_1,\ldots,s_m).
+\]
+Pad both by a zero if necessary. At 3 give row $i$ the same exponent $ia$ in both tables, starting at $i=0$. Moving any row down in index costs at least $3^a>2^a$. Hence the identity is optimal. Its largest drops are $a$ and $b$ as required.
+\end{proof}
+The width here reproduces two prices. The width of XCVI reproduces every answer to a family of queries. These minima answer different questions.
+\newpage
+\head{3\quad Every finite directed distance table}
+Let $d$ on a finite set $X$ of $n\ge2$ points have nonnegative integer values, zero diagonal, positive off-diagonal entries and the directed triangle inequality. Set $D=\max d$. Symmetry is optional.
+
+\begin{thm}[Two primes suffice]
+There are tables $A^x$ with common column multisets at $2,3$ and $n(D+1)$ rows such that $C(A^x,A^y)=d(x,y)$ simultaneously for all ordered pairs.
+\end{thm}
+\begin{proof}
+For each $z\in X$ make a block of $D+1$ rows. Put $t=d(x,z)$ at the front of the list $0,\ldots,D$, keeping all remaining entries in order. This gives the column at 2 for point $x$ in block $z$. For example,
+\[
+\begin{array}{c|ccccc}
+ D=4 &0&1&2&3&4\\ \hline
+ t=1 &\mathbf1&0&2&3&4\\
+ t=4 &\mathbf4&0&1&2&3
+\end{array}
+\]
+Every block has the same multiset. At 3 assign the exponent $iD$ to global row $i$ in every table. As before, any nonidentity assignment costs at least $3^D$, whereas the identity costs at most $2^D$.
+
+For distinct $x,y$, the drop in the first row of block $z$ is
+$d(x,z)-d(y,z)\le d(x,y)$, with equality for $z=y$. At any subsequent position $j$ the value is $j-1$ or $j$, so the drop is at most one. This is where positive integral separation is used. Equal points have zero cost.
+\end{proof}
+
+\textbf{Two different roles for the columns.} The first stores distance profiles. The second fixes their alignment. The extra positions restore the marginal histogram without exceeding the prescribed price. The profile identity itself is the classical distance-function argument of metric embedding theory \cite{law,asym}. The permutation completion and the arithmetic enforcement of a common assignment give the restriction to two primes.
+
+\textbf{How large is the representation?} For a directed table the largest ratio $d(x,y)/d(y,x)$ over distinct points gives a lower bound of one plus its ceiling on the width. The construction uses exponents up to $(n(D+1)-1)D$ at 3. It is sensitive to the magnitude of $D$. A two-point table with prices $D,1$ already requires $D+1$ rows for $D\ge2$. Binary descriptions of large distances can therefore be much shorter than explicit tables of rows.
+
+\textbf{Boundary.} A one-way zero between distinct points is impossible by Theorem 1. Scaling rational distances by a common denominator realizes the rescaled table. Arbitrary real distances need not occur exactly.
+
+\newpage
+\head{4\quad From assignments to determinant products}
+Write $a_i=\prod_p p^{A_{ip}}$, $b_i=\prod_p p^{B_{ip}}$. For the split frame of LXXI \cite{frame}, take $v_i$ to be the standard basis of $\mathbb Z^{r-1}$ followed by its negative sum and put
+\[
+ T(a)=\sum_{i=1}^r a_i v_i\otimes e_i\otimes e_i .
+\]
+Choose $h_p$ at least the range of column $p$ across the family and set $H=\prod p^{h_p}$. Compare $T(a)$ with $T(Hb)$ using three full-rank integral maps. The same $H$ works for all ordered pairs. We may use smaller caps if they retain a minimizing assignment for each pair.
+
+\begin{prop}
+The minimum absolute determinant product equals
+\[
+ H^{r-1}\,2^{C(A,B)}.
+\]
+In Theorem 3 one may take $H=6^D$.
+\end{prop}
+\begin{proof}
+By LXXI the attainable products are $Q/k$ where $Q=\prod_i(Hb_i/a_i)=H^r$ and $k$ is a positive integer satisfying $ka_i\mid Hb_{\sigma(i)}$ simultaneously. Separately each column permits exponent $h_p$ by sorting, and none higher by summing. Thus $k\mid H$. Set $e_p=h_p-\nu_p(k)$. The divisibilities are exactly $A\preceq_e B$ with $0\le e\le h$. The range bound permits clipping every excess to its cap. In Theorem 3 the optimal pair $(d(x,y),0)$ already fits $(D,D)$.
+\end{proof}
+
+\textbf{Which maps compose?} Take layers $T(H^j a)$, $j\ge0$. Moving up one layer cancels the common factor $H^j$ in the divisibilities. Through $m$ layers any chosen sequence of optimal maps has product
+\[
+ H^{m(r-1)}\,2^{\sum_{j=1}^m C(A^{j-1},A^j)} .
+\]
+A direct jump uses $H^m$ and pays the same baseline with only the endpoint price. Thus the logarithm of the ratio is the triangle slack. Returning to the first table returns to a rescaled tensor. This construction does not invert a nonunit determinant over the integers.
+
+\textbf{No universal price from an object alone.} If $C(A,B)$ were a difference of scalar state values, a round trip would have zero sum. Distinct tables modulo joint row permutations have strictly positive round trips. In fact any additive real valuation of arrows that factors through the category with one arrow per ordered pair vanishes on loops and changes sign on reversal. The valuations of actual determinants retain path data that this category forgets.
+\newpage
+\head{5\quad What transfers to computation?}
+Take states with allowed elementary operations of nonnegative real cost. Assume finite shortest distances $d$ (infima suffice). Paths form a category with concatenation. Summing edge costs gives a functor to the one-object category of the additive monoid of nonnegative reals. Minimizing over paths gives a Lawvere distance \cite{law}. This classical distinction applies also to Section 4 after subtracting the baseline per layer and identifying repeated tables across layers.
+
+\textbf{An exact account for a fixed target.} Put $V(x)=d(x,t)$. For a path $x_0,\ldots,x_m=t$ with step costs $c_i$,
+\[
+ \sum_i c_i=V(x_0)+\sum_i
+ \underbrace{\big(c_i+V(x_{i+1})-V(x_i)\big)}_{\text{nonnegative excess at step }i}.
+\]
+This follows by telescoping and the triangle inequality. More generally $d(x,y)$ is the greatest $f(x)-f(y)$ over functions satisfying $f(u)-f(v)\le c$ on each edge $u\to v$ of price $c$. Sum along paths for one bound and take $f(u)=d(u,y)$ for equality. The identity does not supply the potential cheaply.
+
+\textbf{A translation test.} A state map $F$ with a chosen implementation of each edge by a path between the translated endpoints extends to paths by concatenation. If each replacement costs at most $K$ times the original, then
+$d'(Fx,Fy)\le Kd(x,y)$ by taking infima. A reverse implementation recovering the states with factor $L$ gives the opposite bound $d(x,y)\le Ld'(Fx,Fy)$. Free relabelling of the prime columns independently fails this reverse test since it collapses all tables here.
+
+\textbf{Example.} Reverse a list of $n$ distinct labels. With adjacent exchanges at unit cost the price is $\binom n2$ since every pair must cross and successive moves can cross each once. With arbitrary swaps it costs $\lfloor n/2\rfloor$ since each swap fixes at most two displaced positions and swapping opposite positions suffices. Each operation is reversible and preserves the entropy of any random input list. The ratio rules out a uniform constant simulation of the second library by the first on this encoding. See \cite{entropy,gates} for related work on information loss and reversible synthesis.
+
+\textbf{Limit of the analogy.} Edge prices, admissible moves, temporary storage and the encoding must be specified to make a computational claim. Theorem 3 stores a supplied table. It neither discovers short paths nor identifies arithmetic prices with running time. No separation or collapse of complexity classes follows.
+\newpage
+\head{6\quad Evidence and prior work}
+\textbf{Position.} Fixed marginals and changing couplings are classical. Maximum drop \cite{drop} and Chebyshev distance on permutations \cite{perm} are close to the one-column comparison after row alignment. Directed distance representations and resource conversion have extensive theories \cite{law,asym,resource}. No priority is claimed for the triangle inequality, potential formula, or the elementary zero-sum estimate.
+
+The candidate contribution is the exact two-price width and simultaneous realization with fixed prime marginals, a shared assignment and a common determinant normalization. The search did not establish priority. A closer result on directed permutation embeddings could narrow the claim further.
+
+\textbf{Formal scope.} In \texttt{ATG.Reorganization}, \texttt{reverseBound} is the single-column reversal estimate, \texttt{compose} composes two-column witnesses, and \texttt{potential} realizes a tight distance profile. The declarations \texttt{marginal} and \texttt{optimal} prove the permutation completion and exact minimum product for the valuation construction given an injective row numbering. The logarithmic optimization, two-price construction, passage to determinants and general path interpretation are manuscript arguments.
+
+\textbf{Independent finite check.} The accompanying Python program enumerates all 2,820 labelled three-point directed metrics with off-diagonal entries in $\{1,2,3,4\}$. For 25,380 ordered pairs including the diagonal it tests every divisor of $6^D$ by direct divisibility and augmenting paths. All 582,957 tests give the predicted minima and the threshold whenever $v<D$.
+
+\textbf{Open.} For several points, what additional width is forced by having to realize all pairwise optimal assignments with the same tables? Theorem 2 settles the two-point case only.
+
+\begingroup\small\setlength{\parskip}{0pt}
+\begin{thebibliography}{9}\setlength{\itemsep}{3pt}
+\bibitem{frame} B. Krueger, \href{https://hexagonmath.org/2612.10966v1}{Minimum determinant products for integral tensor restrictions}, Hexagon 2612.10966v1. See also ATG drafts XCV and XCVI.
+\bibitem{law} B. Fong and D. I. Spivak, \href{https://arxiv.org/abs/1803.05316}{Seven Sketches in Compositionality}, ch. 2.
+\bibitem{asym} A. Daniilidis, J. M. Sepulcre and F. Venegas, \href{https://arxiv.org/abs/2002.02647}{Asymmetric free spaces and canonical asymmetrizations}.
+\bibitem{drop} F. Chung, A. Claesson, M. Dukes and R. Graham, \href{https://arxiv.org/abs/0908.2456}{Descent polynomials for permutations with bounded drop size}.
+\bibitem{perm} T. Kl{\o}ve, T.-T. Lin, S.-C. Tsai and W.-G. Tzeng, \href{https://arxiv.org/abs/0907.2682}{Permutation arrays under the Chebyshev distance}.
+\bibitem{entropy} J. C. Baez, T. Fritz and T. Leinster, \href{https://arxiv.org/abs/1106.1791}{A characterization of entropy in terms of information loss}.
+\bibitem{gates} V. V. Shende, A. K. Prasad, I. L. Markov and J. P. Hayes, \href{https://arxiv.org/abs/quant-ph/0207001}{Reversible logic circuit synthesis}.
+\bibitem{resource} T. Fritz, \href{https://arxiv.org/abs/1504.03661}{Resource convertibility and ordered commutative monoids}.
+\end{thebibliography}\endgroup
+\end{document}

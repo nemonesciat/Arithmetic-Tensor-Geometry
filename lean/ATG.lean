@@ -17,6 +17,7 @@ import ATG.ExchangeSpectrum
 import ATG.PrimeLoss
 import ATG.HallRepair
 import ATG.RepairWidth
+import ATG.Reorganization
 import ATG.RestrictionCost
 import ATG.CircuitPrice
 import ATG.SelectionCost
