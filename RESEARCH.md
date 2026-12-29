@@ -6,6 +6,8 @@ The title of each paper opens the manuscript. The accompanying links lead to its
 
 The [master guide](compact/master/ATG-Master.pdf) surveys Papers I–LXX on pages 35–43. Its [concordance](compact/master/Sources.csv) gives the corresponding topic and an abstract for each paper. The searchable collection has its own [index of formal declarations](https://nemonesciat.github.io/Arithmetic-Tensor-Geometry/library/lean/).
 
+The [Interaction Tensors studies](notes/interaction-tensors/README.md) form a separate series. The fourth study includes [certificates for the four-party clique](notes/interaction-tensors/04-arithmetic/proof/) and a [review brief](notes/interaction-tensors/REVIEW.md).
+
 | Papers | Subject |
 | :--- | :--- |
 | I–IX | [Growth and tensor probes](#growth-and-tensor-probes) |

@@ -52,6 +52,7 @@ The numbered catalogue includes recent manuscripts beyond the searchable collect
 
 | Resource | Contents |
 | :--- | :--- |
+| [Interaction tensors](notes/interaction-tensors/README.md) | Four studies on contraction, Bell locality and positive realization · [Clique verification](notes/interaction-tensors/REVIEW.md) |
 | [Lean sources](lean/README.md) | Formal statements, dependencies and build instructions |
 | [Experiments](experiments/README.md) | Reproducible calculations and numerical examples |
 | [Tensor Space](https://nemonesciat.github.io/Tensor-Space/explore/) · [TensorScript](https://nemonesciat.github.io/TensorScript/) | Optional visualizations and computational tools |
