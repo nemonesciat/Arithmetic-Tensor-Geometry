@@ -1,5 +1,7 @@
 # Research papers
 
+[XCIII · Which exchanges recover the integer spectrum?](notes/exchange-spectrum/paper-xciii.pdf) · [Tests, proof scope and data](notes/exchange-spectrum/)
+
 [XCII · How many signs does a product forget?](notes/local-shadows/paper-xcii.pdf) · [Local minors, reconstruction and filtered dimensions](notes/local-shadows/)
 
 [XCI · What does reciprocity preserve?](notes/reciprocity-price/paper-xci.pdf) · [Decision trees, prime experiments and source retrieval](notes/reciprocity-price/)

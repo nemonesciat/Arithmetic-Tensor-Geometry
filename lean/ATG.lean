@@ -13,6 +13,7 @@ import ATG.LemmaPlanning
 import ATG.DiscoveryGeometry
 import ATG.ReciprocityPrice
 import ATG.LocalShadows
+import ATG.ExchangeSpectrum
 import ATG.RestrictionCost
 import ATG.CircuitPrice
 import ATG.SelectionCost

@@ -1,5 +1,7 @@
 # Volume III · The geometry of mathematical information
 
+[XCIII · Arithmetic from commuting channels](Exchange-spectrum.md) — winding, prime channels, local rings and the cost of testing.
+
 [XCII · What has to cross an interface?](Local-shadows.md) — signed transport, arithmetic heights and filtration jumps.
 
 [XCI · What a correspondence leaves unpriced](Reciprocity-price.md) — matched local factors, the missing parity prime and the difference between identifying an object and computing an invariant.
