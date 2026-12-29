@@ -4,6 +4,7 @@ import ATG.CircuitPrice
 import ATG.SelectionCost
 import ATG.AccessCost
 import ATG.BoundedTests
+import ATG.ObserverDegrees
 import ATG.Forbidden
 import ATG.LocalGap
 import ATG.GaloisCapacity
@@ -273,3 +274,14 @@ import ATG.CyclicRecovery
 #print axioms ATG.BoundedTests.ray_bound
 #print axioms ATG.BoundedTests.adjacency_gap
 #print axioms ATG.BoundedTests.discard
+#print axioms ATG.ObserverDegrees.injective
+#print axioms ATG.ObserverDegrees.decode
+#print axioms ATG.ObserverDegrees.unique
+#print axioms ATG.ObserverDegrees.early
+#print axioms ATG.ObserverDegrees.recover
+#print axioms ATG.ObserverDegrees.drop
+#print axioms ATG.ObserverDegrees.vanishes
+#print axioms ATG.ObserverDegrees.strict
+#print axioms ATG.ObserverDegrees.common
+#print axioms ATG.ObserverDegrees.stabilizes
+#print axioms ATG.ObserverDegrees.retag

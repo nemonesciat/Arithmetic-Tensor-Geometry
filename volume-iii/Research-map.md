@@ -1,5 +1,9 @@
 # Volume III · The geometry of mathematical information
 
+### Moving an observer along one orbit
+
+[Teaching note](Observation-degrees.md) · [Paper LXXVI-B](../notes/observer-degrees/paper-lxxvi-b.pdf) · [Evidence and scope](../notes/observer-degrees/README.md). A computable run can have a decidable bit at every specified time and an undecidable language of finite recordings.
+
 
 ### Reading one more prime
 
