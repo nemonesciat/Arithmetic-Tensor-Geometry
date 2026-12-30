@@ -1,0 +1,158 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,xcolor,hyperref}
+\definecolor{sea}{RGB}{0,92,89}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea}
+\pagestyle{myheadings}\markright{\small\color{sea}CV\quad RETAINING CONSTRUCTIVE INFORMATION}
+\newtheorem{thm}{Theorem}
+\newcommand{\head}[1]{\section*{\color{sea}#1}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\val}{\operatorname{val}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\raggedbottom
+\begin{document}
+{\LARGE\bfseries\color{sea} What should a proof retain?\par}
+{\large Progressive summaries of linear evidence under priced observations\par}
+Ben Krueger \quad {\small ATG working paper CV \quad Review draft}
+
+\textbf{Abstract.} A computation leaves a record of linear readings. We ask how much a later observer must pay to restore it after compression. For a fixed menu over any finite field, one ordering of a basis of the record is optimal at every prefix length and every observation budget under the uniform prior. It attains the success bound for arbitrary summaries and adaptive reading trees. The corresponding zero-error prices measure the largest penalty over future tasks. We separate these prices from the value of the same record for a specified construction and give a balance law for successive purchases and erasures.
+
+\head{1\quad Two certificates of the same assertion}
+A state consists of three hidden bits $a,b,c$. One unit buys any of the four readings
+\[
+                  a,\quad b,\quad a+c,\quad b+c
+\]
+over $\F_2$. Decide whether $a+b=0$. Each of the following files proves the answer for its input. Both use the minimum two readings, since no single available form spans $a+b$.
+\[
+\begin{array}{lccc}
+\toprule
+\text{File kept} &\text{Decision cost}&
+\text{Further cost for }a &\text{Further cost for }a+c\\
+\midrule
+(a,b)&2&0&1\\
+(a+c,b+c)&2&1&0\\
+\text{Only the truth value}&2&1&1\\
+\bottomrule
+\end{array}
+\]
+For the second row, flipping all three bits preserves both entries and changes $a$. For the first row, flipping $c$ changes $a+c$. Each missing quantity is directly available. These comparisons still hold on the accepting inputs. The retained evidence orders the two constructions differently.
+
+The test has a cohomological realization. Take the two-term complex with differential $(s,t)\mapsto(s,s,t)$. Its cokernel is detected by $a+b$. On acceptance a primitive is $(a,c)$. Both complete files leave one further reading to recover it. Saving the decision alone leaves two. Equal value for this primitive coexists with unequal value for particular future questions.
+
+\textbf{Convention.} A proof record here is input-dependent evidence produced by a computation. Its validity and the common rules are public. We price fresh observations of the same hidden input. We make no identification between a formal derivation and a list of linear readings.
+
+\newpage
+\head{2\quad A conservation law relative to a task}
+On a finite state space let $E,T$ be deterministic functions of the input. Given $E(x)$ for free, write $d(E,T)$ for the minimum worst-case price of returning $T(x)$ exactly. A fixed finite menu of deterministic probes separates states and has positive integer prices. Branching, computation and temporary storage are free. Only the declared record crosses a stage boundary. The empty record is $0$.
+
+Fix the future task $T$ and define
+\[
+ \val_T(E)=d(0,T)-d(E,T).
+\]
+This is the price saved relative to starting over. Composition gives $d(E,T)\le d(E,F)+d(F,T)$ and richer records cannot hurt. We compare worst-case budgets, which need not be attained on the same input.
+
+\begin{thm}
+At stage $i$ spend budget $p_i$ to extend $E_i$ to a file $F_i$ containing $E_i$, then retain only $E_{i+1}=g_i(F_i)$. Define
+\[
+ u_i=p_i-\big(\val_T(F_i)-\val_T(E_i)\big),\qquad
+ e_i=\val_T(F_i)-\val_T(E_{i+1}).
+\]
+Both are nonnegative and
+\[
+ \boxed{\val_T(E_0)+\sum_{i<m}p_i
+      =\val_T(E_m)+\sum_{i<m}u_i+\sum_{i<m}e_i.}
+\]
+For any compression $W=g(U)$ the largest future penalty is
+\[
+ \boxed{\max_T\big(d(W,T)-d(U,T)\big)=d(W,U).}
+\]
+\end{thm}
+\begin{proof}
+Composition with the purchase bounds its gain by $p_i$. The retained file can be computed from the larger one, giving $e_i\ge0$. Add the stage equalities. Restoring $U$ first bounds every penalty. Taking $T=U$ attains the bound.
+\end{proof}
+
+The first equality is accounting by telescoping. The content is the sign of each term and the distinction between fixed and unrestricted futures. The maximization includes restoration itself. Restricting the application class can make the inequality strict. An invertible change of notation is free in both directions.
+
+\textbf{A separation.} Read individual bits of an $n$-bit word at unit price. Erase its parity. For full reconstruction the loss is one, since the parity supplies the last bit and $2^{n-1}$ words have each parity. For parity itself the loss is $n$, since any unread bit can reverse it. The same discarded bit has restoration cost $n$ and saves just one unit towards the full input. Neither figure is a physical conservation law.
+
+\newpage
+\head{3\quad The price of restoring linear evidence}
+Let $x$ range over a finite-dimensional space $V$ over $\F_q$. A record is the evaluation of a basis of $U\le V^*$, of dimension $r$. A finite spanning menu offers scalar linear forms at positive integer prices. For a set $S$ of readings let $L_S$ be its span and $c(S)$ its total price. Define
+\[
+ d_b=\max_{c(S)\le b}\dim(U\cap L_S),\qquad
+ w_j=\min_{\dim(U\cap L_S)\ge j}c(S),\quad 0\le j\le r.
+\]
+In particular $w_0=0$. Each additional scalar can increase the intersection dimension by at most one. The optimization of these numbers is outside the reading budget.
+
+\begin{thm}
+Given an arbitrary stored symbol with at most $M\ge1$ values and a worst-case reading budget $b$, the optimal probability of restoring $U(x)$ for uniform $x$ is
+\[
+                  \min\{1,Mq^{-(r-d_b)}\}.
+\]
+The upper bound permits even an encoder seeing all of $x$ and adaptive decision trees. A deterministic encoder of $U(x)$ and fixed readings attain it. In particular $k$ stored field symbols, $0\le k\le r$, give minimum worst-case zero-error restoration price $w_{r-k}$.
+\end{thm}
+\begin{proof}
+Fix a message and run its tree on the whole input space, including states that would have sent another message. Truncate impossible branches at the budget with arbitrary guesses. Each nonempty leaf is an affine fibre of its queried forms. On that fibre the number of equally frequent record values is
+\[
+ q^{\dim(U+L_S)-\dim L_S}=q^{r-\dim(U\cap L_S)}.
+\]
+Indeed the joint map has row space $U+L_S$ and conditioning fixes the $L_S$ component. A leaf guess succeeds on at most the fraction $q^{d_b-r}$. Sum over the partition for this message, then over messages. Restricting to inputs sending each message only removes successes. Random coins independent of the input give the same bound by averaging deterministic protocols with the same budget.
+
+Conversely read an optimizing $S$. A basis of $U\cap L_S$ is now known. Encode the values of a complementary basis by partitioning its $q^{r-d_b}$ possible tuples into $\min(M,q^{r-d_b})$ nonempty classes. Guess one representative per class. Exactly that many tuples succeed, and all succeed if $M\ge q^{r-d_b}$. A uniform prior has full support, giving the zero-error statement.
+\end{proof}
+
+For coordinate probes of unit price, $w_j$ is exactly Wei's $j$th generalized Hamming weight [1]. The intersection with a coordinate span consists of the codewords supported there. For a weighted or redundant instrument menu, the definition uses its actual spans and prices.
+
+\newpage
+\head{4\quad One record for every memory limit}
+The preceding encoder may depend on the planned reading budget. Suppose instead that an ordered record must be written once. Later the observer keeps only its first $k$ field symbols. The memory limit and reading budget are revealed at restoration.
+
+\begin{thm}
+For the fixed space and menu of Section 3 a single ordered basis of $U$ attains Theorem 2 for every $M=q^k$ and every $b$ simultaneously. The decoder may change its readings with the budget. In particular every prefix minimizes the worst penalty over future tasks.
+\end{thm}
+\begin{proof}
+For $0\le k\le r$ choose a minimum-price set attaining $w_{r-k}$. Its intersection with $U$ has dimension exactly $r-k$ by positivity and the one-dimensional increment bound (the empty set suffices for zero). Denote the intersection by $A_k$. The $A_k$ need not be nested.
+
+Construct an increasing flag $P_j$ of dimension $j$ such that $P_j\cap A_k=0$ whenever $j\le k$. Start at zero. Given $P_j$, choose the next vector outside
+\[
+                   \bigcup_{k=j+1}^r (P_j+A_k).
+\]
+These subspaces have dimensions $r+j-k$, one of each dimension from $j$ to $r-1$. Their union has at most $\sum_{i=j}^{r-1}q^i<q^r$ elements, even over $\F_2$. Adjoining the vector preserves all required disjointness. Thus $P_k\oplus A_k=U$ for each $k$. Store the evaluations of the successive vectors.
+
+At budget $b$ take $h=r-d_b$ and read the set chosen for $A_h$. For $k\le h$ the first $k$ saved forms add exactly $k$ dimensions. Guess the remaining $h-k$ coordinates. For $k\ge h$ the first $h$ already suffice. These are the probabilities in Theorem 2. Apply Theorem 1 for the assertion about future tasks.
+\end{proof}
+
+\textbf{Why changing the readings matters.} On nine unit-price binary coordinates take three record rows with supports
+\[
+ a:123,\qquad b:4578,\qquad c:6789 .
+\]
+The last two rows and their sum each have weight four on the last six coordinates. Thus only $a$ has weight three. Only the plane spanned by $b,c$ has support six, since every other plane meets that plane in a line and also uses the first three positions. The cheapest one- and two-dimensional supports are disjoint. The ordered record
+\[
+                       (a+b,\ c,\ a)
+\]
+nevertheless achieves prices $9,6,3,0$ at prefix lengths $0,1,2,3$. With one symbol read the last six positions. With two read the first three. No nested choice of optimal reading sets works. The stored summaries themselves are nested.
+
+\newpage
+\head{5\quad From a certificate to its next use}
+Paper CIV prices recovery of one prescribed primitive. On accepting inputs the remaining uncertainty is a translate of a linear space. Subtract a public origin of the affine input promise and restrict the readings to its direction space. Theorems 2 and 3 then apply to a fixed linear record on that promise with a uniform prior. A record selected by data-dependent branching may require separate conditional analyses. A branch name retained across stages counts as stored information.
+
+For the square in CIV the promised edge values have even parity, so three independent readings specify all four. Retaining the loop test after acceptance adds zero independent readings on this promise. Retaining two individual edge readings saves two unit purchases when the remaining edge readings are individually available. The effect depends on which quantities were preserved before reporting success.
+
+\textbf{A reduction as a record.} If a map replaces an instance file $U$ by $W=g(U)$, then it preserves a target at no further reading cost exactly when that target factors through $W$, assuming it was obtainable from $U$ alone. Two inputs in one fibre requiring different target values disprove preservation. If all fibres are constant for the target, tabulation suffices. This criterion concerns functions. For a relation one needs a common acceptable output in each fibre, which connects to the witness menus in CIII.
+
+\textbf{Limits.} The record basis and decoding sets are chosen offline. The theorem supplies no efficient method for finding all optimal sets. It assumes free reversible recombination of stored linear readings, fixed prices, the same input and no noise. With changes to the menu or independent tasks required to share intermediate storage the conclusion need not apply. A certificate of existence for an arithmetic object does not by itself furnish a bound on the height of a witness.
+
+\head{6\quad Precedents and verification}
+Wei [1] supplies the coordinate invariant. Coded side information is central to index coding [2], where multiple receivers typically share a broadcast. The query-with-sketch framework [3] likewise permits preprocessing plus probes, with different targets and error criteria. Matroid greedy selection [4] underlies the full reconstruction price in CIV. Proof mining [5] concerns extracting quantitative information from proofs in formal systems. Here an observation transcript is the object being compressed.
+
+The proposed contribution is the exact finite success curve together with one optimal prefix flag over every finite field, even when the cheapest recovery sets cannot be nested. We do not claim priority for the flag lemma or an independent discovery of generalized weights. The balance itself is elementary.
+
+{\small
+[1] V. K. Wei, \href{https://doi.org/10.1109/18.133259}{Generalized Hamming weights for linear codes}, IEEE Trans. Inform. Theory 37 (1991).\par
+[2] E. Byrne and M. Calderini, \href{https://arxiv.org/abs/1506.00785}{Error correction for index coding with coded side information}.\par
+[3] S. Garg, S. He, Y. Li, P. A. Papakonstantinou and X. Yang, \href{https://arxiv.org/abs/2609.18024}{Systematic data structure lower bounds via the query-with-sketch model}.\par
+[4] J. Edmonds, \href{https://doi.org/10.1007/BF01584082}{Matroids and the greedy algorithm}, Math. Programming 1 (1971).\par
+[5] P. Gerhardy, \href{https://www.cambridge.org/core/books/abs/logic-colloquium-2007/proof-mining-in-practice/850C51CC6006EA65AEF914AF7266E088}{Proof mining in practice}, Logic Colloquium 2007.\par
+\textbf{Record.} Ben Krueger posed and curated the inquiry. OpenAI Codex developed the arguments, formalizations, checks and draft. Lean verifies the flag lemma and accounting components. See the verification note for scope.}
+\end{document}
