@@ -1,0 +1,17 @@
+arm | total changed stable visible exact separated/12 | fixed lost kept missed vs flat | both mirrors
+flat 32 12 20 24 36 0 0 0 32 16 12
+repeat 32 12 20 24 36 0 0 0 32 16 12
+bit 33 14 19 33 48 2 2 1 31 14 14
+flipped 29 10 19 33 24 0 0 3 29 16 12
+reordered 44 24 20 44 48 12 15 3 29 1 22
+literal 34 15 19 34 48 3 6 4 28 10 14
+distinct prompts 128
+positive predictions by arm [24, 24, 25, 25, 24, 18]
+repeat disagreements 0
+gap 1 [10, 10, 10, 10, 14, 11]
+gap 2 [8, 8, 9, 5, 14, 8]
+gap 3 [14, 14, 14, 14, 16, 15]
+last term heuristic, bit 44
+flat agrees with first sign 40
+bit agrees with first sign 43
+reordered agrees with first sign 48

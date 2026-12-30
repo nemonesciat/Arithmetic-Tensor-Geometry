@@ -1,0 +1,31 @@
+# TensorScript 0.54. Coordinates (1,u,v), u*u=1, u*v=0, v*u=1, v*v=0.
+# State (a,b,h) contains two arbitrary nuisance coordinates and bit h.
+# Left history ((A-(B-C))-D) has h=0, right A-(B-(C-D)) has h=1.
+space V = 3
+T : [V V* V*] = tensor(1,0,0, 0,1,0, 0,1,0, 0,1,0, 1,0,0, 0,0,0, 0,0,1, 0,0,0, 1,0,0)
+U : V = vector(0,1,0)
+X : V = vector(7,5,1)
+read0 : V* = covector(1,0,0)
+L = T[^i,_j,_k] U[^j] X[^k] -> ^i
+R = T[^i,_j,_k] X[^j] U[^k] -> ^i
+H = sub(pair(read0,R),pair(read0,L))
+one = scalar(1)
+zero = scalar(0)
+checkBit = mul(H,sub(H,one))
+assert checkBit = zero
+# Signs for the written operators. Change -1 to +1 for each requested edit.
+P = scalar(1)
+Q = scalar(-1)
+S = scalar(-1)
+A = scalar(2)
+B = scalar(3)
+C = scalar(5)
+D = scalar(7)
+PQ = mul(P,Q)
+factor = add(sub(one,H),mul(H,PQ))
+coefD = mul(S,factor)
+termB = mul(P,B)
+termC = mul(PQ,C)
+termD = mul(coefD,D)
+answer = add(add(A,termB),add(termC,termD))
+# Verify both trees and all settings with replay.mjs.

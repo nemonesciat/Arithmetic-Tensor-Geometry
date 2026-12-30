@@ -1,5 +1,7 @@
 # Volume III · The geometry of mathematical information
 
+[CIX · What the reverse product remembers](Branch-memory.md) — two-sided observation, TensorScript and delayed edits with frozen Qwen.
+
 [CVIII · What can an algebra forget?](Identity-memory.md) — identities, edit probes, tensor rank and dyadic precision.
 
 [CVII · What can an observer safely forget?](Online-retention.md) — online retention, uncertain prices and changing goals.

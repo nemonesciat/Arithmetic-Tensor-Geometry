@@ -1,0 +1,151 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,xcolor,hyperref}
+\definecolor{sea}{RGB}{0,92,89}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea}
+\pagestyle{myheadings}\markright{\small\color{sea}CIX\quad ARITHMETIC TENSOR GEOMETRY \qquad REVIEW DRAFT}
+\newtheorem{thm}{Theorem}
+\newcommand{\head}[1]{\section*{\color{sea}#1}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\rk}{\operatorname{rank}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\raggedbottom
+\begin{document}
+{\LARGE\bfseries\color{sea} What the reverse product remembers\par}
+{\large Two-sided observation, cancellation and a one-bit memory for delayed edits\par}
+{\small Ben Krueger, research direction and curation. Mathematical development, proofs, software and manuscript by OpenAI Codex.}
+
+\textbf{Abstract.} An observer retains $ux$ for known $u$ and can also record $xu$. We classify the ranks of the two readings and their joint map in finite-dimensional unital algebras, with and without associativity. In a finite associative monoid a jointly injective pair forces both readings individually injective. In dimension three a nonassociative product can instead lose one coordinate in either order and recover all coordinates together. We implement the example in TensorScript and study an external encoder for a frozen language model.
+
+\head{1\quad Price the distinction before the edit}
+Let $A$ be a unital algebra, $u\ne0$, $Lx=ux$, $Rx=xu$ and $K=\ker L\cap\ker R$. Write $Jx=(Lx,Rx)$. Multiplication is bilinear and may fail associativity. First suppose the additive group is finite. Above every attained left answer the possible right answers form a translate of $R(\ker L)$. Each of those answers leaves exactly $|K|$ inputs. Thus
+\[
+ \boxed{\log_2|\ker L|=\log_2|R(\ker L)|+\log_2|K|.}
+\]
+These are exact logarithmic alphabet sizes with free coding. Separate fixed binary packets may round up. The first term on the right is at once the extra variability revealed by changing order and the least extra record for reproducing that answer from $Lx$. The second counts distinctions invisible to both readings. This is the first isomorphism theorem applied to a restriction, not a new entropy inequality.
+
+If $A$ has dimension $D$ over $\F_q$, put
+\[
+ p=\rk L,\quad r=\rk R,\quad t=\rk J,\quad k=D-t.
+\]
+In field symbols $D-p=(t-p)+k$. A budget of $m$ extra symbols leaves at least $\lceil q^{t-p}/q^m\rceil$ possible reverse values in some message cell, attainable by balanced labels per base. This assumes the encoder still sees $x$. Once only $Lx$ survives, no later computation extracts an independent $Rx$ from it.
+
+\newpage
+\head{2\quad Which three ranks can coexist?}
+\begin{thm}
+Fix a field and $D\ge1$. For a nonzero element in a unital $D$-dimensional algebra the elementary bounds are
+\[
+ 1\le p,r\le t\le\min(D,p+r).
+\]
+Subject to these bounds the following conditions are necessary and sufficient.
+\begin{itemize}
+\item With no associativity requirement, either $k>0$, or $k=0$ and both ranks are at least two, or $D=p=r=t=1$.
+\item For associative multiplication, either $p=r=t=D$, or $k>0$ and one of the following holds:
+\[
+ t<p+r,\qquad\text{or}\qquad t=p+r\ \text{and}\ k\ge\max(p,r).
+\]
+\end{itemize}
+\end{thm}
+\textbf{Proof for arbitrary multiplication.} A scalar unit multiple gives full ranks. Otherwise $1,u$ are independent and $L,R$ agree on their span. When $J$ is injective each restriction must have rank two.
+
+For sufficiency take a space $V$ with subspaces $P,Q$ of dimensions $D-p,D-r$ meeting in dimension $k$. They exist by the elementary bounds, by taking common coordinates and disjoint complements. If $k>0$, choose $0\ne u$ in the intersection and a vector called $1$ outside $P\cup Q$ (two proper subspaces never cover a vector space). Choose injections $V/P,V/Q\to V$ taking the class of $1$ to $u$. Their composites with the projections give $L,R$ with $Lu=Ru=0$.
+
+If $k=0$ and $p,r\ge2$, choose a two-plane disjoint from both kernels. Indeed write $V=P\oplus Q\oplus W$. Adjoin to $W$ the diagonal of paired basis vectors in $P,Q$ up to the smaller dimension. This gives a common disjoint space of dimension $\min(p,r)$. In the plane choose a basis $1,u$. Both quotient injections can be specified to send $1$ to $u$ and $u$ to $1$.
+
+In either case extend $1,u$ to a basis. Set $1$ to be a unit, install $L$ in the $u$ row and $R$ in its column, and set unspecified entries to zero. The common intersection entries agree. The one-dimensional case is the field itself. \hfill$\square$
+
+\textbf{Interpretation.} For $D\ge3$, a jointly lossless design can retain just two symbols on the left and recover the remaining $D-2$ on the right by choosing $p=2,r=D,t=D$. If both widths must be equal, the minimum is $\max(2,\lceil D/2\rceil)$ for $D\ge2$. These widths charge compressed observations, not the storage of multiplication tables.
+
+\newpage
+\head{3\quad The associative restriction}
+\textbf{Necessity.} In an associative algebra the centralizer $C$ of $u$ is stable under multiplication by $u$. If $J$ is injective, $L$ is injective on $C$ since $L=R$ there. In finite dimension this gives $v\in C$ with $uv=vu=1$. Both readings are invertible. The argument also works in any finite monoid, using finiteness instead of dimension.
+
+When $t=p+r$, $J$ maps onto $\operatorname{im}L\times\operatorname{im}R$. Every $x$ is a sum of elements killed on opposite sides. Thus $uxu=0$ for all $x$, and in particular $u^2=0$. Both images lie in $K$, proving $k\ge\max(p,r)$.
+
+\textbf{Sufficiency when $k>0$ and $t<p+r$.} Use two orthogonal idempotents $e,f$ summing to one. Give the four corners $eAe,eAf,fAe,fAf$ dimensions
+\[
+ p+r-t,\qquad t-r,\qquad t-p,\qquad k
+\]
+respectively. Include $e,f$ in their diagonal corners. All other basis vectors belong to a square-zero ideal. Idempotents act as identity on the indicated side and zero otherwise. This is associative by the commuting diagonal actions. Reading with $u=e$ gives precisely the requested ranks.
+
+\textbf{Sufficiency on the boundary $t=p+r$.} Use upper triangular blocks with diagonal algebras $B,C$ of dimensions $r,p$. Each is a field copy plus a square-zero ideal. The upper block $M$ has dimension $k$ with basis $m_0,\ldots,m_{k-1}$. The $i$th radical generator of $B$ sends $m_0$ to $m_i$ on the left for $1\le i<r$ and kills the other vectors. The $j$th generator of $C$ acts on the right in the same way for $1\le j<p$. All composites of two radical actions vanish, so the actions commute and define a bimodule. With standard triangular multiplication
+\[
+ (b,m,c)(b',m',c')=(bb',bm'+mc',cc')
+\]
+choose $u=(0,m_0,0)$. Left and right readings depend independently on $c$ and $b$ and see them injectively. The dimension is $p+r+k=D$. Finally $u=1$ realizes the full-rank case. \hfill$\square$
+
+These constructions use standard corner and triangular algebra methods [1]. The classification concerns one fixed multiplier, not simultaneous design for every $u$.
+
+\newpage
+\head{4\quad A memory with two incomplete readings}
+Take basis $1,u,v$ with $u^2=1$, $uv=0$, $vu=1$, $v^2=0$. This product is nonassociative since $(uu)v=v$ and $u(uv)=0$. For $x=a+bu+hv$,
+\[
+ Lx=(b,a,0),\qquad Rx=(b+h,a,0).
+\]
+The joint profile $(2,2,3)$ is impossible with associativity. Subtracting the first coordinates recovers $h$. The computation works integrally. In the application $h$ is one bit, and a direct bit register would suffice. Two full readings contain redundant data. The algebra supplies an explicit realization of a split memory rather than a saving over that optimal register.
+
+\textbf{A later request.} At write time store the common leaves and signed expression $A-B+C-D$. Also retain a bit distinguishing $((A-(B-C))-D)$ from $A-(B-(C-D))$. In the compact record of CVIII [2] the endpoint at gap two is $3+h$. For the three infix operators let $P,Q,S$ be $-1$ at untouched gaps and $+1$ at gaps changed to addition. A single formula for both histories is
+\[
+ A+PB+PQC+S(1-h+hPQ)D.
+\]
+Its two specializations follow by expansion. If the only permitted queries have $PQ=1$, the bit can be dropped. If any has $PQ=-1$ and $2D\ne0$ for the last leaf, the two exact answers differ, so one bit is necessary. Here $D$ denotes the fourth operand. A sign-only task can require less when both values have the same sign.
+
+\textbf{Testing the classification.} Over $\F_2$ we enumerated every unital multiplication table with the first basis vector fixed as unit. In dimensions two and three there were $4$ and $4096$ tables, respectively. All four and exactly 76 of the latter were associative. Testing every nonzero multiplier produced two profiles in dimension two and nine in dimension three. The three additional profiles beyond the associative six were $(2,2,3),(2,3,3),(3,2,3)$. This finite test checks consistency with the proof.
+
+\textbf{TensorScript.} The accompanying \texttt{memory.tsr} contracts the structure tensor in both orders, checks the recovered bit and applies the edit formula. Tests cover all eight edit subsets, both histories and nine nuisance-coordinate pairs. For longer trees the companion reader performs the bit contractions in TensorScript and the stack reconstruction from CVIII in JavaScript.
+
+\newpage
+\head{5\quad Frozen reader experiment}
+The histories in Section 4 share a signed record. A host encodes the history before using the requested gap. Python replays the edit from the compact record. Qwen sees only the resulting expression, never the original and the edit separately. This simulates a delayed request at an external memory boundary. No claim about internal retention by the network is tested. A native TensorScript replay independently reproduces all 48 bit-condition expressions.
+
+\textbf{Panel.} Use $(2,3,5,7),(6,1,4,8),(2,3,7,5),(5,7,2,9)$ and their global negatives, both histories and each single edit. Every gap and branch has balanced signs. Twelve of the 24 paired histories have opposite correct signs under the edit. The remaining pairs are controls for sign preservation. There are four underlying numerical seeds. Repeated expressions and mirrored signs are dependent.
+
+\textbf{Budget.} We used a frozen Qwen4-35B-A3B Uncensored AD IQ2\_XS with its existing Repair LoRA, llama.cpp b13710 on CPU, one slot, four threads and a 1536-token window. Each of six conditions received 48 requests, 37 evaluated tokens each and one output token. A sign readout uses equal logit biases of 60 on $+$ and $-$, temperature one, seed 109, and the more probable sign after the bias. We disabled prompt caching and closed the thinking block. Period padding equalizes length but differs for the literal tree. Host operations and information budgets differ deliberately. No fitting or training took place.
+
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+Record & Original & Visible & Exact & Pairs & Stable\\
+ & /48 & /48 & /48 & /12 & /24\\
+\midrule
+Flat &32&24&36&0&20\\
+Repeat &32&24&36&0&20\\
+Bit &33&33&48&2&19\\
+Flipped &29&33&24&0&19\\
+Reordered &44&44&48&12&20\\
+Literal &34&34&48&3&19\\
+\bottomrule
+\end{tabular}
+\end{center}
+Original scores the target sign. Visible scores the displayed arithmetic. Exact scores an exact evaluator on the display against the original. Pairs requires both sides of a sign-changing pair correct. Stable counts correct responses on the sign-preserving cases.
+
+Flat uses the first history for both, repeated as a reproducibility check. Bit restores the original history. Flipped reverses that bit. Reordered reverses the list of signed terms after correct decoding. Literal keeps the edited parentheses. For the primary flat versus bit comparison the prompt format and padding coincide.
+
+Against flat, bit fixed two and lost one. Reordered fixed fifteen and lost three. But every reordered prediction matched the first displayed sign. That rule alone scored 44/48. The flat repeat agreed throughout. Only 128 prompts were distinct.
+
+\newpage
+\head{6\quad What the comparison licenses}
+The memory supplies a distinction that no reader can infer uniformly from the compressed expression alone. On a sign-changing pair the identical flat prompt permits at most one correct answer for a deterministic reader. Conversely a plain stored branch bit suffices. The TensorScript product gives a checked algebraic implementation, with no intrinsic performance advantage over another implementation returning the identical signed terms.
+
+\textbf{Post-hoc challenge.} We held the first sign fixed within pairs and changed the middle terms to reverse the correct answer. The four fresh tuples were $(3,6,1,2),(3,1,8,2),(2,9,1,3),(2,1,9,3)$, with their negatives and both branches at gap one. Flat, bit and reordered each received 16 requests at the same token budget. Each scored 8/16 and followed the first displayed sign in all 16. An exact evaluator scored 16/16 in every format. This probes arithmetic readout, since the history does not change the correct sign on these controls. It defeats a general reasoning interpretation of the reordered score. Agreement with a heuristic does not identify the network's internal algorithm.
+
+An operational next test would let the model select the record before it knows the later question. Charge for retained bits, host computation and inference separately. Vary the multiplier, expression length, answer sign and whether edits change that sign. A stronger intervention inside the network would require matched state access and a test for preservation of unrelated answers.
+
+\textbf{Related work and credit.} Peirce corners and triangular rings provide standard construction tools [1]. See CVIII [2] for the original delayed-edit records and the work of Walter Henrique Alves da Silva [3] that prompted our comparison of algebraic laws and observation. Tensor-product representations [4], vector-symbolic binding [5] and program-assisted inference [6] supply distinct precedents for preserving roles and delegating exact calculation. Our proposed contribution is the attainable joint-rank region for a single known multiplier and its use to design an external observation channel. Priority remains open. The kernel count itself is classical.
+
+\textbf{Verification.} Lean checks the finite-monoid obstruction, two implications at full joint image, the cardinality identity for a surjective additive restriction, and the explicit memory identities. The all-field profile classification and its realization constructions are manuscript proofs. Synthetic requests, scores, audit, multiplication-table enumeration and TensorScript replay are in the \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/tree/main/notes/branch-memory}{companion directory}.
+
+\head{References}
+\small
+[1] Y. Wang, \href{https://files.ele-math.com/articles/oam-10-28.pdf}{On functional identities of degree 2 and centralizing maps in triangular rings}, Operators and Matrices 10 (2016), 485--499, introduction.
+
+[2] ATG, \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/tree/main/notes/identity-memory}{What can an algebra forget?}, working paper CVIII.
+
+[3] W. H. Alves da Silva, \href{https://github.com/faltz009/geometrical-theory-of-communication}{A Geometrical Theory of Communication}, public repository.
+
+[4] R. T. McCoy, T. Linzen, E. Dunbar and P. Smolensky, \href{https://arxiv.org/abs/1812.08718}{RNNs implicitly implement tensor product representations}.
+
+[5] S. I. Gallant and T. W. Okaywe, \href{https://arxiv.org/abs/1501.07627}{Representing objects, relations, and sequences}.
+
+[6] L. Gao et al., \href{https://arxiv.org/abs/2211.10435}{PAL: Program-aided language models}.
+\end{document}
