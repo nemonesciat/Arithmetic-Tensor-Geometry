@@ -1,0 +1,190 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,xcolor,hyperref}
+\definecolor{sea}{RGB}{0,92,89}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea}
+\pagestyle{myheadings}\markright{\small\color{sea}CVIII\quad ARITHMETIC TENSOR GEOMETRY \qquad REVIEW DRAFT}
+\newtheorem{thm}{Theorem}
+\newcommand{\head}[1]{\section*{\color{sea}#1}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\cost}{\operatorname{cost}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\raggedbottom
+\begin{document}
+{\LARGE\bfseries\color{sea} What can an algebra forget?\par}
+{\large Compression by identities, recovery by edits and the price of tensor rank\par}
+{\small Ben Krueger, research direction and curation. Mathematical development, proofs, computations and manuscript by OpenAI Codex.}
+
+\textbf{Abstract.} We ask when a record that gives the right answer today still supports a change to the calculation tomorrow. We compute exact probe costs for recovering a parenthesized expression from a linear operation of finite multiplicative order. We then fix the tree and vary the input tensor. Two summands achieve full single-edit capacity for octonions over odd finite fields. For a sparse family of unital algebras we give a computer-assisted proof that two summands realize every joint output of a three-leaf tree and its three neighbours over every dyadic residue ring.
+
+\head{1\quad Two different savings}
+Over the integers consider
+\[
+ ((a-(b-c))-d),\qquad a-(b-(c-d)).
+\]
+Both reduce to $a-b+c-d$. Replace the \emph{first written} minus by a plus. The answers become $a+b-c-d$ and $a+b-c+d$. The signed list retained the polynomial and forgot where the first operator's influence ended.
+
+Let $X$ be the possible histories, $B(x)$ a retained record and $Q(x)$ the list of answers to all allowed future questions. An encoder sees $x$. A reader sees $B(x)$ and one auxiliary message, then receives any one question. Write
+\[
+ \mathcal F_b=\{Q(x):B(x)=b\},\qquad
+ M(B,Q)=\max_b|\mathcal F_b|.
+\]
+For finite nonempty data the least possible message alphabet is exactly $M$. Distinct lists in one fibre must have different labels, and the labels can be reused independently in every fibre. The fixed binary packet cost is $\lceil\log_2 M\rceil$. This assumes a shared codebook and free computation. The encoder knows the base, unlike some side-information models [1].
+
+An imposed identity licenses a quotient on expressions. It is safe at zero extra cost exactly when every allowed answer is constant on its classes. For arbitrary contexts this requires stability under the context operations. A relation valid only on the examples observed so far need not have that property. The number of classes measures storage for the current semantics. The largest answer fibre measures the price of recovering lost distinctions. Multiplying the two need not give the original population because fibre sizes vary.
+
+\newpage
+\head{2\quad Buying back a tree}
+Let $x*y=x+\lambda y$ over a nonzero commutative ring, with $\lambda$ a unit of finite order $h$. The unknown is a planar binary bracketing of $n\ge2$ variables in fixed order. The base record is the \emph{formal coefficient vector}. A probe changes $\lambda$ at one infix gap to another known ring element and returns the new vector. The goal is to recover the entire tree.
+
+At gap $i$ between leaves $i$ and $i+1$, the right operand spans $[i+1,r_i]$. Write $d_j$ for the number of these intervals covering leaf $j$. The coefficient of $x_j$ is $\lambda^{d_j}$, so the baseline gives $d_j\bmod h$. A probe changes exactly its right interval, since all unchanged path factors are units. It reveals $r_i$ and conversely this endpoint and the baseline determine its answer. Always $r_{n-1}=n$.
+
+\begin{thm}
+The minimum number of gap probes fixed before seeing the baseline is
+$\max(0,n-1-h)$. If the baseline is seen first, the optimal worst-case cost is $\lfloor(n-2)/h\rfloor$. Subsequent adaptivity cannot improve this bound.
+\end{thm}
+
+\textbf{Proof.} The intervals nest or are disjoint. Scan leaves from left to right. Between leaves $j$ and $j+1$, close a suffix of active intervals ending at $j$, then push the interval starting at $j+1$. Exact depths determine the pop count $d_j+1-d_{j+1}$, hence every endpoint. Endpoints determine the tree, since on a subtree ending at $b$ its root is the first gap within it with endpoint $b$. Recurse on both operands.
+
+If at most $h-1$ nontrivial endpoints are unknown, subtract known cover counts from each depth modulo $h$. The residual count lies between zero and $h-1$, so is exact. This proves the fixed upper bound.
+
+For the converse suppose $h$ gaps among $1,\ldots,n-2$ are unprobed. Cut after them and after leaf $n-1$ to obtain consecutive nonempty blocks $A_1,\ldots,A_h,C,D$. Keep the internal trees fixed. Write $R(C)=A_1*(A_2*(\cdots*(A_h*C)))$. Compare
+\[
+ R(C)*D\qquad\text{and}\qquad R(C*D).
+\]
+Only the selected endpoints differ. The coefficient multiplier of $D$ changes from $\lambda$ to $\lambda^{h+1}=\lambda$, preserving the baseline. This also handles $h=1$.
+
+\newpage
+\head{3\quad Why the compressed expression helps}
+\textbf{Proof continued.} Colour interval $i$ by its stack level on entry, $d_{i+1}\bmod h$. This colour is already known. Among $i=1,\ldots,n-2$ query the least frequent colour. Its size is at most $\lfloor(n-2)/h\rfloor$.
+
+Two candidate trees first disagree when different numbers of intervals close after some leaf. At that instant the stacks coincide. The closing counts differ by a nonzero multiple of $h$. Consequently at least $h$ consecutive stack levels close in just one tree. These include every colour, since an active interval keeps its level until it closes. The last gap has a prescribed endpoint and cannot be one of the differences. A queried endpoint therefore separates the trees.
+
+On the right comb all endpoints equal $n$. Divide the first $n-2$ gaps into disjoint consecutive blocks of $h$, ignoring any remainder. For each block beginning at $i$, shorten just its endpoints to $i+h$. This is a valid tree, obtained by grouping the $h+1$ leaves from $i$ through $i+h$ into a right comb and using it as one leaf of the outer right comb. The depth drops by $h$ on subsequent leaves. The right-comb transcript must hit every block or it also fits the corresponding alternative. This proves the adaptive lower bound. \hfill$\square$
+
+\textbf{Subtraction.} With $\lambda=-1$ in odd characteristic or characteristic zero, the known number of sign records is $2^{n-2}$ [2]. The size of the largest class follows from Hein and Huang [3, Prop. 4.12], with the tree reflected to exchange depth conventions. For $m=n-1$ the general size is
+\[
+ M=\frac1m\sum_{j=0}^{\lfloor m/h\rfloor}(m-jh)\binom{m+j-1}{j}.
+\]
+This prices arbitrary side messages. Theorem 1 prices a restricted observation language. At twelve leaves there are 58,786 trees, 1,024 subtraction records and at most 728 trees per record. Full reconstruction costs ten extra bits by arbitrary coding, nine preset gap probes or five probes selected from the signed record. These units differ.
+
+For example, a downstream system evaluating a subtraction expression can safely cache its signed coefficients. If it later permits operator edits it can store the selected endpoints as well. Each costs at most $\lceil\log_2 n\rceil$ bits. This simple format need not minimize bit length. In characteristic two, subtraction becomes addition, so $h=1$ and all $n-2$ variable endpoints are needed under the stated probe rule.
+
+\newpage
+\head{Arithmetic interlude\quad Precision or intervention?}
+Keep the same formal record, now over $\mathbb Z/2^b$ with $b\ge1$. Compare a unit and a nilpotent coefficient. They forget trees by two different mechanisms.
+
+\textbf{Periodic loss.} For $\lambda=3$, its order is $1,2$ at $b=1,2$ respectively, and $2^{b-2}$ thereafter. Indeed $3^2-1=8$. Each subsequent squaring increases the valuation of the difference from one by exactly one, since the other factor is two modulo four. The order divides a power of two since the unit group has order $2^{b-1}$. Theorem 1 now gives the following prices for twelve leaves.
+\begin{center}
+\begin{tabular}{rrrrr}
+\toprule
+$b$ & order & preset probes & conditional probes & raw base bits\\
+\midrule
+2&2&9&5&24\\
+3&2&9&5&36\\
+4&4&7&2&48\\
+5&8&3&1&60\\
+6&16&0&0&72\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $b\ge3$, zero probes suffice exactly when $2^{b-2}\ge n-1$. A literal coefficient array costs $nb$ bits. This is a storage format, not a lower bound. An extra bit of precision can cost more than storing one missing endpoint.
+
+\textbf{Vanishing loss.} For $\lambda=2$, a coefficient records depth exactly until it vanishes at depth $b$. Allow a probe to replace the multiplier by one at a chosen set of at most $w$ gaps simultaneously. Let the reader use as many such probes as desired. The least width permitting universal reconstruction is
+\[
+ \boxed{\quad w_{\min}=\max(0,n-1-b).\quad}
+\]
+To see necessity, compare two right combs differing only in the final triple, using $((xy)z)$ versus $(x(yz))$. Before intervention all leaves have the same right-ancestor sets in the two trees except $z$, of depths $n-2,n-1$. A width below the bound leaves both its coefficients zero.
+
+For sufficiency, a nonzero coefficient gives the residual depth by its valuation. For a vanished leaf take the smallest probe size $s$ making it visible. Such a probe exists whenever $d-b+1\le w$ by selecting right ancestors, and no smaller set suffices. Hence $d=b+s-1$. This covers every possible depth since $d\le n-1$. Exact depths recover the tree. This argument can enumerate many probes and establishes only the simultaneous width threshold. For twelve leaves at six bits the unit case needs no probes while the nilpotent case requires width five.
+
+\newpage
+\head{4\quad Fix the tree and vary the tensor}
+Now $B$ is evaluation at a known binary tree in a unital algebra $A$. The input is a sum of at most $t$ pure tensors, so all answers are sums of the respective multilinear evaluations. Write $M_t$ for the largest answer fibre. All edits act separately on the original tree. A swap reverses the children of one vertex. A rotation changes $((UV)W)$ to $(U(VW))$ or conversely. The difference of the edited and original evaluations is the defect.
+
+\begin{thm}
+Over $\F_q$ of odd order in the standard octonion algebra, retain the full base and ask for the seven imaginary coordinates after one specified swap or rotation. For any tree admitting that edit, $M_1<q^7$ and $M_2=q^7$. For a menu of $k$ such edits, $M_{k+1}=q^{7k}$.
+\end{thm}
+
+\textbf{Proof.} On a pure tensor every bracketing and permutation has the same norm by composition. Fix the base $b$. If the edited imaginary part is $w$, its scalar coordinate $a$ must satisfy $a^2=N(b)-N(w)$. Every field element is a sum of two squares since the squares and any translate of their negatives each have $(q+1)/2$ elements. Thus some $w$ forces a nonsquare, excluding at least one list in every fibre.
+
+Gordon [5, Thm. 1] proves that every trace-zero octonion is a single commutator and a single associator under these hypotheses. For a swap, activate one leaf in each child and set the rest to the unit. For a rotation activate one leaf in each of its three operands. Either sign of each desired defect is available. A second summand with only one nonunit leaf sets the original value to any prescribed $b$ without changing that defect.
+
+For a menu, set the rotations first. Each triple affects only its designated rotation because a rotation sensitive to the triple must have the triple's lowest common ancestor as its upper vertex and the child containing two of them as its lower vertex. Use one pair per swap to correct the remaining defects. Each pair affects only its lowest common ancestor's swap and no rotation. Finally reset the base. This refines the additive assembly in CVI [6] by counting summands. \hfill$\square$
+
+For a general menu the least sufficient rank remains open here. The bound $8nt\ge7k$ follows just by counting descriptions of $t$ tuples. Norm preservation is the stronger obstruction for one edit. The argument uses composition and therefore does not extend automatically to sedenions.
+
+\newpage
+\head{5\quad Designing for maximal distinction}
+For dimension $D\ge5$ take the free module over a commutative ring $R$ with unit basis vector $1$ and other vectors $e_1,\ldots,e_{D-1}$. Give it the following nonunit products, with all unlisted nonunit products zero.
+\[
+ e_1e_2=1,\quad e_1e_3=e_1,\quad e_1e_4=e_2,\quad
+ e_2e_j=e_j\ (j\ge3),\qquad e_1e_j=e_j\ (j\ge5).
+\]
+This is an engineered example. The objective is to maximize distinguishability of \emph{full} answers, with no composition-norm requirement.
+
+\begin{thm}
+For any tree and any $k$ selected swaps and rotations the joint image on arbitrary tensor sums is $A^{k+1}$ including the base. Over fields, five is the least positive dimension admitting this property for all trees. For a two-leaf reversal over any nontrivial finite $R$, $M_1<|R|^D=M_2$.
+\end{thm}
+
+\textbf{Proof.} All basis vectors appear as commutators by the table. Write $[x,y,z]=(xy)z-x(yz)$. For $i>0$ we have $[e_i,e_1,e_2]=-e_i$ and $[e_1,e_3,e_2]=1$. The isolation argument of Section 4 and addition give the joint image. Conversely the two-leaf difference factors through $\bigwedge^2(A/R1)$, of dimension $\binom{D-1}{2}$ over a field. This must be at least $D$, forcing $D\ge5$.
+
+Set $p_{ij}=x_i y_j-x_j y_i$. The first five coordinates of $v=xy-yx$ are $p_{12},p_{13},p_{14},p_{23},p_{24}$. By the elementary Pl\"ucker relation,
+\[
+ v_1v_4-v_2v_3=v_0p_{34}.
+\]
+Thus $e_1+e_4$ is missed even when the base may vary. For any $v$, take
+\[
+ e_1\otimes(v_0e_2+v_1e_3+v_2e_4)
+ +e_2\otimes\sum_{j\ge3}v_j e_j.
+\]
+Its forward value is $v$ and its reversal is zero. Flip both pairs for a full fibre at zero. \hfill$\square$
+
+\textbf{Cancellation has a separate price.} Given $ux$ and fixed $u$, recovering $x$ needs $|\ker L_u|$ labels for finite $A$, by translation of fibres. Here $e_3 x=x_0e_3$, costing $|R|^{D-1}$ labels. Over a field this is worst possible for nonzero $u$ since $L_u(1)=u$. In an equally wide field extension every nonzero multiplier costs one label. The construction maximizes both edit capacity and this particular loss of cancellation. Neither fact implies that every algebra trades one for the other.
+
+\newpage
+\head{6\quad Two summands at every dyadic precision}
+Let $F(x,y,z)=((xy)z,(yx)z,z(xy),x(yz))$ in the preceding algebra. These are the base, inner swap, root swap and rotation. Let $G$ be the sum of two copies of $F$ on disjoint input triples.
+
+\begin{thm}[Computer-assisted]
+For every $D\ge5$ and $b\ge1$, $G$ is onto over $R=\mathbb Z/2^b\mathbb Z$. The least summand cap attaining all three answers at full price is two. The exact packet length then equals $3Db$ bits.
+\end{thm}
+
+\textbf{Finite certificate.} At $D=5$ there are $2^{20}$ possible binary targets. For each one the program \texttt{lift.js} finds two triples whose sum gives that target. Regard the inputs as six-dimensional with sixth coordinate zero. At this pair the $24$ by $36$ Jacobian over $\F_2$ has rank 24. The search uses differences of evaluations in one input bit. The separate \texttt{verify.js} builds the multiplication table from the basis laws, evaluates both triples and computes derivative columns by replacing one leaf by a basis vector. It reduces the output rows independently. All 1,048,576 tests passed. The second implementation checks every positive witness. Search completeness is unnecessary.
+
+\textbf{Dimension.} The first five output coordinates of every product depend only on the first five input coordinates. Each additional coordinate $j$ obeys
+\[
+ (xy)_j=(x_0+x_1+x_2)y_j+y_0 x_j.
+\]
+Thus each additional output quadruple is linear in its six additional inputs with coefficients depending only on the first five coordinates. At the certified zero extension the derivative splits into the original $20$ rows and an independent four-row block. Rank 24 forces both blocks onto. Repeat that same block for each new coordinate to realize arbitrary extra targets. At those new inputs the derivative is block lower triangular with the same surjective diagonal blocks. Hence every binary target in every dimension has a regular preimage.
+
+\textbf{Precision.} Given a solution $u$ modulo $2^s$ for target $v$, choose a binary vector $w$ solving
+\[
+ DG(u)w=(v-G(u))/2^s\pmod2 .
+\]
+The quotient uses integer lifts. Then $G(u+2^sw)\equiv G(u)+2^sDG(u)w$ modulo $2^{s+1}$ for $s\ge1$. The original binary point stays fixed. This proves surjectivity at every precision by the usual nonsingular lifting argument. A pure triple misses a root-swap difference by Section 5 applied to $(xy,z)$. Thus two is sharp. \hfill$\square$
+
+\newpage
+\head{7\quad Evidence, attribution and limits}
+\textbf{Reproduction.} The accompanying \texttt{trees.py} enumerates subtraction through twelve leaves. \texttt{probes.py} checks all orders $1\le h\le n$ through ten leaves, including the formula from [3], and independent decision-tree optimization through eight leaves and through ten for subtraction. \texttt{memory.py} implements the decoder. A separate recursive evaluator checks 66,196 edited cases. Exhaustive tests of the arithmetic interlude cover 17,576 tree/precision pairs. Its coefficient records assume independently variable leaves. Equal numerical values on one input cannot substitute for the baseline vector.
+
+\texttt{support.py} independently convolves the binary support under addition. At $D=5$ with three leaves, one summand gives 14,482 joint tuples and a largest fibre of 1,222. Two give all 1,048,576 joint tuples, with 32,768 answers over each base. These are alphabet sizes. A fixed binary packet grows from eleven to fifteen bits. The four-bit difference is a consequence of rounding each packet length separately.
+
+\textbf{Status.} The Lean file \texttt{ATG.IdentityMemory} checks the finite coding criterion, safe quotient test, two-term reset, explicit sparse-algebra witnesses, minor obstruction, cancellation test, abstract query bounds and the clipped-depth criterion. The interval arguments, octonion application and lifting proof are manuscript mathematics. The finite Jacobian check is executable outside Lean.
+
+\textbf{Provenance.} Walter Henrique Alves da Silva's \href{https://github.com/faltz009/geometrical-theory-of-communication}{A Geometrical Theory of Communication} motivated the comparison of algebraic laws and recoverability in [6]. We owe the single-element octonion realization to Gordon. Prior work [2--4] counts equivalence classes and their sizes. Our proposed additions are the fixed and conditional gap-probe prices, the rank thresholds under a retained base, and the sparse family with simultaneous dyadic lifting. Priority remains open. An \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/blob/main/notes/identity-memory/Pilot.md}{external representation pilot} is reported separately. No claim about an intrinsic dimension of meaning follows.
+
+\head{References}
+\small
+[1] N. Charpenay, M. Le Treust and A. Roumy, \href{https://www.mdpi.com/1099-4300/26/4/338}{Side Information Design in Zero-Error Coding for Computing}, Entropy 26 (2024), 338.
+
+[2] B. Cs\'ak\'any and T. Waldhauser, \href{https://www.math.u-szeged.hu/~twaldha/cikkek/2000_2.pdf}{Associative spectra of binary operations}, Mult.-Valued Log. 5 (2000), 175--200, Example 3.1.
+
+[3] N. Hein and J. Huang, \href{https://arxiv.org/abs/1508.01688}{Modular Catalan Numbers}, arXiv:1508.01688.
+
+[4] J. Huang and E. Lehtonen, \href{https://arxiv.org/abs/2202.11826}{The associative-commutative spectrum of a binary operation}.
+
+[5] S. Robert Gordon, \href{https://msp.org/pjm/1974/51-1/pjm-v51-n1-p13-p.pdf}{Associators in simple algebras}, Pacific J. Math. 51 (1974), Theorem 1.
+
+[6] ATG, \href{https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/tree/main/notes/edit-price}{The price of changing a product}, working paper CVI.
+\end{document}

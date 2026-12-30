@@ -1,5 +1,7 @@
 # Volume III · The geometry of mathematical information
 
+[CVIII · What can an algebra forget?](Identity-memory.md) — identities, edit probes, tensor rank and dyadic precision.
+
 [CVII · What can an observer safely forget?](Online-retention.md) — online retention, uncertain prices and changing goals.
 
 [CVI · The price of changing a product](Edit-price.md) — exact extra memory for swaps and changes of parentheses.
