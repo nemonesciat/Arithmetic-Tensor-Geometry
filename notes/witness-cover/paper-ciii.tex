@@ -1,0 +1,86 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,xcolor,hyperref}
+\definecolor{sea}{RGB}{0,92,89}
+\hypersetup{colorlinks=true,urlcolor=sea}
+\pagestyle{myheadings}\markright{\small\color{sea}CIII\quad DISCOVERY WITH OVERLAPPING WITNESSES}
+\newtheorem{thm}{Theorem}
+\newcommand{\head}[1]{\section*{\color{sea}#1}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\raggedbottom
+\begin{document}
+{\LARGE\bfseries\color{sea} Discovery with overlapping witnesses\par}
+{\large A cover law for hints, restricted questions and final lists\par}
+Ben Krueger \quad {\small ATG working paper CIII \quad Review draft}
+
+\textbf{Abstract.} A hidden state admits one or more valid labels. An informed sender can describe a region containing it, an observer can test small pools of labels, and a final message can select a label from a short list. We characterize feasibility by a single covering number. For repeated instances the fractional covering number gives a rate law with a transition at the pool width. Equal reductions in uncertainty for individual labels can coexist with arbitrarily different discovery costs.
+
+\head{1\quad What does one bit buy?}
+Consider $2k$ equally likely states, $k\ge2$. In one catalogue there are two labels for complementary halves. In another, each label covers the same $k-1$ common states and one private state. There are $k+1$ private states. Every label in either catalogue is valid on exactly half the states. Yet the first catalogue has a cover of size two, while every label in the second is indispensable. Duplicating names in the first catalogue can equalize the alphabet sizes.
+
+Write $X$ for a finite nonempty state space and $E_w\subseteq X$ for the states accepting label $w$ in a finite alphabet. Assume the sets cover $X$. The incidence matrix $R_{xw}=1_{x\in E_w}$ describes the relation. For $S\subseteq X$, let $\tau(S)$ be the fewest columns covering $S$. All logarithms are binary. A nonempty column imposes restriction information $I(w)=\log(|X|/|E_w|)$ under the uniform prior. This is the surprise of passing a fixed test. A sender choosing among overlapping labels can change the distribution of the reported label.
+
+\textbf{Protocol.} Both parties know the catalogue. An informed sender sees $x$ and supplies one of $m$ hints. The observer asks at most $q$ adaptive binary questions. Each tests membership in the union of at most $b$ columns. At each leaf the observer supplies a menu of at most $r$ labels containing a valid choice for every compatible state. The sender may then specify a valid entry. Empty tests allow padding. All costs are worst case.
+
+With $m=2^d$ and $r=2^w$, the initial description costs $d$ bits and the final witness index costs at most $w$ bits. The menu is public given the transcript. Without a second sender the guarantee is list recovery, with $r=1$ required for a single guaranteed answer. A fixed description of the catalogue conveys no state-dependent hint. We charge neither its storage nor the computation used to prepare the protocol.
+
+\newpage
+\head{2\quad The exact exchange}
+\begin{thm}
+Put $C_0=r$ and $C_{j+1}=C_j+\min(b,C_j)$. A protocol exists on $S$ exactly when
+\[
+                         \tau(S)\le m C_q .
+\]
+\end{thm}
+\begin{proof}
+For one hint and zero tests this is the menu definition. Suppose one more test is allowed. The negative branch has a cover of size at most $C_j$ by induction. The positive branch has such a cover too, and also the tested pool itself covers that branch. Joining the cheaper positive cover to the negative cover gives the bound.
+
+Conversely, split a cover of size at most $C_{j+1}$ into a first group of at most $\min(b,C_j)$ columns and a remainder of at most $C_j$. Test the first group. On success it suffices, and on failure the remainder suffices. Induction applies to either branch even if the groups overlap in the states they cover.
+
+Finally the hint classes each admit a cover of size at most $C_q$. Conversely divide a cover into $m$ groups of that capacity and hint the first group covering the state. This also handles empty classes.
+\end{proof}
+
+\textbf{Accounting in bits.} For $S=X$, put $I_*=\min I(w)$ over nonempty columns. Counting covered states gives $\tau(X)\ge 2^{I_*}$. Define
+\[
+ G=\log\tau(X)-I_*,\qquad L=q+w-\log C_q .
+\]
+Both are nonnegative since $C_q\le 2^q r$. With binary budgets the theorem reads
+\[
+ \boxed{\quad d+q+w\ \ge\ I_*+G+L .\quad}
+\]
+$G$ measures the excess cover requirement over the largest-column bound. $L$ measures lost capacity from the pool constraint and depends on the budgets. This is an exact feasibility inequality with slack for unused resources. It gives no running time for constructing a cover.
+
+\textbf{Two regimes.} For $b,r\ge1$ set $s=\max(0,\lceil\log(b/r)\rceil)$. Capacity doubles through step $s$, then grows by $b$ per step. Thus
+\[
+ C_q=r\,2^{\min(q,s)}+b\max(0,q-s).
+\]
+For $b=r=1$ one needs $q\ge\lceil\tau(X)/m\rceil-1$ when $m\ge1$. In the opening example with no hint this gives one question versus $k$. An unrestricted pool instead permits $\lceil\log\tau(X)\rceil$ questions. If two possible states require different labels and every allowed test is constant on them, no depth suffices without help. Availability of every pool up to the width bound is essential.
+
+\newpage
+\head{3\quad Tensor powers and a width threshold}
+For $n$ independent coordinates take the incidence tensor $R^{\otimes n}$. One column is a box $E_{w_1}\times\cdots\times E_{w_n}$. A pool may contain arbitrary boxes up to the width limit. Let $F$ be the minimum total nonnegative column weight giving each state weight at least one. The classical asymptotic covering theorem [1, Theorems 1.6.1--2] gives
+\[
+ \lim_{n\to\infty} n^{-1}\log\tau(X^n)=\log F .
+\]
+Indeed tensoring fractional covers and dual packings gives fractional optimum $F^n$. Sampling $\lceil F^n(1+n\ln |X|)\rceil$ boxes independently from the normalized product cover misses any fixed state with probability at most $e^{-1}|X|^{-n}$. The union bound gives an integral cover. This proves both bounds without presuming integral covers multiply.
+
+\begin{thm}
+Let $\log r_n/n\to u$, $\log b_n/n\to v$ with positive integer widths, and $q_n/n\to t<\infty$. The minimum initial fixed-length description $d_n$ satisfies
+\[
+ \lim d_n/n=\big[\log F-u-\min\{t,(v-u)_+\}\big]_+,
+ \qquad [a]_+=\max(a,0).
+\]
+\end{thm}
+\begin{proof}
+The transition step $s_n$ divided by $n$ tends to $(v-u)_+$. The doubling term in the closed form has rate $u+\min(t,(v-u)_+)$. The full capacity is between this term and $1+q_n$ times this term, since after the transition each increment is at most the transition capacity. The logarithmic overhead per coordinate vanishes. Apply Theorem 1 with $d_n=\max(0,\lceil\log(\tau(X^n)/C_{q_n})\rceil)$.
+\end{proof}
+
+For the three two-element subsets of a triple, $\tau=2$ and $F=3/2$ by half weights and counting. With one output and one question per coordinate, pools of polynomial size leave $\log(3/2)$ initial bits per coordinate. Width $2^{n/2}$ rounded up leaves about $0.085$ bits. A zero limiting rate still allows a sublinear bill.
+
+\textbf{Scope and credit.} Bounded tests on singleton columns are classical [2, Thm.~16, crediting Katona]. Restricted questions are studied in [3]. Our focus is their combination with overlapping witnesses and two informed messages. Priority for this formulation is open. Lean checks Theorem 1 in \texttt{ATG.WitnessCover.exchange}. Ben Krueger posed and curated the inquiry. OpenAI Codex developed the proofs, formalization and draft.
+
+{\small
+[1] E. Scheinerman and D. Ullman, \href{https://www.ams.jhu.edu/ers/wp-content/uploads/2015/12/fgt.pdf}{Fractional Graph Theory}, \S1.6.\par
+[2] F. Benevides, D. Gerbner, C. Palmer and D. Vu, \href{https://real.mtak.hu/70991/1/d_separable_final_v5_u.pdf}{Identifying defective sets using queries of small size}, \S4.2.\par
+[3] Y. Dagan, Y. Filmus, A. Gabizon and S. Moran, \href{https://arxiv.org/abs/1611.01655}{Twenty (simple) questions}.}
+\end{document}

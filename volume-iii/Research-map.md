@@ -1,5 +1,7 @@
 # Volume III · The geometry of mathematical information
 
+[CIII · Discovery with overlapping witnesses](Witness-cover.md) — hints, question width, final menus and tensor powers.
+
 [CII · What does an integer look like on Spec Z?](Tensor-tariff.md) — divisor length, tensor generators and local depth.
 
 [CI · What two primes can certify](Frobenius-descent.md) — Frobenius spectra, hidden twists, invariant lines and six exponentials.
