@@ -1,5 +1,7 @@
 # Volume III · The geometry of mathematical information
 
+[CVI · The price of changing a product](Edit-price.md) — exact extra memory for swaps and changes of parentheses.
+
 [CV · What should a proof retain?](Progressive-record.md) — one ordered record for every memory limit and the price of erasure.
 
 [CIV · The cost of lifting a certificate](Certificate-lift.md) — what a successful decision saves in witness recovery.

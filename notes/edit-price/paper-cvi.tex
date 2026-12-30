@@ -1,0 +1,114 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,xcolor,hyperref}
+\definecolor{sea}{RGB}{0,92,89}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea}
+\pagestyle{myheadings}\markright{\small\color{sea}CVI\quad ARITHMETIC TENSOR GEOMETRY \qquad REVIEW DRAFT}
+\newtheorem{thm}{Theorem}
+\newcommand{\head}[1]{\section*{\color{sea}#1}}
+\newcommand{\im}{\operatorname{Im}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\raggedbottom
+\begin{document}
+{\LARGE\bfseries\color{sea} The price of changing a product\par}
+{\large Exact memory for swaps and rotations in Cayley--Dickson trees\par}
+{\small Ben Krueger, research direction and curation. Mathematical development, proofs, computations and manuscript by OpenAI Codex.}
+
+\textbf{Abstract.} A processor returns a product and discards its input. How many additional messages must it distinguish to answer a later request to change one multiplication? For linearized products we compute the entire joint image of the imaginary differences over any commutative coefficient ring. Every selected swap and rotation contributes independently once the corresponding law fails in the standard doubling tower. Over finite rings the same image counts both the new distinctions available at fixed output and the exact size of an auxiliary record, even with nonlinear encoding.
+
+\head{1\quad A calculation with a second question}
+Suppose the first answer is $(xy)z$. Tomorrow's question might ask for $(yx)z$, $z(xy)$ or $x(yz)$. We allow sums of such calculations, with the edit applied uniformly to every summand. This is the natural domain for a tensor contraction. In particular the first answer might vanish by cancellation while the edited answers survive.
+
+Fix a commutative ring $R$ with unit. Start at $R$ and double $m$ times by
+\[
+ (a,b)(c,d)=(ac-\bar d b,da+b\bar c),\qquad
+ \overline{(a,b)}=(\bar a,-b).
+\]
+Write $A$ for the resulting algebra, free of rank $D=2^m$ as a module, and $P$ for deletion of the scalar coordinate. Let $T$ be a planar full binary tree with $n\ge2$ labelled leaves. Its multilinear evaluation induces $B:A^{\otimes_R n}\to A$. Select $s$ internal vertices to swap their children and $r$ internal edges to rotate, replacing $((UV)W)$ by $(U(VW))$ or conversely. Each request edits the original tree once. The base answer is full. Edited answers are projected by $P$.
+
+\begin{thm}
+Let $k=s\,{\bf1}_{m\ge2}+r\,{\bf1}_{m\ge3}$. Discard edits below their indicated stage, which leave the answer unchanged. Put $\delta_e=P(B_e-B)$ for the remaining edits. Then
+\[
+ \im(B,(\delta_e)_e)= A\times\big((2R)^{D-1}\big)^k .
+\]
+For finite $R$ the least auxiliary alphabet has size $|2R|^{(D-1)k}$.
+\end{thm}
+With all edits, $s=n-1$ and $r=n-2$. For octonions and three leaves over an odd finite field, the three questions together cost exactly 21 extra field symbols. Each question alone costs seven.
+
+\newpage
+\head{2\quad How to isolate an edit}
+\textbf{Upper inclusion.} The basis products are signed basis elements indexed by bitwise exclusive-or of the two indices, by induction in the doubling formula. The index is independent of every ordering and bracketing. Thus each difference on basis tensors is zero or twice a signed basis element. The first doubling is commutative and the first two are associative by the complex and quaternion multiplication tables, valid integrally and hence over $R$.
+
+\textbf{Available differences.} At quaternion stage and above, commutators span every $2e_i$ with $i\ne0$. This follows from the quaternion table and induction. Old witnesses persist, and for imaginary basis $u$ we have
+\[
+ [(u,0),(0,v)]=(0,2vu).
+\]
+As $v$ ranges over the old basis, $vu$ visits each old coordinate up to sign.
+
+At octonion stage and above the associators $[a,b,c]=(ab)c-a(bc)$ also span every $2e_i$ with $i\ne0$. In a doubling,
+\[
+ [(a,0),(b,0),(0,c)]=(0,c(ab)-(cb)a).
+\]
+Taking $c=1$ supplies all new coordinates except the one indexed by the old scalar. For that coordinate use quaternion units $a=i,b=j,c=k$, giving $-2$. At the first such stage the old imaginary coordinates follow from
+\[
+ [(0,1),(0,u),(v,0)]=(uv-vu,0)
+\]
+for imaginary quaternion units $u,v$. Thereafter the old witnesses embed unchanged. These arguments use no division by two.
+
+\textbf{Two active leaves.} Set every leaf to the unit except one in each child of a chosen vertex. Only the swap at their lowest common ancestor can change the result. Every rotation has a unit among its three operands. Linear combinations of these inputs prescribe the selected swap coordinates independently with all rotation differences zero.
+
+\textbf{Three active leaves.} Choose an internal edge and activate one leaf in each of its three operand subtrees $U,V,W$. A rotation can change the answer only if all three of its operand subtrees meet the active set. Its upper vertex must therefore be the lowest common ancestor of the triple. Its lower vertex must be the child containing two active leaves. This determines the edge uniquely. Hence the designated rotation realizes its associator up to sign, with every other rotation difference zero. Some swaps may change.
+
+\textbf{Assembly.} Sum the rotation witnesses first. Use the two-leaf construction to correct the swap coordinates by the residual amounts. Finally a tensor with only one nonunit leaf adjusts the base to any prescribed value without disturbing any difference. This proves the image formula.
+
+\textbf{Counting.} At base zero every difference tuple occurs. Two distinct tuples demand different answers to some allowed request and must receive different messages. Sending the difference tuple attains the bound by adding it to $PB$. This proves the theorem even for a decoder queried only once. \hfill$\square$
+
+\newpage
+\head{3\quad What the record buys}
+For finite $R$, let $N$ be the number of different answer lists compatible with any fixed base. The theorem gives the exact worst-case identity
+\[
+ \log_2 N=\min_{\text{exact records }M}\log_2 |M|
+ =(D-1)k\log_2 |2R|.
+\]
+Fixed binary packets require rounding the total up. For a uniform input tensor the joint homomorphism has equal-sized fibres, so this is also the conditional Shannon entropy of the edited list given the base. For a concentrated source the entropy can be zero. No probability model enters the worst-case equality.
+
+\begin{center}
+\begin{tabular}{lrrr}
+\toprule
+Four leaves, all edits & swaps & rotations & bits over $\mathbb Z/8$\\
+\midrule
+Complex stage &0&0&0\\
+Quaternion stage &3&0&18\\
+Octonion stage &3&2&70\\
+Sedenion stage &3&2&150\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here the middle columns count active channels. Over $\mathbb Z/2^b$, $b\ge1$, each active coordinate costs $b-1$ bits. In characteristic two all these edits disappear. Over an odd field each coordinate costs one field symbol. From dimension eight to sixteen the number of active edits stays fixed. The larger count comes entirely from wider answers. This experiment detects no independent price for zero divisors.
+
+\textbf{Holding width fixed.} Compare the eight-dimensional octonions with the direct product of two quaternion algebras, deleting only the first scalar coordinate in both layouts. The latter has zero rotations and six independent imaginary swap coordinates per vertex, since products are componentwise and the same two-leaf construction applies separately. Over an odd field at four leaves this gives 18 versus 35 extra symbols. Even the commutator image changes, so this comparison alone cannot isolate associativity. Within the octonions adding rotations to an existing swap menu costs precisely 14.
+
+\textbf{A boundary that changes the answer.} On a single four-leaf tuple over an odd field, sending all 32 input coordinates answers every question. The 35-symbol lower bound thus fails on pure tensors. More generally sums of at most $t$ pure tensors can be sent in $tnD$ symbols using zero padding. Full price requires $tnD\ge (D-1)k$ over odd finite fields. Finding the first sufficient $t$ is open here. The scalar coordinate of edited answers, sequences of edits, noisy records and computation time also lie outside the theorem.
+
+\newpage
+\head{4\quad Provenance and evidence}
+Walter Henrique Alves da Silva's \href{https://github.com/faltz009/geometrical-theory-of-communication}{\emph{A Geometrical Theory of Communication}} motivated the question through its doubling hierarchy and its distinction between observation and successful decoding. In particular see \texttt{pathion\_mod5\_decoder\_separation} in \texttt{HopfAndSedenions.lean}. His example varies the decoder for sign-modified observations. Here the questions themselves vary at a fixed base answer. We use no implication from algebraic identities to a necessary dimension for meaning or physics.
+
+\textbf{What is established.} The doubling laws and familiar losses of algebraic identities are classical [1,2]. Associative spectra count distinct operations induced by bracketings [3]. Associative-commutative spectra also vary permutations [4]. Those counts distinguish functions by allowing a different witness for each pair. Our count concerns their simultaneous values on a common input in a prescribed one-edit neighbourhood. Coding with linear side information [5] gives a broader context for the elementary fixed-fibre bound. No priority claim is made for that bound.
+
+\textbf{Candidate contribution.} The specific claim for review is the joint integral image calculation for arbitrary tree shape and selected single edits, including its exact finite-ring specialization. Priority remains open. Independent review should check the restriction to projected outputs and the triangular correction of the swap errors.
+
+\textbf{Verification.} In \texttt{ATG.EditPrice}, Lean checks additive assembly given isolated witnesses and a base reset (\texttt{realize}), removal of swap interference (\texttt{triangular}), and the abstract finite lower and upper bounds (\texttt{price}, \texttt{attain}). Tree isolation, basis identities and the application to the stated rings are manuscript arguments. The accompanying Python program enumerates 899,316 basis inputs over 77 tree/dimension pairs. It checks the rank modulo two after halving integer differences. This test alone cannot exclude an odd index.
+
+\head{References}
+\small
+[1] J. C. Baez, \href{https://arxiv.org/abs/math/0105155}{The Octonions}, Bull. Amer. Math. Soc. 39 (2002), 145--205.
+
+[2] H. Albuquerque and S. Majid, \href{https://www.sciencedirect.com/science/article/pii/S0021869398978504}{Quasialgebra structure of the octonions}, J. Algebra 220 (1999), 188--224.
+
+[3] B. Cs\'ak\'any and T. Waldhauser, \href{https://www.math.u-szeged.hu/~twaldha/cikkek/2000_2.pdf}{Associative spectra of binary operations}, Mult.-Valued Log. 5 (2000), 175--200.
+
+[4] J. Huang and E. Lehtonen, \href{https://www.unk.edu/academics/math/faculty-staff/jia-huang/ac-spectrum-fpsac2023.pdf}{The associative-commutative spectrum of a binary operation}, FPSAC poster (2023).
+
+[5] E. Byrne and M. Calderini, \href{https://arxiv.org/abs/1506.00785}{Error correction for index coding with coded side information}.
+\end{document}
