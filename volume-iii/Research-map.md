@@ -1,5 +1,7 @@
 # Volume III · The geometry of mathematical information
 
+[CVII · What can an observer safely forget?](Online-retention.md) — online retention, uncertain prices and changing goals.
+
 [CVI · The price of changing a product](Edit-price.md) — exact extra memory for swaps and changes of parentheses.
 
 [CV · What should a proof retain?](Progressive-record.md) — one ordered record for every memory limit and the price of erasure.

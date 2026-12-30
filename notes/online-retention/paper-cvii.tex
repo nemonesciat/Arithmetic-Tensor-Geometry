@@ -1,0 +1,132 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,xcolor,hyperref}
+\definecolor{sea}{RGB}{0,92,89}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea}
+\pagestyle{myheadings}\markright{\small\color{sea}CVII\quad ONLINE RETENTION}
+\newtheorem{thm}{Theorem}
+\newcommand{\head}[1]{\section*{\color{sea}#1}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\cost}{\operatorname{cost}}
+\newcommand{\rk}{\operatorname{rk}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\raggedbottom
+\begin{document}
+{\LARGE\bfseries\color{sea} What can an observer safely forget?\par}
+{\large Online retention of linear readings under uncertain prices\par}
+Ben Krueger \quad {\small ATG working paper CVII \quad Review draft}
+
+\textbf{Abstract.} An observer sees a stream of linear readings of a fixed state over $\F_q$. Only $k$ field symbols survive between batches. We characterize the minimum worst-case price of reconstructing the state from a compressed history and fresh readings. For any $q$ announced price schedules a single online summary attains the schedule-specific offline optimum after every batch, even after merges and memory reductions. With $q+1$ schedules the loss can be arbitrarily large. The guarantee can also fail for a fixed price list when the target is the growing observation record.
+
+\head{1\quad One bit and three prices}
+An observer learns bits $a,b$, keeps one bit and must later recover both. Each of the forms $a,b,a+b$ can be read again. One will cost one and the others will cost $M>1$. The actual prices are announced after storage.
+\[
+\begin{array}{lccc}
+\toprule
+ & \multicolumn{3}{c}{\text{Form available cheaply}}\\
+\text{Saved bit} & a & b & a+b\\
+\midrule
+ a   & M & 1 & 1\\
+ b   & 1 & M & 1\\
+ a+b & 1 & 1 & M\\
+\bottomrule
+\end{array}
+\]
+If only the first two schedules are possible, save $a+b$. It is the only linear direction that is optimal for both. If all three are possible, even a nonlinear saved bit fails somewhere. Two distinct states share a saved bit. One of the three forms takes equal values on them. When that form is cheap, distinguishing the states costs at least $M$. A schedule-aware observer would save a complementary bit and pay one.
+
+This example distinguishes two prices for a proof step. A previous calculation may have been expensive to produce, yet almost free to repeat under some future instruments. The value of retaining it depends on the future alternatives. In the example, spending one addition to store the parity instead of either original value lowers the worst bill from $M$ to one under two schedules. If that addition itself costs $c$, this specific switch pays strictly when $c<M-1$. Through Section 5 we price fresh readings and allow free recombination.
+
+\newpage
+\head{2\quad The benchmark when the whole state is required}
+Let $D=V^*$ have dimension $n$ over $\F_q$. Public row labels arrive in batches with their evaluations on the same unknown $x\in V$. Let $U\le D$ span all rows received through the current prefix. Labels, arrivals and stopping times are independent of $x$. Storage holds at most $q^k$ possible states between batches. A linear summary keeps evaluations of a basis of $W\le U$, $\dim W\le k$. Its labels depend only on public data. There is no free state-dependent metadata. Incoming values may be processed in temporary workspace.
+
+For each schedule a spanning menu of scalar forms has positive integral prices. Let $E_t$ span the forms costing individually at most $t$, $0\le t<m$, with $m$ the largest price. Write $L_S$ for the span of purchases $S$ and $c(S)$ for their total price. At a stopping point we require exact recovery of $x$. The offline benchmark may see all historical readings and the actual schedule before choosing its $k$ symbols. It then pays for fresh readings, possibly adaptively.
+
+\begin{thm}
+The offline price, even with nonlinear storage, equals
+\[
+ \min_{\substack{U+L_S=D\\ \dim L_S\ge n-k}} c(S)
+  = \sum_{t=0}^{m-1}
+   \max\left\{ n-\dim(E_t+U),\ n-\dim E_t-k\right\}.
+\]
+\end{thm}
+\begin{proof}
+Any such $S$ works by keeping a complement to $L_S$ chosen in $U$. Conversely fix a stored message and run its decision tree on all states, cutting unreachable or over-budget branches short. Each leaf receiving a state that actually sends this message must have $U+L_S=D$. Otherwise an invisible nonzero translation preserves the entire history and this path while changing $x$.
+
+Suppose every path costs less than the displayed minimum. Each reachable leaf then has $\dim L_S<n-k$. Its full affine fibre has at least $q^{k+1}$ states and its output is correct for at most one. For a given message such fibres are disjoint. Even $q^k$ trees cover at most a fraction $1/q$ of the inputs correctly, a contradiction.
+
+For a fixed linear file $W$, its completion price is $\sum_t(n-\dim(E_t+W))$. Indeed at least this many directions at threshold $t$ must come from more expensive readings. Buying independent rows modulo $W$ in increasing price order meets all these counts. Summing counts charges each row its price. Since $\dim(E_t+W)\le\min(\dim(E_t+U),\dim E_t+k)$ the sum in the theorem is a lower bound. The next construction attains every term, completing the proof.
+\end{proof}
+
+\newpage
+\head{3\quad Which readings survive?}
+Call $W\le U$ sufficient at capacity $k$ for a chain if $\dim W\le k$ and at every threshold
+\[
+ \boxed{\dim(E_t+W)=\min\{\dim(E_t+U),\dim E_t+k\}.}\tag{1}
+\]
+Equivalently, modulo the cheap forms the retained rows either capture every available direction or supply $k$ independent directions. By the nonnegative differences in Section 2, (1) is necessary and sufficient for linear optimality. The saved price against starting empty is
+\[
+       \sum_t \min\{k,\dim(E_t+U)-\dim E_t\}.
+\]
+This formula puts a value on a collection. Adding two separate values can count a shared direction twice.
+
+\begin{thm}
+For at most $q$ chains there is one $W$ satisfying (1) simultaneously. For a single chain a subset of the supplied rows suffices.
+\end{thm}
+\begin{proof}
+Start with $W=0$, sufficient at capacity zero. Given a solution at capacity $j$, mark in each chain the largest threshold with $U\not\subseteq E_t+W$, if any. If no marks remain, stop. For each mark the subspace $U\cap(E_t+W)$ is proper in $U$. At most $q$ such subspaces cannot cover $U$. Indeed for $r=\dim U\ge1$ their union has size at most
+\[
+                     1+q(q^{r-1}-1)<q^r
+\]
+since all contain zero. Choose a row of $U$ outside the union. In the single-chain case some supplied generator lies outside the sole forbidden space.
+
+Adjoin the row to $W$. Modulo every marked threshold and every earlier one in that chain its rank increases by one. All later thresholds were already solved. This proves (1) at $j+1$. Repetition reaches $k$ or terminates with the entire history span represented.
+\end{proof}
+
+\textbf{Sharpness.} In dimension two take the $q+1$ projective directions of linear forms, one representative each. Supply the full state initially and allow one symbol. Make each direction in turn the only cheap one, at price one, with all others priced $M$. Any encoding into $q$ messages identifies two distinct states. The annihilator of their difference gives a cheap form that cannot separate them. Thus some schedule costs at least $M$, compared with one offline. This concerns exact worst-case success, and does not limit compatible families with more schedules.
+
+\textbf{Quantifiers.} An optimal file may be chosen for the announced family. Merely choosing a file optimal for one member need not serve another. For two binary chains either one supplied row works at a step, or adding a pair of supplied rows suffices. In the latter case choose one outside each forbidden space. Each lies in the other, so their sum escapes both.
+
+\newpage
+\head{4\quad Forgetting without access to the past}
+\begin{thm}
+A sufficient file can be maintained online for the stated family. Two disjoint or overlapping histories summarized separately at capacity $k$ can be combined and compressed to any $\ell\le k$, preserving the offline optimum at capacity $\ell$ for every schedule. No discarded values are needed.
+\end{thm}
+\begin{proof}
+Fix a threshold and project modulo $E_t$. If either file has rank $k$ there, their sum has rank at least $k$. Otherwise each file spans its history in the quotient, and the sum spans the combined history. Thus before recompression the sum has the same rank as the combined history after clipping both ranks at $k$. This also holds on adjoining fresh uncompressed readings.
+
+Apply Section 3 to the available rows at capacity $\ell$. Clipping a rank at $k$ and then at $\ell\le k$ is the same as clipping at $\ell$. This proves (1) at all thresholds and proves the streaming statement by induction. The same proof applies to unequal capacities if the output capacity is no larger than either input capacity.
+\end{proof}
+
+\textbf{Memory increases.} Suppose a first batch gives the entire two-bit state but storage holds one bit. Later the capacity rises to two and a new linear reading arrives. Some pair of states shares the old message. A new reading annihilating their difference leaves them indistinguishable. An observer who knew this future row could have kept a complementary reading and finished without purchases. Capacity alone does not restore lost evidence.
+
+\head{5\quad When the target grows with the history}
+For full reconstruction a direction missing from all records must still be purchased. For record reconstruction the observer need only recover what has arrived. The distinction permits an unbounded additive loss at a fixed one-bit capacity even with unit coordinate prices.
+
+\begin{thm}
+For every $L\ge3$ there is a binary stream family with a common first batch. Every deterministic policy has a continuation on which recovering all arrivals costs at least $3L-2$ fresh coordinate readings. The optimum knowing the continuation is $2L$.
+\end{thm}
+\begin{proof}
+Use three disjoint blocks of $L$ bits with parities $a,b,c$. Initially supply $a+b,b+c$. Two distinct pairs of answers share the saved bit. Their difference is one of $(1,0),(1,1),(0,1)$, corresponding to toggling the parity of exactly one block. Call this block $T$. Supply all coordinates of the other two blocks $S$ as the second batch.
+
+There are $2^{2L-1}$ settings of $S$ giving the colliding pair as the parity of $T$ varies. Indeed the sum of the two parities in $S$ is fixed, and toggling the remaining parity exchanges the two answers. On this family the first message is constant, so the second message depends only on $S$.
+\newpage
+\textbf{Proof continued.}
+Fix the coordinates in $T$. On every input in the family all $L$ must be read, since flipping any unread bit of $T$ preserves memory but changes the first batch. With $T$ fixed these readings do not distinguish settings of $S$. The final saved bit and the remaining binary questions must distinguish $2^{2L-1}$ settings, so some path needs at least $2L-2$ further readings in $S$. This proves the lower bound. An informed observer saves the parity of $T$ after seeing the second batch, computable from the original two answers and $S$. It then reads $S$. The $2^{2L+1}$ possible records force at least $2L$ purchases with one saved bit.
+
+\textbf{One bit throughout for the informed observer.} The informed observer can retain from the first batch the sum of the parity of $T$ and one other block parity. All three pair sums are available by linear combination. The second batch removes the known term before the final compression. Thus the comparison holds even if the informed observer obeys both memory limits.
+\end{proof}
+
+\head{6\quad Interpretation and provenance}
+\textbf{Reuse in a proof library.} For a fixed statement and a fixed linear continuation, restrict the ambient space to the required quantities if all observations factor through them. Merge summaries of independent derivations using the same prices. A change in the future target need not respect that restriction, as Section 5 demonstrates. A real proof library also pays for labels, dependencies, verification and computation. Our result makes no accuracy claim about neural models.
+
+\textbf{Prior work.} The rank in (1), after subtracting $\dim W$ when $\dim W=k\le\dim U$, has the form of a Higgs lift: $\min(\dim(E_t+U)-k,\dim E_t)$. More precisely the quotient matroid has rank $\dim(E_t+U)-\dim U$ and the lift parameter is $\dim U-k$ [1]. The common-complement threshold is classical [2,3]. Inside each chain one can refine the intersections $U\cap E_t$ to a complete flag and take a common complement to the members of dimension $\dim U-k$. Mergeability is an established streaming requirement [4]. Continual learning has distinct statistical memory bounds [5]. CV addresses restoring a fixed record. Here we combine simultaneous price optimality, online closure, the nonlinear offline comparison and the changing-target separation. Priority for this combination remains open.
+
+{\small
+[1] J. Bonin and J. Kung, \href{https://arxiv.org/abs/1210.0626}{Semidirect sums of matroids}, equation (4.1).\par
+[2] D. Tingley, \href{https://doi.org/10.1080/0025570X.1991.11977584}{Complements of linear subspaces}, Math. Mag. 64 (1991), 98--103.\par
+[3] A. Gruica and A. Ravagnani, \href{https://doi.org/10.1137/21M1428947}{Common complements of linear subspaces and the sparseness of MRD codes}, Remark 3.7.\par
+[4] P. Agarwal, G. Cormode, Z. Huang, J. Phillips, Z. Wei and K. Yi, \href{https://www.cs.ox.ac.uk/people/graham.cormode/pubs/html/AgarwalCormodeHuangPhillipsWeiYi12.html}{Mergeable summaries}, PODS 2012.\par
+[5] X. Chen, C. Papadimitriou and B. Peng, \href{https://ieee-focs.org/FOCS-2022-Papers/pdfs/FOCS2022-4Bu7jGV9xIcveUWYj3oWoi/551900a519/551900a519.pdf}{Memory bounds for continual learning}, FOCS 2022.\par
+\textbf{Credit.} Ben Krueger posed and curated the inquiry. OpenAI Codex developed the arguments, manuscript, implementation and checks. See the verification record for partial Lean coverage.}
+\end{document}
