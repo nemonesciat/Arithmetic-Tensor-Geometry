@@ -1,0 +1,125 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,xcolor,hyperref}
+\definecolor{sea}{RGB}{0,92,89}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea}
+\pagestyle{myheadings}\markright{\small\color{sea}CIV\quad CERTIFICATION AND RECOVERY}
+\newtheorem{thm}{Theorem}
+\newcommand{\head}[1]{\section*{\color{sea}#1}}
+\newcommand{\F}{\mathbb F}
+\newcommand{\cost}{\operatorname{cost}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\raggedbottom
+\begin{document}
+{\LARGE\bfseries\color{sea} The cost of lifting a certificate\par}
+{\large What remains to be read after an obstruction vanishes?\par}
+Ben Krueger \quad {\small ATG working paper CIV \quad Review draft}
+
+\textbf{Abstract.} Given a hidden cocycle, an observer may test exactness, recover a primitive under a promise of exactness, or perform both tasks. We express the three prices through linear observations and give an exact accounting of how much a certificate saves in subsequent recovery. On the same binary cycle two menus have identical price lists, identical invisible subspaces at every price threshold and identical optima for the three tasks. Requiring a cheapest decision first costs nothing extra for one menu and nearly doubles the joint optimum for the other.
+
+\head{1\quad Four readings around a square}
+Write a bit on each edge of a square. Is it possible to write bits on the vertices so that each edge records whether its endpoints differ? If so, exhibit the vertex bits. The sum of the edge bits modulo two must vanish, and this suffices by propagation from any initial vertex.
+
+Suppose reading an edge costs one and a device reporting the parity of all four costs three. The device is the cheapest way to decide existence. After a positive result three further readings are needed to label the vertices. Reading the four edges directly would have cost four in total.
+
+Now replace the third single-edge reading by the parity of edges three and four, still at price one. Read edges one and two and this new parity. Their sum decides existence for three. Reading the fourth edge then gives everything. The initial decision price has stayed fixed, but its usefulness for the next task has changed.
+
+\head{2\quad The observation model}
+Work over a finite field. In a finite-dimensional cochain complex write
+\[
+ V=Z^i=\ker d^i,\qquad B=B^i=\operatorname{im}d^{i-1},
+ \qquad \pi:V\longrightarrow H^i=V/B.
+\]
+The input $x\in V$ is hidden. The public menu consists of finitely many scalar linear forms spanning $V^*$, with positive integer prices. A reading can be retained. We charge the sum of prices paid, allow deterministic adaptive decisions and take worst cases. Arithmetic, storage, design and output are free. A certificate here consists of the observer's own readings that force the decision.
+
+Let $C$ be the least price of deciding $x\in B$, $P$ that of producing $y$ with $d^{i-1}y=x$ given $x\in B$, and $J$ that of rejecting or producing such a $y$ on unrestricted input. Knowing $x$ on a positive input suffices by a fixed linear section over $B$. Any valid $y$ determines $x$. Nonuniqueness of primitives therefore has no effect on these reading prices.
+
+\newpage
+\head{3\quad What remains invisible at a given price?}
+Write $K(S)$ for the common kernel of the readings in $S$, $c(S)$ for their total price, $M$ for the largest price (zero for an empty menu), and $K_t$ for the common kernel of all readings individually priced at most $t$. The threshold $t$ bounds each price separately. It is not a total budget.
+
+\begin{thm}
+The prices $C,P,J$ are the minima of $c(S)$ under the respective conditions
+\[
+ K(S)\subseteq B,\qquad K(S)\cap B=0,\qquad K(S)=0.
+\]
+For sums over $0\le t<M$ put $D=\sum_t\dim\pi(K_t)$. Then
+\[
+ J=\sum_t\dim K_t,\qquad P=\sum_t\dim(K_t\cap B),
+ \qquad J=P+D,\qquad D\le C\le J.
+\]
+\end{thm}
+\begin{proof}
+Follow a correct decision tree on zero. Every element of the kernel of the readings along this path produces the same answers. For decision each such element must be exact. For promised recovery each exact element in that kernel must equal zero, since the output determines it. For the joint task both conclusions hold. Each condition conversely suffices by taking differences of inputs with equal readings. In particular, the decision readings determine the entire class, even though only a yes or no answer was requested.
+
+For a subspace $U$, recovering a vector of $U$ requires a basis of restricted readings. At least $\dim(K_t\cap U)$ selected readings must cost more than $t$, since the cheaper readings vanish on this space. Taking independent restrictions in order of increasing price attains this count at every threshold, by maximality within each price prefix. Summing counts charges a price $a$ exactly $a$ times. Use $U=V,B$ and apply rank--nullity to $\pi|_{K_t}$. Combining separate optimal plans gives $J\le C+P$, and joint recovery subsumes decision.
+\end{proof}
+
+\textbf{Interpretation.} $D$ measures the accumulated dimension of classes still possible on a zero transcript when all individually inexpensive readings have been made. It is the extra price for joint recovery compared with promised recovery. It can be much smaller than the standalone cost of deciding existence.
+
+Two limiting cases show the dependence on the menu. With all scalar forms available at unit price, $C=\dim H^i$ by taking quotient coordinates, $P=\dim B$ and $J=\dim V$. With only individual edge readings on a graph, $C$ counts nonbridge edges. Indeed the unit vector of a bridge is a vertex coboundary by cutting at the bridge. A nonbridge lies on a cycle detecting its unit vector. Thus $J-C$ counts bridges, whereas $P$ counts the edges of a spanning forest. Here the graph is a one-dimensional complex.
+
+\newpage
+\head{4\quad The value of retaining a certificate}
+For any certifying set $S$ let $R(S)$ be the least further price on a positive transcript to recover a primitive. The compatible inputs form a translate of $K(S)\subseteq B$. Translation is free because the readings are linear. The same basis argument inside $K(S)$ gives
+\[
+ R(S)=\sum_t\dim(K_t\cap K(S)).
+\]
+Thus $R(S)$ is independent of the particular positive transcript. Define $L$ as the least total worst-case price if the decision must be announced within price $C$ and a primitive subsequently supplied on success.
+
+\begin{thm}
+The staged optimum and the accounting identity are
+\[
+ L=C+\min_{S\ {\rm certifying},\ c(S)=C} R(S),\qquad
+ \boxed{c(S)-D=\underbrace{c(S)+R(S)-J}_{\text{excess over joint price}}
+                  +\underbrace{P-R(S)}_{\text{recovery saved}}.}
+\]
+Both summands are nonnegative. In particular $J\le L\le C+P\le 2J$.
+\end{thm}
+\begin{proof}
+On the zero input the first stage must read a certificate, hence spends exactly $C$ with no repetitions. Every unseen direction in its kernel remains possible. The second stage must separate that space, giving the lower bound. A fixed minimizing certificate followed by completion attains it. Completion gives a joint plan and promised recovery is available after acceptance, so $J\le c(S)+R(S)$ and $R(S)\le P$. Substitute $D=J-P$ and use $C,P\le J$.
+\end{proof}
+
+\textbf{A test for lossless reuse.} Let $E_t$ be the cheap forms and $r(T)$ the dimension of the span of $T$. The excess over joint price equals
+\[
+ \sum_t \left(|S\setminus E_t|-\big[r(E_t\cup S)-r(E_t)\big]\right).
+\]
+Indeed the second term sums to $J-R(S)$ by annihilator dimensions. Each bracket is nonnegative. Thus a cheapest certificate is free of excess exactly when at every price threshold its expensive readings are independent modulo the cheap span. Equivalently it extends to a minimum-price basis. This last equivalence also follows by completing $S$ and deleting redundancies, since prices are positive.
+
+\textbf{The measurable distinction.} The gap $J-C$ compares optimal tasks designed separately. The residual $L-C$ measures what must actually be paid after an optimal decision, allowing favorable tie breaking. These numbers differ by $L-J$. The quotient and its filtration alone do not determine that difference.
+
+\newpage
+\head{5\quad Identical filtrations, different bills}
+\begin{thm}
+On the binary cycle with $n\ge3$ edges, two menus with identical $K_t$ for every $t$ have the following prices.
+\[
+\begin{array}{lrrrrrr}
+\toprule
+ &C&P&J&D&L&L-J\\
+\midrule
+\text{Individual edges plus parity}&n-1&n-1&n&1&2n-2&n-2\\
+\text{One paired reading plus parity}&n-1&n-1&n&1&n&0\\
+\bottomrule
+\end{array}
+\]
+Consequently the constant two in the staged bound is sharp as a supremum.
+\end{thm}
+\begin{proof}
+Let $e_j$ denote edge coordinates and $h=\sum_j e_j$. Exactness is $h(x)=0$ by propagation. Both menus offer $h$ for $n-1$ and a basis at unit prices. The first basis consists of all $e_j$. The second replaces $e_{n-1}$ with $e_{n-1}+e_n$. Both have $K_0=V$ and $K_t=0$ for $t\ge1$, giving $J,P,D$.
+
+A certificate must span $h$. Its support in the first basis has size $n$, in the second $n-1$. Hence both have $C=n-1$. In the first menu only the direct parity reading attains that price, leaving all $n-1$ dimensions of $B$ unresolved. In the second, reading the support of $h$ in the basis leaves one dimension, resolved by $e_n$. This proves the table.
+\end{proof}
+
+\head{6\quad Scope and precedent}
+The decision condition is a weighted target-span problem for $B^\perp$ [1]. The area formulas use classical minimum-weight basis selection, related to lifetime sums for spanning acycles [2]. Cellular sheaves supply related local consistency models [3]. ATG LIV treats detection and repair. Here a successful input stays fixed and we request a primitive. The matched menus and staged accounting motivate this note. Priority for this combination is unestablished.
+
+Arithmetic descent [4] motivates the distinction. The cubic manuscript [5] proposes a finite test followed on success by point enumeration. Our finite linear model supplies no estimate for heights, termination times or the cost of arithmetic descent. We do not rely on the correctness of [5].
+
+{\small
+[1] Fomin, Golovach, Lokshtanov and Saurabh, \href{https://arxiv.org/abs/1710.02300}{Covering vectors by spaces: Regular matroids}.\par
+[2] Hiraoka and Shirai, \href{https://arxiv.org/abs/1503.05669}{Minimum spanning acycle and lifetime of persistent homology}.\par
+[3] Hansen and Ghrist, \href{https://arxiv.org/abs/1808.01513}{Toward a spectral theory of cellular sheaves}.\par
+[4] Stoll, \href{https://arxiv.org/abs/math/0606465}{Finite descent obstructions and rational points on curves}.\par
+[5] GPT-6.3 Astra, \href{https://github.com/elliotglazer/astra-6-3-math/tree/cubic-surfaces-v1.0.0/cubic-surfaces}{Rational points on cubic surfaces and the decidability of cubic equations}, v1.0.0, research manuscript.\par
+\textbf{Record.} Ben Krueger posed and curated the question. OpenAI Codex developed the arguments, text and checks. Lean verifies components only. See the accompanying verification note.}
+\end{document}

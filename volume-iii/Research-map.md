@@ -1,5 +1,7 @@
 # Volume III · The geometry of mathematical information
 
+[CIV · The cost of lifting a certificate](Certificate-lift.md) — what a successful decision saves in witness recovery.
+
 [CIII · Discovery with overlapping witnesses](Witness-cover.md) — hints, question width, final menus and tensor powers.
 
 [CII · What does an integer look like on Spec Z?](Tensor-tariff.md) — divisor length, tensor generators and local depth.

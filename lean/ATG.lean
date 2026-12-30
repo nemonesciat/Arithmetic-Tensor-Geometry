@@ -1,3 +1,4 @@
+import ATG.CertificateLift
 import ATG.WitnessCover
 import ATG.PreservationPrice
 import ATG.LinkTensor
