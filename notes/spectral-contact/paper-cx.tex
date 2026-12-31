@@ -1,0 +1,209 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,xcolor,hyperref}
+\definecolor{sea}{RGB}{0,87,84}
+\definecolor{rust}{RGB}{142,60,31}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea}
+\pagestyle{myheadings}\markright{\small\color{sea}CX\quad ARITHMETIC TENSOR GEOMETRY \qquad REVIEW DRAFT}
+\newtheorem{thm}{Theorem}
+\newcommand{\head}[1]{\section*{\color{sea}#1}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cost}{\mathcal C}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\refitem}[2]{\par\noindent\textcolor{sea}{\textbf{[#1]}}\quad #2\par}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\raggedbottom
+\begin{document}
+{\LARGE\bfseries\color{sea} What a spectral price curve can certify\par}
+{\large Fourier contact, arithmetic observations and the cost of a linear circuit\par}
+{\small Ben Krueger, research direction and curation. Mathematical development, proofs, checks and manuscript by OpenAI Codex.}
+
+\textbf{Abstract.} For a Euclidean family of tensor prices, the second derivative of the rectangle excess counts the active bits in a batch of Walsh transforms. Known Fourier circuit estimates give the logarithmic exponent on this family. A real matrix with the same determinant and exactly the same rectangle prices as the Walsh matrix can nevertheless require quadratically many complex linear gates. Over the integers one can preserve the entire Smith form and any prescribed finite set of congruences while approximating the whole normalized curve uniformly. The construction is existential. We compare these restricted probes with a complete family of directed cost potentials.
+
+\head{1\quad The question and the cost model}
+For $N=2^m$, $m\ge1$, put
+\[
+ H_N=\begin{pmatrix}1&1\\1&-1\end{pmatrix}^{\otimes m}.
+\]
+It costs at most $Nm$ binary sum or difference gates to apply $H_N$, by one pass per bit. Which part of this efficiency is visible to a geometric observer?
+
+Work over $\C$ for both pricing and computation. Matrix entries may be real or integral. A gate forms $au+bv$ from two previously available scalars with arbitrary complex coefficients. Each output may scale one available scalar or return zero. Write $\cost(M)$ for the minimum gate count. Wires and output selection are free. Constants have unrestricted precision and may depend on the matrix.
+
+Following the character-table section of [F], fix a planar price with its stated saturation and closedness properties. Turn a matrix into a four-legged tensor via
+\[
+ C_M(e_i\otimes e_j)=M_{ij}\,e_i\otimes e_j .
+\]
+Place the two occurrences of $i$ at the left corners of a rectangle and the two occurrences of $j$ at the right. Write $P_M(L,W)$ for the price at height $L$ and width $W$. Keep the basis fixed. Row addition on $M$ need not be free on the four separate legs of $C_M$.
+
+\textbf{Main distinction.} A price gap forbids a cheap realization if all cheap realizations obey a suitable bound. Equality of prices alone supplies no algorithm. Theorems 2 and 3 quantify this failure for the entire rectangle family. We make no such claim about the full Strassen spectrum.
+
+\newpage
+\head{2\quad From a wire to a second derivative}
+For fixed distinct sites [G] prices a nonzero tensor by $\delta\log_2\Phi(T)$, where $\Phi$ is a normalized spectral point and $\delta$ is normalized mean width, half the convex hull perimeter for planar sites. A shared $q$-label wire between $x,y$ therefore costs
+\[
+             \|x-y\|_2\log_2 q .
+\]
+This counts alphabet capacity at a placement. It assumes no distribution of signals. All differentiation below takes place in placement parameters, without assuming a differentiable structure on the spectrum.
+
+\begin{center}
+\setlength{\unitlength}{1mm}
+\begin{picture}(134,33)
+\color{sea}
+\put(7,5){\line(1,0){48}}\put(7,29){\line(1,0){48}}
+\put(7,5){\line(0,1){24}}\put(55,5){\line(0,1){24}}
+\put(0,16){$L$}\put(29,0){$1$}
+\color{rust}\put(7,5){\line(2,1){48}}
+\put(11,21){$\sqrt{1+L^2}$}
+\color{sea}\put(65,23){\small Zero width reads support.}
+\put(65,15){\small Zero height reads rank.}
+\put(65,7){\small Opening the rectangle separates costs.}
+\end{picture}
+\end{center}
+
+Write $b=\log_2 N$. We use the following inputs from [F,G,S]. For $L,W\ge0$,
+\[
+ P_{I_N}=(L+W)b,\qquad P_M\le U_N=(L+\sqrt{L^2+W^2})b,\qquad
+ P_{H_N}=U_N .
+\]
+The last equality holds for finite abelian character tables over $\C$. The price is continuous, convex and positively homogeneous in placement, additive on grouped tensor products, and invariant under nonzero scalar multiplication. For fixed placement each weak sublevel is Zariski closed with zero adjoined. These are imported results.
+
+Subtracting the permutation price at width one gives
+\[
+ E_N(t)=b(\sqrt{1+t^2}-1)=\frac{bt^2}{1+\sqrt{1+t^2}}.
+\]
+For $0\le t\le1$, $bt^2/3\le E_N(t)\le bt^2/2$. The exact first height at which the gap reaches one is
+\[
+ \boxed{t_*=\sqrt{2/b+1/b^2}},\qquad E_N''(0^+)=b .
+\]
+The derivative refers to the excess. The common linear term cancels. A geometric threshold becomes a gate lower bound only with an additional circuit comparison. In [F] the comparison uses replicated time layers, low-rank corrections and bounds on the support reachable by short paths. A construction is also needed for the upper bound.
+
+\newpage
+\head{3\quad A family where contact does predict an exponent}
+\begin{thm}[Active coordinates]
+Let $N=J2^r$, $r\ge1$, $J\ge1$, and $B=I_J\otimes H_{2^r}$. Define $\kappa(B)$ as the right second derivative at zero of $P_B(t,1)-P_{I_N}(t,1)$. Then
+\[
+ \kappa(B)=r,\qquad
+ c N\sqrt{\kappa(B)}\le\cost(B)
+ \le C_\epsilon N(1+\kappa(B))^{1/2+\epsilon}
+\]
+for each $\epsilon>0$, with the constants of [F].
+\end{thm}
+\begin{proof}
+Regroup the paired indices at each leg. Then $C_B=C_{I_J}\otimes C_{H_{2^r}}$. The $J$-term cancels against the same term for $I_N$. The excess is $r(\sqrt{1+t^2}-1)$. Apply the batched character-table estimates of [F] to $J$ independent inputs of length $2^r$. Their lower bound permits gates mixing the batches.
+\end{proof}
+This is a corollary of the Fourier results. For $r$ tending to infinity the excess detects the logarithmic exponent of the overhead, uniformly in $J$. With $N=2^{64}$, transforming only 16 coordinates of the binary address gives $\kappa=16$ even though the address has 64 bits. The full transform has $\kappa=64$.
+
+\textbf{Which changes of variable are harmless?} If $E(t)=a t^k+o(t^k)$ with $a>0$ and $u(s)=c s+o(s)$ with $c>0$, substitution preserves $k$ and multiplies $a$ by $c^k$. The substitution $t=s^2$ doubles the order. Uniform inference over a growing family requires uniform bounds on the change of scale and on the remainder. Even a genuine order of contact belongs to a specified test path.
+
+\textbf{A sufficient bridge.} Suppose a test has gap at least $a b t^k$ for $0<t<t_0$ and every size-$s$ realization of the target obeys the upper bound $A+Bts/N$ on that same gap. Assume $a,A,B>0$ independent of $b$. At $t=(2A/(ab))^{1/k}<t_0$, comparison gives
+\[
+ s\ge (A/B)N(ab/(2A))^{1/k}.
+\]
+This conditional calculation isolates the missing obligation in any proposed extension. It does not assert that [F] proves this specific template or that such an upper estimate holds automatically.
+
+\newpage
+\head{4\quad The same complete rectangle curve at quadratic cost}
+\begin{thm}[Real separation]
+For $N=2^m$ there exists a real matrix $B$ with $\det B=\det H_N$ such that
+\[
+ P_B(L,W)=P_{H_N}(L,W)\quad(L,W\ge0),\qquad
+ \cost(B)\ge (N^2-N-1)/2 .
+\]
+Such matrices occur arbitrarily close to $H_N$ in real coordinates.
+\end{thm}
+\begin{proof}
+Write $H=H_N$. Tensoring the two-dimensional identity gives $HH^\top=NI_N$. Thus $V=\{M:\det M=\det H\}=\SL_N(\C)H$ is a smooth irreducible variety of dimension $N^2-1$. Indeed the determinant differential is nonzero there. For irreducibility, products of elementary shears generate $\SL_N$ by Gaussian elimination. Any two products are contained in the image of one parametrized word by concatenation and zeroing either set of parameters. Each such image is irreducible as the image of affine space. Hence two proper closed sets cannot cover $V$.
+
+For fixed wiring with $s$ binary gates and $N$ outputs the matrix is polynomial in at most $2s+N$ scalar parameters. Finitely many wirings suffice for bounded $s$. Their image closures have dimension at most $2s+N$, by the dimension bound on polynomial images. For $2s+N<N^2-1$ their union intersects $V$ in a proper closed subset. Exclude all these intersections. This is the standard parameter count for generic linear circuits.
+
+For each rational rectangle and each rational threshold strictly below $U_N$ there, exclude the weak sublevel in $V$. Each is proper because $H$ attains the upper bound. Every proper complex algebraic subset of $V$ has empty interior in the real determinant level. Indeed use a nonzero cofactor to solve for one entry locally. A polynomial vanishing on a real open patch then vanishes identically on the complex chart by clearing denominators, hence on $V$ by irreducibility.
+
+The real level is closed in Euclidean space. Baire's theorem gives a dense set outside the countably many exclusions. Rational thresholds force equality at all rational rectangles. Continuity extends equality to all rectangles. The wiring exclusions give the gate bound.
+\end{proof}
+Even every derivative wherever defined fails to separate these costs. The elementary Walsh algorithm alone gives a ratio at least of order $N/\log N$. A common positive estimate within a factor $K$ of both costs requires $K^2\ge\cost(B)/\cost(H)$. The proof gives no efficient procedure for printing the hard matrix.
+
+\newpage
+\head{5\quad An arithmetic observer with finite resolution}
+\begin{thm}[Integral separation]
+Fix $N=2^m$, $q\in\Z_{>0}$ and $\varepsilon>0$. There is an integer matrix $B=UH_N$ with $U\in\SL_N(\Z)$, $U\equiv I\pmod q$, satisfying
+\[
+ \cost(B)\ge (N^2-N-1)/2,\qquad
+ 0\le U_N(L,W)-P_B(L,W)<\varepsilon\quad(L+W=1,\ L,W\ge0).
+\]
+In particular $B$ has the same Smith factors as $H_N$ and agrees with it modulo every divisor of $q$.
+\end{thm}
+\begin{proof}
+The indicated congruence subgroup is Zariski dense in $\SL_N(\C)$. For any fixed word of elementary shears put $qz_i$ in the respective off-diagonal positions. A polynomial vanishing on the subgroup vanishes on this word for all integral tuples $z$ and therefore identically by repeated univariate interpolation. Allowing complex parameters gives every shear word. Right multiplication by $H_N$ now gives density in $V$.
+
+For each normalized placement $x$ we can demand $P_B(x)>U_N(x)-\varepsilon/2$ by avoiding a proper closed set. Finitely many such demands, together with the wiring exclusions, leave a nonempty Zariski open subset of $V$. To pass to every placement, note that a nonnegative convex homogeneous price is subadditive in placements. Moving corresponding legs by distances $d_i$ costs at most $b\sum_i d_i$ by supplying four identity wires and contracting locally, in either direction. Thus for $x=(t,1-t)$ with one corner fixed and edges along the axes, both $P_B$ and $U_N=P_H$ vary by at most $4b|\Delta t|$. Take a finite grid of mesh less than $\varepsilon/(16b)$. Apply density to meet the grid demands. The triangle inequality gives the asserted uniform error.
+\end{proof}
+
+Take $q$ divisible by the prescribed prime powers. The entire local Smith data agree even at primes outside this list. In fact $H_2$ reduces by integral row and column operations to $\operatorname{diag}(1,2)$. Tensoring those operations gives Smith entries $2^j$ with multiplicities $\binom mj$. Hence the base-two logarithm of the kernel size modulo $2^a$ for either matrix is
+\[
+ \sum_{j=0}^m\binom mj\min(a,j).
+\]
+The difference from precision $a-1$ counts factors with $j\ge a$. This discrete slope measures lifting defects. The theorem supplies uniform price approximation, not equality of integer derivatives, bounded coefficient heights or simultaneous entrywise agreement at all primes.
+
+\newpage
+\head{6\quad Why the square recurs}
+For $x\ne0$ in a real Hilbert space, write $v=v_\parallel+v_\perp$ relative to $x$. Differentiating the square root of the quadratic polynomial $\|x+tv\|^2$ gives
+\[
+ \left.\frac{d^2}{dt^2}\right|_{0}\|x+tv\|
+ =\frac{\|v\|^2\|x\|^2-\langle x,v\rangle^2}{\|x\|^3}
+ =\frac{\|v_\perp\|^2}{\|x\|}.
+\]
+The first derivative is $\langle x,v\rangle/\|x\|$. It vanishes for transverse motion, while the second derivative is strictly positive for nonzero transverse $v$. Any two vectors span at most a plane in any dimension. The plane records the calculation. The inner product supplies its quadratic law.
+
+In the same plane $\|(1,t)\|_4-1\sim t^4/4$, while $\|(1,t)\|_1-1=|t|$. Even Euclidean motion along a curved path can remain on a circle and give zero radial change. A smooth nondegenerate minimum gives quadratic growth locally in many geometries. This alone does not imply a global Euclidean norm.
+
+\textbf{What forces Hilbert geometry?} Suppose squared cost $Q(x)=\|x\|^2$ on a real normed space is conserved by the balanced change
+\[
+ (x,y)\longmapsto ((x+y)/\sqrt2,(x-y)/\sqrt2).
+\]
+Then $Q(x+y)+Q(x-y)=2Q(x)+2Q(y)$. By Jordan and von Neumann [J] this is equivalent to an inner-product norm, reconstructed by $(Q(x+y)-Q(x-y))/4$. Conservation under that specific mixer is a substantive axiom. Ordinary composition of costs alone cannot imply it. Every norm defines a composable distance. We leave open which restricted families of tensor tests enforce such mixing.
+
+\textbf{A small catalogue.}
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Test & Observable & Limit of the inference\\\midrule
+Pairwise wire & Distance times label bits & Geometry must be specified\\
+Walsh batch & Active address bits & Uses the circuit comparison\\
+Full rectangle curve & Mixed rank and support tests & Theorem 2 hides gate cost\\
+Prime powers & Discrete kernel slopes & Theorem 3 hides gate cost\\
+All target potentials & Directed conversion cost & Requires the target family\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\newpage
+\head{7\quad Which mathematical potentials are complete?}
+Let $c(x,y)$ be a finite nonnegative directed cost with zero diagonal and triangle inequality. For each destination $z$ let $p_z(x)=c(x,z)$. Then
+\[
+ \boxed{c(x,y)=\max_z(p_z(x)-p_z(y)).}
+\]
+Every difference is bounded by $c(x,y)$ by composition. The destination $y$ attains it. This is the elementary directed-distance form of enriched Yoneda [L]. It identifies objects up to zero distance in both directions and assumes access to destination costs. It does not compute them.
+
+For a nonempty family $S$ of probes the supremum of the same differences over $S$ is at most $c(x,y)$. If some $z\in S$ obeys $c(y,z)+c(z,y)\le\eta$, the deficit is at most $\eta$, by applying the triangle inequality through $z$. Thus a cover in round-trip cost gives a uniform additive approximation. A wire at $x$ carrying $q$ possible labels with transportation cost $c_q(x,y)=\|x-y\|\log_2 q$ is one exact example. The error of a spatial cover is multiplied by the same bit width.
+
+\textbf{Functoriality.} A cost-nonincreasing map $F:X\to Y$ pulls a destination potential back to $x\mapsto c_Y(Fx,z)$. The maximum of the pulled-back differences equals $c_Y(Fx,Fy)$, hence recovers $c_X$ precisely when distances are preserved. If $F$ is isometric, restricting to $z=Fw$ already suffices. A change of generators can destroy such an estimate even if the underlying category is unchanged, as studied in ATG CII.
+
+For ordered tensor semirings a unital monotone semiring map $f:A\to B$ likewise pulls a spectral point $\phi$ back to $\phi\circ f$. This map of spectra is continuous in the pointwise topology since each coordinate is evaluation at $f(a)$. Under Strassen duality [W] the selected points recover the asymptotic order exactly when they separate every failed comparison. This requires a distinct argument from the metric formula above. Circuit gate count is not assumed to be a spectral point.
+
+\textbf{Next question.} Which additional observations of a matrix control the cost of its best factorization? Theorem 3 rules out a stable constant-factor answer from normalized rectangle prices and finitely many residue tests alone, even supplied with Smith form, if the price error tolerance is positive at each size and the estimator must work for all errors within tolerance. Feed the exact Walsh curve to both inputs. The allowed data then coincide, yet the required distortion diverges.
+
+\newpage
+\head{8\quad Sources, scope and verification}
+\refitem{G}{OpenAI, \href{https://github.com/openai/math/tree/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026}{Euclidean geometry in the asymptotic spectrum of tensors}, November 24 edition, Theorem 1.1 and the planar price properties.}
+\refitem{F}{OpenAI, \href{https://github.com/openai/math/tree/main/preprints/The-logarithmic-exponent-of-finite-Fourier-transforms-November-24-2026}{The logarithmic exponent of finite Fourier transforms}, November 24 edition, Fourier exponent theorem and Price on a rectangle. The bounds in Theorem 1 here use this version. For the subsequent sharp algorithm see \href{https://github.com/bigospeedrun/verifier/pull/454}{Josh Alman, exact DFT submission 454}.}
+\refitem{S}{M. Christandl, K. Hoeberechts, H. Nieuwboer, P. Vrana and J. Zuiddam, \href{https://arxiv.org/abs/2411.15789}{Asymptotic tensor rank is characterized by polynomials}, STOC 2025. See the spectral sublevel result and its use in [F].}
+\refitem{J}{P. Jordan and J. von Neumann, \href{https://doi.org/10.2307/1968653}{On inner products in linear, metric spaces}, Annals of Mathematics 36 (1935), 719--723.}
+\refitem{L}{F. W. Lawvere, \href{https://tac.mta.ca/tac/reprints/articles/1/tr1abs.html}{Metric spaces, generalized logic, and closed categories}, 1973.}
+\refitem{W}{V. Strassen, The asymptotic spectrum of tensors, 1988. See also A. Wigderson and J. Zuiddam, \href{https://www.math.ias.edu/~avi/PUBLICATIONS/Wigderson_Zuiddam_Final_2025.pdf}{Asymptotic spectra, theory, applications and extensions}.}
+
+\textbf{Priority.} The candidate contribution is the joint separation in Sections 4--5, using standard polynomial dimension, Baire category and congruence density with [F,G,S]. Generic hardness is classical. We have not established priority for this combination. Sections 2--3 and 6--7 are calculations, corollaries and interpretation.
+
+\textbf{Verification boundary.} The companion Lean module checks the directed maximum witness, probe and cover estimates, grid error propagation, quadratic inequalities and exact crossing test, a scalar congruence for row addition and the distortion inequality. Theorems 1--3 are manuscript proofs. No external formalization was rebuilt here. A small reproducible check enumerates modular kernels after shears. It cannot certify generic hardness or compute the spectral prices of the sheared examples.
+\end{document}
