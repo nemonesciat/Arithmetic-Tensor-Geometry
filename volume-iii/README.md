@@ -1,5 +1,7 @@
 # Volume III — The Geometry of Mathematical Information
 
+[CXI · Deletion order and hidden interactions](Deletion-order.md) · [Agent reading routes](../AGENTS.md)
+
 [Research supplement CX · Spectral prices and computation](Spectral-contact.md)
 
 **[Review edition](../review/ATG-Volume-III-Math.pdf) · [Mobile edition](../review/ATG-Volume-III-Mobile.pdf) · [Critical reading and questions for reviewers](Critical-reading.md)**

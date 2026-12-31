@@ -1,0 +1,129 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,xcolor,hyperref}
+\definecolor{sea}{RGB}{0,87,84}
+\definecolor{rust}{RGB}{142,60,31}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea}
+\pagestyle{myheadings}\markright{\small\color{sea}CXI\quad ARITHMETIC TENSOR GEOMETRY \qquad REVIEW DRAFT}
+\newtheorem{thm}{Theorem}
+\newcommand{\head}[1]{\section*{\color{sea}#1}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cost}{\mathcal C}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\refitem}[2]{\par\noindent\textcolor{sea}{\textbf{[#1]}}\quad #2\par}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\raggedbottom
+\begin{document}
+{\LARGE\bfseries\color{sea} The first deletion that reveals a difference\par}
+{\large Sparse interactions, compulsory probes and the cost of reconstruction\par}
+{\small Ben Krueger, research direction and curation. Mathematical development, proofs and manuscript by OpenAI Codex.}
+
+\textbf{Origin.} Neo (\href{https://x.com/amazedsaint/status/2138290798735020434}{\texttt{@amazedsaint}}) proposed deleting inputs from a collision experiment, recovering output multiplicities and asking what remains invisible. The two six-input comparisons and the single-deletion idea below are his. We study mixed deletions and the cost of recovering a sparse table. The mathematics here does not depend on his reported software checks.
+
+\textbf{Abstract.} We ask how many coordinates must be removed together before two responses can differ. For a nonnegative table with at most $s$ active interactions on $n$ labels, observed through exact additive deletions, the least sufficient order is $\min(n,\lfloor\log_2(2s)\rfloor)$. Every individual probe up to that order is compulsory in a fixed universal menu, even if arbitrarily large deletions are available. This gives an exact price for arbitrary nonnegative probe charges. The order controls the sparsity needed to hide a distinction. It need not measure the number of observations, the computational cost or the arity of an interaction.
+
+\head{1\quad What survives a collision count?}
+Let $f$ assign an instruction to each of $n$ labelled inputs. A block is a fibre of $f$. For a deleted set $D$, count ordered collisions among survivors, including self-pairs:
+\[
+ C(D)=\sum_B |B\setminus D|^2,\qquad C=C(\varnothing).
+\]
+Write $n_i$ for the size of the block of input $i$. Removing $i$ loses its row and column with the diagonal counted once, giving $2n_i=C-C(\{i\})+1$. Thus under uniform independent sampling the entropy of an output in bits is $n^{-1}\sum_i\log_2(n/n_i)$. Shannon's ideal rate [S] presupposes a known code and asymptotically long coding blocks.
+
+\begin{center}\small
+\begin{tabular}{@{}lclcc@{}}
+\toprule
+Table & $C$ & Singleton readings & $C(\{1,2\})$ & Output entropy\\\midrule
+000111&18&13,13,13,13,13,13&10&1\\
+000012&18&11,11,11,11,17,17&6&1.2516\\
+010101&18&13,13,13,13,13,13&8&1\\
+\bottomrule
+\end{tabular}
+\end{center}
+The singleton record identifies every block size at its input. Only the mixed test separates the first and third rows of this table. The object sought is the partition up to relabelling. No collision test identifies the names of the instructions.
+
+\newpage
+\head{2\quad Recovering a partition}
+For distinct $i,j$ inclusion--exclusion leaves precisely the ordered pairs $(i,j)$ and $(j,i)$ when they collide:
+\[
+ \boxed{C-C(\{i\})-C(\{j\})+C(\{i,j\})=2K_{ij}},\qquad
+ K_{ij}=\mathbf1_{f(i)=f(j)}.
+\]
+Set $K_{ii}=1$. With the incidence matrix $T_{ia}=\mathbf1_{f(i)=a}$ the weighted potential is
+\[
+ C(w)=\sum_a\left(\sum_{i:f(i)=a}w_i\right)^2=w^\top TT^\top w.
+\]
+Its Hessian is $2K$. Restricting the weights to zero or one gives the deletion readings. Higher mixed differences vanish. At modulus two the ordered channel collapses to $n-|D|$ modulo two. Counting unordered pairs of distinct inputs instead, $\sum_B\binom{|B\setminus D|}{2}$, gives $K_{ij}$ directly by the mixed test even modulo two. The measuring convention changes the answer.
+
+\textbf{Order versus query count.} With all blocks of size two on $n=2m$ vertices, the baseline and singleton readings are fixed. A pair test asks whether two vertices are matched. Any deterministic adaptive strategy restricted to deletions of size at most two needs at least $m(m-1)$ pair tests in the worst case, and this is attainable.
+
+\begin{proof}
+Keep a graph of possible edges, initially complete. Answer no and delete the queried edge whenever a perfect matching survives. Otherwise answer yes. All remaining perfect matchings satisfy the entire transcript. At termination the graph has a unique perfect matching. Between two matched edges at most two of the four cross edges can remain, since three would give an alternating four-cycle. Thus at most $m+2\binom m2=m^2$ edges remain. Subtraction gives the bound. For the upper bound, fix one vertex and ask about all but one possible partner until determined. Recurse on the other vertices. The worst-case sum is $(2m-2)+(2m-4)+\cdots+2$.
+\end{proof}
+This elementary argument belongs to edge-query problems [Q]. It concerns a restricted oracle. Group deletions can carry more information. For partitions of $n\ge4$ inputs with unrestricted block sizes, order two is sharp by adjoining singleton blocks to the two different pairings on four inputs.
+
+\newpage
+\head{3\quad A sharp menu for sparse interactions}
+Let $V$ have $n$ labels. Each interaction has a support $A\subseteq V$ and contributes its weight if none of its labels has been deleted. Write its survival mask $M=V\setminus A$. For nonnegative real weights with at most $s\ge1$ nonzeros, the available readings are
+\[
+ Y_w(D)=\sum_{M\supseteq D}w_M,\qquad D\subseteq V.
+\]
+Allow the empty interaction (a constant) and the zero table. No normalization or arity constraint is imposed. The baseline is itself a query. The full table of readings determines $w$ by descending set size. The order of a menu is its largest deletion size. All readings through order $d$ are equivalent to the mixed differences through order $d$ at the undeleted state, by Boolean inclusion--exclusion [R].
+
+\begin{thm}[Compulsory probes]
+A fixed menu distinguishes every pair of such tables if and only if it contains
+\[
+ \mathcal B_s=\{D\subseteq V:2^{|D|}\le2s\}.
+\]
+In particular its least possible order is $d_*=\min(n,\lfloor\log_2(2s)\rfloor)$.
+\end{thm}
+\begin{proof}
+Subtract two tables. If their responses differ, take an inclusion-minimal distinguishing set $D$. Write $z$ for the signed difference and $h=Y_z(D)\ne0$. Group rows by $M\cap D=P$. For each $P\subseteq D$ their total weight is
+\[
+ \sum_{M:M\cap D=P}z_M
+ =\sum_{P\subseteq E\subseteq D}(-1)^{|E|-|P|}Y_z(E)
+ =(-1)^{|D|-|P|}h .
+\]
+The first equality expands the prohibition on the labels in $D\setminus P$. Thus every one of the $2^{|D|}$ groups needs a nonzero row, and there are at most $2s$. This proves sufficiency. The group argument uses only addition and inverses.
+
+For necessity fix $D\in\mathcal B_s$. Assign $z_M=(-1)^{|M|}$ for $M\subseteq D$ and zero elsewhere. For $E\not\subseteq D$ the reading is zero. For $E\subsetneq D$, toggling an element of $D\setminus E$ cancels all terms. At $E=D$ the answer is $(-1)^{|D|}$. The positive and negative parts each use $2^{|D|-1}$ rows when $D$ is nonempty. For $D=\varnothing$ use the empty mask versus zero. Thus even a menu containing every other deletion fails.
+\end{proof}
+
+\newpage
+\head{4\quad Prices, adaptations and arithmetic}
+For arbitrary nonnegative independent charges $c(D)$, the minimum total price of a fixed universal menu is exactly
+\[
+ \boxed{\sum_{D\in\mathcal B_s} c(D)} .
+\]
+The number of readings at unit cost is $\sum_{j=0}^{d_*}\binom nj$. At nonnegative label prices $a_i$ with $c(D)=\sum_{i\in D}a_i$, the cost for $n\ge1$ is
+\[
+ \left(\sum_{j=1}^{d_*}\binom{n-1}{j-1}\right)\sum_{i\in V}a_i .
+\]
+In particular $a_i=\log_2 p_i$ prices the product of the labels' assigned primes. This is a chosen charge model. It does not turn deletion into Frobenius evaluation.
+
+\textbf{Adaptive limits.} The same pair forces a deterministic exact strategy to ask $D$ on some run. Consequently adaptation cannot improve the worst-case peak charge or the least worst-case order. Distinct compulsory probes need not occur on the same path. On the zero-table path the usual signed witness cannot be compared directly with zero under nonnegativity. We make no claim of a matching adaptive total price.
+
+\textbf{Exact arithmetic.} For weights in any fixed nontrivial abelian group, replace the signs in the proof by $\pm g$ for $g\ne0$. Put $g$ in even masks on the first table and in odd masks on the second. The difference still separates only at $D$, including in characteristic two. This contrasts with ordered collisions, whose pair coefficients are constrained to be multiples of two. Exact identifiability of group-valued weights recovers only their values in that group.
+
+\textbf{Stability with integer readings.} Arbitrary additive errors strictly below $1/2$ per reading permit rounding followed by exact recovery. At $1/2$ the two unit witnesses can yield the same noisy transcript at every probe by taking midpoints. For unquantized real weights no positive uniform tolerance works, by rescaling. These are worst-case guarantees. Identifiability alone gives no efficient decoder. One finite decoder enumerates candidate supports and solves linear feasibility on each.
+
+\textbf{Example.} With ten labels and four active interactions the necessary order is three and the compulsory menu has $1+10+45+120=176$ entries. A single interaction can involve all ten labels and still require only order one under the one-row promise. The largest interaction size and the order needed to identify a sparse model measure different things.
+
+\newpage
+\head{5\quad Boundaries and earlier work}
+\textbf{Without constants.} If the empty interaction is forbidden, the reading at $V$ is known to be zero. Remove just that query from $\mathcal B_s$. All the other spike witnesses still work because their masks lie in a proper subset of $V$. A fixed total mass makes the empty deletion free as well. For the probability model and a nonempty compulsory $D$, normalize both sides of the spike by their common mass $2^{|D|-1}$. All other readings still agree.
+
+\textbf{What is measured?} The first detecting order bounds the number of rows needed to hide a difference in this particular observation system. It gives no lower bound on the running time of a program computing the instructions. In the sign construction the difference is visible to just one deletion. Evaluation at general real weights would give a different oracle. CX studied continuous motion of a price. Here order refers to mixed finite differences indexed by distinct labels.
+
+\textbf{Position in the literature.} The mask transform is Boolean zeta inversion [R]. Equal low-order incidence totals are trades. The classical minimum trade volume $2^t$ and its Reed--Muller connections are discussed in [K]. For the additive hypergraph oracle [B] studies bounded edge size. Our witnesses allow large interactions, so the compulsory menu here does not contradict efficient schemes in that setting. Compare sparse polynomial learning with additional counterexample queries [P]. The matching proof uses the familiar retain-a-solution adversary. The cited bipartite results have a different constant. We claim no priority for the support bound, matching argument or inversion. The proposed contribution is their use to identify the exact compulsory family, including independent prices and the comparison with collision sensing. Priority for this formulation remains open.
+
+\refitem{S}{C. Shannon, \emph{A mathematical theory of communication}, 1948.}
+\refitem{R}{G.-C. Rota, \emph{On the foundations of combinatorial theory I. Theory of M\"obius functions}, 1964.}
+\refitem{K}{D. Krotov, \href{https://arxiv.org/abs/1811.00015}{On the gaps of the spectrum of volumes of trades}.}
+\refitem{B}{N. Bshouty and H. Mazzawi, \href{https://arxiv.org/abs/1001.0405}{Optimal query complexity for reconstructing hypergraphs}.}
+\refitem{P}{R. Schapire and L. Sellie, \href{https://www.sciencedirect.com/science/article/pii/S0022000096900173}{Learning sparse multivariate polynomials over a field with queries and counterexamples}.}
+\refitem{Q}{R. Werner, \href{https://pure.tue.nl/ws/portalfiles/portal/341649612/Thesis_BTW_Ruben_Werner.pdf}{Query strategies to determine an unknown perfect matching in complete bipartite graphs}, \S3.1. N. Mande, S. Sanyal and V. Zamaraev, \href{https://arxiv.org/abs/2507.03151}{Complexity of learning matchings and half graphs via edge queries}.}
+
+{\small\textbf{Proof scope.} Lean checks the support bound, witness and threshold, signed cancellation and two scalar identities. Menu assembly, cost, noise and matching arguments are manuscript proofs. See the accompanying README for tests.}
+\end{document}
