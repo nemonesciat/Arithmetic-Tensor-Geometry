@@ -1,0 +1,113 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs,xcolor,hyperref}
+\definecolor{sea}{RGB}{0,87,84}
+\definecolor{rust}{RGB}{142,60,31}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea}
+\pagestyle{myheadings}\markright{\small\color{sea}CXII\quad ARITHMETIC TENSOR GEOMETRY \qquad REVIEW DRAFT}
+\newtheorem{thm}{Theorem}
+\newcommand{\head}[1]{\section*{\color{sea}#1}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cost}{\mathcal C}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\refitem}[2]{\par\noindent\textcolor{sea}{\textbf{[#1]}}\quad #2\par}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\raggedbottom
+\begin{document}
+{\LARGE\bfseries\color{sea} The cost of concealing a distinction\par}
+{\large Order, signal strength and adaptive recovery on the Boolean cube\par}
+{\small Ben Krueger, research direction and curation. Mathematical development, proofs and manuscript by OpenAI Codex.}
+
+\textbf{Abstract.} If two positive measures agree on all proper submoments of a set of $d$ bits, the remaining discrepancy costs at least $2^d$ times its magnitude in absolute signed mass. Under a reversible Boolean recoding of coordinate degree $k$, its first detectable order can fall by a factor of at most $k$. Both bounds are sharp. We give matching-order deterministic query bounds for adaptive sparse recovery while retaining the least possible peak probe order. The resource law is relative to a declared observation family.
+
+\head{1\quad A sharp mass inequality}
+Let $x\in\{0,1\}^n$ be a survival mask as in CXI. Probe $D$ reads the sum of weights on masks containing $D$. For a signed difference $z=\mu-\nu$ put
+\[
+ m(D)=\sum_x z_x\prod_{i\in D}x_i,\qquad
+ d=\min\{|D|:m(D)\ne0\}.
+\]
+We assume distinct finite real tables, so inversion gives such a set. The baseline has order zero. This is the first nonzero degree in $\sum_x z_x\prod_i(1+t_ix_i)$ at the origin. It also describes mixed finite differences through the first distinguishing order.
+
+\begin{thm}
+If $|D|=d$ and $h=m(D)\ne0$, then
+\[
+ \boxed{2^d|h|\le\|z\|_1.}
+\]
+Equality holds precisely when there is no sign cancellation inside any fibre of projection onto $D$.
+\end{thm}
+\begin{proof}
+For $P\subseteq D$, the signed mass with ones precisely at $P$ on $D$ is
+$\sum_{P\subseteq E\subseteq D}(-1)^{|E|-|P|}m(E)=(-1)^{d-|P|}h$.
+Sum absolute values and use the triangle inequality on each fibre.
+\end{proof}
+Thus every fibre is occupied. For probabilities $|h|\le 2^{1-d}$, with equality for uniform measures of opposite parity on $d$ bits. For integer weights, a unit discrepancy forces absolute mass at least $2^d$. For unit spacing $2^{-b}$ on probabilities, $d\le b+1$. With unrestricted scaling there is no positive absolute floor. The signed parity tensor itself is $(1,-1)^{\otimes d}$, of tensor rank one. Large order alone therefore cannot force large signed tensor rank or a long description.
+
+\newpage
+\head{2\quad Changing the measuring coordinates}
+Let $F$ be a bijection of the cube. Write $k(F)$ for the largest degree of a coordinate of $F$ as a real multilinear polynomial. Take $n\ge1$. Denote the first order of the pushed-forward difference by $d'$.
+
+\begin{thm}
+For every such recoding,
+\[
+ \boxed{d\le k(F)d',\qquad d'\le k(F^{-1})d.}
+\]
+For every $1\le k\le d\le n$ one can achieve $d'=\lceil d/k\rceil$ with both coordinate degrees at most $k$.
+\end{thm}
+\begin{proof}
+A new probe on $q$ bits pulls back to a product of $q$ coordinate polynomials. Reducing powers by $x_i^2=x_i$ leaves degree at most $k(F)q$. All terms integrate to zero when this is below $d$. Apply the same argument to the inverse.
+
+Take opposite uniform parity laws on $d$ bits and fix the rest. Partition the active bits into blocks of size at most $k$ using $\lceil d/k\rceil$ blocks. Replace the first bit in each block by the parity of that block, leaving the other bits fixed. This involution has degree at most $k$ by the formula $(1-\prod_{i\in B}(1-2x_i))/2$. Testing all new first bits for one distinguishes the laws since their total parity is fixed and opposite. The lower bound proves minimality.
+\end{proof}
+
+In particular permutations and bit complements preserve order. More intrinsically, the invariant is the first level of a filtration of test spaces on which a signed functional is nonzero. Any invertible pullback preserving every level in both directions preserves that order. A general bijection need not preserve those spaces. Degree measures the cost of simulating a coordinate in this filtration. It does not count gates.
+
+\textbf{Leakage.} For any $D$ of size $j$, expand the bounded parity observable $\prod_{i\in D}(2x_i-1)$. The triangle inequality gives
+\[
+ 2^j |m(D)|\le \|z\|_1+
+ \sum_{E\subsetneq D}2^{|E|}|m(E)|.
+\]
+If all proper discrepancies are at most $\epsilon$, the surcharge is at most $(3^j-2^j)\epsilon$. This conservative certificate can be weak. For the parity example the bounded parity observable itself distinguishes the two probabilities with gap two regardless of $d$. The small gap is specific to conjunctions.
+
+\newpage
+\head{3\quad An adaptive observer}
+Now recover one unknown nonnegative real table on $n$ bits with at most $s\ge1$ occupied masks. Queries return exact moments, including the charged baseline. Let $Q$ be the least worst-case deterministic adaptive count. Set $t=\min(n,s)$, for $n\ge1$.
+\begin{thm}
+\[
+ (t-1)n-\binom t2 \ \le Q\le\
+ 1+\sum_{i=0}^{n-1}\min(2^i,s).
+\]
+The upper bound uses order at most $\min(n,1+\lfloor\log_2 s\rfloor)$, optimal by CXI. The lower bound allows any order. Thus $Q=\Theta(ns)$ for $2\le s\le n$.
+\end{thm}
+\begin{proof}[Upper bound]
+Start with the total. If zero, stop. Suppose the first $i$ bits have $r$ known positive prefix masses on distinct strings. The matrix of monomials through degree $\lfloor\log_2 r\rfloor$ evaluated on these strings has column rank $r$. Otherwise a nonzero signed dependence vanishes through this degree. Some higher moment is nonzero by inversion, and the fibre argument of Theorem 1 requires more than $r$ strings.
+
+Select $r$ independent rows by local linear algebra. Multiply each test by the next bit and query it. The resulting invertible system gives the mass of the one-child of each prefix. Subtract from the known totals to get the zero-children. Discard zero children. Positivity guarantees no missing descendants. Sum $r\le\min(2^i,s)$ over all steps. Selecting pivots and conditioning the solves are separate costs.
+\end{proof}
+\begin{proof}[Lower bound]
+Use partitions into at most $t$ blocks. Give every block mask mass one and put the remaining mass up to $t$ on the empty mask. This uses at most $t$ masks. Every nonempty probe asks whether all its vertices have one colour. Maintain a graph admitting a proper colouring with at most $t$ colours. Whenever possible add one edge inside the query preserving colourability and answer no. Otherwise every surviving colouring answers yes. The baseline is fixed.
+
+At termination the graph must have a unique partition up to colour names. It uses $t$ colours since otherwise a nonsingleton can split. Each pair of classes induces a connected graph. Swapping the two colours in one component of a disconnected pair changes the partition, possibly eliminating a colour, and remains admissible. Thus classes of sizes $a,b$ require at least $a+b-1$ edges between them. Sum over pairs. Each query added at most one edge.
+\end{proof}
+
+\newpage
+\head{4\quad What adaptation buys}
+For $n=10,s=4$ the fixed compulsory family in CXI costs 176 readings. The adaptive bounds here give
+\[
+ 24\le Q\le 1+1+2+8\cdot4=36.
+\]
+Both strategies require worst-case order three. Four masks varying only on the first two bits attain 36 calls for the specified prefix algorithm. An observer who knew which bits were constant could change the order of inspection. The upper bound does not establish optimality of this particular algorithm.
+
+\textbf{Three distinct prices.} The mass inequality concerns a signed difference. The degree inequality concerns translating the observer's language. Query count concerns the path chosen using previous readings. No equality between these three quantities is assumed. For nonuniform fees the independent rows at each step can be chosen as a minimum-weight linear basis by greedy selection. This optimizes that step given the prefix and next bit. The best general adaptive strategy with arbitrary fees remains open here.
+
+\textbf{Origin and prior work.} The deletion question comes from \href{https://x.com/amazedsaint/status/2138290798735020434}{Neo (@amazedsaint)} via CXI. The support phenomenon has classical antecedents in trades [1]. The mass inequality is a direct total-variation estimate. Degree composition is elementary [2]. Coverage reconstruction already gives linear-in-support times dimension query complexity [3]. Indeed the baseline minus a survival reading counts covered interactions, with constant mass restored from the baseline. Sparse M\"obius reconstruction [4] also exploits adaptation and studies the degree of the hidden polynomial. Our degree cap concerns the \emph{queries}. The lower bound adapts the unique-colouring argument for pair queries [5] to arbitrary monochromatic-subset queries by certifying each negative answer with one edge. The simultaneous order cap and adaptive bounds for this precise oracle are candidates for comparison, with priority unresolved.
+
+\refitem{1}{E. Ghorbani, S. Kamali, G. B. Khosrovshahi and D. S. Krotov, \href{https://arxiv.org/abs/1810.02296}{On the volumes and affine types of trades}.}
+\refitem{2}{N. Nisan and M. Szegedy, \emph{On the degree of Boolean functions as real polynomials}, 1994.}
+\refitem{3}{D. Chakrabarty and Z. Huang, \href{https://arxiv.org/abs/1205.1587}{Testing coverage functions}, Theorem 2.2.}
+\refitem{4}{Y. E. Erginbas, J. S. Kang, E. Polito and K. Ramchandran, \href{https://arxiv.org/abs/2602.06246}{Adaptive sparse M\"obius transforms for learning polynomials}.}
+\refitem{5}{X. Liu and S. Mukherjee, \href{https://proceedings.mlr.press/v178/liu22a.html}{Tight query complexity bounds for learning graph partitions}, 2022.}
+
+{\small Lean checks the mass inequality at a minimal nonzero response and an abstract simulation implication. The remaining arguments are manuscript proofs.}
+\end{document}

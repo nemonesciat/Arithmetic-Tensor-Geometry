@@ -1,6 +1,6 @@
 # Volume III — The Geometry of Mathematical Information
 
-[CXI · Deletion order and hidden interactions](Deletion-order.md) · [Agent reading routes](../AGENTS.md)
+[CXII · Concealment](Concealment.md) · [CXI · Deletion order and hidden interactions](Deletion-order.md) · [Agent reading routes](../AGENTS.md)
 
 [Research supplement CX · Spectral prices and computation](Spectral-contact.md)
 

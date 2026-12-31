@@ -27,6 +27,7 @@ def library():
     return json.loads(LIB.read_text(encoding='utf8'))
 
 TOPICS={
+    'CXII':'concealment parity degree mass adaptive prefix recovery',
     'CXI':'minimum differential order reconstruction sparse deletion collision hidden relationships Hessian amazedsaint partitions',
     'CX':'Fourier Walsh spectral price curve differential geometry',
     'LXXI':'prime local global determinant restriction index Hall obstruction',
@@ -90,15 +91,15 @@ def run(a):
     cards=get_cards()
     if a.check:
         keys={c['id'] for c in cards}
-        missing=[roman(i) for i in range(1,112) if roman(i) not in keys]
+        missing=[roman(i) for i in range(1,113) if roman(i) not in keys]
         assert set(missing)<={'LXXVII'},missing
         for c in cards:
             assert snippet(c).strip()
             for k in ('source','guide','pdf'):
                 if k in c:assert (ROOT/c[k]).is_file()
-        for q,k in [('minimum differential order of reconstruction','CXI'),('local global determinant restriction','LXXI'),('deletion sparse interactions','CXI'),('spectral price curve','CX'),('tensor generator','CII'),('transcendental coefficient growth','I'),('joint conjugacy','LXXVI')]:
+        for q,k in [('concealment parity degree','CXII'),('minimum differential order of reconstruction','CXI'),('local global determinant restriction','LXXI'),('deletion sparse interactions','CXI'),('spectral price curve','CX'),('tensor generator','CII'),('transcendental coefficient growth','I'),('joint conjugacy','LXXVI')]:
             assert k in [c['id'] for c in search(q,cards)[:3]],q
-        print(len(cards),'indexed sources. Untracked slot',missing,'; 7 retrieval smoke tests passed.')
+        print(len(cards),'indexed sources. Untracked slot',missing,'; 8 retrieval smoke tests passed.')
         return
     if not a.query:raise SystemExit('Give an ID or search words. See --help.')
     if a.record:

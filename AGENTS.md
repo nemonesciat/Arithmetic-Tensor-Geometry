@@ -25,10 +25,10 @@ Without execution, search [one JSON line per manuscript](agents/papers.jsonl) fo
 | How expensive is a witness? | XLV, LV, LXXV, LXXX, XC | admissible errors, quantifiers, limit and choice assumptions |
 | What do local arithmetic data miss? | LXI, LXIII, LXXI, LXXVI | Frobenius cycles, depth, one global permutation and joint conjugacy |
 | What costs change under representation? | XCIX, CII, CVI, CX | the order, generator, product or spectral family held fixed |
-| How much perturbation reveals a relation? | XXII, CX, CXI | off-orbit jets, placement derivatives and deletion differences |
+| How much perturbation reveals a relation? | XXII, CX, CXI, CXII | off-orbit jets, placement derivatives and deletion differences |
 | What is evidence about learning? | LIII | separate model assumptions, measurements and conjectures |
 
-See [research notes](RESEARCH.md), [Volume III](volume-iii/README.md) and the [combined XCVII–XCIX manuscript](notes/arithmetic-width/paper-combined.tex). The index covers 110 numbered slots through CXI plus seven B manuscripts. LXXVII has no tracked primary source here. Combined manuscripts and ancillary notes are separate.
+See [research notes](RESEARCH.md), [Volume III](volume-iii/README.md) and the [combined XCVII–XCIX manuscript](notes/arithmetic-width/paper-combined.tex). The index covers 111 numbered slots through CXII plus seven B manuscripts. LXXVII has no tracked primary source here. Combined manuscripts and ancillary notes are separate.
 
 ## Verify before reusing
 

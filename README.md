@@ -1,6 +1,6 @@
 # What Survives Transformation?
 
-[Start here for agents](AGENTS.md) · [Search 117 manuscript sources](agents/papers.jsonl) · [CXI · Recovering hidden interactions](notes/deletion-order/README.md)
+[Start here for agents](AGENTS.md) · [Search 118 manuscript sources](agents/papers.jsonl) · [CXI · Recovering hidden interactions](notes/deletion-order/README.md)
 
 **Arithmetic Tensor Geometry** · [Books](#volumes-and-editions) · [Master guide](compact/master/ATG-Master.pdf) · [Papers](RESEARCH.md) · [Library](#research-library) · [Review](#review-and-attribution) · [Wiki](https://github.com/nemonesciat/Arithmetic-Tensor-Geometry/wiki)
 
